@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source**: github ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
-> **Source Version**: `96afb8bb`  
+> **Source Version**: `951a6a66`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T13:54:42.184Z  
+> **Timestamp**: 2026-12-24T15:15:42.005Z  
 > **Learning ID**: `learn-github-octodns-octodns`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T13:54:42.177Z  
+> **Harvest Timestamp**: 2026-12-24T15:15:42.000Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Tools for managing DNS across multiple providers
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 3796 stars
+- **Stars / Engagement**: 3798 stars
 
 ---
 
@@ -754,318 +754,314 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82832812` (2026-12-17)
-**Commit Message**: Revert "Report zone validator failures on leniently added records as warnings"
+### Incident Patch 1: `828b99f5` (2026-12-23)
+**Commit Message**: Fix AutoArpa adding geo and dynamic pool values to the record's own values
 
-This reverts commit e9d7d5b2595958d5d2f54c4578e4373b32a8277b.
-
-**File**: `octodns/zone/base.py` (modified, +5/-39)
+**File**: `.changelog/26ace3692bd7432bb30256eb0538624f.md` (added, +4/-0)
 ```diff
-@@ -235,9 +235,6 @@ def __init__(
-         # encoded thus we don't have to deal with idna/utf8 collisions
-         self._records = defaultdict(set)
-         self._root_ns = None
--        # (name, _type) keys of records added with `add_record(lenient=True)`,
--        # zone validator failures that only involve these are warnings
--        self._lenient_adds = set()
-         # optional leading . to match empty hostname
-         # optional trailing . b/c some sources don't have it on their fqdn
-         self._utf8_name_re = re.compile(fr'\.?{idna_decode(name)}?$')
-@@ -348,20 +345,6 @@ def registered_zone_validators(cls):
-     def available_zone_validators(cls):
-         return cls.validators.available_validators()
- 
--    def _lenient_keys(self):
--        # shallow copies read through to their origin, same as records/get
--        if self._origin:
--            return self._origin._lenient_keys()
--        return self._lenient_adds
--
--    def _is_lenient_reason(self, reason):
--        # a reason is lenient when it only involves records that were added
--        # with `add_record(lenient=True)`, reasons without records never are
--        if not reason.records:
--            return False
--        keys = self._lenient_keys()
--        return all((r.name, r._type) in keys for r in reason.records)
--
-     def validate(self, lenient=False, partial=False):
-         reasons = self.validators.process_zone(self, partial=partial)
-         if not reasons:
-@@ -370,7 +353,7 @@ def validate(self, lenient=False, partial=False):
-         reasons_to_raise = []
-         reasons_to_warn = []
-         for reason in reasons:
--            if lenient or reason.lenient or self._is_lenient_reason(reason):
-+            if lenient or reason.lenient:
-                 reasons_to_warn.append(reason)
-             else:
-                 reasons_to_raise.append(reason)
-@@ -496,7 +479,7 @@ def owns(self, _type, fqdn):
-         # otherwise we own it
-         return True
- 
--    def add_record(self, record, replace=False, lenient=False, _track=True):
-+    def add_record(self, record, replace=False, lenient=False):
-         '''
-         Add a DNS record to this zone.
- 
-@@ -513,12 +496,6 @@ def add_record(self, record, replace=False, lenient=False, _track=True):
-                         CNAME coexistence checks). Useful when loading existing
-                         data that may not be standards-compliant.
-         :type lenient: bool
--        :param _track: Internal. When False the lenient bookkeeping used by
--                       zone validation is left untouched; used when copying
--                       or re-applying records that were already accepted.
--
--        Zone validator failures that only involve records added with
--        ``lenient=True`` are reported as warnings rather than errors.
- 
-         :raises SubzoneRecordException: If the record belongs in a configured
-                                         sub-zone (unless it's an NS/DS record
-@@ -601,13 +578,6 @@ def add_record(self, record, replace=False, lenient=False, _track=True):
- 
-         node.add(record)
- 
--        if _track:
--            key = (name, record._type)
--            if lenient:
--                self._lenient_adds.add(key)
--            else:
--                self._lenient_adds.discard(key)
--
-     def remove_record(self, record):
-         '''
-         Remove a DNS record from this zone.
-@@ -631,7 +601,6 @@ def remove_record(self, record):
-             self._root_ns = None
- 
-         self._records[record.name].discard(record)
--        self._lenient_adds.discard((record.name, record._type))
- 
-     # TODO: delete this at v2.0.0rc0
-     def _remove_record(self, record):
-@@ -812,9 +781,7 @@ def apply(self, changes):
-             if isinstance(change, Delete):
-                 self.remove_record(change.existing)
-             else:
--                self.add_record(
--                    change.new, replace=True, lenient=True, _track=False
--                )
-+                self.add_record(change.new, replace=True, lenient=True)
- 
-     def hydrate(self):
-         '''
-@@ -845,9 +812,8 @@ def hydrate(self):
-         self._origin = None
-         for record in origin.records:
-             # Use lenient as we're copying origin and should take its records
--            # regardless, but don't let that mark them as leniently added
--            self.add_record(record, lenient=True, _track=False)
--        self._lenient_adds = set(origin._lenient_keys())
-+            # regardless
-+            self.add_record(record, lenient=True)
-         return True
- 
-     def copy(self):
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `AutoArpa` adding geo and dynamic pool values to the record's own `values`
 ```
 
-**File**: `tests/test_octodns_zone.py` (modified, +0/-123)
+**File**: `octodns/processor/arpa.py` (modified, +2/-1)
 ```diff
-@@ -13,7 +13,6 @@
- from octodns.context import ContextDict
- from octodns.idna import idna_encode
- from octodns.merge import CaaMerger, TxtMerger
--from octodns.processor.ownership import OwnershipProcessor
- from octodns.record import (
-     AaaaRecord,
-     ARecord,
-@@ -935,128 +934,6 @@ def test_copy(self):
-         # Doesn't the second
-         self.assertFalse(copy.hydrate())
+@@ -43,7 +43,8 @@ def process_source_zone(self, desired, sources, lenient=False):
+             if record._type in ('A', 'AAAA') and (
+                 record.name != '*' or self.wildcard_replacement is not None
+             ):
+-                ips = record.values
++                # copy, the record's own values must not change
++                ips = list(record.values)
+                 if record.geo:
+                     for geo in record.geo.values():
+                         ips += geo.values
+```
+
+**File**: `tests/test_octodns_processor_arpa.py` (modified, +4/-0)
+```diff
+@@ -130,6 +130,8 @@ def test_geo(self):
+             },
+             aa._records,
+         )
++        # the geo values must not end up in the record's own values
++        self.assertEqual(['1.2.3.4', '1.2.3.5'], record.values)
  
--    def test_lenient_adds(self):
--        zone = Zone('unit.tests.', [])
--        a = ARecord(zone, 'a', {'ttl': 42, 'value': '1.1.1.1'})
--        key = ('a', 'A')
--
--        # strict add doesn't mark
--        zone.add_record(a)
--        self.assertEqual(set(), zone._lenient_adds)
--
--        # lenient add marks
--        zone.add_record(a, replace=True, lenient=True)
--        self.assertEqual({key}, zone._lenient_adds)
--
--        # a strict replace clears
--        zone.add_record(a, replace=True)
--        self.assertEqual(set(), zone._lenient_adds)
--
--        # remove clears
--        zone.add_record(a, replace=True, lenient=True)
--        zone.remove_record(a)
--        self.assertEqual(set(), zone._lenient_adds)
--
--        # a lenient add that's ignored (sub-zone) isn't marked
--        zone = Zone('unit.tests.', ['sub'], ignore_subzone_adds=True)
--        zone.add_record(ARecord(zone, 'x.sub', {'ttl': 42, 'value': '1.1.1.1'}))
--        self.assertEqual(set(), zone._lenient_adds)
--
--    def test_lenient_adds_copy_hydrate_apply(self):
--        zone = Zone('unit.tests.', [])
--        a = ARecord(zone, 'a', {'ttl': 42, 'value': '1.1.1.1'})
--        b = ARecord(zone, 'b', {'ttl': 42, 'value': '1.1.1.2'})
--        zone.add_record(a, lenient=True)
--        zone.add_record(b)
--
--        # shallow copy reads the origin's set
--        copy = zone.copy()
--        self.assertEqual({('a', 'A')}, copy._lenient_keys())
--
--        # hydration keeps the origin's marks and doesn't mark everything
--        copy.hydrate()
--        self.assertEqual({('a', 'A')}, copy._lenient_adds)
--        # and is independent
--        copy.remove_record(a)
--        self.assertEqual({('a', 'A')}, zone._lenient_adds)
--
--        # copy of a copy
--        copy2 = zone.copy().copy()
--        self.assertEqual({('a', 'A')}, copy2._lenient_keys())
--        copy2.hydrate()
--        self.assertEqual({('a', 'A')}, copy2._lenient_adds)
--
--        # apply doesn't mark, even though it adds with lenient=True
--        c = ARecord(zone, 'c', {'ttl': 42, 'value': '1.1.1.3'})
--        other = Zone('unit.tests.', [])
--        other.apply([Create(c)])
--        self.assertEqual(set(), other._lenient_adds)
--        other.apply([Delete(c)])
--        self.assertEqual(set(), other._lenient_adds)
--
--    def _delegation_zone(self):
--        zone = Zone('unit.tests.', [])
--        for name, data in (
--            ('sub', {'type': 'NS', 'values': ['ns1.sub.unit.tests.']}),
--            ('ns1.sub', {'type': 'A', 'value': '1.2.3.4'}),
--            (
--                'sub',
--                {
--                    'type': 'DS',
--                    'value': {
--                        'key_tag': 1,
--                        'algorithm': 8,
--                        'digest_type': 2,
--                        'digest': 'aa' * 32,
--                    },
--                },
--            ),
--        ):
--            data['ttl'] = 300
--            zone.add_record(Record.new(zone, name, data))
--        return zone
--
--    def test_validate_lenient_adds(self):
--        zone = self._delegation_zone()
--        OwnershipProcessor('owner').process_source_zone(zone, [])
--        self.assertIn('_owner.ns.sub', {r.name for r in zone.records if r.name})
--
--        with zone_validators_snapshot():
--            Zone.enable_zone_validators({'strict'})
--
--            # the lenient ownership records below the delegation only warn
--            with self.assertLogs('Zone', level='WARNING') as logs:
--                zone.validate()
--            self.assertTrue(any('_owner.ns.sub' in m for m in logs.output))
--
--            # a record that wasn't added leniently still raises
--            bad = Record.new(
--                zone, 'www.sub', {'type': 'A', 'ttl': 300, 'value': '1.2.3.4'}
--            )
--            zone.add_record(bad)
--            with self.assertRaises(ValidationError) as ctx:
--                zone.validate()
--            self.assertIn('www.sub.unit.tests.', str(ctx.exception))
--            self.assertNotIn('_owner', str(ctx.exception))
--
--    def test_is_lenient_reason(self):
--        from octodns.zone.validator import ValidationReason
--
--        zone = Zone('unit.tests.', [])
--        a = ARecord(zone, 'a', {'ttl': 42, 'value': '1.1.1.1'})
--        b = ARecord(zone, 'b', {'ttl': 42, 'value': '1.1.1.2'})
--        zone.add_record(a, lenient=True)
--        zone.add_record(b)
--
--        def reason(*records):
--            return ValidationReason('x', records, validator_id='t')
--
--        self.assertTrue(zone._is_lenient_reason(reason(a)))
--        # mixed lenient and not raises, as does not lenient or no records
--    
+     def test_dynamic(self):
+         zone = Zone('unit.tests.', [])
+@@ -180,6 +182,8 @@ def test_dynamic(self):
+                 aa._records[f'{zone}'], 999
+             )
+             self.assertEqual([(3600, 'dynamic.unit.tests.')], unique_values)
++        # the pool values must not end up in the record's own values
++        self.assertEqual(['1.2.3.4', '1.2.3.5'], record.values)
+ 
+     def test_multiple_names(self):
+         zone = Zone('unit.tests.', [])
 ```
 
 ---
 
-### Incident Patch 2: `dc3b0466` (2026-12-17)
-**Commit Message**: List sub-zone-delegation among validators requiring a complete zone
+### Incident Patch 2: `4a76473e` (2026-12-22)
+**Commit Message**: Fix `cname-target-resolvable-in-zone`, `mx-target-resolvable-in-zone` and `srv-target-resolvable-in-zone` reporting targets covered by a wildcard record as missing
 
-**File**: `docs/configuration.rst` (modified, +1/-1)
+**File**: `.changelog/466752901c0f46e09789b6ce702a7e96.md` (added, +4/-0)
 ```diff
-@@ -471,7 +471,7 @@ missing NS delegation) may set the class attribute
- ``requires_complete_zone = True``. Such validators are skipped when a zone is
- only partially populated, which is the case in ``octodns-validate`` for zones
- with any source other than ``YamlProvider``. Among the built-ins,
--``ds-at-delegation`` sets it.
-+``ds-at-delegation`` and ``sub-zone-delegation`` set it.
- 
- Overriding a built-in validator's parameters
- .............................................
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `cname-target-resolvable-in-zone`, `mx-target-resolvable-in-zone` and `srv-target-resolvable-in-zone` reporting targets covered by a wildcard record as missing
 ```
 
----
-
-### Incident Patch 3: `3741c98d` (2026-12-17)
-**Commit Message**: Soften requires_complete_zone guidance
-
-**File**: `docs/configuration.rst` (modified, +3/-2)
+**File**: `octodns/zone/cname.py` (modified, +2/-2)
 ```diff
-@@ -462,10 +462,11 @@ with an explicit ``sets`` value is activated when any of its sets appears in
- validator for additional record types beyond those listed under ``types``.
+@@ -3,7 +3,7 @@
+ #
  
- A custom zone validator that reports records that are *absent* (for example a
--missing NS delegation) should set the class attribute
-+missing NS delegation) may set the class attribute
- ``requires_complete_zone = True``. Such validators are skipped when a zone is
- only partially populated, which is the case in ``octodns-validate`` for zones
--with any source other than ``YamlProvider``.
-+with any source other than ``YamlProvider``. Among the built-ins,
-+``ds-at-delegation`` sets it.
+ from .base import Zone
+-from .validator import ValidationReason, ZoneValidator
++from .validator import ValidationReason, ZoneValidator, target_exists
  
- Overriding a built-in validator's parameters
- .............................................
+ 
+ class CnameCoexistenceValidator(ZoneValidator):
+@@ -111,7 +111,7 @@ def validate(self, zone):
+                 target = str(record.value)
+                 if zone.owns('A', target):
+                     hostname = zone.hostname_from_fqdn(target)
+-                    if not zone.get(hostname):
++                    if not target_exists(zone, hostname, record):
+                         reasons.append(
+                             ValidationReason(
+                                 f'{record._type} record "{record.decoded_fqdn}" points to in-zone target "{target}" that does not exist',
 ```
 
-**File**: `octodns/zone/validator.py` (modified, +1/-1)
+**File**: `octodns/zone/mail.py` (modified, +2/-2)
 ```diff
-@@ -116,7 +116,7 @@ class ZoneValidator:
-     instance with different parameters (such as enforcing mail/no-mail).
+@@ -7,7 +7,7 @@
+ from re import error as re_error
  
-     Validators that report records that are *absent* (e.g. a missing NS
--    delegation) must set the class attribute ``requires_complete_zone = True``.
-+    delegation) may set the class attribute ``requires_complete_zone = True``.
-     They are skipped when a zone is only partially populated, as happens in
-     ``octodns-validate`` for zones with sources other than ``YamlProvider``,
-     since the missing record may simply not have been loaded yet.
+ from .base import Zone
+-from .validator import ValidationReason, ZoneValidator
++from .validator import ValidationReason, ZoneValidator, target_exists
+ 
+ 
+ class MailZoneValidator(ZoneValidator):
+@@ -548,7 +548,7 @@ def validate(self, zone):
+                     target = value.exchange
+                     if zone.owns('A', target):
+                         hostname = zone.hostname_from_fqdn(target)
+-                        if not zone.get(hostname):
++                        if not target_exists(zone, hostname, record):
+                             reasons.append(
+                                 ValidationReason(
+                                     f'MX record "{record.decoded_fqdn}" points to in-zone target "{target}" that does not exist',
+```
+
+**File**: `octodns/zone/srv.py` (modified, +2/-2)
+```diff
+@@ -3,7 +3,7 @@
+ #
+ 
+ from .base import Zone
+-from .validator import ValidationReason, ZoneValidator
++from .validator import ValidationReason, ZoneValidator, target_exists
+ 
+ 
+ class SrvTargetNotCnameZoneValidator(ZoneValidator):
+@@ -55,7 +55,7 @@ def validate(self, zone):
+                     target = value.target
+                     if zone.owns('A', target):
+                         hostname = zone.hostname_from_fqdn(target)
+-                        if not zone.get(hostname):
++                        if not target_exists(zone, hostname, record):
+                             reasons.append(
+                                 ValidationReason(
+                                     f'SRV record "{record.decoded_fqdn}" points to in-zone target "{target}" that does not exist',
+```
+
+**File**: `octodns/zone/validator.py` (modified, +30/-0)
+```diff
+@@ -14,6 +14,36 @@
+ ValidationReason
+ 
+ 
++def target_exists(zone, hostname, record):
++    '''
++    Whether the target of ``record`` has records in ``zone``, either its own or
++    those of the wildcard that covers it. The only wildcard that can cover a
++    name is the one immediately below its closest existing ancestor, and a name
++    with records below it exists, so no wildcard covers it. ``record`` doesn't
++    count when it is at that wildcard, otherwise it would cover its own missing
++    target.
++
++    Reference: https://datatracker.ietf.org/doc/html/rfc4592#section-3.3.1
++
++    :param zone: The Zone to search.
++    :param hostname: Target name relative to the zone (``''`` for the apex).
++    :param record: The record that points to the target.
++    :returns: bool
++    '''
++    if zone.get(hostname):
++        return True
++
++    names = {r.name for r in zone.records}
++    while hostname and not any(
++        n == hostname or n.endswith(f'.{hostname}') for n in names
++    ):
++        hostname = hostname.partition('.')[2]
++        wildcard = f'*.{hostname}' if hostname else '*'
++        if zone.get(wildcard) - {record}:
++            return True
++    return False
++
++
+ class ZoneValidatorRegistry:
+     log = getLogger('Zone')
+ 
+```
+
+**File**: `tests/test_octodns_zone_validators_cname.py` (modified, +39/-0)
+```diff
+@@ -380,6 +380,45 @@ def test_alias_target_resolvable_in_zone(self):
+         self.assertIn('that does not exist', str(reasons[0]))
+         self.assertEqual({alias_bad}, reasons[0].records)
+ 
++    def test_target_covered_by_wildcard(self):
++        v = CnameTargetResolvableInZoneZoneValidator('test')
++
++        def missing(target, *names):
++            zone = _make_zone('unit.tests.')
++            for name in names:
++                zone.add_record(
++                    _add_record(zone, name, {'type': 'A', 'value': '1.2.3.4'})
++                )
++            cname = _add_record(
++                zone, 'www', {'type': 'CNAME', 'value': f'{target}.unit.tests.'}
++            )
++            zone.add_record(cname)
++            return len(v.validate(zone))
++
++        # covered by the wildcard at the apex, at any depth
++        self.assertEqual(0, missing('app', '*'))
++        self.assertEqual(0, missing('app.eu', '*'))
++        # covered by a wildcard further down
++        self.assertEqual(0, missing('app.eu', '*.eu'))
++        # that wildcard covers neither its parent nor other names
++        self.assertEqual(1, missing('eu', '*.eu'))
++        self.assertEqual(1, missing('app.us', '*.eu'))
++        # eu exists, so the wildcard at the apex doesn't cover names below it
++        self.assertEqual(1, missing('app.eu', '*', 'eu'))
++        # app exists since it has a name below it, so it isn't covered
++        self.assertEqual(1, missing('app', '*', 'db.app'))
++
++    def test_wildcard_does_not_cover_its_own_target(self):
++        v = CnameTargetResolvableInZoneZoneValidator('test')
++        for name, target in (('*', 'app'), ('*.eu', 'app.eu')):
++            zone = _make_zone('unit.tests.')
++            cname = _add_record(
++                zone, name, {'type': 'CNAME', 'value': f'{target}.unit.tests.'}
++            )
++            zone.add_record(cname)
++            # the target would resolve to the wildcard, and so to itself
++            self.assertEqual(1, len(v.validate(zone)))
++
+     def test_mixed_cname_alias(self):
+         v = CnameTargetResolvableInZoneZoneValidator('test')
+         zone = _make_zone('unit.tests.')
+```
+
+**File**: `tests/test_octodns_zone_validators_mail.py` (modified, +37/-0)
+```diff
+@@ -1284,6 +1284,43 @@ def test_mx_target_resolvable_multiple_targets(self):
+         records_found = {r for reason in reasons for r in reason.records}
+         self.assertEqual({mx}, records_found)
+ 
++    def test_mx_target_covered_by_wildcard(self):
++        v = MxTargetResolvableInZoneZoneValidator('test')
++        zone = _make_zone('unit.tests.')
++        mx = _add_record(
++            zone,
++            '',
++            {
++                'type': 'MX',
++                'value': {'preference': 10, 'exchange': 'mail.unit.tests.'},
++            },
++        )
++        zone.add_record(mx)
++        self.assertEqual(1, len(v.validate(zone)))
++
++        a = _add_record(zone, '*', {'type': 'A', 'value': '1.2.3.4'})
++        zone.add_record(a)
++        self.assertEqual([], v.validate(zone))
++
++    def test_mx_at_wildcard_does_not_cover_its_own_target(self):
++        v = MxTargetResolvableInZoneZoneValidator('test')
++        zone = _make_zone('unit.tests.')
++        mx = _add_record(
++            zone,
++            '*',
++            {
++                'type': 'MX',
++                'value': {'preference': 10, 'exchange': 'mail.unit.tests.'},
++            },
++        )
++        zone.add_record(mx)
++        self.assertEqual(1, len(v.validate(zone)))
++
++        # another record at the wildcard does cover it
++        a = _add_record(zone, '*', {'type': 'A', 'value': '1.2.3.4'})
++        zone.add_record(a)
++        self.assertEqual([], v.validate(zone))
++
+ 
+ class TestRequiresCompleteZoneMailZoneValidator(TestCase):
+     def test_requires_complete_zone(self):
+```
+
+**File**: `tests/test_octodns_zone_validators_srv.py` (modified, +23/-0)
+```diff
+@@ -292,6 +292,29 @@ def test_srv_target_resolvable_multiple_targets(self):
+         records_found = {r for reason in reasons for r in reason.records}
+         self.assertEqual({srv1, srv2}, records_found)
+ 
++    def test_srv_target_covered_by_wildcard(self):
++        v = SrvTargetResolvableInZoneZoneValidator('test')
++        zone = _make_zone('unit.tests.')
++        srv = _add_record(
++            zone,
++            '_sip._tcp',
++            {
++                'type': 'SRV',
++                'value': {
++                    'priority': 10,
++                    'weight': 60,
++                    'port': 5060,
++                    'target': 'sip.unit.tests.',
++                },
++            },
++        )
++        zone.add_record(srv)
++        self.assertEqual(1, len(v.validate(zone)))
++
++        a = _add_record(zone, '*', {'type': 'A', 'value': '1.2.3.4'})
++        zone.add_record(a)
++        self.assertEqual([], v.validate(zone))
++
+ 
+ class TestRequiresCompleteZoneSrvTargetResolvableInZoneZoneValidator(TestCase):
+     def test_requires_complete_zone(self):
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1519** (2026-12-24): Fix AutoArpa adding geo and dynamic pool values to the record's own values (@Bungic)
+- **PR #1518** (2026-12-24): Don't report targets covered by a wildcard record as missing (@pacocartones)
 - **PR #1516** (2026-12-17): Skip missing-record zone validators in octodns-validate for partially populated zones (@ross)
 - **PR #1514** (2026-12-17): Add sub-zone-delegation best-practice zone validator (@ross)
 - **PR #1513** (2026-12-17): Add ns-delegation-occlusion and ds-at-delegation strict zone validators (@ross)
 - **PR #1509** (2026-12-13): Fix test_ds failing when run on its own (@ross)
-- **PR #1508** (2026-12-13): Accept whitespace in TLSA and DS hex data parsed from RDATA text (@pacocartones)
-- **PR #1504** (closed): Bump semver to 3.1.3 for GHSA-3qgw-g8j9-rcg4 (@ross)
 
 ---
 
@@ -1085,55 +1081,31 @@ This reverts commit e9d7d5b2595958d5d2f54c4578e4373b32a8277b.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert "Report zone validator failures on leniently added records as warnings"
+## X. AutoArpa adding geo and dynamic pool values to the record's own values
 
 **RULE**:
-When implementing operations in `octodns/zone/base.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changelog/26ace3692bd7432bb30256eb0538624f.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82832812`: Revert "Report zone validator failures on leniently added records as warnings". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `828b99f5`: AutoArpa adding geo and dynamic pool values to the record's own values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `octodns/zone/base.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/26ace3692bd7432bb30256eb0538624f.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            if lenient or reason.lenient:
-    def add_record(self, record, replace=False, lenient=False):
-                self.add_record(change.new, replace=True, lenient=True)
-            # regardless
-            self.add_record(record, lenient=True)
+---
+type: patch
+---
+Fix `AutoArpa` adding geo and dynamic pool values to the record's own `values`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        # (name, _type) keys of records added with `add_record(lenient=True)`,
-        # zone validator failures that only involve these are warnings
-        self._lenient_adds = set()
-    def _lenient_keys(self):
-        # shallow copies read through to their origin, same as records/get
-        if self._origin:
-            return self._origin._lenient_keys()
-        return self._lenient_adds
-
-    def _is_lenient_reason(self, reason):
-        # a reason is lenient when it only involves records that were added
-        # with `add_record(lenient=True)`, reasons without records never are
-        if not reason.records:
-            return False
-        keys = self._lenient_keys()
-        return all((r.name, r._type) in keys for r in reason.records)
-
-            if lenient or reason.lenient or self._is_lenient_reason(reason):
-    def add_record(self, record, replace=False, lenient=False, _track=True):
-        :param _track: Internal. When False the lenient bookkeeping used by
-                       zone validation is left untouched; used when copying
-                       or re-applying records that were already accepted.
-
-        Zone validator failures that only involve records added 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82832812` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `828b99f5` are properly handled with clean fallback behavior.

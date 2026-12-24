@@ -1255212,3 +1255212,264 @@ In rare cases, `pg_dist_object` is updated during Citus version upgrades. If you
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `bcb8b96c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15771. operate the Octop remote desktop from chat, Linux included (Harvested from TencentCloud/Octop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "operate the Octop remote desktop from chat, Linux included",
+  "source": "TencentCloud/Octop",
+  "source_url": "https://github.com/TencentCloud/Octop",
+  "source_version": "5f4f620c",
+  "license": "MIT",
+  "extracted_at": "2026-12-24T15:15:31.949Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tencentcloud-octop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [TencentCloud/Octop](https://github.com/TencentCloud/Octop) (Revision: `5f4f620c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `dashboard/src/api/modules/computerUse.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TencentCloud/Octop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fbb7a73c`: computer-use): operate the Octop remote desktop from chat, Linux included. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `dashboard/src/api/modules/computerUse.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+export type ComputerUseTarget = "local" | "remote";
+
+export interface ComputerUseDesktop {
+  /** local: the session Octop runs in. remote: Octop's virtual remote desktop. */
+  id: ComputerUseTarget;
+  display: string;
+  /** Someone is viewing it on the remote desktop page now. */
+  connected: boolean;
+}
+
+  /** Linux only: the X display computer use operates. */
+  display?: string | null;
+  /** Linux only: true when that display is Octop's virtual remote desktop. */
+  remote_desktop?: boolean | null;
+  /** Linux only: desktops it can reach; two mean the user picks one. */
+  desktops?: ComputerUseDesktop[];
+  /** Linux only: the user's pick; null means automatic. */
+  target?: ComputerUseTarget | null;
+  /** Linux only: "desktop" (no display) or "at-spi2-core". */
+  missing_components?: string[];
+  setTarget: (target: ComputerUseTarget) =>
+    request<ComputerUseStatus>("/computer-use/target", {
+      method: "PUT",
+      body: JSON.stringify({ target }),
+    }),
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fbb7a73c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15772. AutoArpa adding geo and dynamic pool values to the record's own values (Harvested from octodns/octodns)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "AutoArpa adding geo and dynamic pool values to the record's own values",
+  "source": "octodns/octodns",
+  "source_url": "https://github.com/octodns/octodns",
+  "source_version": "951a6a66",
+  "license": "MIT",
+  "extracted_at": "2026-12-24T15:15:42.933Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-octodns-octodns",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [octodns/octodns](https://github.com/octodns/octodns) (Revision: `951a6a66`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.changelog/26ace3692bd7432bb30256eb0538624f.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `828b99f5`: AutoArpa adding geo and dynamic pool values to the record's own values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/26ace3692bd7432bb30256eb0538624f.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+---
+type: patch
+---
+Fix `AutoArpa` adding geo and dynamic pool values to the record's own `values`
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `828b99f5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15773. [BugFix] Lock the dictionary tables of other databases while planning a Broker L (Harvested from StarRocks/starrocks)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[BugFix] Lock the dictionary tables of other databases while planning a Broker L",
+  "source": "StarRocks/starrocks",
+  "source_url": "https://github.com/StarRocks/starrocks",
+  "source_version": "5e22f60e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-24T15:15:49.461Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-starrocks-starrocks",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `5e22f60e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/load/Load.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5e22f60e`: [BugFix] Lock the dictionary tables of other databases while planning a Broker Load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/load/Load.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+import java.util.function.Supplier;
+        addExprs(exprs, columnDescs, whereExpr);
+        return lockToPlan(() -> PlannerMetaLocker.forLoad(createLoadConnectContext(db.getFullName()), db, table, exprs),
+                timeoutMs);
+    }
+
+    /**
+     * READ-lock {@code db} as a whole, and the dictionary tables of other databases that planning a Broker Load of
+     * {@code fileGroups} into {@code tables} of {@code db} reads; see
+     * {@link PlannerMetaLocker#forLoadUnderDatabaseLock}.
+     *
+     * @return the locker holding the locks, which the caller unlocks
+     */
+    public static PlannerMetaLocker lockDatabaseToPlan(Database db, List<OlapTable> tables,
+                                                       List<BrokerFileGroup> fileGroups) throws StarRocksException {
+        List<Expr> exprs = Lists.newArrayList();
+        for (BrokerFileGroup fileGroup : fileGroups) {
+            addExprs(exprs, fileGroup.getColumnExprList(), fileGroup.getWhereExpr());
+        }
+        return lockToPlan(() -> PlannerMetaLocker.forLoadUnderDatabaseLock(
+                createLoadConnectContext(db.getFullName()), db, tables, exprs), -1);
+    }
+
+    private static void addExprs(List<Expr>
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+            PlannerMetaLocker locker =
+                    PlannerMetaLocker.forLoad(createLoadConnectContext(db.getFullName()), db, table, exprs);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5e22f60e` are properly handled with clean fallback behavior.

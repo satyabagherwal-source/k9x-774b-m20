@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T15:01:06.410Z",
-  "total_records": 4732,
+  "last_updated": "2026-12-24T15:16:01.006Z",
+  "total_records": 4734,
   "domains": {
     "A": {
       "total": 60,
@@ -2627,7 +2627,7 @@
       ]
     },
     "H": {
-      "total": 1285,
+      "total": 1287,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3913,7 +3913,9 @@
         "DOM-H-2F93A9B2",
         "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-core-invariants",
         "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-learnings-core-invari",
-        "DOM-H-9DD11AF4"
+        "DOM-H-9DD11AF4",
+        "domain_intelligence-technical-construction-intelligence-tencentcloud-octop-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-tencentcloud-octop-learnings-core-invariants"
       ]
     },
     "I": {
@@ -18495,8 +18497,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "278bbbcb0d77d4e76c36784359ab26b7c55358d4912fb7eb5cb19f91baa2be2d",
-      "created_at": "2026-12-24T14:14:26.726Z"
+      "content_hash": "77cccf2c365b7771c575e4bf6f0dcdceb2a327c835b89dba0913dcc6817010c5",
+      "created_at": "2026-12-24T15:15:51.826Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19293,8 +19295,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "e2b955985453decb5ebc8c68c3815cd2a6277c768884cde1f7b8d0bff2e1c183",
-      "created_at": "2026-12-23T07:56:58.304Z"
+      "content_hash": "98235a699bb60528aaadd9788fb2c3aab51e706129011858fd0fecf895a26626",
+      "created_at": "2026-12-24T15:15:51.292Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -35070,8 +35072,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-research-knowledge-intelligence-baai-bge-reranker-v2-.md",
       "repository": "BAAI/bge-reranker-v2-m3",
-      "content_hash": "084a778a839580d50c44ff5f5a1b84ed5dcd0506f923df464efe47b4dc0dde97",
-      "created_at": "2026-12-19T17:11:53.424Z"
+      "content_hash": "bbe08bf08d355758e0c2ff08c2d16ca5e7fb4495fb11579e71315c6eca5f39f2",
+      "created_at": "2026-12-24T15:15:33.669Z"
     },
     "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants",
@@ -35079,8 +35081,8 @@
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "repository": "octodns/octodns",
-      "content_hash": "e7ed78fa4a31e53a9cb5aa472d937a78c85d68f6a10b2a77502ab766c7fa150c",
-      "created_at": "2026-12-18T13:54:45.684Z"
+      "content_hash": "685269499d04578e19b62cbd3a4a913f6f1ee8faf37bac12d5ab879ab3fd2404",
+      "created_at": "2026-12-24T15:15:44.677Z"
     },
     "DOM-D-9B951EAF": {
       "record_id": "DOM-D-9B951EAF",
@@ -35130,8 +35132,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-learnings-research-knowledge-intelligence-hf-baai-bge.md",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
-      "content_hash": "c5b35acd2b01a27c5c62fc97c7e5291b352cc129fb069b41a7c4538da19bb03b",
-      "created_at": "2026-12-19T17:12:41.293Z"
+      "content_hash": "79efe8089fc29272bb51eb2114bb91a2a4583eb166f136417f2fbfdef3e52479",
+      "created_at": "2026-12-24T15:15:59.156Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants",
@@ -37584,8 +37586,8 @@
       "title": "Technical Construction Intelligence: octodns-octodns-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-learnings-technical-construction-intelligence-octodns-octodns-le.md",
       "repository": "octodns-octodns-learnings",
-      "content_hash": "a88b91f9f2e0195e3ec4c9bcfe93a3ba0b97cdc65c4a4212aa2aca40cceb0318",
-      "created_at": "2026-12-18T13:55:43.869Z"
+      "content_hash": "8655db0dcc1b8f1fbfeac8d0ccf620b4a3a9acf10e09c909e3270a77494f345b",
+      "created_at": "2026-12-24T15:16:01.006Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -85994,6 +85996,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-24T15:01:05.057Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-tencentcloud-octop-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-tencentcloud-octop-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: TencentCloud/Octop Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tencentcloud-octop-technical-construction-intelligence-tencentcloud-octop-core-i.md",
+      "repository": "TencentCloud/Octop",
+      "content_hash": "5831e4cbee6ac9a4b88b8c99670df918fa79a6f2202e7b63b4249956977091dd",
+      "created_at": "2026-12-24T15:15:33.703Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-tencentcloud-octop-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-tencentcloud-octop-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: tencentcloud-octop-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tencentcloud-octop-learnings-technical-construction-intelligence-tencentcloud-oc.md",
+      "repository": "tencentcloud-octop-learnings",
+      "content_hash": "979c5ee88ed3fe851a24b3d01fcdf742bcd6c6a9a783f4a29d64068e7a591f46",
+      "created_at": "2026-12-24T15:15:57.767Z"
     }
   }
 }

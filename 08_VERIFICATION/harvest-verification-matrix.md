@@ -21594,3 +21594,8 @@
 | `CYCLE-20261224-ULUC` | `2026-12-24T15:00:14.484Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md` | Yes (`0f48e510...`) |
 | `CYCLE-20261224-UPA9` | `2026-12-24T15:00:18.945Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15770` | Yes (`2dbea68d...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T15:01:05.164Z` | `dnscontrol-dnscontrol` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-DB4E5741` [Domain D] | Yes (`03a9eb48...`) |
+| `CYCLE-20261224-EAI6` | `2026-12-24T15:15:32.910Z` | `TencentCloud/Octop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15771` | Yes (`006323f3...`) |
+| `CYCLE-20261224-EARA` | `2026-12-24T15:15:33.238Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`f78a6a71...`) |
+| `CYCLE-20261224-EIZQ` | `2026-12-24T15:15:43.910Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15772` | Yes (`8c31be01...`) |
+| `CYCLE-20261224-EO2C` | `2026-12-24T15:15:50.484Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15773` | Yes (`5d121d0f...`) |
+| `CYCLE-20261224-EOEW` | `2026-12-24T15:15:50.936Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`983c072d...`) |

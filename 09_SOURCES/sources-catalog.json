@@ -1115,8 +1115,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
     "sourceVersion": "hf-baai-bge-reranker-v2-m3",
     "license": "Open-Source",
-    "contentHash": "be0dc9b13c287988381c5e7f8a40fc64509764af7992319b0580a6172b99d616",
-    "lastHarvestedAt": "2026-12-19T17:11:53.064Z",
+    "contentHash": "f78a6a71c009f5ceecf5320267c271c975f2b86472bd66f276f99cdf0bc9b847",
+    "lastHarvestedAt": "2026-12-24T15:15:33.245Z",
     "learningId": "learn-huggingface-baai-bge-reranker-v2-m3"
   },
   "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "57e188a2",
+    "sourceVersion": "14b7b548",
     "license": "Apache-2.0",
-    "contentHash": "0b951611802f2d370d7680da35b2b33fdd1461ad96e5fcf0e59a54bc01c9c1dc",
-    "lastHarvestedAt": "2026-12-24T14:14:25.729Z",
+    "contentHash": "983c072d1c2a1e407f68f2d9efa992541f2fe7806461d441ce6a96cf7e9c396a",
+    "lastHarvestedAt": "2026-12-24T15:15:50.944Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "d9dfd79d",
+    "sourceVersion": "5e22f60e",
     "license": "Apache-2.0",
-    "contentHash": "5041c377bd994c94fb4dd09adf6efe88fdae56bd1c004c77047ae678b74de50b",
-    "lastHarvestedAt": "2026-12-23T07:56:57.326Z",
+    "contentHash": "5d121d0fd46841c59fc119ec44e88c27d9222844b050bc340cd575e006d79f7e",
+    "lastHarvestedAt": "2026-12-24T15:15:50.490Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -5463,10 +5463,10 @@
     "repository": "octodns/octodns",
     "platform": "github",
     "sourceUrl": "https://github.com/octodns/octodns",
-    "sourceVersion": "96afb8bb",
+    "sourceVersion": "951a6a66",
     "license": "MIT",
-    "contentHash": "ec26cab29b7d3cb3c924c083be3ea3037f1181a18287ca3f2c3a79bc1b9196f3",
-    "lastHarvestedAt": "2026-12-18T13:54:44.660Z",
+    "contentHash": "8c31be0179318de909ed44a9673fba86e993e2610b5b140752c0afb5df8fbc02",
+    "lastHarvestedAt": "2026-12-24T15:15:43.916Z",
     "learningId": "learn-github-octodns-octodns"
   },
   "netflix-dynomite": {
@@ -15448,5 +15448,15 @@
     "contentHash": "5f4ca54d564d7a1b967e8c22c6442351327cac4f658bbc2297fb82f43e79b824",
     "lastHarvestedAt": "2026-12-24T11:22:57.556Z",
     "learningId": "learn-huggingface-tencent-hy4-1-flash"
+  },
+  "tencentcloud-octop": {
+    "repository": "TencentCloud/Octop",
+    "platform": "github",
+    "sourceUrl": "https://github.com/TencentCloud/Octop",
+    "sourceVersion": "5f4f620c",
+    "license": "MIT",
+    "contentHash": "006323f3f4272f52946d3ebf8827c3f7899bb79171408cac1b57dbe86e5e039b",
+    "lastHarvestedAt": "2026-12-24T15:15:32.917Z",
+    "learningId": "learn-github-tencentcloud-octop"
   }
 }

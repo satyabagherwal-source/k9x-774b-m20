@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T15:01:05.433Z",
+  "updated_at": "2026-12-24T15:16:00.161Z",
   "stats": {
-    "total_discovered": 22488,
-    "approved_pending_harvest": 21391,
+    "total_discovered": 22497,
+    "approved_pending_harvest": 21397,
     "harvested_count": 0,
-    "rejected_count": 1097,
+    "rejected_count": 1100,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21325,
+      "COMMUNITY_AND_EXPERT": 21333,
       "OFFICIAL_DOCUMENTATION": 685,
-      "STANDARDS_AND_SPECIFICATIONS": 261,
+      "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 178,
       "LEGAL_AND_REGULATORY": 6,
@@ -487089,6 +487089,183 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
         "fileName": "dnscontrol-dnscontrol-learnings.md"
+      }
+    },
+    "SRC-74A51819DB43": {
+      "id": "SRC-74A51819DB43",
+      "url": "https://github.com/TencentCloud/Octop",
+      "title": "https://github.com/TencentCloud/Octop",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:15:55.588Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencentcloud-octop-learnings.md",
+        "fileName": "tencentcloud-octop-learnings.md"
+      }
+    },
+    "SRC-2D456B3918D2": {
+      "id": "SRC-2D456B3918D2",
+      "url": "https://github.com/user-attachments/assets/7ee4e7cd-2959-4df1-92f1-7f007a558e68",
+      "title": "https://github.com/user-attachments/assets/7ee4e7cd-2959-4df1-92f1-7f007a558e68",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:15:55.783Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencentcloud-octop-learnings.md",
+        "fileName": "tencentcloud-octop-learnings.md"
+      }
+    },
+    "SRC-3920705A0A68": {
+      "id": "SRC-3920705A0A68",
+      "url": "https://github.com/jubaoliang/OctopBot/issues",
+      "title": "https://github.com/jubaoliang/OctopBot/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:15:55.989Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencentcloud-octop-learnings.md",
+        "fileName": "tencentcloud-octop-learnings.md"
+      }
+    },
+    "SRC-3E6BE20F19CA": {
+      "id": "SRC-3E6BE20F19CA",
+      "url": "https://pi.dev/install.sh",
+      "title": "https://pi.dev/install.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T15:15:56.215Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencentcloud-octop-learnings.md",
+        "fileName": "tencentcloud-octop-learnings.md"
+      }
+    },
+    "SRC-7DB33C4D9E4E": {
+      "id": "SRC-7DB33C4D9E4E",
+      "url": "https://antigravity.google/cli/install.sh",
+      "title": "https://antigravity.google/cli/install.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T15:15:56.411Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencentcloud-octop-learnings.md",
+        "fileName": "tencentcloud-octop-learnings.md"
+      }
+    },
+    "SRC-63437F520393": {
+      "id": "SRC-63437F520393",
+      "url": "https://antigravity.google/cli/install.ps1",
+      "title": "https://antigravity.google/cli/install.ps1",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T15:15:56.705Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencentcloud-octop-learnings.md",
+        "fileName": "tencentcloud-octop-learnings.md"
+      }
+    },
+    "SRC-75C7827E0846": {
+      "id": "SRC-75C7827E0846",
+      "url": "https://antigravity.google/docs/install?tab=cli",
+      "title": "https://antigravity.google/docs/install?tab=cli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:15:56.903Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencentcloud-octop-learnings.md",
+        "fileName": "tencentcloud-octop-learnings.md"
+      }
+    },
+    "SRC-C55A1C44ED50": {
+      "id": "SRC-C55A1C44ED50",
+      "url": "https://datatracker.ietf.org/doc/html/rfc4592",
+      "title": "https://datatracker.ietf.org/doc/html/rfc4592",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:15:59.955Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/octodns-octodns-learnings.md",
+        "fileName": "octodns-octodns-learnings.md"
+      }
+    },
+    "SRC-28BC31FFDE98": {
+      "id": "SRC-28BC31FFDE98",
+      "url": "https://www.rfc-editor.org/rfc/rfc4592",
+      "title": "IETF RFC 4592",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:16:00.161Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/octodns-octodns-learnings.md",
+        "fileName": "octodns-octodns-learnings.md"
       }
     }
   }

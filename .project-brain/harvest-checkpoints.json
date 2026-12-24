@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T15:00:18.966Z",
+  "last_updated": "2026-12-24T15:15:51.061Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1475,14 +1475,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "content_hash": "be0dc9b13c287988381c5e7f8a40fc64509764af7992319b0580a6172b99d616",
-      "verified_at": "2026-12-19T17:11:53.079Z",
+      "content_hash": "f78a6a71c009f5ceecf5320267c271c975f2b86472bd66f276f99cdf0bc9b847",
+      "verified_at": "2026-12-24T15:15:33.255Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T17:11:53.079Z"
+      "last_updated": "2026-12-24T15:15:33.255Z"
     },
     "jonatasgrosman/wav2vec2-large-xlsr-53-japanese": {
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "0b951611802f2d370d7680da35b2b33fdd1461ad96e5fcf0e59a54bc01c9c1dc",
-      "verified_at": "2026-12-24T14:14:25.742Z",
+      "content_hash": "983c072d1c2a1e407f68f2d9efa992541f2fe7806461d441ce6a96cf7e9c396a",
+      "verified_at": "2026-12-24T15:15:51.060Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T14:14:25.742Z"
+      "last_updated": "2026-12-24T15:15:51.060Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "5041c377bd994c94fb4dd09adf6efe88fdae56bd1c004c77047ae678b74de50b",
-      "verified_at": "2026-12-23T07:56:57.337Z",
+      "content_hash": "5d121d0fd46841c59fc119ec44e88c27d9222844b050bc340cd575e006d79f7e",
+      "verified_at": "2026-12-24T15:15:50.500Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T07:56:57.337Z"
+      "last_updated": "2026-12-24T15:15:50.500Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -8316,14 +8316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-octodns-octodns",
-      "content_hash": "ec26cab29b7d3cb3c924c083be3ea3037f1181a18287ca3f2c3a79bc1b9196f3",
-      "verified_at": "2026-12-18T13:54:44.673Z",
+      "content_hash": "8c31be0179318de909ed44a9673fba86e993e2610b5b140752c0afb5df8fbc02",
+      "verified_at": "2026-12-24T15:15:43.926Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T13:54:44.673Z"
+      "last_updated": "2026-12-24T15:15:43.926Z"
     },
     "Netflix/dynomite": {
       "repository": "Netflix/dynomite",
@@ -23384,6 +23384,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-24T11:22:57.567Z"
+    },
+    "TencentCloud/Octop": {
+      "repository": "TencentCloud/Octop",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-tencentcloud-octop",
+      "content_hash": "006323f3f4272f52946d3ebf8827c3f7899bb79171408cac1b57dbe86e5e039b",
+      "verified_at": "2026-12-24T15:15:32.928Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-24T15:15:32.928Z"
     }
   },
   "repos": {

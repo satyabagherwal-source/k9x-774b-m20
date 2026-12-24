@@ -21627,3 +21627,8 @@ Every entry in this ledger must capture:
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `4ae6a72a` | Multi-dimensional audit evidence | 2026-12-24T15:00:14.494Z |
 | `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `bcb8b96c` | Multi-dimensional audit evidence | 2026-12-24T15:00:18.953Z |
 | `learn-dom-d-db4e5741` | `project://dnscontrol-dnscontrol` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md` | 2026-12-24T15:01:05.164Z |
+| `learn-github-tencentcloud-octop` | `https://github.com/TencentCloud/Octop` | `5f4f620c` | Multi-dimensional audit evidence | 2026-12-24T15:15:32.917Z |
+| `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-24T15:15:33.245Z |
+| `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `951a6a66` | Multi-dimensional audit evidence | 2026-12-24T15:15:43.916Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `5e22f60e` | Multi-dimensional audit evidence | 2026-12-24T15:15:50.490Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `14b7b548` | Multi-dimensional audit evidence | 2026-12-24T15:15:50.944Z |

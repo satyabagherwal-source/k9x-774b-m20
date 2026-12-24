@@ -24931,5 +24931,20 @@
     "downloads": 6,
     "qualityScore": 1886,
     "discoveredAt": "2026-12-24T11:17:35.653Z"
+  },
+  {
+    "name": "Octop",
+    "fullName": "TencentCloud/Octop",
+    "url": "https://github.com/TencentCloud/Octop",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "A smarter, self-hosted AI assistant — multi-user, multi-agent.",
+    "stars": 13964,
+    "forks": 1966,
+    "openIssues": 740,
+    "language": "Python",
+    "qualityScore": 8022,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-24T15:11:55.470Z"
   }
 ]

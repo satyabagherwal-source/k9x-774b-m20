@@ -4,22 +4,22 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "d9dfd79d",
+  "source_version": "5e22f60e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T07:56:57.804Z",
+  "timestamp": "2026-12-24T15:15:50.899Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `d9dfd79d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T07:56:57.804Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `5e22f60e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T15:15:50.899Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `StarRocks/starrocks` (Commit: `d9dfd79d`)
+- **Target Repository**: `StarRocks/starrocks` (Commit: `5e22f60e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T07:56:55.172Z  
+> **Harvest Timestamp**: 2026-12-24T15:15:48.522Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12370 stars
+- **Stars / Engagement**: 12374 stars
 
 ---
 
@@ -1825,113 +1825,221 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e35741e` (2026-12-23)
-**Commit Message**: [UT] Size GeoCoverage rectangle fixtures for grid overflow and long chords (#87858)
+### Incident Patch 1: `5e22f60e` (2026-12-24)
+**Commit Message**: [BugFix] Lock the dictionary tables of other databases while planning a Broker Load (#88179)
 
-Signed-off-by: alvin-phoenix-ai <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
-**File**: `be/test/geo/geo_coverage_simplify_test.cpp` (modified, +27/-8)
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/Load.java` (modified, +29/-2)
 ```diff
-@@ -17,6 +17,7 @@
- #include <gtest/gtest.h>
+@@ -125,6 +125,7 @@
+ import java.util.Optional;
+ import java.util.Set;
+ import java.util.concurrent.TimeUnit;
++import java.util.function.Supplier;
+ import java.util.stream.Collectors;
  
- #include <cmath>
-+#include <cstdlib>
- #include <limits>
- #include <thread>
- 
-@@ -724,10 +725,21 @@ TEST(GeoCoverageTest, DensePointCellRetainsNodeInsideRemovalTriangle) {
-     }
- }
- 
-+// Set STARROCKS_GEO_COVERAGE_STRESS=1 to replay both original large partitions.
-+bool full_coverage_stress() {
-+    const char* value = std::getenv("STARROCKS_GEO_COVERAGE_STRESS");
-+    return value != nullptr && value[0] == '1' && value[1] == '\0';
-+}
+ import static com.starrocks.catalog.DefaultExpr.isValidDefaultFunction;
+@@ -281,16 +282,42 @@ public static ConnectContext createLoadConnectContext(String dbName) {
+     public static PlannerMetaLocker lockTablesToPlan(Database db, OlapTable table, List<ImportColumnDesc> columnDescs,
+                                                      Expr whereExpr, long timeoutMs) throws StarRocksException {
+         List<Expr> exprs = Lists.newArrayList();
++        addExprs(exprs, columnDescs, whereExpr);
++        return lockToPlan(() -> PlannerMetaLocker.forLoad(createLoadConnectContext(db.getFullName()), db, table, exprs),
++                timeoutMs);
++    }
 +
- TEST(GeoCoverageTest, LongChordsAfterSubdivisionKeepBytes) {
-     // Initially short edges fit the grid. Removing collinear vertices creates
-     // chords spanning more than 64 cells and repeatedly replaces overflow edges.
--    constexpr size_t count = 64, segments = 16 * count, vertical = 8;
-+    // Keep the 1/16 and 1/4 subdivisions. With 10400 edges in a 41 by 29 box,
-+    // Grid::layout starts with short edges but a 32-unit chord crosses over 64 cells.
-+    const bool full = full_coverage_stress();
-+    const size_t count = full ? 64 : 10;
-+    const size_t width = full ? 64 : 32;
-+    const size_t segments = 16 * width, vertical = 8;
-     std::vector<std::string> inputs, expected;
-     WkbGeometry polygon;
-     polygon.type = WkbGeometryType::POLYGON;
-@@ -736,14 +748,14 @@ TEST(GeoCoverageTest, LongChordsAfterSubdivisionKeepBytes) {
-         std::vector<WkbCoordinate> ring{{x, y}};
-         ring.reserve(2 * segments + 2 * vertical + 1);
-         for (size_t j = 1; j <= vertical; ++j) ring.push_back({x, y + 2.0 * j / vertical});
--        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + double(count) * j / segments, y + 2});
--        for (size_t j = 1; j <= vertical; ++j) ring.push_back({x + count, y + 2 - 2.0 * j / vertical});
--        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + count - double(count) * j / segments, y});
-+        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + double(width) * j / segments, y + 2});
-+        for (size_t j = 1; j <= vertical; ++j) ring.push_back({x + width, y + 2 - 2.0 * j / vertical});
-+        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + width - double(width) * j / segments, y});
-         polygon.rings = {std::move(ring)};
-         std::string bytes;
-         ASSERT_TRUE(WkbCodec::to_wkb(polygon, &bytes, kCartesian).ok());
-         inputs.push_back(std::move(bytes));
--        polygon.rings = {{{x, y}, {x, y + 2}, {x + count, y + 2}, {x + count, y}, {x, y}}};
-+        polygon.rings = {{{x, y}, {x, y + 2}, {x + width, y + 2}, {x + width, y}, {x, y}}};
-         ASSERT_TRUE(WkbCodec::to_wkb(polygon, &bytes, kCartesian).ok());
-         expected.push_back(std::move(bytes));
++    /**
++     * READ-lock {@code db} as a whole, and the dictionary tables of other databases that planning a Broker Load of
++     * {@code fileGroups} into {@code tables} of {@code db} reads; see
++     * {@link PlannerMetaLocker#forLoadUnderDatabaseLock}.
++     *
++     * @return the locker holding the locks, which the caller unlocks
++     */
++    public static PlannerMetaLocker lockDatabaseToPlan(Database db, List<OlapTable> tables,
++                                                       List<BrokerFileGroup> fileGroups) throws StarRocksException {
++        List<Expr> exprs = Lists.newArrayList();
++        for (BrokerFileGroup fileGroup : fileGroups) {
++            addExprs(exprs, fileGroup.getColumnExprList(), fileGroup.getWhereExpr());
++        }
++        return lockToPlan(() -> PlannerMetaLocker.forLoadUnderDatabaseLock(
++                createLoadConnectContext(db.getFullName()), db, tables, exprs), -1);
++    }
++
++    private static void addExprs(List<Expr> exprs, List<ImportColumnDesc> columnDescs, Expr whereExpr) {
+         if (columnDescs != null) {
+             columnDescs.stream().map(ImportColumnDesc::getExpr).filter(Objects::nonNull).forEach(exprs::add);
+         }
+         if (whereExpr != null) {
+             exprs.add(whereExpr);
+         }
++    }
++
++    private static PlannerMetaLocker lockToPlan(Supplier<PlannerMetaLocker> newLocker, long timeoutMs)
++            throws StarRocksException {
+         long deadlineNs = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(timeoutMs);
+         for (int attempt = 1; ; attempt++) {
+-            PlannerMetaLocker locker =
+-                    PlannerMetaLocker.forLoad(createLoadConnectContext(db.getFullName()), db, table, exprs);
++            PlannerMetaLocker locker = newLocker.get();
+             try {
+                 if (timeoutMs < 0) {
+                     locker.lock();
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/loadv2/BrokerLoadJob.java` (modified, +9/-3)
+```diff
+@@ -64,6 +64,7 @@
+ import com.starrocks.load.BrokerFileGroupAggInfo.FileGroupAggKey;
+ import com.starrocks.load.EtlJobType;
+ import com.starrocks.load.FailMsg;
++import com.starrocks.load.Load;
+ import com.starrocks.metric.MetricRepo;
+ import com.starrocks.metric.TableMetricsEntity;
+ import com.starrocks.metric.TableMetricsRegistry;
+@@ -76,6 +77,7 @@
+ import com.starrocks.server.GlobalStateMgr;
+ import com.starrocks.server.LeaderLease;
+ import com.starrocks.service.FrontendOptions;
++import com.starrocks.sql.analyzer.PlannerMetaLocker;
+ import com.starrocks.sql.ast.AlterLoadStmt;
+ import com.starrocks.sql.ast.BrokerDesc;
+ import com.starrocks.sql.ast.LoadStmt;
+@@ -542,6 +544,9 @@ private static TPartialUpdateMode resolvePartialUpdateThriftMode(String partialU
+      * if the table was dropped or replaced by DROP/CREATE under the same id,
+      * fail the load cleanly rather than planning against the wrong object.
+      *
++     * <p>dict_mapping may read dictionary tables of other databases, which the
++     * DB lock does not cover: they are locked along with it.
++     *
+      * <p>The tasks are built for {@code attemptTxnId} and returned, not
+      * registered: {@link #registerLoadingTasks} registers them as one step.
+      */
+@@ -550,8 +555,9 @@ private List<LoadLoadingTask> buildLoadingTasksUnderReadLock(
+             PreSplitProfile currentPreSplitProfile, long attemptTxnId) throws StarRocksException {
+         TPartialUpdateMode partialUpdateThriftMode = resolvePartialUpdateThriftMode(partialUpdateMode);
+         List<LoadLoadingTask> tasks = Lists.newArrayList();
+-        Locker locker = new Locker();
+-        locker.lockDatabase(db.getId(), LockType.READ);
++        PlannerMetaLocker locker = Load.lockDatabaseToPlan(db,
++                perTableInputs.stream().map(PreSplitHookInput::targetTable).toList(),
++                perTableInputs.stream().flatMap(input -> input.fileGroups().stream()).toList());
+         try {
+             for (PreSplitHookInput input : perTableInputs) {
+                 OlapTable snapshotTable = input.targetTable();
+@@ -598,7 +604,7 @@ private List<LoadLoadingTask> buildLoadingTasksUnderReadLock(
+                 tasks.add(task);
+             }
+         } finally {
+-            locker.unLockDatabase(db.getId(), LockType.READ);
++            locker.unlock();
+         }
+         return tasks;
      }
-@@ -760,15 +772,22 @@ TEST(GeoCoverageTest, LongChordsAfterSubdivisionKeepBytes) {
- TEST(GeoCoverageTest, SparseWideRectanglesKeepBytes) {
-     // Disjoint staggered rectangles with split vertical sides: long-edge
-     // queries cross many sparsely occupied short-edge cells (Copilot case).
--    constexpr size_t count = 64000, step = 39553; // floor(0.61803 * count).
-+    // Keep the 64000-unit span. With 6144 edges and a maximum extent of 72184,
-+    // each horizontal edge spans at least 70 cells. The 2048 long edges exceed the
-+    // 16-entry overflow limit. The odd stride permutes all 1024 starting positions.
-+    const bool full = full_coverage_stress();
-+    constexpr size_t width = 64000;
-+    const size_t count = full ? 64000 : 1024;
-+    const size_t step = full ? 39553 : 633;
-+    const size_t dx = full ? 1 : 8, dy = full ? 3 : 64;
-     std::vector<std::string> inputs;
-     inputs.reserve(count);
-     WkbGeometry polygon;
-     polygon.type = WkbGeometryType::POLYGON;
-     for (size_t i = 0; i < count; ++i) {
--        const double x = (step * i) % count, y = 3 * i;
-+        const double x = dx * ((step * i) % count), y = dy * i;
-         polygon.rings = {
--                {{x, y}, {x, y + 1}, {x, y + 2}, {x + count, y + 2}, {x + count, y + 1}, {x + count, y}, {x, y}}};
-+                {{x, y}, {x, y + 1}, {x, y + 2}, {x + width, y + 2}, {x + width, y + 1}, {x + width, y}, {x, y}}};
-         std::string bytes;
-         ASSERT_TRUE(WkbCodec::to_wkb(polygon, &bytes, kCartesian).ok());
-         inputs.push_back(std::move(bytes));
 ```
 
----
-
-### Incident Patch 2: `7dc9b600` (2026-12-23)
-**Commit Message**: [BugFix] Prevent a crash when CRoaring run allocation fails during deserialization (#87699)
-
-Signed-off-by: cccaarr <[REDACTED_EMAIL]>
-
-**File**: `be/test/runtime/CMakeLists.txt` (modified, +1/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/PlannerMetaLocker.java` (modified, +51/-16)
 ```diff
-@@ -52,6 +52,7 @@ set(RUNTIME_TEST_FILES
-     memory/system_allocator_test.cpp
-     memory/memory_resource_test.cpp
-     memory/counting_allocator_test.cpp
-+    memory/roaring_hook_test.cpp
-     memory/memory_allocator_test.cpp
-     memory/memory_lock_test.cpp
-     memory/jemalloc_conf_updater_test.cpp
+@@ -13,6 +13,7 @@
+ // limitations under the License.
+ package com.starrocks.sql.analyzer;
+ 
++import com.google.common.base.Preconditions;
+ import com.google.common.base.Strings;
+ import com.google.common.collect.Maps;
+ import com.starrocks.catalog.Column;
+@@ -104,6 +105,12 @@ public class PlannerMetaLocker implements AutoCloseable {
+      */
+     private Map<Long, Set<Long>> tables = Maps.newTreeMap(Long::compareTo);
+ 
++    /**
++     * The database to READ-lock as a whole, in its turn among {@link #tables}, instead of only its tables there; null
++     * for none. See {@link #forLoadUnderDatabaseLock}.
++     */
++    private Long wholeDbId = null;
++
+     /**
+      * Stack of acquisitions still owed a matching {@code unlock()}. Each successful
+      * {@link #lock()} / {@link #tryLock} pushes the list of {@code (dbId, tableIds)} entries it
+@@ -177,16 +184,35 @@ public boolean mayReachExternalTablePolicy() {
+      */
+     public static PlannerMetaLocker forLoad(ConnectContext session, Database db, OlapTable destTable,
+                                             Collection<Expr> exprs) {
+-        return new PlannerMetaLocker(session, db, destTable, exprs);
++        return new PlannerMetaLocker(session, db, List.of(destTable), exprs);
++    }
++
++    /**
++     * {@link #forLoad} for a load into several tables of {@code db} that is planned under the READ lock of the whole
++     * database. The database is locked in its turn among those of the dictionary tables: taking it on its own, before
++     * or after them, would break the order by database id. Such a locker supports {@link #lock()} but not
++     * {@link #tryLock}.
++     */
++    public static PlannerMetaLocker forLoadUnderDatabaseLock(ConnectContext session, Database db,
++                                                             Collection<OlapTable> destTables,
++                                                             Collection<Expr> exprs) {
++        PlannerMetaLocker locker = new PlannerMetaLocker(session, db, destTables, exprs);
++        locker.wholeDbId = db.getId();
++        locker.dbs.put(db.getId(), db);
++        locker.tables.computeIfAbsent(db.getId(), id -> new HashSet<>());
++        return locker;
+     }
+ 
+-    private PlannerMetaLocker(ConnectContext session, Database db, OlapTable destTable, Collection<Expr> exprs) {
++    private PlannerMetaLocker(ConnectContext session, Database db, Collection<OlapTable> destTables,
++                              Collection<Expr> exprs) {
+         TableCollector collector = new TableCollector(session, dbs, tables);
+-        Pair<Database, Table> dest = new Pair<>(db, destTable);
+-        collector.put(dest);
+-        // The full schema: a load also computes the generated columns a running schema change is adding
+-        // (Load#initColumns), which the base schema does not have yet.
+-        collector.visitGeneratedColumns(destTable.getFullSchema());
++        for (OlapTable destTable : destTables) {
++            Pair<Database, Table> dest = new Pair<>(db, destTable);
++            collector.put(dest);
++            // The full schema: a load also computes the generated columns a running schema change is adding
++            // (Load#initColumns), which the base schema does not have yet.
++            collector.visitGeneratedColumns(destTable.getFullSchema());
++        }
+         exprs.forEach(collector::visit);
+         this.queryId = session.getQueryId();
+         this.session = session;
+@@ -336,6 +362,7 @@ private interface TablesAcquirer {
+     }
+ 
+     private boolean tryLock(TablesAcquirer acquirer) {
++        Preconditions.checkState(wholeDbId == null, "a whole database lock has no bounded wait");
+         Locker locker = new Locker(queryId);
+ 
+         boolean isLockSuccess = false;
+@@ -408,9 +435,12 @@ public void lock() {
+         List<Map.Entry<Long, Set<Long>>> lockedEntries = new ArrayList<>(tables.size());
+         try {
+             for (Map.Entry<Long, Set<Long>> entry : tables.entrySet()) {
+-                Database database = dbs.get(entry.getKey());
+-                List<Long> tableIds = new ArrayList<>(entry.getValue());
+-                locker.lockTablesWithIntensiveDbLock(database.getId(), tableIds, LockType.READ);
++                if (entry.getKey().equals(wholeDbId)) {
++                    locker.lockDatabase(wholeDbId, LockType.READ);
++                } else {
++                    locker.lockTablesWithIntensiveDbLock(entry.getKey(), new ArrayList<>(entry.getValue()),
++                            LockType.READ);
++                }
+                 lockedEntries.add(entry);
+             }
+             // Record this acquisition so the matching unlock() releases exactly what it locked.
+@@ -427,8 +457,7 @@ public void lock() {
+             for (int i = lockedEntries.size() - 1; i >= 0; i--) {
+                 Map.Entry<Long, Set<Long>> entry = lockedEntries.get(i);
+                 try {
+-                    locker.unLockTablesWithIntensiveDbLock(
+-                            entry.getK
 ```
 
-**File**: `be/test/runtime/memory/roaring_hook_test.cpp` (added, +58/-0)
+**File**: `fe/fe-core/src/test/java/com/starrocks/load/loadv2/BrokerLoadDictTableLockTest.java` (added, +212/-0)
 ```diff
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,212 @@
 +// Copyright 2021-present StarRocks, Inc. All rights reserved.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -1946,131 +2054,1015 @@ Signed-off-by: cccaarr <[REDACTED_EMAIL]>
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+#include "runtime/memory/roaring_hook.h"
++package com.starrocks.load.loadv2;
 +
-+#include <gtest/gtest.h>
++import com.starrocks.alter.reshard.presplit.PreSplitProfile;
++import com.starrocks.catalog.Database;
++import com.starrocks.catalog.OlapTable;
++import com.starrocks.common.jmockit.Deencapsulation;
++import com.starrocks.common.util.concurrent.lock.LockType;
++import com.starrocks.common.util.concurrent.lock.Locker;
++import com.starrocks.load.BrokerFileGroup;
++import com.starrocks.load.streamload.StreamLoadInfo;
++import com.starrocks.qe.ConnectContext;
++import com.starrocks.server.GlobalStateMgr;
++import com.starrocks.sql.analyzer.PlannerMetaLocker;
++import com.starrocks.sql.ast.BrokerDesc;
++import com.starrocks.thrift.TFileType;
++import com.starrocks.thrift.TStreamLoadPutRequest;
++import com.starrocks.utframe.StarRocksAssert;
++import com.starrocks.utframe.UtFrameUtils;
++import mockit.Invocation;
++import mockit.Mock;
++import mockit.MockUp;
++import org.junit.jupiter.api.Assertions;
++import org.junit.jupiter.api.BeforeAll;
++import org.junit.jupiter.api.Test;
++import org.mockito.Mockito;
 +
-+#include <cstdlib>
-+#include <roaring/roaring.hh>
-+#include <vector>
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.CompletableFuture;
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicInteger;
 +
-+#include "common/memory/mem_hook_allocator.h"
++// The dictionary tables of other databases that dict_mapping reads in a Broker Load are locked while it is planned,
++// along with the whole destination database.
++public class BrokerLoadDictTableLockTest {
++    private static Database loadDb;
++    private static Database dictDb;
++    private static OlapTable plain;
++    private static OlapTable generated;
++    private static OlapTable dict;
 +
-+namespace starrocks {
++    @BeforeAll
++    public static void beforeClass() throws Exception {
++        UtFrameUtils.createMinStarRocksCluster();
++        ConnectContext ctx = UtFrameUtils.createDefaultCtx();
++        StarRocksAssert starRocksAssert = new StarRocksAssert(ctx);
++        starRocksAssert.withDatabase("dict_db").withDatabase("load_db");
++        starRocksAssert.useDatabase("load_db");
++        starRocksAssert.withTable("CREATE TABLE dict_db.dict (k VARCHAR NOT NULL, v BIGINT NOT NULL AUTO_INCREMENT) "
++                + "PRIMARY KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES('replication_num' = '1')");
++        starRocksAssert.withTable("CREATE TABLE plain (k VARCHAR NOT NULL, v BIGINT) "
++                + "DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES('replication_num' = '1')");
++        starRocksAssert.withTable("CREATE TABLE generated (k VARCHAR NOT NULL, "
++                + "v BIGINT AS dict_mapping('dict_db.dict', k)) "
++                + "DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES('replication_num' = '1')");
++        loadDb = GlobalStateMgr.getCurrentState().getLocalMetastore().getDb("load_db");
++        dictDb = GlobalStateMgr.getCurrentState().getLocalMetastore().getDb("dict_db");
++        plain = (OlapTable) loadDb.getTable("plain");
++        generated = (OlapTable) loadDb.getTable("generated");
++        dict = (OlapTable) dictDb.getTable("dict");
++    }
 +
-+TEST(RoaringHookTest, RunPayloadAllocationFailure) {
-+    roaring::Roaring source;
-+    source.addRange(0, 1024);
-+    ASSERT_TRUE(source.runOptimize());
-+    std::vector<char> data(source.getSizeInBytes());
-+    source.write(data.data());
-+    ASSERT_EQ(source, roaring::Roaring::readSafe(data.data(), data.size()));
-+
-+    struct FailRunPayload : MemHookAllocator {
-+        bool failed = false;
-+        void* alloc(size_t size) override {
-+            if (size == sizeof(roaring::internal::rle16_t)) {
-+                failed = true;
-+                return nullptr;
-+            }
-+            return MemHookAllocator::alloc(size);
++    private static TStreamLoadPutRequest request(String columns, String where) {
++        TStreamLoadPutRequest request = new TStreamLoadPutRequest();
++        request.setDb("load_db");
++        request.setTbl("plain");
++        request.setUser("root");
++        request.setTxnId(1024);
++        request.setFileType(TFileType.FILE_STREAM);
++        if (columns != null) {
++            request.setColumns(columns);
 +        }
-+    };
++        if (where != null) {
++            request.setWhere(where);
++        }
++        return request;
++    }
 +
-+    // CRoaring's hook is process-wide. Install it only in the child.
-+    ASSERT_EXIT(
-+            {
-+                init_roaring_hook();
-+                FailRunPayload allocator;
-+                ThreadLocalRoaringAllocatorSetter scoped(&allocator);
-+                auto* result = roaring::api::roaring_bitmap_portable_deserialize_safe(data.data(), data.size());
-+                std::_Exit(allocator.failed && result == nullptr ? EXIT_SUCCESS : EXIT_FAILURE);
-+            },
-+            ::testing::ExitedWithCode(EXIT_SUCCESS), "");
-+}
++    // Whether another thread can take the WRITE lock of the table now.
++    private static boolean writable(Database db, OlapTable table) {
++        return CompletableFuture.supplyAsync(() -> {
++            Locker locker = new Locker();
++            if (!locker.tryLockTableWithIntensiveDbLock(db.getId(), table.getId(), LockType.WRITE, 50,
++                    TimeUnit.MILLISECONDS)) {
++                return false;
++            }
++            locker.unLockTableWithIntensiveDbLock(db.getId(), table.getId(), LockType.WRITE);
++            return true;
++        }).join();
++    }
 +
-+} // namespace starrocks
-```
-
-**File**: `thirdparty/download-thirdparty.sh` (modified, +10/-0)
-```diff
-@@ -658,6 +658,16 @@ if [[ -d $TP_SOURCE_DIR/$JEMALLOC_SOURCE ]] ; then
-     echo "Finished patching $JEMALLOC_SOURCE"
- fi
- 
-+# patch CRoaring
-+if [[ $CROARINGBITMAP_SOURCE == "CRoaring-4.2.1" && -d "$TP_SOURCE_DIR/$CROARINGBITMAP_SOURCE" ]]; then
-+    cd "$TP_SOURCE_DIR/$CROARINGBITMAP_SOURCE"
-+    if [[ ! -f $PATCHED_MARK.run_decode ]]; then
-+        apply_patch -p1 "$TP_PATCH_DIR/roaring-bitmap-patch-v4.2.1.patch"
-+        touch "$PATCHED_MARK.run_decode"
-+    fi
-+    cd -
-+fi
-+
- # patch streamvbyte
- if [[ -d $TP_SOURCE_DIR/$STREAMVBYTE_SOURCE ]] ; then
-     cd $TP_SOURCE_DIR/$STREAMVBYTE_SOURCE
-```
-
-**File**: `thirdparty/patches/roaring-bitmap-patch-v4.2.1.patch` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+--- a/src/roaring_array.c
-++++ b/src/roaring_array.c
-+@@ -841,8 +841,9 @@
-+                 return false;
-+             }
-+             // it is now safe to read
-+-
-+-            run_container_t *c = run_container_create();
-++
-++            // run_container_read cannot report a failed allocation while growing.
-++            run_container_t *c = run_container_create_given_capacity(n_runs);
-+             if (c == NULL) {  // memory allocation failure
-+                 // Failed to allocate memory for a run container.
-+                 ra_clear(answer);  // we need to clear the containers already
++    // Plan a Broker Load into the table, running onPrepare where the loading task is planned.
++    private static void planBrokerLoa
 ```
 
 ---
 
-### Incident Patch 3: `66bed36a` (2026-12-23)
-**Commit Message**: [BugFix] Fix predicate teardown lifetime in Parquet Bloom filter test (#87614)
+### Incident Patch 2: `a7621c89` (2026-12-24)
+**Commit Message**: [BugFix] Lock the dictionary tables dict_mapping reads while planning a load (#88171)
 
-Signed-off-by: James Lamb <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
-**File**: `be/test/formats/parquet/file_reader_test.cpp` (modified, +9/-4)
+**File**: `fe/fe-core/src/main/java/com/starrocks/common/util/concurrent/lock/Locker.java` (modified, +20/-3)
 ```diff
-@@ -3302,11 +3302,16 @@ TEST_F(FileReaderTest, StructSubfieldStringBloomFilter) {
-     Utils::SlotDesc slot_descs[] = {{"c0", TYPE_INT_DESC}, {"c_struct", type_struct}, {""}};
+@@ -32,6 +32,7 @@
+ import java.util.Set;
+ import java.util.UUID;
+ import java.util.concurrent.TimeUnit;
++import java.util.function.LongSupplier;
  
-     auto scan = [&](const std::string& value, size_t* total_rows, int* bloom_filtered_row_groups) {
--        auto* ctx = _create_scan_context(slot_descs, file_path);
--        auto& conjunct_ctxs = ctx->format_scan_context.conjunct_ctxs_by_slot[1];
--        _create_struct_subfield_predicate_conjunct_ctxs(TExprOpcode::EQ, 1, type_struct, {"c1"}, value, &conjunct_ctxs);
-+        // ObjectPool destroys objects in reverse insertion order, so register the TupleDescriptor and expression
-+        // tree in _pool before ctx to ensure they outlive ColumnExprPredicate teardown (including on early ASSERT_*
-+        // exits and across both scan() calls).
-         TupleDescriptor* tuple_desc = Utils::create_tuple_descriptor(_runtime_state, &_pool, slot_descs);
--        ParquetUTBase::setup_conjuncts_manager(conjunct_ctxs, nullptr, tuple_desc, _runtime_state, ctx);
-+        std::vector<ExprContext*> conjunct_ctxs;
-+        _create_struct_subfield_predicate_conjunct_ctxs(TExprOpcode::EQ, 1, type_struct, {"c1"}, value, &conjunct_ctxs);
-+        auto* ctx = _create_scan_context(slot_descs, file_path);
-+        ctx->format_scan_context.conjunct_ctxs_by_slot[1] = std::move(conjunct_ctxs);
-+        ParquetUTBase::setup_conjuncts_manager(ctx->format_scan_context.conjunct_ctxs_by_slot[1], nullptr, tuple_desc,
-+                                               _runtime_state, ctx);
-         FormatScannerStats stats;
-         ctx->format_scan_context.stats = &stats;
+ public class Locker {
+     private static final Logger LOG = LogManager.getLogger(Locker.class);
+@@ -291,6 +292,23 @@ private void rollbackPartialIntensiveLock(Long dbId, LockType intentionType,
+      */
+     public boolean tryLockTablesWithIntensiveDbLock(Long dbId, List<Long> tableList, LockType lockType,
+                                                     long timeout, TimeUnit unit) {
++        long timeoutMs = toLockTimeoutMs(timeout, unit);
++        return tryLockTablesWithIntensiveDbLock(dbId, tableList, lockType, () -> timeoutMs);
++    }
++
++    /**
++     * As above, but all the acquisitions together wait until {@code deadlineNs}, a {@link System#nanoTime} value,
++     * instead of each for the whole timeout.
++     */
++    public boolean tryLockTablesWithIntensiveDbLockUntil(Long dbId, List<Long> tableList, LockType lockType,
++                                                         long deadlineNs) {
++        // At least 1 ms: 0 would wait without bound, and a lock that is free is taken even at the deadline.
++        return tryLockTablesWithIntensiveDbLock(dbId, tableList, lockType,
++                () -> Math.max(1, TimeUnit.NANOSECONDS.toMillis(deadlineNs - System.nanoTime())));
++    }
++
++    private boolean tryLockTablesWithIntensiveDbLock(Long dbId, List<Long> tableList, LockType lockType,
++                                                     LongSupplier timeoutMs) {
+         Preconditions.checkState(lockType.equals(LockType.READ) || lockType.equals(LockType.WRITE));
+         LockTargetValidator.validateTableIds(tableList);
+         List<Long> tableListClone = new ArrayList<>(tableList);
+@@ -300,14 +318,13 @@ public boolean tryLockTablesWithIntensiveDbLock(Long dbId, List<Long> tableList,
+         boolean dbLockHeld = false;
+         List<Long> ridLockedList = new ArrayList<>();
+         boolean success = false;
+-        long timeoutMs = toLockTimeoutMs(timeout, unit);
+         try {
+-            this.lock(dbId, intentionType, timeoutMs);
++            this.lock(dbId, intentionType, timeoutMs.getAsLong());
+             dbLockHeld = true;
+ 
+             Collections.sort(tableListClone);
+             for (Long rid : tableListClone) {
+-                this.lock(rid, lockType, timeoutMs);
++                this.lock(rid, lockType, timeoutMs.getAsLong());
+                 ridLockedList.add(rid);
+             }
+             success = true;
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/Load.java` (modified, +40/-0)
+```diff
+@@ -73,6 +73,7 @@
+ import com.starrocks.sql.analyzer.ExpressionAnalyzer;
+ import com.starrocks.sql.analyzer.Field;
+ import com.starrocks.sql.analyzer.IndexAnalyzer;
++import com.starrocks.sql.analyzer.PlannerMetaLocker;
+ import com.starrocks.sql.analyzer.RelationFields;
+ import com.starrocks.sql.analyzer.RelationId;
+ import com.starrocks.sql.analyzer.ResolvedAIFunctionDetector;
+@@ -101,6 +102,7 @@
+ import com.starrocks.sql.ast.expression.NullLiteral;
+ import com.starrocks.sql.ast.expression.SlotRef;
+ import com.starrocks.sql.ast.expression.StringLiteral;
++import com.starrocks.sql.common.StarRocksPlannerException;
+ import com.starrocks.sql.optimizer.operator.scalar.ColumnRefOperator;
+ import com.starrocks.thrift.TBrokerScanRangeParams;
+ import com.starrocks.thrift.TFileFormatType;
+@@ -119,8 +121,10 @@
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Map.Entry;
++import java.util.Objects;
+ import java.util.Optional;
+ import java.util.Set;
++import java.util.concurrent.TimeUnit;
+ import java.util.stream.Collectors;
+ 
+ import static com.starrocks.catalog.DefaultExpr.isValidDefaultFunction;
+@@ -268,6 +272,42 @@ public static ConnectContext createLoadConnectContext(String dbName) {
+         return connectContext;
+     }
+ 
++    /**
++     * READ-lock the tables planning a load into {@code table} reads; see {@link PlannerMetaLocker#forLoad}.
++     *
++     * @param timeoutMs bound on the wait for all the locks together, or negative for none
++     * @return the locker holding the locks, which the caller unlocks, or null when the wait timed out
++     */
++    public static PlannerMetaLocker lockTablesToPlan(Database db, OlapTable table, List<ImportColumnDesc> columnDescs,
++                                                     Expr whereExpr, long timeoutMs) throws StarRocksException {
++        List<Expr> exprs = Lists.newArrayList();
++        if (columnDescs != null) {
++            columnDescs.stream().map(ImportColumnDesc::getExpr).filter(Objects::nonNull).forEach(exprs::add);
++        }
++        if (whereExpr != null) {
++            exprs.add(whereExpr);
++        }
++        long deadlineNs = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(timeoutMs);
++        for (int attempt = 1; ; attempt++) {
++            PlannerMetaLocker locker =
++                    PlannerMetaLocker.forLoad(createLoadConnectContext(db.getFullName()), db, table, exprs);
++            try {
++                if (timeoutMs < 0) {
++                    locker.lock();
++                } else if (!locker.tryLockUntil(deadlineNs)) {
++                    return null;
++                }
++                return locker;
++            } catch (StarRocksPlannerException e) {
++                // A dictionary table was dropped or recreated before it was locked: resolve the names again rather than
++                // fail the load, which would pause a routine load job.
++                if (attempt == 3) {
++                    throw new StarRocksException(e.getMessage(), e);
++                }
++            }
++        }
++    }
++
+     public static List<ImportColumnDesc> getMaterializedShadowColumnDesc(Table tbl, String dbName, boolean analyze) {
+         List<ImportColumnDesc> shadowColumnDescs = Lists.newArrayList();
+         for (Column column : tbl.getFullSchema()) {
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/batchwrite/MergeCommitTask.java` (modified, +6/-10)
+```diff
+@@ -44,9 +44,8 @@
+ import com.starrocks.common.util.RuntimeProfile;
+ import com.starrocks.common.util.TimeUtils;
+ import com.starrocks.common.util.concurrent.lock.LockTimeoutException;
+-import com.starrocks.common.util.concurrent.lock.LockType;
+-import com.starrocks.common.util.concurrent.lock.Locker;
+ import com.starrocks.http.rest.TransactionResult;
++import com.starrocks.load.Load;
+ import com.starrocks.load.LoadConstants;
+ import com.starrocks.load.loadv2.LoadErrorUtils;
+ import com.starrocks.load.loadv2.LoadJob;
+@@ -59,6 +58,7 @@
+ import com.starrocks.qe.scheduler.Coordinator;
+ import com.starrocks.server.GlobalStateMgr;
+ import com.starrocks.sql.LoadPlanner;
++import com.starrocks.sql.analyzer.PlannerMetaLocker;
+ import com.starrocks.task.LoadEtlTask;
+ import com.starrocks.thrift.TLoadInfo;
+ import com.starrocks.thrift.TNetworkAddress;
+@@ -519,12 +519,9 @@ private ConnectContext createConnectContext(OlapTable table) {
+     private LoadPlanner createLoadPlan(Database database, OlapTable table, ConnectContext connectContext, long timeoutMs)
+             throws Exception {
+         try (Timer ignored = Tracers.watchScope(Tracers.Module.BASE, "LoadPlanner")) {
+-            Locker locker = new Locker();
+-            boolean locked =
+-                    locker.tryLockTablesWithIntensiveDbLock(database.getId(), Lists.newArrayList(table.getId()),
+-                            LockType.READ,
+-                            timeoutMs, TimeUnit.MILLISECONDS);
+-            if (!locked) {
++            PlannerMetaLocker locker = Load.lockTablesToPlan(database, table, streamLoadInfo.getColumnExprDescs(),
++                    streamLoadInfo.getWhereExpr(), timeoutMs);
++            if (locker == null) {
+                 throw new LockTimeoutException(
+                         String.format("Timed out acquiring read lock. db=%s, table=%s, timeoutMs=%s",
+                                 tableRef.getDbName(), tableRef.getTableName(), timeoutMs));
+@@ -542,8 +539,7 @@ private LoadPlanner createLoadPlan(Database database, OlapTable table, ConnectCo
+                 loadPlanner.plan();
+                 return loadPlanner;
+             } finally {
+-                locker.unLockTablesWithIntensiveDbLock(database.getId(), Lists.newArrayList(table.getId()),
+-                        LockType.READ);
++                locker.unlock();
+             }
+         }
+     }
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/routineload/CoordinatedRoundExecutor.java` (modified, +4/-6)
+```diff
+@@ -16,7 +16,6 @@
+ 
+ import com.google.common.annotations.VisibleForTesting;
+ import com.google.common.collect.ImmutableMap;
+-import com.google.common.collect.Lists;
+ import com.starrocks.catalog.Database;
+ import com.starrocks.catalog.OlapTable;
+ import com.starrocks.catalog.PhysicalPartition;
+@@ -29,8 +28,6 @@
+ import com.starrocks.common.Status;
+ import com.starrocks.common.util.DebugUtil;
+ import com.starrocks.common.util.KafkaUtil;
+-import com.starrocks.common.util.concurrent.lock.LockType;
+-import com.starrocks.common.util.concurrent.lock.Locker;
+ import com.starrocks.lake.CommitRateLimiter;
+ import com.starrocks.lake.compaction.CompactionMgr;
+ import com.starrocks.lake.compaction.PartitionIdentifier;
+@@ -48,6 +45,7 @@
+ import com.starrocks.server.GlobalStateMgr;
+ import com.starrocks.server.RunMode;
+ import com.starrocks.sql.LoadPlanner;
++import com.starrocks.sql.analyzer.PlannerMetaLocker;
+ import com.starrocks.system.ComputeNode;
+ import com.starrocks.task.LoadEtlTask;
+ import com.starrocks.thrift.TKafkaRLTaskProgress;
+@@ -295,8 +293,8 @@ boolean plan() {
+             info.setComputeResource(task.getComputeResource());
+             ConnectContext context = createConnectContext(info);
+ 
+-            Locker locker = new Locker();
+-            locker.lockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()), LockType.READ);
++            PlannerMetaLocker locker =
++                    Load.lockTablesToPlan(db, table, info.getColumnExprDescs(), info.getWhereExpr(), -1);
+             try (var scope = context.bindScope()) {
+                 // Under the ingestion slowdown the rounds are as short as their commits need and follow one another
+                 // at once; otherwise a caught-up job consumes about as long as a window's data takes.
+@@ -330,7 +328,7 @@ boolean plan() {
+                 planner.plan();
+                 coordinator = job.getCoordinatorFactory().createStreamLoadScheduler(planner);
+             } finally {
+-                locker.unLockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()), LockType.READ);
++                locker.unlock();
+             }
+             coordinator.setLoadJobType(TLoadJobType.ROUTINE_LOAD);
+             if (coordinator instanceof DefaultCoordinator) {
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/routineload/RoutineLoadJob.java` (modified, +6/-5)
+```diff
+@@ -90,6 +90,7 @@
+ import com.starrocks.server.RunMode;
+ import com.starrocks.server.WarehouseManager;
+ import com.starrocks.sql.LoadPlanner;
++import com.starrocks.sql.analyzer.PlannerMetaLocker;
+ import com.starrocks.sql.ast.ColumnSeparator;
+ import com.starrocks.sql.ast.CreateRoutineLoadStmt;
+ import com.starrocks.sql.ast.ImportColumnDesc;
+@@ -1087,11 +1088,11 @@ public TExecPlanFragmentParams plan(TUniqueId loadId, long txnId, String label,
+         StreamLoadMgr streamLoadManager = GlobalStateMgr.getCurrentState().getStreamLoadMgr();
+         TExecPlanFragmentParams planParams = null;
+         StreamLoadTask streamLoadTask;
+-        Locker locker = new Locker();
+-        locker.lockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()), LockType.READ);
++        StreamLoadInfo info = StreamLoadInfo.fromRoutineLoadJob(this);
++        info.setTxnId(txnId);
++        PlannerMetaLocker locker = Load.lockTablesToPlan(db, (OlapTable) table, info.getColumnExprDescs(),
++                info.getWhereExpr(), -1);
+         try {
+-            StreamLoadInfo info = StreamLoadInfo.fromRoutineLoadJob(this);
+-            info.setTxnId(txnId);
+ 
+             Coordinator coord = null;
+             if (Config.enable_pipeline_routine_load && beId != RoutineLoadTaskInfo.INVALID_BE_ID) {
+@@ -1186,7 +1187,7 @@ public TExecPlanFragmentParams plan(TUniqueId loadId, long txnId, String label,
+             planParams.setDb_name(db.getFullName());
+             planParams.setLoad_job_id(txnId);
+         } finally {
+-            locker.unLockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()), LockType.READ);
++            locker.unlock();
+         }
+ 
+         // Register the task after releasing the table lock. addLoadTask waits for the StreamLoadMgr write lock, whose
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/service/FrontendServiceImpl.java` (modified, +7/-6)
+```diff
+@@ -134,6 +134,7 @@
+ import com.starrocks.leader.CheckpointController;
+ import com.starrocks.leader.LeaderImpl;
+ import com.starrocks.load.EtlJobType;
++import com.starrocks.load.Load;
+ import com.starrocks.load.LoadJobRedaction;
+ import com.starrocks.load.LoadJobVisibility;
+ import com.starrocks.load.LoadJobVisibility.VisibleTask;
+@@ -190,6 +191,7 @@
+ import com.starrocks.sql.analyzer.AlterTableClauseAnalyzer;
+ import com.starrocks.sql.analyzer.AnalyzerUtils;
+ import com.starrocks.sql.analyzer.Authorizer;
++import com.starrocks.sql.analyzer.PlannerMetaLocker;
+ import com.starrocks.sql.analyzer.SemanticException;
+ import com.starrocks.sql.ast.AddPartitionClause;
+ import com.starrocks.sql.ast.CancelAlterTableStmt;
+@@ -1908,15 +1910,14 @@ TExecPlanFragmentParams streamLoadPutImpl(ConnectContext context, TStreamLoadPut
+         // Otherwise, it will result in error like "call frontend service failed"
+         timeoutMs = timeoutMs * 3 / 4;
+ 
+-        Locker locker = new Locker();
+-        if (!locker.tryLockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()), LockType.READ,
+-                timeoutMs, TimeUnit.MILLISECONDS)) {
++        StreamLoadInfo streamLoadInfo = StreamLoadInfo.fromTStreamLoadPutRequest(request, db);
++        PlannerMetaLocker locker = Load.lockTablesToPlan(db, (OlapTable) table, streamLoadInfo.getColumnExprDescs(),
++                streamLoadInfo.getWhereExpr(), timeoutMs);
++        if (locker == null) {
+             throw new LockTimeoutException(
+                     "get database read lock timeout, database=" + dbName + ", timeout=" + timeoutMs + "ms");
+         }
+         try {
+-            StreamLoadInfo streamLoadInfo = StreamLoadInfo.fromTStreamLoadPutRequest(request, db);
+-
+             TExecPlanFragmentParams plan;
+             Coordinator coord;
+             StreamLoadTask streamLoadTask;
+@@ -2015,7 +2016,7 @@ TExecPlanFragmentParams streamLoadPutImpl(ConnectContext context, TStreamLoadPut
+ 
+             return plan;
+         } finally {
+-            locker.unLockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()), LockType.READ);
++            locker.unlock();
+         }
+     }
  
 ```
 
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/LoadPlanner.java` (modified, +13/-7)
+```diff
+@@ -20,6 +20,7 @@
+ import com.google.common.collect.Lists;
+ import com.google.common.collect.Sets;
+ import com.starrocks.catalog.Column;
++import com.starrocks.catalog.Database;
+ import com.starrocks.catalog.OlapTable;
+ import com.starrocks.catalog.Partition;
+ import com.starrocks.catalog.PartitionNames;
+@@ -29,11 +30,10 @@
+ import com.starrocks.common.DdlException;
+ import com.starrocks.common.IdGenerator;
+ import com.starrocks.common.LoadException;
++import com.starrocks.common.MetaNotFoundException;
+ import com.starrocks.common.Pair;
+ import com.starrocks.common.StarRocksException;
+ import com.starrocks.common.util.DebugUtil;
+-import com.starrocks.common.util.concurrent.lock.LockType;
+-import com.starrocks.common.util.concurrent.lock.Locker;
+ import com.starrocks.load.BrokerFileGroup;
+ import com.starrocks.load.EtlJobType;
+ import com.starrocks.load.Load;
+@@ -54,7 +54,9 @@
+ import com.starrocks.planner.TupleDescriptor;
+ import com.starrocks.qe.ConnectContext;
+ import com.starrocks.qe.SessionVariable;
++import com.starrocks.server.GlobalStateMgr;
+ import com.starrocks.server.WarehouseManager;
++import com.starrocks.sql.analyzer.PlannerMetaLocker;
+ import com.starrocks.sql.analyzer.SemanticException;
+ import com.starrocks.sql.ast.AggregateType;
+ import com.starrocks.sql.ast.BrokerDesc;
+@@ -309,8 +311,8 @@ public void setJsonOptions(LoadJob.JSONOptions options) {
+     }
+ 
+     /**
+-     * {@link #plan()} under the destination table's READ lock, for a caller that holds no table or database lock of its
+-     * own: the transaction stream load (StreamLoadTask).
++     * {@link #plan()} under the READ locks of the destination table and the dictionary tables planning reads, for a
++     * caller that holds no table or database lock of its own: the transaction stream load (StreamLoadTask).
+      *
+      * <p>The load's slots (the tuple descriptor) and the sink's schema param -- the index columns and the schema id the
+      * BE writes with, see OlapTableSink#complete -- must come from one version of the table schema. A fast schema
+@@ -320,12 +322,16 @@ public void setJsonOptions(LoadJob.JSONOptions options) {
+      * does not take it itself because a file load's scan node set-up may reach remote storage.
+      */
+     public void planUnderTableLock() throws StarRocksException {
+-        Locker locker = new Locker();
+-        locker.lockTableWithIntensiveDbLock(dbId, destTable.getId(), LockType.READ);
++        Database db = GlobalStateMgr.getCurrentState().getLocalMetastore().getDb(dbId);
++        if (db == null) {
++            throw new MetaNotFoundException("db " + dbId + " does not exist");
++        }
++        PlannerMetaLocker locker = Load.lockTablesToPlan(db, (OlapTable) destTable, columnDescs,
++                streamLoadInfo == null ? null : streamLoadInfo.getWhereExpr(), -1);
+         try {
+             plan();
+         } finally {
+-            locker.unLockTableWithIntensiveDbLock(dbId, destTable.getId(), LockType.READ);
++            locker.unlock();
+         }
+     }
+ 
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/PlannerMetaLocker.java` (modified, +51/-3)
+```diff
+@@ -168,6 +168,33 @@ public boolean mayReachExternalTablePolicy() {
+         return mayReachExternalTablePolicy;
+     }
+ 
++    /**
++     * Locks what planning a load into {@code destTable} reads: the table itself, and the dictionary tables dict_mapping
++     * names in {@code exprs} (the load's column mappings and filter) or in the table's generated columns. Unlike the
++     * constructor, this leaves the session's statement databases alone.
++     *
++     * @param session the names in the expressions resolve in it, as they do when the load's expressions are analyzed
++     */
++    public static PlannerMetaLocker forLoad(ConnectContext session, Database db, OlapTable destTable,
++                                            Collection<Expr> exprs) {
++        return new PlannerMetaLocker(session, db, destTable, exprs);
++    }
++
++    private PlannerMetaLocker(ConnectContext session, Database db, OlapTable destTable, Collection<Expr> exprs) {
++        TableCollector collector = new TableCollector(session, dbs, tables);
++        Pair<Database, Table> dest = new Pair<>(db, destTable);
++        collector.put(dest);
++        // The full schema: a load also computes the generated columns a running schema change is adding
++        // (Load#initColumns), which the base schema does not have yet.
++        collector.visitGeneratedColumns(destTable.getFullSchema());
++        exprs.forEach(collector::visit);
++        this.queryId = session.getQueryId();
++        this.session = session;
++        this.walkedViews = collector.walkedViews;
++        this.walkedSyncMVs = collector.walkedSyncMVs;
++        this.walkedDicts = collector.walkedDicts;
++    }
++
+     private PlannerMetaLocker(UUID queryId, long acquireTimeoutMs) {
+         this.queryId = queryId;
+         this.acquireTimeoutMs = acquireTimeoutMs;
+@@ -291,15 +318,32 @@ private boolean locksTable(long tableId) {
+      * Try to acquire the lock, return false if the lock cannot be obtained.
+      */
+     public boolean tryLock(long timeout, TimeUnit unit) {
++        return tryLock((locker, dbId, tableIds) ->
++                locker.tryLockTablesWithIntensiveDbLock(dbId, tableIds, LockType.READ, timeout, unit));
++    }
++
++    /**
++     * {@link #tryLock}, where all the acquisitions together wait until {@code deadlineNs}, a {@link System#nanoTime}
++     * value, instead of each for the whole timeout.
++     */
++    public boolean tryLockUntil(long deadlineNs) {
++        return tryLock((locker, dbId, tableIds) ->
++                locker.tryLockTablesWithIntensiveDbLockUntil(dbId, tableIds, LockType.READ, deadlineNs));
++    }
++
++    private interface TablesAcquirer {
++        boolean tryLock(Locker locker, long dbId, List<Long> tableIds);
++    }
++
++    private boolean tryLock(TablesAcquirer acquirer) {
+         Locker locker = new Locker(queryId);
+ 
+         boolean isLockSuccess = false;
+         List<Map.Entry<Long, Set<Long>>> lockedEntries = new ArrayList<>(tables.size());
+         try {
+             for (Map.Entry<Long, Set<Long>> entry : tables.entrySet()) {
+                 Database database = dbs.get(entry.getKey());
+-                if (!locker.tryLockTablesWithIntensiveDbLock(database.getId(), new ArrayList<>(entry.getValue()),
+-                        LockType.READ, timeout, unit)) {
++                if (!acquirer.tryLock(locker, database.getId(), new ArrayList<>(entry.getValue()))) {
+                     return false;
+                 }
+                 lockedEntries.add(entry);
+@@ -1036,10 +1080,14 @@ private void visitGeneratedColumns(Pair<Database, Table> dbAndTable) {
+             if (dbAndTable == null || !(dbAndTable.second instanceof OlapTable table) || !table.hasGeneratedColumn()) {
+                 return;
+             }
++            visitGeneratedColumns(table.getBaseSchema());
++        }
++
++        private void visitGeneratedColumns(List<Column> columns) {
+             // Only the dictionary names, string literals, matter here: walk the stored expressions as they are. No lock
+             // is held, and getGeneratedColumnExpr would write the current column names into the table's own copy. Do
+             // not lock the table instead: this walk has no wait bound, and may run with other tables locked.
+-            for (Column column : table.getBaseSchema()) {
++            for (Column column : columns) {
+                 Expr expr = column.getStoredGeneratedColumnExpr();
+                 if (expr != null) {
+                     visitOutsideTheStatement(false, () -> visit(expr));
+```
+
+---
+
+### Incident Patch 3: `50897afc` (2026-12-24)
+**Commit Message**: [BugFix] Fix Iceberg identity+bucket manifest count, subfield join keys, dict_mapping lock gaps and Hive CREATE TABLE LIKE partitioning (#88094)
+
+Signed-off-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/catalog/Column.java` (modified, +8/-0)
+```diff
+@@ -684,6 +684,14 @@ public Expr getGeneratedColumnExpr(List<Column> schema) {
+         return res;
+     }
+ 
++    /**
++     * The generated-column expression as stored, shared and read-only: its column names may be stale after a rename.
++     * For a reader that needs no column names; others use {@link #getGeneratedColumnExpr(Map)}.
++     */
++    public Expr getStoredGeneratedColumnExpr() {
++        return generatedColumnExpr == null ? null : generatedColumnExpr.getExpr();
++    }
++
+     public void setGeneratedColumnExpr(ColumnIdExpr expr) {
+         generatedColumnExpr = expr;
+     }
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/HiveMetastoreOperations.java` (modified, +5/-5)
+```diff
+@@ -209,7 +209,8 @@ public boolean createTable(CreateTableStmt stmt, List<Column> partitionColumns)
+                 .setPartitionColumnNames(partitionColNames)
+                 .setDataColumnNames(stmt.getColumns().stream()
+                         .map(Column::getName)
+-                        .collect(Collectors.toList()).subList(0, stmt.getColumns().size() - partitionColNames.size()))
++                        .filter(name -> partitionColNames.stream().noneMatch(name::equalsIgnoreCase))
++                        .collect(Collectors.toList()))
+                 .setFullSchema(stmt.getColumns())
+                 .setTableLocation(tablePath == null ? null : tablePath.toString())
+                 .setProperties(stmt.getProperties())
+@@ -255,10 +256,9 @@ public boolean createTable(CreateTableStmt stmt) throws DdlException {
+     }
+ 
+     public boolean createTableLike(CreateTableLikeStmt stmt) throws DdlException {
+-        String existedDbName = stmt.getExistedDbName();
+-        String existedTableName = stmt.getExistedTableName();
+-        Table likeTable = getTable(existedDbName, existedTableName);
+-        return createTable(stmt.getCreateTableStmt(), likeTable.getPartitionColumns());
++        // The analyzer put the partition columns of the source table aside, or a user-written PARTITION BY on the
++        // CREATE TABLE it built; the former is passed directly, as `createTable` takes it.
++        return createTable(stmt.getCreateTableStmt(), stmt.getInheritedPartitionColumns());
+     }
+ 
+     public void dropTable(String dbName, String tableName) {
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/connector/iceberg/IcebergManifestConjuncts.java` (modified, +11/-10)
+```diff
+@@ -30,7 +30,6 @@
+ import org.apache.iceberg.expressions.Evaluator;
+ import org.apache.iceberg.expressions.Expression;
+ import org.apache.iceberg.expressions.ManifestEvaluator;
+-import org.apache.iceberg.expressions.Projections;
+ import org.apache.iceberg.types.Conversions;
+ import org.apache.iceberg.types.Type;
+ import org.apache.iceberg.types.Types;
+@@ -199,9 +198,11 @@ Truth truth(ManifestFile manifest, int conjunct) {
+             return truth(stringDate, spec.partitionType().fields().get(position).type(), summary);
+         }
+         Types.StructType partitionType = spec.partitionType();
+-        Evaluator evaluator = new Evaluator(partitionType, Projections.inclusive(spec, false).project(expression),
+-                false);
+-        int size = partitionType.fields().size();
++        // The identity value is the column's value: evaluate the conjunct on the column alone. A projection onto
++        // the whole spec would also test the other fields of the column (a bucket, a truncate), which the one-value
++        // row leaves NULL, and drop a manifest that keeps every row.
++        Types.NestedField source = schema.caseInsensitiveFindField(columns.get(conjunct));
++        Evaluator evaluator = new Evaluator(Types.StructType.of(source), expression, false);
+         boolean nullKept = keepsNull.get(conjunct);
+         ByteBuffer lower = summary.lowerBound();
+         ByteBuffer upper = summary.upperBound();
+@@ -213,15 +214,15 @@ Truth truth(ManifestFile manifest, int conjunct) {
+             return Truth.UNKNOWN;
+         }
+         Type type = partitionType.fields().get(position).type();
+-        boolean lowerKept = evaluator.eval(row(size, position, Conversions.fromByteBuffer(type, lower)));
++        boolean lowerKept = evaluator.eval(row(Conversions.fromByteBuffer(type, lower)));
+         if (lower.equals(upper)) {
+             // one value, and maybe NULLs
+             if (containsNull && lowerKept != nullKept) {
+                 return Truth.UNKNOWN;
+             }
+             return lowerKept ? Truth.TRUE : Truth.FALSE;
+         }
+-        boolean upperKept = evaluator.eval(row(size, position, Conversions.fromByteBuffer(type, upper)));
++        boolean upperKept = evaluator.eval(row(Conversions.fromByteBuffer(type, upper)));
+         if (convex.get(conjunct) && lowerKept && upperKept && (!containsNull || nullKept)) {
+             return Truth.TRUE;
+         }
+@@ -269,17 +270,17 @@ private int identityPosition(PartitionSpec spec, String column) {
+         return -1;
+     }
+ 
+-    // A partition tuple holding `value` at `position` only.
+-    private static StructLike row(int size, int position, Object value) {
++    // A one-field row holding the column's value.
++    private static StructLike row(Object value) {
+         return new StructLike() {
+             @Override
+             public int size() {
+-                return size;
++                return 1;
+             }
+ 
+             @Override
+             public <T> T get(int pos, Class<T> javaClass) {
+-                return pos == position && value != null ? javaClass.cast(value) : null;
++                return value != null ? javaClass.cast(value) : null;
+             }
+ 
+             @Override
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/CreateTableLikeAnalyzer.java` (modified, +8/-0)
+```diff
+@@ -16,6 +16,7 @@
+ 
+ import com.google.common.collect.Lists;
+ import com.starrocks.catalog.Column;
++import com.starrocks.catalog.HiveTable;
+ import com.starrocks.catalog.OlapTable;
+ import com.starrocks.catalog.Table;
+ import com.starrocks.catalog.TableName;
+@@ -92,6 +93,13 @@ public static void analyze(CreateTableLikeStmt stmt, ConnectContext context) {
+             }
+             if (stmt.getPartitionDesc() != null) {
+                 parsedCreateTableStmt.setPartitionDesc(stmt.getPartitionDesc());
++            } else if (table instanceof HiveTable hiveTable && !hiveTable.getPartitionColumnNames().isEmpty()) {
++                // The DDL of a Hive table carries no PARTITION BY: take the partition columns of the source table
++                // resolved here, in its own catalog, not by its name in the catalog of the new table. Keep them
++                // outside the parsed DDL: they are cloned metadata, not a user-written PARTITION BY, and need not
++                // pass the clause's checks (Hive allows decimal or floating partition keys, legacy tables can order
++                // their columns differently).
++                stmt.setInheritedPartitionColumns(hiveTable.getPartitionColumns());
+             }
+ 
+             com.starrocks.sql.analyzer.Analyzer.analyze(parsedCreateTableStmt, context);
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/PlannerMetaLocker.java` (modified, +69/-2)
+```diff
+@@ -37,6 +37,9 @@
+ import com.starrocks.sql.ast.DeleteStmt;
+ import com.starrocks.sql.ast.InsertStmt;
+ import com.starrocks.sql.ast.MergeIntoStmt;
++import com.starrocks.sql.ast.MergeWhenClause;
++import com.starrocks.sql.ast.MergeWhenMatchedUpdateClause;
++import com.starrocks.sql.ast.MergeWhenNotMatchedInsertClause;
+ import com.starrocks.sql.ast.ParseNode;
+ import com.starrocks.sql.ast.QueryRelation;
+ import com.starrocks.sql.ast.QueryStatement;
+@@ -124,6 +127,10 @@ public class PlannerMetaLocker implements AutoCloseable {
+     private record WalkedView(TableName name, View view, String inlineViewDef, long sqlMode) {
+     }
+ 
++    /** A dict_mapping dictionary table, as it resolved for the lock set. */
++    private record WalkedDict(TableName name, Table table) {
++    }
++
+     /** A [_SYNC_MV_] relation, with the ids of the tables its index name resolved to for the lock set. */
+     private record WalkedSyncMV(TableName indexName, Set<Long> baseTableIds) {
+     }
+@@ -132,6 +139,7 @@ private record WalkedSyncMV(TableName indexName, Set<Long> baseTableIds) {
+     private final ConnectContext session;
+     private final List<WalkedView> walkedViews;
+     private final List<WalkedSyncMV> walkedSyncMVs;
++    private final List<WalkedDict> walkedDicts;
+     private boolean walkedViewsChecked = false;
+     // Whether the statement reads an external table a policy may apply to; see mayReachExternalTablePolicy.
+     private boolean mayReachExternalTablePolicy = false;
+@@ -146,6 +154,7 @@ public PlannerMetaLocker(ConnectContext session, StatementBase statementBase) {
+         this.session = session;
+         this.walkedViews = collector.walkedViews;
+         this.walkedSyncMVs = collector.walkedSyncMVs;
++        this.walkedDicts = collector.walkedDicts;
+         this.mayReachExternalTablePolicy = collector.mayReachExternalTablePolicy;
+     }
+ 
+@@ -165,6 +174,7 @@ private PlannerMetaLocker(UUID queryId, long acquireTimeoutMs) {
+         this.session = null;
+         this.walkedViews = List.of();
+         this.walkedSyncMVs = List.of();
++        this.walkedDicts = List.of();
+     }
+ 
+     /**
+@@ -205,6 +215,16 @@ private void checkWalkedViewsOnFirstLock() {
+                         ErrorType.INTERNAL_ERROR);
+             }
+         }
++        // The analyzer looks a dict_mapping dictionary up by name again, under the lock: a table dropped and
++        // recreated under that name between the walk and this lock would be read without it.
++        for (WalkedDict walked : walkedDicts) {
++            Pair<Database, Table> current = resolveTable(session, walked.name());
++            if (current == null || current.second != walked.table()) {
++                unlock();
++                throw new StarRocksPlannerException(String.format("Dictionary table %s was changed while the "
++                        + "statement was being planned, please retry", walked.name()), ErrorType.INTERNAL_ERROR);
++            }
++        }
+     }
+ 
+     /**
+@@ -557,6 +577,7 @@ private static class TableCollector extends AstTraverser<Void, Void> {
+         private boolean inRecursiveWithClause = false;
+         private final List<WalkedView> walkedViews = new ArrayList<>();
+         private final List<WalkedSyncMV> walkedSyncMVs = new ArrayList<>();
++        private final List<WalkedDict> walkedDicts = new ArrayList<>();
+         // Whether the relations being walked get a policy injected by the analyzer, besides the ones the statement
+         // flags itself: everything in the body of a view so flagged (see QueryAnalyzer#inheritPolicyRewriteFlag).
+         private boolean inBodyRewrittenByPolicy = false;
+@@ -581,6 +602,7 @@ public Void visitInsertStatement(InsertStmt node, Void context) {
+             TableName tableName = TableName.fromTableRef(tableRef);
+             Pair<Database, Table> dbAndTable = resolveTable(session, tableName);
+             put(dbAndTable);
++            visitGeneratedColumns(dbAndTable);
+             return super.visitInsertStatement(node, context);
+         }
+ 
+@@ -590,6 +612,7 @@ public Void visitUpdateStatement(UpdateStmt node, Void context) {
+             TableName tableName = TableName.fromTableRef(tableRef);
+             Pair<Database, Table> dbAndTable = resolveTable(session, tableName);
+             put(dbAndTable);
++            visitGeneratedColumns(dbAndTable);
+             // Same reason as the MERGE INTO override below: this runs before Analyzer.analyze, so
+             // getQueryStatement() is null and super's traversal reaches nothing. Until the analyzer folds
+             // them into one query, the tables an UPDATE reads live in the raw FROM clause, the CTEs, the
+@@ -607,6 +630,7 @@ public Void visitDeleteStatement(DeleteStmt node, Void context) {
+             TableName tableName = TableName.fromTableRef(tableRef);
+             Pair<Database, Table> dbAndTable = resolveTable(session, tableName);
+             put(dbAndTable);
++            visitGeneratedColumns(dbAndTable);
+             // See the UPDATE ove
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/ast/CreateTableLikeStmt.java` (modified, +13/-0)
+```diff
+@@ -15,8 +15,10 @@
+ 
+ package com.starrocks.sql.ast;
+ 
++import com.starrocks.catalog.Column;
+ import com.starrocks.sql.parser.NodePosition;
+ 
++import java.util.List;
+ import java.util.Map;
+ 
+ public class CreateTableLikeStmt extends DdlStmt {
+@@ -29,6 +31,9 @@ public class CreateTableLikeStmt extends DdlStmt {
+     private final Map<String, String> properties;
+ 
+     private CreateTableStmt createTableStmt;
++    // The source table's partition columns, when the statement names no PARTITION BY: kept apart from the parsed
++    // DDL so cloning an existing table's partition layout skips the validation of a user-written clause.
++    private List<Column> inheritedPartitionColumns = List.of();
+ 
+     public CreateTableLikeStmt(boolean ifNotExists, TableRef tableRef,
+                                TableRef existedTableRef,
+@@ -97,6 +102,14 @@ public void setCreateTableStmt(CreateTableStmt createTableStmt) {
+         this.createTableStmt = createTableStmt;
+     }
+ 
++    public List<Column> getInheritedPartitionColumns() {
++        return inheritedPartitionColumns;
++    }
++
++    public void setInheritedPartitionColumns(List<Column> inheritedPartitionColumns) {
++        this.inheritedPartitionColumns = inheritedPartitionColumns;
++    }
++
+     public PartitionDesc getPartitionDesc() {
+         return partitionDesc;
+     }
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/columns/PredicateColumnsMgr.java` (modified, +45/-0)
+```diff
+@@ -30,6 +30,7 @@
+ import com.starrocks.sql.optimizer.OptExpression;
+ import com.starrocks.sql.optimizer.Utils;
+ import com.starrocks.sql.optimizer.base.ColumnRefFactory;
++import com.starrocks.sql.optimizer.operator.logical.LogicalProjectOperator;
+ import com.starrocks.sql.optimizer.operator.scalar.BinaryPredicateOperator;
+ import com.starrocks.sql.optimizer.operator.scalar.CallOperator;
+ import com.starrocks.sql.optimizer.operator.scalar.ColumnRefOperator;
+@@ -70,6 +71,9 @@ public class PredicateColumnsMgr {
+             .maximumSize(10000)
+             .<String, List<ExternalColumnUsage>>build();
+ 
++    // how many projections a column ref is followed through to the subfield path it stands for
++    private static final int MAX_PROJECTED_SUBFIELD_DEPTH = 4;
++
+     public static PredicateColumnsMgr getInstance() {
+         return INSTANCE;
+     }
+@@ -154,6 +158,11 @@ private void addOrUpdateColumnUsage(List<ColumnRefOperator> refs, ColumnRefFacto
+     // name a path.
+     private void addOrUpdateSubfieldUsage(ScalarOperator expr, ColumnRefFactory factory, ColumnUsage.UseCase useCase,
+                                           OptExpression optExpr) {
++        addOrUpdateSubfieldUsage(expr, factory, useCase, optExpr, 0);
++    }
++
++    private void addOrUpdateSubfieldUsage(ScalarOperator expr, ColumnRefFactory factory, ColumnUsage.UseCase useCase,
++                                          OptExpression optExpr, int depth) {
+         if (!Config.enable_external_predicate_columns_collection
+                 || !Config.enable_external_subfield_statistics_auto_collection) {
+             return;
+@@ -173,6 +182,42 @@ private void addOrUpdateSubfieldUsage(ScalarOperator expr, ColumnRefFactory fact
+                 LOG.warn("failed to resolve subfield {} from expr {}", subfield, optExpr);
+             }
+         }
++        if (depth >= MAX_PROJECTED_SUBFIELD_DEPTH) {
++            return;
++        }
++        // A rewrite can move the path into a projection below and leave a column ref in its place (a join's
++        // `ON s.a = t.b` becomes `ON x = t.b` over a Project `x: s.a`): follow the ref to the path it stands for.
++        for (ColumnRefOperator ref : Utils.collect(expr, ColumnRefOperator.class)) {
++            ScalarOperator projected = projectedExpression(ref, optExpr);
++            if (projected != null && !Utils.collect(projected, SubfieldOperator.class).isEmpty()) {
++                addOrUpdateSubfieldUsage(projected, factory, useCase, optExpr, depth + 1);
++            }
++        }
++    }
++
++    // The expression a projection under `optExpr` (a Project, or an operator's projection) computes `ref` with; null
++    // when `ref` is not computed by one, or is just renamed.
++    private static ScalarOperator projectedExpression(ColumnRefOperator ref, OptExpression optExpr) {
++        if (optExpr == null) {
++            return null;
++        }
++        Map<ColumnRefOperator, ScalarOperator> map = null;
++        if (optExpr.getOp() instanceof LogicalProjectOperator project) {
++            map = project.getColumnRefMap();
++        } else if (optExpr.getOp().getProjection() != null) {
++            map = optExpr.getOp().getProjection().getColumnRefMap();
++        }
++        ScalarOperator impl = map == null ? null : map.get(ref);
++        if (impl != null && !impl.equals(ref)) {
++            return impl;
++        }
++        for (OptExpression child : optExpr.getInputs()) {
++            ScalarOperator found = projectedExpression(ref, child);
++            if (found != null) {
++                return found;
++            }
++        }
++        return null;
+     }
+ 
+     private void addOrUpdateColumnUsage(Table table, Column column, ColumnUsage.UseCase useCase) {
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/connector/hive/HiveMetastoreOperationsTest.java` (modified, +62/-0)
+```diff
+@@ -670,4 +670,66 @@ public Path getDefaultLocation(String dbName, String tableName) {
+         createTableLikeStmt.setCreateTableStmt(stmt);
+         Assertions.assertTrue(mockedHmsOps.createTableLike(createTableLikeStmt));
+     }
++
++    @Test
++    public void testCreateTableLikeInheritedPartitionColumns() throws DdlException {
++        new MockUp<HiveUtils>() {
++            public void createDirectory(Path path, Configuration conf) {
++            }
++        };
++        List<org.apache.hadoop.hive.metastore.api.Table> created = new ArrayList<>();
++        HiveMetastoreTest.MockedHiveMetaClient capturingClient = new HiveMetastoreTest.MockedHiveMetaClient() {
++            @Override
++            public void createTable(org.apache.hadoop.hive.metastore.api.Table table) {
++                created.add(table);
++            }
++        };
++        ExecutorService capturingExecutor = Executors.newFixedThreadPool(1);
++        try {
++            CachingHiveMetastore capturingMetastore = new CachingHiveMetastore(
++                    new HiveMetastore(capturingClient, "hive_catalog", null), capturingExecutor, capturingExecutor,
++                    expireAfterWriteSec, refreshAfterWriteSec, 1000, false);
++            HiveMetastoreOperations ops = new HiveMetastoreOperations(capturingMetastore, true,
++                    new Configuration(), MetastoreType.HMS, "hive_catalog") {
++                @Override
++                public Path getDefaultLocation(String dbName, String tableName) {
++                    return new Path("mytable_location");
++                }
++            };
++
++            // The source table's partition columns arrive beside the CREATE TABLE, the statement names no
++            // PARTITION BY of its own. A legacy Hive mapping may list a partition column before a data column.
++            CreateTableStmt stmt = new CreateTableStmt(
++                    false, false,
++                    new TableRef(QualifiedName.of(Lists.newArrayList("hive_catalog", "hive_db", "hive_table_1")),
++                            null, NodePosition.ZERO),
++                    Lists.newArrayList(
++                            new ColumnDef("col1", new TypeDef(TypeFactory.createType(PrimitiveType.INT))),
++                            new ColumnDef("col2", new TypeDef(TypeFactory.createType(PrimitiveType.INT)))),
++                    "hive", null, null, null, new HashMap<>(), new HashMap<>(), "my table comment");
++            List<Column> columns = stmt.getColumnDefs().stream()
++                    .map(def -> ColumnBuilder.buildGeneratedColumn(null, def))
++                    .collect(Collectors.toList());
++            stmt.setColumns(columns);
++
++            CreateTableLikeStmt createTableLikeStmt = new CreateTableLikeStmt(
++                    false,
++                    new TableRef(QualifiedName.of(Lists.newArrayList("hive_catalog", "hive_db", "hive_table_1")),
++                            null, NodePosition.ZERO),
++                    new TableRef(QualifiedName.of(Lists.newArrayList("hive_catalog", "hive_db", "hive_table")),
++                            null, NodePosition.ZERO),
++                    null, null, new HashMap<>(), NodePosition.ZERO);
++            createTableLikeStmt.setCreateTableStmt(stmt);
++            createTableLikeStmt.setInheritedPartitionColumns(Lists.newArrayList(columns.get(0)));
++            Assertions.assertTrue(ops.createTableLike(createTableLikeStmt));
++
++            Assertions.assertEquals(1, created.size());
++            Assertions.assertEquals(1, created.get(0).getPartitionKeys().size());
++            Assertions.assertEquals("col1", created.get(0).getPartitionKeys().get(0).getName());
++            Assertions.assertEquals(1, created.get(0).getSd().getCols().size());
++            Assertions.assertEquals("col2", created.get(0).getSd().getCols().get(0).getName());
++        } finally {
++            capturingExecutor.shutdown();
++        }
++    }
+ }
+```
+
 #### Recent Merged Pull Requests:
-- **PR #87937** (2026-12-23): [BugFix] Stop http_request() requests when the query is cancelled (backport #86743) (@mergify[bot])
-- **PR #87932** (2026-12-23): [BugFix] Scan rows for COUNT on a range distribution table (backport #87915) (@mergify[bot])
-- **PR #87930** (2026-12-23): [BugFix] Fix external statistics edge cases: long column names, Delta null counts, report keys, evolved Iceberg pruning (backport #87860) (@mergify[bot])
-- **PR #87928** (2026-12-23): [BugFix] Return NULL from replace with an empty pattern when the replacement is NULL (backport #87753) (@mergify[bot])
-- **PR #87926** (2026-12-23): [UT] Cover native GEO compaction in local and Lake storage (backport #87829) (@mergify[bot])
-- **PR #87923** (2026-12-23): [BugFix] Keep value types when merging a float VARIANT path with another number type (backport #83726) (@mergify[bot])
+- **PR #88195** (2026-12-24): [BugFix] Estimate a column's remaining predicates within the range the scan row count applied (backport #88177) (@mergify[bot])
+- **PR #88194** (2026-12-24): [BugFix] Fix the predicate column record and the re-derived statistics of external scans (backport #88182) (@mergify[bot])
+- **PR #88189** (2026-12-24): [Tool] close_msg of ci-merged.yml is off (@huailiu1122)
+- **PR #88188** (2026-12-24): [BugFix] Rebuild the Paimon partition summary after a rollback (backport #88170) (@mergify[bot])
+- **PR #88187** (2026-12-24): [Refactor] Move the remaining connector checks of external statistics collection into table capabilities (backport #88172) (@mergify[bot])
+- **PR #88186** (2026-12-24): [BugFix] Lock the dictionary tables dict_mapping reads while planning a load (backport #88171) (@mergify[bot])
 
 ---
 
@@ -2090,57 +3082,55 @@ Signed-off-by: James Lamb <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [UT] Size GeoCoverage rectangle fixtures for grid overflow and long chords
+## X. [BugFix] Lock the dictionary tables of other databases while planning a Broker L
 
 **RULE**:
-When implementing operations in `be/test/geo/geo_coverage_simplify_test.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/load/Load.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e35741e`: [UT] Size GeoCoverage rectangle fixtures for grid overflow and long chords. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e22f60e`: [BugFix] Lock the dictionary tables of other databases while planning a Broker Load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/test/geo/geo_coverage_simplify_test.cpp`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/load/Load.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-#include <cstdlib>
-// Set STARROCKS_GEO_COVERAGE_STRESS=1 to replay both original large partitions.
-bool full_coverage_stress() {
-    const char* value = std::getenv("STARROCKS_GEO_COVERAGE_STRESS");
-    return value != nullptr && value[0] == '1' && value[1] == '\0';
-}
+import java.util.function.Supplier;
+        addExprs(exprs, columnDescs, whereExpr);
+        return lockToPlan(() -> PlannerMetaLocker.forLoad(createLoadConnectContext(db.getFullName()), db, table, exprs),
+                timeoutMs);
+    }
 
-    // Keep the 1/16 and 1/4 subdivisions. With 10400 edges in a 41 by 29 box,
-    // Grid::layout starts with short edges but a 32-unit chord crosses over 64 cells.
-    const bool full = full_coverage_stress();
-    const size_t count = full ? 64 : 10;
-    const size_t width = full ? 64 : 32;
-    const size_t segments = 16 * width, vertical = 8;
-        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + double(width) * j / segments, y + 2});
-        for (size_t j = 1; j <= vertical; ++j) ring.push_back({x + width, y + 2 - 2.0 * j / vertical});
-        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + width - double(width) * j / segments, y});
-        polygon.rings = {{{x, y}, {x, y + 2}, {x + width, y + 2}, {x + width, y}, {x, y}}};
-    // Keep the 64000-unit span. With 6144 edges and a maximum extent of 72184,
-    // each horizontal edge spans at least 70 cells. The 2048 long edges exceed the
-    /
+    /**
+     * READ-lock {@code db} as a whole, and the dictionary tables of other databases that planning a Broker Load of
+     * {@code fileGroups} into {@code tables} of {@code db} reads; see
+     * {@link PlannerMetaLocker#forLoadUnderDatabaseLock}.
+     *
+     * @return the locker holding the locks, which the caller unlocks
+     */
+    public static PlannerMetaLocker lockDatabaseToPlan(Database db, List<OlapTable> tables,
+                                                       List<BrokerFileGroup> fileGroups) throws StarRocksException {
+        List<Expr> exprs = Lists.newArrayList();
+        for (BrokerFileGroup fileGroup : fileGroups) {
+            addExprs(exprs, fileGroup.getColumnExprList(), fileGroup.getWhereExpr());
+        }
+        return lockToPlan(() -> PlannerMetaLocker.forLoadUnderDatabaseLock(
+                createLoadConnectContext(db.getFullName()), db, tables, exprs), -1);
+    }
+
+    private static void addExprs(List<Expr>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    constexpr size_t count = 64, segments = 16 * count, vertical = 8;
-        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + double(count) * j / segments, y + 2});
-        for (size_t j = 1; j <= vertical; ++j) ring.push_back({x + count, y + 2 - 2.0 * j / vertical});
-        for (size_t j = 1; j <= segments; ++j) ring.push_back({x + count - double(count) * j / segments, y});
-        polygon.rings = {{{x, y}, {x, y + 2}, {x + count, y + 2}, {x + count, y}, {x, y}}};
-    constexpr size_t count = 64000, step = 39553; // floor(0.61803 * count).
-        const double x = (step * i) % count, y = 3 * i;
-                {{x, y}, {x, y + 1}, {x, y + 2}, {x + count, y + 2}, {x + count, y + 1}, {x + count, y}, {x, y}}};
+            PlannerMetaLocker locker =
+                    PlannerMetaLocker.forLoad(createLoadConnectContext(db.getFullName()), db, table, exprs);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e35741e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e22f60e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

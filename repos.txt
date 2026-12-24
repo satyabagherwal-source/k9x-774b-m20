@@ -6192,3 +6192,7 @@ https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-24T11:19:43.927Z] ---
 # [HUGGINGFACE-AI-MODELS] tencent/Hy4.1-flash (1886 score) - Verified Hugging Face Model: tencent/Hy4.1-flash (188 likes, 6 downloads)
 https://huggingface.co/tencent/Hy4.1-flash
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-24T15:15:23.816Z] ---
+# [AI-AGENTS] TencentCloud/Octop (8022 score) - A smarter, self-hosted AI assistant — multi-user, multi-agent.
+https://github.com/TencentCloud/Octop

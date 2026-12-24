@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T15:00:25.752Z",
+  "last_updated": "2026-12-24T15:16:00.645Z",
   "directives": [
     {
       "id": "CD-001",
@@ -186593,6 +186593,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-EATN",
+      "directive_title": "operate the Octop remote desktop from chat, Linux included",
+      "source_repo": "TencentCloud/Octop",
+      "source_commit": "5f4f620c",
+      "staged_file": "11_INBOX/candidate-directives/CD-EATN-operate-the-octop-remote-desktop-from-chat-linux-included.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EVWL",
+      "directive_title": "AutoArpa adding geo and dynamic pool values to the record's own values",
+      "source_repo": "octodns-octodns-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EVWL-autoarpa-adding-geo-and-dynamic-pool-values-to-the-record-s-own-values.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EOTB",
+      "directive_title": "NUC 257 Interactive Session Redo",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "14b7b548",
+      "staged_file": "11_INBOX/candidate-directives/CD-EOTB-nuc-257-interactive-session-redo.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EODU",
+      "directive_title": "[BugFix] Lock the dictionary tables of other databases while planning a Broker L",
+      "source_repo": "StarRocks/starrocks",
+      "source_commit": "5e22f60e",
+      "staged_file": "11_INBOX/candidate-directives/CD-EODU-bugfix-lock-the-dictionary-tables-of-other-databases-while-planning-a-broker-l.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ETEC",
+      "directive_title": "computer-use): operate the Octop remote desktop from chat, Linux included",
+      "source_repo": "tencentcloud-octop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ETEC-computer-use-operate-the-octop-remote-desktop-from-chat-linux-included.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-BBA582",
+      "directive_title": "AutoArpa adding geo and dynamic pool values to the record's own values",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "octodns-octodns",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BBA582-autoarpa-adding-geo-and-dynamic-pool-val.md",
+      "staged_date": "2026-12-24"
     }
   ]
 }
