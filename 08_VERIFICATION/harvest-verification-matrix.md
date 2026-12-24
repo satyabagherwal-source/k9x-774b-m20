@@ -21671,3 +21671,6 @@
 | `CYCLE-20261224-FXCI` | `2026-12-24T21:20:44.178Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`571dd7d1...`) |
 | `CYCLE-20261224-G8KR` | `2026-12-24T21:20:58.731Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15811` | Yes (`3a6e0b28...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T21:21:34.554Z` | `wasasquatch-was-node-suite-comfyui` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9AD56A3C` [Domain H] | Yes (`3f8a3389...`) |
+| `CYCLE-20261224-8QGC` | `2026-12-24T21:43:08.268Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | Yes (`89fc596a...`) |
+| `CYCLE-20261224-93CC` | `2026-12-24T21:43:24.972Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15812` | Yes (`a082c95f...`) |
+| `CYCLE-20261224-9EAL` | `2026-12-24T21:43:39.165Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15813` | Yes (`6971aff6...`) |

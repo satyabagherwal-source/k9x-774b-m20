@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T21:21:36.660Z",
+  "updated_at": "2026-12-24T21:43:45.750Z",
   "stats": {
-    "total_discovered": 22595,
-    "approved_pending_harvest": 21492,
+    "total_discovered": 22596,
+    "approved_pending_harvest": 21493,
     "harvested_count": 0,
     "rejected_count": 1103,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21430,
+      "COMMUNITY_AND_EXPERT": 21431,
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -489401,6 +489401,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md",
         "fileName": "wasasquatch-was-node-suite-comfyui-learnings.md"
+      }
+    },
+    "SRC-C19372FBBB43": {
+      "id": "SRC-C19372FBBB43",
+      "url": "https://cla.opensource.tencent.com/Tencent-TDS/KuiklyUI?pullRequest=1976",
+      "title": "https://cla.opensource.tencent.com/Tencent-TDS/KuiklyUI?pullRequest=1976",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T21:43:45.750Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
       }
     }
   }

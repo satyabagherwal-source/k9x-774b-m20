@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T21:21:42.804Z",
+  "last_updated": "2026-12-24T21:43:51.483Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T18:32:33.021Z",
@@ -328,7 +328,7 @@
       "staged_for_review": 1
     },
     "tencent-tds-kuiklyui-learnings.md": {
-      "processed_at": "2026-12-21T00:53:32.617Z",
+      "processed_at": "2026-12-24T21:43:45.121Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-24T16:26:48.572Z",
+      "processed_at": "2026-12-24T21:43:47.848Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2683,7 +2683,7 @@
       "staged_for_review": 0
     },
     "hf-unsloth-embeddinggemma-2-gguf-learnings.md": {
-      "processed_at": "2026-12-19T22:45:16.852Z",
+      "processed_at": "2026-12-24T21:43:43.903Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5308,7 +5308,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13539,
+  "total_dossiers_evaluated": 13542,
   "total_canonical_promoted": 1197,
-  "total_staged_for_review": 9983
+  "total_staged_for_review": 9985
 }

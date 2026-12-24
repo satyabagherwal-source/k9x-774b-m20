@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T21:21:02.821Z",
-    "lastVerified": "2026-12-24T21:21:02.821Z",
+    "lastChecked": "2026-12-24T21:43:43.598Z",
+    "lastVerified": "2026-12-24T21:43:43.598Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -79,9 +79,9 @@
   "stakater-reloader": {
     "name": "Reloader",
     "officialUrl": "https://github.com/stakater/Reloader",
-    "lastChecked": "2026-12-23T15:57:20.274Z",
+    "lastChecked": "2026-12-24T21:43:12.156Z",
     "revisionIdentifier": "627abc28",
-    "lastVerified": "2026-12-23T15:57:20.274Z"
+    "lastVerified": "2026-12-24T21:43:12.156Z"
   },
   "gravitl-netmaker": {
     "name": "netmaker",
@@ -248,22 +248,21 @@
     "lastVerified": "2026-12-23T16:33:49.481Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T20:39:38.030Z",
-    "lastVerified": "2026-12-24T20:39:38.030Z",
+    "lastChecked": "2026-12-24T21:43:36.775Z",
+    "lastVerified": "2026-12-24T21:43:36.775Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "8bab9dd91a645c282cca93e479d8414003b9c3321b12dea824d29e8b70ca9ed1",
+    "contentHash": "6971aff6693e8057b12e2de7c1c3096070fdbb6d3ff076cabe8e5a958f7bd357",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b6837780"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -1667,12 +1666,12 @@
     "lastVerified": "2026-12-23T21:49:16.216Z"
   },
   "projectdiscovery-nuclei": {
-    "name": "projectdiscovery/nuclei",
+    "name": "nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T14:14:18.705Z",
-    "lastVerified": "2026-12-24T14:14:18.705Z",
+    "lastChecked": "2026-12-24T21:43:14.483Z",
+    "lastVerified": "2026-12-24T21:43:14.483Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -1681,7 +1680,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "464f8b02"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -6740,5 +6740,53 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sachaos-viddy": {
+    "name": "viddy",
+    "officialUrl": "https://github.com/sachaos/viddy",
+    "lastChecked": "2026-12-24T21:43:04.362Z",
+    "revisionIdentifier": "b56efe08",
+    "lastVerified": "2026-12-24T21:43:04.362Z"
+  },
+  "hf-unsloth-embeddinggemma-2-gguf": {
+    "name": "unsloth/embeddinggemma-2-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T21:43:07.005Z",
+    "lastVerified": "2026-12-24T21:43:07.005Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
+    "contentHash": "89fc596adb693953ad7ce6aa65cdd41a391cb580bad745c0df8367ad23d27c8d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tencent-tds-kuiklyui": {
+    "name": "Tencent-TDS/KuiklyUI",
+    "officialUrl": "https://github.com/Tencent-TDS/KuiklyUI",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-24T21:43:22.609Z",
+    "lastVerified": "2026-12-24T21:43:22.609Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tencent-tds-kuiklyui",
+    "contentHash": "a082c95f80fca7b7f954a576aa8bbdc5834e0ad37db09241e1d086436d945bde",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pathwaycom-serviette": {
+    "name": "serviette",
+    "officialUrl": "https://github.com/pathwaycom/serviette",
+    "lastChecked": "2026-12-24T21:43:16.802Z",
+    "revisionIdentifier": "53c6382b",
+    "lastVerified": "2026-12-24T21:43:16.802Z"
   }
 }

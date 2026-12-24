@@ -675,8 +675,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
     "sourceVersion": "hf-unsloth-embeddinggemma-2-gguf",
     "license": "Open-Source",
-    "contentHash": "c138ceab49127849983666270458d8f35d658ddc5dfdf2f953c5783e9949c177",
-    "lastHarvestedAt": "2026-12-19T22:44:53.030Z",
+    "contentHash": "89fc596adb693953ad7ce6aa65cdd41a391cb580bad745c0df8367ad23d27c8d",
+    "lastHarvestedAt": "2026-12-24T21:43:08.275Z",
     "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf"
   },
   "hf-cloudflare-clef": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b6837780",
+    "sourceVersion": "0c43ed9f",
     "license": "Apache-2.0",
-    "contentHash": "8bab9dd91a645c282cca93e479d8414003b9c3321b12dea824d29e8b70ca9ed1",
-    "lastHarvestedAt": "2026-12-24T16:26:41.797Z",
+    "contentHash": "6971aff6693e8057b12e2de7c1c3096070fdbb6d3ff076cabe8e5a958f7bd357",
+    "lastHarvestedAt": "2026-12-24T21:43:39.172Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7233,10 +7233,10 @@
     "repository": "Tencent-TDS/KuiklyUI",
     "platform": "github",
     "sourceUrl": "https://github.com/Tencent-TDS/KuiklyUI",
-    "sourceVersion": "80ea8e53",
+    "sourceVersion": "d5bc50b0",
     "license": "NOASSERTION",
-    "contentHash": "a59f42e280ed39e0f567148b938c2c6b0cb7b89404fd7bd686900065a2c84545",
-    "lastHarvestedAt": "2026-12-21T00:53:18.549Z",
+    "contentHash": "a082c95f80fca7b7f954a576aa8bbdc5834e0ad37db09241e1d086436d945bde",
+    "lastHarvestedAt": "2026-12-24T21:43:24.979Z",
     "learningId": "learn-github-tencent-tds-kuiklyui"
   },
   "seaql-sea-orm": {

@@ -21704,3 +21704,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-24T21:20:44.183Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `cffc1c0c` | Multi-dimensional audit evidence | 2026-12-24T21:20:58.737Z |
 | `learn-dom-h-9ad56a3c` | `project://wasasquatch-was-node-suite-comfyui` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasasquatch-was-node-suite-comfyui-learnings.md` | 2026-12-24T21:21:34.554Z |
+| `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-24T21:43:08.275Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `d5bc50b0` | Multi-dimensional audit evidence | 2026-12-24T21:43:24.979Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0c43ed9f` | Multi-dimensional audit evidence | 2026-12-24T21:43:39.172Z |

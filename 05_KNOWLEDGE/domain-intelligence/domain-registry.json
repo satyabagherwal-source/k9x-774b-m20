@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T21:21:42.061Z",
+  "last_updated": "2026-12-24T21:43:50.674Z",
   "total_records": 4749,
   "domains": {
     "A": {
@@ -18512,8 +18512,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "64b143f7576401c54b731ba4e534bde2e8b8a2b8b10c401fc5cd0a9c7c352d09",
-      "created_at": "2026-12-24T16:26:42.580Z"
+      "content_hash": "0e2bcf3dca46b402175ea981871ebc0ebbaade1139dd5bd624d97c56c3d42ca2",
+      "created_at": "2026-12-24T21:43:40.209Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18572,8 +18572,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "95a72f4e6b0e6130df08a7a16f1aab03463c9747222daa8ac54e3d5cd39e9fec",
-      "created_at": "2026-12-24T16:26:50.584Z"
+      "content_hash": "b94677adf6b981640b6e6c07bdf1342bf06aa145eac194b7579dd5e11399c3dc",
+      "created_at": "2026-12-24T21:43:50.674Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -19718,8 +19718,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-research-knowledge-intelligence-unsloth-embeddi.md",
       "repository": "unsloth/embeddinggemma-2-GGUF",
-      "content_hash": "55948734b170e6376ab32b7483ea2aafc317cda61190191a186e26f596c82fc1",
-      "created_at": "2026-12-19T22:44:53.551Z"
+      "content_hash": "4b390bb167728dac4b10af96f7e3cb857aa74acb3b235cde9a96f1dc21810677",
+      "created_at": "2026-12-24T21:43:08.857Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants",
@@ -19796,8 +19796,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-learnings-research-knowledge-intelligence-hf-un.md",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
-      "content_hash": "f72617de1712408401ded7f7c8752f1730802d80a332a5973e45c08687c815b3",
-      "created_at": "2026-12-19T22:45:17.422Z"
+      "content_hash": "536d062d4e8bc42723cd2a6d2c0a50febb20b1148fe1be6990d7786977aeda17",
+      "created_at": "2026-12-24T21:43:44.555Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -32636,8 +32636,8 @@
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "repository": "Tencent-TDS/KuiklyUI",
-      "content_hash": "8d05e96b4bb605c4479eca906584c80bc302108a9c48c3d6f802eb39d33c4c90",
-      "created_at": "2026-12-21T00:53:19.206Z"
+      "content_hash": "249f46611cbfe952d4f3b25713085e428cbab1822d31f83d023ff42a63d6b85c",
+      "created_at": "2026-12-24T21:43:26.004Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -32645,8 +32645,8 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-learnings-architecture-intelligence-tencent-tds-kuiklyui-le.md",
       "repository": "tencent-tds-kuiklyui-learnings",
-      "content_hash": "0923e310de3ef85555f8f7643ed2515a9967d5a5879d11cec2fb528307a2dbbc",
-      "created_at": "2026-12-21T00:53:33.704Z"
+      "content_hash": "7389a32989893557aa6db2d01735cdfa9ced81202bf5c7974437a44fc8fae29e",
+      "created_at": "2026-12-24T21:43:46.911Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants",

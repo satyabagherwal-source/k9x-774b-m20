@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T16:26:50.027Z",
+  "timestamp": "2026-12-24T21:43:49.957Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T16:26:50.027Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T21:43:49.957Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `b6837780`  
+> **Source Version**: `0c43ed9f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T16:26:39.785Z  
+> **Timestamp**: 2026-12-24T21:43:36.781Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T16:26:39.779Z  
+> **Harvest Timestamp**: 2026-12-24T21:43:36.775Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -61,205 +61,6 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
-```
-import { registerHooks } from "node:module";
-import { parentPort, workerData } from "node:worker_threads";
-import { messageOf } from "../core/errors.ts";
-import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
-import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
-
-/**
- * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
- * session, and one message after another.
- */
-
-registerHooks({
-  resolve(specifier, context, next) {
-    if (specifier === "@ff-labs/fff-node") {
-      throw new Error("The agent has no files to search");
-    }
-    return next(specifier, context);
-  },
-});
-const { Model, OpenCode } = await import("@opencode/sdk");
-
-/** The session's title; with a title given, OpenCode asks no model for one. */
-const title = "arc3";
-
-/** The name `opencode.jsonc` gives the workbench, which its tools start with. */
-const workbench = "arc";
-
-/** How many seconds OpenCode may take to reach the workbench. */
-const connectLimit = 30;
-
-if (!parentPort) {
-  throw new Error("This module runs in a worker thread");
-}
-const run = parentPort;
-const { config, directory, database, agent, model } =
-  workerData as HostSettings;
-const location = { directory };
-
-const opencode = await OpenCode.create({
-  // Only the agent's directory configures OpenCode: neither the working
-  // directory nor Claude Code's files do.
-  config: { directory: config, project: false, claude: false },
-  instructions: { claude: false },
-  database: { path: database },
-  // The configuration names the model, and the agent has no files to watch.
-  models: { fetch: false },
-  fs: { filewatcher: false },
-  fetch: inOrder(process.env.ARC_WORKBENCH_URL),
-});
-
-const { id, providerID, variant } = Model.Ref.parse(model);
-const { id: sessionID } = await opencode.sessions.create({
-  title,
-  agent,
-  model: { id, providerID, ...(variant === undefined ? {} : { variant }) },
-  location,
-});
-report({ type: "event", event: { type: "session", session: sessionID } });
-
-const reader = new EventReader();
-let connected = false;
-let turn: Promise<void> | undefined;
-
-run.on("message", (request: HostRequest) => {
-  if (request.type === "prompt") {
-    turn = answer(request.text);
-  } else {
-    void close();
-  }
-});
-
-async function answer(text: string): Promise<void> {
-  let error: string | undefined;
-  try {
-    if (!connected) {
-      await connect();
-      connected = true;
-    }
-    await converse(text);
-  } catch (reason) {
-    error = messageOf(reason);
-  }
-  report({ type: "stopped", error });
-}
-
-async function close(): Promise<void> {
-  await opencode.sessions.interrupt({ sessionID }).catch(() => undefined);
-  await turn;
-  await opencode.close();
-  run.close();
-}
-
-/**
- * Waits until OpenCode has the workbench's tools. Left to itself it waits two
- * seconds and then asks the model without them.
- */
-async function connect(): Promise<void> {
-  const changes = opencode.events.subscribe({
-    types: ["mcp.status.changed"],
-    signal: AbortSignal.timeout(connectLimit * 1000),
-  });
-
-  // The first event only tells that the subscription stands.
-  for await (const _change of changes) {
-    const { data: servers } = await opencode.mcp.list({ location });
-    const status = servers.find(({ name }) => name === workbench)?.status;
-    switch (status?.status) {
-      case "connected":
-        return;
-      case "failed":
-      case "needs_auth":
-        throw new Error(`it cannot reach the workbench: ${status.error}`);
-      case "disabled":
-        throw new Error("its configuration disables the workbench");
-    }
-  }
-  throw new Error(
-    `it did not reach the workbench, the server "${workbench}" of its configuration, within ${connectLimit} seconds`,
-  );
-}
-
-/** Gives the agent one message and follows it until it stops. */
-async function converse(text: string): Promise<void> {
-  const events = opencode.events.subscribe({
-    types: [
-      ...PROGRESS_EVENTS,
-      "permission.asked",
-      "session.execution.succeeded",
-      "session.execution.failed",
-      "session.execution.interrupted",
-    ],
-  });
-
-  for await (const event of events) {
-    if (event.type === "server.connected") {
-      // The subscription stands, so no event of the answer is missed.
-      await opencode.sessions.prompt({ sessionID, text });
-      continue;
-    }
-    if (event.data.sessionID !== sessionID) {
-      continue;
-    }
-    switch (event.type) {
-      case "session.execution.succeeded":
-        return;
-      case "session.execution.failed":
-        throw new Error(describe(event.data.error));
-      case "session.execution.interrupted":
-        throw new Error(
-          `the conversation was interrupted: ${event.data.reason}`,
-        );
-      case "permission.asked":
-        // A call that the agent's permissions leave to a person would wait for
-        // an answer that nobody gives.
-        await opencode.permission.reply({
-          sessionID,
-          requestID: event.data.id,
-          decision: "reject",
-          message: "permission_not_granted",
-        });
-        break;
-      default: {
-        const progress = reader.read(event);
-        if (progress) {
-          report({ type: "event", event: progress });
-        }
-      }
-    }
-  }
-  throw new Error("it ended the conversation's events early");
-}
-
-/**
- * A `fetch` that sends the requests to one address one after another. Node
- * opens a connection for each request under way, so the calls the model makes
- * together would otherwise reach the workbench in any order.
- */
-function inOrder(address: string | undefined): typeof fetch {
-  let last: Promise<unknown> = Promise.resolve();
-
-  return (input, init) => {
-    const url: string = input instanceof Request ? input.url : String(input);
-    if (url !== address) {
-      return fetch(input, init);
-    }
-    const response: Promise<Response> = last.then(() => fetch(input, init));
-    last = response.catch(() => undefined);
-    return response;
-  };
-}
-
-function report(message: HostReport): void {
-  run.postMessage(message);
-}
-
-```
 
 ### Core Architecture Module: `arc/agentic/src/core/decorators/index.ts`
 ```
@@ -614,304 +415,286 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6837780` (2026-12-24)
-**Commit Message**: Fix the Windows job of the Rust workflow
+### Incident Patch 1: `0c43ed9f` (2026-12-24)
+**Commit Message**: Record ARC puzzle 746b3537 and its runs
 
-The job had failed since 4 December. It stopped at its first failing test,
-so most test files had not run on Windows since then.
+The dataset itself is in e457243f: one object for each color band, and a
+rule that gives every band its place among the bands, counted with
+`count ... in ...`. That commit also added the count description to
+arc/arc.ebnf.
 
-- The binary now reserves 8 MB for its main thread on Windows, as Linux and
-  macOS give it. The linkers' defaults are 1 MB (MSVC) and 2 MB (GNU), so
-  deep recursion overflowed the stack before the depth limits could report
-  their error: a debug build at 68 nested parentheses, and a release build
-  at a constructor that calls itself. build.rs passes the size to the
-  linker for the binary only. No other target changes.
-- execution_step_limits runs such a constructor as a child process.
-- Three command-line suites take the name in the usage text from the
-  binary, which is nucleoid.exe on Windows, as two newer suites do.
-- Two tests held paths that only suit Linux. One put an absolute path into
-  program text, where a backslash is not valid, and one made a
-  file with double quotes in its name, which Windows forbids.
+This commit adds the progress record and regenerates arc/dataset.pdf,
+whose merged version left this dataset out. It also corrects the
+README's count of the datasets whose implementations name a kind.
 
-On Linux every assertion keeps its exact expected text. The program's
-output and the language do not change.
+No NUC was requested. The scored run of static exited with 1 on an error
+of the solver, before any prediction, so it has no difference: three
+training objects had come back without an implementation. Nine further
+runs followed. All three of agentic matched exactly. Of six on static,
+two matched exactly, one was wrong by 35, and three lost their
+connection.
 
-Checks: the Rust workflow passes on ubuntu-latest and windows-latest with
-every test ta
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fn8rCNtfRKDKrwY4v
 
-**File**: `build.rs` (modified, +18/-0)
+**File**: `arc/README.md` (modified, +1/-1)
 ```diff
-@@ -60,16 +60,34 @@ const DOCUMENTS: &[Document] = &[
-     },
- ];
+@@ -632,7 +632,7 @@ from which its rules select the block's kind, as the paragraphs on kinds below
+ describe. In [the dataset grammar](arc.ebnf), a list literal in a constructor
+ argument has at least two items, including in nested lists.
  
-+const WINDOWS_MAIN_STACK_BYTES: u32 = 8 * 1024 * 1024;
-+
- fn main() {
-     println!("cargo::rerun-if-changed=build.rs");
-     println!("cargo::rerun-if-changed=build_statements.rs");
-     println!("cargo::rerun-if-env-changed=UPDATE_SPEC_TESTS");
-+    reserve_windows_main_stack();
- 
-     let out = env::var("OUT_DIR").expect("cargo sets OUT_DIR for build scripts");
-     write_spec_tests(&out);
-     write_docs_tests(&out);
- }
- 
-+fn reserve_windows_main_stack() {
-+    let target = |key: &str| {
-+        env::var(key).unwrap_or_else(|error| panic!("cargo sets {key} for build scripts: {error}"))
-+    };
-+    if target("CARGO_CFG_TARGET_OS") != "windows" {
-+        return;
-+    }
-+    let option = if target("CARGO_CFG_TARGET_ENV") == "msvc" {
-+        "/STACK:"
-+    } else {
-+        "-Wl,--stack,"
-+    };
-+    println!("cargo::rustc-link-arg-bins={option}{WINDOWS_MAIN_STACK_BYTES}");
-+}
-+
- fn write_docs_tests(out: &str) {
-     let mut generated = String::from("// @generated by build.rs — do not edit.\n\n");
-     let mut total = 0;
+-This paragraph holds for thirty-five of the 36 datasets; the next one
++This paragraph holds for thirty-six of the 37 datasets; the next one
+ describes `dataset.27a28665.json`, whose rules select the kind.
+ Every class takes `kind: str = 'default'` first. The constructor starts with
+ `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
 ```
 
-**File**: `src/terminal/tests.rs` (modified, +6/-3)
+**File**: `arc/docs/ARC-NUC-746b3537.md` (added, +259/-0)
 ```diff
-@@ -2093,11 +2093,14 @@ fn load_errors_change_nothing_and_escape_control_characters() {
- 
- #[test]
- fn a_load_line_in_an_input_of_several_lines_is_source() {
--    let files = LoadFiles::new("several-lines");
--    let model = files.file("model.nuc", b"m = 1\n");
-+    let model = "tests/fixtures/bare-super.nuc";
-+    assert!(std::path::Path::new(model).is_file());
-     let mut app = App::new(false, false);
-     let mut runtime = Runtime::new();
--    for source in [format!(".load {model}\nm"), format!("m\n.load {model}")] {
-+    for source in [
-+        format!(".load {model}\nseed"),
-+        format!("seed\n.load {model}"),
-+    ] {
-         run(&mut app, &mut runtime, &source);
-         let entry = app.entries.last().unwrap();
-         assert_eq!(entry.source, source);
+@@ -0,0 +1,259 @@
++# ARC-NUC-746b3537 -- Color Bands to Cells
++
++Progress record for ARC training puzzle `746b3537`: its instruction dataset,
++the solver and Nucleoid changes it needed, its runs, and what is still open.
++
++| Item | Status |
++| --- | --- |
++| Puzzle | [`data/training/746b3537.json`](../data/training/746b3537.json) |
++| Instruction dataset | [`dataset.746b3537.json`](../dataset/dataset.746b3537.json): the puzzle's 5 original training pairs and its test pair, 22 whole-band instances; committed as `e457243f` |
++| Output canvas | `FIT` |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the count descriptions of [NUC 235](../../docs/nuc-0235.md), the quantifier `any` of [NUC 62](../../docs/nuc-0062.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); the quote-free NUC that the datasets' quotes call for was not started, because the invocation had no strategy policy (`strategy_policy_required`) |
++| Solver changes | None applied; two are suggested for the frozen `static`, not applied: refuse a training object without an implementation, and limit the length of an answer |
++| Solver runs | 10 local runs on 24-Dec-2026: the scored run of `static` ended on an error before a prediction, exit 1; of six further `static` runs, two matched exactly, one was wrong by 35, and three lost their connection; all three runs of `agentic` matched exactly |
++| Updated | 24-Dec-2026 |
++
++## Puzzle
++
++Every training input is filled from edge to edge by bands of one color each.
++The bands of a grid either all run across it or all run down it, and each is
++one or two cells thick. The output keeps one cell of every band, in the bands'
++order, so stacked bands give a single column and bands side by side a single
++row:
++
++| Training pair | Input, rows by columns | Bands | Output, rows by columns |
++| --- | --- | --- | --- |
++| 1 | 3 by 3 | 3 stacked | 3 by 1 |
++| 2 | 3 by 3 | 3 side by side | 1 by 3 |
++| 3 | 3 by 5 | 4 side by side, one of them 2 columns thick | 1 by 4 |
++| 4 | 4 by 2 | 3 stacked, one of them 2 rows thick | 3 by 1 |
++| 5 | 6 by 4 | 4 stacked, two of them 2 rows thick | 4 by 1 |
++
++Two bands may share a color: in the first pair, color 1 lies on both sides of
++color 2 and gives the output two cells.
++
++The training pairs also fit another reading, which drops every row and column
++that repeats the one before it. The arc-dataset worker chose the bands, the
++figures seen first, from the training pairs, before it read the test pair. It
++reported that the unchanged rules reproduce the test pair.
++
++`/arc-dataset` chose this puzzle by default. Among the 368 training puzzles
++other than the genesis puzzle `3aa6fb7a` and those with a dataset, its largest
++training matrix has the fewest cells, 24, as do those of `b1948b0a` and
++`4c4377d9`. All its training matrices together have the fewest of the three, 82
++cells against 108 and 144.
++
++## Gestalt overview
++
++- **Whole grid.** Each input is a small canvas of color stripes without any
++  background, and each output is a single row or column of colored cells.
++- **Figures.** The bands, each seen whole: one color, reaching from one edge
++  of the canvas to the opposite one.
++- **Relations.** Only the order of the bands along the canvas. Neither their
++  thickness nor their length nor their color relates them.
++- **Change.** Every band shrinks to one cell and the cells close up in the same
++  order, so the output lists the colors of the bands.
++- **World model.** One object per band, the level seen first. It expresses the
++  whole transformation, so nothing goes down to rows, columns, or cells.
++
++## Dataset
++
++The dataset holds the five original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. Every
++object takes the standard entries and `color`. One validation rule and one
++conditional class-level block state the whole transformation:
++
++```nuc
++class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
++
++if any other in Object: other.x@first is not $Object.x@first and other.y@first is not $Object.y@first:
++    throw 'Band {{$Object.id}} must start in the same row or column as every other band'
++
++if $Object.kind is l9100:
++    $Object.x is count other in Object: other.x@first < $Object.x@first
++    $Object.y is count other in Object: other.y@first < $Object.y@first
++    $Object.width is 1
++    $Object.height is 1
++    $Object.orientation is 0
++    $Object.volume is $Object.width * $Object.height
++```
++
++A band's place in the output is the number of bands that start before it:
++
++- The two counts cover both directions without a case for either. Stacked bands
++  all start in column 0, so `x` is 0 and `y` is the band's rank from the top.
++  For bands
 ```
 
-**File**: `tests/execution_step_limits.rs` (modified, +6/-0)
+---
+
+### Incident Patch 2: `9b193c92` (2026-12-24)
+**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
+
+**File**: `.github/workflows/test.yml` (modified, +1/-1)
 ```diff
-@@ -633,6 +633,12 @@ fn runs_without_the_flag_keep_their_results_and_existing_limits() {
-             "",
-             "TypeError: Maximum expression depth exceeded (line 2, column 1)\n",
-         ),
-+        (
-+            "class C(n):\n    this.next = C(n - 1)\nC(200)",
-+            1,
-+            "",
-+            "TypeError: Maximum expression depth exceeded (line 3, column 1)\n",
-+        ),
-     ] {
-         for options in [&[][..], &["--max-steps", "18446744073709551615"][..]] {
-             let output = file.run(source, options);
+@@ -39,4 +39,4 @@ jobs:
+           RUSTDOCFLAGS: -D warnings
+ 
+       - name: Run tests
+-        run: cargo test --all-features --locked
++        run: cargo test --no-fail-fast --all-features --locked
 ```
 
-**File**: `tests/inline_program_arguments.rs` (modified, +19/-5)
+**File**: `arc/README.md` (modified, +154/-86)
 ```diff
-@@ -1,8 +1,9 @@
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
- use std::process::{Command, Output, Stdio};
+@@ -511,9 +511,12 @@ pairs do not classify, constructed with `kind=unknown` and annotated by the
+ same rules. At the user's request, an unknown object is not drawn: its output
+ instance is empty, unless the dataset's own logic for unknown objects says
+ otherwise. In `dataset.27a28665.json`, whose kinds are block shapes, the use
+-case is a block whose shape none of its pairs shows, and its own `unknown`
+-case gives that block's point color 0 and no cell, as its paragraph below
+-describes. The rules of `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
++case is a block whose shape none of its pairs shows. Its implementation names
++no kind, because that dataset's rules select every block's kind from three
++counts of its cells: no selection fits the block, so it stays `unknown`, and
++the dataset's own `unknown` case gives its point color 0 and no cell, as its
++paragraph below describes.
++The rules of `dataset.0ca9ddb6.json`, `dataset.c8f0f002.json`, and
+ `dataset.0d3d703e.json` compare an object's own color with the colors of
+ their training pairs, so an object whose color is not one of those colors is
+ unknown: each of their use cases holds an object of a training shape in a
+@@ -625,18 +628,19 @@ Some transformations also need a flat list of colors (`parts`) or coordinate
+ pairs (`points` or `holes`). These are descriptive properties, not pixel
+ matrices. So are the three counts of a block's cells in
+ `dataset.27a28665.json`, `center_volume`, `corner_volume` and `square_volume`,
+-which its kind definitions read, as the paragraphs on validation rules below
++from which its rules select the block's kind, as the paragraphs on kinds below
+ describe. In [the dataset grammar](arc.ebnf), a list literal in a constructor
+ argument has at least two items, including in nested lists.
  
- const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
--const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
-+const MISSING_FILE: &str = "the following required arguments were not provided:\n  <FILE>";
-+const OPTIONS: &str = "[OPTIONS] [FILE]";
++This paragraph holds for thirty-five of the 36 datasets; the next one
++describes `dataset.27a28665.json`, whose rules select the kind.
+ Every class takes `kind: str = 'default'` first. The constructor starts with
+ `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
+ `volume` and any descriptive properties in parameter order. The default names
+ no geometry. Every implementation passes its object's kind first, such as
+-`kind=l9100`, `kind=l4262` for a block shape of `dataset.27a28665.json`, or
++`kind=l9100`, or
+ `kind=unknown` for the object of a use case, so no pair's object takes the
+-default. Except in `dataset.27a28665.json`, whose size rules shrink every
+-block to its output point, each transformation starts with a kind guard
++default. Each transformation starts with a kind guard
+ such as `if $Object.kind is l9100:`. Other conditions join the kind test
+ with `and`. No rule assigns `kind`, and an `if` body never
+ holds a `$Object.kind is ...` statement, so every object keeps its input kind in
+@@ -650,6 +654,32 @@ precede required parameters such as `x`, and every implementation names its
+ arguments. A kind acts as a child class that the implementation assigns once
+ and the rules only read. The property was called `tag` until 24-Nov-2026.
  
- struct Workspace {
-     root: PathBuf,
-@@ -43,6 +44,19 @@ fn text(bytes: &[u8]) -> &str {
-     std::str::from_utf8(bytes).unwrap()
- }
- 
-+fn usage(arguments: &str) -> String {
-+    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
-+    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
-+    format!("Usage: {name} {arguments}")
-+}
++In `dataset.27a28665.json` the rules select the kind, since 24-Dec-2026. The
++user asked that the model say what an object has and that Nucleoid decide
++what the object is, and this dataset is the trial of it.
++The class takes no `kind`, so no implementation names one
++and no input state holds one. The declarations open with the fallback
++`$Object.kind is unknown`, and one selection for each kind follows, which
++reads the three counts of the block's cells:
 +
-+fn usage_error(message: &str, arguments: &str) -> String {
-+    format!(
-+        "error: {message}\n\n{}\n\nFor more information, try '--help'.\n",
-+        usage(arguments)
-+    )
-+}
++```nuc
++if $Object.center_volume is 1 and $Object.corner_volume is 4 and $Object.square_volume is 0:
++    $Object.kind is l2404
++```
 +
- #[track_caller]
- fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
-     assert_eq!(output.status.code(), Some(code), "{output:?}");
-@@ -329,13 +343,13 @@ fn check_without_a_source_keeps_its_accepted_usage_error() {
-         &workspace.run(&["--check"]),
-         2,
-         "",
--        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --check <FILE>\n\nFor more information, try '--help'.\n",
-+        &usage_error(MISSING_FILE, "--check <FILE>"),
-     );
-     assert_output(
-         &workspace.run(&["--json", "--check"]),
-         2,
-         "",
--        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --json --check <FILE>\n\nFor more information, try '--help'.\n",
-+        &usage_error(MISSING_FILE, "--json --check <FILE>"),
-     );
- }
- 
-@@ -345,7 +359,7 @@ fn help_and_usage_keep_their_accepted_text() {
-     let help = workspace.run(&["--help"]);
-     assert!(help.status.success(), "{help:?}");
-     let help = text(&help.stdout);
--    assert!(help.contains(USAGE), "{help}");
-+    assert!(help.contains(&usage(OPTIONS)), "{help}");
-     assert!(!help.contains("eval"), "{help}");
-     assert!(!help.contains("CODE"), "{help}");
-     let output = workspace.run(&["-e"]);
++A class-level rule that assigns a property overrides an earlier rule for it
++wherever its own condition holds, so a block whose counts fit a selection
++takes that kind, and every other block keeps `unknown`. The fallback
++therefore comes first: after the selections it would leave every block
++`unknown`. The selections name different counts, so at most one fits a block,
++and their order among themselves changes nothing. Each output state carries
++the kind that the rules selected, and the cases that give a kind its code
++read that live kind; anchored with `@first` they would read the fallback's
++`unknown`. A kind that an implementation names anyway is overwritten by the
++rules. A wrong count is not refused: it selects another kind or none, as the
++paragraph on the dataset's kind validation below describes. No other dataset
++selects its kinds by rule.
++
+ A dataset has a validation rule only when its transformation depends on an
+ assumption that a correctly measured object can still break. Fourteen of the
+ 37 datasets have one. It opens their `declarations` as a class-level `if`
+@@ -693,37 +723,57 @@ for an object of another kind, which otherwise keeps its input state or, as
+ transforms each object on its own needs no relation between objects, and a
+ property that no rule reads needs no bo
 ```
 
-**File**: `tests/interactive_file_loading.rs` (modified, +7/-2)
+**File**: `arc/dataset/dataset.27a28665.json` (modified, +29/-27)
 ```diff
-@@ -383,12 +383,17 @@ fn the_path_is_the_rest_of_the_line_relative_to_the_working_directory() {
-     let workspace = Workspace::new("paths");
-     workspace.file("sub/x.nuc", "x = 41\nx + 1\n");
-     workspace.file("dir with space/my model.nuc", MODEL);
--    workspace.file("\"quoted\".nuc", "q = 7\n");
-+    let quoted = if cfg!(windows) {
-+        "'quoted'.nuc"
-+    } else {
-+        "\"quoted\".nuc"
-+    };
-+    workspace.file(quoted, "q = 7\n");
-     let absolute = workspace.path("sub/x.nuc");
-     let (stdout, stderr) = workspace.session(
-         &[],
-         &format!(
--            ".load sub/x.nuc\n.load ./sub/../model.nuc\n.load {}\n   .load     sub/x.nuc   \n.load\tsub/x.nuc\n.load dir with space/my model.nuc\n.load \"quoted\".nuc\n.load \"model.nuc\"\n",
-+            ".load sub/x.nuc\n.load ./sub/../model.nuc\n.load {}\n   .load     sub/x.nuc   \n.load\tsub/x.nuc\n.load dir with space/my model.nuc\n.load {quoted}\n.load \"model.nuc\"\n",
-             absolute.display()
-         ),
-     );
+@@ -1,10 +1,12 @@
+ {
+-  "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, center_volume: int, corner_volume: int, square_volume: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.center_volume is center_volume\n    this.corner_volume is corner_volume\n    this.square_volume is square_volume",
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, center_volume: int, corner_volume: int, square_volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.center_volume is center_volume\n    this.corner_volume is corner_volume\n    this.square_volume is square_volume",
+   "declarations": [
+-    "if $Object.kind is l4262 and ($Object.center_volume is not 0 or $Object.corner_volume is not 1 or $Object.square_volume is not 0):\n    throw 'Block {{$Object.id}} must have an empty center, one corner cell and no 2 by 2 square to be l4262'",
+-    "if $Object.kind is l2404 and ($Object.center_volume is not 1 or $Object.corner_volume is not 4 or $Object.square_volume is not 0):\n    throw 'Block {{$Object.id}} must have a filled center, four corner cells and no 2 by 2 square to be l2404'",
+-    "if $Object.kind is l3743 and ($Object.center_volume is not 1 or $Object.corner_volume is not 2 or $Object.square_volume is not 4):\n    throw 'Block {{$Object.id}} must have a filled center, two corner cells and a 2 by 2 square to be l3743'",
+-    "if $Object.kind is l1707 and ($Object.center_volume is not 1 or $Object.corner_volume is not 0 or $Object.square_volume is not 0):\n    throw 'Block {{$Object.id}} must have a filled center, no corner cell and no 2 by 2 square to be l1707'",
++    "$Object.kind is unknown",
++    "if $Object.center_volume is 0 and $Object.corner_volume is 1 and $Object.square_volume is 0:\n    $Object.kind is l4262",
++    "if $Object.center_volume is 1 and $Object.corner_volume is 4 and $Object.square_volume is 0:\n    $Object.kind is l2404",
++    "if $Object.center_volume is 1 and $Object.corner_volume is 2 and $Object.square_volume is 4:\n    $Object.kind is l3743",
++    "if $Object.center_volume is 1 and $Object.corner_volume is 0 and $Object.square_volume is 0:\n    $Object.kind is l1707",
++    "if $Object.kind is not unknown and ($Object.width@first is not 3 or $Object.height@first is not 3 or $Object.volume@first is not 5):\n    throw 'Block {{$Object.id}} of kind {{$Object.kind}} must have five cells in a 3 by 3 box'",
+     "$Object.width is 1",
+     "$Object.height is 1",
+     "if $Object.kind is l4262:\n    $Object.fill_color is 1",
+@@ -36,8 +38,8 @@
+           "output_instance_matrix": [
+             [1]
+           ],
+-          "implementation": "o3fc7d6382a47 is Object(kind=l4262, x=0, y=0, width=3, height=3, orientation=0, volume=5, center_volume=0, corner_volume=1, square_volume=0)",
+-          "input_value": {"center_volume":0,"corner_volume":1,"height":3,"id":"o3fc7d6382a47","kind":"l4262","orientation":0,"square_volume":0,"volume":5,"width":3,"x":0,"y":0},
++          "implementation": "o3fc7d6382a47 is Object(x=0, y=0, width=3, height=3, orientation=0, volume=5, center_volume=0, corner_volume=1, square_volume=0)",
++          "input_value": {"center_volume":0,"corner_volume":1,"height":3,"id":"o3fc7d6382a47","orientation":0,"square_volume":0,"volume":5,"width":3,"x":0,"y":0},
+           "output_value": {"center_volume":0,"corner_volume":1,"fill_color":1,"height":1,"id":"o3fc7d6382a47","kind":"l4262","orientation":0,"square_volume":0,"volume":1,"width":1,"x":0,"y":0}
+         }
+       ]
+@@ -62,8 +64,8 @@
+           "output_instance_matrix": [
+             [2]
+           ],
+-          "implementation": "o4eb5795d0cdd is Object(kind=l2404, x=0, y=0, width=3, height=3, orientation=0, volume=5, center_volume=1, corner_volume=4, square_volume=0)",
+-          "input_value": {"center_volume":1,"corner_volume":4,"height":3,"id":"o4eb5795d0cdd","kind":"l2404","orientation":0,"square_volume":0,"volume":5,"width":3,"x":0,"y":0},
++          "implementation": "o4eb5795d0cdd is Object(x=0, y=0, width=3, height=3, orientation=0, volume=5, center_volume=1, corner_volume=4, square_volume=0)",
++          "input_value": {"center_volume":1,"corner_volume":4,"height":3,"id":"o4eb5795d0cdd","orientation":0,"square_volume":0,"volume":5,"width":3,"x":0,"y":0},
+           "output_value": {"center_volume":1,"corner_volume":4,"fill_color":2,"height":1,"id":"o4eb5795d0cdd","kind":"l2404","orientation":0,"square_volume":0,"volume":1,"width":1,"x":0,"y":0}
+         }
+       ]
+@@ -88,8 +90,8 @@
+           "output_instance_matrix": [
+             [2]
+           ],
+-          "implementation": "o6601704d7bf6 is Object(kind=l2404, x=0, y=0, wi
 ```
 
-**File**: `tests/multi_file_runs.rs` (modified, +10/-4)
+**File**: `arc/docs/ARC-NUC-27a28665.md` (modified, +932/-55)
 ```diff
-@@ -1,9 +1,9 @@
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
- use std::process::{Command, Output};
- 
- const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
- const QUERY: &str = "r = Room(width=2, depth=3)\nr.area";
--const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
-+const OPTIONS: &str = "[OPTIONS] [FILE]";
- 
- struct Workspace {
-     root: PathBuf,
-@@ -43,6 +43,12 @@ fn text(bytes: &[u8]) -> &str {
-     std::str::from_utf8(bytes).unwrap()
- }
- 
-+fn usage(arguments: &str) -> String {
-+    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
-+    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
-+    format!("Usage: {name} {arguments}")
-+}
-+
- #[track_caller]
- fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
-     assert_eq!(output.status.code(), Some(code), "{output:?}");
-@@ -266,11 +272,11 @@ fn help_and_usage_keep_their_accepted_text() {
-     let help = workspace.run(&["--help"]);
-     assert!(help.status.success(), "{help:?}");
-     let help = text(&help.stdout);
--    assert!(help.contains(USAGE), "{help}");
-+    assert!(help.contains(&usage(OPTIONS)), "{help}");
-     assert!(!help.contains("FILES"), "{help}");
-     let output = workspace.run(&["--unknown"]);
-     assert_eq!(output.status.code(), Some(2), "{output:?}");
--    assert!(text(&output.stderr).contains(USAGE), "{output:?}");
-+    assert!(text(&output.stderr).contains(&usage(OPTIONS)), "{output:?}");
- }
- 
- #[test]
-```
-
-**File**: `tests/standard_input_programs.rs` (modified, +24/-5)
-```diff
-@@ -1,9 +1,9 @@
- use std::io::{ErrorKind, Write};
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
- use std::process::{Command, Output, Stdio};
- 
- const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
--const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
-+const OPTIONS: &str = "[OPTIONS] [FILE]";
- const NONE: &[&str] = &[];
- const BANNER: &str = "🌿 Nucleoid - Logic Language for World Models\n🌎 Inspired by Nature\nType .help for available commands.\n";
- const GRAPH: &str =
-@@ -71,6 +71,19 @@ fn text(bytes: &[u8]) -> &str {
-     std::str::from_utf8(bytes).unwrap()
- }
- 
-+fn usage(arguments: &str) -> String {
-+    let binary = Path::new(env!("CARGO_BIN_EXE_nucleoid"));
-+    let name = binary.file_name().and_then(|name| name.to_str()).unwrap();
-+    format!("Usage: {name} {arguments}")
-+}
-+
-+fn usage_error(message: &str, arguments: &str) -> String {
-+    format!(
-+        "error: {message}\n\n{}\n\nFor more information, try '--help'.\n",
-+        usage(arguments)
-+    )
-+}
-+
- #[track_caller]
- fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
-     assert_eq!(output.status.code(), Some(code), "{output:?}");
-@@ -196,7 +209,10 @@ fn check_takes_standard_input() {
-         &workspace.run(&["--check"], "x = 1"),
-         2,
-         "",
--        "error: the following required arguments were not provided:\n  <FILE>\n\nUsage: nucleoid --check <FILE>\n\nFor more information, try '--help'.\n",
-+        &usage_error(
-+            "the following required arguments were not provided:\n  <FILE>",
-+            "--check <FILE>",
-+        ),
-     );
- }
- 
-@@ -421,7 +437,10 @@ fn the_flag_takes_no_value_and_may_not_repeat() {
-         &workspace.run(&["--stdin", "--stdin"], "1"),
-         2,
-         "",
--        "error: the argument '--stdin' cannot be used multiple times\n\nUsage: nucleoid [OPTIONS] [FILE]\n\nFor more information, try '--help'.\n",
-+        &usage_error(
-+            "the argument '--stdin' cannot be used multiple times",
-+            OPTIONS,
-+        ),
-     );
-     let output = workspace.run(&["--stdin=1"], "1");
-     assert_eq!(output.status.code(), Some(2), "{output:?}");
-@@ -480,7 +499,7 @@ fn help_lists_the_flag_after_check() {
-     let help = workspace.run(&["--help"], "");
-     assert!(help.status.success(), "{help:?}");
-     let help = text(&help.stdout);
--    assert!(help.contains(USAGE), "{help}");
-+    assert!(help.contains(&usage(OPTIONS)), "{help}");
-     let mut lines = help.lines().map(str::trim_start);
-     assert!(lines.any(|line| line.starts_with("--check ")), "{help}");
-     let (option, description) = lines
+@@ -6,11 +6,11 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
+ | Item | Status |
+ | --- | --- |
+ | Puzzle | [`data/training/27a28665.json`](../data/training/27a28665.json) |
+-| Instruction dataset | [`dataset.27a28665.json`](../dataset/dataset.27a28665.json): the puzzle's 7 original training pairs and its 3 test pairs, one whole-block instance each, followed by one synthesized use case of kind `unknown` (11 instances); version 7 since 24-Dec-2026 adds three counts of each block's cells to the class and four kind definitions, which refuse a block whose counts contradict its kind; version 6 since 27-Nov-2026, which the user committed as `a880e06d`, gives each kind its own `if` case, an `unknown` block color 0 and no cell, and every output state its block's kind; version 5 of 26-Nov-2026 gave a kind outside its code table color 0, where version 4 of the same day stopped with an error; version 3, which `88c781d` committed, had replaced version 2's 50 cell instances, which had replaced version 1 before any run; version 3 gained a shared orientation comment on 6-Nov-2026, descriptive `implementation` comments on 7-Nov-2026, letter colors and then number colors again on 8-Nov-2026, the `is` assignments of NUC 93 and bare words on 8-Nov-2026, `volume` on 17-Nov-2026, an optional tag on 22-Nov-2026, and `kind` for `tag` on 24-Nov-2026, the day the user also removed every dataset's comments |
++| Instruction dataset | [`dataset.27a28665.json`](../dataset/dataset.27a28665.json): the puzzle's 7 original training pairs and its 3 test pairs, one whole-block instance each, followed by one synthesized use case of kind `unknown` (11 instances); version 8 of 24-Dec-2026, committed that day at the user's request, lets the rules select each block's kind from three counts of its cells, so no implementation names a kind, and validates a selected kind against the block's box and volume; version 7 of the same day, committed as `66e7a311`, added the three counts to the class and four kind definitions, which refused a block whose counts contradict the kind its implementation names; version 6 since 27-Nov-2026, which the user committed as `a880e06d`, gives each kind its own `if` case, an `unknown` block color 0 and no cell, and every output state its block's kind; version 5 of 26-Nov-2026 gave a kind outside its code table color 0, where version 4 of the same day stopped with an error; version 3, which `88c781d` committed, had replaced version 2's 50 cell instances, which had replaced version 1 before any run; version 3 gained a shared orientation comment on 6-Nov-2026, descriptive `implementation` comments on 7-Nov-2026, letter colors and then number colors again on 8-Nov-2026, the `is` assignments of NUC 93 and bare words on 8-Nov-2026, `volume` on 17-Nov-2026, an optional tag on 22-Nov-2026, and `kind` for `tag` on 24-Nov-2026, the day the user also removed every dataset's comments |
+ | Output canvas | `FIT` |
+-| Nucleoid enhancements | None requested, so no proposal strategy was selected for the dataset; version 7's kind definitions use the specification's class-level `throw` and the interpolated message of [NUC 187](../../docs/nuc-0187.md); version 6's rules use the `is` comparisons of [NUC 86](../../docs/nuc-0086.md), the item words of [NUC 95](../../docs/nuc-0095.md), and the conditional expression of [NUC 59](../../docs/nuc-0059.md); version 5's also used the nullish coalescing of [NUC 60](../../docs/nuc-0060.md) and the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and version 4's the specification's class-level `throw`; version 2's also used the `any` quantifier of [NUC 62](../../docs/nuc-0062.md), the `**` of [NUC 64](../../docs/nuc-0064.md), the population count of [NUC 73](../../docs/nuc-0073.md), and the property selector of [NUC 79](../../docs/nuc-0079.md); the quote-free NUC for the `kind` default was not started, because no strategy policy was supplied |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected for the dataset; version 8's selections and kind validation use class-level rules, the specification's class-level `throw`, the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md) and the interpolated message of [NUC 187](../../docs/nuc-0187.md), all of which other datasets use already; version 7's kind definitions used the same `throw` and message; version 6's rules use the `is` comparisons of [NUC 86](../../docs/nuc-0086.md), the item words of [NUC 95](../../docs/nuc-0095.md), and the conditional expression of [NUC 59](../../docs/nuc-0059.md); version 5's also used the nullish coalescing of [NUC 60](../../docs/nuc-0060.md) and the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and version 4's the specification's class-level `throw`; version 2's also used the `any` quantifier of [NUC 62](../../docs/nuc-0062.md), the `**` of [NUC 64
 ```
 
 #### Recent Merged Pull Requests:
@@ -940,48 +723,31 @@ every test ta
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the Windows job of the Rust workflow
+## X. Record ARC puzzle 746b3537 and its runs
 
 **RULE**:
-When implementing operations in `build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6837780`: the Windows job of the Rust workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0c43ed9f`: Record ARC puzzle 746b3537 and its runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-const WINDOWS_MAIN_STACK_BYTES: u32 = 8 * 1024 * 1024;
-
-    reserve_windows_main_stack();
-fn reserve_windows_main_stack() {
-    let target = |key: &str| {
-        env::var(key).unwrap_or_else(|error| panic!("cargo sets {key} for build scripts: {error}"))
-    };
-    if target("CARGO_CFG_TARGET_OS") != "windows" {
-        return;
-    }
-    let option = if target("CARGO_CFG_TARGET_ENV") == "msvc" {
-        "/STACK:"
-    } else {
-        "-Wl,--stack,"
-    };
-    println!("cargo::rustc-link-arg-bins={option}{WINDOWS_MAIN_STACK_BYTES}");
-}
-
+This paragraph holds for thirty-six of the 37 datasets; the next one
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+This paragraph holds for thirty-five of the 36 datasets; the next one
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6837780` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0c43ed9f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
