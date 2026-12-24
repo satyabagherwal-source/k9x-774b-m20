@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T05:58:06.948Z",
+    "lastChecked": "2026-12-24T07:01:40.573Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T05:58:06.948Z"
+    "lastVerified": "2026-12-24T07:01:40.573Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T06:42:44.967Z",
-    "lastVerified": "2026-12-24T06:42:44.967Z",
+    "lastChecked": "2026-12-24T07:01:40.581Z",
+    "lastVerified": "2026-12-24T07:01:40.581Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -303,12 +303,12 @@
     "lastVerified": "2026-12-23T16:55:59.243Z"
   },
   "openziti-zrok": {
-    "name": "openziti/zrok",
+    "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T00:11:46.985Z",
-    "lastVerified": "2026-12-24T00:11:46.985Z",
+    "lastChecked": "2026-12-24T07:01:35.776Z",
+    "lastVerified": "2026-12-24T07:01:35.776Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -317,7 +317,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0cd93b9d"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -3799,5 +3800,50 @@
     "lastChecked": "2026-12-24T06:42:33.226Z",
     "revisionIdentifier": "ae92e5f9",
     "lastVerified": "2026-12-24T06:42:33.226Z"
+  },
+  "wasm-bindgen-wasm-pack": {
+    "name": "wasm-pack",
+    "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
+    "lastChecked": "2026-12-24T07:01:25.565Z",
+    "revisionIdentifier": "2071114c",
+    "lastVerified": "2026-12-24T07:01:25.565Z"
+  },
+  "hf-minimaxai-minimax-h3": {
+    "name": "MiniMaxAI/MiniMax-H3",
+    "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T07:01:28.515Z",
+    "lastVerified": "2026-12-24T07:01:28.515Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3",
+    "contentHash": "1da874a731c34a4f9de8789c69d50060b2aa75514dc2b71eebe65740a5c64233",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ptomasroos-react-native-scrollable-tab-view": {
+    "name": "react-native-scrollable-tab-view",
+    "officialUrl": "https://github.com/ptomasroos/react-native-scrollable-tab-view",
+    "lastChecked": "2026-12-24T07:01:30.785Z",
+    "revisionIdentifier": "583a66f7",
+    "lastVerified": "2026-12-24T07:01:30.785Z"
+  },
+  "zarf-dev-zarf": {
+    "name": "zarf",
+    "officialUrl": "https://github.com/zarf-dev/zarf",
+    "lastChecked": "2026-12-24T07:01:33.298Z",
+    "revisionIdentifier": "6b880052",
+    "lastVerified": "2026-12-24T07:01:33.298Z"
+  },
+  "malisper-pgrust": {
+    "name": "pgrust",
+    "officialUrl": "https://github.com/malisper/pgrust",
+    "lastChecked": "2026-12-24T07:01:38.039Z",
+    "revisionIdentifier": "df8a9bb4",
+    "lastVerified": "2026-12-24T07:01:38.039Z"
   }
 }

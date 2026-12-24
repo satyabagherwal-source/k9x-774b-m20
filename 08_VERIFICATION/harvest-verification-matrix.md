@@ -21522,3 +21522,4 @@
 | `CYCLE-20261224-LX8Q` | `2026-12-24T06:29:36.266Z` | `openai/whisper-large-v3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | Yes (`545d4638...`) |
 | `CYCLE-20261224-2DS2` | `2026-12-24T06:42:24.194Z` | `black-forest-labs/FLUX.1-schnell` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | Yes (`56e3e2a0...`) |
 | `CYCLE-20261224-2QMR` | `2026-12-24T06:42:40.851Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15724` | Yes (`19cd467d...`) |
+| `CYCLE-20261224-QXPC` | `2026-12-24T07:01:29.760Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`1da874a7...`) |

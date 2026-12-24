@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T06:42:40.867Z",
+  "last_updated": "2026-12-24T07:01:29.778Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1115,14 +1115,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-h3",
-      "content_hash": "a807b75ede2eba8f2110a95f5e33e90173055fc7f60d0fbe0eca1590865dce8f",
-      "verified_at": "2026-12-19T09:16:49.963Z",
+      "content_hash": "1da874a731c34a4f9de8789c69d50060b2aa75514dc2b71eebe65740a5c64233",
+      "verified_at": "2026-12-24T07:01:29.777Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T09:16:49.963Z"
+      "last_updated": "2026-12-24T07:01:29.777Z"
     },
     "Qwen/Qwen3.8-Flash-Next": {
       "repository": "Qwen/Qwen3.8-Flash-Next",
