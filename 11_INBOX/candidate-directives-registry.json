@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T20:25:26.547Z",
+  "last_updated": "2026-12-24T20:39:45.223Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185870,11 +185870,11 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-FLTE",
+      "id": "CD-Z806",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FLTE-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z806-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
@@ -187388,6 +187388,35 @@
       "source_repo": "clickhouse-clickhouse",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CC2BC8-empirical-invariant-guard-in-insertdepen.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-Z5XQ",
+      "directive_title": "Empirical Invariant Guard in float_histogram.go",
+      "source_repo": "prometheus-prometheus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z5XQ-empirical-invariant-guard-in-float_histogram-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-F13C85",
+      "directive_title": "Empirical Invariant Guard in float_histogram.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "prometheus-prometheus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F13C85-empirical-invariant-guard-in-float-histo.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-920247",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-920247-agent-avoid-panicking-design-system-time.md",
       "staged_date": "2026-12-24"
     }
   ]

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T20:25:17.555Z",
-  "total_cycles_completed": 20327,
-  "total_learnings_persisted": 20327,
-  "total_rules_promoted": 17095,
+  "last_updated": "2026-12-24T20:39:35.991Z",
+  "total_cycles_completed": 20329,
+  "total_learnings_persisted": 20329,
+  "total_rules_promoted": 17096,
   "history": [
-    {
-      "timestamp": "2026-12-24T00:24:54.299Z",
-      "repository": "ratatui/ratatui",
-      "learningId": "learn-github-ratatui-ratatui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T00:25:02.317Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T00:25:02.956Z",
       "repository": "smallstep/cli",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-24T20:25:17.555Z",
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T20:39:26.485Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "learningId": "learn-huggingface-autotrust-jev-27b-vl",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T20:39:35.991Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

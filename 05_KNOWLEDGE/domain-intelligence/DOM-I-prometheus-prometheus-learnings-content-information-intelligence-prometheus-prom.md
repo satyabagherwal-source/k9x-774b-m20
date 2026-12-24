@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T13:44:27.087Z",
+  "timestamp": "2026-12-24T20:39:42.350Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T13:44:27.087Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T20:39:42.350Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prometheus-prometheus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `21d90f75`  
+> **Source Version**: `a9f5f406`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T13:44:13.581Z  
+> **Timestamp**: 2026-12-24T20:39:33.788Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T13:44:13.571Z  
+> **Harvest Timestamp**: 2026-12-24T20:39:33.783Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68542 stars
+- **Stars / Engagement**: 68425 stars
 
 ---
 
@@ -1808,13 +1808,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20998** (2026-12-23): **promtool: list promql-binop-fill-modifiers in help**
-  *Symptoms*: promtool accepts `--enable-feature=promql-binop-fill-modifiers` since #19153, and `promtool check rules` fails without it on a rule that uses `fill(0)`. The flag's help text does not name it, so this adds it and regenerates `docs/command-line/promtool.md`.  #### Which issue(s) does the PR fix:  None.  #### Release notes for end users (**ALL** commits must be considered).  ```release-notes [BUGFIX] Promtool: List `promql-binop-fill-modifiers` in the `--enable-feature` help. ``` 
-  **Post-Mortem & Fix Analysis**:
-  > Tested locally on Linux x86_64 (Go `1.27.5`):  `go test -short ./cmd/promtool` - **PASS**: `ok github.com/prometheus/prometheus/cmd/promtool 3.420s`  Looks good to me.  _AI-assisted: yes (Gemini Neon via Antigravity)_
+- **Issue #21016** (2026-12-24): **model/histogram: reject NaN zero thresholds**
+  *Symptoms*: A native histogram with a NaN zero threshold makes PromQL loop forever. `reconcileZeroBuckets` loops until both thresholds are equal, and NaN is not equal to anything. The loop does not check the context, so `--query.timeout` does not stop it and the query keeps a core busy.  `Validate` did not check the zero threshold of exponential histograms, so a scraped target can cause this with one sample. I reproduced it end to end at ccdfcea8: `sum(h)` and `rate(h[5s])` never return.  This PR:  - rejects a NaN zero threshold in both `Validate` methods; - returns an error from `Add`, `Sub` and `KahanAdd`, because the sample may already be stored. The query then fails, as it does for an invalid bucket layout.  Note: as for other invalid histograms, a scrape that exposes such a histogram now fails as a whole.  I did not check which releases are affected.  #### Which issue(s) does the PR fix:  None.  #### Release notes for end users (**ALL** commits must be considered).  ```release-notes [BUGFIX] PromQL: Fix queries that never return on native histograms with a NaN zero threshold. Such histograms are now rejected on ingestion. ```
 
-- **Issue #20988** (2026-12-22): **promtool: backfilling a rule that returns native histograms silently writes nothing**
-  *Symptoms*: ### What did you do?  Backfilled a recording rule with `promtool tsdb create-blocks-from rules` where the query returns native histograms (reproduced with the rule importer test client).  ### What did you expect to see?  Either the histograms are written, or an error.  ### What did you see instead? Under which circumstances?  Only `Values` from the query result matrix are imported. `Histograms` are dropped and no error is returned, so the run succeeds while backfilling nothing for that rule.  I have a fix with a regression test ready at https://github.com/shreyashsri79/prometheus/tree/rules-backfill-histogram-error  ### System information  Linux 7.3.9-300.fc45.x86_64 x86_64  ### Prometheus version  main at 58a93a37, reproduced with a Go unit test. 
+- **Issue #21015** (2026-12-24): **discovery/kubernetes: attach node metadata to extra container port targets**
+  *Symptoms*: Fixes #20984  #### What does the PR do  Endpoints and EndpointSlice discovery generate extra targets for container ports that are not declared by a Service. These targets were built without calling `addNodeLabels`, even when `attach_metadata: {node: true}` was set, so relabeling rules based on node labels treated targets of the same pod differently.  Cache the node label set per seen pod and merge it into the extra targets, matching the node metadata attached to endpoint address targets.  #### Verification  - `go test ./discovery/kubernetes/... -count=1` — passed - Added `TestEndpointsDiscoveryUndeclaredContainerPortWithNodeMetadata` and `TestEndpointSliceDiscoveryUndeclaredContainerPortWithNodeMetadata`  #### Release notes for end users (**ALL** commits must be considered)  ```release-notes [BUGFIX] Discovery: Attach node metadata to extra container port targets for `endpoints` and `endpointslice` roles when `attach_metadata.node` is enabled. ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1831,77 +1829,395 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8184e85e` (2026-12-23)
-**Commit Message**: Merge pull request #20065 from roidelapluie/roidelapluie/fix-flaky-st-zero-ingestion
+### Incident Patch 1: `a9f5f406` (2026-12-24)
+**Commit Message**: Merge pull request #21016 from roidelapluie/roidelapluie/histogram-nan-zero-threshold
 
-scrape: fix flaky TestManagerSTZeroIngestion timestamp rounding
+model/histogram: reject NaN zero thresholds
 
-**File**: `scrape/manager_test.go` (modified, +2/-1)
+**File**: `model/histogram/float_histogram.go` (modified, +11/-2)
 ```diff
-@@ -1081,7 +1081,8 @@ func TestManagerSTZeroIngestion(t *testing.T) {
- 							ctx, cancel := context.WithCancel(context.Background())
- 							defer cancel()
- 
--							sampleTs := time.Now()
-+							// Use whole seconds to avoid rounding across millisecond boundaries in OpenMetrics encoding.
-+							sampleTs := time.Now().Truncate(time.Second)
- 							stTs := time.Time{}
- 							if testWithST {
- 								stTs = sampleTs.Add(-2 * time.Minute)
-```
-
----
-
-### Incident Patch 2: `a207b18e` (2026-12-22)
-**Commit Message**: Merge pull request #20803 from roidelapluie/roidelapluie/fix-nhcb-bucket-skipping-annotations
-
-promql: document why HistogramStatsIterator drops CustomValues
-
-**File**: `promql/histogram_stats_iterator.go` (modified, +5/-1)
-```diff
-@@ -88,7 +88,11 @@ func (*HistogramStatsIterator) AtHistogram(*histogram.Histogram) (int64, *histog
- // the same iterator.
+@@ -361,7 +361,8 @@ func (h *FloatHistogram) Div(scalar float64) *FloatHistogram {
+ // If the schemas differ, the histogram with the higher schema has its
+ // resolution reduced first. An error is returned if that histogram has an
+ // invalid bucket layout, which can happen with invalid stored data. In that
+-// case, neither histogram is modified.
++// case, neither histogram is modified. The same applies if one of the zero
++// thresholds is NaN.
  //
- // The returned histogram contains only Count, Sum, CounterResetHint, and Schema.
--// Bucket data is intentionally omitted.
-+// Bucket data is intentionally omitted, including CustomValues: count and sum do
-+// not depend on bucket boundaries, and keeping CustomValues would make adding or
-+// subtracting custom bucket histograms with different boundaries allocate
-+// intersected boundaries and emit an info annotation about reconciled buckets
-+// that the query never uses.
- func (hsi *HistogramStatsIterator) AtFloatHistogram(fh *histogram.FloatHistogram) (int64, *histogram.FloatHistogram) {
- 	populateFH := func(src *histogram.FloatHistogram, detectReset bool) {
- 		h := histogram.FloatHistogram{
+ // This method returns a pointer to the receiving histogram for convenience.
+ func (h *FloatHistogram) Add(other *FloatHistogram) (res *FloatHistogram, counterResetCollision, nhcbBoundsReconciled bool, err error) {
+@@ -989,6 +990,9 @@ func (h *FloatHistogram) Validate() error {
+ 		if h.ZeroCount < 0 {
+ 			return fmt.Errorf("zero bucket has observation count of %v: %w", h.ZeroCount, ErrHistogramNegativeBucketCount)
+ 		}
++		if math.IsNaN(h.ZeroThreshold) {
++			return ErrHistogramZeroThresholdNaN
++		}
+ 		if h.CustomValues != nil {
+ 			return ErrHistogramExpSchemaCustomBounds
+ 		}
+@@ -2080,11 +2084,16 @@ func (h *FloatHistogram) newCompensationHistogram() *FloatHistogram {
+ }
+ 
+ // checkSchemaAndBounds checks if two histograms are compatible because they
+-// both use a standard exponential schema or because they both are NHCBs.
++// both use a standard exponential schema or because they both are NHCBs. It
++// also rejects NaN zero thresholds, which older versions accepted in stored
++// data: they cannot be reconciled, as NaN is not equal to any threshold.
+ func (h *FloatHistogram) checkSchemaAndBounds(other *FloatHistogram) error {
+ 	if h.UsesCustomBuckets() != other.UsesCustomBuckets() {
+ 		return ErrHistogramsIncompatibleSchema
+ 	}
++	if math.IsNaN(h.ZeroThreshold) || math.IsNaN(other.ZeroThreshold) {
++		return ErrHistogramZeroThresholdNaN
++	}
+ 	return nil
+ }
+ 
+```
+
+**File**: `model/histogram/float_histogram_test.go` (modified, +52/-0)
+```diff
+@@ -14,6 +14,7 @@
+ package histogram
+ 
+ import (
++	"fmt"
+ 	"math"
+ 	"math/rand"
+ 	"slices"
+@@ -3266,6 +3267,57 @@ func TestFloatHistogramCopyToSchema(t *testing.T) {
+ 	}
+ }
+ 
++// TestFloatHistogramNaNZeroThreshold checks that Add, Sub, and KahanAdd return
++// an error instead of looping forever when a zero threshold is NaN, as can
++// happen with stored data, and that they leave both histograms unmodified.
++func TestFloatHistogramNaNZeroThreshold(t *testing.T) {
++	newHistogram := func(zeroThreshold float64) *FloatHistogram {
++		return &FloatHistogram{
++			CounterResetHint: CounterReset,
++			ZeroThreshold:    zeroThreshold,
++			ZeroCount:        1,
++			Count:            3,
++			Sum:              10,
++			PositiveSpans:    []Span{{0, 1}},
++			PositiveBuckets:  []float64{2},
++		}
++	}
++	operations := map[string]func(h, other *FloatHistogram) error{
++		"Add": func(h, other *FloatHistogram) error {
++			_, _, _, err := h.Add(other)
++			return err
++		},
++		"Sub": func(h, other *FloatHistogram) error {
++			_, _, _, err := h.Sub(other)
++			return err
++		},
++		"KahanAdd": func(h, other *FloatHistogram) error {
++			_, _, _, err := h.KahanAdd(other, nil)
++			return err
++		},
++	}
++
++	for name, operation := range operations {
++		for _, thresholds := range [][2]float64{
++			{math.NaN(), 0.001},
++			{0.001, math.NaN()},
++			{math.NaN(), math.NaN()},
++		} {
++			t.Run(fmt.Sprintf("%s/%v", name, thresholds), func(t *testing.T) {
++				h, other := newHistogram(thresholds[0]), newHistogram(thresholds[1])
++				other.CounterResetHint = NotCounterReset
++				hBefore, otherBefore := h.Copy(), other.Copy()
++
++				require.ErrorIs(t, operation(h, other), ErrHistogramZeroThresholdNaN)
++
++				// NaN is not equal to itself, so compare the formatted histograms.
++				require.Equal(t, fmt.Sprintf("%#v", hBefore), fmt.Sprintf("%#v", h))
++				require.Equal(t, fmt.Sprintf("%#v", otherBefore), fmt.Sprintf("%#v", other))
++			})
++		}
++	}
++}
++
+ // TestFloatHistogramInvalidBucketLayoutInResolutionReduction checks that Add, Sub,
+ // and CopyToSchema return an error instead of panicking when the histogram whose
+ // resolution they reduce has an invalid bucket layout, as can happen with
+```
+
+**File**: `model/histogram/generic.go` (modified, +1/-0)
+```diff
+@@ -53,6 +53,7 @@ var (
+ 	ErrHistogramCustomBucketsZeroThresh = Error{error: errors.New("custom buckets: must have zero threshold of 0")}
+ 	ErrHistogramCustomBucketsNegSpans   = Error{error: errors.New("custom buckets: must not have negative spans")}
+ 	ErrHistogramCustomBucketsNegBuckets = Error{error: errors.New("custom buckets: must not have negative buckets")}
++	ErrHistogramZeroThresholdNaN        = Error{error: errors.New("histogram zero threshold must not be NaN")}
+ 	ErrHistogramExpSchemaCustomBounds   = Error{error: errors.New("histogram with exponential schema must not have custom bounds")}
+ 	ErrHistogramsInvalidSchema          = Error{error: fmt.Errorf("histogram has an invalid schema, which must be between %d and %d for exponential buckets, or %d for custom buckets", ExponentialSchemaMin, ExponentialSchemaMax, CustomBucketsSchema)}
+ 	ErrHistogramsUnknownSchema          = Error{error: fmt.Errorf("histogram has an unknown schema, which must be between %d and %d for exponential buckets, or %d for custom buckets", ExponentialSchemaMinReserved, ExponentialSchemaMaxReserved, CustomBucketsSchema)}
+```
+
+**File**: `model/histogram/histogram.go` (modified, +3/-0)
+```diff
+@@ -453,6 +453,9 @@ func (h *Histogram) Validate() error {
+ 		if err != nil {
+ 			return fmt.Errorf("negative side: %w", err)
+ 		}
++		if math.IsNaN(h.ZeroThreshold) {
++			return ErrHistogramZeroThresholdNaN
++		}
+ 		if h.CustomValues != nil {
+ 			return ErrHistogramExpSchemaCustomBounds
+ 		}
+```
+
+**File**: `model/histogram/histogram_test.go` (modified, +6/-0)
+```diff
+@@ -1778,6 +1778,12 @@ func TestHistogramValidation(t *testing.T) {
+ 			},
+ 			errMsg: "custom buckets: histogram custom bounds must not be NaN",
+ 		},
++		"reject exponential histogram with NaN zero threshold": {
++			h: &Histogram{
++				ZeroThreshold: math.NaN(),
++			},
++			errMsg: "histogram zero threshold must not be NaN",
++		},
+ 		"schema too high": {
+ 			h: &Histogram{
+ 				Schema: 10,
+```
+
+**File**: `promql/engine_test.go` (modified, +45/-0)
+```diff
+@@ -6553,6 +6553,51 @@ func TestInvalidHistogramBucketLayoutFailsQuery(t *testing.T) {
+ 	}
+ }
+ 
++// TestNaNZeroThresholdFailsQuery checks that a query over stored histograms with
++// a NaN zero threshold fails with an error, rather than never returning. The
++// histograms are served by a mock querier, because the TSDB rejects them when
++// they are appended.
++func TestNaNZeroThresholdFailsQuery(t *testing.T) {
++	h := &histogram.FloatHistogram{
++		ZeroThreshold:   math.NaN(),
++		ZeroCount:       1,
++		Count:           3,
++		Sum:             10,
++		PositiveSpans:   []histogram.Span{{Offset: 0, Length: 1}},
++		PositiveBuckets: []float64{2},
++	}
++	querier := storage.MockQuerier{
++		SelectMockFunction: func(bool, *storage.SelectHints, ...*labels.Matcher) storage.SeriesSet {
++			return &singleSeriesSet{series: storage.NewListSeries(
++				labels.FromStrings("__name__", "h"),
++				[]chunks.Sample{fhSample{t: 0, fh: h}, fhSample{t: 30000, fh: h}, fhSample{t: 60000, fh: h}},
++			)}
++		},
++	}
++	queryable := storage.MockQueryable{MockQuerier: &querier}
++	engine := promqltest.NewTestEngine(t, false, 0, promqltest.DefaultMaxSamplesPerQuery)
++
++	for _, expr := range []string{
++		"h + h",
++		"h - h",
++		"rate(h[2m])",
++		"idelta(h[2m])",
++		"sum_over_time(h[2m])",
++		"avg_over_time(h[2m])",
++		`sum(h or label_replace(h, "a", "b", "", ""))`,
++		`avg(h or label_replace(h, "a", "b", "", ""))`,
++	} {
++		t.Run(expr, func(t *testing.T) {
++			q, err := engine.NewInstantQuery(context.Background(), &queryable, nil, expr, timestamp.Time(60000))
++			require.NoError(t, err)
++			defer q.Close()
++
++			res := q.Exec(context.Background())
++			require.ErrorIs(t, res.Err, histogram.ErrHistogramZeroThresholdNaN)
++		})
++	}
++}
++
+ // fhSample is a float histogram sample for storage.NewListSeries.
+ type fhSample struct {
+ 	t  int64
 ```
 
 ---
 
-### Incident Patch 3: `fccba5cd` (2026-12-22)
-**Commit Message**: Link to contributing guide
+### Incident Patch 2: `848601ec` (2026-12-24)
+**Commit Message**: ui(mantine-ui): guard Backspace removal in StateMultiSelect and add unit tests (#20811)
 
-Signed-off-by: Bryan Boreham <[REDACTED_EMAIL]>
+Signed-off-by: Sautrik <[REDACTED_EMAIL]>
 
-**File**: `.github/PULL_REQUEST_TEMPLATE.md` (modified, +3/-0)
+**File**: `web/ui/mantine-ui/src/components/StateMultiSelect.test.tsx` (added, +167/-0)
 ```diff
-@@ -9,6 +9,9 @@ We further require that you _understand_ what you are submitting.
- It is a frustrating waste of time every time we find the submitter
- is operating a chatbot with no understanding.
- 
-+Our contribution guide is explicit about LLM generated contributions, please read it.
-+https://prometheus.io/docs/guides/contributing/#ai-generated-contributions
+@@ -0,0 +1,167 @@
++// Copyright The Prometheus Authors
 +
- -->
- <!--
-     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"
++import { MantineProvider } from "@mantine/core";
++import { fireEvent, render, screen } from "@testing-library/react";
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import { StateMultiSelect, StatePill } from "./StateMultiSelect";
++
++const renderWithMantine = (ui: React.ReactElement) =>
++  render(<MantineProvider>{ui}</MantineProvider>);
++
++beforeEach(() => {
++  Object.defineProperty(window, "matchMedia", {
++    writable: true,
++    value: vi.fn().mockImplementation((query: string) => ({
++      matches: false,
++      media: query,
++      onchange: null,
++      addListener: vi.fn(),
++      removeListener: vi.fn(),
++      addEventListener: vi.fn(),
++      removeEventListener: vi.fn(),
++      dispatchEvent: vi.fn(),
++    })),
++  });
++  Element.prototype.scrollIntoView = vi.fn();
++});
++
++describe("StatePill", () => {
++  it("renders uppercase text and shows a remove button only when onRemove is provided", () => {
++    const onRemove = vi.fn();
++    const { rerender } = renderWithMantine(<StatePill value="up" />);
++
++    const pillText = screen.getByText("up");
++    expect(
++      pillText.closest('[style*="text-transform: uppercase"]'),
++    ).toBeTruthy();
++    expect(
++      screen.queryByRole("button", { hidden: true }),
++    ).not.toBeInTheDocument();
++
++    rerender(
++      <MantineProvider>
++        <StatePill value="up" onRemove={onRemove} />
++      </MantineProvider>,
++    );
++
++    const removeButton = screen.getByRole("button", { hidden: true });
++    fireEvent.click(removeButton);
++    expect(onRemove).toHaveBeenCalledTimes(1);
++  });
++});
++
++describe("StateMultiSelect", () => {
++  const baseProps = {
++    options: ["up", "down", "unknown"],
++    optionClass: (opt: string) => `state-${opt}`,
++    placeholder: "Select states",
++  };
++
++  it("shows placeholder when empty and formatted pills with counts when selected", () => {
++    const { rerender } = renderWithMantine(
++      <StateMultiSelect {...baseProps} values={[]} onChange={vi.fn()} />,
++    );
++
++    expect(screen.getByPlaceholderText("Select states")).toBeInTheDocument();
++
++    rerender(
++      <MantineProvider>
++        <StateMultiSelect
++          {...baseProps}
++          values={["up", "down"]}
++          optionCount={(opt) => (opt === "up" ? 4 : 1)}
++          onChange={vi.fn()}
++        />
++      </MantineProvider>,
++    );
++
++    expect(
++      screen.queryByPlaceholderText("Select states"),
++    ).not.toBeInTheDocument();
++    expect(screen.getAllByText("up (4)").length).toBeGreaterThanOrEqual(1);
++    expect(screen.getAllByText("down (1)").length).toBeGreaterThanOrEqual(1);
++  });
++
++  it("toggles options on click, removes individual pills, and clears all selections", () => {
++    const onChange = vi.fn();
++    const { container } = renderWithMantine(
++      <StateMultiSelect {...baseProps} values={["up"]} onChange={onChange} />,
++    );
++
++    // Open dropdown by clicking the pills input
++    fireEvent.click(screen.getAllByText("up")[0]);
++
++    // Checkmark renders only on the active option
++    const activeOption = screen.getByRole("option", { name: "up" });
++    const inactiveOption = screen.getByRole("option", { name: "down" });
++    expect(activeOption).toHaveAttribute("data-combobox-active", "true");
++    expect(activeOption.querySelector("svg")).toBeInTheDocument();
++    expect(inactiveOption).not.toHaveAttribute("data-combobox-active", "true");
++    expect(inactiveOption.querySelector("svg")).not.toBeInTheDocument();
++
++    // Select an unselected option -> adds to values
++    fireEvent.click(inactiveOption);
++    expect(onChange).toHaveBeenLastCalledWith(["up", "down"]);
++
++    // Click an already-selected option -> removes from values
++    fireEvent.click(activeOption);
++    expect(onChange).toHaveBeenLastCalledWith([]);
++
++    // Remove button inside selected pill removes just that item
++    const pillRemoveButtons = container.querySelectorAll(
++      ".mantine-Pill-remove",
++    );
++    expect(pillRemoveButtons).toHaveLength(1);
++    fireEvent.click(pillRemoveButtons[0]);
++    expect(onChange).toHaveBeenLastCalledWith([]);
++
++    // Clear button resets all selections
++    const clearButton = container.querySelector(
++      ".mantine-ComboboxClearButton-root, .mantine-InputClearButton-root",
++    );
++    expect(clearButton).toBeTruthy();
++    fireEvent.click(clearButton!);
++    expect(onChange).toHaveBeenLastCalledWith([]);
++  });
++
++  it("removes the last selected value on Backspace and does nothing when values is empty", () => {
++    const onChange = vi.fn();
++    const { container, rerender } = renderWithMantine(
++      <StateMultiSelect
++        {...baseProps}
++        values={["up", "down"]}
++        onChange={onChange}
++      />,
++    );
++
++    const inputs = container.querySelectorAll("input");
++    const targetInput = inputs[inputs.length - 1];
++    const populatedBackspace = new KeyboardEvent("keydown", {
++      key: "Backspace",
++      bu
+```
+
+**File**: `web/ui/mantine-ui/src/components/StateMultiSelect.tsx` (modified, +1/-1)
+```diff
+@@ -102,7 +102,7 @@ export const StateMultiSelect: FC<StateMultiSelectProps> = ({
+                 type="hidden"
+                 onBlur={() => combobox.closeDropdown()}
+                 onKeyDown={(event) => {
+-                  if (event.key === "Backspace") {
++                  if (event.key === "Backspace" && values.length > 0) {
+                     event.preventDefault();
+                     handleValueRemove(values[values.length - 1]);
+                   }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #21016** (2026-12-24): model/histogram: reject NaN zero thresholds (@roidelapluie)
+- **PR #21015** (closed): discovery/kubernetes: attach node metadata to extra container port targets (@eraseredraw)
+- **PR #21011** (closed): docs: document init container duplicate targets in pod SD (@redhat-chai-bot)
+- **PR #21004** (2026-12-24): discovery/aws: reject empty filter entries (@Abhaysiri)
 - **PR #20998** (2026-12-23): promtool: list promql-binop-fill-modifiers in help (@Abhaysiri)
-- **PR #20975** (closed): config: return an error for an empty alertmanagers entry (@wangentong50-cmyk)
-- **PR #20974** (closed): discovery/aws: apply HTTP client defaults to aws_sd_configs (@Quinos2003)
-- **PR #20967** (closed): config, promtool: support YAML anchor merge keys (<<:) (@ahmed-i-badawi)
-- **PR #20962** (closed): tsdb/wlog: report a record truncated inside its header or payload (@AnshSaxena05)
-- **PR #20924** (2026-12-18): chore: Update repo sync message (@SuperQ)
+- **PR #20993** (2026-12-24): config: clarify that a body of exactly body_size_limit bytes fails (@lazerg)
 
 ---
 
@@ -1921,32 +2237,42 @@ Signed-off-by: Bryan Boreham <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in manager_test.go
+## X. Empirical Invariant Guard in float_histogram.go
 
 **RULE**:
-When implementing operations in `scrape/manager_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `model/histogram/float_histogram.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8184e85e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9f5f406`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `scrape/manager_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `model/histogram/float_histogram.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-							// Use whole seconds to avoid rounding across millisecond boundaries in OpenMetrics encoding.
-							sampleTs := time.Now().Truncate(time.Second)
+// case, neither histogram is modified. The same applies if one of the zero
+// thresholds is NaN.
+		if math.IsNaN(h.ZeroThreshold) {
+			return ErrHistogramZeroThresholdNaN
+		}
+// both use a standard exponential schema or because they both are NHCBs. It
+// also rejects NaN zero thresholds, which older versions accepted in stored
+// data: they cannot be reconciled, as NaN is not equal to any threshold.
+	if math.IsNaN(h.ZeroThreshold) || math.IsNaN(other.ZeroThreshold) {
+		return ErrHistogramZeroThresholdNaN
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-							sampleTs := time.Now()
+// case, neither histogram is modified.
+// both use a standard exponential schema or because they both are NHCBs.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8184e85e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9f5f406` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

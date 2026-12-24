@@ -21691,3 +21691,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-24T20:25:00.590Z |
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `e5d2c97f` | Multi-dimensional audit evidence | 2026-12-24T20:25:11.426Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `200685dc` | Multi-dimensional audit evidence | 2026-12-24T20:25:17.548Z |
+| `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-24T20:39:26.477Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `a9f5f406` | Multi-dimensional audit evidence | 2026-12-24T20:39:35.983Z |

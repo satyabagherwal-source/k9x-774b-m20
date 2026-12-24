@@ -21658,3 +21658,5 @@
 | `CYCLE-20261224-G9EX` | `2026-12-24T20:25:00.585Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`4f846302...`) |
 | `CYCLE-20261224-GHRX` | `2026-12-24T20:25:11.421Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15804` | Yes (`0623f1a4...`) |
 | `CYCLE-20261224-GMHZ` | `2026-12-24T20:25:17.543Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15805` | Yes (`43fa918c...`) |
+| `CYCLE-20261224-YTJB` | `2026-12-24T20:39:26.471Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md` | Yes (`9a5a9fee...`) |
+| `CYCLE-20261224-Z0VD` | `2026-12-24T20:39:35.977Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15806` | Yes (`0aca2af6...`) |

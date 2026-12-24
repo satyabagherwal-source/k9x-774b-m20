@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T20:25:17.558Z",
+  "last_updated": "2026-12-24T20:39:35.995Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "f1562fca5944c0091406f783674cdf418432ee561c49d37dfd5c404ad4c1c02a",
-      "verified_at": "2026-12-23T13:44:16.323Z",
+      "content_hash": "0aca2af636061737eaaf931a810092f8925070017364226ce5d5e475c759dfd0",
+      "verified_at": "2026-12-24T20:39:35.995Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T13:44:16.323Z"
+      "last_updated": "2026-12-24T20:39:35.995Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -18950,15 +18950,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-      "content_hash": "adab1905fe634f8e471beaa671528fe87d03d09e91a027ed0a0c8af26bf5693b",
-      "verified_at": "2026-12-23T08:44:58.973Z",
+      "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
+      "content_hash": "9a5a9fee2bdd89d28c0b05b3abd7ad2ef912328e085b185e5e890686b5c76018",
+      "verified_at": "2026-12-24T20:39:26.488Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T08:44:58.973Z"
+      "last_updated": "2026-12-24T20:39:26.488Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",

@@ -95,8 +95,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-27B-VL",
     "sourceVersion": "hf-autotrust-jev-27b-vl",
     "license": "Open-Source",
-    "contentHash": "7f6aa97250d914fb2e3479c98b1a1b497c48499f015c6db7cd9a4f0c14c75cde",
-    "lastHarvestedAt": "2026-12-19T21:46:05.134Z",
+    "contentHash": "9a5a9fee2bdd89d28c0b05b3abd7ad2ef912328e085b185e5e890686b5c76018",
+    "lastHarvestedAt": "2026-12-24T20:39:26.477Z",
     "learningId": "learn-huggingface-autotrust-jev-27b-vl"
   },
   "hf-autotrust-gev-26b-decide": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "21d90f75",
+    "sourceVersion": "a9f5f406",
     "license": "Apache-2.0",
-    "contentHash": "f1562fca5944c0091406f783674cdf418432ee561c49d37dfd5c404ad4c1c02a",
-    "lastHarvestedAt": "2026-12-23T13:44:16.309Z",
+    "contentHash": "0aca2af636061737eaaf931a810092f8925070017364226ce5d5e475c759dfd0",
+    "lastHarvestedAt": "2026-12-24T20:39:35.983Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {

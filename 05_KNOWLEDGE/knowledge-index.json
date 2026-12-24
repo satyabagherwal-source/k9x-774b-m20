@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T20:25:27.322Z",
+  "last_updated": "2026-12-24T20:39:46.143Z",
   "total_verified_learnings": 9405,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40603,
+  "total_items": 40605,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "88cca8215e3338f9cc4faabf1a2a6da956fc97b81d7f06aaee929346f8c2ee6d",
+      "content_hash": "aa39601758f010aba5e543c05694c22c1b75e1461c087a13a427cc1aaad5769b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:32:32.515Z"
+      "persisted_at": "2026-12-24T20:39:46.143Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -219795,8 +219795,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "21d90f75",
-      "content_hash": "f1562fca5944c0091406f783674cdf418432ee561c49d37dfd5c404ad4c1c02a",
+      "source_version": "a9f5f406",
+      "content_hash": "0aca2af636061737eaaf931a810092f8925070017364226ce5d5e475c759dfd0",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -219939,6 +219939,11 @@
           "number": 15628,
           "title": "Empirical Invariant Guard in manager_test.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15806,
+          "title": "Empirical Invariant Guard in float_histogram.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219946,7 +219951,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T13:44:15.567Z",
+      "verified_at": "2026-12-24T20:39:35.412Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219988,10 +219993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "21d90f75",
-      "content_hash": "cceb94dd73efc164faf45d49040721e9cbfb919d5cc9e400e893d624551a2910",
+      "source_version": "a9f5f406",
+      "content_hash": "e4c22ee068d675d895384b9f9e25a31af763ed9e10aefbdc4ddca2412fda0756",
       "domain_letter": "I",
-      "persisted_at": "2026-12-23T13:44:17.347Z"
+      "persisted_at": "2026-12-24T20:39:37.033Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -220000,10 +220005,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "21d90f75",
-      "content_hash": "81a5e2a3dcb942768057d4acc845bb944b3586b631e481a08d7e56b6c0d877fc",
+      "source_version": "a9f5f406",
+      "content_hash": "1ac09a7db7abf81f8d4dba2feb5e2e726bc9900724d8f9691042165aad34e66d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:44:17.839Z"
+      "persisted_at": "2026-12-24T20:39:37.535Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -246532,7 +246537,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-27B-VL",
       "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "7f6aa97250d914fb2e3479c98b1a1b497c48499f015c6db7cd9a4f0c14c75cde",
+      "content_hash": "9a5a9fee2bdd89d28c0b05b3abd7ad2ef912328e085b185e5e890686b5c76018",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "promoted_rules": [
@@ -246572,7 +246577,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:46:04.625Z",
+      "verified_at": "2026-12-24T20:39:25.933Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246585,13 +246590,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
-      "content_hash": "1f954b9f350c4aa93c0a8f255fe06d2dd1d25edda5652d1aae132569f28c3e82",
+      "source_version": "hf-autotrust-jev-27b-vl",
+      "content_hash": "ea8d0437f937abf0f4df35de7e4b7184b7f5a7a39038c2ed892507977aa6ed8a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T08:44:59.470Z"
+      "persisted_at": "2026-12-24T20:39:26.989Z"
     },
     "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job": {
       "item_id": "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job",
@@ -246637,9 +246642,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
       "source_version": "HEAD",
-      "content_hash": "7311dc84b7de54bc667c10de9b3b422290289bb329951eff5bba0de0a49069ce",
+      "content_hash": "e8d85decbe5f17084186f8de717a4f00f0a1a1a0cdbdccc5ee2de2bface7e4e8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T21:46:28.858Z"
+      "persisted_at": "2026-12-24T20:39:41.360Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",
@@ -280581,9 +280586,9 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "94c35614b00d5e48c302882f19a8bf6f4a2b83299b0e23c4975168fa60df17d5",
+      "content_hash": "64ba838c88060a4542884bf8e204a438cf3a6b03311d151eb560489ae8e4e0ee",
       "domain_letter": "I",
-      "persisted_at": "2026-12-23T13:44:27.941Z"
+      "persisted_at": "2026-12-24T20:39:43.058Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning",
@@ -280593,9 +280598,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "d99cd32a8dedc6b0cda4b92a87828d96ff544bbef0f1860666f7e938269ead58",
+      "content_hash": "d7938497c64c73777e5beb8d90e2b05956a3662a872ec13c6acb535f66423922",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T13:44:28.479Z"
+      "persisted_at": "2026-12-24T20:39:43.497Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -568931,13 +568936,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FLTE-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z806-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb6ae7abe4d817b04efafb57a6b42da2f9ddd284ec19cbffc2f6d655e90caf97",
+      "content_hash": "55c970b5c0dc2a7fb8965cfefcc9846be06332718600d88bfa19650bc28bcef3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:32:31.539Z"
+      "persisted_at": "2026-12-24T20:39:45.223Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -568947,9 +568952,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b961aeb0f4ac613ff85e04d304abffb40e11a4a139f0b44e9cbb69cc065575f",
+      "content_hash": "f8115ac326a978f173d0e3fdb74bb8d9aeece42ab812269fcbe3b5d0b715236d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:32:32.061Z"
+      "persisted_at": "2026-12-24T20:39:45.702Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -571538,6 +571543,32 @@
       "content_hash": "ad1b97af5e7f89f2af06cfd7b909ebfe7058ef4177ab626025528800699d428d",
       "domain_letter": "D",
       "persisted_at": "2026-12-24T20:25:26.547Z"
+    },
+    "rule-15806": {
+      "learning_id": "rule-15806",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15806,
+      "title": "Empirical Invariant Guard in float_histogram.go",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "a9f5f406",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T20:39:35.412Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-float_histogram-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-float_histogram-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z5XQ-empirical-invariant-guard-in-float_histogram-go.md",
+      "title": "Empirical Invariant Guard in float_histogram.go",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "41599235c318c40a2044f47bd12ffc3e5c479ded9a2c7d6d3dad8fbd4f1a6bb2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T20:39:42.543Z"
     }
   },
   "ai-builder-brain": {
