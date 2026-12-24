@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T21:43:39.182Z",
-  "total_cycles_completed": 20341,
-  "total_learnings_persisted": 20341,
-  "total_rules_promoted": 17104,
+  "last_updated": "2026-12-24T21:56:51.273Z",
+  "total_cycles_completed": 20344,
+  "total_learnings_persisted": 20344,
+  "total_rules_promoted": 17106,
   "history": [
-    {
-      "timestamp": "2026-12-24T01:38:12.449Z",
-      "repository": "bee-san/Ciphey",
-      "learningId": "learn-github-bee-san-ciphey",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T01:38:17.933Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T01:54:10.740Z",
-      "repository": "PSRben/VisionHOPE",
-      "learningId": "learn-huggingface-psrben-visionhope",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T01:54:26.754Z",
       "repository": "lioensky/VCPToolBox",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-24T21:43:39.182Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T21:56:36.778Z",
+      "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T21:56:38.266Z",
+      "repository": "domcyrus/rustnet",
+      "learningId": "learn-github-domcyrus-rustnet",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T21:56:51.273Z",
+      "repository": "volcengine/OpenViking",
+      "learningId": "learn-github-volcengine-openviking",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

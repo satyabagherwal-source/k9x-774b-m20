@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T21:43:50.674Z",
-  "total_records": 4749,
+  "last_updated": "2026-12-24T21:57:30.912Z",
+  "total_records": 4750,
   "domains": {
     "A": {
       "total": 60,
@@ -2630,7 +2630,7 @@
       ]
     },
     "H": {
-      "total": 1294,
+      "total": 1295,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3925,7 +3925,8 @@
         "DOM-H-4B1EED4C",
         "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-core-inva",
         "DOM-H-9AD56A3C",
-        "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-learnings"
+        "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-learnings",
+        "DOM-H-BFDB9D8C"
       ]
     },
     "I": {
@@ -11326,8 +11327,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "72c2d98e82f9e359a127e950eee1b8b437db315da46d901c371df475958226f2",
-      "created_at": "2026-12-23T05:47:56.999Z"
+      "content_hash": "37a73cbf758c14e3e87a7dec767e73e5a6e1521ccfe4588b61d57a8a2b5f940e",
+      "created_at": "2026-12-24T21:56:51.987Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -11395,8 +11396,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "d1b73c175443bb43acb1d900b24f99f38dc0a53ac7b0382625489718c0f11d53",
-      "created_at": "2026-12-20T15:00:33.733Z"
+      "content_hash": "2dab78722ce2008f471a07b69c33e5c37ae285a42589101194fdf0debdfee479",
+      "created_at": "2026-12-24T21:57:30.912Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -15870,8 +15871,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "a364dde165ca7300318fd11e06611ebcd6ee3479a0e7718a568f4e4f2447e5a8",
-      "created_at": "2026-12-22T08:21:55.928Z"
+      "content_hash": "4e6d04375ef60ad87bd98d67b93d49017e02e01455169b0f1e694fcf7f835981",
+      "created_at": "2026-12-24T21:56:39.018Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -15888,8 +15889,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "21c76136a0c0fb2dfb91711eb211f8df502dab1fa95bcb4a7f547195eb3714eb",
-      "created_at": "2026-12-22T08:30:34.832Z"
+      "content_hash": "a9ab8f31b45b814253430058e5c34c4e36572eb9c1f0eba50e717523b1369c78",
+      "created_at": "2026-12-24T21:56:57.694Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -19814,8 +19815,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-glm5-3-flash-e224-dgx-spark-research-knowledge-intelligence-autotru.md",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-      "content_hash": "e61ea18fe62ac2895f0dd62c605b46c1a5cb2fdc1ba34f63af2ef40f97e16fd6",
-      "created_at": "2026-12-19T22:58:05.216Z"
+      "content_hash": "6d47923e9656c3a76479c06a484ed342a3186e9be63058a4da83152cf0e10fc1",
+      "created_at": "2026-12-24T21:56:37.189Z"
     },
     "domain_intelligence-architecture-intelligence-meta-folly-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meta-folly-core-invariants",
@@ -19901,8 +19902,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnings-research-knowledge-intelligen.md",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
-      "content_hash": "0711867a267ae5fa88017c8e8a4268d2ad9cbc23288d8e972aa976808c73759b",
-      "created_at": "2026-12-19T22:58:16.802Z"
+      "content_hash": "36e95b367d12aa8893d90e9e4657af6fbc8ef95bd34e6e03df5083a7b409e288",
+      "created_at": "2026-12-24T21:56:58.747Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants",
@@ -86280,6 +86281,54 @@
       "repository": "wasasquatch-was-node-suite-comfyui-learnings",
       "content_hash": "379e5b0d1098caa26a8d83e1e47637bd7c2e2f29b09648221b6fa117b77814ba",
       "created_at": "2026-12-24T21:21:38.999Z"
+    },
+    "DOM-H-BFDB9D8C": {
+      "record_id": "DOM-H-BFDB9D8C",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "A",
+          "id": "human_need",
+          "name": "Human & Need Intelligence"
+        }
+      ],
+      "title": "buckets): store multimodal memory images in user memory bucket",
+      "content": "When implementing operations in `docs/en/reference/api/system-and-ops.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "e57e1449121353871b2107ffb5a33f4b721a07ade63c62422e7badec4f1b19ba",
+      "summary": "Prevents defects observed in production commit `887bc79b`: buckets): store multimodal memory images in user memory bucket. Unvalidated execu -> When implementing operations in `docs/en/reference/api/system-and-ops.md`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "provenance": {
+        "source_uri": "project://volcengine-openviking/volcengine-openviking-learnings.md",
+        "source_version": "f0b6cdcd",
+        "observed_at": "2026-12-24T21:56:49.427Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (volcengine-openviking)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of volcengine-openviking"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "A"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-24T21:57:29.217Z"
     }
   }
 }

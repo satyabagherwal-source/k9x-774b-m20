@@ -175,8 +175,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
     "sourceVersion": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
     "license": "Open-Source",
-    "contentHash": "be7d924680e0ceb39631547e4908e63df4e0e5faeb25d9757670469661499094",
-    "lastHarvestedAt": "2026-12-19T22:58:04.755Z",
+    "contentHash": "7b65c995301f694bb862cfeebfb6d568f2c9b4add11ac6ce445f687dc15bfee3",
+    "lastHarvestedAt": "2026-12-24T21:56:36.771Z",
     "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark"
   },
   "hf-liquidai-d1-3b": {
@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "05a76d02",
+    "sourceVersion": "f0b6cdcd",
     "license": "AGPL-3.0",
-    "contentHash": "dc77a03e116060f9e589ea9310b6a72dfd1969489b3ee64e73336b6798b1832d",
-    "lastHarvestedAt": "2026-12-23T05:47:56.191Z",
+    "contentHash": "7d461121633d7d132204db9dfcc3d17941d4130a7797a76abc58fd6489d716cd",
+    "lastHarvestedAt": "2026-12-24T21:56:51.266Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "cb875191",
+    "sourceVersion": "13b824e3",
     "license": "Apache-2.0",
-    "contentHash": "96813b7c6cc02f2773d53a370008475e6b9374430f50902bcee641033ea86608",
-    "lastHarvestedAt": "2026-12-22T08:21:55.115Z",
+    "contentHash": "4027c24cb4f33e333d41b5bcf1547ba3053d99040bcff6489514f6bd6f74bbc7",
+    "lastHarvestedAt": "2026-12-24T21:56:38.260Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {

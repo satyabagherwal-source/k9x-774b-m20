@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source**: github ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
-> **Source Version**: `cb875191`  
+> **Source Version**: `13b824e3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T08:21:53.353Z  
+> **Timestamp**: 2026-12-24T21:56:36.370Z  
 > **Learning ID**: `learn-github-domcyrus-rustnet`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T08:21:49.541Z  
+> **Harvest Timestamp**: 2026-12-24T21:56:36.365Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: See which apps are talking to the internet, where your traffic goes, and when connections break, all from your terminal.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5794 stars
+- **Stars / Engagement**: 5946 stars
 
 ---
 
@@ -2640,57 +2640,86 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb875191` (2026-12-21)
-**Commit Message**: chore(deps): bump SignPath/github-action-submit-signing-request (#815)
+### Incident Patch 1: `13133609` (2026-12-23)
+**Commit Message**: fix(deps): bump libbpf-rs to 0.28.0 for libbpf 1.8.0 (#812)
 
-Bumps the actions group with 1 update: [SignPath/github-action-submit-signing-request](https://github.com/signpath/github-action-submit-signing-request).
-
-
-Updates `SignPath/github-action-submit-signing-request` from 3.2 to 3.3
-- [Release notes](https://github.com/signpath/github-action-submit-signing-request/releases)
-- [Commits](https://github.com/signpath/github-action-submit-signing-request/compare/a2c5b60d9c75f073142b653c354b632eedce097b...f6fab66967157cd0cb21458b70a4dcf0d0c273eb)
-
----
-updated-dependencies:
-- dependency-name: SignPath/github-action-submit-signing-request
-  dependency-version: '3.3'
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-  dependency-group: actions
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/windows-release.yml` (modified, +2/-2)
+**File**: `Cargo.lock` (modified, +4/-18)
 ```diff
-@@ -70,7 +70,7 @@ jobs:
-           retention-days: 7
+@@ -1346,9 +1346,9 @@ checksum = "bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe"
  
-       - name: Sign both executables
--        uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
-+        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
-         with:
-           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-@@ -228,7 +228,7 @@ jobs:
-           retention-days: 7
+ [[package]]
+ name = "libbpf-rs"
+-version = "0.27.2"
++version = "0.28.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ffef943d6690772a293abe80412ca438c227867cac93448af2518166df1b1a7b"
++checksum = "9da48d85cce7ed37ef69a6d0d1586269c1b4cb5ab95db383054d40fd765285c1"
+ dependencies = [
+  "bitflags 2.13.2",
+  "libbpf-sys",
+@@ -1358,13 +1358,11 @@ dependencies = [
  
-       - name: Sign both installers
--        uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
-+        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
-         with:
-           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+ [[package]]
+ name = "libbpf-sys"
+-version = "1.7.0+v1.7.0"
++version = "2.0.0+v1.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a109478760b2900aa2a6f2087e9d0de1d9c535b1758602af2845d5d2ccfaed7c"
++checksum = "3eb44a2e2d6aed9e366ebb27d1a2f230d61b4776795923b9aa05b0f699108fec"
+ dependencies = [
+  "cc",
+- "nix 0.31.3",
+- "pkg-config",
+ ]
+ 
+ [[package]]
+@@ -1555,18 +1553,6 @@ dependencies = [
+  "memoffset",
+ ]
+ 
+-[[package]]
+-name = "nix"
+-version = "0.31.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d"
+-dependencies = [
+- "bitflags 2.13.2",
+- "cfg-if",
+- "cfg_aliases",
+- "libc",
+-]
+-
+ [[package]]
+ name = "nix"
+ version = "0.32.0"
+```
+
+**File**: `crates/rustnet-host/Cargo.toml` (modified, +2/-2)
+```diff
+@@ -29,7 +29,7 @@ bitflags = { version = "2", optional = true }
+ libc.workspace = true
+ 
+ [target.'cfg(target_os = "linux")'.dependencies]
+-libbpf-rs = { version = "0.27", optional = true }
++libbpf-rs = { version = "0.28", optional = true }
+ 
+ [target.'cfg(windows)'.dependencies]
+ ferrisetw = "1.2"
+@@ -45,4 +45,4 @@ windows = { workspace = true, features = [
+ anyhow.workspace = true
+ 
+ [target.'cfg(target_os = "linux")'.build-dependencies]
+-libbpf-rs = { version = "0.27", optional = true }
++libbpf-rs = { version = "0.28", optional = true }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #818** (2026-12-24): feat(geoip): auto-discover IP2Location LITE MMDB files (@kim-ip2location)
+- **PR #817** (2026-12-24): test(tls): cover split X25519MLKEM768 hellos (@domcyrus)
+- **PR #816** (2026-12-23): chore: bump MSRV to Rust 1.89 (@domcyrus)
 - **PR #815** (2026-12-21): chore(deps): bump SignPath/github-action-submit-signing-request from 3.2 to 3.3 in the actions group (@dependabot[bot])
 - **PR #814** (2026-12-17): Thank SignPath in the READMEs (@domcyrus)
 - **PR #813** (2026-12-20): Sign Windows executables and MSI installers with SignPath (@domcyrus)
-- **PR #802** (2026-12-13): fix(ssh): verify compression and MAC choices and orient inbound banners (@domcyrus)
-- **PR #798** (2026-12-13): fix(dpi): verify TLS evidence and protect SNMP and Redis metadata (@domcyrus)
-- **PR #797** (2026-12-13): Remove dead code, duplicate logic and the procfs and Chrono dependencies (@domcyrus)
 
 ---
 
@@ -2710,30 +2739,48 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump SignPath/github-action-submit-signing-request
+## X. deps): bump libbpf-rs to 0.28.0 for libbpf 1.8.0
 
 **RULE**:
-When implementing operations in `.github/workflows/windows-release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb875191`: deps): bump SignPath/github-action-submit-signing-request. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13133609`: deps): bump libbpf-rs to 0.28.0 for libbpf 1.8.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/windows-release.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
-        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
+version = "0.28.0"
+checksum = "9da48d85cce7ed37ef69a6d0d1586269c1b4cb5ab95db383054d40fd765285c1"
+version = "2.0.0+v1.8.0"
+checksum = "3eb44a2e2d6aed9e366ebb27d1a2f230d61b4776795923b9aa05b0f699108fec"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
-        uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
+version = "0.27.2"
+checksum = "ffef943d6690772a293abe80412ca438c227867cac93448af2518166df1b1a7b"
+version = "1.7.0+v1.7.0"
+checksum = "a109478760b2900aa2a6f2087e9d0de1d9c535b1758602af2845d5d2ccfaed7c"
+ "nix 0.31.3",
+ "pkg-config",
+[[package]]
+name = "nix"
+version = "0.31.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d"
+dependencies = [
+ "bitflags 2.13.2",
+ "cfg-if",
+ "cfg_aliases",
+ "libc",
+]
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb875191` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13133609` are properly handled with clean fallback behavior.

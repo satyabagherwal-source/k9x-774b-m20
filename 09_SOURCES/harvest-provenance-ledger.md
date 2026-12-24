@@ -21707,3 +21707,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-24T21:43:08.275Z |
 | `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `d5bc50b0` | Multi-dimensional audit evidence | 2026-12-24T21:43:24.979Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0c43ed9f` | Multi-dimensional audit evidence | 2026-12-24T21:43:39.172Z |
+| `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-24T21:56:36.771Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `13b824e3` | Multi-dimensional audit evidence | 2026-12-24T21:56:38.260Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `f0b6cdcd` | Multi-dimensional audit evidence | 2026-12-24T21:56:51.266Z |
+| `learn-dom-h-bfdb9d8c` | `project://volcengine-openviking` | `f0b6cdcd` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | 2026-12-24T21:57:29.277Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T21:21:34.550Z",
+  "updated_at": "2026-12-24T21:57:29.271Z",
   "statistics": {
-    "total_nodes": 1213,
-    "total_edges": 423,
+    "total_nodes": 1214,
+    "total_edges": 425,
     "domain_distribution": {
       "D": 576,
       "M": 1,
-      "H": 328,
+      "H": 329,
       "J": 42,
       "K": 108,
       "L": 34,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 409,
+      "CONSTRAINED_BY_ARCHITECTURE": 411,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
@@ -27037,6 +27037,30 @@
       ],
       "created_at": "2026-12-24T21:21:34.550Z",
       "updated_at": "2026-12-24T21:21:34.550Z"
+    },
+    "DOM-H-BFDB9D8C": {
+      "id": "DOM-H-BFDB9D8C",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "buckets): store multimodal memory images in user memory bucket",
+      "summary": "Prevents defects observed in production commit `887bc79b`: buckets): store multimodal memory images in user memory bucket. Unvalidated execu -> When implementing operations in `docs/en/reference/api/system-and-ops.md`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://volcengine-openviking/volcengine-openviking-learnings.md",
+        "source_version": "f0b6cdcd",
+        "observed_at": "2026-12-24T21:56:49.427Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (volcengine-openviking)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G",
+        "A"
+      ],
+      "created_at": "2026-12-24T21:57:29.271Z",
+      "updated_at": "2026-12-24T21:57:29.271Z"
     }
   },
   "edges": [
@@ -31269,6 +31293,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-63BEDD90 [D] with Domain M",
       "created_at": "2026-12-24T15:31:18.923Z"
+    },
+    {
+      "id": "EDGE-2A698B6C4E7E",
+      "sourceId": "DOM-H-BFDB9D8C",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-BFDB9D8C [H] with Domain G",
+      "created_at": "2026-12-24T21:57:29.271Z"
+    },
+    {
+      "id": "EDGE-BD36328B4317",
+      "sourceId": "DOM-H-BFDB9D8C",
+      "targetId": "NODE-A-domain-bridge-a",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-BFDB9D8C [H] with Domain A",
+      "created_at": "2026-12-24T21:57:29.271Z"
     }
   ]
 }

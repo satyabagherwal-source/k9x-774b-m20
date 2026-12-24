@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T20:55:12.484Z",
+    "lastChecked": "2026-12-24T21:56:48.207Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T20:55:12.484Z"
+    "lastVerified": "2026-12-24T21:56:48.207Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T21:43:43.598Z",
-    "lastVerified": "2026-12-24T21:43:43.598Z",
+    "lastChecked": "2026-12-24T21:56:55.109Z",
+    "lastVerified": "2026-12-24T21:56:55.109Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -149,9 +149,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-23T16:12:28.965Z",
+    "lastChecked": "2026-12-24T21:56:40.876Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-23T16:12:28.965Z"
+    "lastVerified": "2026-12-24T21:56:40.876Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -1749,12 +1749,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflesecurity/trufflehog",
+    "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T14:28:33.556Z",
-    "lastVerified": "2026-12-24T14:28:33.556Z",
+    "lastChecked": "2026-12-24T21:56:43.233Z",
+    "lastVerified": "2026-12-24T21:56:43.233Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -1763,7 +1763,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "de08ba54"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -6788,5 +6789,63 @@
     "lastChecked": "2026-12-24T21:43:16.802Z",
     "revisionIdentifier": "53c6382b",
     "lastVerified": "2026-12-24T21:43:16.802Z"
+  },
+  "domcyrus-rustnet": {
+    "name": "domcyrus/rustnet",
+    "officialUrl": "https://github.com/domcyrus/rustnet",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T21:56:36.365Z",
+    "lastVerified": "2026-12-24T21:56:36.365Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-domcyrus-rustnet",
+    "contentHash": "4027c24cb4f33e333d41b5bcf1547ba3053d99040bcff6489514f6bd6f74bbc7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
+    "name": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "officialUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T21:56:35.736Z",
+    "lastVerified": "2026-12-24T21:56:35.736Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
+    "contentHash": "7b65c995301f694bb862cfeebfb6d568f2c9b4add11ac6ce445f687dc15bfee3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "joreilly-peopleinspace": {
+    "name": "PeopleInSpace",
+    "officialUrl": "https://github.com/joreilly/PeopleInSpace",
+    "lastChecked": "2026-12-24T21:56:38.607Z",
+    "revisionIdentifier": "cf43e8f5",
+    "lastVerified": "2026-12-24T21:56:38.607Z"
+  },
+  "volcengine-openviking": {
+    "name": "volcengine/OpenViking",
+    "officialUrl": "https://github.com/volcengine/OpenViking",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-24T21:56:49.421Z",
+    "lastVerified": "2026-12-24T21:56:49.421Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "7d461121633d7d132204db9dfcc3d17941d4130a7797a76abc58fd6489d716cd",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

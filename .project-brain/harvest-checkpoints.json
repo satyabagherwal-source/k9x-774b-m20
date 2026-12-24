@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T21:43:39.187Z",
+  "last_updated": "2026-12-24T21:56:51.276Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -155,14 +155,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-      "content_hash": "be7d924680e0ceb39631547e4908e63df4e0e5faeb25d9757670469661499094",
-      "verified_at": "2026-12-19T22:58:04.774Z",
+      "content_hash": "7b65c995301f694bb862cfeebfb6d568f2c9b4add11ac6ce445f687dc15bfee3",
+      "verified_at": "2026-12-24T21:56:36.781Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T22:58:04.774Z"
+      "last_updated": "2026-12-24T21:56:36.781Z"
     },
     "LiquidAI/d1-3B": {
       "repository": "LiquidAI/d1-3B",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "dc77a03e116060f9e589ea9310b6a72dfd1969489b3ee64e73336b6798b1832d",
-      "verified_at": "2026-12-23T05:47:56.201Z",
+      "content_hash": "7d461121633d7d132204db9dfcc3d17941d4130a7797a76abc58fd6489d716cd",
+      "verified_at": "2026-12-24T21:56:51.276Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T05:47:56.201Z"
+      "last_updated": "2026-12-24T21:56:51.276Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "96813b7c6cc02f2773d53a370008475e6b9374430f50902bcee641033ea86608",
-      "verified_at": "2026-12-22T08:21:55.124Z",
+      "content_hash": "4027c24cb4f33e333d41b5bcf1547ba3053d99040bcff6489514f6bd6f74bbc7",
+      "verified_at": "2026-12-24T21:56:38.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T08:21:55.124Z"
+      "last_updated": "2026-12-24T21:56:38.269Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
