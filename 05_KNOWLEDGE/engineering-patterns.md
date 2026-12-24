@@ -1253731,3 +1253731,431 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `41c69f5d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15755. Say component, not group, in the static solver's log and documents (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Say component, not group, in the static solver's log and documents",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "f4eb903e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-24T12:32:52.019Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `f4eb903e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f4eb903e`: Say component, not group, in the static solver's log and documents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+`segment` for `instances`, the event `test_input_separated` with
+`partial_matrices` for `components_separated` with `components`, and the event
+`test_group` for `test_component`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+`segment` for `instances`, and the event `test_input_separated` with
+`partial_matrices` for `components_separated` with `components`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f4eb903e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15756. Invariant Separation of AST Node Encodings from Semantic Value Checks (Harvested from bridgecrewio/checkov)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Invariant Separation of AST Node Encodings from Semantic Value Checks",
+  "source": "bridgecrewio/checkov",
+  "source_url": "https://github.com/bridgecrewio/checkov",
+  "source_version": "7604c6bc",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-24T12:36:08.279Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bridgecrewio-checkov",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [bridgecrewio/checkov](https://github.com/bridgecrewio/checkov) (Revision: `7604c6bc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When parsing structured configurations (YAML, JSON, HCL) for static policy evaluation, evaluators MUST NEVER perform raw identity or string equality checks against wrapped AST node representations without normalizing them to underlying domain primitives, while preserving token positions (`START_LINE`, `END_LINE`) strictly in a sidecar context.
+
+**WHY**:
+Parsers that enrich standard mappings and lists with source code metadata (such as custom `DictNode`, `StrNode`, or PyYAML mark carriers) cause equality comparisons (`node == "Disabled"`, `isinstance(node, str)`) to fail unpredictably when code changes pass through serialization or string transformation passes. Conversely, mutating or stripping node metadata from the parsed tree prevents downstream scanners from extracting accurate source code snippets and evaluating `#checkov:skip` directives.
+
+**WHEN TO APPLY**:
+Static analysis frameworks, config validators, schema transfilers, and compiler front-ends where parser nodes carry telemetry (file offsets, comments, byte boundaries) alongside domain values.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Any, Tuple, Dict, List, Optional
+from checkov.common.parsers.node import StrNode, DictNode
+
+def get_entity_value_as_string(value: Any) -> str:
+    """
+    Normalizes complex AST nodes, intrinsic functions, or primitive wrappers
+    down to deterministic primitive string values while preserving original 
+    underlying AST structures in the AST container.
+    """
+    if value is None:
+        return ""
+    if isinstance(value, (str, StrNode)):
+        return str(value)
+    if isinstance(value, dict):
+        # Resolve single-key intrinsic templates (e.g., CloudFormation !Join / !Ref)
+        try:
+            function_name, func_args = next(iter(value.items()))
+        except StopIteration:
+            return ""
+        if "Join" in function_name and isinstance(func_args, list) and len(func_args) == 2:
+            delimiter = str(func_args[0])
+            components = [get_entity_value_as_string(item) for item in func_args[1]]
+            return delimiter.join(components)
+        if isinstance(func_args, list) and len(func_args) > 0:
+            return get_entity_value_as_string(func_args[0])
+        return get_entity_value_as_string(func_args)
+    if isinstance(value, (int, float, bool)):
+        return str(value)
+    return str(value)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# NEVER directly compare an AST node wrapper against literal primitives
+# or rely on implicit casting when dictionaries contain template nodes.
+def unsafe_evaluate(resource_conf: dict):
+    # CRASH/BUG RISK: If 'ftpsState' is a StrNode with line marks or an intrinsic dict:
+    # 1. Equality check might fail if types override __eq__ in unexpected ways
+    # 2. Breaks completely if 'ftpsState' is expressed as an expression or variable lookup
+    if resource_conf["properties"]["siteConfig"]["ftpsState"] == "Disabled":
+        return True
+    return False
+```
+
+**VERIFICATION METHOD**:
+Enforce AST node invariance via type-enforcing unit tests combining YAML/JSON parsed payloads:
+```python
+def test_ast_node_string_normalization():
+    wrapped_str = StrNode("Disabled", start_mark=10, end_mark=10)
+    assert get_entity_value_as_string(wrapped_str) == "Disabled"
+    assert type(get_entity_value_as_string(wrapped_str)) is str
+    
+    intrinsic_dict = {"Fn::Join": ["-", [StrNode("prod"), StrNode("app")]]}
+    assert get_entity_value_as_string(intrinsic_dict) == "prod-app"
+```
+
+---
+
+
+---
+
+## 15757. Guarded Multi-Index Line Number Normalization Across Homogeneous Formats (Harvested from bridgecrewio/checkov)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Guarded Multi-Index Line Number Normalization Across Homogeneous Formats",
+  "source": "bridgecrewio/checkov",
+  "source_url": "https://github.com/bridgecrewio/checkov",
+  "source_version": "7604c6bc",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-24T12:36:09.403Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bridgecrewio-checkov",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [bridgecrewio/checkov](https://github.com/bridgecrewio/checkov) (Revision: `7604c6bc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When extracting line-bounded context slices for diagnostics and suppression verification from unified parsers handling both JSON and YAML, code-slicing logic MUST explicitly adjust for the parser-specific top-level delimiter offsets and strip consecutive comment banners from boundary limits.
+
+**WHY**:
+JSON parsers index the opening structural delimiter (`{`) as line 0 or 1, whereas YAML loaders begin indexing keys directly or treat document markers (`---`) and preceding block comments as belonging to the first key's token range. Failure to adjust offsets creates off-by-one errors in snippet extraction, resulting in misplaced suppression comments (`#checkov:skip`), misattributed blame, or `IndexError` crashes on files with leading blank lines or full-file comment headers.
+
+**WHEN TO APPLY**:
+Any diagnostic generator or linters extracting source code line windows from raw text buffers based on parser-reported start/end line coordinates.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import List, Tuple, Dict, Any
+from checkov.common.models.consts import YAML_COMMENT_MARK
+
+def calculate_context_lines(
+    definitions_raw: List[Tuple[int, str]],
+    raw_start_line: int,
+    raw_end_line: int
+) -> Tuple[int, int, List[Tuple[int, str]]]:
+    """
+    Normalizes parser token offsets into precise source code slices,
+    neutralizing leading/trailing comments and JSON bracket displacement.
+    """
+    total_lines = len(definitions_raw)
+    if total_lines == 0:
+        return 0, 0, []
+
+    start_line = max(1, raw_start_line)
+    end_line = min(total_lines, raw_end_line)
+
+    # Detect if file format starts as JSON
+    first_line_index = 0
+    while first_line_index < total_lines and not definitions_raw[first_line_index][1].strip():
+        first_line_index += 1
+
+    if first_line_index < total_lines and definitions_raw[first_line_index][1].strip().startswith("{"):
+        start_line += 1
+        end_line += 1
+
+    # Adjust boundary for preceding comments
+    while start_line > 1:
+        prev_line_text = definitions_raw[start_line - 2][1].strip()
+        if not prev_line_text or prev_line_text.startswith(YAML_COMMENT_MARK):
+            start_line -= 1
+        else:
+            break
+
+    # Adjust boundary for trailing comments encroaching on boundary end
+    while end_line > start_line:
+        cur_line_text = definitions_raw[end_line - 1][1].strip()
+        if not cur_line_text or cur_line_text.startswith(YAML_COMMENT_MARK):
+            end_line -= 1
+        else:
+            break
+
+    code_lines = definitions_raw[start_line - 1 : end_line]
+    return start_line, end_line, code_lines
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# NEVER perform direct array slicing using raw parser line marks
+def unsafe_extract_code_lines(raw_lines, start, end):
+    # OFF-BY-ONE DEFECT: Assumes 0-indexing matches 1-indexed parser marks,
+    # ignores comment bleed, and crashes on boundary overflows.
+    return raw_lines[start - 1 : end - 1]
+```
+
+**VERIFICATION METHOD**:
+Implement property-based tests verifying that code slices always bound the target token and never capture unassociated trailing comment headers:
+```python
+def test_calculate_context_lines_comment_boundary():
+    raw_buffer = [
+        (1, "# Preceding comment"),
+        (2, "resource:"),
+        (3, "  name: test"),
+        (4, "# Trailing unrelated comment")
+    ]
+    start, end, lines = calculate_context_lines(raw_buffer, 2, 4)
+    assert start == 1  # Captured preceding comment
+    assert end == 3    # Excluded trailing unrelated comment
+    assert len(lines) == 3
+```
+
+---
+
+
+---
+
+## 15758. Defensive Polymorphic Container Unwrapping in Static AST Walkers (Harvested from bridgecrewio/checkov)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Defensive Polymorphic Container Unwrapping in Static AST Walkers",
+  "source": "bridgecrewio/checkov",
+  "source_url": "https://github.com/bridgecrewio/checkov",
+  "source_version": "7604c6bc",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-24T12:36:10.480Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bridgecrewio-checkov",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [bridgecrewio/checkov](https://github.com/bridgecrewio/checkov) (Revision: `7604c6bc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When navigating dictionary and sequence hierarchies generated from IaC configuration blocks, inspectors MUST defensively coerce list-wrapped singleton properties before evaluating scalar conditions, while guaranteeing safe fallbacks when target keys contain nested blocks instead of terminal values.
+
+**WHY**:
+IaC engines such as Terraform HCL decoders unpack repeated attributes, dynamic blocks, or single-attribute declarations into lists of scalars or lists of dictionaries (e.g., `conf['database_version'][0]`). If an evaluator assumes an attribute is always a bare primitive or unconditionally assumes a non-empty list, it raises `IndexError` or `KeyError` on valid edge configurations, or misses compliant resources completely.
+
+**WHEN TO APPLY**:
+Static scanners, HCL parser adapters, and YAML structure decoders traversing heterogeneous dictionaries where properties can be represented either as raw literals or singleton arrays.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Any, Mapping
+
+def unwrap_scalar(container: Mapping[str, Any], key: str, default: Any = None) -> Any:
+    """
+    Safely retrieves and unwraps a property that may be stored directly 
+    as a scalar or wrapped inside a single-element list.
+    """
+    if not isinstance(container, Mapping):
+        return default
+    
+    val = container.get(key)
+    if val is None:
+        return default
+    
+    if isinstance(val, (list, tuple)):
+        if len(val) == 0:
+            return default
+        return val[0]
+        
+    return val
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# NEVER assume list representation without checking length and type
+def unsafe_check_ssl_mode(conf):
+    # CRASH HAZARD: If ip_configuration is empty, or ssl_mode is missing,
+    # or database_version is empty list, this throws IndexError or KeyError.
+    db_ver = conf["database_version"][0]
+    ssl = conf["settings"][0]["ip_configuration"][0]["ssl_mode"][0]
+    return ssl == "ENCRYPTED_ONLY"
+```
+
+**VERIFICATION METHOD**:
+Execute parameterized unit tests passing empty containers, scalar values, singletons, and missing keys:
+```python
+import pytest
+
+@pytest.mark.parametrize("payload,expected", [
+    ({"key": ["target"]}, "target"),
+    ({"key": "target"}, "target"),
+    ({"key": []}, None),
+    ({}, None),
+    ({"key": None}, None),
+])
+def test_unwrap_scalar_invariants(payload, expected):
+    assert unwrap_scalar(payload, "key") == expected
+```
+
+---

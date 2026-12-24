@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T12:09:13.609Z",
+  "last_updated": "2026-12-24T12:37:05.932Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "8a03304ae94f7303787a1be7f1a4251f678d13c2a220918800e9f2324c55b77c",
-      "verified_at": "2026-12-24T11:03:18.731Z",
+      "content_hash": "66549bdc1bca25d5c53d7ecb9e98198dedfed0ac96969070bb42a1295dee0e53",
+      "verified_at": "2026-12-24T12:32:53.222Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T11:03:18.731Z"
+      "last_updated": "2026-12-24T12:32:53.222Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7791,14 +7791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bridgecrewio-checkov",
-      "content_hash": "5264ae487078bae78d266c96667151d1bbd8fe18f7bb7963a917e57ba431bc70",
-      "verified_at": "2026-12-13T23:47:20.686Z",
+      "content_hash": "f3555f8bc688783b2f4cd7f0ee3da10325d4a5d8ba582023685e8ab1fb778e7a",
+      "verified_at": "2026-12-24T12:36:11.698Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T23:47:20.686Z"
+      "last_updated": "2026-12-24T12:36:11.698Z"
     },
     "apache/zookeeper": {
       "repository": "apache/zookeeper",
@@ -21591,14 +21591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1",
-      "content_hash": "ee73177802c3f9d1d8abd73befd4bb4e7d496f4413e096f6192d088b8adc4a63",
-      "verified_at": "2026-12-19T14:36:32.035Z",
+      "content_hash": "80a8dd0fc7edd608c705a4f49aca374f7c06413780b3bbc84a1859cf35552398",
+      "verified_at": "2026-12-24T12:37:05.932Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T14:36:32.035Z"
+      "last_updated": "2026-12-24T12:37:05.932Z"
     },
     "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",

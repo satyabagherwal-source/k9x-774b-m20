@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-HIO8",
-    "timestamp": "2026-12-22T15:14:43.016Z",
-    "repository": "LiquidAI/LFM3-Audio-2B",
-    "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
-    "contentHash": "9e69b44767e52cb1a7859f8daa9d9adcb58bd5ed41124482e4973e653306ee78",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-HS1K",
-    "timestamp": "2026-12-22T15:14:55.160Z",
-    "repository": "moby/buildkit",
-    "learningId": "learn-github-moby-buildkit",
-    "contentHash": "9c09d1a534621f36fdc8177d27280013bb94bc08cd286bd7b811be321bbadb2c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-VUZB",
-    "timestamp": "2026-12-22T15:25:52.151Z",
-    "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-    "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-    "contentHash": "871eedcac1274ecd136fc60d3fac48a689cdedb4ebaa051cffd326d4df771172",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-VWYA",
     "timestamp": "2026-12-22T15:25:54.706Z",
     "repository": "agent-of-empires/agent-of-empires",
@@ -7492,6 +7447,51 @@
     "contentHash": "c3c80cf60e4756e93316e73545484a16391b12231a266f59427bea94df10fd2d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-L3V6",
+    "timestamp": "2026-12-24T12:32:53.202Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "66549bdc1bca25d5c53d7ecb9e98198dedfed0ac96969070bb42a1295dee0e53",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-PD0G",
+    "timestamp": "2026-12-24T12:36:11.680Z",
+    "repository": "bridgecrewio/checkov",
+    "learningId": "learn-github-bridgecrewio-checkov",
+    "contentHash": "f3555f8bc688783b2f4cd7f0ee3da10325d4a5d8ba582023685e8ab1fb778e7a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-QIUX",
+    "timestamp": "2026-12-24T12:37:05.913Z",
+    "repository": "Aleph-Alpha/Bienenelfe-1",
+    "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
+    "contentHash": "80a8dd0fc7edd608c705a4f49aca374f7c06413780b3bbc84a1859cf35552398",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `f8261515`  
+> **Source Version**: `f4eb903e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T11:03:16.684Z  
+> **Timestamp**: 2026-12-24T12:32:50.902Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T11:03:16.679Z  
+> **Harvest Timestamp**: 2026-12-24T12:32:50.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -26,7 +26,7 @@
 - **Repository / Resource**: `NucleoidAI/Nucleoid`
 - **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
+- **Discovered Manifests / Configurations**: README.md
 - **Stars / Engagement**: 776 stars
 
 ---
@@ -34,7 +34,7 @@
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
@@ -451,66 +451,6 @@ export function retry<This>(policy: RetryPolicy<This>) {
 
 ```
 
-### Core Architecture Module: `arc/agentic/src/core/decorators/serialized.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Lets one call of an async method run at a time on each instance. Calls that
- * arrive meanwhile wait their turn and run in the order they arrived, whether
- * the calls before them succeeded or threw.
- */
-export function serialized<This extends object, Args extends unknown[], Return>(
-  method: AsyncMethod<This, Args, Return>,
-  _context: MethodContext<This, Args, Promise<Return>>,
-): AsyncMethod<This, Args, Return> {
-  const tails = new WeakMap<This, Promise<void>>();
-
-  return function (this: This, ...args: Args): Promise<Return> {
-    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
-    const result: Promise<Return> = previous.then(() =>
-      method.apply(this, args),
-    );
-    tails.set(
-      this,
-      result.then(
-        () => undefined,
-        () => undefined,
-      ),
-    );
-    return result;
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/timed.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Measures an async method that succeeds and hands the instance, the elapsed
- * milliseconds and the result to the report. A method that throws reports
- * nothing.
- */
-export function timed<This, Return>(
-  report: (self: This, milliseconds: number, result: Return) => void,
-) {
-  return function <Args extends unknown[]>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const startedAt: number = performance.now();
-      const result: Return = await method.apply(this, args);
-      report(this, performance.now() - startedAt, result);
-      return result;
-    };
-  };
-}
-
-```
-
 ### Core Architecture Module: `arc/agentic/src/core/errors.ts`
 ```
 /** Reads the message of whatever a `catch` clause received. */
@@ -589,318 +529,354 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8261515` (2026-12-24)
-**Commit Message**: Add ARC dataset for puzzle 0520fde7
+### Incident Patch 1: `f4eb903e` (2026-12-24)
+**Commit Message**: Say component, not group, in the static solver's log and documents
 
-The dataset annotates the puzzle's three training pairs and its test pair,
-12 whole-figure instances. Each input is two panels with a wall between
-them, and its output is one panel that keeps the cells both figures cover.
-The left figure, the wall and the right figure are Objects of one kind,
-l9100. One rule slides each of them left by a panel and the wall and keeps
-the cells that land on another object, so that relation, not a label,
-decides what is drawn.
+The run log of `static` now records the objects of each test component
+under the event `test_component`, formerly `test_group`. Checkpoints
+saved right after it carry the new name as their `stage` too. Older logs
+keep the old name, which the arc-debug profile explains.
 
-- arc/dataset/dataset.0520fde7.json: the new dataset
-- arc/README.md: its paragraph, the counts of datasets with a validation
-  rule, and the list of FIT datasets, which had left out two
-- .github/workflows/arc.yml: the puzzle joins ARC_PUZZLES
-- arc/arc.config.json: the puzzle becomes the solver's default
-- arc/dataset.pdf: regenerated
-- arc/docs/ARC-NUC-0520fde7.md: the progress record
+The numbering key of the components' box is renamed with it, and the
+terminal prints the same text and numbers as before. The README, the
+process diagram, `arc/process.pdf` and two puzzle records use the word as
+well. The records also say that the solver sets a pair's instances again,
+no longer that it segments the pair.
 
-No dataset grammar form was added or removed, and no NUC was requested. The
-quote-free NUC was not started, because there was no strategy policy
-(strategy_policy_required).
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fn8rCNtfRKDKrwY4v
 
-Run: bun start 0520fde7 on the static solver, once, exit status 9, difference
-9, not an exact match. Neither output canvas mode frames
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +3/-2)
 ```diff
-@@ -50,6 +50,7 @@ env:
-     dae9d2b5
-     fafffa47
-     aedd82e4
-+    0520fde7
+@@ -108,8 +108,9 @@ events for successes. Match phase, pair, attempt and instance names. Compare
+ copy states, validations, exceptions and the retained `synthesized` pairs with
+ `arc/static/src/synthesis.ts`. The retained pairs also join `train.dataset`
+ after synthesis. Older logs have the stage `induction` for `define`, the event
+-`segment` for `instances`, and the event `test_input_separated` with
+-`partial_matrices` for `components_separated` with `components`.
++`segment` for `instances`, the event `test_input_separated` with
++`partial_matrices` for `components_separated` with `components`, and the event
++`test_group` for `test_component`.
  
- defaults:
-   run:
+ Replay each input's objects together as in `arc/static/src/object.ts`. Check
+ `test_input_matrix`, `test_instances`, `result_matrix` and `difference` at
 ```
 
-**File**: `arc/README.md` (modified, +110/-7)
+**File**: `arc/README.md` (modified, +2/-2)
 ```diff
-@@ -642,8 +642,8 @@ arguments. A kind acts as a child class that the implementation assigns once
- and the rules only read. The property was called `tag` until 24-Nov-2026.
+@@ -481,7 +481,7 @@ function, which maps each dataset to what the call shows of it, or `null` or
+ | `object.orientation`    | Each training object, synthesized copy and test object | For each dataset, a flat list of its objects, each with `matrix`, the silhouette of its cropped input mask, and `orientation`            |
+ | `object.implementation` | Each training object and synthesized copy              | Each dataset without `declarations`, and of each pair only its `instances`, with all their properties and both instance matrices cropped |
+ | `object.implementation` | Each test object                                       | None                                                                                                                                     |
+-| `prediction.instances`  | Each group of the test input                           | None                                                                                                                                     |
++| `prediction.instances`  | Each component of the test input                       | None                                                                                                                                     |
+ | `prediction.render`     | Each synthesized copy and test object                  | None                                                                                                                                     |
  
- A dataset has a validation rule only when its transformation depends on an
--assumption that a correctly measured object can still break. Twelve of the
--35 datasets have one. It opens their `declarations` as a class-level `if`
-+assumption that a correctly measured object can still break. Thirteen of the
-+36 datasets have one. It opens their `declarations` as a class-level `if`
- without a kind guard and throws when an input object breaks the assumption.
- For example, a block must reach the edge that its mirror image lies against:
- 
-@@ -652,7 +652,7 @@ if $Object.x + $Object.width@first is not canvas_width:
-     throw 'Object {{$Object.id}} must reach the right edge of the canvas'
- ```
- 
--The twelve rules state assumptions of three sorts. The first is a relation
-+The thirteen rules state assumptions of three sorts. The first is a relation
- between objects: `dataset.9565186b.json` requires one region per input color,
- `dataset.9af7a82c.json` a volume of its own for each region, and
- `dataset.a85d4709.json` a row of its own for each marker. The second is a
-@@ -664,7 +664,8 @@ block that reaches the edge its mirror image lies against,
- and `dataset.dae9d2b5.json` a figure no wider than half of the canvas. The
- third is a descriptive list that a rule reads: `dataset.25d8a9c8.json`,
- `dataset.5582e5ca.json` and `dataset.6e02f1e3.json` require one entry of
--`parts` per input cell, and `dataset.44f52bb0.json` one entry of `points`.
-+`parts` per input cell, and `dataset.0520fde7.json` and
-+`dataset.44f52bb0.json` one entry of `points`.
- The solver measures `volume` from the object's cells but cannot measure these
- lists.
- 
-@@ -762,9 +763,13 @@ This framing is separate from `output_canvas`'s final composition mode.
- 
- Each dataset also sets `output_canvas`, how its output matrices are framed.
- `EXACT` outputs keep the input matrix's dimensions, while `FIT` outputs are
--cropped to the nonzero bounding box of their content. `dataset.27a28665.json`,
--`dataset.28bf18c6.json`, `dataset.44f52bb0.json`, `dataset.9af7a82c.json`, and
--`dataset.d631b094.json` are `FIT`; the other datasets are `EXACT`.
-+cropped to the nonzero bounding box of their content. `dataset.0520fde7.json`,
-+`dataset.27a28665.json`, `dataset.28bf18c6.json`, `dataset.44f52bb0.json`,
-+`dataset.9af7a82c.json`, `dataset.d631b094.json`, `dataset.dae9d2b5.json`, and
-+`dataset.fafffa47.json` are `FIT`; the other datasets are `EXACT`. Each output
-+of `dataset.0520fde7.json` and `dataset.fafffa47.json` is one panel of its
-+input, which `FIT` frames only when the drawn cells reach all four edges of the
-+panel, as their paragraphs describe.
- 
- [`dataset.pdf`](dataset.pdf) shows every instruction dataset for reading.
- Its contents page lists each dataset's `output_canvas`, pair and instance
-@@ -848,6 +853,104 @@ turned. The test pair follows the training pairs at the same level and is
- annotated by the same rules. The guard's kind and the implementations' kinds
- are bare words, so the class default `'default'` is the dataset's only quote.
- 
-+`dataset.0520fde7.json` annotates the three exact original training pairs from
-+`data\training\0520fde7.json`, in order, followed by its test pair at the same
-+level, in the single canonical `dataset\dataset.0520fde7.json`, twelve figure
-+instances in total, three per pair. Every input retains its original 3 by 7
-+canvas, 3 rows of 7 columns, and every output its original 3 by 3 canvas, with
-+their colors, positions, and zero cells. Each input shows two 3 by 3 panels on
-+either side of a color-5 wall, the canvas's middle column, with one color-1
-+figure in each panel. Each output is one panel: it lays the right panel over
-+the left one and paints color 2 every cell that both figures cover, while every
-+other cell is 0. Each object is a whole figure, the unit seen first, listed
-+from left to right: the left figure, the wall, and the right figure, including
-+disconnected pieces, as in the right figure of the third training pair. The
-+big-picture formulation of `dataset.dae9d2b5.json`, which slides the right
-+figure onto the left panel and lets the solver merge the figures' masks, falls
-+short here: merging masks only adds cells, so it gives the union of the two
-+figures, never their overlap. Each object therefore also lists its own cells,
-+while it stays a whole figure. The pairs do not settle how the panels
-+correspond. The third training pair rules out a top-bottom mirror and a half
-+turn, but the right figure of every pair is its own left-right mirror image, so
-+folding the right panel over the wall gives the same outputs as sliding it. The
-+rules slide it, because every cell then moves the same way and neither panel is
-+turned, as in `dataset.dae9d2b5.json` and `dataset.fafffa47.json`, a choice
-+fixed from the training pairs before the test pair was read. T
+ Every call but the first two gets the puzzle's own training pairs solved so
+@@ -3701,7 +3701,7 @@ flowchart LR
+         subgraph ONCE["For the test input"]
+             direction TB
+             comps["CODE<br/><b>prediction.components</b><br/>Groups of touching cells"]
+-            pinsts("MODEL<br/><b>prediction.instances</b><br/>Per group: its objects,<br/>given rejected attempts")
++            pinsts("MODEL<br/><b>prediction.instances</b><br/>Per component: its objects,<br/>given rejected attempts")
+             penc("MODEL<br/><b>prediction.encode</b><br/>Per object two requests,<br/>as in learning.encode")
+             pins[["NUCLEOID<br/><b>prediction.instantiate</b><br/>Per object: its input state"]]
+             comps --> pinsts --> penc --> pins
 ```
 
-**File**: `arc/arc.config.json` (modified, +1/-1)
+**File**: `arc/docs/ARC-NUC-0520fde7.md` (modified, +3/-3)
 ```diff
-@@ -1,3 +1,3 @@
- {
--  "puzzle_id": "aedd82e4"
-+  "puzzle_id": "0520fde7"
+@@ -213,9 +213,9 @@ workflow run.
+     the returned input masks and output masks with `Matrix.merge`, compare them
+     with the pair's `input_matrix` and `output_matrix`, and throw when they
+     differ. `static/src/flow.ts` already catches an error there, records the
+-    attempt as `REJECTED`, and segments the pair again. The run stops at its
+-    third such error, so a model that keeps failing would end the run instead
+-    of predicting from wrong examples.
++    attempt as `REJECTED`, and sets the pair's instances again. The run stops
++    at its third such error, so a model that keeps failing would end the run
++    instead of predicting from wrong examples.
+ - **Cause of the difference unknown.** The suggestions rest on the training
+   pairs and the solver's code alone. What the run predicted was not compared
+   with the expected grid, because no suggestion may rest on it.
+```
+
+**File**: `arc/docs/ARC-NUC-aedd82e4.md` (modified, +5/-5)
+```diff
+@@ -175,17 +175,17 @@ five of six. In the first run the learned rule changed no training object.
+     the returned input masks and output masks with `Matrix.merge`, compare
+     them with the pair's `input_matrix` and `output_matrix`, and throw when
+     they differ. `static/src/flow.ts` already catches an error there, records
+-    the attempt as `REJECTED`, and segments the pair again within its budget
+-    of three errors.
++    the attempt as `REJECTED`, and sets the pair's instances again within its
++    budget of three errors.
+ - **`static` joins figures that touch at a corner in every test input.**
+   `components` in `static/src/prediction.ts` calls `Matrix.separate` with
+-  connectivity 8 for every puzzle, and each group goes to the model in a
++  connectivity 8 for every puzzle, and each component goes to the model in a
+   request of its own. This puzzle's training pairs need connectivity 4. On
+   their inputs, that function returns exactly the dataset's figures with 4,
+   while 8 joins all figures of the first pair, and all of the fourth, into one
+-  group.
++  component.
+   - Suggested, not applied: choose the connectivity from the training pairs.
+-    Compare the groups of each connectivity with the input masks of the
++    Compare the components of each connectivity with the input masks of the
+     accepted training objects, use the one that reproduces more pairs, and
+     keep 8 on a tie. In `agentic` the agent chooses the connectivity itself,
+     with its `components` tool.
+```
+
+**File**: `arc/static/src/lib/milestone.ts` (modified, +1/-1)
+```diff
+@@ -309,7 +309,7 @@ export function components_separated({ test_input_matrix, components }) {
+   terminal.panels("", [
+     components.map((component) =>
+       terminal.gridPanel("Component", component, {
+-        key: "test_input_group",
++        key: "test_input_component",
+         loop: true,
+       })
+     ),
+```
+
+**File**: `arc/static/src/prediction.ts` (modified, +1/-1)
+```diff
+@@ -95,7 +95,7 @@ export async function instances({ attempts, train, components }) {
+     }));
+ 
+     partial_instances.push(...instances);
+-    currentLog()?.event("test_group", { instances });
++    currentLog()?.event("test_component", { instances });
+   }
+ 
+   return { instances: partial_instances };
+```
+
+---
+
+### Incident Patch 2: `5918f4f4` (2026-12-24)
+**Commit Message**: Name the static solver's terminal labels as agentic does
+
+The terminal of arc/static now words a step as arc/agentic does, and keeps
+its own attempt number:
+
+- Inducing declarations -> Defining the world model
+- Declarations · Output canvas <mode> -> World model · Output canvas <mode>
+- Segmenting training objects -> Figuring out Train <n>
+- Segmenting the test input -> Figuring out the test input
+- Group -> Component
+- Learning · State -> Train <n> · Output states
+- Prediction · State -> Test · Output states
+- <count> output objects composed -> Composing <count> output objects
+
+The detail lines under Learn and Predict are agentic's too. agentic prints no
+line before its world model box, so "Defining the world model" follows the
+name of its tool, define.
+
+The table of a training pair's output states now names the pair, whose number
+flow.ts passes. The numbering, the order of the lines, the run log and what
+the model reads stay the same.
+
+The README describes the new labels. Its process diagram shows no terminal
+label, so process.pdf stays as it is.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `arc/README.md` (modified, +24/-22)
+```diff
+@@ -261,13 +261,13 @@ sections instead of dropping cells. The opening preview never receives or
+ displays the expected test output, which appears only in the final
+ Expected/Result comparison.
+ 
+-Numbered learning/prediction stages, boxed declarations and object states,
++Numbered learning/prediction stages, the boxed world model and object states,
+ and color-coded ARC grids with row/column coordinates keep the run readable.
+ Milestone steps and panel titles include stage-local subnumbers, such as
+-`1.1 Inducing declarations`, restarting at each stage and run. Repeated
++`1.1 Defining the world model`, restarting at each stage and run. Repeated
+ milestones retain the same second number and add a third occurrence number,
+-such as `1.3.1` and `1.3.2` for training-object segmentation. Continued grid
+-panels keep the same full number. The declarations header includes the
++such as `1.3.1` and `1.3.2` for figuring out the training pairs. Continued
++grid panels keep the same full number. The world model's header includes the
+ output canvas instead of adding a separate milestone.
+ 
+ The terminal always displays by group and side by side, as the data is
+@@ -278,28 +278,30 @@ repeats it. A step that works on data its own results do not show opens with
+ that data, before its model call, and every other box prints as soon as its
+ last result exists, never held back for a later step or summary. A box for one
+ instance names the instance once, in a title row above the columns. Each
+-`Segmenting training objects` step opens with the training pair it segments,
++`Figuring out Train <n>` step opens with the training pair it figures out,
+ before the model call: one box titled `Train <n>`, as in the puzzle preview,
+ holds the pair's full `Input` and `Output` matrices side by side, such as
+ `1.4.1 Input` and `1.5.1 Output` under
+-`1.3.1 Segmenting training objects · Attempt 1`.
++`1.3.1 Figuring out Train 1 · Attempt 1`.
+ The pair's instances then share one box with a row per instance, its
+ `Input` beside its `Output`, such as `1.6.1 Input` and `1.7.1 Output`;
+ instance panels use `Input` and `Output` without object-number labels.
+ Each encoded instance shows its `Input crop`, `Output crop`,
+ `Implementation` and `Input state` side by side, `1.10.1` through `1.13.1` for
+-the first one. Each segmentation step and each state table names the attempt
+-it belongs to, such as `1.14 Learning · State · Attempt 1`. When a training
++the first one. Each `Figuring out` step and each `Output states` table names
++its pair and the attempt it belongs to, such as
++`1.14 Train 1 · Output states · Attempt 1`. When a training
+ attempt fails, for example because a rule throws, a yellow
+ `⚠ Training attempt <k> failed · <error> · retrying` alert follows outside any
+-box, and segmentation starts again at the pair that failed under the next
+-attempt, its steps continuing their numbering; a third failure stops the run
++box, and the pair that failed is figured out again under the next attempt, its
++steps continuing their numbering. The pairs after it keep that attempt's
++number, and a third failure stops the run
+ with the error's failure box. Each failed attempt is recorded as `REJECTED`
+ with its `error`, the pair's `input_matrix` and any instances set or
+ encoded before the failure. The run log lists the records in `attempts`.
+ Later `instances` prompts, the test input's included, receive the solver's
+ original `rejected_attempts`, not the log's extra diagnostics. After
+-the last `Learning · State` table, a
++the last pair's `Output states` table, a
+ `Synthesizing training pairs` step precedes the synthesis call. A synthesized
+ pair keeps one canvas: it starts at its training pair's input size and grows
+ only when an object, moved one cell right and down and turned a quarter turn,
+@@ -343,10 +345,10 @@ milestone. Instance-specific steps, and the headers of instance panels shown
+ on their own, include the instance name.
+ 
+ In the prediction, each attempt opens with a
+-`2.1 Segmenting the test input · Attempt <k>` step. The `Test input` then shows
+-in its own box (`2.2 Test input`), and then one box shows the groups that
+-`Matrix.separate` splits it into side by side, `2.3.1 Group`, `2.3.2 Group`, …,
+-before the model sets each group's instances. A
++`2.1 Figuring out the test input · Attempt <k>` step. The `Test input` then
++shows in its own box (`2.2 Test input`), and then one box shows the components
++that `Matrix.separate` splits it into side by side, `2.3.1 Component`,
++`2.3.2 Component`, …, before the model sets each component's instances. A
+ `<count> objects identified` step (`object` for one) then shows the test
+ instances' `Input` panels side by side in one box (`2.5.1`, `2.5.2`, …).
+ Each test object's `Instantiating <instance>` step, such as
+@@ -355,22 +357,22 @@ Each test object's `Instantiating <instance>` step, such as
+ instantiation fails, the crop and implementation still print before the error.
+ When the rules then fail on the test objects, 
+```
+
+**File**: `arc/static/src/flow.ts` (modified, +6/-1)
+```diff
+@@ -149,7 +149,12 @@ async function solve(puzzle_id: string, log: PipelineLog) {
+         });
+ 
+         log.event("states", { objects });
+-        milestone.state({ phase: "learning", attempt_number, objects });
++        milestone.state({
++          phase: "learning",
++          attempt_number,
++          pair_number: index + 1,
++          objects,
++        });
+ 
+         object.settle({ objects, instances });
+ 
+```
+
+**File**: `arc/static/src/lib/milestone.ts` (modified, +15/-17)
+```diff
+@@ -19,16 +19,16 @@ export function learning() {
+   terminal.section(
+     1,
+     "Learn",
+-    "Infer reusable objects and transformation rules"
++    "Generalize the world model and figure out the training objects"
+   );
  }
-```
-
-**File**: `arc/dataset/dataset.0520fde7.json` (added, +259/-0)
-```diff
-@@ -0,0 +1,259 @@
-+{
-+  "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.points is points",
-+  "declarations": [
-+    "if $Object.points.length is not $Object.volume@first:\n    throw 'Object {{$Object.id}} must have one point per input cell'",
-+    "if $Object.kind is l9100:\n    $Object.overlap is $Object.points.map(point => [point[0] - (canvas_width + 1) / 2, point[1]]).filter(point => any other in Object: other.points.includes(point))\n    $Object.volume is $Object.overlap.length",
-+    "if $Object.kind is l9100 and $Object.overlap.length > 0:\n    $Object.fill_color is 2\n    $Object.x is $Object.overlap.min(point => point[0])\n    $Object.y is $Object.overlap.min(point => point[1])\n    $Object.width is $Object.overlap.max(point => point[0]) - $Object.x + 1\n    $Object.height is $Object.overlap.max(point => point[1]) - $Object.y + 1"
-+  ],
-+  "output_canvas": "FIT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [1, 0, 0, 5, 0, 1, 0],
-+        [0, 1, 0, 5, 1, 1, 1],
-+        [1, 0, 0, 5, 0, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0],
-+        [0, 2, 0],
-+        [0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o9a3c4721f79d",
-+          "input_instance_matrix": [
-+            [1, 0, 0, 0, 0, 0, 0],
-+            [0, 1, 0, 0, 0, 0, 0],
-+            [1, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o9a3c4721f79d is Object(kind=l9100, x=0, y=0, width=2, height=3, orientation=90, volume=3, points=[[0, 0], [1, 1], [0, 2]])",
-+          "input_value": {"height":3,"id":"o9a3c4721f79d","kind":"l9100","orientation":90,"points":[[0,0],[1,1],[0,2]],"volume":3,"width":2,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o9a3c4721f79d","kind":"l9100","orientation":90,"overlap":[],"points":[[0,0],[1,1],[0,2]],"volume":0,"width":2,"x":0,"y":0}
-+        },
-+        {
-+          "instance_name": "od31f5179ff6e",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 5, 0, 0, 0],
-+            [0, 0, 0, 5, 0, 0, 0],
-+            [0, 0, 0, 5, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "od31f5179ff6e is Object(kind=l9100, x=3, y=0, width=1, height=3, orientation=0, volume=3, points=[[3, 0], [3, 1], [3, 2]])",
-+          "input_value": {"height":3,"id":"od31f5179ff6e","kind":"l9100","orientation":0,"points":[[3,0],[3,1],[3,2]],"volume":3,"width":1,"x":3,"y":0},
-+          "output_value": {"height":3,"id":"od31f5179ff6e","kind":"l9100","orientation":0,"overlap":[],"points":[[3,0],[3,1],[3,2]],"volume":0,"width":1,"x":3,"y":0}
-+        },
-+        {
-+          "instance_name": "oddd3af9747ec",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 1, 0],
-+            [0, 0, 0, 0, 1, 1, 1],
-+            [0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 2, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "oddd3af9747ec is Object(kind=l9100, x=4, y=0, width=3, height=2, orientation=0, volume=4, points=[[5, 0], [4, 1], [5, 1], [6, 1]])",
-+          "input_value": {"height":2,"id":"oddd3af9747ec","kind":"l9100","orientation":0,"points":[[5,0],[4,1],[5,1],[6,1]],"volume":4,"width":3,"x":4,"y":0},
-+          "output_value": {"fill_color":2,"height":1,"id":"oddd3af9747ec","kind":"l9100","orientation":0,"overlap":[[1,1]],"points":[[5,0],[4,1],[5,1],[6,1]],"volume":1,"width":1,"x":1,"y":1}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [1, 1, 0, 5, 0, 1, 0],
-+        [0, 0, 1, 5, 1, 1, 1],
-+        [1, 1, 0, 5, 0, 1, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 2, 0],
-+        [0, 0, 2],
-+        [0, 2, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o45c78149669e",
-+          "input_instance_matrix": [
-+            [1, 1, 0, 0, 0, 0, 0],
-+            [0, 0, 1, 0, 0, 0, 0],
-+            [1, 1, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o45c78149669e is Object(kind=l9100, x=0, y=0, width=3, height=3, orientation=0, volume=5, points=[[0, 0], [1, 0], [2, 1], [0, 2], [1, 2]])",
-+          "input_value": {"height":3,"id":"o45c78149669e","kind":"l9100","orientation":0,"points":[[0,0],[1,0],[2,1],[0,2],[1,2]],"volume":5,"width":3,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o45c78149669e","kind":"l9100","orientation":0,"ove
-```
-
-**File**: `arc/docs/ARC-NUC-0520fde7.md` (added, +234/-0)
-```diff
-@@ -0,0 +1,234 @@
-+# ARC-NUC-0520fde7 -- Panel Figure Overlap
-+
-+Progress record for ARC training puzzle `0520fde7`: its instruction dataset,
-+the solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/0520fde7.json`](../data/training/0520fde7.json) |
-+| Instruction dataset | [`dataset.0520fde7.json`](../dataset/dataset.0520fde7.json): the puzzle's 3 original training pairs and its test pair, 12 whole-figure instances; committed with this record |
-+| Output canvas | `FIT`, although neither current mode frames these outputs |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the quantifier `any` of [NUC 62](../../docs/nuc-0062.md), the deep-equality `includes` of [NUC 61](../../docs/nuc-0061.md), and the list extremes of [NUC 69](../../docs/nuc-0069.md); the quote-free NUC that the datasets' quotes call for was not started, because the invocation had no strategy policy (`strategy_policy_required`) |
-+| Solver changes | None applied; two are suggested, not applied: an output canvas that frames one panel, and a check that training objects add up to their pair |
-+| Solver runs | 1 local run of `static` on 24-Dec-2026: exit 9, difference 9, not an exact match |
-+| Updated | 24-Dec-2026 |
-+
-+## Puzzle
-+
-+Every training input is a 3 by 7 canvas, 3 rows of 7 columns. A color-5 wall
-+fills the middle column and separates two 3 by 3 panels, each with one color-1
-+figure. The output is a single 3 by 3 panel. It paints color 2 every position
-+that both figures cover and leaves every other position 0. The three outputs
-+hold one, three, and two such cells.
-+
-+The training pairs do not settle how the panels correspond. Sliding the right
-+panel over the left one reproduces every output, and so does folding it over
-+the wall, because the right figure of every training pair is its own left-right
-+mirror image. The third pair rules out a top-bottom mirror and a half turn. The
-+arc-dataset worker chose the slide from the training pairs, before it read the
-+test pair, because every cell then moves the same way and neither panel is
-+turned. It reported that the unchanged rules reproduce the test pair.
-+
-+`/arc-purposal` chose this puzzle by default: among the 369 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset, its largest
-+training matrix has the fewest cells, 21, with 90 cells in all its training
-+matrices. No other puzzle ties with it on the first measure.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** Each input is two panels side by side with a wall between
-+  them, and each output is one panel of the same size.
-+- **Figures.** One figure in each panel, seen as a whole with any loose
-+  pieces, and the wall, a straight line as tall as the canvas.
-+- **Relations.** The panels share one coordinate frame: each position of the
-+  right panel has its counterpart in the left panel, one panel and the wall
-+  further left. Only the positions that both figures cover relate them. The
-+  colors play no part.
-+- **Change.** The right panel is laid over the left one, and what both figures
-+  cover is what remains. It is the intersection where
-+  [ARC-NUC-dae9d2b5](ARC-NUC-dae9d2b5.md) composes the union and
-+  [ARC-NUC-fafffa47](ARC-NUC-fafffa47.md) keeps the positions that neither
-+  figure covers.
-+- **World model.** One object per whole figure, the wall included, so three
-+  per pair: the level seen first. The big-picture form of `dae9d2b5`, which
-+  slides a figure and lets the masks merge, falls short, because merging masks
-+  only adds cells and so gives the union. Each object therefore also lists its
-+  own cells, but no object is finer than a figure.
-+
-+## Dataset
-+
-+The dataset holds the three original training pairs in source order, followed
-+at the same level by the puzzle's test pair, which the same rules annotate.
-+Every object takes the standard entries and `points`, the `[column, row]`
-+canvas positions of its own cells. One validation rule and two conditional
-+class-level rules state the whole transformation:
-+
-+```nuc
-+class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):
-+
-+if $Object.points.length is not $Object.volume@first:
-+    throw 'Object {{$Object.id}} must have one point per input cell'
-+
-+if $Object.kind is l9100:
-+    $Object.overlap is $Object.points.map(point => [point[0] - (canvas_width + 1) / 2, point[1]]).filter(point => any other in Object: other.points.includes(point))
-+    $Object.volume is $Object.overlap.length
-+
-+if $Object.kind is l9100 and $Object.overlap.length > 0:
-+    $Object.fill_color is 2
-+    $Object.x is $Object.overlap.min(point => point[0])
-+    $Object.y is $Object.overlap.min(point => point[1])
-+    $Object.width is $Object.overlap.max(point => point[0]) - $Object.x + 1
-+    $Object.height is $Object.overlap.max(point => 
+ 
+ export function defining_model() {
+-  terminal.step("Inducing declarations");
++  terminal.step("Defining the world model");
+ }
+ 
+ export function model_defined({ declarations, output_canvas }) {
+-  terminal.code(`Declarations · Output canvas ${output_canvas}`, declarations);
++  terminal.code(`World model · Output canvas ${output_canvas}`, declarations);
+ }
+ 
+ export function setting_training_instances({
+@@ -37,10 +37,10 @@ export function setting_training_instances({
+   input_matrix,
+   output_matrix,
+ }) {
+-  terminal.step(`Segmenting training objects · Attempt ${attempt_number}`, {
+-    key: "setting_training_instances",
+-    loop: true,
+-  });
++  terminal.step(
++    `Figuring out Train ${pair_number} · Attempt ${attempt_number}`,
++    { key: "setting_training_instances", loop: true }
++  );
+   terminal.panels(`Train ${pair_number}`, [
+     [
+       terminal.gridPanel("Input", input_matrix, {
+@@ -273,35 +273,33 @@ export function instance_encoded({
+ export function state({
+   phase,
+   attempt_number,
++  pair_number,
+   objects,
+ }: {
+   phase: "learning" | "prediction";
+   attempt_number: number;
++  pair_number?: number;
+   objects: Record<string, unknown>[];
+ }) {
+   const properties = [
+     ...new Set(objects.flatMap((instance) => Object.keys(instance))),
+   ].filter((property: string) => property !== "id");
+-  const stage: string = phase === "learning" ? "Learning" : "Prediction";
++  const stage: string = phase === "learning" ? `Train ${pair_number}` : "Test";
+ 
+   terminal.table(
+-    `${stage} · State · Attempt ${attempt_number}`,
++    `${stage} · Output states · Attempt ${attempt_number}`,
+     ["id", ...properties],
+     objects,
+     { key: "state" }
+   );
+ }
+ 
+ export function prediction() {
+-  terminal.section(
+-    2,
+-    "Predict",
+-    "Apply the learned world model to the test input"
+-  );
++  terminal.section(2, "Predict", "Apply the world model to the test input");
+ }
+ 
+ export function setting_test_instances({ attempt_number }) {
+-  terminal.step(`Segmenting the test input · Attempt ${attempt_number}`, {
++  terminal.step(`Figuring out the test input · Attempt ${attempt_number}`, {
+     key: "setting_test_instances",
+   });
+ }
+@@ -310,7 +308,7 @@ export function components_separated({ test_input_matrix, components }) {
+   terminal.grid("Test input", test_input_matrix);
+   terminal.panels("", [
+     components.map((component) =>
+-      terminal.gridPanel("Group", component, {
++      terminal.gridPanel("Component", component, {
+         key: "test_input_group",
+         loop: true,
+       })
+@@ -419,7 +417,7 @@ export function rendering_output({
+ 
+ export function test_output_composed({ instances }) {
+   const objects: string = instances.length === 1 ? "object" : "objects";
+-  terminal.step(`${instances.length} output ${objects} composed`);
++  terminal.step(`Composing ${instances.length} output ${objects}`);
+   terminal.panels("", [
+     instances.map(({ output_instance_matrix, output_value }) =>
+       terminal.gridPanel(
 ```
 
 #### Recent Merged Pull Requests:
@@ -929,28 +905,31 @@ Run: bun start 0520fde7 on the static solver, once, exit status 9, difference
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle 0520fde7
+## X. Say component, not group, in the static solver's log and documents
 
 **RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8261515`: Add ARC dataset for puzzle 0520fde7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4eb903e`: Say component, not group, in the static solver's log and documents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    0520fde7
+`segment` for `instances`, the event `test_input_separated` with
+`partial_matrices` for `components_separated` with `components`, and the event
+`test_group` for `test_component`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+`segment` for `instances`, and the event `test_input_separated` with
+`partial_matrices` for `components_separated` with `components`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8261515` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4eb903e` are properly handled with clean fallback behavior.

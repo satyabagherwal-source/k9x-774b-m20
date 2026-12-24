@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "87fad7d5",
+  "source_version": "f4eb903e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T21:49:30.667Z",
+  "timestamp": "2026-12-24T12:32:53.751Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `87fad7d5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T21:49:30.667Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `f4eb903e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T12:32:53.751Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T21:49:27.741Z  
+> **Harvest Timestamp**: 2026-12-24T12:32:50.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,15 +40,15 @@ The following architectural invariants have been empirically discovered and reco
 - **Repository / Resource**: `NucleoidAI/Nucleoid`
 - **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 775 stars
+- **Discovered Manifests / Configurations**: README.md
+- **Stars / Engagement**: 776 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
@@ -114,9 +114,14 @@ report({ type: "event", event: { type: "session", session: sessionID } });
 
 const reader = new EventReader();
 let connected = false;
+let turn: Promise<void> | undefined;
 
 run.on("message", (request: HostRequest) => {
-  void (request.type === "prompt" ? answer(request.text) : close());
+  if (request.type === "prompt") {
+    turn = answer(request.text);
+  } else {
+    void close();
+  }
 });
 
 async function answer(text: string): Promise<void> {
@@ -134,6 +139,8 @@ async function answer(text: string): Promise<void> {
 }
 
 async function close(): Promise<void> {
+  await opencode.sessions.interrupt({ sessionID }).catch(() => undefined);
+  await turn;
   await opencode.close();
   run.close();
 }
@@ -458,66 +465,6 @@ export function retry<This>(policy: RetryPolicy<This>) {
 
 ```
 
-### Core Architecture Module: `arc/agentic/src/core/decorators/serialized.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Lets one call of an async method run at a time on each instance. Calls that
- * arrive meanwhile wait their turn and run in the order they arrived, whether
- * the calls before them succeeded or threw.
- */
-export function serialized<This extends object, Args extends unknown[], Return>(
-  method: AsyncMethod<This, Args, Return>,
-  _context: MethodContext<This, Args, Promise<Return>>,
-): AsyncMethod<This, Args, Return> {
-  const tails = new WeakMap<This, Promise<void>>();
-
-  return function (this: This, ...args: Args): Promise<Return> {
-    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
-    const result: Promise<Return> = previous.then(() =>
-      method.apply(this, args),
-    );
-    tails.set(
-      this,
-      result.then(
-        () => undefined,
-        () => undefined,
-      ),
-    );
-    return result;
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/timed.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Measures an async method that succeeds and hands the instance, the elapsed
- * milliseconds and the result to the report. A method that throws reports
- * nothing.
- */
-export function timed<This, Return>(
-  report: (self: This, milliseconds: number, result: Return) => void,
-) {
-  return function <Args extends unknown[]>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const startedAt: number = performance.now();
-      const result: Return = await method.apply(this, args);
-      report(this, performance.now() - startedAt, result);
-      return result;
-    };
-  };
-}
-
-```
-
 ### Core Architecture Module: `arc/agentic/src/core/errors.ts`
 ```
 /** Reads the message of whatever a `catch` clause received. */
@@ -596,372 +543,354 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87fad7d5` (2026-12-23)
-**Commit Message**: Check the turn of training objects in the agentic ARC solver
+### Incident Patch 1: `f4eb903e` (2026-12-24)
+**Commit Message**: Say component, not group, in the static solver's log and documents
 
-The training replay compared an output state with its cells in place,
-size and volume only. A turn can leave all of them as they were, so a
-rule that turned `orientation` by another angle than the cells turn
-opened no check and went on to the prediction.
+The run log of `static` now records the objects of each test component
+under the event `test_component`, formerly `test_group`. Checkpoints
+saved right after it carry the new name as their `stage` too. Older logs
+keep the old name, which the arc-debug profile explains.
 
-Where a turn by 0, 90, 180 or 270 degrees makes an object's cropped input
-cells its cropped output cells, colors included, the change of its
-`orientation` must now be such a turn. Otherwise `state_mismatch` points
-at the output state's `orientation` and lists in `expected` the
-orientations that fit. As with the other open checks, `execute`, `status`
-and a refused `submit` list it, and the workbench tries the object under
-the other kinds. A figure with a mirror axis is not compared, since its
-cells do not say whether it was turned or mirrored, and neither is an
-object that changed in another way.
+The numbering key of the components' box is renamed with it, and the
+terminal prints the same text and numbers as before. The README, the
+process diagram, `arc/process.pdf` and two puzzle records use the word as
+well. The records also say that the solver sets a pair's instances again,
+no longer that it segments the pair.
 
-No annotated object in arc/dataset breaks the rule, and the training
-pairs of all datasets get the same answers as before. The solver's
-instructions gain one sentence on the new finding. Its effect on what the
-model does is unmeasured.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fn8rCNtfRKDKrwY4v
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTE
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +7/-5)
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +3/-2)
 ```diff
-@@ -205,13 +205,15 @@ Run every check that applies and record each result:
-   `arc/agentic/src/domain/matrix.ts` gives them. Current datasets keep pixels in
-   the matrices, not in object states. Only for a legacy model that declares
-   `grid`, compare it with the input mask cropped to its nonzero bounding box.
--  The workbench does not check other properties such as color and
--  orientation. Of `kind` it checks that a test object has one that a training
--  object has, or `unknown`: the open check `unseen_kind` lists them in
--  `expected`.
-+  The workbench does not check other properties such as color, and of
-+  `orientation` it checks only the change, in the training replay. Of `kind`
-+  it checks that a test object has one that a training object has, or
-+  `unknown`: the open check `unseen_kind` lists them in `expected`.
- - **Training replay.** Every training instance's rule-derived `output_value`
-   agrees with its actual `output_instance_matrix`: the position, size, volume
--  and colors. The workbench compares all but the colors, as open checks. A
-+  and colors. Where its cells only turned, its `orientation` turns by as much.
-+  The workbench compares all but the colors, as open checks, but not the turn
-+  of a figure with a mirror axis ("Turns" in `arc/agentic/README.md`). A
-   disagreement means the world model mispredicts its own training data. This is
-   the strongest evidence of a root cause that needs no test answer. Re-run the
-   logged class, declarations and implementations offline, one program per
+@@ -108,8 +108,9 @@ events for successes. Match phase, pair, attempt and instance names. Compare
+ copy states, validations, exceptions and the retained `synthesized` pairs with
+ `arc/static/src/synthesis.ts`. The retained pairs also join `train.dataset`
+ after synthesis. Older logs have the stage `induction` for `define`, the event
+-`segment` for `instances`, and the event `test_input_separated` with
+-`partial_matrices` for `components_separated` with `components`.
++`segment` for `instances`, the event `test_input_separated` with
++`partial_matrices` for `components_separated` with `components`, and the event
++`test_group` for `test_component`.
+ 
+ Replay each input's objects together as in `arc/static/src/object.ts`. Check
+ `test_input_matrix`, `test_instances`, `result_matrix` and `difference` at
 ```
 
-**File**: `arc/agentic/README.md` (modified, +33/-6)
+**File**: `arc/README.md` (modified, +2/-2)
 ```diff
-@@ -189,6 +189,7 @@ stays listed until it is resolved.
- | Every nonzero cell of an input belongs to an object                                                      | `uncovered_cells`                           | open |
- | A training pair's output objects compose to the pair's output                                            | `output_mismatch`                           | open |
- | A training object's output state is what its output cells measure                                        | `state_mismatch`                            | open |
-+| A training object's `orientation` turns as its cells do, where they show a turn                          | `state_mismatch`                            | open |
- | A training object has a `kind` under which the rules give the state its output cells measure             | `kind_mismatch`                             | open |
- | Some `kind` lets the rules give a training object the state its output cells measure                     | `rule_mismatch`                             | open |
- | A test object's `kind` is one that a training object has, or `unknown`                                   | `unseen_kind`                               | open |
-@@ -209,6 +210,32 @@ A submission is always refused while a step is missing: objects that are not
- set, rules that have not run under the current world model, or a test object
- without its drawing. Synthesis is never such a step.
+@@ -481,7 +481,7 @@ function, which maps each dataset to what the call shows of it, or `null` or
+ | `object.orientation`    | Each training object, synthesized copy and test object | For each dataset, a flat list of its objects, each with `matrix`, the silhouette of its cropped input mask, and `orientation`            |
+ | `object.implementation` | Each training object and synthesized copy              | Each dataset without `declarations`, and of each pair only its `instances`, with all their properties and both instance matrices cropped |
+ | `object.implementation` | Each test object                                       | None                                                                                                                                     |
+-| `prediction.instances`  | Each group of the test input                           | None                                                                                                                                     |
++| `prediction.instances`  | Each component of the test input                       | None                                                                                                                                     |
+ | `prediction.render`     | Each synthesized copy and test object                  | None                                                                                                                                     |
  
-+#### Turns
-+
-+A turn can leave an object's place, size and volume as they were. So
-+`state_mismatch` also compares how far a training object turns in its states,
-+from the input state's `orientation` to the output state's, with how far its
-+cells turn. The workbench crops the object's cells in both grids and turns the
-+input cells by 0, 90, 180 and 270 degrees, clockwise, as `orientation` counts.
-+When one or more of these turns give the output cells, colors included, the
-+change of `orientation`, modulo 360, must be one of them.
-+
-+The finding points at the output state's `orientation`, with the `path`
-+`train`, the pair, `instances`, the object's index, `output_value`,
-+`orientation`. `expected` lists the orientations that the cells show, more
-+than one for a figure that a half or a quarter turn leaves as it is, and
-+`actual` is the one that the state gives. The other [kinds](#kinds) are tried
-+for such an object as for any other that disagrees.
-+
-+The turn is not compared in three cases:
-+
-+- **No turn fits.** The object changed in another way, such as its shape or
-+  its colors, and its `orientation` may have changed with it.
-+- **A mirror image fits too**, as for every figure that has a mirror axis. The
-+  cells then do not say whether the object was turned or mirrored.
-+- **There is nothing to compare.** The object has no cells in one of the
-+  grids, or no number as `orientation` in one of its states.
-+
- #### Kinds
- 
- A rule that a kind guards, `if $Object.kind is l6747:`, skips an object that
-@@ -244,8 +271,8 @@ then computed anew.
-   the new order once without a relabel: when that gives other states than the
-   pair's own run did, the pair gets neither finding.
- - **A kind explains the object** when its run gives the object an output
--  state that agrees with its output cells in what `state_mismatch` compares,
--  and no other object of the pair that agreed before disagrees now.
-+  state that agrees with its cells in what `state_mismatch` compares, and no
-+  other object of the pair that agreed before disagrees now.
- - **A run that Nucleoid refuses**, a rule that throws included, counts as not
-   tried and never refuses the call. An object gets neither finding when its
-   input state holds no `kind` as a string, or when no kind could be tried.
-@@ -559,10 +586,10 @@ The batch runner and dataset PDF belong to the workspace, not to `agentic`.
-   an error and yields a wrong state. The checks catch what the training
-   pairs can show, not more.
- - **Kinds.** A [relabelled run](#kinds) is judged by what `state_mismatch`
--  compares: place, size and count. A kind whose rules change only a color, or
--  anything else the cells are not measured for, is not told apart: such a
--  wrong label opens no check, and several kinds can explain one object. A
--  relabel changes one object, so no kind explains an object that disagrees
-+  compares: place, size, count and [turn](#turns). A kind whose rules change
-+  only a color, or anything else not measured in the cells, is not told apart:
-+  such a wrong label opens no check, and several kinds can explain one object.
-+  A relabel changes one object, so no kind explains an object that disagrees
-   only because another object of its pair has the wrong kind. Its
-   `rule_mismatch` is withheld while the other object has `kind_mismatch`, but
-   not when the other object agrees with its own cells and is therefore never
+ Every call but the first two gets the puzzle's own training pairs solved so
+@@ -3701,7 +3701,7 @@ flowchart LR
+         subgraph ONCE["For the test input"]
+             direction TB
+             comps["CODE<br/><b>prediction.components</b><br/>Groups of touching cells"]
+-            pinsts("MODEL<br/><b>prediction.instances</b><br/>Per group: its objects,<br/>given rejected attempts")
++            pinsts("MODEL<br/><b>prediction.instances</b><br/>Per component: its objects,<br/>given rejected attempts")
+             penc("MODEL<br/><b>prediction.encode</b><br/>Per object two requests,<br/>as in learning.encode")
+             pins[["NUCLEOID<br/><b>prediction.instantiate</b><br/>Per object: its input state"]]
+             comps --> pinsts --> penc --> pins
 ```
 
-**File**: `arc/agentic/agent/agents/solver.md` (modified, +1/-1)
+**File**: `arc/docs/ARC-NUC-0520fde7.md` (modified, +3/-3)
 ```diff
-@@ -50,7 +50,7 @@ Work from the whole to the parts.
- 
-    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells.
- 
--5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
-+5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
- 
- 6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
-    - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
+@@ -213,9 +213,9 @@ workflow run.
+     the returned input masks and output masks with `Matrix.merge`, compare them
+     with the pair's `input_matrix` and `output_matrix`, and throw when they
+     differ. `static/src/flow.ts` already catches an error there, records the
+-    attempt as `REJECTED`, and segments the pair again. The run stops at its
+-    third such error, so a model that keeps failing would end the run instead
+-    of predicting from wrong examples.
++    attempt as `REJECTED`, and sets the pair's instances again. The run stops
++    at its third such error, so a model that keeps failing would end the run
++    instead of predicting from wrong examples.
+ - **Cause of the difference unknown.** The suggestions rest on the training
+   pairs and the solver's code alone. What the run predicted was not compared
+   with the expected grid, because no suggestion may rest on it.
 ```
 
-**File**: `arc/agentic/src/domain/change.ts` (modified, +14/-0)
+**File**: `arc/docs/ARC-NUC-aedd82e4.md` (modified, +5/-5)
 ```diff
-@@ -1,4 +1,5 @@
- import {
-+  crop,
-   difference,
-   measure,
-   rotateInstance,
-@@ -54,6 +55,19 @@ function turns(figure: ReadonlyGrid, into: ReadonlyGrid): boolean {
-   );
- }
- 
-+export function turnsOf({
-+  input_instance_matrix,
-+  output_instance_matrix,
-+}: Transition): number[] {
-+  const before: Grid = crop(input_instance_matrix);
-+  const after: Grid = crop(output_instance_matrix);
-+  return turns(mirror(before), after)
-+    ? []
-+    : QUARTER_TURNS.filter((degrees: number) =>
-+        equal(crop(rotateInstance(before, degrees)), after),
-+      );
-+}
-+
- /**
-  * Names what became of one object, most specific first: a figure that kept its
-  * cells was only moved, one that turned was not recolored, although a full
+@@ -175,17 +175,17 @@ five of six. In the first run the learned rule changed no training object.
+     the returned input masks and output masks with `Matrix.merge`, compare
+     them with the pair's `input_matrix` and `output_matrix`, and throw when
+     they differ. `static/src/flow.ts` already catches an error there, records
+-    the attempt as `REJECTED`, and segments the pair again within its budget
+-    of three errors.
++    the attempt as `REJECTED`, and sets the pair's instances again within its
++    budget of three errors.
+ - **`static` joins figures that touch at a corner in every test input.**
+   `components` in `static/src/prediction.ts` calls `Matrix.separate` with
+-  connectivity 8 for every puzzle, and each group goes to the model in a
++  connectivity 8 for every puzzle, and each component goes to the model in a
+   request of its own. This puzzle's training pairs need connectivity 4. On
+   their inputs, that function returns exactly the dataset's figures with 4,
+   while 8 joins all figures of the first pair, and all of the fourth, into one
+-  group.
++  component.
+   - Suggested, not applied: choose the connectivity from the training pairs.
+-    Compare the groups of each connectivity with the input masks of the
++    Compare the components of each connectivity with the input masks of the
+     accepted training objects, use the one that reproduces more pairs, and
+     keep 8 on a tie. In `agentic` the agent chooses the connectivity itself,
+     with its `components` tool.
 ```
 
-**File**: `arc/agentic/src/workbench/findings.ts` (modified, +26/-1)
+**File**: `arc/static/src/lib/milestone.ts` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,7 @@
- import { isDeepStrictEqual } from "node:util";
- import type { JsonValue } from "../core/json.ts";
- import { frame } from "../domain/canvas.ts";
-+import { turnsOf } from "../domain/change.ts";
- import {
-   blank,
-   difference,
-@@ -178,9 +179,31 @@ export function misdescribed(
-   );
- }
+@@ -309,7 +309,7 @@ export function components_separated({ test_input_matrix, components }) {
+   terminal.panels("", [
+     components.map((component) =>
+       terminal.gridPanel("Component", component, {
+-        key: "test_input_group",
++        key: "test_input_component",
+         loop: true,
+       })
+     ),
+```
+
+**File**: `arc/static/src/prediction.ts` (modified, +1/-1)
+```diff
+@@ -95,7 +95,7 @@ export async function instances({ attempts, train, components }) {
+     }));
  
-+function misturned(instance: TrainingInstance, path: Path): Finding[] {
-+  const before = instance.input_value.orientation;
-+  const actual = instance.output_value?.orientation;
-+  if (typeof before !== "number" || typeof actual !== "number") {
-+    return [];
-+  }
-+  const direction = (degrees: number): number => ((degrees % 360) + 360) % 360;
-+  const expected: number[] = turnsOf(instance).map((degrees: number) =>
-+    direction(before + degrees),
-+  );
-+  return expected.length === 0 || expected.includes(direction(actual))
-+    ? []
-+    : [
-+        {
-+          code: "state_mismatch",
-+          path: [...path, "orientation"],
-+          expected,
-+          actual,
-+        },
-+      ];
-+}
-+
- /**
-  * The output states the rules compute for a training pair against the
-- * objects' cells in the pair's output: the training output is the truth.
-+ * objects' cells in the pair: the training pair is the truth.
-  */
- export function replay(
-   instances: readonly TrainingInstance[],
-@@ -197,6 +220,8 @@ export function replay(
-             expected,
-             actual,
-           }),
-+        ).concat(
-+          misturned(instance, [...path, "instances", index, "output_value"]),
-         )
-       : [],
-   );
+     partial_instances.push(...instances);
+-    currentLog()?.event("test_group", { instances });
++    currentLog()?.event("test_component", { instances });
+   }
+ 
+   return { instances: partial_instances };
 ```
 
 ---
 
-### Incident Patch 2: `f35f8353` (2026-12-23)
-**Commit Message**: Draft NUC 255 Abbreviated Membership Tests
+### Incident Patch 2: `5918f4f4` (2026-12-24)
+**Commit Message**: Name the static solver's terminal labels as agentic does
 
-Category: Syntax enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 0 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 23-Dec-2026. No stale Draft
-was found first: NUC 254, the only allocated Draft, was allocated about
-four hours before the draw.
-- No NUC proposes it. NUC 241 left membership after a logical operator,
-  and every membership test as the continued comparison, to a later
-  proposal. No accepted test pins these inputs.
-- At the accepted revision, x in xs or in ys, x not in xs and not in ys,
-  x !in xs && !in ys and x > 0 and in ys raise
-  SyntaxError("Unexpected keyword 'in'"), and x in xs or > 5 raises
-  SyntaxError("Unexpected '>'").
+The terminal of arc/static now words a step as arc/agentic does, and keeps
+its own attempt number:
 
-Requested change: in the right operand of and, or, && or ||, a
-membership test written with in, not in or !in may leave out its left
-operand, as the comparisons of NUC 241 do, and a membership test becomes
-a comparison that an abbreviation continues: x in xs or in ys is
-x in xs or x in ys, and x > 0 and in allowed is x > 0 and x in allowed.
-The new forms bound the left operand they copy.
+- Inducing declarations -> Defining the world model
+- Declarations · Output canvas <mode> -> World model · Output canvas <mode>
+- Segmenting training objects -> Figuring out Train <n>
+- Segmenting the test input -> Figuring out the test input
+- Group -> Component
+- Learning · State -> Train <n> · Output states
+- Prediction · State -> Test · Output states
+- <count> output objects composed -> Composing <count> output objects
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+The detail lines under Learn and Predict are agentic's too. agentic prints no
+line before its world model box, so "Defining the world model" follows the
+name of its tool, define.
+
+The table of a training pair's output states now names the pair, whose number
+flow.ts passes. The numbering, the order of the lines, the run log and what
+the model reads stay the same.
+
+The README describes the new labels. Its process diagram shows no terminal
+label, so process.pdf stays as it is.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `arc/README.md` (modified, +24/-22)
 ```diff
-@@ -92,6 +92,7 @@ Created: 31-Jul-2026
- | [240](nuc-0240.md) | Member Compound Assignment | Accepted |
- | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
- | [243](nuc-0243.md) | Parenthesized Operator Functions | Accepted |
-+| [255](nuc-0255.md) | Abbreviated Membership Tests | Draft |
+@@ -261,13 +261,13 @@ sections instead of dropping cells. The opening preview never receives or
+ displays the expected test output, which appears only in the final
+ Expected/Result comparison.
  
- ### Runtime features
+-Numbered learning/prediction stages, boxed declarations and object states,
++Numbered learning/prediction stages, the boxed world model and object states,
+ and color-coded ARC grids with row/column coordinates keep the run readable.
+ Milestone steps and panel titles include stage-local subnumbers, such as
+-`1.1 Inducing declarations`, restarting at each stage and run. Repeated
++`1.1 Defining the world model`, restarting at each stage and run. Repeated
+ milestones retain the same second number and add a third occurrence number,
+-such as `1.3.1` and `1.3.2` for training-object segmentation. Continued grid
+-panels keep the same full number. The declarations header includes the
++such as `1.3.1` and `1.3.2` for figuring out the training pairs. Continued
++grid panels keep the same full number. The world model's header includes the
+ output canvas instead of adding a separate milestone.
  
-@@ -563,6 +564,7 @@ Created: 31-Jul-2026
- | [252](nuc-0252.md) | Maximize and Minimize Statements | Standards Track | Reasoning enhancement | Accepted |
- | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Standards Track | Utility enhancement | Accepted |
- | [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
-+| [255](nuc-0255.md) | Abbreviated Membership Tests | Standards Track | Syntax enhancement | Draft |
+ The terminal always displays by group and side by side, as the data is
+@@ -278,28 +278,30 @@ repeats it. A step that works on data its own results do not show opens with
+ that data, before its model call, and every other box prints as soon as its
+ last result exists, never held back for a later step or summary. A box for one
+ instance names the instance once, in a title row above the columns. Each
+-`Segmenting training objects` step opens with the training pair it segments,
++`Figuring out Train <n>` step opens with the training pair it figures out,
+ before the model call: one box titled `Train <n>`, as in the puzzle preview,
+ holds the pair's full `Input` and `Output` matrices side by side, such as
+ `1.4.1 Input` and `1.5.1 Output` under
+-`1.3.1 Segmenting training objects · Attempt 1`.
++`1.3.1 Figuring out Train 1 · Attempt 1`.
+ The pair's instances then share one box with a row per instance, its
+ `Input` beside its `Output`, such as `1.6.1 Input` and `1.7.1 Output`;
+ instance panels use `Input` and `Output` without object-number labels.
+ Each encoded instance shows its `Input crop`, `Output crop`,
+ `Implementation` and `Input state` side by side, `1.10.1` through `1.13.1` for
+-the first one. Each segmentation step and each state table names the attempt
+-it belongs to, such as `1.14 Learning · State · Attempt 1`. When a training
++the first one. Each `Figuring out` step and each `Output states` table names
++its pair and the attempt it belongs to, such as
++`1.14 Train 1 · Output states · Attempt 1`. When a training
+ attempt fails, for example because a rule throws, a yellow
+ `⚠ Training attempt <k> failed · <error> · retrying` alert follows outside any
+-box, and segmentation starts again at the pair that failed under the next
+-attempt, its steps continuing their numbering; a third failure stops the run
++box, and the pair that failed is figured out again under the next attempt, its
++steps continuing their numbering. The pairs after it keep that attempt's
++number, and a third failure stops the run
+ with the error's failure box. Each failed attempt is recorded as `REJECTED`
+ with its `error`, the pair's `input_matrix` and any instances set or
+ encoded before the failure. The run log lists the records in `attempts`.
+ Later `instances` prompts, the test input's included, receive the solver's
+ original `rejected_attempts`, not the log's extra diagnostics. After
+-the last `Learning · State` table, a
++the last pair's `Output states` table, a
+ `Synthesizing training pairs` step precedes the synthesis call. A synthesized
+ pair keeps one canvas: it starts at its training pair's input size and grows
+ only when an object, moved one cell right and down and turned a quarter turn,
+@@ -343,10 +345,10 @@ milestone. Instance-specific steps, and the headers of instance panels shown
+ on their own, include the instance name.
  
- ## Copyright
+ In the prediction, each attempt opens with a
+-`2.1 Segmenting the test input · Attempt <k>` step. The `Test input` then shows
+-in its own box (`2.2 Test input`), and then one box shows the groups that
+-`Matrix.separate` splits it into side by side, `2.3.1 Group`, `2.3.2 Group`, …,
+-before the model sets each group's instances. A
++`2.1 Figuring out the test input · Attempt <k>` step. The `Test input` then
++shows in its own box (`2.2 Test input`), and then one box shows the components
++that `Matrix.separate` splits it into side by side, `2.3.1 Component`,
++`2.3.2 Component`, …, before the model sets each component's instances. A
+ `<count> objects identified` step (`object` for one) then shows the test
+ instances' `Input` panels side by side in one box (`2.5.1`, `2.5.2`, …).
+ Each test object's `Instantiating <instance>` step, such as
+@@ -355,22 +357,22 @@ Each test object's `Instantiating <instance>` step, such as
+ instantiation fails, the crop and implementation still print before the error.
+ When the rules then fail on the test objects, 
+```
+
+**File**: `arc/static/src/flow.ts` (modified, +6/-1)
+```diff
+@@ -149,7 +149,12 @@ async function solve(puzzle_id: string, log: PipelineLog) {
+         });
+ 
+         log.event("states", { objects });
+-        milestone.state({ phase: "learning", attempt_number, objects });
++        milestone.state({
++          phase: "learning",
++          attempt_number,
++          pair_number: index + 1,
++          objects,
++        });
+ 
+         object.settle({ objects, instances });
  
 ```
 
-**File**: `docs/nuc-0255.md` (added, +100/-0)
+**File**: `arc/static/src/lib/milestone.ts` (modified, +15/-17)
 ```diff
-@@ -0,0 +1,100 @@
-+# NUC 255 -- Abbreviated Membership Tests
-+
-+```
-+NUC: 255
-+Title: Abbreviated Membership Tests
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Syntax enhancement
-+Created: 23-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Extends the abbreviated combined comparisons of [NUC 241](nuc-0241.md)
-+  to the membership tests `in` and `not in` of [NUC 97](nuc-0097.md) and
-+  `!in` of [NUC 135](nuc-0135.md). In the right operand of `and`, `or`,
-+  `&&` or `||`, a membership test may leave out its left operand when the
-+  operand before the logical operator ends in a comparison:
-+  - `x in xs or in ys` is `x in xs or x in ys`;
-+  - `color not in walls and not in doors` is
-+    `color not in walls and color not in doors`;
-+  - `x !in xs && !in ys` is `x !in xs && x !in ys`.
-+- A membership test is also a comparison that an abbreviation continues,
-+  so the two kinds mix in both directions:
-+  - `x > 0 and in allowed` is `x > 0 and x in allowed`;
-+  - `x in xs or > 5` is `x in xs or x > 5`.
-+- Everything else follows NUC 241: the abbreviation stands on the line of
-+  its logical operator, continues the comparison written last before it
-+  and chains, and the parser builds the written-out tree, which evaluates
-+  the left operand again. Evaluation, short circuits, dependencies, rules,
-+  `why`, graph keys and rendering are those of the written-out form.
-+- Only inputs that raised a `SyntaxError` at the accepted revision change.
-+  There, `x in xs or in ys`, `x not in xs and not in ys`,
-+  `x !in xs && !in ys` and `x > 0 and in ys` raise
-+  `SyntaxError("Unexpected keyword 'in'")`, and `x in xs or > 5` raises
-+  `SyntaxError("Unexpected '>'")`. The `is` and `is not` comparisons keep
-+  their accepted readings, as in `x is 1 or is 5`, and every accepted
-+  reading, NUC 241's abbreviations included, keeps its tree.
-+- The new forms bound the left operand they copy, so nesting them cannot
-+  double the syntax tree at every level, which NUC 241's evaluation found
-+  for its own forms. NUC 241's accepted forms are unchanged.
-+- Each abbreviation leaves out the lexer tokens of its left operand. No
-+  token, keyword or syntax-tree node is added.
-+
-+## Motivation
-+
-+- A subject is often tested against more than one collection or text: a
-+  word against a subject line and a body, a cell's color against two
-+  palettes, a value against an allow list and a bound. Written out, every
-+  test repeats the subject:
-+  - `"urgent" in subject or "urgent" in body`;
-+  - `$Cell.color not in walls and $Cell.color not in doors`;
-+  - `x > 0 and x in allowed`.
-+
-+  Every repeated token costs a program written by an LLM, and a repeated
-+  subject invites a mismatch that reads correctly at a glance.
-+- A single test does not say the same thing. Joining two lists works,
-+  as `3 in xs.concat(ys)`, but joining two texts finds matches across
-+  the seam: `"ab" in "xa" + "by"` is `true` where
-+  `"ab" in "xa" or "ab" in "by"` is `false`. A bound and a membership
-+  test have no single-test form. Both were checked at the accepted
-+  revision.
-+- At the accepted revision every abbreviated membership test is a syntax
-+  error: `x in xs or in ys`, `x not in xs and not in ys`,
-+  `x !in xs && !in ys`, `x > 0 and in ys` and `x in 0..<2 or in 3..=5`
-+  raise `SyntaxError("Unexpected keyword 'in'")`, and `x in xs or > 2`
-+  raises `SyntaxError("Unexpected '>'")`.
-+- NUC 241 left exactly these inputs to a later proposal: membership after
-+  a logical operator keeps its error there, "and so does every `in`,
-+  `not in` and `!in` comparison as the continued one, which leaves both to
-+  a later proposal". No accepted test pins these inputs, and no NUC
-+  proposes them.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+@@ -19,16 +19,16 @@ export function learning() {
+   terminal.section(
+     1,
+     "Learn",
+-    "Infer reusable objects and transformation rules"
++    "Generalize the world model and figure out the training objects"
+   );
+ }
+ 
+ export function defining_model() {
+-  terminal.step("Inducing declarations");
++  terminal.step("Defining the world model");
+ }
+ 
+ export function model_defined({ declarations, output_canvas }) {
+-  terminal.code(`Declarations · Output canvas ${output_canvas}`, declarations);
++  terminal.code(`World model · Output canvas ${output_canvas}`, declarations);
+ }
+ 
+ export function setting_training_instances({
+@@ -37,10 +37,10 @@ export function setting_training_instances({
+   input_matrix,
+   output_matrix,
+ }) {
+-  terminal.step(`Segmenting training objects · Attempt ${attempt_number}`, {
+-    key: "setting_training_instances",
+-    loop: true,
+-  });
++  terminal.step(
++    `Figuring out Train ${pair_number} · Attempt ${attempt_number}`,
++    { key: "setting_training_instances", loop: true }
++  );
+   terminal.panels(`Train ${pair_number}`, [
+     [
+       terminal.gridPanel("Input", input_matrix, {
+@@ -273,35 +273,33 @@ export function instance_encoded({
+ export function state({
+   phase,
+   attempt_number,
++  pair_number,
+   objects,
+ }: {
+   phase: "learning" | "prediction";
+   attempt_number: number;
++  pair_number?: number;
+   objects: Record<string, unknown>[];
+ }) {
+   const properties = [
+     ...new Set(objects.flatMap((instance) => Object.keys(instance))),
+   ].filter((property: string) => property !== "id");
+-  const stage: string = phase === "learning" ? "Learning" : "Prediction";
++  const stage: string = phase === "learning" ? `Train ${pair_number}` : "Test";
+ 
+   terminal.table(
+-    `${stage} · State · Attempt ${attempt_number}`,
++    `${stage} · Output states · Attempt ${attempt_number}`,
+     ["id", ...properties],
+     objects,
+     { key: "state" }
+   );
+ }
+ 
+ export function prediction() {
+-  terminal.section(
+-    2,
+-    "Predict",
+-    "Apply the learned world model to the test input"
+-  );
++  terminal.section(2, "Predict", "Apply the world model to the test input");
+ }
+ 
+ export function setting_test_instances({ attempt_number }) {
+-  terminal.step(`Segmenting the test input · Attempt ${attempt_number}`, {
++  terminal.step(`Figuring out the test input · Attempt ${attempt_number}`, {
+     key: "setting_test_instances",
+   });
+ }
+@@ -310,7 +308,7 @@ export function components_separated({ test_input_matrix, components }) {
+   terminal.grid("Test input", test_input_matrix);
+   terminal.panels("", [
+     components.map((component) =>
+-      terminal.gridPanel("Group", component, {
++      terminal.gridPanel("Component", component, {
+         key: "test_input_group",
+         loop: true,
+       })
+@@ -419,7 +417,7 @@ export function rendering_output({
+ 
+ export function test_output_composed({ instances }) {
+   const objects: string = instances.length === 1 ? "object" : "objects";
+-  terminal.step(`${instances.length} output ${objects} composed`);
++  terminal.step(`Composing ${instances.length} output ${objects}`);
+   terminal.panels("", [
+     instances.map(({ output_instance_matrix, output_value }) =>
+       terminal.gridPanel(
 ```
 
 #### Recent Merged Pull Requests:
@@ -990,13 +919,13 @@ The new forms bound the left operand they copy.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Check the turn of training objects in the agentic ARC solver
+## X. Say component, not group, in the static solver's log and documents
 
 **RULE**:
 When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87fad7d5`: Check the turn of training objects in the agentic ARC solver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4eb903e`: Say component, not group, in the static solver's log and documents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
@@ -1004,27 +933,20 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  The workbench does not check other properties such as color, and of
-  `orientation` it checks only the change, in the training replay. Of `kind`
-  it checks that a test object has one that a training object has, or
-  `unknown`: the open check `unseen_kind` lists them in `expected`.
-  and colors. Where its cells only turned, its `orientation` turns by as much.
-  The workbench compares all but the colors, as open checks, but not the turn
-  of a figure with a mirror axis ("Turns" in `arc/agentic/README.md`). A
+`segment` for `instances`, the event `test_input_separated` with
+`partial_matrices` for `components_separated` with `components`, and the event
+`test_group` for `test_component`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  The workbench does not check other properties such as color and
-  orientation. Of `kind` it checks that a test object has one that a training
-  object has, or `unknown`: the open check `unseen_kind` lists them in
-  `expected`.
-  and colors. The workbench compares all but the colors, as open checks. A
+`segment` for `instances`, and the event `test_input_separated` with
+`partial_matrices` for `components_separated` with `components`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87fad7d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4eb903e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -21566,3 +21566,8 @@
 | `CYCLE-20261224-V4MO` | `2026-12-24T11:44:41.520Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15754` | Yes (`95307e48...`) |
 | `CYCLE-20261224-QE89` | `2026-12-24T12:09:00.297Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`2bb853fe...`) |
 | `CYCLE-20261224-QOHJ` | `2026-12-24T12:09:13.591Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11376` | Yes (`c3c80cf6...`) |
+| `CYCLE-20261224-L3V6` | `2026-12-24T12:32:53.202Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15755` | Yes (`66549bdc...`) |
+| `CYCLE-20261224-PD0G` | `2026-12-24T12:36:11.680Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15756, Rule 15757, Rule 15758` | Yes (`f3555f8b...`) |
+| `CYCLE-20261224-QIUX` | `2026-12-24T12:37:05.913Z` | `Aleph-Alpha/Bienenelfe-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | Yes (`80a8dd0f...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T12:37:50.563Z` | `bridgecrewio-checkov` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-00CB69E6` [Domain B] | Yes (`c6d8e0ab...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T12:38:39.821Z` | `bridgecrewio-checkov` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-84AB6111` [Domain K] | Yes (`495266ba...`) |

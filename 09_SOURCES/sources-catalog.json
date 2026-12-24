@@ -1015,8 +1015,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1",
     "license": "Open-Source",
-    "contentHash": "ee73177802c3f9d1d8abd73befd4bb4e7d496f4413e096f6192d088b8adc4a63",
-    "lastHarvestedAt": "2026-12-19T14:36:32.014Z",
+    "contentHash": "80a8dd0fc7edd608c705a4f49aca374f7c06413780b3bbc84a1859cf35552398",
+    "lastHarvestedAt": "2026-12-24T12:37:05.919Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1"
   },
   "hf-speridlabs-iris-3b": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "f8261515",
+    "sourceVersion": "f4eb903e",
     "license": "Apache-2.0",
-    "contentHash": "8a03304ae94f7303787a1be7f1a4251f678d13c2a220918800e9f2324c55b77c",
-    "lastHarvestedAt": "2026-12-24T11:03:18.720Z",
+    "contentHash": "66549bdc1bca25d5c53d7ecb9e98198dedfed0ac96969070bb42a1295dee0e53",
+    "lastHarvestedAt": "2026-12-24T12:32:53.209Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5113,10 +5113,10 @@
     "repository": "bridgecrewio/checkov",
     "platform": "github",
     "sourceUrl": "https://github.com/bridgecrewio/checkov",
-    "sourceVersion": "cff67cf3",
+    "sourceVersion": "7604c6bc",
     "license": "Apache-2.0",
-    "contentHash": "5264ae487078bae78d266c96667151d1bbd8fe18f7bb7963a917e57ba431bc70",
-    "lastHarvestedAt": "2026-12-13T23:47:20.674Z",
+    "contentHash": "f3555f8bc688783b2f4cd7f0ee3da10325d4a5d8ba582023685e8ab1fb778e7a",
+    "lastHarvestedAt": "2026-12-24T12:36:11.686Z",
     "learningId": "learn-github-bridgecrewio-checkov"
   },
   "apache-zookeeper": {

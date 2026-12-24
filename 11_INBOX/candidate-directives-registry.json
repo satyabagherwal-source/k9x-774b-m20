@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T12:09:22.559Z",
+  "last_updated": "2026-12-24T12:38:46.052Z",
   "directives": [
     {
       "id": "CD-001",
@@ -186295,6 +186295,59 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E25333-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-SO4J",
+      "directive_title": "Say component, not group, in the static solver's log and documents",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SO4J-say-component-not-group-in-the-static-solver-s-log-and-documents.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SJW7",
+      "directive_title": "Invariant Separation of AST Node Encodings from Semantic Value Checks",
+      "source_repo": "bridgecrewio-checkov-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SJW7-invariant-separation-of-ast-node-encodings-from-semantic-value-checks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-SJW8",
+      "directive_title": "Defensive Polymorphic Container Unwrapping in Static AST Walkers",
+      "source_repo": "bridgecrewio-checkov-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SJW8-defensive-polymorphic-container-unwrapping-in-static-ast-walkers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-SJW8",
+      "directive_title": "Guarded Multi-Index Line Number Normalization Across Homogeneous Formats",
+      "source_repo": "bridgecrewio-checkov-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SJW8-guarded-multi-index-line-number-normalization-across-homogeneous-formats.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F761F7",
+      "directive_title": "Say component, not group, in the static solver's log and documents",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F761F7-say-component-not-group-in-the-static-so.md",
       "staged_date": "2026-12-24"
     }
   ]

@@ -21599,3 +21599,8 @@ Every entry in this ledger must capture:
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `4c7e56e0` | Multi-dimensional audit evidence | 2026-12-24T11:44:41.527Z |
 | `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-24T12:09:00.303Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `b6f8125d` | Multi-dimensional audit evidence | 2026-12-24T12:09:13.597Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f4eb903e` | Multi-dimensional audit evidence | 2026-12-24T12:32:53.209Z |
+| `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `7604c6bc` | Multi-dimensional audit evidence | 2026-12-24T12:36:11.686Z |
+| `learn-huggingface-aleph-alpha-kolibri-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-24T12:37:05.919Z |
+| `learn-dom-b-00cb69e6` | `project://bridgecrewio-checkov` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md` | 2026-12-24T12:37:50.563Z |
+| `learn-dom-k-84ab6111` | `project://bridgecrewio-checkov` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md` | 2026-12-24T12:38:39.821Z |

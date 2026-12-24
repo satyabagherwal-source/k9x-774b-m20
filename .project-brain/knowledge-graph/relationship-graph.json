@@ -2,20 +2,20 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T05:17:31.244Z",
+  "updated_at": "2026-12-24T12:38:39.814Z",
   "statistics": {
-    "total_nodes": 1206,
+    "total_nodes": 1208,
     "total_edges": 422,
     "domain_distribution": {
       "D": 574,
       "M": 1,
       "H": 326,
       "J": 42,
-      "K": 107,
+      "K": 108,
       "L": 34,
       "G": 1,
       "F": 74,
-      "B": 17,
+      "B": 18,
       "E": 3,
       "I": 25,
       "C": 1,
@@ -26882,6 +26882,50 @@
       ],
       "created_at": "2026-12-24T05:17:31.243Z",
       "updated_at": "2026-12-24T05:17:31.243Z"
+    },
+    "DOM-B-00CB69E6": {
+      "id": "DOM-B-00CB69E6",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Flawed Subnetwork Scope Enforcement in GCP Security Policies (BUG-CKV-GCP-01)",
+      "summary": "The scan logic lacked a pre-flight subnetwork discriminator. It failed to account for GCP architectural models where special-purpose subnetw -> Infrastructure policies must explicitly inspect the resource's structural archetype (`purpose`, `stack_type`) before enforcing leaf configur",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://bridgecrewio-checkov/bridgecrewio-checkov-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-24T12:37:10.797Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bridgecrewio-checkov)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-24T12:37:50.552Z",
+      "updated_at": "2026-12-24T12:37:50.552Z"
+    },
+    "DOM-K-84AB6111": {
+      "id": "DOM-K-84AB6111",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Incomplete Dialect Permissibility in Cloud SQL SSL Verification (BUG-CKV-GCP-02)",
+      "summary": "Policy drift and tight coupling between database engine names and SSL modes. GCP supports `ENCRYPTED_ONLY` across database engines, but Chec -> Avoid branching policy assertions on resource sub-types (e.g. database versions) when the cloud provider's underlying security control (`ENC",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://bridgecrewio-checkov/bridgecrewio-checkov-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-24T12:37:10.797Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bridgecrewio-checkov)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-24T12:38:39.814Z",
+      "updated_at": "2026-12-24T12:38:39.814Z"
     }
   },
   "edges": [
