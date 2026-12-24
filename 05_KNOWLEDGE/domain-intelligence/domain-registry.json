@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T19:08:38.825Z",
+  "last_updated": "2026-12-24T19:24:17.300Z",
   "total_records": 4741,
   "domains": {
     "A": {
@@ -12107,8 +12107,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "08222e720526261a156c05706e4655db9425276bddadcaf167a7e034c3516b2a",
-      "created_at": "2026-12-24T10:37:56.920Z"
+      "content_hash": "79879ccecbffc18974e4eacaa3dfbb6decf8afa2db54af140c6e26c2501e1e8d",
+      "created_at": "2026-12-24T19:24:06.777Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12185,8 +12185,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "97acc6841e19f242a3839d23942fdbb826f9ffdbf01f275cecd1cf556e1299bd",
-      "created_at": "2026-12-24T02:39:27.841Z"
+      "content_hash": "e3261019b433138c355d814c3e3dcee397608b9a909d8777cab923946ffe84f4",
+      "created_at": "2026-12-24T19:24:15.866Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -12905,8 +12905,8 @@
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "7f89153ae3d50df6d487834d95b72bb6fb6089d9309f3d8d916636d8df5294dd",
-      "created_at": "2026-12-19T21:46:15.617Z"
+      "content_hash": "a00d1e5e091308d1dd3e3425a9bfa45ddcbc99aae35e9898e30251c3d4d2fb21",
+      "created_at": "2026-12-24T19:24:06.433Z"
     },
     "DOM-D-43004423": {
       "record_id": "DOM-D-43004423",
@@ -12965,8 +12965,8 @@
       "title": "Architecture Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-learnings-architecture-intelligence-linkerd-linkerd2-learnings-.md",
       "repository": "linkerd-linkerd2-learnings",
-      "content_hash": "da1518c11f145a4e428e6f839032deeaee06a881a28cc6bb286ed3a2d328be22",
-      "created_at": "2026-12-10T13:28:34.938Z"
+      "content_hash": "f07f86cb99c64de7a97940487163709190474a5c256ee9cca3f4058562bddb8f",
+      "created_at": "2026-12-24T19:24:13.808Z"
     },
     "DOM-D-4CA3BD2A": {
       "record_id": "DOM-D-4CA3BD2A",
@@ -18747,8 +18747,8 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-research-knowledge-intelligence-lilylilith-qi_2-1_.md",
       "repository": "lilylilith/QI_2.1_AnyAngle",
-      "content_hash": "7a323b371ee3d25935c888f38f1160dd749bc469fafe38aa220f01e32415308b",
-      "created_at": "2026-12-19T20:42:33.720Z"
+      "content_hash": "6bdc537ff1c5d9921a0c5865722319b873896fae584213058c68caa022c35d78",
+      "created_at": "2026-12-24T19:23:51.405Z"
     },
     "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants",
@@ -35412,8 +35412,8 @@
       "title": "Research & Knowledge Intelligence: hf-lilylilith-qi_2.1_anyangle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-learnings-research-knowledge-intelligence-hf-lilyl.md",
       "repository": "hf-lilylilith-qi_2.1_anyangle-learnings",
-      "content_hash": "0311e1f2a671a30ccb14550cc040e83fe13b66fcbc5ec2ba26c05aecd5a8bf39",
-      "created_at": "2026-12-19T20:42:44.575Z"
+      "content_hash": "9c9928d00cd0c7ab7ea0b53171b9070e526dbea811d51dbb501d22c42aee1102",
+      "created_at": "2026-12-24T19:24:17.300Z"
     },
     "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants",

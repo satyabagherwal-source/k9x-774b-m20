@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T19:08:30.608Z",
+  "last_updated": "2026-12-24T19:24:05.719Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1700,14 +1700,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
-      "content_hash": "0168e79b182b8ce2dc6120a577175a77f6d1f5a5e82b9ea36133641664a12fca",
-      "verified_at": "2026-12-19T20:42:33.263Z",
+      "content_hash": "de4d8ddeadfb05a4708e976e55319c9964c19c60c8133ce71a4ea8da2fd494c5",
+      "verified_at": "2026-12-24T19:23:50.839Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T20:42:33.263Z"
+      "last_updated": "2026-12-24T19:23:50.839Z"
     },
     "BAAI/bge-large-en-v1.5": {
       "repository": "BAAI/bge-large-en-v1.5",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "2845e48f78bd93be34e52ded613d2242a9cddfaaeada756aa8ef335cff0fe78d",
-      "verified_at": "2026-12-24T10:37:56.190Z",
+      "content_hash": "066a0e287a4ee99c2e228875c4caa30f4ead32ec624145f2b9b8f4305f5301c8",
+      "verified_at": "2026-12-24T19:24:05.718Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T10:37:56.190Z"
+      "last_updated": "2026-12-24T19:24:05.718Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -9441,14 +9441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-linkerd-linkerd2",
-      "content_hash": "d813c6102997853cf098edfaef30370d8c15b938e7745bb364a1817feb66555d",
-      "verified_at": "2026-12-23T11:59:35.092Z",
+      "content_hash": "857527076faa5817714e004c0d1bc4edb16b3f7f6a8718218169377d6a64975e",
+      "verified_at": "2026-12-24T19:24:05.366Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T11:59:35.092Z"
+      "last_updated": "2026-12-24T19:24:05.366Z"
     },
     "tursodatabase/libsql": {
       "repository": "tursodatabase/libsql",

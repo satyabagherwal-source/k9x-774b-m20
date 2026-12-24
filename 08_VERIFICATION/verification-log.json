@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-PUVZ",
-    "timestamp": "2026-12-22T20:57:07.487Z",
-    "repository": "microsoft/Mage-VL-Cowork",
-    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
-    "contentHash": "b47675eef00ea520762b1f113da97e94aeca86a99e522467c4e265238eab433f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-Q2AU",
-    "timestamp": "2026-12-22T20:57:17.094Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "464ecd9c9144a8cbd00b9409c8bed7a9bdb4d0d23c2a7cd3d0f3233e22c20c97",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-96O0",
-    "timestamp": "2026-12-22T21:12:09.216Z",
-    "repository": "Qwen/Qwen3-Embedding-0.6B",
-    "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-    "contentHash": "d62dc1e66f42447f851bf3990af996646aaa573a6a9dc8d3163b943b1fa1d3ba",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-9F6K",
     "timestamp": "2026-12-22T21:12:20.252Z",
     "repository": "okteto/okteto",
@@ -7492,6 +7447,51 @@
     "contentHash": "7016e90da597f5228d6498645f9edda2a5b9af06695219602295f4e298c82613",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-9LSZ",
+    "timestamp": "2026-12-24T19:23:50.819Z",
+    "repository": "lilylilith/QI_2.1_AnyAngle",
+    "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
+    "contentHash": "de4d8ddeadfb05a4708e976e55319c9964c19c60c8133ce71a4ea8da2fd494c5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-9X0I",
+    "timestamp": "2026-12-24T19:24:05.346Z",
+    "repository": "linkerd/linkerd2",
+    "learningId": "learn-github-linkerd-linkerd2",
+    "contentHash": "857527076faa5817714e004c0d1bc4edb16b3f7f6a8718218169377d6a64975e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-9XAB",
+    "timestamp": "2026-12-24T19:24:05.699Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "066a0e287a4ee99c2e228875c4caa30f4ead32ec624145f2b9b8f4305f5301c8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

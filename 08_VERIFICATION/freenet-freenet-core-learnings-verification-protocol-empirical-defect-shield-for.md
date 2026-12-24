@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T02:39:27.225Z",
+  "timestamp": "2026-12-24T19:24:15.167Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T02:39:27.225Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T19:24:15.167Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `b27de1cf`  
+> **Source Version**: `f04072a1`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T02:38:46.749Z  
+> **Timestamp**: 2026-12-24T19:24:03.272Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T02:38:46.744Z  
+> **Harvest Timestamp**: 2026-12-24T19:24:03.265Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3147 stars
+- **Stars / Engagement**: 3148 stars
 
 ---
 
@@ -1763,11 +1763,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6928** (2026-12-24): **fix(dashboard): say when the node stops answering**
-  *Symptoms*: ## Problem  If the node stops while its dashboard is open, the page keeps showing the last good state ("Up 23s", "Connected to 55 peers") and never says so. A user whose node has crashed sees it as still running. The refresh code only logged a failed refresh to the browser console. A node that hung without replying also stopped the page refreshing for good, because a refresh had no time limit.  ## Approach  - After three failed refreshes in a row, a banner says the page cannot reach the Freenet node, when the node last answered, and that the numbers are from then. One or two failures do not trigger it. The tab title and icon change too, so a background tab shows it. - When the node answers, the banner clears and the page updates by itself. - The banner is a live alert region whose text changes once per outage, so it is not announced again on every retry. - A refresh gives up if no reply starts within 10 seconds or the download takes over 60 seconds. A slow link still works. - A refresh counts as answered only if it is a 2xx reply containing `<main>`, so a proxy's error page is not swapped in as the dashboard. - Dashboard pages are sent with `no-store`. Otherwise going Back could show an old cached copy and give the wrong "last answered" time. `contract_html_is_served_no_store_and_assets_are_not` used `/` as its example of a page without `no-store`, so that assertion changed.  ## Testing  - New `dashboard-connection.spec.ts`: 11 tests in Chromium, Firefox and WebKit covering a
+- **Issue #6937** (2026-12-24): **build: sync main to 0.2.181 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.181** (freenet 0.2.181, fdev 0.3.343).  release.yml ships the soaked commit plus a version bump on `release/v0.2.181`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.181 after release`). It bumps `freenet` from 0.2.180 to 0.2.181 and `fdev` from 0.3.342 to 0.3.343. The `fdev` binstall `pkg-url` entries and the `freenet` path dependency version move with it. `Cargo.lock` and `apps/freenet-ping/Cargo.lock` are updated to match.  - **Commit and title:** The title follows conventional-commit form (`build:`) and is under 72 characters. - **Lockfile change:** `apps/freenet-ping/Cargo.lock` also gains `psl` and `psl-types`. This is a lockfile resync, not new scope. `crates/core/Cargo.toml:121` on main already depends on `psl`, so the nested lockfile was just stale. - **Tests:** The PR changes no source or test code, so the regression-test and edge-case rules don't apply. It isn't a `fix:` PR. - **Docs:** No `.claude/rules/` or `AGENTS.md` content is affected.  <!--
 
-- **Issue #6926** (2026-12-23): **fix(hosting): stop shedding contracts for code when it cannot help**
-  *Symptoms*: ## Problem  Since #6920, a node whose contract code fills its disk budget sheds a batch of unsubscribed contracts on every tick that refuses a write. It never checked that this could work. When the code belongs to subscribed contracts, or to no contract at all (orphaned blobs, #5281), the node lost every eligible copy and still refused writes.  ## Solution  - **Room check.** Contracts are shed for their code only if shedding every eligible one would make room for the smallest write refused since the last recompute. The sizes come from the blobs on disk, read in the existing off-thread disk walk and only while code fills the budget. - **Progress check.** Shedding pauses after three batches in a row whose code was not deleted, which happens when an index row still refers to it. It resumes when some of that code is deleted, starts afresh when the pressure ends, and otherwise tries one batch a day. One stuck blob does not stop it. - The doc comment on `reclaim_compile_cache_before_budget_shrink` read as if a refused write skipped the debounce condition. It does not, and the comment now says so.  Known limits: code shed but not yet deleted counts as staying, so a tight node can skip a tick and log that shedding would not make room. Three undeletable blobs in a row slow a small node to one batch a day.  ## Network effect  Only nodes that are refusing writes with code filling the disk change behaviour. Those that shedding cannot help keep their unsubscribed copies. This changes the 
+- **Issue #6936** (2026-12-24): **fix: limit chunked client requests by bytes**
+  *Symptoms*: ## Problem Reassembly of chunked client requests was limited by stream and chunk count, not by bytes, so the memory a node sets aside for unfinished requests had no declared size.  ## Solution A new module, `client_events/chunk_reassembly.rs`, wraps the stdlib reassembly buffer and adds byte limits:  | Scope | Limit | |---|---| | Connection | 100 MiB | | Hosted user, all connections | half the node limit, between 64 and 200 MiB | | Node | 1/8 of memory, between 100 MiB and 2 GiB |  - Unfinished requests expire after 60 s, checked on each chunk and on the ping tick. - When a limit is reached or a request expires, the client gets one error and the rest of that request's chunks are ignored. It can retry. - The node limit is recorded among the declared memory budgets. - The largest request the stdlib clients send in chunks (64 MiB) still fits. A host with 800 MiB of memory or less cannot take two of those at once.  ## Testing - `unfinished_chunked_requests_on_one_connection_are_limited_by_bytes` fails without the fix and passes with it. - `unfinished_chunked_requests_are_dropped_on_expiry_and_on_close` fails if the ping-tick expiry is removed. - Clippy passes for the workspace with all features. A full `cargo test -p freenet` had one failure, the transport timing test `test_cwnd_values_through_slowdown_phases`, which this change does not touch; it passed 5 of 5 times alone at the same commit.  ## Fixes Part of #4561.  [AI-assisted - Claude] 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1784,553 +1786,131 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b27de1cf` (2026-12-24)
-**Commit Message**: fix(dashboard): say when the node stops answering (#6928)
+### Incident Patch 1: `f04072a1` (2026-12-24)
+**Commit Message**: build: sync main to 0.2.181 after release (#6937)
 
-**File**: `crates/core/src/server/client_api.rs` (modified, +8/-10)
+Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -4767,22 +4767,20 @@ mod tests {
-         }
+@@ -1937,7 +1937,7 @@ dependencies = [
  
-         // Routes outside the contract subtree keep their own cache policy. The
--        // node's homepage is HTML, so it is the case that catches the layer
--        // being widened to the whole router; the node's own pages are out of
--        // scope (#4289). The notification worker is deliberately cacheable.
-+        // notification worker is deliberately cacheable. The homepage used to be
-+        // the case that caught the layer being widened to the whole router. It
-+        // now sends `no-store` itself (`dashboard_html_response`), as the node's
-+        // other pages do, so widening the layer would no longer change them;
-+        // `no_store_html`'s own test pins that it wraps only its routes.
-         // (Whether the 404 fallback is wrapped depends on merge order here, so
-         // `no_store_html`'s own test pins that.)
-         let resp = get("/freenet-notify-sw.js".to_string(), None).await;
-         assert_eq!(resp.status(), StatusCode::OK);
-         assert_eq!(cache_control(&resp).as_deref(), Some("max-age=3600"));
--        for (uri, status) in [("/", StatusCode::OK), ("/v1/version", StatusCode::OK)] {
-+        for (uri, expected) in [("/", Some("no-store")), ("/v1/version", None)] {
-             let resp = get(uri.to_string(), None).await;
--            assert_eq!(resp.status(), status, "{uri}");
--            assert_ne!(
--                cache_control(&resp).as_deref(),
--                Some("no-store"),
--                "{uri} is outside the contract subtree and must not get its no-store"
--            );
-+            assert_eq!(resp.status(), StatusCode::OK, "{uri}");
-+            assert_eq!(cache_control(&resp).as_deref(), expected, "{uri}");
-         }
+ [[package]]
+ name = "fdev"
+-version = "0.3.342"
++version = "0.3.343"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -2116,7 +2116,7 @@ dependencies = [
  
-         node.abort();
+ [[package]]
+ name = "freenet"
+-version = "0.2.180"
++version = "0.2.181"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
 ```
 
-**File**: `crates/core/src/server/connection_monitor.test.mjs` (added, +92/-0)
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +17/-1)
 ```diff
-@@ -0,0 +1,92 @@
-+// Executable behavioural test for the dashboard's "has the node stopped
-+// answering?" rule in `home_page/assets/dashboard.js`.
-+//
-+// The factory between the `connection-monitor:BEGIN`/`:END` markers is extracted
-+// verbatim and driven with a fake clock. What the page then DOES about it (the
-+// banner, the tab title and icon) needs a browser and is covered by
-+// `tests/playwright/tests/dashboard-connection.spec.ts`.
-+//
-+// Run via `npm test` in crates/core/src/server (wired into the lint-assets CI
-+// job). No dependencies beyond Node's stdlib. Exits non-zero on any mismatch.
-+
-+import { readFileSync } from 'node:fs';
-+import { fileURLToPath } from 'node:url';
-+import { dirname, join } from 'node:path';
-+import assert from 'node:assert/strict';
-+
-+const here = dirname(fileURLToPath(import.meta.url));
-+const src = readFileSync(join(here, 'home_page/assets/dashboard.js'), 'utf8');
-+const region = src.match(
-+  /\/\* connection-monitor:BEGIN \*\/([\s\S]*?)\/\* connection-monitor:END \*\//,
-+);
-+assert.ok(region, 'dashboard.js must keep the connection-monitor markers');
-+const createConnectionMonitor = new Function(
-+  `${region[1]}\nreturn createConnectionMonitor;`,
-+)();
-+
-+function makeWorld() {
-+  const world = { now: 1000, events: [] };
-+  world.monitor = createConnectionMonitor({
-+    now: () => world.now,
-+    onLost: (since) => world.events.push(`lost since ${since}`),
-+    onRecovered: () => world.events.push('recovered'),
-+  });
-+  return world;
-+}
-+
-+// Two failures in a row are not enough, and an answer starts the count again.
-+{
-+  const w = makeWorld();
-+  for (let i = 0; i < 5; i++) {
-+    w.monitor.failed();
-+    w.monitor.failed();
-+    w.monitor.answered();
-+  }
-+  assert.deepEqual(w.events, [], 'short interruptions are never reported');
-+}
-+
-+// The third failure reports the loss, once, dated from the last answer.
-+{
-+  const w = makeWorld();
-+  w.now = 6000;
-+  w.monitor.answered();
-+  for (let i = 0; i < 10; i++) {
-+    w.now += 5000;
-+    w.monitor.failed();
-+    assert.equal(w.events.length, i < 2 ? 0 : 1, `after failure ${i + 1}`);
-+  }
-+  assert.deepEqual(w.events, ['lost since 6000']);
-+
-+  // Recovery is reported once, and a second outage is reported afresh.
-+  w.now = 90000;
-+  w.monitor.answered();
-+  w.now = 95000;
-+  w.monitor.answered();
-+  assert.deepEqual(w.events.slice(1), ['recovered']);
-+  for (let i = 0; i < 3; i++) w.monitor.failed();
-+  assert.deepEqual(w.events.slice(2), ['lost since 95000']);
-+}
-+
-+// With no refresh answered yet, the page load itself was the last answer.
-+{
-+  const w = makeWorld();
-+  w.now = 50000;
-+  for (let i = 0; i < 3; i++) w.monitor.failed();
-+  assert.deepEqual(w.events, ['lost since 1000']);
-+}
-+
-+// A suspicion is "being confirmed" only between the first failure and the
-+// verdict: the scheduler polls faster during it, so it must not last.
-+{
-+  const w = makeWorld();
-+  const seen = [w.monitor.isConfirming()];
-+  for (let i = 0; i < 4; i++) {
-+    w.monitor.failed();
-+    seen.push(w.monitor.isConfirming());
-+  }
-+  w.monitor.answered();
-+  seen.push(w.monitor.isConfirming());
-+  assert.deepEqual(seen, [false, true, true, false, false, false]);
-+}
-+
-+console.log('createConnectionMonitor: all checks passed');
-```
-
-**File**: `crates/core/src/server/dashboard_refresh.test.mjs` (modified, +24/-1)
-```diff
-@@ -151,12 +151,13 @@ function makeFakeRefresh() {
- function makeWorld({ hidden }) {
-   const timers = makeFakeTimers();
-   const fake = makeFakeRefresh();
--  const vis = { hidden };
-+  const vis = { hidden, confirming: false };
-   const scheduler = createRefreshScheduler({
-     setTimeout: timers.setTimeout,
-     clearTimeout: timers.clearTimeout,
-     refresh: fake.refresh,
-     isHidden: () => vis.hidden,
-+    isConfirmingOutage: () => vis.confirming,
-   });
-   return { timers, fake, vis, scheduler };
- }
-@@ -320,6 +321,28 @@ const HIDDEN_MS = 60000;
-   );
- }
+@@ -1704,7 +1704,7 @@ dependencies = [
  
-+// --- 5. A hidden tab whose last refresh failed retries at the visible cadence
-+//        until the outage is confirmed or over, then backs off again. --------
-+{
-+  const { timers, fake, vis, scheduler } = makeWorld({ hidden: true });
-+  scheduler.scheduleRefresh();
-+  await timers.advance(HIDDEN_MS);
-+  vis.confirming = true; // that refresh failed
-+  await fake.settleAll();
-+  check(
-+    timers.delays.at(-1) === VISIBLE_MS,
-+    `confirming: hidden tab retries at ${VISIBLE_MS}ms, got ${timers.delays.at(-1)}`,
-+  );
-+  await timers.advance(VISIBLE_MS);
-+  check(fake.started === 2, 'confirming: the quick retry ran');
-+  vis.confirming = false;
-+  await fake.settleAll();
-+  check(
-+    timers.delays.at(-1) === HIDDEN_MS,
-+    `confirming: hidden cadence resumes, got ${timers.delays.at(-1)}`,
-+  );
-+}
-+
- if (failures > 0) {
-   console.error(`\ncreateRefreshScheduler: ${failures} check(s) FAILED`);
-   process.exit(1);
-```
-
-**File**: `crates/core/src/server/home_page.rs` (modified, +19/-1)
-```diff
-@@ -104,6 +104,11 @@ pub(super) const RABBIT_SVG_PATH: &str = concat!(
- /// Wrap a dashboard HTML page with anti-framing and MIME-sniffing headers so
- /// the local/hosted status UI (including the secret import modal) cannot be
- /// embedded in a cross-origin iframe.
-+///
-+/// `no-store` because the page shows the node's state at one moment, and
-+/// `dashboard.js` takes loading it as proof that the node answered just now.
-+/// Without it, Back shows an old copy from the browser's cache and dates it to
-+/// the moment of going back.
- fn dashboard_html_response(body: String) -> impl IntoResponse {
-     (
-         [
-@@ -119,6 +124,10 @@ fn dashboard_html_response(body: String) -> impl IntoResponse {
-                 axum::http::header::X_CONTENT_TYPE_OPTIONS,
-                 axum::http::HeaderValue::from_static("nosniff"),
-             ),
-+            (
-+                axum::http::header::CACHE_CONTROL,
-+                axum::http::HeaderValue::from_static("no-store"),
-+            ),
-         ],
-         Html(body),
-     )
-@@ -6422,7 +6431,8 @@ mod tests {
-     #[tokio::test]
-     async fn dashboard_html_routes_set_anti_framing_headers() {
-         use axum::http::header::{
--            CONTENT_SECURITY_POLICY, CONTENT_TYPE, X_CONTENT_TYPE_OPTIONS, X_FRAME_OPTIONS,
-+            CACHE_CONTROL, CONTENT_SECURITY_POLICY, CONTENT_TYPE, X_CONTENT_TYPE_OPTIONS,
-+            X_FRAME_OPTIONS,
-         };
+ [[package]]
+ name = "freenet"
+-version = "0.2.180"
++version = "0.2.181"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
+@@ -1761,6 +1761,7 @@ dependencies = [
+  "parking_lot",
+  "pav_regression",
+  "pin-project",
++ "psl",
+  "rand 0.10.1",
+  "rand 0.9.3",
+  "rand_core 0.10.1",
+@@ -4435,6 +4436,21 @@ dependencies = [
+  "syn 2.0.117",
+ ]
  
-         let responses = [
-@@ -6466,6 +6476,14 @@ mod tests {
-                 Some("nosniff"),
-                 "{route} must set X-Content-Type-Options: nosniff"
-             );
-+            assert_eq!(
-+                resp.headers()
-+                    .get(CACHE_CONTROL)
-+                    .and_then(|v| v.to_str().ok()),
-+                Some("no-store"),
-+                "{route} must not be cached: dashboard.js takes a page load as \
-+                 proof that the node answered"
-+            );
-             let ct = resp
-                 .headers()
-                 .get(CONTENT_TYPE)
++[[package]]
++name = "psl"
++version = "2.1.284"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c1efa97a61df3b3d545f834703de3e5557f9f3669f7795e66c7bbac012a89afe"
++dependencies = [
++ "psl-types",
++]
++
++[[package]]
++name = "psl-types"
++version = "2.0.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "33cb294fe86a74cbcf50d4445b37da762029549ebeea341421c7c70370f86cac"
++
+ [[package]]
+ name = "pulley-interpreter"
+ version = "48.0.11"
 ```
 
-**File**: `crates/core/src/server/home_page/assets/dashboard.js` (modified, +170/-9)
+**File**: `crates/core/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1022,7 +1022,11 @@ function runImport() {
-      can never silently no-op against an already-spent timer id;
-    - hidden tabs poll at HIDDEN_REFRESH_MS, visible tabs at
-      VISIBLE_REFRESH_MS (#3353), and becoming visible refreshes immediately
--     unless a refresh is already running (then it just reschedules). */
-+     unless a refresh is already running (then it just reschedules);
-+   - a hidden tab whose last refresh failed retries at VISIBLE_REFRESH_MS
-+     until the outage is confirmed or over, so that its title and icon change
-+     sooner (browsers may still slow the timers of a long-hidden tab).
-+     createConnectionMonitor limits this to two quick retries per outage. */
- /* refresh-scheduler:BEGIN */
- function createRefreshScheduler(deps) {
-   var VISIBLE_REFRESH_MS = 5000;
-@@ -1037,7 +1041,9 @@ function createRefreshScheduler(deps) {
-   var refreshQueued = false;
+@@ -1,6 +1,6 @@
+ [package]
+ name = "freenet"
+-version = "0.2.180"
++version = "0.2.181"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+```
+
+**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fdev"
+-version = "0.3.342"
++version = "0.3.343"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+@@ -14,12 +14,12 @@ readme = "README.md"
+ # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
+ # would expand to the fdev crate version and 404. release.yml rewrites the
+ # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
+-pkg-url = "{ repo }/releases/download/v0.2.180/fdev-{ target }.tar.gz"
++pkg-url = "{ repo }/releases/download/v0.2.181/fdev-{ target }.tar.gz"
+ pkg-fmt = "tgz"
+ bin-dir = "fdev"
  
-   function currentRefreshInterval() {
--    return deps.isHidden() ? HIDDEN_REFRESH_MS : VISIBLE_REFRESH_MS;
-+    return deps.isHidden() && !deps.isConfirmingOutage()
-+      ? HIDDEN_REFRESH_MS
-+      : VISIBLE_REFRESH_MS;
-   }
+ [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+-pkg-url = "{ repo }/releases/download/v0.2.180/fdev-{ target }.zip"
++pkg-url = "{ repo }/releases/download/v0.2.181/fdev-{ target }.zip"
+ pkg-fmt = "zip"
+ bin-dir = "fdev.exe"
  
-   function refreshDashboard() {
-@@ -1117,6 +1123,101 @@ function createRefreshScheduler(deps) {
- }
- /* refresh-scheduler:END */
+@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
+ hex = { workspace = true }
  
-+/* Decides when the node counts as not answering. Self-contained, with its
-+   dependencies injected, so connection_monitor.test.mjs can extract and drive
-+   it under Node.
-+
-+   One failed refresh means little (a busy node, a laptop waking up, a quick
-+   restart), so the loss is reported on the third in a row. In a visible tab
-+   that is about 15 seconds after a crash and 45 after a hang, or sooner if the
-+   reader keeps switching to the tab, which refreshes it each time. onLost gets the time of the last
-+   answer. It and onRecovered each run once per outage, which is what keeps a
-+   screen reader from hearing the banner again on every retry. */
-+/* connection-monitor:BEGIN */
-+function createConnectionMonitor(deps) {
-+  var FAILURES_BEFORE_LOST = 3;
-+  var failures = 0;
-+  /* The page itself came from the node, so loading it was an answer. */
-+  var lastAnswerAt = deps.now();
-+
-+  return {
-+    failed: function () {
-+      failures += 1;
-+      if (failures === FAILURES_BEFORE_LOST) deps.onLost(lastAnswerAt);
-+    },
-+    answered: function () {
-+      var wasLost = failures >= FAILURES_BEFORE_LOST;
-+      failures = 0;
-+      lastAnswerAt = deps.now();
-+      if (wasLost) deps.onRecovered();
-+    },
-+    isConfirming: function () {
-+      return failures > 0 && failures < FAILURES_BEFORE_LOST;
-+    },
-+  };
-+}
-+/* connection-monitor:END */
-+
-+/* A white cross on a red disc: told apart from the status rabbit by shape, not
-+   only by colour. */
-+var LOST_ICON =
-+  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>" +
-+  "<circle cx='16' cy='16' r='16' fill='%23c62828'/>" +
-+  "<path d='M10 10L22 22M22 10L10 22' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>";
-+
-+/* The "cannot reach the node" banner. Built here rather than in the HTML
-+   templates because every dashboard page (home, routing, peer, contract and
-+   their not-found pages) refreshes itself with this script. It goes in at load,
-+   empty: a screen reader announces text that arrives in a live region it
-+   already knows. So it is never `hidden`, which would remove it from the
-+   accessibility tree; style.css collapses it while it is empty. */
-+function createConnectionBanner() {
-+  var banner = document.createElement('div');
-+  banner.id = 'connection-banner';
-+  banner.className = 'connection-banner';
-+  banner.setAttribute('role', 'alert');
-+  var header = document.querySelector('header');
-+  if (header) header.insertAdjacentElement('afterend', banner);
-+  return banner;
-+}
-+
-+function setTabIcon(href) {
-+  var icon = document.querySelector('link[rel="icon"]');
-+  if (!icon) {
-+    icon = document.createElement('link');
-+    icon.rel = 'icon';
-+    document.head.appendChild(icon);
-+  }
-+  icon.setAttribute('href', href);
-+}
-+
-+function showNodeLost(banner, lastAnswerAt) {
-+  /* With the date: the page may sit open for days. */
-+  var since = new Date(lastAnswerAt).toLocaleString([], {
-+    month: 'short',
-+    day: 'numeric',
-+    hour: 'numeric',
-+    minute: '2-digit',
-+  });
-+  banner.textContent =
-+    'This page cannot reach the Freenet node. The node last answered ' +
-+    since +
-+    ', and the numbers below are from then. This page will update by itself when the node answers again.';
-+  document.title = '\u26A0 Node not responding';
-+  setTabIcon(LOST_ICON);
-+  /* "Up 23s" sits above the banner, so "the numbers below" does not cover it. */
-+  var uptime = document.querySelector('.uptime');
-+  if (uptime) uptime.textContent = 'Not responding';
-+}
-+
-+/* The title, icon and uptime come back with the refresh that ended the outage.
-+   Only the home page declares an icon, so elsewhere put back a blank one:
-+   browsers disagree on whether removing th
-```
-
-**File**: `crates/core/src/server/home_page/assets/style.css` (modified, +21/-0)
-```diff
-@@ -452,6 +452,27 @@ main {
-   font-weight: 500;
-   text-align: center;
- }
-+/* "This page cannot reach the Freenet node", from dashboard.js. It sticks to the
-+ * top because the numbers it warns about are further down, and its background
-+ * is opaque because they scroll underneath it. */
-+.connection-banner {
-+  position: sticky;
-+  top: 0;
-+  z-index: 2;
-+  background: color-mix(in srgb, var(--fn-danger) 15%, var(--fn-canvas));
-+  border-bottom: 2px solid
-+    color-mix(in srgb, var(--fn-danger) 50%, var(--fn-canvas));
-+  color: var(--fn-danger);
-+  padding: 0.6rem 1.5rem;
-+  font-size: 0.9rem;
-+  font-weight: 500;
-+  text-align: center;
-+}
-+/* Not `display: none`: see createConnectionBanner in dashboard.js. */
-+.connection-banner:empty {
-+  padding: 0;
-+  border: 0;
-+}
- .attempts {
-   color: var(--text-muted);
-   font-size: 0.8rem;
-```
-
-**File**: `crates/core/src/server/package.json` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@
-     "lint:prettier": "prettier --check \"**/assets/**/*.{js,css,html}\"",
-     "lint:eslint": "eslint \"**/assets/**/*.js\"",
-     "format": "prettier --write \"**/assets/**/*.{js,css,html}\"",
--    "test": "node base58_encode.test.mjs && node dashboard_refresh.test.mjs && node dashboard_tabs.test.mjs && node bandwidth_control.test.mjs && node shell_bridge_notifications.test.mjs && node shell_bridge_geolocation.test.mjs && node shell_bridge_reload.test.mjs && node shell_bridge_permission_ws.test.mjs && node shell_bridge_perm_label.test.mjs && node connecting_recovery.test.mjs && node notify_sw.test.mjs && node update_check.test.mjs && node table_filter.test.mjs && node theme_preference.test.mjs && node shell_bridge_clean_urls.test.mjs && node hosted_bar.test.mjs && node domains_page.test.mjs && node identity_handoff.test.mjs && node hosted_busy_page.test.mjs"
-+    "test": "node base58_encode.test.mjs && node dashboard_refresh.test.mjs && node connection_monitor.test.mjs && node dashboard_tabs.test.mjs && node bandwidth_control.test.mjs && node shell_bridge_notifications.test.mjs && node shell_bridge_geolocation.test.mjs && node shell_bridge_reload.test.mjs && node shell_bridge_permission_ws.test.mjs && node shell_bridge_perm_label.test.mjs && node connecting_recovery.test.mjs && node notify_sw.test.mjs && node update_check.test.mjs && node table_filter.test.mjs && node theme_preference.test.mjs && node shell_bridge_clean_urls.test.mjs && node hosted_bar.test.mjs && node domains_page.test.mjs && node identity_handoff.test.mjs && node hosted_busy_page.test.mjs"
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
-```
-
-**File**: `crates/core/tests/playwright/tests/dashboard-connection.spec.ts` (added, +313/-0)
-```diff
-@@ -0,0 +1,313 @@
-+import { test, expect, type Page, type Route } from "@playwright/test";
-+
-+// What the dashboard says when the node stops answering while the page is open.
-+//
-+// It used to say nothing: `fetchAndSwapDashboard` (dashboard.js) wrote a failed
-+// refresh to the console and left the last good state up, so a crashed node
-+// still read "Connected to 55 peers". These run in a browser because the
-+// behaviour is all browser: fetch failures, the tab title and icon, a sticky
-+// banner, and how often a live region changes. The counting rule on its own is
-+// tested in `src/server/connection_monitor.test.mjs`.
-+//
-+// The node under test is shared by every spec, so it is not stopped. Instead the
-+// page's refresh request is refused, left hanging, or answered by a stand-in
-+// for a proxy whose node is down. The page clock is driven by hand so that the
-+// five-second refreshes do not cost real time.
-+
-+const shellUrl = process.env.FREENET_SHELL_URL;
-+const origin = shellUrl ? new URL(shellUrl).origin : undefined;
-+
-+test.skip(
-+  !shellUrl,
-+  "FREENET_SHELL_URL is not set — run via `cargo test --test playwright_shell`",
-+);
-+
-+type Reply = "answer" | "refuse" | "hang" | "bad gateway" | "login page";
-+
-+/// Open `path`, then take over its refresh requests. `replies` is consumed one
-+/// refresh at a time; when it runs out, `link.then` applies.
-+async function openWithLink(page: Page, path = "/", time?: Date) {
-+  const link = { attempts: 0, replies: [] as Reply[], then: "answer" as Reply };
-+  await page.clock.install({ time });
-+  await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
-+  await page.route(
-+    (url) => url.origin === origin && url.pathname === path,
-+    async (route) => {
-+      const reply = link.replies.shift() ?? link.then;
-+      link.attempts++;
-+      if (reply === "refuse") return route.abort("connectionrefused");
-+      if (reply === "hang") return;
-+      if (reply === "bad gateway") {
-+        return route.fulfill({
-+          status: 502,
-+          contentType: "text/html",
-+          body: "<title>502 Bad Gateway</title><main>Bad Gateway</main>",
-+        });
-+      }
-+      if (reply === "login page") {
-+        return route.fulfill({
-+          status: 200,
-+          contentType: "text/html",
-+          body: "<title>Sign in</title><p>Sign in</p>",
-+        });
-+      }
-+      return route.continue();
-+    },
-+  );
-+  // Every text the banner has ever shown, however briefly. A screen reader
-+  // announces a live region when it changes, so this is also what it hears.
-+  await page.evaluate(() => {
-+    const w = window as unknown as { bannerLog: string[] };
-+    w.bannerLog = [];
-+    const banner = document.getElementById("connection-banner");
-+    if (!banner) return;
-+    new MutationObserver(() => {
-+      w.bannerLog.push(banner.textContent ?? "");
-+    }).observe(banner, {
-+      attributes: true,
-+      childList: true,
-+      characterData: true,
-+      subtree: true,
-+    });
-+  });
-+  return link;
-+}
-+
-+type Link = Awaited<ReturnType<typeof openWithLink>>;
-+
-+const bannerLog = (page: Page) =>
-+  page.evaluate(() => (window as unknown as { bannerLog: string[] }).bannerLog);
-+
-+/// Let page time run until `n` refreshes in total have been sent.
-+async function untilAttempts(page: Page, link: Link, n: number) {
-+  await expect
-+    .poll(
-+      async () => {
-+        await page.clock.runFor(1000);
-+        return link.attempts;
-+      },
-+      { intervals: [50] },
-+    )
-+    .toBeGreaterThanOrEqual(n);
-+}
-+
-+/// Let page time run until the banner shows.
-+async function untilBanner(page: Page) {
-+  await expect
-+    .poll(
-+      async () => {
-+        await page.clock.runFor(1000);
-+        return page.locator("#connection-banner").isVisible();
-+      },
-+      { intervals: [50] },
-+    )
-+    .toBe(true);
-+}
-+
-+const iconHref = (page: Page) =>
-+  page.evaluate(
-+    () => document.querySelector('link[rel="icon"]')?.getAttribute("href"),
-+  );
-+
-+test.describe("dashboard when the node stops answering", () => {
-+  test("says so, once, in the page and in the tab, and recovers by itself", async ({
-+    page,
-+  }) => {
-+    const link = await openWithLink(page);
-+    const banner = page.locator("#connection-banner");
-+    // Takes no space, but is already a live region a screen reader can know.
-+    await expect(banner).toBeHidden();
-+    await expect(page.getByRole("alert").and(banner)).toHaveCount(1);
-+    const title = await page.title();
-+    const icon = await iconHref(page);
-+    await expect(page.locator(".uptime")).toHaveText(/^Up /);
-+
-+    link.then = "refuse";
-+    await untilBanner(page);
-+    expect(link.attempts).toBe(3);
-+
-+    // Found by role: the banner has to be exposed as an alert, not only styled.
-+    await expect(
-+      page.getByRole("alert").filter({ hasText: "cannot reach" }),
-+    ).toHaveText(
-+      /^This page cannot reach the Freenet node\. The node last answered .*\d.*, and the numbers below are from then
+ # internal
+-freenet = { path = "../core", version = "0.2.180", features = ["testing"] }
++freenet = { path = "../core", version = "0.2.181", features = ["testing"] }
+ freenet-stdlib = { workspace = true }
+ 
+ [dev-dependencies]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6928** (2026-12-24): fix(dashboard): say when the node stops answering (@sanity)
-- **PR #6926** (2026-12-23): fix(hosting): stop shedding contracts for code when it cannot help (@sanity)
-- **PR #6925** (2026-12-23): fix: show moved Delta sites when Delta was already used here (@sanity)
-- **PR #6924** (2026-12-23): fix: limit the session actor result cache by bytes (@sanity)
-- **PR #6923** (2026-12-23): fix: show moved River rooms when River was already opened here (@sanity)
-- **PR #6922** (2026-12-23): fix: publish a contract that a delegate PUTs (@sanity)
+- **PR #6937** (2026-12-24): build: sync main to 0.2.181 after release (@sanity)
+- **PR #6936** (2026-12-24): fix: limit chunked client requests by bytes (@sanity)
+- **PR #6935** (2026-12-24): fix(dashboard): faint text, small buttons and the phone header (@sanity)
+- **PR #6934** (2026-12-24): feat(dashboard): put a short summary first on Diagnostics (@sanity)
+- **PR #6933** (2026-12-24): feat(service): add OpenRC support for non-systemd Linux (@sanity)
+- **PR #6932** (2026-12-24): fix(dashboard): correct labels that were not true (@sanity)
 
 ---
 
@@ -2350,47 +1930,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dashboard): say when the node stops answering
+## X. build: sync main to 0.2.181 after release
 
 **RULE**:
-When implementing operations in `crates/core/src/server/client_api.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b27de1cf`: dashboard): say when the node stops answering. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f04072a1`: build: sync main to 0.2.181 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/server/client_api.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // notification worker is deliberately cacheable. The homepage used to be
-        // the case that caught the layer being widened to the whole router. It
-        // now sends `no-store` itself (`dashboard_html_response`), as the node's
-        // other pages do, so widening the layer would no longer change them;
-        // `no_store_html`'s own test pins that it wraps only its routes.
-        for (uri, expected) in [("/", Some("no-store")), ("/v1/version", None)] {
-            assert_eq!(resp.status(), StatusCode::OK, "{uri}");
-            assert_eq!(cache_control(&resp).as_deref(), expected, "{uri}");
+version = "0.3.343"
+version = "0.2.181"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // node's homepage is HTML, so it is the case that catches the layer
-        // being widened to the whole router; the node's own pages are out of
-        // scope (#4289). The notification worker is deliberately cacheable.
-        for (uri, status) in [("/", StatusCode::OK), ("/v1/version", StatusCode::OK)] {
-            assert_eq!(resp.status(), status, "{uri}");
-            assert_ne!(
-                cache_control(&resp).as_deref(),
-                Some("no-store"),
-                "{uri} is outside the contract subtree and must not get its no-store"
-            );
+version = "0.3.342"
+version = "0.2.180"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b27de1cf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f04072a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

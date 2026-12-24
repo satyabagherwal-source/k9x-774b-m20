@@ -21639,3 +21639,6 @@
 | `CYCLE-20261224-1MC0` | `2026-12-24T18:49:38.640Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15791` | Yes (`cd2be865...`) |
 | `CYCLE-20261224-PP03` | `2026-12-24T19:08:21.843Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`7ba3d6c9...`) |
 | `CYCLE-20261224-PVR0` | `2026-12-24T19:08:30.588Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md` | Yes (`7016e90d...`) |
+| `CYCLE-20261224-9LSZ` | `2026-12-24T19:23:50.819Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`de4d8dde...`) |
+| `CYCLE-20261224-9X0I` | `2026-12-24T19:24:05.346Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15792` | Yes (`85752707...`) |
+| `CYCLE-20261224-9XAB` | `2026-12-24T19:24:05.699Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15793` | Yes (`066a0e28...`) |

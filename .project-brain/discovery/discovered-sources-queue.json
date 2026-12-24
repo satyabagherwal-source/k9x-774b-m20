@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T18:49:51.484Z",
+  "updated_at": "2026-12-24T19:24:12.661Z",
   "stats": {
-    "total_discovered": 22546,
-    "approved_pending_harvest": 21446,
+    "total_discovered": 22550,
+    "approved_pending_harvest": 21450,
     "harvested_count": 0,
     "rejected_count": 1100,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21382,
+      "COMMUNITY_AND_EXPERT": 21386,
       "OFFICIAL_DOCUMENTATION": 685,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -488344,6 +488344,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
         "fileName": "open-policy-agent-opa-learnings.md"
+      }
+    },
+    "SRC-CBEFD306F9A8": {
+      "id": "SRC-CBEFD306F9A8",
+      "url": "https://github.com/go-openapi/spec",
+      "title": "https://github.com/go-openapi/spec",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T19:24:11.605Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-93060D5FEF8F": {
+      "id": "SRC-93060D5FEF8F",
+      "url": "https://github.com/go-openapi/spec/releases",
+      "title": "https://github.com/go-openapi/spec/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T19:24:11.891Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-004121D2ED58": {
+      "id": "SRC-004121D2ED58",
+      "url": "https://github.com/go-openapi/spec/compare/v1.0.2...v1.0.4",
+      "title": "https://github.com/go-openapi/spec/compare/v1.0.2...v1.0.4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T19:24:12.155Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
+      }
+    },
+    "SRC-9E734A8F13FE": {
+      "id": "SRC-9E734A8F13FE",
+      "url": "https://github.com/anthropics/claude-code-action/compare/55f40d5a5f8e26ab89392273c9ba4aa91db07a19...bbf0250c9672175517039bce8e01e0ec1dfc7b23",
+      "title": "https://github.com/anthropics/claude-code-action/compare/55f40d5a5f8e26ab89392273c9ba4aa91db07a19...bbf0250c9672175517039bce8e01e0ec1dfc7b23",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T19:24:12.661Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
+        "fileName": "linkerd-linkerd2-learnings.md"
       }
     }
   }

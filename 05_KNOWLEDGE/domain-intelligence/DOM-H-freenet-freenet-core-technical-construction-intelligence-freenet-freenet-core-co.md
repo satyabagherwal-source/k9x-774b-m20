@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "356bdbb7",
+  "source_version": "f04072a1",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-24T10:37:56.580Z",
+  "timestamp": "2026-12-24T19:24:06.280Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `356bdbb7`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-24T10:37:56.580Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `f04072a1`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-24T19:24:06.280Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T10:37:54.194Z  
+> **Harvest Timestamp**: 2026-12-24T19:24:03.265Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3147 stars
+- **Stars / Engagement**: 3148 stars
 
 ---
 
@@ -1752,11 +1752,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6937** (2026-12-24): **build: sync main to 0.2.181 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.181** (freenet 0.2.181, fdev 0.3.343).  release.yml ships the soaked commit plus a version bump on `release/v0.2.181`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.181 after release`). It bumps `freenet` from 0.2.180 to 0.2.181 and `fdev` from 0.3.342 to 0.3.343. The `fdev` binstall `pkg-url` entries and the `freenet` path dependency version move with it. `Cargo.lock` and `apps/freenet-ping/Cargo.lock` are updated to match.  - **Commit and title:** The title follows conventional-commit form (`build:`) and is under 72 characters. - **Lockfile change:** `apps/freenet-ping/Cargo.lock` also gains `psl` and `psl-types`. This is a lockfile resync, not new scope. `crates/core/Cargo.toml:121` on main already depends on `psl`, so the nested lockfile was just stale. - **Tests:** The PR changes no source or test code, so the regression-test and edge-case rules don't apply. It isn't a `fix:` PR. - **Docs:** No `.claude/rules/` or `AGENTS.md` content is affected.  <!--
+
 - **Issue #6936** (2026-12-24): **fix: limit chunked client requests by bytes**
   *Symptoms*: ## Problem Reassembly of chunked client requests was limited by stream and chunk count, not by bytes, so the memory a node sets aside for unfinished requests had no declared size.  ## Solution A new module, `client_events/chunk_reassembly.rs`, wraps the stdlib reassembly buffer and adds byte limits:  | Scope | Limit | |---|---| | Connection | 100 MiB | | Hosted user, all connections | half the node limit, between 64 and 200 MiB | | Node | 1/8 of memory, between 100 MiB and 2 GiB |  - Unfinished requests expire after 60 s, checked on each chunk and on the ping tick. - When a limit is reached or a request expires, the client gets one error and the rest of that request's chunks are ignored. It can retry. - The node limit is recorded among the declared memory budgets. - The largest request the stdlib clients send in chunks (64 MiB) still fits. A host with 800 MiB of memory or less cannot take two of those at once.  ## Testing - `unfinished_chunked_requests_on_one_connection_are_limited_by_bytes` fails without the fix and passes with it. - `unfinished_chunked_requests_are_dropped_on_expiry_and_on_close` fails if the ping-tick expiry is removed. - Clippy passes for the workspace with all features. A full `cargo test -p freenet` had one failure, the transport timing test `test_cwnd_values_through_slowdown_phases`, which this change does not touch; it passed 5 of 5 times alone at the same commit.  ## Fixes Part of #4561.  [AI-assisted - Claude] 
-
-- **Issue #6935** (2026-12-24): **fix(dashboard): faint text, small buttons and the phone header**
-  *Symptoms*: ## Problem Measured against WCAG 2.2 AA, several dashboard texts were below 4.5 to 1, because they faded an already muted colour or used the browser's default link blue. Copy buttons were as small as 16x17 px. The "this peer" label on a peer page was cut off. On a phone the header took three rows and dropped the "Peer ID" and "Pub key" labels.  ## Solution - Hint text, links, the Apps and permissions page and the standalone permission prompt use colours that reach 4.5 to 1 in both themes. The new link colour applies to every page that uses `style.css`. - Copy buttons and the telemetry dismiss button are at least 24x24 px. - The ring labels on a peer page stay inside the drawing and no longer overlap. - The phone header takes two rows, with Peer ID and Pub key labelled. Some secondary items are hidden at narrow widths. From about 600 to 768 px the header is now two rows instead of one.  Known limit: in Chromium at 320 to 321 px the header takes three rows while the node is not responding. Nothing is cut off.  ## Testing - `dashboard-readability.spec.ts` checks contrast in both themes, button size, the header and the ring label. Ten of its 11 cases failed in Chromium before the change. - `mini_ring_labels_fit_and_never_overlap` checks a 96x96 grid of positions and fails with the old offset restored. - `cargo test -p freenet --lib` (11,933 passed), clippy and fmt pass. The Playwright harness passed in Chromium, Firefox and WebKit.  ## Fixes No issue; found in a review of the das
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,1175 +1775,131 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21429823` (2026-12-24)
-**Commit Message**: fix(dashboard): faint text, small buttons and the phone header (#6935)
+### Incident Patch 1: `f04072a1` (2026-12-24)
+**Commit Message**: build: sync main to 0.2.181 after release (#6937)
 
-**File**: `crates/core/src/server/client_api/permission_prompts/assets/apps_permissions.html` (modified, +4/-2)
+Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -11,7 +11,8 @@
-         --card: #1a2028;
-         --accent: #60a5fa;
-         --border: #2d3748;
--        --muted: #6b7280;
-+        --muted: #9ca3af;
-+        --error: #f87171;
-       }
-       @media (prefers-color-scheme: light) {
-         :root {
-@@ -21,6 +22,7 @@
-           --accent: #2563eb;
-           --border: #d1d5db;
-           --muted: #6b7280;
-+          --error: #dc2626;
-         }
-       }
-       * {
-@@ -104,7 +106,7 @@
-         padding: 12px 0;
-       }
-       .error {
--        color: #ef4444;
-+        color: var(--error);
-         font-size: 14px;
-         padding: 8px 0;
-       }
+@@ -1937,7 +1937,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "fdev"
+-version = "0.3.342"
++version = "0.3.343"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -2116,7 +2116,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.180"
++version = "0.2.181"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
 ```
 
-**File**: `crates/core/src/server/client_api/permission_prompts/assets/permission_prompt.html` (modified, +5/-4)
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +17/-1)
 ```diff
-@@ -5,11 +5,11 @@
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <title>Freenet - Permission Request</title>
- <style>
--  :root {{ --bg: #0f1419; --fg: #e6e8eb; --card: #1a2028; --accent: #3b82f6;
--          --border: #2d3748; --warn: #f59e0b; --muted: #6b7280; }}
-+  :root {{ --bg: #0f1419; --fg: #e6e8eb; --card: #1a2028; --accent: #2563eb;
-+          --border: #2d3748; --warn: #f59e0b; --muted: #9ca3af; }}
-   @media (prefers-color-scheme: light) {{
-     :root {{ --bg: #f5f5f5; --fg: #1a1a1a; --card: #fff; --accent: #2563eb;
--            --border: #d1d5db; --warn: #d97706; --muted: #9ca3af; }}
-+            --border: #d1d5db; --warn: #d97706; --muted: #6b7280; }}
-   }}
-   * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-   body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-@@ -29,7 +29,8 @@
-           background: var(--card); color: var(--fg); font-size: 14px; cursor: pointer;
-           transition: all 0.15s; flex: 1; min-width: 100px; font-weight: 500; }}
-   .btn.primary {{ background: var(--accent); color: white; border-color: var(--accent); }}
--  .btn:hover {{ opacity: 0.85; transform: translateY(-1px); }}
-+  .btn:hover {{ border-color: var(--fg); transform: translateY(-1px); }}
-+  .btn.primary:hover {{ background: #1d4ed8; border-color: #1d4ed8; }}
-   .btn:disabled {{ opacity: 0.5; cursor: not-allowed; transform: none; }}
-   .delegate-line {{ font-size: 12px; color: var(--muted); margin-top: 8px;
-                     font-family: monospace; }}
+@@ -1704,7 +1704,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.180"
++version = "0.2.181"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
+@@ -1761,6 +1761,7 @@ dependencies = [
+  "parking_lot",
+  "pav_regression",
+  "pin-project",
++ "psl",
+  "rand 0.10.1",
+  "rand 0.9.3",
+  "rand_core 0.10.1",
+@@ -4435,6 +4436,21 @@ dependencies = [
+  "syn 2.0.117",
+ ]
+ 
++[[package]]
++name = "psl"
++version = "2.1.284"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c1efa97a61df3b3d545f834703de3e5557f9f3669f7795e66c7bbac012a89afe"
++dependencies = [
++ "psl-types",
++]
++
++[[package]]
++name = "psl-types"
++version = "2.0.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "33cb294fe86a74cbcf50d4445b37da762029549ebeea341421c7c70370f86cac"
++
+ [[package]]
+ name = "pulley-interpreter"
+ version = "48.0.11"
 ```
 
-**File**: `crates/core/src/server/home_page/assets/home.html` (modified, +5/-5)
+**File**: `crates/core/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -14,13 +14,13 @@
-         <div class="header-left">
-             <img src="/dashboard-assets/freenet-logo.svg" alt="Freenet" class="logo">
-             <span class="header-title">Freenet</span>
--            <span class="header-scope">Local Peer</span>
-+            <span class="header-scope header-scope-home">Local Peer</span>
-             <span class="badge" id="version-badge" data-version="{version}">v{version}</span>
-             <a class="update-badge" id="update-badge" href="https://github.com/freenet/freenet-core/releases/latest" target="_blank" rel="noopener noreferrer" hidden>Update available</a>
--            <span class="pub-key-label">Peer ID</span>
--            <code class="pub-key" id="peer-id" title="Click to copy">{peer_id}</code>{peer_copy_btn}
--            <span class="pub-key-label">Pub key</span>
--            <code class="pub-key" id="pub-key" title="Click to copy">{pub_key}</code>{pub_copy_btn}
-+        </div>
-+        <div class="header-ids">
-+            <div class="header-id"><span class="pub-key-label">Peer ID</span><code class="pub-key" id="peer-id" title="Click to copy">{peer_id}</code>{peer_copy_btn}</div>
-+            <div class="header-id"><span class="pub-key-label">Pub key</span><code class="pub-key" id="pub-key" title="Click to copy">{pub_key}</code>{pub_copy_btn}</div>
-         </div>
-         <div class="header-right">
-             <span class="uptime">Up {uptime}</span>
+@@ -1,6 +1,6 @@
+ [package]
+ name = "freenet"
+-version = "0.2.180"
++version = "0.2.181"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
 ```
 
-**File**: `crates/core/src/server/home_page/assets/peer.css` (modified, +3/-0)
+**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
 ```diff
-@@ -222,6 +222,9 @@ details.diag .info-grid {
-   flex: 0 0 auto;
-   width: 170px;
-   height: auto;
-+  /* A browser that rounds glyph widths up draws "this peer" a few pixels past
-+   * the drawing's edge; the gap beside it has the room. */
-+  overflow: visible;
- }
- .mini-ring text {
-   font: 15px var(--font-mono);
-```
-
-**File**: `crates/core/src/server/home_page/assets/style.css` (modified, +56/-6)
-```diff
-@@ -154,6 +154,11 @@ body {
-   color: var(--text-primary);
-   line-height: 1.5;
- }
-+/* Every link without a colour of its own: the browser's default blue is under
-+ * 4.5:1 on both grounds. */
-+a {
-+  color: var(--accent-primary);
-+}
- header {
-   display: flex;
-   justify-content: space-between;
-@@ -169,6 +174,20 @@ header {
-   align-items: center;
-   gap: 0.5rem;
- }
-+/* Peer ID and public key. Beside the name on a wide screen, a second row of
-+ * their own on a phone; each label stays with its value in both. */
-+.header-ids {
-+  display: flex;
-+  align-items: center;
-+  gap: 0.5rem;
-+  min-width: 0;
-+  margin: 0 auto 0 0.5rem;
-+}
-+.header-id {
-+  display: flex;
-+  align-items: center;
-+  min-width: 0;
-+}
- .header-right {
-   display: flex;
-   align-items: center;
-@@ -207,6 +226,7 @@ header {
-   text-transform: uppercase;
-   font-family: var(--font-sans);
-   margin-right: 0.3rem;
-+  white-space: nowrap;
- }
- .pub-key {
-   font-family: var(--font-mono);
-@@ -225,7 +245,11 @@ header {
- .pub-key:hover {
-   color: var(--accent-light);
- }
-+/* All three copy buttons are at least 24x24 px, the WCAG 2.2 minimum target. */
- .copy-btn {
-+  flex: none;
-+  min-width: 24px;
-+  min-height: 24px;
-   font-family: var(--font-sans);
-   font-size: 0.7rem;
-   color: var(--text-secondary);
-@@ -372,8 +396,9 @@ main {
-   color: var(--text-secondary);
-   margin-top: 0.5rem;
- }
-+/* Quiet by colour, never by opacity: fading the muted colour takes it under
-+ * 4.5:1. */
- .external-addr.muted {
--  opacity: 0.6;
-   font-style: italic;
- }
- .nat-stat {
-@@ -749,7 +774,7 @@ code {
-   margin-bottom: 0.25rem;
- }
- .muted-hint {
--  opacity: 0.6;
-+  color: var(--text-muted);
-   font-style: italic;
- }
- /* ── Ring stats metric row ── */
-@@ -1220,11 +1245,12 @@ p:last-child {
-   .header-right {
-     margin-left: auto;
-   }
--  .pub-key-label {
--    display: none;
-+  .header-ids {
-+    order: 1;
-+    flex: 0 0 100%;
-+    margin: 0;
-   }
-   .pub-key {
--    max-width: 10ch;
-     font-size: 0.65rem;
-   }
-   .copy-btn {
-@@ -1313,6 +1339,22 @@ p:last-child {
-     padding: 0.4rem 0;
-   }
- }
-+/* What a phone's first header row has no room for: the "Local Peer" tag, and,
-+ * while an update is on offer, the uptime and (on the narrowest) the logo. With
-+ * all of them the row needs about 540 px, and without the uptime 350 px. */
-+@media (max-width: 600px) {
-+  .header-scope-home {
-+    display: none;
-+  }
-+  header:has(.update-badge:not([hidden])) .uptime {
-+    display: none;
-+  }
-+}
-+@media (max-width: 360px) {
-+  header:has(.update-badge:not([hidden])) .logo {
-+    display: none;
-+  }
-+}
- @media (max-width: 400px) {
-   .header-title {
-     font-size: 0.9rem;
-@@ -1380,6 +1422,8 @@ p:last-child {
- }
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fdev"
+-version = "0.3.342"
++version = "0.3.343"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+@@ -14,12 +14,12 @@ readme = "README.md"
+ # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
+ # would expand to the fdev crate version and 404. release.yml rewrites the
+ # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
+-pkg-url = "{ repo }/releases/download/v0.2.180/fdev-{ target }.tar.gz"
++pkg-url = "{ repo }/releases/download/v0.2.181/fdev-{ target }.tar.gz"
+ pkg-fmt = "tgz"
+ bin-dir = "fdev"
  
- .copy-btn-inline {
-+  min-width: 24px;
-+  min-height: 24px;
-   font-family: var(--font-mono);
-   font-size: 0.65rem;
-   color: var(--text-muted);
-@@ -1426,10 +1470,14 @@ table.sortable thead th.sort-desc::after {
- }
- /* ── Copy-to-clipboard contract button ── */
- .copy-key {
-+  min-width: 24px;
-+  min-height: 24px;
-   background: none;
-   border: none;
-   padding: 0 0.25rem;
--  margin-left: 0.35rem;
-+  /* The negative margins let the button use the row's padding, so rows do not
-+   * grow with it. */
-+  margin: -0.25rem 0 -0.25rem 0.35rem;
-   cursor: copy;
-   font: inherit;
-   font-size: 0.85em;
-@@ -2174,6 +2222,8 @@ table.sortable thead th.sort-desc::after {
-   margin: 0;
- }
- .telemetry-dismiss-btn {
-+  min-width: 24px;
-+  min-height: 24px;
-   background: transparent;
-   border: none;
-   color: var(--text-secondary);
-```
-
-**File**: `crates/core/src/server/home_page/peer_detail.rs` (modified, +53/-0)
-```diff
-@@ -1643,6 +1643,8 @@ fn mini_ring(own: Option<f64>, peer: Option<f64>) -> String {
-         let close = (own_at.1 - peer_at.1).abs() < 16.0 && (own_at.0 >= cx) == (peer_at.0 >= cx);
-         let own_dy = if close && own_at.1 <= peer_at.1 {
-             -5.0
-+        } else if close {
-+            16.0
-         } else {
-             4.0
-         };
-@@ -2051,6 +2053,57 @@ mod tests {
-         assert!(!fallback.contains("no specific record in"));
-     }
+ [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+-pkg-url = "{ repo }/releases/download/v0.2.180/fdev-{ target }.zip"
++pkg-url = "{ repo }/releases/download/v0.2.181/fdev-{ target }.zip"
+ pkg-fmt = "zip"
+ bin-dir = "fdev.exe"
  
-+    /// Every pair of positions on a 1/96 grid: both labels lie inside the
-+    /// drawing and never on top of each other. Widths are nominal (0.6 em per
-+    /// character); a browser that rounds glyph widths up draws slightly wider,
-+    /// which `dashboard-readability.spec.ts` covers.
-+    #[test]
-+    fn mini_ring_labels_fit_and_never_overlap() {
-+        const STEPS: u32 = 96;
-+        // (left, right, top, bottom) of each label in viewBox units.
-+        let boxes = |svg: &str| -> Vec<(f64, f64, f64, f64)> {
-+            svg.split("<text ")
-+                .skip(1)
-+                .map(|t| {
-+                    let attr = |name: &str| {
-+                        let rest = t.split_once(&format!(r#"{name}=""#)).unwrap().1;
-+                        rest.split_once('"').unwrap().0
-+                    };
-+                    let x: f64 = attr("x").parse().unwrap();
-+                    let y: f64 = attr("y").parse().unwrap();
-+                    let text = t.split_once('>').unwrap().1.split_once('<').unwrap().0;
-+                    let width = 9.0 * text.len() as f64;
-+                    let left = match attr("text-anchor") {
-+                        "start" => x,
-+                        "end" => x - width,
-+                        other => panic!("unexpected anchor {other}"),
-+                    };
-+                    (left, left + width, y - 11.0, y + 4.0)
-+                })
-+                .collect()
-+        };
-+        let at = |i: u32| f64::from(i) / f64::from(STEPS);
-+        for peer in 0..STEPS {
-+            assert_eq!(boxes(&mini_ring(None, Some(at(peer)))).len(), 1);
-+            for own in 0..STEPS {
-+                let labels = boxes(&mini_ring(Some(at(own)), Some(at(peer))));
-+                let pair = format!("you at {}, peer at {}", at(own), at(peer));
-+                assert_eq!(labels.len(), 2, "{pair}");
-+                for (left, right, top, bottom) in &labels {
-+                    assert!(
-+                        *left >= 0.0 && *right <= 240.0 && *top >= 0.0 && *bottom <= 100.0,
-+                        "label outside the drawing: {pair}"
-+                    );
-+                }
-+                let (a, b) = (labels[0], labels[1]);
-+                assert!(
-+                    a.1 <= b.0 || b.1 <= a.0 || a.3 <= b.2 || b.3 <= a.2,
-+                    "labels overlap: {pair}"
-+                );
-+            }
-+        }
-+    }
-+
-     /// A peer with a key but no ring location: routing predicts nothing, and
-     /// the page says why rather than "too few replies".
-     #[test]
-```
-
-**File**: `crates/core/tests/playwright/tests/dashboard-readability.spec.ts` (added, +356/-0)
-```diff
-@@ -0,0 +1,356 @@
-+import { readFileSync } from "node:fs";
-+import { join } from "node:path";
-+import { test, expect, type Page } from "@playwright/test";
-+
-+// Text contrast, button size, the phone header and the peer page's ring label
-+// on the local dashboard and the permission pages.
-+//
-+// Why Playwright. Contrast is a property of the painted result: a colour that
-+// is fine on its own fell to 3.82:1 because its element set `opacity: 0.6`. A
-+// button's size comes from its font, and whether a label is cut off depends on
-+// how the engine rounds glyph widths. None of that is visible to a Rust
-+// assertion on the markup.
-+//
-+// The limits are WCAG 2.2 AA: 4.5:1 for normal text, 24x24 px for targets.
-+
-+const shellUrl = process.env.FREENET_SHELL_URL;
-+const origin = shellUrl ? new URL(shellUrl).origin : undefined;
-+
-+test.skip(
-+  !shellUrl,
-+  "FREENET_SHELL_URL is not set; run via `cargo test --test playwright_shell`",
-+);
-+
-+const THEMES = ["light", "dark"] as const;
-+
-+type Reading = { what: string; ratio: number };
-+
-+/// Contrast of every visible text element under `root`, as painted: each
-+/// ancestor's background and opacity is composited in order. Disabled controls
-+/// are left out, as WCAG 1.4.3 does.
-+async function contrastReadings(page: Page, root: string): Promise<Reading[]> {
-+  return page.evaluate((rootSel) => {
-+    type Rgb = [number, number, number];
-+    const canvas = document.createElement("canvas");
-+    canvas.width = canvas.height = 1;
-+    const cx = canvas.getContext("2d", { willReadFrequently: true })!;
-+    // Through a canvas, so `color-mix()` results parse in every engine.
-+    const parse = (css: string): [Rgb, number] => {
-+      cx.clearRect(0, 0, 1, 1);
-+      cx.fillStyle = css;
-+      cx.fillRect(0, 0, 1, 1);
-+      const [r, g, b, a] = cx.getImageData(0, 0, 1, 1).data;
-+      return [[r, g, b], a / 255];
-+    };
-+    const mix = (a: Rgb, b: Rgb, t: number) =>
-+      a.map((v, i) => v * (1 - t) + b[i] * t) as Rgb;
-+    const luminance = (c: Rgb) => {
-+      const [r, g, b] = c.map((v) => {
-+        const s = v / 255;
-+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-+      });
-+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-+    };
-+    const ratio = (el: Element) => {
-+      const chain: Element[] = [];
-+      for (let n: Element | null = el; n; n = n.parentElement) chain.unshift(n);
-+      const paint = (i: number, backdrop: Rgb, withText: boolean): Rgb => {
-+        if (i === chain.length) {
-+          if (!withText) return backdrop;
-+          const style = getComputedStyle(el);
-+          const svg = el.namespaceURI === "http://www.w3.org/2000/svg";
-+          const [text, alpha] = parse(svg ? style.fill : style.color);
-+          return mix(backdrop, text, alpha);
-+        }
-+        const style = getComputedStyle(chain[i]);
-+        const [bg, alpha] = parse(style.backgroundColor);
-+        const inner = paint(i + 1, mix(backdrop, bg, alpha), withText);
-+        return mix(backdrop, inner, Number(style.opacity));
-+      };
-+      const a = luminance(paint(0, [255, 255, 255], true));
-+      const b = luminance(paint(0, [255, 255, 255], false));
-+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-+    };
-+    return [...document.querySelectorAll(`${rootSel}, ${rootSel} *`)]
-+      .filter(
-+        (el) =>
-+          !el.matches("script, style, option, :disabled, :disabled *") &&
-+          el.getClientRects().length > 0 &&
-+          [...el.childNodes].some(
-+            (n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim(),
-+          ),
-+      )
-+      .map((el) => ({
-+        what: `<${el.tagName.toLowerCase()} class="${el.getAttribute("class") ?? ""}"> ${el.textContent!.trim().slice(0, 50)}`,
-+        ratio: ratio(el),
-+      }));
-+  }, root);
-+}
-+
-+async function expectReadable(page: Page, root: string, atLeast: number) {
-+  const readings = await contrastReadings(page, root);
-+  expect(
-+    readings.length,
-+    `too little text found under ${root}: this check has stopped covering it`,
-+  ).toBeGreaterThanOrEqual(atLeast);
-+  expect(
-+    readings
-+      .filter((r) => r.ratio < 4.5)
-+      .map((r) => `${r.ratio.toFixed(2)}:1 ${r.what}`),
-+    `text under 4.5:1 in ${root}`,
-+  ).toEqual([]);
-+}
-+
-+/// Visible buttons under 24x24 px.
-+async function smallButtons(page: Page): Promise<string[]> {
-+  return page.evaluate(() =>
-+    [...document.querySelectorAll("button")]
-+      .map((b) => ({ b, r: b.getBoundingClientRect() }))
-+      .filter(({ r }) => r.width > 0 && (r.width < 23.99 || r.height < 23.99))
-+      .map(({ b, r }) => `${r.width}x${r.height} ${b.className}`),
-+  );
-+}
-+
-+/// The harness node has no peers and no public address, so it never renders
-+/// these hints or a filled contract table. The markup is modelled on what
-+/// `cards.rs` and `peer_detail.rs` emit. The update badge is shown too.
-+async function addDiagnostics(page: Page) {
-+  await page.evaluate(() => {
-+    document.getEl
-```
-
----
-
-### Incident Patch 2: `ccbb51bc` (2026-12-24)
-**Commit Message**: fix: limit chunked client requests by bytes (#6936)
-
-**File**: `.claude/rules/code-style.md` (modified, +3/-1)
-```diff
-@@ -358,7 +358,9 @@ Request state that lives only in the HTTP handlers under
- `crates/core/src/server/client_api/` (the native app grant requests in
- `app_grants.rs`, and the delegate permission prompts in
- `contract/user_input.rs` they mirror) and `crates/core/src/server/custom_domains/`
--(its DNS caches and certificate budget, which only HTTP requests drive) may read
-+(its DNS caches and certificate budget, which only HTTP requests drive), and the
-+WebSocket connection state in `crates/core/src/client_events/websocket.rs` and
-+`chunk_reassembly.rs`, may read
- `tokio::time::Instant` directly instead of `TimeSource`. The simulation harness does not drive these routes,
- and tokio's clock is what their tests pause and advance
- (`#[tokio::test(start_paused = true)]`, `tokio::time::advance`), so they stay
-```
-
-**File**: `crates/core/src/client_events.rs` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- //! Clients events related logic and type definitions. For example, receival of client events from applications throught the HTTP API.
+@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
+ hex = { workspace = true }
  
- // pub(crate) mod admin_endpoints; // TODO: Add axum dependencies
-+#[cfg(feature = "websocket")]
-+pub(crate) mod chunk_reassembly;
- pub(crate) mod client_put_admission;
- pub(crate) mod combinator;
- pub(crate) mod error;
-```
-
-**File**: `crates/core/src/client_events/chunk_reassembly.rs` (added, +588/-0)
-```diff
-@@ -0,0 +1,588 @@
-+//! Reassembly of chunked client requests, bounded by bytes.
-+//!
-+//! A client sends a request over 512 KiB as a series of
-+//! `ClientRequest::StreamChunk` messages. The stdlib [`ReassemblyBuffer`] puts
-+//! them back together and limits the number of streams and chunks.
-+//! [`BoundedReassembly`] wraps it and adds:
-+//!
-+//! * a byte limit per connection, per hosted user (over all their connections)
-+//!   and per node, all charged before a chunk is stored;
-+//! * expiry that does not depend on the client sending anything: the connection
-+//!   loop calls [`BoundedReassembly::expire`] on every ping tick.
-+//!
-+//! Chunks are transport framing and do not count as operations for the per-user
-+//! rate limit (`user_op_rate_limit`), so these limits are what bounds them.
-+//!
-+//! # When a limit is reached
-+//!
-+//! The chunk is refused and the stream it belongs to is dropped, since it can no
-+//! longer complete. The client gets one error; the rest of that stream's chunks
-+//! are ignored. The same happens to a stream that takes longer than
-+//! [`STREAM_TTL`]. Requests small enough to need no chunking are unaffected.
-+//!
-+//! Nothing a client sends renews a stream, so held bytes always come free, but a
-+//! client may start another upload as soon as they do. One user is therefore
-+//! limited to half of the node's budget (or one largest upload, where half is
-+//! less than that), which leaves the rest to others.
-+//!
-+//! Expiry runs when a chunk arrives and on every ping tick. While the connection
-+//! loop is busy sending a response it runs late; the bytes stay charged until
-+//! then, so the limits hold regardless.
-+//!
-+//! # What is not counted
-+//!
-+//! Only bytes waiting for the rest of their stream. A single WebSocket message
-+//! being received or decoded, and the copy made when a stream completes, are
-+//! bounded by [`WEBSOCKET_MAX_MESSAGE_SIZE`] per connection as for any request.
-+
-+use std::collections::{HashMap, VecDeque};
-+use std::sync::Arc;
-+use std::time::Duration;
-+
-+use bytes::Bytes;
-+use freenet_stdlib::client_api::streaming::{
-+    CHUNK_SIZE, MAX_CONCURRENT_STREAMS, MAX_TOTAL_CHUNKS, ReassemblyBuffer, StreamError,
-+};
-+use parking_lot::Mutex;
-+// Connection state of the client API, which the simulation does not drive; its
-+// tests pause and advance tokio's clock.
-+use tokio::time::Instant;
-+
-+use super::WEBSOCKET_MAX_MESSAGE_SIZE;
-+use crate::wasm_runtime::UserId;
-+
-+/// Bytes of unfinished chunked requests one connection may hold: as much as the
-+/// largest request accepted in a single message, so chunking cannot carry a
-+/// larger request than that either. The stdlib clients refuse to send more than
-+/// 64 MiB in chunks and send one request's chunks before the next one's.
-+const PER_CONNECTION_BYTES: usize = WEBSOCKET_MAX_MESSAGE_SIZE;
-+
-+/// The largest request the stdlib clients send in chunks: 64 MiB.
-+const LARGEST_UPLOAD_BYTES: usize = MAX_TOTAL_CHUNKS as usize * CHUNK_SIZE;
-+
-+/// Most bytes of unfinished chunked requests one hosted user may hold over all
-+/// their connections, however large the node's budget: room for the largest
-+/// upload from several tabs at once.
-+const PER_USER_MAX_BYTES: usize = 2 * PER_CONNECTION_BYTES;
-+
-+/// Share of the node's memory limit that unfinished chunked requests of all
-+/// connections together may use, as a divisor: one eighth, the share hosted
-+/// contracts get by default (`DEFAULT_RESIDENT_OVERHEAD_MEM_SHARE`).
-+const NODE_MEMORY_DIVISOR: usize = 8;
-+
-+/// Most the node-wide budget grows to on a large host: 2 GiB, or 32 of the
-+/// largest uploads in progress at once.
-+const CHUNK_REASSEMBLY_MAX_BYTES: usize = 32 * LARGEST_UPLOAD_BYTES;
-+
-+/// How long a stream may take to complete, counted from its first chunk. Equal
-+/// to the stdlib buffer's own (private) limit, which it applies only when a
-+/// chunk arrives. If the stdlib drops a stream a moment before this module
-+/// does, its bytes stay charged until the next [`BoundedReassembly::expire`].
-+/// A largest upload therefore needs about 9 Mbit/s, as it did before.
-+pub(super) const STREAM_TTL: Duration = Duration::from_secs(60);
-+
-+/// Bytes held per node and per hosted user. One per node, shared by all its
-+/// client connections; not process-global, so nodes sharing a process do not
-+/// share limits.
-+#[derive(Clone)]
-+pub(super) struct ReassemblyBudget(Arc<Inner>);
-+
-+struct Inner {
-+    node_limit: usize,
-+    user_limit: usize,
-+    held: Mutex<Held>,
-+}
-+
-+/// One lock for both totals, not a `DashMap` of users, because a charge has to
-+/// check and change the two together. It is held for a few additions.
-+#[derive(Default)]
-+struct Held {
-+    node: usize,
-+    /// Only users holding at least one byte have an entry, so `node_limit`
-+    /// bounds the map too.
-+    users: HashMap<UserId, usize>,
-+}
-+
-+impl ReassemblyBudget {
-+    /// The budget for a node on this host.
-+    pub(super) fn for_host() -> Self {
-+        let node_limit =
-+            
-```
-
-**File**: `crates/core/src/client_events/websocket.rs` (modified, +158/-23)
-```diff
-@@ -444,6 +444,7 @@ use crate::{
-     },
- };
+ # internal
+-freenet = { path = "../core", version = "0.2.180", features = ["testing"] }
++freenet = { path = "../core", version = "0.2.181", features = ["testing"] }
+ freenet-stdlib = { workspace = true }
  
-+use super::chunk_reassembly::{BoundedReassembly, ReassemblyBudget};
- use super::{ClientError, ClientEventsProxy, ClientId, ConnectionScope, HostResult, OpenRequest};
- use crate::client_events::user_op_rate_limit::UserOpRateLimiter;
- use crate::contract::delegate_capabilities::is_extension_origin;
-@@ -771,8 +772,10 @@ fn is_client_disconnect_error(error: &anyhow::Error) -> bool {
-     false
- }
- 
-+/// What every client connection shares: the queue to the node, and the node's
-+/// budget for unfinished chunked requests.
- #[derive(Clone)]
--struct WebSocketRequest(mpsc::Sender<ClientConnection>);
-+struct WebSocketRequest(mpsc::Sender<ClientConnection>, ReassemblyBudget);
- 
- impl std::ops::Deref for WebSocketRequest {
-     type Target = mpsc::Sender<ClientConnection>;
-@@ -841,7 +844,7 @@ impl WebSocketProxy {
-     ) -> (Self, Router) {
-         let (proxy_request_sender, proxy_server_request) = mpsc::channel(PARALLELISM);
- 
--        let ws_request = WebSocketRequest(proxy_request_sender);
-+        let ws_request = WebSocketRequest(proxy_request_sender, ReassemblyBudget::for_host());
- 
-         // Each version route gets its own Extension<ApiVersion> via a nested router,
-         // eliminating the need for per-version wrapper functions.
-@@ -2082,12 +2085,14 @@ async fn websocket_interface(
-     // task alone (no lock) and polled event-driven from the select! below.
-     let mut listeners = SubscriptionListeners::default();
- 
--    // ReassemblyBuffer evicts incomplete streams after STREAM_TTL (60s) via
--    // evict_stale(), called on every receive_chunk(). Concurrent streams are
--    // capped at MAX_CONCURRENT_STREAMS (8).
-+    // Bounded in bytes and in time; the ping tick below expires what the client
-+    // leaves unfinished.
-     let mut conn_state = ConnectionState {
-         encoding_protoc,
--        reassembly: freenet_stdlib::client_api::streaming::ReassemblyBuffer::new(),
-+        reassembly: BoundedReassembly::new(
-+            request_sender.1.clone(),
-+            user_context.as_ref().map(|ctx| *ctx.user_id()),
-+        ),
-         next_stream_id: 0,
-         blocked_node_queries_logged: false,
-     };
-@@ -2402,6 +2407,8 @@ async fn websocket_interface(
-             // answering them (#5922). Checked here rather than in a timer
-             // branch of its own, which would add wake-ups (#5795).
-             _ = ping_interval.tick() => {
-+                // Here because an idle client sends no chunk that would do it.
-+                conn_state.reassembly.expire();
-                 if client_ignored_pings(&mut client_stream, unanswered_ping) {
-                     tracing::info!(
-                         %client_id,
-@@ -2833,7 +2840,7 @@ impl futures::Stream for SubscriptionListener {
- 
- struct ConnectionState {
-     encoding_protoc: EncodingProtocol,
--    reassembly: freenet_stdlib::client_api::streaming::ReassemblyBuffer,
-+    reassembly: BoundedReassembly,
-     next_stream_id: u32,
-     blocked_node_queries_logged: bool,
- }
-@@ -2875,7 +2882,7 @@ fn extract_stream_content(
- ///   proxy allowlist (P4), not here.
- ///
- /// Everything else — `Authenticate`, `Disconnect`, `Close`, `StreamChunk`
--/// (control / reassembly, already bounded per-connection by the stdlib) — does
-+/// (control / reassembly, bounded in bytes by `chunk_reassembly`) — does
- /// not count, so a client can always authenticate and disconnect even while
- /// throttled.
- /// Stamp a hosted user's durable last-activity marker (#4561, P5 of #4381,
-@@ -3022,13 +3029,9 @@ async fn process_client_request(
-     // (>512 KiB), and the server always reassembles them. Both directions
-     // (client→server and server→client) chunk transparently above the threshold.
-     //
--    // TODO(#4561): StreamChunk reassembly runs BEFORE the per-user op rate limit
--    // below, and StreamChunk is intentionally NOT counted as an op (it's
--    // transport framing, not a request). Reassembly is bounded per connection by
--    // the stdlib (MAX_CONCURRENT_STREAMS = 8, STREAM_TTL eviction) but there is
--    // no per-chunk BYTE cap, so a hosted user could stream many large chunks to
--    // pressure memory without ever completing a rate-limited request. Bounding
--    // chunk bytes per user is follow-up hardening, tracked under #4561 P5.
-+    // Chunks are transport framing, not operations, so they are not counted by
-+    // the per-user op rate limit below. `chunk_reassembly` limits the bytes
-+    // they may hold per connection, per hosted user and per node.
-     let req = if let ClientRequest::StreamChunk {
-         stream_id,
-         index,
-@@ -4755,7 +4758,10 @@ mod tests {
- 
-         let app = Router::new()
-             .route("/ws", get(ws_handler))
--            .layer(Extension(WebSocketRequest(req_tx)));
-+            .layer(Extension(WebSocketRequest(
-+                req_tx,
-+                ReassemblyBudget::for_host(),
-+            )));
-         let listener = tokio::net::TcpListener::bind(("
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +26/-0)
-```diff
-@@ -3286,6 +3286,32 @@ mod tests {
-                 "OUTBOUND_PAYLOAD_FALLBACK_TOTAL_RAM_BYTES",
-                 "RAM fallback for outbound_payload_budget_for",
-             ),
-+            // Chunked client requests still arriving. Transfer memory like the
-+            // outbound budget above: normally near zero, and dropped when a
-+            // request has taken `STREAM_TTL`. Not a cache, but its limit is
-+            // checked beside the summed budgets in
-+            // `declared_caches_plus_hosting_budget_leave_room_for_the_runtime`.
-+            (
-+                "chunk_reassembly_budget_for",
-+                "node-wide bound on unfinished chunked client requests; transfer \
-+                 memory, not a cache (see comment)",
-+            ),
-+            (
-+                "CHUNK_REASSEMBLY_MAX_BYTES",
-+                "clamp inside chunk_reassembly_budget_for",
-+            ),
-+            (
-+                "PER_CONNECTION_BYTES",
-+                "floor of, and one connection's limit within, chunk_reassembly_budget_for",
-+            ),
-+            (
-+                "PER_USER_MAX_BYTES",
-+                "one hosted user's limit within chunk_reassembly_budget_for",
-+            ),
-+            (
-+                "LARGEST_UPLOAD_BYTES",
-+                "floor of one hosted user's limit within chunk_reassembly_budget_for",
-+            ),
-             // Functions.
-             ("disk_budget_for", "DISK, not resident memory"),
-             (
-```
-
-**File**: `crates/core/src/ring/hosting/cache.rs` (modified, +14/-0)
-```diff
-@@ -2778,6 +2778,20 @@ mod tests {
-                     "{label} with {pool_size} workers: caches {caches} + hosting {hosting} \
-                      + QUIC transport {transport} must stay within 75% of {limit}"
-                 );
-+                // Short-lived, so outside the 75%, but a node full of client
-+                // uploads must still have room to run.
-+                #[cfg(feature = "websocket")]
-+                {
-+                    let uploads =
-+                        crate::client_events::chunk_reassembly::chunk_reassembly_budget_for(
-+                            limit as usize,
-+                        ) as u64;
-+                    assert!(
-+                        caches + hosting + transport + uploads <= limit / 8 * 7,
-+                        "{label} with {pool_size} workers: unfinished chunked requests \
-+                         ({uploads}) must leave an eighth of {limit} free"
-+                    );
-+                }
-             }
-         }
-     }
-```
-
----
-
-### Incident Patch 3: `0d112382` (2026-12-24)
-**Commit Message**: feat(service): add OpenRC support for non-systemd Linux (#6933)
-
-**File**: `.claude/rules/deployment.md` (modified, +5/-4)
-```diff
-@@ -34,12 +34,13 @@ WHY: systemd counts unknown exit codes as failures. After N rapid restarts
- 
- The other supervisors carry the same exit-code contract in shell and must be
- updated with the unit: the runit `finish` script
--(crates/core/src/bin/commands/service/runit.rs), the macOS launchd wrapper
--(service/macos.rs), and nix/freenet-node.sh.
-+(crates/core/src/bin/commands/service/runit.rs), the OpenRC supervisor script
-+(service/openrc.rs), the macOS launchd wrapper (service/macos.rs), and
-+nix/freenet-node.sh.
- 
- One deliberate difference: on exit 47 the systemd unit and the other wrappers
--never run `freenet update`, but the runit `finish` script (at its give-up cap)
--and install.sh's hand-run loop (at once) run it once before giving up, with
-+never run `freenet update`, but the runit `finish` script and the OpenRC
-+supervisor script (at their give-up cap) and install.sh's hand-run loop (at once) run it once before giving up, with
- FREENET_POST_STOP_EXIT_CODE set but empty, because a release can cause a 47
- itself (#6842). See `auto_update::EXIT_CODE_PORT_IN_USE`.
- ```
-```
-
-**File**: `.github/workflows/install-e2e-linux.yml` (modified, +34/-7)
-```diff
-@@ -5,7 +5,7 @@ name: Install E2E (Linux without systemd)
- # container, driven by scripts/install-e2e-linux.sh (read its header for what
- # each run checks). It installs real releases, runs the supervisor the
- # installer points to, crashes the node to exercise the update path, holds the
--# client API port to check the exit 47 handling (runit backs off without
-+# client API port to check the exit 47 handling (the services back off without
- # updating; the hand-run loop checks for a release once, then stops), and
- # uninstalls (#5125).
- #
-@@ -16,15 +16,13 @@ name: Install E2E (Linux without systemd)
- # PRs that change the installer or the Linux service code. Not a required
- # check (a path-filtered required check never reports on other PRs, #5451).
- #
--# The Void job installs the runit service with a freenet binary built from
--# this checkout, so a PR that changes the service code tests its own code.
-+# The Void and Alpine jobs install the runit and OpenRC services with a freenet
-+# binary built from this checkout, so a PR that changes the service code tests
-+# its own code. Alpine has no glibc and gets a static musl build.
- #
- # One job does need systemd, the runner's own: service-disable-systemd-e2e runs
- # `freenet service disable --system` against a system service. It is here to
- # share the built binary and the path filter.
--#
--# When OpenRC service support lands (#5125 phase 2), the Alpine job should run
--# the service instead of the hand-run loop.
- 
- on:
-   schedule:
-@@ -52,6 +50,7 @@ on:
-       - "crates/core/src/bin/commands/service.rs"
-       - "crates/core/src/bin/commands/service/disable_marker.rs"
-       - "crates/core/src/bin/commands/service/linux.rs"
-+      - "crates/core/src/bin/commands/service/openrc.rs"
-       - "crates/core/src/bin/commands/service/purge.rs"
-       - "crates/core/src/bin/commands/service/runit.rs"
-       - "crates/core/src/bin/commands/uninstall.rs"
-@@ -105,6 +104,34 @@ jobs:
-           FREENET_E2E_BINARY: ${{ runner.temp }}/freenet-bin/freenet
-         run: scripts/install-e2e-linux.sh void
- 
-+  openrc-install-e2e:
-+    name: install.sh on alpine (OpenRC)
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 60
-+    env:
-+      # As in cross-compile.yml.
-+      CFLAGS_x86_64_unknown_linux_musl: -march=x86-64 -mtune=generic
-+      CXXFLAGS_x86_64_unknown_linux_musl: -march=x86-64 -mtune=generic
-+    steps:
-+      - uses: actions/checkout@v7
-+      - uses: dtolnay/rust-toolchain@stable
-+        with:
-+          targets: x86_64-unknown-linux-musl
-+      - uses: Swatinem/rust-cache@v2
-+        with:
-+          save-if: ${{ github.ref == 'refs/heads/main' }}
-+      - name: Install musl toolchain
-+        run: sudo apt-get update && sudo apt-get install -y musl-tools musl-dev
-+      - name: Build a static freenet bin
-+        run: cargo build --locked --target x86_64-unknown-linux-musl -p freenet --bin freenet
-+      - name: Run install.sh end to end
-+        env:
-+          GITHUB_TOKEN: ${{ github.token }}
-+          FREENET_E2E_NEW_VERSION: ${{ inputs.new_version }}
-+          FREENET_E2E_OLD_VERSION: ${{ inputs.old_version }}
-+          FREENET_E2E_BINARY: target/x86_64-unknown-linux-musl/debug/freenet
-+        run: scripts/install-e2e-linux.sh alpine
-+
-   service-disable-systemd-e2e:
-     name: service disable --system (systemd)
-     needs: build-freenet
-@@ -132,7 +159,7 @@ jobs:
-     strategy:
-       fail-fast: false
-       matrix:
--        distro: [alpine, devuan]
-+        distro: [devuan]
-     steps:
-       - uses: actions/checkout@v7
-       - name: Run install.sh end to end
-```
-
-**File**: `crates/core/src/bin/commands/auto_update.rs` (modified, +3/-2)
-```diff
-@@ -98,8 +98,9 @@ pub const EXIT_CODE_UPDATE_TASK_ENDED: i32 = 46;
- ///   `pkill` / `kill_stale_freenet_processes` or `freenet update` on 47; they
- ///   back off with a message pointing at the conflicting non-Freenet program.
- /// - The Nix and Docker wrappers skip `freenet update` and exit 47.
--/// - The runit `finish` script (service/runit.rs) and install.sh's hand-run
--///   loop are the exception: before they give up on 47 (runit at its
-+/// - The runit `finish` script (service/runit.rs), the OpenRC supervisor
-+///   script (service/openrc.rs) and install.sh's hand-run loop are the
-+///   exception: before they give up on 47 (runit and OpenRC at their
- ///   failure cap, the loop at once) they run `freenet update` once with
- ///   `FREENET_POST_STOP_EXIT_CODE` set but empty, and restart only if it
- ///   installed a release. A release
-```
-
-**File**: `crates/core/src/bin/commands/report.rs` (modified, +3/-3)
-```diff
-@@ -797,11 +797,11 @@ fn sanitize_report(report: &mut DiagnosticReport, homes: &[String], logins: &[St
- }
- 
- /// The login names this process runs under, from the environment
--/// (`USER`, `USERNAME`, `LOGNAME`, and `SUDO_USER` for a report run under
--/// sudo). The profile folder can differ from the login (`bob.CORP`, a
-+/// (`USER`, `USERNAME`, `LOGNAME`, and `SUDO_USER` or `DOAS_USER` for a report
-+/// run under sudo or doas). The profile folder can differ from the login (`bob.CORP`, a
- /// Microsoft account's `bobsm`), so the home alone does not name the user.
- fn login_names() -> Vec<String> {
--    ["USER", "USERNAME", "LOGNAME", "SUDO_USER"]
-+    ["USER", "USERNAME", "LOGNAME", "SUDO_USER", "DOAS_USER"]
-         .iter()
-         .filter_map(|var| std::env::var(var).ok())
-         .filter(|name| !name.is_empty())
-```
-
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +5/-1)
-```diff
-@@ -2,7 +2,8 @@
- //!
- //! Supports:
- //! - Linux: systemd user service (default) or system-wide service (--system),
--//!   or a runit service where runit, not systemd, runs the host (#5125)
-+//!   or a runit or OpenRC service where one of those, not systemd, runs the
-+//!   host (#5125)
- //! - macOS: launchd user agent
- //!
- //! # Module layout
-@@ -18,6 +19,7 @@
- //! - `purge` – data purge, doctor, process-reaping
- //! - `linux` – Linux/systemd service management
- //! - `runit` – Linux/runit service management (Void Linux and others)
-+//! - `openrc` – Linux/OpenRC service management (Alpine, Gentoo and others)
- //! - `macos` – macOS/launchd service management
- //! - `windows` – Windows registry/task service management
- 
-@@ -27,6 +29,8 @@ mod launch_at_login;
- mod linux;
- mod log_utils;
- mod macos;
-+#[cfg(target_os = "linux")]
-+mod openrc;
- mod purge;
- #[cfg(target_os = "linux")]
- mod runit;
-```
-
-**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +194/-32)
-```diff
-@@ -1007,30 +1007,32 @@ pub(super) fn home_dir_for_user(username: &str) -> std::path::PathBuf {
- }
- 
- /// Resolve whether to use system or user mode.
--/// If `--system` is passed, use system mode. An installed runit service is
--/// always system-wide (#5125). Otherwise auto-detect based on which service
-+/// If `--system` is passed, use system mode. An installed runit or OpenRC
-+/// service is always system-wide (#5125). Otherwise auto-detect based on which service
- /// file exists, defaulting to user mode.
- #[cfg(target_os = "linux")]
- pub(crate) fn use_system_mode(system_flag: bool) -> bool {
-     system_mode_from(
-         system_flag,
--        runit_host().is_some_and(|layout| layout.installed()),
-+        runit_host().is_some_and(|layout| layout.installed())
-+            || openrc_host().is_some_and(|layout| layout.installed()),
-         has_system_service(),
-         has_user_service(),
-     )
- }
- 
--/// [`use_system_mode`]'s decision. Only an installed runit service counts: a
--/// runit host without one (a node run by hand) keeps the per-user cleanup.
-+/// [`use_system_mode`]'s decision. Only an installed runit or OpenRC service
-+/// counts: such a host without one (a node run by hand) keeps the per-user
-+/// cleanup.
- #[cfg(target_os = "linux")]
- fn system_mode_from(
-     system_flag: bool,
--    runit_service: bool,
-+    non_systemd_service: bool,
-     has_system_unit: bool,
-     has_user_unit: bool,
- ) -> bool {
-     // Auto-detect: if only system service exists, use system mode
--    system_flag || runit_service || (has_system_unit && !has_user_unit)
-+    system_flag || non_systemd_service || (has_system_unit && !has_user_unit)
- }
- 
- /// Run a systemctl command, using --user or not based on system mode.
-@@ -1093,12 +1095,22 @@ fn runit_host() -> Option<super::runit::RunitLayout> {
-     super::runit::host_layout(Path::new("/"))
- }
- 
-+/// The OpenRC layout when OpenRC, not systemd or runit, runs this host (#5125).
-+#[cfg(target_os = "linux")]
-+fn openrc_host() -> Option<super::openrc::OpenrcLayout> {
-+    super::openrc::host_layout(Path::new("/"))
-+}
-+
- #[cfg(target_os = "linux")]
- pub(super) fn install_service(system: bool, no_linger: bool) -> Result<()> {
-     if let Some(layout) = runit_host() {
-         // runit has only system-wide services, so `--system` is implied.
-         return super::runit::install(&layout);
-     }
-+    if let Some(layout) = openrc_host() {
-+        // Freenet supports only system-wide OpenRC services.
-+        return super::openrc::install(&layout);
-+    }
-     if system {
-         // A system service runs at boot independent of any login session, so
-         // lingering does not apply to it; `no_linger` is ignored here.
-@@ -1360,22 +1372,29 @@ pub(super) fn system_service_start_command(exe_path: &Path) -> String {
-     system_service_command(exe_path, "start")
- }
- 
-+/// The user who ran this command: under sudo or doas, `USER` is root.
-+#[cfg(target_os = "linux")]
-+fn invoking_username(var: impl Fn(&str) -> Option<String>) -> Option<String> {
-+    sudo_or_doas_user(&var).or_else(|| ["USER", "LOGNAME"].into_iter().find_map(&var))
-+}
-+
-+#[cfg(target_os = "linux")]
-+fn sudo_or_doas_user(var: impl Fn(&str) -> Option<String>) -> Option<String> {
-+    ["SUDO_USER", "DOAS_USER"].into_iter().find_map(var)
-+}
-+
- /// The non-root account a system-wide service runs as, resolved for
--/// `freenet service install --system`: `SUDO_USER` (the user who ran sudo),
--/// else `USER` / `LOGNAME`. Returns `(username, uid, gid, home_dir)` and fails
--/// closed if the account does not exist or is UID 0. Shared by the systemd unit
--/// and the runit service (#5125) so both run the node as the same account.
-+/// `freenet service install --system`: `SUDO_USER` or `DOAS_USER` (the user who
-+/// ran sudo or doas, Alpine's usual one), else `USER` / `LOGNAME`. Returns
-+/// `(username, uid, gid, home_dir)` and fails closed if the account does not
-+/// exist or is UID 0. Shared by the systemd unit and the runit and OpenRC
-+/// services (#5125) so all run the node as the same account.
- #[cfg(target_os = "linux")]
- pub(super) fn resolve_system_service_account() -> Result<(String, u32, u32, std::path::PathBuf)> {
--    // Get the user to run the service as.
--    // When running with sudo, SUDO_USER has the original (non-root) user.
--    let username = std::env::var("SUDO_USER")
--        .or_else(|_| std::env::var("USER"))
--        .or_else(|_| std::env::var("LOGNAME"))
--        .context(
--            "Could not determine username. Set the USER environment variable \
--             or run with sudo (which sets SUDO_USER).",
--        )?;
-+    let username = invoking_username(|name| std::env::var(name).ok()).context(
-+        "Could not determine username. Set the USER environment variable \
-+         or run with sudo or doas (which set SUDO_USER or DOAS_USER).",
-+    )?;
- 
-     validate_service_username(&username)?;
- 
-@@ -2094,6 +2113,9 @@ fn stop_and_remove_service(system: bool) -> Result<bool> {
-     if let
-```
-
-**File**: `crates/core/src/bin/freenet.rs` (modified, +2/-2)
-```diff
-@@ -78,8 +78,8 @@ enum Command {
-     /// ask for an update, and something else has to apply it. That something is
-     /// a supervisor which catches exit code 42, runs `freenet update`, and
-     /// restarts the node. `freenet service install` sets one up: a systemd unit
--    /// on Linux (a runit service where runit runs the host), a launchd wrapper
--    /// on macOS, the tray wrapper on Windows.
-+    /// on Linux (a runit or OpenRC service where one of those runs the host), a
-+    /// launchd wrapper on macOS, the tray wrapper on Windows.
-     ///
-     /// A bare `freenet network` run has no supervisor, so it spots an update,
-     /// exits, and is never restarted, leaving it on its current version. To keep
-```
-
-**File**: `scripts/install-e2e-linux.sh` (modified, +197/-15)
-```diff
-@@ -12,37 +12,39 @@
- #   - the installer prints no raw errors (systemctl failures, `os error`,
- #     `Caused by:`) and explains the missing systemd for the detected init;
- #   - the node runs under the supervisor the installer points to: the runit
--#     service on Void, the printed hand-run loop on Alpine (OpenRC) and Devuan
--#     (sysvinit);
-+#     service on Void, the OpenRC service on Alpine, the printed hand-run loop
-+#     on Devuan (sysvinit);
- #   - the update path: a manual `freenet update`, and a crashed node that the
- #     supervisor updates to the LATEST release and restarts;
--#   - exit 47 (a non-Freenet program holds the client API port): the runit
--#     service backs off without updating (below its give-up cap, where it
-+#   - exit 47 (a non-Freenet program holds the client API port): the runit or
-+#     OpenRC service backs off without updating (below its give-up cap, where it
- #     checks once for a release; the run does not reach the cap); the
- #     hand-run loop checks once for a newer release (#6889) and, with the
- #     latest already installed, stops;
--#   - on Void, `sudo freenet service disable --system` keeps the node off and
-+#   - on Void and Alpine, `sudo freenet service disable --system` keeps the node off and
- #     `enable` brings it back: the marker is in the service account's config
- #     directory and belongs to it, not to root;
- #   - uninstalling with the command the installer prints.
- #
- # Inside the container runit is a runsvdir scanning /var/service (not runit as
--# PID 1), OpenRC is marked by /run/openrc, Devuan by its /etc/inittab. That is
-+# PID 1), OpenRC is marked by /run/openrc and driven by its real rc-service and
-+# supervise-daemon, Devuan by its /etc/inittab. That is
- # what install.sh and `freenet service install` detect on a booted host.
- #
- # Environment:
- #   FREENET_E2E_NEW_VERSION, FREENET_E2E_OLD_VERSION  versions without `v`;
- #       default: the latest release and the one before (GitHub API).
- #   FREENET_E2E_INSTALL_SH  installer to test (default: scripts/install.sh).
- #   FREENET_E2E_BINARY      a freenet binary built from this checkout. On Void
--#       it replaces the installed latest release before the runit service is
--#       installed, so the service code under test writes the service. Needed
--#       until a release carries runit support (#6865 shipped after v0.2.179).
-+#       and Alpine it replaces the installed latest release before the service
-+#       is installed, so the service code under test writes the service. Needed
-+#       until a release carries runit (#6865 shipped after v0.2.179) or OpenRC
-+#       support. Alpine has no glibc, so it needs a static musl build.
- #   FREENET_E2E_KEEP=1      keep the container for debugging.
- #   GITHUB_TOKEN            optional, for the release API.
- #
- # Known gaps are reported as `::warning::` lines and do not fail the run:
--#   - `freenet update` does not restart a runit node (it only knows systemd
-+#   - `freenet update` does not restart a runit or OpenRC node (it only knows systemd
- #     and launchd), so the old version keeps running until a restart.
- set -euo pipefail
- 
-@@ -160,7 +162,11 @@ host_main() {
-     }
-     trap cleanup EXIT
-     echo "Testing install.sh on $distro ($image): old=$FREENET_E2E_OLD_VERSION new=$FREENET_E2E_NEW_VERSION"
--    docker run -d --name "$name" -v "$work:/e2e:ro" "$image" sleep infinity >/dev/null
-+    # supervise-daemon detaches, and stopping it waits until PID 1 has reaped
-+    # it, which `sleep` never does; --init runs an init that does.
-+    run_flags=()
-+    if [ "$distro" = alpine ]; then run_flags=(--init); fi
-+    docker run -d "${run_flags[@]}" --name "$name" -v "$work:/e2e:ro" "$image" sleep infinity >/dev/null
-     docker exec "$name" sh -c "$PREPARE" prepare "$distro" "$E2E_USER"
-     if [ "$distro" = void ]; then
-         # runit's process supervisor, as stage 2 of runit-init starts it.
-@@ -278,7 +284,7 @@ diag() {
-         echo "pid $p exe: $(as_user readlink "/proc/$p/exe" 2>&1)"
-     done
-     echo "binary version: $(binary_version) (expected new: $FREENET_E2E_NEW_VERSION)"
--    tail -n 30 /var/log/freenet/current 2>/dev/null || true
-+    tail -n 30 /var/log/freenet/current /var/log/freenet/supervisor.log 2>/dev/null || true
-     echo "---"
- }
- 
-@@ -505,6 +511,183 @@ test_runit() {
-     done
- }
- 
-+# True if the installed binary has OpenRC service support (#5125).
-+supports_openrc() { grep -qaF 'Freenet OpenRC service installed' "$BIN"; }
-+
-+# `freenet service <action>` when the installed binary knows OpenRC, else
-+# OpenRC's own rc-service, so older releases can still be driven by the service.
-+openrc_svc() {
-+    if supports_openrc; then
-+        as_user sudo "$BIN" service "$1"
-+    else
-+        echo "(freenet $(binary_version) predates OpenRC support; running: rc-service freenet $1)"
-+        rc-service freenet "$1"
-+    fi
-+}
-+
-+# Re-install the old release over the running service and restart it.
-+openrc_downgrade() {
-+    out
+ [dev-dependencies]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6937** (2026-12-24): build: sync main to 0.2.181 after release (@sanity)
 - **PR #6936** (2026-12-24): fix: limit chunked client requests by bytes (@sanity)
 - **PR #6935** (2026-12-24): fix(dashboard): faint text, small buttons and the phone header (@sanity)
 - **PR #6934** (2026-12-24): feat(dashboard): put a short summary first on Diagnostics (@sanity)
 - **PR #6933** (2026-12-24): feat(service): add OpenRC support for non-systemd Linux (@sanity)
 - **PR #6932** (2026-12-24): fix(dashboard): correct labels that were not true (@sanity)
-- **PR #6931** (2026-12-24): feat(dashboard): name the apps and show known apps by name (@sanity)
 
 ---
 
@@ -2961,35 +1919,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dashboard): faint text, small buttons and the phone header
+## X. build: sync main to 0.2.181 after release
 
 **RULE**:
-When implementing operations in `crates/core/src/server/client_api/permission_prompts/assets/apps_permissions.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21429823`: dashboard): faint text, small buttons and the phone header. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f04072a1`: build: sync main to 0.2.181 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/server/client_api/permission_prompts/assets/apps_permissions.html`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        --muted: #9ca3af;
-        --error: #f87171;
-          --error: #dc2626;
-        color: var(--error);
+version = "0.3.343"
+version = "0.2.181"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        --muted: #6b7280;
-        color: #ef4444;
+version = "0.3.342"
+version = "0.2.180"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21429823` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f04072a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

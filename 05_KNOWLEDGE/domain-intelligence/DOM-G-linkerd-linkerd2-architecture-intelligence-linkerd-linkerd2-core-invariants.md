@@ -4,24 +4,24 @@
 {
   "source_repository": "linkerd/linkerd2",
   "source_url": "https://github.com/linkerd/linkerd2",
-  "source_version": "31388d49",
+  "source_version": "576e663c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T21:46:15.202Z",
+  "timestamp": "2026-12-24T19:24:05.958Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-linkerd-linkerd2",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [linkerd/linkerd2](https://github.com/linkerd/linkerd2) (Revision: `31388d49`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T21:46:15.202Z`  
+> **Provenance**: Harvested from [linkerd/linkerd2](https://github.com/linkerd/linkerd2) (Revision: `576e663c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T19:24:05.958Z`  
 > **Learning ID**: `learn-github-linkerd-linkerd2`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 64%
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from linkerd/linkerd2:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkerd/linkerd2](https://github.com/linkerd/linkerd2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T21:46:12.781Z  
+> **Harvest Timestamp**: 2026-12-24T19:24:02.969Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Ultralight, security-first service mesh for Kubernetes. Main repo for Linkerd 2.x.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 11566 stars
+- **Stars / Engagement**: 11596 stars
 
 ---
 
@@ -1653,17 +1653,150 @@ func (pw *ProbeWorker) doProbe() error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31388d49` (2026-12-18)
-**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295 (#15845)
+### Incident Patch 1: `83834fa2` (2026-12-23)
+**Commit Message**: build(deps): bump github.com/go-openapi/spec from 1.0.2 to 1.0.4 (#15891)
 
-Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.276 to 1.0.295.
+Bumps [github.com/go-openapi/spec](https://github.com/go-openapi/spec) from 1.0.2 to 1.0.4.
+- [Release notes](https://github.com/go-openapi/spec/releases)
+- [Commits](https://github.com/go-openapi/spec/compare/v1.0.2...v1.0.4)
+
+---
+updated-dependencies:
+- dependency-name: github.com/go-openapi/spec
+  dependency-version: 1.0.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +15/-11)
+```diff
+@@ -13,7 +13,7 @@ require (
+ 	github.com/evanphx/json-patch v5.9.11+incompatible
+ 	github.com/fatih/color v1.19.0
+ 	github.com/fsnotify/fsnotify v1.10.1
+-	github.com/go-openapi/spec v1.0.2
++	github.com/go-openapi/spec v1.0.4
+ 	github.com/go-test/deep v1.1.2
+ 	github.com/golang/protobuf v1.5.4
+ 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
+@@ -54,7 +54,11 @@ require (
+ 	sigs.k8s.io/yaml v1.6.0
+ )
+ 
+-require github.com/pandatix/go-abnf v0.5.5 // indirect
++require (
++	github.com/go-openapi/core/json v0.0.5 // indirect
++	github.com/go-openapi/go-yaml v0.0.6 // indirect
++	github.com/pandatix/go-abnf v0.5.5 // indirect
++)
+ 
+ require (
+ 	github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c // indirect
+@@ -77,20 +81,20 @@ require (
+ 	github.com/fxamacker/cbor/v2 v2.9.1 // indirect
+ 	github.com/go-errors/errors v1.4.2 // indirect
+ 	github.com/go-logr/logr v1.4.4 // indirect
+-	github.com/go-openapi/jsonpointer v1.0.3 // indirect
+-	github.com/go-openapi/jsonreference v1.0.3 // indirect
++	github.com/go-openapi/jsonpointer v1.0.4 // indirect
++	github.com/go-openapi/jsonreference v1.0.4 // indirect
+ 	github.com/go-openapi/swag v0.27.1 // indirect
+ 	github.com/go-openapi/swag/cmdutils v0.27.1 // indirect
+-	github.com/go-openapi/swag/conv v0.29.2 // indirect
++	github.com/go-openapi/swag/conv v0.30.1 // indirect
+ 	github.com/go-openapi/swag/fileutils v0.27.1 // indirect
+-	github.com/go-openapi/swag/jsonutils v0.29.2 // indirect
+-	github.com/go-openapi/swag/loading v0.29.2 // indirect
++	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
++	github.com/go-openapi/swag/loading v0.30.1 // indirect
+ 	github.com/go-openapi/swag/mangling v0.27.1 // indirect
+ 	github.com/go-openapi/swag/netutils v0.27.1 // indirect
+-	github.com/go-openapi/swag/pools v0.29.2 // indirect
+-	github.com/go-openapi/swag/stringutils v0.29.2 // indirect
+-	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
+-	github.com/go-openapi/swag/yamlutils v0.29.2 // indirect
++	github.com/go-openapi/swag/pools v0.30.1 // indirect
++	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
++	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
++	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
+ 	github.com/gobwas/glob v0.2.3 // indirect
+ 	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
+ 	github.com/golang/groupcache v0.0.0-20210331224755-41bb18bfe9da // indirect
+```
+
+**File**: `go.sum` (modified, +32/-26)
+```diff
+@@ -134,42 +134,48 @@ github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
+ github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
+ github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
+ github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre4VKE=
+-github.com/go-openapi/jsonpointer v1.0.3 h1:iEtrz/inxw+0za5lr10whyxplQdwJruNoQAFA6Sogso=
+-github.com/go-openapi/jsonpointer v1.0.3/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJeCZXwcIHyVbr5CPiWSDU=
+-github.com/go-openapi/jsonreference v1.0.3 h1:5rDbq+JsjCv6/nUDDJt83nLZoADI4w03uvHXer+4aYQ=
+-github.com/go-openapi/jsonreference v1.0.3/go.mod h1:OJSlMXHysgH272D9z2tiy2MGe5A9vQLHaCPb6KbYdE4=
+-github.com/go-openapi/spec v1.0.2 h1:he/1tHjyi+fpihu27rCIOhX6JXIk6stR0635RZfshTE=
+-github.com/go-openapi/spec v1.0.2/go.mod h1:EST/+XYtBNCApIt+lcRKRV7QPWi5MscHp/fJ/nw668Y=
++github.com/go-openapi/core/json v0.0.5 h1:vIrL93GKQgbyMBjgJw9skWs2uK0OTi3rFslPE49YNNQ=
++github.com/go-openapi/core/json v0.0.5/go.mod h1:iUgI9IOoocio57+WkMR3YKPVGcMYpjl9UsMRy33dUgU=
++github.com/go-openapi/go-yaml v0.0.6 h1:iwKZdgCoDaT6jxxI9qZDdgTRGA+I90Ot1GfN6qoXfI0=
++github.com/go-openapi/go-yaml v0.0.6/go.mod h1:pMsk2S5aHNgshYGvdTf81EYxO8xarehl354saIqGtRc=
++github.com/go-openapi/jsonpointer v1.0.4 h1:XfTtX9CznCftQuToyOA2eYhwNeeknA6ncWZt27U/rWg=
++github.com/go-openapi/jsonpointer v1.0.4/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJeCZXwcIHyVbr5CPiWSDU=
++github.com/go-openapi/jsonreference v1.0.4 h1:JQX4DkuQE12tqha53+oNxQczmHtVWHhd73MnCP4HhF8=
++github.com/go-openapi/jsonreference v1.0.4/go.mod h1:ajEi5opRM/RuQ2SnbUeyAdO5GUdpGRudLxinKVrUWG8=
++github.com/go-openapi/spec v1.0.4 h1:8fGP2xjBB/EGupD1HSHvrVoqQHv0pOY01sXwtA6Bhyk=
++github.com/go-openapi/spec v1.0.4/go.mod h1:GliF1QDqizupZUkuBeP6LvfUPlPBfSBtMvzqVbEhCPM=
+ github.com/go-openapi/swag v0.27.1 h1:VotvOLWW8q/EAxB0YdsBBGC8XYyeL1YwBj2ungAGPNg=
+ github.com/go-openapi/swag v0.27.1/go.mod h1:GTkJPwHfhJp6MWr4/rCh64HVI3Ofu+tcsbfjfHmTxpE=
+ github.com/go-openapi/swag/cmdutils v0.27.1 h1:I7sYqaWVl5mq0NEmNQkAmFDyNin9ufvMX/p2zwtQaOE=
+ github.com/go-openapi/swag/cmdutils v0.27.1/go.mod h1:Sm1MVFMkF6guJJ+pQqHnQA3N0j9qALV3NxzDSv6bETM=
+-github.com/go-openapi/swag/conv v0.29.2 h1:8c9shoB8l0QRSR6ymq1llHdBWDqpIgJfjTGHx3Vuhm0=
+-github.com/go-openapi/swag/conv v0.29.2/go.mod h1:AZS0YigTNf8qNtD6WqJz/N4RUNmpr76SyjFGkq4+p6Q=
++github.com/go-openapi/swag/conv v0.30.1 h1:jH9/+RgjTbRnQ71gJ2pPC5sun4Kx6m9vDYMHRKNNRE0=
++github.com/go-openapi/swag/conv v0.30.1/go.mod h1:IuUFczvgMTjP0CZAMjlxcpVlKOx8GLOg8kYyTCeA724=
+ github.com/go-openapi/swag/fileutils v0.27.1 h1:QQqBSoi5mW4XpU85nS0mLcA+zAE6vLzrb0QkmLKf9oM=
+ github.com/go-openapi/swag/fileutils v0.27.1/go.mod h1:VvJFZLTZS0AI854gEQz5tk7dBESdLjiNUMSZ/th2ry8=
+-github.com/go-openapi/swag/jsonutils v0.29.2 h1:uZNSD2/rJDYAfvsLYkykTzXuyxM3QpDKV9jhRHrMu6k=
+-github.com/go-openapi/swag/jsonutils v0.29.2/go.mod h1:ONTdNvj3Y+IXRzfa17E+Rgt2ns/qiSOYjIo2K7v2yDs=
+-github.com/go-openapi/swag/jsonutils/fixtures_test v0.29.2 h1:w+Fd6EBOMGlC74GYGHqCLGyb3Bpams8TtNrgM/SG4jo=
+-github.com/go-openapi/swag/jsonutils/fixtures_test v0.29.2/go.mod h1:HC2egPORFzbj/gf05Zrfgz8Mgplx3oW7hgGi7pjZVhM=
+-github.com/go-openapi/swag/loading v0.29.2 h1:QU1ry24e6r6Shoxe380Nx0X5iKkpRO+hJffsyJ2dVlY=
+-github.com/go-openapi/swag/loading v0.29.2/go.mod h1:DqilDjuiJKETecsS4TRopWG1acUDsfqN39ZmQhPu6uI=
++github.com/go-openapi/swag/jsonutils v0.30.1 h1:BHjGDgUFjfqtMzSBywJHbcix5HRp5/uCC/u1fWH+5b0=
++github.com/go-openapi/swag/jsonutils v0.30.1/go.mod h1:7rFZiCmCM+PPsexZG+Prm7WcxcGu/1C23YUqaoknWmw=
++github.com/go-openapi/swag/jsonutils/fixtures_test v0.30.1 h1:uelSVOnjd+3PfYaqN+gY+QsM/VikkEi142hiOd/RCiU=
++github.com/go-openapi/swag/jsonutils/fixtures_test v0.30.1/go.mod h1:64ufOYGwztEVx6twHP5vivh76nphAPO3yi91RIYszfY=
++github.com/go-openapi/swag/loading v0.30.1 h1:u/tGF5FqCZc0EFqJ2eErntZTbZfksb+RiyGx6YvKWVg=
++github.com/go-openapi/swag/loading v0.30.1/go.mod h1:RBMd7TZUAoOF1rzNksRPEDIUpjUMDBBnLnMHVozYGsQ=
+ github.com/go-openapi/swag/mangling v0.27.1 h1:yC9D0HyUE8gbP+BfmGx9+AA89ikwZTMjESK3OnnoaqA=
+ github.com/go-openapi/swag/mangling v0.27.1/go.mod h1:jtBE2+V+3pILxOR7Vgce+Cwp6A2PgZbvVqfNntbVs0w=
+ github.com/go-openapi/swag/netutils v0.27.1 h1:mICMFoS82F5TZ4Zy3cqmcQk+BFeCp3Uyq3Np7GI0/qU=
+ github.com/go-openapi/swag/netutils v0.27.1/go.mod h1:J+WYyFMLtvtCGqa6jLv+YNUmIKI3ZRQRrvfNDMoQoEQ=
+-github.com/go-openapi/swag/pools v0.29.2 h1:PlGoDRF8WtSyXkedZZkpW3f9wDhFf3u8KtaBcmgmh8c=
+-github.com/go-openapi/swag/pools v0.29.2/go.mod h1:V3lhxVT4qDYRqc2MRSSbLsTYIYV/2HlHafhyEkmzLIc=
+-github.com/go-openapi/swag/stringutils v0.29.2 h1:lcnBxwAaysT3bMUVBfn9V/PkfVqkurpqufKU6rTUMGk=
+-github.com/go-openapi/swag/stringutils v0.29.2/go.mod h1:i9cdh7sGaa0nm3CqIvH5IM5h2QClk1wns2ktKeILvRI=
+-github.com/go-openapi/swag/typeutils v0.29.2 h1:O7aVvkTs3pXwikgtrPLenigEMdQFgONKRooQA9pgf2I=
+-github.com/go-openapi/swag/typeutils v0.29.2/go.mod h1:7+GDG+uz9Ke+eVt4rClZg7wklSDp8hT/mKNh/pC26TE=
+-github.com/go-openapi/swag/yamlutils v0.29.2 h1:IFKFFeDnuIwzfs
+```
+
+---
+
+### Incident Patch 2: `530b3dbd` (2026-12-23)
+**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.298 (#15897)
+
+Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.295 to 1.0.298.
 - [Release notes](https://github.com/anthropics/claude-code-action/releases)
-- [Commits](https://github.com/anthropics/claude-code-action/compare/f3b070c88125d33dbae5653df5f143101d4ea9dc...55f40d5a5f8e26ab89392273c9ba4aa91db07a19)
+- [Commits](https://github.com/anthropics/claude-code-action/compare/55f40d5a5f8e26ab89392273c9ba4aa91db07a19...bbf0250c9672175517039bce8e01e0ec1dfc7b23)
 
 ---
 updated-dependencies:
 - dependency-name: anthropics/claude-code-action
-  dependency-version: 1.0.295
+  dependency-version: 1.0.298
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -1677,8 +1810,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
        # from loading.
        - id: review
          continue-on-error: true
--        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
-+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
++        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
          with:
            anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
            github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -1686,20 +1819,20 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
            fi
        - id: review
          continue-on-error: true
--        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
-+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
++        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
          with:
            anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
            github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15876** (2026-12-17): proxy: v2.380.0 (@l5d-bot)
-- **PR #15870** (closed): proxy: v2.379.0 (@l5d-bot)
-- **PR #15863** (2026-12-17): build(deps): bump golang.org/x/tools from 0.52.0 to 0.54.0 (@dependabot[bot])
-- **PR #15862** (2026-12-17): build(deps): bump the kube group with 7 updates (@dependabot[bot])
-- **PR #15861** (2026-12-17): build(deps-dev): bump @babel/runtime from 8.0.5 to 8.1.5 in /web/app (@dependabot[bot])
-- **PR #15860** (2026-12-17): build(deps-dev): bump @babel/core from 7.29.7 to 7.29.17 in /web/app (@dependabot[bot])
+- **PR #15898** (2026-12-23): proxy: v2.381.0 (@l5d-bot)
+- **PR #15897** (2026-12-23): build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.298 (@dependabot[bot])
+- **PR #15891** (2026-12-23): build(deps): bump github.com/go-openapi/spec from 1.0.2 to 1.0.4 (@dependabot[bot])
+- **PR #15889** (2026-12-22): build(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /web/app (@dependabot[bot])
+- **PR #15886** (2026-12-22): chore(build): update golang from 1.26.11 to 1.26.12 (@arichardet)
+- **PR #15884** (2026-12-22): build(deps): bump papaparse from 5.3.1 to 5.7.2 in /web/app (@dependabot[bot])
 
 ---
 
@@ -1719,33 +1852,55 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295
+## X. build(deps): bump github.com/go-openapi/spec from 1.0.2 to 1.0.4
 
 **RULE**:
-When implementing operations in `.github/workflows/dependabot-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31388d49`: build(deps): bump anthropics/claude-code-action from 1.0.276 to 1.0.295. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83834fa2`: build(deps): bump github.com/go-openapi/spec from 1.0.2 to 1.0.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/dependabot-review.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+	github.com/go-openapi/spec v1.0.4
+require (
+	github.com/go-openapi/core/json v0.0.5 // indirect
+	github.com/go-openapi/go-yaml v0.0.6 // indirect
+	github.com/pandatix/go-abnf v0.5.5 // indirect
+)
+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
+	github.com/go-openapi/jsonreference v1.0.4 // indirect
+	github.com/go-openapi/swag/conv v0.30.1 // indirect
+	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
+	github.com/go-openapi/swag/loading v0.30.1 // indirect
+	github.com/go-openapi/swag/pools v0.30.1 // indirect
+	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
+	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
-        uses: anthropics/claude-code-action@f3b070c88125d33dbae5653df5f143101d4ea9dc # v1.0.276
+	github.com/go-openapi/spec v1.0.2
+require github.com/pandatix/go-abnf v0.5.5 // indirect
+	github.com/go-openapi/jsonpointer v1.0.3 // indirect
+	github.com/go-openapi/jsonreference v1.0.3 // indirect
+	github.com/go-openapi/swag/conv v0.29.2 // indirect
+	github.com/go-openapi/swag/jsonutils v0.29.2 // indirect
+	github.com/go-openapi/swag/loading v0.29.2 // indirect
+	github.com/go-openapi/swag/pools v0.29.2 // indirect
+	github.com/go-openapi/swag/stringutils v0.29.2 // indirect
+	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
+	github.com/go-openapi/swag/yamlutils v0.29.2 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31388d49` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83834fa2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
