@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T04:04:43.056Z",
-    "lastVerified": "2026-12-24T04:04:43.056Z",
+    "lastChecked": "2026-12-24T04:21:24.416Z",
+    "lastVerified": "2026-12-24T04:21:24.416Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T03:16:06.174Z",
+    "lastChecked": "2026-12-24T04:21:24.409Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T03:16:06.174Z"
+    "lastVerified": "2026-12-24T04:21:24.409Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1510,9 +1510,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-23T21:15:50.033Z",
+    "lastChecked": "2026-12-24T04:21:19.463Z",
     "revisionIdentifier": "f3f035b9",
-    "lastVerified": "2026-12-23T21:15:50.033Z"
+    "lastVerified": "2026-12-24T04:21:19.463Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -3204,5 +3204,50 @@
     "lastChecked": "2026-12-24T04:04:39.193Z",
     "revisionIdentifier": "0768657e",
     "lastVerified": "2026-12-24T04:04:39.193Z"
+  },
+  "kuberwastaken-claurst": {
+    "name": "claurst",
+    "officialUrl": "https://github.com/Kuberwastaken/claurst",
+    "lastChecked": "2026-12-24T04:21:09.426Z",
+    "revisionIdentifier": "79ab519c",
+    "lastVerified": "2026-12-24T04:21:09.426Z"
+  },
+  "hf-baai-bge-m3": {
+    "name": "BAAI/bge-m3",
+    "officialUrl": "https://huggingface.co/BAAI/bge-m3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T04:21:12.313Z",
+    "lastVerified": "2026-12-24T04:21:12.313Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-m3",
+    "contentHash": "0c8eefc44e9447157ec628727f3252bda590d5e77ea6f57e4e2ae56edafedc4e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gorhom-react-native-bottom-sheet": {
+    "name": "react-native-bottom-sheet",
+    "officialUrl": "https://github.com/gorhom/react-native-bottom-sheet",
+    "lastChecked": "2026-12-24T04:21:14.901Z",
+    "revisionIdentifier": "9bfbeb52",
+    "lastVerified": "2026-12-24T04:21:14.901Z"
+  },
+  "alibaba-sentinel-golang": {
+    "name": "sentinel-golang",
+    "officialUrl": "https://github.com/alibaba/sentinel-golang",
+    "lastChecked": "2026-12-24T04:21:16.943Z",
+    "revisionIdentifier": "f7a7f957",
+    "lastVerified": "2026-12-24T04:21:16.943Z"
+  },
+  "parthsarthi03-raptor": {
+    "name": "raptor",
+    "officialUrl": "https://github.com/parthsarthi03/raptor",
+    "lastChecked": "2026-12-24T04:21:22.101Z",
+    "revisionIdentifier": "7da1d48a",
+    "lastVerified": "2026-12-24T04:21:22.101Z"
   }
 }

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T04:04:39.541Z",
-  "total_cycles_completed": 20171,
-  "total_learnings_persisted": 20171,
+  "last_updated": "2026-12-24T04:21:13.373Z",
+  "total_cycles_completed": 20172,
+  "total_learnings_persisted": 20172,
   "total_rules_promoted": 16992,
   "history": [
-    {
-      "timestamp": "2026-12-23T10:15:21.958Z",
-      "repository": "ClementTsang/bottom",
-      "learningId": "learn-github-clementtsang-bottom",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T10:15:27.869Z",
       "repository": "react/react-native",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-24T04:04:39.541Z",
       "repository": "dosco/deeporg",
       "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T04:21:13.373Z",
+      "repository": "BAAI/bge-m3",
+      "learningId": "learn-huggingface-baai-bge-m3",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

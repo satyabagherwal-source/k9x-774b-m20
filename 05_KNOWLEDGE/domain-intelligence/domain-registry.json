@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T04:05:32.195Z",
+  "last_updated": "2026-12-24T04:21:29.042Z",
   "total_records": 4720,
   "domains": {
     "A": {
@@ -11453,8 +11453,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "5eec85fee6a0d436766d373876ddc4b89005dc75127cd52a5e636902f5a4a780",
-      "created_at": "2026-12-24T03:16:41.526Z"
+      "content_hash": "196434a561a6161d58c28da8bcd25a23c8dab99f54f7e5cf9a3d9a7e2bb65568",
+      "created_at": "2026-12-24T04:21:29.042Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13439,8 +13439,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-research-knowledge-intelligence-baai-bge-m3-core-invariants.md",
       "repository": "BAAI/bge-m3",
-      "content_hash": "11876024a469cfc51be4408ed24b24b908462a696ebbba6e85509a30b06e7130",
-      "created_at": "2026-12-19T06:18:46.742Z"
+      "content_hash": "9fc35a24660ce2462e1df9a0b2ea7fbce47158ce8eeb83655951b93995989b55",
+      "created_at": "2026-12-24T04:21:13.757Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants",
@@ -13535,8 +13535,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-learnings-research-knowledge-intelligence-hf-baai-bge-m3-learning.md",
       "repository": "hf-baai-bge-m3-learnings",
-      "content_hash": "fe2d411fb4f4b5ab5000bf3b492b7a6cf77ebc26357a30a8b27654462d02c0ae",
-      "created_at": "2026-12-19T06:19:04.253Z"
+      "content_hash": "5cfa084a96ba6e2af298182de7f01f0ecc3b175e30c220ec507b0b3f5559f66d",
+      "created_at": "2026-12-24T04:21:25.116Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -81127,8 +81127,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "6a8115ca7a005a72d6f40ff1744db82a68e24cf4846bd0da8a066b11e25f0f38",
-      "created_at": "2026-12-24T04:05:32.195Z"
+      "content_hash": "d05f9cb8fccd1d9218fe302188f1767a069bc8757c3c48ea2e182a6a69a197ca",
+      "created_at": "2026-12-24T04:21:26.963Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

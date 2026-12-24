@@ -21496,3 +21496,4 @@
 | `CYCLE-20261224-FC2I` | `2026-12-24T04:04:30.810Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`36771938...`) |
 | `CYCLE-20261224-FISL` | `2026-12-24T04:04:39.525Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | Yes (`da968dd5...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T04:05:27.004Z` | `dosco-graphjin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-560F8F26` [Domain D] | Yes (`4b39d481...`) |
+| `CYCLE-20261224-0TN3` | `2026-12-24T04:21:13.359Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`0c8eefc4...`) |

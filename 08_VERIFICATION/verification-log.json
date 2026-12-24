@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-2Z2V",
-    "timestamp": "2026-12-22T06:39:31.351Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "19a398ba0ed14c5b43912d3897c859e948e2261c7b264e5119acabcc1d416aca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-JY3A",
     "timestamp": "2026-12-22T06:52:43.222Z",
     "repository": "KRAFTON/Raon-1-mini-preview",
@@ -7490,6 +7475,21 @@
     "repository": "dosco/deeporg",
     "learningId": "learn-github-dosco-deeporg",
     "contentHash": "da968dd56029107379dc28e1b3e300e43664de0d47f78cd33da4cc0f64f6eaf6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-0TN3",
+    "timestamp": "2026-12-24T04:21:13.359Z",
+    "repository": "BAAI/bge-m3",
+    "learningId": "learn-huggingface-baai-bge-m3",
+    "contentHash": "0c8eefc44e9447157ec628727f3252bda590d5e77ea6f57e4e2ae56edafedc4e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

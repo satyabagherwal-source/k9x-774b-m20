@@ -21529,3 +21529,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-24T04:04:30.818Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `338caa96` | Multi-dimensional audit evidence | 2026-12-24T04:04:39.533Z |
 | `learn-dom-d-560f8f26` | `project://dosco-graphjin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | 2026-12-24T04:05:27.004Z |
+| `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-24T04:21:13.366Z |
