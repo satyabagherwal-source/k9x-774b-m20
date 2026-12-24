@@ -21637,3 +21637,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-63bedd90` | `project://hf-fermionresearch-neutrino-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fermionresearch-neutrino-2-learnings.md` | 2026-12-24T15:31:18.928Z |
 | `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-24T15:57:07.876Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `b03fd8bd` | Multi-dimensional audit evidence | 2026-12-24T15:57:25.333Z |
+| `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-24T16:10:49.296Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `5cd2da14` | Multi-dimensional audit evidence | 2026-12-24T16:10:52.210Z |
+| `learn-github-open-ani-animeko` | `https://github.com/open-ani/animeko` | `5b92e219` | Multi-dimensional audit evidence | 2026-12-24T16:10:57.959Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `bf7b3b28` | Multi-dimensional audit evidence | 2026-12-24T16:11:06.647Z |

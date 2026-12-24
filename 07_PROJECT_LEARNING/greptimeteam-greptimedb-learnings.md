@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `abca41ec`  
+> **Source Version**: `bf7b3b28`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T00:31:26.076Z  
+> **Timestamp**: 2026-12-24T16:11:04.796Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T00:31:26.069Z  
+> **Harvest Timestamp**: 2026-12-24T16:11:04.790Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6911 stars
+- **Stars / Engagement**: 6919 stars
 
 ---
 
@@ -59,7 +59,7 @@ use std::sync::{Arc, Weak};
 
 #[cfg(feature = "enterprise")]
 use common_meta::key::TableMetadataManagerRef;
-use common_query::logical_plan::is_lossless_substrait_type;
+use common_query::logical_plan::{is_lossless_substrait_type, is_substrait_encodable_expr};
 use datafusion::common::DFSchema;
 use datafusion::common::tree_node::{TreeNode, TreeNodeRecursion};
 use datafusion::logical_expr::ExprSchemable;
@@ -128,7 +128,8 @@ pub(crate) fn inspect_plan(
 }
 
 /// System table predicates are inexact: the frontend keeps a residual filter. Dropping
-/// an unsafe remote filter preserves correctness only if no remote limit truncates it.
+/// a filter the remote side cannot evaluate or encode preserves correctness only if no
+/// remote limit truncates the residual result.
 pub(crate) fn inspect_request(
     kind: DatanodeInspectKind,
     schema: &SchemaRef,
@@ -140,9 +141,10 @@ pub(crate) fn inspect_request(
     scan.filters.retain(|filter| {
         let mut supported = true;
         let visited = filter.apply(|expr| {
-            if !expr
-                .get_type(&schema)
-                .is_ok_and(|data_type| is_lossless_substrait_type(&data_type))
+            if !is_substrait_encodable_expr(expr)
+                || !expr
+                    .get_type(&schema)
+                    .is_ok_and(|data_type| is_lossless_substrait_type(&data_type))
             {
                 supported = false;
                 return Ok(TreeNodeRecursion::Stop);
@@ -1787,13 +1789,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11544** (2026-12-22): **perf(promql): locate a single instant candidate by binary search**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue  ## What's changed and what's your intention?  ### Problem  `select_instants` advances a cursor through earlier timestamps even when only one evaluation point can select a sample.  ### Change  For a single candidate point with positive lookback and dense fields, use `partition_point` on the ordered timestamps to locate the last sample at or before the offset-adjusted point. Check the exclusive lower bound and staleness at that row.  ### Constraints  Zero lookback retains all non-stale exact matches, including duplicates. Chunked fields and multiple candidate points keep the existing loop. This does not change storage reads or reduce the number of samples sent by a region.  ### Verification  - `rustfmt --check` and `git diff --check` passed. - Added tests for duplicate timestamps, offset, lookback boundaries, stale floats and histograms, and candidate sample inspection on a 5,000-row axis. The dense case asserts exactly one candidate read. - `mbx nextest run -p promql --retries 0` on 11b800016ac: 1,414 passed, 1 skipped. - A separate local comparison against the previous cursor implementation returned identical indices and timestamps in all 27 cases. - End-to-end latency and workspace lint checks are not verified.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.    - [ ] I ha
-  **Post-Mortem & Fix Analysis**:
-  > <!-- pr-open-limit --> > [!WARNING] > @discord9 has **44** open non-draft pull requests in this repository, over the limit of **5**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 9463: fix\(flow\)\: clean up cross\-mode replacements without checker deadlocks](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9463) - [PR 9496: test\: query option regressions separate from capability](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9496) - [PR 10325: fix\(mito2\)\: keep old SSTs prunable when the partition column is missing](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10325) - [PR 10327: ci\: require the DataFusion pin to live on a merged fork branch](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10327) - [PR 10334: fix\(json\)\: encode JSON text into jsonb at the write boundary](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10334) - [PR 10533: feat\(query\)\: add table\
+- **Issue #11619** (2026-12-24): **perf(mito2): don't split memtable batches of short series before a merge**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Follow-up to #7225, which added the split.  ## What's changed and what's your intention?  ### Problem  A scan that merges several sources can split their batches by series first, so the merge compares whole batches instead of rows. For memtables it does so whenever they hold fewer than 10,240 series in total, even with one row per series. The merge then handles one tiny batch per series, which costs more than merging the rows.  ### Change  - `should_split_flat_batches_for_merge` splits memtable batches only if the memtables average at least 8 rows per series (`MIN_MEM_SPLIT_ROWS`). - The rules for files are the same.  ### Behavior changes  The rows and their order are the same. Affected scans return fewer, larger batches.  | Case | Before | After | | --- | --- | --- | | Merge of overlapping memtable parts, fewer than 10,240 series, fewer than 8 rows per series, no file that causes a split | split by series | not split | | All other scans | | same as before |  ### Non-goals  - Memtables merged together with files that cause a split. - Files with short series.  ### Verification  - `cargo nextest run -p mito2` and clippy pass. The new test covers both sides of the threshold, the existing series limit, and a range where a file causes the split. - Scan benchmark (not in this PR): release build on macOS arm64, one region, me
 
-- **Issue #11543** (2026-12-22): **perf(promql): skip native scans for impossible missing-label matchers**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue  ## What's changed and what's your intention?  ### Problem  A missing label has the value `""` in PromQL. A selector such as `metric{missing=~".+"}` can still scan the table even though no series can match.  ### Change  For a named selector, the native planner checks the resolved scan schema and the matcher's empty-string semantics. It uses a typed empty input for the selector when a shared matcher rules out the table or every alternative is impossible. The empty input keeps the resolved table’s field layout. The first known layout still names the output time column. Each scan filters on its own time index.  ### Constraints  A nullable column is not a missing column. A matcher that accepts the empty string cannot rule out the scan by itself.  ### Verification  - Formatting and `git diff --check` passed. - `mbx nextest run -p query --retries 0` on 4e85a253027: all 1,462 tests passed. The set-operation test checks that only `other_metric` on the right is scanned. Other cases cover nullable labels, alternatives, shared physical tables, field layouts, `absent()` and `count()`. - The planner regression for `lhs{missing!=""} or rhs` failed before the time column fix (`event_ts` instead of `ts`) and passed afterward. Only the right table is scanned, using `event_ts`. - A local Narthex standalone run passed all 35 checks, inclu
+- **Issue #11618** (2026-12-24): **fix(promql): pass the layout flag in the native frame planner test**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  #11546 and #11569  ## What's changed and what's your intention?  ### Problem  `native_frame_request_plans_an_evaluated_vector` calls the test table provider helper without its new `narthex` argument. The `query` test target fails to compile with E0061.  ### Change  Pass `false` to keep the original table layout. The test still requests an evaluated PromQL series frame and checks the same plan.  ### Verification  - `cargo fmt -p query -- --check` passed. - `cargo nextest run --locked -p query` passed.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge
+  **Post-Mortem & Fix Analysis**:
+  > <!-- pr-open-limit --> > [!WARNING] > @WenyXu has **6** open non-draft pull requests in this repository, over the limit of **5**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 10263: docs\(rfc\)\: introduce explicit index build plans](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10263) - [PR 10265: docs\(rfc\)\: propose a sketch reader framework](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10265) - [PR 11575: refactor\(meta\)\: unify datanode and flownode leases](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11575) - [PR 11576: ci\: extend manual O11yBench comparisons for metrics\, logs and traces](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11576) - [PR 11616: fix\(query\)\: refresh stale leader routes before the first batch](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11616)  [View your open pull requests](https://github.com/GreptimeTeam/greptimedb/pulls?q
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1810,1066 +1812,917 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aebc328f` (2026-12-22)
-**Commit Message**: fix(common-meta): drop a logical table's region on the current leader (#11410)
+### Incident Patch 1: `4abbe914` (2026-12-24)
+**Commit Message**: fix(meta-srv): preserve heartbeat leases during leader changes (#11601)
 
-* fix(common-meta): drop a logical table's region on the current leader
+* feat(common-meta): stop starting listeners when leadership changes
 
-A drop of a metric engine logical table sent its Drop to the datanode that
-led the physical region when the procedure started, also on every retry.
-After a region migration or failover that datanode answers success without
-having the region, so DROP TABLE succeeded while the new leader kept it, and
-the physical table could not be dropped any more.
+Check the caller’s predicate between callbacks so a listener that has
+already started can finish safely. Keep unconditional notification
+for hosts without an election.
 
-Every attempt now loads the route of the physical table and holds its table
-lock until the datanodes answer, so the leader can't change in between. It
-is retried while a region has no leader or its leader is downgrading.
+Signed-off-by: wenyxu <[REDACTED_EMAIL]>
 
-The physical regions outlive the logical table, so its drop neither
-registers dropping guards for them nor deregisters their failure detectors.
+* fix(meta-srv): admit heartbeats after resetting the leader store
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+Reset the shared store in the election loop and expose the current
+term start through Metasrv::leader_since. The first heartbeat only
+clears region reports, preserving leases from concurrent heartbeats.
 
-* fix(common-meta): keep the reloaded routes of a logical drop local
+Interrupt stale cache loads and resume after missed election events
+so a rapid re-election cannot leave heartbeats blocked indefinitely.
 
-An attempt to drop a logical table's region passes the current routes of the
-physical table to the datanode requests and leaves the stored routes as they
-are. If the physical route is gone at a later attempt, that a
+Signed-off-by: wenyxu <[REDACTED_EMAIL]>
 
-**File**: `src/common/meta/src/ddl/drop_table.rs` (modified, +81/-9)
-```diff
-@@ -157,7 +157,13 @@ impl DropTableProcedure {
-     }
- 
-     /// Register dropping regions if doesn't exist.
-+    ///
-+    /// Dropping a logical table keeps the physical regions and their route, so it registers none.
-     fn register_dropping_regions(&mut self) -> Result<()> {
-+        if self.data.parent_physical_table_id().is_some() {
-+            return Ok(());
-+        }
-+
-         let dropping_regions = operating_leader_region_roles(&self.data.physical_region_routes);
- 
-         if !self.dropping_regions.is_empty() {
-@@ -284,8 +290,63 @@ impl DropTableProcedure {
-         Ok(Status::executing(true))
-     }
- 
--    pub async fn on_datanode_drop_regions(&mut self, retrying: bool) -> Result<Status> {
--        if retrying {
-+    /// Returns the current region routes of the physical table of a logical table, or the stored
-+    /// ones with current addresses if the physical table has no route.
-+    ///
-+    /// Returns a retryable error if the physical table has a route in which a region has no leader
-+    /// or its leader is downgrading.
-+    async fn current_region_routes(&self, physical_table_id: TableId) -> Result<Vec<RegionRoute>> {
-+        let storage = self
-+            .context
-+            .table_metadata_manager
-+            .table_route_manager()
-+            .table_route_storage();
-+        let Some(table_route) = storage.get(physical_table_id).await? else {
-+            // The physical table is being dropped too.
-+            let mut region_routes = self.data.physical_region_routes.clone();
-+            storage.remap_region_routes(&mut region_routes).await?;
-+            return Ok(region_routes);
-+        };
-+        if let Some(route) = table_route
-+            .region_routes()?
-+            .iter()
-+            .find(|route| route.leader_peer.is_none() || route.is_leader_downgrading())
-+        {
-+            let err_msg = format!("Region {} has no active leader", route.region.id);
-+            return Err(error::Error::retry_later(
-+                error::UnexpectedSnafu { err_msg }.build(),
-+            ));
-+        }
-+        Ok(table_route.into_physical_table_route().region_routes)
-+    }
-+
-+    /// Drops the leader regions on datanodes, then closes the follower regions on a best-effort
-+    /// basis. A soft drop closed its regions in an earlier step and sends nothing here.
-+    ///
-+    /// For a logical table, the leaders come from the current route of its physical table, or from
-+    /// the stored one if the physical table has no route. [`TableLock::Read`] of the physical
-+    /// table, acquired through `ctx`, is held until the datanodes answer, so its leaders don't
-+    /// change in the meantime. For any other table, the leaders come from the stored route, whose
-+    /// peer addresses are refreshed if `retrying`.
-+    ///
-+    /// Retry:
-+    /// - If a region of the physical table has no leader or its leader is downgrading (for logical
-+    ///   table).
-+    /// - If dropping a leader region returns a retryable error.
-+    pub async fn on_datanode_drop_regions(
-+        &mut self,
-+        ctx: &ProcedureContext,
-+        retrying: bool,
-+    ) -> Result<Status> {
-+        let mut _route_guard = None;
-+        let mut current_region_routes = None;
-+        if let Some(physical_table_id) = self.data.parent_physical_table_id() {
-+            // Changing the leader of a region takes the write lock, so the leaders stay the same
-+            // until the datanodes answer.
-+            let table_lock = TableLock::Read(physical_table_id).into();
-+            _route_guard = Some(ctx.provider.acquire_lock(&table_lock).await);
-+            current_region_routes = Some(self.current_region_routes(physical_table_id).await?);
-+        } else if retrying {
-             info!(
-                 "Remapping region routes addresses for retrying drop regions for table_id: {}",
-                 self.data.table_id()
-@@ -317,17 +378,22 @@ impl DropTableProcedure {
-             .on_drop_regions(
-                 &self.context.node_manager,
-                 &self.context.leader_region_registry,
--                &self.data.physical_region_routes,
-+                current_region_routes
-+                    .as_ref()
-+                    .unwrap_or(&self.data.physical_region_routes),
-                 false,
-                 false,
-                 false,
-             )
-             .await?;
--        self.context
--            .deregister_failure_detectors(convert_region_routes_to_detecting_regions(
--                &self.data.physical_region_routes,
--            ))
--            .await;
-+        // The physical regions of a logical table stay under failure detection.
-+        if self.data.parent_physical_table_id().is_none() {
-+            self.context
-+                .deregister_failure_detectors(convert_region_routes_to_detecting_regions(
-+                    &self.data.physical_region_routes,
-+                ))
-+                .await;
-+        }
- 
-         self.data.state = DropTableState::DeleteTombs
-```
+* fix(datanode): back off after a rejected heartbeat reconnect
 
-**File**: `src/common/meta/src/ddl/drop_table/executor.rs` (modified, +7/-3)
-```diff
-@@ -384,9 +384,13 @@ impl DropTableExecutor {
-             error!(err; "Failed to close follower regions on datanodes, table_id: {}", table_id);
-         }
- 
--        // Deletes the leader region from registry.
--        let region_ids = operating_leader_regions(region_routes);
--        leader_region_registry.batch_delete(region_ids.into_iter().map(|(region_id, _)| region_id));
-+        // Deletes the dropped leader regions from registry. The routes of a logical table name the
-+        // regions of its physical table, which are not dropped.
-+        let region_ids = operating_leader_regions(region_routes)
-+            .into_iter()
-+            .map(|(region_id, _)| region_id)
-+            .filter(|region_id| region_id.table_id() == table_id);
-+        leader_region_registry.batch_delete(region_ids);
- 
-         Ok(())
-     }
-```
+Allow the initial handshake to race leader election. On reconnect,
+check for NotLeader before starting the receiver so a rejected
+stream cannot immediately trigger another attempt.
 
-**File**: `src/common/meta/src/ddl/tests/drop_table.rs` (modified, +234/-49)
-```diff
-@@ -19,7 +19,6 @@ use std::sync::Arc;
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::time::Duration;
- 
--#[cfg(feature = "enterprise")]
- use api::region::RegionResponse;
- use api::v1::region::{RegionRequest, region_request};
- use async_trait::async_trait;
-@@ -37,7 +36,6 @@ use store_api::storage::RegionId;
- use table::metadata::TableId;
- use tokio::sync::{Mutex, mpsc};
- 
--#[cfg(feature = "enterprise")]
- use crate::ddl::DdlContext;
- use crate::ddl::create_logical_tables::CreateLogicalTablesProcedure;
- #[cfg(feature = "enterprise")]
-@@ -56,25 +54,25 @@ use crate::ddl::test_util::{
- #[cfg(feature = "enterprise")]
- use crate::ddl::undrop_table::UndropTableProcedure;
- use crate::ddl::{DetectingRegion, RegionFailureDetectorController, TableMetadata};
--#[cfg(feature = "enterprise")]
- use crate::error::{self, Error};
- #[cfg(feature = "enterprise")]
--use crate::key::MetadataKey;
--#[cfg(feature = "enterprise")]
- use crate::key::schema_name::SchemaNameKey;
- #[cfg(feature = "enterprise")]
- use crate::key::table_name::TableNameKey;
--use crate::key::table_route::TableRouteValue;
-+use crate::key::table_route::{TableRouteKey, TableRouteValue};
-+use crate::key::{MetadataKey, MetadataValue};
- #[cfg(feature = "enterprise")]
- use crate::kv_backend::KvBackend;
- use crate::kv_backend::memory::MemoryKvBackend;
- use crate::peer::Peer;
-+use crate::region_registry::{LeaderRegion, LeaderRegionManifestInfo};
- use crate::rpc::ddl::DropTableTask;
- #[cfg(feature = "enterprise")]
- use crate::rpc::ddl::{PurgeDroppedTableTask, UndropTableTask};
--use crate::rpc::router::{Region, RegionRoute};
-+use crate::rpc::router::{LeaderState, Region, RegionRoute};
- #[cfg(feature = "enterprise")]
--use crate::rpc::store::{BatchDeleteRequest, PutRequest};
-+use crate::rpc::store::BatchDeleteRequest;
-+use crate::rpc::store::PutRequest;
- use crate::test_util::{MockDatanodeManager, new_ddl_context, new_ddl_context_with_kv_backend};
- 
- #[cfg(feature = "enterprise")]
-@@ -564,9 +562,14 @@ async fn test_on_datanode_drop_regions() {
- 
-     let task = new_drop_table_task(table_name, table_id, false);
-     // Drop table
--    let mut procedure = DropTableProcedure::new(task, ddl_context);
-+    let mut procedure = DropTableProcedure::new(task, ddl_context.clone());
-     procedure.on_prepare().await.unwrap();
--    procedure.on_datanode_drop_regions(false).await.unwrap();
-+    put_leader_report(&ddl_context, RegionId::new(table_id, 1));
-+    procedure
-+        .on_datanode_drop_regions(&new_test_procedure_context(), false)
-+        .await
-+        .unwrap();
-+    assert!(!has_leader_report(&ddl_context, RegionId::new(table_id, 1)));
- 
-     let check = |peer: Peer,
-                  request: RegionRequest,
-@@ -639,7 +642,10 @@ async fn test_on_datanode_drop_regions_remaps_addresses_when_retrying() {
-     put_datanode_address(&ddl_context, 1, "new-leader").await;
-     put_datanode_address(&ddl_context, 5, "new-follower").await;
- 
--    procedure.on_datanode_drop_regions(true).await.unwrap();
-+    procedure
-+        .on_datanode_drop_regions(&new_test_procedure_context(), true)
-+        .await
-+        .unwrap();
- 
-     let mut peers = Vec::new();
-     for _ in 0..2 {
-@@ -2803,48 +2809,43 @@ async fn test_memory_region_keeper_guard_dropped_on_procedure_done() {
-     let ddl_context = new_ddl_context_with_kv_backend(node_manager, kv_backend);
- 
-     let physical_table_id = create_physical_table(&ddl_context, "t").await;
--    let logical_table_id = create_logical_table(ddl_context.clone(), physical_table_id, "s").await;
- 
--    let inner_test = |task: DropTableTask| async {
--        let mut procedure = DropTableProcedure::new(task, ddl_context.clone());
--        execute_procedure_until(&mut procedure, |p| {
--            p.data.state == DropTableState::InvalidateTableCache
--        })
--        .await;
--
--        // Ensure that after running to the state `InvalidateTableCache`(just past `DeleteMetadata`),
--        // the dropping regions should be recorded:
--        let guards = &procedure.dropping_regions;
--        assert_eq!(guards.len(), 1);
--        let (datanode_id, region_id) = (0, RegionId::new(physical_table_id, 0));
--        assert_eq!(guards[0].info(), (datanode_id, region_id));
--        assert!(
--            ddl_context
--                .memory_region_keeper
--                .contains(datanode_id, region_id)
--        );
--        let operating_regions = ddl_context
--            .memory_region_keeper
--            .extract_operating_regions(datanode_id, &HashSet::from([region_id]));
--        assert_eq!(
--            operating_regions.get(&region_id).map(|region| region.role),
--            Some(RegionRole::Leader)
--        );
-+    let task = new_drop_table_task("t", physical_table_id, false);
-+    let mut procedure = DropTableProcedure::new(task, ddl_context.clone());
-+    execute_procedure_until(&mut procedure, |p| {
-+        p.data.state == DropTableState::InvalidateTableCache
-+    })
-+    .await;
- 
--        execute_procedure_until_done(&mut procedure).await;
-+
-```
+Reuse the existing retry timer and preserve mailbox and stream
+notification handling.
 
-**File**: `src/meta-srv/src/procedure/region_migration/update_metadata/downgrade_leader_region.rs` (modified, +60/-0)
-```diff
-@@ -90,12 +90,20 @@ impl UpdateMetadata {
- mod tests {
-     use std::assert_matches;
-     use std::collections::HashMap;
-+    use std::pin::pin;
-     use std::sync::Arc;
- 
-+    use api::v1::region::{RegionRequest, region_request};
-+    use common_meta::ddl::drop_table::{DropTableProcedure, DropTableState};
-+    use common_meta::ddl::test_util::datanode_handler::DatanodeWatcher;
-     use common_meta::key::test_utils::new_test_table_info;
-     use common_meta::peer::Peer;
-+    use common_meta::rpc::ddl::DropTableTask;
-     use common_meta::rpc::router::{Region, RegionRoute};
-+    use common_meta::test_util::{MockDatanodeManager, new_ddl_context_with_kv_backend};
-+    use common_procedure::Procedure;
-     use common_procedure_test::MockContextProvider;
-+    use futures::poll;
-     use store_api::storage::RegionId;
- 
-     use crate::error::Error;
-@@ -215,4 +223,56 @@ mod tests {
- 
-         assert!(latest_table_route.region_routes().unwrap()[0].is_leader_downgrading());
-     }
-+
-+    #[tokio::test]
-+    async fn test_downgrade_waits_for_running_drop_of_logical_table() {
-+        let env = TestingEnv::new();
-+        let mut ctx = env.context_factory().new_context(new_persistent_context());
-+        let region_routes = vec![RegionRoute {
-+            region: Region::new_test(RegionId::new(1024, 1)),
-+            leader_peer: Some(Peer::empty(1)),
-+            ..Default::default()
-+        }];
-+        env.create_physical_table_metadata(new_test_table_info(1024), region_routes.clone())
-+            .await;
-+        let is_downgrading = async || {
-+            let storage = env.table_metadata_manager().table_route_manager();
-+            let (_, route) = storage.get_physical_table_route(1024).await.unwrap();
-+            route.region_routes[0].is_leader_downgrading()
-+        };
-+
-+        // The channel is full, so the datanode does not answer until the test receives.
-+        let (tx, mut rx) = tokio::sync::mpsc::channel(1);
-+        tx.try_send((Peer::default(), RegionRequest::default()))
-+            .unwrap();
-+        let node_manager = Arc::new(MockDatanodeManager::new(DatanodeWatcher::new(tx)));
-+        let ddl_context = new_ddl_context_with_kv_backend(node_manager, env.kv_backend());
-+        let task = DropTableTask {
-+            catalog: "greptime".to_string(),
-+            schema: "public".to_string(),
-+            table: "logical".to_string(),
-+            table_id: 1025,
-+            drop_if_exists: false,
-+        };
-+        let mut drop_table = DropTableProcedure::new(task, ddl_context);
-+        drop_table.data.state = DropTableState::DatanodeDropRegions;
-+        drop_table.data.physical_table_id = Some(1024);
-+        drop_table.data.physical_region_routes = region_routes;
-+
-+        let procedure_ctx = new_procedure_context();
-+        let mut drop_regions = pin!(drop_table.execute(&procedure_ctx));
-+        assert!(poll!(&mut drop_regions).is_pending());
-+        let state = UpdateMetadata::Downgrade;
-+        let mut downgrade = pin!(state.downgrade_leader_region(&mut ctx, &procedure_ctx.provider));
-+        assert!(poll!(&mut downgrade).is_pending());
-+        assert!(!is_downgrading().await);
-+
-+        rx.recv().await.unwrap();
-+        drop_regions.await.unwrap();
-+        let (peer, request) = rx.recv().await.unwrap();
-+        assert_eq!(peer.id, 1);
-+        assert_matches!(request.body, Some(region_request::Body::Drop(_)));
-+        downgrade.await.unwrap();
-+        assert!(is_downgrading().await);
-+    }
- }
-```
-
-**File**: `tests-integration/src/cluster.rs` (modified, +45/-7)
-```diff
-@@ -73,7 +73,9 @@ use uuid::Uuid;
- 
- pub use self::registration::wait_for_datanode_registration;
- pub use self::transport::DatanodeRpcStats;
--use crate::cluster::transport::{ActiveDoGet, build_datanode_clients, create_datanode_client};
-+use crate::cluster::transport::{
-+    ActiveDoGet, build_datanode_clients, create_datanode_client, create_offline_client,
-+};
- use crate::test_util::{
-     self, FileDirGuard, StorageType, TestGuard, create_datanode_opts,
-     create_tmp_dir_and_datanode_opts,
-@@ -205,6 +207,13 @@ impl GreptimeDbCluster {
- 
-         regions
-     }
-+
-+    fn datanode_options(&self, node_id: DatanodeId) -> &DatanodeOptions {
-+        self.datanode_options
-+            .iter()
-+            .find(|options| options.node_id == Some(node_id))
-+            .unwrap()
-+    }
- }
- 
- pub struct GreptimeDbClusterBuilder {
-@@ -232,6 +241,7 @@ pub struct GreptimeDbClusterBuilder {
-     frontend_real_datanode_grpc: bool,
-     query_options: query::options::QueryOptions,
-     otlp_store_exemplars: bool,
-+    region_failover: bool,
- }
- 
- impl GreptimeDbClusterBuilder {
-@@ -278,9 +288,18 @@ impl GreptimeDbClusterBuilder {
-             frontend_real_datanode_grpc: false,
-             query_options: query::options::QueryOptions::default(),
-             otlp_store_exemplars: false,
-+            region_failover: false,
-         }
-     }
- 
-+    /// Enables region failover with the default failure detector, which starts right away instead
-+    /// of after the default initialization delay.
-+    #[must_use]
-+    pub fn with_region_failover(mut self) -> Self {
-+        self.region_failover = true;
-+        self
-+    }
-+
-     /// Enables or disables OTLP exemplar persistence for frontends in this cluster.
-     #[must_use]
-     pub fn with_otlp_store_exemplars(mut self, store_exemplars: bool) -> Self {
-@@ -456,6 +475,8 @@ impl GreptimeDbClusterBuilder {
-             },
-             gc: self.metasrv_gc_config.clone(),
-             event_recorder: self.event_recorder_options.clone(),
-+            enable_region_failover: self.region_failover,
-+            region_failure_detector_initialization_delay: Duration::ZERO,
-             ..Default::default()
-         };
- 
-@@ -561,12 +582,29 @@ impl GreptimeDbClusterBuilder {
-         let mut old = cluster.datanode_instances.remove(&node_id).unwrap();
-         old.shutdown().await.unwrap();
-         drop(old);
--        let options = cluster
--            .datanode_options
--            .iter()
--            .find(|options| options.node_id == Some(node_id))
--            .unwrap()
--            .clone();
-+        self.start_datanode(cluster, node_id).await;
-+    }
-+
-+    /// Takes one in-process datanode offline: new requests to it fail to connect. Returns the
-+    /// datanode, which the caller has to stop.
-+    pub async fn disconnect_datanode(
-+        &self,
-+        cluster: &mut GreptimeDbCluster,
-+        node_id: DatanodeId,
-+    ) -> Datanode {
-+        assert!(!self.real_datanode_grpc_addr);
-+        let addr = cluster.datanode_options(node_id).grpc.server_addr.clone();
-+        let client = create_offline_client(&addr);
-+        cluster
-+            .datanode_clients
-+            .insert_client(Peer::new(node_id, addr), client)
-+            .await;
-+        cluster.datanode_instances.remove(&node_id).unwrap()
-+    }
-+
-+    /// Starts a datanode that is offline and connects the shared client pool to it.
-+    pub async fn start_datanode(&self, cluster: &mut GreptimeDbCluster, node_id: DatanodeId) {
-+        let options = cluster.datanode_options(node_id).clone();
-         let instance = self
-             .create_datanode(options.clone(), cluster.metasrv_connection.clone())
-             .await;
-```
-
-**File**: `tests-integration/src/cluster/transport.rs` (modified, +16/-0)
-```diff
-@@ -250,6 +250,22 @@ pub(crate) async fn create_datanode_client(
-     )
- }
- 
-+/// Creates a client of a datanode that refuses connections.
-+pub(crate) fn create_offline_client(addr: &str) -> Client {
-+    let channel_manager = ChannelManager::new();
-+    channel_manager
-+        .reset_with_connector(
-+            addr,
-+            service_fn(|_| async {
-+                Err::<TokioIo<tokio::io::DuplexStream>, _>(std::io::Error::from(
-+                    std::io::ErrorKind::ConnectionRefused,
-+                ))
-+            }),
-+        )
-+        .unwrap();
-+    Client::with_query_and_control_managers(channel_manager.clone(), channel_manager, [addr])
-+}
-+
- /// Counts Flight `DoGet` requests received by the wrapped server.
- #[derive(Clone)]
- struct CountRequests<S> {
-```
-
-**File**: `tests-integration/tests/drop_table_region_move.rs` (added, +304/-0)
-```diff
-@@ -0,0 +1,304 @@
-+// Copyright 2023 Greptime Team
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! `DROP TABLE` of a metric engine logical table while its physical region moves to another
-+//! datanode.
-+
-+use std::sync::Arc;
-+use std::time::Duration;
-+
-+use async_trait::async_trait;
-+use common_meta::key::datanode_table::DatanodeTableKey;
-+use common_meta::lock_key::RemoteWalLock;
-+use common_meta::peer::Peer;
-+use common_procedure::{
-+    Context, LockKey, Procedure, ProcedureContext, ProcedureWithId, Result as ProcedureResult,
-+    Status,
-+};
-+use common_query::Output;
-+use common_test_util::temp_dir::create_temp_dir;
-+use common_wal::config::kafka::common::{KafkaConnectionConfig, KafkaTopicConfig};
-+use common_wal::config::kafka::{DatanodeKafkaConfig, MetasrvKafkaConfig};
-+use common_wal::config::{DatanodeWalConfig, MetasrvWalConfig};
-+use common_wal::maybe_skip_kafka_integration_test;
-+use common_wal::options::WalOptions;
-+use frontend::instance::Instance;
-+use meta_srv::procedure::region_migration::{
-+    RegionMigrationProcedureTask, RegionMigrationTriggerReason,
-+};
-+use servers::error::Result as ServerResult;
-+use store_api::storage::RegionId;
-+use tests_integration::cluster::migration::wait_for_region_leader_change;
-+use tests_integration::cluster::{GreptimeDbCluster, GreptimeDbClusterBuilder};
-+use tests_integration::test_util::{
-+    PEER_PLACEHOLDER_ADDR, StorageType, TempDirGuard, execute_sql, get_test_store_config,
-+    try_execute_sql,
-+};
-+use tokio::sync::Barrier;
-+use tokio::task::JoinHandle;
-+use uuid::Uuid;
-+
-+const WAIT_TIMEOUT: Duration = Duration::from_secs(60);
-+
-+/// Two datanodes with shared storage, and the logical tables `t1` and `t2` on the table `phy`.
-+struct TestCluster {
-+    builder: GreptimeDbClusterBuilder,
-+    cluster: GreptimeDbCluster,
-+    instance: Arc<Instance>,
-+    /// The only region of `phy`.
-+    physical: RegionId,
-+    /// The only region of `t1`.
-+    logical: RegionId,
-+    /// The datanode that leads the regions at first.
-+    source: u64,
-+    _storage_guard: TempDirGuard,
-+}
-+
-+impl TestCluster {
-+    async fn start() -> Self {
-+        let connection = KafkaConnectionConfig {
-+            broker_endpoints: common_wal::test_util::get_kafka_endpoints(),
-+            ..Default::default()
-+        };
-+        let (store_config, storage_guard) = get_test_store_config(&StorageType::File);
-+        let builder = GreptimeDbClusterBuilder::new("drop-table-region-move")
-+            .await
-+            .with_datanodes(2)
-+            .with_store_config(store_config)
-+            .with_shared_home_dir(Arc::new(create_temp_dir("drop-table-region-move")))
-+            .with_region_failover()
-+            .with_metasrv_wal_config(MetasrvWalConfig::Kafka(MetasrvKafkaConfig {
-+                connection: connection.clone(),
-+                kafka_topic: KafkaTopicConfig {
-+                    num_topics: 1,
-+                    topic_name_prefix: Uuid::new_v4().to_string(),
-+                    ..Default::default()
-+                },
-+                ..Default::default()
-+            }))
-+            .with_datanode_wal_config(DatanodeWalConfig::Kafka(DatanodeKafkaConfig {
-+                connection,
-+                ..Default::default()
-+            }));
-+        let cluster = builder.build(false).await;
-+        let instance = cluster.fe_instance().clone();
-+        for sql in [
-+            "CREATE TABLE phy (ts TIMESTAMP TIME INDEX, val DOUBLE) ENGINE = metric WITH ('physical_metric_table' = '')",
-+            "CREATE TABLE t1 (ts TIMESTAMP TIME INDEX, val DOUBLE, host STRING PRIMARY KEY) ENGINE = metric WITH ('on_physical_table' = 'phy')",
-+            "CREATE TABLE t2 (ts TIMESTAMP TIME INDEX, val DOUBLE, job STRING PRIMARY KEY) ENGINE = metric WITH ('on_physical_table' = 'phy')",
-+        ] {
-+            execute_sql(&instance, sql).await;
-+        }
-+        let mut test = Self {
-+            physical: find_region(&instance, "phy").await.unwrap(),
-+            logical: find_region(&instance, "t1").await.unwrap(),
-+            source: 0,
-+            builder,
-+            cluster,
-+            instance,
-+            _storage_guard: storage_guard,
-+        };
-+        test.source = test.leader().await.0;
-+        assert!(test.has_region(test.source, test.logical));
-+        test
-+    }
-+
-+    /// Returns the datanode that leads the physical region and whether it is being downgraded.
-+    async fn leader(&self) -> (u64, bool) {
-+        let 
-```
-
-**File**: `tests-integration/tests/main.rs` (modified, +1/-0)
-```diff
-@@ -20,6 +20,7 @@ mod copy_database_schema_evolution;
- mod database_ddl_event;
- mod dict_groupby_sst;
- mod drain_datanode;
-+mod drop_table_region_move;
- mod event_recorder_test_util;
- #[macro_use]
- mod grpc;
-```
-
----
-
-### Incident Patch 2: `803cac9e` (2026-12-22)
-**Commit Message**: fix(datanode): answer a drop of a deregistering region with RegionBusy (#11392)
-
-* fix(datanode): answer a drop of a deregistering region with RegionBusy
-
-A Drop that reached the datanode while an earlier Drop or Close of the
-same region was still running was answered as done without calling the
-engine. When the metasrv retried a slow Drop after its RPC deadline, the
-drop procedure finished even though the first Drop could still fail,
-leaving the region behind.
-
-Return the retryable RegionBusy for such a Drop instead. A Close of a
-deregistering region and a Drop or Close of an absent region still
-return success at once.
-
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
-* fix(datanode): leave logical regions of other requests to a physical deregistration
-
-A physical Drop or Close captured every registered logical region and,
-on failure, put the captured statuses back. A logical region whose own
-Drop was in flight was captured as Deregistering; if that Drop finished
-before the physical request failed, the rollback put the region back as
-Deregistering, and every later Drop of it got RegionBusy.
-
-Capture and mark only Ready logical regions. A Registering or
-Deregistering one belongs to anot
-
-**File**: `src/datanode/src/region_server.rs` (modified, +306/-34)
-```diff
-@@ -1756,11 +1756,17 @@ impl RegionServerInner {
-                     })?
-                     .clone(),
-             },
--            RegionChange::Deregisters => match current_region_status {
-+            RegionChange::Close | RegionChange::Drop => match current_region_status {
-                 Some(status) => match status.clone() {
-                     RegionEngineWithStatus::Registering(_) => {
-                         return error::RegionBusySnafu { region_id }.fail();
-                     }
-+                    // An earlier drop may still fail, so a later drop must not report success.
-+                    RegionEngineWithStatus::Deregistering(_)
-+                        if matches!(region_change, RegionChange::Drop) =>
-+                    {
-+                        return error::RegionBusySnafu { region_id }.fail();
-+                    }
-                     RegionEngineWithStatus::Deregistering(_) => {
-                         return Ok(CurrentEngine::EarlyReturn(0));
-                     }
-@@ -2054,7 +2060,7 @@ impl RegionServerInner {
-                 .collect::<Result<Vec<_>>>()?,
-             BatchRegionDdlRequest::Drop(requests) => requests
-                 .iter()
--                .map(|(region_id, _)| (*region_id, RegionChange::Deregisters))
-+                .map(|(region_id, _)| (*region_id, RegionChange::Drop))
-                 .collect::<Vec<_>>(),
-             BatchRegionDdlRequest::Alter(requests) => requests
-                 .iter()
-@@ -2145,7 +2151,8 @@ impl RegionServerInner {
-                 let attribute = parse_region_attribute(&clean_up.engine, &clean_up.options)?;
-                 RegionChange::OfflineCleanup(attribute)
-             }
--            RegionRequest::Close(_) | RegionRequest::Drop(_) => RegionChange::Deregisters,
-+            RegionRequest::Close(_) => RegionChange::Close,
-+            RegionRequest::Drop(_) => RegionChange::Drop,
-             RegionRequest::Put(_) | RegionRequest::Delete(_) | RegionRequest::BulkInserts(_) => {
-                 RegionChange::Ingest
-             }
-@@ -2166,7 +2173,7 @@ impl RegionServerInner {
-             CurrentEngine::EarlyReturn(rows) => return Ok(RegionResponse::new(rows)),
-         };
- 
--        let logical_regions = if matches!(region_change, RegionChange::Deregisters) {
-+        let logical_regions = if matches!(region_change, RegionChange::Close | RegionChange::Drop) {
-             self.prepare_logical_regions_for_deregistration(&engine, region_id)
-         } else {
-             Vec::new()
-@@ -2185,12 +2192,8 @@ impl RegionServerInner {
-         match result {
-             Ok(result) => {
-                 for (logical_region, _) in logical_regions {
--                    self.set_region_status_ready(
--                        logical_region,
--                        engine.clone(),
--                        RegionChange::Deregisters,
--                    )
--                    .await?;
-+                    self.set_region_status_ready(logical_region, engine.clone(), region_change)
-+                        .await?;
-                 }
-                 // Sets corresponding region status to ready.
-                 self.set_region_status_ready(region_id, engine.clone(), region_change)
-@@ -2204,8 +2207,10 @@ impl RegionServerInner {
-                 })
-             }
-             Err(err) => {
--                for (logical_region, status) in logical_regions {
--                    self.region_map.insert(logical_region, status);
-+                for (logical_region, claimed) in logical_regions {
-+                    if let Some(status) = claimed {
-+                        self.region_map.insert(logical_region, status);
-+                    }
-                 }
-                 // Removes the region status if the operation fails.
-                 self.unset_region_status(region_id, &engine, region_change);
-@@ -2259,7 +2264,7 @@ impl RegionServerInner {
-                     RegionEngineWithStatus::Registering(engine.clone()),
-                 );
-             }
--            RegionChange::Deregisters => {
-+            RegionChange::Close | RegionChange::Drop => {
-                 self.region_map.insert(
-                     region_id,
-                     RegionEngineWithStatus::Deregistering(engine.clone()),
-@@ -2281,7 +2286,7 @@ impl RegionServerInner {
-                 self.region_map.remove(&region_id);
-                 self.initializing_regions.remove(&region_id);
-             }
--            RegionChange::Deregisters => {
-+            RegionChange::Close | RegionChange::Drop => {
-                 self.region_map
-                     .insert(region_id, RegionEngineWithStatus::Ready(engine.clone()));
-             }
-@@ -2325,7 +2330,7 @@ impl RegionServerInner {
-                     }
-                 }
-             }
--            RegionChange::Deregisters => {
-+            RegionChange::Close | RegionChange::Drop => {
-                 info!("Region {region_id} is deregistered from engine {engine_type}");
-                 self.region_ma
-```
-
----
-
-### Incident Patch 3: `76963b55` (2026-12-22)
-**Commit Message**: fix(mito2): remove stale query counters when regions close (#11290)
-
-* fix(mito2): clear query load counters when a region leaves service
-
-MergeScan labels its counters with the Display form of RegionId. Removing the numeric label left both series registered in the same process.
-
-Remove the matching series on close, drop and worker shutdown. A stale instance may outlive a reopen, so its destructor must not erase the counters for the current owner. Exercise both counters across a close, reopen, late release, drop and engine shutdown with another region as a control.
-
-Signed-off-by: 冰水泡枸杞 <[REDACTED_EMAIL]>
-
-* fix(mito): preserve region query counters on live replacement
-
-Use the existing RegionId display label through a shared helper for
-MergeScan emission and Mito cleanup. Exercise a same-ID follower
-catchup/reopen and assert both counters survive the replacement.
-Preserve the separate MergeScan test IDs already on main from #11292.
-
-Validated the Mito region lifecycle and live replacement tests and the
-query_load tests on the rebased tree. Full workspace CI was not run.
-
-Signed-off-by: 冰水泡枸杞 <[REDACTED_EMAIL]>
+Signed-off-by: wenyxu <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: 冰水泡枸杞 <[REDACTED_EMAIL]>
+Signed-o
 
-**File**: `src/mito2/src/engine/basic_test.rs` (modified, +125/-0)
+**File**: `src/common/meta/src/leadership_notifier.rs` (modified, +20/-1)
 ```diff
-@@ -2404,6 +2404,131 @@ async fn test_manifest_scan_table_filter() {
-     drop(guard);
- }
+@@ -80,7 +80,15 @@ impl LeadershipChangeNotifier {
  
-+#[tokio::test]
-+async fn test_region_query_load_metrics_lifecycle() {
-+    use prometheus::core::Collector;
-+    use store_api::metrics::{REGION_LABEL, REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES};
-+    use store_api::region_request::{RegionCloseRequest, RegionDropRequest};
-+
-+    let mut env = TestEnv::with_prefix("query-load-metrics").await;
-+    let engine = env.create_engine(MitoConfig::default()).await;
-+    let region_id = RegionId::new(u32::MAX, 71);
-+    let other_id = RegionId::new(u32::MAX, 72);
-+    let request = CreateRequestBuilder::new().build();
-+    let record_load = |id: RegionId| {
-+        // MergeScan exports the Display form of the physical region ID.
-+        let label = id.to_string();
-+        for counter in [&*REGION_QUERY_CPU_TIME, &*REGION_QUERY_SCANNED_BYTES] {
-+            counter.with_label_values(&[&label]).inc();
-+        }
-+    };
-+    let assert_present = |id: RegionId, expected: bool| {
-+        let label = id.to_string();
-+        for counter in [&*REGION_QUERY_CPU_TIME, &*REGION_QUERY_SCANNED_BYTES] {
-+            // Looking up a counter by label would recreate a removed series.
-+            let present = counter.collect().iter().any(|family| {
-+                family.get_metric().iter().any(|metric| {
-+                    metric
-+                        .get_label()
-+                        .iter()
-+                        .any(|pair| pair.name() == REGION_LABEL && pair.value() == label)
-+                })
-+            });
-+            assert_eq!(present, expected, "{label}");
-+        }
-+    };
-+    for id in [region_id, other_id] {
-+        engine
-+            .handle_request(id, RegionRequest::Create(request.clone()))
-+            .await
-+            .unwrap();
-+        record_load(id);
-+        assert_present(id, true);
+     /// Notify all listeners that the node has become a leader.
+     pub async fn notify_on_leader_start(&self) {
++        self.notify_on_leader_start_while(|| true).await;
 +    }
 +
-+    let old_region = engine.get_region(region_id).unwrap();
-+    engine
-+        .handle_request(
-+            region_id,
-+            RegionRequest::Close(RegionCloseRequest::default()),
-+        )
-+        .await
-+        .unwrap();
-+    assert_present(region_id, false);
-+    assert_present(other_id, true);
++    /// Checks leadership before each callback and lets a running callback finish.
++    pub async fn notify_on_leader_start_while(&self, is_leader: impl Fn() -> bool) {
+         for listener in &self.listeners {
++            if !is_leader() {
++                break;
++            }
+             if let Err(err) = listener.on_leader_start().await {
+                 error!(
+                     err;
+@@ -142,9 +150,14 @@ mod tests {
+     #[tokio::test]
+     async fn test_leadership_change_notifier() {
+         let mut notifier = LeadershipChangeNotifier::default();
++        let first_started = Arc::new(AtomicBool::new(false));
++        let started = first_started.clone();
+         let listener1 = Arc::new(MockListener {
+             name: "listener1".to_string(),
+-            on_leader_start_fn: None,
++            on_leader_start_fn: Some(Box::new(move || {
++                started.store(true, Ordering::Relaxed);
++                Ok(())
++            })),
+             on_follower_start_fn: None,
+         });
+         let called_on_leader_start = Arc::new(AtomicBool::new(false));
+@@ -172,6 +185,12 @@ mod tests {
+         assert_eq!(listener1.name(), "listener1");
+         assert_eq!(listener2.name(), "listener2");
+ 
++        notifier
++            .notify_on_leader_start_while(|| !first_started.load(Ordering::Relaxed))
++            .await;
++        assert!(first_started.load(Ordering::Relaxed));
++        assert!(!called_on_leader_start.load(Ordering::Relaxed));
 +
-+    reopen_region(&engine, region_id, request.table_dir, true, HashMap::new()).await;
-+    record_load(region_id);
-+    drop(old_region);
-+    assert_present(region_id, true);
-+
-+    engine
-+        .handle_request(
-+            region_id,
-+            RegionRequest::Drop(RegionDropRequest {
-+                fast_path: false,
-+                force: false,
-+                partial_drop: false,
-+            }),
-+        )
-+        .await
-+        .unwrap();
-+    assert_present(region_id, false);
-+    assert_present(other_id, true);
-+    engine.stop().await.unwrap();
-+    assert_present(other_id, false);
-+}
-+
-+#[tokio::test]
-+async fn test_region_query_load_metrics_survive_live_replacement() {
-+    use store_api::metrics::{
-+        REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES, region_query_load_label,
-+    };
-+    use store_api::region_request::RegionCatchupRequest;
-+
-+    let mut env = TestEnv::with_prefix("query-load-replacement").await;
-+    let engine = env.create_engine(MitoConfig::default()).await;
-+    let id = RegionId::new(u32::MAX, 73);
-+    let request = CreateRequestBuilder::new().build();
-+    let schema = rows_schema(&request);
-+    engine
-+        .handle_request(id, RegionRequest::Create(request))
-+        .await
-+        .unwrap();
-+    // A non-empty memtable makes the follower catchup reopen the live region.
-+    put_rows(
-+        &engine,
-+        id,
-+        Rows {
-+            schema,
-+            rows: build_rows(0, 1),
-+        },
-+    )
-+    .await;
-+    engine.set_region_role(id, RegionRole::Follower).unwrap();
-+    let old = engine.get_region(id).unwrap();
-+    let label = region_query_load_label(id);
-+    let labels = &[label.as_str()];
-+    REGION_QUERY_CPU_TIME.with_label_values(labels).inc_by(7);
-+    REGION_QUERY_SCANNED_BYTES
-+        .with_label_values(labels)
-+        .inc_by(43);
-+
-+    engine
-+        .handle_request(id, RegionRequest::Catchup(RegionCatchupRequest::default()))
-+        .await
-+        .unwrap();
-+    assert!(!Arc::ptr_eq(&old, &engine.get_region(id).unwrap()));
-+    drop(old);
-+    // Reacquire both counters: a handle retained across removal still has its old value.
-+    assert_eq!(REGION_QUERY_CPU_TIME.with_label_values(labels).get(), 7);
-+    assert_eq!(
-+        REGION_QUERY_SCANNED_BYTES.with_label_values(labels).get(),
-+        43
-+    );
-+    engine.stop().await.unwrap();
-+}
-+
- #[tokio::test]
- async fn test_region_manifest_size_metrics_lifecycle() {
-     use crate::metrics::manifest_size::remove_region_manifest_size;
+         notifier.notify_on_leader_start().await;
+         assert!(!called_on_follower_start.load(Ordering::Relaxed));
+         assert!(called_on_leader_start.load(Ordering::Relaxed));
 ```
 
-**File**: `src/mito2/src/region.rs` (modified, +9/-9)
+**File**: `src/datanode/src/heartbeat.rs` (modified, +60/-23)
 ```diff
-@@ -41,7 +41,9 @@ use store_api::ManifestVersion;
- use store_api::codec::PrimaryKeyEncoding;
- use store_api::logstore::provider::Provider;
- use store_api::metadata::RegionMetadataRef;
--use store_api::metrics::{REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES};
-+use store_api::metrics::{
-+    REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES, region_query_load_label,
-+};
- use store_api::region_engine::{
-     RegionManifestInfo, RegionRole, RegionStatistic, SettableRegionRoleState,
- };
-@@ -559,8 +561,12 @@ impl MitoRegion {
+@@ -40,7 +40,7 @@ use common_telemetry::{debug, error, info, trace, warn};
+ use common_workload::DatanodeWorkloadType;
+ use meta_client::MetaClientRef;
+ use meta_client::client::heartbeat::HeartbeatConfig;
+-use meta_client::client::{HeartbeatSender, MetaClient};
++use meta_client::client::{HeartbeatSender, HeartbeatStream, MetaClient};
+ use servers_api::addrs;
+ use snafu::{OptionExt as _, ResultExt};
+ use tokio::sync::{Notify, mpsc, watch};
+@@ -166,8 +166,28 @@ impl HeartbeatTask {
+         leases_notifier: Option<Arc<Notify>>,
+         quit_signal: Arc<Notify>,
+     ) -> Result<(HeartbeatSender, HeartbeatConfig)> {
+-        let client_id = meta_client.id();
+-        let (tx, mut rx, config) = meta_client.heartbeat().await.context(MetaClientInitSnafu)?;
++        let streams = meta_client.heartbeat().await.context(MetaClientInitSnafu)?;
++        Self::start_streams(
++            streams,
++            local_gc_enabled,
++            running,
++            handler_executor,
++            mailbox,
++            leases_notifier,
++            quit_signal,
++        )
++    }
++
++    fn start_streams(
++        (tx, mut rx, config): (HeartbeatSender, HeartbeatStream, HeartbeatConfig),
++        local_gc_enabled: bool,
++        running: Arc<AtomicBool>,
++        handler_executor: HeartbeatResponseHandlerExecutorRef,
++        mailbox: MailboxRef,
++        leases_notifier: Option<Arc<Notify>>,
++        quit_signal: Arc<Notify>,
++    ) -> Result<(HeartbeatSender, HeartbeatConfig)> {
++        let client_id = rx.id();
+         if config.gc_enabled != local_gc_enabled {
+             return error::GcConfigMismatchSnafu {
+                 metasrv_gc_enabled: config.gc_enabled,
+@@ -539,17 +559,25 @@ impl HeartbeatTask {
+                     enqueue_timer.observe_duration();
+                     if let Err(e) = result {
+                         error!(e; "Failed to send heartbeat to metasrv");
+-                        match Self::create_streams(
+-                            &meta_client,
+-                            local_gc_enabled,
+-                            running.clone(),
+-                            handler_executor.clone(),
+-                            mailbox.clone(),
+-                            leases_notifier.clone(),
+-                            quit_signal.clone(),
+-                        )
+-                        .await
+-                        {
++                        // Startup can race the first election. On reconnect, a rejected
++                        // stream would wake the sender again if its receiver started.
++                        let reconnect = meta_client
++                            .heartbeat()
++                            .await
++                            .context(MetaClientInitSnafu)
++                            .and_then(|(tx, rx, config)| {
++                                rx.check_handshake().context(MetaClientInitSnafu)?;
++                                Self::start_streams(
++                                    (tx, rx, config),
++                                    local_gc_enabled,
++                                    running.clone(),
++                                    handler_executor.clone(),
++                                    mailbox.clone(),
++                                    leases_notifier.clone(),
++                                    quit_signal.clone(),
++                                )
++                            });
++                        match reconnect {
+                             Ok((new_tx, new_config)) => {
+                                 info!("Reconnected to metasrv, heartbeat config: {}", new_config);
+                                 tx = new_tx;
+@@ -911,7 +939,7 @@ mod tests {
+ 
+     #[tokio::test]
+     async fn test_leases_notifier_survives_reconnect() {
+-        use std::sync::atomic::AtomicUsize;
++        use std::sync::Mutex;
+ 
+         use api::v1::meta::heartbeat_server::{Heartbeat, HeartbeatServer};
+         use api::v1::meta::{
+@@ -925,11 +953,11 @@ mod tests {
+         use store_api::region_engine::RegionEngine;
+         use tonic::{Request, Response, Status, Streaming};
+ 
+-        // The first stream acts as a metasrv that has not won the election yet: it answers
+-        // the handshake as not leader and aborts. The second one grants the lease on release.
++        // The server rejects startup and two reconnects before granting the lease.
++        const RETRY_MS: u64 = 100;
+         struct ReconnectingHeartbeatServer {
+             addr: String,
+-            connections: Arc<AtomicUsize>,
++            connections: Arc<Mutex<Vec<Instant>>>,
+             non_lease_handled: mpsc::UnboundedSender<()>,
+             release_lease: Arc<Notify>,
+         }
+@@ -939,7 +967,7 @@ mod tests {
+                 header: Some(header),
+                 heartbeat_config: Some(api::v1::meta::HeartbeatConfig {
+                     heartbeat_interval_ms: 20,
+-                    retry_interval_ms: 20,
++                    retry_interval_ms: RETRY_MS,
+                
+```
+
+**File**: `src/meta-client/src/client/heartbeat.rs` (modified, +11/-5)
+```diff
+@@ -119,12 +119,14 @@ impl HeartbeatSender {
+ pub struct HeartbeatStream {
+     id: Id,
+     stream: Streaming<HeartbeatResponse>,
++    not_leader: bool,
+ }
+ 
+ impl HeartbeatStream {
+-    #[inline]
+-    fn new(id: Id, stream: Streaming<HeartbeatResponse>) -> Self {
+-        Self { id, stream }
++    /// Startup may tolerate a rejected handshake, but reconnects must back off.
++    pub fn check_handshake(&self) -> Result<()> {
++        ensure!(!self.not_leader, error::NoLeaderSnafu);
++        Ok(())
+     }
+ 
+     #[inline]
+@@ -273,13 +275,17 @@ impl Inner {
+         let config = HeartbeatConfig::from_response(&res);
+ 
+         info!(
+-            "Handshake successful with Metasrv at {}, received config: {}",
++            "Heartbeat handshake response from Metasrv at {}, config: {}",
+             leader_addr, config
+         );
+ 
+         Ok((
+             HeartbeatSender::new(self.id, self.role, sender),
+-            HeartbeatStream::new(self.id, stream),
++            HeartbeatStream {
++                id: self.id,
++                stream,
++                not_leader: crate::client::util::is_not_leader(&res.header),
++            },
+             config,
+         ))
+     }
+```
+
+**File**: `src/meta-srv/AGENTS.md` (modified, +5/-1)
+```diff
+@@ -40,7 +40,11 @@ abstraction, election, key encoding, and the DDL manager live in `common-meta`;
+   runs the handler chain in `handler/`; responses carry mailbox messages (DDL
+   results, cache invalidation). Heartbeats rejected by `CheckLeaderHandler` stop
+   before node information or datanode/flownode leases are written to `in_memory`;
+-  for admitted heartbeats, `OnLeaderStartHandler` runs before those writes.
++  the election loop resets `in_memory` before publishing the current term in
++  `State`. `Metasrv::leader_since` exposes the same admission time to services
++  using the shared store. On the first admitted heartbeat, `OnLeaderStartHandler`
++  clears only the leader region registry. Concurrent heartbeats may already
++  have renewed other nodes' leases in `in_memory`.
+   Datanode statistics collection and flownode remapping share `handler/utils.rs`
+   for per-node address persistence. Datanode address
+   updates retain the statistics handler's per-node ordering. Address epochs are
+```
+
+**File**: `src/meta-srv/src/handler.rs` (modified, +162/-25)
+```diff
+@@ -783,9 +783,7 @@ impl HeartbeatHandlerGroupBuilder {
+         self.add_handler_last(ResponseHeaderHandler);
+         self.add_handler_last(CheckLeaderHandler);
+         self.add_handler_last(OnLeaderStartHandler);
+-        // Keep-lease handlers write to the leader-local `in_memory` store, so
+-        // they must run after `CheckLeaderHandler` and `OnLeaderStartHandler`
+-        // (which resets `in_memory` on leadership start).
++        // Keep-lease handlers write to the leader-local store after admission.
+         self.add_handler_last(DatanodeKeepLeaseHandler);
+         self.add_handler_last(FlownodeKeepLeaseHandler);
+         self.add_handler_last(ExtractStatHandler);
+@@ -1019,7 +1017,8 @@ mod tests {
+     use common_meta::rpc::store::PutRequest;
+     use common_meta::sequence::SequenceBuilder;
+     use futures::future::poll_immediate;
+-    use tokio::sync::mpsc;
++    use store_api::storage::RegionId;
++    use tokio::sync::{broadcast, mpsc, watch};
+ 
+     use super::{
+         HandleControl, HeartbeatAccumulator, HeartbeatHandler, HeartbeatHandlerGroupBuilder,
+@@ -1031,7 +1030,9 @@ mod tests {
+     use crate::handler::test_utils::TestEnv;
+     use crate::handler::{HeartbeatHandlerGroup, HeartbeatMailbox, Pusher};
+     use crate::key::{DatanodeLeaseKey, FlownodeLeaseKey, LeaseValue};
+-    use crate::metasrv::Context;
++    use crate::metasrv::builder::MetasrvBuilder;
++    use crate::metasrv::{Context, MetasrvOptions};
++    use crate::procedure::test_util::new_leader_region;
+     use crate::service::mailbox::{Channel, MailboxReceiver, MailboxRef};
+ 
+     #[tokio::test]
+@@ -1597,13 +1598,27 @@ mod tests {
+     }
+ 
+     struct TestElection {
++        is_leader: AtomicBool,
+         in_infancy: AtomicBool,
++        changes: broadcast::Sender<LeaderChangeMessage>,
++        stopped: watch::Sender<bool>,
+     }
+ 
+     impl TestElection {
++        async fn wait_for_stop(&self) {
++            self.stopped
++                .subscribe()
++                .wait_for(|stopped| *stopped)
++                .await
++                .unwrap();
++        }
++
+         fn new_leader_in_infancy() -> Self {
+             Self {
++                is_leader: AtomicBool::new(true),
+                 in_infancy: AtomicBool::new(true),
++                changes: broadcast::channel(4).0,
++                stopped: watch::channel(false).0,
+             }
+         }
+     }
+@@ -1613,14 +1628,15 @@ mod tests {
+         type Leader = LeaderValue;
+ 
+         fn is_leader(&self) -> bool {
+-            true
++            self.is_leader.load(Ordering::Acquire)
+         }
+ 
+         fn in_leader_infancy(&self) -> bool {
+             self.in_infancy.swap(false, Ordering::AcqRel)
+         }
+ 
+         async fn register_candidate(&self, _: &MetasrvNodeInfo) -> common_meta::error::Result<()> {
++            self.wait_for_stop().await;
+             Ok(())
+         }
+ 
+@@ -1629,6 +1645,7 @@ mod tests {
+         }
+ 
+         async fn campaign(&self) -> common_meta::error::Result<()> {
++            self.wait_for_stop().await;
+             Ok(())
+         }
+ 
+@@ -1640,8 +1657,8 @@ mod tests {
+             Ok(())
+         }
+ 
+-        fn subscribe_leader_change(&self) -> tokio::sync::broadcast::Receiver<LeaderChangeMessage> {
+-            tokio::sync::broadcast::channel(1).1
++        fn subscribe_leader_change(&self) -> broadcast::Receiver<LeaderChangeMessage> {
++            self.changes.subscribe()
          }
      }
  
--    fn remove_region_metrics(&self) {
--        let region_id = self.region_id.as_u64().to_string();
-+    /// Remove metrics when the worker stops serving this region ID. An old
-+    /// instance may outlive a reopen and must not clear the new counters on drop.
-+    pub(crate) fn deactivate_region_metrics(&self) {
-+        self.deactivate_region_manifest_size_metric();
-+
-+        let region_id = region_query_load_label(self.region_id);
-         let labels = &[region_id.as_str()];
-         let _ = REGION_QUERY_CPU_TIME.remove_label_values(labels);
-         let _ = REGION_QUERY_SCANNED_BYTES.remove_label_values(labels);
-@@ -1840,12 +1846,6 @@ impl MitoRegion {
-     }
- }
- 
--impl Drop for MitoRegion {
--    fn drop(&mut self) {
--        self.remove_region_metrics();
--    }
--}
+@@ -1672,27 +1689,68 @@ mod tests {
+     async fn test_first_heartbeat_after_leader_election_keeps_lease() {
+         for (role, req, lease_key) in keep_lease_cases() {
+             let expected_addr = req.peer.as_ref().unwrap().addr.clone();
+-            let group = HeartbeatHandlerGroupBuilder::new(Pushers::default())
+-                .add_default_handlers()
+-                .build()
+-                .unwrap();
 -
- /// Result of publishing rebuilt index metadata to the manifest.
- #[derive(Debug)]
- pub(crate) enum IndexPublication {
+-            let mut ctx = TestEnv::new().ctx();
+-            ctx.election = Some(Arc::new(TestElection::new_leader_in_infancy()));
+-            ctx.in_memory
+-                .put(PutRequest {
+-                    key: b"stale_key".to_vec(),
+-                    value: b"stale_value".to_vec(),
+-                    prev_kv: false,
++            let election = Arc::new(TestElection::new_leader_in_infancy());
++            let builder = MetasrvBuilder::new()
++                .options(MetasrvOptions {
++                    enable_telemetry: false,
++                    ..Default::default()
+                 })
++                .election(Some(election.clone()));
++            let builder = if role == Role::Flownode {
++                builder.heartbeat_handler(
++                    HeartbeatHandlerGroupBuilder::new(Pushers::default()).add_default_handlers(),
++                )
++            } else {
++                builder
++            };
++            let metasrv = builder.build().await.unwrap();
++            metasrv.try_start().await.unwrap();
++            let group = metasrv.handler_group().unwrap();
++            let ctx = metasrv.new_ctx();
+
 ```
 
-**File**: `src/mito2/src/worker.rs` (modified, +1/-1)
+**File**: `src/meta-srv/src/handler/check_leader_handler.rs` (modified, +3/-3)
 ```diff
-@@ -2193,7 +2193,7 @@ impl<S> RegionWorkerLoop<S> {
-         // Closes remaining regions.
-         let regions = self.regions.list_regions();
-         for region in &regions {
--            region.deactivate_region_manifest_size_metric();
-+            region.deactivate_region_metrics();
-             region.stop().await;
+@@ -19,6 +19,7 @@ use crate::error::Result;
+ use crate::handler::{HandleControl, HeartbeatAccumulator, HeartbeatHandler};
+ use crate::metasrv::Context;
+ 
++/// Admits heartbeats once the current leader has reset its in-memory state.
+ pub struct CheckLeaderHandler;
+ 
+ #[async_trait::async_trait]
+@@ -37,13 +38,12 @@ impl HeartbeatHandler for CheckLeaderHandler {
+             return Ok(HandleControl::Continue);
+         };
+ 
+-        if election.is_leader() {
++        if crate::state::leader_since(&ctx.state, election).is_some() {
+             return Ok(HandleControl::Continue);
          }
-         // Another engine may open these regions from the same storage after the stop. Regions
+ 
+         warn!(
+-            "A heartbeat was received {:?}, however, since the current node is not the leader,\
+-            this heartbeat will be disregarded.",
++            "Ignoring heartbeat {:?} because this node is not ready to serve as leader",
+             req.header
+         );
+ 
 ```
 
-**File**: `src/mito2/src/worker/handle_close.rs` (modified, +1/-1)
+**File**: `src/meta-srv/src/handler/on_leader_start_handler.rs` (modified, +5/-4)
 ```diff
-@@ -152,7 +152,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
-         self.series_index_task_state.forget_wake(region_id);
-         self.granted_leases.remove(region_id);
-         self.deferred_lease_work.remove(&region_id);
--        region.deactivate_region_manifest_size_metric();
-+        region.deactivate_region_metrics();
-         self.cancel_tail_replay(region_id);
-         self.fail_region_stalled_requests_as_not_found(&region_id);
-         self.reject_region_requests_as_not_found(region_id);
+@@ -18,6 +18,7 @@ use crate::error::Result;
+ use crate::handler::{HandleControl, HeartbeatAccumulator, HeartbeatHandler};
+ use crate::metasrv::Context;
+ 
++/// Clears region reports on the first admitted heartbeat of a term.
+ pub struct OnLeaderStartHandler;
+ 
+ #[async_trait::async_trait]
+@@ -38,10 +39,10 @@ impl HeartbeatHandler for OnLeaderStartHandler {
+ 
+         if election.in_leader_infancy() {
+             ctx.is_infancy = true;
+-            // TODO(weny): Unifies the multiple leader state between Context and Metasrv.
+-            // we can't ensure the in-memory kv has already been reset in the outside loop.
+-            // We still use heartbeat requests to trigger resetting in-memory kv.
+-            ctx.reset_in_memory();
++            // A heartbeat admitted in the previous term can finish after the election
++            // loop reset. Clear only region reports here. Concurrent heartbeats
++            // may already have renewed other nodes' leases in the shared store.
++            ctx.leader_region_registry.reset();
+         }
+ 
+         Ok(HandleControl::Continue)
 ```
 
-**File**: `src/mito2/src/worker/handle_drop.rs` (modified, +1/-1)
+**File**: `src/meta-srv/src/handler/test_utils.rs` (modified, +5/-2)
 ```diff
-@@ -123,7 +123,7 @@ where
-         self.series_index_task_state.forget_wake(region_id);
-         self.granted_leases.remove(region_id);
-         self.deferred_lease_work.remove(&region_id);
--        region.deactivate_region_manifest_size_metric();
-+        region.deactivate_region_metrics();
-         self.cancel_tail_replay(region_id);
-         self.dropping_regions.insert_region(region.clone());
-         // The region is no longer served once it leaves the map, so unregister its
+@@ -12,8 +12,8 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-use std::sync::Arc;
+ use std::sync::atomic::{AtomicUsize, Ordering};
++use std::sync::{Arc, RwLock};
+ 
+ use common_meta::cache_invalidator::{
+     CacheInvalidator, CacheInvalidatorRef, Context as InvalidationContext, DummyCacheInvalidator,
+@@ -32,6 +32,7 @@ use crate::handler::{HeartbeatMailbox, Pushers};
+ use crate::metasrv::Context;
+ use crate::service::mailbox::MailboxRef;
+ use crate::service::store::cached_kv::LeaderCachedKvBackend;
++use crate::state::State;
+ 
+ pub struct TestEnv {
+     in_memory: ResettableKvBackendRef,
+@@ -82,14 +83,16 @@ impl TestEnv {
+ 
+     /// Returns a new context for testing.
+     pub fn ctx(&self) -> Context {
++        let server_addr = "127.0.0.1:0000".to_string();
+         Context {
+             in_memory: self.in_memory.clone(),
+             kv_backend: self.kv_backend.clone(),
+             leader_cached_kv_backend: self.leader_cached_kv_backend.clone(),
+-            server_addr: "127.0.0.1:0000".to_string(),
++            server_addr: server_addr.clone(),
+             meta_peer_client: self.meta_peer_client.clone(),
+             mailbox: self.mailbox.clone(),
+             election: None,
++            state: Arc::new(RwLock::new(State::leader(server_addr, true))),
+             is_infancy: false,
+             table_metadata_manager: self.table_metadata_manager.clone(),
+             cache_invalidator: self.cache_invalidator.clone(),
 ```
 
-**File**: `src/query/src/dist_plan/merge_scan.rs` (modified, +4/-2)
+---
+
+### Incident Patch 2: `e538b1f3` (2026-12-24)
+**Commit Message**: perf(common-cache): fix load pool collapse under many callers (#11598)
+
+* perf(common-cache): bound cache loads with a semaphore
+
+LoadPool collapsed once callers outnumbered its workers plus queue
+slots. Every dequeue woke all blocked callers to race for one slot, and
+workers dequeued one at a time through a shared Mutex<Receiver>.
+
+Spawn one task per load and let it wait on a fair semaphore, so a freed
+slot wakes one waiter and nothing serializes dispatch. The task waits
+rather than the caller, so a paused reader still cannot hold a slot.
+
+A job that calls run() on its own task now runs the nested job inline
+instead of deadlocking when outer jobs hold every slot.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* refactor(mito2): give Narthex cache loads their own concurrency default
+
+The load pool reused DEFAULT_MAX_CONCURRENT_SCAN_FILES, the limit above
+which a scan is rejected. Tuning that limit would also have resized the
+pool. The value stays at 384.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* feat(mito2): scale the default SST meta cache with memory
+
+The auto-sized default stopped at 512MB on any machine with more than
+4GB of memory, and decoded metadata gets half o
+
+**File**: `config/config.md` (modified, +2/-2)
 ```diff
-@@ -65,7 +65,9 @@ use session::context::{
-     SUPPORT_FLIGHT_METRICS_BEFORE_BATCH_EXTENSION_KEY,
- };
- use store_api::metric_engine_consts::DATA_SCHEMA_TABLE_ID_COLUMN_NAME;
--use store_api::metrics::{REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES};
-+use store_api::metrics::{
-+    REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES, region_query_load_label,
-+};
- use store_api::storage::{RegionId, RegionNumber, ScanReadPolicy, TableId};
- use table::table_name::TableName;
- use tokio::sync::OnceCell;
-@@ -1632,7 +1634,7 @@ fn region_scan_load(metrics: &RecordBatchMetrics) -> ReadItem {
+@@ -207,7 +207,7 @@
+ | `region_engine.mito.global_write_buffer_size` | String | Auto | Global write buffer size for all regions. If not set, it's default to 1/8 of OS memory with a max limitation of 1GB. |
+ | `region_engine.mito.global_write_buffer_reject_size` | String | Auto | Global write buffer size threshold to reject write requests. If not set, it's default to 2 times of `global_write_buffer_size`. |
+ | `region_engine.mito.default_region_write_buffer_size` | String | `0` | Default write buffer size for each region. Regions stall at this size and reject writes at twice this size. Setting it to 0 disables both limits unless the table specifies `write_buffer_size`. |
+-| `region_engine.mito.sst_meta_cache_size` | String | Auto | Cache size for SST metadata. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory with a max limitation of 512MB. |
++| `region_engine.mito.sst_meta_cache_size` | String | Auto | Cache size for SST metadata. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory with a max limitation of 512MB or 1/64 of OS memory, whichever is larger. |
+ | `region_engine.mito.vector_cache_size` | String | Auto | Cache size for vectors and arrow arrays. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/16 of OS memory with a max limitation of 512MB. |
+ | `region_engine.mito.page_cache_size` | String | Auto | Cache size for pages of SST row groups. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory. |
+ | `region_engine.mito.selector_result_cache_size` | String | Auto | Cache size for time series selector (e.g. `last_value()`). Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/16 of OS memory with a max limitation of 512MB. |
+@@ -732,7 +732,7 @@
+ | `region_engine.mito.global_write_buffer_size` | String | Auto | Global write buffer size for all regions. If not set, it's default to 1/8 of OS memory with a max limitation of 1GB. |
+ | `region_engine.mito.global_write_buffer_reject_size` | String | Auto | Global write buffer size threshold to reject write requests. If not set, it's default to 2 times of `global_write_buffer_size` |
+ | `region_engine.mito.default_region_write_buffer_size` | String | `0` | Default write buffer size for each region. Regions stall at this size and reject writes at twice this size. Setting it to 0 disables both limits unless the table specifies `write_buffer_size`. |
+-| `region_engine.mito.sst_meta_cache_size` | String | Auto | Cache size for SST metadata. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory with a max limitation of 512MB. |
++| `region_engine.mito.sst_meta_cache_size` | String | Auto | Cache size for SST metadata. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory with a max limitation of 512MB or 1/64 of OS memory, whichever is larger. |
+ | `region_engine.mito.vector_cache_size` | String | Auto | Cache size for vectors and arrow arrays. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/16 of OS memory with a max limitation of 512MB. |
+ | `region_engine.mito.page_cache_size` | String | Auto | Cache size for pages of SST row groups. Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/8 of OS memory. |
+ | `region_engine.mito.selector_result_cache_size` | String | Auto | Cache size for time series selector (e.g. `last_value()`). Setting it to 0 to disable the cache.<br/>If not set, it's default to 1/16 of OS memory with a max limitation of 512MB. |
+```
+
+**File**: `config/datanode.example.toml` (modified, +1/-1)
+```diff
+@@ -642,7 +642,7 @@ auto_flush_interval = "10m"
+ #+ default_region_write_buffer_size = "0"
+ 
+ ## Cache size for SST metadata. Setting it to 0 to disable the cache.
+-## If not set, it's default to 1/8 of OS memory with a max limitation of 512MB.
++## If not set, it's default to 1/8 of OS memory with a max limitation of 512MB or 1/64 of OS memory, whichever is larger.
+ ## @toml2docs:none-default="Auto"
+ #+ sst_meta_cache_size = "512MB"
+ 
+```
+
+**File**: `config/standalone.example.toml` (modified, +1/-1)
+```diff
+@@ -906,7 +906,7 @@ auto_flush_interval = "10m"
+ #+ default_region_write_buffer_size = "0"
+ 
+ ## Cache size for SST metadata. Setting it to 0 to disable the cache.
+-## If not set, it's default to 1/8 of OS memory with a max limitation of 512MB.
++## If not set, it's default to 1/8 of OS memory with a max limitation of 512MB or 1/64 of OS memory, whichever is larger.
+ ## @toml2docs:none-default="Auto"
+ #+ sst_meta_cache_size = "512MB"
+ 
+```
+
+**File**: `src/common/cache/src/cache.rs` (modified, +111/-49)
+```diff
+@@ -20,56 +20,58 @@ use std::time::Duration;
+ 
+ use futures::FutureExt;
+ use futures::future::BoxFuture;
+-use tokio::sync::{Mutex, Notify, mpsc};
++use tokio::sync::Semaphore;
+ 
+ use crate::metrics::{CacheMetrics, CacheSizeMetric, CacheSizeRegistration};
+ 
+-/// Bounded workers that drive cache misses independently of downstream readers.
++type SpawnFn = dyn Fn(BoxFuture<'static, ()>) -> tokio::task::JoinHandle<()> + Send + Sync;
++
++/// Drives cache misses on their own tasks, independently of downstream readers,
++/// and bounds how many run at once.
+ pub struct LoadPool {
+-    jobs: mpsc::Sender<BoxFuture<'static, ()>>,
+-    space: Arc<Notify>,
++    permits: Arc<Semaphore>,
++    spawn: Box<SpawnFn>,
  }
  
- fn report_region_query_load(region_id: RegionId, load: &ReadItem) {
--    let region_id = region_id.to_string();
-+    let region_id = region_query_load_label(region_id);
-     REGION_QUERY_CPU_TIME
-         .with_label_values(&[&region_id])
-         .inc_by(load.cpu_time);
+ impl LoadPool {
+-    /// Starts a fixed number of workers and buffers up to one job per worker.
+-    /// Dropping the pool closes the queue and lets the workers exit.
++    /// Creates a pool that runs at most `max_concurrency` jobs at a time.
++    /// Tasks waiting on the semaphore receive permits in FIFO order.
+     pub fn new(
+-        workers: NonZeroUsize,
+-        mut spawn: impl FnMut(BoxFuture<'static, ()>) -> tokio::task::JoinHandle<()>,
++        max_concurrency: NonZeroUsize,
++        spawn: impl Fn(BoxFuture<'static, ()>) -> tokio::task::JoinHandle<()> + Send + Sync + 'static,
+     ) -> Self {
+-        let (jobs, receiver) = mpsc::channel::<BoxFuture<'static, ()>>(workers.get());
+-        let receiver = Arc::new(Mutex::new(receiver));
+-        let space = Arc::new(Notify::new());
+-        for _ in 0..workers.get() {
+-            let space = space.clone();
+-            let receiver = receiver.clone();
+-            spawn(Box::pin(async move {
+-                loop {
+-                    let job = receiver.lock().await.recv().await;
+-                    let Some(job) = job else { break };
+-                    space.notify_waiters();
+-                    job.await;
+-                }
+-            }));
++        Self {
++            permits: Arc::new(Semaphore::new(max_concurrency.get())),
++            spawn: Box::new(spawn),
+         }
+-        Self { jobs, space }
+     }
+ 
+-    /// Drives a load until it returns or its caller is dropped. A closed queue
+-    /// or lost worker reply lets the caller retry directly from storage.
++    /// Drives a load until it returns or its caller is dropped. Returns `None` if
++    /// the job panics or its task is lost, so the caller can retry directly from storage.
++    ///
++    /// A job must not wait for another `run` on the same pool, directly or through a
++    /// task it spawns. Once such jobs hold every permit, none of them can finish.
+     pub async fn run<T: Send + 'static>(
+         &self,
+         job: impl Future<Output = T> + Send + 'static,
+     ) -> Option<T> {
+-        let slot = self.reserve().await?;
++        let job = std::panic::AssertUnwindSafe(job).catch_unwind();
+         let (mut reply, result) = tokio::sync::oneshot::channel();
+-        slot.send(
++        let permits = self.permits.clone();
++        // The spawned task waits for the permit, not the caller. A fair semaphore
++        // hands a permit to a waiter before it is polled, so a paused reader waiting
++        // here would hold the permit without using it.
++        (self.spawn)(
+             async move {
++                let load = async move {
++                    let _permit = permits.acquire_owned().await.ok()?;
++                    job.await.ok()
++                };
+                 tokio::select! {
+                     biased;
+                     _ = reply.closed() => {}
+-                    output = std::panic::AssertUnwindSafe(job).catch_unwind() => {
+-                        if let Ok(value) = output {
++                    value = load => {
++                        if let Some(value) = value {
+                             let _ = reply.send(value);
+                         }
+                     }
+@@ -79,25 +81,6 @@ impl LoadPool {
+         );
+         result.await.ok()
+     }
+-
+-    async fn reserve(&self) -> Option<mpsc::Permit<'_, BoxFuture<'static, ()>>> {
+-        loop {
+-            // Subscribe before checking capacity so a concurrent dequeue wakes us.
+-            // An async channel reservation could grant the only free slot to a
+-            // paused reader. Reserve only in the poll that actually submits the job.
+-            let space = self.space.notified();
+-            match self.jobs.try_reserve() {
+-                Ok(slot) => return Some(slot),
+-                Err(mpsc::error::TrySendError::Closed(_)) => return None,
+-                Err(mpsc::error::TrySendError::Full(_)) => {
+-                    tokio::select! {
+-                        _ = space => (),
+-                        _ = self.jobs.closed() => return None,
+-                    }
+-                }
+-            }
+-        }
+-    }
+ }
+ 
+ /// Reason for releasing an entry from the cache.
+@@ -303,6 +286,9 @@ where
+ #[cfg(test)]
+ mod tests {
+     use std::sync::atomic::{AtomicUsize, Ordering};
++    use 
 ```
 
-**File**: `src/store-api/src/metrics.rs` (modified, +7/-0)
+**File**: `src/mito2/src/access_layer.rs` (modified, +2/-1)
 ```diff
-@@ -15,9 +15,16 @@
- use lazy_static::lazy_static;
- use prometheus::{HistogramVec, IntCounterVec, register_histogram_vec, register_int_counter_vec};
+@@ -1380,7 +1380,8 @@ mod tests {
+                 SstWriteContext {
+                     guard: Some(Arc::new(uncommitted.clone())),
+                     cancellation: Some(cancellation),
+-                    ..Default::default()
++                    #[cfg(feature = "enterprise")]
++                    remote_write: None,
+                 },
+             )
+             .await;
+```
+
+**File**: `src/mito2/src/cache.rs` (modified, +8/-5)
+```diff
+@@ -1314,6 +1314,9 @@ pub struct CacheManager {
  
-+use crate::storage::RegionId;
-+
- /// Region id label.
- pub const REGION_LABEL: &str = "region_id";
+ pub type CacheManagerRef = Arc<CacheManager>;
  
-+/// Prometheus label used to record and remove per-region query load.
-+pub fn region_query_load_label(region_id: RegionId) -> String {
-+    region_id.to_string()
-+}
++/// Default number of Narthex cache loads that run at once.
++const DEFAULT_NARTHEX_LOAD_WORKERS: NonZeroUsize = NonZeroUsize::new(384).unwrap();
 +
- lazy_static! {
-     pub static ref CONVERT_REGION_BULK_REQUEST: HistogramVec = register_histogram_vec!(
-         "greptime_datanode_convert_region_request",
+ /// Internal override, read once when the engine starts its Narthex load pool.
+ const NARTHEX_LOAD_WORKERS_ENV: &str = "GREPTIME_NARTHEX_CACHE_LOAD_WORKERS";
+ 
+@@ -1324,9 +1327,9 @@ fn narthex_load_workers(value: Option<&str>) -> NonZeroUsize {
+         {
+             return workers;
+         }
+-        warn!("Invalid {NARTHEX_LOAD_WORKERS_ENV}={value:?}; using the scan I/O default");
++        warn!("Invalid {NARTHEX_LOAD_WORKERS_ENV}={value:?}; using {DEFAULT_NARTHEX_LOAD_WORKERS}");
+     }
+-    NonZeroUsize::new(crate::config::DEFAULT_MAX_CONCURRENT_SCAN_FILES).unwrap_or(NonZeroUsize::MIN)
++    DEFAULT_NARTHEX_LOAD_WORKERS
+ }
+ 
+ impl CacheManager {
+@@ -2307,11 +2310,11 @@ mod tests {
+ 
+     #[test]
+     fn test_narthex_load_workers() {
+-        let default = crate::config::DEFAULT_MAX_CONCURRENT_SCAN_FILES;
+-        assert_eq!(narthex_load_workers(None).get(), default);
++        let default = DEFAULT_NARTHEX_LOAD_WORKERS;
++        assert_eq!(narthex_load_workers(None), default);
+         assert_eq!(narthex_load_workers(Some("3")).get(), 3);
+         for invalid in ["0", "-1", "many", &usize::MAX.to_string()] {
+-            assert_eq!(narthex_load_workers(Some(invalid)).get(), default);
++            assert_eq!(narthex_load_workers(Some(invalid)), default);
+         }
+     }
+ 
+```
+
+**File**: `src/mito2/src/cache/columnar.rs` (modified, +1/-1)
+```diff
+@@ -941,7 +941,7 @@ mod tests {
+     #[tokio::test]
+     async fn lost_worker_reply_retries_metadata_without_caching() {
+         let manager = CacheManager::builder().sst_meta_cache_size(8192).build();
+-        // The second load must succeed on the same worker that ran the panicking job.
++        // The second load needs the only slot back from the panicking job.
+         manager
+             .narthex_load_pool
+             .get_or_init(|| LoadPool::new(std::num::NonZeroUsize::MIN, tokio::spawn));
+```
+
+**File**: `src/mito2/src/config.rs` (modified, +12/-3)
+```diff
+@@ -46,6 +46,9 @@ pub(crate) const DEFAULT_MAX_CONCURRENT_SCAN_FILES: usize = 384;
+ const GLOBAL_WRITE_BUFFER_SIZE_FACTOR: u64 = 8;
+ /// Use `1/SST_META_CACHE_SIZE_FACTOR` of OS memory size as SST meta cache size in default mode
+ const SST_META_CACHE_SIZE_FACTOR: u64 = 8;
++/// SST meta cache sizes above 512MB are limited to `1/LARGE_SST_META_CACHE_SIZE_FACTOR` of OS memory
++/// in default mode
++const LARGE_SST_META_CACHE_SIZE_FACTOR: u64 = 64;
+ /// Use `1/PREFILTER_RESULT_CACHE_SIZE_FACTOR` of OS memory size as prefilter result cache size in default mode
+ const PREFILTER_RESULT_CACHE_SIZE_FACTOR: u64 = 32;
+ /// Use `1/INDEX_METADATA_CACHE_SIZE_FACTOR` of OS memory size as index metadata cache size in default mode
+@@ -457,10 +460,13 @@ impl MitoConfig {
+         // Use 2x of global write buffer size as global write buffer reject size.
+         let global_write_buffer_reject_size = global_write_buffer_size * 2;
+         // Page-index-bearing SST metadata can be much larger than footers alone.
+-        // Keep the auto-sized default bounded, but allow a larger warm working set.
++        // Keep the auto-sized default bounded, but let the bound grow on large machines.
+         let sst_meta_cache_size = cmp::min(
+             sys_memory / SST_META_CACHE_SIZE_FACTOR,
+-            ReadableSize::mb(512),
++            cmp::max(
++                ReadableSize::mb(512),
++                sys_memory / LARGE_SST_META_CACHE_SIZE_FACTOR,
++            ),
+         );
+         let prefilter_result_cache_size = cmp::min(
+             sys_memory / PREFILTER_RESULT_CACHE_SIZE_FACTOR,
+@@ -568,8 +574,11 @@ mod tests {
+         assert_eq!(ReadableSize::mb(128), config.sst_meta_cache_size);
+         assert_eq!(ReadableSize::mb(32), config.prefilter_result_cache_size);
+ 
+-        config.adjust_buffer_and_cache_size(ReadableSize::gb(64));
++        config.adjust_buffer_and_cache_size(ReadableSize::gb(32));
+         assert_eq!(ReadableSize::mb(512), config.sst_meta_cache_size);
++
++        config.adjust_buffer_and_cache_size(ReadableSize::gb(256));
++        assert_eq!(ReadableSize::gb(4), config.sst_meta_cache_size);
+         assert_eq!(ReadableSize::mb(128), config.prefilter_result_cache_size);
+     }
+ 
+```
+
+---
+
+### Incident Patch 3: `e74cfd4d` (2026-12-24)
+**Commit Message**: fix(cli): replace the local snapshot manifest atomically (#11474)
+
+* fix(cli): replace the local snapshot manifest atomically
+
+`export-v2 create` rewrites `manifest.json` before and after every chunk.
+On `file://` the file was truncated and written in place, so a crash during
+the write could leave a manifest that neither a resume nor an import can
+read. Write a temporary file and rename it over the manifest.
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+* fix(cli): build the manifest rename error context lazily
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+**File**: `src/cli/src/data/snapshot_storage.rs` (modified, +46/-2)
+```diff
+@@ -24,7 +24,7 @@ use async_trait::async_trait;
+ use common_datasource::packed_writer::WRITE_BYTES;
+ use futures::TryStreamExt;
+ use object_store::services::{Azblob, Fs, Gcs, Oss, S3};
+-use object_store::util::{with_instrument_layers, with_retry_layers};
++use object_store::util::{is_object_storage, with_instrument_layers, with_retry_layers};
+ use object_store::{
+     AzblobConnection, ErrorKind, GcsConnection, ObjectStore, OssConnection, S3Connection,
+ };
+@@ -43,6 +43,9 @@ use crate::data::export_v2::schema::SchemaDefinition;
+ use crate::data::export_v2::schema::{SCHEMA_DIR, SCHEMAS_FILE, SchemaSnapshot};
+ use crate::data::path::data_dir_for_schema_chunk;
+ 
++/// Temporary file that replaces the manifest on the local file system.
++const MANIFEST_TMP_FILE: &str = "manifest.json.tmp";
++
+ struct RemoteLocation {
+     bucket_or_container: String,
+     root: String,
+@@ -711,7 +714,19 @@ impl SnapshotStorage for OpenDalStorage {
+ 
+     async fn write_manifest(&self, manifest: &Manifest) -> Result<()> {
+         let data = serde_json::to_vec_pretty(manifest).context(ManifestSerializeSnafu)?;
+-        self.write_file(MANIFEST_FILE, data).await
++        if is_object_storage(&self.object_store) {
++            return self.write_file(MANIFEST_FILE, data).await;
++        }
++
++        // A local write truncates the file first, so an interrupted one would
++        // leave an unreadable manifest. Renaming replaces it atomically.
++        self.write_file(MANIFEST_TMP_FILE, data).await?;
++        self.object_store
++            .rename(MANIFEST_TMP_FILE, MANIFEST_FILE)
++            .await
++            .with_context(|_| StorageOperationSnafu {
++                operation: format!("rename {} to {}", MANIFEST_TMP_FILE, MANIFEST_FILE),
++            })
+     }
+ 
+     async fn write_schema(&self, schema: &SchemaSnapshot) -> Result<()> {
+@@ -1134,6 +1149,35 @@ mod tests {
+         assert_eq!(loaded.snapshot_id, manifest.snapshot_id);
+     }
+ 
++    #[tokio::test]
++    async fn test_local_manifest_is_replaced_instead_of_overwritten() {
++        let dir = tempdir().unwrap();
++        let storage = make_storage_with_rooted_fs(dir.path());
++        let mut manifest = Manifest::new_full(
++            "greptime".to_string(),
++            vec!["public".to_string()],
++            TimeRange::unbounded(),
++            DataFormat::Parquet,
++        );
++        storage.write_manifest(&manifest).await.unwrap();
++
++        // The link keeps the old file reachable: it changes only if the file is
++        // written in place.
++        let old_manifest = dir.path().join("old.json");
++        std::fs::hard_link(dir.path().join(MANIFEST_FILE), &old_manifest).unwrap();
++        let old_content = std::fs::read(&old_manifest).unwrap();
++        // An interrupted write leaves its temporary file behind.
++        let tmp_manifest = dir.path().join(MANIFEST_TMP_FILE);
++        std::fs::write(&tmp_manifest, "x".repeat(64 * 1024)).unwrap();
++
++        manifest.catalog = "replaced".to_string();
++        storage.write_manifest(&manifest).await.unwrap();
++
++        assert_eq!(std::fs::read(&old_manifest).unwrap(), old_content);
++        assert_eq!(storage.read_manifest().await.unwrap().catalog, "replaced");
++        assert!(!tmp_manifest.exists());
++    }
++
+     #[tokio::test]
+     async fn test_schema_round_trip() {
+         let dir = tempdir().unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11544** (2026-12-22): perf(promql): locate a single instant candidate by binary search (@discord9)
-- **PR #11543** (2026-12-22): perf(promql): skip native scans for impossible missing-label matchers (@discord9)
-- **PR #11534** (2026-12-22): fix(ci): restore nightly JSONBench comparisons across busy periods (@MichaelScofield)
-- **PR #11531** (2026-12-22): fix(meta): allow early repartitioning of Parquet metric tables (@WenyXu)
-- **PR #11529** (2026-12-22): feat(servers): expose retry hint in HTTP error response header (@daviderli614)
-- **PR #11524** (2026-12-22): perf(mito2): share manifest and SST file maps across snapshots (@WenyXu)
+- **PR #11619** (2026-12-24): perf(mito2): don't split memtable batches of short series before a merge (@fengjiachun)
+- **PR #11618** (2026-12-24): fix(promql): pass the layout flag in the native frame planner test (@WenyXu)
+- **PR #11609** (2026-12-24): feat(mito): expose merge inputs from serialized picker output (@WenyXu)
+- **PR #11604** (2026-12-24): perf(mito2): convert small writes of a last_non_null batch together (@fengjiachun)
+- **PR #11603** (closed): fix(mito2): keep the first labels for unsorted series candidates (@discord9)
+- **PR #11602** (2026-12-24): fix(promql): resolve native grouping keys against series labels (@discord9)
 
 ---
 
@@ -2889,61 +2742,47 @@ Signed-off-by: 冰水泡枸杞 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. common-meta): drop a logical table's region on the current leader
+## X. meta-srv): preserve heartbeat leases during leader changes
 
 **RULE**:
-When implementing operations in `src/common/meta/src/ddl/drop_table.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/common/meta/src/leadership_notifier.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aebc328f`: common-meta): drop a logical table's region on the current leader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4abbe914`: meta-srv): preserve heartbeat leases during leader changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/meta/src/ddl/drop_table.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/meta/src/leadership_notifier.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    ///
-    /// Dropping a logical table keeps the physical regions and their route, so it registers none.
-        if self.data.parent_physical_table_id().is_some() {
-            return Ok(());
-        }
+        self.notify_on_leader_start_while(|| true).await;
+    }
 
-    /// Returns the current region routes of the physical table of a logical table, or the stored
-    /// ones with current addresses if the physical table has no route.
-    ///
-    /// Returns a retryable error if the physical table has a route in which a region has no leader
-    /// or its leader is downgrading.
-    async fn current_region_routes(&self, physical_table_id: TableId) -> Result<Vec<RegionRoute>> {
-        let storage = self
-            .context
-            .table_metadata_manager
-            .table_route_manager()
-            .table_route_storage();
-        let Some(table_route) = storage.get(physical_table_id).await? else {
-            // The physical table is being dropped too.
-            let mut region_routes = self.data.physical_region_routes.clone();
-            storage.remap_region_routes(&mut region_routes).await?;
-            return Ok(region_routes);
-        };
-        if let Some(route) = table_route
-            .region_routes()?
-            .iter()
-     
+    /// Checks leadership before each callback and lets a running callback finish.
+    pub async fn notify_on_leader_start_while(&self, is_leader: impl Fn() -> bool) {
+            if !is_leader() {
+                break;
+            }
+        let first_started = Arc::new(AtomicBool::new(false));
+        let started = first_started.clone();
+            on_leader_start_fn: Some(Box::new(move || {
+                started.store(true, Ordering::Relaxed);
+                Ok(())
+            })),
+        notifier
+            .notify_on_leader_start_while(|| !first_started.load(Ordering::Relaxed))
+            .await;
+        assert!(first_started.load(Ordering::Relaxed));
+        assert!(!called_on_leader_start.load(Ordering::Relaxed));
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    pub async fn on_datanode_drop_regions(&mut self, retrying: bool) -> Result<Status> {
-        if retrying {
-                &self.data.physical_region_routes,
-        self.context
-            .deregister_failure_detectors(convert_region_routes_to_detecting_regions(
-                &self.data.physical_region_routes,
-            ))
-            .await;
+            on_leader_start_fn: None,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aebc328f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4abbe914` are properly handled with clean fallback behavior.

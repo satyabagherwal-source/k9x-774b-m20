@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T15:57:37.590Z",
-  "total_records": 4737,
+  "last_updated": "2026-12-24T16:11:16.027Z",
+  "total_records": 4738,
   "domains": {
     "A": {
       "total": 60,
@@ -2630,7 +2630,7 @@
       ]
     },
     "H": {
-      "total": 1287,
+      "total": 1288,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3918,7 +3918,8 @@
         "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-learnings-core-invari",
         "DOM-H-9DD11AF4",
         "domain_intelligence-technical-construction-intelligence-tencentcloud-octop-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-tencentcloud-octop-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-tencentcloud-octop-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-greptimeteam-greptimedb-core-invariants"
       ]
     },
     "I": {
@@ -13813,8 +13814,8 @@
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "repository": "Xudong-Huang/may",
-      "content_hash": "989a90c0138b364900c24fb95ebc37413e69c4397baf6da658c5d8f1c1378b33",
-      "created_at": "2026-12-22T03:21:40.302Z"
+      "content_hash": "da48bd14376e6a3c33297959ff394244924b9c3db3fc2c5279443196b69bfa35",
+      "created_at": "2026-12-24T16:10:52.974Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva",
@@ -13849,8 +13850,8 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-learnings-architecture-intelligence-xudong-huang-may-learnings-.md",
       "repository": "xudong-huang-may-learnings",
-      "content_hash": "652b60cab70b645db614ca2055f461ccc8564890dfc124184a35826055edd347",
-      "created_at": "2026-12-22T03:21:50.510Z"
+      "content_hash": "c2367912f84e1d398041e499a331e385b82efc33f68b681a322af4137aee83ab",
+      "created_at": "2026-12-24T16:11:11.678Z"
     },
     "DOM-D-6F87F39B": {
       "record_id": "DOM-D-6F87F39B",
@@ -17651,8 +17652,8 @@
       "title": "Research & Knowledge Intelligence: openai-community/gpt2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-research-knowledge-intelligence-openai-community-gpt2-c.md",
       "repository": "openai-community/gpt2",
-      "content_hash": "8d7c03b795a80376d5dab3ddce30eceedc3af623bffa6d0ff7e48a948f8b98ce",
-      "created_at": "2026-12-19T17:54:29.146Z"
+      "content_hash": "f689cd17a6c0a2cfd5e3671b1e85813747b0b3bcc5fc60832bd7015b96c3ea56",
+      "created_at": "2026-12-24T16:10:49.689Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants",
@@ -17762,8 +17763,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-community-gpt2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-learnings-research-knowledge-intelligence-hf-openai-com.md",
       "repository": "hf-openai-community-gpt2-learnings",
-      "content_hash": "2887e1770c080f728283c6a62ffa9c080d2f00b28772d45a0dc502f960372d17",
-      "created_at": "2026-12-19T17:54:48.502Z"
+      "content_hash": "a646ffc1e5bbc97ca45f3ebbaa69a782d23c06a3a685fed6d3b5d0a4e9966f5e",
+      "created_at": "2026-12-24T16:11:12.747Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants",
@@ -19925,8 +19926,8 @@
       "title": "Technical Construction Intelligence: open-ani/animeko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-technical-construction-intelligence-open-ani-animeko-core-invar.md",
       "repository": "open-ani/animeko",
-      "content_hash": "6be2d220213463aa8da1095e3ef5c6373a0af7ec888a050330df05775d92a1aa",
-      "created_at": "2026-12-14T02:00:35.261Z"
+      "content_hash": "684a6a47e976951961179a8e92d06f4129bd3b8902bdec01ba58077e1bff1919",
+      "created_at": "2026-12-24T16:10:58.716Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-tcmalloc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -19994,8 +19995,8 @@
       "title": "Technical Construction Intelligence: open-ani-animeko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-ani-animeko-learnings-technical-construction-intelligence-open-ani-animeko-.md",
       "repository": "open-ani-animeko-learnings",
-      "content_hash": "6af5cc618feb51e1f1896f631adef085c8fb7feb1d044dbdec31a3e713cbd021",
-      "created_at": "2026-12-14T02:00:50.242Z"
+      "content_hash": "472aad23667101a6481e08eaf721a73c90b00fc0d415d85f8323fe05429512ee",
+      "created_at": "2026-12-24T16:11:16.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-whistle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-whistle-core-invariants",
@@ -86077,6 +86078,15 @@
       "repository": "hf-fermionresearch-neutrino-2-learnings",
       "content_hash": "5d2c35038ad9224114f45a816b7deee62c7d90fc1b8f93997985d38ffc064941",
       "created_at": "2026-12-24T15:31:19.791Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-greptimeteam-greptimedb-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-greptimeteam-greptimedb-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: GreptimeTeam/greptimedb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-greptimeteam-greptimedb-technical-construction-intelligence-greptimeteam-greptim.md",
+      "repository": "GreptimeTeam/greptimedb",
+      "content_hash": "683ec23fd7895c337c1cc38f675b28f00d0cacda9d5e076dc6310a47888ad511",
+      "created_at": "2026-12-24T16:11:07.360Z"
     }
   }
 }

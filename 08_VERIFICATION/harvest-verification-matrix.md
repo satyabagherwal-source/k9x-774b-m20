@@ -21604,3 +21604,7 @@
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T15:31:18.928Z` | `hf-fermionresearch-neutrino-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-63BEDD90` [Domain D] | Yes (`1252bfbd...`) |
 | `CYCLE-20261224-VRMK` | `2026-12-24T15:57:07.868Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md` | Yes (`ce4fd837...`) |
 | `CYCLE-20261224-W53H` | `2026-12-24T15:57:25.325Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15774` | Yes (`3076b053...`) |
+| `CYCLE-20261224-DDFT` | `2026-12-24T16:10:49.289Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`f3a43210...`) |
+| `CYCLE-20261224-DFOS` | `2026-12-24T16:10:52.204Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15775` | Yes (`cd024b89...`) |
+| `CYCLE-20261224-DK4H` | `2026-12-24T16:10:57.953Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15776` | Yes (`ae07e76f...`) |
+| `CYCLE-20261224-DQTS` | `2026-12-24T16:11:06.640Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15777` | Yes (`a233c954...`) |

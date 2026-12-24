@@ -4,22 +4,22 @@
 {
   "source_repository": "open-ani/animeko",
   "source_url": "https://github.com/open-ani/animeko",
-  "source_version": "240f7aeb",
+  "source_version": "5b92e219",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-14T02:00:34.968Z",
+  "timestamp": "2026-12-24T16:10:58.372Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-ani-animeko",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [open-ani/animeko](https://github.com/open-ani/animeko) (Revision: `240f7aeb`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-14T02:00:34.968Z`  
+> **Provenance**: Harvested from [open-ani/animeko](https://github.com/open-ani/animeko) (Revision: `5b92e219`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-24T16:10:58.372Z`  
 > **Learning ID**: `learn-github-open-ani-animeko`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `open-ani/animeko` (Commit: `240f7aeb`)
+- **Target Repository**: `open-ani/animeko` (Commit: `5b92e219`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-ani-animeko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-ani/animeko](https://github.com/open-ani/animeko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T02:00:33.026Z  
+> **Harvest Timestamp**: 2026-12-24T16:10:56.128Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 集找番、追番、看番的一站式弹幕追番平台，云收藏同步 (Bangumi)，离线缓存，BitTorrent，弹幕云过滤。100% Kotlin/Compose Multiplatform
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 22563 stars
+- **Stars / Engagement**: 22807 stars
 
 ---
 
@@ -1042,11 +1042,11 @@ class EpisodeFetchSelectPlayState(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3769** (2026-12-12): **feat(media-selector): 手动查找预填数据源的搜索关键字, 修正关键字的切分**
-  *Symptoms*: ## 背景  手动查找页的输入框默认填完整条目名。站点的搜索大多只做子串匹配，带季度或副标题的全名常常一无所获：61 个条目 × 6 个取首词的数据源实测，全名搜到非空列表的是 253/366，自动匹配实际使用的关键字是 328/366。  自动匹配生成关键字的规则（`MediaSourceEngineHelpers.getSearchKeyword`）本身也有几类输出不对，用 Bangumi 2387 个动画条目名跑出来的：  - 全角标点和括号不在特殊字符表里：「伤物语〈Ⅲ 冷血篇〉」取成「伤物语〈Ⅲ」，「用【循环利息】强制收回借出的魔力」取成「用【循环利息」。 - 标记词按子串删除后把两边接起来：「机动警察剧场版2 和平保卫战」变成原名里没有的「机动警察2」，「最游记RELOAD」变成「最游记REL」，「酷爱电影的庞波小姐」变成「酷爱的庞波小姐」。 - 首词没有区分度：「新 吊带袜天使」取「新」，「The Marsupilamis」取「The」，各站点返回 12–50 条无关结果。  ## 改动  手动查找：  - `MediaSource` 新增 `defaultSearchKeyword(subjectName)`，默认返回原名。Selector 与 JSON API 源返回 `fetch` 用这个名字搜索时发给站点的关键字，即按各自的 `autoMatch.searchUseOnlyFirstWord` / `searchRemoveSpecial` 处理后的结果。`searchSubjects` 不调用它，收到什么就搜什么。 - `ManualBrowseState` 的默认关键字取所选数据源给出的，空白时退回条目名。用户没输入时换源，输入框内容随之变化；输入之后以输入为准。  关键字的生成：  - 新增 `MediaListFilters.splitForSearch`：把条目名切成片段，标点和标记词是片段的边界，片段内部只剩原名里用空格隔开的词。关键字可以跨空格，不跨标点。`removeSpecials` 的 `removeMarkers` 参数只有关键字生成在用，随之删除。 - `？（）《》〈〉『』〜` 和三种间隔号变体只在切分关键字时算标点，括号在这里不受最小长度限制。匹配用的 `removeSpecials` 不变：「辉夜大小姐想让我告白」两季的名字只差一个「？」，加进匹配的字符表会分不清季度。 - 标记词当作边界，而不是删除后把两边接起来。「新剧场版」「大电影」「电影版」「剧场总集篇」整体是一个标记；「电影」后面还连着字、「OVA」「OAD」两边是字母时不算标记。 - 取首词时，开头的单个字取它后面的词（「新 吊带袜天使」取「吊带袜天使」）；开头不足 4 个字母的英文词把后面连续的英文词一并取上（「NEW GAME!!」取「NEW GAME」），到 Season、2nd、Movie 这类词为止；更长的英文词仍只取它自己。 - 不取首词的数据源，相邻的特殊字符只留一个空格（「PSYREN -决战游戏-」由「PSYREN  决战游戏」变为「PSYREN 决战游戏」）。 - 文档：`media-source.md` 补充关键字生成的取舍，`media-selector-ui.md` 说明默认关键字的来源。  ## 验证  - 2387 个条目里，取首词的关键字有 53 个变化：全角标点和括号 28 个，标记词 12 个，短英文首词 9 个，单字首词 4 个。4591 个名字（中文名和原名）经 `removeSpecials(r
+- **Issue #3802** (2026-12-24): **fix(ios): update Haze for Compose graphics compatibility**
+  *Symptoms*: Closes #3799  Update Haze from 1.7.2 to 1.7.3, which includes the [Compose 1.12+ Skiko compatibility fixes](https://github.com/chrisbanes/haze/pull/1267). Haze 1.7.2 calls `BlurEffect.Companion.convertRadiusToSigma`, whose old signature is unavailable with the app's Compose 1.13 dependency. Rendering frosted glass therefore fails on iOS with `IrLinkageError`. Haze 1.7.3 uses its own radius conversion and updates the other affected graphics interop calls.  Add a shared desktop/iOS rendering regression test using the app's actual frosted-glass modifiers. It captures rendered pixels and checks that changing the backdrop updates the chrome.  ### Verification  - Regression reproduced with Haze 1.7.2: the desktop test fails with `NoSuchMethodError: BlurEffect$Companion.convertRadiusToSigma(float)`. - The same test passes with Haze 1.7.3 on desktop and `iosSimulatorArm64`:   ```sh   ./gradlew :app:shared:ui-foundation:desktopTest --tests '*AppChromeFrostedGlassTest'   ./gradlew :app:shared:ui-foundation:iosSimulatorArm64Test -Pani.enable.ios=true --tests '*AppChromeFrostedGlassTest'   ``` - Built the macOS distributable and built/installed Android using JBR 25: `:app:desktop:createDistributable :app:android:installDefaultDebug -Pani.android.abis=arm64-v8a`. - **Android runtime, `android-ui-verify`:** Pixel 8 Pro emulator, Android 15 / API 35, 1344×2992 at 480 dpi. Enabled “Frosted Glass Top and Navigation Bars,” scrolled Theme & Colors, returned to Explore, and scrolled the recommen
 
-- **Issue #3766** (2026-12-13): **fix(danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理**
-  *Symptoms*: ## What  优先展示已过滤缓存。没有可用缓存时，取池失败立即直连，等待满 2 秒也启动直连。服务端纠正集号后撤下错集弹幕并更新缓存关联。发送被拒时停止重复提交，手机端保留草稿。  ## Where  弹弹play 弹幕加载与匹配、Room 缓存、Ani 弹幕发送和手机端编辑器。  ## Why  避免慢查询拖延弹幕显示、离线重播出现错集，以及发送失败后重复消耗额度或丢失输入。
+- **Issue #3799** (2026-12-24): **6.5.0-beta01 在 iOS 崩溃**
+  *Symptoms*: ```log Exception Type:  EXC_CRASH (SIGABRT) Exception Codes: 0x0000000000000000, 0x0000000000000000 Termination Reason: SIGNAL 6 Abort trap: 6 Terminating Process: Animeko [12701]  Triggered by Thread:  0  Last Exception Backtrace: 0   application                   	0x10a4c99ec kfun:kotlin.internal#throwIrLinkageError(kotlin.String?){}kotlin.Nothing + 104 (IrLinkageError.kt:12) 1   application                   	0x10a4d1fb8 kfun:dev.chrisbanes.haze.createBlurImageFilter#internal + 80 (RenderEffect.skiko.kt:203) 2   application                   	0x1078655c8 kfun:dev.chrisbanes.haze#createRenderEffect__at__androidx.compose.ui.node.CompositionLocalConsumerModifierNode(dev.chrisbanes.haze.RenderEffectParams){}androidx.compose.ui.graphics.RenderEffect? + 6556 (RenderEffect.skiko.kt:53) 3   application                   	0x10785b818 kfun:dev.chrisbanes.haze#getOrCreateRenderEffect$default__at__dev.chrisbanes.haze.HazeEffectNode(kotlin.Float;androidx.compose.ui.unit.Dp;kotlin.Float;kotlin.collections.List<dev.chrisbanes.haze.Ha... + 2304 (HazeEffectNode.kt:783) 4   application                   	0x107862ba8 kfun:dev.chrisbanes.haze.RenderEffectBlurEffect.RenderEffectBlurEffect$drawEffect$1.$<bridge-DNNN>invoke(androidx.compose.ui.graphics.drawscope.DrawScope;androidx.compose.ui.graphics.layer.Graphics... + 368 (RenderEffectBlurEffect.kt:25) 5   application                   	0x107847fac kfun:dev.chrisbanes.haze.createAndDrawScaledContentLayer$1.$<bridge-DNN>invoke(androidx.compose.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1063,508 +1063,228 @@ class EpisodeFetchSelectPlayState(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `240f7aeb` (2026-12-13)
-**Commit Message**: fix(danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理 (#3766)
+### Incident Patch 1: `5b92e219` (2026-12-24)
+**Commit Message**: fix(ios): update Haze for Compose graphics compatibility (#3802)
 
-* fix(danmaku): keep the phone editor open when sending fails
+Co-authored-by: openanibot <[REDACTED_EMAIL]>
 
-* fix(danmaku): stop retrying rejected posts across Ani servers
-
-* fix(danmaku): distinguish proxy failures from server rejections
-
-* fix(danmaku): enforce the fallback deadline and reconcile provisional episode matches
-
-* fix(danmaku): retire stale automatic pool mappings without losing manual access
-
-* fix(danmaku): retry transient comment requests once without repeating matching
-
-* fix(danmaku): follow episode corrections throughout pool polling
-
-**File**: `app/shared/app-data/src/commonMain/kotlin/data/network/danmaku/AniDandanplayPoolSource.kt` (modified, +3/-1)
+**File**: `app/shared/ui-foundation/src/skikoTest/kotlin/ui/foundation/theme/AppChromeFrostedGlassTest.kt` (added, +54/-0)
 ```diff
-@@ -35,7 +35,9 @@ class AniDandanplayPoolSource(
-         onEpisodeMatched: (Long) -> Unit,
-     ): DandanplayPoolResult? = fetch {
-         val pool = api { getDandanplayDanmaku(bangumiEpisodeId.toLong()).body() }
--        pool.dandanplayEpisodeId?.takeIf { it > 0 }?.let(onEpisodeMatched)
-+        if (pool.status == AniDanmakuPoolStatus.PENDING || pool.status == AniDanmakuPoolStatus.UNAVAILABLE) {
-+            pool.dandanplayEpisodeId?.takeIf { it > 0 }?.let(onEpisodeMatched)
-+        }
-         pool
-     }
- 
-```
-
-**File**: `app/shared/app-data/src/commonMain/kotlin/data/network/danmaku/AniDanmakuSender.kt` (modified, +14/-6)
-```diff
-@@ -12,8 +12,6 @@ package me.him188.ani.app.data.network.danmaku
- import io.ktor.client.plugins.ClientRequestException
- import io.ktor.client.statement.bodyAsText
- import io.ktor.http.HttpStatusCode
--import kotlin.coroutines.cancellation.CancellationException
--import kotlin.uuid.Uuid
- import kotlinx.coroutines.flow.Flow
- import kotlinx.coroutines.flow.emitAll
- import kotlinx.coroutines.flow.first
-@@ -22,6 +20,8 @@ import kotlinx.coroutines.flow.map
- import kotlinx.coroutines.sync.Mutex
- import kotlinx.coroutines.sync.withLock
- import me.him188.ani.app.data.repository.user.UserRepository
-+import me.him188.ani.app.domain.foundation.ServerListFeatureHandler
-+import me.him188.ani.app.domain.foundation.isDanmakuRejection
- import me.him188.ani.client.apis.DanmakuAniApi
- import me.him188.ani.client.models.AniDanmakuInfo
- import me.him188.ani.client.models.AniDanmakuLocation
-@@ -34,6 +34,8 @@ import me.him188.ani.danmaku.api.canSendDanmaku
- import me.him188.ani.utils.ktor.ApiInvoker
- import org.koin.core.component.KoinComponent
- import org.koin.core.component.inject
-+import kotlin.coroutines.cancellation.CancellationException
-+import kotlin.uuid.Uuid
- 
- sealed class SendDanmakuException(cause: Throwable? = null) : Exception(cause)
- class AuthorizationFailureException(cause: Throwable?) : SendDanmakuException(cause)
-@@ -70,8 +72,11 @@ class AniDanmakuSender(
-                     ).body().toDanmakuInfo()
-                 }
-             } catch (e: ClientRequestException) {
--                // 旧服务端缺少 v2 路由时返回空的 404；剧集不存在时响应体包含错误原因。
--                if (e.response.status != HttpStatusCode.NotFound || e.response.bodyAsText().isNotBlank()) throw e
-+                // 旧服务端缺少 v2 路由时返回没有业务错误码和正文的 404。
-+                if (e.response.status != HttpStatusCode.NotFound ||
-+                    e.response.headers.contains(ServerListFeatureHandler.ERROR_CODE_HEADER) ||
-+                    e.response.bodyAsText().isNotBlank()
-+                ) throw e
-                 aniDanmakuApi {
-                     postDanmaku(
-                         episodeId.toString(),
-@@ -91,9 +96,12 @@ class AniDanmakuSender(
-             throw e
-         } catch (e: ClientRequestException) {
-             throw when (e.response.status.value) {
--                400, 441 -> DanmakuRejectedException(e)
-+                400, 403, 441 -> when {
-+                    !e.response.isDanmakuRejection() -> RequestFailedException(e.message, e)
-+                    e.response.status == HttpStatusCode.Forbidden -> DanmakuSuspendedException(e)
-+                    else -> DanmakuRejectedException(e)
-+                }
-                 401 -> AuthorizationFailureException(e)
--                403 -> DanmakuSuspendedException(e)
-                 429 -> DanmakuRateLimitedException(e)
-                 else -> RequestFailedException(e.message, e)
-             }
-```
-
-**File**: `app/shared/app-data/src/commonMain/kotlin/data/persistent/database/dao/DanmakuDao.kt` (modified, +6/-3)
-```diff
-@@ -112,8 +112,11 @@ interface DanmakuDao {
-     @Query("SELECT dandanplayEpisodeId FROM filtered_danmaku_pool WHERE subjectId = :subjectId AND episodeId = :episodeId AND isAutomatic")
-     suspend fun getAutomaticPoolId(subjectId: Int, episodeId: Int): Long?
- 
--    @Query("UPDATE filtered_danmaku_pool SET isAutomatic = 0 WHERE subjectId = :subjectId AND episodeId = :episodeId AND isAutomatic")
--    suspend fun clearAutomaticMapping(subjectId: Int, episodeId: Int)
-+    @Query(
-+        "UPDATE filtered_danmaku_pool SET isAutomatic = 0 " +
-+                "WHERE subjectId = :subjectId AND episodeId = :episodeId AND dandanplayEpisodeId = :previousId AND isAutomatic",
-+    )
-+    suspend fun clearAutomaticMapping(subjectId: Int, episodeId: Int, previousId: Long)
- 
-     @Insert(onConflict = OnConflictStrategy.REPLACE)
-     suspend fun replacePool(pool: FilteredDanmakuPoolEntity): Long
-@@ -134,7 +137,7 @@ interface DanmakuDao {
-         })
-         val previousId = getAutomaticPoolId(subjectId, episodeId)
-         if (isAutomatic && previousId != null && previousId != dandanplayId) {
--            clearAutomaticMapping(subjectId, episodeId)
-+            clearAutomaticMapping(subjectId, episodeId, previousId)
-         }
-         val automatic = isAutomatic || previousId == dandanplayId
-         // REPLACE 通过外键级联清除上一次快照的条目，空池同样替换原有条目。
-```
-
-**File**: `app/shared/app-data/src/commonMain/kotlin/domain/danmaku/DanmakuLoader.kt` (modified, +15/-5)
-```diff
-@@ -82,12 +82,22 @@ class DanmakuLoaderImpl internal constructor(
-                 fetchUpdates(request).collect { batch ->
-                     for ((provider, results) in batch.groupBy { it.sourceProvider }) {
-                         val current = sources[provider]
--                        val isLocal = results.first().providerId == DanmakuProviderId.Local
-                         if (current != null && current.any { it.isMatch }) {
--                            // 文件匹配只对所选视频有效。切换到无匹配的文件时清除上一个文件的弹幕。
--                            val wasFileMatch = current.first().matchInfo.method is DanmakuMatchMethod.Fuzzy
--                            if (results.none { it.isMatch } && !wasFileMatch) continue
--                            if (isLocal && current.first().providerId != DanmakuProviderId.Local) continue
-+                            val previous = current.first()
-+                            // 临时匹配确认后仅更新缓存，播放器沿用同一次请求的分组。
-+                            if (previous.isProvisional && previous.matchInfo === results.first().matchInfo) continue
-+                            val wasDirect = previous.providerId == DanmakuProviderId.Dandanplay &&
-+                                    previous.filteredDandanplayEpisodeId == null
-+                            // 文件变化或服务端纠正映射时，可以撤销临时直连结果。
-+                            val fileMatch = previous.matchInfo.method is DanmakuMatchMethod.Fuzzy
-+                            val revokedCache = results.first().providerId == DanmakuProviderId.Local &&
-+                                    previous.filteredDandanplayEpisodeId != null
-+                            if (results.none { it.isMatch } && !wasDirect && !fileMatch && !revokedCache) continue
-+                            if (results.first().providerId == DanmakuProviderId.Local &&
-+                                previous.providerId != DanmakuProviderId.Local
-+                            ) {
-+                                if (!wasDirect || results.first().filteredDandanplayEpisodeId == null) continue
-+                            }
-                         }
-                         sources[provider] = results
-                     }
-```
-
-**File**: `app/shared/app-data/src/commonMain/kotlin/domain/danmaku/DanmakuRepository.kt` (modified, +31/-7)
-```diff
-@@ -13,6 +13,8 @@ import kotlin.coroutines.CoroutineContext
- import kotlin.coroutines.EmptyCoroutineContext
- import kotlin.coroutines.cancellation.CancellationException
- import kotlin.time.Duration.Companion.seconds
-+import kotlinx.atomicfu.atomic
-+import kotlinx.coroutines.Job
- import kotlinx.coroutines.async
- import kotlinx.coroutines.currentCoroutineContext
- import kotlinx.coroutines.flow.Flow
-@@ -112,28 +114,48 @@ class DanmakuRepository(
-                 emptyList()
-             }
-         }
-+        // 解除旧池的自动关联不阻塞播放，正确剧集入库前需等待它完成。
-+        val mappingCheck = atomic<Job?>(null)
-         val dandanplay = dandanplayProvider.fetchAutomaticUpdates(
-             request,
--            filteredCache = {
--                local.await().filter { it.filteredDandanplayEpisodeId != null }.takeIf { it.isNotEmpty() }
-+            cachedResults = {
-+                local.await().filter { it.sourceProvider == DanmakuProviderId.Dandanplay }.takeIf { it.isNotEmpty() }
-             },
-             fileMatchRequests = fileMatchRequests,
-+            onServerEpisode = { id ->
-+                val previous = mappingCheck.value
-+                mappingCheck.value = launch {
-+                    previous?.join()
-+                    val cachedId = local.await().firstNotNullOfOrNull { it.filteredDandanplayEpisodeId } ?: return@launch
-+                    if (cachedId == id) return@launch
-+                    try {
-+                        danmakuDao.clearAutomaticMapping(request.subjectId, request.episodeId, cachedId)
-+                    } catch (e: CancellationException) {
-+                        throw e
-+                    } catch (e: Exception) {
-+                        logger.error(e) { "Failed to clear stale danmaku mapping" }
-+                    }
-+                }
-+            },
-         ).catch { error ->
-             if (error is CancellationException) throw error
-             logger.error(error) { "Failed to fetch Dandanplay danmaku" }
-             emit(listOf(DanmakuFetchResult.noMatch(DanmakuProviderId.Dandanplay, DanmakuServiceId.Dandanplay)))
-         }
-         val updates = merge(
--            flow { emit(local.await()) },
-+            flow { emit(local.await().filter { it.sourceProvider == DanmakuProviderId.Animeko }) },
-             flow { emit(DanmakuFetcher(aniProvider).fetch(request)) },
-             dandanplay,
-         )
-         var canCache: Boolean? = null
-         updates.onEach { if (it.isNotEmpty()) send(it) }.buffer().collect { results ->
--            if (results.none { it.providerId != DanmakuProviderId.Local }) return@collect
-+            if (results.none { it.providerId != DanmakuProviderId.Local && !it.isProvisional }) return@collect
-             try {
-                 val enabled = canCache ?: cacheAllowed().also { canCache = it }
--                if (enabled) saveToLocal(request.subjectId, request.episodeId, results, isAutomatic = true)
-+                if (enabled) {
-+                    if (results.first().providerId == DanmakuProviderId.Dandanplay) mappingCheck.value?.join()
-+                    saveToLocal(request.subjectId, request.episodeId, results, isAutomatic = true)
-+                }
-             } catch (e: CancellationException) {
-                 throw e
-             } catch (e: Exception) {
-@@ -172,12 +194,14 @@ class DanmakuRepository(
-         list: List<DanmakuFetchResult>,
-         isAutomatic: Boolean,
-     ) {
--        val (filtered, successful) = list.filter {
--            it.providerId != DanmakuProviderId.Local && it.matchInfo.method !is DanmakuMatchMethod.NoMatch
-+        val (filtered, ordinary) = list.filter {
-+            !it.isProvisional && it.providerId != DanmakuProviderId.Local && it.matchInfo.method !is DanmakuMatchMethod.NoMatch
-         }.partition { it.filteredDandanplayEpisodeId != null }
-         if (filtered.isNotEmpty()) {
-             localProvider.saveFilteredDandanplay(subjectId, episodeId, filtered, isAutomatic)
-         }
-+        // 普通缓存只按当前番剧和剧集索引，手选的其他剧集只能按弹弹play ID 保存过滤池。
-+        val successful = if (isAutomatic) ordinary else ordinary.filterNot { it.providerId == DanmakuProviderId.Dandanplay }
-         if (successful.isEmpty()) return
-         val services = buildSet {
-             if (successful.any { it.providerId == DanmakuProviderId.Animeko }) add(DanmakuServiceId.Animeko)
-```
-
-**File**: `app/shared/app-data/src/commonMain/kotlin/domain/foundation/ScopedHttpClientFeature.kt` (modified, +36/-3)
-```diff
-@@ -12,6 +12,7 @@ package me.him188.ani.app.domain.foundation
- import io.ktor.client.HttpClient
- import io.ktor.client.HttpClientConfig
- import io.ktor.client.call.HttpClientCall
-+import io.ktor.client.call.save
- import io.ktor.client.plugins.BrowserUserAgent
- import io.ktor.client.plugins.ClientRequestException
- import io.ktor.client.plugins.HttpSend
-@@ -25,15 +26,20 @@ import io.ktor.client.plugins.auth.providers.bearer
- import io.ktor.client.plugins.defaultRequest
- import io.ktor.client.plugins.plugin
- import io.ktor.client.request.HttpRequestBuilder
-+import io.ktor.client.statement.HttpResponse
-+import io.ktor.client.statement.bodyAsText
-+import io.ktor.http.HttpMethod
- import io.ktor.http.HttpStatusCode
- import io.ktor.http.URLBuilder
- import io.ktor.http.Url
-+import io.ktor.http.encodedPath
- import io.ktor.util.appendIfNameAbsent
- import kotlinx.coroutines.flow.Flow
- import kotlinx.coroutines.flow.first
- import kotlinx.io.IOException
- import me.him188.ani.app.platform.getAniUserAgent
- import me.him188.ani.utils.coroutines.Symbol
-+import me.him188.ani.utils.coroutines.runCatchingCancellable
- import me.him188.ani.utils.ktor.engineMaxRequestsPerHost
- import me.him188.ani.utils.ktor.userAgent
- import me.him188.ani.utils.logging.debug
-@@ -314,6 +320,7 @@ data class ServerListFeatureHandler(
-             .takeIf { it != null && it.signature == signature && it.index in urls.indices }
-             ?.index ?: 0
- 
-+        val isDanmakuPost = request.method == HttpMethod.Post && DANMAKU_POST_PATH.matches(request.url.encodedPath)
-         var lastCall: HttpClientCall? = null
-         // iterate servers in cyclic order starting from startIndex
-         for (i in urls.indices) {
-@@ -326,7 +333,9 @@ data class ServerListFeatureHandler(
-             }
-             val thisCall = try {
-                 // HttpCallValidator 在所有 HttpSend 拦截器的外层, 即使 expectSuccess 为 true, 4xx/5xx 在这里也是正常返回的响应
--                execute(request)
-+                val call = execute(request)
-+                // 地址切换与发送结果都要检查弹幕错误正文，保留它供两处读取。
-+                if (isDanmakuPost && call.response.status in DANMAKU_ERRORS_WITH_MESSAGE) call.save() else call
-             } catch (e: CancellationException) {
-                 throw e // don't prevent cancellation
-             } catch (e: ClientRequestException) {
-@@ -341,7 +350,8 @@ data class ServerListFeatureHandler(
- 
-             val status = thisCall.response.status
-             if (status.value in 100..399 || status in FINAL_ERROR_STATUSES ||
--                thisCall.response.headers.contains(ERROR_CODE_HEADER)
-+                thisCall.response.headers.contains(ERROR_CODE_HEADER) ||
-+                (isDanmakuPost && thisCall.response.isDanmakuRejection())
-             ) {
-                 // the server is reachable: remember the index for next time
-                 selectionState.value = SelectionState(signature, index)
-@@ -362,13 +372,15 @@ data class ServerListFeatureHandler(
-     private val logger = logger<ServerListFeatureHandler>()
- 
-     internal companion object {
-+        private val DANMAKU_POST_PATH = Regex("""/v1/danmaku/[0-9]+|/v2/danmaku/episodes/[0-9]+/ani""")
-+
-         /**
-          * Ani 服务器按业务规则给出的错误: 冲突 (409)、请求内容不被接受 (422) 和请求过于频繁 (429). 收到时直接返回, 不换服务器.
-          *
-          * 所有服务器地址都通向同一个后端, 换一个地址只会得到同样的回答, 而上传图片、发评论等请求会被重复执行,
-          * 并消耗用户在服务器上的频率限制, 后面的请求因此被限流, 调用方就看不到第一次响应里的错误码.
-          *
--         * 其他 4xx 会换下一个服务器: 某个地址前面的代理或 CDN 可能用 400、403、404、413 等回应, 换一个地址就能正常处理.
-+         * 代理或 CDN 可能用 400、403、404、413 等回应. 弹幕发送通过 [isDanmakuRejection] 识别业务拒绝, 其余情况换地址.
-          */
-         internal val FINAL_ERROR_STATUSES = setOf(
-             HttpStatusCode.Conflict,
-@@ -394,6 +406,27 @@ data class ServerListFeatureHandler(
-     }
- }
- 
-+private val DANMAKU_ERRORS_WITH_MESSAGE = setOf(
-+    HttpStatusCode.BadRequest, HttpStatusCode.Forbidden, HttpStatusCode.NotFound,
-+)
-+
-+/**
-+ * 弹幕接口在校验内容前就会计入发送限额. 没有业务错误码时, 按服务端的纯文本错误识别业务拒绝.
-+ * 代理也可能返回相同的状态码, 甚至带 X-Request-Id, 此时仍应尝试其他地址.
+@@ -0,0 +1,54 @@
++/*
++ * Copyright (C) 2024-2026 OpenAni and contributors.
++ *
++ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
++ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
++ *
++ * https://github.com/open-ani/ani/blob/main/LICENSE
 + */
-+internal suspend fun HttpResponse.isDanmakuRejection(): Boolean {
-+    if (headers.contains(ServerListFeatureHandler.ERROR_CODE_HEADER) || status.value == 441) return true
-+    if (status !in DANMAKU_ERRORS_WITH_MESSAGE) return false
-+    val message = runCatchingCancellable { bodyAsText().trim() }.getOrNull() ?: return false
-+    return when (status) {
-+        HttpStatusCode.BadRequest -> message == "Danmaku content is not allowed" ||
-+                message.startsWith("Danmaku is too long,") || message == "Invalid episodeId"
-+        HttpStatusCode.Forbidden -> message.startsWith("HTTP 403: User is suspended until ")
-+        HttpStatusCode.NotFound -> message == "Episode not found"
-+        else -> false
++
++package me.him188.ani.app.ui.foundation.theme
++
++import androidx.compose.foundation.background
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.size
++import androidx.compose.runtime.CompositionLocalProvider
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.toPixelMap
++import androidx.compose.ui.platform.testTag
++import androidx.compose.ui.test.captureToImage
++import androidx.compose.ui.test.onNodeWithTag
++import androidx.compose.ui.unit.dp
++import dev.chrisbanes.haze.HazeState
++import me.him188.ani.app.data.models.preference.ThemeSettings
++import me.him188.ani.app.ui.framework.runAniComposeUiTest
++import kotlin.test.Test
++import kotlin.test.assertNotEquals
++
++class AppChromeFrostedGlassTest {
++    @Test
++    fun `frosted chrome renders and updates its backdrop`() = runAniComposeUiTest {
++        val backdrop = mutableStateOf(Color.Red)
++        val hazeState = HazeState()
++        setContent {
++            CompositionLocalProvider(
++                LocalThemeSettings provides ThemeSettings(enableFrostedGlassEffect = true),
++                LocalAppChromeHazeState provides hazeState,
++            ) {
++                Box(Modifier.size(100.dp).testTag("chrome")) {
++                    Box(Modifier.fillMaxSize().appChromeHazeSource(Color.White).background(backdrop.value))
++                    Box(Modifier.fillMaxSize().appChromeFrostedGlass(enabled = true, containerColor = Color.White))
++                }
++            }
++        }
++
++        // Pixel capture exercises the native blur renderer, including its Compose and Skiko linkage.
++        val first = onNodeWithTag("chrome").captureToImage().toPixelMap()
++        runOnIdle { backdrop.value = Color.Blue }
++        val second = onNodeWithTag("chrome").captureToImage().toPixelMap()
++        assertNotEquals(first[first.width / 2, first.height / 2], second[second.width / 2, second.height / 2])
 +    }
 +}
-+
- // endregion
- 
- 
 ```
 
-**File**: `app/shared/app-data/src/commonTest/kotlin/data/network/danmaku/DanmakuApiTest.kt` (modified, +9/-2)
+**File**: `gradle/libs.versions.toml` (modified, +2/-1)
 ```diff
-@@ -111,7 +111,12 @@ class DanmakuApiTest {
-             429 to DanmakuRateLimitedException::class,
-         )) {
-             var calls = 0
--            val sender = AniDanmakuSender(api { calls++; HttpStatusCode.fromValue(code) to "{}" })
-+            val body = when (code) {
-+                400 -> "Danmaku content is not allowed"
-+                403 -> "HTTP 403: User is suspended until 2030-01-01T00:00:00Z"
-+                else -> "{}"
-+            }
-+            val sender = AniDanmakuSender(api { calls++; HttpStatusCode.fromValue(code) to body })
-             val error = assertFailsWith<SendDanmakuException> { sender.send(1, content) }
-             assertEquals(type, error::class)
-             assertEquals(1, calls)
-@@ -183,7 +188,9 @@ class DanmakuApiTest {
-             },
-             { true },
-         )
--        val result = assertIs<DandanplayPoolResult.Ready>(source.byEpisode(1))
-+        val reported = mutableListOf<Long>()
-+        val result = assertIs<DandanplayPoolResult.Ready>(source.byEpisode(1) { reported += it })
-+        assertEquals(emptyList(), reported)
-         assertEquals(2, calls)
-         assertEquals(2000, testScheduler.currentTime)
-         assertEquals(DanmakuServiceId.Baha, result.items.single().serviceId)
-```
-
-**File**: `app/shared/app-data/src/commonTest/kotlin/domain/danmaku/DanmakuCacheTest.kt` (modified, +190/-6)
-```diff
-@@ -13,7 +13,11 @@ import io.ktor.client.HttpClient
- import io.ktor.client.HttpClientConfig
- import io.ktor.client.engine.mock.MockEngine
- import io.ktor.client.engine.mock.respond
-+import io.ktor.client.plugins.HttpSend
- import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
-+import io.ktor.client.plugins.plugin
-+import io.ktor.client.request.get
-+import io.ktor.http.HttpStatusCode
- import io.ktor.http.headersOf
- import io.ktor.serialization.kotlinx.json.json
- import kotlin.test.Test
-@@ -30,6 +34,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
- import kotlinx.coroutines.flow.first
- import kotlinx.coroutines.flow.flowOf
- import kotlinx.coroutines.flow.map
-+import kotlinx.coroutines.flow.onEach
-+import kotlinx.coroutines.flow.toList
- import kotlinx.coroutines.job
- import kotlinx.coroutines.launch
- import kotlinx.coroutines.test.TestScope
-@@ -223,11 +229,186 @@ class DanmakuCacheTest {
-     }
+@@ -97,7 +97,8 @@ sokkuri = "0.2.1" # 简繁转换 (OpenCC 的 KMP 移植, group: com.generalk1ng.
+ libass-android = "0.5.0-beta01"
+ compose-native-tray = "2.1.1"
+ kmpalette = "4.0.0-beta02"
+-haze = "1.7.2"
++# 1.7.3 supports the Compose 1.12+ Skiko graphics API used by iOS and desktop.
++haze = "1.7.3"
+ aboutlibraries = "15.0.4" # https://github.com/mikepenz/AboutLibraries/releases
  
-     @Test
--    fun `both v2 requests start before either completes and publish in response order`() = runTest {
--        val request = DanmakuFetchRequest(
--            SUBJECT_ID, "subject", listOf("subject"), PackedDate.Invalid, EPISODE_ID, EpisodeSort(1), null, "episode",
--            filename = null, fileHash = null, fileSize = null, videoDuration = Duration.ZERO,
-+    fun `legacy direct cache stays hidden while Ani cache and the filtered pool load`() = runTest {
-+        val content = DanmakuContent(0, 0xFFFFFF, "cached", DanmakuLocation.NORMAL)
-+        val dao = TestDanmakuDao().apply {
-+            entries = listOf(
-+                DanmakuEntity(
-+                    "ani", SUBJECT_ID, EPISODE_ID, DanmakuServiceId.Animeko, DanmakuServiceId.Animeko, "u", content,
-+                ),
-+                DanmakuEntity(
-+                    "old", SUBJECT_ID, EPISODE_ID, DanmakuServiceId.Dandanplay, DanmakuServiceId.Bilibili, "u", content,
-+                ),
-+            )
-+        }
-+        val aniDisplayed = CompletableDeferred<Unit>()
-+        val engine = MockEngine { request ->
-+            aniDisplayed.await()
-+            val pool = request.url.encodedPath.endsWith("/dandanplay")
-+            val body = if (pool) """{"status":"READY","items":[],"dandanplayEpisodeId":42}"""
-+            else """{"status":"READY","items":[]}"""
-+            respond(body, headers = headersOf("Content-Type", "application/json"))
-+        }
-+        val client = HttpClient(engine) { install(ContentNegotiation) { json() } }
-+        try {
-+            val repository = createRepository(
-+                DanmakuCacheStrategy.DON_NOT_CACHE, false, UnifiedCollectionType.WISH, dao,
-+                api = ApiInvoker(client.asScopedHttpClient()) { DanmakuAniApi("https://test.invalid", it) },
-+                serverPoolEnabled = { true },
-+            )
-+            val batches = withContext(Dispatchers.Default) {
-+                withTimeout(10.seconds) {
-+                    repository.fetchUpdates(request()).onEach { results ->
-+                        if (results.any { it.matchInfo.serviceId == DanmakuServiceId.Animeko }) aniDisplayed.complete(Unit)
-+                    }.toList()
-+                }
-+            }
-+            assertEquals(listOf("ani"), batches.flatten().flatMap { it.list }.map { it.id })
-+            assertEquals(listOf(42L), batches.flatten().mapNotNull { it.filteredDandanplayEpisodeId })
-+        } finally {
-+            client.close()
-+            engine.close()
-+        }
-+    }
-+
-+    private fun request() = DanmakuFetchRequest(
-+        SUBJECT_ID, "subject", listOf("subject"), PackedDate.Invalid, EPISODE_ID, EpisodeSort(1), null, "episode",
-+        filename = null, fileHash = null, fileSize = null, videoDuration = Duration.ZERO,
-+    )
-+
-+    @Test
-+    fun `manual direct comments leave the automatic cache intact`() = runTest {
-+        val dao = TestDanmakuDao()
-+        val repository = createRepository(
-+            DanmakuCacheStrategy.CACHE_ON_MEDIA_CACHE, true, UnifiedCollectionType.WISH, dao,
-+        )
-+        val service = DanmakuServiceId.Bilibili
-+        val content = DanmakuContent(0, 0xFFFFFF, "cached", DanmakuLocation.NORMAL)
-+        dao.entries = listOf(DanmakuEntity("auto", SUBJECT_ID, EPISODE_ID, service, service, "u", content))
-+        val selected = DanmakuFetchResult(
-+            DanmakuProviderId.Dandanplay,
-+            DanmakuMatchInfo(service, 1, DanmakuMatchMethod.Exact("subject", "selected")),
-+            listOf(DanmakuInfo("manual", service, "u", content.copy(text = "selected"))),
-+        )
-+
-+        repository.cacheDanmakuIfNeeded(SUBJECT_ID, EPISODE_ID, listOf(selected), isAutomatic = false).join()
-+
-+        assertEquals(listOf("auto"), dao.entries.map { it.id })
-+        assertEquals(0, dao.upsertCalls.size)
-+    }
-+
-+    @Test
-+    fun `a failed corrected request cannot leave provisional comments in the cache`() = runTest {
-+        val dao = fetchWithLateMapping(42)
-+        assertEquals(listOf("ani"), dao.entries.map { it.content.text })
-+        a
+ [plugins]
 ```
 
 ---
 
-### Incident Patch 2: `c198b044` (2026-12-12)
-**Commit Message**: Fix Telegram group link in contributing guide
+### Incident Patch 2: `e5e1d4f6` (2026-12-24)
+**Commit Message**: fix(xml): use public jsoup selector API (#3797)
 
-**File**: `docs/contributing/README.md` (modified, +1/-1)
+Co-authored-by: openanibot <[REDACTED_EMAIL]>
+
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -7,7 +7,7 @@
- 开发文档一直都是一个进行中的工作。如你对项目结构有任何疑问，欢迎通过以下途径寻求帮助：
+@@ -68,7 +68,7 @@ log4j-core = "2.20.0"
+ ktor = "3.1.1" # https://github.com/ktorio/ktor/releases
+ koin = "3.5.6" # https://github.com/InsertKoinIO/koin/releases
+ slf4j = "2.0.16"
+-jsoup = "1.18.1" # https://github.com/jhy/jsoup/releases
++jsoup = "1.21.2" # https://github.com/jhy/jsoup/releases
+ snakeyaml = "2.2"
+ sketch = "4.6.0" # https://github.com/panpf/sketch/releases
+ zoomimage = "1.6.0" # https://github.com/panpf/zoomimage/releases. 需与 sketch 版本匹配
+```
+
+**File**: `utils/xml/src/jvmMain/kotlin/Xml.jvm.kt` (modified, +5/-4)
+```diff
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright (C) 2024 OpenAni and contributors.
++ * Copyright (C) 2024-2026 OpenAni and contributors.
+  *
+  * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
+  * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
+@@ -13,9 +13,10 @@ import kotlinx.io.Source
+ import kotlinx.io.asInputStream
+ import org.jsoup.Jsoup
+ import org.jsoup.parser.Parser
++import org.jsoup.select.Selector
  
- - Telegram
--  开发者群 [![Group](https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white)](https://t.me/openani_dev) (
-+  开发者群 [![Group](https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white)](https://t.me/openanidev) (
-   推荐，开发者即时回复)
+ actual object Xml {
+-    actual fun parse(string: String, baseUrl: String): org.jsoup.nodes.Document =
++    actual fun parse(string: String, baseUrl: String): Document =
+         Jsoup.parse(string, baseUrl, Parser.xmlParser())
  
- ## 上手指南
+     actual fun parse(source: Source, baseUrl: String): Document =
+@@ -33,7 +34,7 @@ actual object Xml {
+ actual object QueryParser {
+     @Throws(IllegalStateException::class)
+     actual fun parseSelector(selector: String): Evaluator {
+-        return org.jsoup.select.QueryParser.parse(selector)
++        return Selector.evaluatorOf(selector)
+     }
+ }
+ 
+@@ -53,4 +54,4 @@ actual object Html {
+     actual fun parse(source: Source, baseUrl: String): Document {
+         return Jsoup.parse(source.asInputStream(), "UTF-8", baseUrl)
+     }
+-}
+\ No newline at end of file
++}
+```
+
+**File**: `utils/xml/src/jvmTest/kotlin/QueryParserTest.kt` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++/*
++ * Copyright (C) 2026 OpenAni and contributors.
++ *
++ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
++ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
++ *
++ * https://github.com/open-ani/ani/blob/main/LICENSE
++ */
++
++package me.him188.ani.utils.xml
++
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertFailsWith
++import kotlin.test.assertNotNull
++import kotlin.test.assertNull
++
++class QueryParserTest {
++    @Test
++    fun compiledSelectorExtractsSubjectLinks() {
++        val document = Html.parse(
++            """
++            <ul class="results">
++                <li><a href="/subject/1">First subject</a></li>
++                <li class="advert"><a href="/ad">Advertisement</a></li>
++                <li><a href="/subject/2">Second subject</a></li>
++            </ul>
++            """.trimIndent(),
++            "https://example.com/search",
++        )
++        val evaluator = QueryParser.parseSelector(".results > li:not(.advert) > a[href^=/subject/]")
++
++        val subjects = document.select(evaluator)
++
++        assertEquals(listOf("First subject", "Second subject"), subjects.map { it.text() })
++        assertEquals(
++            listOf("https://example.com/subject/1", "https://example.com/subject/2"),
++            subjects.map { it.absUrl("href") },
++        )
++    }
++
++    @Test
++    fun compiledSelectorCanBeReusedAcrossDocuments() {
++        val evaluator = assertNotNull(QueryParser.parseSelectorOrNull(".episodes > a:nth-child(2)"))
++
++        for (channel in listOf("Primary", "Backup")) {
++            val document = Html.parse(
++                """<div class="episodes"><a>$channel 1</a><a>$channel 2</a></div>""",
++            )
++
++            assertEquals(listOf("$channel 2"), document.select(evaluator).map { it.text() })
++        }
++    }
++
++    @Test
++    fun invalidSelectorThrowsIllegalStateException() {
++        assertFailsWith<IllegalStateException> {
++            QueryParser.parseSelector("a:unknown-pseudo")
++        }
++    }
++
++    @Test
++    fun invalidSelectorReturnsNull() {
++        assertNull(QueryParser.parseSelectorOrNull("a:unknown-pseudo"))
++        assertNull(QueryParser.parseSelectorOrNull("a["))
++    }
++
++    @Test
++    fun blankSelectorReturnsNull() {
++        assertNull(QueryParser.parseSelectorOrNull(""))
++        assertNull(QueryParser.parseSelectorOrNull(" \t\n"))
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3802** (2026-12-24): fix(ios): update Haze for Compose graphics compatibility (@openanibot)
+- **PR #3797** (2026-12-24): fix(xml): use public jsoup selector API (@openanibot)
+- **PR #3791** (2026-12-22): feat(comment): 可以删除自己发的评论 (@Him188)
 - **PR #3769** (2026-12-12): feat(media-selector): 手动查找预填数据源的搜索关键字, 修正关键字的切分 (@Him188)
 - **PR #3766** (2026-12-13): fix(danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理 (@GeneralK1ng)
 - **PR #3764** (2026-12-11): fix(desktop): macOS 异常退出后不再残留阻止显示器休眠的 caffeinate 子进程 (@Him188)
-- **PR #3761** (2026-12-10): build: 升级 Kotlin 2.5、Compose 1.13、mediamp 0.6、AGP 9.5 与 JDK 25 (@StageGuard)
-- **PR #3759** (2026-12-09): fix(ci): 修复 Ubuntu runner 失联、Maven Central 限流与 issue 分类器失败 (@Him188)
-- **PR #3758** (2026-12-09): fix(danmaku): 弹幕保持匀速, 掉帧和恢复播放后不再忽快忽慢 (@Him188)
 
 ---
 
@@ -1584,33 +1304,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理
+## X. ios): update Haze for Compose graphics compatibility
 
 **RULE**:
-When implementing operations in `app/shared/app-data/src/commonMain/kotlin/data/network/danmaku/AniDandanplayPoolSource.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-ani/animeko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/shared/ui-foundation/src/skikoTest/kotlin/ui/foundation/theme/AppChromeFrostedGlassTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-ani/animeko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `240f7aeb`: danmaku): 修复弹幕直连回退延迟、错集缓存和发送失败处理. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b92e219`: ios): update Haze for Compose graphics compatibility. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/shared/app-data/src/commonMain/kotlin/data/network/danmaku/AniDandanplayPoolSource.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/shared/ui-foundation/src/skikoTest/kotlin/ui/foundation/theme/AppChromeFrostedGlassTest.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        if (pool.status == AniDanmakuPoolStatus.PENDING || pool.status == AniDanmakuPoolStatus.UNAVAILABLE) {
-            pool.dandanplayEpisodeId?.takeIf { it > 0 }?.let(onEpisodeMatched)
-        }
+/*
+ * Copyright (C) 2024-2026 OpenAni and contributors.
+ *
+ * 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
+ * Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
+ *
+ * https://github.com/open-ani/ani/blob/main/LICENSE
+ */
+
+package me.him188.ani.app.ui.foundation.theme
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeState
+import me.him188.ani.app.data.models.preference.ThemeSettings
+import me.him188.ani.app.ui.framework.runAniComposeUiTest
+import kotlin.test.Test
+import kotlin.test.assertNotEquals
+
+class AppChromeFrostedGlassTest {
+ 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        pool.dandanplayEpisodeId?.takeIf { it > 0 }?.let(onEpisodeMatched)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `240f7aeb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b92e219` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

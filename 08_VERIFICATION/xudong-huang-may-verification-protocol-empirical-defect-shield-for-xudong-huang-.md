@@ -4,22 +4,22 @@
 {
   "source_repository": "Xudong-Huang/may",
   "source_url": "https://github.com/Xudong-Huang/may",
-  "source_version": "9554a86b",
+  "source_version": "5cd2da14",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T03:21:39.792Z",
+  "timestamp": "2026-12-24T16:10:52.605Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xudong-huang-may",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Xudong-Huang/may](https://github.com/Xudong-Huang/may) (Revision: `9554a86b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T03:21:39.792Z`  
+> **Provenance**: Harvested from [Xudong-Huang/may](https://github.com/Xudong-Huang/may) (Revision: `5cd2da14`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T16:10:52.605Z`  
 > **Learning ID**: `learn-github-xudong-huang-may`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Xudong-Huang/may` (Commit: `9554a86b`)
+- **Target Repository**: `Xudong-Huang/may` (Commit: `5cd2da14`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T03:21:36.630Z  
+> **Harvest Timestamp**: 2026-12-24T16:10:50.320Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2071,440 +2071,256 @@ impl<T> Queue<T> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `77b574a7` (2026-12-21)
-**Commit Message**: fix(queue): address 0.3.0 review findings
+### Incident Patch 1: `ca9cf14f` (2026-12-22)
+**Commit Message**: test: run concurrent-resume race tests on a dedicated thread
 
-- Replace AtomicOption's boxed AtomicCell fallback with AtomicPtr and
-  release boxed values in Drop, preserving pointer provenance for
-  strict-provenance Miri while staying lock-free
-- Make spmc::Local drop check emptiness without popping an entry
-- Accumulate mpsc/spmc bench sums in u64 to avoid 32-bit overflow
-- Fix mpsc_list_v1 link-bit constants/comment
-- Document mpsc legacy/ring ABA caveats in public module docs
+Builder::id is only a placement hint. With work stealing enabled the
+coroutine could be stolen by the handle's shard worker, where the
+blocking post-submit hook kept the IOCP/io_uring completion from being
+processed, flaking the regression tests with observed == 0.
+
+Run the first resume (and therefore subscribe) via spawn_local on a
+dedicated OS thread, leaving the coroutine suspended for the shard
+worker to resume on completion.
 
 **File**: `CHANGES.md` (modified, +1/-0)
 ```diff
 @@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Fixed
- 
-+- fix `may_queue`'s `AtomicOption` boxed fallback to store the boxed value behind an `AtomicPtr` instead of `AtomicCell<Option<Box<T>>>`, preserving pointer provenance for strict-provenance Miri while staying lock-free, and make `spmc::Local` drop check emptiness without popping an entry; also fix 32-bit overflow in `may_queue`'s nightly bench tests
  - fix a Windows io busy loop when an IOCP completion resumes the coroutine before `subscribe` returns: waiters are no longer moved out of their stack slot in `done` and drop their `DelayDrop` guard first, so the concurrent guard drop is observed instead of spinning in `yield_now`; add a deterministic regression test for the concurrent-resume race
  - apply the same waiter-race fix to the Linux `io_uring` adapters (keep waiters in place across `done` and drop `DelayDrop` first), covering cross-shard submissions from the plain-thread/proxy and timer-thread paths; add a matching concurrent-resume regression test
- - treat the generator's forced unwind of a dropped suspended coroutine as a coroutine cancellation, so the stack-local guards it drops do not poison the sync primitives (the existing `generator = "0.8.12"` requirement picks up the generator behavior automatically)
-```
-
-**File**: `docs/queue_handoff.md` (modified, +6/-4)
-```diff
-@@ -464,10 +464,12 @@ intentionally changing public `BLOCK_SIZE`.
-    and documented in `TAIL_SWITCH`/`HEAD_SWITCH`). If strict soundness is
-    required, revisit 64-bit `Index`/`AtomicIndex` (`AtomicU64` where
-    available) or `portable-atomic`; see rejected approaches.
--5. **Full Miri**: `cargo +nightly miri test -p may_queue` still fails on the
--   pre-existing `atomic_option::tests::boxed_concurrent_hand_off` Miri issue
--   (unrelated). Targeted mpsc/spmc wrap and stress tests pass (see
--   commands below).
-+5. **Full Miri**: the boxed `AtomicOption` fallback now stores the boxed value
-+   behind an `AtomicPtr`, preserving pointer provenance, so the pre-existing
-+   `atomic_option::tests::boxed_concurrent_hand_off` Miri failure is fixed;
-+   `cargo +nightly miri test -p may_queue --lib` and
-+   `cargo +nightly miri test -p may_queue --test block_alloc_stack` pass.
-+   Targeted mpsc/spmc wrap and stress tests also pass (see commands below).
- 6. **`mpsc_list_v1.rs`** remains untouched and was not reviewed for
-    ABA/reclamation issues in this pass; `mpsc_list.rs` was removed.
- 7. **Minor docs**: `mpsc::Queue::len` doc could note approximate under
-```
-
-**File**: `may_queue/CHANGES.md` (modified, +13/-0)
-```diff
-@@ -5,6 +5,19 @@ All notable changes to `may_queue` will be documented in this file.
- The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- 
-+## [Unreleased]
-+
-+### Changed
-+
-+- Clarify the `mpsc` module and backend docs on the 64-bit packed-pointer provenance/ABA caveat and the non-64-bit theoretical index-wrap ABA window
-+- Fix the `mpsc_list_v1` reference/link-bit comment and name the link-bit and reference-count mask constants explicitly
-+
-+### Fixed
-+
-+- Use an `AtomicPtr` for `AtomicOption`'s boxed fallback instead of `AtomicCell<Option<Box<T>>>`, preserving pointer provenance so the concurrent hand-off passes under strict-provenance Miri while remaining lock-free, and drop any boxed value in `AtomicOption::drop`
-+- Make dropping a non-empty `spmc::Local` panic without popping and dropping one queued entry first
-+- Accumulate popped values in `u64` in the `mpsc`/`spmc` nightly bench tests so they do not overflow `usize` on 32-bit targets
-+
- ## [0.3.0] - 2026-12-21
- 
- Breaking release. Redesigns `mpsc`/`spmc` for ABA-free safety, adds split
-```
-
-**File**: `may_queue/src/atomic_option.rs` (modified, +73/-20)
-```diff
-@@ -1,31 +1,30 @@
- use crossbeam_utils::atomic::AtomicCell;
--
--// the boxed fallback must itself be lock-free, otherwise it would serialize
--// through `AtomicCell`'s process-wide sharded lock just like the inline path
--const _: () = assert!(AtomicCell::<Option<Box<()>>>::is_lock_free());
-+use std::ptr;
-+use std::sync::atomic::{AtomicPtr, Ordering};
- 
- /// A minimal atomic `Option<T>`.
- ///
- /// Used by `may`'s synchronization primitives as a single-slot hand-off, and
- /// by the mpsc list as the node value slot. When `Option<T>` fits
- /// `AtomicCell`'s atomic path the value is stored inline and the cell is
--/// lock-free. Otherwise the value is boxed, so the cell stores a pointer and
-+/// lock-free. Otherwise the value is boxed behind an `AtomicPtr`, so the slot
- /// is still lock-free instead of falling back to `AtomicCell`'s process-wide
--/// sharded lock. The boxed path pays one allocation per stored value; it is
--/// only reached by the instantiations whose value is too big for an atomic
-+/// sharded lock, and the pointer keeps its provenance instead of being
-+/// transmuted through an integer atomic (which strict-provenance tools such
-+/// as Miri reject). The boxed path pays one allocation per stored value; it
-+/// is only reached by the instantiations whose value is too big for an atomic
- /// word (coroutine result packets, panic payloads and oversized queue values).
- ///
--/// The operations carry the backing `AtomicCell`'s orderings: `store` is a
--/// release store and `swap`/`take` are acq-rel read-modify-writes. They are
--/// not sequentially consistent, so a two-sided handshake that must not let
--/// each side miss the other (the io `wait`/`io_flag` handshake, for example)
--/// pairs its operations with a `fence(SeqCst)` on both sides.
-+/// The operations carry the backing atomics' orderings: `store` is a release
-+/// store and `swap`/`take` are acq-rel read-modify-writes. They are not
-+/// sequentially consistent, so a two-sided handshake that must not let each
-+/// side miss the other (the io `wait`/`io_flag` handshake, for example) pairs
-+/// its operations with a `fence(SeqCst)` on both sides.
- pub struct AtomicOption<T> {
-     /// The inline, lock-free slot used when `Option<T>` fits an atomic word.
-     cell: AtomicCell<Option<T>>,
--    /// The pointer-sized fallback used otherwise; `Option<Box<T>>` is always
--    /// lock-free.
--    boxed: AtomicCell<Option<Box<T>>>,
-+    /// The pointer-sized fallback used otherwise.
-+    boxed: AtomicPtr<T>,
- }
- 
- impl<T> AtomicOption<T> {
-@@ -38,7 +37,7 @@ impl<T> AtomicOption<T> {
-     pub const fn none() -> AtomicOption<T> {
-         AtomicOption {
-             cell: AtomicCell::new(None),
--            boxed: AtomicCell::new(None),
-+            boxed: AtomicPtr::new(ptr::null_mut()),
-         }
-     }
- 
-@@ -57,7 +56,11 @@ impl<T> AtomicOption<T> {
-         if Self::DIRECT_ATOMIC {
-             self.cell.store(Some(t));
-         } else {
--            self.boxed.store(Some(Box::new(t)));
-+            let new = Box::into_raw(Box::new(t));
-+            let old = self.boxed.swap(new, Ordering::AcqRel);
-+            if !old.is_null() {
-+                drop(unsafe { Box::from_raw(old) });
-+            }
-         }
-     }
- 
-@@ -67,7 +70,12 @@ impl<T> AtomicOption<T> {
-         if Self::DIRECT_ATOMIC {
-             self.cell.take()
-         } else {
--            self.boxed.take().map(|boxed| *boxed)
-+            let old = self.boxed.swap(ptr::null_mut(), Ordering::AcqRel);
-+            if old.is_null() {
-+                None
-+            } else {
-+                Some(unsafe { *Box::from_raw(old) })
-+            }
-         }
-     }
- 
-@@ -77,7 +85,13 @@ impl<T> AtomicOption<T> {
-         if Self::DIRECT_ATOMIC {
-             self.cell.swap(Some(t))
-         } else {
--            self.boxed.swap(Some(Box::new(t))).map(|boxed| *boxed)
-+            let new = Box::into_raw(Box::new(t));
-+            let old = self.boxed.swap(new, Ordering::AcqRel);
-+            if old.is_null() {
-+                None
-+            } else {
-+                Some(unsafe { *Box::from_raw(old) })
-+            }
-         }
-     }
- 
-@@ -87,7 +101,19 @@ impl<T> AtomicOption<T> {
-         if Self::DIRECT_ATOMIC {
-             self.cell.store(None);
-         } else {
--            self.boxed.store(None);
-+            let old = self.boxed.swap(ptr::null_mut(), Ordering::AcqRel);
-+            if !old.is_null() {
-+                drop(unsafe { Box::from_raw(old) });
-+            }
-+        }
-+    }
-+}
-+
-+impl<T> Drop for AtomicOption<T> {
-+    fn drop(&mut self) {
-+        let old = *self.boxed.get_mut();
-+        if !old.is_null() {
-+            drop(unsafe { Box::from_raw(old) });
-         }
-     }
- }
-@@ -157,6 +183,33 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn boxed_drop_releases_value() {
-+        let drops = Arc::new(AtomicUsize::new(0));
-+        let slot = AtomicOption::some(Tracked {
-+            tag: 1,
-+            drops: drops.clone(),
-+            _pad: 0,
-+        
-```
-
-**File**: `may_queue/src/mpsc/legacy.rs` (modified, +3/-2)
-```diff
-@@ -208,8 +208,9 @@ struct Tail<T> {
- 
- /// An unbounded multi-producer, single-consumer queue.
- ///
--/// On 64-bit targets this uses the original packed-pointer tail algorithm
--/// (see the backend source for the accepted provenance/ABA caveats).
-+/// On 64-bit targets this uses the original packed-pointer tail algorithm;
-+/// see the [`mpsc`](super) module documentation for the accepted
-+/// provenance/ABA caveats.
- #[derive(Debug)]
- pub struct Queue<T> {
-     // -----------------------------------------
-```
-
-**File**: `may_queue/src/mpsc/mod.rs` (modified, +20/-12)
-```diff
-@@ -3,10 +3,18 @@
- //! Two backends are selected by pointer width:
- //!
- //! * 64-bit targets use the original packed-pointer tail algorithm
--//!   (`legacy`), the fastest measured implementation; its provenance and ABA
--//!   caveats are documented in the backend source.
-+//!   (`legacy`), the fastest measured implementation. The tail packs a block
-+//!   pointer and slot id into one atomic word; a stalled producer can observe
-+//!   pointer ABA if a freed block address is reused at the same slot id.
-+//!   Hardware behaves correctly because the packed word encodes the full
-+//!   position, while strict-provenance tools such as Miri may report the
-+//!   recycled pointer. `len`/`is_empty`/`peek` use a separate block-start
-+//!   atomic and never dereference a block loaded from the packed tail.
- //! * Other targets use the ring-index plus block-hint algorithm (`ring`),
--//!   which only needs `usize` atomics and avoids pointer packing.
-+//!   which only needs `usize` atomics and avoids pointer packing. Its index
-+//!   wraps every ~2^31 pushes on 32-bit; a thread stalled across a full cycle
-+//!   could revisit a block pointer, the same theoretical ABA window crossbeam
-+//!   accepts on its `usize` fallback.
- 
- #[cfg(target_pointer_width = "64")]
- mod legacy;
-@@ -577,7 +585,7 @@ mod test {
-             let total_work: usize = if cfg!(miri) { 200 } else { 1_000_000 };
-             // create worker threads that generate mono increasing index
-             // in other thread the value should be still 100
--            let mut total = 0;
-+            let mut total = 0u64;
- 
-             thread::scope(|s| {
-                 let threads = 20;
-@@ -593,12 +601,12 @@ mod test {
-                 }
-                 s.spawn(|| {
-                     for _ in 0..total_work {
--                        total += q.block_pop();
-+                        total += q.block_pop() as u64;
-                     }
-                 });
-             });
-             assert!(q.is_empty());
--            assert_eq!(total, (0..total_work).sum::<usize>());
-+            assert_eq!(total, (0..total_work as u64).sum::<u64>());
-         });
-     }
- 
-@@ -609,7 +617,7 @@ mod test {
-             let total_work: usize = if cfg!(miri) { 200 } else { 1_000_000 };
-             // create worker threads that generate mono increasing index
-             // in other thread the value should be still 100
--            let mut total = 0;
-+            let mut total = 0u64;
- 
-             thread::scope(|s| {
-                 let threads = 20;
-@@ -625,12 +633,12 @@ mod test {
-                 }
-                 s.spawn(|| {
-                     for _i in 0..total_work {
--                        total += q.block_pop();
-+                        total += q.block_pop() as u64;
-                     }
-                 });
-             });
-             assert!(q.is_empty());
--            assert_eq!(total, (0..total_work).sum::<usize>());
-+            assert_eq!(total, (0..total_work as u64).sum::<u64>());
-         });
-     }
- 
-@@ -667,7 +675,7 @@ mod test {
-             let total_work: usize = if cfg!(miri) { 200 } else { 1_000_000 };
-             // create worker threads that generate mono increasing index
-             // in other thread the value should be still 100
--            let mut total = 0;
-+            let mut total = 0u64;
- 
-             thread::scope(|s| {
-                 let threads = 20;
-@@ -688,13 +696,13 @@ mod test {
-                         let v = unsafe { q.bulk_pop() };
-                         size += v.len();
-                         for data in v {
--                            total += data;
-+                            total += data as u64;
-                         }
-                     }
-                 });
-             });
-             assert!(q.is_empty());
--            assert_eq!(total, (0..total_work).sum::<usize>());
-+            assert_eq!(total, (0..total_work as u64).sum::<u64>());
-         });
-     }
- }
-```
-
-**File**: `may_queue/src/mpsc/ring.rs` (modified, +5/-1)
-```diff
-@@ -189,7 +189,11 @@ struct Tail<T> {
-     block: CachePadded<AtomicPtr<BlockNode<T>>>,
- }
- 
--/// mpsc unbounded queue
-+/// An unbounded multi-producer, single-consumer queue.
-+///
-+/// On non-64-bit targets this uses the ring-index plus block-hint algorithm;
-+/// see the [`mpsc`](super) module documentation for the theoretical
-+/// index-wrap ABA caveat.
- #[derive(Debug)]
- pub struct Queue<T> {
-     // -----------------------------------------
-```
-
-**File**: `may_queue/src/mpsc_list_v1.rs` (modified, +6/-4)
-```diff
-@@ -17,9 +17,11 @@ struct Node<T> {
-     value: AtomicOption<T>,
-     refs: AtomicUsize,
- }
--// linked bit is MSB, ref count is 2 for handle and list
--const REF_INIT: usize = 0x1000_0002;
--const REF_COUNT_MASK: usize = 0x0FFF_FFFF;
-+// bit 28 is the linked bit; the low 28 bits hold the ref count, initially 2
-+// for the handle and the list
-+const LINK_BIT: usize = 0x1000_0000;
-+const REF_COUNT_MASK: usize = LINK_BIT - 1;
-+const REF_INIT: usize = LINK_BIT | 2;
- 
- impl<T> Node<T> {
-     fn new(v: Option<T>) -> *mut Node<T> {
-@@ -37,7 +39,7 @@ impl<T> Node<T> {
-     /// true if the value was not taken out permanently yet
-     #[inline]
-     fn is_linked(&self) -> bool {
--        self.refs.load(Ordering::Acquire) & !REF_COUNT_MASK != 0
-+        self.refs.load(Ordering::Acquire) & LINK_BIT != 0
-     }
- 
-     /// Takes the value out of the node.
-```
-
----
-
-### Incident Patch 2: `03164ea0` (2026-12-21)
-**Commit Message**: fix(queue): keep legacy mpsc tail block_start monotonic
-
-**File**: `docs/queue_handoff.md` (modified, +6/-3)
-```diff
-@@ -17,9 +17,12 @@ two backends selected by pointer width:
-   publishes the current tail block's start index (stored after the tail
-   pointer store at a block handoff), so `push_index` — and therefore safe
-   `len`/`is_empty`/`peek` from any thread — never dereferences a stale
--  packed-tail block snapshot. The accepted provenance/tail-ABA caveats of the
--  original algorithm remain (see the "Findings" and "Rejected approaches"
--  sections below).
-+  packed-tail block snapshot. `block_start` is updated with `fetch_max` after
-+  the tail pointer store so a producer delayed at a boundary handoff cannot
-+  regress it to an older block start after another producer has already
-+  filled the new block and published the following start. The accepted
-+  provenance/tail-ABA caveats of the original algorithm remain (see the
-+  "Findings" and "Rejected approaches" sections below).
- - `mpsc/ring.rs` (`cfg(not(target_pointer_width = "64"))`): the ring-index +
-   block-hint algorithm described below, unchanged. Its wrap-specific tests
-   (`index_wrap`, `drop_drops_every_value_once_across_wrap`) now live under
-```
-
-**File**: `may_queue/src/mpsc/legacy.rs` (modified, +10/-3)
-```diff
-@@ -197,8 +197,9 @@ impl<T> Head<T> {
- 
- /// Multi-producer tail position. `ptr` is the packed `(block | id)` word with
- /// `TAIL_SWITCH` set while the last-slot producer moves to the next block.
--/// `block_start` mirrors the current tail block's start index so `push_index`
--/// can be computed without dereferencing a block snapshot.
-+/// `block_start` tracks the current tail block's start index monotonically
-+/// (updated with `fetch_max` at handoffs) so `push_index` can be computed
-+/// without dereferencing a block snapshot.
- #[derive(Debug)]
- struct Tail<T> {
-     ptr: AtomicPtr<BlockNode<T>>,
-@@ -307,7 +308,13 @@ impl<T> Queue<T> {
-                         // `block_start` before `ptr`, so a reader that sees
-                         // this start must also see the new (id 0) tail and
-                         // can never pair the new start with the old id 63.
--                        self.tail.block_start.store(next_start, Ordering::Release);
-+                        // Use `fetch_max`: another producer can fill the new
-+                        // tail block and publish the next start before this
-+                        // delayed producer stores here, which must not regress
-+                        // `block_start` to an older block.
-+                        self.tail
-+                            .block_start
-+                            .fetch_max(next_start, Ordering::AcqRel);
-                     }
-                     return;
-                 }
-```
-
----
-
-### Incident Patch 3: `9554a86b` (2026-12-21)
-**Commit Message**: docs(changelog): fix generator version to 0.8.17
-
-**File**: `CHANGES.md` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - apply the same waiter-race fix to the Linux `io_uring` adapters (keep waiters in place across `done` and drop `DelayDrop` first), covering cross-shard submissions from the plain-thread/proxy and timer-thread paths; add a matching concurrent-resume regression test
++- fix the Windows and Linux `io_uring` concurrent-resume regression tests to run `subscribe` on a dedicated thread, since `Builder::id` is only a placement hint and work stealing could move the coroutine onto the shard worker, where the blocking test hook kept the completion from being processed
  - treat the generator's forced unwind of a dropped suspended coroutine as a coroutine cancellation, so the stack-local guards it drops do not poison the sync primitives (the existing `generator = "0.8.12"` requirement picks up the generator behavior automatically)
  - detect a coroutine stack overflow from the `StackErr` the coroutine ended with, so the process always exits with `stack overflow detected`; the stack usage sample alone missed overflows whose frames did not write the bottom of the stack, and the process kept running with an abandoned coroutine
--- update `generator` to 0.8.16 and detect stack overflows solely with `Generator::is_overflowed`, dropping the stack usage sample check, so a body that panics with `StackErr` is not mistaken for an overflow; stack usage is now only queried for the debug print, not on every coroutine completion; run the stack-overflow test on Windows as well
-+- update `generator` to 0.8.17 and detect stack overflows solely with `Generator::is_overflowed`, dropping the stack usage sample check, so a body that panics with `StackErr` is not mistaken for an overflow; stack usage is now only queried for the debug print, not on every coroutine completion; run the stack-overflow test on Windows as well
+ - update `generator` to 0.8.17 and detect stack overflows solely with `Generator::is_overflowed`, dropping the stack usage sample check, so a body that panics with `StackErr` is not mistaken for an overflow; stack usage is now only queried for the debug print, not on every coroutine completion; run the stack-overflow test on Windows as well
+```
+
+**File**: `src/io/sys/linux_uring/net/socket_read.rs` (modified, +35/-25)
+```diff
+@@ -142,29 +142,39 @@ mod tests {
+         *AFTER_SUBMIT_HOOK.lock().unwrap_or_else(|e| e.into_inner()) = Some(hook);
  
- ## [0.3.53] - 2026-12-02
+         let (result_tx, result_rx) = mpsc::channel();
+-        let handle = unsafe {
+-            crate::coroutine::Builder::new().id(0).spawn(move || {
+-                let io = CoIo::new(sock).unwrap();
+-                let mut buf = [0u8; 4];
+-                let res = {
+-                    let mut reader = SocketRead::new(
+-                        &io,
+-                        &mut buf,
+-                        #[cfg(feature = "io_timeout")]
+-                        None,
+-                    );
+-                    // Put the request on worker 1's ring so worker 0, which is
+-                    // running `subscribe`, is not the shard owner.
+-                    Arc::get_mut(&mut reader.event_data)
+-                        .expect("unique request")
+-                        .shard = 1;
+-                    yield_with_io(&reader, reader.is_coroutine);
+-                    reader.done()
+-                };
+-                let _ = result_tx.send(res.map(|n| (n, buf)));
+-            })
+-        }
+-        .unwrap();
++        // Run `subscribe` on a dedicated thread instead of a scheduler worker.
++        // `Builder::id` is only a placement hint: with work stealing the
++        // coroutine can end up on the shard worker, where the blocking hook
++        // would keep that worker from processing the completion. `spawn_local`
++        // runs the first resume (and therefore `subscribe`) on this thread and
++        // leaves the coroutine suspended for the shard worker to resume on
++        // completion.
++        let submitter = std::thread::spawn(move || {
++            let handle = unsafe {
++                crate::coroutine::Builder::new().spawn_local(move || {
++                    let io = CoIo::new(sock).unwrap();
++                    let mut buf = [0u8; 4];
++                    let res = {
++                        let mut reader = SocketRead::new(
++                            &io,
++                            &mut buf,
++                            #[cfg(feature = "io_timeout")]
++                            None,
++                        );
++                        // Put the request on worker 1's ring so the shard
++                        // owner is not the thread running `subscribe`.
++                        Arc::get_mut(&mut reader.event_data)
++                            .expect("unique request")
++                            .shard = 1;
++                        yield_with_io(&reader, reader.is_coroutine);
++                        reader.done()
++                    };
++                    let _ = result_tx.send(res.map(|n| (n, buf)));
++                })
++            }
++            .unwrap();
++            handle.join().unwrap();
++        });
  
+         let addr = addr_rx
+             .recv_timeout(Duration::from_secs(5))
+@@ -179,7 +189,7 @@ mod tests {
+         }
+         let observed = test_probe::WAIT_OBSERVED.load(Ordering::Acquire);
+ 
+-        // Release the submitting worker so its guard can drop.
++        // Release the submitting thread so its guard can drop.
+         let _ = release_tx.send(());
+         test_probe::WATCH_ADDR.store(0, Ordering::Release);
+         assert_eq!(
+@@ -194,7 +204,7 @@ mod tests {
+         assert_eq!(n, 4);
+         assert_eq!(&buf[..n], b"test");
+         test_probe::WAIT_OBSERVED.store(0, Ordering::Release);
+-        handle.join().unwrap();
++        submitter.join().unwrap();
+         drop(peer);
+     }
+ }
+```
+
+**File**: `src/io/sys/windows/pipe/pipe_read.rs` (modified, +17/-24)
+```diff
+@@ -99,12 +99,10 @@ impl EventSource for PipeRead<'_> {
+ mod tests {
+     use super::*;
+     use crate::io::CoIo;
+-    use crate::scheduler::get_scheduler;
+     use crate::sync::delay_drop::test_probe;
+     use std::fs::OpenOptions;
+     use std::io::Read;
+     use std::os::windows::fs::OpenOptionsExt;
+-    use std::os::windows::io::AsRawHandle;
+     use std::sync::atomic::Ordering;
+     use std::sync::mpsc;
+     use std::time::{Duration, Instant};
+@@ -113,17 +111,11 @@ mod tests {
+     /// Regression test for the concurrent-resume race.
+     ///
+     /// An IOCP completion is handled by the handle's shard worker, which may
+-    /// resume the coroutine while the submitting worker is still inside
++    /// resume the coroutine while the submitting thread is still inside
+     /// `subscribe`. The resumed coroutine must wait in `DelayDrop::wait` for
+     /// the guard on the waiter's original address, not on a moved copy.
+     #[test]
+     fn concurrent_resume_waits_for_subscribe_guard() {
+-        let workers = get_scheduler().workers;
+-        if workers < 2 {
+-            eprintln!("skipping concurrent resume test: need at least 2 workers");
+-            return;
+-        }
+-
+         let dir = tempfile::tempdir().unwrap();
+         let path = dir.path().join("race.bin");
+         std::fs::write(&path, b"test").unwrap();
+@@ -134,13 +126,6 @@ mod tests {
+             .open(&path)
+             .unwrap();
+ 
+-        // The completion is processed by the handle's shard worker. Run the
+-        // coroutine on a different worker so `subscribe` and the completion
+-        // can race.
+-        let raw = file.as_raw_handle() as usize;
+-        let shard = (raw >> 2) % workers;
+-        let submit_worker = (shard + 1) % workers;
+-
+         test_probe::WATCH_ADDR.store(0, Ordering::Release);
+         test_probe::WAIT_OBSERVED.store(0, Ordering::Release);
+ 
+@@ -154,17 +139,25 @@ mod tests {
+         *AFTER_SUBMIT_HOOK.lock().unwrap_or_else(|e| e.into_inner()) = Some(hook);
+ 
+         let (result_tx, result_rx) = mpsc::channel();
+-        let handle = unsafe {
+-            crate::coroutine::Builder::new()
+-                .id(submit_worker)
+-                .spawn(move || {
++        // Run `subscribe` on a dedicated thread instead of a scheduler worker.
++        // `Builder::id` is only a placement hint: with work stealing the
++        // coroutine can end up on the handle's shard worker, where the
++        // blocking hook would keep that worker from processing the
++        // completion. `spawn_local` runs the first resume (and therefore
++        // `subscribe`) on this thread and leaves the coroutine suspended for
++        // the shard worker to resume on completion.
++        let submitter = std::thread::spawn(move || {
++            let handle = unsafe {
++                crate::coroutine::Builder::new().spawn_local(move || {
+                     let mut io = CoIo::new(file).unwrap();
+                     let mut buf = [0u8; 4];
+                     let res = io.read(&mut buf).map(|n| (n, buf));
+                     let _ = result_tx.send(res);
+                 })
+-        }
+-        .unwrap();
++            }
++            .unwrap();
++            handle.join().unwrap();
++        });
+ 
+         let addr = addr_rx
+             .recv_timeout(Duration::from_secs(5))
+@@ -179,7 +172,7 @@ mod tests {
+         }
+         let observed = test_probe::WAIT_OBSERVED.load(Ordering::Acquire);
+ 
+-        // Release the submitting worker so its guard can drop.
++        // Release the submitting thread so its guard can drop.
+         let _ = release_tx.send(());
+         test_probe::WATCH_ADDR.store(0, Ordering::Release);
+         assert_eq!(
+@@ -194,6 +187,6 @@ mod tests {
+         assert_eq!(n, 4);
+         assert_eq!(&buf[..n], b"test");
+         test_probe::WAIT_OBSERVED.store(0, Ordering::Release);
+-        handle.join().unwrap();
++        submitter.join().unwrap();
+     }
+ }
+```
+
+---
+
+### Incident Patch 2: `5cd2da14` (2026-12-23)
+**Commit Message**: build: drop num_cpus in favor of std::thread::available_parallelism
+
+**File**: `CHANGES.md` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Changed
+ 
++- use `std::thread::available_parallelism` for the default worker count (falling back to 1 on error) and drop the `num_cpus` dependency
+ - simplify the sync `Mutex`/`RwLock` waiter handling by sharing the FIFO wait queue and waiter-side cancel hand-off, and drop the redundant `OnceLock` around the mutex waiter queue (internal cleanup, no API change)
+ - simplify the `spsc` channel's waiter handling by reusing the shared `sync::Blocker` parker and a unified `recv` wait loop instead of the private tagged-pointer blocker and wait-source event types (internal cleanup, no API change)
+ - share the waiter submit helpers across the unix, Linux `io_uring` and Windows I/O adapters and simplify the UDS/pipe adapters on top of them (internal cleanup, no API change)
+```
+
+**File**: `Cargo.toml` (modified, +0/-1)
+```diff
+@@ -25,7 +25,6 @@ features = ["io_uring"]
+ 
+ [dependencies]
+ log = "0.4"
+-num_cpus = "1"
+ smallvec = "1"
+ crossbeam = "0.8"
+ generator = "0.8.17"
+```
+
+**File**: `src/config.rs` (modified, +3/-1)
+```diff
+@@ -61,7 +61,9 @@ impl Config {
+         if workers != 0 {
+             workers
+         } else {
+-            let num = num_cpus::get();
++            let num = std::thread::available_parallelism()
++                .map(|n| n.get())
++                .unwrap_or(1);
+             WORKERS.store(num, Ordering::Relaxed);
+             num
+         }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2533,13 +2349,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. queue): address 0.3.0 review findings
+## X. test: run concurrent-resume race tests on a dedicated thread
 
 **RULE**:
 When implementing operations in `CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `77b574a7`: queue): address 0.3.0 review findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ca9cf14f`: test: run concurrent-resume race tests on a dedicated thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.md`.
@@ -2547,7 +2363,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- fix `may_queue`'s `AtomicOption` boxed fallback to store the boxed value behind an `AtomicPtr` instead of `AtomicCell<Option<Box<T>>>`, preserving pointer provenance for strict-provenance Miri while staying lock-free, and make `spmc::Local` drop check emptiness without popping an entry; also fix 32-bit overflow in `may_queue`'s nightly bench tests
+- fix the Windows and Linux `io_uring` concurrent-resume regression tests to run `subscribe` on a dedicated thread, since `Builder::id` is only a placement hint and work stealing could move the coroutine onto the shard worker, where the blocking test hook kept the completion from being processed
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2557,7 +2373,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `77b574a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ca9cf14f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
