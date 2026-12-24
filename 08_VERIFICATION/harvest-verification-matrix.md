@@ -21650,3 +21650,8 @@
 | `CYCLE-20261224-G440` | `2026-12-24T19:56:54.096Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15797` | Yes (`5a68ad7b...`) |
 | `CYCLE-20261224-G5O2` | `2026-12-24T19:56:56.114Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15798` | Yes (`f355946e...`) |
 | `CYCLE-20261224-G83V` | `2026-12-24T19:56:59.275Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15799` | Yes (`608fa441...`) |
+| `CYCLE-20261224-19M4` | `2026-12-24T20:13:21.004Z` | `axoviq-ai/synthadoc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15800` | Yes (`48d430d8...`) |
+| `CYCLE-20261224-1BTS` | `2026-12-24T20:13:23.872Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | Yes (`2947728e...`) |
+| `CYCLE-20261224-1GZX` | `2026-12-24T20:13:30.573Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15801` | Yes (`f215c162...`) |
+| `CYCLE-20261224-1JN1` | `2026-12-24T20:13:33.997Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15802` | Yes (`36496734...`) |
+| `CYCLE-20261224-1O1E` | `2026-12-24T20:13:39.698Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15803` | Yes (`efa858ff...`) |

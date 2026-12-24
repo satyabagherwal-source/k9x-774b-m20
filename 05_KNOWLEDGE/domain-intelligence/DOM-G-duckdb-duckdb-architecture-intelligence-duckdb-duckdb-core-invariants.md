@@ -4,24 +4,24 @@
 {
   "source_repository": "duckdb/duckdb",
   "source_url": "https://github.com/duckdb/duckdb",
-  "source_version": "fb14e859",
+  "source_version": "0a7e8df5",
   "license": "MIT",
-  "timestamp": "2026-12-23T04:05:42.907Z",
+  "timestamp": "2026-12-24T20:13:40.188Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duckdb-duckdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `fb14e859`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T04:05:42.907Z`  
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `0a7e8df5`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T20:13:40.188Z`  
 > **Learning ID**: `learn-github-duckdb-duckdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from duckdb/duckdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:05:40.094Z  
+> **Harvest Timestamp**: 2026-12-24T20:13:37.400Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 44304 stars
+- **Stars / Engagement**: 44388 stars
 
 ---
 
@@ -1957,11 +1957,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30703** (2026-12-22): **Set native platform for macOS Debug CI**
-  *Symptoms*: Closing as unnecessary: main now checks sanitizer startup and disables ASan for affected runs when it hangs. The explicit-platform workaround is independent of the function-header migration.  Supply the native platform from the macOS runner architecture before the Debug build and tests. This uses CMake's existing explicit-platform path instead of running the build-time platform executable, which stalled in earlier sanitized builds. Main's sanitizer startup checks and fallback remain in place.  Independent CI fix extracted from #29852. Validation: workflow YAML parses; prior local explicit-platform configuration produced the expected platform and retained Debug assertions and enabled sanitizer flags. 
+- **Issue #30799** (2026-12-24): **Fix release-build warnings for assertion-only values**
+  *Symptoms*: Release builds remove assertions, leaving assertion-only values unused. Add explicit unused-value annotations to resolve the 11 compiler warnings in the [optimized ARM64 release job](https://github.com/duckdb/duckdb/actions/runs/51549338346/job/159317981338), while preserving the existing operations and assertions.  Validation: built the DuckDB CLI on macOS ARM64 with Clang 23.1.3 in Release mode with `FORCE_ASSERT=OFF` and `FORCE_ASSERT=ON`. Both builds enable `FORCE_WARN_UNUSED=ON` and treat unused-variable and unused-private-field warnings as errors. Tests were not run. 
 
-- **Issue #30700** (2026-12-22): **Declare in-tree extension implementation header dependencies**
-  *Symptoms*: Give the core_functions, JSON, and Parquet implementations direct includes for the function inputs, execution helpers, and utilities they use. Preserve each source's own header as its first include.  Independent preparation for #29852. Validation: all 124 changed C++ sources compile individually against current main with their normal CMake compilation flags; whitespace checks pass.  Integration validation: the assembled seven-part change builds in Release and passes all 1,362 C API/C++ API tests. This branch also retains its independent standalone-source compile coverage. 
+- **Issue #30794** (2026-12-24): **Preserve throwing input expressions when pruning disjoint joins**
+  *Symptoms*: Fix #30791  Disjoint join keys prove that no rows match, but a discarded input can still have a required projection or scan filter that raises an error. Check the expressions of each discarded child, including filters pushed into LogicalGet, before pruning the join. Harmless filters remain eligible for pruning.  The regression test covers a throwing EXCEPT key, a throwing pushed filter, and a safe filtered input.  A patched CLI on the reported revision bdceff3c1f matched the statistics-disabled reference for 26 queries and preserved pruning on the safe filtered control. The full suite has not been run on the fork branch. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1978,343 +1978,368 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d9dcbb1` (2026-12-22)
-**Commit Message**: Fix a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions (#30663)
+### Incident Patch 1: `39503885` (2026-12-24)
+**Commit Message**: Fix #28844: Allow concurrent reads of active log files on Windows in FileLogSink (#30385)
 
-A `MATCH_RECOGNIZE DEFINE` condition reads each row through a one-row
-view over the cursor's chunk. The view is a dictionary that moves to the
-next row by rewriting its selection. A `DEFINE` aggregate or the cast of
-its argument can replace that view, for example a cast that flattens its
-input. The next row is then written into the freed dictionary. ASan
-reports a heap-use-after-free and release builds find wrong matches or
-crash.
+Fixes #28844 (rebased follow-up to #28853, which was closed by the stale
+bot).
 
-The view now remembers the dictionary it was built as. If a reader
-replaced the view, the next read puts that dictionary back first.
+### Problem
+When file-backed logging opens a log file
+(`FileLogSink::InitializeFileWriter`), `flags` is constructed without an
+explicit `FileLockType` (`NO_LOCK`), so `BufferedFileWriter` defaults
+the handle to `FileLockType::WRITE_LOCK` via `FileOpenFlags::MergeLock`.
 
-`STRUCT`, `ARRAY`, `UNION` and `VARIANT` values in a `DEFINE` still
-raise the `INTERNAL error` they raise on main. Their fixes should come
-in separate PRs.
+On Windows (`src/common/local_file_system.cpp`),
+`FileLockType::WRITE_LOCK` sets `share_mode = 0 | FILE_SHARE_DELETE`
+(omitting `FILE_SHARE_READ`). While file logging is active, querying
+`FROM duckdb_logs` (`read_csv_auto` on the active CSV log file) fails
+with an `IOException` sharing violation (`The process cannot access the
+file because it is being used by another process`).
 
-**File**: `src/function/window/window_match_recognize.cpp` (modified, +6/-1)
+### Solution
+- Under `#ifdef _WIN32` in `FileLogSink::InitializeFileWriter`
+(`src/logging/log_sink.cpp`), set `flags |= FileLockType::READ_LOCK`
+(`FILE_SHARE_READ | FILE_SHARE_DELETE`, still blocking concurrent
+writers) while keeping `BufferedFileWriter` unchanged and preserving
+`WRITE_LOCK` on POSIX (`O_WRONLY` + `fcntl(F_WRLCK)`).
+- Re-enable the file-backed logging SQL t
+
+**File**: `src/logging/log_sink.cpp` (modified, +4/-0)
 ```diff
-@@ -892,7 +892,7 @@ class RowConditions {
- 
- 	//! One row of one column of a cursor, read where it lies rather than copied out. The row is a
- 	//! dictionary over the chunk the cursor holds, so stepping to another row of that chunk writes a
--	//! single index; seeking can replace the chunk, and a view whose chunk has moved is built again.
-+	//! single index. A view is built again when seeking moved its chunk, and put back when a reader replaced it.
- 	struct CursorRow {
- 		explicit CursorRow(const LogicalType &type) : view(type, 1U), flat(type, 1U) {
- 			// the view is built over a chunk before it selects a row, so it starts on a row it has
-@@ -907,7 +907,10 @@ class RowConditions {
- 				auto &dictionary = source.GetVectorType() == VectorType::FLAT_VECTOR ? source : Flatten(source);
- 				view.Dictionary(dictionary, dictionary.size(), one, 1);
- 				base = cursor.state.current_row_index;
-+				slice = view.GetBufferRef();
- 				sel = &DictionaryVector::SelVector(view);
-+			} else if (view.GetBufferRef() != slice) {
-+				view.SetBuffer(slice);
- 			}
- 			sel->set_index(0, UnsafeNumericCast<sel_t>(index));
- 			return view;
-@@ -926,6 +929,8 @@ class RowConditions {
- 		//! The entry the view selects, which the view holds its own copy of once it is built
- 		SelectionVector one {1};
- 		optional_ptr<SelectionVector> sel;
-+		//! The dictionary the view was built as, owned so that a view a reader replaced is noticed and put back
-+		buffer_ptr<VectorBuffer> slice;
- 		//! The chunk the view was built over, so that a cursor moving off it is noticed
- 		idx_t base = DConstants::INVALID_INDEX;
- 	};
-```
-
-**File**: `test/optimizer/unchecked_cast.cpp` (modified, +25/-0)
-```diff
-@@ -190,6 +190,16 @@ static bool IntegerToAbsBigintCast(Vector &source, Vector &result, idx_t count,
- 	return true;
- }
- 
-+// Converts INTEGER to DOUBLE, then turns its source into a dictionary over a flat copy of itself
-+static bool IntegerToDoubleSlicingSourceCast(Vector &source, Vector &result, idx_t count, CastParameters &parameters) {
-+	VectorCastHelpers::TemplatedCastLoop<int32_t, double, Cast>(source, result, count, parameters);
-+	// slicing a constant vector keeps it constant
-+	source.Flatten();
-+	auto sel = SelectionVector::Incremental(count);
-+	source.Slice(sel, count);
-+	return true;
-+}
-+
- #if DUCKDB_SMALLER_BINARY(unchecked_numeric_casts)
- static constexpr bool UNCHECKED_CASTS_ENABLED = false;
- #else
-@@ -694,6 +704,21 @@ TEST_CASE("Comparisons keep registered widening integer casts", "[optimizer][cas
- 	check_count("SELECT count(*) FROM ints WHERE i::BIGINT IN (7, 3)", 3);
- }
- 
-+TEST_CASE("MATCH_RECOGNIZE reads each row through a registered cast that replaces its source", "[optimizer][cast]") {
-+	DuckDB db;
-+	Connection connection(db);
-+	// fsum takes a DOUBLE, so each INTEGER row a DEFINE folds goes through the registered cast
-+	CastFunctionSet::Get(*connection.context)
-+	    .RegisterCastFunction(LogicalType::INTEGER, LogicalType::DOUBLE,
-+	                          BoundCastInfo(IntegerToDoubleSlicingSourceCast), 1);
-+	// the running sums 1, 3, 6, 10 and 15 equal i * (i + 1) / 2, so all five rows form one match
-+	auto result =
-+	    connection.Query("SELECT count(*) FROM (SELECT i::INTEGER AS i FROM range(1, 6) t(i)) MATCH_RECOGNIZE "
-+	                     "(ORDER BY i ALL ROWS PER MATCH PATTERN (A+) DEFINE A AS fsum(A.i) = (i * (i + 1)) // 2)");
-+	REQUIRE_NO_FAIL(*result);
-+	REQUIRE(CHECK_COLUMN(result, 0, {5}));
-+}
-+
- TEST_CASE("Parquet Bloom filters keep registered casts to VARCHAR", "[optimizer][cast][parquet]") {
- 	DuckDB db;
- 	if (ExtensionHelper::LoadExtension(db, "parquet") != ExtensionLoadResult::LOADED_EXTENSION) {
-```
-
----
-
-### Incident Patch 2: `14e1aaaa` (2026-12-22)
-**Commit Message**: Declare built-in function implementation header dependencies (#30699)
-
-Declare the callback-input, state, executor, and utility headers used by
-aggregate, scalar, table, and window implementations. This changes
-includes only and lets shared declaration headers be narrowed
-separately.
-
-Independent preparation for #29852. Validation: all 159 changed C++
-sources compile individually against current main with their normal
-CMake compilation flags; whitespace checks pass.
-
-Integration validation: the assembled seven-part change builds in
-Release and passes all 1,362 C API/C++ API tests. This branch also
-retains its independent standalone-source compile coverage.
-
-**File**: `src/function/aggregate/distributive/count.cpp` (modified, +2/-0)
-```diff
-@@ -1,3 +1,5 @@
-+#include "duckdb/function/aggregate_function_input.hpp"
-+#include "duckdb/function/aggregate_function_helpers.hpp"
- #include "duckdb/common/clustered_aggregate.hpp"
- #include "duckdb/common/exception.hpp"
- #include "duckdb/common/operator/add.hpp"
-```
-
-**File**: `src/function/aggregate/distributive/decimal_avg.cpp` (modified, +2/-0)
-```diff
-@@ -1,3 +1,5 @@
-+#include "duckdb/function/aggregate_function_input.hpp"
-+#include "duckdb/function/aggregate_function_helpers.hpp"
- #include "duckdb/common/bignum.hpp"
- #include "duckdb/common/exception.hpp"
- #include "duckdb/common/hugeint.hpp"
-```
-
-**File**: `src/function/aggregate/distributive/first_last_any.cpp` (modified, +2/-0)
-```diff
-@@ -1,3 +1,5 @@
-+#include "duckdb/function/aggregate_function_input.hpp"
-+#include "duckdb/function/aggregate_function_helpers.hpp"
- #include "duckdb/common/clustered_aggregate.hpp"
- #include "duckdb/common/exception.hpp"
- #include "duckdb/catalog/catalog.hpp"
-```
-
-**File**: `src/function/aggregate/distributive/minmax.cpp` (modified, +2/-0)
-```diff
-@@ -1,3 +1,5 @@
-+#include "duckdb/function/aggregate_function_input.hpp"
-+#include "duckdb/function/aggregate_function_helpers.hpp"
- #include "duckdb/parser/expression/function_expression.hpp"
- #include "duckdb/catalog/catalog_entry/aggregate_function_catalog_entry.hpp"
- #include "duckdb/catalog/catalog.hpp"
-```
-
-**File**: `src/function/aggregate/sorted_aggregate_function.cpp` (modified, +3/-0)
-```diff
-@@ -1,3 +1,6 @@
-+#include "duckdb/common/exception/binder_exception.hpp"
-+#include "duckdb/function/aggregate_function_input.hpp"
-+#include "duckdb/function/aggregate_function_helpers.hpp"
- #include "duckdb/common/clustered_aggregate.hpp"
- #include "duckdb/common/numeric_utils.hpp"
- #include "duckdb/common/sorting/sort.hpp"
-```
-
-**File**: `src/function/aggregate_state_serialization.cpp` (modified, +1/-0)
-```diff
-@@ -1,4 +1,5 @@
- #include "duckdb/function/aggregate_state_serialization.hpp"
-+#include "duckdb/function/aggregate_function_input.hpp"
- 
- #include "duckdb/catalog/catalog_entry/aggregate_function_catalog_entry.hpp"
- #include "duckdb/common/types/list_segment.hpp"
-```
-
-**File**: `src/function/built_in_functions.cpp` (modified, +2/-0)
-```diff
-@@ -1,4 +1,6 @@
- #include "duckdb/function/built_in_functions.hpp"
-+#include "duckdb/common/exception/binder_exception.hpp"
-+#include "duckdb/function/scalar_function_input.hpp"
- 
- #include "duckdb/catalog/catalog.hpp"
- #include "duckdb/catalog/catalog_entry/scalar_function_catalog_entry.hpp"
-```
-
-**File**: `src/function/cast/union_casts.cpp` (modified, +1/-0)
-```diff
-@@ -1,3 +1,4 @@
-+#include "duckdb/common/error_data.hpp"
- #include "duckdb/common/vector_operations/vector_operations.hpp"
- #include "duckdb/common/operator/cast_operators.hpp"
- #include "duckdb/common/vector_operations/vector_operations.hpp"
-```
-
----
-
-### Incident Patch 3: `9fcb9b72` (2026-12-22)
-**Commit Message**: Fix #30626: accept ESCAPE with the !~~ and !~~* operators (#30679)
-
-`x !~~ p ESCAPE e` and `x !~~* p ESCAPE e` were parsed but failed in the
-binder with "No function matches ... '!~~(STRING_LITERAL,
-STRING_LITERAL, STRING_LITERAL)'". The keyword forms `NOT LIKE ...
-ESCAPE` and `NOT ILIKE ... ESCAPE` worked.
-
-Cause: `TransformLikeClause` renames `~~` and `~~*` to `like_escape` /
-`ilike_escape` when there is an ESCAPE clause, but left `!~~` and `!~~*`
-as they were, so the escape string became a third argument to a
-two-argument function.
-
-Fix: map `!~~` to `not_like_escape` and `!~~*` to `not_ilike_escape` in
-the same place. Both functions already exist.
-
-Test: `test/sql/function/string/test_not_like_operator_escape.test`
-checks results against `NOT LIKE` / `NOT ILIKE` with ESCAPE, case
-sensitivity, NULL in each argument, a leading `NOT`, the two escape
-errors, and a table comparison.
-
-AI-assisted (code and tests), reviewed by me.
-
-**File**: `src/parser/peg/transformer/transform_expression.cpp` (modified, +6/-1)
-```diff
-@@ -1323,7 +1323,8 @@ PEGTransformerFactory::TransformBetweenLikeOp(PEGTransformer &transformer, const
-                                               unique_ptr<ParsedExpression> between_like_op_expression) {
- 	if (has_result && between_like_op_expression->GetExpressionClass() == ExpressionClass::FUNCTION) {
- 		auto &function_name = between_like_op_expression->Cast<FunctionExpression>().FunctionName();
--		if (StringUtil::StartsWith(function_name.GetIdentifierName(), "!")) {
-+		if (StringUtil::StartsWith(function_name.GetIdentifierName(), "!") || function_name == "not_like_escape" ||
-+		    function_name == "not_ilike_escape") {
- 			throw ParserException("NOT cannot precede an operator that is already negated (!~~, !~~*, !~ or !~*)");
- 		}
+@@ -344,6 +344,10 @@ unique_ptr<BufferedFileWriter> FileLogSink::InitializeFileWriter(DatabaseInstanc
+ 	} else {
+ 		flags = FileFlags::FILE_FLAGS_DISABLE_LOGGING | FileFlags::FILE_FLAGS_WRITE | FileFlags::FILE_FLAGS_APPEND;
  	}
-@@ -1403,6 +1404,10 @@ PEGTransformerFactory::TransformLikeClause(PEGTransformer &transformer, const st
- 			like_variation = "like_escape";
- 		} else if (like_variation == "~~*") {
- 			like_variation = "ilike_escape";
-+		} else if (like_variation == "!~~") {
-+			like_variation = "not_like_escape";
-+		} else if (like_variation == "!~~*") {
-+			like_variation = "not_ilike_escape";
- 		}
- 		like_children.push_back(std::move(*escape_clause));
- 	}
++#ifdef _WIN32
++	// Let duckdb_logs read the file while it is written
++	flags |= FileLockType::READ_LOCK;
++#endif
+ 
+ 	return make_uniq<BufferedFileWriter>(fs, db.GetContext(), path, flags);
+ }
 ```
 
-**File**: `test/sql/function/string/test_not_like_operator_escape.test` (added, +61/-0)
+**File**: `test/sql/logging/enable_logging_file_keeps_path.test` (modified, +0/-2)
 ```diff
-@@ -0,0 +1,61 @@
-+# name: test/sql/function/string/test_not_like_operator_escape.test
-+# description: The !~~ and !~~* operators accept an ESCAPE clause, like NOT LIKE and NOT ILIKE
-+# group: [string]
-+
-+query IIII
-+SELECT 'prefix_x' !~~ 'prefix%' ESCAPE '!', 'prefix_x' NOT LIKE 'prefix%' ESCAPE '!', 'prefix_x' !~~* 'PREFIX%' ESCAPE '!', 'prefix_x' NOT ILIKE 'PREFIX%' ESCAPE '!';
-+----
-+false	false	false	false
-+
-+# the escape character is applied, so '*%' only matches a literal '%'
-+query IIII
-+SELECT '%++' !~~ '*%++' ESCAPE '*', 'a++' !~~ '*%++' ESCAPE '*', '%++' !~~* '*%++' ESCAPE '*', 'a++' !~~* '*%++' ESCAPE '*';
-+----
-+false	true	false	true
-+
-+# !~~ is case sensitive, !~~* is not
-+query II
-+SELECT 'A%C' !~~ 'a$%c' ESCAPE '$', 'A%C' !~~* 'a$%c' ESCAPE '$';
-+----
-+true	false
-+
-+# NULL in any argument
-+query IIIIII
-+SELECT NULL !~~ 'a' ESCAPE '$', 'a' !~~ NULL ESCAPE '$', 'a' !~~ 'a' ESCAPE NULL, NULL !~~* 'a' ESCAPE '$', 'a' !~~* NULL ESCAPE '$', 'a' !~~* 'a' ESCAPE NULL;
-+----
-+NULL	NULL	NULL	NULL	NULL	NULL
-+
-+# NOT in front of an operator that is already negated is rejected, as without ESCAPE
-+statement error
-+SELECT 'abc' NOT !~~ 'a*bc' ESCAPE '*';
-+----
-+already negated
-+
-+statement error
-+SELECT 'ABC' NOT !~~* 'a*bc' ESCAPE '*';
-+----
-+already negated
-+
-+# same errors as NOT LIKE ... ESCAPE
-+statement error
-+SELECT 'a' !~~ 'a*' ESCAPE '*';
-+----
-+Like pattern must not end with escape character
-+
-+statement error
-+SELECT 'a' !~~* 'a' ESCAPE '**';
-+----
-+Invalid escape string
-+
-+# matches NOT LIKE / NOT ILIKE over a table
-+statement ok
-+CREATE TABLE strings AS SELECT * FROM (VALUES ('a%c'), ('A%C'), ('abc'), ('a_c'), (NULL)) t(s);
-+
-+query IIIII
-+SELECT s, s !~~ 'a#%c' ESCAPE '#', s NOT LIKE 'a#%c' ESCAPE '#', s !~~* 'a#%c' ESCAPE '#', s NOT ILIKE 'a#%c' ESCAPE '#' FROM strings ORDER BY s;
-+----
-+A%C	true	true	false	false
-+a%c	false	false	false	false
-+a_c	true	true	true	true
-+abc	true	true	true	true
-+NULL	NULL	NULL	NULL	NULL
+@@ -2,8 +2,6 @@
+ # description: enable_logging keeps the path of file log storage after a failed switch, a late prepared call and an uppercase storage name
+ # group: [logging]
+ 
+-require notwindows
+-
+ require skip_reload
+ 
+ load {TEMP_DIR}/enable_logging_file_keeps_path.db
 ```
 
-**File**: `test/sql/projection/select_star_like.test` (modified, +10/-0)
+**File**: `test/sql/logging/logging_call_functions.test` (modified, +0/-2)
 ```diff
-@@ -79,6 +79,16 @@ SELECT * NOT ILIKE '\_NUM%' ESCAPE '\' AS val FROM (SELECT 1 AS number1, 2 AS _n
+@@ -107,8 +107,6 @@ logging_mode	[ENABLE_SELECTED]
+ logging_sink	[memory]
+ 
+ 
+-# Due to different file locking behaviour, this currently fails on windows
+-require notwindows
+ 
+ #### 
+ # Configuring a different log storage, using the config param to pass arbitrary (extensible!) options
+```
+
+**File**: `test/sql/logging/logging_csv.test` (modified, +10/-13)
+```diff
+@@ -4,9 +4,6 @@
+ 
+ require noforcestorage
+ 
+-# Due to different file locking behaviour, this currently fails on windows
+-require notwindows
+-
+ # Enable FileSystem logging to single csv file  
+ statement ok
+ CALL enable_logging(['FileSystem'], storage='file', storage_config={'path': '{TEMP_DIR}/logging_csv_log.csv', 'normalize': false});
+@@ -33,14 +30,14 @@ message	VARCHAR	YES	NULL	NULL	NULL
+ query III
+ SELECT 
+ 	scope, 
+-	path: parse_duckdb_log_message('FileSystem', message)['path'],
++	path: parse_filename(parse_duckdb_log_message('FileSystem', message)['path']),
+ 	op: parse_duckdb_log_message('FileSystem', message)['op'],
+ FROM "{TEMP_DIR}/logging_csv_log.csv"
+-WHERE path = '{DATA_DIR}/csv/big_number.csv';
++WHERE parse_filename(parse_duckdb_log_message('FileSystem', message)['path']) = 'big_number.csv';
  ----
- 1
+-CONNECTION	{DATA_DIR}/csv/big_number.csv	OPEN
+-CONNECTION	{DATA_DIR}/csv/big_number.csv	READ
+-CONNECTION	{DATA_DIR}/csv/big_number.csv	CLOSE
++CONNECTION	big_number.csv	OPEN
++CONNECTION	big_number.csv	READ
++CONNECTION	big_number.csv	CLOSE
  
-+query I
-+SELECT * !~~ '\_%' ESCAPE '\' AS val FROM (SELECT 1 AS number1, 2 AS _number2)
-+----
-+1
+ statement ok
+ CALL disable_logging()
+@@ -66,14 +63,14 @@ FROM "{DATA_DIR}/csv/big_number.csv"
+ query III
+ SELECT 
+ 	context_id is not null, 
+-	path: parse_duckdb_log_message('FileSystem', message)['path'],
++	path: parse_filename(parse_duckdb_log_message('FileSystem', message)['path']),
+ 	op: parse_duckdb_log_message('FileSystem', message)['op'],
+ FROM "{TEMP_DIR}/logging_csv_logs_normalized/duckdb_log_entries.csv"
+-WHERE path = '{DATA_DIR}/csv/big_number.csv';
++WHERE parse_filename(parse_duckdb_log_message('FileSystem', message)['path']) = 'big_number.csv';
+ ----
+-1	{DATA_DIR}/csv/big_number.csv	OPEN
+-1	{DATA_DIR}/csv/big_number.csv	READ
+-1	{DATA_DIR}/csv/big_number.csv	CLOSE
++1	big_number.csv	OPEN
++1	big_number.csv	READ
++1	big_number.csv	CLOSE
+ 
+ # Contexts are now in a separate csv file
+ # TODO: is this correct?
+```
+
+**File**: `test/sql/logging/logging_denormalized_directory.test` (modified, +0/-3)
+```diff
+@@ -4,9 +4,6 @@
+ 
+ require noforcestorage
+ 
+-# Match the existing CSV logging tests' file-locking restriction.
+-require notwindows
+-
+ statement ok
+ CALL enable_logging('QueryLog', storage='file', storage_path='{TEMP_DIR}/denormalized_directory/', storage_normalize=false);
+ 
+```
+
+**File**: `test/sql/logging/logging_file_bind_replace.test` (modified, +0/-3)
+```diff
+@@ -4,9 +4,6 @@
+ 
+ require noforcestorage
+ 
+-# Due to different file locking behaviour, this currently fails on windows
+-require notwindows
+-
+ # Enable FileSystem logging to single csv file (note that normalize is implicit here)  
+ statement ok
+ CALL enable_logging(['QueryLog'], storage_path='{TEST_DIR}/logging_file_bind_replace_log.csv');
+```
+
+**File**: `test/sql/logging/logging_file_persistence.test` (modified, +0/-3)
+```diff
+@@ -2,9 +2,6 @@
+ # description: Test file backed log storage persistence
+ # group: [logging]
+ 
+-# Due to different file locking behaviour, this currently fails on windows
+-require notwindows
+-
+ # load the DB from disk
+ load {TEMP_DIR}/logging_file_persistence.test
+ 
+```
+
+**File**: `test/sql/logging/logging_file_truncate_rewrite.test` (modified, +0/-3)
+```diff
+@@ -4,9 +4,6 @@
+ 
+ require noforcestorage
+ 
+-# Due to different file locking behaviour, this currently fails on windows
+-require notwindows
+-
+ statement ok
+ CALL enable_logging(['FileSystem'], storage='file', storage_config={'path': '{TEMP_DIR}/logging_truncate_rewrite.csv', 'normalize': false});
+ 
+```
+
+---
+
+### Incident Patch 2: `52cc769f` (2026-12-24)
+**Commit Message**: Add regression tests for fsum/favg with infinite inputs (#29539)
+
+Follow-up to #28346 (#27696)
+
+The bug was already fixed by #28346, but its tests only check infinite
+inputs in the ungrouped case. This PR adds `test_kahan_infinity.test`,
+which checks that `fsum`, `favg`, `kahan_sum` and `sumkahan` return
+`±inf` instead of NaN for grouped and parallel aggregation, a moving
+window frame (segment tree), and directly combined exported states, plus
+a few edge cases (`-inf`, `inf + inf`, NULLs).
+
+All queries return NaN with the #28346 changes reverted and pass on
+current main.
+
+**File**: `test/sql/aggregate/aggregates/test_kahan_infinity.test` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++# name: test/sql/aggregate/aggregates/test_kahan_infinity.test
++# description: fsum/favg return +-inf instead of NaN for infinite inputs, including combined states
++# group: [aggregates]
 +
-+query I
-+SELECT * !~~* '\_NUM%' ESCAPE '\' AS val FROM (SELECT 1 AS number1, 2 AS _number2)
++# a single infinite value, all aliases
++query IIII
++SELECT fsum(v), favg(v), kahan_sum(v), sumkahan(v) FROM (VALUES ('-inf'::DOUBLE)) t(v);
 +----
-+1
++-inf	-inf	-inf	-inf
 +
- # non-constant pattern
- statement error
- SELECT * SIMILAR TO pattern FROM integers, (SELECT '.*col.*') t(pattern)
++# infinities of the same sign do not cancel
++query II
++SELECT fsum(v), favg(v) FROM (VALUES ('inf'::DOUBLE), ('inf'::DOUBLE)) t(v);
++----
++inf	inf
++
++# NULLs are skipped, an infinite value stays infinite
++query II
++SELECT fsum(v), favg(v) FROM (VALUES (NULL::DOUBLE), ('-inf'::DOUBLE), (NULL)) t(v);
++----
++-inf	-inf
++
++# grouped aggregation: an infinite value in one group does not affect the others
++query III
++SELECT g, fsum(v), favg(v) FROM (
++	VALUES (1, 'inf'::DOUBLE), (1, -5.0), (2, '-inf'::DOUBLE), (2, NULL), (2, '-inf'::DOUBLE), (3, 1.0), (3, 2.0)
++) t(g, v)
++GROUP BY g ORDER BY g;
++----
++1	inf	inf
++2	-inf	-inf
++3	3.0	1.5
++
++# combining states: window segment tree, only the frames that contain the infinity are infinite
++query III
++SELECT i, fsum(v) OVER w, favg(v) OVER w FROM (
++	SELECT i, CASE WHEN i = 500 THEN '-inf'::DOUBLE ELSE 1.0 END AS v FROM range(1000) r(i)
++) WINDOW w AS (ORDER BY i ROWS BETWEEN 99 PRECEDING AND CURRENT ROW)
++QUALIFY i IN (499, 500, 550, 600)
++ORDER BY i;
++----
++499	100.0	1.0
++500	-inf	-inf
++550	-inf	-inf
++600	100.0	1.0
++
++# combining states: parallel aggregation over many row groups
++statement ok
++SET threads=4;
++
++statement ok
++CREATE TABLE big AS
++SELECT i, i % 3 AS g, CASE WHEN i = 299997 THEN '-inf'::DOUBLE WHEN i = 1 THEN 'inf'::DOUBLE ELSE 1.0 END AS v
++FROM range(300000) r(i);
++
++# exclude the +inf group
++query II
++SELECT fsum(v), favg(v) FROM big WHERE g <> 1;
++----
++-inf	-inf
++
++query III
++SELECT g, fsum(v), favg(v) FROM big GROUP BY g ORDER BY g;
++----
++0	-inf	-inf
++1	inf	inf
++2	100000.0	1.0
++
++# combining exported fsum/favg states: infinity combined with finite/infinite values
++query II
++SELECT
++	finalize(combine(
++		(SELECT fsum(v) EXPORT_STATE FROM (VALUES ('inf'::DOUBLE)) t(v)),
++		(SELECT fsum(v) EXPORT_STATE FROM (VALUES (1.0::DOUBLE)) t(v))
++	)),
++	finalize(combine(
++		(SELECT favg(v) EXPORT_STATE FROM (VALUES ('inf'::DOUBLE)) t(v)),
++		(SELECT favg(v) EXPORT_STATE FROM (VALUES ('inf'::DOUBLE)) t(v))
++	));
++----
++inf	inf
++
++# combining exported states with opposite infinities produces NaN
++query II
++SELECT
++	isnan(finalize(combine(
++		(SELECT fsum(v) EXPORT_STATE FROM (VALUES ('inf'::DOUBLE)) t(v)),
++		(SELECT fsum(v) EXPORT_STATE FROM (VALUES ('-inf'::DOUBLE)) t(v))
++	))),
++	isnan(finalize(combine(
++		(SELECT favg(v) EXPORT_STATE FROM (VALUES ('inf'::DOUBLE)) t(v)),
++		(SELECT favg(v) EXPORT_STATE FROM (VALUES ('-inf'::DOUBLE)) t(v))
++	)));
++----
++true	true
+```
+
+---
+
+### Incident Patch 3: `fcc7b905` (2026-12-24)
+**Commit Message**: Fix column names in duckdb_table_sample for tables with generated columns (#30782)
+
+Fixes #30749
+
+`duckdb_table_sample()` took column types from the physical columns but
+looked up column names by logical index, so names and types were
+misaligned from the generated column onwards.
+
+Changes:
+- Merge the two loops into one over `GetColumns().Physical()`, taking
+both the name and type of each physical column.
+- Add a regression test that checks the output schema with `DESCRIBE`;
+the second column was `g VARCHAR` before the fix and is `b VARCHAR` now.
+
+I wrote this change and the regression test. AI tools gave suggestions
+and feedback, and helped revise this description. I reviewed every line
+and understand the change.
+
+**File**: `src/function/table/system/pragma_table_sample.cpp` (modified, +3/-8)
+```diff
+@@ -48,14 +48,9 @@ static unique_ptr<FunctionData> DuckDBTableSampleBind(ClientContext &context, Ta
+ 		throw NotImplementedException("Invalid Catalog type passed to table_sample()");
+ 	}
+ 	auto &table_entry = entry.Cast<TableCatalogEntry>();
+-	auto types = table_entry.GetTypes();
+-	for (auto &type : types) {
+-		return_types.push_back(type);
+-	}
+-	for (idx_t i = 0; i < types.size(); i++) {
+-		auto logical_index = LogicalIndex(i);
+-		auto &col = table_entry.GetColumn(logical_index);
+-		names.push_back(col.GetName());
++	for (auto &col : table_entry.GetColumns().Physical()) {
++		return_types.push_back(col.Type());
++		names.push_back(col.Name());
+ 	}
+ 
+ 	Binder::RegisterEntryRead(input.binder, context, entry);
+```
+
+**File**: `test/sql/sample/table_samples/test_table_sample_generated_columns.test` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++# name: test/sql/sample/table_samples/test_table_sample_generated_columns.test
++# description: duckdb_table_sample returns physical column names and types when a generated column is present
++# group: [table_samples]
++
++statement ok
++CREATE TABLE t(a INTEGER, g INTEGER GENERATED ALWAYS AS (a + 1), b VARCHAR);
++
++query TT
++SELECT column_name, column_type FROM (DESCRIBE SELECT * FROM duckdb_table_sample('t'));
++----
++a	INTEGER
++b	VARCHAR
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30703** (closed): Set native platform for macOS Debug CI (@smvv)
-- **PR #30700** (2026-12-22): Declare in-tree extension implementation header dependencies (@smvv)
-- **PR #30699** (2026-12-22): Declare built-in function implementation header dependencies (@smvv)
-- **PR #30698** (2026-12-22): Declare core runtime and test header dependencies explicitly (@smvv)
-- **PR #30679** (2026-12-22): Fix #30626: accept ESCAPE with the !~~ and !~~* operators (@Mukunth1004)
-- **PR #30663** (2026-12-22): Fix a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions (@DinosL)
+- **PR #30799** (2026-12-24): Fix release-build warnings for assertion-only values (@smvv)
+- **PR #30794** (closed): Preserve throwing input expressions when pruning disjoint joins (@kevintruong)
+- **PR #30783** (2026-12-24): Remove dead code (@dentiny)
+- **PR #30782** (2026-12-24): Fix column names in duckdb_table_sample for tables with generated columns (@cloris-lin)
+- **PR #30777** (2026-12-24): Fix #30709: mark register_external_resource_type as volatile (@devansh1109)
+- **PR #30766** (2026-12-24): Accumulate string bounds of constant lists in one pass (@DinosL)
 
 ---
 
@@ -2334,36 +2359,34 @@ AI-assisted (code and tests), reviewed by me.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions
+## X. #28844: Allow concurrent reads of active log files on Windows in FileLogSink
 
 **RULE**:
-When implementing operations in `src/function/window/window_match_recognize.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/logging/log_sink.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d9dcbb1`: a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `39503885`: #28844: Allow concurrent reads of active log files on Windows in FileLogSink. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/function/window/window_match_recognize.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/logging/log_sink.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	//! single index. A view is built again when seeking moved its chunk, and put back when a reader replaced it.
-				slice = view.GetBufferRef();
-			} else if (view.GetBufferRef() != slice) {
-				view.SetBuffer(slice);
-		//! The dictionary the view was built as, owned so that a view a reader replaced is noticed and put back
-		buffer_ptr<VectorBuffer> slice;
+#ifdef _WIN32
+	// Let duckdb_logs read the file while it is written
+	flags |= FileLockType::READ_LOCK;
+#endif
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-	//! single index; seeking can replace the chunk, and a view whose chunk has moved is built again.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d9dcbb1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `39503885` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

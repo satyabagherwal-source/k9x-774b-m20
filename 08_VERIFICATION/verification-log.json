@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-764V",
-    "timestamp": "2026-12-22T21:38:34.831Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "da7d00309eaea0b5bc4ef9f081623329ccda19d998e0709462c37e44151e17b4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-77ED",
-    "timestamp": "2026-12-22T21:38:36.469Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "b105d871f360da45bc32c9889faf4399a97472ebc8298eedf17343119eb1ca55",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-7A29",
-    "timestamp": "2026-12-22T21:38:39.921Z",
-    "repository": "etcd-io/etcd",
-    "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "3151b3221c3b95ad54c22195b5813d94c75ca4d8765dbebf714db2f92dba7264",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-SS8N",
-    "timestamp": "2026-12-22T21:55:23.255Z",
-    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-    "contentHash": "121f809215bf16647aeed2614655c5dde6cc7aac201092744d0b044747ece3f0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-SVFX",
-    "timestamp": "2026-12-22T21:55:27.405Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "cbfa22795a01525d28d3ca5dcbdaff305a161c68d910d87103538c3e736d9373",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-DAF0",
     "timestamp": "2026-12-22T22:11:19.932Z",
     "repository": "PrunaAI/P-Image-OSS-Comfy",
@@ -7490,6 +7415,81 @@
     "repository": "dragonflydb/dragonfly",
     "learningId": "learn-github-dragonflydb-dragonfly",
     "contentHash": "608fa44155e3dcc275f6d0283016f3bdc418f98bf5831d364c2b524f4246ba0b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-19M4",
+    "timestamp": "2026-12-24T20:13:21.004Z",
+    "repository": "axoviq-ai/synthadoc",
+    "learningId": "learn-github-axoviq-ai-synthadoc",
+    "contentHash": "48d430d8a0a18c3289a90aa62a201869feab6166c8fa5c181e6d709566ebdb3c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-1BTS",
+    "timestamp": "2026-12-24T20:13:23.872Z",
+    "repository": "mudler/locate-anything.cpp-gguf",
+    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
+    "contentHash": "2947728ea6f72f06d8b3c3ca83ad06f45dc301deb09a7480a7876a3f407ca758",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-1GZX",
+    "timestamp": "2026-12-24T20:13:30.573Z",
+    "repository": "mikepenz/AboutLibraries",
+    "learningId": "learn-github-mikepenz-aboutlibraries",
+    "contentHash": "f215c1623b7dc4ad284fd6f1997dd1391a44b42b891c55ba8ce868daae8abee4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-1JN1",
+    "timestamp": "2026-12-24T20:13:33.997Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "36496734d928d7a4e097f4c8587efb7338b48418c5f022ca61d91bab6d026e4d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-1O1E",
+    "timestamp": "2026-12-24T20:13:39.698Z",
+    "repository": "duckdb/duckdb",
+    "learningId": "learn-github-duckdb-duckdb",
+    "contentHash": "efa858ff1313b9284d49d5b5d503077c9be3eb58241d4765e379a525d34bae32",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "80fe25b1",
+  "source_version": "f6c9fad8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T13:05:53.542Z",
+  "timestamp": "2026-12-24T20:13:34.516Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `80fe25b1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T13:05:53.542Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `f6c9fad8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T20:13:34.516Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `envoyproxy/envoy` (Commit: `80fe25b1`)
+- **Target Repository**: `envoyproxy/envoy` (Commit: `f6c9fad8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T13:05:51.091Z  
+> **Harvest Timestamp**: 2026-12-24T20:13:31.348Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29449 stars
+- **Stars / Engagement**: 29454 stars
 
 ---
 
@@ -1057,329 +1057,491 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80fe25b1` (2026-12-23)
-**Commit Message**: listener: release draining filter chains once they have no connections (#50030)
+### Incident Patch 1: `a1e21c75` (2026-12-23)
+**Commit Message**: Fix flake in cert selector test (#50408)
 
-**Commit Message:** listener: release draining filter chains once they
-have no connections
+Commit Message: Fix flake in cert selector test
+Additional Description: The test waited for the cert to be removed, from
+the perspective of the main thread, but the cache removal happens
+asynchronously so there was a race. This adds a second wait for a
+counter that's updated by the thread that completes the removal.
+Risk Level: Test-only
+Testing: yes it is
+Docs Changes: n/a
+Release Notes: n/a
+Platform Specific Features: n/a
 
-**Additional Description:**
+Signed-off-by: Raven Black <[REDACTED_EMAIL]>
 
-A removed filter chain accepts no new connections, yet it is held for
-the full drain time even with none left. On TCP listeners with a drain
-time over 1 s, when a group drains only filter chains, the main thread
-now asks each worker for the connection count on those chains (1 s after
-the drain starts, then every 2 s). At 0 the group is removed through the
-normal path, so a group waits until none of its removed chains has a
-connection. Groups that also drain addresses keep the full drain time. A
-`tcp_proxy` upstream flush still running after its client closed ends
-when its chain is released, since releasing the chain destroys its
-`tcp_proxy` config.
-
-```
-FCDS removes chain C (drain time 600 s)
-
-before: C held 600 s even with 0 connections
-after:  C with 0 connections -> removed at the first check (~1 s)
-        C with connections   -> kept until they close or 600 s, as today
-```
-
-Runtime guard:
-`envoy.reloadable_features.release_idle_draining_filter_chains` (default
-true).
-
-Benchmark:
-
-**File**: `changelogs/current/minor_behavior_changes/listener__release-idle-draining-filter-chains.rst` (added, +7/-0)
+**File**: `test/extensions/transport_sockets/tls/cert_selectors/on_demand/integration_test.cc` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,7 @@
-+On TCP listeners with a drain time over 1 s, filter chains that a listener update or filter chain
-+discovery removes are now released once no worker has a connection left on any of the filter chains
-+the same update removed, instead of always being held for the drain time. A ``tcp_proxy`` upstream
-+flush still running after its client closed now ends when its filter chain is released rather than
-+at the end of the drain time. Removals that also stop listener addresses keep the full drain time.
-+This behavior can be reverted by setting the runtime guard
-+``envoy.reloadable_features.release_idle_draining_filter_chains`` to ``false``.
-```
-
-**File**: `envoy/network/BUILD` (modified, +1/-0)
-```diff
-@@ -60,6 +60,7 @@ envoy_cc_library(
-         "//envoy/runtime:runtime_interface",
-         "//envoy/server/overload:thread_local_overload_state",
-         "//source/common/common:interval_value",
-+        "@abseil-cpp//absl/container:flat_hash_set",
-     ],
- )
+@@ -836,6 +836,10 @@ TEST_P(OnDemandIntegrationTest, SecretAddRemove) {
+   // Remove.
+   removeSecret(stream, "server");
+   test_server_->waitForGauge(onDemandStat("cert_active"), Eq(0));
++  // cert_active tracks the main-thread cache. Wait for both the addition and removal broadcasts
++  // to complete on all workers before reconnecting, so a stale cached certificate cannot suppress
++  // the new SDS request.
++  test_server_->waitForCounter(onDemandStat("cert_updated"), Eq(2));
  
-```
-
-**File**: `envoy/network/connection_handler.h` (modified, +12/-0)
-```diff
-@@ -17,6 +17,7 @@
- 
- #include "source/common/common/interval_value.h"
- 
-+#include "absl/container/flat_hash_set.h"
- #include "absl/types/span.h"
- 
- namespace Envoy {
-@@ -163,6 +164,17 @@ class ConnectionHandler {
-    */
-   virtual void removeListenerAddresses(const ListenerConfig& listener) PURE;
- 
-+  /**
-+   * @param listener_tag supplies the tag passed to addListener().
-+   * @param filter_chains supplies the filter chains to count the connections of.
-+   * @return the number of connections of the listener, on its active and stopped addresses, that
-+   *         use one of the filter chains. A listener that cannot count its connections by filter
-+   *         chain reports at least one.
-+   */
-+  virtual uint64_t numConnectionsOnFilterChains(
-+      uint64_t listener_tag,
-+      const absl::flat_hash_set<const FilterChain*>& filter_chains) const PURE;
-+
-   /**
-    * Stop all listeners. This will not close any connections and is used for draining.
-    */
-```
-
-**File**: `envoy/server/BUILD` (modified, +1/-0)
-```diff
-@@ -194,6 +194,7 @@ envoy_cc_library(
-         "//envoy/server:guarddog_interface",
-         "//envoy/server/overload:overload_manager_interface",
-         "//envoy/stats:stats_interface",
-+        "@abseil-cpp//absl/container:flat_hash_set",
-     ],
- )
- 
-```
-
-**File**: `envoy/server/worker.h` (modified, +15/-0)
-```diff
-@@ -19,6 +19,8 @@
- #include "envoy/server/overload/overload_manager.h"
- #include "envoy/stats/scope.h"
- 
-+#include "absl/container/flat_hash_set.h"
-+
- namespace Envoy {
- namespace Server {
- 
-@@ -169,6 +171,19 @@ class Worker {
-    * @param listener supplies the listener passed to stopListenerAddresses().
-    */
-   virtual void removeListenerAddresses(const Network::ListenerConfig& listener) PURE;
-+
-+  /**
-+   * Count the connections of the listener with the given tag that use one of the filter chains.
-+   * @param listener_tag supplies the tag passed to addListener(). A tag the worker does not know
-+   * counts 0.
-+   * @param filter_chains supplies the filter chains to count the connections of.
-+   * @param on_count supplies the callback that receives the count. It is called on the worker
-+   * thread, and not at all if the worker stops first. No locking is performed by the worker.
-+   */
-+  virtual void countFilterChainConnections(
-+      uint64_t listener_tag,
-+      std::shared_ptr<const absl::flat_hash_set<const Network::FilterChain*>> filter_chains,
-+      std::function<void(uint64_t)> on_count) PURE;
- };
- 
- using WorkerPtr = std::unique_ptr<Worker>;
-```
-
-**File**: `source/common/listener_manager/active_stream_listener_base.h` (modified, +24/-0)
-```diff
-@@ -214,6 +214,30 @@ class OwnedActiveStreamListenerBase : public ActiveStreamListenerBase {
-                                Network::ConnectionDrainEvent drain_event) override;
-   void onListenerDrainStart(Network::ConnectionDrainEvent drain_event) override;
- 
-+  /**
-+   * @return the number of connections that use one of the given filter chains.
-+   */
-+  uint64_t numConnectionsOnFilterChains(
-+      const absl::flat_hash_set<const Network::FilterChain*>& filter_chains) const {
-+    uint64_t connections = 0;
-+    // Walk the smaller of the two and look its filter chains up in the other.
-+    if (filter_chains.size() <= connections_by_context_.size()) {
-+      for (const Network::FilterChain* filter_chain : filter_chains) {
-+        if (auto it = connections_by_context_.find(filter_chain);
-+            it != connections_by_context_.end()) {
-+          connections += it->second->connections_.size();
-+        }
-+      }
-+      return connections;
-+    }
-+    for (const auto& [filter_chain, collection] : connections_by_context_) {
-+      if (filter_chains.contains(filter_chain)) {
-+        connections += collection->connections_.size();
-+      }
-+    }
-+    return connections;
-+  }
-+
- protected:
-   /**
-    * Return the active connections container attached to the given filter chain.
-```
-
-**File**: `source/common/listener_manager/connection_handler_impl.cc` (modified, +25/-0)
-```diff
-@@ -436,6 +436,31 @@ void ConnectionHandlerImpl::removeListenerAddresses(const Network::ListenerConfi
-   }
- }
- 
-+uint64_t ConnectionHandlerImpl::numConnectionsOnFilterChains(
-+    uint64_t listener_tag,
-+    const absl::flat_hash_set<const Network::FilterChain*>& filter_chains) const {
-+  auto it = listener_map_by_tag_.find(listener_tag);
-+  if (it == listener_map_by_tag_.end()) {
-+    return 0;
-+  }
-+  uint64_t connections = 0;
-+  auto count = [&connections, &filter_chains](PerAddressActiveListenerDetails& details) {
-+    if (auto tcp_listener = details.tcpListener(); tcp_listener.has_value()) {
-+      connections += tcp_listener->numConnectionsOnFilterChains(filter_chains);
-+    } else {
-+      // Only TCP listeners are counted here, so UDP and internal listeners report one.
-+      connections += 1;
-+    }
-+  };
-+  for (const auto& details : it->second->per_address_details_list_) {
-+    count(*details);
-+  }
-+  for (const StoppedAddressDetails& stopped : it->second->stopped_per_address_details_list_) {
-+    count(*stopped.details_);
-+  }
-+  return connections;
-+}
-+
- void ConnectionHandlerImpl::stopListeners() {
-   for (auto& iter : listener_map_by_tag_) {
-     iter.second->invokeListenerMethod([](Network::ConnectionHandler::ActiveListener& listener) {
-```
-
-**File**: `source/common/listener_manager/connection_handler_impl.h` (modified, +3/-0)
-```diff
-@@ -63,6 +63,9 @@ class ConnectionHandlerImpl : public ConnectionHandler,
-   void onListenerAddressesDrain(const Network::ListenerConfig& listener,
-                                 Network::ConnectionDrainEvent drain_event) override;
-   void removeListenerAddresses(const Network::ListenerConfig& listener) override;
-+  uint64_t numConnectionsOnFilterChains(
-+      uint64_t listener_tag,
-+      const absl::flat_hash_set<const Network::FilterChain*>& filter_chains) const override;
-   void disableListeners() override;
-   void enableListeners() override;
-   void setListenerRejectFraction(UnitFloat reject_fraction) override;
+   // Request again.
+   auto conn2 = createClientConnection();
 ```
 
 ---
 
-### Incident Patch 2: `8a0ed245` (2026-12-23)
-**Commit Message**: api_key_auth: keep filter-level forwarding when per-route config omits it (#50310)
+### Incident Patch 2: `f6c9fad8` (2026-12-24)
+**Commit Message**: peak_ewma: build worker load balancers on the worker's own priority set (#50402)
 
-Commit Message: api_key_auth: keep filter-level forwarding when
-per-route config omits it
-Additional Description: Fixes #50283. `ApiKeyAuthConfig` always engaged
-the optional `forwarding_` from the default proto, so a per-route config
-that only sets `allowed_clients` silently replaced the filter-level
-forwarding with an empty one: a client-supplied identity header passed
-upstream unstripped and the API key was no longer hidden. The optional
-is now only engaged when the proto actually has a `forwarding` section
-(`has_forwarding()`), matching the documented per-route override
-semantics and how `key_sources`/`credentials` already behave. Added a
-regression test covering a per-route config without forwarding.
-
-AI assistance was used to prepare this change; I have reviewed and
-understand the code.
-
-Risk Level: Low
-Testing: Added unit test
-`RouteConfigWithoutForwardingKeepsFilterForwarding`. Local Bazel was not
-available in my environment, so the test suite was not run locally;
-relying on CI.
-Docs Changes: N/A
-Release Notes: Added bug fix fragment
-`api_key_auth__per-route-forwarding.rst`.
-
-Signed-off-by: 
-
-**File**: `changelogs/current/bug_fixes/api_key_auth__per-route-forwarding.rst` (added, +4/-0)
+**File**: `changelogs/current/bug_fixes/contrib__peak-ewma-worker-local-priority-set.rst` (added, +7/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+Fixed the ``api_key_auth`` filter dropping filter-level ``forwarding`` configuration when a
-+per-route configuration was present without its own ``forwarding`` section. The identity
-+header forwarding and ``hide_credentials`` from the filter level now remain in effect unless
-+the per-route configuration explicitly sets ``forwarding``.
+@@ -0,0 +1,7 @@
++Fixed the ``peak_ewma`` load balancer to build each worker load balancer on that worker's own
++priority set instead of the cluster's main thread priority set, and to attach its per-host RTT data on
++the main thread when the thread aware load balancer initializes and as hosts are added. Before, every
++worker read the main thread's host sets, registered callbacks on them, and attached host data from
++worker threads, which raced on shared state. As the endpoint picking policy of
++``load_aware_locality``, it now picks from the hosts of the locality that policy chose instead of from
++the healthy hosts of the cluster's first priority.
 ```
 
-**File**: `source/extensions/filters/http/api_key_auth/api_key_auth.h` (modified, +3/-1)
+**File**: `contrib/peak_ewma/load_balancing_policies/source/BUILD` (modified, +2/-1)
 ```diff
-@@ -108,7 +108,9 @@ struct ApiKeyAuthConfig {
-   template <class ProtoType>
-   ApiKeyAuthConfig(const ProtoType& proto_config, absl::Status& creation_status)
-       : key_sources_(proto_config.key_sources(), creation_status),
--        forwarding_(proto_config.forwarding()) {
-+        forwarding_(proto_config.has_forwarding()
-+                        ? std::optional<Forwarding>(proto_config.forwarding())
-+                        : std::nullopt) {
-     RETURN_ONLY_IF_NOT_OK_REF(creation_status);
- 
-     credentials_.reserve(proto_config.credentials().size());
+@@ -45,7 +45,8 @@ envoy_cc_contrib_extension(
+     deps = [
+         ":peak_ewma_lb_lib",
+         "//envoy/registry",
+-        "//source/extensions/load_balancing_policies/common:factory_base",
++        "//envoy/server:factory_context_interface",
++        "//source/common/upstream:load_balancer_factory_base_lib",
+         "@envoy_api//contrib/envoy/extensions/load_balancing_policies/peak_ewma/v3alpha:pkg_cc_proto",
+     ],
+ )
 ```
 
-**File**: `test/extensions/filters/http/api_key_auth/api_key_auth_test.cc` (modified, +33/-0)
+**File**: `contrib/peak_ewma/load_balancing_policies/source/config.cc` (modified, +21/-9)
 ```diff
-@@ -758,6 +758,39 @@ TEST_F(FilterTest, RouteConfigOverrideForwarding) {
-   EXPECT_FALSE(request_headers.has("authorization"));
- }
+@@ -5,22 +5,34 @@ namespace Extensions {
+ namespace LoadBalancingPolicies {
+ namespace PeakEwma {
  
-+TEST_F(FilterTest, RouteConfigWithoutForwardingKeepsFilterForwarding) {
-+  const std::string config_yaml = R"EOF(
-+  credentials:
-+  - key: key1
-+    client: user1
-+  key_sources:
-+  - header: "Authorization"
-+  forwarding:
-+    header: "x-client-id"
-+    hide_credentials: true
-+  )EOF";
-+
-+  // Per-route config without a forwarding section must not drop the filter-level forwarding.
-+  const std::string route_config_yaml = R"EOF(
-+  allowed_clients:
-+  - user1
-+  )EOF";
-+
-+  setup(config_yaml, route_config_yaml);
-+
-+  Http::TestRequestHeaderMapImpl request_headers{{":authority", "host"},
-+                                                 {":method", "GET"},
-+                                                 {":path", "/path"},
-+                                                 {"Authorization", "Bearer key1"},
-+                                                 {"x-client-id", "admin"}};
-+  EXPECT_EQ(Http::FilterHeadersStatus::Continue, filter_->decodeHeaders(request_headers, true));
-+  EXPECT_EQ(stats_.counterFromString("stats.api_key_auth.allowed").value(), 1);
-+  // Client-supplied identity header is overwritten with the authenticated client.
-+  EXPECT_EQ(request_headers.get_("x-client-id"), "user1");
-+  // API key is hidden.
-+  EXPECT_FALSE(request_headers.has("authorization"));
+-Upstream::LoadBalancerPtr PeakEwmaCreator::operator()(
+-    Upstream::LoadBalancerParams /* params */, OptRef<const Upstream::LoadBalancerConfig> lb_config,
+-    const Upstream::ClusterInfo& cluster_info, const Upstream::PrioritySet& priority_set,
+-    Runtime::Loader& runtime, Envoy::Random::RandomGenerator& random, TimeSource& time_source) {
+-
+-  const auto* config = dynamic_cast<const TypedPeakEwmaLbConfig*>(lb_config.ptr());
++Upstream::LoadBalancerPtr PeakEwmaLbFactory::create(Upstream::LoadBalancerParams params) {
++  const auto* config = dynamic_cast<const TypedPeakEwmaLbConfig*>(lb_config_.ptr());
+   if (config == nullptr) {
+     ENVOY_LOG(error, "Peak EWMA load balancer config is required");
+     return nullptr;
+   }
+ 
++  // A worker load balancer reads only the priority set it is built on. The main thread priority set
++  // belongs to the thread aware load balancer.
+   return std::make_unique<PeakEwmaLoadBalancer>(
+-      priority_set, nullptr, cluster_info.lbStats(), runtime, random,
+-      PROTOBUF_PERCENT_TO_ROUNDED_INTEGER_OR_DEFAULT(cluster_info.lbConfig(),
++      params.priority_set, params.local_priority_set, cluster_info_.lbStats(), runtime_, random_,
++      PROTOBUF_PERCENT_TO_ROUNDED_INTEGER_OR_DEFAULT(cluster_info_.lbConfig(),
+                                                      healthy_panic_threshold, 100, 50),
+-      cluster_info, time_source, config->lb_config_);
++      cluster_info_, time_source_, config->lb_config_);
 +}
 +
- TEST_F(FilterTest, HideCredentialsNoPathWithQueryKeySource) {
-   const std::string config_yaml = R"EOF(
-   credentials:
++Upstream::ThreadAwareLoadBalancerPtr
++Factory::create(OptRef<const Upstream::LoadBalancerConfig> lb_config,
++                const Upstream::ClusterInfo& cluster_info,
++                const Upstream::PrioritySet& priority_set, Runtime::Loader& runtime,
++                Envoy::Random::RandomGenerator& random, TimeSource& time_source) {
++  const auto* config = dynamic_cast<const TypedPeakEwmaLbConfig*>(lb_config.ptr());
++  const PeakEwmaLbProto default_config;
++  const size_t max_samples =
++      maxSamplesPerHost(config != nullptr ? config->lb_config_ : default_config);
++  return std::make_unique<PeakEwmaThreadAwareLoadBalancer>(
++      std::make_shared<PeakEwmaLbFactory>(lb_config, cluster_info, runtime, random, time_source),
++      priority_set, max_samples);
+ }
+ 
+ /**
+```
+
+**File**: `contrib/peak_ewma/load_balancing_policies/source/config.h` (modified, +55/-10)
+```diff
+@@ -1,9 +1,10 @@
+ #pragma once
+ 
++#include "envoy/server/factory_context.h"
+ #include "envoy/upstream/load_balancer.h"
+ 
+ #include "source/common/common/logger.h"
+-#include "source/extensions/load_balancing_policies/common/factory_base.h"
++#include "source/common/upstream/load_balancer_factory_base.h"
+ 
+ #include "contrib/envoy/extensions/load_balancing_policies/peak_ewma/v3alpha/peak_ewma.pb.h"
+ #include "contrib/envoy/extensions/load_balancing_policies/peak_ewma/v3alpha/peak_ewma.pb.validate.h"
+@@ -23,18 +24,62 @@ class TypedPeakEwmaLbConfig : public Upstream::LoadBalancerConfig {
+   PeakEwmaLbProto lb_config_;
+ };
+ 
+-struct PeakEwmaCreator : public Logger::Loggable<Logger::Id::upstream> {
+-  Upstream::LoadBalancerPtr operator()(
+-      Upstream::LoadBalancerParams params, OptRef<const Upstream::LoadBalancerConfig> lb_config,
+-      const Upstream::ClusterInfo& cluster_info, const Upstream::PrioritySet& priority_set,
+-      Runtime::Loader& runtime, Envoy::Random::RandomGenerator& random, TimeSource& time_source);
++/**
++ * Builds one worker load balancer per worker on the priority set the worker hands it. It holds
++ * only state every worker may share and never refers back to the thread aware load balancer.
++ */
++class PeakEwmaLbFactory : public Upstream::LoadBalancerFactory,
++                          public Logger::Loggable<Logger::Id::upstream> {
++public:
++  PeakEwmaLbFactory(OptRef<const Upstream::LoadBalancerConfig> lb_config,
++                    const Upstream::ClusterInfo& cluster_info, Runtime::Loader& runtime,
++                    Envoy::Random::RandomGenerator& random, TimeSource& time_source)
++      : lb_config_(lb_config), cluster_info_(cluster_info), runtime_(runtime), random_(random),
++        time_source_(time_source) {}
++
++  Upstream::LoadBalancerPtr create(Upstream::LoadBalancerParams params) override;
++
++  bool recreateOnHostChangeDeprecated() const override { return false; }
++
++private:
++  OptRef<const Upstream::LoadBalancerConfig> lb_config_;
++  const Upstream::ClusterInfo& cluster_info_;
++  Runtime::Loader& runtime_;
++  Envoy::Random::RandomGenerator& random_;
++  TimeSource& time_source_;
+ };
+ 
+-class Factory
+-    : public ::Envoy::Extensions::LoadBalancingPolicies::Common::FactoryBase<PeakEwmaLbProto,
+-                                                                             PeakEwmaCreator> {
++/**
++ * The main thread half of the policy. initialize() attaches the per-host RTT data to the hosts of
++ * the main thread priority set, and to each host a later update adds, before any worker reads it.
++ */
++class PeakEwmaThreadAwareLoadBalancer : public Upstream::ThreadAwareLoadBalancer {
+ public:
+-  Factory() : FactoryBase("envoy.load_balancing_policies.peak_ewma") {}
++  PeakEwmaThreadAwareLoadBalancer(Upstream::LoadBalancerFactorySharedPtr factory,
++                                  const Upstream::PrioritySet& priority_set, size_t max_samples)
++      : factory_(std::move(factory)), host_data_attacher_(priority_set, max_samples) {}
++
++  Upstream::LoadBalancerFactorySharedPtr factory() override { return factory_; }
++  absl::Status initialize() override {
++    host_data_attacher_.initialize();
++    return absl::OkStatus();
++  }
++
++private:
++  Upstream::LoadBalancerFactorySharedPtr factory_;
++  PeakEwmaHostDataAttacher host_data_attacher_;
++};
++
++class Factory : public Upstream::TypedLoadBalancerFactoryBase<PeakEwmaLbProto> {
++public:
++  Factory() : TypedLoadBalancerFactoryBase("envoy.load_balancing_policies.peak_ewma") {}
++
++  Upstream::ThreadAwareLoadBalancerPtr create(OptRef<const Upstream::LoadBalancerConfig> lb_config,
++                                              const Upstream::ClusterInfo& cluster_info,
++                                              const Upstream::PrioritySet& priority_set,
++                                              Runtime::Loader& runtime,
++                                              Envoy::Random::RandomGenerator& random,
++                                              TimeSource& time_source) override;
+ 
+   absl::StatusOr<Upstream::LoadBalancerConfigPtr>
+   loadConfig(Server::Configuration::ServerFactoryContext&,
+```
+
+**File**: `contrib/peak_ewma/load_balancing_policies/source/peak_ewma_lb.cc` (modified, +34/-21)
+```diff
+@@ -44,6 +44,37 @@ void GlobalHostStats::setActiveRequestsStat(double active_requests) {
+   active_requests_stat_.set(static_cast<uint64_t>(active_requests));
+ }
+ 
++size_t maxSamplesPerHost(const Config& config) {
++  return config.has_max_samples_per_host() ? config.max_samples_per_host().value() : 1000;
++}
++
++// Host data attachment implementation.
++
++PeakEwmaHostDataAttacher::PeakEwmaHostDataAttacher(const Upstream::PrioritySet& priority_set,
++                                                   size_t max_samples)
++    : priority_set_(priority_set), max_samples_(max_samples) {}
++
++void PeakEwmaHostDataAttacher::initialize() {
++  for (const auto& host_set : priority_set_.hostSetsPerPriority()) {
++    attachToHosts(host_set->hosts());
++  }
++
++  priority_update_cb_ =
++      priority_set_.addPriorityUpdateCb([this](uint32_t, const Upstream::HostVector& hosts_added,
++                                               const Upstream::HostVector&) -> absl::Status {
++        attachToHosts(hosts_added);
++        return absl::OkStatus();
++      });
++}
++
++void PeakEwmaHostDataAttacher::attachToHosts(const Upstream::HostVector& hosts) {
++  for (const auto& host_ptr : hosts) {
++    if (!host_ptr->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value()) {
++      host_ptr->addLbPolicyData(std::make_unique<PeakEwmaHostLbPolicyData>(max_samples_));
++    }
++  }
++}
++
+ // Peak EWMA Load Balancer Implementation.
+ 
+ PeakEwmaLoadBalancer::PeakEwmaLoadBalancer(
+@@ -65,37 +96,19 @@ PeakEwmaLoadBalancer::PeakEwmaLoadBalancer(
+       last_aggregation_time_(time_source_.monotonicTime()),
+       tau_nanos_(config_proto_.has_decay_time()
+                      ? DurationUtil::durationToMilliseconds(config_proto_.decay_time()) * 1000000LL
+-                     : kDefaultDecayTimeSeconds * 1000000000LL),
+-      max_samples_(config_proto_.has_max_samples_per_host()
+-                       ? config_proto_.max_samples_per_host().value()
+-                       : 1000) {
+-
+-  // Add PeakEwmaHostLbPolicyData to all existing hosts.
+-  for (const auto& host_set : priority_set_.hostSetsPerPriority()) {
+-    addPeakEwmaLbPolicyDataToHosts(host_set->hosts());
+-  }
++                     : kDefaultDecayTimeSeconds * 1000000000LL) {
+ 
+-  // Setup callback to add data to new hosts and clean up removed hosts.
++  // The priority set is this worker's own, so this callback runs on this worker.
+   priority_update_cb_ = priority_set_.addPriorityUpdateCb(
+-      [this](uint32_t, const Upstream::HostVector& hosts_added,
++      [this](uint32_t, const Upstream::HostVector&,
+              const Upstream::HostVector& hosts_removed) -> absl::Status {
+-        addPeakEwmaLbPolicyDataToHosts(hosts_added);
+         for (const auto& host : hosts_removed) {
+           all_host_stats_.erase(host);
+         }
+         return absl::OkStatus();
+       });
+ }
+ 
+-// Host management.
+-void PeakEwmaLoadBalancer::addPeakEwmaLbPolicyDataToHosts(const Upstream::HostVector& hosts) {
+-  for (const auto& host_ptr : hosts) {
+-    if (!host_ptr->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value()) {
+-      host_ptr->addLbPolicyData(std::make_unique<PeakEwmaHostLbPolicyData>(max_samples_));
+-    }
+-  }
+-}
+-
+ PeakEwmaHostLbPolicyData* PeakEwmaLoadBalancer::getPeakEwmaData(Upstream::HostConstSharedPtr host) {
+   return host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().ptr();
+ }
+```
+
+**File**: `contrib/peak_ewma/load_balancing_policies/source/peak_ewma_lb.h` (modified, +29/-7)
+```diff
+@@ -34,7 +34,6 @@ namespace {
+ class PeakEwmaTestPeer;
+ } // namespace
+ 
+-class PeakEwmaLoadBalancerFactory;
+ class PeakEwmaLoadBalancer;
+ class Cost;
+ 
+@@ -56,11 +55,36 @@ struct GlobalHostStats {
+   Upstream::HostConstSharedPtr host_;
+ };
+ 
++/**
++ * @return the per-host RTT ring size that the config asks for.
++ */
++size_t maxSamplesPerHost(const Config& config);
++
++/**
++ * Attaches PeakEwmaHostLbPolicyData to every host of the cluster's main thread priority set, and
++ * to each host a later update adds. Every worker shares the same Host objects and
++ * HostDescription::addLbPolicyData is not thread safe, so the data is attached on the main thread
++ * before the cluster manager hands a host to the workers.
++ */
++class PeakEwmaHostDataAttacher {
++public:
++  PeakEwmaHostDataAttacher(const Upstream::PrioritySet& priority_set, size_t max_samples);
++
++  void initialize();
++
++private:
++  void attachToHosts(const Upstream::HostVector& hosts);
++
++  const Upstream::PrioritySet& priority_set_;
++  const size_t max_samples_;
++  ::Envoy::Common::CallbackHandlePtr priority_update_cb_;
++};
++
+ /**
+  * Peak EWMA Load Balancer Implementation.
+  *
+  * Uses host-attached atomic ring buffers for RTT sample storage. Worker threads
+- * record RTT samples directly into host objects. Main thread periodically processes
++ * record RTT samples directly into host objects. Each worker's chooseHost() processes
+  * these samples to update EWMA values. Load balancing uses Power of Two Choices
+  * algorithm with latency-aware cost function.
+  *
+@@ -85,8 +109,7 @@ class PeakEwmaLoadBalancer : public Upstream::LoadBalancerBase {
+ private:
+   friend struct GlobalHostStats;
+ 
+-  // Host management - attach atomic data structures to each host.
+-  void addPeakEwmaLbPolicyDataToHosts(const Upstream::HostVector& hosts);
++  // Host data lookup. The thread aware load balancer attaches the data on the main thread.
+   PeakEwmaHostLbPolicyData* getPeakEwmaData(Upstream::HostConstSharedPtr host);
+ 
+   // Inline aggregation - processes host-attached sample data.
+@@ -121,12 +144,11 @@ class PeakEwmaLoadBalancer : public Upstream::LoadBalancerBase {
+   absl::flat_hash_map<Upstream::HostConstSharedPtr, std::unique_ptr<GlobalHostStats>>
+       all_host_stats_;
+ 
+-  // Priority set callback for adding atomic data to new hosts.
++  // Priority set callback that drops the stats of removed hosts.
+   ::Envoy::Common::CallbackHandlePtr priority_update_cb_;
+ 
+   // EWMA calculation constants.
+-  const int64_t tau_nanos_;  // Decay time in nanoseconds.
+-  const size_t max_samples_; // Configurable ring buffer size per host.
++  const int64_t tau_nanos_; // Decay time in nanoseconds.
+ };
+ 
+ } // namespace PeakEwma
+```
+
+**File**: `contrib/peak_ewma/load_balancing_policies/test/config_test.cc` (modified, +90/-0)
+```diff
+@@ -9,13 +9,15 @@
+ #include "test/mocks/runtime/mocks.h"
+ #include "test/mocks/server/server_factory_context.h"
+ #include "test/mocks/upstream/cluster_info.h"
++#include "test/mocks/upstream/host.h"
+ #include "test/mocks/upstream/priority_set.h"
+ #include "test/test_common/utility.h"
+ 
+ #include "contrib/envoy/extensions/load_balancing_policies/peak_ewma/v3alpha/peak_ewma.pb.h"
+ #include "contrib/peak_ewma/load_balancing_policies/source/config.h"
+ #include "gtest/gtest.h"
+ 
++using testing::_;
+ using testing::NiceMock;
+ using testing::Return;
+ using testing::ReturnRef;
+@@ -210,6 +212,94 @@ TEST_F(PeakEwmaConfigTest, MultipleLoadBalancerInstances) {
+   EXPECT_NE(lb1.get(), lb2.get()); // Should be different instances
+ }
+ 
++// The thread aware load balancer attaches host data on the main thread, to the hosts present at
++// initialize() and to each host a later main thread update adds.
++TEST_F(PeakEwmaConfigTest, InitializeAttachesHostDataOnMainThread) {
++  Factory factory;
++  NiceMock<Server::Configuration::MockServerFactoryContext> context;
++  auto config_result = factory.loadConfig(context, PeakEwmaLbProto());
++  ASSERT_TRUE(config_result.ok());
++
++  auto host = std::make_shared<NiceMock<Upstream::MockHost>>();
++  priority_set_.getMockHostSet(0)->hosts_ = {host};
++  auto p1_host = std::make_shared<NiceMock<Upstream::MockHost>>();
++  priority_set_.getMockHostSet(1)->hosts_ = {p1_host};
++
++  auto talb = factory.create(OptRef<const Upstream::LoadBalancerConfig>(*config_result.value()),
++                             *cluster_info_, priority_set_, runtime_, random_, time_source_);
++  EXPECT_FALSE(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value());
++  ASSERT_TRUE(talb->initialize().ok());
++  ASSERT_TRUE(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value());
++  EXPECT_EQ(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>()->rtt_samples_.size(), 1000);
++  EXPECT_TRUE(p1_host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value());
++
++  auto added_host = std::make_shared<NiceMock<Upstream::MockHost>>();
++  priority_set_.getMockHostSet(1)->hosts_.push_back(added_host);
++  priority_set_.getMockHostSet(1)->runCallbacks({added_host}, {});
++  EXPECT_TRUE(added_host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value());
++
++  // A host that an update adds again keeps the data it already has.
++  priority_set_.getMockHostSet(1)->runCallbacks({added_host}, {});
++  EXPECT_EQ(added_host->lbPolicyDataCount(), 1);
++}
++
++// The thread aware load balancer sizes each host's RTT ring from the configured
++// max_samples_per_host.
++TEST_F(PeakEwmaConfigTest, InitializeSizesHostDataFromConfig) {
++  Factory factory;
++  NiceMock<Server::Configuration::MockServerFactoryContext> context;
++  PeakEwmaLbProto proto;
++  proto.mutable_max_samples_per_host()->set_value(10);
++  auto config_result = factory.loadConfig(context, proto);
++  ASSERT_TRUE(config_result.ok());
++
++  auto host = std::make_shared<NiceMock<Upstream::MockHost>>();
++  priority_set_.getMockHostSet(0)->hosts_ = {host};
++
++  auto talb = factory.create(OptRef<const Upstream::LoadBalancerConfig>(*config_result.value()),
++                             *cluster_info_, priority_set_, runtime_, random_, time_source_);
++  ASSERT_TRUE(talb->initialize().ok());
++  ASSERT_TRUE(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>().has_value());
++  EXPECT_EQ(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>()->max_samples_, 10);
++  EXPECT_EQ(host->typedLbPolicyData<PeakEwmaHostLbPolicyData>()->rtt_samples_.size(), 10);
++  EXPECT_FALSE(talb->factory()->recreateOnHostChangeDeprecated());
++}
++
++// A worker load balancer picks from the worker's own priority set and never adds host data, since
++// every worker shares the hosts and HostDescription::addLbPolicyData is not thread safe.
++TEST_F(PeakEwmaConfigTest, WorkerLoadBalancerUsesWorkerPrioritySetAndAddsNoHostData) {
++  Factory factory;
++  NiceMock<Server::Configuration::MockServerFactoryContext> context;
++  auto config_result = factory.loadConfig(context, PeakEwmaLbProto());
++  ASSERT_TRUE(config_result.ok());
++
++  auto main_host = std::make_shared<NiceMock<Upstream::MockHost>>();
++  priority_set_.getMockHostSet(0)->hosts_ = {main_host};
++  priority_set_.getMockHostSet(0)->healthy_hosts_ = {main_host};
++
++  auto talb = factory.create(OptRef<const Upstream::LoadBalancerConfig>(*config_result.value()),
++                             *cluster_info_, priority_set_, runtime_, random_, time_source_);
++  ASSERT_TRUE(talb->initialize().ok());
++
++  // A host can be in the worker priority set when the worker load balancer is built, or reach it
++  // later through a worker side priority update. Neither path attaches host data.
++  NiceMock<Upstream::MockPrioritySet> worker_priority_set;
++  auto worker_host = std::make_shared<NiceMock<Upstream::MockHost>>();
++  EXPECT_CALL(*worker_host, addLbPolicyData(_)).Times(0);
++  worker_priority_set.getMockHostSet(0)->hosts_ = {worker_host};
++  worker_priority_set.getMockHostSet(0)->healthy
+```
+
+**File**: `contrib/peak_ewma/load_balancing_policies/test/peak_ewma_lb_comprehensive_test.cc` (modified, +4/-0)
+```diff
+@@ -56,6 +56,9 @@ class PeakEwmaLoadBalancerComprehensiveTest : public ::testing::Test {
+   }
+ 
+   void createLoadBalancer() {
++    host_data_attacher_ =
++        std::make_unique<PeakEwmaHostDataAttacher>(priority_set_, maxSamplesPerHost(config_));
++    host_data_attacher_->initialize();
+     lb_ = std::make_unique<PeakEwmaLoadBalancer>(priority_set_, nullptr, *stats_, runtime_, random_,
+                                                  50, *cluster_info_, time_source_, config_);
+   }
+@@ -76,6 +79,7 @@ class PeakEwmaLoadBalancerComprehensiveTest : public ::testing::Test {
+   NiceMock<MockTimeSystem> time_source_;
+ 
+   std::vector<Upstream::HostSharedPtr> hosts_;
++  std::unique_ptr<PeakEwmaHostDataAttacher> host_data_attacher_;
+   std::unique_ptr<PeakEwmaLoadBalancer> lb_;
+   envoy::extensions::load_balancing_policies::peak_ewma::v3alpha::PeakEwma config_;
+ };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50384** (closed): dynamic_modules: add runtime handles for worker reads (@mathetake)
-- **PR #50377** (2026-12-22): dynamic_modules: release a labeled metric record's label values when it returns (@agrawroh)
-- **PR #50376** (2026-12-22): dynamic_modules: release callouts of a failed HTTP filter and fail a nil Go HTTP filter (@agrawroh)
-- **PR #50360** (2026-12-21): ci: avoid duplicate `--host_platform` expansion warning with `--config=rbe` (@jwendell)
-- **PR #50359** (2026-12-21): http: extract LowerCaseString into a standalone header target (@botengyao)
-- **PR #50357** (2026-12-21): compat/openssl: fix const-discarding warnings in generated mappings (@jwendell)
+- **PR #50421** (2026-12-23): dynamic_modules: disable TLS session resumption for the cert validator (@agrawroh)
+- **PR #50420** (2026-12-23): dynamic_modules: do not keep the health checker alive from a queued report (@agrawroh)
+- **PR #50412** (2026-12-23): deps: Bump `bazel-registry` -> 03c8745 (@dependency-envoy[bot])
+- **PR #50408** (2026-12-23): Fix flake in cert selector test (@ravenblackx)
+- **PR #50406** (2026-12-24): sockmap: refuse an eBPF object whose maps differ from what Envoy writes (@agrawroh)
+- **PR #50403** (2026-12-23): ai_protocol_manager: rename BufferManager to IngestionBufferManager (@penguingao)
 
 ---
 
@@ -1399,27 +1561,24 @@ Signed-off-by:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. listener: release draining filter chains once they have no connections
+## X. flake in cert selector test
 
 **RULE**:
-When implementing operations in `changelogs/current/minor_behavior_changes/listener__release-idle-draining-filter-chains.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/extensions/transport_sockets/tls/cert_selectors/on_demand/integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `80fe25b1`: listener: release draining filter chains once they have no connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a1e21c75`: flake in cert selector test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/minor_behavior_changes/listener__release-idle-draining-filter-chains.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/extensions/transport_sockets/tls/cert_selectors/on_demand/integration_test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-On TCP listeners with a drain time over 1 s, filter chains that a listener update or filter chain
-discovery removes are now released once no worker has a connection left on any of the filter chains
-the same update removed, instead of always being held for the drain time. A ``tcp_proxy`` upstream
-flush still running after its client closed now ends when its filter chain is released rather than
-at the end of the drain time. Removals that also stop listener addresses keep the full drain time.
-This behavior can be reverted by setting the runtime guard
-``envoy.reloadable_features.release_idle_draining_filter_chains`` to ``false``.
+  // cert_active tracks the main-thread cache. Wait for both the addition and removal broadcasts
+  // to complete on all workers before reconnecting, so a stale cached certificate cannot suppress
+  // the new SDS request.
+  test_server_->waitForCounter(onDemandStat("cert_updated"), Eq(2));
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1429,7 +1588,7 @@ This behavior can be reverted by setting the runtime guard
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80fe25b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a1e21c75` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

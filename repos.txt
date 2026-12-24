@@ -6204,3 +6204,7 @@ https://huggingface.co/FermionResearch/Neutrino-2
 # --- Automatically Discovered by AI Scout Engine [2026-12-24T19:36:57.920Z] ---
 # [AI-AGENTS] mirabase/mirabase (1048 score) - Give your agents precise context. Mirabase is an open-source context system for 
 https://github.com/mirabase/mirabase
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-24T20:13:13.884Z] ---
+# [AI-AGENTS] axoviq-ai/synthadoc (1350 score) - Synthadoc: An open-source LLM knowledge compilation engine that turns raw docume
+https://github.com/axoviq-ai/synthadoc

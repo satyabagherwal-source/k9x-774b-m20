@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T19:37:32.090Z",
+  "updated_at": "2026-12-24T20:13:45.276Z",
   "stats": {
-    "total_discovered": 22558,
-    "approved_pending_harvest": 21455,
+    "total_discovered": 22561,
+    "approved_pending_harvest": 21458,
     "harvested_count": 0,
     "rejected_count": 1103,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21394,
+      "COMMUNITY_AND_EXPERT": 21397,
       "OFFICIAL_DOCUMENTATION": 685,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -488587,6 +488587,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
         "fileName": "onejs-one-learnings.md"
+      }
+    },
+    "SRC-FAFB6AA4BC9C": {
+      "id": "SRC-FAFB6AA4BC9C",
+      "url": "https://github.com/axoviq-ai/synthadoc",
+      "title": "https://github.com/axoviq-ai/synthadoc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T20:13:44.681Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axoviq-ai-synthadoc-learnings.md",
+        "fileName": "axoviq-ai-synthadoc-learnings.md"
+      }
+    },
+    "SRC-893EA00CA83E": {
+      "id": "SRC-893EA00CA83E",
+      "url": "https://github.com/axoviq-ai/synthadoc/pull/222",
+      "title": "https://github.com/axoviq-ai/synthadoc/pull/222",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T20:13:44.983Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axoviq-ai-synthadoc-learnings.md",
+        "fileName": "axoviq-ai-synthadoc-learnings.md"
+      }
+    },
+    "SRC-16FDE2A26B20": {
+      "id": "SRC-16FDE2A26B20",
+      "url": "https://localhost:7070/",
+      "title": "https://localhost:7070/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T20:13:45.275Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axoviq-ai-synthadoc-learnings.md",
+        "fileName": "axoviq-ai-synthadoc-learnings.md"
       }
     }
   }

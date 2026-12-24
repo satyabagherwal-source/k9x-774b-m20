@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T19:56:59.295Z",
+  "last_updated": "2026-12-24T20:13:39.722Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1745,14 +1745,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-      "content_hash": "8ebc0ca0f2826d4515b3a312e361af026065970dfce56ac9717a4f1533aca9c1",
-      "verified_at": "2026-12-19T21:21:19.335Z",
+      "content_hash": "2947728ea6f72f06d8b3c3ca83ad06f45dc301deb09a7480a7876a3f407ca758",
+      "verified_at": "2026-12-24T20:13:23.891Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:21:19.335Z"
+      "last_updated": "2026-12-24T20:13:23.891Z"
     },
     "jialinyyzz/humanizer": {
       "repository": "jialinyyzz/humanizer",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "dff5008d449c9ec041328d143c62c0e7d121c0b7089d68683230691890733e6e",
-      "verified_at": "2026-12-23T04:05:42.366Z",
+      "content_hash": "efa858ff1313b9284d49d5b5d503077c9be3eb58241d4765e379a525d34bae32",
+      "verified_at": "2026-12-24T20:13:39.721Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T04:05:42.366Z"
+      "last_updated": "2026-12-24T20:13:39.721Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "4326e0b8c3414206ff157ac67e824b93c0db4c9a226823321093e41a69c45cc2",
-      "verified_at": "2026-12-23T13:05:53.054Z",
+      "content_hash": "36496734d928d7a4e097f4c8587efb7338b48418c5f022ca61d91bab6d026e4d",
+      "verified_at": "2026-12-24T20:13:34.016Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T13:05:53.054Z"
+      "last_updated": "2026-12-24T20:13:34.016Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -10596,14 +10596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikepenz-aboutlibraries",
-      "content_hash": "b8a3a15cadcdfa279e13d6acd67e2838c690c40d9d2a88e3586a0e4e434d4e13",
-      "verified_at": "2026-12-14T05:02:27.692Z",
+      "content_hash": "f215c1623b7dc4ad284fd6f1997dd1391a44b42b891c55ba8ce868daae8abee4",
+      "verified_at": "2026-12-24T20:13:30.592Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T05:02:27.692Z"
+      "last_updated": "2026-12-24T20:13:30.592Z"
     },
     "flux-iac/tofu-controller": {
       "repository": "flux-iac/tofu-controller",
@@ -23429,6 +23429,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-24T19:37:05.677Z"
+    },
+    "axoviq-ai/synthadoc": {
+      "repository": "axoviq-ai/synthadoc",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-axoviq-ai-synthadoc",
+      "content_hash": "48d430d8a0a18c3289a90aa62a201869feab6166c8fa5c181e6d709566ebdb3c",
+      "verified_at": "2026-12-24T20:13:21.025Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-24T20:13:21.025Z"
     }
   },
   "repos": {

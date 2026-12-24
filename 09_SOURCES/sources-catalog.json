@@ -75,8 +75,8 @@
     "sourceUrl": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
     "sourceVersion": "hf-mudler-locate-anything.cpp-gguf",
     "license": "Open-Source",
-    "contentHash": "8ebc0ca0f2826d4515b3a312e361af026065970dfce56ac9717a4f1533aca9c1",
-    "lastHarvestedAt": "2026-12-19T21:21:19.318Z",
+    "contentHash": "2947728ea6f72f06d8b3c3ca83ad06f45dc301deb09a7480a7876a3f407ca758",
+    "lastHarvestedAt": "2026-12-24T20:13:23.879Z",
     "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf"
   },
   "hf-jialinyyzz-humanizer": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "fb14e859",
+    "sourceVersion": "0a7e8df5",
     "license": "MIT",
-    "contentHash": "dff5008d449c9ec041328d143c62c0e7d121c0b7089d68683230691890733e6e",
-    "lastHarvestedAt": "2026-12-23T04:05:42.354Z",
+    "contentHash": "efa858ff1313b9284d49d5b5d503077c9be3eb58241d4765e379a525d34bae32",
+    "lastHarvestedAt": "2026-12-24T20:13:39.706Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "80fe25b1",
+    "sourceVersion": "f6c9fad8",
     "license": "Apache-2.0",
-    "contentHash": "4326e0b8c3414206ff157ac67e824b93c0db4c9a226823321093e41a69c45cc2",
-    "lastHarvestedAt": "2026-12-23T13:05:53.044Z",
+    "contentHash": "36496734d928d7a4e097f4c8587efb7338b48418c5f022ca61d91bab6d026e4d",
+    "lastHarvestedAt": "2026-12-24T20:13:34.004Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -7023,10 +7023,10 @@
     "repository": "mikepenz/AboutLibraries",
     "platform": "github",
     "sourceUrl": "https://github.com/mikepenz/AboutLibraries",
-    "sourceVersion": "f7dca7bf",
+    "sourceVersion": "836f0e52",
     "license": "Apache-2.0",
-    "contentHash": "b8a3a15cadcdfa279e13d6acd67e2838c690c40d9d2a88e3586a0e4e434d4e13",
-    "lastHarvestedAt": "2026-12-14T05:02:27.683Z",
+    "contentHash": "f215c1623b7dc4ad284fd6f1997dd1391a44b42b891c55ba8ce868daae8abee4",
+    "lastHarvestedAt": "2026-12-24T20:13:30.580Z",
     "learningId": "learn-github-mikepenz-aboutlibraries"
   },
   "tursodatabase-turso": {
@@ -15478,5 +15478,15 @@
     "contentHash": "52b21dd4907b145ef04a3ada39e8cf367aa43efe8ec26f8706cd845605652fc7",
     "lastHarvestedAt": "2026-12-24T19:37:05.666Z",
     "learningId": "learn-github-mirabase-mirabase"
+  },
+  "axoviq-ai-synthadoc": {
+    "repository": "axoviq-ai/synthadoc",
+    "platform": "github",
+    "sourceUrl": "https://github.com/axoviq-ai/synthadoc",
+    "sourceVersion": "ac6f5722",
+    "license": "AGPL-3.0",
+    "contentHash": "48d430d8a0a18c3289a90aa62a201869feab6166c8fa5c181e6d709566ebdb3c",
+    "lastHarvestedAt": "2026-12-24T20:13:21.011Z",
+    "learningId": "learn-github-axoviq-ai-synthadoc"
   }
 }

@@ -24973,5 +24973,20 @@
     "qualityScore": 1048,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-24T19:33:33.957Z"
+  },
+  {
+    "name": "synthadoc",
+    "fullName": "axoviq-ai/synthadoc",
+    "url": "https://github.com/axoviq-ai/synthadoc",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Synthadoc: An open-source LLM knowledge compilation engine that turns raw documents into structured, local-first wikis. A transparent, human-readable alternative to traditional RAG, which can be self-managed and self-improved without the use of any tools.",
+    "stars": 2072,
+    "forks": 188,
+    "openIssues": 4,
+    "language": "Python",
+    "qualityScore": 1350,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-24T20:09:46.686Z"
   }
 ]

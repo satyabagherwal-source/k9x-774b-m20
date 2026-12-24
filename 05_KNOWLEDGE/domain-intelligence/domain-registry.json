@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T19:57:09.351Z",
-  "total_records": 4743,
+  "last_updated": "2026-12-24T20:13:50.307Z",
+  "total_records": 4745,
   "domains": {
     "A": {
       "total": 60,
@@ -4723,7 +4723,7 @@
       ]
     },
     "L": {
-      "total": 79,
+      "total": 81,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4803,7 +4803,9 @@
         "DOM-L-B784F369",
         "DOM-L-5596FB09",
         "DOM-L-11B38345",
-        "DOM-L-969D98A4"
+        "DOM-L-969D98A4",
+        "domain_intelligence-deployment-operations-intelligence-axoviq-ai-synthadoc-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-axoviq-ai-synthadoc-learnings-core-invariants"
       ]
     },
     "M": {
@@ -10639,8 +10641,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "6454f1ff7c3dbbd25bf5787557bb29e89193d4b605fea449d9cb95366d00fd9a",
-      "created_at": "2026-12-23T04:05:43.374Z"
+      "content_hash": "6ea5e0d7f2e80a405f3955ba26b2283c4147aab1311e1d4c49d7aec8949e720a",
+      "created_at": "2026-12-24T20:13:40.693Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -13195,8 +13197,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "9facae4fac0354f4f30e7e52e5e1abc9f29a356a3159ded68ab83b9336c22a3f",
-      "created_at": "2026-12-23T13:05:53.995Z"
+      "content_hash": "f46e3c5d50b0a78ca47ad370f118650a4fa5f5aa70541d8861e30a8c86c75b45",
+      "created_at": "2026-12-24T20:13:35.025Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -19079,8 +19081,8 @@
       "title": "Research & Knowledge Intelligence: mudler/locate-anything.cpp-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mudler-locate-anything-cpp-gguf-research-knowledge-intelligence-mudler-locate.md",
       "repository": "mudler/locate-anything.cpp-gguf",
-      "content_hash": "18385633a9f4082e8e44b3f0f3fc1ccff5fa52012a32b080ec489b539ff9c586",
-      "created_at": "2026-12-19T21:21:19.710Z"
+      "content_hash": "985d1927d9ce86a87174ff7d4ceca30b91bd6b3ddf5f36503b4e77ac47bec3dc",
+      "created_at": "2026-12-24T20:13:24.405Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-core-invariants",
@@ -19148,8 +19150,8 @@
       "title": "Research & Knowledge Intelligence: hf-mudler-locate-anything.cpp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mudler-locate-anything-cpp-gguf-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
-      "content_hash": "5334e45c956bf14dded977bce52df0762c583a848ae878216499865b2e3a8c8c",
-      "created_at": "2026-12-19T21:21:33.238Z"
+      "content_hash": "fb5e9714f1261d4561ec23fac605402231ce1a22d7485ed892e806e02b592892",
+      "created_at": "2026-12-24T20:13:48.082Z"
     },
     "domain_intelligence-research-knowledge-intelligence-jialinyyzz-humanizer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-jialinyyzz-humanizer-core-invariants",
@@ -21012,8 +21014,8 @@
       "title": "Architecture Intelligence: mikepenz/AboutLibraries Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikepenz-aboutlibraries-architecture-intelligence-mikepenz-aboutlibraries-core-i.md",
       "repository": "mikepenz/AboutLibraries",
-      "content_hash": "529654543d6d3b26de60e39cdf1881212b06e35bd93b0580143eb6993716d10b",
-      "created_at": "2026-12-14T05:02:28.258Z"
+      "content_hash": "205810957667c739dd48537abd85d924165d1868cb7ca41b500b9ec49088347f",
+      "created_at": "2026-12-24T20:13:31.635Z"
     },
     "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-core-invariants",
@@ -21048,8 +21050,8 @@
       "title": "Architecture Intelligence: mikepenz-aboutlibraries-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikepenz-aboutlibraries-learnings-architecture-intelligence-mikepenz-aboutlibrar.md",
       "repository": "mikepenz-aboutlibraries-learnings",
-      "content_hash": "c82e839f4bfaf904e43db633f98c52234611830a0d20b3ae2aef5273e470255f",
-      "created_at": "2026-12-14T05:02:36.367Z"
+      "content_hash": "4f8b4512e19c9653a97a818ab83d7a79d17b724f4a66dd5ad7b81096f385dfd4",
+      "created_at": "2026-12-24T20:13:50.307Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-iris-3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-iris-3b-core-invariants",
@@ -86162,6 +86164,24 @@
       "repository": "mirabase-mirabase-learnings",
       "content_hash": "615e6237b96acce2c9a54b25ed4405e33b09a34cfb423ca7e2eb70832d3e62cb",
       "created_at": "2026-12-24T19:37:29.756Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-axoviq-ai-synthadoc-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-axoviq-ai-synthadoc-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: axoviq-ai/synthadoc Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-axoviq-ai-synthadoc-deployment-operations-intelligence-axoviq-ai-synthadoc-core-.md",
+      "repository": "axoviq-ai/synthadoc",
+      "content_hash": "52141137d1423c7aadf1c18f96082e418721b418a5aa5b6bcfc5ea6ec03dbff9",
+      "created_at": "2026-12-24T20:13:22.050Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-axoviq-ai-synthadoc-learnings-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-axoviq-ai-synthadoc-learnings-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: axoviq-ai-synthadoc-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-axoviq-ai-synthadoc-learnings-deployment-operations-intelligence-axoviq-ai-synth.md",
+      "repository": "axoviq-ai-synthadoc-learnings",
+      "content_hash": "20d932e12c0670b47c58e3f0883ee7cb896ddfe4824a293fa14bb409792184a1",
+      "created_at": "2026-12-24T20:13:46.602Z"
     }
   }
 }

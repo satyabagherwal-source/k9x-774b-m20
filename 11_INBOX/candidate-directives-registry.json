@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T19:57:08.881Z",
+  "last_updated": "2026-12-24T20:13:49.764Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187281,6 +187281,70 @@
       "source_repo": "rustcrypto-hashes-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-GFIM-ci-use-linux-arm-instead-of-macos.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1SYG",
+      "directive_title": "Fix/readme obsidian signin",
+      "source_repo": "axoviq-ai-synthadoc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1SYG-fix-readme-obsidian-signin.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-1HDS",
+      "directive_title": "update dependency org.apache.maven:maven-model-builder to v3.10.3",
+      "source_repo": "mikepenz/AboutLibraries",
+      "source_commit": "836f0e52",
+      "staged_file": "11_INBOX/candidate-directives/CD-1HDS-update-dependency-org-apache-maven-maven-model-builder-to-v3-10-3.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1K1G",
+      "directive_title": "flake in cert selector test",
+      "source_repo": "envoyproxy/envoy",
+      "source_commit": "f6c9fad8",
+      "staged_file": "11_INBOX/candidate-directives/CD-1K1G-flake-in-cert-selector-test.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-1OF0",
+      "directive_title": "#28844: Allow concurrent reads of active log files on Windows in FileLogSink",
+      "source_repo": "duckdb/duckdb",
+      "source_commit": "0a7e8df5",
+      "staged_file": "11_INBOX/candidate-directives/CD-1OF0-28844-allow-concurrent-reads-of-active-log-files-on-windows-in-filelogsink.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-A023C6",
+      "directive_title": "Fix/readme obsidian signin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "axoviq-ai-synthadoc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A023C6-fix-readme-obsidian-signin.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-1VSZ",
+      "directive_title": "deps): update dependency org.apache.maven:maven-model-builder to v3.10.3",
+      "source_repo": "mikepenz-aboutlibraries-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1VSZ-deps-update-dependency-org-apache-maven-maven-model-builder-to-v3-10-3.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",

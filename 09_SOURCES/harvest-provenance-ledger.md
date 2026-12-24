@@ -21683,3 +21683,8 @@ Every entry in this ledger must capture:
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `3d5633b0` | Multi-dimensional audit evidence | 2026-12-24T19:56:54.103Z |
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `7e226b74` | Multi-dimensional audit evidence | 2026-12-24T19:56:56.121Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `f91af966` | Multi-dimensional audit evidence | 2026-12-24T19:56:59.281Z |
+| `learn-github-axoviq-ai-synthadoc` | `https://github.com/axoviq-ai/synthadoc` | `ac6f5722` | Multi-dimensional audit evidence | 2026-12-24T20:13:21.011Z |
+| `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-24T20:13:23.879Z |
+| `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `836f0e52` | Multi-dimensional audit evidence | 2026-12-24T20:13:30.580Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `f6c9fad8` | Multi-dimensional audit evidence | 2026-12-24T20:13:34.004Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `0a7e8df5` | Multi-dimensional audit evidence | 2026-12-24T20:13:39.706Z |
