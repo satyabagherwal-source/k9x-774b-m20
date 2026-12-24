@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T05:58:06.954Z",
-    "lastVerified": "2026-12-24T05:58:06.954Z",
+    "lastChecked": "2026-12-24T06:18:20.758Z",
+    "lastVerified": "2026-12-24T06:18:20.758Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -88,8 +88,8 @@
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-23T23:24:34.250Z",
-    "lastVerified": "2026-12-23T23:24:34.250Z",
+    "lastChecked": "2026-12-24T06:18:06.789Z",
+    "lastVerified": "2026-12-24T06:18:06.789Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T05:16:49.107Z",
+    "lastChecked": "2026-12-24T06:18:11.782Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T05:16:49.107Z"
+    "lastVerified": "2026-12-24T06:18:11.782Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -3654,5 +3654,60 @@
     "lastChecked": "2026-12-24T05:58:04.209Z",
     "revisionIdentifier": "2d7cd32e",
     "lastVerified": "2026-12-24T05:58:04.209Z"
+  },
+  "timvisee-ffsend": {
+    "name": "ffsend",
+    "officialUrl": "https://github.com/timvisee/ffsend",
+    "lastChecked": "2026-12-24T06:17:56.786Z",
+    "revisionIdentifier": "a6d489e4",
+    "lastVerified": "2026-12-24T06:17:56.786Z"
+  },
+  "hf-meta-llama-meta-llama-3-8b": {
+    "name": "meta-llama/Meta-Llama-3-8B",
+    "officialUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T06:17:59.337Z",
+    "lastVerified": "2026-12-24T06:17:59.337Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+    "contentHash": "02bfdc4c08e04fcb7f003ba9d4485a4fbb76f71e41fe3bd087a908307027fad0",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "midudev-preguntas-entrevista-react": {
+    "name": "preguntas-entrevista-react",
+    "officialUrl": "https://github.com/midudev/preguntas-entrevista-react",
+    "lastChecked": "2026-12-24T06:18:02.258Z",
+    "revisionIdentifier": "c69afbc6",
+    "lastVerified": "2026-12-24T06:18:02.258Z"
+  },
+  "go-eagle-eagle": {
+    "name": "eagle",
+    "officialUrl": "https://github.com/go-eagle/eagle",
+    "lastChecked": "2026-12-24T06:18:04.296Z",
+    "revisionIdentifier": "b1301b09",
+    "lastVerified": "2026-12-24T06:18:04.296Z"
+  },
+  "materializeinc-materialize": {
+    "name": "MaterializeInc/materialize",
+    "officialUrl": "https://github.com/MaterializeInc/materialize",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T06:18:13.688Z",
+    "lastVerified": "2026-12-24T06:18:13.688Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "e98035de623085cb75449f8b6d3c6322448c46ca2de00c5dc62fededa1ae85b3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

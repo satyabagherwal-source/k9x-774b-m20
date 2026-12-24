@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T05:58:12.345Z",
+  "last_updated": "2026-12-24T06:18:28.682Z",
   "total_records": 4721,
   "domains": {
     "A": {
@@ -14226,8 +14226,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-research-knowledge-intelligence-meta-llama-meta-ll.md",
       "repository": "meta-llama/Meta-Llama-3-8B",
-      "content_hash": "e0c4d7ff158a1642947880c4176498464d382721b512e9f13374104fabed49c4",
-      "created_at": "2026-12-13T20:05:58.514Z"
+      "content_hash": "d4f1a499664766cc8a10ae3231d0f20ecb59cc72276c9fcd6253ad1d44d0baa9",
+      "created_at": "2026-12-24T06:18:01.146Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants",
@@ -14292,8 +14292,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-learnings-research-knowledge-intelligence-hf-meta-.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
-      "content_hash": "78b391a4344d10e002c42fe98177584ef2e56f0747887d66e23643d661e77ad9",
-      "created_at": "2026-12-13T20:06:12.804Z"
+      "content_hash": "17b11ae9688453cb7cfb2ecd23280eb260bcf1482eb072b166b32ce03f1f9990",
+      "created_at": "2026-12-24T06:18:21.747Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -28301,8 +28301,8 @@
       "title": "Research & Knowledge Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-research-knowledge-intelligence-materializeinc-materi.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "9b79d85df5173f07df155f93353a7ddeba0d6a5a1b867837dd3718eafa6f58d0",
-      "created_at": "2026-12-22T17:11:09.526Z"
+      "content_hash": "8f8c8a58477ce0a0281065c0f2f690d307a834b1a148195acea94e09cf89cbe2",
+      "created_at": "2026-12-24T06:18:16.960Z"
     },
     "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants": {
       "record_id": "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants",
@@ -28328,8 +28328,8 @@
       "title": "Research & Knowledge Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-learnings-research-knowledge-intelligence-materialize.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "6579b3b0d2d98eef2481ea29ebba29f25629d44ec1072b77ed75ad4284194724",
-      "created_at": "2026-12-20T01:23:29.140Z"
+      "content_hash": "ac4b7a4fe64b36cc62615e004128d5dd583922b546a1f40afce2a5c10bce2f8d",
+      "created_at": "2026-12-24T06:18:25.421Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants",
@@ -81128,8 +81128,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "d05f9cb8fccd1d9218fe302188f1767a069bc8757c3c48ea2e182a6a69a197ca",
-      "created_at": "2026-12-24T04:21:26.963Z"
+      "content_hash": "8dc1a905939bcd7182d3d7849b01b16d7243df914728130f987bd5565ba39152",
+      "created_at": "2026-12-24T06:18:28.682Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

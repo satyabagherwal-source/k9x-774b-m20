@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `ab733d22`  
+> **Source Version**: `aab9bc53`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T17:11:06.938Z  
+> **Timestamp**: 2026-12-24T06:18:13.695Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T17:11:06.932Z  
+> **Harvest Timestamp**: 2026-12-24T06:18:13.688Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6425 stars
+- **Stars / Engagement**: 6426 stars
 
 ---
 
@@ -1081,11 +1081,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41786** (2026-12-21): **console: make Sign out a full page load**
-  *Symptoms*: Signing out of the cloud console sometimes gets stuck on a blank `/account/logout` page, still signed in, until you reload. It is rare and we have not found the trigger.  Sign out was a client-side link. It is now a plain link, so the browser does a full page load, which is what finished the sign-out when it was stuck. Self-managed sign-out is unchanged.  Sign out also ends the Intercom session on click, since the page load skips the cleanup that used to do it.  A new unit test covers both and fails without either change. Also signed out on the PR preview: the page reloaded, landed on the sign-in form, and the Intercom session cookie was gone.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #41805** (2026-12-24): **release: mark v26.56 as released**
+  *Symptoms*: Opened and merged by the Complete release workflow in MaterializeInc/release, which marks shipped releases as released in the user-facing docs.
 
-- **Issue #41774** (2026-12-20): **doc: Improve dark mode contrast in diagrams, code, and controls**
-  *Symptoms*: Invert the [Mermaid diagrams](https://preview.materialize.com/materialize/41774/ingest-data/patterns/upstream-schema-changes/#overview) and [index illustration](https://preview.materialize.com/materialize/41774/fundamentals/concepts/indexes/#overview) in dark mode. Rotate the hue to preserve color cues. Use a dark background and a bright left edge for highlighted lines, and brighten low-contrast syntax, labels, and controls.  ## Diagrams  **[Mermaid arrows and highlights](https://preview.materialize.com/materialize/41774/ingest-data/patterns/upstream-schema-changes/#overview)**  | Before | After | | --- | --- | | ![Mermaid arrows and highlights before](https://raw.githubusercontent.com/def-/materialize/99af0389c9a67a2b897445a9991c7f91624033f6/diagram-before.png) | ![Mermaid arrows and highlights after](https://raw.githubusercontent.com/def-/materialize/99af0389c9a67a2b897445a9991c7f91624033f6/diagram-after.png) |  **[Index diagram labels](https://preview.materialize.com/materialize/41774/fundamentals/concepts/indexes/#overview)**  | Before | After | | --- | --- | | ![Index diagram labels before](https://raw.githubusercontent.com/def-/materialize/99af0389c9a67a2b897445a9991c7f91624033f6/index-before.png) | ![Index diagram labels after](https://raw.githubusercontent.com/def-/materialize/99af0389c9a67a2b897445a9991c7f91624033f6/index-after.png) |  ## Other highlighted lines  **[Highlighted configuration keys](https://preview.materialize.com/materialize/41774/de
+- **Issue #41797** (2026-12-22): **doc: Make disaster recovery docs cover every deployment**
+  *Symptoms*: The disaster recovery docs sat under Materialize Cloud, although most of the content applies to every deployment. This moves them to Production readiness, with sections for what differs between Cloud and self-managed. The old URLs redirect.  - Adds self-managed guidance on platform recovery, recovery characteristics, and replica spread across availability zones. The zone spread behavior comes from reading the operator and orchestrator code, not from testing a running cluster. - Fixes the zone spread limit in `ALTER CLUSTER` and `CREATE CLUSTER`. Replicas are spread for sizes up to and including `3200cc`.  Pages to review:  - https://preview.materialize.com/materialize/41797/production-readiness/disaster-recovery/ - https://preview.materialize.com/materialize/41797/production-readiness/disaster-recovery/recovery-characteristics/ - https://preview.materialize.com/materialize/41797/sql/alter-cluster/#availability-guarantees  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1102,964 +1102,674 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `560b1092` (2026-12-21)
-**Commit Message**: console: fix the blank auth page after a rejected password, and reuse shared components (#41738)
+### Incident Patch 1: `f625b954` (2026-12-23)
+**Commit Message**: persist: fix persistcli force-compaction panics (PER-13) (#41684)
 
-### Motivation
+# Problem
 
-Since #41585, a rejected password on the sign-in page leaves a blank
-page until the user reloads. The post-merge review on that PR reports
-the same for a rejected MFA code, and for a successful MFA enrollment,
-which hides the one-time recovery code.
+`persistcli admin force-compaction` panicked with a TODO on every shard.
+The CLI can't
+name a shard's key and value types, so it compacted with `TodoSchema`, a
+placeholder
+whose methods all panic.
 
-The auth pages' error colour was an `oklch()` string, and it is also the
-error colour of Frontegg's palette. MUI parses every palette colour when
-it builds an alert's styles and throws on a format it does not know (MUI
-error #9), which unmounts the login box.
+There is a second bug: `force_compaction` built a new `IsolatedRuntime`
+per
+compaction request, and the second one panicked registering the same
+gauges
+(`AlreadyReg`)
+Note: Neither panic is reachable from environmentd or clusterd. Their
+forced compaction goes
+through `dangerous_force_compaction_and_break_pushdown`, which uses real
+schemas.
 
-### Description
+# Solution
 
-- **Error colour.** `AUTH_COLORS.error` is the same coral as hex
-(`#F98F87`).
-- **Error note fill.** The palette's `error.light` is now a dark red
-(`#3D0909`). Once the alert renders, Frontegg's default fill is a bright
-pink, and the coral text on it is about 1.4:1. On the dark fill it is
-7.5:1.
-- **MFA option label.** Frontegg's body text on the card
-(`.MuiTypography-body1`, `.MuiTypography-body1Bold`) takes the card's
-muted text colour. The "Don't ask again on this device for 30 days"
-label kept its dark text, about 2:1 on the charcoal card. No othe
+A shard records the arrow type of every schema it registers. So the CLI
+can:
+- compact with `ArrowTypeSchema`, a schema that only knows an arrow
+type, built from
+    the shard's latest registered schema
+- tag output runs with that schema's id, since regular compaction can't
+pick a schema
+    for runs without one
+- turn stats off and log a warning, because stats need decoded values
+(trades off filter push down accuracy...);
+- return an error if the shard has no registered schema or if it can't
+be converted without the real types.
 
-**File**: `console/src/components/AuthBackdropLayers.tsx` (modified, +2/-2)
+Additionally, the runtime is now 
+
+**File**: `src/persist-client/src/cli/admin.rs` (modified, +456/-17)
 ```diff
-@@ -173,7 +173,7 @@ const useMotion = (animated: boolean): Motion => {
+@@ -11,6 +11,7 @@
  
- export interface AuthBackdropLayersProps {
-   /** Whether the background moves. Only the sign-in page animates. */
--  animated: boolean;
-+  animated?: boolean;
- }
- 
- /**
-@@ -184,7 +184,7 @@ export interface AuthBackdropLayersProps {
-  * Loaded lazily by `AuthPageBackdrop`, so the console only builds these images
-  * on the auth pages.
-  */
--const AuthBackdropLayers = ({ animated }: AuthBackdropLayersProps) => {
-+const AuthBackdropLayers = ({ animated = false }: AuthBackdropLayersProps) => {
-   const motion = useMotion(animated);
- 
-   // While the page moves, the still page is kept beside it for a reader who
-```
-
-**File**: `console/src/components/AuthPageBackdrop.tsx` (modified, +2/-9)
-```diff
-@@ -37,15 +37,8 @@ const AuthBackdropLayers = React.lazy<
-  * plain colour Frontegg draws, see `fronteggAuthPageBackground` in
-  * `~/theme/fronteggTheme`.
-  */
--export interface AuthPageBackdropProps {
--  /** Whether the background moves. Only the sign-in page animates. */
--  animated?: boolean;
--}
--
--export const AuthPageBackdrop = ({
--  animated = false,
--}: AuthPageBackdropProps) => (
-+export const AuthPageBackdrop = (props: AuthBackdropLayersProps) => (
-   <React.Suspense fallback={null}>
--    <AuthBackdropLayers animated={animated} />
-+    <AuthBackdropLayers {...props} />
-   </React.Suspense>
- );
-```
-
-**File**: `console/src/components/FronteggProviderWrapper.tsx` (modified, +4/-2)
-```diff
-@@ -19,8 +19,10 @@ import {
-   type FronteggProviderProps,
- } from "~/external-library-wrappers/frontegg";
- import { AUTH_ROUTES } from "~/fronteggRoutes";
--import { getFronteggTheme } from "~/theme";
--import { fronteggAuthPageBackground } from "~/theme/fronteggTheme";
-+import {
-+  fronteggAuthPageBackground,
-+  getFronteggTheme,
-+} from "~/theme/fronteggTheme";
- import { getAllowedRedirectOrigins } from "~/utils/redirectUrl";
- 
- const buildFronteggProviderProps = (
-```
-
-**File**: `console/src/components/authPageComponents.tsx` (added, +177/-0)
-```diff
-@@ -0,0 +1,177 @@
-+// Copyright Materialize, Inc. and contributors. All rights reserved.
-+//
-+// Use of this software is governed by the Business Source License
-+// included in the LICENSE file.
-+//
-+// As of the Change Date specified in that file, in accordance with
-+// the Business Source License, use of this software will be governed
-+// by the Apache License, Version 2.0.
-+
-+import {
-+  Box,
-+  Center,
-+  chakra,
-+  Flex,
-+  type LinkProps,
-+  Text,
-+} from "@chakra-ui/react";
-+import React from "react";
-+
-+import TextLink from "~/components/TextLink";
-+import { REGISTER_URL, SUPPORT_URL } from "~/externalUrls";
-+import { SIGN_UP_PATH } from "~/fronteggRoutes";
-+import materializeLogo from "~/img/materialize-logo-white.svg";
-+import { GithubLogoIcon } from "~/svg/GithubLogoIcon";
-+import { GoogleLogoIcon } from "~/svg/GoogleLogoIcon";
-+import { MsftLogoIcon } from "~/svg/MsftLogoIcon";
-+import { AUTH_COLORS, AUTH_FONTS, AUTH_LINK_STYLE } from "~/theme/authPage";
-+
-+// The pieces of the auth pages that the console renders itself, in the slots
-+// of Frontegg's login box. They take their colours from `AUTH_COLORS`, not the
-+// console's theme, so they look the same in both console colour modes.
-+
-+// materialize.com asks for weight 500 on these links but only ships Inter 400
-+// and 600, so they render at 400 there. The console has Inter 500, so 400 is
-+// what matches on screen.
-+const AuthLink = (props: LinkProps) => (
-+  <TextLink
-+    {...AUTH_LINK_STYLE.base}
-+    fontWeight="400"
-+    borderRadius="3px"
-+    _hover={AUTH_LINK_STYLE.hover}
-+    _focusVisible={{
-+      outline: `2px solid ${AUTH_COLORS.purple200}`,
-+      outlineOffset: "2px",
-+      boxShadow: "none",
-+    }}
-+    {...props}
-+  />
-+);
-+
-+// The small centred lines of text on the card: its foot, and the line under
-+// the sign-in title.
-+const authNoteProps = {
-+  textAlign: "center",
-+  fontFamily: AUTH_FONTS.body,
-+  fontSize: "14px",
-+  lineHeight: "21px",
-+} as const;
-+
-+/**
-+ * The logo, centred over the box at the top of its slot. Its children are the
-+ * page's background, because Frontegg gives a page no other place to draw.
-+ * The background is fixed to the window, so it does not move the logo. It
-+ * relies on nothing between the logo and the page creating a stacking
-+ * context; check the auth pages after a Frontegg upgrade.
-+ */
-+export const AuthBoxLogo = ({ children }: React.PropsWithChildren) => (
-+  <Flex
-+    justifyContent="center"
-+    alignItems="flex-start"
-+    width="100%"
-+    height="100%"
-+  >
-+    <chakra.img
-+      src={materializeLogo}
-+      alt="Materialize"
-+      display="block"
-+      height="26px"
-+      // In forced colours the page is the system's canvas. On a light one
-+      // the white logo is turned dark.
-+      sx={{
-+        "@media (forced-colors: active) and (prefers-color-scheme: light)": {
-+          filter: "invert(1)",
-+        },
-+      }}
-+    />
-+    {children}
-+  </Flex>
-+);
-+
-+/** A white chip keeps Google's multicolour mark legible on the purple button. */
-+export const AuthGoogleIcon = () => (
-+  <Center boxSize="24px" borderRadius="full" background={AUTH_COLORS.white}>
-+    <GoogleLogoIcon boxSize="14px" />
-+  </Center>
-+);
-+
-+// Frontegg's own GitHub and Microsoft icons sit in a wrapper taller than the
-+// icon, which pushes them off the text's centre line. Block-level icons of our
-+// own stay centred.
-+export const AuthGithubIcon = () => (
-+  <GithubLogoIcon display="block" boxSize="18px" />
-+);
-+
-+export const AuthMicrosoftIcon = () => (
-+  <MsftLogoIcon display="block" boxSize="18px" />
-+);
-+
-+export const AuthSocialDivider = () => {
-+  const line = <Box flex="1" height="1px" background={AUTH_COLORS.hairline} />;
-+  return (
-+    <Flex
-+      alignItems="center"
-+      gap="14px"
-+      // 24px under the last button and 20px above the label, as on the
-+      // register card, with the top margin collapsing into Frontegg's own.
-+      margin="24px 0 20px"
-+      fontFamily={AUTH_FONTS.body}
-+      fontSize="13px"
-+      lineHeight="19.5px"
-+      color={AUTH_COLORS.textSubtle}
-+      whiteSpace="nowrap"
-+    >
-+      {line}
-+      or use your work email
-+      {line}
-+    </Flex>
-+  );
-+};
-+
-+/**
-+ * The card's foot: a full-width strip under a hairline, like the register
-+ * card's "Already have an account?" row.
-+ */
-+export const AuthBoxFooter = () => (
-+  <Box
-+    {...authNoteProps}
-+    margin="24px -36px -36px"
-+    padding="18px 36px"
-+    borderTop={`1px solid ${AUTH_COLORS.hairline}`}
-+    color={AUTH_COLORS.textFoot}
-+  >
-+    Need help?{" "}
-+    <AuthLink target="_blank" rel="noreferrer" href={SUPPORT_URL}>
-+      Contact support
-+    </AuthLink>
-+    .
-+  </Box>
-+);
-+
-+export interface AuthSignupMessageProps {
-+  /** Production sends people to the marketing site's sign-up page. */
-+  requiresExternalRegistration: boolean;
-+  /** Opens Frontegg's own sign-up form, which other stacks use. */
-+  goToSignup?: () => void;
-+}
-+
-+/** The line under the sign-in title,
-```
-
-**File**: `console/src/fronteggRoutes.ts` (modified, +3/-0)
-```diff
-@@ -14,6 +14,9 @@ export const AUTH_ROUTES = {
-   logoutPath: "/account/logout",
- };
- 
-+/** Frontegg's own sign-up page, its default path. */
-+export const SIGN_UP_PATH = "/account/sign-up";
-+
- const AUTH_ROUTES_LIST = Object.values(AUTH_ROUTES);
- export function getIsFronteggRoute(pathname: string) {
-   return AUTH_ROUTES_LIST.includes(pathname);
-```
-
-**File**: `console/src/index.tsx` (modified, +0/-1)
-```diff
-@@ -15,7 +15,6 @@
- // We host our own copy of Inter because the fontsource version is very out of date
- import "~/font/Inter.var.woff2";
- import "~/font/inter.css";
--import "~/font/dm-fonts.css";
- import "@fontsource/roboto-mono";
- // Initializes Sentry error reporting and tracing
- import "~/sentry";
-```
-
-**File**: `console/src/svg/GithubLogoIcon.tsx` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+// Copyright Materialize, Inc. and contributors. All rights reserved.
-+//
-+// Use of this software is governed by the Business Source License
-+// included in the LICENSE file.
-+//
-+// As of the Change Date specified in that file, in accordance with
-+// the Business Source License, use of this software will be governed
-+// by the Apache License, Version 2.0.
-+
-+import { Icon, IconProps } from "@chakra-ui/react";
-+import React from "react";
-+
-+export const GithubLogoIcon = (props: IconProps) => {
-+  return (
-+    <Icon
-+      width="16"
-+      height="16"
-+      viewBox="0 0 16 16"
-+      fill="none"
-+      xmlns="http://www.w3.org/2000/svg"
-+      {...props}
-+    >
-+      <path
-+        fill="currentColor"
-+        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-+      />
-+    </Icon>
-+  );
-+};
-```
-
-**File**: `console/src/svg/GoogleLogoIcon.tsx` (added, +41/-0)
-```diff
-@@ -0,0 +1,41 @@
-+// Copyright Materialize, Inc. and contributors. All rights reserved.
-+//
-+// Use of this software is governed by the Business Source License
-+// included in the LICENSE file.
-+//
-+// As of the Change Date specified in that file, in accordance with
-+// the Business Source License, use of this software will be governed
-+// by the Apache License, Version 2.0.
-+
-+import { Icon, IconProps } from "@chakra-ui/react";
-+import React from "react";
-+
-+export const GoogleLogoIcon = (props: IconProps) => {
-+  return (
-+    <Icon
-+      width="18"
-+      height="18"
-+      viewBox="0 0 18 18"
-+      fill="none"
-+      xmlns="http://www.w3.org/2000/svg"
-+      {...props}
-+    >
-+      <path
-+        fill="#4285F4"
-+        d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
-+      />
-+      <path
-+        fill="#34A853"
-+        d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"
-+      />
-+      <path
-+        fill="#FBBC05"
-+        d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
-+      />
-+      <path
-+        fill="#EA4335"
-+        d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
-+      />
-+    </Icon>
-+  );
-+};
-```
-
----
-
-### Incident Patch 2: `b80ded3c` (2026-12-21)
-**Commit Message**: storage: fix Postgres source crash loop on publication column lists (#41719)
-
-### Motivation
-
-Closes: [SS-393](https://linear.app/materializeinc/issue/SS-393)
-
-A Postgres source panicked when the replication stream described a table
-without a column that Materialize ingests. The panic kills clusterd and
-repeats after every restart, so the whole replica crash-loops. Two
-things cause it:
-
-* A Postgres 15+ publication column list that leaves out an ingested
-column.
-* A column that was renamed upstream and back again while the source was
-behind.
-
-A third variant did not panic. It ingested a value into the wrong column
-without an error.
-
-### Description
-
-The affected table now reports a permanent error, and the other tables
-of the source keep ingesting:
-
-    column "b" of table public.t is missing from the replication stream
-
-The error lists every missing column. The hint names the causes and the
-recovery: fix the publication, then recreate the table.
-
-The Relation handler now only records, per table, the projection or the
-missing columns. The decision is made when a table has to read a row,
-because a Relation message can describe a schema from before the table
-was created.
-
-Known limit
-
-**File**: `src/storage/src/source/postgres.rs` (modified, +44/-3)
-```diff
-@@ -91,6 +91,7 @@ use std::time::Duration;
- use itertools::Itertools as _;
- use mz_expr::EvalError;
- use mz_ore::error::ErrorExt;
-+use mz_ore::str::StrExt;
- use mz_postgres_util::desc::PostgresTableDesc;
- use mz_postgres_util::schema_change::SchemaChangeError;
- use mz_postgres_util::{
-@@ -273,10 +274,11 @@ impl SourceRender for PostgresSourceConnection {
- struct SourceOutputInfo {
-     /// The expected upstream schema of this output.
-     desc: PostgresTableDesc,
--    /// A projection of the upstream columns into the columns expected by this output. This field
--    /// is recalculated every time we observe an upstream schema change. On dataflow initialization
-+    /// A projection of the upstream columns into the columns expected by this output, or the
-+    /// names of the expected columns that the upstream does not replicate. This field is
-+    /// recalculated every time we observe an upstream schema change. On dataflow initialization
-     /// this field is None since we haven't yet observed any schemas.
--    projection: Option<Vec<usize>>,
-+    projection: Option<Result<Vec<usize>, Vec<String>>>,
-     casts: Vec<(CastType, StorageScalarExpr)>,
-     resume_upper: Antichain<MzOffset>,
-     export_id: GlobalId,
-@@ -399,12 +401,50 @@ pub enum DefiniteError {
-     CastError(#[source] EvalError),
-     #[error("unexpected binary data in replication stream")]
-     UnexpectedBinaryData,
-+    #[error("{}", columns_not_replicated(.namespace, .name, .columns))]
-+    ColumnsNotReplicated {
-+        namespace: String,
-+        name: String,
-+        columns: Vec<String>,
-+    },
-+}
-+
-+fn columns_not_replicated(namespace: &str, name: &str, columns: &[String]) -> String {
-+    let (noun, verb) = match columns {
-+        [_] => ("column", "is"),
-+        _ => ("columns", "are"),
+ use std::any::Any;
+ use std::fmt::Debug;
++use std::pin::pin;
+ use std::str::FromStr;
+ use std::sync::Arc;
+ use std::time::{Duration, Instant};
+@@ -23,8 +24,8 @@ use mz_dyncfg::{Config, ConfigSet, ParameterScope};
+ use mz_ore::metrics::MetricsRegistry;
+ use mz_ore::now::SYSTEM_TIME;
+ use mz_ore::url::SensitiveUrl;
++use mz_persist::indexed::encoding::{BatchColumnarFormat, BlobTraceUpdates};
+ use mz_persist::location::{Blob, Consensus, ExternalError};
+-use mz_persist_types::codec_impls::TodoSchema;
+ use mz_persist_types::{Codec, Codec64};
+ use prometheus::proto::{MetricFamily, MetricType};
+ use semver::Version;
+@@ -35,13 +36,16 @@ use crate::async_runtime::IsolatedRuntime;
+ use crate::cache::StateCache;
+ use crate::cfg::{COMPACTION_MEMORY_BOUND_BYTES, all_dyncfgs};
+ use crate::cli::args::{StateArgs, StoreArgs, make_blob, make_consensus};
++use crate::cli::inspect::ArrowTypeSchema;
+ use crate::critical::Opaque;
+ use crate::internal::compact::{CompactConfig, CompactReq, Compactor};
+ use crate::internal::encoding::Schemas;
+ use crate::internal::gc::{GarbageCollector, GcReq};
+ use crate::internal::machine::Machine;
++use crate::internal::state::{BatchPart, EncodedSchemas};
+ use crate::internal::trace::FueledMergeRes;
+ use crate::rpc::{NoopPubSubSender, PubSubSender};
++use crate::stats::STATS_COLLECTION_ENABLED;
+ use crate::write::{WriteHandle, WriterId};
+ use crate::{
+     BUILD_INFO, Diagnostics, Metrics, PersistClient, PersistConfig, ShardId, StateVersions,
+@@ -142,14 +146,19 @@ pub async fn run(command: AdminArgs) -> Result<(), anyhow::Error> {
+                 .as_ref()
+                 .map(|v| Version::parse(v))
+                 .transpose()?;
+-            let () = force_compaction::<crate::cli::inspect::K, crate::cli::inspect::V, u64, i64>(
++            // Stats are computed from decoded values, which persistcli cannot produce.
++            cfg.set_config(&STATS_COLLECTION_ENABLED, false);
++            warn!(
++                "compacted parts will have no stats, so filter pushdown over them is degraded until regular compaction rewrites them"
++            );
++            let () = force_compaction_with(
+                 cfg,
+                 &metrics_registry,
+                 shard_id,
+                 &args.state.consensus_uri,
+                 &args.state.blob_uri,
+-                Arc::new(TodoSchema::default()),
+-                Arc::new(TodoSchema::default()),
++                registered_schemas,
++                true,
+                 command.commit,
+                 expected_version,
+             )
+@@ -253,8 +262,8 @@ pub async fn run(command: AdminArgs) -> Result<(), anyhow::Error> {
+                 > = persist_client
+                     .open_writer(
+                         shard_id,
+-                        Arc::new(TodoSchema::<crate::cli::inspect::K>::default()),
+-                        Arc::new(TodoSchema::<crate::cli::inspect::V>::default()),
++                        Arc::new(ArrowTypeSchema::<crate::cli::inspect::K>::default()),
++                        Arc::new(ArrowTypeSchema::<crate::cli::inspect::V>::default()),
+                         diagnostics,
+                     )
+                     .await?;
+@@ -401,6 +410,108 @@ pub async fn force_compaction<K, V, T, D>(
+     commit: bool,
+     expected_version: Option<Version>,
+ ) -> Result<(), anyhow::Error>
++where
++    K: Debug + Codec,
++    V: Debug + Codec,
++    T: Timestamp + Lattice + Codec64 + Sync,
++    D: Monoid + Ord + Codec64 + Send + Sync,
++{
++    let schemas = Schemas {
++        id: None,
++        key: key_schema,
++        val: val_schema,
 +    };
-+    let columns = columns.iter().map(|column| column.quoted()).join(", ");
-+    format!(
-+        "{noun} {columns} of table {namespace}.{name} {verb} missing from the replication stream"
++    force_compaction_with::<K, V, T, D>(
++        cfg,
++        metrics_registry,
++        shard_id,
++        consensus_uri,
++        blob_uri,
++        |_, _| Ok(schemas.clone()),
++        false,
++        commit,
++        expected_version,
 +    )
- }
- 
- impl DefiniteError {
-     fn hint(&self) -> Option<String> {
-         match self {
-             DefiniteError::IncompatibleSchema(err) => err.hint(),
-+            DefiniteError::ColumnsNotReplicated {
-+                namespace,
-+                name,
-+                columns,
-+            } => {
-+                let schema = Sql::ident(namespace);
-+                let table = Sql::ident(name);
-+                let columns = columns.iter().map(|column| Sql::ident(column)).join(", ");
-+                Some(format!(
-+                    "Either a publication column list leaves out columns that the table \
-+                     ingests, or a column was renamed upstream and back again while the source \
-+                     was behind. If the publication has a column list for the upstream table, \
-+                     remove it or add the missing columns to it. Then recreate the table in a \
-+                     new versioned schema, with the options of the original table, and swap \
-+                     your views to the new table:\n  CREATE SCHEMA v2;\n  CREATE TABLE \
-+                     v2.{table}\n  FROM SOURCE <source> (REFERENCE {schema}.{table});\nTo keep \
-+                     a column list that leaves columns out, add WITH (EXCLUDE COLUMNS \
-+                     ({columns})) to the statement, and list there too any columns that the \
-+                     original table excludes."
-+                ))
-+            }
-             _ => None,
-         }
-     }
-@@ -434,6 +474,7 @@ impl From<DefiniteError> for DataflowError {
-                 DefiniteError::InvalidUTF8(_) => SourceErrorDetails::Other(m),
-                 DefiniteError::CastError(_) => SourceErrorDetails::Other(m),
-                 DefiniteError::UnexpectedBinaryData => SourceErrorDetails::Other(m),
-+                DefiniteError::ColumnsNotReplicated { .. } => SourceErrorDetails::Other(m),
-             },
-         }))
-     }
-```
-
-**File**: `src/storage/src/source/postgres/replication.rs` (modified, +131/-23)
-```diff
-@@ -1087,6 +1087,37 @@ fn outputs_at(
-         .filter(move |(_, info)| !info.ignores(commit_lsn))
- }
- 
-+/// Removes the outputs of relation `rel` that cannot read a row committed at `commit_lsn`,
-+/// because the latest Relation message lacks one of their columns, and returns their seals.
-+fn seal_unreadable_outputs(
-+    table_info: &mut BTreeMap<u32, BTreeMap<usize, SourceOutputInfo>>,
-+    rel: u32,
-+    commit_lsn: MzOffset,
-+) -> Vec<Seal> {
-+    let mut seals = Vec::new();
-+    if let Some(outputs) = table_info.get_mut(&rel) {
-+        outputs.retain(|output_index, info| {
-+            let Some(Err(missing)) = &info.projection else {
-+                return true;
-+            };
-+            if info.ignores(commit_lsn) {
-+                return true;
-+            }
-+            seals.push(Seal {
-+                output_index: *output_index,
-+                resume_upper: info.resume_upper.clone(),
-+                error: DefiniteError::ColumnsNotReplicated {
-+                    namespace: info.desc.namespace.clone(),
-+                    name: info.desc.name.clone(),
-+                    columns: missing.clone(),
-+                },
-+            });
-+            false
-+        });
-+    }
-+    seals
++    .await
 +}
 +
- /// Extracts a single transaction from the replication stream delimited by a BEGIN and COMMIT
- /// message. The BEGIN message must have already been consumed from the stream before calling this
- /// function.
-@@ -1116,6 +1147,19 @@ fn extract_transaction<'a>(
-                 _ => Err(TransientError::UnknownReplicationMessage)?,
-             };
-             metrics.total.inc();
-+            // This has to precede decoding. The row arms below panic on an output that has no
-+            // projection.
-+            let row_rel = match &message {
-+                Insert(body) => Some(body.rel_id()),
-+                Update(body) => Some(body.rel_id()),
-+                Delete(body) => Some(body.rel_id()),
-+                _ => None,
-+            };
-+            if let Some(rel) = row_rel {
-+                for seal in seal_unreadable_outputs(table_info, rel, commit_lsn) {
-+                    yield TransactionEvent::Seal(seal);
-+                }
-+            }
-             match message {
-                 Insert(body) if !table_info.contains_key(&body.rel_id()) => metrics.ignored.inc(),
-                 Update(body) if !table_info.contains_key(&body.rel_id()) => metrics.ignored.inc(),
-@@ -1126,7 +1170,7 @@ fn extract_transaction<'a>(
-                     let rel = body.rel_id();
-                     for (output, info) in outputs_at(table_info, rel, commit_lsn) {
-                         let tuple_data = body.tuple().tuple_data();
--                        let Some(ref projection) = info.projection else {
-+                        let Some(Ok(ref projection)) = info.projection else {
-                             panic!("missing projection for {rel}");
-                         };
-                         let datums = projection.iter().map(|idx| &tuple_data[*idx]);
-@@ -1140,7 +1184,7 @@ fn extract_transaction<'a>(
-                         let new_tuple = body.new_tuple();
-                         let rel = body.rel_id();
-                         for (output, info) in outputs_at(table_info, rel, commit_lsn) {
--                            let Some(ref projection) = info.projection else {
-+                            let Some(Ok(ref projection)) = info.projection else {
-                                 panic!("missing projection for {rel}");
-                             };
-                             let old_tuple =
-@@ -1183,7 +1227,7 @@ fn extract_transaction<'a>(
-                         metrics.deletes.inc();
-                         let rel = body.rel_id();
-                         for (output, info) in outputs_at(table_info, rel, commit_lsn) {
--                            let Some(ref projection) = info.projection else {
-+                            let Some(Ok(ref projection)) = info.projection else {
-                                 panic!("missing projection for {rel}");
-                             };
-                             let datums = projection.iter().map(|idx| &old_tuple.tuple_data()[*idx]);
-@@ -1244,27 +1288,25 @@ fn extract_transaction<'a>(
-                             .map(|(idx, col)| (col.name().unwrap(), idx))
-                             .collect();
-                         for info in outputs.values_mut() {
--                            let projection: Option<Vec<_>> = info
--                                .desc
--                                .columns
--                                .iter()
--                                .map(|col| column_positions.get(&*col.name).copied())
--                                .collect();
--                            match projection {
--                                Some(projection) => info.projection = Some(projection),
--                                // This message describes a schema from before the output was
--                                
++/// Picks the schema to compact `req` with: the newest one its input runs were
++/// written with, or the shard's latest if no run records a schema id.
++fn registered_schemas(
++    machine: &Machine<crate::cli::inspect::K, crate::cli::inspect::V, u64, i64>,
++    req: &CompactReq<u64>,
++) -> Result<Schemas<crate::cli::inspect::K, crate::cli::inspect::V>, anyhow::Error> {
++    // An older schema than an input's would drop that input's newer columns.
++    let input_id = req
++        .inputs
++        .iter()
++        .flat_map(|x| &x.batch.run_meta)
++        .filter_map(|x| x.schema)
++        .max();
++    machine.applier.schemas(|_seqno, schemas| {
++        let (id, schema) = match input_id {
++            Some(id) => schemas
++                .get_key_value(&id)
++                .ok_or_else(|| anyhow!("inputs use schema {id:?}, which is not registered"))?,
++            None => schemas
++                .last_key_value()
++                .ok_or_else(|| anyhow!("shard has no registered schema to compact with"))?,
++        };
++        let key = EncodedSchemas::decode_data_type(&schema.key_data_type);
++        let 
 ```
 
-**File**: `test/pg-cdc/mzcompose.py` (modified, +5/-0)
+**File**: `src/persist-client/src/cli/inspect.rs` (modified, +82/-8)
 ```diff
-@@ -668,6 +668,11 @@ def workflow_cdc(c: Composition, parser: WorkflowArgumentParser) -> None:
-     if pg_version is not None:
-         # Vanilla Postgres images don't have SSL configured, skip SSL tests
-         matching_files = [f for f in matching_files if not f.startswith("pg-cdc-ssl")]
-+        if int(pg_version.split(".")[0]) < 15:
-+            # Publication column lists were added in Postgres 15.
-+            matching_files = [
-+                f for f in matching_files if f != "publication-column-list.td"
-+            ]
+@@ -11,11 +11,15 @@
  
-     sharded_files: list[str] = buildkite.shard_list(
-         sorted(matching_files), lambda file: file
+ use std::collections::btree_map::Entry;
+ use std::collections::{BTreeMap, BTreeSet};
++use std::fmt::Debug;
++use std::marker::PhantomData;
+ use std::pin::pin;
+ use std::str::FromStr;
+ use std::sync::{Arc, Mutex};
+ 
+-use anyhow::anyhow;
++use anyhow::{anyhow, bail};
++use arrow::array::{ArrayRef, new_empty_array};
++use arrow::datatypes::DataType;
+ use bytes::{BufMut, Bytes};
+ use differential_dataflow::lattice::Lattice;
+ use differential_dataflow::trace::Description;
+@@ -26,7 +30,9 @@ use mz_ore::now::SYSTEM_TIME;
+ use mz_ore::url::SensitiveUrl;
+ use mz_persist::indexed::encoding::BlobTraceBatchPart;
+ use mz_persist::location::VersionedData;
+-use mz_persist_types::codec_impls::TodoSchema;
++use mz_persist_types::codec_impls::TodoColumnarDecoder;
++use mz_persist_types::columnar::{ColumnEncoder, Schema};
++use mz_persist_types::stats::NoneStats;
+ use mz_persist_types::{Codec, Codec64};
+ use mz_proto::RustType;
+ use prost::Message;
+@@ -997,7 +1003,7 @@ pub(crate) static KVTD_CODECS: Mutex<(String, String, String, String, Option<Cod
+ 
+ impl Codec for K {
+     type Storage = ();
+-    type Schema = TodoSchema<K>;
++    type Schema = ArrowTypeSchema<K>;
+ 
+     fn codec_name() -> String {
+         KVTD_CODECS.lock().expect("lockable").0.clone()
+@@ -1009,7 +1015,7 @@ impl Codec for K {
+     {
+     }
+ 
+-    fn decode(_buf: &[u8], _schema: &TodoSchema<K>) -> Result<Self, String> {
++    fn decode(_buf: &[u8], _schema: &ArrowTypeSchema<K>) -> Result<Self, String> {
+         Ok(Self)
+     }
+ 
+@@ -1019,13 +1025,13 @@ impl Codec for K {
+ 
+     fn decode_schema(buf: &Bytes) -> Self::Schema {
+         assert_eq!(*buf, Bytes::new());
+-        TodoSchema::default()
++        ArrowTypeSchema::default()
+     }
+ }
+ 
+ impl Codec for V {
+     type Storage = ();
+-    type Schema = TodoSchema<V>;
++    type Schema = ArrowTypeSchema<V>;
+ 
+     fn codec_name() -> String {
+         KVTD_CODECS.lock().expect("lockable").1.clone()
+@@ -1037,7 +1043,7 @@ impl Codec for V {
+     {
+     }
+ 
+-    fn decode(_buf: &[u8], _schema: &TodoSchema<V>) -> Result<Self, String> {
++    fn decode(_buf: &[u8], _schema: &ArrowTypeSchema<V>) -> Result<Self, String> {
+         Ok(Self)
+     }
+ 
+@@ -1047,7 +1053,68 @@ impl Codec for V {
+ 
+     fn decode_schema(buf: &Bytes) -> Self::Schema {
+         assert_eq!(*buf, Bytes::new());
+-        TodoSchema::default()
++        ArrowTypeSchema::default()
++    }
++}
++
++/// A schema that knows only its column's arrow type. Compacting structured
++/// parts sorts and migrates arrow columns directly and never converts them
++/// to or from `T` values, so decoding errors and encoding values panics.
++#[derive(Debug, PartialEq)]
++pub(crate) struct ArrowTypeSchema<T>(Option<DataType>, PhantomData<T>);
++
++impl<T> ArrowTypeSchema<T> {
++    pub(crate) fn new(data_type: DataType) -> Self {
++        ArrowTypeSchema(Some(data_type), PhantomData)
++    }
++}
++
++// The type is unknown outside compaction, where `data_type` then errs.
++impl<T> Default for ArrowTypeSchema<T> {
++    fn default() -> Self {
++        ArrowTypeSchema(None, PhantomData)
++    }
++}
++
++impl<T: Debug + Send + Sync> Schema<T> for ArrowTypeSchema<T> {
++    type ArrowColumn = ArrayRef;
++    type Statistics = NoneStats;
++    type Decoder = TodoColumnarDecoder<T>;
++    type Encoder = ArrowTypeEncoder<T>;
++
++    fn decoder(&self, _col: Self::ArrowColumn) -> Result<Self::Decoder, anyhow::Error> {
++        bail!("persistcli cannot decode values of a shard's key or value type")
++    }
++
++    fn encoder(&self) -> Result<Self::Encoder, anyhow::Error> {
++        match &self.0 {
++            Some(data_type) => Ok(ArrowTypeEncoder(data_type.clone(), PhantomData)),
++            None => bail!("persistcli does not know the arrow type of this schema"),
++        }
++    }
++}
++
++#[derive(Debug)]
++pub(crate) struct ArrowTypeEncoder<T>(DataType, PhantomData<T>);
++
++impl<T> ColumnEncoder<T> for ArrowTypeEncoder<T> {
++    type FinishedColumn = ArrayRef;
++
++    fn goodbytes(&self) -> usize {
++        0
++    }
++
++    fn append(&mut self, _val: &T) {
++        unimplemented!("persistcli cannot encode values of a shard's key or value type")
++    }
++
++    fn append_null(&mut self) {
++        unimplemented!("persistcli cannot encode values of a shard's key or value type")
++    }
++
++    // The type of a schema is read off the empty column its encoder finishes into.
++    fn finish(self) -> Self::FinishedColumn {
++        new_empty_array(&self.0)
+     }
+ }
+ 
+@@ -1232,4 +1299,11 @@ mod tests {
+                 .is_none()
+         );
+     }
++
++    #[mz_ore::test]
++    fn arrow_type_schema_data_type() {
++        let schema = ArrowTypeSchema::<K>::new(DataType::Utf8);
++        let data_type = mz_persist_types::columnar::data_type::<K>(&schema).unwrap();
++        assert_eq!(data_type, DataType::Utf8);
++    }
+ }
 ```
 
-**File**: `test/pg-cdc/publication-column-list.td` (added, +210/-0)
+**File**: `src/persist-client/src/schema.rs` (modified, +5/-5)
 ```diff
-@@ -0,0 +1,210 @@
-+# Copyright Materialize, Inc. and contributors. All rights reserved.
-+#
-+# Use of this software is governed by the Business Source License
-+# included in the LICENSE file at the root of this repository.
-+#
-+# As of the Change Date specified in that file, in accordance with
-+# the Business Source License, use of this software will be governed
-+# by the Apache License, Version 2.0.
-+
-+#
-+# A publication column list (Postgres 15+) keeps the columns it leaves out off
-+# the replication stream. A table that ingests such a column ends with an error
-+# once a row arrives. Tables whose ingested columns are all published keep
-+# ingesting.
-+#
-+
-+> CREATE CLUSTER storage SIZE '${arg.default-replica-size}', REPLICATION FACTOR 1
-+
-+> CREATE SECRET pgpass AS 'postgres'
-+> CREATE CONNECTION pg TO POSTGRES (
-+    HOST postgres,
-+    DATABASE postgres,
-+    USER postgres,
-+    PASSWORD SECRET pgpass
-+  )
-+
-+# Postgres rejects UPDATE and DELETE on a table whose column list does not
-+# cover its replica identity, so the publication publishes inserts only.
-+$ postgres-execute connection=postgres://postgres:postgres@postgres
-+ALTER USER postgres WITH replication;
-+DROP SCHEMA IF EXISTS public CASCADE;
-+DROP PUBLICATION IF EXISTS mz_source;
-+CREATE SCHEMA public;
-+
-+CREATE TABLE t_listed (id int PRIMARY KEY, a text, b text, c text);
-+ALTER TABLE t_listed REPLICA IDENTITY FULL;
-+INSERT INTO t_listed VALUES (1, 'a1', 'b1', 'c1');
-+
-+CREATE TABLE t_altered (id int PRIMARY KEY, a text, b text);
-+ALTER TABLE t_altered REPLICA IDENTITY FULL;
-+INSERT INTO t_altered VALUES (1, 'a1', 'b1');
-+
-+CREATE TABLE t_replayed (id int PRIMARY KEY, a text, b text);
-+ALTER TABLE t_replayed REPLICA IDENTITY FULL;
-+INSERT INTO t_replayed VALUES (1, 'a1', 'b1');
-+
-+CREATE TABLE t_delisted (id int PRIMARY KEY, a text, b text);
-+ALTER TABLE t_delisted REPLICA IDENTITY FULL;
-+INSERT INTO t_delisted VALUES (1, 'a1', 'b1');
-+
-+CREATE TABLE t_stale (id int PRIMARY KEY, a text, b text);
-+ALTER TABLE t_stale REPLICA IDENTITY FULL;
-+INSERT INTO t_stale VALUES (1, 'a1', 'b1');
-+
-+CREATE TABLE t_unlisted (id int PRIMARY KEY, a text, b text);
-+ALTER TABLE t_unlisted REPLICA IDENTITY FULL;
-+INSERT INTO t_unlisted VALUES (1, 'a1', 'b1');
-+
-+CREATE PUBLICATION mz_source FOR TABLE t_listed (id, a), t_altered, t_replayed (id, a), t_delisted (id, a), t_stale, t_unlisted WITH (publish = 'insert');
-+
-+> CREATE SOURCE mz_source
-+  IN CLUSTER storage
-+  FROM POSTGRES CONNECTION pg (PUBLICATION 'mz_source')
-+
-+> CREATE TABLE t_listed FROM SOURCE mz_source (REFERENCE t_listed)
-+> CREATE TABLE t_listed_covered FROM SOURCE mz_source (REFERENCE t_listed) WITH (EXCLUDE COLUMNS (b, c))
-+> CREATE TABLE t_altered FROM SOURCE mz_source (REFERENCE t_altered)
-+> CREATE TABLE t_unlisted FROM SOURCE mz_source (REFERENCE t_unlisted)
-+
-+# The snapshot reads the table itself, so it includes the unpublished columns.
-+> SELECT * FROM t_listed
-+1 a1 b1 c1
-+
-+> SELECT * FROM t_listed_covered
-+1 a1
-+
-+> SELECT * FROM t_altered
-+1 a1 b1
-+
-+> SELECT * FROM t_unlisted
-+1 a1 b1
-+
-+# A column list that is in place when the table is created.
-+$ postgres-execute connection=postgres://postgres:postgres@postgres
-+INSERT INTO t_listed VALUES (2, 'a2', 'b2', 'c2');
-+INSERT INTO t_altered VALUES (2, 'a2', 'b2');
-+INSERT INTO t_unlisted VALUES (2, 'a2', 'b2');
-+
-+! SELECT * FROM t_listed
-+contains:columns "b", "c" of table public.t_listed are missing from the replication stream
-+hint:WITH (EXCLUDE COLUMNS ("b", "c"))
-+
-+# The same error and hint are surfaced in the table's status.
-+> SELECT status, error ~~ '%columns "b", "c" of table public.t_listed are missing from the replication stream', details->'hints'->>0 = E'Either a publication column list leaves out columns that the table ingests, or a column was renamed upstream and back again while the source was behind. If the publication has a column list for the upstream table, remove it or add the missing columns to it. Then recreate the table in a new versioned schema, with the options of the original table, and swap your views to the new table:\n  CREATE SCHEMA v2;\n  CREATE TABLE v2."t_listed"\n  FROM SOURCE <source> (REFERENCE "public"."t_listed");\nTo keep a column list that leaves columns out, add WITH (EXCLUDE COLUMNS ("b", "c")) to the statement, and list there too any columns that the original table excludes.'
-+  FROM mz_internal.mz_source_statuses
-+  WHERE name = 't_listed'
-+stalled true true
-+
-+> SELECT * FROM t_listed_covered
-+1 a1
-+2 a2
-+
-+> SELECT * FROM t_altered
-+1 a1 b1
-+2 a2 b2
-+
-+> SELECT * FROM t_unlisted
-+1 a1 b1
-+2 a2 b2
-+
-+# A column list that is added after the table was created.
-+$ postgres-execute connection=postgres://postgres:postgres@postgres
-+ALTER PUBLICATION mz_source SET TABLE t_listed (id, a), t_altered (id, b), t_replayed (id, a), t_delisted (id, a), t_stale, t_unlisted;
-+INSERT INTO t_listed VALUES (3, 'a3', 'b3', 'c3');
-+INSERT INTO t_altered VALUES (3, 'a3', 'b3');
-+INSERT INTO t_unlisted VALUES (3, 'a
-```
-
-**File**: `test/pg-cdc/schema-change-seal.td` (modified, +21/-1)
-```diff
-@@ -44,6 +44,10 @@ CREATE TABLE t_snapshot (f1 INTEGER);
- ALTER TABLE t_snapshot REPLICA IDENTITY FULL;
- INSERT INTO t_snapshot VALUES (1);
+@@ -426,7 +426,7 @@ impl<K: Codec, V: Codec> PartMigration<K, V> {
+ }
  
-+CREATE TABLE t_renamed (f1 INTEGER, f2 INTEGER);
-+ALTER TABLE t_renamed REPLICA IDENTITY FULL;
-+INSERT INTO t_renamed VALUES (1, 1);
-+
- CREATE TABLE t_live (f1 INTEGER);
- ALTER TABLE t_live REPLICA IDENTITY FULL;
- INSERT INTO t_live VALUES (1);
-@@ -57,6 +61,7 @@ CREATE PUBLICATION mz_source FOR ALL TABLES;
+ #[cfg(test)]
+-mod tests {
++pub(crate) mod tests {
+     use arrow::array::{
+         Array, ArrayBuilder, StringArray, StringBuilder, StructArray, as_string_array,
+     };
+@@ -465,7 +465,7 @@ mod tests {
+     }
  
- > CREATE TABLE t_relation FROM SOURCE mz_source (REFERENCE t_relation);
- > CREATE TABLE t_validated FROM SOURCE mz_source (REFERENCE t_validated);
-+> CREATE TABLE t_renamed FROM SOURCE mz_source (REFERENCE t_renamed);
- > CREATE TABLE t_live FROM SOURCE mz_source (REFERENCE t_live);
- > COMMIT
+     #[derive(Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
+-    struct Strings(Vec<String>);
++    pub(crate) struct Strings(pub(crate) Vec<String>);
  
-@@ -66,6 +71,9 @@ CREATE PUBLICATION mz_source FOR ALL TABLES;
- > SELECT * FROM t_validated;
- 1
+     impl Codec for Strings {
+         type Schema = StringsSchema;
+@@ -515,7 +515,7 @@ mod tests {
+     }
  
-+> SELECT * FROM t_renamed;
-+1 1
-+
- # The insert sends a Relation message that reveals the change. Without one, the
- # periodic schema validation finds it.
- $ postgres-execute connection=postgres://postgres:postgres@postgres
-@@ -108,6 +116,14 @@ DELETE FROM t_relation;
- DELETE FROM t_validated;
- INSERT INTO t_live VALUES (3);
+     #[derive(Debug, Clone, Default, PartialEq)]
+-    struct StringsSchema(Vec<bool>);
++    pub(crate) struct StringsSchema(pub(crate) Vec<bool>);
  
-+# A column is renamed away and back. By the time the update is replayed the
-+# upstream catalog matches the table again, but the update itself was written
-+# without the column.
-+$ postgres-execute connection=postgres://postgres:postgres@postgres
-+ALTER TABLE t_renamed RENAME COLUMN f2 TO f3;
-+UPDATE t_renamed SET f3 = 2;
-+ALTER TABLE t_renamed RENAME COLUMN f3 TO f2;
-+
- > ALTER CLUSTER storage SET (REPLICATION FACTOR 1)
+     impl Schema<Strings> for StringsSchema {
+         type ArrowColumn = StructArray;
+@@ -542,7 +542,7 @@ mod tests {
+     }
  
- > SELECT * FROM t_live;
-@@ -124,12 +140,16 @@ contains:incompatible schema change
- ! SELECT * FROM t_snapshot;
- contains:incompatible schema change
+     #[derive(Debug)]
+-    struct StringsDecoder(Vec<StringArray>);
++    pub(crate) struct StringsDecoder(Vec<StringArray>);
+     impl ColumnDecoder<Strings> for StringsDecoder {
+         fn decode(&self, idx: usize, val: &mut Strings) {
+             val.0.clear();
+@@ -572,7 +572,7 @@ mod tests {
+     }
  
-+! SELECT * FROM t_renamed;
-+contains:column "f2" of table public.t_renamed is missing from the replication stream
-+
- > SELECT name, write_frontier IS NULL
-   FROM mz_internal.mz_frontiers
-   JOIN mz_tables ON id = object_id
--  WHERE name IN ('t_relation', 't_validated', 't_snapshot', 't_live')
-+  WHERE name IN ('t_relation', 't_validated', 't_snapshot', 't_renamed', 't_live')
- t_live false
- t_relation true
-+t_renamed true
- t_snapshot true
- t_validated true
- 
+     #[derive(Debug)]
+-    struct StringsEncoder {
++    pub(crate) struct StringsEncoder {
+         fields: Vec<Field>,
+         arrays: Vec<StringBuilder>,
+     }
 ```
 
 ---
 
-### Incident Patch 3: `db80afc3` (2026-12-21)
-**Commit Message**: SS-625 storage: render Postgres sinks and create their tables (#39705)
+### Incident Patch 2: `9b8afa3d` (2026-12-23)
+**Commit Message**: build: Optimize proptest and regex-syntax in the dev profile (#41787)
 
-Wire up render_sink for Postgres sinks: an encode operator on every
-worker feeding a write operator on one worker, chosen by hashing the
-sink id. The write operator creates the target and progress tables under
-an advisory lock, then claims the sink's progress row by bumping its
-epoch, which fences off every earlier incarnation of the sink. A target
-table without a primary key gets REPLICA IDENTITY FULL, so the sink can
-delete from it even when a FOR ALL TABLES publication covers it.
+mz-expr and mz-repr-unit tests run in 9s instead of 57s. Compiling both
+takes about 13 CPU-seconds longer.
 
-The encode operator and the write loop are unimplemented stubs.
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Tests: covered by the unit tests that #39707 adds and by `test/pg-sink`
-at the top of this stack.
+**File**: `Cargo.toml` (modified, +3/-0)
+```diff
+@@ -643,6 +643,9 @@ mz-transform = { opt-level = 3 }
+ insta = { opt-level = 3 }
+ similar = { opt-level = 3 }
+ 
++proptest = { opt-level = 3 }
++regex-syntax = { opt-level = 3 }
++
+ [profile.release]
+ # Compile time seems similar to "lto = false", runtime ~10% faster
+ lto = "thin"
+```
+
+---
+
+### Incident Patch 3: `689d58ad` (2026-12-22)
+**Commit Message**: doc: Add guidance on scaling up to recover faster (#41795)
+
+Recovery time often depends on hydration or snapshotting, but the
+disaster recovery docs only mentioned scaling up in passing. This adds a
+section on scaling up with burst hydration or manually, sizing source
+clusters when a definite error requires recreating a source, and testing
+the upstream load ahead of time. Related pages link to it.
+
+Also recommends that self-managed users stay on recent releases, so that
+they get bug fixes.
+
+-
+https://preview.materialize.com/materialize/41795/materialize-cloud/disaster-recovery/#scale-up-to-recover-faster
+-
+https://preview.materialize.com/materialize/41795/materialize-cloud/disaster-recovery/recovery-characteristics/#source-errors
+-
+https://preview.materialize.com/materialize/41795/self-managed-deployments/upgrading/#stay-on-a-recent-release
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+---------
 
-**File**: `Cargo.lock` (modified, +1/-0)
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `doc/user/content/headless/mysql-failure-states.md` (modified, +4/-0)
 ```diff
-@@ -8917,6 +8917,7 @@ dependencies = [
-  "mz-persist-client",
-  "mz-persist-types",
-  "mz-pgcopy",
-+ "mz-pgrepr",
-  "mz-postgres-util",
-  "mz-repr",
-  "mz-rocksdb",
+@@ -63,6 +63,10 @@ is `NULL`:
+ SELECT status, error FROM mz_internal.mz_source_statuses WHERE name = 'mz_source';
+ ```
+ 
++To size your clusters for a faster recovery without overloading the upstream
++database, see [Recover from a definite source
++error](/materialize-cloud/disaster-recovery/#recover-from-a-definite-source-error).
++
+ #### Binlog files removed before the resume point
+ 
+ MySQL expires binlog files on a retention schedule, and `PURGE BINARY LOGS`
 ```
 
-**File**: `src/storage/Cargo.toml` (modified, +1/-0)
+**File**: `doc/user/content/headless/postgres-failure-states.md` (modified, +4/-0)
 ```diff
-@@ -49,6 +49,7 @@ mz-ore = { path = "../ore", features = ["async", "tracing", "chrono", "metrics",
- mz-persist-client = { path = "../persist-client" }
- mz-persist-types = { path = "../persist-types" }
- mz-pgcopy = { path = "../pgcopy" }
-+mz-pgrepr = { path = "../pgrepr" }
- mz-postgres-util = { path = "../postgres-util" }
- mz-repr = { path = "../repr" }
- mz-rocksdb = { path = "../rocksdb" }
+@@ -76,6 +76,10 @@ views, materialized views, indexes, and sinks. Capture their definitions before
+ you run it, and re-create them once the new source has finished snapshotting.
+ {{< /warning >}}
+ 
++To size your clusters for a faster recovery without overloading the upstream
++database, see [Recover from a definite source
++error](/materialize-cloud/disaster-recovery/#recover-from-a-definite-source-error).
++
+ #### Point-in-time restore
+ 
+ Restoring the source database from a backup, including restoring to a different
 ```
 
-**File**: `src/storage/src/sink/postgres.rs` (modified, +507/-9)
+**File**: `doc/user/content/headless/sql-server-failure-states.md` (modified, +3/-0)
 ```diff
-@@ -8,19 +8,75 @@
- // by the Apache License, Version 2.0.
+@@ -65,6 +65,9 @@ CREATE SOURCE mz_source
+ CREATE TABLE table_1 FROM SOURCE mz_source (REFERENCE dbo.table_1);
+ ```
  
- //! Postgres sink.
-+//!
-+//! Every worker encodes its share of the input into PostgreSQL `COPY ...
-+//! BINARY` rows. One worker, chosen by hashing the sink id, holds the only
-+//! connection to the target database and applies each completed timestamp
-+//! window in one transaction: it `COPY`s the window into a session temporary
-+//! table, applies it to the target table, and records the new frontier in
-+//! `materialize.sink_progress`.
-+//!
-+//! The progress row is the fence. Each incarnation of the sink claims the row
-+//! by bumping its `epoch` at startup, and every window transaction checks that
-+//! the epoch is still its own before committing, so an incarnation that has
-+//! been superseded can commit nothing. The row is also the source of truth for
-+//! how far the sink has got: it moves in the same transaction as the rows, and
-+//! the persist progress shard is only brought up to it afterwards.
- 
--use differential_dataflow::VecCollection;
--use mz_repr::{Diff, GlobalId, Timestamp};
-+use std::cell::RefCell;
-+use std::fmt::Write as _;
-+use std::future::Future;
-+use std::rc::Rc;
-+use std::sync::Arc;
++To plan for a faster recovery, see [Recover from a definite source
++error](/materialize-cloud/disaster-recovery/#recover-from-a-definite-source-error).
 +
-+use anyhow::{Context, bail};
-+use differential_dataflow::{Hashable, VecCollection};
-+use mz_ore::cast::CastFrom;
-+use mz_ore::error::ErrorExt;
-+use mz_ore::future::InTask;
-+use mz_persist_client::Diagnostics;
-+use mz_persist_client::write::WriteHandle;
-+use mz_persist_types::codec_impls::UnitSchema;
-+use mz_postgres_util::{Client, Sql, batch_execute, query_one, query_opt, sql};
-+use mz_repr::{
-+    Diff, GlobalId, RelationDesc, SqlColumnType, SqlRelationType, SqlScalarType, Timestamp,
-+};
-+use mz_storage_types::StorageDiff;
-+use mz_storage_types::configuration::StorageConfiguration;
- use mz_storage_types::controller::CollectionMetadata;
- use mz_storage_types::errors::DataflowError;
- use mz_storage_types::sinks::{PostgresSinkConnection, StorageSinkDesc};
--use mz_timely_util::builder_async::PressOnDropButton;
-+use mz_storage_types::sources::SourceData;
-+use mz_timely_util::antichain::AntichainExt;
-+use mz_timely_util::builder_async::{OperatorBuilder, PressOnDropButton};
- use timely::dataflow::StreamVec;
-+use timely::dataflow::channels::pact::Exchange;
-+use timely::dataflow::operators::Concatenate;
-+use timely::dataflow::operators::vec::{Map, ToStream};
-+use timely::progress::{Antichain, Timestamp as _};
-+use tracing::info;
+ #### Point-in-time restore
  
--use crate::healthcheck::HealthStatusMessage;
-+use crate::healthcheck::{HealthStatusMessage, HealthStatusUpdate, StatusNamespace};
- use crate::render::sinks::{SinkBatchStream, SinkRender};
-+use crate::statistics::SinkStatistics;
- use crate::storage_state::StorageState;
+ Restoring the source database from a backup — including restoring to a different
+```
+
+**File**: `doc/user/content/materialize-cloud/disaster-recovery/_index.md` (modified, +160/-1)
+```diff
+@@ -32,7 +32,8 @@ cluster's rehydration time**.
  
-+/// One update, already encoded as a staging row in COPY BINARY format.
-+///
-+/// The bytes carry the source columns, the timestamp and a diff of `1` or
-+/// `-1`. The writer repeats them `|diff|` times, so the diff's magnitude is
-+/// kept alongside.
-+type EncodedRow = (Vec<u8>, Timestamp, Diff);
-+
-+/// Staging column holding the Materialize timestamp of a row.
-+const TIMESTAMP_COLUMN: &str = "mz_timestamp";
-+/// Staging column holding `1` for an insertion or `-1` for a retraction.
-+const DIFF_COLUMN: &str = "mz_diff";
-+/// Advisory lock key held while a sink creates its tables. Arbitrary, but
-+/// fixed so that every Postgres sink setting up against one database takes
-+/// the same lock.
-+const SETUP_LOCK: i64 = 0x6d7a_7369_6e6b;
-+
- impl<'scope> SinkRender<'scope> for PostgresSinkConnection {
-     fn get_key_indices(&self) -> Option<&[usize]> {
-         self.key_desc_and_indices
-@@ -34,16 +90,458 @@ impl<'scope> SinkRender<'scope> for PostgresSinkConnection {
+ When running with the basic configuration, we recommend that you track
+ your rehydration time to ensure that it is within an acceptable range for your
+-business' risk tolerance.
++business' risk tolerance. To shorten it, see [Scale up to recover
++faster](#scale-up-to-recover-faster).
+ {{</ annotation >}}
  
-     fn render_sink(
-         &self,
--        _storage_state: &mut StorageState,
--        _sink: &StorageSinkDesc<CollectionMetadata, Timestamp>,
--        _sink_id: GlobalId,
--        _batches: SinkBatchStream<'scope>,
-+        storage_state: &mut StorageState,
-+        sink: &StorageSinkDesc<CollectionMetadata, Timestamp>,
-+        sink_id: GlobalId,
-+        batches: SinkBatchStream<'scope>,
-         _key_is_synthetic: bool,
-         _err_collection: VecCollection<'scope, Timestamp, DataflowError, Diff>,
-     ) -> (
-         StreamVec<'scope, Timestamp, HealthStatusMessage>,
-         Vec<PressOnDropButton>,
-     ) {
--        unimplemented!("Postgres sink dataflow")
-+        let scope = batches.scope();
+ ## Level 2:  Multi-replica clusters (High availability across AZs)
+@@ -125,6 +126,164 @@ have:
+ 
+ - Downtime equal to hydration time during intra-region failover.
+ 
++## Scale up to recover faster
 +
-+        let write_handle = {
-+            let persist = Arc::clone(&storage_state.persist_clients);
-+            let shard_meta = sink.to_storage_metadata.clone();
-+            async move {
-+                let client = persist.open(shard_meta.persist_location).await?;
-+                let handle: WriteHandle<SourceData, (), Timestamp, i64> = client
-+                    .open_writer(
-+                        shard_meta.data_shard,
-+                        Arc::new(shard_meta.relation_desc),
-+                        Arc::new(UnitSchema),
-+                        Diagnostics::from_purpose("sink hand
++When recovery requires rebuilding state, a larger cluster can shorten it. What
++to scale, and what limits you, depends on the failure:
++
++| Failure | What takes time | What to scale |
++|---------|-----------------|---------------|
++| Replica, machine, or AZ failure | [Hydration](/fundamentals/concepts/hydration/) | The affected cluster, automatically with a burst replica or manually |
++| Definite source error | [Snapshotting](/fundamentals/concepts/snapshotting/), then hydration of dependent objects | The source cluster manually, then the clusters that host dependent objects |
++
++### Recover from a replica, machine, or AZ failure
++
++After this type of failure, the replacement replica must hydrate its objects
++before it can serve results. Hydration reads from Materialize's durable storage,
++so scaling up a compute or serving cluster adds no load to your upstream
++systems.
++
++#### With burst hydration
++
++If the cluster has an [autoscaling strategy](/clusters/autoscaling/),
++Materialize automatically provisions a larger burst replica when the cluster has
++un-hydrated objects, and removes it once a steady-size replica catches up.
++Configure the strategy ahead of time so that recovery doesn't wait on an
++operator:
++
++```mzsql
++ALTER CLUSTER serving SET (
++    AUTO SCALING STRATEGY = (
++        ON HYDRATION (HYDRATION SIZE = '800cc')
++    )
++);
++```
++
++Choose a `HYDRATION SIZE` that hydrates the cluster within your recovery time
++objective (RTO).
++
++#### Without burst hydration
++
++If the cluster has no autoscaling strategy, scale it up manually:
++
++```mzsql
++ALTER CLUSTER serving SET (SIZE = '800cc');
++```
++
++Materialize provisions the larger replica alongside the existing one and retires
++the existing one after the larger replica catches up. Once the cluster has
++recovered, set `SIZE` back to its original value. See [Resizing
++process](/sql/alter-cluster/#resizing-process).
++
++#### When the burst replica isn't fast enough
++
++If you need to recover faster than your burst replica allows, manually resize
++the cluster to a size larger than its `HYDRATION SIZE`. The burst replica keeps
++running during the resize.
++
++The larger replica starts hydrating from the beginning, so resize early in the
++recovery. If the burst replica is already close to finished, resizing might not
++save time.
++
++### Recover from a definite source error
++
++A [definite error](/serve-results/source-stalls/#stalls-and-errors) means that a
++source or table can't resume and must be recreated. For example, restoring a
++PostgreSQL database to a point in time puts the entire source into this state.
++Recreating the source takes a new snapshot of the upstream data, so the snapshot
++becomes part of your recovery time.
++
++Restarts and brief network interruptions don't normally require a new snapshot.
++Some definite errors affect only individual tables. In that case, recreate only
++those tables to limit the snapshot to their data.
++
++#### Scale the source cluster for the snapshot
++
++Set the size of the source cluster before you recreate the source. Burst
++hydration doesn't speed up PostgreSQL, MySQL, or SQL Server snapshots.
++
++A larger cluster has more workers. How that affects the snapshot depends on the
++source:
++
++| Source | Effect of a larger cluster | Upstream connections during the snapshot |
++|--------|----------------------------|------------------------------------------|
++| PostgreSQL | More workers read in parallel | About one per worker, plus a small number for coordination |
++| MySQL | More workers read in parallel | Up to two per worker plus one during setup, then about one per worker |
++| SQL Server | No added parallelism. A single worker reads all tables | Doesn't grow with cluster size |
++
++For PostgreSQL and MySQL, more connections can pull data faster, but they also
++put more load on the upstream database at once. The best size is the largest one
++your upstream database can comfortably support, which might not be the largest
++one available. An upstream database that is itself recovering from an incident
++might have less capacity than usual.
++
++For which tables can be split across workers, see [Snapshot
++parallelism](/fundamentals/concepts/snapshotting/#parallelism).
++
++#### Go directly to a size you have tested
++
++Resizing the source cluster or running out of memory restarts the snapshot from
++the beginning. Increasing the size one step at a time can therefore take longer
++than the snapsh
+```
+
+**File**: `doc/user/content/materialize-cloud/disaster-recovery/recovery-characteristics.md` (modified, +12/-0)
+```diff
+@@ -71,6 +71,18 @@ Factor)
+ 
+ {{</ annotation >}}
+ 
++## Source errors
++
++Some upstream changes cause a [definite
++error](/serve-results/source-stalls/#stalls-and-errors), which requires you to
++recreate the affected source or tables.
++
++{{< yaml-table data="disaster_recovery/source" >}}
++<span class="caption">
++RPO (Recovery Point Objective) • RTO (Recovery Time Objective) • RF (Replication
++Factor)
++</span>
++
+ ## Materialize data corruption/operations error
+ 
+ {{< yaml-table data="disaster_recovery/mz_operations" >}}
+```
+
+**File**: `doc/user/content/production-readiness/self-managed-operations.md` (modified, +2/-1)
+```diff
+@@ -132,7 +132,8 @@ Small configuration mistakes and untested upgrades can cause problems.
+ - **Stay on a supported version.** Check the
+   [self-managed release versions](/self-managed-deployments/release-versions/)
+   and plan to upgrade regularly, so fixes reach you and you don't have to jump
+-  many versions at once.
++  many versions at once. See [Stay on a recent
++  release](/self-managed-deployments/upgrading/#stay-on-a-recent-release).
+ - **Read the release notes before every upgrade**, and follow the supported
+   paths in the [upgrade guide](/self-managed-deployments/upgrading/).
+ - **Upgrade staging first.** Run each new version in a staging deployment that
+```
+
+**File**: `doc/user/content/self-managed-deployments/upgrading/_index.md` (modified, +15/-1)
+```diff
+@@ -10,7 +10,21 @@ menu:
+     identifier: "upgrading"
+ ---
+ 
+-Materialize releases new Self-Managed versions per the schedule outlined in [Release schedule](/releases/schedule/#self-managed-release-schedule).
++## Stay on a recent release
++
++Materialize generally releases a new Self-Managed version every week, with bug
++fixes, performance improvements, and new features. On Self-Managed, those fixes
++reach you only when you upgrade, so an older version can leave you exposed to
++problems that have already been solved.
++
++Upgrade on a regular cadence instead of waiting until you need a specific fix.
++Frequent upgrades keep each change small, and mean you're less likely to need an
++upgrade in the middle of an incident.
++
++You don't have to take every release. Choose a cadence your team can sustain, and
++test each version in a staging environment first. To plan your upgrades, see the
++[release schedule](/releases/schedule/#self-managed-release-schedule) and the
++[release notes](/releases/).
+ 
+ ## General rules for upgrading
+ 
+```
+
+**File**: `doc/user/content/serve-results/source-stalls.md` (modified, +3/-1)
+```diff
+@@ -55,7 +55,9 @@ write frontier. While a source ingests, both frontiers keep advancing.
+ - **After a definite error**, the error is written into the collection, and the
+   collection closes. Every read of it at or after the error's timestamp
+   returns the error, at every isolation level. None of the patterns in this
+-  guide apply. Recreate the affected objects instead.
++  guide apply. Recreate the affected objects instead. To shorten the recovery,
++  see [Recover from a definite source
++  error](/materialize-cloud/disaster-recovery/#recover-from-a-definite-source-error).
+ 
+ The rest of this guide is about stalls.
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #41805** (2026-12-24): release: mark v26.56 as released (@materialize-bot)
+- **PR #41797** (2026-12-22): doc: Make disaster recovery docs cover every deployment (@sjwiesman)
+- **PR #41795** (2026-12-22): doc: Add guidance on scaling up to recover faster (@sjwiesman)
+- **PR #41788** (2026-12-22): doc: note the /kratos callback prefix in single-domain mode and the Okta email_verified case (@bobbyiliev)
+- **PR #41787** (2026-12-23): build: Optimize proptest and regex-syntax in the dev profile (@def-)
 - **PR #41786** (2026-12-21): console: make Sign out a full page load (@nisarhassan12)
-- **PR #41774** (2026-12-20): doc: Improve dark mode contrast in diagrams, code, and controls (@def-)
-- **PR #41773** (2026-12-20): chore(deps): update dependency sass/dart-sass to v2 (@materialize-renovate[bot])
-- **PR #41772** (2026-12-20): chore(deps): update dependency mermaid to v13 (@materialize-renovate[bot])
-- **PR #41770** (2026-12-20): chore(deps): lock file maintenance (npm) (@materialize-renovate[bot])
-- **PR #41769** (2026-12-20): chore(deps): update console simple (@materialize-renovate[bot])
 
 ---
 
@@ -2079,30 +1789,64 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. console: fix the blank auth page after a rejected password, and reuse shared com
+## X. persist: fix persistcli force-compaction panics (PER-13)
 
 **RULE**:
-When implementing operations in `console/src/components/AuthBackdropLayers.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/persist-client/src/cli/admin.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `560b1092`: console: fix the blank auth page after a rejected password, and reuse shared components. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f625b954`: persist: fix persistcli force-compaction panics (PER-13). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `console/src/components/AuthBackdropLayers.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/persist-client/src/cli/admin.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  animated?: boolean;
-const AuthBackdropLayers = ({ animated = false }: AuthBackdropLayersProps) => {
+use std::pin::pin;
+use mz_persist::indexed::encoding::{BatchColumnarFormat, BlobTraceUpdates};
+use crate::cli::inspect::ArrowTypeSchema;
+use crate::internal::state::{BatchPart, EncodedSchemas};
+use crate::stats::STATS_COLLECTION_ENABLED;
+            // Stats are computed from decoded values, which persistcli cannot produce.
+            cfg.set_config(&STATS_COLLECTION_ENABLED, false);
+            warn!(
+                "compacted parts will have no stats, so filter pushdown over them is degraded until regular compaction rewrites them"
+            );
+            let () = force_compaction_with(
+                registered_schemas,
+                true,
+                        Arc::new(ArrowTypeSchema::<crate::cli::inspect::K>::default()),
+                        Arc::new(ArrowTypeSchema::<crate::cli::inspect::V>::default()),
+where
+    K: Debug + Codec,
+    V: Debug + Codec,
+    T: Timestamp + Lattice + Codec64 + Sync,
+    D: Monoid + Ord + Codec64 + Send + Sync,
+{
+    let schemas = Schemas {
+        id: None,
+        key: key_schema,
+        val: val_schema,
+    };
+    force_compaction_with::<K, V, T, D>(
+        cfg,
+        metrics_registry,
+        shard_id,
+        consensus_uri,
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  animated: boolean;
-const AuthBackdropLayers = ({ animated }: AuthBackdropLayersProps) => {
+use mz_persist_types::codec_impls::TodoSchema;
+            let () = force_compaction::<crate::cli::inspect::K, crate::cli::inspect::V, u64, i64>(
+                Arc::new(TodoSchema::default()),
+                Arc::new(TodoSchema::default()),
+                        Arc::new(TodoSchema::<crate::cli::inspect::K>::default()),
+                        Arc::new(TodoSchema::<crate::cli::inspect::V>::default()),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `560b1092` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f625b954` are properly handled with clean fallback behavior.

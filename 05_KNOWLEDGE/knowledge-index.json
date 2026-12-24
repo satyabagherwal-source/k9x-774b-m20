@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T05:58:12.653Z",
+  "last_updated": "2026-12-24T06:18:29.098Z",
   "total_verified_learnings": 9400,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40383,
+  "total_items": 40386,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223800,7 +223800,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
       "source_version": "hf-meta-llama-meta-llama-3-8b",
-      "content_hash": "3bd36a327bc05681df4c8845ba13b027e0fcda52e120ab09f533ccde5e514af9",
+      "content_hash": "02bfdc4c08e04fcb7f003ba9d4485a4fbb76f71e41fe3bd087a908307027fad0",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md",
       "promoted_rules": [
@@ -223825,7 +223825,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T08:10:51.230Z",
+      "verified_at": "2026-12-24T06:18:00.065Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223842,9 +223842,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "repository": "meta-llama/Meta-Llama-3-8B",
       "source_version": "hf-meta-llama-meta-llama-3-8b",
-      "content_hash": "e0c4d7ff158a1642947880c4176498464d382721b512e9f13374104fabed49c4",
+      "content_hash": "d4f1a499664766cc8a10ae3231d0f20ecb59cc72276c9fcd6253ad1d44d0baa9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T20:05:58.514Z"
+      "persisted_at": "2026-12-24T06:18:01.146Z"
     },
     "learn-github-ontos-ai-knowhere": {
       "learning_id": "learn-github-ontos-ai-knowhere",
@@ -224067,9 +224067,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "78b391a4344d10e002c42fe98177584ef2e56f0747887d66e23643d661e77ad9",
+      "content_hash": "17b11ae9688453cb7cfb2ecd23280eb260bcf1482eb072b166b32ce03f1f9990",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T20:06:12.804Z"
+      "persisted_at": "2026-12-24T06:18:21.747Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -235642,8 +235642,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "ab733d22",
-      "content_hash": "ec76d008374eb4816c8ab6bc5e99af2257d91fea3cf81ecd16cbc943dcf62b53",
+      "source_version": "aab9bc53",
+      "content_hash": "e98035de623085cb75449f8b6d3c6322448c46ca2de00c5dc62fededa1ae85b3",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -235841,6 +235841,11 @@
           "number": 15475,
           "title": "fix the blank auth page after a rejected password, and reuse shared com",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15723,
+          "title": "fix persistcli force-compaction panics (PER-13)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235848,7 +235853,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T17:11:08.382Z",
+      "verified_at": "2026-12-24T06:18:15.438Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235902,10 +235907,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "ab733d22",
-      "content_hash": "dcbabff0a58eadbf9e5c0e1513048cb427aa80fbd15c5592e27f47645c68fedf",
+      "source_version": "aab9bc53",
+      "content_hash": "cedf4be4ee8805c34b6d7ebf999d1d62a26dd3616f2cc8525316590e8b266df7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T17:11:09.885Z"
+      "persisted_at": "2026-12-24T06:18:17.379Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -235914,10 +235919,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "ab733d22",
-      "content_hash": "c2aea85f070658d6a6c4e5f10b0e145d91476e2966caafe28d79beb6e5dd0662",
+      "source_version": "aab9bc53",
+      "content_hash": "18a34005c558cd2ad73947cff5d2de6965a3650a67e90e3fd476a92a784d4931",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:11:10.160Z"
+      "persisted_at": "2026-12-24T06:18:17.844Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -269836,9 +269841,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "e71c2d812d4ce0cc6a2303cd77051c06c55e3af6aa68b9d24ade9225d55c81ae",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-21T08:24:13.382Z"
+      "content_hash": "57de1ddd2a79b3982c29ebca10413753353bc1b57402dbb64354fa2d9d4c3446",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T06:18:25.842Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -269848,9 +269853,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "a29b0e842eca572a0b9a1f433394054d2e7b087fe7a73463e4bc2fe4cc8eaeb1",
+      "content_hash": "837fe96e317fd22819deb74a779209d1e3da865cb68dced3409084bc72ee35da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T08:24:13.645Z"
+      "persisted_at": "2026-12-24T06:18:26.213Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -289564,10 +289569,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-research-knowledge-intelligence-materializeinc-materi.md",
       "title": "Research & Knowledge Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "ab733d22",
-      "content_hash": "9b79d85df5173f07df155f93353a7ddeba0d6a5a1b867837dd3718eafa6f58d0",
+      "source_version": "aab9bc53",
+      "content_hash": "8f8c8a58477ce0a0281065c0f2f690d307a834b1a148195acea94e09cf89cbe2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T17:11:09.526Z"
+      "persisted_at": "2026-12-24T06:18:16.960Z"
     },
     "candidate_directive-docs-document-the-use-of-merman-for-mermaid-graphs": {
       "item_id": "candidate_directive-docs-document-the-use-of-merman-for-mermaid-graphs",
@@ -289649,9 +289654,9 @@
       "title": "Research & Knowledge Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "6579b3b0d2d98eef2481ea29ebba29f25629d44ec1072b77ed75ad4284194724",
+      "content_hash": "ac4b7a4fe64b36cc62615e004128d5dd583922b546a1f40afce2a5c10bce2f8d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T01:23:29.140Z"
+      "persisted_at": "2026-12-24T06:18:25.421Z"
     },
     "learn-github-solidjs-solid": {
       "learning_id": "learn-github-solidjs-solid",
@@ -545107,13 +545112,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-15GS-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7LR4-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5679e95e25df8cd308a75c5361152690f8b1faf28faebb39aa85aa63daa92205",
+      "content_hash": "329e7f7d85f536f0e14c72f3be89c0bc41586f8ca07fb4b750405f67e9f15639",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T04:21:28.685Z"
+      "persisted_at": "2026-12-24T06:18:28.193Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -545123,9 +545128,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d05f9cb8fccd1d9218fe302188f1767a069bc8757c3c48ea2e182a6a69a197ca",
+      "content_hash": "8dc1a905939bcd7182d3d7849b01b16d7243df914728130f987bd5565ba39152",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T04:21:26.963Z"
+      "persisted_at": "2026-12-24T06:18:28.682Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -545135,9 +545140,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "47f09d2fff3f569f76c2256facd5860754620b9f3e38791e7d6dfaadac7af106",
+      "content_hash": "f6324f287fa16c579019514d0d2ae9a698b23944e7a79c15395f9a41ee296089",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T04:21:27.265Z"
+      "persisted_at": "2026-12-24T06:18:29.098Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -568268,6 +568273,44 @@
       "content_hash": "3036a583388a3f747d4613fa60ee3c1d1b8d2eeaac070473cf99acea66f05593",
       "domain_letter": "H",
       "persisted_at": "2026-12-24T05:58:09.380Z"
+    },
+    "rule-15723": {
+      "learning_id": "rule-15723",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15723,
+      "title": "fix persistcli force-compaction panics (PER-13)",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "aab9bc53",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T06:18:15.438Z"
+    },
+    "candidate_directive-fix-persistcli-force-compaction-panics-per-13": {
+      "item_id": "candidate_directive-fix-persistcli-force-compaction-panics-per-13",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7CPX-fix-persistcli-force-compaction-panics-per-13.md",
+      "title": "fix persistcli force-compaction panics (PER-13)",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "aab9bc53",
+      "content_hash": "5b41bdb2e946238343f8edcc9953af81e69dc422cf84666e80d8733484ca8e94",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T06:18:16.487Z"
+    },
+    "candidate_directive-persist-fix-persistcli-force-compaction-panics-per-13": {
+      "item_id": "candidate_directive-persist-fix-persistcli-force-compaction-panics-per-13",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7J8H-persist-fix-persistcli-force-compaction-panics-per-13.md",
+      "title": "persist: fix persistcli force-compaction panics (PER-13)",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e7f6f3fe6cc3bd8141618ec04d927c8d674882561839e17f0e32222cde5b1f16",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T06:18:24.930Z"
     }
   },
   "ai-builder-brain": {

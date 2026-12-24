@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-QXWP",
-    "timestamp": "2026-12-22T08:22:08.425Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "fbd4fc04f5d4119f6fb75728ef33fce5336ba120827278cd2e70ce9e906ac005",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-1MDX",
-    "timestamp": "2026-12-22T08:30:26.709Z",
-    "repository": "nginx/kubernetes-ingress",
-    "learningId": "learn-github-nginx-kubernetes-ingress",
-    "contentHash": "a01ad8cd82508b49b70de553ccd0b65e3a1638515c5890cd1b8cb5a9a4d7ab04",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-Q7MS",
     "timestamp": "2026-12-22T08:49:33.988Z",
     "repository": "Louis-CFM/coucou",
@@ -7490,6 +7460,36 @@
     "repository": "mufeedvh/code2prompt",
     "learningId": "learn-github-mufeedvh-code2prompt",
     "contentHash": "7fada61cac572e92a16a36ac44f4fe8c6e72c35e2c21cbd443ebff3c2cae73fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-70FW",
+    "timestamp": "2026-12-24T06:18:00.572Z",
+    "repository": "meta-llama/Meta-Llama-3-8B",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+    "contentHash": "02bfdc4c08e04fcb7f003ba9d4485a4fbb76f71e41fe3bd087a908307027fad0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-7CAO",
+    "timestamp": "2026-12-24T06:18:15.936Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "e98035de623085cb75449f8b6d3c6322448c46ca2de00c5dc62fededa1ae85b3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
