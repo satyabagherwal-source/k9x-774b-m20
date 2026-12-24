@@ -21571,3 +21571,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-24T08:35:26.354Z |
 | `learn-huggingface-zai-org-glm-5-2` | `https://huggingface.co/zai-org/GLM-5.2` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-24T08:55:37.977Z |
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `91f0f9a7` | Multi-dimensional audit evidence | 2026-12-24T08:55:46.121Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `f8bd0d0b` | Multi-dimensional audit evidence | 2026-12-24T09:09:14.085Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `862e82f7` | Multi-dimensional audit evidence | 2026-12-24T09:09:15.558Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `9d934e0d` | Multi-dimensional audit evidence | 2026-12-24T09:09:32.627Z |
+| `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-24T09:09:35.482Z |

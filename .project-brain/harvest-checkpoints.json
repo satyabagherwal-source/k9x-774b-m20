@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T08:55:46.301Z",
+  "last_updated": "2026-12-24T09:09:35.491Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1250,14 +1250,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
-      "content_hash": "4b03844a231f6f83ba057792ecba2e2c5a4dec98edd68b1c6a76761670501ca1",
-      "verified_at": "2026-12-19T12:02:50.521Z",
+      "content_hash": "978db61c08cab48a22cc05dcd246a225f616428ca1383f426c912f54d9e4d116",
+      "verified_at": "2026-12-24T09:09:35.490Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T12:02:50.521Z"
+      "last_updated": "2026-12-24T09:09:35.490Z"
     },
     "meta-llama/Llama-2-7b-chat-hf": {
       "repository": "meta-llama/Llama-2-7b-chat-hf",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "19cd467dbcd7d3ddd4069c509dae4ca5c5394a4a5e3e91274bd0bb6ba38de7f8",
-      "verified_at": "2026-12-24T06:42:40.866Z",
+      "content_hash": "3b6111c685b93574f2cb7e5f134c49b2be112eef3408ef245c37b9eee19801e9",
+      "verified_at": "2026-12-24T09:09:15.567Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T06:42:40.866Z"
+      "last_updated": "2026-12-24T09:09:15.567Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "783e61c6d7c28cf607b3c60e061ab360d029e68e078abf82de36497affa8fc8a",
-      "verified_at": "2026-12-22T19:59:50.900Z",
+      "content_hash": "3f3ef730c14eeba94cc2df13bd98c91e9dd87ffe8823b126f6840a2258e5d746",
+      "verified_at": "2026-12-24T09:09:14.095Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T19:59:50.900Z"
+      "last_updated": "2026-12-24T09:09:14.095Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "3529f8b3f4fd8fe336cdbd463c00f4866969339758a616e8bf7d1537e6415250",
-      "verified_at": "2026-12-23T02:58:41.386Z",
+      "content_hash": "f2e0672af84be1d6d5cad1f2dfc724a0fc893b83f1deef186d6eabf7812e3ceb",
+      "verified_at": "2026-12-24T09:09:32.636Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T02:58:41.386Z"
+      "last_updated": "2026-12-24T09:09:32.636Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",

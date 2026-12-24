@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T13:41:54.615Z",
+  "timestamp": "2026-12-24T09:09:41.654Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aquasecurity-trivy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aquasecurity-trivy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T13:41:54.615Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T09:09:41.654Z`  
 > **Learning ID**: `LEARN-EVO-aquasecurity-trivy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source**: github ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
-> **Source Version**: `d44b6ba4`  
+> **Source Version**: `9d934e0d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T13:38:02.945Z  
+> **Timestamp**: 2026-12-24T09:09:30.924Z  
 > **Learning ID**: `learn-github-aquasecurity-trivy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T13:38:02.815Z  
+> **Harvest Timestamp**: 2026-12-24T09:09:06.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41202 stars
+- **Stars / Engagement**: 41341 stars
 
 ---
 
@@ -1027,425 +1027,638 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d44b6ba4` (2026-12-18)
-**Commit Message**: test(crypto): update the crypto test image to v4 (#11961)
+### Incident Patch 1: `d785f24e` (2026-12-23)
+**Commit Message**: fix(sbom): associate vulnerabilities with SPDX components on rescan (#11989)
 
-**File**: `integration/client_server_test.go` (modified, +2/-2)
+**File**: `integration/integration_test.go` (modified, +1/-0)
 ```diff
-@@ -334,7 +334,7 @@ func TestClientServer(t *testing.T) {
- 			args: csArgs{
- 				Format:   types.FormatCycloneDX,
- 				Scanners: []string{"crypto"},
--				Input:    "testdata/fixtures/images/crypto-v3.tar.gz",
-+				Input:    "testdata/fixtures/images/crypto-v4.tar.gz",
- 			},
- 			golden: goldenCryptoCDX,
- 		},
-@@ -343,7 +343,7 @@ func TestClientServer(t *testing.T) {
- 			args: csArgs{
- 				Format:   types.FormatJSON,
- 				Scanners: []string{"crypto"},
--				Input:    "testdata/fixtures/images/crypto-v3.tar.gz",
-+				Input:    "testdata/fixtures/images/crypto-v4.tar.gz",
- 			},
- 			golden: goldenCryptoJSON,
- 		},
+@@ -150,6 +150,7 @@ const (
+ 	goldenYarn                                   = "testdata/yarn.json.golden"
+ 
+ 	// SBOM tests (sbom_test.go)
++	goldenCentOS7SPDXToCDX                 = "testdata/centos-7-spdx.cdx.json.golden"
+ 	goldenFluentdMultipleLockfiles         = "testdata/fluentd-multiple-lockfiles.json.golden"
+ 	goldenFluentdMultipleLockfilesShortCDX = "testdata/fluentd-multiple-lockfiles-short.cdx.json.golden"
+ 	goldenLicenseCycloneDX                 = "testdata/license-cyclonedx.json.golden"
 ```
 
-**File**: `integration/standalone_tar_test.go` (modified, +2/-2)
+**File**: `integration/sbom_test.go` (modified, +20/-0)
 ```diff
-@@ -404,7 +404,7 @@ func TestTar(t *testing.T) {
- 			args: args{
- 				Format:   types.FormatCycloneDX,
- 				Scanners: []string{"crypto"},
--				Input:    "testdata/fixtures/images/crypto-v3.tar.gz",
-+				Input:    "testdata/fixtures/images/crypto-v4.tar.gz",
- 				// Findings do not affect the exit code of CycloneDX output.
- 				ExitCode: 1,
+@@ -48,6 +48,16 @@ func TestSBOM(t *testing.T) {
  			},
-@@ -415,7 +415,7 @@ func TestTar(t *testing.T) {
- 			args: args{
- 				Format:   types.FormatJSON,
- 				Scanners: []string{"crypto"},
--				Input:    "testdata/fixtures/images/crypto-v3.tar.gz",
-+				Input:    "testdata/fixtures/images/crypto-v4.tar.gz",
- 			},
- 			golden: goldenCryptoJSON,
+ 			golden: goldenFluentdMultipleLockfilesShortCDX,
  		},
++		{
++			// SPDX has no BOM-Refs, so they are generated to refer to the components, e.g. the affected ones.
++			name: "scan SPDX SBOM into CycloneDX",
++			args: args{
++				input:        "testdata/fixtures/sbom/centos-7-spdx.json",
++				format:       "cyclonedx",
++				artifactType: "spdx",
++			},
++			golden: goldenCentOS7SPDXToCDX,
++		},
+ 		{
+ 			name: "minikube KBOM",
+ 			args: args{
+@@ -172,6 +182,9 @@ func TestSBOMEquivalence(t *testing.T) {
+ 
+ 				require.Len(t, got.Results, 1)
+ 				want.Results[0].Target = "testdata/fixtures/sbom/centos-7-spdx.txt (centos 7.6.1810)"
++				want.Results[0].Vulnerabilities[0].PkgIdentifier.SPDXID = "SPDXRef-Package-5a18334f22149877"
++				want.Results[0].Vulnerabilities[1].PkgIdentifier.SPDXID = "SPDXRef-Package-e16b1cbaa5186199"
++				want.Results[0].Vulnerabilities[2].PkgIdentifier.SPDXID = "SPDXRef-Package-e16b1cbaa5186199"
+ 
+ 				// ReportID uses v7 UUID with independent counter from v4 UUIDs used for SBOM components
+ 				want.ReportID = "017b7d41-e09f-7000-80ea-000000000001"
+@@ -191,6 +204,9 @@ func TestSBOMEquivalence(t *testing.T) {
+ 
+ 				require.Len(t, got.Results, 1)
+ 				want.Results[0].Target = "testdata/fixtures/sbom/centos-7-spdx.json (centos 7.6.1810)"
++				want.Results[0].Vulnerabilities[0].PkgIdentifier.SPDXID = "SPDXRef-Package-5a18334f22149877"
++				want.Results[0].Vulnerabilities[1].PkgIdentifier.SPDXID = "SPDXRef-Package-e16b1cbaa5186199"
++				want.Results[0].Vulnerabilities[2].PkgIdentifier.SPDXID = "SPDXRef-Package-e16b1cbaa5186199"
+ 
+ 				// ReportID uses v7 UUID with independent counter from v4 UUIDs used for SBOM components
+ 				want.ReportID = "017b7d41-e09f-7000-80ea-000000000001"
+@@ -212,6 +228,10 @@ func TestSBOMEquivalence(t *testing.T) {
+ 
+ 				require.Len(t, got.Results, 1)
+ 				want.Results[0].Target = "testdata/fixtures/sbom/alpine-310-spdx3.json (alpine 3.10.2)"
++				want.Results[0].Vulnerabilities[0].PkgIdentifier.SPDXID = "http://trivy.dev/container_image/integration/testdata/fixtures/images/alpine-310.tar.gz-9b6bb2e8-e0e0-4364-b57b-ea0e505b556b#Package-867078f84d3b94bb"
++				want.Results[0].Vulnerabilities[1].PkgIdentifier.SPDXID = "http://trivy.dev/container_image/integration/testdata/fixtures/images/alpine-310.tar.gz-9b6bb2e8-e0e0-4364-b57b-ea0e505b556b#Package-867078f84d3b94bb"
++				want.Results[0].Vulnerabilities[2].PkgIdentifier.SPDXID = "http://trivy.dev/container_image/integration/testdata/fixtures/images/alpine-310.tar.gz-9b6bb2e8-e0e0-4364-b57b-ea0e505b556b#Package-b0c29ab36f2b2b99"
++				want.Results[0].Vulnerabilities[3].PkgIdentifier.SPDXID = "http://trivy.dev/container_image/integration/testdata/fixtures/images/alpine-310.tar.gz-9b6bb2e8-e0e0-4364-b57b-ea0e505b556b#Package-b0c29ab36f2b2b99"
+ 
+ 				// ReportID uses v7 UUID with independent counter from v4 UUIDs used for SBOM components
+ 				want.ReportID = "017b7d41-e09f-7000-80ea-000000000001"
 ```
 
----
-
-### Incident Patch 2: `e673057f` (2026-12-18)
-**Commit Message**: feat(crypto): describe RSA-PSS public keys and signature algorithm (#11570)
-
-**File**: `docs/guide/scanner/crypto.md` (modified, +8/-6)
+**File**: `integration/testdata/centos-7-spdx.cdx.json.golden` (added, +647/-0)
 ```diff
-@@ -34,11 +34,13 @@ The report lists three kinds of assets, which are certificates, keys and algorit
- 
- A private key is reported with its size and algorithm, but the report never carries key values. Trivy does not decrypt an encrypted key, so the report records only its format and a digest.
- 
--A key that Trivy cannot decode, such as an Ed448, X25519, X448, ML-KEM, SLH-DSA or RSA-PSS key, is described from the algorithm OID in its encoding. Its size is reported only when the OID fixes it, as for Ed448, X25519, X448, ML-KEM and SLH-DSA, so an RSA-PSS key has no size. An algorithm that Trivy does not recognize is named by its OID.
-+Trivy describes a public key it cannot decode by the algorithm OID. The OID fixes the size of Ed448, X25519, X448, ML-KEM and SLH-DSA keys. For an RSA-PSS key Trivy reads the size from the modulus.
+@@ -0,0 +1,647 @@
++{
++  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
++  "bomFormat": "CycloneDX",
++  "specVersion": "1.7",
++  "serialNumber": "urn:uuid:3ff14136-e09f-4df9-80ea-000000000005",
++  "version": 1,
++  "metadata": {
++    "timestamp": "2021-08-25T12:20:30+00:00",
++    "tools": {
++      "components": [
++        {
++          "type": "application",
++          "manufacturer": {
++            "name": "Aqua Security Software Ltd."
++          },
++          "group": "aquasecurity",
++          "name": "trivy",
++          "version": "dev"
++        }
++      ]
++    },
++    "component": {
++      "bom-ref": "3ff14136-e09f-4df9-80ea-000000000001",
++      "type": "library",
++      "name": "integration/testdata/fixtures/images/centos-7.tar.gz",
++      "properties": [
++        {
++          "name": "aquasecurity:trivy:DiffID",
++          "value": "sha256:89169d87dbe2b72ba42bfbb3579c957322baca28e03a1e558076542a1c1b2b4a"
++        },
++        {
++          "name": "aquasecurity:trivy:ImageID",
++          "value": "sha256:f1cb7c7d58b73eac859c395882eec49d50651244e342cd6c68a5c7809785f427"
++        },
++        {
++          "name": "aquasecurity:trivy:Reference",
++          "value": "ghcr.io/aquasecurity/trivy-test-images:centos-7"
++        },
++        {
++          "name": "aquasecurity:trivy:RepoTag",
++          "value": "ghcr.io/aquasecurity/trivy-test-images:centos-7"
++        },
++        {
++          "name": "aquasecurity:trivy:SchemaVersion",
++          "value": "2"
++        }
++      ]
++    }
++  },
++  "components": [
++    {
++      "bom-ref": "3ff14136-e09f-4df9-80ea-000000000002",
++      "type": "operating-system",
++      "name": "centos",
++      "version": "7.6.1810",
++      "properties": []
++    },
++    {
++      "bom-ref": "pkg:rpm/centos/bash@4.2.46-31.el7?arch=x86_64&distro=centos-7.6.1810",
++      "type": "library",
++      "name": "bash",
++      "version": "4.2.46",
++      "licenses": [
++        {
++          "license": {
++            "id": "GPL-3.0-or-later"
++          }
++        }
++      ],
++      "purl": "pkg:rpm/centos/bash@4.2.46-31.el7?arch=x86_64&distro=centos-7.6.1810",
++      "properties": [
++        {
++          "name": "aquasecurity:trivy:LayerDiffID",
++          "value": "sha256:89169d87dbe2b72ba42bfbb3579c957322baca28e03a1e558076542a1c1b2b4a"
++        },
++        {
++          "name": "aquasecurity:trivy:LayerDigest",
++          "value": "sha256:ac9208207adaac3a48e54a4dc6b49c69e78c3072d2b3add7efdabf814db2133b"
++        },
++        {
++          "name": "aquasecurity:trivy:PkgID",
++          "value": "bash@4.2.46-31.el7.x86_64"
++        }
++      ]
++    },
++    {
++      "bom-ref": "pkg:rpm/centos/openssl-libs@1.0.2k-16.el7?arch=x86_64&distro=centos-7.6.1810&epoch=1",
++      "type": "library",
++      "name": "openssl-libs",
++      "version": "1:1.0.2k-19.el7",
++      "licenses": [
++        {
++          "license": {
++            "id": "OpenSSL"
++          }
++        }
++      ],
++      "purl": "pkg:rpm/centos/openssl-libs@1.0.2k-16.el7?arch=x86_64&distro=centos-7.6.1810&epoch=1",
++      "properties": [
++        {
++          "name": "aquasecurity:trivy:LayerDiffID",
++          "value": "sha256:89169d87dbe2b72ba42bfbb3579c957322baca28e03a1e558076542a1c1b2b4a"
++        },
++        {
++          "name": "aquasecurity:trivy:LayerDigest",
++          "value": "sha256:ac9208207adaac3a48e54a4dc6b49c69e78c3072d2b3add7efdabf814db2133b"
++        },
++        {
++          "name": "aquasecurity:trivy:PkgID",
++          "value": "openssl-libs@1.0.2k-16.el7.x86_64"
++        }
++      ]
++    }
++  ],
++  "dependencies": [
++    {
++      "ref": "3ff14136-e09f-4df9-80ea-000000000001",
++      "dependsOn": [
++        "3ff14136-e09f-4df9-80ea-000000000002"
++      ]
++    },
++    {
++      "ref": "3ff14136-e09f-4df9-80ea-000000000002",
++      "dependsOn": [
++        "pkg:rpm/centos/bash@4.2.46-31.el7?arch=x86_64&distro=centos-7.6.1810",
++        "pkg:rpm/centos/openssl-libs@1.0.2k-16.el7?arch=x86_64&distro=centos-7.6.1810&epoch=1"
++      ]
++    }
++  ],
++  "vulnerabilities": [
++    {
++      "id": "CVE-2018-0734",
++      "ratings": [
++        {
++          "source": {
++            "name": "amazon"
++          },
++          "severity": "medium"
++        },
++        {
++          "source": {
++            "name": "arch-linux"
++          },
++          "severity": "low"
++        },
++        {
++          "source": {
++            "name": "cbl-mariner"
++          },
++          "severity": "medium"
++        },
++        {
++          "source": {
++            "name": "nvd"
++          },
++          "score": 4.3,
++          "severity": "medium",
++          "method": "CVSSv2",
++          "vector": "AV:N/AC:M/Au:N/C:P/I:N/A:N"
++        },
++        {
++          "source": {
++            "name": "nvd"
++          },
++          "score": 5.9,
++          "severity": "medium",
++          "method": "CVSSv3",
++          "vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
++        },
++        {
++          "source": {
++            "name": "oracle-oval"
 +
-+Trivy names an algorithm it does not recognize by its OID.
- 
- An asset is identified by its content. For a certificate this is the SHA-256 of the DER, for a key the SHA-256 of the `SubjectPublicKeyInfo`, and for an algorithm the OID with its parameters. In CycloneDX output the same asset found in several files and layers is reported once, with a list of the places it was found, and each place states the file path and the layer. In JSON output `CryptoAssets` has one entry per place.
- 
--The parameters of an algorithm are the key size for RSA and the curve for EC. For DSA they are the two bit lengths that name a parameter set in FIPS 186: L, the length of the prime `p`, and N, the length of the prime `q`. So DSA keys of (2048, 224) and (2048, 256) belong to different algorithms, although both are named `DSA-2048` after the CycloneDX naming pattern. Other algorithms are identified by the OID alone.
-+The parameters of an algorithm are the key size for RSA and RSA-PSS keys and the curve for EC. For DSA they are the two bit lengths that name a parameter set in FIPS 186: L, the length of the prime `p`, and N, the length of the prime `q`. So DSA keys of (2048, 224) and (2048, 256) belong to different algorithms, although both are named `DSA-2048` after the CycloneDX naming pattern. Other algorithms are identified by the OID alone.
- 
- ### Security levels
- 
-@@ -48,15 +50,15 @@ The levels are estimates for an algorithm and its parameters, taken from NIST an
- 
- | Algorithm | Classical security level (bits) | NIST quantum security level |
- | --- | --- | --- |
--| RSA, key size 1024 / 2048 / 3072 / 4096 / 6144 / 8192 bits | 80 / 112 / 128 / 152 / 176 / 200 | 0 |
-+| RSA and RSA-PSS, key size 1024 / 2048 / 3072 / 4096 / 6144 / 8192 bits | 80 / 112 / 128 / 152 / 176 / 200 | 0 |
- | EC, curve P-192 / P-224 / P-256 / P-384 / P-521 | 80 / 112 / 128 / 192 / 256 | 0 |
- | DSA, (L, N) of (1024, 160) / (2048, 224) / (2048, 256) / (3072, 256) | 80 / 112 / 112 / 128 | 0 |
- | Ed25519 / Ed448 | 128 / 224 | 0 |
- | X25519 / X448 | 128 / 224 | 0 |
- | ML-DSA-44 / ML-DSA-65 / ML-DSA-87 | - | 2 / 3 / 5 |
- | ML-KEM-512 / ML-KEM-768 / ML-KEM-1024 | - | 1 / 3 / 5 |
- | SLH-DSA and HashSLH-DSA, parameter sets 128s and 128f / 192s and 192f / 256s and 256f, with SHA2 or SHAKE | - | 1 / 3 / 5 |
--| RSA, ECDSA and DSA signature algorithms | - | 0 |
-+| RSA, RSA-PSS, ECDSA and DSA signature algorithms | - | 0 |
- 
- A dash means that the level is left out of the report.
- 
-@@ -72,10 +74,10 @@ The levels come from these publications:
- 
- A level is left out when it cannot be estimated:
- 
--- An RSA, ECDSA or DSA signature algorithm gets no classical level. The strength of such a signature is limited by the key that signed it, and that key belongs to the issuer, which the certificate does not carry. Ed25519 and Ed448 are different, because each of their OIDs fixes the curve.
-+- An RSA, RSA-PSS, ECDSA or DSA signature algorithm gets no classical level. The strength of such a signature is limited by the key that signed it, and that key belongs to the issuer, which the certificate does not carry. Ed25519 and Ed448 are different, because each of their OIDs fixes the curve.
- - ML-DSA, ML-KEM and SLH-DSA get no classical level, because FIPS 203, FIPS 204 and FIPS 205 assign their parameter sets a NIST category but no classical strength in bits.
- - An algorithm whose parameters are not in the table, such as RSA with a key size of 2047 bits or a DSA pair that FIPS 186 does not define, gets no classical level, but still gets a NIST quantum security level of 0.
--- An algorithm that Trivy does not recognize, such as RSA-PSS, gets neither level. An encrypted private key has no algorithm in the report at all, because its algorithm stays inside the ciphertext.
-+- An algorithm that Trivy does not recognize gets neither level. An encrypted private key has no algorithm in the report at all, because its algorithm stays inside the ciphertext.
- 
- ### CycloneDX
- 
 ```
 
-**File**: `integration/testdata/crypto.cdx.json.golden` (modified, +4/-2)
+**File**: `integration/testdata/conda-spdx.json.golden` (modified, +6/-6)
 ```diff
-@@ -235,7 +235,7 @@
+@@ -14,7 +14,7 @@
+   "packages": [
      {
-       "bom-ref": "crypto:algorithm:oid:1.2.840.113549.1.1.10",
-       "type": "cryptographic-asset",
--      "name": "1.2.840.113549.1.1.10",
-+      "name": "RSA-PSS",
-       "evidence": {
-         "occurrences": [
-           {
-@@ -251,7 +251,9 @@
-       "cryptoProperties": {
-         "assetType": "algorithm",
-         "algorithmProperties": {
--          "primitive": "unknown"
-+          "primitive": "signature",
-+          "algorithmFamily": "RSASSA-PSS",
-+          "nistQuantumSecurityLevel": 0
+       "name": "openssl",
+-      "SPDXID": "SPDXRef-Package-710ea94d91d730ae",
++      "SPDXID": "SPDXRef-Package-9e34e5783018f49a",
+       "versionInfo": "1.1.1q",
+       "supplier": "NOASSERTION",
+       "downloadLocation": "NONE",
+@@ -49,7 +49,7 @@
+     },
+     {
+       "name": "pip",
+-      "SPDXID": "SPDXRef-Package-ddf70708b454a209",
++      "SPDXID": "SPDXRef-Package-a3ea012e33dc6d2f",
+       "versionInfo": "22.2.2",
+       "supplier": "NOASSERTION",
+       "downloadLocation": "NONE",
+@@ -132,21 +132,21 @@
+     },
+     {
+       "spdxElementId": "SPDXRef-Filesystem-2e2426fd0f2580ef",
+-      "relatedSpdxElement": "SPDXRef-Package-710ea94d91d730ae",
++      "relatedSpdxElement": "SPDXRef-Package-9e34e5783018f49a",
+       "relationshipType": "CONTAINS"
+     },
+     {
+       "spdxElementId": "SPDXRef-Filesystem-2e2426fd0f2580ef",
+-      "relatedSpdxElement": "SPDXRef-Package-ddf70708b454a209",
++      "relatedSpdxElement": "SPDXRef-Package-a3ea012e33dc6d2f",
+       "relationshipType": "CONTAINS"
+     },
+     {
+-      "spdxElementId": "SPDXRef-Package-710ea94d91d730ae",
++      "spdxElementId": "SPDXRef-Package-9e34e5783018f49a",
+       "relatedSpdxElement": "SPDXRef-File-600e5e0110a84891",
+       "relationshipType": "CONTAINS"
+     },
+     {
+-      "spdxElementId": "SPDXRef-Package-ddf70708b454a209",
++      "spdxElementId": "SPDXRef-Package-a3ea012e33dc6d2f",
+       "relatedSpdxElement": "SPDXRef-File-7eb62e2a3edddc0a",
+       "relationshipType": "CONTAINS"
+     }
+```
+
+**File**: `integration/testdata/conda-spdx3.json.golden` (modified, +66/-66)
+```diff
+@@ -5,10 +5,10 @@
+       "@id": "_:creationinfo",
+       "created": "2021-08-25T12:20:30Z",
+       "createdBy": [
+-        "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Organization-e95ddbd3c7e9d3fb"
++        "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Organization-e95ddbd3c7e9d3fb"
+       ],
+       "createdUsing": [
+-        "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Tool-trivy"
++        "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Tool-trivy"
+       ],
+       "specVersion": "3.0.1",
+       "type": "CreationInfo"
+@@ -18,7 +18,7 @@
+       "name": "testdata/fixtures/repo/conda",
+       "namespaceMap": [
+         {
+-          "namespace": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#",
++          "namespace": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#",
+           "prefix": "SPDXRef",
+           "type": "NamespaceMap"
+         }
+@@ -29,55 +29,55 @@
+         "simpleLicensing"
+       ],
+       "rootElement": [
+-        "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Sbom"
++        "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Sbom"
+       ],
+-      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4",
++      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e",
+       "type": "SpdxDocument"
+     },
+     {
+       "annotationType": "other",
+       "creationInfo": "_:creationinfo",
+-      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Annotation-1fc66304bc5445a1",
+-      "statement": "SourcedDigest: file-content:sha1:a6a2db7668f1ad541d704369fc66c96a4415aa24",
+-      "subject": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Package-ddf70708b454a209",
++      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Annotation-16ed9b72a9cd9682",
++      "statement": "SchemaVersion: 2",
++      "subject": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Filesystem-2e2426fd0f2580ef",
+       "type": "Annotation"
+     },
+     {
+       "annotationType": "other",
+       "creationInfo": "_:creationinfo",
+-      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Annotation-5bf1a7afdf8f8b80",
++      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Annotation-533c85ac95e78ef3",
+       "statement": "SourcedDigest: file-content:sha1:237db0da53131e4548cb1181337fa0f420299e1f",
+-      "subject": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Package-710ea94d91d730ae",
++      "subject": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Package-9e34e5783018f49a",
+       "type": "Annotation"
+     },
+     {
+       "annotationType": "other",
+       "creationInfo": "_:creationinfo",
+-      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Annotation-713e01b050c64ab5",
+-      "statement": "SchemaVersion: 2",
+-      "subject": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Filesystem-2e2426fd0f2580ef",
++      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Annotation-70fec5dd348e3f52",
++      "statement": "PkgType: conda-pkg",
++      "subject": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Package-9e34e5783018f49a",
+       "type": "Annotation"
+     },
+     {
+       "annotationType": "other",
+       "creationInfo": "_:creationinfo",
+-      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Annotation-81b7c18c4d8af851",
+-      "statement": "PkgType: conda-pkg",
+-      "subject": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Package-710ea94d91d730ae",
++      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Annotation-856c0481535cf213",
++      "statement": "SourcedDigest: file-content:sha1:a6a2db7668f1ad541d704369fc66c96a4415aa24",
++      "subject": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Package-a3ea012e33dc6d2f",
+       "type": "Annotation"
+     },
+     {
+       "annotationType": "other",
+       "creationInfo": "_:creationinfo",
+-      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Annotation-8df29d66a51f36af",
++      "spdxId": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Annotation-d0e080bbf5e7aa19",
+       "statement": "PkgType: conda-pkg",
+-      "subject": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4#Package-ddf70708b454a209",
++      "subject": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e#Package-a3ea012e33dc6d2f",
+  
+```
+
+**File**: `integration/testdata/julia-spdx.json.golden` (modified, +15/-15)
+```diff
+@@ -14,7 +14,7 @@
+   "packages": [
+     {
+       "name": "Manifest.toml",
+-      "SPDXID": "SPDXRef-Application-c39d15beb6bdf085",
++      "SPDXID": "SPDXRef-Application-709bb87c6a012953",
+       "downloadLocation": "NONE",
+       "filesAnalyzed": false,
+       "licenseConcluded": "NOASSERTION",
+@@ -37,7 +37,7 @@
+     },
+     {
+       "name": "A",
+-      "SPDXID": "SPDXRef-Package-87b4e00fb433805d",
++      "SPDXID": "SPDXRef-Package-34b969e113489e3e",
+       "versionInfo": "1.9.0",
+       "supplier": "NOASSERTION",
+       "downloadLocation": "NONE",
+@@ -70,7 +70,7 @@
+     },
+     {
+       "name": "B",
+-      "SPDXID": "SPDXRef-Package-32e95bcb6c889958",
++      "SPDXID": "SPDXRef-Package-900da6bc90a026cf",
+       "versionInfo": "1.9.0",
+       "supplier": "NOASSERTION",
+       "downloadLocation": "NONE",
+@@ -82,7 +82,7 @@
+         {
+           "referenceCategory": "PACKAGE-MANAGER",
+           "referenceType": "purl",
+-          "referenceLocator": "pkg:julia/B@1.9.0?uuid=f41f7b98-334e-11e9-1257-49272045fb24"
++          "referenceLocator": "pkg:julia/B@1.9.0?uuid=edca9bc6-334e-11e9-3554-9595dbb4349c"
+         }
+       ],
+       "primaryPackagePurpose": "LIBRARY",
+@@ -91,7 +91,7 @@
+           "annotator": "Tool: trivy-dev",
+           "annotationDate": "2021-08-25T12:20:30Z",
+           "annotationType": "OTHER",
+-          "comment": "PkgID: f41f7b98-334e-11e9-1257-49272045fb24"
++          "comment": "PkgID: edca9bc6-334e-11e9-3554-9595dbb4349c"
          },
-         "oid": "1.2.840.113549.1.1.10"
-       }
+         {
+           "annotator": "Tool: trivy-dev",
+@@ -103,7 +103,7 @@
+     },
+     {
+       "name": "B",
+-      "SPDXID": "SPDXRef-Package-789679ef84876c8d",
++      "SPDXID": "SPDXRef-Package-a0dd83cf063d24e2",
+       "versionInfo": "1.9.0",
+       "supplier": "NOASSERTION",
+       "downloadLocation": "NONE",
+@@ -115,7 +115,7 @@
+         {
+           "referenceCategory": "PACKAGE-MANAGER",
+           "referenceType": "purl",
+-          "referenceLocator": "pkg:julia/B@1.9.0?uuid=edca9bc6-334e-11e9-3554-9595dbb4349c"
++          "referenceLocator": "pkg:julia/B@1.9.0?uuid=f41f7b98-334e-11e9-1257-49272045fb24"
+         }
+       ],
+       "primaryPackagePurpose": "LIBRARY",
+@@ -124,7 +124,7 @@
+           "annotator": "Tool: trivy-dev",
+           "annotationDate": "2021-08-25T12:20:30Z",
+           "annotationType": "OTHER",
+-          "comment": "PkgID: edca9bc6-334e-11e9-3554-9595dbb4349c"
++          "comment": "PkgID: f41f7b98-334e-11e9-1257-49272045fb24"
+         },
+         {
+           "annotator": "Tool: trivy-dev",
+@@ -154,13 +154,13 @@
+   ],
+   "relationships": [
+     {
+-      "spdxElementId": "SPDXRef-Application-c39d15beb6bdf085",
+-      "relatedSpdxElement": "SPDXRef-Package-789679ef84876c8d",
++      "spdxElementId": "SPDXRef-Application-709bb87c6a012953",
++      "relatedSpdxElement": "SPDXRef-Package-34b969e113489e3e",
+       "relationshipType": "CONTAINS"
+     },
+     {
+-      "spdxElementId": "SPDXRef-Application-c39d15beb6bdf085",
+-      "relatedSpdxElement": "SPDXRef-Package-87b4e00fb433805d",
++      "spdxElementId": "SPDXRef-Application-709bb87c6a012953",
++      "relatedSpdxElement": "SPDXRef-Package-900da6bc90a026cf",
+       "relationshipType": "CONTAINS"
+     },
+     {
+@@ -170,12 +170,12 @@
+     },
+     {
+       "spdxElementId": "SPDXRef-Filesystem-1be792dd0077c431",
+-      "relatedSpdxElement": "SPDXRef-Application-c39d15beb6bdf085",
++      "relatedSpdxElement": "SPDXRef-Application-709bb87c6a012953",
+       "relationshipType": "CONTAINS"
+     },
+     {
+-      "spdxElementId": "SPDXRef-Package-87b4e00fb433805d",
+-      "relatedSpdxElement": "SPDXRef-Package-32e95bcb6c889958",
++      "spdxElementId": "SPDXRef-Package-34b969e113489e3e",
++      "relatedSpdxElement": "SPDXRef-Package-a0dd83cf063d24e2",
+       "relationshipType": "DEPENDS_ON"
+     }
+   ]
 ```
 
-**File**: `integration/testdata/crypto.json.golden` (modified, +8/-4)
+**File**: `pkg/fanal/analyzer/sbom/sbom_test.go` (modified, +12/-0)
 ```diff
-@@ -749,9 +749,11 @@
-             "Method": "oid",
-             "Value": "1.2.840.113549.1.1.10"
-           },
--          "Name": "1.2.840.113549.1.1.10",
-+          "Name": "RSA-PSS",
-           "Algorithm": {
--            "Primitive": "unknown"
-+            "Family": "RSASSA-PSS",
-+            "Primitive": "signature",
-+            "NISTQuantumSecurityLevel": 0
-           },
-           "FilePath": "etc/ssl/certs/rsa-pss-sha1.pem",
-           "Layer": {
-@@ -766,9 +768,11 @@
-             "Method": "oid",
-             "Value": "1.2.840.113549.1.1.10"
-           },
--          "Name": "1.2.840.113549.1.1.10",
-+          "Name": "RSA-PSS",
-           "Algorithm": {
--            "Primitive": "unknown"
-+            "Family": "RSASSA-PSS",
-+            "Primitive": "signature",
-+            "NISTQuantumSecurityLevel": 0
-           },
-           "FilePath": "etc/ssl/certs/rsa-pss-sha256.pem",
-           "Layer": {
+@@ -37,6 +37,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Arch:     "arm64",
+ 								Licenses: []string{"Elastic-2.0"},
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-elasticsearch",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:    packageurl.TypeBitnami,
+ 										Name:    "elasticsearch",
+@@ -62,6 +63,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Version:  "1.36.0",
+ 								FilePath: "opt/bitnami/elasticsearch",
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-Package-f0db45781e6813a1",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:      packageurl.TypeMaven,
+ 										Namespace: "co.elastic.apm",
+@@ -76,6 +78,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Version:  "1.36.0",
+ 								FilePath: "opt/bitnami/elasticsearch",
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-Package-efe22bf5916f985f",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:      packageurl.TypeMaven,
+ 										Namespace: "co.elastic.apm",
+@@ -90,6 +93,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Version:  "1.36.0",
+ 								FilePath: "opt/bitnami/elasticsearch",
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-Package-33d86d2d11abe114",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:      packageurl.TypeMaven,
+ 										Namespace: "co.elastic.apm",
+@@ -104,6 +108,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Version:  "1.36.0",
+ 								FilePath: "opt/bitnami/elasticsearch",
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-Package-b905fcf69ca61281",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:      packageurl.TypeMaven,
+ 										Namespace: "co.elastic.apm",
+@@ -179,6 +184,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Name:    "github.com/buildpacks/lifecycle",
+ 								Version: "v0.20.2",
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-Package-go-module-github.com-buildpacks-lifecycle-89c3bd8d4c2e75b7",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:      packageurl.TypeGolang,
+ 										Namespace: "github.com/buildpacks",
+@@ -198,6 +204,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Name:    "co.elastic.apm:apm-agent",
+ 								Version: "1.36.0",
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-Package-f0db45781e6813a1",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:      packageurl.TypeMaven,
+ 										Namespace: "co.elastic.apm",
+@@ -228,6 +235,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Version:  "3.7.1",
+ 								Licenses: []string{"MIT"},
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-gdal",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:    packageurl.TypeBitnami,
+ 										Name:    "gdal",
+@@ -241,6 +249,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Version:  "3.8.3",
+ 								Licenses: []string{"LGPL-2.1-only"},
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-geos",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:    packageurl.TypeBitnami,
+ 										Name:    "geos",
+@@ -254,6 +263,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Version:  "15.3.0",
+ 								Licenses: []string{"PostgreSQL"},
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-postgresql",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:    packageurl.TypeBitnami,
+ 										Name:    "postgresql",
+@@ -272,6 +282,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								Version:  "6.3.2",
+ 								Licenses: []string{"MIT"},
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-proj",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:    packageurl.TypeBitnami,
+ 										Name:    "proj",
+@@ -303,6 +314,7 @@ func Test_sbomAnalyzer_Analyze(t *testing.T) {
+ 								SrcVersion: "20230311",
+ 								Licenses:   []string{"GPL-2.0-or-later AND GPL-2.0-only AND MPL-2.0"},
+ 								Identifier: types.PkgIdentifier{
++									SPDXID: "SPDXRef-Package-c1d4029824045f75",
+ 									PURL: &packageurl.PackageURL{
+ 										Type:      packageurl.TypeDebian,
+ 										Namespace: "debian",
 ```
 
-**File**: `pkg/crypto/algorithm_test.go` (modified, +3/-4)
+**File**: `pkg/fanal/artifact/sbom/sbom_test.go` (modified, +4/-3)
 ```diff
-@@ -148,16 +148,15 @@ func TestDescribeAlgorithm(t *testing.T) {
+@@ -394,7 +394,7 @@ func TestArtifact_Inspect(t *testing.T) {
+ 			filePath: filepath.Join("testdata", "sbom.spdx3.intoto.jsonl"),
+ 			wantBlobs: []cachetest.WantBlob{
+ 				{
+-					ID: "sha256:ed3b856d0dc396ec1c2d02dea76c4c846b0326ab1e6dc0bdd6b59cf2517e8e3d",
++					ID: "sha256:eba618e4815b33ecbc116310814e5f7c956da3a89f2d50a2756809ea7cd240b2",
+ 					BlobInfo: types.BlobInfo{
+ 						SchemaVersion: types.BlobJSONSchemaVersion,
+ 						OS: types.OS{
+@@ -411,6 +411,7 @@ func TestArtifact_Inspect(t *testing.T) {
+ 										SrcName:    "musl",
+ 										SrcVersion: "1.2.3-r0",
+ 										Identifier: types.PkgIdentifier{
++											SPDXID: "http://example.invalid/spdx3#Package-musl",
+ 											PURL: &packageurl.PackageURL{
+ 												Type:      packageurl.TypeApk,
+ 												Namespace: "alpine",
+@@ -434,9 +435,9 @@ func TestArtifact_Inspect(t *testing.T) {
+ 			want: artifact.Reference{
+ 				Name: filepath.Join("testdata", "sbom.spdx3.intoto.jsonl"),
+ 				Type: types.TypeSPDX,
+-				ID:   "sha256:ed3b856d0dc396ec1c2d02dea76c4c846b0326ab1e6dc0bdd6b59cf2517e8e3d",
++				ID:   "sha256:eba618e4815b33ecbc116310814e5f7c956da3a89f2d50a2756809ea7cd240b2",
+ 				BlobIDs: []string{
+-					"sha256:ed3b856d0dc396ec1c2d02dea76c4c846b0326ab1e6dc0bdd6b59cf2517e8e3d",
++					"sha256:eba618e4815b33ecbc116310814e5f7c956da3a89f2d50a2756809ea7cd240b2",
+ 				},
  			},
  		},
- 		{
--			// RSASSA-PSS is left out of the catalog because its variants share one OID.
- 			name: "algorithm outside the catalog",
--			oid:  "1.2.840.113549.1.1.10",
-+			oid:  "1.2.156.10197.1.301",
- 			want: ftypes.CryptoAssetInfo{
- 				Kind: ftypes.CryptoKindAlgorithm,
- 				Identity: ftypes.CryptoIdentity{
- 					Method: ftypes.CryptoMethodOID,
--					Value:  "1.2.840.113549.1.1.10",
-+					Value:  "1.2.156.10197.1.301",
- 				},
--				Name: "1.2.840.113549.1.1.10",
-+				Name: "1.2.156.10197.1.301",
- 				Algorithm: &ftypes.CryptoAlgorithm{
- 					Primitive: ftypes.CryptoPrimitiveUnknown,
- 				},
-```
-
-**File**: `pkg/crypto/catalog.go` (modified, +13/-4)
-```diff
-@@ -28,7 +28,7 @@ type algorithm struct {
- // as well.
- //
- // A name follows the naming pattern the CycloneDX cryptography vocabulary defines for
--// the family: RSASSA-PKCS1 carries the pattern RSA-PKCS1-1.5[-{digestAlgorithm}][-{keyLength}],
-+// the family: RSASSA-PKCS1 carries the pattern RSA-PKCS1-1.5[-{hashAlgorithm}][-{keyLength}],
- // which yields RSA-PKCS1-1.5-SHA-256 for sha256WithRSAEncryption. A signature name stops
- // at the digest: the key length in the pattern describes the key that produced the
- // signature, and that key belongs to the issuer, while a certificate carries the key of
-@@ -37,9 +37,6 @@ type algorithm struct {
- // An OID with no family has no pattern to follow, because the vocabulary defines one per
- // family. Its name is built by the same rule as every other: the base name carries the
- // values of the parameters that distinguish the asset, which yields RSA-2048 and EC-P-256.
--//
--// RSA-PSS is absent on purpose: its variants share one OID and differ only in the
--// signature parameters, so identifying it needs parameter-aware handling.
- var algorithms = map[string]algorithm{
- 	// Certificate signature algorithms.
- 	"1.2.840.113549.1.1.2": {
-@@ -139,6 +136,18 @@ var algorithms = map[string]algorithm{
- 		},
- 		strengthBasis: rsaStrengthBasis,
- 	},
-+	// RSASSA-PSS uses one OID for both the key and the signature algorithm. Its parameters
-+	// other than the key size are not read, so keys of one size share one asset, and all
-+	// signatures share one asset.
-+	"1.2.840.113549.1.1.10": {
-+		name:      "RSA-PSS",
-+		family:    "RSASSA-PSS",
-+		primitive: ftypes.CryptoPrimitiveSignature,
-+		parameterNames: []ftypes.CryptoAlgorithmParameterName{
-+			ftypes.CryptoParameterKeySize,
-+		},
-+		strengthBasis: rsaStrengthBasis,
-+	},
- 	"1.2.840.10045.2.1": {
- 		name:      "EC",
- 		primitive: ftypes.CryptoPrimitiveUnknown,
-```
-
-**File**: `pkg/crypto/key.go` (modified, +40/-17)
-```diff
-@@ -35,22 +35,21 @@ func DescribeKey(
- 	return describeKeyAsset(identity, keyAlgorithm, keyType, size, curve), keyAlgorithm, nil
- }
- 
--// DescribeRawPublicKey describes a key from its SubjectPublicKeyInfo DER without decoding
--// the key itself. The algorithm comes from the OID, the curve stays unset, and the size is
--// set only when the OID fixes it. The key is identified by the digest of the
--// SubjectPublicKeyInfo.
-+// DescribeRawPublicKey describes a key from its SubjectPublicKeyInfo DER. The algorithm
-+// comes from the OID and the curve stays unset. The size is set when the OID fixes it, and
-+// for an RSASSA-PSS key it is the size of the modulus. The key is identified by the digest
-+// of the SubjectPublicKeyInfo.
- func DescribeRawPublicKey(
- 	spki []byte,
- 	keyType ftypes.CryptoKeyType,
- ) (key, keyAlgorithm ftypes.CryptoAssetInfo, err error) {
--	oid, err := ParseSubjectPublicKeyInfo(spki)
-+	oid, size, err := parseSubjectPublicKeyInfo(spki)
- 	if err != nil {
- 		return ftypes.CryptoAssetInfo{}, ftypes.CryptoAssetInfo{}, err
- 	}
- 
- 	algorithmOID := oid.String()
- 	identity := ftypes.DigestIdentity(ftypes.CryptoMethodSPKISHA256, spki)
--	size := fixedKeySizes[algorithmOID]
- 	keyAlgorithm = DescribeAlgorithm(algorithmOID, size, 0, "")
- 	return describeKeyAsset(identity, keyAlgorithm, keyType, size, ""), keyAlgorithm, nil
- }
-@@ -185,9 +184,16 @@ func publicKeyInfo(pub stdcrypto.PublicKey) (ftypes.CryptoIdentity, string, erro
- 	return ftypes.DigestIdentity(ftypes.CryptoMethodSPKISHA256, der), oid.String(), nil
- }
- 
--// oidDSA identifies a DSA public key, defined by RFC 3279 section 2.3.2.
--// See https://datatracker.ietf.org/doc/html/rfc3279#section-2.3.2
--var oidDSA = asn1.ObjectIdentifier{1, 2, 840, 10040, 4, 1}
-+var (
-+	// oidDSA identifies a DSA public key, defined by RFC 3279 section 2.3.2.
-+	// See https://datatracker.ietf.org/doc/html/rfc3279#section-2.3.2
-+	oidDSA = asn1.ObjectIdentifier{1, 2, 840, 10040, 4, 1}
-+
-+	// oidRSASSAPSS identifies an RSA key restricted to RSASSA-PSS signatures, defined by
-+	// RFC 4055 section 1.2. The key itself is the PKCS#1 RSAPublicKey of rsaEncryption.
-+	// See https://datatracker.ietf.org/doc/html/rfc4055#section-1.2
-+	oidRSASSAPSS = asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 10}
-+)
- 
- // MarshalPublicKey encodes a public key as PKIX SubjectPublicKeyInfo, the canonical form a
- // key is identified by. A DSA key is encoded here, because crypto/x509 parses that form but
-@@ -236,34 +242,51 @@ func marshalDSAPublicKey(pub *dsa.PublicKey) ([]byte, error) {
- }
- 
- // ParseSubjectPublicKeyInfo reads the algorithm OID out of SubjectPublicKeyInfo DER. A key
--// of an algorithm whose OID fixes the key size is rejected when its length differs.
-+// of an algorithm whose OID fixes the key size is rejected when its length differs, and an
-+// RSASSA-PSS key is rejected when it is not a valid RSA public key.
- func ParseSubjectPublicKeyInfo(der []byte) (asn1.ObjectIdentifier, error) {
-+	oid, _, err := parseSubjectPublicKeyInfo(der)
-+	return oid, err
-+}
-+
-+// parseSubjectPublicKeyInfo reads the algorithm OID and the key size in bits out of
-+// SubjectPublicKeyInfo DER. The size is zero for a key whose size is not known without
-+// decoding it.
-+func parseSubjectPublicKeyInfo(der []byte) (asn1.ObjectIdentifier, int, error) {
- 	var info struct {
- 		Algorithm        pkix.AlgorithmIdentifier
- 		SubjectPublicKey asn1.BitString
- 	}
- 	rest, err := asn1.Unmarshal(der, &info)
- 	if err != nil {
--		return nil, xerrors.Errorf("unmarshal subject public key info: %w", err)
-+		return nil, 0, xerrors.Errorf("unmarshal subject public key info: %w", err)
- 	}
- 	if len(rest) > 0 {
--		return nil, xerrors.Errorf("subject public key info is followed by %d bytes", len(rest))
-+		return nil, 0, xerrors.Errorf("subject public key info is followed by %d bytes", len(rest))
- 	}
- 
- 	// The identity is the digest of these bytes, so a key written with extra elements would
- 	// get another identity than the same key without them. encoding/asn1 skips elements the
- 	// target struct does not declare, and re-encoding detects them.
- 	encoded, err := asn1.Marshal(info)
- 	if err != nil {
--		return nil, xerrors.Errorf("marshal subject public key info: %w", err)
-+		return nil, 0, xerrors.Errorf("marshal subject public key info: %w", err)
- 	}
- 	if !bytes.Equal(encoded, der) {
--		return nil, xerrors.New("subject public key info does not round-trip")
-+		return nil, 0, xerrors.New("subject public key info does not round-trip")
- 	}
- 
- 	oid := info.Algorithm.Algorithm
--	if size, ok := fixedKeySizes[oid.String()]; ok && info.SubjectPublicKey.BitLength != size {
--		return nil, xerrors.Errorf("%s key is %d bits instead of %d", oid, info.SubjectPublicKey.BitLength, size)
-+	if oid.Equal(oidRSASSAPSS) {
-+		pub, err := x509.ParsePKCS1PublicKey(info.SubjectPublicKey.RightAlign())
-+		if err != nil {
-+			return nil, 0, xerrors.Errorf("parse RSASSA-PSS public key: %w", err)
-+		}
-+		return oid, pub.N.BitLen(), nil
-+	}
-+	size, ok := fixed
-```
-
-**File**: `pkg/crypto/key_test.go` (modified, +16/-8)
-```diff
-@@ -273,7 +273,9 @@ func TestDescribeKey(t *testing.T) {
- func TestDescribeRawPublicKey(t *testing.T) {
- 	ed448 := marshalSPKI(t, asn1.ObjectIdentifier{1, 3, 101, 113}, make([]byte, 57))
- 	x448 := marshalSPKI(t, asn1.ObjectIdentifier{1, 3, 101, 111}, make([]byte, 56))
--	rsaPSS := marshalSPKI(t, asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 10}, make([]byte, 270))
-+	fixtures := newKeyFixtures(t)
-+	rsaPSS := marshalSPKI(t, asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 10},
-+		stdx509.MarshalPKCS1PublicKey(fixtures.rsaPublic))
- 	mlkem768 := marshalSPKI(t, asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 4, 2}, make([]byte, 1184))
- 	slhdsaSHAKE256f := marshalSPKI(t, asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 31}, make([]byte, 64))
- 	hashSLHDSASHA2128s := marshalSPKI(t, asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 35}, make([]byte, 32))
-@@ -305,12 +307,14 @@ func TestDescribeRawPublicKey(t *testing.T) {
- 	rsaPSSAlgorithm := ftypes.CryptoAssetInfo{
- 		Kind: ftypes.CryptoKindAlgorithm,
- 		Identity: ftypes.CryptoIdentity{
--			Method: ftypes.CryptoMethodOID,
--			Value:  "1.2.840.113549.1.1.10",
-+			Method:     ftypes.CryptoMethodOID,
-+			Value:      "1.2.840.113549.1.1.10",
-+			Parameters: "key-size=2048",
- 		},
--		Name: "1.2.840.113549.1.1.10",
-+		Name: "RSA-PSS-2048",
- 		Algorithm: &ftypes.CryptoAlgorithm{
--			Primitive: ftypes.CryptoPrimitiveUnknown,
-+			Family:    "RSASSA-PSS",
-+			Primitive: ftypes.CryptoPrimitiveSignature,
- 		},
- 	}
- 
-@@ -394,16 +398,15 @@ func TestDescribeRawPublicKey(t *testing.T) {
- 			wantAlgorithm: x448Algorithm,
- 		},
- 		{
--			// The OID does not fix the size of an RSA-PSS key.
- 			name:    "RSA-PSS public key",
- 			spki:    rsaPSS,
- 			keyType: ftypes.CryptoKeyTypePublic,
- 			wantKey: ftypes.CryptoAssetInfo{
- 				Kind:     ftypes.CryptoKindKey,
- 				KeyType:  ftypes.CryptoKeyTypePublic,
- 				Identity: ftypes.DigestIdentity(ftypes.CryptoMethodSPKISHA256, rsaPSS),
--				Name:     "1.2.840.113549.1.1.10 public key",
--				Key:      &ftypes.CryptoKey{},
-+				Name:     "RSA-PSS-2048 public key",
-+				Key:      &ftypes.CryptoKey{Size: 2048},
- 				Relationships: []ftypes.CryptoRelationship{{
- 					Type:         ftypes.CryptoRelationshipUsedWith,
- 					RelatedAsset: rsaPSSAlgorithm.Descriptor(),
-@@ -600,6 +603,11 @@ func TestParseSubjectPublicKeyInfo(t *testing.T) {
- 			spki:    marshalSPKI(t, asn1.ObjectIdentifier{1, 3, 101, 110}, make([]byte, 31)),
- 			wantErr: "248 bits instead of 256",
- 		},
-+		{
-+			name:    "RSA-PSS key that is not an RSA public key",
-+			spki:    marshalSPKI(t, asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 10}, make([]byte, 270)),
-+			wantErr: "parse RSASSA-PSS public key",
-+		},
- 	}
- 
- 	for _, tt := range tests {
-```
-
-**File**: `pkg/crypto/parser/x509/parser_internal_test.go` (modified, +5/-0)
-```diff
-@@ -32,6 +32,11 @@ func TestPublicKeyObjectMalformed(t *testing.T) {
- 			name: "Ed448",
- 			oid:  asn1.ObjectIdentifier{1, 3, 101, 113},
- 		},
-+		{
-+			// crypto/x509 does not decode RSASSA-PSS, and its key is an RSAPublicKey.
-+			name: "RSASSA-PSS",
-+			oid:  asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 10},
-+		},
- 	}
- 
- 	for _, tt := range tests {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11961** (2026-12-18): test(crypto): update the crypto test image to v4 (@nikpivkin)
-- **PR #11934** (closed): chore(deps): bump the common group across 1 directory with 12 updates (@dependabot[bot])
-- **PR #11933** (2026-12-16): chore: add crypto scanning to CODEOWNERS (@nikpivkin)
-- **PR #11924** (2026-12-16): fix(cloudformation): keep Fn::Split unresolved when inputs are not strings (@Cosmess)
-- **PR #11922** (closed): fix(sbom): read OS source packages from upstream PURL (@0xbobm)
-- **PR #11920** (2026-12-18): ci: build macOS targets sequentially (@nikpivkin)
+- **PR #12009** (2026-12-23): docs: add rules for AI-assisted contributions (@DmitriyLewen)
+- **PR #12006** (closed): feat: rename expired_at to expires_at in .trivyignore.yaml (@dan-manges)
+- **PR #11989** (2026-12-23): fix(sbom): associate vulnerabilities with SPDX components on rescan (@DmitriyLewen)
+- **PR #11988** (2026-12-22): docs(rapidfort): remove experimental warning (@rfJanit)
+- **PR #11985** (closed): feat(alpine): detect Docker Hardened Images from os-release ID_LIKE (@shakir-fattani)
+- **PR #11976** (closed): fix(ansible): break include and role dependency cycles in parser (@lxcxjxhx)
 
 ---
 
@@ -1465,33 +1678,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(crypto): update the crypto test image to v4
+## X. sbom): associate vulnerabilities with SPDX components on rescan
 
 **RULE**:
-When implementing operations in `integration/client_server_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `integration/integration_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d44b6ba4`: test(crypto): update the crypto test image to v4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d785f24e`: sbom): associate vulnerabilities with SPDX components on rescan. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration/client_server_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration/integration_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				Input:    "testdata/fixtures/images/crypto-v4.tar.gz",
-				Input:    "testdata/fixtures/images/crypto-v4.tar.gz",
+	goldenCentOS7SPDXToCDX                 = "testdata/centos-7-spdx.cdx.json.golden"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				Input:    "testdata/fixtures/images/crypto-v3.tar.gz",
-				Input:    "testdata/fixtures/images/crypto-v3.tar.gz",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d44b6ba4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d785f24e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

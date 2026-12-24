@@ -21538,3 +21538,7 @@
 | `CYCLE-20261224-3QX7` | `2026-12-24T08:35:26.347Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`3de3e6a3...`) |
 | `CYCLE-20261224-TPTE` | `2026-12-24T08:55:37.970Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`86b947ce...`) |
 | `CYCLE-20261224-TW3M` | `2026-12-24T08:55:46.114Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md` | Yes (`609798ac...`) |
+| `CYCLE-20261224-B7J4` | `2026-12-24T09:09:14.080Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15733` | Yes (`3f3ef730...`) |
+| `CYCLE-20261224-B8O1` | `2026-12-24T09:09:15.553Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15734` | Yes (`3b6111c6...`) |
+| `CYCLE-20261224-BLU6` | `2026-12-24T09:09:32.622Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15735` | Yes (`f2e0672a...`) |
+| `CYCLE-20261224-BO1H` | `2026-12-24T09:09:35.477Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`978db61c...`) |

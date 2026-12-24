@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T08:55:53.580Z",
+  "updated_at": "2026-12-24T09:09:43.957Z",
   "stats": {
-    "total_discovered": 22391,
-    "approved_pending_harvest": 21304,
+    "total_discovered": 22403,
+    "approved_pending_harvest": 21311,
     "harvested_count": 0,
-    "rejected_count": 1087,
+    "rejected_count": 1092,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21243,
+      "COMMUNITY_AND_EXPERT": 21254,
       "OFFICIAL_DOCUMENTATION": 682,
       "STANDARDS_AND_SPECIFICATIONS": 258,
       "ENGINEERING_BLOGS": 16,
-      "SECURITY_ADVISORIES": 169,
+      "SECURITY_ADVISORIES": 170,
       "LEGAL_AND_REGULATORY": 6,
       "RESEARCH_AND_ACADEMIA": 17
     }
@@ -485025,6 +485025,235 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
         "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-828155D3448A": {
+      "id": "SRC-828155D3448A",
+      "url": "http://trivy.dev/container_image/integration/testdata/fixtures/images/alpine-310.tar.gz-9b6bb2e8-e0e0-4364-b57b-ea0e505b556b",
+      "title": "http://trivy.dev/container_image/integration/testdata/fixtures/images/alpine-310.tar.gz-9b6bb2e8-e0e0-4364-b57b-ea0e505b556b",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T09:09:40.348Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-208E26C5DC74": {
+      "id": "SRC-208E26C5DC74",
+      "url": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+      "title": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T09:09:40.567Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-A89E971B2C9E": {
+      "id": "SRC-A89E971B2C9E",
+      "url": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4",
+      "title": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-1b0437aedfd588d4",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T09:09:40.771Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-A7D48BC6E923": {
+      "id": "SRC-A7D48BC6E923",
+      "url": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e",
+      "title": "http://trivy.dev/filesystem/testdata/fixtures/repo/conda-19b995d33899670e",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T09:09:40.964Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-1841EFDB474A": {
+      "id": "SRC-1841EFDB474A",
+      "url": "http://example.invalid/spdx3",
+      "title": "http://example.invalid/spdx3",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T09:09:41.142Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-8F03A0C65932": {
+      "id": "SRC-8F03A0C65932",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-0734",
+      "title": "Vulnerability Advisory CVE-2018-0734",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T09:09:41.344Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-29613A6BBFF5": {
+      "id": "SRC-29613A6BBFF5",
+      "url": "https://github.com/slatedb/slatedb/blob/main",
+      "title": "https://github.com/slatedb/slatedb/blob/main",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T09:09:43.031Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
+        "fileName": "slatedb-slatedb-learnings.md"
+      }
+    },
+    "SRC-0EF74DA3C3C6": {
+      "id": "SRC-0EF74DA3C3C6",
+      "url": "https://github.com/slatedb/slatedb/tree/main",
+      "title": "https://github.com/slatedb/slatedb/tree/main",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T09:09:43.208Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
+        "fileName": "slatedb-slatedb-learnings.md"
+      }
+    },
+    "SRC-70EEB04FF5ED": {
+      "id": "SRC-70EEB04FF5ED",
+      "url": "https://github.com/slatedb/slatedb/blob/main/slatedb/src/tablestore.rs",
+      "title": "https://github.com/slatedb/slatedb/blob/main/slatedb/src/tablestore.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T09:09:43.402Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
+        "fileName": "slatedb-slatedb-learnings.md"
+      }
+    },
+    "SRC-15DA85F9D6D3": {
+      "id": "SRC-15DA85F9D6D3",
+      "url": "https://github.com/slatedb/slatedb/tree/main/slatedb/src",
+      "title": "https://github.com/slatedb/slatedb/tree/main/slatedb/src",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T09:09:43.578Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
+        "fileName": "slatedb-slatedb-learnings.md"
+      }
+    },
+    "SRC-5766E0CDF82C": {
+      "id": "SRC-5766E0CDF82C",
+      "url": "https://github.com/slatedb/slatedb/blob/main/rfcs/0000-template.md",
+      "title": "https://github.com/slatedb/slatedb/blob/main/rfcs/0000-template.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T09:09:43.759Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
+        "fileName": "slatedb-slatedb-learnings.md"
+      }
+    },
+    "SRC-A63D96778934": {
+      "id": "SRC-A63D96778934",
+      "url": "https://github.com/slatedb/slatedb/blob/main/README.md",
+      "title": "https://github.com/slatedb/slatedb/blob/main/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T09:09:43.957Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
+        "fileName": "slatedb-slatedb-learnings.md"
       }
     }
   }

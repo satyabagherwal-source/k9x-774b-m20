@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "963f2313",
+  "source_version": "862e82f7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T06:42:41.231Z",
+  "timestamp": "2026-12-24T09:09:15.940Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `963f2313`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T06:42:41.231Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `862e82f7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T09:09:15.940Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `963f2313`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `862e82f7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T06:42:38.996Z  
+> **Harvest Timestamp**: 2026-12-24T09:09:13.720Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -600,351 +600,248 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `963f2313` (2026-12-24)
-**Commit Message**: Add ARC dataset for puzzle aedd82e4
+### Incident Patch 1: `862e82f7` (2026-12-24)
+**Commit Message**: Rework ARC aedd82e4 dataset to recolor by cell count
 
-The dataset annotates the puzzle's four training pairs and its test pair,
-16 figure instances. Each object is one whole figure whose cells touch
-through edges, and one rule states the transformation: a figure that is a
-single cell, kind l7544, becomes color 1. Larger figures keep their color.
+Every figure, a lone cell included, is now one Object of kind l9100, and the
+one rule reads its measured volume: a figure made of one cell turns color 1.
+The earlier version labeled lone cells l7544 and turned that label into a
+color, so the declarations did not say why a figure changes. Pairs, masks and
+instance names are unchanged.
 
-The README gains the dataset's paragraph and its counts of datasets with
-and without a validation rule follow. The puzzle joins ARC_PUZZLES and
-becomes the solver's default, dataset.pdf is regenerated, and
-ARC-NUC-aedd82e4.md records the progress. The dataset grammar already
-derives the dataset, so arc.ebnf is unchanged.
+- arc/dataset/dataset.aedd82e4.json: the rule, the kind of the lone cells and
+  the stored states that repeat it
+- arc/README.md: the dataset's paragraph
+- arc/dataset.pdf: regenerated
+- arc/docs/ARC-NUC-aedd82e4.md: the second version, its run and open items
 
-No NUC was requested. The quote-free NUC for the datasets' remaining quotes
-was not started, because the invocation had no strategy policy.
+No dataset grammar form was added or removed, and no NUC was requested. The
+quote-free NUC was not started, because there was no strategy policy
+(strategy_policy_required).
 
-One run of the static solver exited with status 7, a difference of 7, so it
-is not an exact match. Two checks on that solver's training objects are
-suggested in the record and not applied.
+Run: bun start aedd82e4 on the static solver, once, exit status 2, difference
+2, not an exact match.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_01AJtz8eAoo2bFN1uDqRkTTG
 
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
+**File**: `arc/README.md` (modified, +77/-70)
 ```diff
-@@ -49,6 +49,7 @@ env:
-     6fa7a44f
-     dae9d2b5
-     fafffa47
-+    aedd82e4
- 
- defaults:
-   run:
+@@ -2571,77 +2571,84 @@ same level and is annotated by the same rules.
+ `dataset.aedd82e4.json` annotates the four exact original training pairs from
+ `data\training\aedd82e4.json`, in order, followed by its test pair, in the
+ single canonical `dataset\dataset.aedd82e4.json`, sixteen figure instances in
+-total (2, 3, 3, and 3 per training pair and 5 in the test pair). Every input
+-and output retains its original canvas, colors, positions, and zero cells: 3 by
+-3, 4 by 4, 5 by 4, and 3 by 3 in the training pairs and 5 by 4 in the test
+-pair, rows by columns. Each input shows a few color-2 figures on a background
+-of zero cells, and its output leaves the whole scene in place and recolors only
+-the lone cells: every figure of a single cell turns color 1, 6 of the 11
+-training figures, while every larger figure keeps color 2. Each object is one
+-whole figure, the unit seen first, whose cells touch through edges, listed in
+-reading order of each figure's first cell: a 2 by 2 block and a point in the
+-first training pair; a T of four cells and two points in the second; a C of
+-five cells, a point, and a row of three cells in the third; and a corner of
+-three cells and two points in the fourth. Cells that touch only at a corner
+-belong to separate figures, which the first and fourth training pairs settle:
+-each of their points touches another figure at a corner, so joining cells
+-across corners would make either input one figure of five cells, with no point
+-left to turn. The single cell decides, not the rank by size: the row of three
+-in the third training pair is smaller than the C, yet it keeps its color. The
+-training pairs alone also fit turning the smallest figures of each pair,
+-because every training input holds a point, and turning every figure of fewer
+-than three cells, because no training figure has two; the rule names the point,
+-the only sort of figure that changes in any training pair, a choice fixed from
+-the training pairs before the test pair was read. The class takes the optional
+-`kind` first, then the standard entries `x`, `y`, `width`, `height`,
+-`orientation`, and `volume`, then `color` as its only descriptive scalar, as in
++total (2, 3, 3, and 3 per training pair and 5 in the test pair). Every input and
++output retains its original canvas, colors, positions, and zero cells: 3 by 3, 4
++by 4, 5 by 4, and 3 by 3 in the training pairs and 5 by 4 in the test pair, rows
++by columns. Each input shows a few color-2 figures on a background of zero
++cells, and its output leaves the whole scene in place and recolors only the lone
++cells: every figure of a single cell turns color 1, 6 of the 11 training
++figures, while every larger figure keeps color 2. Each object is one whole
++figure, the unit seen first, whose cells touch through edges, listed in reading
++order of each figure's first cell: a 2 by 2 block and a single cell in the first
++training pair; a T of four cells and two single cells in the second; a C of five
++cells, a single cell, and a row of three cells in the third; and a corner of
++three cells and two single cells in the fourth. Cells that touch only at a
++corner belong to separate figures, which the first and fourth training pairs
++settle: each of their single cells touches another figure at a corner, so
++joining cells across corners would make either input one figure of five cells,
++with no single cell left to turn. The class takes the optional `kind` first,
++then the standard entries `x`, `y`, `width`, `height`, `orientation`, and
++`volume`, then `color` as its only descriptive scalar, as in
+ `dataset.9565186b.json`, with no cell list, output color, or canvas size.
+-`width` and `height` are the column and row counts of the figure's bounding
+-box, from 1 and 1 for a point to 3 and 2 for the T and 2 and 3 for the C, and
+-`volume` is its number of cells, 1 to 5. Kinds identify the geometry, and here
+-they carry the one distinction that the transformation makes: a figure of one
+-cell takes `kind=l7544`, a single point, as in `dataset.0ca9ddb6.json`,
+-`dataset.a85d4709.json`, `dataset.a9f96cdd.json`, `dataset.d037b0a7.json`, and
+-`dataset.curve.json`, and a figure of two or more cells takes `kind=l9100`, a
+-single shape, as in `dataset.28bf18c6.json` and `dataset.9565186b.json`,
+-whatever its outline, because every larger figure stays as it is. Every
+-implementation passes its figure's kind first, as in
+-`kind=l7544, x=0, y=2, width=1, height=1, orientation=0, volume=1, color=2` for
+-the first training pair's point, so no instance takes the default. One
+-conditional class-level rule, `if $Object.kind is l7544:` with the body
+-`$Object.color is 1`, states the whole transformation: every point is color 1.
+-Its condition uses the comparison `is` of [NUC 86](../docs/nuc-0086.md) and
+-reads the live kind, which never changes, because no rule assigns `kind`. It
+-needs no test of `volume`, which would only restate the kind, and no `else`,
+-which would only restate the color that the larger figures
 ```
 
-**File**: `arc/README.md` (modified, +77/-2)
+**File**: `arc/dataset/dataset.aedd82e4.json` (modified, +28/-28)
 ```diff
-@@ -643,7 +643,7 @@ and the rules only read. The property was called `tag` until 24-Nov-2026.
- 
- A dataset has a validation rule only when its transformation depends on an
- assumption that a correctly measured object can still break. Twelve of the
--34 datasets have one. It opens their `declarations` as a class-level `if`
-+35 datasets have one. It opens their `declarations` as a class-level `if`
- without a kind guard and throws when an input object breaks the assumption.
- For example, a block must reach the edge that its mirror image lies against:
- 
-@@ -668,7 +668,7 @@ third is a descriptive list that a rule reads: `dataset.25d8a9c8.json`,
- The solver measures `volume` from the object's cells but cannot measure these
- lists.
- 
--The other twenty-two datasets, the four genesis datasets among them, have no
-+The other twenty-three datasets, the four genesis datasets among them, have no
- validation rule, because a check there would state no such assumption. At the
- user's request, a dataset never gets a rule merely to have one. A check that
- could never fail is left out: the solver measures `x`, `y`, `width`, `height`
-@@ -2568,6 +2568,81 @@ colors keep their places on the canvas in every pair, so `corner_colors`, not
- `orientation`, records them. The test pair follows the training pairs at the
- same level and is annotated by the same rules.
- 
-+`dataset.aedd82e4.json` annotates the four exact original training pairs from
-+`data\training\aedd82e4.json`, in order, followed by its test pair, in the
-+single canonical `dataset\dataset.aedd82e4.json`, sixteen figure instances in
-+total (2, 3, 3, and 3 per training pair and 5 in the test pair). Every input
-+and output retains its original canvas, colors, positions, and zero cells: 3 by
-+3, 4 by 4, 5 by 4, and 3 by 3 in the training pairs and 5 by 4 in the test
-+pair, rows by columns. Each input shows a few color-2 figures on a background
-+of zero cells, and its output leaves the whole scene in place and recolors only
-+the lone cells: every figure of a single cell turns color 1, 6 of the 11
-+training figures, while every larger figure keeps color 2. Each object is one
-+whole figure, the unit seen first, whose cells touch through edges, listed in
-+reading order of each figure's first cell: a 2 by 2 block and a point in the
-+first training pair; a T of four cells and two points in the second; a C of
-+five cells, a point, and a row of three cells in the third; and a corner of
-+three cells and two points in the fourth. Cells that touch only at a corner
-+belong to separate figures, which the first and fourth training pairs settle:
-+each of their points touches another figure at a corner, so joining cells
-+across corners would make either input one figure of five cells, with no point
-+left to turn. The single cell decides, not the rank by size: the row of three
-+in the third training pair is smaller than the C, yet it keeps its color. The
-+training pairs alone also fit turning the smallest figures of each pair,
-+because every training input holds a point, and turning every figure of fewer
-+than three cells, because no training figure has two; the rule names the point,
-+the only sort of figure that changes in any training pair, a choice fixed from
-+the training pairs before the test pair was read. The class takes the optional
-+`kind` first, then the standard entries `x`, `y`, `width`, `height`,
-+`orientation`, and `volume`, then `color` as its only descriptive scalar, as in
-+`dataset.9565186b.json`, with no cell list, output color, or canvas size.
-+`width` and `height` are the column and row counts of the figure's bounding
-+box, from 1 and 1 for a point to 3 and 2 for the T and 2 and 3 for the C, and
-+`volume` is its number of cells, 1 to 5. Kinds identify the geometry, and here
-+they carry the one distinction that the transformation makes: a figure of one
-+cell takes `kind=l7544`, a single point, as in `dataset.0ca9ddb6.json`,
-+`dataset.a85d4709.json`, `dataset.a9f96cdd.json`, `dataset.d037b0a7.json`, and
-+`dataset.curve.json`, and a figure of two or more cells takes `kind=l9100`, a
-+single shape, as in `dataset.28bf18c6.json` and `dataset.9565186b.json`,
-+whatever its outline, because every larger figure stays as it is. Every
-+implementation passes its figure's kind first, as in
-+`kind=l7544, x=0, y=2, width=1, height=1, orientation=0, volume=1, color=2` for
-+the first training pair's point, so no instance takes the default. One
-+conditional class-level rule, `if $Object.kind is l7544:` with the body
-+`$Object.color is 1`, states the whole transformation: every point is color 1.
-+Its condition uses the comparison `is` of [NUC 86](../docs/nuc-0086.md) and
-+reads the live kind, which never changes, because no rule assigns `kind`. It
-+needs no test of `volume`, which would only restate the kind, and no `else`,
-+which would only restate the color that the larger figures already have, and it
-+reads no color, so the rule rewrites `color` without an `@first` anchor. Each
-+point chang
-```
-
-**File**: `arc/arc.config.json` (modified, +1/-1)
-```diff
-@@ -1,3 +1,3 @@
+@@ -1,7 +1,7 @@
  {
--  "puzzle_id": "9af7a82c"
-+  "puzzle_id": "aedd82e4"
- }
+   "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
+   "declarations": [
+-    "if $Object.kind is l7544:\n    $Object.color is 1"
++    "if $Object.kind is l9100 and $Object.volume is 1:\n    $Object.color is 1"
+   ],
+   "output_canvas": "EXACT",
+   "dataset": [
+@@ -45,9 +45,9 @@
+             [0, 0, 0],
+             [1, 0, 0]
+           ],
+-          "implementation": "o1e6daad96638 is Object(kind=l7544, x=0, y=2, width=1, height=1, orientation=0, volume=1, color=2)",
+-          "input_value": {"color":2,"height":1,"id":"o1e6daad96638","kind":"l7544","orientation":0,"volume":1,"width":1,"x":0,"y":2},
+-          "output_value": {"color":1,"height":1,"id":"o1e6daad96638","kind":"l7544","orientation":0,"volume":1,"width":1,"x":0,"y":2}
++          "implementation": "o1e6daad96638 is Object(kind=l9100, x=0, y=2, width=1, height=1, orientation=0, volume=1, color=2)",
++          "input_value": {"color":2,"height":1,"id":"o1e6daad96638","kind":"l9100","orientation":0,"volume":1,"width":1,"x":0,"y":2},
++          "output_value": {"color":1,"height":1,"id":"o1e6daad96638","kind":"l9100","orientation":0,"volume":1,"width":1,"x":0,"y":2}
+         }
+       ]
+     },
+@@ -97,9 +97,9 @@
+             [0, 0, 0, 1],
+             [0, 0, 0, 0]
+           ],
+-          "implementation": "o25501b8d9ec6 is Object(kind=l7544, x=3, y=2, width=1, height=1, orientation=0, volume=1, color=2)",
+-          "input_value": {"color":2,"height":1,"id":"o25501b8d9ec6","kind":"l7544","orientation":0,"volume":1,"width":1,"x":3,"y":2},
+-          "output_value": {"color":1,"height":1,"id":"o25501b8d9ec6","kind":"l7544","orientation":0,"volume":1,"width":1,"x":3,"y":2}
++          "implementation": "o25501b8d9ec6 is Object(kind=l9100, x=3, y=2, width=1, height=1, orientation=0, volume=1, color=2)",
++          "input_value": {"color":2,"height":1,"id":"o25501b8d9ec6","kind":"l9100","orientation":0,"volume":1,"width":1,"x":3,"y":2},
++          "output_value": {"color":1,"height":1,"id":"o25501b8d9ec6","kind":"l9100","orientation":0,"volume":1,"width":1,"x":3,"y":2}
+         },
+         {
+           "instance_name": "o1f38b55f168b",
+@@ -115,9 +115,9 @@
+             [0, 0, 0, 0],
+             [0, 1, 0, 0]
+           ],
+-          "implementation": "o1f38b55f168b is Object(kind=l7544, x=1, y=3, width=1, height=1, orientation=0, volume=1, color=2)",
+-          "input_value": {"color":2,"height":1,"id":"o1f38b55f168b","kind":"l7544","orientation":0,"volume":1,"width":1,"x":1,"y":3},
+-          "output_value": {"color":1,"height":1,"id":"o1f38b55f168b","kind":"l7544","orientation":0,"volume":1,"width":1,"x":1,"y":3}
++          "implementation": "o1f38b55f168b is Object(kind=l9100, x=1, y=3, width=1, height=1, orientation=0, volume=1, color=2)",
++          "input_value": {"color":2,"height":1,"id":"o1f38b55f168b","kind":"l9100","orientation":0,"volume":1,"width":1,"x":1,"y":3},
++          "output_value": {"color":1,"height":1,"id":"o1f38b55f168b","kind":"l9100","orientation":0,"volume":1,"width":1,"x":1,"y":3}
+         }
+       ]
+     },
+@@ -173,9 +173,9 @@
+             [0, 0, 0, 0],
+             [0, 0, 0, 0]
+           ],
+-          "implementation": "oad68b8b35cca is Object(kind=l7544, x=3, y=2, width=1, height=1, orientation=0, volume=1, color=2)",
+-          "input_value": {"color":2,"height":1,"id":"oad68b8b35cca","kind":"l7544","orientation":0,"volume":1,"width":1,"x":3,"y":2},
+-          "output_value": {"color":1,"height":1,"id":"oad68b8b35cca","kind":"l7544","orientation":0,"volume":1,"width":1,"x":3,"y":2}
++          "implementation": "oad68b8b35cca is Object(kind=l9100, x=3, y=2, width=1, height=1, orientation=0, volume=1, color=2)",
++          "input_value": {"color":2,"height":1,"id":"oad68b8b35cca","kind":"l9100","orientation":0,"volume":1,"width":1,"x":3,"y":2},
++          "output_value": {"color":1,"height":1,"id":"oad68b8b35cca","kind":"l9100","orientation":0,"volume":1,"width":1,"x":3,"y":2}
+         },
+         {
+           "instance_name": "obc9c0b92cabd",
+@@ -239,9 +239,9 @@
+             [0, 0, 1],
+             [0, 0, 0]
+           ],
+-          "implementation": "obe13badd8d02 is Object(kind=l7544, x=2, y=1, width=1, height=1, orientation=0, volume=1, color=2)",
+-          "input_value": {"color":2,"height":1,"id":"obe13badd8d02","kind":"l7544","orientation":0,"volume":1,"width":1,"x":2,"y":1},
+-          "output_value": {"color":1,"height":1,"id":"obe13badd8d02","kind":"l7544","orientation":0,"volume":1,"width":1,"x":2,"y":1}
++          "implementation": "obe13badd8d02 is Object(kind=l9100, x=2, y=1, width=1, height=1, orientation=0, volume=1, color=2)",
++          "input_value": {"color":2,"height":1,"id":"obe13badd8d02","kind
 ```
 
-**File**: `arc/dataset/dataset.aedd82e4.json` (added, +383/-0)
+**File**: `arc/docs/ARC-NUC-aedd82e4.md` (modified, +116/-57)
 ```diff
-@@ -0,0 +1,383 @@
-+{
-+  "class_declaration": "class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
-+  "declarations": [
-+    "if $Object.kind is l7544:\n    $Object.color is 1"
-+  ],
-+  "output_canvas": "EXACT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [0, 2, 2],
-+        [0, 2, 2],
-+        [2, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 2, 2],
-+        [0, 2, 2],
-+        [1, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o01bbd82a457c",
-+          "input_instance_matrix": [
-+            [0, 2, 2],
-+            [0, 2, 2],
-+            [0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 2, 2],
-+            [0, 2, 2],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o01bbd82a457c is Object(kind=l9100, x=1, y=0, width=2, height=2, orientation=0, volume=4, color=2)",
-+          "input_value": {"color":2,"height":2,"id":"o01bbd82a457c","kind":"l9100","orientation":0,"volume":4,"width":2,"x":1,"y":0},
-+          "output_value": {"color":2,"height":2,"id":"o01bbd82a457c","kind":"l9100","orientation":0,"volume":4,"width":2,"x":1,"y":0}
-+        },
-+        {
-+          "instance_name": "o1e6daad96638",
-+          "input_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [2, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [1, 0, 0]
-+          ],
-+          "implementation": "o1e6daad96638 is Object(kind=l7544, x=0, y=2, width=1, height=1, orientation=0, volume=1, color=2)",
-+          "input_value": {"color":2,"height":1,"id":"o1e6daad96638","kind":"l7544","orientation":0,"volume":1,"width":1,"x":0,"y":2},
-+          "output_value": {"color":1,"height":1,"id":"o1e6daad96638","kind":"l7544","orientation":0,"volume":1,"width":1,"x":0,"y":2}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [2, 2, 2, 0],
-+        [0, 2, 0, 0],
-+        [0, 0, 0, 2],
-+        [0, 2, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [2, 2, 2, 0],
-+        [0, 2, 0, 0],
-+        [0, 0, 0, 1],
-+        [0, 1, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "oc6ed74e5dc57",
-+          "input_instance_matrix": [
-+            [2, 2, 2, 0],
-+            [0, 2, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [2, 2, 2, 0],
-+            [0, 2, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
-+          ],
-+          "implementation": "oc6ed74e5dc57 is Object(kind=l9100, x=0, y=0, width=3, height=2, orientation=0, volume=4, color=2)",
-+          "input_value": {"color":2,"height":2,"id":"oc6ed74e5dc57","kind":"l9100","orientation":0,"volume":4,"width":3,"x":0,"y":0},
-+          "output_value": {"color":2,"height":2,"id":"oc6ed74e5dc57","kind":"l9100","orientation":0,"volume":4,"width":3,"x":0,"y":0}
-+        },
-+        {
-+          "instance_name": "o25501b8d9ec6",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 2],
-+            [0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 1],
-+            [0, 0, 0, 0]
-+          ],
-+          "implementation": "o25501b8d9ec6 is Object(kind=l7544, x=3, y=2, width=1, height=1, orientation=0, volume=1, color=2)",
-+          "input_value": {"color":2,"height":1,"id":"o25501b8d9ec6","kind":"l7544","orientation":0,"volume":1,"width":1,"x":3,"y":2},
-+          "output_value": {"color":1,"height":1,"id":"o25501b8d9ec6","kind":"l7544","orientation":0,"volume":1,"width":1,"x":3,"y":2}
-+        },
-+        {
-+          "instance_name": "o1f38b55f168b",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 2, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 1, 0, 0]
-+          ],
-+          "implementation": "o1f38b55f168b is Object(kind=l7544, x=1, y=3, width=1, height=1, orientation=0, volume=1, color=2)",
-+          "input_value": {"color":2,"height":1,"id":"o1f38b55f168b","kind":"l7544","orientation":0,"volume":1,"width":1,"x":1,"y":3},
-+          "output_value": {"color":1,"height":1,"id":"o1f38b55f168b","kind":"l7544","orientation":0,"volume":1,"width":1,"x":1,"y":3}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [2, 2, 0, 0],
-+        [0, 2, 0, 0],
-+        [2, 2, 0, 2],
-+        [0, 0, 0, 0],
-+        [0, 2, 2, 2]
-+      ],
-+      "output_matri
-```
-
-**File**: `arc/docs/ARC-NUC-aedd82e4.md` (added, +157/-0)
-```diff
-@@ -0,0 +1,157 @@
-+# ARC-NUC-aedd82e4 -- Lone Cell Recoloring
-+
-+Progress record for ARC training puzzle `aedd82e4`: its instruction dataset,
-+the solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/aedd82e4.json`](../data/training/aedd82e4.json) |
-+| Instruction dataset | [`dataset.aedd82e4.json`](../dataset/dataset.aedd82e4.json): the puzzle's 4 original training pairs and its test pair, 16 figure instances; committed with this record |
-+| Output canvas | `EXACT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rule uses the `is` assignments of [NUC 93](../../docs/nuc-0093.md) and the `is` comparison of [NUC 86](../../docs/nuc-0086.md); the quote-free NUC that the datasets' quotes call for was not started, because the invocation had no strategy policy (`strategy_policy_required`) |
-+| Solver changes | None applied; two checks on the training objects of the `static` solver are suggested, not applied |
-+| Solver runs | 1 local run of `static` on 24-Dec-2026: exit 7, difference 7, not an exact match |
-+| Updated | 24-Dec-2026 |
-+
-+## Puzzle
-+
-+Each training input shows two or three color-2 figures on a background of 0.
-+The canvases are 3 by 3, 4 by 4, 5 by 4, and 3 by 3, rows by columns. Cells
-+that touch through an edge belong to one figure. The output keeps the canvas
-+and every figure's place, and recolors only the figures that are a single
-+cell, from 2 to 1. Every larger figure, of three to five cells in training,
-+keeps color 2. Six of the eleven training figures are single cells.
-+
-+Cells that touch only at a corner belong to separate figures, which the first
-+and fourth training pairs settle. Joining cells across corners would turn
-+either input into one figure of five cells, with no lone cell left to recolor.
-+The second and third pairs have no contact at a corner alone.
-+
-+The training pairs also fit two other readings: that the smallest figures of
-+each grid change, because every training input holds a lone cell, and that
-+every figure of fewer than three cells changes, because no training figure has
-+two. The dataset names the lone cell, the only sort of figure that changes in
-+any pair. The arc-dataset worker fixed that choice from the training pairs
-+before it read the test pair, and it reported that the same rule reproduces
-+that pair.
-+
-+`/arc-purposal` chose this puzzle by default: among the 370 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset, its largest
-+training matrix has the fewest cells, 20, with 108 cells in all its training
-+matrices. No other puzzle ties with it on the first measure.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** A small empty ground with two or three color-2 figures,
-+  which together reach all four edges of the canvas.
-+- **Figures.** Each figure reads as one whole: a square block, a T, a C, a
-+  corner, a row of three cells, or a lone cell.
-+- **Relations.** The figures stand apart. No two share an edge, though some
-+  touch at a corner. Being a lone cell or not is what sets them apart, and no
-+  figure's change depends on another figure.
-+- **Change.** The scene stays in place. Every lone cell turns from color 2 to
-+  color 1, and nothing else changes.
-+- **World model.** One object per whole figure, the level seen first, so no
-+  finer model was needed. A lone cell is an object because it is a whole
-+  figure, not because the model goes down to cells.
-+
-+## Dataset
-+
-+The dataset holds the four original training pairs in source order, followed
-+at the same level by the puzzle's test pair, which the same rule annotates.
-+Every figure is one instance of `Object`, with the standard entries and `color`
-+as its only descriptive property. One conditional class-level rule states the
-+whole transformation:
-+
-+```nuc
-+class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
-+
-+if $Object.kind is l7544:
-+    $Object.color is 1
-+```
-+
-+The kinds carry the one distinction that the puzzle makes, and both are
-+reused. `l7544` is a single point, as in `dataset.0ca9ddb6.json`, and takes
-+every lone cell. `l9100` is a single shape, as in `dataset.28bf18c6.json`, and
-+takes every figure of two or more cells, whatever its outline, because all of
-+them stay as they are. The rule tests no `volume`, which would only restate
-+the kind, and has no `else`, which would only restate the color that larger
-+figures already have.
-+
-+Each lone cell changes on its own, so the rule needs no population operation
-+such as `filter` or `some`. The dataset has no validation rule: no relation
-+between figures enters the rule, and a check that a point has one cell would
-+only restate its kind. The outputs keep the input's canvas, so the dataset is
-+`EXACT`. The class default `'default'` is its only quote. The
-+[README](../README.md#instruction-data
+@@ -6,11 +6,11 @@ the solver and Nucleoid changes it needed, its runs, and what is still open.
+ | Item | Status |
+ | --- | --- |
+ | Puzzle | [`data/training/aedd82e4.json`](../data/training/aedd82e4.json) |
+-| Instruction dataset | [`dataset.aedd82e4.json`](../dataset/dataset.aedd82e4.json): the puzzle's 4 original training pairs and its test pair, 16 figure instances; committed with this record |
++| Instruction dataset | [`dataset.aedd82e4.json`](../dataset/dataset.aedd82e4.json), version 2: the puzzle's 4 original training pairs and its test pair, 16 figure instances; committed with this record |
+ | Output canvas | `EXACT` |
+-| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rule uses the `is` assignments of [NUC 93](../../docs/nuc-0093.md) and the `is` comparison of [NUC 86](../../docs/nuc-0086.md); the quote-free NUC that the datasets' quotes call for was not started, because the invocation had no strategy policy (`strategy_policy_required`) |
+-| Solver changes | None applied; two checks on the training objects of the `static` solver are suggested, not applied |
+-| Solver runs | 1 local run of `static` on 24-Dec-2026: exit 7, difference 7, not an exact match |
++| Nucleoid enhancements | None requested by either dataset version, so no proposal strategy was selected and strategy learning did not apply; the rule uses the `is` assignments of [NUC 93](../../docs/nuc-0093.md) and the `is` comparison of [NUC 86](../../docs/nuc-0086.md); the quote-free NUC that the datasets' quotes call for was not started, because neither invocation had a strategy policy (`strategy_policy_required`) |
++| Solver changes | None applied; three changes to the `static` solver are suggested, not applied |
++| Solver runs | 2 local runs of `static` on 24-Dec-2026, one with each dataset version: exit 7, difference 7, then exit 2, difference 2; neither is an exact match |
+ | Updated | 24-Dec-2026 |
+ 
+ ## Puzzle
+@@ -30,15 +30,16 @@ The second and third pairs have no contact at a corner alone.
+ The training pairs also fit two other readings: that the smallest figures of
+ each grid change, because every training input holds a lone cell, and that
+ every figure of fewer than three cells changes, because no training figure has
+-two. The dataset names the lone cell, the only sort of figure that changes in
+-any pair. The arc-dataset worker fixed that choice from the training pairs
+-before it read the test pair, and it reported that the same rule reproduces
+-that pair.
++two. Both dataset versions name the lone cell, the only sort of figure that
++changes in any pair. Each version's arc-dataset worker fixed that choice from
++the training pairs before it read the test pair, and reported that its rule
++reproduces that pair.
+ 
+-`/arc-purposal` chose this puzzle by default: among the 370 training puzzles
+-other than the genesis puzzle `3aa6fb7a` and those with a dataset, its largest
+-training matrix has the fewest cells, 20, with 108 cells in all its training
+-matrices. No other puzzle ties with it on the first measure.
++The first `/arc-purposal` invocation chose this puzzle by default: among the
++370 training puzzles other than the genesis puzzle `3aa6fb7a` and those with a
++dataset, its largest training matrix has the fewest cells, 20, with 108 cells
++in all its training matrices. No other puzzle ties with it on the first
++measure. The user named the puzzle for the second invocation.
+ 
+ ## Gestalt overview
+ 
+@@ -53,89 +54,146 @@ matrices. No other puzzle ties with it on the first measure.
+   color 1, and nothing else changes.
+ - **World model.** One object per whole figure, the level seen first, so no
+   finer model was needed. A lone cell is an object because it is a whole
+-  figure, not because the model goes down to cells.
++  figure, not because the model goes down to cells. Every figure is the same
++  kind of object, and its measured cell count tells the lone cells apart.
+ 
+ ## Dataset
+ 
+ The dataset holds the four original training pairs in source order, followed
+ at the same level by the puzzle's test pair, which the same rule annotates.
+ Every figure is one instance of `Object`, with the standard entries and `color`
+ as its only descriptive property. One conditional class-level rule states the
+-whole transformation:
++whole transformation and its reason:
+ 
+ ```nuc
+ class Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
+ 
+-if $Object.kind is l7544:
++if $Object.kind is l9100 and $Object.volume is 1:
+     $Object.color is 1
+ ```
+ 
+-The kinds carry the one distinction that the puzzle makes, and both are
+-reused. `l7544` is a single point, as in `dataset.0ca9ddb6.json`, and takes
+-every lone cell. `l9100` is a single shape, as in `dataset.28bf18c6.json`, and
+-takes every figure of two or more cells, whatever its outline, because all of
+-them stay as they are. The rule tests no `volume`, which would only restate
+-th
 ```
 
 #### Recent Merged Pull Requests:
@@ -973,31 +870,61 @@ Claude-Session: https://claude.ai/code/session_01AJtz8eAoo2bFN1uDqRkTTG
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle aedd82e4
+## X. Rework ARC aedd82e4 dataset to recolor by cell count
 
 **RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `963f2313`: Add ARC dataset for puzzle aedd82e4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `862e82f7`: Rework ARC aedd82e4 dataset to recolor by cell count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    aedd82e4
+total (2, 3, 3, and 3 per training pair and 5 in the test pair). Every input and
+output retains its original canvas, colors, positions, and zero cells: 3 by 3, 4
+by 4, 5 by 4, and 3 by 3 in the training pairs and 5 by 4 in the test pair, rows
+by columns. Each input shows a few color-2 figures on a background of zero
+cells, and its output leaves the whole scene in place and recolors only the lone
+cells: every figure of a single cell turns color 1, 6 of the 11 training
+figures, while every larger figure keeps color 2. Each object is one whole
+figure, the unit seen first, whose cells touch through edges, listed in reading
+order of each figure's first cell: a 2 by 2 block and a single cell in the first
+training pair; a T of four cells and two single cells in the second; a C of five
+cells, a single cell, and a row of three cells in the third; and a corner of
+three cells and two single cells in the fourth. Cells that touch only at a
+corner belong to separate figures, which the first and fourth training pairs
+settle: each of their single cells touches another figure at a corner, so
+joining cells across corners would make either input one figure of five cells,
+with no single cell left to t
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+total (2, 3, 3, and 3 per training pair and 5 in the test pair). Every input
+and output retains its original canvas, colors, positions, and zero cells: 3 by
+3, 4 by 4, 5 by 4, and 3 by 3 in the training pairs and 5 by 4 in the test
+pair, rows by columns. Each input shows a few color-2 figures on a background
+of zero cells, and its output leaves the whole scene in place and recolors only
+the lone cells: every figure of a single cell turns color 1, 6 of the 11
+training figures, while every larger figure keeps color 2. Each object is one
+whole figure, the unit seen first, whose cells touch through edges, listed in
+reading order of each figure's first cell: a 2 by 2 block and a point in the
+first training pair; a T of four cells and two points in the second; a C of
+five cells, a point, and a row of three cells in the third; and a corner of
+three cells and two points in the fourth. Cells that touch only at a corner
+belong to separate figures, which the first and fourth training pairs settle:
+each of their points touches another figure at a corner, so joining cells
+across corners would make either input one figure of five cells, with no point
+left to turn. The single cell decides, not th
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `963f2313` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `862e82f7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

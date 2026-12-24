@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-JX2H",
-    "timestamp": "2026-12-22T12:00:37.673Z",
-    "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
-    "contentHash": "748b3754101d0b400a686b26d6ad54d654cd0b30fe962a2050794aea12bb7ba9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-JZ5E",
-    "timestamp": "2026-12-22T12:00:40.370Z",
-    "repository": "zvec-ai/zvec-grep",
-    "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "28ea37a068ef29338ffbe22b8c7382f38c72cfffe387726324a04e3845e38a57",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-E52F",
-    "timestamp": "2026-12-22T12:24:07.719Z",
-    "repository": "LiquidAI/LFM3-Omni-2B",
-    "learningId": "learn-huggingface-liquidai-lfm3-omni-2b",
-    "contentHash": "f0146d2e1ae3b4b5fd9f9abf2d50b4929e1c5557b71f8da3f2ce3b0601abbdba",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-E6H5",
-    "timestamp": "2026-12-22T12:24:09.545Z",
-    "repository": "ouch-org/ouch",
-    "learningId": "learn-github-ouch-org-ouch",
-    "contentHash": "3facee0748bc546b0751b5b3b142810010f6e06586d77de8a9a91b99edae6921",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-EDAK",
     "timestamp": "2026-12-22T12:24:18.380Z",
     "repository": "pingcap/tidb",
@@ -7490,6 +7430,66 @@
     "repository": "czy0729/Bangumi",
     "learningId": "learn-github-czy0729-bangumi",
     "contentHash": "609798ac21ac7c00907337b6971e371e9be4eb0f3f58e7cc22b6e31641edd444",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-B7J4",
+    "timestamp": "2026-12-24T09:09:14.080Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "3f3ef730c14eeba94cc2df13bd98c91e9dd87ffe8823b126f6840a2258e5d746",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-B8O1",
+    "timestamp": "2026-12-24T09:09:15.553Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "3b6111c685b93574f2cb7e5f134c49b2be112eef3408ef245c37b9eee19801e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-BLU6",
+    "timestamp": "2026-12-24T09:09:32.622Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "f2e0672af84be1d6d5cad1f2dfc724a0fc893b83f1deef186d6eabf7812e3ceb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-BO1H",
+    "timestamp": "2026-12-24T09:09:35.477Z",
+    "repository": "openai/gpt-oss-20b",
+    "learningId": "learn-huggingface-openai-gpt-oss-20b",
+    "contentHash": "978db61c08cab48a22cc05dcd246a225f616428ca1383f426c912f54d9e4d116",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

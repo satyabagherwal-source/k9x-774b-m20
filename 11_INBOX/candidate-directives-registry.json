@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T08:55:56.840Z",
+  "last_updated": "2026-12-24T09:09:44.551Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185907,6 +185907,59 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B8813E-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-BV1I",
+      "directive_title": "Panic when SST metadata sets both writer and compactor epochs",
+      "source_repo": "slatedb-slatedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BV1I-panic-when-sst-metadata-sets-both-writer-and-compactor-epochs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-B8YS",
+      "directive_title": "Rework ARC aedd82e4 dataset to recolor by cell count",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "862e82f7",
+      "staged_file": "11_INBOX/candidate-directives/CD-B8YS-rework-arc-aedd82e4-dataset-to-recolor-by-cell-count.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-BM4F",
+      "directive_title": "associate vulnerabilities with SPDX components on rescan",
+      "source_repo": "aquasecurity/trivy",
+      "source_commit": "9d934e0d",
+      "staged_file": "11_INBOX/candidate-directives/CD-BM4F-associate-vulnerabilities-with-spdx-components-on-rescan.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BSX9",
+      "directive_title": "sbom): associate vulnerabilities with SPDX components on rescan",
+      "source_repo": "aquasecurity-trivy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BSX9-sbom-associate-vulnerabilities-with-spdx-components-on-rescan.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-01E43F",
+      "directive_title": "Panic when SST metadata sets both writer and compactor epochs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "slatedb-slatedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-01E43F-panic-when-sst-metadata-sets-both-writer.md",
       "staged_date": "2026-12-24"
     }
   ]

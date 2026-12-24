@@ -955,8 +955,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-20b",
     "sourceVersion": "hf-openai-gpt-oss-20b",
     "license": "Open-Source",
-    "contentHash": "4b03844a231f6f83ba057792ecba2e2c5a4dec98edd68b1c6a76761670501ca1",
-    "lastHarvestedAt": "2026-12-19T12:02:50.505Z",
+    "contentHash": "978db61c08cab48a22cc05dcd246a225f616428ca1383f426c912f54d9e4d116",
+    "lastHarvestedAt": "2026-12-24T09:09:35.482Z",
     "learningId": "learn-huggingface-openai-gpt-oss-20b"
   },
   "hf-meta-llama-llama-2-7b-chat-hf": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "963f2313",
+    "sourceVersion": "862e82f7",
     "license": "Apache-2.0",
-    "contentHash": "19cd467dbcd7d3ddd4069c509dae4ca5c5394a4a5e3e91274bd0bb6ba38de7f8",
-    "lastHarvestedAt": "2026-12-24T06:42:40.857Z",
+    "contentHash": "3b6111c685b93574f2cb7e5f134c49b2be112eef3408ef245c37b9eee19801e9",
+    "lastHarvestedAt": "2026-12-24T09:09:15.558Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "a04c912a",
+    "sourceVersion": "f8bd0d0b",
     "license": "Apache-2.0",
-    "contentHash": "783e61c6d7c28cf607b3c60e061ab360d029e68e078abf82de36497affa8fc8a",
-    "lastHarvestedAt": "2026-12-22T19:59:50.888Z",
+    "contentHash": "3f3ef730c14eeba94cc2df13bd98c91e9dd87ffe8823b126f6840a2258e5d746",
+    "lastHarvestedAt": "2026-12-24T09:09:14.085Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "a3fa59c3",
+    "sourceVersion": "9d934e0d",
     "license": "Apache-2.0",
-    "contentHash": "3529f8b3f4fd8fe336cdbd463c00f4866969339758a616e8bf7d1537e6415250",
-    "lastHarvestedAt": "2026-12-23T02:58:41.376Z",
+    "contentHash": "f2e0672af84be1d6d5cad1f2dfc724a0fc893b83f1deef186d6eabf7812e3ceb",
+    "lastHarvestedAt": "2026-12-24T09:09:32.627Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {

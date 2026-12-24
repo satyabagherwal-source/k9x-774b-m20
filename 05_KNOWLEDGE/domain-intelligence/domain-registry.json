@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T08:55:57.350Z",
+  "last_updated": "2026-12-24T09:09:44.922Z",
   "total_records": 4723,
   "domains": {
     "A": {
@@ -17793,8 +17793,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "7df7f690e055dee0bd962da28f4f861e90cc552e76e78fff684040f531bb8532",
-      "created_at": "2026-12-22T19:59:51.886Z"
+      "content_hash": "9f7940524fa6ea0cad56150c7123c6866ba37a80c23f0a711d8464d73d047143",
+      "created_at": "2026-12-24T09:09:14.831Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -20085,8 +20085,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "c6c5844e2dfe058c2046d9f953cfecb27debbba2b450fde71a7db5b9649e811a",
-      "created_at": "2026-12-21T22:05:29.100Z"
+      "content_hash": "cde6b5cdae1272e74383ae6a614ff84097c07c1bf625f9dd0141e0d07bbd5602",
+      "created_at": "2026-12-24T09:09:33.368Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -20112,8 +20112,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "24d25d6f03ddc17c0321e8b66180e093b44717bec5f7f269522190bb4a49601e",
-      "created_at": "2026-12-23T02:59:35.141Z"
+      "content_hash": "8ae1abd89cd198e2cd57cd19d9f655aa9106c098daa21880df15771daa055c56",
+      "created_at": "2026-12-24T09:09:42.194Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -25163,8 +25163,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "8784c91eba920182636e9ca90b7cc6cf0a47569d2bbb3ad97f8ef47d5649a71b",
-      "created_at": "2026-12-22T20:00:00.453Z"
+      "content_hash": "892696a1c925180d5684a5c3a5f5676c28f73a53bb4e861311e1382b5d3edab9",
+      "created_at": "2026-12-24T09:09:44.922Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",
@@ -34737,8 +34737,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-research-knowledge-intelligence-openai-gpt-oss-20b-core-in.md",
       "repository": "openai/gpt-oss-20b",
-      "content_hash": "98177fd60e918e1c08c5365917f58c492c2e5580ca158812bff20e510f2b8149",
-      "created_at": "2026-12-19T12:02:50.882Z"
+      "content_hash": "722102095a743a32892b559e19cfcdb080550244eb67e7448ae614da9ce76913",
+      "created_at": "2026-12-24T09:09:35.846Z"
     },
     "DOM-D-AE671E2B": {
       "record_id": "DOM-D-AE671E2B",
@@ -34788,8 +34788,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-learnings-research-knowledge-intelligence-hf-openai-gpt-os.md",
       "repository": "hf-openai-gpt-oss-20b-learnings",
-      "content_hash": "a6c199aa18fee89984dbf020fdac987949f22ff22743ae6b2e53a6d4761c70d5",
-      "created_at": "2026-12-19T12:03:14.467Z"
+      "content_hash": "18ca364b3bf6417cc710a0f96d56da2b8242a3fe4be5f86b4fc9a1f9fb7a56c4",
+      "created_at": "2026-12-24T09:09:39.337Z"
     },
     "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants",
@@ -44730,8 +44730,8 @@
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "fa45629427ce401d98dfd0f3e9ca5c72ff655858a30ab4e3f6597fab538a0a5a",
-      "created_at": "2026-12-24T06:42:41.572Z"
+      "content_hash": "7495f70333c47e629cae75d5e1821cda253e764bed3c237d54dbaca70d35d9be",
+      "created_at": "2026-12-24T09:09:16.258Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",

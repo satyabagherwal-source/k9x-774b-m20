@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T08:55:57.763Z",
+  "last_updated": "2026-12-24T09:09:45.199Z",
   "total_verified_learnings": 9400,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40409,
+  "total_items": 40416,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229929,7 +229929,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "4b03844a231f6f83ba057792ecba2e2c5a4dec98edd68b1c6a76761670501ca1",
+      "content_hash": "978db61c08cab48a22cc05dcd246a225f616428ca1383f426c912f54d9e4d116",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "promoted_rules": [
@@ -229954,7 +229954,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T12:02:50.133Z",
+      "verified_at": "2026-12-24T09:09:35.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239058,8 +239058,8 @@
       "slug": "slatedb-slatedb",
       "platform": "github",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "a04c912a",
-      "content_hash": "783e61c6d7c28cf607b3c60e061ab360d029e68e078abf82de36497affa8fc8a",
+      "source_version": "f8bd0d0b",
+      "content_hash": "3f3ef730c14eeba94cc2df13bd98c91e9dd87ffe8823b126f6840a2258e5d746",
       "dossier_path": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "promoted_rules": [
@@ -239167,6 +239167,11 @@
           "number": 15497,
           "title": "flush final WAL replay memtable after writer handoff",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15733,
+          "title": "Panic when SST metadata sets both writer and compactor epochs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239174,7 +239179,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T19:59:50.394Z",
+      "verified_at": "2026-12-24T09:09:13.615Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239228,10 +239233,10 @@
       "relative_path": "08_VERIFICATION/slatedb-slatedb-verification-protocol-empirical-defect-shield-for-slatedb-slated.md",
       "title": "Verification Protocol: Empirical Defect Shield for slatedb/slatedb",
       "repository": "slatedb/slatedb",
-      "source_version": "a04c912a",
-      "content_hash": "2358ece1aca23fe2229da8053a04321c30e1bfdcc29cbfda6470d0d1efb2280f",
+      "source_version": "f8bd0d0b",
+      "content_hash": "e104df51d61400517611f7ea6cad893241aa7838956286afe9670a67ed5ea511",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T19:59:52.293Z"
+      "persisted_at": "2026-12-24T09:09:15.367Z"
     },
     "learn-github-nucleoidai-nucleoid": {
       "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -239241,8 +239246,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "963f2313",
-      "content_hash": "19cd467dbcd7d3ddd4069c509dae4ca5c5394a4a5e3e91274bd0bb6ba38de7f8",
+      "source_version": "862e82f7",
+      "content_hash": "3b6111c685b93574f2cb7e5f134c49b2be112eef3408ef245c37b9eee19801e9",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240135,6 +240140,11 @@
           "number": 15724,
           "title": "Add ARC dataset for puzzle aedd82e4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15734,
+          "title": "Rework ARC aedd82e4 dataset to recolor by cell count",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240142,7 +240152,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T06:42:40.414Z",
+      "verified_at": "2026-12-24T09:09:15.014Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240196,10 +240206,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "963f2313",
-      "content_hash": "490d2ed91433f58e495d0423ce4c0c8807d3561497bd4136a59522a7b69a5163",
+      "source_version": "862e82f7",
+      "content_hash": "5cd5a635f686e23184509ce8e0e7d85c09ef04b840a76413bec16c05ef4480f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T06:42:42.164Z"
+      "persisted_at": "2026-12-24T09:09:16.955Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -250188,8 +250198,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "a3fa59c3",
-      "content_hash": "3529f8b3f4fd8fe336cdbd463c00f4866969339758a616e8bf7d1537e6415250",
+      "source_version": "9d934e0d",
+      "content_hash": "f2e0672af84be1d6d5cad1f2dfc724a0fc893b83f1deef186d6eabf7812e3ceb",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -250332,6 +250342,11 @@
           "number": 14986,
           "title": "test(crypto): update the crypto test image to v4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15735,
+          "title": "associate vulnerabilities with SPDX components on rescan",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250339,7 +250354,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T02:58:40.882Z",
+      "verified_at": "2026-12-24T09:09:32.157Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250381,10 +250396,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "86cdabee",
-      "content_hash": "c6c5844e2dfe058c2046d9f953cfecb27debbba2b450fde71a7db5b9649e811a",
+      "source_version": "9d934e0d",
+      "content_hash": "cde6b5cdae1272e74383ae6a614ff84097c07c1bf625f9dd0141e0d07bbd5602",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T22:05:29.100Z"
+      "persisted_at": "2026-12-24T09:09:33.368Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -250393,10 +250408,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "d44b6ba4",
-      "content_hash": "a27873284e8c19a14cbe0169f458a82ff0361d626d9c806aaf551c84e1f34ea2",
+      "source_version": "9d934e0d",
+      "content_hash": "5234124d52b1a9c3452955045601ef8fad7398ecf23dc0ca5bf76258dbb2796e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T13:38:06.484Z"
+      "persisted_at": "2026-12-24T09:09:33.651Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -250492,9 +250507,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "24d25d6f03ddc17c0321e8b66180e093b44717bec5f7f269522190bb4a49601e",
+      "content_hash": "8ae1abd89cd198e2cd57cd19d9f655aa9106c098daa21880df15771daa055c56",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T02:59:35.141Z"
+      "persisted_at": "2026-12-24T09:09:42.194Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -250504,9 +250519,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "2311cda782c209c346d594b6ea1e9e156ddf6320062a5a524bce40c77a3c07fc",
+      "content_hash": "ce22208db775d166b48ebe65d49714b562c07ddff373d3b5b92b56c4d541cf2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T13:41:57.506Z"
+      "persisted_at": "2026-12-24T09:09:42.469Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -271088,9 +271103,9 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8784c91eba920182636e9ca90b7cc6cf0a47569d2bbb3ad97f8ef47d5649a71b",
+      "content_hash": "892696a1c925180d5684a5c3a5f5676c28f73a53bb4e861311e1382b5d3edab9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T20:00:00.453Z"
+      "persisted_at": "2026-12-24T09:09:44.922Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings",
@@ -271100,9 +271115,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for slatedb-slatedb-learnings",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7425f6030c9ae48d9f789952c60277414b4b357a02e5fc2c8c56f71492bc2c6",
+      "content_hash": "5abc8fe8d2ea07fdaaaac80a64218345d68bfd5202ddf5ea0c2d69a47bce47c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T20:00:00.851Z"
+      "persisted_at": "2026-12-24T09:09:45.199Z"
     },
     "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci": {
       "item_id": "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci",
@@ -317931,9 +317946,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "repository": "openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "98177fd60e918e1c08c5365917f58c492c2e5580ca158812bff20e510f2b8149",
+      "content_hash": "722102095a743a32892b559e19cfcdb080550244eb67e7448ae614da9ce76913",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T12:02:50.882Z"
+      "persisted_at": "2026-12-24T09:09:35.846Z"
     },
     "rule-9283": {
       "learning_id": "rule-9283",
@@ -317969,9 +317984,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-20b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6c199aa18fee89984dbf020fdac987949f22ff22743ae6b2e53a6d4761c70d5",
+      "content_hash": "18ca364b3bf6417cc710a0f96d56da2b8242a3fe4be5f86b4fc9a1f9fb7a56c4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T12:03:14.467Z"
+      "persisted_at": "2026-12-24T09:09:39.337Z"
     },
     "rule-9284": {
       "learning_id": "rule-9284",
@@ -361734,10 +361749,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nucleoidai-nucleoid-design-intelligence-nucleoidai-nucleoid-core-invariants.md",
       "title": "Design Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "963f2313",
-      "content_hash": "fa45629427ce401d98dfd0f3e9ca5c72ff655858a30ab4e3f6597fab538a0a5a",
+      "source_version": "862e82f7",
+      "content_hash": "7495f70333c47e629cae75d5e1821cda253e764bed3c237d54dbaca70d35d9be",
       "domain_letter": "F",
-      "persisted_at": "2026-12-24T06:42:41.572Z"
+      "persisted_at": "2026-12-24T09:09:16.258Z"
     },
     "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
@@ -374777,10 +374792,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "963f2313",
-      "content_hash": "ab7cb7d4718f52ae287e09e9bc1e0dc2a971b3fc04f59896c749ba787b59226c",
+      "source_version": "862e82f7",
+      "content_hash": "76edce43a81f09fe21858c01dfe66972dc3cbee29ea7dcb247eda637970ff8d2",
       "domain_letter": "F",
-      "persisted_at": "2026-12-24T06:42:41.891Z"
+      "persisted_at": "2026-12-24T09:09:16.615Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -568650,6 +568665,96 @@
       "content_hash": "b66175c6f4664ad1606750ce0ca720759280d7afef818517d501d8d3df0b63fd",
       "domain_letter": "H",
       "persisted_at": "2026-12-24T08:55:54.238Z"
+    },
+    "rule-15733": {
+      "learning_id": "rule-15733",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15733,
+      "title": "Panic when SST metadata sets both writer and compactor epochs",
+      "source_url": "https://github.com/slatedb/slatedb",
+      "source_version": "f8bd0d0b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T09:09:13.615Z"
+    },
+    "candidate_directive-panic-when-sst-metadata-sets-both-writer-and-compactor-epochs": {
+      "item_id": "candidate_directive-panic-when-sst-metadata-sets-both-writer-and-compactor-epochs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BV1I-panic-when-sst-metadata-sets-both-writer-and-compactor-epochs.md",
+      "title": "Panic when SST metadata sets both writer and compactor epochs",
+      "repository": "slatedb-slatedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e1f50bdaa231f52cf0ebaeb67a4708f361022edf6594029eae86655b0996860d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T09:09:44.551Z"
+    },
+    "rule-15734": {
+      "learning_id": "rule-15734",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15734,
+      "title": "Rework ARC aedd82e4 dataset to recolor by cell count",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "862e82f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T09:09:15.014Z"
+    },
+    "candidate_directive-rework-arc-aedd82e4-dataset-to-recolor-by-cell-count": {
+      "item_id": "candidate_directive-rework-arc-aedd82e4-dataset-to-recolor-by-cell-count",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B8YS-rework-arc-aedd82e4-dataset-to-recolor-by-cell-count.md",
+      "title": "Rework ARC aedd82e4 dataset to recolor by cell count",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "862e82f7",
+      "content_hash": "e2f8ade65cf0c766bf27298446f8b1c99a29e7b3c64ba78a4b98737da2ee3036",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-24T09:09:15.941Z"
+    },
+    "rule-15735": {
+      "learning_id": "rule-15735",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15735,
+      "title": "associate vulnerabilities with SPDX components on rescan",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "9d934e0d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T09:09:32.157Z"
+    },
+    "candidate_directive-associate-vulnerabilities-with-spdx-components-on-rescan": {
+      "item_id": "candidate_directive-associate-vulnerabilities-with-spdx-components-on-rescan",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BM4F-associate-vulnerabilities-with-spdx-components-on-rescan.md",
+      "title": "associate vulnerabilities with SPDX components on rescan",
+      "repository": "aquasecurity/trivy",
+      "source_version": "9d934e0d",
+      "content_hash": "505738c1e6abc00d5784cc7287f0ca6ca2ab01595df04d4aa30af4a19d7d3bd8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T09:09:32.992Z"
+    },
+    "candidate_directive-sbom-associate-vulnerabilities-with-spdx-components-on-rescan": {
+      "item_id": "candidate_directive-sbom-associate-vulnerabilities-with-spdx-components-on-rescan",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BSX9-sbom-associate-vulnerabilities-with-spdx-components-on-rescan.md",
+      "title": "sbom): associate vulnerabilities with SPDX components on rescan",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9bc2b429a1466f99edd593a8403ddee7204fd3b13bb02372dafae102ab35ef8c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T09:09:41.805Z"
     }
   },
   "ai-builder-brain": {
