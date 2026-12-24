@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T12:37:05.932Z",
+  "last_updated": "2026-12-24T13:04:37.600Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1370,14 +1370,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
-      "content_hash": "8816e13e6367434933ef0bad98df956683b824e137fe70d2886a97f88055335a",
-      "verified_at": "2026-12-19T14:53:13.681Z",
+      "content_hash": "f88eda6a0bc63ed5072490731692102f30faa5fd394d8db2cdc74085b5937ec1",
+      "verified_at": "2026-12-24T13:04:37.600Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T14:53:13.681Z"
+      "last_updated": "2026-12-24T13:04:37.600Z"
     },
     "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw": {
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",

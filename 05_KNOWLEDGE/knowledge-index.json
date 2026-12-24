@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T12:38:47.420Z",
+  "last_updated": "2026-12-24T13:04:55.801Z",
   "total_verified_learnings": 9402,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2a1c7f01c734a115a8109945887c3fa3ea80d66ebfbb729d731d77be0702537",
+      "content_hash": "3ccd5f49b2bcbf4006517f51f2b43de122ba933aca4f91bddd0cb05c72fecb9e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T07:44:21.886Z"
+      "persisted_at": "2026-12-24T13:04:52.571Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "61a29e95e61268360527d205bc8428a77585456d7895b8af61b1a9bbdce091c4",
+      "content_hash": "8aaccc8d7ffd6db1ee7e078c6f1d3134606be1c982dc4c91d8d6a130933d9c37",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T07:44:22.150Z"
+      "persisted_at": "2026-12-24T13:04:52.939Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -234205,7 +234205,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FermionResearch/Phonon-2",
       "source_version": "hf-fermionresearch-phonon-2",
-      "content_hash": "8816e13e6367434933ef0bad98df956683b824e137fe70d2886a97f88055335a",
+      "content_hash": "f88eda6a0bc63ed5072490731692102f30faa5fd394d8db2cdc74085b5937ec1",
       "dossier_path": "07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md",
       "promoted_rules": [],
@@ -234214,7 +234214,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T14:53:13.093Z",
+      "verified_at": "2026-12-24T13:04:37.072Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234231,9 +234231,9 @@
       "title": "Research & Knowledge Intelligence: FermionResearch/Phonon-2 Core Invariants",
       "repository": "FermionResearch/Phonon-2",
       "source_version": "hf-fermionresearch-phonon-2",
-      "content_hash": "7dcafc1ccddf56d1e6e82265cc587a79bcf2c3a3a3838624485b8d6f7d761f1a",
+      "content_hash": "5dd8c44628532628b3f45148da8f5ff5b570a3eda73bb505e47e824493002a73",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T14:53:14.149Z"
+      "persisted_at": "2026-12-24T13:04:38.169Z"
     },
     "learn-github-founded-labs-react-native-reusables": {
       "learning_id": "learn-github-founded-labs-react-native-reusables",
@@ -234574,9 +234574,9 @@
       "title": "Research & Knowledge Intelligence: hf-fermionresearch-phonon-2-learnings Core Invariants",
       "repository": "hf-fermionresearch-phonon-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "87fc4eb80715c13d174c25ea1e8632d59d53919f18c3a8f84ce576ad191c742d",
+      "content_hash": "f6c840aee7e4e1070ee5ede2f371a2e3edf98bbd23f1bf898e35bbbbe07a82c4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T14:53:34.828Z"
+      "persisted_at": "2026-12-24T13:04:49.409Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning": {
       "item_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning",
@@ -321847,9 +321847,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2066aae9a60326074aa306bf921fcea03b80eb83245c98df78fcb42984aca8f",
+      "content_hash": "fd883a4794b6e3f6222e9b0ae21d84adf510211febedcd15f4201a49ca570c91",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T07:44:21.586Z"
+      "persisted_at": "2026-12-24T13:04:52.159Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -545268,13 +545268,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2S8M-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QANB-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a73e8cd24de66c145c3d5a79d27aef9a666cb589723f040f1faa80b4c87a916",
+      "content_hash": "e8bf3cab564f24d68c3a7be1ee93b403080a5eda350727c4d024ab95ff6b85b2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T08:06:41.783Z"
+      "persisted_at": "2026-12-24T13:04:54.888Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -545284,9 +545284,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "8dc1a905939bcd7182d3d7849b01b16d7243df914728130f987bd5565ba39152",
+      "content_hash": "8824869277e8500e511bcf4d1c4ade0c880be70943aae17492ee14eeec73953d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T06:18:28.682Z"
+      "persisted_at": "2026-12-24T13:04:55.376Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -545296,9 +545296,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6324f287fa16c579019514d0d2ae9a698b23944e7a79c15395f9a41ee296089",
+      "content_hash": "dcc823441b733cf38cf6b7aaa46fca6d2b7e115d1998fdd1044665e093654563",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T06:18:29.098Z"
+      "persisted_at": "2026-12-24T13:04:55.801Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -558556,13 +558556,13 @@
       "item_id": "candidate_directive-daemon-reconcile-watcher-after-saved-scan-rules-change",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A1V8-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q85V-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
       "title": "daemon): reconcile watcher after saved scan rules change",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e73cc8d1f3b13b2065a44020eec4a752aaad86cc02e3a5fee0562c9ee1f12878",
+      "content_hash": "66afdfbd3509a404fc4607026cd2620a3d40a60ede053bd5b6824f45301f27c1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T07:44:21.237Z"
+      "persisted_at": "2026-12-24T13:04:51.668Z"
     },
     "rule-15441": {
       "learning_id": "rule-15441",

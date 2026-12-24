@@ -21571,3 +21571,4 @@
 | `CYCLE-20261224-QIUX` | `2026-12-24T12:37:05.913Z` | `Aleph-Alpha/Bienenelfe-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | Yes (`80a8dd0f...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T12:37:50.563Z` | `bridgecrewio-checkov` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-00CB69E6` [Domain B] | Yes (`c6d8e0ab...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T12:38:39.821Z` | `bridgecrewio-checkov` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-84AB6111` [Domain K] | Yes (`495266ba...`) |
+| `CYCLE-20261224-PXAK` | `2026-12-24T13:04:37.580Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`f88eda6a...`) |

@@ -1045,8 +1045,8 @@
     "sourceUrl": "https://huggingface.co/FermionResearch/Phonon-2",
     "sourceVersion": "hf-fermionresearch-phonon-2",
     "license": "Open-Source",
-    "contentHash": "8816e13e6367434933ef0bad98df956683b824e137fe70d2886a97f88055335a",
-    "lastHarvestedAt": "2026-12-19T14:53:13.658Z",
+    "contentHash": "f88eda6a0bc63ed5072490731692102f30faa5fd394d8db2cdc74085b5937ec1",
+    "lastHarvestedAt": "2026-12-24T13:04:37.586Z",
     "learningId": "learn-huggingface-fermionresearch-phonon-2"
   },
   "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {

@@ -21604,3 +21604,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-aleph-alpha-kolibri-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-24T12:37:05.919Z |
 | `learn-dom-b-00cb69e6` | `project://bridgecrewio-checkov` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md` | 2026-12-24T12:37:50.563Z |
 | `learn-dom-k-84ab6111` | `project://bridgecrewio-checkov` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md` | 2026-12-24T12:38:39.821Z |
+| `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-24T13:04:37.586Z |

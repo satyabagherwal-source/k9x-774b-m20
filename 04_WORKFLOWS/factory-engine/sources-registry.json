@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T11:20:04.659Z",
+    "lastChecked": "2026-12-24T13:04:48.435Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T11:20:04.659Z"
+    "lastVerified": "2026-12-24T13:04:48.435Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T12:37:09.416Z",
-    "lastVerified": "2026-12-24T12:37:09.416Z",
+    "lastChecked": "2026-12-24T13:04:48.445Z",
+    "lastVerified": "2026-12-24T13:04:48.445Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1461,9 +1461,9 @@
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
-    "lastChecked": "2026-12-24T04:04:36.670Z",
+    "lastChecked": "2026-12-24T13:04:43.581Z",
     "revisionIdentifier": "de9af10f",
-    "lastVerified": "2026-12-24T04:04:36.670Z"
+    "lastVerified": "2026-12-24T13:04:43.581Z"
   },
   "alibaba-zvec": {
     "name": "zvec",
@@ -4792,5 +4792,50 @@
     "lastChecked": "2026-12-24T12:32:12.523Z",
     "revisionIdentifier": "11147ab5",
     "lastVerified": "2026-12-24T12:32:12.523Z"
+  },
+  "salvo-rs-salvo": {
+    "name": "salvo",
+    "officialUrl": "https://github.com/salvo-rs/salvo",
+    "lastChecked": "2026-12-24T13:04:33.484Z",
+    "revisionIdentifier": "c57e9e49",
+    "lastVerified": "2026-12-24T13:04:33.484Z"
+  },
+  "hf-fermionresearch-phonon-2": {
+    "name": "FermionResearch/Phonon-2",
+    "officialUrl": "https://huggingface.co/FermionResearch/Phonon-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T13:04:36.296Z",
+    "lastVerified": "2026-12-24T13:04:36.296Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-fermionresearch-phonon-2",
+    "contentHash": "f88eda6a0bc63ed5072490731692102f30faa5fd394d8db2cdc74085b5937ec1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "learnapollo-learnapollo": {
+    "name": "learnapollo",
+    "officialUrl": "https://github.com/learnapollo/learnapollo",
+    "lastChecked": "2026-12-24T13:04:38.715Z",
+    "revisionIdentifier": "dea1677e",
+    "lastVerified": "2026-12-24T13:04:38.715Z"
+  },
+  "orange-cyberdefense-goad": {
+    "name": "GOAD",
+    "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
+    "lastChecked": "2026-12-24T13:04:41.234Z",
+    "revisionIdentifier": "74af01eb",
+    "lastVerified": "2026-12-24T13:04:41.234Z"
+  },
+  "apache-shardingsphere": {
+    "name": "shardingsphere",
+    "officialUrl": "https://github.com/apache/shardingsphere",
+    "lastChecked": "2026-12-24T13:04:46.081Z",
+    "revisionIdentifier": "cdf9e0b2",
+    "lastVerified": "2026-12-24T13:04:46.081Z"
   }
 }

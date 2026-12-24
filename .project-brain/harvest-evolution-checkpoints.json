@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T12:38:47.826Z",
+  "last_updated": "2026-12-24T13:04:56.177Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T12:09:21.524Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-24T07:44:19.977Z",
+      "processed_at": "2026-12-24T13:04:49.932Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2433,7 +2433,7 @@
       "staged_for_review": 1
     },
     "hf-fermionresearch-phonon-2-learnings.md": {
-      "processed_at": "2026-12-19T14:53:34.280Z",
+      "processed_at": "2026-12-24T13:04:48.754Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-24T06:18:26.708Z",
+      "processed_at": "2026-12-24T13:04:53.433Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5283,7 +5283,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13446,
+  "total_dossiers_evaluated": 13449,
   "total_canonical_promoted": 1192,
-  "total_staged_for_review": 9924
+  "total_staged_for_review": 9926
 }

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-VWYA",
-    "timestamp": "2026-12-22T15:25:54.706Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "e3a55ed615c170b67767644e08e845c0cf15b42903808b6286eac29cdb12542f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-W47K",
     "timestamp": "2026-12-22T15:26:04.112Z",
     "repository": "microsoft/agent-governance-toolkit",
@@ -7490,6 +7475,21 @@
     "repository": "Aleph-Alpha/Bienenelfe-1",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
     "contentHash": "80a8dd0fc7edd608c705a4f49aca374f7c06413780b3bbc84a1859cf35552398",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-PXAK",
+    "timestamp": "2026-12-24T13:04:37.580Z",
+    "repository": "FermionResearch/Phonon-2",
+    "learningId": "learn-huggingface-fermionresearch-phonon-2",
+    "contentHash": "f88eda6a0bc63ed5072490731692102f30faa5fd394d8db2cdc74085b5937ec1",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
