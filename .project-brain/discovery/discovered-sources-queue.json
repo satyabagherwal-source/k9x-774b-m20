@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T00:58:11.190Z",
+  "updated_at": "2026-12-24T01:11:43.600Z",
   "stats": {
-    "total_discovered": 22296,
-    "approved_pending_harvest": 21209,
+    "total_discovered": 22299,
+    "approved_pending_harvest": 21212,
     "harvested_count": 0,
     "rejected_count": 1087,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21156,
+      "COMMUNITY_AND_EXPERT": 21159,
       "OFFICIAL_DOCUMENTATION": 676,
       "STANDARDS_AND_SPECIFICATIONS": 257,
       "ENGINEERING_BLOGS": 16,
@@ -482935,6 +482935,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-325628269776": {
+      "id": "SRC-325628269776",
+      "url": "https://huggingface.co/google/embeddinggemma-biomed",
+      "title": "https://huggingface.co/google/embeddinggemma-biomed",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T01:11:39.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md",
+        "fileName": "hf-google-embeddinggemma-biomed-learnings.md"
+      }
+    },
+    "SRC-FDEE26FEFD86": {
+      "id": "SRC-FDEE26FEFD86",
+      "url": "https://github.com/user-attachments/assets/04ffad52-2bb0-44a4-b4a8-8be075691591",
+      "title": "https://github.com/user-attachments/assets/04ffad52-2bb0-44a4-b4a8-8be075691591",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T01:11:42.206Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
+        "fileName": "software-mansion-react-native-reanimated-learnings.md"
+      }
+    },
+    "SRC-103BB966DE28": {
+      "id": "SRC-103BB966DE28",
+      "url": "https://github.com/user-attachments/assets/817f9b64-8156-4a51-a0f9-8e92aafd7460",
+      "title": "https://github.com/user-attachments/assets/817f9b64-8156-4a51-a0f9-8e92aafd7460",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T01:11:43.598Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
+        "fileName": "software-mansion-react-native-reanimated-learnings.md"
       }
     }
   }

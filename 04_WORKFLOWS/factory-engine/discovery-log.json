@@ -24868,5 +24868,17 @@
     "downloads": 2245,
     "qualityScore": 5670,
     "discoveredAt": "2026-12-23T22:02:59.662Z"
+  },
+  {
+    "name": "google/embeddinggemma-biomed",
+    "fullName": "google/embeddinggemma-biomed",
+    "url": "https://huggingface.co/google/embeddinggemma-biomed",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: google/embeddinggemma-biomed (361 likes, 2017 downloads)",
+    "likes": 361,
+    "downloads": 2017,
+    "qualityScore": 5610,
+    "discoveredAt": "2026-12-24T01:08:36.273Z"
   }
 ]

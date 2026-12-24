@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-KB96",
-    "timestamp": "2026-12-22T03:37:02.970Z",
-    "repository": "lodestones/Kromoss",
-    "learningId": "learn-huggingface-lodestones-kromoss",
-    "contentHash": "ad376a80fdde64a966df123cc0bfef312a38846a0b3e9eb705295cd947c42c60",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-KGD3",
-    "timestamp": "2026-12-22T03:37:09.591Z",
-    "repository": "kamgurgul/cpu-info",
-    "learningId": "learn-github-kamgurgul-cpu-info",
-    "contentHash": "d4b29d0e304130c9fcc81e0d0c07bfb6f6093bc0d8ed9b88eea8322d31b9d5e3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-0ZQD",
-    "timestamp": "2026-12-22T03:50:01.189Z",
-    "repository": "nezhahq/nezha",
-    "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "a0e80307392581fdf1526ef2a56c0fe143da9dc6e6dfa84e1bd056aa2f6e853a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-13R7",
     "timestamp": "2026-12-22T03:50:06.403Z",
     "repository": "joreilly/Confetti",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "61246f412f50c5966d20d31ecc99609c80f07c8dd6469e631af5fbf778005095",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-8025",
+    "timestamp": "2026-12-24T01:10:50.957Z",
+    "repository": "google/embeddinggemma-biomed",
+    "learningId": "learn-huggingface-google-embeddinggemma-biomed",
+    "contentHash": "6d294495616e52e144b8521837d4c6ed0eafdb05e5ffd276201a9a2d4a5518d4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-8225",
+    "timestamp": "2026-12-24T01:10:53.549Z",
+    "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+    "contentHash": "4017a51bfcc18e64dcbcefa4327a4701c2142b54e0a8d1c5c80c0edc80ae9f4a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-87OZ",
+    "timestamp": "2026-12-24T01:11:00.851Z",
+    "repository": "software-mansion/react-native-reanimated",
+    "learningId": "learn-github-software-mansion-react-native-reanimated",
+    "contentHash": "d7bdac1e74680150b8957659ebb7daa88b5bdaf6759cfd0ab7d0f51f853c738e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

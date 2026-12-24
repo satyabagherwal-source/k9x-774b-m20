@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T00:41:29.642Z",
+  "updated_at": "2026-12-24T01:11:39.576Z",
   "statistics": {
-    "total_nodes": 1201,
+    "total_nodes": 1202,
     "total_edges": 419,
     "domain_distribution": {
-      "D": 571,
+      "D": 572,
       "M": 1,
       "H": 324,
       "J": 42,
@@ -26769,6 +26769,28 @@
       ],
       "created_at": "2026-12-24T00:41:29.642Z",
       "updated_at": "2026-12-24T00:41:29.642Z"
+    },
+    "DOM-D-0B368BDA": {
+      "id": "DOM-D-0B368BDA",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): google/embeddinggemma-biomed",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md`  \n> **Source**: huggingface ([https://",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-google-embeddinggemma-biomed/hf-google-embeddinggemma-biomed-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-24T01:11:05.112Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-embeddinggemma-biomed)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-24T01:11:39.576Z",
+      "updated_at": "2026-12-24T01:11:39.576Z"
     }
   },
   "edges": [

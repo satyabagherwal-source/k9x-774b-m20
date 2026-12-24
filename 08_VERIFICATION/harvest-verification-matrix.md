@@ -21456,3 +21456,7 @@
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T00:41:29.649Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2EF07527` [Domain D] | Yes (`f9777ca0...`) |
 | `CYCLE-20261224-R7HD` | `2026-12-24T00:57:47.425Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`192308be...`) |
 | `CYCLE-20261224-RJX9` | `2026-12-24T00:58:03.549Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`61246f41...`) |
+| `CYCLE-20261224-8025` | `2026-12-24T01:10:50.957Z` | `google/embeddinggemma-biomed` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md` | Yes (`6d294495...`) |
+| `CYCLE-20261224-8225` | `2026-12-24T01:10:53.549Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`4017a51b...`) |
+| `CYCLE-20261224-87OZ` | `2026-12-24T01:11:00.851Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15696` | Yes (`d7bdac1e...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T01:11:39.582Z` | `hf-google-embeddinggemma-biomed` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0B368BDA` [Domain D] | Yes (`57af883e...`) |

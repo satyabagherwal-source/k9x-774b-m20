@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T00:58:03.566Z",
+  "last_updated": "2026-12-24T01:11:00.868Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -695,14 +695,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-      "content_hash": "6f6229a27476bf33ba15c225a66bb126b8fa7277ffa194cd9eeee2b36dc482f3",
-      "verified_at": "2026-12-19T03:20:55.880Z",
+      "content_hash": "4017a51bfcc18e64dcbcefa4327a4701c2142b54e0a8d1c5c80c0edc80ae9f4a",
+      "verified_at": "2026-12-24T01:10:53.566Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T03:20:55.880Z"
+      "last_updated": "2026-12-24T01:10:53.566Z"
     },
     "Alissonerdx/BFS-Best-Face-Swap": {
       "repository": "Alissonerdx/BFS-Best-Face-Swap",
@@ -5826,14 +5826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-reanimated",
-      "content_hash": "6f0a9623328cebea9e2681fd28a40b8e7f2328530e5b644476def1da72781252",
-      "verified_at": "2026-12-20T05:41:28.815Z",
+      "content_hash": "d7bdac1e74680150b8957659ebb7daa88b5bdaf6759cfd0ab7d0f51f853c738e",
+      "verified_at": "2026-12-24T01:11:00.867Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T05:41:28.815Z"
+      "last_updated": "2026-12-24T01:11:00.867Z"
     },
     "liftbridge-io/liftbridge": {
       "repository": "liftbridge-io/liftbridge",
@@ -23309,6 +23309,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-23T22:05:15.230Z"
+    },
+    "google/embeddinggemma-biomed": {
+      "repository": "google/embeddinggemma-biomed",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-google-embeddinggemma-biomed",
+      "content_hash": "6d294495616e52e144b8521837d4c6ed0eafdb05e5ffd276201a9a2d4a5518d4",
+      "verified_at": "2026-12-24T01:10:50.974Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-24T01:10:50.974Z"
     }
   },
   "repos": {

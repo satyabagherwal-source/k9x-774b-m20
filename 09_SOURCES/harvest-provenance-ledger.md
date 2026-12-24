@@ -21489,3 +21489,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-2ef07527` | `project://kgateway-dev-kgateway` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-24T00:41:29.649Z |
 | `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-24T00:57:47.431Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `34190341` | Multi-dimensional audit evidence | 2026-12-24T00:58:03.555Z |
+| `learn-huggingface-google-embeddinggemma-biomed` | `https://huggingface.co/google/embeddinggemma-biomed` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-24T01:10:50.963Z |
+| `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-24T01:10:53.556Z |
+| `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `7aa72b34` | Multi-dimensional audit evidence | 2026-12-24T01:11:00.858Z |
+| `learn-dom-d-0b368bda` | `project://hf-google-embeddinggemma-biomed` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md` | 2026-12-24T01:11:39.582Z |

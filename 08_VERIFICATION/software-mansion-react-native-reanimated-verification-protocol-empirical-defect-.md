@@ -4,22 +4,22 @@
 {
   "source_repository": "software-mansion/react-native-reanimated",
   "source_url": "https://github.com/software-mansion/react-native-reanimated",
-  "source_version": "93ba8fda",
+  "source_version": "7aa72b34",
   "license": "MIT",
-  "timestamp": "2026-12-20T05:41:29.316Z",
+  "timestamp": "2026-12-24T01:11:01.248Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-software-mansion-react-native-reanimated",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) (Revision: `93ba8fda`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T05:41:29.316Z`  
+> **Provenance**: Harvested from [software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) (Revision: `7aa72b34`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T01:11:01.248Z`  
 > **Learning ID**: `learn-github-software-mansion-react-native-reanimated`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `software-mansion/react-native-reanimated` (Commit: `93ba8fda`)
+- **Target Repository**: `software-mansion/react-native-reanimated` (Commit: `7aa72b34`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T05:41:26.877Z  
+> **Harvest Timestamp**: 2026-12-24T01:10:58.972Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: React Native's Animated library reimplemented
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11151 stars
+- **Stars / Engagement**: 11162 stars
 
 ---
 
@@ -909,686 +909,1218 @@ export const getCodeWithOverrides = <C extends object, O extends object>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `830c6db2` (2026-12-16)
-**Commit Message**: fix(Worklets): destroy aborted runtimes that captured themselves (#11778)
+### Incident Patch 1: `38360cf8` (2026-12-22)
+**Commit Message**: fix(Reanimated): keep URL background images in animated styles and CSS animations on native (#11789)
 
 > [!NOTE]
-> This pull request was authored by AI on behalf of @tshmieldev.
+> This pull request was authored by AI on behalf of @pawicao.
 
 ## Summary
 
-Fixes #11763.
+React Native nightly accepts `{ type: 'url'; uri }` layers in
+`backgroundImage`. On iOS and Android, Reanimated dropped them in
+`useAnimatedStyle` and CSS animations, so the image did not show. I now
+keep a layer with a string `uri` in its place. React Native 0.86 to 0.89
+skip URL layers in native code, but their JS style processor throws on
+one, so the sync back to React drops URL layers on those versions. I
+skip a layer with a numeric `uri`, because React Native resolves
+`require()` assets with `resolveAssetSource` on the JS thread, and the
+style processor runs on the UI thread.
 
-An aborted Worklet Runtime was never destroyed if its own JS captured
-the runtime object, because Hermes kept it alive. JS now holds a small
-`WorkletRuntimeHandle` instead, and `abort()` cuts the handle's
-reference to the runtime. Runtimes are deleted on a short-lived thread,
-so `abort()` doesn't block and a runtime isn't deleted on its own Hermes
-finalizer thread. While React Native shuts down they're deleted inline,
-as before.
+The other parts that read these layers now accept them:
 
-`WorkletRuntime` is no longer a `jsi::HostObject`. Use
-`extractWorkletRuntime` to get it from a JS value.
+- CSS transitions and animations: a new discrete `CSSURLImage` value
+next to `CSSGradient`, because C++ cannot construct a URL layer as a
+gradient. A change to or from a URL layer switches at the fallback
+threshold, the same as other values that cannot interpolate.
+- Sync back to React: `unprocessBackgroundImage` keeps URL layers
+unchanged on React Native 0.90 and 
 
-## Test plan
-
-New tests in `abortWorkletRuntime.test.ts` cover a runtime that captured
-itself, and calls by id to an aborted runtime, also after its JS object
-was collected. That suite is skipped on `main` since #11817, and a
-stacked PR turns it back on. With it on, all iOS worklets runtime tests
-pass.
-
-## Changelog
-
-- [x] I added a changelog fragment with `yarn changelog:add` for each
-changed package, or this PR does not change `react-native-reanimated` or
-`react-native-workl
-
-**File**: `apps/common-app/runtime-tests/worklets/tests/runtimes/abortWorkletRuntime.test.ts` (modified, +164/-0)
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/CSS/InterpolatorRegistry.cpp` (modified, +3/-2)
 ```diff
-@@ -6,15 +6,18 @@ import {
-   runOnRuntimeAsync,
-   runOnRuntimeAsyncWithId,
-   runOnRuntimeSync,
-+  runOnRuntimeSyncWithId,
-   runOnUI,
-   scheduleOnRN,
-   scheduleOnRuntime,
-+  scheduleOnRuntimeWithId,
-   UIRuntimeId,
- } from 'react-native-worklets';
+@@ -9,6 +9,7 @@
+ #include <reanimated/CSS/common/values/CSSLength.h>
+ #include <reanimated/CSS/common/values/CSSNumber.h>
+ #include <reanimated/CSS/common/values/CSSPlatformColor.h>
++#include <reanimated/CSS/common/values/CSSURLImage.h>
+ #include <reanimated/CSS/common/values/CSSValue.h>
  
- import {
-   describe,
-   expect,
-+  expectEventually,
-   notify,
-   test,
-   wait,
-@@ -122,6 +125,99 @@ describe.skip('abortWorkletRuntime', () => {
-     expect(rescheduledRan.getBlocking()).toBe(false);
-   });
- 
-+  test('destroys the aborted runtime that captured itself', async () => {
-+    // Arrange
-+    const runtime = createWorkletRuntime({
-+      name: 'abort-self-capture',
-+      abortable: true,
-+    });
-+    const release = createSynchronizable(false);
-+    scheduleOnRuntime(runtime, () => {
-+      'worklet';
-+      (globalThis as Record<string, unknown>).__self = runtime;
-+      scheduleOnRN(onStarted);
-+      while (!release.getBlocking()) {
-+        // Wait until the test releases the job.
-+      }
-+    });
-+
-+    // Act
-+    try {
-+      await waitForNotification(STARTED_NOTIFICATION);
-+      abortWorkletRuntime(runtime.runtimeId);
-+    } finally {
-+      release.setBlocking(true);
-+    }
-+
-+    // Assert
-+    await expectEventually(() => isRuntimeAlive(runtime.runtimeId)).toBe(false);
-+  });
-+
-+  test('refuses work sent by id while the aborted runtime is busy and after it is destroyed', async () => {
-+    // Arrange
-+    const runtime = createWorkletRuntime({
-+      name: 'abort-by-id',
-+      abortable: true,
-+    });
-+    const release = createSynchronizable(false);
-+    scheduleOnRuntimeWithId(runtime.runtimeId, () => {
-+      'worklet';
-+      scheduleOnRN(onStarted);
-+      while (!release.getBlocking()) {
-+        // Wait until the test releases the job.
-+      }
-+    });
-+    const work = () => {
-+      'worklet';
-+      return 1;
-+    };
-+    const expectRefused = async () => {
-+      const message = await runOnRuntimeAsyncWithId(
-+        runtime.runtimeId,
-+        work
-+      ).then(
-+        () => 'resolved',
-+        (error: Error) => error.message
-+      );
-+      expect(message).toBe(ABORTED_MESSAGE);
-+      await expect(() =>
-+        runOnRuntimeSyncWithId(runtime.runtimeId, work)
-+      ).toThrow('aborted');
-+    };
-+
-+    // Act & Assert
-+    try {
-+      await waitForNotification(STARTED_NOTIFICATION);
-+      abortWorkletRuntime(runtime.runtimeId);
-+      await expectRefused();
-+    } finally {
-+      release.setBlocking(true);
-+    }
-+    await expectEventually(() => isRuntimeAlive(runtime.runtimeId)).toBe(false);
-+    await expectRefused();
-+  });
-+
-+  test('still reports the abort by id after the runtime object is collected', async () => {
-+    // Arrange
-+    const { runtimeId, runtimeRef } = createAbortedRuntime();
-+
-+    // Act
-+    await expectEventually(() => {
-+      globalThis.gc?.();
-+      return runtimeRef.deref() === undefined;
-+    }).toBe(true);
-+    await expectEventually(() => isRuntimeAlive(runtimeId)).toBe(false);
-+
-+    // Assert
-+    expect(abortWorkletRuntime(runtimeId)).toBe(true);
-+    await expect(() =>
-+      runOnRuntimeSyncWithId(runtimeId, () => {
-+        'worklet';
-+        return 1;
-+      })
-+    ).toThrow('aborted');
-+  });
-+
-   test('drops work scheduled on an aborted runtime', async () => {
-     // Arrange
-     const runtime = createWorkletRuntime({
-@@ -211,6 +307,58 @@ describe.skip('abortWorkletRuntime', () => {
-     expect(message).toBe(ABORTED_MESSAGE);
-   });
- 
-+  bundleModeTest(
-+    'rejects runOnRuntimeAsync called by the running job of an aborted runtime',
-+    async () => {
-+      // Arrange
-+      const caller = createWorkletRuntime({
-+        name: 'abort-async-caller',
-+        abortable: true,
-+      });
-+      const target = createWorkletRuntime({
-+        name: 'abort-async-target',
-+        abortable: true,
-+      });
-+      const targetId = target.runtimeId;
-+      const release = createSynchronizable(false);
-+      const message = createSynchronizable('');
-+      const messageWithId = createSynchronizable('');
-+      const job = () => {
-+        'worklet';
-+        return 1;
-+      };
-+      scheduleOnRuntime(caller, () => {
-+        'worklet';
-+        scheduleOnRN(onStarted);
-+        while (!release.getBlocking()) {
-+          // Wait until the test releases the job.
-+        }
-+        runOnRuntimeAsync(target, job).catch((error: Error) => {
-+          message.setBlocking(error.message);
-+        });
-+        runOnRuntimeAsyncWithId(targetId, job).catch((error: Error) => {
-+          messageWithId.setBlocking(error.message);
-+        });
-+      });
-+
-+      // Act
-+      try {
-+        await waitForNotification(STARTED_NOTIFICATION);
-+        abortWorkletRuntime(caller.runtimeId);
-+        abortWorkletRuntime(targetId);
-+        await expectEventually(() => isRuntimeAlive(targetId)).toBe(false);
-+      } finally {
-+        release.setBlocking(true);
-+      }
-+
-+      // Assert
-+      await expectEventually(() => message.getBlocking()).toBe(ABORTED_MESSAGE);
-+     
+ #include <reanimated/CSS/common/transforms/TransformMatrix2D.h>
+@@ -179,8 +180,8 @@ const InterpolatorFactoriesRecord STYLE_INTERPOLATORS = {
+     // View
+     {"backfaceVisibility", value<CSSKeyword>("visible")},
+     {"backgroundColor", value<CSSColor, CSSPlatformColor>(TRANSPARENT)},
+-    {"backgroundImage", array({value<CSSGradient>(CSSGradient())})},
+-    {"experimental_backgroundImage", array({value<CSSGradient>(CSSGradient())})},
++    {"backgroundImage", array({value<CSSGradient, CSSURLImage>(CSSGradient())})},
++    {"experimental_backgroundImage", array({value<CSSGradient, CSSURLImage>(CSSGradient())})},
+     {"borderBlockColor", value<CSSColor, CSSPlatformColor>(BLACK)},
+     {"borderBlockEndColor", value<CSSColor, CSSPlatformColor>(BLACK)},
+     {"borderBlockStartColor", value<CSSColor, CSSPlatformColor>(BLACK)},
 ```
 
-**File**: `docs/docs-worklets/docs/threading/abortWorkletRuntime.mdx` (modified, +1/-1)
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/CSS/common/values/CSSURLImage.cpp` (added, +56/-0)
 ```diff
-@@ -47,7 +47,7 @@ The id of the [Worker Runtime](../concepts/runtimeKinds.mdx#worker-runtime) to a
- 
- ## Returns
- 
--`true` if the runtime exists and is now aborted, also when it was already aborted before. `false` if no runtime has this id, for example because the runtime was already destroyed.
-+`true` if the runtime is now aborted, also when it was already aborted before. `false` if no runtime ever had this id, or if it was destroyed without an abort.
- 
- ## Remarks
- 
-```
-
-**File**: `docs/docs-worklets/docs/threading/createWorkletRuntime.mdx` (modified, +1/-1)
-```diff
-@@ -123,7 +123,7 @@ Controls the queue used for scheduling worklet functions on this runtime. Defaul
- 
- ### Returns
- 
--`createWorkletRuntime` returns a JavaScript object backed by a C++ `worklets::WorkletRuntime`, which derives from `jsi::HostObject`.
-+`createWorkletRuntime` returns a JavaScript object that represents the C++ `worklets::WorkletRuntime`. Use `worklets::extractWorkletRuntime` to get the runtime from this object in C++. It throws if the runtime was aborted and destroyed.
- 
- ## Remarks
- 
-```
-
-**File**: `packages/react-native-worklets/Common/cpp/worklets/NativeModules/JSIWorkletsModuleProxy.cpp` (modified, +35/-16)
-```diff
-@@ -30,6 +30,7 @@
- #include <worklets/Tools/WorkletsJSIUtils.h>
- #include <worklets/WorkletRuntime/BundleModeConfig.h>
- #include <worklets/WorkletRuntime/RuntimeData.h>
-+#include <worklets/WorkletRuntime/WorkletRuntimeHandle.h>
- 
- #include <cmath>
- #include <concepts>
-@@ -107,6 +108,21 @@ void callOnRN(
- #endif // NDEBUG
- }
- 
-+void dropSerializableWorklet(
-+    jsi::Runtime &rt,
-+    [[maybe_unused]] const std::string &runtimeName,
-+    const jsi_utils::OptionalArgument<std::shared_ptr<SerializableRemoteFunction>> &reject) {
+@@ -0,0 +1,56 @@
++#include <reanimated/CSS/common/values/CSSURLImage.h>
++
++#include <jsi/JSIDynamic.h>
++
++#include <string>
++
++namespace reanimated::css {
++
++CSSURLImage::CSSURLImage(jsi::Runtime &rt, const jsi::Value &jsiValue)
++    : CSSURLImage(jsi::dynamicFromValue(rt, jsiValue)) {}
++
++CSSURLImage::CSSURLImage(const folly::dynamic &value) : uri(value["uri"].asString()) {}
++
++bool CSSURLImage::canConstruct(jsi::Runtime &rt, const jsi::Value &jsiValue) {
++  return jsiValue.isObject() && canConstruct(jsi::dynamicFromValue(rt, jsiValue));
++}
++
++bool CSSURLImage::canConstruct(const folly::dynamic &value) {
++  if (!value.isObject()) {
++    return false;
++  }
++  const auto type = value.get_ptr("type");
++  const auto uri = value.get_ptr("uri");
++  return type != nullptr && type->isString() && type->asString() == "url" && uri != nullptr && uri->isString();
++}
++
++folly::dynamic CSSURLImage::toDynamic() const {
++  return folly::dynamic::object("type", "url")("uri", uri);
++}
++
++std::string CSSURLImage::toString() const {
++  return "url(" + uri + ")";
++}
++
++CSSURLImage CSSURLImage::interpolate(double /*progress*/, const CSSURLImage &to) const {
++  return to;
++}
++
++bool CSSURLImage::canInterpolateTo(const CSSURLImage & /*to*/) const {
++  return false;
++}
++
++bool CSSURLImage::operator==(const CSSURLImage &other) const {
++  return uri == other.uri;
++}
++
 +#ifndef NDEBUG
-+  rt.global()
-+      .getPropertyAsObject(rt, "console")
-+      .getPropertyAsFunction(rt, "warn")
-+      .call(rt, "[Worklets] Dropped work scheduled on the aborted Worklet Runtime \"" + runtimeName + "\".");
++
++std::ostream &operator<<(std::ostream &os, const CSSURLImage &urlImage) {
++  os << "CSSURLImage(" << urlImage.toString() << ")";
++  return os;
++}
++
 +#endif // NDEBUG
-+  if (reject.hasValue()) {
-+    throw jsi::JSError(rt, "[Worklets] The Worklet Runtime was aborted or destroyed before the worklet finished.");
-+  }
-+}
 +
- void scheduleSerializableWorklet(
-     jsi::Runtime &rt,
-     const std::shared_ptr<WorkletRuntime> &workletRuntime,
-@@ -115,17 +131,10 @@ void scheduleSerializableWorklet(
-     const jsi_utils::OptionalArgument<std::shared_ptr<SerializableRemoteFunction>> &resolve,
-     const jsi_utils::OptionalArgument<std::shared_ptr<SerializableRemoteFunction>> &reject,
-     [[maybe_unused]] const jsi_utils::OptionalArgument<std::string> &scheduleStackArgument) {
--#ifndef NDEBUG
-   if (workletRuntime->isAborted() && &rt != &workletRuntime->getJSIRuntime()) [[unlikely]] {
--    rt.global()
--        .getPropertyAsObject(rt, "console")
--        .getPropertyAsFunction(rt, "warn")
--        .call(
--            rt,
--            "[Worklets] Dropped work scheduled on the aborted Worklet Runtime \"" + workletRuntime->getRuntimeName() +
--                "\".");
-+    dropSerializableWorklet(rt, workletRuntime->getRuntimeName(), reject);
-+    return;
-   }
--#endif // NDEBUG
-   std::shared_ptr<void> dropGuard;
-   if (workletRuntime->isAbortable() && reject.hasValue()) {
-     dropGuard = std::make_shared<PromiseDropGuard>(resolve.value(rt), reject.value(rt));
-@@ -563,11 +572,12 @@ jsi::Object JSIWorkletsModuleProxy::toOptimizedObject(jsi::Runtime &rt) const {
-   methods.addMethod(
-       "runOnRuntimeSync",
-       [](jsi::Runtime &rt,
--         const std::shared_ptr<WorkletRuntime> &workletRuntime,
-+         const std::shared_ptr<WorkletRuntimeHandle> &handle,
-          const std::shared_ptr<SerializableWorklet> &worklet,
-          const jsi_utils::DefaultArgument<std::shared_ptr<SerializableArray>, nullptr> &arguments,
-          [[maybe_unused]] const jsi_utils::OptionalArgument<std::string> &scheduleStackArgument) {
--        if (workletRuntime->isAborted() && &rt != &workletRuntime->getJSIRuntime()) [[unlikely]] {
-+        const auto workletRuntime = handle->getRuntime();
-+        if (!workletRuntime || (workletRuntime->isAborted() && &rt != &workletRuntime->getJSIRuntime())) [[unlikely]] {
-           throw jsi::JSError(rt, "[Worklets] Cannot run work on an aborted Worklet Runtime.");
-         }
- #ifndef NDEBUG
-@@ -592,11 +602,11 @@ jsi::Object JSIWorkletsModuleProxy::toOptimizedObject(jsi::Runtime &rt) const {
-           const jsi_utils::DefaultArgument<std::shared_ptr<SerializableArray>, nullptr> &arguments,
-           [[maybe_unused]] const jsi_utils::OptionalArgument<std::string> &scheduleStackArgument) {
-         const auto workletRuntime = runtimeManager->getRuntime(runtimeId);
--        if (!workletRuntime) {
-+        if (!workletRuntime && !runtimeManager->getAbortedRuntimeName(runtimeId)) {
-           throw jsi::JSError(
-               rt, "[Worklets] runOnRuntimeSyncWithId: no worklet runtime found for id " + std::to_string(runtimeId));
-         }
--        if (workletRuntime->isAborted() && &rt != &workletRuntime->getJSIRuntime()) [[unlikely]] {
-+        if (!workletRuntime || (workletRuntime->isAborted() && &rt != &workletRuntime->getJSIRuntime())) [[unlikely]] {
-           throw jsi::JSError(rt, "[Worklets] Cannot run work on an aborted Worklet Runtime.");
-         }
- #ifndef NDEBUG
-@@ -637,18 +647,23 @@ jsi::Object JSIWorkletsModuleProxy::toOptimizedObject(jsi::Runtime &rt) const {
- 
-         const auto workletRuntime = sourceProxy->getRuntimeManager()->createWorkletRuntime(
-             sourceProxy, name, initializer, asyncQueue, enableEventLoop, enableLocking, enableNetworking, abortable);
--        return jsi::Object::createFromHostObject(rt, workletRuntime);
-+        return jsi::Object::createFromHostObject(rt, workletRuntime->getHandle());
-       });
- 
-   methods.addMethod(
-       "scheduleOnRuntime",
-       [](jsi::Runtime &rt,
--         const std::shared_ptr<WorkletRuntime> &workletRuntime,
-+         const std::shared_ptr<WorkletRuntimeHandle> &handle,
-          std::shared_ptr<SerializableWorklet> worklet,
-          const jsi_utils::DefaultArgument<std::shared_ptr<SerializableArray>, nullptr> &arguments,
-          const jsi_utils::OptionalArgument<std::shared_ptr<SerializableRemoteFunction>> &resolve,
-
++} // namespace reanimated::css
 ```
 
-**File**: `packages/react-native-worklets/Common/cpp/worklets/NativeModules/JSIWorkletsModuleProxy.h` (modified, +4/-0)
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/CSS/common/values/CSSURLImage.h` (added, +31/-0)
 ```diff
-@@ -70,6 +70,10 @@ class JSIWorkletsModuleProxy : public std::enable_shared_from_this<JSIWorkletsMo
-   [[nodiscard]]
-   jsi::Object toOptimizedObject(jsi::Runtime &rt) const;
- 
-+  [[nodiscard]] std::shared_ptr<RNRuntimeStatus> getRNRuntimeStatus() const {
-+    return rnRuntimeStatus_;
-+  }
+@@ -0,0 +1,31 @@
++#pragma once
 +
-   [[nodiscard]] std::shared_ptr<JSScheduler> getJSScheduler() const {
-     return jsScheduler_;
-   }
-```
-
-**File**: `packages/react-native-worklets/Common/cpp/worklets/Tools/RNRuntimeStatus.h` (modified, +6/-1)
-```diff
-@@ -1,5 +1,6 @@
- #pragma once
- 
-+#include <atomic>
- #include <concepts>
- #include <mutex>
- #include <shared_mutex>
-@@ -14,6 +15,10 @@ class RNRuntimeStatus {
-     isDead_ = true;
-   }
- 
-+  [[nodiscard]] bool isDead() const noexcept {
-+    return isDead_;
-+  }
++#include <reanimated/CSS/common/values/CSSValue.h>
 +
-   template <std::invocable<bool> TFn>
-   void runWhileLocked(TFn &&fn) {
-     std::shared_lock<std::shared_mutex> lock(mutex_);
-@@ -22,7 +27,7 @@ class RNRuntimeStatus {
-   }
- 
-  private:
--  bool isDead_ = false;
-+  std::atomic_bool isDead_{false};
-   std::shared_mutex mutex_;
- };
- 
-```
-
-**File**: `packages/react-native-worklets/Common/cpp/worklets/WorkletRuntime/RuntimeManager.cpp` (modified, +51/-15)
-```diff
-@@ -1,19 +1,37 @@
- #include <worklets/NativeModules/JSIWorkletsModuleProxy.h>
- #include <worklets/WorkletRuntime/RuntimeData.h>
- #include <worklets/WorkletRuntime/RuntimeManager.h>
-+#include <worklets/WorkletRuntime/WorkletRuntime.h>
- 
- #include <worklets/Compat/ReactNativeDebug.h>
- 
-+#ifdef ANDROID
-+#include <fbjni/fbjni.h>
-+#endif // ANDROID
++#include <string>
 +
- #include <memory>
-+#include <optional>
- #include <stdexcept>
- #include <string>
-+#include <thread>
- #include <utility>
- #include <vector>
- 
- namespace worklets {
- 
--#ifndef NDEBUG
- namespace {
++namespace reanimated::css {
 +
-+void deleteOnNewThread(std::unique_ptr<WorkletRuntime> workletRuntime) {
-+  std::thread([workletRuntime = std::move(workletRuntime)]() mutable {
-+#ifdef ANDROID
-+    jni::ThreadScope::WithClassLoader([&workletRuntime] { workletRuntime.reset(); });
-+#else
-+    workletRuntime.reset();
-+#endif // ANDROID
-+  }).detach();
-+}
++struct CSSURLImage : public CSSSimpleValue<CSSURLImage> {
++  std::string uri;
++
++  CSSURLImage() = default;
++  explicit CSSURLImage(jsi::Runtime &rt, const jsi::Value &jsiValue);
++  explicit CSSURLImage(const folly::dynamic &value);
++
++  static bool canConstruct(jsi::Runtime &rt, const jsi::Value &jsiValue);
++  static bool canConstruct(const folly::dynamic &value);
++
++  folly::dynamic toDynamic() const override;
++  std::string toString() const override;
++  CSSURLImage interpolate(double progress, const CSSURLImage &to) const override;
++  bool canInterpolateTo(const CSSURLImage &to) const override;
++
++  bool operator==(const CSSURLImage &other) const;
 +
 +#ifndef NDEBUG
- void evaluateModuleUpdate(
-     const std::shared_ptr<WorkletRuntime> &workletRuntime,
-     const std::string &code,
-@@ -23,9 +41,10 @@ void evaluateModuleUpdate(
-     rt.evaluateJavaScript(buffer, sourceUrl);
-   });
- }
--} // namespace
- #endif // NDEBUG
- 
-+} // namespace
++  friend std::ostream &operator<<(std::ostream &os, const CSSURLImage &urlImage);
++#endif // NDEBUG
++};
 +
- std::shared_ptr<WorkletRuntime> RuntimeManager::getRuntime(uint64_t runtimeId) {
-   std::shared_lock lock(weakRuntimesMutex_);
-   if (weakRuntimes_.contains(runtimeId)) {
-@@ -42,20 +61,25 @@ std::vector<std::shared_ptr<WorkletRuntime>> RuntimeManager::getAllRuntimes() {
- 
-   for (const auto &[id, weakRuntime] : weakRuntimes_) {
-     if (auto runtime = weakRuntime.lock()) {
--      if (runtime->isAborted()) [[unlikely]] {
--        continue;
--      }
-       runtimes.push_back(runtime);
-     }
-   }
- 
-+  lock.unlock();
-+  std::erase_if(runtimes, [](const auto &runtime) { return runtime->isAborted(); });
-   return runtimes;
- }
- 
- std::shared_ptr<WorkletRuntime> RuntimeManager::getUIRuntime() {
-   return getRuntime(RuntimeData::uiRuntimeId);
- }
- 
-+std::optional<std::string> RuntimeManager::getAbortedRuntimeName(RuntimeData::RuntimeId runtimeId) {
-+  std::shared_lock lock(weakRuntimesMutex_);
-+  const auto it = abortedRuntimeNames_.find(runtimeId);
-+  return it != abortedRuntimeNames_.end() ? std::optional(it->second) : std::nullopt;
-+}
-+
- bool RuntimeManager::isRuntimeAlive(RuntimeData::RuntimeId runtimeId) {
-   std::shared_lock lock(weakRuntimesMutex_);
-   return weakRuntimes_.contains(runtimeId);
-@@ -72,16 +96,23 @@ std::shared_ptr<WorkletRuntime> RuntimeManager::createWorkletRuntime(
-     bool abortable) {
-   const auto runtimeId = getNextRuntimeId();
- 
--  const auto workletRuntime = std::make_shared<WorkletRuntime>(
--      runtimeId,
--      weak_from_this(),
--      RuntimeData::RuntimeKind::Worker,
--      name,
--      queue,
--      enableEventLoop,
--      enableLocking,
--      enableNetworking,
--      abortable);
-+  const auto workletRuntime = std::shared_ptr<WorkletRuntime>(
-+      new WorkletRuntime(
-+          runtimeId,
-+          weak_from_this(),
-+          RuntimeData::RuntimeKind::Worker,
-+          name,
-+          queue,
-+          enableEventLoop,
-+          enableLocking,
-+          enableNetworking,
-+          abortable),
-+      [rnRuntimeStatus = sourceProxy->getRNRuntimeStatus()](WorkletRuntime *workletRuntime) {
-+        auto owner = std::unique_ptr<WorkletRuntime>(workletRuntime);
-+        if (!rnRuntimeStatus->isDead()) {
-+          deleteOnNewThread(std::move(owner));
-+        }
-+      });
-   const auto targetProxy = JSIWorkletsModuleProxy::createForNewRuntime(sourceProxy, runtimeId);
- 
-   workletRuntime->init(targetProxy);
-@@ -161,6 +192,11 @@ void RuntimeManager::onRuntimeCreated(RuntimeData::RuntimeId runtimeId) {
-   weakRuntimes_.try_emplace(runtimeId);
- }
- 
-+void RuntimeManager::onRuntimeAborted(RuntimeData::RuntimeId runtimeId, const std::string &name) {
-+  std::unique_lock lock(weakRuntimesMutex_);
-+  abortedRuntimeNames_.emplace(runtimeId, name);
-+}
-+
- void RuntimeManager::onRuntimeDestroyed(RuntimeData::RuntimeId runtimeId) {
-   std::unique_lock lock(weakRuntimesMutex_);
-   weakRuntimes_.erase(runtimeId);
++} // namespace reanimated::css
 ```
 
-**File**: `packages/react-native-worklets/Common/cpp/worklets/WorkletRuntime/RuntimeManager.h` (modified, +7/-0)
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/CSS/common/values/CSSValueVariant.cpp` (modified, +2/-1)
+```diff
+@@ -6,6 +6,7 @@
+ #include <reanimated/CSS/common/values/CSSLength.h>
+ #include <reanimated/CSS/common/values/CSSNumber.h>
+ #include <reanimated/CSS/common/values/CSSPlatformColor.h>
++#include <reanimated/CSS/common/values/CSSURLImage.h>
+ #include <reanimated/CSS/common/values/CSSValueVariant.h>
+ #include <reanimated/CSS/common/values/complex/CSSBoxShadow.h>
+ #include <reanimated/CSS/common/values/complex/CSSGradient.h>
+@@ -145,7 +146,7 @@ template class CSSValueVariant<CSSBoolean>;
+ template class CSSValueVariant<CSSColor, CSSPlatformColor>;
+ template class CSSValueVariant<CSSDisplay>;
+ template class CSSValueVariant<CSSBoxShadow>;
+-template class CSSValueVariant<CSSGradient>;
++template class CSSValueVariant<CSSGradient, CSSURLImage>;
+ template class CSSValueVariant<CSSDiscreteArray<CSSKeyword>>;
+ 
+ template class CSSValueVariant<SVGPath>;
+```
+
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/CSS/interpolation/values/SimpleValueInterpolator.cpp` (modified, +2/-1)
 ```diff
 @@ -11,6 +11,7 @@
- #include <map>
- #include <memory>
- #include <mutex>
-+#include <optional>
- #include <shared_mutex>
+ #include <reanimated/CSS/common/values/CSSLength.h>
+ #include <reanimated/CSS/common/values/CSSNumber.h>
+ #include <reanimated/CSS/common/values/CSSPlatformColor.h>
++#include <reanimated/CSS/common/values/CSSURLImage.h>
+ #include <reanimated/CSS/common/values/complex/CSSBoxShadow.h>
+ #include <reanimated/CSS/common/values/complex/CSSGradient.h>
+ #include <reanimated/CSS/svg/values/CSSLengthArray.h>
+@@ -75,7 +76,7 @@ template class SimpleValueInterpolator<CSSBoolean>;
+ template class SimpleValueInterpolator<CSSDisplay>;
+ template class SimpleValueInterpolator<CSSKeyword>;
+ template class SimpleValueInterpolator<CSSBoxShadow>;
+-template class SimpleValueInterpolator<CSSGradient>;
++template class SimpleValueInterpolator<CSSGradient, CSSURLImage>;
+ template class SimpleValueInterpolator<CSSDiscreteArray<CSSKeyword>>;
+ 
+ template class SimpleValueInterpolator<SVGPath>;
+```
+
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/NativeModules/PropValueProcessor.cpp` (modified, +30/-4)
+```diff
+@@ -6,10 +6,18 @@
+ #include <sstream>
+ #include <stdexcept>
  #include <string>
- #include <utility>
-@@ -36,6 +37,8 @@ class RuntimeManager : public std::enable_shared_from_this<RuntimeManager> {
++#include <type_traits>
+ #include <unordered_set>
+ #include <variant>
  
-   std::shared_ptr<WorkletRuntime> getUIRuntime();
- 
-+  std::optional<std::string> getAbortedRuntimeName(RuntimeData::RuntimeId runtimeId);
+ namespace reanimated {
++namespace {
 +
-   bool isRuntimeAlive(RuntimeData::RuntimeId runtimeId);
- 
-   std::shared_ptr<WorkletRuntime> createWorkletRuntime(
-@@ -68,9 +71,12 @@ class RuntimeManager : public std::enable_shared_from_this<RuntimeManager> {
- 
-  private:
-   friend class WorkletHermesRuntime;
-+  friend class WorkletRuntime;
- 
-   void onRuntimeCreated(RuntimeData::RuntimeId runtimeId);
- 
-+  void onRuntimeAborted(RuntimeData::RuntimeId runtimeId, const std::string &name);
++template <typename T>
++concept URLImage = requires(const T &image) { image.uri; };
 +
-   void onRuntimeDestroyed(RuntimeData::RuntimeId runtimeId);
++} // namespace
++
+ const std::unordered_set<std::string> PropValueProcessor::layoutProps = {"width", "height", "top", "left"};
+ const std::unordered_set<std::string> PropValueProcessor::styleProps =
+     {"opacity", "zIndex", "backgroundColor", "boxShadow", "backgroundImage"};
+@@ -109,10 +117,20 @@ jsi::Object PropValueProcessor::boxShadowPreprocessing(const BoxShadow &boxShado
+ }
  
-   uint64_t getNextRuntimeId();
-@@ -88,6 +94,7 @@ class RuntimeManager : public std::enable_shared_from_this<RuntimeManager> {
+ jsi::Object PropValueProcessor::backgroundImagePreprocessing(const BackgroundImage &backgroundImage, jsi::Runtime &rt) {
+-  if (std::holds_alternative<LinearGradient>(backgroundImage)) {
+-    return linearGradientPreprocessing(std::get<LinearGradient>(backgroundImage), rt);
+-  }
+-  return radialGradientPreprocessing(std::get<RadialGradient>(backgroundImage), rt);
++  return std::visit(
++      [&rt](const auto &image) -> jsi::Object {
++        using Image = std::decay_t<decltype(image)>;
++        if constexpr (std::is_same_v<Image, LinearGradient>) {
++          return linearGradientPreprocessing(image, rt);
++        } else if constexpr (std::is_same_v<Image, RadialGradient>) {
++          return radialGradientPreprocessing(image, rt);
++        } else if constexpr (URLImage<Image>) {
++          return urlImagePreprocessing(image, rt);
++        } else {
++          throw std::runtime_error("Getting this background image type with function `getViewProp` is not supported");
++        }
++      },
++      backgroundImage);
+ }
  
-   std::atomic_uint64_t nextRuntimeId_{RuntimeData::uiRuntimeId + 1};
-   std::map<uint64_t, std::weak_ptr<WorkletRuntime>> weakRuntimes_;
-+  std::map<uint64_t, std::string> abortedRuntimeNames_;
-   std::shared_mutex weakRuntimesMutex_;
-   std::mutex runtimeReadyMutex_;
- #ifndef NDEBUG
+ jsi::Object PropValueProcessor::linearGradientPreprocessing(const LinearGradient &linearGradient, jsi::Runtime &rt) {
+@@ -192,6 +210,14 @@ jsi::Object PropValueProcessor::radialGradientPreprocessing(const RadialGradient
+   return result;
+ }
+ 
++template <typename Image>
++jsi::Object PropValueProcessor::urlImagePreprocessing(const Image &urlImage, jsi::Runtime &rt) {
++  jsi::Object result(rt);
++  result.setProperty(rt, "type", "url");
++  result.setProperty(rt, "uri", urlImage.uri);
++  return result;
++}
++
+ jsi::Array PropValueProcessor::colorStopsPreprocessing(const std::vector<ColorStop> &colorStops, jsi::Runtime &rt) {
+   jsi::Array result = jsi::Array(rt, colorStops.size());
+   for (size_t i = 0; i < colorStops.size(); i++) {
+```
+
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/NativeModules/PropValueProcessor.h` (modified, +3/-0)
+```diff
+@@ -40,6 +40,9 @@ class PropValueProcessor {
+ 
+   static jsi::Object radialGradientPreprocessing(const RadialGradient &radialGradient, jsi::Runtime &rt);
+ 
++  template <typename Image>
++  static jsi::Object urlImagePreprocessing(const Image &urlImage, jsi::Runtime &rt);
++
+   static jsi::Array colorStopsPreprocessing(const std::vector<ColorStop> &colorStops, jsi::Runtime &rt);
+ 
+   static jsi::Value sharedColorToJsi(const SharedColor &color, jsi::Runtime &rt);
+```
+
+**File**: `packages/react-native-reanimated/changelog/native-url-background-image.fix.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Keep URL background images with a string `uri` in animated styles and CSS animations on iOS and Android.
 ```
 
 ---
 
-### Incident Patch 2: `0106410c` (2026-12-18)
-**Commit Message**: fix(Worklets): forward imports with newer @babel/traverse (#11995)
+### Incident Patch 2: `f5862098` (2026-12-22)
+**Commit Message**: fix(Reanimated): keep inline shared values on web after a re-render (#11958)
 
 > [!NOTE]
-> This pull request was authored by AI on behalf of @tjzel.
+> This pull request was authored by AI on behalf of @bartlomiejbloniarz.
+
+Follow-up to #11929, which did the same for native.
 
 ## Summary
 
-## Human track
+On web, an animated component renders inline style shared values (in
+`style` or inside a `transform`) only on its first render. A later
+re-render drops the key, so React removes the value that the shared
+value wrote to the DOM node. For example, a box whose shared width
+animated to `200` loses its width after any re-render.
 
-### Why
+`PropsFilter` now renders the first-render value of every inline style
+shared value on web too, as #11929 does with the animation backend. A
+static style value that replaces an inline shared value is then written
+like on native, because React skips it when it equals the cached value.
+Top-level shared values keep their current web behavior, because writing
+a skipped top-level value would bypass React DOM's attribute rules.
 
-With the Babel plugin, `importForwarding` silently did nothing when the
-app resolved `@babel/traverse` 7.29.16 or newer. A fresh install gets
-such a version today. A library on the allow-list was then captured from
-the closure instead of imported on the Worklet Runtime, and calling it
-failed with "Tried to synchronously call a Remote Function". The Oxc
-plugin is not affected.
+The web updater merges each update into the element's `previousStyle`
+and rewrites every key in it. Keys that no inline shared value drives
+any more now leave `previousStyle`, so later updates no longer write
+back a val
 
-We found this while testing Bundle Mode setups in new Expo and React
-Native Community CLI apps for the 0.15 docs.
-
-### What
-
-Import forwarding works again with every `@babel/traverse` version.
-
-### How
-
-Newer `@babel/traverse` versions no longer mark import bindings as
-constant, because a module can change the value of what it exports. The
-plugin used that flag to recognize imports. It now checks instead that
-the file never assigns to the imported name.
-
-### Performance
-
-Not measured. The check runs once per captured identifier at build time.
-
-### Alternatives
-
-1. Pinning `@babel/traverse` in the plugin's dependencies: the version
-comes
-
-**File**: `packages/react-native-worklets/changelog/import-forwarding-babel-traverse.fix.md` (added, +1/-0)
+**File**: `packages/react-native-reanimated/__tests__/inlineStyles.web.test.tsx` (added, +551/-0)
 ```diff
-@@ -0,0 +1 @@
-+Fix `importForwarding` in the Babel plugin doing nothing with `@babel/traverse` 7.29.16 or newer.
+@@ -0,0 +1,551 @@
++import { act, render } from '@testing-library/react';
++import { Text, TextInput } from 'react-native';
++
++import type { SharedValue } from '../src';
++import Animated, { makeMutable, useAnimatedStyle, withTiming } from '../src';
++
++jest.useFakeTimers();
++
++const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
++
++function runFrames() {
++  act(() => {
++    jest.runAllTimers();
++  });
++}
++
++function InlineWidthBox({
++  width,
++  label,
++}: {
++  width: SharedValue<number> | number;
++  label: string;
++}) {
++  return <Animated.View testID="box" aria-label={label} style={{ width }} />;
++}
++
++describe('inline shared values on web', () => {
++  test('a re-render keeps the value the shared value wrote', () => {
++    const width = makeMutable(100);
++    const { getByTestId, rerender } = render(
++      <InlineWidthBox width={width} label="a" />
++    );
++    width.value = 200;
++    runFrames();
++
++    rerender(<InlineWidthBox width={width} label="b" />);
++    runFrames();
++
++    expect(getByTestId('box').style.width).toBe('200px');
++  });
++
++  test('a static value that replaces a shared value is applied', () => {
++    const width = makeMutable(100);
++    const { getByTestId, rerender } = render(
++      <InlineWidthBox width={width} label="a" />
++    );
++    width.value = 200;
++    runFrames();
++
++    rerender(<InlineWidthBox width={width} label="b" />);
++    rerender(<InlineWidthBox width={100} label="b" />);
++    runFrames();
++
++    expect(getByTestId('box').style.width).toBe('100px');
++  });
++
++  test('a static top-level prop that replaces a shared value is applied', () => {
++    const id = makeMutable('animated');
++    function Box({ value }: { value: SharedValue<string> | string }) {
++      return (
++        <Animated.View
++          testID="box"
++          // @ts-expect-error `Animated.View` types do not accept a shared value for `id`.
++          id={value}
++        />
++      );
++    }
++    const { getByTestId, rerender } = render(<Box value={id} />);
++    id.value = 'changed';
++    runFrames();
++
++    rerender(<Box value={id} />);
++    rerender(<Box value="animated" />);
++    runFrames();
++
++    expect(getByTestId('box').id).toBe('animated');
++  });
++
++  test('a static value does not override an animated style of the same key', () => {
++    const inlineWidth = makeMutable(300);
++    const animatedWidth = makeMutable(300);
++    function Box({ isInline }: { isInline: boolean }) {
++      const animatedStyle = useAnimatedStyle(() => ({
++        width: animatedWidth.value,
++      }));
++      return (
++        <Animated.View
++          testID="box"
++          style={[
++            { width: 100 },
++            isInline ? { width: inlineWidth } : null,
++            animatedStyle,
++          ]}
++        />
++      );
++    }
++    const { getByTestId, rerender } = render(<Box isInline />);
++    runFrames();
++
++    rerender(<Box isInline={false} />);
++    runFrames();
++
++    expect(getByTestId('box').style.width).toBe('300px');
++  });
++
++  test('React keeps the element children that replace a shared value', () => {
++    const text = makeMutable('animated');
++    function Label({ isAnimated }: { isAnimated: boolean }) {
++      return (
++        <Animated.Text testID="label">
++          {isAnimated ? text : <Text>static</Text>}
++        </Animated.Text>
++      );
++    }
++    const { getByTestId, rerender } = render(<Label isAnimated />);
++    runFrames();
++
++    rerender(<Label isAnimated={false} />);
++    runFrames();
++
++    expect(getByTestId('label').textContent).toBe('static');
++  });
++
++  test('a static top-level prop does not override plain animatedProps', () => {
++    const id = makeMutable('animated');
++    function Box({ value }: { value: SharedValue<string> | string }) {
++      return (
++        <Animated.View
++          testID="box"
++          // @ts-expect-error `Animated.View` types do not accept a shared value for `id`.
++          id={value}
++          animatedProps={typeof value === 'string' ? { id: 'override' } : {}}
++        />
++      );
++    }
++    const { getByTestId, rerender } = render(<Box value={id} />);
++    id.value = 'changed';
++    runFrames();
++
++    rerender(<Box value="fallback" />);
++    runFrames();
++
++    expect(getByTestId('box').id).toBe('override');
++  });
++
++  test('a plain animatedProps value that equals the first-render value is applied', () => {
++    const hint = makeMutable('initial');
++    function Input({
++      value,
++      label,
++      animatedProps,
++    }: {
++      value: SharedValue<string> | string;
++      label: string;
++      animatedProps?: { placeholder: string };
++    }) {
++      return (
++        <AnimatedTextInput
++          testID="input"
++          aria-label={label}
++          // @ts-expect-error `TextInput` types do not accept a shared value for `placeholder`.
++          placeholder={value}
++          animatedProps={animatedProps}
++        />
++      );
++    }
++    const { getByTestId, rerender } = render(<Input value={hint} label="a" 
 ```
 
-**File**: `packages/react-native-worklets/plugin/__tests__/plugin-bundleMode.test.ts` (modified, +26/-1)
+**File**: `packages/react-native-reanimated/__tests__/inlineStylesAnimationBackend.test.tsx` (modified, +29/-15)
 ```diff
-@@ -1,6 +1,6 @@
- import '../src/jestMatchers';
+@@ -6,7 +6,7 @@ import Animated, {
+   useAnimatedProps,
+   useAnimatedStyle,
+ } from '../src';
+-import { updatePropsOnUI } from '../src/updateProps';
++import { updatePropsOnUI, writeStaticStyle } from '../src/updateProps';
  
--import type { TransformOptions } from '@babel/core';
-+import type { BabelFile, TransformOptions } from '@babel/core';
- import { transformSync } from '@babel/core';
- import type { EncodedSourceMap } from '@jridgewell/trace-mapping';
- import { originalPositionFor, TraceMap } from '@jridgewell/trace-mapping';
-@@ -548,6 +548,31 @@ describe('babel plugin in bundleMode', () => {
-       expect(modules).toHaveLength(1);
-       expect(modules[0].includes('some-library')).toBe(false);
-     });
-+
-+    test('forwards imports that Babel does not mark as constant', () => {
-+      const markImportsAsNotConstant = {
-+        pre(file: BabelFile) {
-+          for (const binding of Object.values(file.scope.bindings)) {
-+            if (binding.kind === 'module') {
-+              binding.constant = false;
-+            }
-+          }
-+        },
-+      };
-+      const { modules } = runPlugin(
-+        `
-+        import { value } from 'some-library';
-+        function foo() {
-+          'worklet';
-+          return value;
-+        }
-+      `,
-+        { plugins: [() => markImportsAsNotConstant] },
-+        { importForwarding: { moduleNames: ['some-library'] } }
-+      );
-+      expect(modules).toHaveLength(1);
-+      expect(modules[0]).toContain('some-library');
-+    });
+ jest.mock('../src/featureFlags', () => ({
+   ...jest.requireActual('../src/featureFlags'),
+@@ -16,6 +16,7 @@ jest.mock('../src/featureFlags', () => ({
+ jest.mock('../src/updateProps', () => ({
+   ...jest.requireActual('../src/updateProps'),
+   updatePropsOnUI: jest.fn(),
++  writeStaticStyle: jest.fn(),
+ }));
+ 
+ jest.useFakeTimers();
+@@ -33,6 +34,7 @@ function InlineWidthBox({
+ describe('inline shared values with the animation backend', () => {
+   beforeEach(() => {
+     jest.mocked(updatePropsOnUI).mockClear();
++    jest.mocked(writeStaticStyle).mockClear();
    });
  
-   describe('import forwarding by relative path', () => {
+   test('a re-render renders the first-render value', () => {
+@@ -73,9 +75,12 @@ describe('inline shared values with the animation backend', () => {
+ 
+     rerender(<InlineWidthBox width={100} label="a" />);
+ 
+-    expect(updatePropsOnUI).toHaveBeenCalledWith(expect.anything(), {
+-      width: 100,
+-    });
++    expect(writeStaticStyle).toHaveBeenCalledWith(
++      expect.anything(),
++      expect.anything(),
++      { width: 100 },
++      expect.anything()
++    );
+   });
+ 
+   test('a plain animatedProps value that replaces a shared value is written', () => {
+@@ -117,7 +122,7 @@ describe('inline shared values with the animation backend', () => {
+ 
+     rerender(<Box value={100} />);
+ 
+-    expect(updatePropsOnUI).not.toHaveBeenCalled();
++    expect(writeStaticStyle).not.toHaveBeenCalled();
+   });
+ 
+   test('a key that an animated style does not drive gets its static value', () => {
+@@ -130,9 +135,12 @@ describe('inline shared values with the animation backend', () => {
+ 
+     rerender(<Box value={100} />);
+ 
+-    expect(updatePropsOnUI).toHaveBeenCalledWith(expect.anything(), {
+-      width: 100,
+-    });
++    expect(writeStaticStyle).toHaveBeenCalledWith(
++      expect.anything(),
++      expect.anything(),
++      { width: 100 },
++      expect.anything()
++    );
+   });
+ 
+   test('a style key that animated props drive gets no static value', () => {
+@@ -150,7 +158,7 @@ describe('inline shared values with the animation backend', () => {
+ 
+     rerender(<Box value={1} />);
+ 
+-    expect(updatePropsOnUI).not.toHaveBeenCalled();
++    expect(writeStaticStyle).not.toHaveBeenCalled();
+   });
+ 
+   test('a prop that animated props do not drive gets its static value', () => {
+@@ -188,9 +196,12 @@ describe('inline shared values with the animation backend', () => {
+ 
+     rerender(<Box value={{ default: 300, ':active': 400 }} />);
+ 
+-    expect(updatePropsOnUI).toHaveBeenCalledWith(expect.anything(), {
+-      width: 300,
+-    });
++    expect(writeStaticStyle).toHaveBeenCalledWith(
++      expect.anything(),
++      expect.anything(),
++      { width: 300 },
++      expect.anything()
++    );
+   });
+ 
+   test('a plain animatedProps style takes the place of the static style', () => {
+@@ -209,8 +220,11 @@ describe('inline shared values with the animation backend', () => {
+ 
+     rerender(<Box isInline={false} />);
+ 
+-    expect(updatePropsOnUI).toHaveBeenCalledWith(expect.anything(), {
+-      width: 300,
+-    });
++    expect(writeStaticStyle).toHaveBeenCalledWith(
++      expect.anything(),
++      expect.anything(),
++      { width: 300 },
++      expect.anything()
++    );
+   });
+ });
 ```
 
-**File**: `packages/react-native-worklets/plugin/index.js` (modified, +1/-1)
+**File**: `packages/react-native-reanimated/changelog/web-inline-shared-values.fix.md` (added, +1/-0)
 ```diff
-@@ -1051,7 +1051,7 @@ var require_imports = __commonJS({
-     exports2.isDangerousRelativePath = isDangerousRelativePath;
-     var path_1 = require("path");
-     function isImport(binding) {
--      return binding.kind === "module" && binding.constant && (binding.path.isImportSpecifier() || binding.path.isImportDefaultSpecifier()) && binding.path.parentPath.isImportDeclaration();
-+      return binding.kind === "module" && binding.constantViolations.length === 0 && (binding.path.isImportSpecifier() || binding.path.isImportDefaultSpecifier()) && binding.path.parentPath.isImportDeclaration();
+@@ -0,0 +1 @@
++Keep shared values passed inline in `style` on web after a re-render, and stop writing back values that React removed or replaced.
+```
+
+**File**: `packages/react-native-reanimated/src/ReanimatedModule/js-reanimated/index.ts` (modified, +60/-0)
+```diff
+@@ -103,6 +103,66 @@ function normalizeBackgroundImage(styles: PropUpdates) {
+   }
+ }
+ 
++/**
++ * Each update rewrites every key in `previousStyle`, so keys that React owns
++ * again must leave it, or later updates write stale values over React's.
++ */
++export const _releasePropsJS = (
++  keys: string[],
++  viewRef: (JSReanimatedComponent | ReanimatedHTMLElement) & {
++    getAnimatableRef?: () => JSReanimatedComponent | ReanimatedHTMLElement;
++  }
++): void => {
++  const component = viewRef?.getAnimatableRef
++    ? viewRef.getAnimatableRef()
++    : viewRef;
++  if (!component?.previousStyle) {
++    return;
++  }
++  for (const key of keys) {
++    delete component.previousStyle[key];
++  }
++};
++
++/**
++ * Writes the CSS properties of the keys React owns again, resolved the way
++ * React resolves the whole static style, so a static shorthand or longhand
++ * reaches them. The values Reanimated still drives, kept in `previousStyle`,
++ * take part in that resolution, so an animated longhand keeps its value.
++ */
++export const _writeStaticStyleJS = (
++  releasedKeys: string[],
++  replacements: PropUpdates,
++  staticStyle: PropUpdates,
++  viewRef: (JSReanimatedComponent | ReanimatedHTMLElement) & {
++    getAnimatableRef?: () => JSReanimatedComponent | ReanimatedHTMLElement;
++  }
++): void => {
++  const component = viewRef?.getAnimatableRef
++    ? viewRef.getAnimatableRef()
++    : viewRef;
++  if (createReactDOMStyle == null || !component || !('nodeType' in component)) {
++    _updatePropsJS(replacements, viewRef);
++    _releasePropsJS(Object.keys(replacements), viewRef);
++    return;
++  }
++  // `createReactDOMStyle` drops nullish values, so a placeholder keeps the CSS
++  // properties of every released key.
++  const releasedStyle: PropUpdates = {};
++  for (const key of releasedKeys) {
++    releasedStyle[key] = staticStyle[key] ?? 'initial';
++  }
++  const writingDirection = getWritingDirection(component);
++  const domStyle = createReactDOMStyle(
++    { ...staticStyle, ...component.previousStyle },
++    writingDirection
++  );
++  const style = component.style as unknown as StyleProps;
++  for (const key in createReactDOMStyle(releasedStyle, writingDirection)) {
++    style[key] = domStyle[key] ?? '';
++  }
++};
++
+ const setNativeProps = (
+   component: JSReanimatedComponent | ReanimatedHTMLElement,
+   newProps: StyleProps,
+```
+
+**File**: `packages/react-native-reanimated/src/createAnimatedComponent/AnimatedComponent.tsx` (modified, +7/-0)
+```diff
+@@ -7,6 +7,7 @@ import type { StyleProps } from '../commonTypes';
+ import { LayoutAnimationType } from '../commonTypes';
+ import { SkipEnteringContext } from '../component/LayoutAnimationConfig';
+ import ReanimatedAnimatedComponent from '../css/component/AnimatedComponent';
++import type { AnimatedStyleHandle } from '../hook/commonTypes';
+ import { isSharedValue } from '../isSharedValue';
+ import { type BaseAnimationBuilder } from '../layoutReanimation';
+ import {
+@@ -19,6 +20,7 @@ import {
+ import type { CustomConfig } from '../layoutReanimation/web/config';
+ import { addHTMLMutationObserver } from '../layoutReanimation/web/domUtils';
+ import type { ReanimatedHTMLElement } from '../ReanimatedModule/js-reanimated';
++import { _releasePropsJS } from '../ReanimatedModule/js-reanimated';
+ import type {
+   AnimatedComponentProps,
+   AnimatedComponentRef,
+@@ -245,6 +247,11 @@ export default class AnimatedComponent
+         });
+         if (!isPresent) {
+           prevStyle.viewDescriptors.remove(viewTag);
++          // Its last values must not take part in a later static write.
++          _releasePropsJS(
++            Object.keys((prevStyle as AnimatedStyleHandle).initial.value),
++            viewTag as ReanimatedHTMLElement
++          );
+         }
+       }
      }
-     function isImportRelative(imported) {
-       return imported.path.parentPath.node.source.value.startsWith(".");
 ```
 
-**File**: `packages/react-native-worklets/plugin/src/imports.ts` (modified, +1/-1)
+**File**: `packages/react-native-reanimated/src/createAnimatedComponent/InlinePropManager.ts` (modified, +63/-29)
 ```diff
-@@ -6,7 +6,7 @@ import { posix, sep } from 'path';
- export function isImport(binding: Binding): boolean {
-   return (
-     binding.kind === 'module' &&
--    binding.constant &&
-+    binding.constantViolations.length === 0 &&
-     (binding.path.isImportSpecifier() ||
-       binding.path.isImportDefaultSpecifier()) &&
-     binding.path.parentPath.isImportDeclaration()
+@@ -5,7 +5,12 @@ import type { StyleProps } from '../commonTypes';
+ import type { AnimatedStyleHandle } from '../hook/commonTypes';
+ import { isSharedValue } from '../isSharedValue';
+ import { startMapper, stopMapper } from '../mappers';
+-import { updateProps, updatePropsOnUI } from '../updateProps';
++import {
++  releaseProps,
++  updateProps,
++  updatePropsOnUI,
++  writeStaticStyle,
++} from '../updateProps';
+ import type { ViewDescriptorsSet } from '../ViewDescriptorsSet';
+ import { makeViewDescriptorsSet } from '../ViewDescriptorsSet';
+ import type {
+@@ -164,24 +169,32 @@ function getStaticTopLevelProps(
+ }
+ 
+ /**
+- * A static value that replaces an inline shared value does not reach the view
+- * through React: with the animation backend React skips a value that equals the
+- * cached first-render value, and without it the last value the shared value
+- * wrote overrides it. So it has to be written like an animated value.
++ * Keys that left the inline set and no animated handle drives, so React owns
++ * them again.
+  */
+-function getStaticReplacements(
++function getReleasedKeys(
+   previousInlineProps: UnknownRecord,
+   inlineProps: UnknownRecord,
+-  staticProps: UnknownRecord,
+   animatedKeys: Set<string>
++): string[] {
++  return Object.keys(previousInlineProps).filter(
++    (key) => !(key in inlineProps) && !animatedKeys.has(key)
++  );
++}
++
++/**
++ * A static value that replaces an inline shared value does not reach the view
++ * through React: React skips a value that equals the cached first-render value,
++ * and on the old native path the last value the shared value wrote overrides
++ * it. So it has to be written like an animated value.
++ */
++function getStaticReplacements(
++  releasedKeys: string[],
++  staticProps: UnknownRecord
+ ): UnknownRecord | null {
+   let replacements: UnknownRecord | null = null;
+-  for (const key in previousInlineProps) {
+-    if (
+-      !(key in inlineProps) &&
+-      !animatedKeys.has(key) &&
+-      staticProps[key] !== undefined
+-    ) {
++  for (const key of releasedKeys) {
++    if (staticProps[key] !== undefined) {
+       replacements ??= {};
+       replacements[key] = staticProps[key];
+     }
+@@ -289,14 +302,12 @@ export class InlinePropManager implements IInlinePropManager {
+           updateProps(shareableViewDescriptors, update, true);
+         }
+       };
+-      if (!IS_WEB) {
+-        this._writeStaticReplacements(
+-          animatedComponent,
+-          shareableViewDescriptors,
+-          inlineStyleProps,
+-          inlineTopLevelProps
+-        );
+-      }
++      this._releaseInlineKeys(
++        animatedComponent,
++        shareableViewDescriptors,
++        inlineStyleProps,
++        inlineTopLevelProps
++      );
+       this._inlineStyleProps = inlineStyleProps;
+       this._inlineTopLevelProps = inlineTopLevelProps;
+ 
+@@ -313,28 +324,51 @@ export class InlinePropManager implements IInlinePropManager {
+     }
+   }
+ 
+-  private _writeStaticReplacements(
++  private _releaseInlineKeys(
+     animatedComponent: AnimatedComponentTypeInternal,
+     viewDescriptors: ViewDescriptorsSet['shareableViewDescriptors'],
+     inlineStyleProps: UnknownRecord,
+     inlineTopLevelProps: UnknownRecord
+   ) {
+     const animatedKeys = getAnimatedKeys(animatedComponent.props);
+-    const styleReplacements = getStaticReplacements(
++    const releasedStyleKeys = getReleasedKeys(
+       this._inlineStyleProps,
+       inlineStyleProps,
+-      getStaticStyle(animatedComponent.props),
+       animatedKeys
+     );
+-    if (styleReplacements) {
+-      updatePropsOnUI(viewDescriptors, styleReplacements as StyleProps);
+-    }
+-    const topLevelPropReplacements = getStaticReplacements(
++    const releasedTopLevelKeys = getReleasedKeys(
+       this._inlineTopLevelProps,
+       inlineTopLevelProps,
+-      getStaticTopLevelProps(animatedComponent.props),
+       animatedKeys
+     );
++    releaseProps(viewDescriptors, [
++      ...releasedStyleKeys,
++      ...releasedTopLevelKeys,
++    ]);
++
++    if (releasedStyleKeys.length > 0) {
++      const staticStyle = getStaticStyle(animatedComponent.props);
++      for (const key in inlineStyleProps) {
++        delete staticStyle[key];
++      }
++      writeStaticStyle(
++        viewDescriptors,
++        releasedStyleKeys,
++        getStaticReplacements(
++          releasedStyleKeys,
++          staticStyle
++        ) as StyleProps | null,
++        staticStyle as StyleProps
++      );
++    }
++    // On web React applies top-level props itself, because they keep no
++    // first-render value there.
++    const topLevelPropReplacements = IS_WEB
++      ? null
++      : getStaticReplacements(
++          releasedTopLevelKeys,
++          getStaticTopLevelProps(animatedComponent.props)
++        );
+     if (topLevelPropReplacements) {
+       updatePropsOnUI(viewDescriptors, topLevelPropReplacements, true);
+     }
+```
+
+**File**: `packages/react-native-reanimated/src/createAnimatedComponent/PropsFilter.tsx` (modified, +9/-4)
+```diff
+@@ -3,6 +3,7 @@
+ import { Text } from 'react-native';
+ 
+ import { initialUpdaterRun } from '../animation';
++import { IS_WEB } from '../common';
+ import type { StyleProps } from '../commonTypes';
+ import { getStaticFeatureFlag } from '../featureFlags';
+ import type { AnimatedStyleHandle } from '../hook/commonTypes';
+@@ -25,6 +26,7 @@ import {
+ } from './utils';
+ 
+ const USE_ANIMATION_BACKEND = getStaticFeatureFlag('USE_ANIMATION_BACKEND');
++const KEEP_FIRST_RENDER_INLINE_STYLES = IS_WEB || USE_ANIMATION_BACKEND;
+ 
+ function dummyListener() {
+   // empty listener we use to assign to listener properties for which animated
+@@ -43,9 +45,12 @@ export class PropsFilter implements IPropsFilter {
+       component.props as AnimatedComponentProps<InitialComponentProps>;
+     const props: Record<string, unknown> = {};
+     let hasPseudoSelectors = false;
+-    // React Native clears the values the animation backend wrote after each
+-    // React commit, so inline shared values keep their first-render values on
+-    // every render. Without the backend they render only on the first render.
++    // A changed rendered value would make React write over the value a shared
++    // value wrote: on web React writes to the DOM, and React Native clears the
++    // animation backend's values after each commit. The old native path
++    // reapplies those values in its commit hook. On web only styles keep their
++    // first-render values, because a top-level value React skips would have to
++    // be written back without React DOM's attribute rules.
+     const initialInlineProps = USE_ANIMATION_BACKEND
+       ? this._initialInlineProps
+       : {};
+@@ -71,7 +76,7 @@ export class PropsFilter implements IPropsFilter {
+           } else if (hasInlineStyles(style)) {
+             return getInlineStyle(
+               style,
+-              USE_ANIMATION_BACKEND
++              KEEP_FIRST_RENDER_INLINE_STYLES
+                 ? (this._initialInlineStyles[index] ??= {})
+                 : {},
+               component._isFirstRender
+```
+
+**File**: `packages/react-native-reanimated/src/mappers.ts` (modified, +3/-0)
+```diff
+@@ -251,6 +251,9 @@ export function startMapper(
+ }
+ 
+ export function stopMapper(mapperID: number): void {
++  // A started mapper stops right away, so it cannot write once more after its
++  // caller has moved on. A start that is still pending stops after it runs.
++  global.__mapperRegistry?.stop(mapperID);
+   requestAnimationFrame(() => {
+     global.__mapperRegistry?.stop(mapperID);
+   });
+```
+
+---
+
+### Incident Patch 3: `f6178dc4` (2026-12-23)
+**Commit Message**: fix(Reanimated): animate the font size of a shared Text during a back gesture (#12042)
+
+> [!NOTE]
+> This pull request was authored by AI on behalf of @bartlomiejbloniarz.
+
+## Summary
+
+A shared `Text` animates its font size in timed transitions (#11567),
+but not while an iOS back gesture moves it. The headline keeps its large
+font in a frame that shrinks to the size of the list row, so it is cut
+off until the screen is removed.
+
+Now the font size follows the frame during a back gesture too, as it
+already does in layout transitions. The docs no longer list gestures as
+an exception.
+
+**iOS simulator**
+
+<table>
+<tr><th>Before</th><th>After</th></tr>
+<tr>
+<td>
+
+
+https://github.com/user-attachments/assets/04ffad52-2bb0-44a4-b4a8-8be075691591
+
+</td>
+<td>
+
+
+https://github.com/user-attachments/assets/817f9b64-8156-4a51-a0f9-8e92aafd7460
+
+</td>
+</tr>
+</table>
+
+## Test plan
+
+- Open `[SET] Text size` in FabricExample on iOS, tap a row and go back
+with the back gesture. The title shrinks to the size of the row and
+stays complete.
+- Start the gesture and drag back to cancel it. The title returns to its
+large size.
+- On Android, where transitions do not follow the back gesture, the
+shared transit
+
+**File**: `apps/common-app/runtime-tests/ReJest/native/NativeRuntimeTestObserver.ts` (modified, +6/-0)
+```diff
+@@ -65,6 +65,12 @@ export interface Spec extends TurboModule {
+     tag: CodegenTypes.Int32
+   ): Promise<TransformObservation | null>;
+ 
++  /**
++   * IOS only. The font size of the first character that the mounted Text draws.
++   * Android returns null.
++   */
++  observeFontSize(tag: CodegenTypes.Int32): Promise<number | null>;
++
+   observeTextInput(
+     tag: CodegenTypes.Int32
+   ): Promise<TextInputObservation | null>;
+```
+
+**File**: `apps/common-app/runtime-tests/reanimated/tests/layoutAnimations/sharedTransitionGesture.test.tsx` (modified, +131/-0)
+```diff
+@@ -217,6 +217,51 @@ function NestedScreens({ innerMounted = true }: { innerMounted?: boolean }) {
+   );
+ }
+ 
++function TextScreens({ sourceActive = true }: { sourceActive?: boolean }) {
++  const sourceScreen = useTestRef('textSourceScreen');
++  const targetScreen = useTestRef('textTargetScreen');
++  const source = useTestRef('textSource');
++  const target = useTestRef('textTarget');
++  return (
++    <View style={styles.container}>
++      <Screen
++        ref={targetScreen}
++        onAppear={() => notify('text-target-appeared')}
++        enabled
++        activityState={2}
++        style={styles.screen}>
++        <SharedTransitionBoundary isActive={!sourceActive}>
++          <Animated.Text
++            ref={target}
++            allowFontScaling={false}
++            sharedTransitionTag="gesture-text"
++            sharedTransitionStyle={transition}
++            style={styles.targetText}>
++            Title
++          </Animated.Text>
++        </SharedTransitionBoundary>
++      </Screen>
++      <Screen
++        ref={sourceScreen}
++        onAppear={() => notify('text-source-appeared')}
++        enabled
++        activityState={2}
++        style={styles.screen}>
++        <SharedTransitionBoundary isActive={sourceActive}>
++          <Animated.Text
++            ref={source}
++            allowFontScaling={false}
++            sharedTransitionTag="gesture-text"
++            sharedTransitionStyle={transition}
++            style={styles.sourceText}>
++            Title
++          </Animated.Text>
++        </SharedTransitionBoundary>
++      </Screen>
++    </View>
++  );
++}
++
+ // The screen below holds two tabs. The container detaches the tab that it does not show.
+ function TabScreens() {
+   const sourceScreen = useTestRef('tabsSourceScreen');
+@@ -1505,6 +1550,90 @@ describe('Clip of a native Screen gesture', () => {
+   });
+ });
+ 
++describe('Text during native Screen progress', () => {
++  const gestureTest = Platform.OS === 'ios' ? test : test.skip;
++
++  gestureTest(
++    'draws a font size that follows the progress of the gesture',
++    async () => {
++      await render(<TextScreens />);
++      await waitForNotification('text-source-appeared');
++      await waitForNotification('text-target-appeared');
++      const source = getTestComponent('textSource').getTag();
++      const targetScreen = getTestComponent('textTargetScreen').getTag();
++      const originalParent = await observer().observeParent(source);
++      for (const [progress, fontSize] of [
++        [0, 40],
++        [0.25, 35],
++        [0.75, 25],
++        [0.5, 30],
++      ] as const) {
++        await observer().emitScreenTransitionProgress(
++          targetScreen,
++          progress,
++          false,
++          false
++        );
++        await expectEventually(
++          async () =>
++            (await observer().observeParent(source)) !== originalParent
++        ).toBe(true);
++        await expectEventually(() => observer().observeFontSize(source)).toBe(
++          fontSize,
++          ComparisonMode.PIXEL
++        );
++      }
++    }
++  );
++
++  gestureTest(
++    'draws a font size that fits the frame when the gesture interrupts a transition',
++    async () => {
++      await mockAnimationTimer({ autoAdvance: false });
++      await render(<TextScreens sourceActive={false} />);
++      await waitForNotification('text-source-appeared');
++      await waitForNotification('text-target-appeared');
++      const target = getTestComponent('textTarget').getTag();
++      const targetScreen = getTestComponent('textTargetScreen').getTag();
++      const smallWidth = await mountedWidth(target);
++      const bigWidth = await mountedWidth(
++        getTestComponent('textSource').getTag()
++      );
++      await render(<TextScreens />);
++      await waitForFrames(3);
++      await advanceAnimationTimer(15000);
++      await expectEventually(() => observer().observeFontSize(target)).toBe(
++        30,
++        ComparisonMode.PIXEL
++      );
++      for (const progress of [0, 0.25, 0.75]) {
++        await observer().emitScreenTransitionProgress(
++          targetScreen,
++          progress,
++          false,
++          false
++        );
++        await waitForFrames(3);
++        const width = await mountedWidth(target);
++        expect(await observer().observeFontSize(target)).toBe(
++          20 + (20 * (width - smallWidth)) / (bigWidth - smallWidth),
++          ComparisonMode.PIXEL
++        );
++      }
++      const width = await mountedWidth(target);
++      expect(width < (smallWidth + bigWidth) / 2).toBe(true);
++    }
++  );
++});
++
++async function mountedWidth(tag: number) {
++  const width = await runOnUIBlocking(() => {
++    'worklet';
++    return global._obtainMountedViewProps(tag, false)?.width;
++  });
++  return width as number;
++}
++
+ async function carrierClipY(carrier: number) {
+   const content = await observer().observeParent(carrier);
+   const clip = await observer().observeParent(content ?? -1);
+@@ -1631,6 +1760,8 @@ const styles = StyleSheet.create({
+   pages: { flexDir
+```
+
+**File**: `apps/fabric-example/android/app/src/main/java/com/fabricexample/RuntimeTestObserverModule.kt` (modified, +4/-0)
+```diff
+@@ -97,6 +97,10 @@ class RuntimeTestObserverModule(context: ReactApplicationContext) :
+     }
+   }
+ 
++  override fun observeFontSize(tag: Double, promise: Promise) {
++    promise.resolve(null)
++  }
++
+   override fun observeTextInput(tag: Double, promise: Promise) {
+     UiThreadUtil.runOnUiThread {
+       val view = mountedView(tag)
+```
+
+**File**: `apps/fabric-example/ios/FabricExample/RuntimeTestObserver.mm` (modified, +12/-0)
+```diff
+@@ -3,6 +3,7 @@
+ #import <React/RCTBackedTextInputViewProtocol.h>
+ #import <React/RCTComponentViewRegistry.h>
+ #import <React/RCTMountingManager.h>
++#import <React/RCTParagraphComponentView.h>
+ #import <React/RCTScheduler.h>
+ #import <React/RCTSurfacePresenter.h>
+ #import <React/RCTViewComponentView.h>
+@@ -202,6 +203,17 @@ - (void)observeTransform:(NSInteger)tag resolve:(RCTPromiseResolveBlock)resolve
+   });
+ }
+ 
++- (void)observeFontSize:(NSInteger)tag resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject
++{
++  dispatch_async(dispatch_get_main_queue(), ^{
++    UIView *view = [self.surfacePresenter.mountingManager.componentViewRegistry findComponentViewWithTag:tag];
++    NSAttributedString *text =
++        [view isKindOfClass:RCTParagraphComponentView.class] ? ((RCTParagraphComponentView *)view).attributedText : nil;
++    UIFont *font = text.length > 0 ? [text attribute:NSFontAttributeName atIndex:0 effectiveRange:nil] : nil;
++    resolve(font ? @(font.pointSize) : (id)kCFNull);
++  });
++}
++
+ - (void)observeTextInput:(NSInteger)tag resolve:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject
+ {
+   dispatch_async(dispatch_get_main_queue(), ^{
+```
+
+**File**: `docs/docs-reanimated/docs/shared-element-transitions/children-of-shared-views.mdx` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ A child with its own matching `sharedTransitionTag` moves from its place in the
+ 
+ Give the child the same tag on both screens, and use the same native component on both screens, as for any [shared view](./shared-transition-props.mdx#sharedtransitiontag).
+ 
+-From React Native 0.89, a shared `Text` animates a different `fontSize` on the two screens, together with its line height and letter spacing, in built-in timed transitions. Other text attributes, such as the font weight, change when the transition ends. A child without its own tag, a gesture transition and older React Native versions keep the font size of the moving view until the transition ends. There, give the child the same `fontSize` on both screens and scale it with `transform`, which animates.
++From React Native 0.89, a shared `Text` animates a different `fontSize` on the two screens, together with its line height and letter spacing. Other text attributes, such as the font weight, change when the transition ends. A child without its own tag, a custom timed transition and older React Native versions keep the font size of the moving view until the transition ends. There, give the child the same `fontSize` on both screens and scale it with `transform`, which animates.
+ 
+ ## `fadeContent()`
+ 
+```
+
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationOperations.cpp` (modified, +7/-5)
+```diff
+@@ -83,8 +83,8 @@ bool isCarrierKey(const std::string &name) {
+ }
+ 
+ // A Text draws the font size that the animation sets. Without one, the font size follows the progress of a built-in
+-// shared transition, or the change of the size of a layout transition. When a layout transition keeps the runs of a
+-// Text, each run moves between its own sizes.
++// shared transition, or the change of the size of a layout transition or a back gesture. When a layout transition keeps
++// the runs of a Text, each run moves between its own sizes.
+ State::Shared textStateOf(const LayoutAnimation &animation, const Frame &frame) {
+ #if REACT_NATIVE_VERSION_MINOR >= 89
+   const auto &start = animation.startView;
+@@ -98,9 +98,11 @@ State::Shared textStateOf(const LayoutAnimation &animation, const Frame &frame)
+   }
+   auto fontSize = animation.fontSize;
+   if (!fontSize) {
+-    const auto progress = animation.geometryProgress    ? animation.geometryProgress
+-        : animation.type == LayoutAnimationType::LAYOUT ? sizeProgress(start, target, frame)
+-                                                        : std::nullopt;
++    const bool followsFrame = animation.type == LayoutAnimationType::LAYOUT ||
++        animation.type == LayoutAnimationType::SHARED_ELEMENT_TRANSITION_PROGRESS;
++    const auto progress = animation.geometryProgress ? animation.geometryProgress
++        : followsFrame                               ? sizeProgress(start, target, frame)
++                                                     : std::nullopt;
+     if (progress) {
+       fontSize = textFontSizeAt(start, target, *progress);
+     }
+```
+
+**File**: `packages/react-native-reanimated/changelog/shared-text-size-back-gesture.fix.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++From React Native 0.89, a shared `Text` also animates its font size when it follows the progress of the iOS back navigation.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11995** (2026-12-18): fix(Worklets): forward imports with newer @babel/traverse (@tjzel)
-- **PR #11990** (2026-12-18): feat(Worklets): enable strictGlobal by default in Bundle Mode (@tjzel)
-- **PR #11977** (2026-12-17): chore: merge main into worklets-1.0-stable (worklets 1.0) (@tjzel)
-- **PR #11974** (closed): release(Worklets): 0.14.3 (@tjzel)
-- **PR #11972** (closed): test(ci): Cover a ready stack tip above a draft PR (@tjzel)
-- **PR #11971** (closed): test(ci): Skip queued overrides for closed and draft PRs (@tjzel)
+- **PR #12070** (2026-12-23): chore(Reanimated): post-release 4.9.0 (@bartlomiejbloniarz)
+- **PR #12069** (2026-12-23): docs(Reanimated): cut the 4.x docs version for 4.9.0 (@bartlomiejbloniarz)
+- **PR #12065** (2026-12-23): release(Reanimated): 4.9.0 (@bartlomiejbloniarz)
+- **PR #12064** (2026-12-23): chore: prepare branch for reanimated 4.9.0 release (@bartlomiejbloniarz)
+- **PR #12061** (2026-12-23): ci: run the remote iOS runtime tests on an iPhone 18 Pro (@bartlomiejbloniarz)
+- **PR #12059** (closed): chore(deps): bump axios from 1.19.0 to 1.21.0 (@dependabot[bot])
 
 ---
 
@@ -1608,71 +2140,34 @@ comes
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Worklets): destroy aborted runtimes that captured themselves
+## X. Reanimated): keep URL background images in animated styles and CSS animations on
 
 **RULE**:
-When implementing operations in `apps/common-app/runtime-tests/worklets/tests/runtimes/abortWorkletRuntime.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native-reanimated/Common/cpp/reanimated/CSS/InterpolatorRegistry.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `830c6db2`: Worklets): destroy aborted runtimes that captured themselves. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `38360cf8`: Reanimated): keep URL background images in animated styles and CSS animations on native. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/common-app/runtime-tests/worklets/tests/runtimes/abortWorkletRuntime.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-reanimated/Common/cpp/reanimated/CSS/InterpolatorRegistry.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  runOnRuntimeSyncWithId,
-  scheduleOnRuntimeWithId,
-  expectEventually,
-  test('destroys the aborted runtime that captured itself', async () => {
-    // Arrange
-    const runtime = createWorkletRuntime({
-      name: 'abort-self-capture',
-      abortable: true,
-    });
-    const release = createSynchronizable(false);
-    scheduleOnRuntime(runtime, () => {
-      'worklet';
-      (globalThis as Record<string, unknown>).__self = runtime;
-      scheduleOnRN(onStarted);
-      while (!release.getBlocking()) {
-        // Wait until the test releases the job.
-      }
-    });
-
-    // Act
-    try {
-      await waitForNotification(STARTED_NOTIFICATION);
-      abortWorkletRuntime(runtime.runtimeId);
-    } finally {
-      release.setBlocking(true);
-    }
-
-    // Assert
-    await expectEventually(() => isRuntimeAlive(runtime.runtimeId)).toBe(false);
-  });
-
-  test('refuses work sent by id while the aborted runtime is busy and after it is destroyed', async () => {
-    // Arrange
-    const runtime = createWorkletRuntime({
-      name: 'abort-by-id',
-      abortable: true,
-    });
-    const release = createSynchronizable(false);
-    scheduleOnRuntimeWithId(runtime.runtimeId, () => {
-      'worklet';
-
+#include <reanimated/CSS/common/values/CSSURLImage.h>
+    {"backgroundImage", array({value<CSSGradient, CSSURLImage>(CSSGradient())})},
+    {"experimental_backgroundImage", array({value<CSSGradient, CSSURLImage>(CSSGradient())})},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    {"backgroundImage", array({value<CSSGradient>(CSSGradient())})},
+    {"experimental_backgroundImage", array({value<CSSGradient>(CSSGradient())})},
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `830c6db2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `38360cf8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

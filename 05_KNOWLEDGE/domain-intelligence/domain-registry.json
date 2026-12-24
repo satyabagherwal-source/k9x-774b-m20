@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T00:58:14.937Z",
-  "total_records": 4710,
+  "last_updated": "2026-12-24T01:11:44.600Z",
+  "total_records": 4713,
   "domains": {
     "A": {
       "total": 60,
@@ -144,7 +144,7 @@
       ]
     },
     "D": {
-      "total": 1519,
+      "total": 1522,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1664,7 +1664,10 @@
         "domain_intelligence-research-knowledge-intelligence-sabicap-sabi-noema-1-5-core-invariants",
         "DOM-D-6316FEEE",
         "domain_intelligence-research-knowledge-intelligence-hf-sabicap-sabi-noema-1-5-learnings-core-invaria",
-        "DOM-D-2EF07527"
+        "DOM-D-2EF07527",
+        "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-biomed-core-invariants",
+        "DOM-D-0B368BDA",
+        "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-biomed-learnings-core-i"
       ]
     },
     "E": {
@@ -12163,8 +12166,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-research-knowledge-intelligenc.md",
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-      "content_hash": "55d939039eaed8bb6ff94ba24aa32aa2cabb217337e1a8f2e43475a9dc381244",
-      "created_at": "2026-12-19T03:20:56.234Z"
+      "content_hash": "cc132af86f68ce391f377fe483e8f44d66adf503d73901c0ec5ffc3ed37c8e67",
+      "created_at": "2026-12-24T01:10:53.959Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants",
@@ -12199,8 +12202,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings-research-knowledge-i.md",
       "repository": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings",
-      "content_hash": "e6a909a6f633b827e6718b61629c7852f623dfb5c9e6676ce0400309a26392ff",
-      "created_at": "2026-12-19T03:21:09.311Z"
+      "content_hash": "1f5943212162e7461d767b2a89e62ebd1a5daeb5f3b26b5adee68ea19aa2c715",
+      "created_at": "2026-12-24T01:11:41.304Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants",
@@ -30528,8 +30531,8 @@
       "title": "Technical Construction Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-technical-construction-intelligence-sof.md",
       "repository": "software-mansion/react-native-reanimated",
-      "content_hash": "b6fab72a2734f81f7eab89ba6e8094ff4ad4ec7f089964a78a81bc6792b406dc",
-      "created_at": "2026-12-20T05:41:29.889Z"
+      "content_hash": "551c95a49ef6cdb1fa73ee094129daf64f02d95f9e8ad9155276743f4227b91b",
+      "created_at": "2026-12-24T01:11:01.603Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants",
@@ -30555,8 +30558,8 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-learnings-technical-construction-intell.md",
       "repository": "software-mansion-react-native-reanimated-learnings",
-      "content_hash": "28aaf802528efd8daa9a89dbfcc309fe4e488a1e8223560073f434657db47b77",
-      "created_at": "2026-12-20T05:41:37.840Z"
+      "content_hash": "376f0cf10f3acc4032153f057664927d29046ed483ccc7f43a1c335b15c879b1",
+      "created_at": "2026-12-24T01:11:44.600Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar",
@@ -85520,6 +85523,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-24T00:41:29.582Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-biomed-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-biomed-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: google/embeddinggemma-biomed Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-biomed-research-knowledge-intelligence-google-embedding.md",
+      "repository": "google/embeddinggemma-biomed",
+      "content_hash": "06932ad9b30a319bf19a86d86c9a91be8fa72594d7f075d8c808e2dcc348167a",
+      "created_at": "2026-12-24T01:10:51.369Z"
+    },
+    "DOM-D-0B368BDA": {
+      "record_id": "DOM-D-0B368BDA",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): google/embeddinggemma-biomed",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/google/embeddinggemma-biomed](https://huggingface.co/google/embeddinggemma-biomed))  \n> **Source Version**: `hf-google-em`  \n> **License**: Open-",
+      "content_hash": "57af883ed1833eda68332b825d0d2a19f0cde6bb2f65f5af3048d176fd175ebc",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md`  \n> **Source**: huggingface ([https://",
+      "provenance": {
+        "source_uri": "project://hf-google-embeddinggemma-biomed/hf-google-embeddinggemma-biomed-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-24T01:11:05.112Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-embeddinggemma-biomed)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-google-embeddinggemma-biomed"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-24T01:11:39.507Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-biomed-learnings-core-i": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-biomed-learnings-core-i",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-biomed-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-biomed-learnings-research-knowledge-intelligence-hf-goo.md",
+      "repository": "hf-google-embeddinggemma-biomed-learnings",
+      "content_hash": "2c3d4538c311d618609e352df31510bd2edc0a3d3802b7d2c9c5b51b3444e589",
+      "created_at": "2026-12-24T01:11:40.293Z"
     }
   }
 }
