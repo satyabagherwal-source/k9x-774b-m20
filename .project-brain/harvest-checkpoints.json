@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T22:33:25.176Z",
+  "last_updated": "2026-12-24T22:49:40.096Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -245,14 +245,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-      "content_hash": "8bdb58b19992d2e62f16772f398d799ec22f26f1cc1c8533d2da927a1a7c6722",
-      "verified_at": "2026-12-19T23:41:57.075Z",
+      "content_hash": "f89e50641a475be9b4906731fcdf64458138d1e335f529fd2884b3c9e1bb8e34",
+      "verified_at": "2026-12-24T22:49:21.974Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T23:41:57.075Z"
+      "last_updated": "2026-12-24T22:49:21.974Z"
     },
     "autotrust/GEV-26B-Decide-NVFP4": {
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6971aff6693e8057b12e2de7c1c3096070fdbb6d3ff076cabe8e5a958f7bd357",
-      "verified_at": "2026-12-24T21:43:39.186Z",
+      "content_hash": "afe17d91285e73725559a4ead11846f4d75fee47e4dddd311c877a46105240b8",
+      "verified_at": "2026-12-24T22:49:40.095Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T21:43:39.186Z"
+      "last_updated": "2026-12-24T22:49:40.095Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "e01b1d176e0c04050eb68503caf7a0b45565931f0e169836a4da516eee50e088",
-      "verified_at": "2026-12-22T09:35:49.884Z",
+      "content_hash": "b1aa9ec77256b1897c99102500d2bf78338daf9e6a5629296d8bf0d490ab1fea",
+      "verified_at": "2026-12-24T22:49:24.227Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T09:35:49.884Z"
+      "last_updated": "2026-12-24T22:49:24.227Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "a82f54288a05328daa9cb779d2e07320aebd0f891b026916ade505142e957a3a",
-      "verified_at": "2026-12-23T06:44:35.509Z",
+      "content_hash": "fc10381b8d4a53cba19c1b57c9d4294131f5fb6cf519ceef2ba43efd8923ec6a",
+      "verified_at": "2026-12-24T22:49:39.112Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T06:44:35.509Z"
+      "last_updated": "2026-12-24T22:49:39.112Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

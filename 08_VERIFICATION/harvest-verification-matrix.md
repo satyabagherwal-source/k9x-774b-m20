@@ -21685,3 +21685,7 @@
 | `CYCLE-20261224-BRCG` | `2026-12-24T22:13:29.008Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15818` | Yes (`26bbd895...`) |
 | `CYCLE-20261224-13FA` | `2026-12-24T22:33:11.062Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | Yes (`773fa0f8...`) |
 | `CYCLE-20261224-1EAQ` | `2026-12-24T22:33:25.154Z` | `vcaesar/riot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`b3af7113...`) |
+| `CYCLE-20261224-LWKH` | `2026-12-24T22:49:21.953Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`f89e5064...`) |
+| `CYCLE-20261224-LYB2` | `2026-12-24T22:49:24.206Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15819` | Yes (`b1aa9ec7...`) |
+| `CYCLE-20261224-M9SI` | `2026-12-24T22:49:39.090Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15820` | Yes (`fc10381b...`) |
+| `CYCLE-20261224-MAIA` | `2026-12-24T22:49:40.018Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15821` | Yes (`afe17d91...`) |

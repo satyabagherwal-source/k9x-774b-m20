@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T22:33:36.516Z",
+  "last_updated": "2026-12-24T22:49:51.197Z",
   "total_records": 4752,
   "domains": {
     "A": {
@@ -16210,8 +16210,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "bac2deebe3c9ee7452f2954108fd923acd922b781ce0caa61e94c2a0f18fee62",
-      "created_at": "2026-12-22T09:35:50.722Z"
+      "content_hash": "c6344c4e0ff44347fdc35af7637c5b8523bd28832d8bb85f4a0fa8ffecd335f6",
+      "created_at": "2026-12-24T22:49:25.307Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -16287,8 +16287,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "5f8d4ddc628cfa0cf658378a6fb7bdc4f63853b75220970ab23dfdf91dbd0f8b",
-      "created_at": "2026-12-22T09:36:36.827Z"
+      "content_hash": "33d4da2d6e2cb237144c84c53588311737b6b0a571bca3bb6aeb311212adfc9a",
+      "created_at": "2026-12-24T22:49:47.289Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -20096,8 +20096,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-research-knowledge-intelligence.md",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "content_hash": "964e8fdfc7ab20ede528850c43fb720431b87437fe8b690f5de31e7bb49d8fce",
-      "created_at": "2026-12-19T23:41:57.511Z"
+      "content_hash": "c920af0e11e8a4ee8116ae3f299e39a0ee3af89143fbc324e5634eac27c7e162",
+      "created_at": "2026-12-24T22:49:22.489Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants",
@@ -20132,8 +20132,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-learnings-research-knowledge-in.md",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
-      "content_hash": "ef3108a179555cabf64de3370184f2db449efc7b498be3f1a969a962da844fd7",
-      "created_at": "2026-12-19T23:42:13.083Z"
+      "content_hash": "a46f94a5d0e50f0c44bc7e549f5fcc0011282ede2b61a5ea79dc4a2d5e4e3b4d",
+      "created_at": "2026-12-24T22:49:48.871Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants",
@@ -49299,8 +49299,8 @@
       "title": "Quality & Verification Intelligence: kividbio/kividb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kividbio-kividb-quality-verification-intelligence-kividbio-kividb-core-invariant.md",
       "repository": "kividbio/kividb",
-      "content_hash": "6b9a204e2a7dfdf5222cb0bb51ee2ab29d2845a9173908fbe1d72635b9c88b24",
-      "created_at": "2026-12-07T02:03:27.034Z"
+      "content_hash": "a6b7fc91da72d6d8f90542e4f366a5f807a1c77de6abfe4c0cf0ac2246988e14",
+      "created_at": "2026-12-24T22:49:40.215Z"
     },
     "DOM-D-D749CB6F": {
       "record_id": "DOM-D-D749CB6F",
@@ -49392,8 +49392,8 @@
       "title": "Quality & Verification Intelligence: kividbio-kividb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kividbio-kividb-learnings-quality-verification-intelligence-kividbio-kividb-lear.md",
       "repository": "kividbio-kividb-learnings",
-      "content_hash": "82ff90b4f77cc48503bc21527ec2a1dc85a54bc52c902d01d623867078da79ab",
-      "created_at": "2026-12-07T02:04:03.038Z"
+      "content_hash": "fd61e06196eb9a798682d060436c47dc903e8de1292dd8494540a1a15c02155f",
+      "created_at": "2026-12-24T22:49:51.197Z"
     },
     "domain_intelligence-architecture-intelligence-litmuschaos-litmus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-litmuschaos-litmus-core-invariants",

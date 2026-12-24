@@ -21718,3 +21718,7 @@ Every entry in this ledger must capture:
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `959ad281` | Multi-dimensional audit evidence | 2026-12-24T22:13:29.014Z |
 | `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-24T22:33:11.069Z |
 | `learn-github-vcaesar-riot` | `https://github.com/vcaesar/riot` | `2feb1f59` | Multi-dimensional audit evidence | 2026-12-24T22:33:25.161Z |
+| `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-24T22:49:21.961Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `4db7345d` | Multi-dimensional audit evidence | 2026-12-24T22:49:24.214Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `8476f7b3` | Multi-dimensional audit evidence | 2026-12-24T22:49:39.097Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6f6502ce` | Multi-dimensional audit evidence | 2026-12-24T22:49:40.026Z |

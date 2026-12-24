@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T06:44:42.009Z",
+  "timestamp": "2026-12-24T22:49:50.363Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kividbio-kividb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kividbio-kividb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T06:44:42.009Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T22:49:50.363Z`  
 > **Learning ID**: `LEARN-EVO-kividbio-kividb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `b21d8866`  
+> **Source Version**: `8476f7b3`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T06:44:33.299Z  
+> **Timestamp**: 2026-12-24T22:49:36.646Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T06:44:33.292Z  
+> **Harvest Timestamp**: 2026-12-24T22:49:36.638Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1118 stars
+- **Stars / Engagement**: 1111 stars
 
 ---
 
@@ -1555,532 +1555,788 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d6c666d` (2026-12-22)
-**Commit Message**: Fix replica-announce-ip reporting in replication (#1164)
+### Incident Patch 1: `15944046` (2026-12-24)
+**Commit Message**: Suite machines: the 8-CPU ones take only the suites that need more than 4 (#1245)
 
-* Fix replica-announce-ip reporting in replication
-
-* Address replica-announce-ip review feedback
-
----------
-
-Co-authored-by: murtazayusuf <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +11/-0)
+**File**: `.github/workflows/regression-suite.yml` (modified, +6/-4)
 ```diff
-@@ -240,6 +240,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -101,12 +101,14 @@ jobs:
+         run: |
+           set -euo pipefail
+           [[ "$INPUT_SUITE" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::suite must look like 1.3.0"; exit 1; }
+-          # Suite(..., min_cpus=N) with N >= 1 (the declaration README.md documents).
+-          declared=$(grep -lE 'min_cpus *= *[1-9]' "benchmarks/$INPUT_SUITE/regressions/suites/"[0-9][0-9]-*.py 2>/dev/null || true)
++          # Suite(..., min_cpus=N) with N above the 4 CPUs of the small machine
++          # (the declaration README.md documents). It runs a suite with N up to
++          # 4 itself, and such a suite is recorded on that size.
++          declared=$(grep -lE '^[^#`]*min_cpus *= *([5-9]|[1-9][0-9])' "benchmarks/$INPUT_SUITE/regressions/suites/"[0-9][0-9]-*.py 2>/dev/null || true)
+           big=false
+           if [[ "$INPUT_BIG" == "true" && -n "$declared" ]]; then big=true; fi
+           if [[ "$INPUT_BIG" == "true" && -z "$declared" ]]; then
+-            echo "No suite declares min_cpus: no Standard_D8s_v5 is made."
++            echo "No suite declares min_cpus above 4: no Standard_D8s_v5 is made."
+           fi
+           echo "big=$big" >> "$GITHUB_OUTPUT"
+           if [[ "$big" == true ]]; then echo 'machines=["small","big","big2"]'; else echo 'machines=["small"]'; fi >> "$GITHUB_OUTPUT"
+@@ -119,7 +121,7 @@ jobs:
+           join() { local IFS=,; echo "$*"; }
+           echo "only_big=$(join "${nums[@]:0:half}")" >> "$GITHUB_OUTPUT"
+           echo "only_big2=$(join "${nums[@]:half}")" >> "$GITHUB_OUTPUT"
+-          echo "suites that declare min_cpus: ${declared:-none}"
++          echo "suites that declare min_cpus above 4: ${declared:-none}"
  
- ### Fixed
+   # ── The machine (Azure, infra/benchmark-azure) ─────────────────────────────
+   create:
+```
+
+---
+
+### Incident Patch 2: `a6e9a5ac` (2026-12-23)
+**Commit Message**: Suite machines: install what the suites need, check it before the build, split the D8s_v5 suites (#1242)
+
+The machine script installs Garnet, the Redis modules and the tools the suites use, raises the open-file limit, and checks all of it before the build. The suites that need more CPUs run on two machines. Suites 26 and 44 use Cohere's Wikipedia embeddings, at a pinned revision, with recorded values.
+
+**File**: `.github/workflows/regression-suite.yml` (modified, +113/-18)
+```diff
+@@ -12,8 +12,12 @@ name: Regression suite
+ # size baseline.json was recorded on (a gate against recorded values is
+ # meaningful only on that size; run-all.sh marks a run on another size INVALID),
+ # and, with `big` (the default), a second one, a Standard_D8s_v5, for the
+-# suites that declare Suite(..., min_cpus=8) (`run-all.sh --min-cpus-only`;
+-# on the D4s_v5 they are not run). The release gate needs both runs.
++# suites that declare Suite(..., min_cpus=N) (on the D4s_v5 they are not run).
++# Their measured times add up to about 6.7 hours with the setup, more than one
++# job may take (355 minutes), so they run on TWO Standard_D8s_v5 machines, each
++# with half of the suites (`run-all.sh --only <numbers>`, results <label>-a-d8s_v5
++# and <label>-b-d8s_v5; the release gate counts `--only` runs of such suites on
++# a machine that big). The release gate needs all the runs.
+ #
+ # Azure parts are the vector benchmark's: OIDC sign-in (azure/login with the
+ # repository variables, no stored Azure secret), the kividb-benchmark resource
+@@ -40,7 +44,7 @@ on:
+         type: boolean
+         default: true
+       big:
+-        description: "Also the suites that need 8 CPUs (min_cpus), on a second machine, a Standard_D8s_v5 (results <label> with -d8s_v5). The release gate requires them."
++        description: "Also the suites that need more CPUs (min_cpus), on two more machines, Standard_D8s_v5, half of the suites each (results <label>-a-d8s_v5 and <label>-b-d8s_v5). The release gate requires them."
+         type: boolean
+         default: true
+       image:
+@@ -81,6 +85,8 @@ jobs:
+     outputs:
+       big: ${{ steps.plan.outputs.big }}
+       machines: ${{ steps.plan.outputs.machines }}
++      only_big: ${{ steps.plan.outputs.only_big }}
++      only_big2: ${{ steps.plan.outputs.only_big2 }}
+     steps:
+       - uses: actions/checkout@v4
+       - name: Does any suite need more CPUs?
+@@ -99,7 +105,16 @@ jobs:
+             echo "No suite declares min_cpus: no Standard_D8s_v5 is made."
+           fi
+           echo "big=$big" >> "$GITHUB_OUTPUT"
+-          if [[ "$big" == true ]]; then echo 'machines=["small","big"]'; else echo 'machines=["small"]'; fi >> "$GITHUB_OUTPUT"
++          if [[ "$big" == true ]]; then echo 'machines=["small","big","big2"]'; else echo 'machines=["small"]'; fi >> "$GITHUB_OUTPUT"
++          # The suites of the two big machines: the declared suites in order of
++          # their numbers, the first half and the rest (`--only` takes the numbers).
++          nums=()
++          for f in $declared; do b="$(basename "$f")"; nums+=("${b%%-*}"); done
++          n=${#nums[@]}
++          half=$(( (n + 1) / 2 ))
++          join() { local IFS=,; echo "$*"; }
++          echo "only_big=$(join "${nums[@]:0:half}")" >> "$GITHUB_OUTPUT"
++          echo "only_big2=$(join "${nums[@]:half}")" >> "$GITHUB_OUTPUT"
+           echo "suites that declare min_cpus: ${declared:-none}"
  
-+- **`replica-announce-ip` takes effect.** The replica sends the address to
-+  its master when it connects (`REPLCONF ip-address`), and `INFO replication`
-+  and `ROLE` list the replica by it, so Sentinel reaches a replica behind NAT
-+  or port mapping (#1157). A `replica-announce-ip` already in a configuration
-+  file takes effect with this version. After a `CONFIG SET`, the new address
-+  is sent when the replica next connects. The master refuses an address of
-+  256 bytes or more, as Redis does, and one with a comma or a control
-+  character, which Redis takes; the replica then replicates all the same,
-+  listed by the address it connects from. `CLUSTER FAILOVER` finds the
-+  replica's link by its node id.
+   # ── The machine (Azure, infra/benchmark-azure) ─────────────────────────────
+@@ -240,12 +255,82 @@ jobs:
+           echo "::error::SSH never came up on $HOST"
+           exit 1
+ 
++  # The third machine, the second for the suites that need more CPUs (the
++  # same as create_big; its RUN_ID ends in -big2).
++  create_big2:
++    # Its secrets live in the `benchmark` environment, which only runs from
++    # master may use.
++    environment: benchmark
++    needs: plan
++    if: needs.plan.outputs.big == 'true'
++    runs-on: ubuntu-latest
++    timeout-minutes: 30
++    # Only this job signs in to Azure (and the destroy job below).
++    permissions:
++      contents: read
++      id-token: write
++    outputs:
++      host: ${{ steps.create.outputs.server_public_ip }}
++    steps:
++      - uses: actions/checkout@v4
 +
- - **A hash given its first field TTL keeps every field for the commands that read it.**
-   `HEXPIRE`, `HPEXPIRE`, `HEXPIREAT`, `HPEXPIREAT`, `HSETEX`, and `HGETEX` with a TTL,
-   on a hash without field TTLs, move its fields into the hash with field TTLs that
-```
-
-**File**: `docs/CONFIGURATION.md` (modified, +1/-0)
-```diff
-@@ -138,6 +138,7 @@ is logged for the directive it overrides. A flag given twice counts once, the la
- | `--aclfile <path>` | none | ACL file to load users from. Not together with `user` lines in the config file |
- | `--replicaof <HOST> <PORT>` | none | Replicate from a primary |
- | `--replica-announced-port <port>` | server port (the TLS port with `--tls-replication yes` or `--port 0`) | Port announced to the primary via `REPLCONF listening-port` |
-+| `--replica-announce-ip <addr>` | none | Address announced to the primary via `REPLCONF ip-address`: the primary lists the replica by it in `INFO replication` and `ROLE`. Unset, it lists the address the replica connects from. Changeable with `CONFIG SET` (empty unsets); the primary sees it when the replica next connects |
- | `--replica-priority <n>` | `100` | Sentinel promotes the replica of lowest priority first, and never one of `0`. New in 1.2.1: 1.2.0 has no such flag, and ignores the setting in the file |
- | `--replica-announced <yes\|no>` | `yes` | Whether Sentinel lists this replica. New in 1.2.1, as above |
- | `--slowlog-log-slower-than <us>` | off | Slowlog threshold in microseconds (`0` logs every command) |
-```
-
-**File**: `docs/SENTINEL.md` (modified, +16/-5)
-```diff
-@@ -96,8 +96,9 @@ See [CONFIGURATION.md](CONFIGURATION.md).
- ## Addresses
- 
- Sentinel learns each replica's address from its master's `INFO
--replication`, which gives the address the replica connected from. Sentinel
--and the clients must be able to reach each replica at that address.
-+replication`, which gives the address the replica connected from, or the
-+one it announces with `replica-announce-ip`. Sentinel and the clients must
-+be able to reach each replica at that address.
- 
- - **They can** on one network, with host networking, or with Sentinel and
-   the clients inside the same Kubernetes cluster (pod IPs).
-@@ -106,9 +107,19 @@ and the clients must be able to reach each replica at that address.
-   `replica-announced-port` gives, for example `172.22.0.3:17602`, and no
-   one outside reaches that.
- 
--KiviDB accepts `replica-announce-ip` but does not act on it, so there is no
--setting that fixes this yet. Run the nodes with host networking, or on
--addresses everyone can reach.
-+Behind NAT or port mapping, set `replica-announce-ip` and
-+`replica-announced-port` on each replica to the address and port the others
-+reach it on. The replica sends them to its master when it connects; after a
-+`CONFIG SET replica-announce-ip`, the master lists the new address once the
-+replica reconnects, as in Redis. An address with a comma or a control
-+character in it is refused, which Redis does not do: the replica logs the
-+refusal and replicates all the same, listed by the address it connects from.
++      - uses: azure/login@v2
++        with:
++          client-id: ${{ vars.AZURE_CLIENT_ID }}
++          tenant-id: ${{ vars.AZURE_TENANT_ID }}
++          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 +
-+`replica-announced-port` (or `replica-announce-port`, Redis's name for it)
-+is read only when the server starts. `CONFIG SET replica-announce-port`
-+answers `OK` but does not change the port the replica announces, even when
-+it reconnects. To change it, set it in the configuration file, or run
-+`CONFIG REWRITE` after the `CONFIG SET`, and restart the replica.
- 
- ## Clients
- 
++      - name: Write SSH private key and derive its public half
++        id: ssh
++        env:
++          BENCHMARK_SSH_PRIVATE_KEY: ${{ secrets.BENCHMARK_SSH_PRIVATE_KEY }}
++        run: |
++          set -euo pipefail
++          if [[ -z "$BENCHMARK_SSH_PRIVATE_KEY" ]]; then
++            echo "::error::secrets.BENCHMARK_SSH_PRIVATE_KEY is not set."
++            exit 1
++          fi
++          umask 077
++          printf '%s\n' "$BENCHMARK_SSH_PRIVATE_KEY" > "$SSH_KEY_PATH"
++          chmod 600 "$SSH_KEY_PATH"
++          echo "public_key=$(ssh-keygen -y -f "$SSH_KEY_PATH")" >> "$GITHUB_OUTPUT"
++
++      - name: Create the machine
++        id: create
++        env:
++          # The attempt number keeps a re-run's machine apart from what an
++          # earlier attempt may have left; destroy clears every attempt.
++          RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-big2
++          SSH_PUBLIC_KEY: ${{ steps.ssh.outputs.public_key }}
++          LOCATION: ${{ inputs.location }}
++          SERVER_SIZE: ${{ env.BIG_VM_SIZE }}
++  
 ```
 
-**File**: `src/client_registry.rs` (modified, +6/-0)
+**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +60/-47)
 ```diff
-@@ -645,6 +645,9 @@ pub struct ClientInfo {
-     /// connection turns into a replica link, so the master can list the
-     /// replica by the port it serves clients on.
-     pub replica_listening_port: u16,
-+    /// Address announced with `REPLCONF ip-address`, empty if none: what the
-+    /// master lists the replica by in place of this connection's address.
-+    pub replica_ip_address: String,
-     /// The cluster node id given with `REPLCONF node-id`, if any: read when
-     /// the connection turns into a replica link.
-     pub replica_node_id: Option<String>,
-@@ -714,6 +717,7 @@ impl ClientInfo {
-             glide: false,
-             resp: 2,
-             replica_listening_port: 0,
-+            replica_ip_address: String::new(),
-             replica_node_id: None,
-             replica_run_id: None,
-             replica_takes_digest: false,
-@@ -1317,6 +1321,7 @@ impl ClientRegistryInner {
-                 glide: c.glide,
-                 resp: c.resp,
-                 replica_listening_port: c.replica_listening_port,
-+                replica_ip_address: c.replica_ip_address.clone(),
-                 replica_node_id: c.replica_node_id.clone(),
-                 replica_run_id: c.replica_run_id.clone(),
-                 replica_takes_digest: c.replica_takes_digest,
-@@ -1365,6 +1370,7 @@ impl ClientRegistryInner {
-             glide: c.glide,
-             resp: c.resp,
-             replica_listening_port: c.replica_listening_port,
-+            replica_ip_address: c.replica_ip_address.clone(),
-             replica_node_id: c.replica_node_id.clone(),
-             replica_run_id: c.replica_run_id.clone(),
-             replica_takes_digest: c.replica_takes_digest,
+@@ -43,7 +43,7 @@ and why.
+ | `27-ratelimit-restarted` | #894 | envoyproxy/ratelimit's checks (`INCRBY` + `EXPIRE` on two keys, four commands in one write, 65 connections with 2 ms of the limiter's own time after each) beside 100 connections of pipelined `INCRBY` + `EXPIRE` pairs at 0, 50k and 100k commands a second, on a server restarted from its own snapshot of 100,000 keys (KiviDB keeps the replication backlog then: `repl_backlog_active` is kept in the raw data); of the 4 vCPUs the server on 0 and 2 (`--threads 2`), the checks on 1, the load on 3: checks a second and their p99, every row gated; recorded on a D4s_v5 (`results/pr-894-d4s_v5`). Needs a C compiler (`lib/ratelimit_load.c`). The issue's own shape, with the clients on CPUs of their own up to 300k, needs 8 CPUs: run the suite's load by hand as the PR describes |
+ | `24-snapshot-size` | #879 | `SAVE` of #879's dataset (`DEBUG POPULATE 6000000 k 150`) and of a collections mix (200,000 hashes of 10 fields, 50,000 each of sets, sorted sets and lists of 20), each twice: `-default` (the candidate as it starts, `rdbcompression no`) and `-yes` (the suite sets `CONFIG SET rdbcompression yes` on the candidate): the snapshot's size, the `SAVE` time (median of 3 after a warm-up) and the time a new server takes to load it (best of 2). Gates: `-yes` keeps 60 % of the size gain over v1.2.2 and #879's dataset within 1.5x of Redis's `dump.rdb`; `-default` within 1 % of v1.2.2's size; the save at most 2.5x v1.2.2's time, the load 1.5x |
+ | `25-centrifuge-scripts-publish` | #900 | centrifuge v0.40.1's history scripts with the arguments its broker sends (30-day meta TTL), whose 2-3 keys carry no hash tag (each runs alone, on the script-runner thread): `EVALSHA` of `broker_history_list.lua` and `broker_history_add_list.lua` from 16 connections (`scripts`, the `lua,tls` builds); `PUBLISH` to 1,000 channels nobody subscribes to, beside 4 idle subscribers, from 1 connection and from 8, pipeline 16 (`publish`): calls a second counted by the server; a round with any error reply, or a history list of the wrong length, fails the suite. Gates: 10 % and at most 1.05x worse than v1.2.2 in the same session (for now 1.08x for the 8-connection `PUBLISH`, where master is behind v1.2.2 with matching compilers; to go back to 1.05x when that gap is fixed) |
+-| `26-vector-sets-ann` | #627 | Vector sets on real embeddings (glove-100, and LAION image embeddings at 768 dimensions; 100,000 vectors, and 1,000,000 with `VSET_1M=1`), `Q8` on every server, cosine: `VADD` a second (pipelined, 4 clients), `used_memory` and RSS a vector, then `VSIM ... COUNT 10 EF <ef>` at the first EF whose recall@10 against exact results is at least 0.95 (matched recall, not matched parameters): queries a second and p99 at 1, 16 and 100 connections. Redis 8.10.2 measured the same way, and Garnet v2.2.13 (`$GARNET_SERVER`, `--enable-vector-set-preview`, a preview) in Redis's run, kept in `raw["garnet"]`, not in rows. Gates: `VADD` at least 10x Redis, bytes a vector at most 0.8x, recall at least 0.95, q/s within 25 % of recorded |
++| `26-vector-sets-ann` | #627 | Vector sets on real embeddings (glove-100, and Cohere's Wikipedia text embeddings at 768 dimensions; 100,000 vectors, and 1,000,000 with `VSET_1M=1`), `Q8` on every server, cosine: `VADD` a second (pipelined, 4 clients), `used_memory` and RSS a vector, then `VSIM ... COUNT 10 EF <ef>` at the first EF whose recall@10 against exact results is at least 0.95 (matched recall, not matched parameters): queries a second and p99 at 1, 16 and 100 connections. Redis 8.10.2 measured the same way, and Garnet v2.2.13 (`$GARNET_SERVER`, `--enable-vector-set-preview`, a preview) in Redis's run, kept in `raw["garnet"]`, not in rows. Gates: `VADD` at least 10x Redis, bytes a vector at most 0.8x, recall at least 0.95, q/s within 25 % of recorded |
+ | `28-ft-hnsw` | #760 | `FT.CREATE ... VECTOR HNSW` (384-d, COSINE, M 16, EF_CONSTRUCTION 200) and 50,000 random documents written by one client in pipelines of 1,000: documents a second until all are in the graph (FT.INFO `hnsw_backlog` 0); recall@10 against exact and one client's KNN q/s and p99 at `EF_RUNTIME 100`; RSS a document. `pipeline`: the candidate as it starts (`search-index-threads auto`: no helper on the D4s_v5, below 8 CPUs), build within 10 % and at most 1.05x slower than v1.2.2 in the same session. `pipeline-n3`: the candidate with `--search-index-threads 3` (`auto` on 8 CPUs), build within 10 %, 60 % of the gain over v1.2.2 and at most 1.5x Redis's time when `REGRESS_REDISEARCH_SO` points at the query engine module. Both: q/s within 10 %, recall within 2 %, RSS 5 %. `beside` (`--threads 2`, the server on CPUs 0 and 2, so `auto` starts no helper; memtier GET/SET on 1, the loading client and a KNN probe over 8 connections on 3; 20,000 documents, then five rounds of 20 s): GET/SET p99 beside the build and the probe's fastest connection's KNN p50 beside the ingest, each at most 2x v1.2.2's in the same session and
 ```
 
-**File**: `src/cluster/bus/heartbeat.rs` (modified, +82/-17)
+**File**: `benchmarks/1.3.0/regressions/lib/f32data.py` (added, +82/-0)
 ```diff
-@@ -17,6 +17,7 @@ use crate::cluster::bus::BusMessage;
- use crate::cluster::bus::dialer;
- use crate::cluster::node::{NodeFlags, NodeId, node_id_str};
- use crate::cpus::BuilderExt as _;
-+use crate::replication::{ReplState, ReplicaWanted, links_of_replicas};
- use std::sync::Arc;
- use std::sync::atomic::Ordering;
- use std::time::Duration;
-@@ -948,6 +949,22 @@ pub const MANUAL_FAILOVER_TIMEOUT: Duration = Duration::from_secs(5);
- /// until it knows: see `ClusterState::hold_writes_until_confirmed`.
- const MANUAL_FAILOVER_PAUSE: Duration = Duration::from_secs(10);
- 
-+/// The newest link of `replica_id`, matched as [`links_of_replicas`] does.
-+fn link_of_replica(
-+    repl_state: &ReplState,
-+    replica_id: &NodeId,
-+    ip: String,
-+    port: u16,
-+) -> Option<u64> {
-+    let wanted = ReplicaWanted {
-+        node_id: node_id_str(replica_id).to_string(),
-+        ips: vec![ip],
-+        ports: vec![port],
-+    };
-+    let found = links_of_replicas(&[wanted], &repl_state.replica_links());
-+    found[0].ids.iter().copied().max()
+@@ -0,0 +1,82 @@
++"""The 768-dimension text embeddings of suites 26 and 44 (`cohere768`).
++
++YoKONCy/Cohere-1M-wikipedia-768d on Hugging Face (Apache-2.0): 1,000,000
++embeddings of English Wikipedia passages made by Cohere's multilingual-22-12
++model, as headerless row-major float32 (`cohere_train.f32`), and 1,000 query
++vectors of the same kind (`cohere_test.f32`). The files are fetched at a fixed
++repository revision and every byte that is used is checked against a SHA-256
++pinned here:
++
++  - up to 100,000 vectors: the first 307,200,000 bytes of cohere_train.f32,
++    fetched with an HTTP range request (`PARTS`), 307 MB;
++  - more (the 1,000,000-vector configurations): the whole file, 3.07 GB;
++  - the queries: the whole of cohere_test.f32, 3 MB.
++
++The vectors are stored as they come (their norms are about 14, not 1); every
++server is given cosine distance, which does not depend on it.
++"""
++import hashlib
++import os
++import shutil
++import urllib.error
++import urllib.request
++
++REVISION = "25ad59fd88a30aec3370cbc4c46dcbfc1e19591f"
++BASE = "https://huggingface.co/datasets/YoKONCy/Cohere-1M-wikipedia-768d/resolve/" + REVISION
++DIM = 768
++TRAIN = "cohere_train.f32"
++TRAIN_SHA256 = "d4bd7224f525ff1722ef4a77d0437a01c5f2c624857ead009f0a9c0e8e167961"
++TEST = "cohere_test.f32"
++TEST_SHA256 = "03139cf22783b7bac9278264cfc515682a268ca14162e0c850618eebfb811ab3"
++# vectors in the prefix: SHA-256 of its first vectors * DIM * 4 bytes
++PARTS = {100_000: "dedeeb3ed5b475c4c34632f44e4802c5e8ed4e1106abe224b9c1b6021b8853a1"}
++URLS = (BASE + "/" + TRAIN, BASE + "/" + TEST)
++
++
++def _sha256(path):
++    h = hashlib.sha256()
++    with open(path, "rb") as f:
++        for block in iter(lambda: f.read(1 << 20), b""):
++            h.update(block)
++    return h.hexdigest()
++
++
++def _download(url, path, nbytes=None):
++    part = path + ".part"
++    headers = {"User-Agent": "kividb-regress"}
++    if nbytes is not None:
++        headers["Range"] = "bytes=0-%d" % (nbytes - 1)
++    req = urllib.request.Request(url, headers=headers)
++    try:
++        with urllib.request.urlopen(req, timeout=60) as r, open(part, "wb") as f:
++            shutil.copyfileobj(r, f, 1 << 20)
++    except (urllib.error.URLError, OSError) as e:
++        raise RuntimeError("dataset host does not answer: %s (%s)" % (url, e))
++    os.replace(part, path)
++
++
++def _file(directory, name, url, sha256, nbytes=None):
++    path = os.path.join(directory, name)
++    if not os.path.exists(path):
++        _download(url, path, nbytes)
++    got = _sha256(path)
++    if got != sha256:
++        raise RuntimeError("%s: SHA-256 %s, want %s (delete it to fetch it again)" % (path, got, sha256))
++    return path
++
++
++def load(directory, n, nq):
++    """(path of the vectors' file, n vectors, nq queries), numpy float32."""
++    import numpy as np
++    prefix = next((v for v in sorted(PARTS) if n <= v), None)
++    if prefix is not None:
++        path = _file(directory, "cohere_train.first%d.f32" % prefix, BASE + "/" + TRAIN,
++                     PARTS[prefix], prefix * DIM * 4)
++    else:
++        path = _file(directory, TRAIN, BASE + "/" + TRAIN, TRAIN_SHA256)
++        if n > 1_000_000:
++            raise RuntimeError("cohere768 holds 1,000,000 vectors, not %d" % n)
++    qpath = _file(directory, TEST, BASE + "/" + TEST, TEST_SHA256)
++    data = np.fromfile(path, dtype="<f4", count=n * DIM).reshape(n, DIM)
++    queries = np.fromfile(qpath, dtype="<f4", count=nq * DIM).reshape(nq, DIM)
++    return path, np.ascontiguousarray(data), np.ascontiguousarray(queries)
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/v1.3.0-cohere768-44-judge-d8s_v5/env.json` (added, +156/-0)
+```diff
+@@ -0,0 +1,156 @@
++{
++ "label": "v1.3.0-cohere768-44-judge-d8s_v5",
++ "date": "2026-12-23",
++ "vm": "Standard_D8s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 8,
++ "cpu_count": 8,
++ "calib_ms": 105.0,
++ "kernel": "7.0.0-1027-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "8ab0b5e57104c0b77e1320bcf9d559d1ac6f12f6",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "44-vector-sets-hnsw": 2021
++ },
++ "scale": "1",
++ "full": "1",
++ "only": "44",
++ "engines_selected": [
++  "v1_2_2",
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "glove100_100k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "cohere768_100k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "sift128_10k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "sift128_100k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "sift128_1m",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "sift128_100k_noquant",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "cohere768_100k_noquant",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "sift128_100k_default",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  }
++ ],
++ "engines": {
++  "v1_2_2": {
++   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.2.2/default/kividb",
++   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate": {
++   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.3.0/default/kividb",
++   "sha256": "ce0920200528678adf1aa79993e36cfdbf4b060ec41037495a7a49cc94672868",
++   "version": "kividb 1.3.0 (default build: no Lua, no TLS)",
++   "rustc": "1.100.1"
++  },
++  "redis": {
++   "path": "/home/ubuntu/.cache/kividb-regress/redis/redis-8.10.2/src/redis-server",
++   "sha256": "84d6c3b50da5b0ddb098d948f8aced10d0aac5d1ac970e780c0c10ed8af841c3",
++   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=1ff820f2eaecc261",
++   "rustc": null
++  },
++  "v1_2_2_full": {
++   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.2.2/full/kividb",
++   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate_full": {
++   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.3.0/full/kividb",
++   "sha256": "c7af8f389216909871603bc931b599e746d437acd2dcad22b49b8ddc78ca976c",
++   "version": "kividb 1.3.0 (full build: Lua, TLS)",
++   "rustc": "1.100.1"
++  }
++ },
++ "skipped_configs": [],
++ "rustc_override": false,
++ "allow_vm_change": false,
++ "redis_source_sha256": "b9ffee226b5eecdba98a679260dad764b2a4ebd90dce4ad5ac9e9f3eef9c02b3",
++ "needs_more_cpus": {},
++ "ran_below_min_cpus": {},
++ "suite_min_cpus": {
++  "44-vector-sets-hnsw": 8
++ },
++ "min_cpus_only": false,
++ "run_failed": false,
++ "ci_image": {
++  "image_reference": {
++   "id": "",
++   "offer": "ubuntu-24_04-lts",
++   "publisher": "Canonical",
++   "sku": "server",
++   "version": "latest"
++  },
++  "os": "Ubuntu 24.04.5 LTS",
++  "kernel": "7.0.0-1027-azure",
++  "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39"
++ }
 +}
-+
- /// The master's side of `CLUSTER FAILOVER`: stop accepting writes, and tell
- /// the replica how far it has to read to have everything.
- ///
-@@ -1010,21 +1027,9 @@ pub(crate) async fn answer_mfstart(
-         let _ = barrier_rx.await;
-     }
- 
--    // Find this replica's replication link. The master lists a replica by the
--    // IP its connection came from and the port it announced; the cluster
--    // knows it by the address it advertises. Those agree on the port, and
--    // usually on the IP — but not behind NAT or an announce address, so an
--    // exact match is preferred and a port match accepted.
--    let target = {
--        let peers: Vec<(u64, String, u16)> = repl_state.replica_peers.lock().clone();
--        let progress = repl_state.replica_progress.lock();
--        let same_port = || peers.iter().filter(|(_, _, port)| *port == replica_addr.1);
--        same_port()
--            .find(|(_, ip, _)| *ip == replica_addr.0)
--            .or_else(|| same_port().next())
--            .and_then(|(id, _, _)| progress.get(id))
--            .map(|p| p.base + p.sent.load(Ordering::Relaxed))
--    };
-+    let target = link_of_replica(repl_state, &replica_id, replica_addr.0, replica_addr.1)
-+        .and_then(|link| repl_state.replica(link))
-+        .map(|p| p.base + p.sent.load(Ordering::Relaxed));
-     let Some(target_offset) = target else {
-         // The replica is not attached; there is nothing to hand over.
-         if !already_held {
-@@ -1340,8 +1345,10 @@ fn now_ms_local() -> u64 {
- 
- #[cfg(test)]
- mod tests {
--    use super::{Answer, data_too_old, stand_refusal, still_owner};
--    use crate::cluster::node::{NODE_ID_ZERO, NodeId};
-+    use super::{Answer, data_too_old, link_of_replica, stand_refusal, still_owner};
-+    use crate::cluster::node::{NODE_ID_ZERO, NodeId, node_id_str};
-+    use crate::replication::{HubMsg, ReplState, start_hub};
-+    use std::sync::Arc;
- 
-     fn id(n: u8) -> NodeId {
-         let mut id = NODE_ID_ZERO;
-@@ -1447,4 +1454,62 @@ mod tests {
-         // Factor 0 lets such a replica stand, as in Redis.
-         assert_eq!(stand_refusal(false, 0, now, timeout, ping, 0), None);
-     }
-+
-+    fn attach(state: &ReplState, link: u64, node: Option<u8>, ip: &str) {
-+        state.note_replica_node_id(link, node.map(|n| node_id_str(&id(n)).to_string()));
-+        state.register_replica(link, ip.to_string(), 7001, 0);
-+    }
-+
-+    fn link_of(state: &ReplState, node: u8) -> Option<u64> {
-+        link_of_replica(state, &id(node), format!("10.0.0.{node}"), 7001)
-+    }
-+
-+    #[tokio::test]
-+    async fn a_manual_failover_finds_a_replicas_link_by_its_node_id() {
-+        for order in [[11, 12], [12, 11]] {
-+            let state = Arc::new(ReplState::new_master());
-+            let hub = start_hub(Arc::clone(&state));
-+            for link in order {
-+                match link {
-+                    11 => attach(&state, 11, Some(1), "203.0.113.1"),
-+                    _ => attach(&state, 12, Some(2), "10.0.0.1"),
-+                }
-+            }
-+            assert_eq!(link_of(&state, 1), Some(11), "{order:?}");
-+            assert_eq!(link_of(&state, 2), Some(12), "{order:?}");
-+            assert_eq!(link_of(&state, 3), None, "{order:?}");
-+
-+            hub.send(HubMsg::Deregister(11)).unwrap();
-+            let (done, settled) = tokio::sync::oneshot::channel();
-+            hub.send(HubMsg::Barrier(done)).unwrap();
-+            settled.await.unwrap();
-+            assert_eq!(link_of(&state, 1), None, "{order:?}");
-+            assert_eq!(link_of(&state, 2), Some(12), "{order:?}");
-+        }
-+        // A reconnected replica reads only its newest link, whichever registered first.
-+        let state = ReplState::new_master();
-+        attach(&state, 22, Some(1), "203.0.113.1");
-+        attach(&state, 21, Some(1), "203.0.113.1");
-+        assert_eq!(link_of(&state, 1), Some(22));
-+    }
-+
-+    #[test]
-+    fn a_manual_failover_finds_a_link_without_a_node_id_
+\ No newline at end of file
 ```
 
-**File**: `src/commands/server.rs` (modified, +30/-1)
+**File**: `benchmarks/1.3.0/regressions/results/v1.3.0-cohere768-44-judge-d8s_v5/summary.md` (added, +144/-0)
 ```diff
-@@ -119,6 +119,8 @@ fn replication_and_cluster_config(ctx: &Ctx) -> Vec<(&'static str, String)> {
-             "replica-announced",
-             yes_no(rs.replica_announced.load(Relaxed)),
-         ),
-+        ("replica-announce-ip", rs.replica_announce_ip()),
-+        ("slave-announce-ip", rs.replica_announce_ip()),
-         (
-             "replica-full-sync-guard",
-             rs.full_sync_guard().as_str().to_string(),
-@@ -945,6 +947,11 @@ fn config_set_one(ctx: &mut Ctx, param: &str, value: &str, restoring: bool) -> V
-                 }
-                 _ => Some(resp_error("ERR argument must be 'yes' or 'no'")),
-             },
-+            // Takes effect at the next handshake, as in Redis; the current link stays.
-+            "replica-announce-ip" | "slave-announce-ip" => {
-+                ctx.repl_state.set_replica_announce_ip(value);
-+                Some(resp_simple("OK"))
-+            }
-             "repl-timeout" => match value.parse::<u64>() {
-                 Ok(v) if v >= 1 => {
-                     ctx.repl_state
-@@ -6519,7 +6526,8 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
-             // Replica sends: REPLCONF listening-port <port>
-             //                REPLCONF capa psync2
-             //                REPLCONF ACK <offset>  (periodic heartbeat)
--            // We accept all subcommands and respond OK. ACKs are read off the
-+            // We accept all subcommands and respond OK, except an
-+            // `ip-address` too long or not fit for `INFO`. ACKs are read off the
-             // replica link itself once the connection has been handed over.
-             // A replica in its handshake from here on: `timeout` leaves it
-             // alone (`ClientRegistry::close_idle`).
-@@ -6537,6 +6545,27 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
-                         info.replica_listening_port = port;
-                     });
-                 }
-+                if cmd[i].eq_ignore_ascii_case(b"ip-address") {
-+                    let ip = cmd[i + 1];
-+                    if ip.len() >= 256 {
-+                        return Some(resp_error(&format!(
-+                            "ERR REPLCONF ip-address provided by replica instance is too long: \
-+                             {} bytes",
-+                            ip.len()
-+                        )));
-+                    }
-+                    let ip = String::from_utf8_lossy(ip).into_owned();
-+                    // Redis takes these, but they would break the `slaveN` line of `INFO`.
-+                    if ip.contains(|c: char| c == ',' || c.is_control()) {
-+                        return Some(resp_error(
-+                            "ERR REPLCONF ip-address provided by replica instance contains a \
-+                             comma or a control character",
-+                        ));
-+                    }
-+                    ctx.client_registry.update(ctx.client_id, |info| {
-+                        info.replica_ip_address = ip;
-+                    });
-+                }
-                 // A cluster replica's node id: its link is told apart by it
-                 // (`replication::links_of_replicas`).
-                 if cmd[i].eq_ignore_ascii_case(b"node-id")
+@@ -0,0 +1,144 @@
++# Regression suite: v1.3.0-cohere768-44-judge-d8s_v5
++
++Verdict: **ok**
++
++- WARN: candidate was built by rustc 1.100.1 and v1_2_2 by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
++- WARN: candidate_full was built by rustc 1.100.1 and v1_2_2_full by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
++
++- Machine: Standard_D8s_v5, 8 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1027-azure, glibc 2.39
++- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
++- calibration (indicative only): 105.0 ms for a fixed sha256 loop, 8 cores
++- Client: Python 3.12.3, redis-py 5.2.1
++- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
++- candidate: `kividb 1.3.0 (default build: no Lua, no TLS)`, sha256 `ce0920200528678adf1aa79993e36cfdbf4b060ec41037495a7a49cc94672868`, rustc 1.100.1
++- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=1ff820f2eaecc261`, sha256 `84d6c3b50da5b0ddb098d948f8aced10d0aac5d1ac970e780c0c10ed8af841c3`
++- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
++- candidate_full: `kividb 1.3.0 (full build: Lua, TLS)`, sha256 `c7af8f389216909871603bc931b599e746d437acd2dcad22b49b8ddc78ca976c`, rustc 1.100.1
++- candidate commit: `8ab0b5e57104c0b77e1320bcf9d559d1ac6f12f6`
++- date: 2026-12-23; FULL=1, SCALE=1
++- run time: 44-vector-sets-hnsw 2021s
++
++Host speed (this host vs the recorded one; 1.00 = same, below 1 = slower), from v1.2.2 measured in both sessions: global 1.01x over 40 metrics
++- 44-vector-sets-hnsw/cohere768_100k: 1.00x (5 metrics)
++- 44-vector-sets-hnsw/cohere768_100k_noquant: 1.00x (5 metrics)
++- 44-vector-sets-hnsw/glove100_100k: 1.04x (5 metrics)
++- 44-vector-sets-hnsw/sift128_100k: 1.05x (5 metrics)
++- 44-vector-sets-hnsw/sift128_100k_default: 1.03x (5 metrics)
++- 44-vector-sets-hnsw/sift128_100k_noquant: 1.02x (5 metrics)
++- 44-vector-sets-hnsw/sift128_10k: 0.99x (5 metrics)
++- 44-vector-sets-hnsw/sift128_1m: 1.01x (5 metrics)
++- recorded on Standard_D8s_v5 / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz: 1.01x (40 metrics)
++
++## 44-vector-sets-hnsw
++
++| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
++|---|---|---|---:|---:|---:|---:|---|---|
++| cohere768_100k | bytes_per_vector | B | 3,168 | 1,254 | 1,525 | 1,253 | rel: <= 1,316 (5% over 1,253)<br>vs_redis: 0.82x Redis <= 1x | pass<br>pass |
++| cohere768_100k | graph_ready_s | s | 0.0001 | 0.313 | 0.0001 | 0.313 | info | info |
++| cohere768_100k | recall_at_10 | ratio | 1 | 0.947 | 0.938 | 0.947 | rel: >= 0.928 (2% under 0.947)<br>vs_redis: 0.99x Redis <= 1.0101x | pass<br>pass |
++| cohere768_100k | vadd_per_s | VADD/s | 144,240 | 11,082 | 1,602 | 11,269 | rel: >= 10,142 (10% under 11,269, host speed 1.00x (group)) | pass |
++| cohere768_100k | vsim_p50_ms_c1 | ms | 37.59 | 0.442 | 0.738 | 0.432 | info | info |
++| cohere768_100k | vsim_p50_ms_c50 | ms | 484.8 | 4.72 | 7.93 | 4.56 | info | info |
++| cohere768_100k | vsim_p50_ms_c8 | ms | 78.33 | 0.798 | 1.3 | 0.778 | info | info |
++| cohere768_100k | vsim_p99_ms_c1 | ms | 39.85 | 0.649 | 1.3 | 0.691 | info | info |
++| cohere768_100k | vsim_p99_ms_c50 | ms | 537.5 | 5.44 | 14.13 | 5.63 | info | info |
++| cohere768_100k | vsim_p99_ms_c8 | ms | 122.8 | 1.34 | 2.62 | 1.27 | info | info |
++| cohere768_100k | vsim_qps_c1 | q/s | 26.52 | 2,223 | 1,315 | 2,259 | rel: >= 1,920 (15% under 2,259, host speed 1.00x (group))<br>vs_redis: 0.59x Redis <= 1.2x | pass<br>pass |
++| cohere768_100k | vsim_qps_c50 | q/s | 100.9 | 10,781 | 6,164 | 10,842 | rel: >= 9,215 (15% under 10,842, host speed 1.00x (group))<br>vs_redis: 0.57x Redis <= 1.15x | pass<br>pass |
++| cohere768_100k | vsim_qps_c8 | q/s | 101.7 | 9,349 | 5,582 | 9,692 | rel: >= 8,238 (15% under 9,692, host speed 1.00x (group))<br>vs_redis: 0.60x Redis <= 1.15x | pass<br>pass |
++| cohere768_100k_noquant | bytes_per_vector | B | 3,168 | 3,564 | 3,829 | 3,564 | rel: <= 3,743 (5% over 3,564)<br>vs_redis: 0.93x Redis <= 1x | pass<br>pass |
++| cohere768_100k_noquant | graph_ready_s | s | 0.0001 | 0.888 | 0.0001 | 0.879 | info | info |
++| cohere768_100k_noquant | recall_at_10 | ratio | 1 | 0.98 | 0.974 | 0.983 | rel: >= 0.963 (2% under 0.983)<br>vs_redis: 0.99x Redis <= 1.0101x | pass<br>pass |
++| cohere768_100k_noquant | vadd_per_s | VADD/s | 134,025 | 4,335 | 809.5 | 4,328 | rel: >= 3,896 (10% under 4,328, host speed 1.00x (group)) | pass |
++| cohere768_100k_noquant | vsim_p50_ms_c1 | ms | 39.25 | 0.849 | 1.01 | 0.929 | info | info |
++| cohere768_100k_noquant | vsim_p50_ms_c50 | ms | 505.9 | 10.35 | 11.22 | 9.94 | info | info |
++| cohere768_100k_noquant | vsim_p50_ms_c8 | ms | 79.90 | 1.64 | 1.87 | 1.71 | info | info |
++| coh
 ```
 
-**File**: `src/config.rs` (modified, +27/-4)
+**File**: `benchmarks/1.3.0/regressions/results/v1.3.0-cohere768-44-record-d8s_v5/env.json` (added, +156/-0)
 ```diff
-@@ -382,6 +382,12 @@ pub struct Config {
-     #[arg(long, default_value_t = 0)]
-     pub replica_announced_port: u16,
- 
-+    /// This replica's announced address (for REPLCONF ip-address), listed by
-+    /// the master in `INFO replication` and `ROLE`. Empty = the address it
-+    /// connects from.
-+    #[arg(long, alias = "slave-announce-ip", default_value = "")]
-+    pub replica_announce_ip: String,
-+
-     /// Where this replica stands when Sentinel picks one to promote (Redis
-     /// `replica-priority`, reported as `slave_priority` by `INFO
-     /// replication`): a lower one goes first, and 0 is never promoted.
-@@ -833,6 +839,7 @@ impl Default for Config {
-             io_model: IoModel::default(),
-             replicaof: None,
-             replica_announced_port: 0,
-+            replica_announce_ip: String::new(),
-             replica_priority: 100,
-             replica_announced: true,
-             requirepass: "".into(),
-@@ -999,6 +1006,7 @@ impl Config {
-             io_model: IoModel::Tokio,
-             replicaof: None,
-             replica_announced_port: 0,
-+            replica_announce_ip: String::new(),
-             replica_priority: 100,
-             replica_announced: true,
-             requirepass: "".to_string(),
-@@ -1350,13 +1358,16 @@ impl Config {
-     pub fn with_values(&self, values: &[(String, String)]) -> Config {
-         let mut config = self.clone();
-         for (name, value) in values {
--            // A password or a user name is taken whole, spaces, quotes and
--            // all; empty unsets it.
-+            // A password, a user name or an announced replica address is
-+            // taken whole, spaces, quotes and all; empty unsets it.
-             let secret = match name.to_ascii_lowercase().as_str() {
-                 "requirepass" => Some(&mut config.requirepass),
-                 "masterauth" | "primaryauth" => Some(&mut config.masterauth),
-                 "masteruser" | "primaryuser" => Some(&mut config.masteruser),
-                 "cluster-bus-secret" => Some(&mut config.cluster_bus_secret),
-+                "replica-announce-ip" | "slave-announce-ip" => {
-+                    Some(&mut config.replica_announce_ip)
-+                }
-                 _ => None,
-             };
-             if let Some(field) = secret {
-@@ -1779,6 +1790,12 @@ impl Config {
-                 self.replica_announced_port
-             ));
-         }
-+        if !self.replica_announce_ip.is_empty() {
-+            out.push_str(&format!(
-+                "replica-announce-ip {}\n",
-+                quote(&self.replica_announce_ip)
-+            ));
-+        }
-         // Read on every start, so kept as the file had it.
-         if !self.preload_file.is_empty() {
-             out.push_str(&format!("preload-file {}\n", quote(&self.preload_file)));
-@@ -2324,6 +2341,9 @@ impl Config {
-             "replica-announced-port" | "replica-announce-port" | "slave-announce-port" => {
-                 set!(replica_announced_port, number(key, one()?)?)
-             }
-+            "replica-announce-ip" | "slave-announce-ip" => {
-+                set!(replica_announce_ip, one()?.to_string())
-+            }
-             "replica-priority" | "slave-priority" => {
-                 let priority: u32 = number(key, one()?)?;
-                 if priority > i32::MAX as u32 {
-@@ -3535,8 +3555,8 @@ mod config_file_tests {
-             repl-backlog-size 1mb\nrepl-backlog-ttl 1\nrepl-diskless-load swapdb\n\
-             hll-write-format redis\n\
-             replica-full-sync-guard off\nreplica-full-sync-guard-ratio 1\n\
--            replica-announced-port 1\nreplica-priority 1\nreplica-announced no\n\
--            replicaof h 1\nstream-idmp-duration 1\n\
-+            replica-announced-port 1\nreplica-announce-ip a\nreplica-priority 1\n\
-+            replica-announced no\nreplicaof h 1\nstream-idmp-duration 1\n\
-             stream-idmp-maxsize 1\nbackupdirname b\nbackup-sealed-ttl 1\npreload-file f\n\
-             tls-port 1\ntls-cert-file f\ntls-key-file f\ntls-ca-cert-file f\n\
-             tls-cluster no\ntls-replication no\ntls-client-cert-file f\ntls-client-key-file f\n\
-@@ -3631,6 +3651,7 @@ mod config_file_tests {
-             dir: tmp.path().join("data dir").to_string_lossy().into_owned(),
-             io_model: IoModel::Tokio,
-             replica_announced_port: 7100,
-+            replica_announce_ip: "10.9.8.7".into(),
-             preload_file: "/backups/seed.kdb".into(),
-             tls_port: 6390,
-             tls_cert_file: "/etc/kividb/server.crt".into(),
-@@ -3651,6 +3672,7 @@ mod config_file_tests {
-         assert_eq!(back.dir, config.dir, "{written}");
-         assert_eq!(back.io_model, IoModel::Tokio, "{written}");
-         assert_eq!(back.replica_announced_port, 7100, "{written}");
-+        assert_eq!(back.replica_announce_ip, "10.9.8.7", "{written}");
-         assert_eq!(back.preload_file, config.preload_file, "{written}");
-         assert_eq!(back.tls_port, 6390, "{written}");
-         assert_
+@@ -0,0 +1,156 @@
++{
++ "label": "v1.3.0-cohere768-44-record-d8s_v5",
++ "date": "2026-12-23",
++ "vm": "Standard_D8s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 8,
++ "cpu_count": 8,
++ "calib_ms": 110.2,
++ "kernel": "7.0.0-1027-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "8ab0b5e57104c0b77e1320bcf9d559d1ac6f12f6",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "44-vector-sets-hnsw": 2042
++ },
++ "scale": "1",
++ "full": "1",
++ "only": "44",
++ "engines_selected": [
++  "v1_2_2",
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "glove100_100k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "cohere768_100k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "sift128_10k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "sift128_100k",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "sift128_1m",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "sift128_100k_noquant",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "cohere768_100k_noquant",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "44-vector-sets-hnsw",
++   "config": "sift128_100k_default",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  }
++ ],
++ "engines": {
++  "v1_2_2": {
++   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.2.2/default/kividb",
++   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate": {
++   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.3.0/default/kividb",
++   "sha256": "ce0920200528678adf1aa79993e36cfdbf4b060ec41037495a7a49cc94672868",
++   "version": "kividb 1.3.0 (default build: no Lua, no TLS)",
++   "rustc": "1.100.1"
++  },
++  "redis": {
++   "path": "/home/ubuntu/.cache/kividb-regress/redis/redis-8.10.2/src/redis-server",
++   "sha256": "84d6c3b50da5b0ddb098d948f8aced10d0aac5d1ac970e780c0c10ed8af841c3",
++   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=1ff820f2eaecc261",
++   "rustc": null
++  },
++  "v1_2_2_full": {
++   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.2.2/full/kividb",
++   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
++   "version": "kividb 1.2.2",
++   "rustc": "1.100.0"
++  },
++  "candidate_full": {
++   "path": "/home/ubuntu/.cache/kividb-regress/releases/v1.3.0/full/kividb",
++   "sha256": "c7af8f389216909871603bc931b599e746d437acd2dcad22b49b8ddc78ca976c",
++   "version": "kividb 1.3.0 (full build: Lua, TLS)",
++   "rustc": "1.100.1"
++  }
++ },
++ "skipped_configs": [],
++ "rustc_override": false,
++ "allow_vm_change": false,
++ "redis_source_sha256": "b9ffee226b5eecdba98a679260dad764b2a4ebd90dce4ad5ac9e9f3eef9c02b3",
++ "needs_more_cpus": {},
++ "ran_below_min_cpus": {},
++ "suite_min_cpus": {
++  "44-vector-sets-hnsw": 8
++ },
++ "min_cpus_only": false,
++ "run_failed": false,
++ "ci_image": {
++  "image_reference": {
++   "id": "",
++   "offer": "ubuntu-24_04-lts",
++   "publisher": "Canonical",
++   "sku": "server",
++   "version": "latest"
++  },
++  "os": "Ubuntu 24.04.5 LTS",
++  "kernel": "7.0.0-1027-azure",
++  "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39"
++ }
++}
+\ No newline at end of file
 ```
 
-**File**: `src/replication/mod.rs` (modified, +31/-16)
+**File**: `benchmarks/1.3.0/regressions/results/v1.3.0-cohere768-44-record-d8s_v5/summary.md` (added, +142/-0)
 ```diff
-@@ -220,6 +220,8 @@ pub struct ReplState {
-     /// promoted, and `replica_announced`).
-     pub replica_priority: AtomicU32,
-     pub replica_announced: AtomicBool,
-+    /// `replica-announce-ip`, sent to the master with `REPLCONF ip-address`.
-+    replica_announce_ip: RwLock<String>,
-     /// Set by a shutdown once no command runs: nothing more goes into the
-     /// write stream, not even the replica `PING` or a key that expires. See
-     /// [`end_stream_for_shutdown`].
-@@ -855,6 +857,7 @@ impl ReplState {
-             shutdown_timeout_secs: AtomicU64::new(10),
-             replica_priority: AtomicU32::new(100),
-             replica_announced: AtomicBool::new(true),
-+            replica_announce_ip: RwLock::new(String::new()),
-             stream_closed: AtomicBool::new(false),
-             hll_write_redis: AtomicBool::new(false),
-             min_replicas_to_write: AtomicU32::new(0),
-@@ -1254,6 +1257,21 @@ impl ReplState {
-             .collect()
-     }
- 
-+    /// The replica links attached now, for [`links_of_replicas`].
-+    pub fn replica_links(&self) -> Vec<LinkSeen> {
-+        let ids = self.replica_node_ids.lock();
-+        self.replica_peers
-+            .lock()
-+            .iter()
-+            .map(|(id, ip, port)| LinkSeen {
-+                id: *id,
-+                ip: ip.clone(),
-+                port: *port,
-+                node_id: ids.get(id).cloned(),
-+            })
-+            .collect()
-+    }
+@@ -0,0 +1,142 @@
++# Regression suite: v1.3.0-cohere768-44-record-d8s_v5
 +
-     /// On a thread that may block (off the runtime, holding no gate or
-     /// lock): wait until each replica in `required` has a link to this
-     /// master, online, that has acknowledged everything written before now,
-@@ -1275,19 +1293,6 @@ impl ReplState {
-         deadline: std::time::Instant,
-     ) -> Result<(), ReplicaBehind> {
-         let pause = || std::thread::sleep(std::time::Duration::from_millis(1));
--        let seen_links = || -> Vec<LinkSeen> {
--            let ids = self.replica_node_ids.lock();
--            self.replica_peers
--                .lock()
--                .iter()
--                .map(|(id, ip, port)| LinkSeen {
--                    id: *id,
--                    ip: ip.clone(),
--                    port: *port,
--                    node_id: ids.get(id).cloned(),
--                })
--                .collect()
--        };
-         let attached_from = |links: &[LinkSeen]| {
-             links
-                 .iter()
-@@ -1312,7 +1317,7 @@ impl ReplState {
-                         return Err(ReplicaBehind {
-                             index: 0,
-                             linked: None,
--                            attached_from: attached_from(&seen_links()),
-+                            attached_from: attached_from(&self.replica_links()),
-                         });
-                     }
-                     pause();
-@@ -1323,7 +1328,7 @@ impl ReplState {
-         let mut targets: std::collections::HashMap<u64, (Arc<ReplicaProgress>, u64)> =
-             std::collections::HashMap::new();
-         loop {
--            let mut links = seen_links();
-+            let mut links = self.replica_links();
-             {
-                 let live = self.replica_progress.lock();
-                 targets.retain(|id, _| live.contains_key(id));
-@@ -1353,7 +1358,7 @@ impl ReplState {
-                 return Err(ReplicaBehind {
-                     index,
-                     linked: Some(!of[index].ids.is_empty()),
--                    attached_from: attached_from(&seen_links()),
-+                    attached_from: attached_from(&self.replica_links()),
-                 });
-             }
-             pause();
-@@ -1540,6 +1545,15 @@ impl ReplState {
-         *self.requirepass.write() = password.to_string();
-     }
- 
-+    /// The current `replica-announce-ip` (empty: none).
-+    pub fn replica_announce_ip(&self) -> String {
-+        self.replica_announce_ip.read().clone()
-+    }
++Verdict: **ok**
 +
-+    pub fn set_replica_announce_ip(&self, ip: &str) {
-+        *self.replica_announce_ip.write() = ip.to_string();
-+    }
++- WARN: candidate was built by rustc 1.100.1 and v1_2_2 by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
++- WARN: candidate_full was built by rustc 1.100.1 and v1_2_2_full by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
 +
-     /// A master-role state carrying the replication settings from `config`.
-     pub fn from_config(config: &crate::config::Config) -> Self {
-         let state = Self::new_master();
-@@ -1574,6 +1588,7 @@ impl ReplState {
-         state.set_master_user(&config.masteruser);
-         state.set_master_auth(&config.masterauth);
-         state.set_requirepass(&config.requirepass);
-+        state.set_replica_announce_ip(&config.replica_announce_ip);
-         state
-             .backlog_size
-             .store(config.repl_backlog_size, Ordering::Relaxed);
++- Machine: Standard_D8s_v5, 8 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1027-azure, glibc 2.39
++- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
++- calibration (indicative only): 110.2 ms for a fixed sha256 loop, 8 cores
++- Client: Python 3.12.3, redis-py 5.2.1
++- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
++- candidate: `kividb 1.3.0 (default build: no Lua, no TLS)`, sha256 `ce0920200528678adf1aa79993e36cfdbf4b060ec41037495a7a49cc94672868`, rustc 1.100.1
++- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=1ff820f2eaecc261`, sha256 `84d6c3b50da5b0ddb098d948f8aced10d0aac5d1ac970e780c0c10ed8af841c3`
++- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
++- candidate_full: `kividb 1.3.0 (full build: Lua, TLS)`, sha256 `c7af8f389216909871603bc931b599e746d437acd2dcad22b49b8ddc78ca976c`, rustc 1.100.1
++- candidate commit: `8ab0b5e57104c0b77e1320bcf9d559d1ac6f12f6`
++- date: 2026-12-23; FULL=1, SCALE=1
++- run time: 44-vector-sets-hnsw 2042s
++
++Host speed (this host vs the recorded one; 1.00 = same, below 1 = slower), from v1.2.2 measured in both sessions: global 1.00x over 30 metrics
++- 44-vector-sets-hnsw/glove100_100k: 1.08x (5 metrics)
++- 44-vector-sets-hnsw/sift128_100k: 1.05x (5 metrics)
++- 44-vector-sets-hnsw/sift128_100k_default: 1.02x (5 metrics)
++- 44-vector-sets-hnsw/sift128_100k_noquant: 1.00x (5 metrics)
++- 44-vector-sets-hnsw/sift128_10k: 1.00x (5 metrics)
++- 44-vector-sets-hnsw/sift128_1m: 1.01x (5 metrics)
++- recorded on Standard_D8s_v5 / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz: 1.00x (30 metrics)
++
++## 44-vector-sets-hnsw
++
++| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
++|---|---|---|---:|---:|---:|---:|---|---|
++| cohere768_100k | bytes_per_vector | B | 3,168 | 1,253 | 1,525 | - | rel: rel 5%: nothing recorded<br>vs_redis: 0.82x Redis <= 1x | new<br>pass |
++| cohere768_100k | graph_ready_s | s | 0.0001 | 0.313 | 0.0001 | - | info | info |
++| cohere768_100k | recall_at_10 | ratio | 1 | 0.947 | 0.939 | - | rel: rel 2%: nothing recorded<br>vs_redis: 0.99x Redis <= 1.0101x | new<br>pass |
++| cohere768_100k | vadd_per_s | VADD/s | 148,365 | 11,269 | 1,592 | - | rel: rel 10%: nothing recorded | new |
++| cohere768_100k | vsim_p50_ms_c1 | ms | 39.12 | 0.432 | 0.747 | - | info | info |
++| cohere768_100k | vsim_p50_ms_c50 | ms | 496.0 | 4.56 | 7.86 | - | info | info |
++| cohere768_100k | vsim_p50_ms_c8 | ms | 77.91 | 0.778 | 1.3 | - | info | info |
++| cohere768_100k | vsim_p99_ms_c1 | ms | 41.60 | 0.691 | 1.34 | - | info | info |
++| cohere768_100k | vsim_p99_ms_c50 | ms | 1,065 | 5.63 | 13.87 | - | info | info |
++| cohere768_100k | vsim_p99_ms_c8 | ms | 82.69 | 1.27 | 2.64 | - | info | info |
++| cohere768_100k | vsim_qps_c1 | q/s | 25.43 | 2,259 | 1,299 | - | rel: rel 15%: nothing recorded<br>vs_redis: 0.57x Redis <= 1.2x | new<br>pass |
++| cohere768_100k | vsim_qps_c50 | q/s | 100.1 | 10,842 | 6,205 | - | rel: rel 15%: nothing recorded<br>vs_redis: 0.57x Redis <= 1.15x | new<br>pass |
++| cohere768_100k | vsim_qps_c8 | q/s | 102.2 | 9,692 | 5,601 | - | rel: rel 15%: nothing recorded<br>vs_redis: 0.58x Redis <= 1.15x | new<br>pass |
++| cohere768_100k_noquant | bytes_per_vector | B | 3,168 | 3,564 | 3,829 | - | rel: rel 5%: nothing recorded<br>vs_redis: 0.93x Redis <= 1x | new<br>pass |
++| cohere768_100k_noquant | graph_ready_s | s | 0.0001 | 0.879 | 0.0001 | - | info | info |
++| cohere768_100k_noquant | recall_at_10 | ratio | 1 | 0.983 | 0.973 | - | rel: rel 2%: nothing recorded<br>vs_redis: 0.99x Redis <= 1.0101x | new<br>pass |
++| cohere768_100k_noquant | vadd_per_s | VADD/s | 133,558 | 4,328 | 837.7 | - | rel: rel 10%: nothing recorded | new |
++| cohere768_100k_noquant | vsim_p50_ms_c1 | ms | 37.67 | 0.929 | 1.01 | - | info | info |
++| cohere768_100k_noquant | vsim_p50_ms_c50 | ms | 515.4 | 9.94 | 11.15 | - | info | info |
++| cohere768_100k_noquant | vsim_p50_ms_c8 | ms | 78.75 | 1.71 | 1.86 | - | info | info |
++| cohere768_100k_noquant | vsim_p99_ms_c1 | ms | 40.03 | 1.34 | 1.72 | - | info | info |
++| cohere768_100k_noquant | vsim_p99_ms_c50 | ms | 553.8 | 11.27 | 20.14 | - | info | info |
++| cohere768_100k_noquant | vsim_p99_ms_c8 | ms | 124.4 | 2.96 | 3.59 | - | info | info |
++| cohere768_100k_noquant | vsim_qps_c1 | q/s | 26.42 | 1,073 | 969.2 | - | rel
+```
+
+**File**: `benchmarks/1.3.0/regressions/results/v1.3.0-cohere768-judge-d4s_v5/summary.md` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++# Regression suite: v1.3.0-cohere768-judge-d4s_v5
++
++Verdict: **ok**
++
++- WARN: candidate was built by rustc 1.100.1 and v1_2_2 by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
++- WARN: candidate_full was built by rustc 1.100.1 and v1_2_2_full by rustc 1.100.0: a newer compiler may account for part of a difference against v1.2.2
++
++- Machine: Standard_D4s_v5, 4 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1027-azure, glibc 2.39
++- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
++- calibration (indicative only): 110.0 ms for a fixed sha256 loop, 4 cores
++- Client: Python 3.12.3, redis-py 5.2.1
++- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
++- candidate: `kividb 1.3.0 (default build: no Lua, no TLS)`, sha256 `ce0920200528678adf1aa79993e36cfdbf4b060ec41037495a7a49cc94672868`, rustc 1.100.1
++- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=7f398dfd989bdfca`, sha256 `c08dfee9be503dff63c8f2d67b7a5b28e248f66ebe4d0d7c462f2a3a2c1ec6b5`
++- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
++- candidate_full: `kividb 1.3.0 (full build: Lua, TLS)`, sha256 `c7af8f389216909871603bc931b599e746d437acd2dcad22b49b8ddc78ca976c`, rustc 1.100.1
++- candidate commit: `8ab0b5e57104c0b77e1320bcf9d559d1ac6f12f6`
++- date: 2026-12-23; FULL=0, SCALE=1
++- run time: 26-vector-sets-ann 592s
++
++Host speed (this host vs the recorded one; 1.00 = same, below 1 = slower), from v1.2.2 measured in both sessions: global 0.98x over 8 metrics
++- 26-vector-sets-ann/cohere768_100k: 0.95x (4 metrics)
++- 26-vector-sets-ann/glove100_100k: 0.99x (4 metrics)
++- recorded on Standard_D4s_v5 / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz: 0.98x (8 metrics)
++
++## 26-vector-sets-ann
++
++| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
++|---|---|---|---:|---:|---:|---:|---|---|
++| cohere768_100k | bytes_per_vector | B | 3,168 | 1,251 | 1,525 | 1,252 | rel: <= 1,315 (5% over 1,252)<br>vs_redis: 0.82x Redis <= 1x | pass<br>pass |
++| cohere768_100k | ef | EF | 10.00 | 160.0 | 320.0 | 160.0 | info | info |
++| cohere768_100k | recall_at_10 | ratio | 1 | 0.952 | 0.953 | 0.951 | bound: >= 0.95 | pass |
++| cohere768_100k | rss_per_vector | B | 3,186 | 1,367 | 1,555 | 1,362 | info | info |
++| cohere768_100k | vadd_per_s | VADD/s | 107,450 | 4,814 | 1,381 | 4,805 | rel: >= 4,093 (10% under 4,548, recorded 4,805 scaled by host speed 0.95x (group))<br>vs_redis: 0.29x Redis <= 0.5x | pass<br>pass |
++| cohere768_100k | vsim_p99_ms_c1 | ms | 44.40 | 0.811 | 2.02 | 0.829 | info | info |
++| cohere768_100k | vsim_p99_ms_c100 | ms | 2,178 | 32.00 | 124.7 | 36.04 | info | info |
++| cohere768_100k | vsim_p99_ms_c16 | ms | 324.7 | 5.9 | 20.41 | 5.33 | info | info |
++| cohere768_100k | vsim_qps_c1 | q/s | 24.11 | 1,524 | 652.0 | 1,535 | rel: >= 1,090 (25% under 1,453, recorded 1,535 scaled by host speed 0.95x (group)) | pass |
++| cohere768_100k | vsim_qps_c100 | q/s | 64.46 | 4,508 | 1,617 | 4,424 | rel: >= 3,141 (25% under 4,188, recorded 4,424 scaled by host speed 0.95x (group)) | pass |
++| cohere768_100k | vsim_qps_c16 | q/s | 70.57 | 4,329 | 1,625 | 4,465 | rel: >= 3,170 (25% under 4,227, recorded 4,465 scaled by host speed 0.95x (group)) | pass |
++| glove100_100k | bytes_per_vector | B | 495.8 | 546.8 | 868.9 | 546.7 | rel: <= 574.0 (5% over 546.7)<br>vs_redis: 0.63x Redis <= 1x | pass<br>pass |
++| glove100_100k | ef | EF | 10.00 | 320.0 | 640.0 | 320.0 | info | info |
++| glove100_100k | recall_at_10 | ratio | 1 | 0.96 | 0.971 | 0.958 | bound: >= 0.95 | pass |
++| glove100_100k | rss_per_vector | B | 514.9 | 614.7 | 888.6 | 615.8 | info | info |
++| glove100_100k | vadd_per_s | VADD/s | 190,860 | 7,273 | 2,280 | 6,608 | rel: >= 5,859 (10% under 6,509, recorded 6,608 scaled by host speed 0.99x (group))<br>vs_redis: 0.31x Redis <= 0.5x | pass<br>pass |
++| glove100_100k | vsim_p99_ms_c1 | ms | 13.29 | 0.769 | 2.56 | 0.877 | info | info |
++| glove100_100k | vsim_p99_ms_c100 | ms | 1,054 | 34.00 | 154.2 | 36.15 | info | info |
++| glove100_100k | vsim_p99_ms_c16 | ms | 105.4 | 5.29 | 24.80 | 7.01 | info | info |
++| glove100_100k | vsim_qps_c1 | q/s | 81.94 | 1,619 | 563.1 | 1,325 | rel: >= 978.6 (25% under 1,305, recorded 1,325 scaled by host speed 0.99x (group)) | pass |
++| glove100_100k | vsim_qps_c100 | q/s | 195.3 | 4,213 | 1,329 | 3,873 | rel: >= 2,861 (25% under 3,815, recorded 3,873 scaled by host speed 0.99x (group)) | pass |
++| glove100_100k | vsim_qps_c16 | q/s | 195.5 | 4,240 | 1,302 | 3,803 | rel: >= 2,810 (25% under 3,746, recorded 3,803 scaled by host speed 0.99x (group)) | pass |
++
++## Not run this time
++
++`01-scan-match/default/dbsize`, `01-scan-match/default/hsca
+```
+
+---
+
+### Incident Patch 3: `f4103719` (2026-12-23)
+**Commit Message**: Release gate: build only redis-server from the Redis tarball (#1241)
+
+**File**: `benchmarks/1.3.0/regressions/lib/engines.sh` (modified, +3/-1)
+```diff
+@@ -133,7 +133,9 @@ engines_resolve_redis() {
+     rm -f "$dir/redis-$REDIS_VERSION.tar.gz"; return 1
+   fi
+   tar -xzf "$dir/redis-$REDIS_VERSION.tar.gz" -C "$dir" || return 1
+-  make -C "$dir/redis-$REDIS_VERSION" -j"$(nproc)" BUILD_TLS=no >"$dir/redis-build.log" 2>&1 || { engines_log "Redis build failed: $dir/redis-build.log"; return 1; }
++  # In src: the tarball also holds the bundled modules, which `make` at its top
++  # builds too, with tools this machine lacks. The server has vector sets built in.
++  make -C "$dir/redis-$REDIS_VERSION/src" -j"$(nproc)" BUILD_TLS=no >"$dir/redis-build.log" 2>&1 || { engines_log "Redis build failed: $dir/redis-build.log"; return 1; }
+   echo "$got" > "$dir/redis-$REDIS_VERSION/SOURCE_SHA256"
+   bin=$dir/redis-$REDIS_VERSION/src/redis-server
+   engines_redis_ok "$bin" && echo "$bin"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1240** (2026-12-22): A full sync from Redis waits for as long as the snapshot takes (@murtazayusuf)
-- **PR #1238** (2026-12-22): Replies compared with Redis 8.12: vector sets, search, ACL and a few commands (part of #1200, #1135, #1139) (@murtazayusuf)
-- **PR #1237** (2026-12-22): Replication: role changes inside EXEC during a full sync or a save; hashes: the first field TTL (@murtazayusuf)
-- **PR #1236** (2026-12-21): AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log (@murtazayusuf)
-- **PR #1235** (2026-12-21): Add a GitHub Action at the root: uses: kividbio/kividb@<ref> (@murtazayusuf)
-- **PR #1234** (2026-12-21): Tests: the chosen-slowly tests send their command on eight connections (@murtazayusuf)
+- **PR #1246** (2026-12-24): Scripts and MGET: fewer instructions a command (@murtazayusuf)
+- **PR #1245** (2026-12-24): Suite machines: the 8-CPU ones take only the suites that need more than 4 (@murtazayusuf)
+- **PR #1244** (2026-12-24): 1.3.1: scripts, search, large values, replication and cluster changes (@murtazayusuf)
+- **PR #1243** (2026-12-24): Release gate: a failed row is judged again beside the previous release (@murtazayusuf)
+- **PR #1242** (2026-12-23): Suite machines: install what the suites need, check it before the build, split the D8s_v5 suites (@murtazayusuf)
+- **PR #1241** (2026-12-23): Release gate: build only redis-server from the Redis tarball (@murtazayusuf)
 
 ---
 
@@ -2100,41 +2356,39 @@ Co-authored-by: murtazayusuf <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. replica-announce-ip reporting in replication
+## X. Suite machines: the 8-CPU ones take only the suites that need more than 4
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/regression-suite.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d6c666d`: replica-announce-ip reporting in replication. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15944046`: Suite machines: the 8-CPU ones take only the suites that need more than 4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/regression-suite.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`replica-announce-ip` takes effect.** The replica sends the address to
-  its master when it connects (`REPLCONF ip-address`), and `INFO replication`
-  and `ROLE` list the replica by it, so Sentinel reaches a replica behind NAT
-  or port mapping (#1157). A `replica-announce-ip` already in a configuration
-  file takes effect with this version. After a `CONFIG SET`, the new address
-  is sent when the replica next connects. The master refuses an address of
-  256 bytes or more, as Redis does, and one with a comma or a control
-  character, which Redis takes; the replica then replicates all the same,
-  listed by the address it connects from. `CLUSTER FAILOVER` finds the
-  replica's link by its node id.
-
+          # Suite(..., min_cpus=N) with N above the 4 CPUs of the small machine
+          # (the declaration README.md documents). It runs a suite with N up to
+          # 4 itself, and such a suite is recorded on that size.
+          declared=$(grep -lE '^[^#`]*min_cpus *= *([5-9]|[1-9][0-9])' "benchmarks/$INPUT_SUITE/regressions/suites/"[0-9][0-9]-*.py 2>/dev/null || true)
+            echo "No suite declares min_cpus above 4: no Standard_D8s_v5 is made."
+          echo "suites that declare min_cpus above 4: ${declared:-none}"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          # Suite(..., min_cpus=N) with N >= 1 (the declaration README.md documents).
+          declared=$(grep -lE 'min_cpus *= *[1-9]' "benchmarks/$INPUT_SUITE/regressions/suites/"[0-9][0-9]-*.py 2>/dev/null || true)
+            echo "No suite declares min_cpus: no Standard_D8s_v5 is made."
+          echo "suites that declare min_cpus: ${declared:-none}"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d6c666d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15944046` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

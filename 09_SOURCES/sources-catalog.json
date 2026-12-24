@@ -235,8 +235,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "8bdb58b19992d2e62f16772f398d799ec22f26f1cc1c8533d2da927a1a7c6722",
-    "lastHarvestedAt": "2026-12-19T23:41:57.055Z",
+    "contentHash": "f89e50641a475be9b4906731fcdf64458138d1e335f529fd2884b3c9e1bb8e34",
+    "lastHarvestedAt": "2026-12-24T22:49:21.961Z",
     "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "0c43ed9f",
+    "sourceVersion": "6f6502ce",
     "license": "Apache-2.0",
-    "contentHash": "6971aff6693e8057b12e2de7c1c3096070fdbb6d3ff076cabe8e5a958f7bd357",
-    "lastHarvestedAt": "2026-12-24T21:43:39.172Z",
+    "contentHash": "afe17d91285e73725559a4ead11846f4d75fee47e4dddd311c877a46105240b8",
+    "lastHarvestedAt": "2026-12-24T22:49:40.026Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "c9ec13e6",
+    "sourceVersion": "4db7345d",
     "license": "NOASSERTION",
-    "contentHash": "e01b1d176e0c04050eb68503caf7a0b45565931f0e169836a4da516eee50e088",
-    "lastHarvestedAt": "2026-12-22T09:35:49.876Z",
+    "contentHash": "b1aa9ec77256b1897c99102500d2bf78338daf9e6a5629296d8bf0d490ab1fea",
+    "lastHarvestedAt": "2026-12-24T22:49:24.214Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "b21d8866",
+    "sourceVersion": "8476f7b3",
     "license": "AGPL-3.0",
-    "contentHash": "a82f54288a05328daa9cb779d2e07320aebd0f891b026916ade505142e957a3a",
-    "lastHarvestedAt": "2026-12-23T06:44:35.497Z",
+    "contentHash": "fc10381b8d4a53cba19c1b57c9d4294131f5fb6cf519ceef2ba43efd8923ec6a",
+    "lastHarvestedAt": "2026-12-24T22:49:39.097Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {

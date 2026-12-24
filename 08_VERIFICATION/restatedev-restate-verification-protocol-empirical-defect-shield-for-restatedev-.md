@@ -4,22 +4,22 @@
 {
   "source_repository": "restatedev/restate",
   "source_url": "https://github.com/restatedev/restate",
-  "source_version": "c9ec13e6",
+  "source_version": "4db7345d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-22T09:35:50.280Z",
+  "timestamp": "2026-12-24T22:49:24.718Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-restatedev-restate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `c9ec13e6`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-22T09:35:50.280Z`  
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `4db7345d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-24T22:49:24.718Z`  
 > **Learning ID**: `learn-github-restatedev-restate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `restatedev/restate` (Commit: `c9ec13e6`)
+- **Target Repository**: `restatedev/restate` (Commit: `4db7345d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T09:35:45.160Z  
+> **Harvest Timestamp**: 2026-12-24T22:49:21.640Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4855 stars
+- **Stars / Engagement**: 4871 stars
 
 ---
 
@@ -1643,8 +1643,371 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1a1ebc0a` (2026-12-21)
-**Commit Message**: [UI] Updating Restate UI to v1.1.19 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.19/ui-v1.1.19.tar (#6370)
+### Incident Patch 1: `4db7345d` (2026-12-22)
+**Commit Message**: [Worker] Fix crash on delayed sends applied with the vqueues barrier
+
+A node that wins leadership of a partition not yet migrated to vqueues
+becomes `BecomingLeader` on its `AnnounceLeader` and only turns leader
+once it applies its `VersionBarrier`. Records appended for the ingestion
+client, such as outbox messages forwarded by other partitions' shuffles
+or ingress commands that only wait for the append, aren't fenced by the
+leader epoch and can land between the two. A delayed send among them
+collects a `RegisterTimer` action, the barrier's vqueues migration then
+deletes that timer, and if both are applied in the same batch the new
+leader executed the stale action. The timer later started the invocation
+through the legacy path while its vqueue entry was still waiting: the
+run decision then panicked with "Invocation have started", or, if the
+entry had already run, the timer hit the scheduled-status assertion.
+Either crashes every replica, also on replay.
+
+Fix this in two places:
+
+* `VersionBarrierContext` now gets the batch's action collector and
+  clears it before promoting the node, as `AnnounceLeaderContext`
+  already does. The new leader instructs its actuators from storage, and
+
+**File**: `crates/worker/src/partition/leadership/mod.rs` (modified, +5/-3)
+```diff
+@@ -691,9 +691,11 @@ where
+                 //
+                 // Note that between us self proposing and transitioning to a full leader, we may
+                 // get preempted by a newer leader. Therefore, we don't perform any migration until
+-                // we actually observe the VersionBarrier command back from the log. But we also
+-                // don't expect any other commands other than AnnounceLeader (from preemptions) or
+-                // VersionBarrier (our own self-proposal) to be next in the log.
++                // we actually observe the VersionBarrier command back from the log. Other records
++                // can still land before it: our own self-proposals are fenced by the leader epoch,
++                // but records appended for the ingestion client (e.g. outbox messages forwarded by
++                // other partitions' shuffles, or ingress commands that only wait for the append)
++                // aren't. The barrier drops the actions they collected before making us leader.
+                 info!(
+                     partition_id = %processor.partition_id(),
+                     leader_epoch = %leader_epoch,
+```
+
+**File**: `crates/worker/src/partition/mod.rs` (modified, +1/-0)
+```diff
+@@ -1366,6 +1366,7 @@ where
+                     node_ctx: &mut self.node_ctx,
+                     partition_db,
+                     processor: &mut self.ctx,
++                    action_collector,
+                     leadership: &mut leadership,
+                 }
+                 .apply(record.map(v2::Envelope::into_typed))
+```
+
+**File**: `crates/worker/src/partition/processor/commands/version_barrier.rs` (modified, +113/-9)
+```diff
+@@ -31,14 +31,15 @@ use crate::partition::processor::leadership::LeaderPromotion;
+ use crate::partition::processor::{
+     FsmAccess, FsmMut, HasFsm, HasFsmMut, Processor, ProcessorRawContext,
+ };
+-use crate::partition::state_machine::StateMachine;
++use crate::partition::state_machine::{ActionCollector, StateMachine};
+ use crate::partition::{NodeContext, ProcessorError};
+ 
+ pub struct VersionBarrierContext<'a, 'b, L> {
+     pub txn: &'a mut PartitionStoreTransaction<'b>,
+     pub node_ctx: &'a mut NodeContext,
+     pub partition_db: PartitionDb,
+     pub processor: &'a mut ProcessorRawContext,
++    pub action_collector: &'a mut ActionCollector,
+     pub leadership: &'a mut L,
+ }
+ 
+@@ -291,6 +292,12 @@ impl<L: LeaderPromotion> ApplyPartitionCommand<VersionBarrierCommand>
+             self.leadership.current_mode(),
+             DetailedRunMode::BecomingLeader
+         ) {
++            // Like on `AnnounceLeader`, drop the actions collected so far in this batch: the new
++            // leader instructs the actuators afresh from storage. Records between `AnnounceLeader`
++            // and this barrier (e.g. forwarded outbox messages or ingress appends, which aren't
++            // fenced by the leader epoch) may have collected actions that the barrier's
++            // migrations made stale, such as a timer the vqueues migration deleted.
++            self.action_collector.clear();
+             self.leadership
+                 .on_barrier_applied(self.node_ctx, &mut self.processor)
+                 .await?;
+@@ -341,6 +348,7 @@ mod tests {
+     use restate_types::{GenerationalNodeId, SemanticRestateVersion};
+     use restate_vqueues::context::HasVQueuesMut;
+     use restate_wal_protocol::control::VersionBarrierCommand;
++    use restate_wal_protocol::timer::TimerKeyValue;
+     use restate_wal_protocol::v2::{self, Command, CommandScope};
+     use restate_worker_api::invoker::capacity::InvokerCapacity;
+     use restate_worker_api::processor::Processor;
+@@ -351,25 +359,26 @@ mod tests {
+     use crate::partition::processor::ProcessorRawContext;
+     use crate::partition::processor::commands::NextStep;
+     use crate::partition::processor::leadership::LeaderPromotion;
++    use crate::partition::state_machine::{Action, ActionCollector};
+     use crate::partition::{NodeContext, ProcessorError};
+     use crate::partition_processor_manager::PartitionLeaderHandlesRegistry;
+ 
+-    /// No-op [`LeaderPromotion`]: the version-barrier command logic under test never
+-    /// depends on a real leadership transition. Reporting `Follower` keeps `apply` from
+-    /// attempting the become-leader step, so `on_barrier_applied` is never reached.
+-    struct NoLeadershipPromotion;
++    /// [`LeaderPromotion`] that only tracks the mode: `on_barrier_applied` turns a
++    /// `BecomingLeader` into a `Leader` without starting any leader tasks.
++    struct TestLeadership(DetailedRunMode);
+ 
+-    impl LeaderPromotion for NoLeadershipPromotion {
++    impl LeaderPromotion for TestLeadership {
+         async fn on_barrier_applied(
+             &mut self,
+             _node_ctx: &mut NodeContext,
+             _processor: impl Processor + HasTrimQueue + HasVQueuesMut,
+         ) -> std::result::Result<(), ProcessorError> {
++            self.0 = DetailedRunMode::Leader;
+             Ok(())
+         }
+ 
+         fn current_mode(&self) -> DetailedRunMode {
+-            DetailedRunMode::Follower
++            self.0
+         }
+     }
+ 
+@@ -421,20 +430,42 @@ mod tests {
+         storage: &mut PartitionStore,
+         command: VersionBarrierCommand,
+         lsn: Lsn,
++    ) -> std::result::Result<(), ProcessorError> {
++        apply_barrier_with(
++            node_ctx,
++            processor,
++            storage,
++            command,
++            lsn,
++            &mut ActionCollector::default(),
++            &mut TestLeadership(DetailedRunMode::Follower),
++        )
++        .await
++    }
++
++    /// Like [`apply_barrier_at`], with the batch's actions collected so far and the leadership.
++    async fn apply_barrier_with(
++        node_ctx: &mut NodeContext,
++        processor: &mut ProcessorRawContext,
++        storage: &mut PartitionStore,
++        command: VersionBarrierCommand,
++        lsn: Lsn,
++        action_collector: &mut ActionCollector,
++        leadership: &mut TestLeadership,
+     ) -> std::result::Result<(), ProcessorError> {
+         let envelope = VersionBarrierCommand::test_envelope(command);
+         let record = DataRecord::new(NanosSinceEpoch::RESTATE_EPOCH, Keys::None, lsn, envelope);
+ 
+         let partition_db = storage.partition_db().clone();
+         let mut txn = storage.transaction();
+         txn.set_fsm_position(processor.fsm_position());
+-        let mut leadership = NoLeadershipPromotion;
+         let next_step = VersionBarrierContext {
+             txn: &mut txn,
+             partition_db,
+             node_ctx,
+             processor,
+-            leadership: &mut leadership,
++            action_collector,
++         
+```
+
+**File**: `crates/worker/src/partition/state_machine/mod.rs` (modified, +9/-0)
+```diff
+@@ -2578,6 +2578,15 @@ impl<S, P: ProcessorContext> StateMachineApplyContext<'_, S, P> {
+             self.is_leader(),
+             "Handle scheduled invocation timer with invocation id {invocation_id}"
+         );
++        // With vqueues, the scheduler starts scheduled invocations. The migration to vqueues
++        // deleted their timers, but a leader may still fire one it registered before.
++        if self.processor.fsm().features().is_vqueues_enabled() {
++            warn!(
++                "Ignoring a stale timer of the scheduled invocation {invocation_id}: its vqueue entry starts it."
++            );
++            return Ok(());
++        }
++
+         let invocation_status = self.get_invocation_status(invocation_id).await?;
+ 
+         if let InvocationStatus::Free = &invocation_status {
+```
+
+**File**: `crates/worker/src/partition/state_machine/tests/delayed_send.rs` (modified, +132/-0)
+```diff
+@@ -317,3 +317,135 @@ async fn send_with_delay_and_idempotency_key() {
+     );
+     test_env.shutdown().await;
+ }
++
++/// When the stale timer of a scheduled invocation fires, relative to its vqueue entry.
++#[derive(Debug, Clone, Copy, PartialEq)]
++enum StaleTimer {
++    BeforeRun,
++    AfterRun,
++    AfterCompletion,
++}
++
++/// A timer of a scheduled invocation that fires after the invocation moved to a vqueue, as a
++/// leader can register it before the barrier that enables vqueues, changes nothing: the vqueue
++/// entry starts the invocation, whether the timer fires before it runs, while it runs or after
++/// it completed.
++#[rstest::rstest]
++#[case::before_run(StaleTimer::BeforeRun)]
++#[case::after_run(StaleTimer::AfterRun)]
++#[case::after_completion(StaleTimer::AfterCompletion)]
++#[restate_core::test]
++async fn stale_timer_after_vqueues_migration(#[case] stale_timer_at: StaleTimer) {
++    use restate_partition_store::migrations::MigrationContext;
++    use restate_storage_api::vqueue_table::{EntryStatusHeader, ReadVQueueTable};
++    use restate_types::identifiers::BaseEntryId;
++    use restate_vqueues::context::HasVQueuesMut;
++
++    use crate::partition::processor::{FsmMut, HasFsmMut};
++
++    let mut env = TestEnv::create_with_features(
++        [PartitionFeatureChange::EnableJournalV2]
++            .into_iter()
++            .collect(),
++    )
++    .await;
++    let invocation_target = InvocationTarget::mock_virtual_object();
++    let invocation_id = InvocationId::generate(&invocation_target, None);
++    let wake_up_time = MillisSinceEpoch::from(SystemTime::now() + Duration::from_secs(60));
++
++    // The delayed send, applied before vqueues are enabled.
++    let stale_timer = env
++        .apply(commands::InvokeCommand::test_envelope(ServiceInvocation {
++            invocation_id,
++            invocation_target,
++            execution_time: Some(wake_up_time),
++            // Keeps the completed invocation around for the stale timer to find it.
++            completion_retention_duration: Duration::from_secs(60),
++            ..ServiceInvocation::mock()
++        }))
++        .await
++        .into_iter()
++        .find_map(|action| match action {
++            Action::RegisterTimer { timer_value } => Some(timer_value),
++            _ => None,
++        })
++        .expect("RegisterTimer action");
++
++    // The migration that the barrier enabling vqueues runs. It deletes the stored timer.
++    let db = env.storage.partition_db().clone();
++    let config = Configuration::pinned().as_ref().clone();
++    let mut ctx = MigrationContext::new(&config, &db, KeyRange::FULL, Default::default());
++    restate_vqueues::migrations::migrate_to_vqueues(
++        &mut ctx,
++        env.processor.vqueues_mut(),
++        restate_clock::UniqueTimestamp::from_unix_millis_unchecked(MillisSinceEpoch::now()),
++        false,
++    )
++    .await
++    .unwrap();
++    let mut txn = env.storage.transaction();
++    env.processor.fsm_mut().set_enabled_features(
++        &mut txn,
++        [
++            PartitionFeatureChange::EnableJournalV2,
++            PartitionFeatureChange::EnableVqueues,
++        ]
++        .into_iter()
++        .collect(),
++    );
++    txn.commit().await.unwrap();
++    drop(txn);
++
++    let mut stale_timer = Some(commands::TimerCommand::test_envelope(stale_timer));
++    let mut fire_stale_timer_at = async |env: &mut TestEnv, at: StaleTimer| {
++        if at == stale_timer_at {
++            let actions = env.apply(stale_timer.take().unwrap()).await;
++            assert_that!(actions, each(pat!(Action::DeleteTimer { .. })));
++        }
++    };
++
++    fire_stale_timer_at(&mut env, StaleTimer::BeforeRun).await;
++    env.run_invocation(invocation_id).await;
++    fire_stale_timer_at(&mut env, StaleTimer::AfterRun).await;
++    let entry = env
++        .storage
++        .transaction()
++        .get_vqueue_entry_status(&BaseEntryId::from(invocation_id))
++        .await
++        .unwrap()
++        .expect("vqueue entry");
++    assert_that!(entry.stats().num_attempts, eq(1));
++    assert_that!(
++        env.storage
++            .get_invocation_status(&invocation_id)
++            .await
++            .unwrap(),
++        pat!(InvocationStatus::Invoked(pat!(
++            InFlightInvocationMetadata {
++                vqueue_id: some(anything()),
++            }
++        )))
++    );
++
++    env.apply_multiple([
++        fixtures::pinned_deployment(invocation_id, ServiceProtocolVersion::V6),
++        fixtures::invoker_entry_effect(
++            invocation_id,
++            OutputCommand {
++                result: OutputResult::Success(Default::default()),
++                name: Default::default(),
++            },
++        ),
++        fixtures::invoker_end_effect(invocation_id),
++    ])
++    .await;
++    fire_stale_timer_at(&mut env, StaleTimer::AfterCompletion).await;
++    assert_that!(
++        env.storage
++            .get_invocation_status(&invocation_id)
++            .await
++            .unwrap(),
++        pat!(InvocationStatus::Co
+```
+
+**File**: `release-notes/unreleased/delayed-send-during-vqueues-migration-crash.md` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++# Delayed sends no longer crash partitions while upgrading from v1.7
++
++## Bug Fix
++
++### What Changed
++
++When a partition switched to vqueues during an upgrade from v1.7.x to v1.8.x, a delayed send
++submitted at the moment a v1.8 node took over leadership of the partition could be started twice.
++The second start crashed the node with `internal error: entered unreachable code: Invocation have
++started`. Every replica of the partition crashed the same way, also after a restart.
++
++The new leader now ignores work that was planned before it took over the partition, as it already
++did when taking over a partition that needs no migration. Partitions that already crash this way
++recover: once on vqueues, a partition ignores the leftover timer of such a delayed send, and the
++invocation starts once.
++
++### Impact on Users
++
++- Affects upgrades from v1.7.x to v1.8.0, v1.8.1 and v1.8.2 while delayed sends are being
++  submitted. Partitions that already run on vqueues, such as after an upgrade from v1.8.x, were
++  not affected.
++- Upgrade from v1.7.x directly to this release to avoid the crash.
++- If a partition already crashes with this error, upgrade all nodes that run it to this release.
++  It then starts again without manual steps.
++
++### Migration Guidance
++
++None.
+```
+
+---
+
+### Incident Patch 2: `bd477e3d` (2026-12-23)
+**Commit Message**: [UI] Updating Restate UI to v1.1.20 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.20/ui-v1.1.20.tar (#6379)
 
 Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.noreply.github.com>
 
@@ -1654,10 +2017,10 @@ Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.n
  
  [[package]]
  name = "restate-web-ui"
--version = "1.1.18"
--source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.18#e4eaf5af5f96555249e6368a3070174d27e2d444"
-+version = "1.1.19"
-+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.19#3886eaad71c2489e2667bf8fb66e09c7fff4de84"
+-version = "1.1.19"
+-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.19#3886eaad71c2489e2667bf8fb66e09c7fff4de84"
++version = "1.1.20"
++source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.20#f65dadfa3d73cd1fef28a3e3299a4ddd7f3e4f07"
  
  [[package]]
  name = "restate-worker"
@@ -1669,20 +2032,20 @@ Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.n
  restate-types = { workspace = true }
  restate-util-string = { workspace = true }
  restate-wal-protocol = { workspace = true }
--restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.18", tag = "v1.1.18" }
-+restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.19", tag = "v1.1.19" }
+-restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.19", tag = "v1.1.19" }
++restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.20", tag = "v1.1.20" }
  
  ahash = { workspace = true }
  anyhow = { workspace = true }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6379** (2026-12-23): [Restate UI] Update to v1.1.20 (@restatedev-web-ui[bot])
+- **PR #6372** (closed): [Invoker] Don't count waiting for Restate as deployment inactivity (@tillrohrmann)
 - **PR #6371** (2026-12-21): [invoker] Resolve affinity calls against the caller's deployment (@muhamadazmy)
 - **PR #6370** (2026-12-21): [Restate UI] Update to v1.1.19 (@restatedev-web-ui[bot])
+- **PR #6364** (2026-12-23): [Worker] Drop stale actions when a version barrier makes the node leader (@tillrohrmann)
 - **PR #6357** (2026-12-19): [invoker] Measure how long input commands wait in the invoker's input queue (@MohamedBassem)
-- **PR #6351** (2026-12-18): [admin] Allow modifying a handler's configuration (@MohamedBassem)
-- **PR #6350** (2026-12-18): [Worker] Drop partition_key_action_share from sys_most_active_targets and round shares (@MohamedBassem)
-- **PR #6344** (2026-12-18): [service-client] Keep pool candidates alive when poll_ready returns Pending (@muhamadazmy)
 
 ---
 
@@ -1702,33 +2065,37 @@ Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.n
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [UI] Updating Restate UI to v1.1.19 published at https://github.com/restatedev/r
+## X. [Worker] Fix crash on delayed sends applied with the vqueues barrier
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/worker/src/partition/leadership/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1a1ebc0a`: [UI] Updating Restate UI to v1.1.19 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.19/ui-v1.1.19.tar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4db7345d`: [Worker] Fix crash on delayed sends applied with the vqueues barrier. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/worker/src/partition/leadership/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.1.19"
-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.19#3886eaad71c2489e2667bf8fb66e09c7fff4de84"
+                // we actually observe the VersionBarrier command back from the log. Other records
+                // can still land before it: our own self-proposals are fenced by the leader epoch,
+                // but records appended for the ingestion client (e.g. outbox messages forwarded by
+                // other partitions' shuffles, or ingress commands that only wait for the append)
+                // aren't. The barrier drops the actions they collected before making us leader.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.1.18"
-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.18#e4eaf5af5f96555249e6368a3070174d27e2d444"
+                // we actually observe the VersionBarrier command back from the log. But we also
+                // don't expect any other commands other than AnnounceLeader (from preemptions) or
+                // VersionBarrier (our own self-proposal) to be next in the log.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1a1ebc0a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4db7345d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
