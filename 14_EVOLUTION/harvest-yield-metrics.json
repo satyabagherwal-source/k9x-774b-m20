@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T23:43:07.323Z",
-  "total_cycles_completed": 20367,
-  "total_learnings_persisted": 20367,
-  "total_rules_promoted": 17122,
+  "last_updated": "2026-12-24T23:55:14.403Z",
+  "total_cycles_completed": 20370,
+  "total_learnings_persisted": 20370,
+  "total_rules_promoted": 17124,
   "history": [
-    {
-      "timestamp": "2026-12-24T03:48:24.347Z",
-      "repository": "koderover/zadig",
-      "learningId": "learn-github-koderover-zadig",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T03:48:29.364Z",
-      "repository": "SeekStorm/SeekStorm",
-      "learningId": "learn-github-seekstorm-seekstorm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T04:04:30.827Z",
-      "repository": "google-bert/bert-base-uncased",
-      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T04:04:39.541Z",
       "repository": "dosco/deeporg",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-24T23:43:07.323Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T23:54:57.464Z",
+      "repository": "Qwen/Qwen-Image-2.1-Turbo",
+      "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T23:55:01.513Z",
+      "repository": "ouch-org/ouch",
+      "learningId": "learn-github-ouch-org-ouch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T23:55:14.403Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

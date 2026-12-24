@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-MDRU",
-    "timestamp": "2026-12-23T01:34:21.498Z",
-    "repository": "lapce/lapce",
-    "learningId": "learn-github-lapce-lapce",
-    "contentHash": "3f096b71d35ba1ed3ed16c5c8708af12db92705cb559915d13b496bd857d350c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-MJT6",
-    "timestamp": "2026-12-23T01:34:29.322Z",
-    "repository": "makecindy/cindy",
-    "learningId": "learn-github-makecindy-cindy",
-    "contentHash": "9b8e944695d13325a78cc6c4da5995d6b83faa15c2cb5e09320cce0e5080df98",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-3RXT",
-    "timestamp": "2026-12-23T01:47:53.009Z",
-    "repository": "Scantist/GLM-5.3-SLIM-GGUF",
-    "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
-    "contentHash": "82837245a723b6cddc4487297986b9be25d0dd11020851fcffdc32edcb1b4093",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-42TM",
     "timestamp": "2026-12-23T01:48:07.114Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "745fc3305d1290106fc30df11bfbe69d0b6310cf2bac74d52ae4ef6b0866cbfa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-Y97Y",
+    "timestamp": "2026-12-24T23:54:57.454Z",
+    "repository": "Qwen/Qwen-Image-2.1-Turbo",
+    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
+    "contentHash": "d22a2161213a04d8a256c13c9050be254879f9078db8fc19611f24a062b3c7f0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-YCCF",
+    "timestamp": "2026-12-24T23:55:01.503Z",
+    "repository": "ouch-org/ouch",
+    "learningId": "learn-github-ouch-org-ouch",
+    "contentHash": "a5ca32e17e1e4a2955793e70ca57e3b4f94a647f727146cb93d504f5cc029a9d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-YMAH",
+    "timestamp": "2026-12-24T23:55:14.393Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "5ef37670a4c590784300788c51e5728e554a5f1fb386fc134406aa41a4a31c83",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

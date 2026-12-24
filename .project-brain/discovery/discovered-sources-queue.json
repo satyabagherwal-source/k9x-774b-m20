@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T23:43:16.302Z",
+  "updated_at": "2026-12-24T23:55:23.525Z",
   "stats": {
-    "total_discovered": 22616,
-    "approved_pending_harvest": 21512,
+    "total_discovered": 22625,
+    "approved_pending_harvest": 21515,
     "harvested_count": 0,
-    "rejected_count": 1104,
+    "rejected_count": 1110,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21451,
+      "COMMUNITY_AND_EXPERT": 21460,
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -489856,6 +489856,162 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
         "fileName": "linkwarden-linkwarden-learnings.md"
+      }
+    },
+    "SRC-98CB75A8178A": {
+      "id": "SRC-98CB75A8178A",
+      "url": "https://github.com/rust-lang/rust/issues/63010",
+      "title": "https://github.com/rust-lang/rust/issues/63010",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T23:55:19.016Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
+      }
+    },
+    "SRC-9AC082B4D71F": {
+      "id": "SRC-9AC082B4D71F",
+      "url": "https://www.rarlab.com/technote.htm",
+      "title": "https://www.rarlab.com/technote.htm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T23:55:19.237Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
+      }
+    },
+    "SRC-680F745E3F22": {
+      "id": "SRC-680F745E3F22",
+      "url": "http://farm1.staticflickr.com/53/167798175_7c7845bbbd_z.jpg",
+      "title": "http://farm1.staticflickr.com/53/167798175_7c7845bbbd_z.jpg",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T23:55:22.170Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-E5B8F605B450": {
+      "id": "SRC-E5B8F605B450",
+      "url": "http://farm1.staticflickr.com/134/332220238_da527d8140_z.jpg",
+      "title": "http://farm1.staticflickr.com/134/332220238_da527d8140_z.jpg",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T23:55:22.346Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-201F43BC56A3": {
+      "id": "SRC-201F43BC56A3",
+      "url": "http://farm9.staticflickr.com/8387/8602747737_2e5c2a45d4_z.jpg",
+      "title": "http://farm9.staticflickr.com/8387/8602747737_2e5c2a45d4_z.jpg",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T23:55:22.572Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-ACF28F14B882": {
+      "id": "SRC-ACF28F14B882",
+      "url": "http://farm5.staticflickr.com/4092/5017326486_1f46057f5f_z.jpg",
+      "title": "http://farm5.staticflickr.com/4092/5017326486_1f46057f5f_z.jpg",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T23:55:22.746Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-895099847116": {
+      "id": "SRC-895099847116",
+      "url": "http://farm9.staticflickr.com/8216/8434969557_d37882c42d_z.jpg",
+      "title": "http://farm9.staticflickr.com/8216/8434969557_d37882c42d_z.jpg",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T23:55:22.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-DC11D9B90C8D": {
+      "id": "SRC-DC11D9B90C8D",
+      "url": "http://farm6.staticflickr.com/5142/5835678453_4f3a4edb45_z.jpg",
+      "title": "http://farm6.staticflickr.com/5142/5835678453_4f3a4edb45_z.jpg",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-24T23:55:23.150Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-138C073E6466": {
+      "id": "SRC-138C073E6466",
+      "url": "https://huggingface.co/jinaai",
+      "title": "https://huggingface.co/jinaai",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T23:55:23.525Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
       }
     }
   }

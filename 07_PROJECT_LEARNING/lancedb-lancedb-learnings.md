@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `01a9fee1`  
+> **Source Version**: `c7f2329d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T15:41:07.555Z  
+> **Timestamp**: 2026-12-24T23:55:12.712Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T15:41:07.551Z  
+> **Harvest Timestamp**: 2026-12-24T23:55:12.707Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12126 stars
+- **Stars / Engagement**: 12141 stars
 
 ---
 
@@ -813,6 +813,13 @@ def _is_float32_coordinate(value: object) -> bool:
     return type(value) in (int, float) and -_FLOAT32_MAX <= value <= _FLOAT32_MAX
 
 
+def _outside_float32_range(values: np.ndarray) -> bool:
+    # Comparing float16 to the float32 limit can overflow the bound itself.
+    if values.dtype.kind != "f" or values.dtype.itemsize <= 4:
+        return False
+    return bool(np.any(values > _FLOAT32_MAX) or np.any(values < -_FLOAT32_MAX))
+
+
 def _validated_embedding_rows(result: np.ndarray, count: int, provider: str) -> list:
     if (
         not isinstance(result, np.ndarray)
@@ -829,6 +836,8 @@ def _validated_embedding_rows(result: np.ndarray, count: int, provider: str) -> 
         )
     if not np.isfinite(result).all():
         raise ValueError(f"{provider} returned non-finite embedding values")
+    if _outside_float32_range(result):
+        raise ValueError(f"{provider} returned embeddings outside the float32 range")
     return result.tolist()
 
 
@@ -899,16 +908,16 @@ class FunctionWrapper:
         def call_batch(c):
             return self.func(self._batch_to_list(c))
 
-        embed_func = (
-            retry(**self.retry_kwargs)(call_batch) if self.retry_kwargs else call_batch
-        )
-
+        embed_func = call_batch
+        # Limit inside the retry, so that each attempt counts as a call.
         if self.rate_limiter_kwargs:
             if "_limiter" not in self.__dict__:
                 self.__dict__.setdefault(
                     "_limiter", RateLimiter(**self.rate_limiter_kwargs)
                 )
             embed_func = self._limiter(embed_func)
+        if self.retry_kwargs:
+            embed_func = retry(**self.retry_kwargs)(embed_func)
         batches = self.to_batches(text)
         embeds = [emb for c in batches for emb in embed_func(c)]
         return embeds
@@ -1031,20 +1040,7 @@ def weak_lru(maxsize=128):
 
                 @functools.lru_cache(maxsize)
                 def cached(key, *a, **kw):
-                    return func(key.ref(), *a, **kw)
-
-                self.cache = cached
-
-            def matches(self, instance):
-                # Compare live members by value; weak references are tracked
-                # by identity so equal instances can have separate lifetimes.
-                return any(
-                    (other := ref()) is not None
-                    and (other is instance or other == instance)
-                    for ref in tuple(self.members.values())
-                )
-
-          
+                 
 ```
 
 ### Core Architecture Module: `python/python/lancedb/namespace_utils.py`
@@ -1652,11 +1648,11 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7011** (2026-12-23): **fix(python): prevent duplicate concurrent model loading in weak_lru**
-  *Symptoms*: ### Summary  `weak_lru` releases its outer lookup lock before calling `group.cache(...)`, and `functools.lru_cache` releases its internal lock while running the wrapped function on a cache miss. When embedding functions backed by `weak_lru` run with `max_concurrency > 1` (`SentenceTransformerEmbeddings`, `GteEmbeddings` standard/MLX, and `InstructorEmbeddingFunction`), concurrent cold-start batches all miss simultaneously and load duplicate copies of the same model.  This change adds a per-`CacheGroup` `threading.RLock` in `weak_lru` and acquires it after releasing the outer lookup lock: - Concurrent calls sharing the same `CacheGroup` (same instance or equal instances) serialize so a missed value is computed once. - Distinct `CacheGroup`s still load in parallel, including hash-colliding `EmbeddingFunction` instances. - `RLock` preserves recursive and nested `@weak_lru` calls (such as `InstructorEmbeddingFunction._dimensions` calling `get_model()`), and releasing the outer lookup lock first keeps lock ordering one-way with weakref GC callbacks. - Transient load failures are not cached and release the lock cleanly for retries; model inference (`encode` / `run`) remains outside the lock so concurrent batches stay parallel.  ### Tests  Added deterministic concurrency, retry, GC, and copy/pickle regression tests in: - `python/python/tests/test_embedding_utils.py` - `python/python/tests/test_sentence_transformers_embeddings.py` - `python/python/tests/test_instructor_embeddings.py`
+- **Issue #7211** (2026-12-24): **fix(python): keep error codes from Python namespace clients**
+  *Symptoms*: Fixes #7210  Exceptions based on `LanceNamespaceError` now keep their error code. Other exceptions are still reported as before.  255 tests passed locally. 
 
-- **Issue #7009** (2026-12-23): **fix(python): preserve session in AsyncConnection.create_materialized_view**
-  *Symptoms*: ## Summary  `AsyncConnection.create_materialized_view()` constructed `AsyncTable(inner)` without passing `session=self._session`, dropping the connection's `Session` on the returned `AsyncMaterializedView.table`. Every other `AsyncTable(...)` factory on `AsyncConnection` (`create_table`, `open_table`, and `clone_table`) passes `session=self._session`.  Without `self._session`, checks that rely on `AsyncTable._session` (such as `_check_accelerator_session_store_provider` during GPU-accelerated index creation) silently see `None`.  ## Changes  - `python/python/lancedb/db.py`: pass `session=self._session` when constructing `AsyncTable(inner, session=self._session)` in `AsyncConnection.create_materialized_view()`. - `python/python/tests/test_materialized_views.py`: add `test_async_create_materialized_view_preserves_session` verifying `mv.table._session is session` without requiring the `experimental-functions` feature build.  ## Verification  - **Before fix (red):** `python/.venv/bin/pytest python/python/tests/test_materialized_views.py -k "test_async_create_materialized_view_preserves_session" -vv`   - Failed with `AssertionError: assert None is Session(...)`. - **After fix (green):**   - `python/.venv/bin/pytest python/python/tests/test_materialized_views.py -q`: `69 passed, 49 skipped in 6.04s`. - **Format & lint:**   - `python/.venv/bin/ruff format --check python/python/lancedb/db.py python/python/tests/test_materialized_views.py`: `2 files already formatted`.   - `python/.ve
+- **Issue #7209** (2026-12-24): **fix(python): read query responses from Python namespace clients**
+  *Symptoms*: Fixes #7208  The bytes are now read from the response's `data` field. Clients that return plain bytes still work.  255 tests passed locally. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1673,758 +1669,864 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4219d271` (2026-12-23)
-**Commit Message**: fix(python): create a fresh RRFReranker per default async rerank call (#6996)
+### Incident Patch 1: `161d3d4d` (2026-12-24)
+**Commit Message**: fix(python): convert DataFrames with uint64 object columns only once (#7195)
+
+Follow-up to #7191, which made writes of some DataFrames slower. To find
+`uint64` values of `2**63` or more, it converted every `object` column
+with a `uint64` target once for the check and then again for the write,
+also when all values are small.
+
+Now the DataFrame is converted once, as before #7191, unless a value
+overflows. Only then does the check run, and only the `uint64` columns
+that overflowed are converted with the table's type. If no `uint64`
+column overflows, the original error is raised without a second
+conversion.
+
+`AsyncTable.add` now runs this conversion in a worker thread, as it
+already does for other input, so it no longer blocks the event loop.
+Rows from a source that only works on the event loop's own thread, such
+as a `sqlite3` cursor, happened to work for tables with map columns.
+They now fail as they do for other tables.
+
+`table.add(df)` with 1M rows and small values, fastest of 8 runs, in
+seconds:
+
+| `object` column | before #7191 | main | this PR |
+|---|---|---|---|
+| `struct<h: uint64, x: double>` | 0.18 | 0.26 | 0.15 |
+| `list<uint64>` from Python lists | 0.49 | 0.57 | 0.45 |
+| `
+
+**File**: `python/python/lancedb/table.py` (modified, +57/-29)
+```diff
+@@ -1380,13 +1380,16 @@ def _models_to_arrow(
+     return _keep_nanoseconds(table, rows, schema)
+ 
+ 
+-def _split_map_values(data: Any, schema: Optional[pa.Schema]) -> Tuple[Any, dict]:
++def _split_map_values(
++    data: Any, schema: Optional[pa.Schema], *, overflowing: Sequence[str] = ()
++) -> Tuple[Any, dict]:
+     """Take the values of map fields out of Python rows or a pandas DataFrame.
+ 
+     Arrow infers a dict as a struct, which cannot be cast to a map, and fails on
+     dicts with non-string keys. The values are converted with the target type
+-    instead, by `_set_map_columns`. So are the values of uint64 fields in Python
+-    rows that do not fit in int64, the type Arrow infers for integers.
++    instead, by `_set_map_columns`. So are the values of uint64 fields that do not
++    fit in int64, the type Arrow infers for integers. `overflowing` names those
++    columns of a DataFrame.
+     """
+     if schema is None:
+         return data, {}
+@@ -1414,11 +1417,7 @@ def _split_map_values(data: Any, schema: Optional[pa.Schema]) -> Tuple[Any, dict
+         field.name
+         for field in schema
+         if (type_contains_map(field.type) and field.name in data.columns)
+-        or (
+-            _type_contains_uint64(field.type)
+-            and _is_object_column(data, field.name)
+-            and _overflows_inference(data[field.name], from_pandas=True)
+-        )
++        or field.name in overflowing
+     ]
+     if not names:
+         return data, {}
+@@ -1509,11 +1508,18 @@ def _map_input_type(
+             )
+         types = {field.name: field.type for field in target_type}
+         input_names = {key for value in present for key in value}
+-        names = (
+-            sorted(input_names)
+-            if use_target_for_nulls and present
+-            else [*types, *sorted(input_names - types.keys())]
+-        )
++        if (
++            from_pandas
++            and input_names
++            and all(isinstance(name, str) for name in input_names)
++        ):
++            # Order the children as Arrow does, which depends on its version.
++            keys = dict.fromkeys(key for value in present for key in value)
++            names = [field.name for field in pa.array([keys]).type]
++        elif use_target_for_nulls and present:
++            names = sorted(input_names)
++        else:
++            names = [*types, *sorted(input_names - types.keys())]
+         # A merge clears fields supplied as null, so omit absent children from
+         # the source schema. It keeps the stored value of an absent struct child
+         # and rejects list items with absent children. Without a map, Arrow would
+@@ -1632,23 +1638,45 @@ def _rows_to_arrow(
+         return _keep_nanoseconds(to_arrow(data), data, schema)
+     if not (is_rows or is_frame):
+         return _blob_input_to_arrow(data, schema)
+-    data, map_values = _split_map_values(data, schema)
+-    table = _blob_input_to_arrow(
+-        data,
+-        schema,
+-        allow_replacement=allow_replacement,
+-        use_target_for_nulls=use_target_for_nulls,
+-    )
++    uint64_names = [
++        field.name
++        for field in (schema if is_frame and schema is not None else [])
++        if _type_contains_uint64(field.type)
++        and not type_contains_map(field.type)
++        and _is_object_column(data, field.name)
++    ]
++
++    def convert(overflowing: Sequence[str]) -> Tuple[Any, dict, Optional[pa.Table]]:
++        rest, map_values = _split_map_values(data, schema, overflowing=overflowing)
++        table = _blob_input_to_arrow(
++            rest,
++            schema,
++            allow_replacement=allow_replacement,
++            use_target_for_nulls=use_target_for_nulls,
++        )
++        if table is None and (map_values or keep_nanoseconds or uint64_names):
++            table = (
++                pa.Table.from_pylist(rest)
++                if is_rows
++                else pa.Table.from_pandas(
++                    rest, preserve_index=False
++                ).replace_schema_metadata(None)
++            )
++        return rest, map_values, table
++
++    try:
++        data, map_values, table = convert([])
++    except OverflowError:
++        overflowing = [
++            name
++            for name in uint64_names
++            if _overflows_inference(data[name], from_pandas=True)
++        ]
++        if not overflowing:
++            raise
++        data, map_values, table = convert(overflowing)
+     if not (map_values or keep_nanoseconds):
+         return table
+-    if table is None:
+-        table = (
+-            pa.Table.from_pylist(data)
+-            if is_rows
+-            else pa.Table.from_pandas(
+-                data, preserve_index=False
+-            ).replace_schema_metadata(None)
+-        )
+     if keep_nanoseconds:
+         table = _keep_nanoseconds(table, data, schema)
+     return _set_map_columns(
+@@ -2386,7 +2414,7 @@ async def _prepare_add_data(
+             data = _cast_to_target_schema(data, target_schema)
+     else:
+         data = _serialize_json_val
+```
+
+**File**: `python/python/tests/test_table.py` (modified, +70/-0)
+```diff
+@@ -1200,6 +1200,22 @@ def test_dataframe_uint64_pandas_nulls_scalars_and_errors(mem_db: DBConnection):
+         None,
+     ]
+ 
++    # A NaT cell of a map column is null, too.
++    map_type = pa.map_(pa.string(), pa.uint64())
++    map_table = mem_db.create_table("map", schema=pa.schema([("m", map_type)]))
++    map_table.add(pd.DataFrame({"m": pd.Series([{"a": big}, pd.NaT], dtype=object)}))
++    assert map_table.to_arrow()["m"].to_pylist() == [[("a", big)], None]
++
++    # An overwrite orders struct fields the same way for large and small values.
++    order_type = pa.struct([("z", pa.uint64()), ("a", pa.string())])
++    order_schema = pa.schema([("st", order_type)])
++    orders = []
++    for name, value in [("small_order", 7), ("big_order", big)]:
++        table = mem_db.create_table(name, schema=order_schema)
++        table.add(pd.DataFrame({"st": [{"z": value, "a": "x"}]}), mode="overwrite")
++        orders.append([field.name for field in table.schema.field("st").type])
++    assert orders[0] == orders[1]
++
+     err_table = mem_db.create_table("err", schema=u64_schema)
+     for bad in ([-1], [big, -1], [2**64], [big, 2**64], [big, 2.5]):
+         df = pd.DataFrame({"id": range(len(bad)), "u": pd.Series(bad, dtype=object)})
+@@ -1220,6 +1236,60 @@ def test_dataframe_uint64_pandas_nulls_scalars_and_errors(mem_db: DBConnection):
+         items_table.merge_insert("id").when_matched_update_all().execute(partial_df)
+ 
+ 
++def test_dataframe_scans_uint64_only_after_overflow(mem_db: DBConnection):
++    pd = pytest.importorskip("pandas")
++    table = mem_db.create_table("t", schema=pa.schema([("u", pa.uint64())]))
++    with patch(
++        "lancedb.table._overflows_inference", wraps=lancedb.table._overflows_inference
++    ) as scan:
++        table.add(pd.DataFrame({"u": pd.Series([1, None], dtype=object)}))
++        assert scan.call_count == 0
++        table.add(pd.DataFrame({"u": pd.Series([2**63, None], dtype=object)}))
++        assert scan.call_count == 1
++    assert table.count_rows() == 4
++
++
++def test_dataframe_uint64_retry_keeps_errors_and_values(mem_db: DBConnection):
++    pd = pytest.importorskip("pandas")
++    struct_type = pa.struct([("h", pa.uint64()), ("x", pa.int64())])
++    schema = pa.schema([("v", struct_type)])
++    table = mem_db.create_table("bytes_keys", schema=schema)
++    table.add(pd.DataFrame({"v": [{b"h": 7, b"x": 1}]}))
++    for row in ({b"h": 2**63, b"x": 1}, {b"h": 2**63, "x": 1}):
++        for mode in ("append", "overwrite"):
++            with pytest.raises(OverflowError):
++                table.add(pd.DataFrame({"v": [row]}), mode=mode)
++    assert table.to_arrow()["v"].to_pylist() == [{"h": 7, "x": 1}]
++
++    # An overflow in another column is not retried.
++    table = mem_db.create_table(
++        "other", schema=pa.schema([("u", pa.uint64()), ("i", pa.int64())])
++    )
++    df = pd.DataFrame({"u": [1], "i": [2**63]}, dtype=object)
++    with patch("lancedb.table._set_map_columns") as convert_again:
++        with pytest.raises(OverflowError):
++            table.add(df)
++    convert_again.assert_not_called()
++
++
++@pytest.mark.asyncio
++async def test_async_add_converts_dataframe_off_loop(tmp_path):
++    pd = pytest.importorskip("pandas")
++    db = await lancedb.connect_async(tmp_path)
++    table = await db.create_table("t", schema=pa.schema([("u", pa.uint64())]))
++    loop_thread = threading.get_ident()
++    threads = []
++    rows_to_arrow = lancedb.table._rows_to_arrow
++
++    def record_thread(*args, **kwargs):
++        threads.append(threading.get_ident())
++        return rows_to_arrow(*args, **kwargs)
++
++    with patch("lancedb.table._rows_to_arrow", side_effect=record_thread):
++        await table.add(pd.DataFrame({"u": pd.Series([1, None], dtype=object)}))
++    assert threads and loop_thread not in threads
++
++
+ @pytest.mark.parametrize("operation", ["add", "bad_vectors", "create", "merge"])
+ @pytest.mark.parametrize("kind", ["timestamp", "duration", "list", "struct", "map"])
+ def test_rows_keep_nanoseconds(mem_db: DBConnection, operation, kind):
+```
+
+---
+
+### Incident Patch 2: `b051ccd7` (2026-12-24)
+**Commit Message**: fix(python)!: embed URL-shaped strings as text in Jina embeddings (#5575)
+
+BREAKING CHANGE: `JinaEmbeddings` now embeds every string query or
+source value as text. Previously, a string with a URL scheme and host
+(`http://`, `https://`, `file://`, ...) was loaded and embedded as an
+image. To keep embedding image URLs stored as strings, create the
+function with `treat_urls_as_images=True`; only `http(s)` URLs are then
+downloaded, and `file://` and other schemes stay text. Existing tables
+whose metadata sets that flag also need
+`get_registry().allow_input_urls()` before they're opened. Local images
+can be passed as `Path`, bytes or PIL images. Tables created before this
+change don't set the flag, so URL strings in them are now embedded as
+text. To keep using image URLs, recreate the table with its data and a
+function created with `treat_urls_as_images=True`; stored vectors are
+kept, and indexes need to be rebuilt.
 
 ## Summary
 
-Replace the shared mutable `RRFReranker()` default argument in
-`AsyncFTSQuery.rerank()` and `AsyncVectorQuery.rerank()` with a private
-sentinel `_DEFAULT_RERANKER`, creating a fresh `RRFReranker()` instance
-on each omitted call while preserving `rerank(None)` to disable
-reranking.
+`JinaEmbeddings` guessed from the string's shape whether a value was
+text or an image, so text that happened to look like a URL got loaded
+from disk or the network instead of being embedded. Strings are now
+always text, matching how OpenCLIP treats string querie
 
-## Problem
-
-Both `AsyncFTSQuery.rerank()` and `AsyncVectorQuery.rerank()` evaluated
-`RRFReranker()` once at class-definition time. Every query calling
-`.rerank()` without an explicit reranker shared the same mutable
-`RRFReranker` instance process-wide, so mutating attributes such as `K`,
-`score`, or `_concat_tables_args` on one query's reranker silently
-affected all subsequent default-reranked async full-text and vector
-queries.
-
-Note: `AsyncHybridQuery.rerank()` already creates a fresh
-`RRFReranker()` per call (using `None` as its default because it does
-not disable reranking on `None`).
-
-## Minimal reproduction
-
-```python
-f1 = (await table.search("hello", query_type="fts")).rerank()
-f1._reranker.K = 1
-f2 = (await table.search("world", query_type="fts")).rerank()
-assert f2._reranker is not f1._reranker  # fails on
-
-**File**: `python/python/lancedb/query.py` (modified, +9/-2)
+**File**: `docs/web-tests/py/provider_examples.py` (modified, +1/-1)
 ```diff
-@@ -1064,6 +1064,9 @@ def _hybrid_vector_ef(
- # Number of rows a vector or full-text search returns when no limit was set on
- # it (`DEFAULT_TOP_K` in the Rust query builder).
- _DEFAULT_SEARCH_LIMIT = 10
-+# Sentinel distinguishing an omitted reranker (fresh RRFReranker per call)
-+# from explicit None (which disables reranking).
-+_DEFAULT_RERANKER: Any = object()
+@@ -92,7 +92,7 @@ def embedding_jina_multimodal():
+     os.environ["JINA_API_KEY"] = "your-api-key"
  
+     db = lancedb.connect(str(Path(tempfile.mkdtemp()) / "jina-images"))
+-    func = get_registry().get("jina").create()
++    func = get_registry().get("jina").create(treat_urls_as_images=True)
  
- def _single_search_rerank_page(
-@@ -9316,8 +9319,10 @@ def _reranker_query_text(self) -> str:
- 
-     def rerank(
-         self,
--        reranker: Optional[Reranker] = RRFReranker(),
-+        reranker: Optional[Reranker] = _DEFAULT_RERANKER,
-     ) -> AsyncFTSQuery:
-+        if reranker is _DEFAULT_RERANKER:
-+            reranker = RRFReranker()
-         if reranker is not None and not isinstance(reranker, Reranker):
-             raise ValueError("reranker must be an instance of Reranker class.")
- 
-@@ -9795,9 +9800,11 @@ def _force_local_namespace_execution(self) -> "AsyncVectorQuery":
- 
-     def rerank(
-         self,
--        reranker: Optional[Reranker] = RRFReranker(),
-+        reranker: Optional[Reranker] = _DEFAULT_RERANKER,
-         query_string: Optional[str] = None,
-     ) -> AsyncVectorQuery:
-+        if reranker is _DEFAULT_RERANKER:
-+            reranker = RRFReranker()
-         if reranker is not None and not isinstance(reranker, Reranker):
-             raise ValueError("reranker must be an instance of Reranker class.")
-         if query_string is not None and not isinstance(query_string, str):
+     class Images(LanceModel):
+         label: str
 ```
 
-**File**: `python/python/tests/test_rerankers.py` (modified, +40/-0)
+**File**: `docs/web-tests/py/test_integrations.py` (modified, +1/-1)
 ```diff
-@@ -3291,6 +3291,46 @@ async def test_async_vector_query_rerank_none_clears_reranker_without_query_stri
-         table.vector_search([0.0, 1.0]).rerank(None, query_string=123)  # type: ignore[arg-type]
+@@ -565,7 +565,7 @@ def test_embedding_jina_multimodal() -> None:
+     os.environ["JINA_API_KEY"] = os.environ.get("JINA_API_KEY", "jina_*")
+ 
+     db = lancedb.connect(str(Path(tempfile.mkdtemp()) / "jina-images"))
+-    func = get_registry().get("jina").create()
++    func = get_registry().get("jina").create(treat_urls_as_images=True)
+ 
+     class Images(LanceModel):
+         label: str
+```
+
+**File**: `docs/web/integrations/embedding/jina.mdx` (modified, +31/-0)
+```diff
+@@ -69,13 +69,44 @@ the parameter table above when the settings are released.
+ | `allow_image_downloads` | `bool` | `True` | Set to `False` to disable image URL downloads. |
+ | `image_download_timeout` | `float` | `10.0` | Positive, finite connect/read inactivity timeout, in seconds. |
+ | `image_download_max_bytes` | `int` | `52428800` | Positive maximum response size in bytes (50 MiB). |
++| `treat_urls_as_images` | `bool` | `False` | Set to `True` to download `http://` and `https://` string values and embed them as images. Otherwise every string is embedded as text. |
+ 
+ Pass these options to `create(...)`. Image downloads accept only HTTP(S),
+ including redirect destinations. The timeout bounds socket inactivity rather
+ than total download duration. The byte limit applies to each response, rather
+ than decoded image memory or an entire batch. Disabling URL downloads still
+ allows local paths, image bytes, and PIL images. Applications must still validate
+ untrusted image references, including hosts and redirect destinations.
++
++A table stores `treat_urls_as_images` in its embedding configuration, but
++opening the table doesn't turn it on by itself. In a process that didn't create
++the function with `treat_urls_as_images=True`, call
++`get_registry().allow_input_urls()` before opening the table. Otherwise,
++queries and added rows raise an error that names this call.
++
++To turn the option on for a table whose configuration doesn't set it, recreate
++the table with its own data and a function created with
++`treat_urls_as_images=True`. The stored vectors are kept, not computed again.
++Indexes need to be created again.
++
++```python
++from lancedb.embeddings import EmbeddingFunctionConfig, get_registry
++
++func = get_registry().get("jina").create(
++    name="jina-clip-v2", treat_urls_as_images=True
++)
++data = db.open_table("images").to_arrow().replace_schema_metadata(None)
++db.create_table(
++    "images",
++    data,
++    mode="overwrite",
++    embedding_functions=[
++        EmbeddingFunctionConfig(
++            source_column="image_url", vector_column="vector", function=func
++        )
++    ],
++)
++```
+ */}
+ 
+ Usage Example:
+```
+
+**File**: `docs/web/snippets/integrations.mdx` (modified, +1/-2)
+```diff
+@@ -28,7 +28,7 @@ export const PyEmbeddingImagebindTextSearch = "query = \"an animal which flies a
+ 
+ export const PyEmbeddingInstructorUsage = "import tempfile\nfrom pathlib import Path\n\nimport lancedb\nfrom lancedb.embeddings import get_registry\nfrom lancedb.pydantic import LanceModel, Vector\n\ninstructor = (\n    get_registry()\n    .get(\"instructor\")\n    .create(\n        source_instruction=\"represent the document for retrieval\",\n        query_instruction=\"represent the document for retrieving the most similar documents\",\n    )\n)\n\nclass Schema(LanceModel):\n    vector: Vector(instructor.ndims()) = instructor.VectorField()\n    text: str = instructor.SourceField()\n\ndb = lancedb.connect(str(Path(tempfile.mkdtemp()) / \"instructor-demo\"))\ntbl = db.create_table(\"test\", schema=Schema, mode=\"overwrite\")\n\ntexts = [\n    {\n        \"text\": \"Capitalism has been dominant in the Western world since the end of feudalism.\"\n    },\n    {\n        \"text\": \"The disparate impact theory is especially controversial under the Fair Housing Act.\"\n    },\n    {\n        \"text\": \"Disparate impact in United States labor law refers to practices in employment.\"\n    },\n]\n\ntbl.add(texts)\n";
+ 
+-export const PyEmbeddingJinaMultimodal = "import os\nimport tempfile\nfrom pathlib import Path\n\nimport lancedb\nimport pandas as pd\nimport requests\nfrom lancedb.embeddings import get_registry\nfrom lancedb.pydantic import LanceModel, Vector\n\nos.environ[\"JINA_API_KEY\"] = os.environ.get(\"JINA_API_KEY\", \"jina_*\")\n\ndb = lancedb.connect(str(Path(tempfile.mkdtemp()) / \"jina-images\"))\nfunc = get_registry().get(\"jina\").create()\n\nclass Images(LanceModel):\n    label: str\n    image_uri: str = func.SourceField()\n    image_bytes: bytes = func.SourceField()\n    vector: Vector(func.ndims()) = func.VectorField()\n    vec_from_bytes: Vector(func.ndims()) = func.VectorField()\n\ntable = db.create_table(\"images\", schema=Images)\nlabels = [\"cat\", \"cat\", \"dog\", \"dog\", \"horse\", \"horse\"]\nuris = [\n    \"http://farm1.staticflickr.com/53/167798175_7c7845bbbd_z.jpg\",\n    \"http://farm1.staticflickr.com/134/332220238_da527d8140_z.jpg\",\n    \"http://farm9.staticflickr.com/8387/8602747737_2e5c2a45d4_z.jpg\",\n    \"http://farm5.staticflickr.com/4092/5017326486_1f46057f5f_z.jpg\",\n    \"http://farm9.staticflickr.com/8216/8434969557_d37882c42d_z.jpg\",\n    \"http://farm6.staticflickr.com/5142/5835678453_4f3a4edb45_z.jpg\",\n]\nimage_bytes = [requests.get(uri).content for uri in uris]\ntable.add(\n    pd.DataFrame({\"label\": labels, \"image_uri\": uris, \"image_bytes\": image_bytes})\n)\n";
++export const PyEmbeddingJinaMultimodal = "import os\nimport tempfile\nfrom pathlib import Path\n\nimport lancedb\nimport pandas as pd\nimport requests\nfrom lancedb.embeddings import get_registry\nfrom lancedb.pydantic import LanceModel, Vector\n\nos.environ[\"JINA_API_KEY\"] = os.environ.get(\"JINA_API_KEY\", \"jina_*\")\n\ndb = lancedb.connect(str(Path(tempfile.mkdtemp()) / \"jina-images\"))\nfunc = get_registry().get(\"jina\").create(treat_urls_as_images=True)\n\nclass Images(LanceModel):\n    label: str\n    image_uri: str = func.SourceField()\n    image_bytes: bytes = func.SourceField()\n    vector: Vector(func.ndims()) = func.VectorField()\n    vec_from_bytes: Vector(func.ndims()) = func.VectorField()\n\ntable = db.create_table(\"images\", schema=Images)\nlabels = [\"cat\", \"cat\", \"dog\", \"dog\", \"horse\", \"horse\"]\nuris = [\n    \"http://farm1.staticflickr.com/53/167798175_7c7845bbbd_z.jpg\",\n    \"http://farm1.staticflickr.com/134/332220238_da527d8140_z.jpg\",\n    \"http://farm9.staticflickr.com/8387/8602747737_2e5c2a45d4_z.jpg\",\n    \"http://farm5.staticflickr.com/4092/5017326486_1f46057f5f_z.jpg\",\n    \"http://farm9.staticflickr.com/8216/8434969557_d37882c42d_z.jpg\",\n    \"http://farm6.staticflickr.com/5142/5835678453_4f3a4edb45_z.jpg\",\n]\nimage_bytes = [requests.get(uri).content for uri in uris]\ntable.add(\n    pd.DataFrame({\"label\": labels, \"image_uri\": uris, \"image_bytes\": image_bytes})\n)\n";
+ 
+ export const PyEmbeddingJinaText = "import os\nimport tempfile\nfrom pathlib import Path\n\nimport lancedb\nfrom lancedb.embeddings import EmbeddingFunctionRegistry\nfrom lancedb.pydantic import LanceModel, Vector\n\nos.environ[\"JINA_API_KEY\"] = os.environ[\"JINA_API_KEY\"]\n\njina_embed = (\n    EmbeddingFunctionRegistry.get_instance()\n    .get(\"jina\")\n    .create(name=\"jina-embeddings-v2-base-en\")\n)\n\nclass TextModel(LanceModel):\n    text: str = jina_embed.SourceField()\n    vector: Vector(jina_embed.ndims()) = jina_embed.VectorField()\n\ndata = [{\"text\": \"hello world\"}, {\"text\": \"goodbye world\"}]\n\ndb = lancedb.connect(str(Path(tempfile.mkdtemp()) / \"jina-text\"))\ntbl = db.create_table(\"test\", schema=TextModel, mode=\"overwrite\")\n\ntbl.add(data)\n";
+ 
+@@ -179,4 +179,3 @@ export const TsFrameworksGenkitUsage = "import { lancedbIndexerRef, l
+```
+
+**File**: `docs/web/snippets/provider_examples.mdx` (modified, +1/-2)
+```diff
+@@ -2,7 +2,7 @@
+ 
+ export const PyEmbeddingIbmUsage = "import tempfile\nfrom pathlib import Path\n\nimport lancedb\nfrom lancedb.embeddings import EmbeddingFunctionRegistry\nfrom lancedb.pydantic import LanceModel, Vector\n\nregistry = EmbeddingFunctionRegistry.get_instance()\nregistry.set_var(\"watsonx-api-key\", \"your-api-key\")\nwatsonx_embed = registry.get(\"watsonx\").create(\n    name=\"ibm/granite-embedding-278m-multilingual\",\n    api_key=\"$var:watsonx-api-key\",\n    project_id=\"your-project-id\",\n)\n\nclass TextModel(LanceModel):\n    text: str = watsonx_embed.SourceField()\n    vector: Vector(watsonx_embed.ndims()) = watsonx_embed.VectorField()\n\ndata = [\n    {\"text\": \"hello world\"},\n    {\"text\": \"goodbye world\"},\n]\n\ndb = lancedb.connect(str(Path(tempfile.mkdtemp()) / \"watsonx-demo\"))\ntbl = db.create_table(\"watsonx_test\", schema=TextModel, mode=\"overwrite\")\ntbl.add(data)\n\nrs = tbl.search(\"hello\").limit(1).to_pandas()\nprint(rs.head())\n";
+ 
+-export const PyEmbeddingJinaMultimodal = "import os\nimport tempfile\nfrom pathlib import Path\n\nimport lancedb\nimport pandas as pd\nimport requests\nfrom lancedb.embeddings import get_registry\nfrom lancedb.pydantic import LanceModel, Vector\n\nos.environ[\"JINA_API_KEY\"] = \"your-api-key\"\n\ndb = lancedb.connect(str(Path(tempfile.mkdtemp()) / \"jina-images\"))\nfunc = get_registry().get(\"jina\").create()\n\nclass Images(LanceModel):\n    label: str\n    image_uri: str = func.SourceField()\n    image_bytes: bytes = func.SourceField()\n    vector: Vector(func.ndims()) = func.VectorField()\n    vec_from_bytes: Vector(func.ndims()) = func.VectorField()\n\ntable = db.create_table(\"images\", schema=Images)\nlabels = [\"cat\", \"cat\", \"dog\", \"dog\", \"horse\", \"horse\"]\nuris = [\n    \"http://farm1.staticflickr.com/53/167798175_7c7845bbbd_z.jpg\",\n    \"http://farm1.staticflickr.com/134/332220238_da527d8140_z.jpg\",\n    \"http://farm9.staticflickr.com/8387/8602747737_2e5c2a45d4_z.jpg\",\n    \"http://farm5.staticflickr.com/4092/5017326486_1f46057f5f_z.jpg\",\n    \"http://farm9.staticflickr.com/8216/8434969557_d37882c42d_z.jpg\",\n    \"http://farm6.staticflickr.com/5142/5835678453_4f3a4edb45_z.jpg\",\n]\nimage_bytes = [requests.get(uri).content for uri in uris]\ntable.add(\n    pd.DataFrame({\"label\": labels, \"image_uri\": uris, \"image_bytes\": image_bytes})\n)\n";
++export const PyEmbeddingJinaMultimodal = "import os\nimport tempfile\nfrom pathlib import Path\n\nimport lancedb\nimport pandas as pd\nimport requests\nfrom lancedb.embeddings import get_registry\nfrom lancedb.pydantic import LanceModel, Vector\n\nos.environ[\"JINA_API_KEY\"] = \"your-api-key\"\n\ndb = lancedb.connect(str(Path(tempfile.mkdtemp()) / \"jina-images\"))\nfunc = get_registry().get(\"jina\").create(treat_urls_as_images=True)\n\nclass Images(LanceModel):\n    label: str\n    image_uri: str = func.SourceField()\n    image_bytes: bytes = func.SourceField()\n    vector: Vector(func.ndims()) = func.VectorField()\n    vec_from_bytes: Vector(func.ndims()) = func.VectorField()\n\ntable = db.create_table(\"images\", schema=Images)\nlabels = [\"cat\", \"cat\", \"dog\", \"dog\", \"horse\", \"horse\"]\nuris = [\n    \"http://farm1.staticflickr.com/53/167798175_7c7845bbbd_z.jpg\",\n    \"http://farm1.staticflickr.com/134/332220238_da527d8140_z.jpg\",\n    \"http://farm9.staticflickr.com/8387/8602747737_2e5c2a45d4_z.jpg\",\n    \"http://farm5.staticflickr.com/4092/5017326486_1f46057f5f_z.jpg\",\n    \"http://farm9.staticflickr.com/8216/8434969557_d37882c42d_z.jpg\",\n    \"http://farm6.staticflickr.com/5142/5835678453_4f3a4edb45_z.jpg\",\n]\nimage_bytes = [requests.get(uri).content for uri in uris]\ntable.add(\n    pd.DataFrame({\"label\": labels, \"image_uri\": uris, \"image_bytes\": image_bytes})\n)\n";
+ 
+ export const PyEmbeddingJinaText = "import os\nimport tempfile\nfrom pathlib import Path\n\nimport lancedb\nfrom lancedb.embeddings import EmbeddingFunctionRegistry\nfrom lancedb.pydantic import LanceModel, Vector\n\nos.environ[\"JINA_API_KEY\"] = \"your-api-key\"\n\njina_embed = (\n    EmbeddingFunctionRegistry.get_instance()\n    .get(\"jina\")\n    .create(name=\"jina-embeddings-v2-base-en\")\n)\n\nclass TextModel(LanceModel):\n    text: str = jina_embed.SourceField()\n    vector: Vector(jina_embed.ndims()) = jina_embed.VectorField()\n\ndata = [{\"text\": \"hello world\"}, {\"text\": \"goodbye world\"}]\n\ndb = lancedb.connect(str(Path(tempfile.mkdtemp()) / \"jina-text\"))\ntbl = db.create_table(\"test\", schema=TextModel, mode=\"overwrite\")\n\ntbl.add(data)\n";
+ 
+@@ -15,4 +15,3 @@ export const PyRerankingOpenaiUsage = "import tempfile\nfrom pathlib import Path
+ export const PyRerankingVoyageaiUsage = "import tempfile\nfrom pathlib import Path\n\nimport lancedb\nfrom lancedb.embeddings import get_registry\nfrom lancedb.pydantic import LanceModel, Vector\nfrom lancedb.rerankers import VoyageAIReranker\n\nembedder = get_registry().get(\"sentence-trans
+```
+
+**File**: `python/python/lancedb/embeddings/base.py` (modified, +10/-0)
+```diff
+@@ -417,6 +417,16 @@ def endpoints(self) -> List[str]:
+         """
+         return []
+ 
++    def fetches_input_urls(self) -> bool:
++        """
++        Return True if this function downloads URLs found in its input strings.
++
++        When the function is restored from table metadata, this must be allowed
++        with
++        [allow_input_urls][lancedb.embeddings.EmbeddingFunctionRegistry.allow_input_urls].
++        """
++        return False
++
+     @abstractmethod
+     def compute_query_embeddings(self, *args, **kwargs) -> list[Union[np.array, None]]:
+         """
+```
+
+**File**: `python/python/lancedb/embeddings/jinaai.py` (modified, +38/-8)
+```diff
+@@ -40,6 +40,14 @@ def is_valid_url(text):
+         return False
+ 
+ 
++def _is_http_url(text: str) -> bool:
++    try:
++        parsed = urlparse(text)
++    except ValueError:
++        return False
++    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
++
++
+ @register("jina", safe_to_restore=True)
+ class JinaEmbeddings(ImageEmbeddingFunction):
+     """
+@@ -56,6 +64,20 @@ class JinaEmbeddings(ImageEmbeddingFunction):
+         The api key to access Jina API. If you pass None, you can set JINA_API_KEY
+         environment variable
+ 
++    treat_urls_as_images : bool, default False
++        By default, every string query or source value is embedded as text,
++        even if it looks like a URL. Pass images as bytes, ``Path`` or PIL
++        images. Set True to download ``http://`` and ``https://`` string
++        values and embed them as images instead. Other strings, including
++        ``file://`` URLs, are still embedded as text. Downloads follow the
++        ``allow_image_downloads``, ``image_download_timeout`` and
++        ``image_download_max_bytes`` settings. When this function is restored
++        from table metadata, URL downloads must be allowed with
++        [allow_input_urls][lancedb.embeddings.EmbeddingFunctionRegistry.allow_input_urls].
++        It only applies to tables whose stored configuration sets it; to turn
++        it on for an existing table, recreate the table with a function created
++        with this option.
++
+     Notes
+     -----
+     ``ndims()`` knows the default width of these models and raises
+@@ -71,6 +93,7 @@ class JinaEmbeddings(ImageEmbeddingFunction):
+ 
+     name: str = "jina-clip-v1"
+     api_key: Optional[str] = None
++    treat_urls_as_images: bool = False
+ 
+     # Default output dimensions of the Jina embedding models, from the model
+     # configs / model pages: https://huggingface.co/jinaai and
+@@ -182,14 +205,15 @@ def compute_query_embeddings(
+ 
+         Parameters
+         ----------
+-        query : Union[str, PIL.Image.Image]
+-            The query to embed. A query can be either text or an image.
++        query : Union[str, bytes, Path, PIL.Image.Image]
++            The query to embed. A str is embedded as text, unless
++            ``treat_urls_as_images`` is set and it is an http(s) URL. bytes,
++            Path and PIL images are embedded as images.
+         """
+         if isinstance(query, str):
+-            if not is_valid_url(query):
+-                return self.generate_text_embeddings([query])
+-            else:
++            if self._is_image_url(query):
+                 return [self.generate_image_embedding(query)]
++            return self.generate_text_embeddings([query])
+         elif isinstance(query, (Path, bytes)):
+             return [self.generate_image_embedding(query)]
+         else:
+@@ -231,11 +255,11 @@ def _compute_source_embeddings(self, inputs: List[Any]) -> List[np.array]:
+ 
+         def process_input(input, model_inputs, image_inputs):
+             if isinstance(input, str):
+-                if not is_valid_url(input):
+-                    model_inputs.append({"text": input})
+-                else:
++                if self._is_image_url(input):
+                     image_inputs += 1
+                     model_inputs.append(self._generate_image_input_dict(input))
++                else:
++                    model_inputs.append({"text": input})
+             else:
+                 image_inputs += 1
+                 model_inputs.append(self._generate_image_input_dict(input))
+@@ -249,6 +273,12 @@ def process_input(input, model_inputs, image_inputs):
+         else:
+             return self.generate_text_embeddings(inputs)
+ 
++    def fetches_input_urls(self) -> bool:
++        return self.treat_urls_as_images and self.allow_image_downloads
++
++    def _is_image_url(self, text: str) -> bool:
++        return self.treat_urls_as_images and _is_http_url(text)
++
+     def generate_image_embedding(
+         self, image: Union[str, bytes, Path, "PIL.Image.Image"]
+     ) -> np.ndarray:
+```
+
+**File**: `python/python/lancedb/embeddings/registry.py` (modified, +22/-0)
+```diff
+@@ -195,6 +195,7 @@ def __init__(self):
+         self._allowed_endpoints: Set[str] = set()
+         self._allowed_functions: Set[str] = set()
+         self._trusted_configs: Set[Tuple[str, str]] = set()
++        self._input_urls_allowed = False
+         # Bumped by reset() so cached restored functions, whose trust approvals
+         # were just cleared, are restored and checked again.
+         self._reset_generation: int = 0
+@@ -255,6 +256,7 @@ def reset(self):
+         self._allowed_endpoints = set()
+         self._allowed_functions = set()
+         self._trusted_configs = set()
++        self._input_urls_allowed = False
+         self._reset_generation += 1
+ 
+     def get(self, name: str) -> Type[EmbeddingFunction]:
+@@ -416,6 +418,11 @@ def _restore(self, name: str, args: dict) -> EmbeddingFunction:
+             for url in probe.endpoints()
+             if _normalize_url(url) not in self._allowed_endpoints
+         )
++        if probe.fetches_input_urls() and not self._input_urls_allowed:
++            reasons.append(
++                "downloads URLs found in its input strings. If you trust the "
++                "table's inputs, call get_registry().allow_input_urls()"
++            )
+ 
+         if reasons:
+             func = UntrustedEmbeddingFunction(
+@@ -502,6 +509,19 @@ def allow_function(self, name: str) -> None:
+         """
+         self._allowed_functions.add(name)
+ 
++    def allow_input_urls(self) -> None:
++        """
++        Let embedding functions restored from table metadata download URLs
++        found in their input strings, such as Jina with
++        `treat_urls_as_images=True`.
++
++        Table metadata cannot turn this on by itself, since it would make this
++        process fetch URLs from queries and added rows. Embedding functions
++        created in this process with URL downloads enabled are allowed
++        automatically.
++        """
++        self._input_urls_allowed = True
++
+     def _remote_code_allowed(self, model: str, revision: Optional[str]) -> bool:
+         return (model, _ANY_REVISION) in self._allowed_remote_code or (
+             model,
+@@ -524,6 +544,8 @@ def _trust(self, func: EmbeddingFunction) -> None:
+         name = _registered_name(func)
+         if self._functions.get(name) is type(func):
+             self._trusted_configs.add((name, _canonical_config(func._original_args)))
++        if func.fetches_input_urls():
++            self.allow_input_urls()
+ 
+     def function_to_metadata(self, conf: "EmbeddingFunctionConfig"):
+         """
+```
+
+---
+
+### Incident Patch 3: `de845166` (2026-12-24)
+**Commit Message**: fix(python): accept uint64 values above int64 max in DataFrames (#7191)
+
+A table with a `uint64` value of `2**63` or more inside a struct, or a
+list of structs, cannot take its own `to_pandas()` output back:
+
+```python
+schema = pa.schema([("id", pa.int64()), ("st", pa.struct([("h", pa.uint64())]))])
+table = db.create_table("t", pa.table({"id": [1], "st": pa.array([{"h": 2**63 + 5}], schema.field("st").type)}))
+table.add(table.to_pandas())  # OverflowError: Python int too large to convert to C long
+```
+
+Any pandas `object` column that holds such a value for a `uint64` field
+fails the same way, for example an ID column with a missing value. Arrow
+guesses `int64` for Python integers before LanceDB applies the table
+schema. #6848 fixed this for lists of dicts, but the DataFrame path
+still checked only for map columns.
+
+## Fix
+
+`_split_map_values` in `python/python/lancedb/table.py` now runs the
+check from #6848 on DataFrame `object` columns whose target type
+contains `uint64`. Other columns are not scanned.
+
+These columns are then converted with `from_pandas=True`, so `NaN`,
+`pd.NA` and `pd.NaT` become null at every depth, as in
+`pa.Table.from_pandas`. Map columns convert as before, ex
+
+**File**: `python/python/lancedb/table.py` (modified, +35/-14)
+```diff
+@@ -1201,10 +1201,10 @@ def _type_contains_uint64(data_type: pa.DataType) -> bool:
+     )
+ 
+ 
+-def _overflows_inference(values: list) -> bool:
++def _overflows_inference(values: Any, *, from_pandas: bool = False) -> bool:
+     """Whether `values` hold an integer above the int64 range Arrow infers."""
+     try:
+-        pa.array(values)
++        pa.array(values, from_pandas=from_pandas)
+     except OverflowError:
+         return True
+     except (TypeError, ValueError, pa.ArrowNotImplementedError):
+@@ -1213,6 +1213,15 @@ def _overflows_inference(values: list) -> bool:
+     return False
+ 
+ 
++def _is_pandas_null(value: Any) -> bool:
++    return (
++        value is None
++        or value is pd.NA
++        or value is pd.NaT
++        or (isinstance(value, float) and np.isnan(value))
++    )
++
++
+ def _has_nanoseconds(data_type: pa.DataType) -> bool:
+     if pa.types.is_timestamp(data_type) or pa.types.is_duration(data_type):
+         return data_type.unit == "ns"
+@@ -1404,17 +1413,17 @@ def _split_map_values(data: Any, schema: Optional[pa.Schema]) -> Tuple[Any, dict
+     names = [
+         field.name
+         for field in schema
+-        if type_contains_map(field.type) and field.name in data.columns
++        if (type_contains_map(field.type) and field.name in data.columns)
++        or (
++            _type_contains_uint64(field.type)
++            and _is_object_column(data, field.name)
++            and _overflows_inference(data[field.name], from_pandas=True)
++        )
+     ]
+     if not names:
+         return data, {}
+     values = {
+-        name: [
+-            None
+-            if value is pd.NA or isinstance(value, float) and np.isnan(value)
+-            else value
+-            for value in data[name]
+-        ]
++        name: [None if _is_pandas_null(value) else value for value in data[name]]
+         for name in names
+     }
+     return data.assign(**{name: None for name in names}), values
+@@ -1427,6 +1436,7 @@ def _map_input_type(
+     use_target_for_nulls: bool = False,
+     allow_replacement: bool = False,
+     partial_merge: bool = False,
++    from_pandas: bool = False,
+ ) -> pa.DataType:
+     """The type of `values` with the map and struct layout of `target_type`.
+ 
+@@ -1436,7 +1446,7 @@ def _map_input_type(
+     """
+     if not type_contains_map(target_type):
+         try:
+-            inferred = pa.array(values).type
++            inferred = pa.array(values, from_pandas=from_pandas).type
+         except OverflowError:
+             if pa.types.is_uint64(target_type):
+                 return target_type
+@@ -1448,7 +1458,11 @@ def _map_input_type(
+                 if use_target_for_nulls and pa.types.is_null(inferred)
+                 else inferred
+             )
+-    present = [value for value in values if value is not None]
++    present = [
++        value
++        for value in values
++        if not (_is_pandas_null(value) if from_pandas else value is None)
++    ]
+     if pa.types.is_map(target_type):
+         pairs = [
+             pair
+@@ -1464,14 +1478,15 @@ def _map_input_type(
+                 keys_sorted=target_type.keys_sorted,
+             )
+         keys = [key for key, _ in pairs]
+-        key_type = _map_input_type(target_type.key_type, keys)
++        key_type = _map_input_type(target_type.key_type, keys, from_pandas=from_pandas)
+         pa.array(keys, type=key_type).cast(target_type.key_type)
+         item_values = [item for _, item in pairs]
+         item_type = _map_input_type(
+             target_type.item_type,
+             item_values,
+             use_target_for_nulls=use_target_for_nulls,
+             allow_replacement=allow_replacement,
++            from_pandas=from_pandas,
+         )
+         item_field = (
+             target_type.item_field
+@@ -1515,6 +1530,7 @@ def _map_input_type(
+                         use_target_for_nulls=use_target_for_nulls,
+                         allow_replacement=allow_replacement,
+                         partial_merge=partial_merge,
++                        from_pandas=from_pandas,
+                     ),
+                 )
+                 for name in names
+@@ -1527,6 +1543,7 @@ def _map_input_type(
+             use_target_for_nulls=use_target_for_nulls,
+             allow_replacement=allow_replacement,
+             partial_merge=partial_merge,
++            from_pandas=from_pandas,
+         )
+     )
+ 
+@@ -1540,6 +1557,7 @@ def _set_map_columns(
+     use_target_for_nulls: Optional[bool] = None,
+     partial_merge: bool = False,
+     keep_nanoseconds: bool = False,
++    from_pandas: bool = False,
+ ) -> pa.Table:
+     if use_target_for_nulls is None:
+         use_target_for_nulls = allow_replacement
+@@ -1552,6 +1570,7 @@ def _set_map_columns(
+             # Defer locking all-null iterator batches until a later batch gives a type.
+             continue
+         target_type = schema.field(name).type
++        use_from_pandas = from_pandas and not type_contains_map(target_type)
+         # The same conversion as for model rows, which rejects keys and value
+```
+
+**File**: `python/python/tests/test_table.py` (modified, +124/-0)
+```diff
+@@ -1096,6 +1096,130 @@ def test_rows_keep_uint64_above_int64_max(
+     assert result["hash"].to_pylist() == [small, big, None]
  
  
 +@pytest.mark.asyncio
-+async def test_async_rerank_default_creates_fresh_rrf_reranker(tmp_path):
-+    db = await lancedb.connect_async(tmp_path)
-+    table = await db.create_table(
-+        "docs",
-+        [
-+            {"id": 1, "text": "hello world", "vector": [0.0, 1.0]},
-+            {"id": 2, "text": "world hello", "vector": [1.0, 0.0]},
-+        ],
++@pytest.mark.parametrize(
++    "operation",
++    ["add", "bad_vectors", "create", "merge", "overwrite", "async_add", "async_create"],
++)
++@pytest.mark.parametrize(
++    "data_type, small, big",
++    [
++        (pa.uint64(), 1, 2**63 + 1),
++        (pa.list_(pa.uint64()), [1], [2, 2**64 - 1]),
++        (pa.struct([("x", pa.uint64())]), {"x": 1}, {"x": 2**63 + 1}),
++        (pa.list_(pa.struct([("x", pa.uint64())])), [{"x": 1}], [{"x": 2**63 + 1}]),
++    ],
++    ids=["scalar", "list", "struct", "list_struct"],
++)
++async def test_dataframe_keeps_uint64_above_int64_max(
++    tmp_path, operation, data_type, small, big
++):
++    pd = pytest.importorskip("pandas")
++    schema = pa.schema([("id", pa.int64()), ("hash", data_type)])
++    df = pd.DataFrame(
++        {"id": [1, 2, 3], "hash": pd.Series([small, big, None], dtype=object)}
 +    )
-+
-+    f1 = (await table.search("hello", query_type="fts")).rerank()
-+    assert isinstance(f1._reranker, RRFReranker)
-+    f1._reranker.K = 1
-+    f2 = (await table.search("world", query_type="fts")).rerank()
-+    assert isinstance(f2._reranker, RRFReranker)
-+    assert f2._reranker is not f1._reranker
-+    assert f2._reranker.K == 60
-+
-+    f_none = (await table.search("hello", query_type="fts")).rerank(None)
-+    assert f_none._reranker is None
-+
-+    v1 = table.vector_search([0.0, 1.0]).rerank(query_string="hello")
-+    assert isinstance(v1._reranker, RRFReranker)
-+    v1._reranker.K = 2
-+    v2 = table.vector_search([0.0, 1.0]).rerank(query_string="world")
-+    assert isinstance(v2._reranker, RRFReranker)
-+    assert v2._reranker is not v1._reranker
-+    assert v2._reranker.K == 60
-+    assert v2._reranker is not f2._reranker
-+
-+    v_missing = table.vector_search([0.0, 1.0])
-+    with pytest.raises(ValueError, match="query_string must be provided"):
-+        v_missing.rerank()
-+    assert v_missing._reranker is None
-+
-+    with pytest.raises(ValueError, match="instance of Reranker"):
-+        table.vector_search([0.0, 1.0]).rerank("bad", query_string="hello")  # type: ignore[arg-type]
++    if operation.startswith("async_"):
++        db = await lancedb.connect_async(tmp_path)
++        if operation == "async_create":
++            table = await db.create_table("t", df, schema=schema)
++        else:
++            table = await db.create_table("t", schema=schema)
++            await table.add(df)
++        result = (await table.to_arrow()).sort_by("id")
++    else:
++        table = _write_rows(lancedb.connect(tmp_path), operation, schema, df)
++        result = table.to_arrow().sort_by("id")
++    assert result["hash"].to_pylist() == [small, big, None]
 +
 +
- def test_sync_vector_query_rerank_validation_is_atomic(tmp_path):
-     db = lancedb.connect(tmp_path)
-     table = db.create_table(
-```
-
----
-
-### Incident Patch 2: `c969535c` (2026-12-23)
-**Commit Message**: fix(python): prevent duplicate concurrent model loading in weak_lru (#7011)
-
-### Summary
-
-`weak_lru` releases its outer lookup lock before calling
-`group.cache(...)`, and `functools.lru_cache` releases its internal lock
-while running the wrapped function on a cache miss. When embedding
-functions backed by `weak_lru` run with `max_concurrency > 1`
-(`SentenceTransformerEmbeddings`, `GteEmbeddings` standard/MLX, and
-`InstructorEmbeddingFunction`), concurrent cold-start batches all miss
-simultaneously and load duplicate copies of the same model.
-
-This change adds a per-`CacheGroup` `threading.RLock` in `weak_lru` and
-acquires it after releasing the outer lookup lock:
-- Concurrent calls sharing the same `CacheGroup` (same instance or equal
-instances) serialize so a missed value is computed once.
-- Distinct `CacheGroup`s still load in parallel, including
-hash-colliding `EmbeddingFunction` instances.
-- `RLock` preserves recursive and nested `@weak_lru` calls (such as
-`InstructorEmbeddingFunction._dimensions` calling `get_model()`), and
-releasing the outer lookup lock first keeps lock ordering one-way with
-weakref GC callbacks.
-- Transient load failures are not cached and release the lock 
-
-**File**: `python/python/lancedb/embeddings/utils.py` (modified, +8/-2)
-```diff
-@@ -255,7 +255,9 @@ def weak_lru(maxsize=128):
-     Each live instance gets its own cache of up to ``maxsize`` results, so
-     different instances never evict each other's entries. Instances that compare
-     equal share one cache. A cache is dropped when the last instance sharing
--    it is garbage collected, so memory usage stays bounded.
-+    it is garbage collected, so memory usage stays bounded. Concurrent calls
-+    sharing a cache serialize so a missed value is computed once, while
-+    distinct caches compute in parallel.
- 
-     Parameters
-     ----------
-@@ -302,6 +304,9 @@ def __eq__(self, other):
-         class CacheGroup:
-             def __init__(self):
-                 self.members = {}
-+                # Serialize concurrent misses within this group without blocking
-+                # other groups or recursive calls on the same thread.
-+                self.lock = threading.RLock()
- 
-                 @functools.lru_cache(maxsize)
-                 def cached(key, *a, **kw):
-@@ -349,7 +354,8 @@ def inner(self, *args, **kwargs):
-                 if group not in bucket:
-                     bucket.append(group)
-                 group.add(self, instance_hash)
--            return group.cache(InstanceKey(self), *args, **kwargs)
-+            with group.lock:
-+                return group.cache(InstanceKey(self), *args, **kwargs)
- 
-         return inner
- 
-```
-
-**File**: `python/python/tests/test_embedding_utils.py` (modified, +235/-0)
-```diff
-@@ -2,8 +2,10 @@
- # SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
- import gc
-+import threading
- import time
- import weakref
-+from concurrent.futures import ThreadPoolExecutor
- 
- import pytest
- from lancedb.embeddings.utils import RateLimiter, weak_lru
-@@ -494,6 +496,239 @@ def load(self, revision):
-     assert different.load("first") is independent
- 
- 
-+@pytest.mark.parametrize("shared_equal_instances", [False, True])
-+def test_weak_lru_concurrent_cold_miss_computes_once(shared_equal_instances):
-+    calls = []
-+    calls_lock = threading.Lock()
-+    start = threading.Barrier(4, timeout=5)
-+    duplicate = threading.Event()
-+
-+    class Payload:
-+        pass
-+
-+    class Model:
-+        def __init__(self, key):
-+            self.key = key
-+
-+        def __eq__(self, other):
-+            return isinstance(other, Model) and self.key == other.key
-+
-+        def __hash__(self):
-+            return hash(self.key)
-+
-+        @weak_lru(maxsize=1)
-+        def load(self):
-+            with calls_lock:
-+                calls.append(self.key)
-+                count = len(calls)
-+            if count == 1:
-+                duplicate.wait(timeout=0.2)
-+            else:
-+                duplicate.set()
-+            return Payload()
-+
-+    models = (
-+        [Model("shared") for _ in range(4)]
-+        if shared_equal_instances
-+        else [Model("shared")] * 4
++@pytest.mark.asyncio
++@pytest.mark.parametrize(
++    "data_type, values",
++    [
++        (pa.struct([("h", pa.uint64())]), [{"h": 1}, {"h": 2**63 + 5}]),
++        (
++            pa.list_(pa.struct([("h", pa.uint64())])),
++            [[{"h": 1}], [{"h": 2**63 + 5}], None],
++        ),
++    ],
++    ids=["struct", "list_struct"],
++)
++async def test_dataframe_to_pandas_roundtrip_keeps_uint64(tmp_path, data_type, values):
++    pytest.importorskip("pandas")
++    schema = pa.schema([("id", pa.int64()), ("v", data_type)])
++    db = lancedb.connect(tmp_path)
++    table = db.create_table(
++        "t",
++        pa.table(
++            {"id": list(range(len(values))), "v": pa.array(values, type=data_type)}
++        ),
 +    )
-+
-+    def worker(model):
-+        start.wait()
-+        return model.load()
-+
-+    with ThreadPoolExecutor(max_workers=4) as pool:
-+        futures = [pool.submit(worker, model) for model in models]
-+        results = [future.result(timeout=5) for future in futures]
-+
-+    assert len(calls) == 1
-+    assert not duplicate.is_set()
-+    assert all(result is results[0] for result in results)
-+    assert models[0].load() is results[0]
-+    assert len(calls) == 1
-+
-+    model_refs = [weakref.ref(model) for model in models]
-+    payload_ref = weakref.ref(results[0])
-+    del models, results, futures
-+    gc.collect()
-+    assert all(ref() is None for ref in model_refs)
-+    assert payload_ref() is None
++    df = table.to_pandas()
++    table.add(df)
++    copied = db.create_table("t_copy", df, schema=schema)
++    assert copied.to_arrow().sort_by("id")["v"].to_pylist() == values
++    atable = await (await lancedb.connect_async(tmp_path)).open_table("t")
++    await atable.add(df)
++    assert await atable.count_rows() == 3 * len(values)
 +
 +
-+def test_weak_lru_distinct_groups_load_in_parallel_even_on_hash_collision():
-+    calls = []
-+    calls_lock = threading.Lock()
-+    both_loading = threading.Barrier(2, timeout=5)
-+
-+    class Model:
-+        def __init__(self, key):
-+            self.key = key
-+
-+        def __eq__(self, other):
-+            return isinstance(other, Model) and self.key == other.key
-+
-+        def __hash__(self):
-+            return 1  # force a hash collision between unequal instances
-+
-+        @weak_lru(maxsize=1)
-+        def load(self):
-+            with calls_lock:
-+                calls.append(self.key)
-+            both_loading.wait()
-+            return (self.key, object())
-+
-+    first, second = Model("a"), Model("b")
-+    with ThreadPoolExecutor(max_workers=2) as pool:
-+        future_a = pool.submit(first.load)
-+        future_b = pool.submit(second.load)
-+        result_a = future_a.result(timeout=5)
-+        result_b = future_b.result(timeout=5)
-+
-+    assert result_a[0] == "a"
-+    assert result_b[0] == "b"
-+    assert result_a is not result_b
-+    assert first.load() is result_a
-+    assert second.load() is result_b
-+    assert sorted(calls) == ["a", "b"]
-+
-+
-+def test_weak_lru_reentrant_and_nested_calls_do_not_deadlock():
-+    fib_calls = []
-+    model_loads = []
-+
-+    class Model:
-+        @weak_lru(maxsize=8)
-+        def fib(self, n):
-+            fib_calls.append(n)
-+            if n <= 1:
-+                return n
-+            return self.fib(n - 1) + self.fib(n - 2)
-+
-+        @weak_lru(maxsize=1)
-+        def load_model(self):
-+            model_loads.append(1)
-+            return [0.0, 1.0, 2.0]
-+
-+        @weak_lru(maxsize=1)
-+        def dims(self):
-+            return len(self.load_model())
-+
-+    model = Model()
-+    assert model.fib(6) == 8
-+    assert sorted(fib_calls) == [0, 1, 2, 3, 4, 5, 6]
-+    assert model.dims() == 3
-+    assert model.dims() == 3
-+    assert model_loads == [1]
-+
-+
-+def test_weak_lru_transient_failure_is_not_cached_and_allows_retry():
-+    attempts = 0
-+    attempts_lock = threading.Lock()
-+    first_entered = threading.Event()
-+    release_first = threading.Event()
-+    first_exited = threading.Event()
-+    second_started = threading.Event()
-+    second_entered = threading.Event()
-+    saw_first_exited = None
-+
-+    class Payload:
-+        pass
-+
-+    class Model:
-+        def __hash__(self):
-+            if first_entered.is_set():
-+                second_started.set()
-+            return 1
-+
-+        @weak_lru(maxsize=1)
-+        def load(self):
-+            nonlocal attempts, saw_first_exited
-+            with attempts_lock:
-+                attempts += 1
-+                attempt = attempts
-+            if attempt == 1:
-+                first_entered.set()
-+                try:
-+                    assert release_first.wait(timeout=5)
-+                    raise OSError("transient load failure")
-+         
-```
-
-**File**: `python/python/tests/test_instructor_embeddings.py` (modified, +149/-0)
-```diff
-@@ -1,6 +1,12 @@
- # SPDX-License-Identifier: Apache-2.0
- # SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
-+import copy
-+import pickle
-+import sys
-+import threading
-+import types
-+from concurrent.futures import ThreadPoolExecutor
- from types import SimpleNamespace
- 
- import numpy as np
-@@ -292,3 +298,146 @@ def test_instructor_masked_output_rows(monkeypatch):
-     func = _fake_instructor(monkeypatch, results=[result])
-     with pytest.raises(ValueError, match="invalid"):
-         func.generate_embeddings(["text"])
-+
-+
-+@pytest.mark.parametrize("retry_after_failure", [False, True])
-+def test_instructor_concurrent_model_loading(monkeypatch, retry_after_failure):
-+    loads = []
-+    failed_attempts = 0
-+    load_lock = threading.Lock()
-+    duplicate = threading.Event()
-+    encode_barrier = threading.Barrier(4, timeout=5)
-+    fail_loads = retry_after_failure
-+
-+    class CountingInstructorModel:
-+        def __init__(self, name, device):
-+            nonlocal failed_attempts
-+            if fail_loads:
-+                with load_lock:
-+                    failed_attempts += 1
-+                raise OSError("offline")
-+            with load_lock:
-+                loads.append((name, device))
-+                count = len(loads)
-+            if count == 1:
-+                duplicate.wait(timeout=0.2)
-+            else:
-+                duplicate.set()
-+            self.include_prompt = None
-+
-+        def set_pooling_include_prompt(self, include_prompt):
-+            self.include_prompt = include_prompt
-+
-+        def encode(self, texts, prompt, **kwargs):
-+            encode_barrier.wait()
-+            return np.array([[float(len(text)), 1.0] for text in texts])
-+
-+    fake_st = types.ModuleType("sentence_transformers")
-+    fake_st.SentenceTransformer = CountingInstructorModel
-+    monkeypatch.setitem(sys.modules, "sentence_transformers", fake_st)
-+    monkeypatch.setitem(sys.modules, "torch", types.ModuleType("torch"))
-+
-+    func = (
-+        get_registry()
-+        .get("instructor")
-+        .create(
-+            name=f"org/instructor-concurrent-{retry_after_failure}",
-+            batch_size=1,
-+            max_concurrency=4,
-+            max_retries=0,
++def test_dataframe_uint64_pandas_nulls_scalars_and_errors(mem_db: DBConnection):
++    pd = pytest.importorskip("pandas")
++    big, nan = 2**63 + 5, float("nan")
++    u64_schema = pa.schema([("id", pa.int64()), ("u", pa.uint64())])
++    for name, vals in [
++        ("int64_scalar", [np.int64(1), big, nan, pd.NA, pd.NaT]),
++        ("uint64_scalar", [1, np.uint64(big), nan, pd.NA, None]),
++    ]:
++        table = mem_db.create_table(name, schema=u64_schema)
++        table.add(
++            pd.DataFrame({"id": range(len(vals)), "u": pd.Series(vals, dtype=object)})
 +        )
++        assert table.to_arrow().sort_by("id")["u"].to_pylist() == [
++            1,
++            big,
++            None,
++            None,
++            None,
++        ]
++
++    st_type = pa.struct([("h", pa.uint64()), ("f", pa.float64()), ("x", pa.int64())])
++    st_table = mem_db.create_table("st", schema=pa.schema([("st", st_type)]))
++    st_vals = [
++        {"h": big, "f": nan, "x": nan},
++        {"h": nan, "f": 1.5, "x": 2},
++        nan,
++        pd.NA,
++    ]
++    st_table.add(pd.DataFrame({"st": pd.Series(st_vals, dtype=object)}))
++    assert st_table.to_arrow()["st"].to_pylist() == [
++        {"h": big, "f": None, "x": None},
++        {"h": None, "f": 1.5, "x": 2},
++        None,
++        None,
++    ]
++
++    err_table = mem_db.create_table("err", schema=u64_schema)
++    for bad in ([-1], [big, -1], [2**64], [big, 2**64], [big, 2.5]):
++        df = pd.DataFrame({"id": range(len(bad)), "u": pd.Series(bad, dtype=object)})
++        with pytest.raises((OverflowError, ValueError, RuntimeError)):
++            err_table.add(df)
++        assert err_table.count_rows() == 0
++
++    item = pa.struct([("x", pa.uint64()), ("s", pa.string())])
++    items_table = mem_db.create_table(
++        "items",
++        [{"id": 1, "items": [{"x": 5, "s": "keep"}]}],
++        schema=pa.schema([("id", pa.int64()), ("items", pa.list_(item))]),
 +    )
-+    texts = ["a", "bb", "ccc", "dddd"]
-+    expected = [[1.0, 1.0], [2.0, 1.0], [3.0, 1.0], [4.0, 1.0]]
-+
-+    if retry_after_failure:
-+        with pytest.raises(OSError, match="offline"):
-+            func.compute_source_embeddings_with_retry(texts)
-+        assert failed_attempts >= 1
-+        assert loads == []
-+        fail_loads = False
-+
-+    first = func.compute_source_embeddings_with_retry(texts)
-+    second = func.compute_source_embeddings_with_retry(texts)
-+
-+    assert len(loads) == 1
-+    assert not duplicate.is_set()
-+    assert func.get_model().include_prompt is False
-+    assert first == expected
-+    assert second == expected
-+
-+    for clone in (
-+        pickle.loads(pickle.dumps(func)),
-+        copy.deepcopy(func),
-+        func.model_copy(deep=True),
-+    ):
-+        assert clone.compute_source_embeddings_with_retry(texts) == expected
-+    assert len(loads) == 1
-+
-+
-+def test_instructor_concurrent_ndims_and_embedding_loads_model_once(monkeypatch):
-+    loads = []
-+    foo_probes = 0
-+    state_lock = threading.Lock()
-+    start = threading.Barrier(4, timeout=5)
-+    duplicate_load = threading.Event()
-+    duplicate_probe = threading.Event()
-+
-+    class CountingInstructorModel:
-+        def __init__(self, name, device):
-+            with state_lock:
-+                loads.append((name, device))
-+                count = len(loads)
-+            if count == 1:
-+                duplicate_load.wait(timeout=0.2)
-+            else:
-+                duplicate_load.set()
-+            self.include_prompt = None
-+
-+        def set_pooling_include_prompt(self, include_prompt):
-+            self.include_prompt = include_prompt
-+
-+        def encode(self, texts, prompt, **kwargs):
-+            nonlocal foo_probes
-+            if texts == ["foo"]:
-+                with state_lock:
-+                    foo_probes += 1
-+                    probe_count = foo_probes
-+                if probe_count == 1:
-+                    duplicate_probe.wait(timeout=0.05)
-+                else:
-+                    duplicate_probe.set()
-+            return np.array([[float(len(text)), 1.0] for text in texts])
-+
-+    fake_st = types.ModuleType("sentence_transformers")
-+    fake_st.SentenceTransformer = CountingInstructorModel
-+    monkeypatch.setitem(sys.modules, "sentence_transformers", fake_st)
-+    monkeypatch.setitem(sys.modules, "torch", types.ModuleType("torch"))
-+
-+    func = (
-+        get_registry()
-+        .get("instructor")
-+        .create(name="org/instructor-concurrent-ndims", max_retries=0)
++    partial_df = pd.DataFrame(
++        {"id": [1], "items": pd.Series([[{"x": big}]], dtype=object)}
 +    )
-+
-+    def run_ndims():
-+        start.wait()
-+        return func.ndims()
-+
-+    def run_embed():
-+        start.wait()
-+        return func.compute_source_embeddings(["hello"])
-+
-+    with ThreadPoolExecutor(max_workers=4) as po
-```
-
-**File**: `python/python/tests/test_sentence_transformers_embeddings.py` (modified, +150/-0)
-```diff
-@@ -1,8 +1,11 @@
- # SPDX-License-Identifier: Apache-2.0
- # SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
-+import copy
- import gc
-+import pickle
- import sys
-+import threading
- import types
- import weakref
- from typing import Any, cast
-@@ -672,3 +675,150 @@ def encode(self, texts, **kwargs):
-     changed.device = "mps"
-     assert changed.embedding_model.device == "mps"
-     assert original.embedding_model.device == "cpu"
++    with pytest.raises(ValueError, match="partially supplies list field"):
++        items_table.merge_insert("id").when_matched_update_all().execute(partial_df)
 +
 +
-+@pytest.mark.parametrize("provider", ["sentence-transformers", "gte-text"])
-+@pytest.mark.parametrize("retry_after_failure", [False, True])
-+def test_concurrent_model_loading(monkeypatch, provider, retry_after_failure):
-+    loads = []
-+    failed_attempts = 0
-+    load_lock = threading.Lock()
-+    duplicate = threading.Event()
-+    encode_barrier = threading.Barrier(4, timeout=5)
-+    fail_loads = retry_after_failure
-+
-+    class CountingModel:
-+        def __init__(self, name, **kwargs):
-+            nonlocal failed_attempts
-+            if fail_loads:
-+                with load_lock:
-+                    failed_attempts += 1
-+                raise OSError("offline")
-+            with load_lock:
-+                loads.append(name)
-+                count = len(loads)
-+            if count == 1:
-+                duplicate.wait(timeout=0.2)
-+            else:
-+                duplicate.set()
-+
-+        def encode(self, texts, **kwargs):
-+            encode_barrier.wait()
-+            return np.array([[float(len(text)), 1.0] for text in texts])
-+
-+    fake_module = types.ModuleType("sentence_transformers")
-+    fake_module.SentenceTransformer = CountingModel
-+    monkeypatch.setitem(sys.modules, "sentence_transformers", fake_module)
-+
-+    func = (
-+        get_registry()
-+        .get(provider)
-+        .create(
-+            name=f"org/{provider}-concurrent-{retry_after_failure}",
-+            batch_size=1,
-+            max_concurrency=4,
-+            max_retries=0,
-+        )
-+    )
-+    texts = ["a", "bb", "ccc", "dddd"]
-+    expected = [[1.0, 1.0], [2.0, 1.0], [3.0, 1.0], [4.0, 1.0]]
-+
-+    if retry_after_failure:
-+        with pytest.raises(OSError, match="offline"):
-+            func.compute_source_embeddings_with_retry(texts)
-+        assert failed_attempts >= 1
-+        assert loads == []
-+        fail_loads = False
-+
-+    first = func.compute_source_embeddings_with_retry(texts)
-+    second = func.compute_source_embeddings_with_retry(texts)
-+
-+    assert len(loads) == 1
-+    assert not duplicate.is_set()
-+    assert first == expected
-+    assert second == expected
-+
-+    for clone in (
-+        pickle.loads(pickle.dumps(func)),
-+        copy.deepcopy(func),
-+        func.model_copy(deep=True),
-+    ):
-+        assert clone.compute_source_embeddings_with_retry(texts) == expected
-+    assert len(loads) == 1
-+
-+
-+@pytest.mark.parametrize("retry_after_failure", [False, True])
-+def test_gte_mlx_concurrent_model_loading(monkeypatch, retry_after_failure):
-+    loads = []
-+    failed_attempts = 0
-+    load_lock = threading.Lock()
-+    duplicate = threading.Event()
-+    run_barrier = threading.Barrier(4, timeout=5)
-+    fail_loads = retry_after_failure
-+
-+    class FakeMlxModel:
-+        dims = 2
-+
-+        def __init__(self):
-+            nonlocal failed_attempts
-+            if fail_loads:
-+                with load_lock:
-+                    failed_attempts += 1
-+                raise OSError("offline")
-+            with load_lock:
-+                loads.append("gte-mlx")
-+                count = len(loads)
-+            if count == 1:
-+                duplicate.wait(timeout=0.2)
-+            else:
-+                duplicate.set()
-+
-+        def run(self, texts, *, normalize=True):
-+            run_barrier.wait()
-+            return np.array([[float(len(text)), 1.0] for text in texts])
-+
-+    fake_mlx_module = types.ModuleType("lancedb.embeddings.gte_mlx_model")
-+    fake_mlx_module.Model = FakeMlxModel
-+    monkeypatch.setitem(
-+        sys.modules, "lancedb.embeddings.gte_mlx_model", fake_mlx_module
-+    )
-+    monkeypatch.setattr(
-+        lancedb.embeddings, "gte_mlx_model", fake_mlx_module, raising=False
-+    )
-+
-+    func = (
-+        get_registry()
-+        .get("gte-text")
-+        .create(
-+            mlx=True,
-+            device="mps" if retry_after_failure else "cpu",
-+            batch_size=1,
-+            max_concurrency=4,
-+            max_retries=0,
-+        )
-+    )
-+    texts = ["a", "bb", "ccc", "dddd"]
-+    expected = [[1.0, 1.0], [2.0, 1.0], [3.0, 1.0], [4.0, 1.0]]
-+
-+    if retry_after_failure:
-+        with pytest.raises(OSError, match="offline"):
-+            func.compute_source_embeddings_with_retry(texts)
-+        assert failed_attempts >= 1
-+        assert loads == []
-+        fail_loads = False
-+
-+    first = func.compute_source_embeddings_with_retry(texts)
-+    second = func.compute_source_embeddings_with_retry(texts)
-+
-+    assert len(loads) == 1
-+    assert not duplicate.is_set()
-+    assert first == expected
-+    assert second == expected
-+
-+   
-```
-
----
-
-### Incident Patch 3: `da06afff` (2026-12-23)
-**Commit Message**: fix(python): keep QueryTable pushdown for PyArrow readahead on branches (#7007)
-
-## Summary
-
-`PyarrowScannerAdapter._can_forward_readahead_hints()` previously gated
-its namespace `QueryTable` pushdown guard on `current_branch() is None`
-(when `_route_pushdown_to_rust` is `False`). On non-`main` branches,
-passing `batch_readahead` or `fragment_readahead` through
-`PyarrowDatasetAdapter` forwarded those hints to the query builder,
-which triggered `_requires_local_namespace_execution()` and silently
-executed the scan in Embedded mode instead of pushing `QueryTable` to
-the namespace server.
-
-This fix returns `False` from `_can_forward_readahead_hints()` whenever
-a namespace client with `"QueryTable"` pushdown is configured, matching:
-- its own docstring ("tables with Namespace `QueryTable` pushdown keep
-the legacy debug-log ignore behavior"), and
-- `LanceTable._uses_python_query_pushdown` and
-`AsyncTable._uses_python_query_pushdown`, both of which push down branch
-and pinned-version handles so the server authorizes and reads the
-selected snapshot.
-
-## Changes
-
-- `python/python/lancedb/integrations/pyarrow.py`: return `False` in
-`PyarrowScannerAdapter._can_forward_readahead_hints()` when
-
-**File**: `python/python/lancedb/integrations/pyarrow.py` (modified, +1/-5)
-```diff
-@@ -110,11 +110,7 @@ def _can_forward_readahead_hints(self) -> bool:
-             getattr(self.table, "_namespace_client", None) is not None
-             and "QueryTable" in pushdown_ops
-         ):
--            if getattr(self.table, "_route_pushdown_to_rust", False):
--                return False
--            current_branch = getattr(self.table, "current_branch", None)
--            if current_branch is None or current_branch() is None:
--                return False
-+            return False
-         inner = self.table._table._inner
-         if hasattr(inner, "_has_rte_spec_sync") and inner._has_rte_spec_sync():
-             return False
-```
-
-**File**: `python/python/tests/test_namespace.py` (modified, +8/-1)
-```diff
-@@ -2272,12 +2272,19 @@ def test_lance_table_scan_memory_bounds_are_not_pushed_down(
-         assert sorted(result.column("id").to_pylist()) == [1, 2, 3]
-         assert namespace_client.requests == []
- 
--    def test_pyarrow_adapter_readahead_preserves_namespace_pushdown(self, tmp_path):
-+    @pytest.mark.parametrize("branch", [None, "feat"])
-+    def test_pyarrow_adapter_readahead_preserves_namespace_pushdown(
-+        self, tmp_path, branch
-+    ):
-         from lancedb.integrations.pyarrow import PyarrowDatasetAdapter
- 
-         namespace_client = _NamespaceClient()
-         db = lancedb.connect(str(tmp_path / "db"))
-         table = db.create_table("hist", data=[{"id": 99}])
-+        if branch is not None:
-+            table.branches.create(branch)
-+            table = db.open_table("hist", branch=branch)
-+            assert table.current_branch() == branch
-         table._namespace_path = ["geneva"]
-         table._namespace_client = namespace_client
-         table._pushdown_operations = {"QueryTable"}
+ @pytest.mark.parametrize("operation", ["add", "bad_vectors", "create", "merge"])
+ @pytest.mark.parametrize("kind", ["timestamp", "duration", "list", "str
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7012** (2026-12-23): perf(nodejs): index batch columns once in alignBatch (@CraftCamp1)
-- **PR #7011** (2026-12-23): fix(python): prevent duplicate concurrent model loading in weak_lru (@anuidy)
-- **PR #7009** (2026-12-23): fix(python): preserve session in AsyncConnection.create_materialized_view (@Hemanth-Chilakala)
-- **PR #7007** (2026-12-23): fix(python): keep QueryTable pushdown for PyArrow readahead on branches (@Hemanth-Chilakala)
-- **PR #7006** (2026-12-23): fix(python): balance associative AND/OR chains in PyExpr (@leninworld)
-- **PR #7004** (2026-12-23): fix(nodejs): preserve timestamp and date conversion inside LargeList, Struct, and Map containers (@LeoLin990405)
+- **PR #7216** (2026-12-24): docs: fix dead integrations index links in embedding and reranking pages (@agilealpha1)
+- **PR #7211** (2026-12-24): fix(python): keep error codes from Python namespace clients (@biru-codeastromer)
+- **PR #7209** (2026-12-24): fix(python): read query responses from Python namespace clients (@biru-codeastromer)
+- **PR #7205** (2026-12-24): fix(python): import standard library names from public modules in Functions (@biru-codeastromer)
+- **PR #7201** (2026-12-24): fix(cli): show the rows that DDL statements return (@biru-codeastromer)
+- **PR #7199** (2026-12-24): fix(cli): don't panic when the output pipe closes early (@biru-codeastromer)
 
 ---
 
@@ -2444,37 +2546,82 @@ selected snapshot.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): create a fresh RRFReranker per default async rerank call
+## X. python): convert DataFrames with uint64 object columns only once
 
 **RULE**:
-When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/table.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4219d271`: python): create a fresh RRFReranker per default async rerank call. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `161d3d4d`: python): convert DataFrames with uint64 object columns only once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/table.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Sentinel distinguishing an omitted reranker (fresh RRFReranker per call)
-# from explicit None (which disables reranking).
-_DEFAULT_RERANKER: Any = object()
-        reranker: Optional[Reranker] = _DEFAULT_RERANKER,
-        if reranker is _DEFAULT_RERANKER:
-            reranker = RRFReranker()
-        reranker: Optional[Reranker] = _DEFAULT_RERANKER,
-        if reranker is _DEFAULT_RERANKER:
-            reranker = RRFReranker()
+def _split_map_values(
+    data: Any, schema: Optional[pa.Schema], *, overflowing: Sequence[str] = ()
+) -> Tuple[Any, dict]:
+    instead, by `_set_map_columns`. So are the values of uint64 fields that do not
+    fit in int64, the type Arrow infers for integers. `overflowing` names those
+    columns of a DataFrame.
+        or field.name in overflowing
+        if (
+            from_pandas
+            and input_names
+            and all(isinstance(name, str) for name in input_names)
+        ):
+            # Order the children as Arrow does, which depends on its version.
+            keys = dict.fromkeys(key for value in present for key in value)
+            names = [field.name for field in pa.array([keys]).type]
+        elif use_target_for_nulls and present:
+            names = sorted(input_names)
+        else:
+            names = [*types, *sorted(input_names - types.keys())]
+    uint64_names = [
+        field.name
+        for field in (schema if is_frame and schema is not None else [])
+        if _type_contains_uint64(field.type)
+        and not type_contains_map(field.type)
+        and _is_object_column(data, field.name)
+    ]
+
+    def convert(overflowing: Sequence[str]) -> Tuple[Any
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        reranker: Optional[Reranker] = RRFReranker(),
-        reranker: Optional[Reranker] = RRFReranker(),
+def _split_map_values(data: Any, schema: Optional[pa.Schema]) -> Tuple[Any, dict]:
+    instead, by `_set_map_columns`. So are the values of uint64 fields in Python
+    rows that do not fit in int64, the type Arrow infers for integers.
+        or (
+            _type_contains_uint64(field.type)
+            and _is_object_column(data, field.name)
+            and _overflows_inference(data[field.name], from_pandas=True)
+        )
+        names = (
+            sorted(input_names)
+            if use_target_for_nulls and present
+            else [*types, *sorted(input_names - types.keys())]
+        )
+    data, map_values = _split_map_values(data, schema)
+    table = _blob_input_to_arrow(
+        data,
+        schema,
+        allow_replacement=allow_replacement,
+        use_target_for_nulls=use_target_for_nulls,
+    )
+    if table is None:
+        table = (
+            pa.Table.from_pylist(data)
+            if is_rows
+            else pa.Table.from_pandas(
+                data, preserve_index=False
+            ).replace_schema_metadata(None)
+        )
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4219d271` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `161d3d4d` are properly handled with clean fallback behavior.

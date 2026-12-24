@@ -21734,3 +21734,6 @@ Every entry in this ledger must capture:
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `1332d9f7` | Multi-dimensional audit evidence | 2026-12-24T23:43:01.706Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `49cab699` | Multi-dimensional audit evidence | 2026-12-24T23:43:05.681Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6f6502ce` | Multi-dimensional audit evidence | 2026-12-24T23:43:07.316Z |
+| `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-24T23:54:57.458Z |
+| `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `581a8baf` | Multi-dimensional audit evidence | 2026-12-24T23:55:01.507Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `c7f2329d` | Multi-dimensional audit evidence | 2026-12-24T23:55:14.398Z |

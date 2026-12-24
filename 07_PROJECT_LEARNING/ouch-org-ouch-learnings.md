@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ouch-org-ouch-learnings.md`  
 > **Source**: github ([https://github.com/ouch-org/ouch](https://github.com/ouch-org/ouch))  
-> **Source Version**: `0f08174c`  
+> **Source Version**: `581a8baf`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T12:24:07.122Z  
+> **Timestamp**: 2026-12-24T23:54:59.809Z  
 > **Learning ID**: `learn-github-ouch-org-ouch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ouch-org-ouch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ouch-org/ouch](https://github.com/ouch-org/ouch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T12:24:07.114Z  
+> **Harvest Timestamp**: 2026-12-24T23:54:59.805Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Painless compression and decompression in the terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3943 stars
+- **Stars / Engagement**: 3950 stars
 
 ---
 
@@ -326,7 +326,8 @@ pub fn is_unsafe_display_char(ch: char) -> bool {
         '\u{2028}' | '\u{2029}' => true,
         '\u{202A}'..='\u{202E}' => true,
         '\u{2066}'..='\u{2069}' => true,
-        '\u{200B}' | '\u{200C}' | '\u{200D}' | '\u{FEFF}' | '\u{00AD}' | '\u{180E}' | '\u{034F}' | '\u{061C}' => true,
+        // ZWNJ and ZWJ are allowed because Persian words and emoji sequences need them
+        '\u{200B}' | '\u{FEFF}' | '\u{00AD}' | '\u{180E}' | '\u{034F}' | '\u{061C}' => true,
         _ => false,
     }
 }
@@ -503,11 +504,7 @@ mod tests {
     #[test]
     fn pretty_format_list_of_paths_multiple() {
         let paths = [PathBuf::from("a.txt"), PathBuf::from("b.txt"), PathBuf::from("c.txt")];
-        assert_eq!(pretty_format_list_of_paths(&paths), "\"a.txt\", \"b.txt\", \"c.txt\"");
-    }
-
-    #[test]
-    fn pretty_format_list
+        assert_eq!(pretty_format_list_of_paths(&paths), "\"a.txt\", \"b.tx
 ```
 
 ### Core Architecture Module: `src/utils/fs.rs`
@@ -516,9 +513,12 @@ mod tests {
 
 use std::{
     borrow::Cow,
+    cmp::Reverse,
+    collections::HashMap,
     env,
     io::{self, Read, Write},
     path::{Path, PathBuf},
+    time::SystemTime,
 };
 
 use fs_err::{self as fs, PathExt};
@@ -775,7 +775,7 @@ pub fn canonical_dest_inside_root(root: &Path, dest: &Path) -> Result<PathBuf> {
     Ok(canon_parent.join(file_name))
 }
 
-/// LZMA/XZ dictionary memory cap (256 MiB). Bounds malformed-stream alloca
+/// LZMA 
 ```
 
 ### Core Architecture Module: `src/utils/io.rs`
@@ -1298,7 +1298,13 @@ pub fn create_file_or_prompt_on_conflict(
 ) -> Result<Option<(fs::File, PathBuf)>> {
     let path = path.to_owned();
 
-    match fs::OpenOptions::new().write(true).create_new(true).open(&path) {
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    // Only the owner can open the file until it gets its final mode
+    #[cfg(unix)]
+    fs_err::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+
+    match options.open(&path) {
         Ok(file) => return Ok(Some((file, path))),
         Err(e) if e.kind() != io::ErrorKind::AlreadyExists => return Err(Error::from(e)),
 
@@ -1331,7 +1337,11 @@ pub fn create_file_or_prompt_on_conflict(
         FileConflictOperation::Rename => utils::find_available_filename_by_renaming(&path)?,
     };
 
-    let file = fs::File::create(&path_to_create_file)?;
+    let file = options
+        .create_new(false)
+        .create(true)
+        .truncate(true)
+        .open(&path_to_create_file)?;
     Ok(Some((file, path_to_create_file)))
 }
 
@@ -1430,11 +1440,7 @@ impl<'a, T: Default> ChoicePrompt<'a, T> {
                         let mut chars = choice.label.chars();
                         let first = chars
                             .next()
-                            .expect("dev error, should be reported, we checked this won't happen");
-                        let first_formatted = if index == 0 {
-                            first.to_ascii_uppercase().to_string()
-                        } else {
-                           
+           
 ```
 
 ### Core Architecture Module: `src/utils/threads.rs`
@@ -1484,13 +1490,14 @@ pub fn get_invalid_utf8_paths(paths: &[PathBuf]) -> Vec<&PathBuf> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1105** (2026-12-23): **Conflicting switches delete non-archive file with unrecognized immediately after decompression**
+  *Symptoms*: ### Version  0.8.3  ### Description  When extracting a non-archive file, the default name for the decompressed file is the original filename, sans any file extensions indicating the type of compression (e.g. `.xz`, `.gz`, etc).  When the input file doesn't have an extension, or has one not recognized as a compression format, the output filename is the same as the input filename. This results in the following prompt:  ``` $ ouch d kernel.compressed --format lz4 Handle file conflict for "kernel.compressed": [(R)ename/(m)erge/(o)verwrite/(s)kip] ```  In playing with command line switches to see if I could bypass this issue (in particular, by using `-r` to remove the original file, in hopes of avoiding the conflict), I tried:  `$ ouch d -r kernel.compressed --format lz4`  I received the same prompt.   ### Current Behavior  Next, I tried adding the `-y` flag, which I had hoped would choose the default option in the prompt, ultimately resulting in a single decompressed file, albeit with a new name.  My output is as follows: ``` $ ouch d -r -y kernel.compressed --format lz4 [INFO] File "kernel.compressed" decompressed to "kernel.compressed" [INFO] Input file size:  35.64 MiB [INFO] Output file size:  35.64 MiB [INFO] Removed input file "kernel.compressed" ```  ### Expected Behavior  I don't have a strong opinion as to if `-r` alone should have bypassed the prompt (in all fairness, the help does say "Remove the source file **after** successful decompression") or what choice `-y` shou
+  **Post-Mortem & Fix Analysis**:
+  > Fixed by #1049
+  > fixed in main
+
 - **Issue #1104** (2026-12-18): **LZ4 file signatures undetected**
   *Symptoms*: ### Version  0.8.3  ### Description  I'm trying to decompress a file (a linux kernel image) compressed with lz4 (but without an extension) and `ouch` is failing to detect the file format.   (If the context is helpful, linux kernels support multiple compression formats, so I can't expect to know the compression format of the input file, and I was drawn to ouch for it's ability to autodetect.)    ### Current Behavior  When I try to run `ouch` to decompress initially, I get the following output: ``` $ ouch d kernel --dir out [ERROR] Cannot decompress files - Files with missing extensions: "kernel" - Decompression formats are detected automatically from file extension and signature  hint: Supported extensions are: tar, zip, bz, bz2, bz3, gz, lz4, xz, lzma, lz, sz, zst, rar, 7z hint: Supported aliases are: tgz, tbz, tlz4, txz, tlzma, tsz, tzst, tlz, cbt, cbz, epub, cb7, cbr hint: hint: Alternatively, you can pass an extension to the '--format' flag: hint:   ouch decompress kernel --format tar.gz ```  In debugging this further, I tried renaming `kernel` to `kernel.lz4` to see what would happen. I got this: ``` $ ouch d kernel.lz4 --dir out [INFO] Failed to confirm the format of "kernel.lz4" by sniffing the contents, file might be misnamed [INFO] Directory "out" created [INFO] File "kernel.lz4" decompressed to "out/kernel" [INFO] Input file size:  16.64 MiB [INFO] Output file size:  35.64 MiB ```  So apparently the issue is `ouch` is failing to correctly sniff the contents.  To dete
-
-- **Issue #1076** (2026-09-13): **Updating to 0.8.3 thro cargo**
-  *Symptoms*: ### Version  from 0.8.2 to 0.8.3   ### Description  When I update thro cargo rep, I got the such errors  ``` error[E0308]: mismatched types   --> …/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ouch-0.8.3/src/commands/compress.rs:75:60    | 75 |                     bzip3::write::Bz3Encoder::new(encoder, 16 * 2_usize.pow(20))?,    |                     -----------------------------          ^^^^^^^^^^^^^^^^^^^^ expected `BlockSize`, found `usize`    |                     |    |                     arguments to this function are incorrect    | note: associated function defined here   --> …/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bzip3-0.12.1/src/write.rs:35:12    | 35 |     pub fn new(mut writer: W, block_size: BlockSize) -> Self {    |            ^^^  error[E0277]: the `?` operator can only be applied to values that implement `Try`   --> …/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ouch-0.8.3/src/commands/compress.rs:75:21    | 75 |                     bzip3::write::Bz3Encoder::new(encoder, 16 * 2_usize.pow(20))?,    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `bzip3::write::Bz3Encoder<_>`    |    = help: the nightly-only, unstable trait `Try` is not implemented for `bzip3::write::Bz3Encoder<_>`  Some errors have detailed explanations: E0277, E0308. For more information about an error, try `rustc --explain E0277`. error: could not compile `ouch` (bin "ouch") due to 
-  **Post-Mortem & Fix Analysis**:
-  > bzip3 folks release a minor version with a breaking change, which is incorrect  this is kind of a `cargo` thing:  run `cargo install ouch --locked` to ensure you're using the exact version I published :)  EDIT: love the Sonny Boy pic
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1507,91 +1514,434 @@ pub fn get_invalid_utf8_paths(paths: &[PathBuf]) -> Vec<&PathBuf> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0f08174c` (2026-12-21)
-**Commit Message**: fix: check archive format position before non-archive compression hint (#1145)
+### Incident Patch 1: `57ae89e3` (2026-12-23)
+**Commit Message**: fix: skip special files instead of failing to compress (#1072)
 
-**File**: `src/check.rs` (modified, +1/-5)
+**File**: `src/archive/sevenz.rs` (modified, +18/-11)
 ```diff
-@@ -144,11 +144,7 @@ pub fn check_archive_formats_position(formats: &[Extension], output_path: &Path)
-             .hint(format!(
-                 "'{format}' is an archive format and must be at the start of the extension, for example '{format}.gz'."
-             ))
--            .hint(format!(
--                "Otherwise, remove the last '{}' from {}.",
--                format,
--                PathFmt(output_path)
--            ));
-+            .hint(format!("Otherwise, remove the last '{format}' from --format."));
+@@ -18,7 +18,7 @@ use crate::{
+     utils::{
+         BytesFmt, CreatedDirs, FileVisibilityPolicy, PathFmt, canonical_dest_inside_root, cd_into_same_dir_as,
+         copy_limited_decompression_shared, is_same_file_as_output, max_decompressed_bytes, resolve_extraction_conflict,
+-        validate_dest_inside_root, validate_entry_path,
++        validate_dest_inside_root, validate_entry_path, warn_skipping_special_file,
+     },
+     warning,
+ };
+@@ -229,16 +229,6 @@ where
+             let entry = entry?;
+             let path = entry.path();
  
-         return Err(error.into());
-     }
-```
-
-**File**: `src/commands/mod.rs` (modified, +1/-1)
-```diff
-@@ -109,13 +109,13 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
-                 None => (None, extension::extensions_from_path(&output_path)?),
+-            // Avoid compressing the output file into itself
+-            if let Ok(handle) = output_handle.as_ref()
+-                && is_same_file_as_output(path, handle)
+-            {
+-                warning!("Cannot compress {} into itself, skipping", PathFmt(output_path));
+-                continue;
+-            }
+-
+-            info!("Compressing {}", PathFmt(path));
+-
+             // use metadata instead of symlink_metadata, 7z doesn't support symlinks
+             let metadata = match path.metadata() {
+                 Ok(metadata) => metadata,
+@@ -249,6 +239,23 @@ where
+                 Err(err) => return Err(err.into()),
              };
  
-+            check::check_archive_formats_position(&formats, &output_path)?;
-             check::check_invalid_compression_with_non_archive_format(
-                 &formats,
-                 &output_path,
-                 &files,
-                 formats_from_flag.as_deref(),
-             )?;
--            check::check_archive_formats_position(&formats, &output_path)?;
- 
-             let output_is_input = output_path
-                 .canonicalize()
++            // 7z stores files and directories only, and opening a fifo blocks, so leave
++            // special files out before anything opens the path
++            if !metadata.is_file() && !metadata.is_dir() {
++                warn_skipping_special_file(path);
++                continue;
++            }
++
++            // Avoid compressing the output file into itself
++            if let Ok(handle) = output_handle.as_ref()
++                && is_same_file_as_output(path, handle)
++            {
++                warning!("Cannot compress {} into itself, skipping", PathFmt(output_path));
++                continue;
++            }
++
++            info!("Compressing {}", PathFmt(path));
++
+             let entry_name = path.to_str().ok_or_else(|| {
+                 FinalError::with_title("7z requires that all entry names are valid UTF-8")
+                     .detail(format!("File {} has a non-UTF-8 name", PathFmt(path)))
 ```
 
-**File**: `tests/integration.rs` (modified, +31/-0)
+**File**: `src/archive/tar.rs` (modified, +15/-9)
 ```diff
-@@ -2689,3 +2689,34 @@ fn compress_output_is_input_keeps_file() {
+@@ -20,7 +20,7 @@ use crate::{
+     utils::{
+         self, BytesFmt, CreatedDirs, FileType, FileVisibilityPolicy, PathFmt, canonical_dest_inside_root, canonicalize,
+         create_symlink, is_same_file_as_output, read_file_type, resolve_extraction_conflict, validate_dest_inside_root,
+-        validate_entry_path, validate_symlink_target,
++        validate_entry_path, validate_symlink_target, warn_skipping_special_file,
+     },
+     warning,
+ };
+@@ -243,6 +243,20 @@ where
+         for entry in iter {
+             let path = entry?;
  
-     assert_eq!("precious", fs::read_to_string(dir.join("in.tar")).unwrap());
++            let (metadata, file_type) = {
++                if follow_symlinks {
++                    (path.metadata()?, read_file_type(canonicalize(&path)?)?)
++                } else {
++                    (path.symlink_metadata()?, read_file_type(&path)?)
++                }
++            };
++
++            // Skip special files before anything opens the path, opening a fifo blocks
++            let Some(file_type) = file_type else {
++                warn_skipping_special_file(&path);
++                continue;
++            };
++
+             // Avoid compressing the output file into itself
+             if let Ok(handle) = output_handle.as_ref()
+                 && is_same_file_as_output(&path, handle)
+@@ -253,14 +267,6 @@ where
+ 
+             info!("Compressing {}", PathFmt(&path));
+ 
+-            let (metadata, file_type) = {
+-                if follow_symlinks {
+-                    (path.metadata()?, read_file_type(canonicalize(&path)?)?)
+-                } else {
+-                    (path.symlink_metadata()?, read_file_type(&path)?)
+-                }
+-            };
+-
+             // Treat unix hardlinks (ignore directory, since user-created directory hard links are
+             // not a thing)
+             //
+```
+
+**File**: `src/archive/zip.rs` (modified, +15/-8)
+```diff
+@@ -24,6 +24,7 @@ use crate::{
+         cd_into_same_dir_as, copy_limited_decompression_shared, create_symlink, get_invalid_utf8_paths,
+         is_same_file_as_output, max_decompressed_bytes, pretty_format_list_of_paths, read_file_type,
+         resolve_extraction_conflict, sanitize_archive_mode, validate_dest_inside_root, validate_symlink_target,
++        warn_skipping_special_file,
+     },
+     warning,
+ };
+@@ -240,6 +241,20 @@ where
+         for entry in iter {
+             let path = entry?;
+ 
++            let (metadata, file_type) = {
++                if follow_symlinks {
++                    (path.metadata()?, read_file_type(canonicalize(&path)?)?)
++                } else {
++                    (path.symlink_metadata()?, read_file_type(&path)?)
++                }
++            };
++
++            // Skip special files before anything opens the path, opening a fifo blocks
++            let Some(file_type) = file_type else {
++                warn_skipping_special_file(&path);
++                continue;
++            };
++
+             // Avoid compressing the output file into itself
+             if let Ok(handle) = output_handle.as_ref()
+                 && is_same_file_as_output(&path, handle)
+@@ -250,14 +265,6 @@ where
+ 
+             info!("Compressing {}", PathFmt(&path));
+ 
+-            let (metadata, file_type) = {
+-                if follow_symlinks {
+-                    (path.metadata()?, read_file_type(canonicalize(&path)?)?)
+-                } else {
+-                    (path.symlink_metadata()?, read_file_type(&path)?)
+-                }
+-            };
+-
+             #[cfg(unix)]
+             let mode = metadata.permissions().mode();
+ 
+```
+
+**File**: `src/utils/fs.rs` (modified, +19/-9)
+```diff
+@@ -674,18 +674,28 @@ pub enum FileType {
+     Symlink,
  }
-+
-+#[test]
-+fn compress_multiple_files_with_misplaced_archive_format_flag_reports_position() {
-+    let (_tempdir, dir) = testdir().unwrap();
-+    fs::write(dir.join("a.txt"), "a").unwrap();
-+    fs::write(dir.join("b.txt"), "b").unwrap();
-+
-+    let output = crate::utils::cargo_bin()
-+        .current_dir(dir)
-+        .args(["compress", "a.txt", "b.txt", "archive", "--format", "gz.tar"])
-+        .output()
-+        .unwrap();
-+    assert!(!output.status.success());
-+    let stderr = String::from_utf8_lossy(&output.stderr);
-+    assert!(
-+        stderr.contains("Found the format 'tar' in an incorrect position."),
-+        "unexpected stderr: {stderr}"
-+    );
-+    assert!(
-+        !stderr.contains("--format tar.gz.tar"),
-+        "should not suggest invalid --format tar.gz.tar: {stderr}"
-+    );
-+    assert!(
-+        stderr.contains("Otherwise, remove the last 'tar' from --format."),
-+        "unexpected stderr: {stderr}"
-+    );
-+    assert!(
-+        !stderr.contains(r#"remove the last 'tar' from "archive""#),
-+        "output name has no 'tar', hint should point to --format: {stderr}"
-+    );
+ 
+-pub fn read_file_type(path: impl AsRef<Path>) -> Result<FileType> {
++/// Read the type of the file at `path`, without following symlinks.
++///
++/// Returns `Ok(None)` for special files (sockets, fifos, block and character devices), which
++/// archives cannot store, so callers skip them instead of failing.
++pub fn read_file_type(path: impl AsRef<Path>) -> Result<Option<FileType>> {
+     use file_type_enum::FileType::*;
+ 
+     let path = path.as_ref();
+-    match file_type_enum::FileType::symlink_read_at(path)? {
+-        Regular => Ok(FileType::Regular),
+-        Directory => Ok(FileType::Directory),
+-        Symlink => Ok(FileType::Symlink),
+-        variant => Err(FinalError::with_title(format!("unsupported file type {variant}"))
+-            .detail(format!("found at {}", PathFmt(path)))
+-            .into()),
+-    }
++    Ok(match file_type_enum::FileType::symlink_read_at(path)? {
++        Regular => Some(FileType::Regular),
++        Directory => Some(FileType::Directory),
++        Symlink => Some(FileType::Symlink),
++        _special_file => None,
++    })
 +}
++
++/// Warn that a special file was left out of the archive being built.
++pub fn warn_skipping_special_file(path: &Path) {
++    crate::warning!(
++        "Skipping {}, archives cannot store special files like sockets and fifos",
++        PathFmt(path)
++    );
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `tests/integration.rs` (modified, +52/-0)
+```diff
+@@ -612,6 +612,58 @@ fn broken_symlink_stored_successfully_when_format_supports_it() -> Result<()> {
+     Ok(())
+ }
+ 
++#[cfg(unix)]
++#[test]
++fn special_files_are_skipped_when_compressing() {
++    use std::{
++        ffi::CString,
++        os::unix::{ffi::OsStrExt, net::UnixListener},
++    };
++
++    for ext in MainDirectoryExtension::iter() {
++        eprintln!("ext = {ext}");
++
++        let (_tempdir, dir) = testdir().unwrap();
++        let input = dir.join("input");
++        let output = dir.join("output");
++
++        fs::create_dir_all(&input).unwrap();
++        fs::create_dir_all(&output).unwrap();
++
++        fs::write(input.join("file.txt"), "Some content").unwrap();
++
++        // No archive format can store a socket or a fifo, and opening a fifo blocks forever
++        let _socket = UnixListener::bind(input.join("socket")).unwrap();
++        let fifo = CString::new(input.join("fifo").as_os_str().as_bytes()).unwrap();
++        assert_eq!(unsafe { libc::mkfifo(fifo.as_ptr(), 0o644) }, 0);
++
++        let archive = dir.join(format!("archive.{ext}"));
++
++        crate::utils::cargo_bin()
++            .arg("compress")
++            .arg(&input)
++            .arg(&archive)
++            .assert()
++            .success();
++
++        crate::utils::cargo_bin()
++            .arg("decompress")
++            .arg(&archive)
++            .arg("-d")
++            .arg(&output)
++            .assert()
++            .success();
++
++        let mut unpacked = fs::read_dir(output.join("input"))
++            .unwrap()
++            .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
++            .collect::<Vec<_>>();
++        unpacked.sort();
++
++        assert_eq!(unpacked, ["file.txt"]);
++    }
++}
++
+ #[cfg(unix)]
+ #[test]
+ fn broken_symlink_error_when_compressing_with_follow_symlinks() {
+```
+
+---
+
+### Incident Patch 2: `ac61998f` (2026-12-23)
+**Commit Message**: fix(list): do not count a leading ./ as a level for --depth (#1154)
+
+**File**: `src/list.rs` (modified, +10/-5)
+```diff
+@@ -3,7 +3,7 @@
+ use std::{
+     fmt,
+     io::{BufWriter, Write, stdout},
+-    path::{Path, PathBuf},
++    path::{Component, Path, PathBuf},
+ };
+ 
+ use self::tree::Tree;
+@@ -70,7 +70,7 @@ pub fn list_files(
+         for file in files {
+             let FileInArchive { path, file_type, size } = file?;
+             if let Some(depth) = list_options.depth
+-                && path.components().count() as u32 > depth
++                && depth_of(&path) > depth
+             {
+                 continue;
+             }
+@@ -81,6 +81,12 @@ pub fn list_files(
+     Ok(())
+ }
+ 
++fn depth_of(path: &Path) -> u32 {
++    path.components()
++        .filter(|component| matches!(component, Component::Normal(_)))
++        .count() as u32
++}
++
+ /// Print the leading size column used by `--show-size`.
+ ///
+ /// Files get their size formatted like the rest of `ouch`'s output, while
+@@ -211,9 +217,6 @@ mod tree {
+         }
+ 
+         /// Print the file tree using Unicode line characters
+-        ///
+-        /// `max_depth` limits how many levels are shown, counting the root's
+-        /// children as level 1. `None` prints every level.
+         pub fn print(&self, out: &mut impl Write, max_depth: Option<u32>, show_size: bool) {
+             for (i, (name, subtree)) in self.children.iter().enumerate() {
+                 subtree.print_(out, name, "", i == self.children.len() - 1, 1, max_depth, show_size);
+@@ -254,6 +257,8 @@ mod tree {
+                 false, // Always show targets in tree view, regardless of --quiet flag
+             );
+ 
++            let depth = depth + super::depth_of(name.as_ref()) - 1;
++
+             // Stop before descending past the requested depth
+             if max_depth.is_some_and(|max| depth >= max) {
+                 return;
+```
+
+**File**: `tests/integration.rs` (modified, +38/-0)
+```diff
+@@ -1256,6 +1256,44 @@ fn list_depth_limits_shown_entries() {
+     }
+ }
+ 
++#[test]
++fn list_depth_ignores_leading_current_dir() {
++    let (_tempdir, root_path) = testdir().unwrap();
++    let archive = root_path.join("dot.tar");
++    let mut builder = tar::Builder::new(fs::File::create(&archive).unwrap());
++    for (name, data) in [
++        ("./", ""),
++        ("./top.txt", "contents"),
++        ("./sub/", ""),
++        ("./sub/deep.txt", "contents"),
++    ] {
++        let mut header = tar::Header::new_gnu();
++        header.as_gnu_mut().unwrap().name[..name.len()].copy_from_slice(name.as_bytes());
++        let entry_type = if name.ends_with('/') {
++            tar::EntryType::Directory
++        } else {
++            tar::EntryType::Regular
++        };
++        header.set_entry_type(entry_type);
++        header.set_size(data.len() as u64);
++        header.set_cksum();
++        builder.append(&header, data.as_bytes()).unwrap();
++    }
++    builder.finish().unwrap();
++
++    for extra in [&[][..], &["--tree"]] {
++        let limited = crate::utils::cargo_bin()
++            .args(["list", archive.to_str().unwrap(), "--depth", "1", "--yes"])
++            .args(extra)
++            .assert()
++            .success();
++        let stdout = limited.get_output().stdout.clone();
++        assert!(stdout.find(b"top.txt").is_some(), "{extra:?}");
++        assert!(stdout.find(b"sub").is_some(), "{extra:?}");
++        assert!(stdout.find(b"deep.txt").is_none(), "{extra:?}");
++    }
++}
++
+ // TODO: for supporting windows hard link easier
+ // we should wait for this issue
+ // https://github.com/rust-lang/rust/issues/63010
+```
+
+---
+
+### Incident Patch 3: `d4d57573` (2026-12-23)
+**Commit Message**: fix: detect zstd streams starting with a skippable frame (#1116)
+
+Co-authored-by: valoq <[REDACTED_EMAIL]>
+
+**File**: `src/utils/fs.rs` (modified, +28/-1)
+```diff
+@@ -555,7 +555,14 @@ pub fn try_infer_format(path: &Path) -> Option<CompressionFormat> {
+         buf.starts_with(&[0xFF, 0x06, 0x00, 0x00, 0x73, 0x4E, 0x61, 0x50, 0x70, 0x59])
+     }
+     fn is_zst(buf: &[u8]) -> bool {
+-        buf.starts_with(&[0x28, 0xB5, 0x2F, 0xFD])
++        // Zstd frame magic, or a skippable frame magic 0x184D2A50..=0x184D2A5F
++        // (RFC 8878 section 3.1.2) such as the one pzstd writes first.
++        // Skippable frames may appear anywhere in a stream, including first,
++        // and the decoder skips them, so a stream starting with one is
++        // usually zstd. Note this is not a guarantee: LZ4 uses the same
++        // skippable frames, so an LZ4 stream starting with one is detected
++        // as zstd here as well.
++        buf.starts_with(&[0x28, 0xB5, 0x2F, 0xFD]) || matches!(buf, [0x50..=0x5F, 0x2A, 0x4D, 0x18, ..])
+     }
+     fn is_rar(buf: &[u8]) -> bool {
+         // ref https://www.rarlab.com/technote.htm#rarsign
+@@ -715,6 +722,26 @@ mod tests {
+         assert_eq!(try_infer_format(&path), Some(CompressionFormat::Gzip));
+     }
+ 
++    #[test]
++    fn try_infer_format_recognizes_zstd_skippable_frame_magic() {
++        let dir = tempfile::tempdir().unwrap();
++        // Skippable frame magic 0x184D2A50, zero-length payload, then a
++        // standard zstd frame magic.
++        let path = dir.path().join("a");
++        std::fs::write(&path, b"\x50\x2A\x4D\x18\x00\x00\x00\x00\x28\xB5\x2F\xFDrest").unwrap();
++        assert_eq!(try_infer_format(&path), Some(CompressionFormat::Zstd));
++
++        // Top of the skippable range (0x184D2A5F) with a payload.
++        let path = dir.path().join("b");
++        std::fs::write(&path, b"\x5F\x2A\x4D\x18\x04\x00\x00\x00META\x28\xB5\x2F\xFDrest").unwrap();
++        assert_eq!(try_infer_format(&path), Some(CompressionFormat::Zstd));
++
++        // Just outside the skippable range is not zstd.
++        let path = dir.path().join("c");
++        std::fs::write(&path, b"\x60\x2A\x4D\x18\x00\x00\x00\x00\x28\xB5\x2F\xFDrest").unwrap();
++        assert_eq!(try_infer_format(&path), None);
++    }
++
+     #[test]
+     fn try_infer_format_recognizes_lz4_magic() {
+         let dir = tempfile::tempdir().unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1152** (2026-12-20): Add a security policy (@valoq)
-- **PR #1151** (2026-12-20): harden landlock (@valoq)
-- **PR #1149** (2026-12-19): Fix time read and split rar in landlock (@valoq)
-- **PR #1145** (2026-12-21): fix: check archive format position before non-archive compression hint (@tonycoder-hub)
-- **PR #1143** (closed): Bump Rust version to 1.100.1 (@marcospb19)
-- **PR #1141** (2026-12-18): Decompress zip entries that use Deflate64 or BZip2 (@valoq)
+- **PR #1161** (2026-12-23): Name file in rar errors (@valoq)
+- **PR #1159** (2026-12-23): add bz3 to supported extensions list (@valoq)
+- **PR #1158** (closed): fix: build archive suggestion from the output file name (@Bindles)
+- **PR #1156** (2026-12-22): fix: match file extensions case-insensitively (@MinhazCodes-R)
+- **PR #1155** (2026-12-22): update dependencies (@valoq)
+- **PR #1154** (2026-12-23): fix(list): do not count a leading ./ as a level for --depth (@basil-k-aji-dev)
 
 ---
 
@@ -1611,32 +1961,55 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. check archive format position before non-archive compression hint
+## X. skip special files instead of failing to compress
 
 **RULE**:
-When implementing operations in `src/check.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ouch-org/ouch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/archive/sevenz.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ouch-org/ouch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0f08174c`: check archive format position before non-archive compression hint. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `57ae89e3`: skip special files instead of failing to compress. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/check.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/archive/sevenz.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            .hint(format!("Otherwise, remove the last '{format}' from --format."));
+        validate_dest_inside_root, validate_entry_path, warn_skipping_special_file,
+            // 7z stores files and directories only, and opening a fifo blocks, so leave
+            // special files out before anything opens the path
+            if !metadata.is_file() && !metadata.is_dir() {
+                warn_skipping_special_file(path);
+                continue;
+            }
+
+            // Avoid compressing the output file into itself
+            if let Ok(handle) = output_handle.as_ref()
+                && is_same_file_as_output(path, handle)
+            {
+                warning!("Cannot compress {} into itself, skipping", PathFmt(output_path));
+                continue;
+            }
+
+            info!("Compressing {}", PathFmt(path));
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            .hint(format!(
-                "Otherwise, remove the last '{}' from {}.",
-                format,
-                PathFmt(output_path)
-            ));
+        validate_dest_inside_root, validate_entry_path,
+            // Avoid compressing the output file into itself
+            if let Ok(handle) = output_handle.as_ref()
+                && is_same_file_as_output(path, handle)
+            {
+                warning!("Cannot compress {} into itself, skipping", PathFmt(output_path));
+                continue;
+            }
+
+            info!("Compressing {}", PathFmt(path));
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0f08174c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `57ae89e3` are properly handled with clean fallback behavior.

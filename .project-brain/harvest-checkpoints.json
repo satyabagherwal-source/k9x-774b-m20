@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T23:43:07.327Z",
+  "last_updated": "2026-12-24T23:55:14.407Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1820,14 +1820,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-      "content_hash": "545c06dd5f0b6701e791a23014abcfd512ad62a6bc5416e806c367091079ae45",
-      "verified_at": "2026-12-20T01:09:17.372Z",
+      "content_hash": "d22a2161213a04d8a256c13c9050be254879f9078db8fc19611f24a062b3c7f0",
+      "verified_at": "2026-12-24T23:54:57.466Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T01:09:17.372Z"
+      "last_updated": "2026-12-24T23:54:57.466Z"
     },
     "Phocinae/Phocinae-Largha-150M-v1": {
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
@@ -10806,14 +10806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ouch-org-ouch",
-      "content_hash": "3facee0748bc546b0751b5b3b142810010f6e06586d77de8a9a91b99edae6921",
-      "verified_at": "2026-12-22T12:24:09.563Z",
+      "content_hash": "a5ca32e17e1e4a2955793e70ca57e3b4f94a647f727146cb93d504f5cc029a9d",
+      "verified_at": "2026-12-24T23:55:01.516Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T12:24:09.563Z"
+      "last_updated": "2026-12-24T23:55:01.516Z"
     },
     "goharbor/harbor": {
       "repository": "goharbor/harbor",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "12e4a1eda2feb1d5ac089661278fe898154eb2f6832d34be8d70c0890e4bdeee",
-      "verified_at": "2026-12-23T15:41:09.155Z",
+      "content_hash": "5ef37670a4c590784300788c51e5728e554a5f1fb386fc134406aa41a4a31c83",
+      "verified_at": "2026-12-24T23:55:14.406Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T15:41:09.155Z"
+      "last_updated": "2026-12-24T23:55:14.406Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",

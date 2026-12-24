@@ -375,8 +375,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
     "sourceVersion": "hf-qwen-qwen-image-2.1-turbo",
     "license": "Open-Source",
-    "contentHash": "545c06dd5f0b6701e791a23014abcfd512ad62a6bc5416e806c367091079ae45",
-    "lastHarvestedAt": "2026-12-20T01:09:17.349Z",
+    "contentHash": "d22a2161213a04d8a256c13c9050be254879f9078db8fc19611f24a062b3c7f0",
+    "lastHarvestedAt": "2026-12-24T23:54:57.458Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
@@ -7173,10 +7173,10 @@
     "repository": "ouch-org/ouch",
     "platform": "github",
     "sourceUrl": "https://github.com/ouch-org/ouch",
-    "sourceVersion": "0f08174c",
+    "sourceVersion": "581a8baf",
     "license": "NOASSERTION",
-    "contentHash": "3facee0748bc546b0751b5b3b142810010f6e06586d77de8a9a91b99edae6921",
-    "lastHarvestedAt": "2026-12-22T12:24:09.551Z",
+    "contentHash": "a5ca32e17e1e4a2955793e70ca57e3b4f94a647f727146cb93d504f5cc029a9d",
+    "lastHarvestedAt": "2026-12-24T23:55:01.507Z",
     "learningId": "learn-github-ouch-org-ouch"
   },
   "goharbor-harbor": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "01a9fee1",
+    "sourceVersion": "c7f2329d",
     "license": "Apache-2.0",
-    "contentHash": "12e4a1eda2feb1d5ac089661278fe898154eb2f6832d34be8d70c0890e4bdeee",
-    "lastHarvestedAt": "2026-12-23T15:41:09.146Z",
+    "contentHash": "5ef37670a4c590784300788c51e5728e554a5f1fb386fc134406aa41a4a31c83",
+    "lastHarvestedAt": "2026-12-24T23:55:14.398Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
