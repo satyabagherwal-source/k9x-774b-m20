@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T14:28:35.379Z",
+    "lastChecked": "2026-12-24T15:30:44.414Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T14:28:35.379Z"
+    "lastVerified": "2026-12-24T15:30:44.414Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T15:15:55.220Z",
-    "lastVerified": "2026-12-24T15:15:55.220Z",
+    "lastChecked": "2026-12-24T15:30:44.422Z",
+    "lastVerified": "2026-12-24T15:30:44.422Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2048,9 +2048,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-24T05:58:01.967Z",
+    "lastChecked": "2026-12-24T15:30:39.413Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-24T05:58:01.967Z"
+    "lastVerified": "2026-12-24T15:30:39.413Z"
   },
   "infiniflow-infinity": {
     "name": "infiniflow/infinity",
@@ -5293,5 +5293,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-fermionresearch-neutrino-2": {
+    "name": "FermionResearch/Neutrino-2",
+    "officialUrl": "https://huggingface.co/FermionResearch/Neutrino-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T15:30:29.506Z",
+    "lastVerified": "2026-12-24T15:30:29.506Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-fermionresearch-neutrino-2",
+    "contentHash": "cdc6e040608f8ead407d7a8a3c44d53a2e60af3675905edbbd6808a608037d09",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
+    "name": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "officialUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T15:30:32.418Z",
+    "lastVerified": "2026-12-24T15:30:32.418Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+    "contentHash": "59e52ef1aab7025b40d35dc46b7593d95f0c69b6f1149979a9999b09cc2c2e42",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gitpoint-git-point": {
+    "name": "git-point",
+    "officialUrl": "https://github.com/gitpoint/git-point",
+    "lastChecked": "2026-12-24T15:30:34.735Z",
+    "revisionIdentifier": "3f015344",
+    "lastVerified": "2026-12-24T15:30:34.735Z"
+  },
+  "checkmarx-kics": {
+    "name": "kics",
+    "officialUrl": "https://github.com/Checkmarx/kics",
+    "lastChecked": "2026-12-24T15:30:37.104Z",
+    "revisionIdentifier": "535abc54",
+    "lastVerified": "2026-12-24T15:30:37.104Z"
+  },
+  "pingcap-talent-plan": {
+    "name": "talent-plan",
+    "officialUrl": "https://github.com/pingcap/talent-plan",
+    "lastChecked": "2026-12-24T15:30:41.922Z",
+    "revisionIdentifier": "8e91311a",
+    "lastVerified": "2026-12-24T15:30:41.922Z"
   }
 }

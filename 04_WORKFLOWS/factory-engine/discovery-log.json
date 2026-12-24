@@ -24946,5 +24946,17 @@
     "qualityScore": 8022,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-24T15:11:55.470Z"
+  },
+  {
+    "name": "FermionResearch/Neutrino-2",
+    "fullName": "FermionResearch/Neutrino-2",
+    "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: FermionResearch/Neutrino-2 (172 likes, 802 downloads)",
+    "likes": 172,
+    "downloads": 802,
+    "qualityScore": 2522,
+    "discoveredAt": "2026-12-24T15:28:15.976Z"
   }
 ]

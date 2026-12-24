@@ -21599,3 +21599,6 @@
 | `CYCLE-20261224-EIZQ` | `2026-12-24T15:15:43.910Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15772` | Yes (`8c31be01...`) |
 | `CYCLE-20261224-EO2C` | `2026-12-24T15:15:50.484Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15773` | Yes (`5d121d0f...`) |
 | `CYCLE-20261224-EOEW` | `2026-12-24T15:15:50.936Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`983c072d...`) |
+| `CYCLE-20261224-XJ8V` | `2026-12-24T15:30:30.703Z` | `FermionResearch/Neutrino-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-neutrino-2-learnings.md` | Yes (`cdc6e040...`) |
+| `CYCLE-20261224-XLEJ` | `2026-12-24T15:30:33.499Z` | `jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md` | Yes (`59e52ef1...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T15:31:18.928Z` | `hf-fermionresearch-neutrino-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-63BEDD90` [Domain D] | Yes (`1252bfbd...`) |

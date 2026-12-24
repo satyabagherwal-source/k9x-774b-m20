@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T15:15:51.057Z",
-  "total_cycles_completed": 20270,
-  "total_learnings_persisted": 20270,
+  "last_updated": "2026-12-24T15:30:33.513Z",
+  "total_cycles_completed": 20272,
+  "total_learnings_persisted": 20272,
   "total_rules_promoted": 17061,
   "history": [
-    {
-      "timestamp": "2026-12-23T19:15:43.927Z",
-      "repository": "emberstack/kubernetes-reflector",
-      "learningId": "learn-github-emberstack-kubernetes-reflector",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T19:28:56.133Z",
-      "repository": "Qwen/Qwen-Image-2.1",
-      "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T19:29:08.413Z",
       "repository": "pingcap/tidb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-24T15:15:51.057Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T15:30:30.716Z",
+      "repository": "FermionResearch/Neutrino-2",
+      "learningId": "learn-huggingface-fermionresearch-neutrino-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T15:30:33.513Z",
+      "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+      "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

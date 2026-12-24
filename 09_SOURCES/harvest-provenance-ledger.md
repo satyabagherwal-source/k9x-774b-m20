@@ -21632,3 +21632,6 @@ Every entry in this ledger must capture:
 | `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `951a6a66` | Multi-dimensional audit evidence | 2026-12-24T15:15:43.916Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `5e22f60e` | Multi-dimensional audit evidence | 2026-12-24T15:15:50.490Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `14b7b548` | Multi-dimensional audit evidence | 2026-12-24T15:15:50.944Z |
+| `learn-huggingface-fermionresearch-neutrino-2` | `https://huggingface.co/FermionResearch/Neutrino-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-24T15:30:30.709Z |
+| `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-24T15:30:33.505Z |
+| `learn-dom-d-63bedd90` | `project://hf-fermionresearch-neutrino-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fermionresearch-neutrino-2-learnings.md` | 2026-12-24T15:31:18.928Z |

@@ -1125,8 +1125,8 @@
     "sourceUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceVersion": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
     "license": "Open-Source",
-    "contentHash": "485c176cd25bd1046951cbbf6fb0ea7d975040f7c8603b7e9ad909eb074c1735",
-    "lastHarvestedAt": "2026-12-19T17:27:21.496Z",
+    "contentHash": "59e52ef1aab7025b40d35dc46b7593d95f0c69b6f1149979a9999b09cc2c2e42",
+    "lastHarvestedAt": "2026-12-24T15:30:33.505Z",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese"
   },
   "hf-facebookai-xlm-roberta-base": {
@@ -15458,5 +15458,15 @@
     "contentHash": "006323f3f4272f52946d3ebf8827c3f7899bb79171408cac1b57dbe86e5e039b",
     "lastHarvestedAt": "2026-12-24T15:15:32.917Z",
     "learningId": "learn-github-tencentcloud-octop"
+  },
+  "hf-fermionresearch-neutrino-2": {
+    "repository": "FermionResearch/Neutrino-2",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/FermionResearch/Neutrino-2",
+    "sourceVersion": "hf-fermionresearch-neutrino-2",
+    "license": "Open-Source",
+    "contentHash": "cdc6e040608f8ead407d7a8a3c44d53a2e60af3675905edbbd6808a608037d09",
+    "lastHarvestedAt": "2026-12-24T15:30:30.709Z",
+    "learningId": "learn-huggingface-fermionresearch-neutrino-2"
   }
 }

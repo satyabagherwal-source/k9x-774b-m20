@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T15:16:01.006Z",
-  "total_records": 4734,
+  "last_updated": "2026-12-24T15:31:24.949Z",
+  "total_records": 4737,
   "domains": {
     "A": {
       "total": 60,
@@ -145,7 +145,7 @@
       ]
     },
     "D": {
-      "total": 1527,
+      "total": 1530,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1673,7 +1673,10 @@
         "DOM-D-9A8D26DC",
         "domain_intelligence-research-knowledge-intelligence-hf-facebook-actionmeshv2-learnings-core-invarian",
         "DOM-D-560F8F26",
-        "DOM-D-DB4E5741"
+        "DOM-D-DB4E5741",
+        "domain_intelligence-research-knowledge-intelligence-fermionresearch-neutrino-2-core-invariants",
+        "DOM-D-63BEDD90",
+        "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-neutrino-2-learnings-core-inv"
       ]
     },
     "E": {
@@ -17387,8 +17390,8 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-research-knowledge-intelligenc.md",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "6f49d706586f37fbfd861a0fedacdf3c51666734687efd7834faeab4ae5d1629",
-      "created_at": "2026-12-19T17:27:22.031Z"
+      "content_hash": "2a1a9e50e21677c7ad4a82c067f5ba83e4c8233c7aa9fcdafec7ebeed76bc059",
+      "created_at": "2026-12-24T15:30:33.997Z"
     },
     "domain_intelligence-research-knowledge-intelligence-laion-clap-htsat-fused-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-laion-clap-htsat-fused-core-invariants",
@@ -17456,8 +17459,8 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings-research-knowledge-i.md",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
-      "content_hash": "04e15c39f0b30c46612d4d9334cf880b744f56b6623d9dbf500b2f0585d137c8",
-      "created_at": "2026-12-19T17:27:35.722Z"
+      "content_hash": "86592e0c9a305ee50a972de649e229bcf5e8cc893560507cabb0e5af6f9ea968",
+      "created_at": "2026-12-24T15:31:21.000Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebookai-xlm-roberta-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebookai-xlm-roberta-base-core-invariants",
@@ -85830,8 +85833,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "79f569a35e8ac564e7b0206df6696643a605cf9eb51d069976f626f3ca09e176",
-      "created_at": "2026-12-24T08:35:37.585Z"
+      "content_hash": "3c50321d234685a588920face47581b6064d4da21974fb961ad674d4abcbaec4",
+      "created_at": "2026-12-24T15:31:24.949Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -86014,6 +86017,66 @@
       "repository": "tencentcloud-octop-learnings",
       "content_hash": "979c5ee88ed3fe851a24b3d01fcdf742bcd6c6a9a783f4a29d64068e7a591f46",
       "created_at": "2026-12-24T15:15:57.767Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-fermionresearch-neutrino-2-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-fermionresearch-neutrino-2-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: FermionResearch/Neutrino-2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-neutrino-2-research-knowledge-intelligence-fermionresearch-ne.md",
+      "repository": "FermionResearch/Neutrino-2",
+      "content_hash": "614e0f8b6cdfda89160b780f617a131b8e89879107ab5616be371b1d9adfac33",
+      "created_at": "2026-12-24T15:30:31.194Z"
+    },
+    "DOM-D-63BEDD90": {
+      "record_id": "DOM-D-63BEDD90",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): FermionResearch/Neutrino-2",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-fermionresearch-neutrino-2-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/FermionResearch/Neutrino-2](https://huggingface.co/FermionResearch/Neutrino-2))  \n> **Source Version**: `hf-fermionre`  \n> **License**: Open-Source",
+      "content_hash": "1252bfbdfe59dc7c6091c1f8367fde8e29ab0bf0ec9bc8381dd8eedf0f1da6b2",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-fermionresearch-neutrino-2-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-fermionresearch-neutrino-2-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "provenance": {
+        "source_uri": "project://hf-fermionresearch-neutrino-2/hf-fermionresearch-neutrino-2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-24T15:30:44.648Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-fermionresearch-neutrino-2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-fermionresearch-neutrino-2"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-24T15:31:18.837Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-neutrino-2-learnings-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-neutrino-2-learnings-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-fermionresearch-neutrino-2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-neutrino-2-learnings-research-knowledge-intelligence-hf-fermi.md",
+      "repository": "hf-fermionresearch-neutrino-2-learnings",
+      "content_hash": "5d2c35038ad9224114f45a816b7deee62c7d90fc1b8f93997985d38ffc064941",
+      "created_at": "2026-12-24T15:31:19.791Z"
     }
   }
 }

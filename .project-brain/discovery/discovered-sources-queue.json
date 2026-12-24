@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T15:16:00.161Z",
+  "updated_at": "2026-12-24T15:31:19.058Z",
   "stats": {
-    "total_discovered": 22497,
-    "approved_pending_harvest": 21397,
+    "total_discovered": 22498,
+    "approved_pending_harvest": 21398,
     "harvested_count": 0,
     "rejected_count": 1100,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21333,
+      "COMMUNITY_AND_EXPERT": 21334,
       "OFFICIAL_DOCUMENTATION": 685,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -487266,6 +487266,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/octodns-octodns-learnings.md",
         "fileName": "octodns-octodns-learnings.md"
+      }
+    },
+    "SRC-D40E14F8F813": {
+      "id": "SRC-D40E14F8F813",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+      "title": "https://huggingface.co/FermionResearch/Neutrino-2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:31:19.058Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fermionresearch-neutrino-2-learnings.md",
+        "fileName": "hf-fermionresearch-neutrino-2-learnings.md"
       }
     }
   }
