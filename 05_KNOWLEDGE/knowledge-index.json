@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T05:17:35.700Z",
+  "last_updated": "2026-12-24T05:29:22.257Z",
   "total_verified_learnings": 9400,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40376,
+  "total_items": 40379,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222415,7 +222415,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
       "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "ddd759fe42fc1a07fdc514717cca062856bf713402ae3ee1427d912997881a21",
+      "content_hash": "aacc146252f0896090ebfd29ee0fe3428126343ce01569533bb15b214cd43201",
       "dossier_path": "07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md",
       "promoted_rules": [],
@@ -222424,7 +222424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T07:24:54.024Z",
+      "verified_at": "2026-12-24T05:28:58.185Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222441,9 +222441,9 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
       "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "8834e6be3118528392eb60ebabf2010a94cd1f7d25e85a220256f9dba22c2d12",
+      "content_hash": "b1cf7b9eef199171aafba5600cef219ab29e2038248ec3336579ae2fc25f1507",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T07:24:54.787Z"
+      "persisted_at": "2026-12-24T05:28:58.987Z"
     },
     "learn-github-infiniflow-infinity": {
       "learning_id": "learn-github-infiniflow-infinity",
@@ -223002,9 +223002,9 @@
       "title": "Research & Knowledge Intelligence: hf-timm-mobilenetv3_small_100.lamb_in1k-learnings Core Invariants",
       "repository": "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings",
       "source_version": "HEAD",
-      "content_hash": "64ed630f526cde48b8672f36e9d5150ac46edddf60e22ced43e485b012868f3e",
+      "content_hash": "24e3ed6dd1582386cbe75bcf7c0573600b6ad9584e1a01b6ab4aa6d11b3ced92",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T07:25:08.377Z"
+      "persisted_at": "2026-12-24T05:29:22.257Z"
     },
     "learn-huggingface-compvis-stable-diffusion-v1-4": {
       "learning_id": "learn-huggingface-compvis-stable-diffusion-v1-4",
@@ -234300,8 +234300,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "49a8c554",
-      "content_hash": "e646dd48344d9f5ccbf9172b401b0945321a29733d76d10dfc6ac667b5a6e59b",
+      "source_version": "df693257",
+      "content_hash": "6b4555eb5c6b0859061ce73da6df9feb765009c7ec382018fe08bcab5241469a",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -234464,6 +234464,11 @@
           "number": 15466,
           "title": "reassign parallel CDC backfill splits on streaming job replacement",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15720,
+          "title": "keep time travel complete after failed or unsaved commits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234471,7 +234476,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T16:25:51.377Z",
+      "verified_at": "2026-12-24T05:29:13.736Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234513,10 +234518,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-technical-construction-intelligence-risingwavelabs-ris.md",
       "title": "Technical Construction Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "50817c24",
-      "content_hash": "d07575c34997e154444f6e11497a6cdbe9bd5e714c17eb6d6a6142a058baceb0",
+      "source_version": "df693257",
+      "content_hash": "4a338aa8dd70f406f1907c024e561894a232feb711e2ff3a991e8b1e574f09a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:28:40.154Z"
+      "persisted_at": "2026-12-24T05:29:14.831Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave",
@@ -234525,10 +234530,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "49a8c554",
-      "content_hash": "c691baf2c840202e243bba7e2553c5bad3fa7cb818b96c8f339734799e6bee3c",
+      "source_version": "df693257",
+      "content_hash": "f016e61c360d6814a8a974a85629bf4fe09c115cb399d3e9b6ecbc420b9c9f61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T16:25:53.411Z"
+      "persisted_at": "2026-12-24T05:29:15.194Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -234574,9 +234579,9 @@
       "title": "Technical Construction Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5bdeda58cbef969ba87b99584694c40537b9058a85ea7cfca13a062edb7bf76",
+      "content_hash": "8b54bafd6245d1f480e9766e9cf04e309baa0d1db2a8b5ef2f4fc89aab24a70e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:28:50.015Z"
+      "persisted_at": "2026-12-24T05:29:21.207Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave-lear",
@@ -234586,9 +234591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs-risingwave-learnings",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "66af558dbb6de83f59d2cfa8d240c8ac5bec08ccd19da779bba5e718fbdaa033",
+      "content_hash": "de92e2249706093cfe9f96678b05050fea7f39d152d2c179f512b7ffa340a408",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T16:26:03.782Z"
+      "persisted_at": "2026-12-24T05:29:21.470Z"
     },
     "learn-github-zvec-ai-zvec-grep": {
       "learning_id": "learn-github-zvec-ai-zvec-grep",
@@ -291509,8 +291514,8 @@
       "slug": "krakend-krakend-ce",
       "platform": "github",
       "source_url": "https://github.com/krakend/krakend-ce",
-      "source_version": "f6a2e260",
-      "content_hash": "fa4c47ff17c7031cb90f03502260987786676672ed557c0d4d7d96066d0e03ad",
+      "source_version": "1f5e0954",
+      "content_hash": "8f0678f37fac9263cfdad0bc12b82f82501f906775cbc0070a27ba517547c180",
       "dossier_path": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "promoted_rules": [
@@ -291535,7 +291540,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T02:18:36.877Z",
+      "verified_at": "2026-12-24T05:29:07.218Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291577,10 +291582,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "repository": "krakend/krakend-ce",
-      "source_version": "f6a2e260",
-      "content_hash": "2b6e6881b26f3f1e00b215f594a5b48b477680dfc57efb4d47bbe5542e1ef516",
+      "source_version": "1f5e0954",
+      "content_hash": "7feb9cf0af3fd1d9cc76a1695edb516eedf779a624087d7876dc102e873e2f2f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T02:18:38.414Z"
+      "persisted_at": "2026-12-24T05:29:08.380Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce",
@@ -291589,10 +291594,10 @@
       "relative_path": "08_VERIFICATION/krakend-krakend-ce-verification-protocol-empirical-defect-shield-for-krakend-kra.md",
       "title": "Verification Protocol: Empirical Defect Shield for krakend/krakend-ce",
       "repository": "krakend/krakend-ce",
-      "source_version": "f6a2e260",
-      "content_hash": "8b30ef80c1e172295dd233d37a0d07387eb3e2c3c37182bcebe451bd830c03d6",
+      "source_version": "1f5e0954",
+      "content_hash": "ef61c34bb1d97063d9e0da7c671deacbcc4ebcf160b5d7feaad6f548b4ba53d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T02:18:38.845Z"
+      "persisted_at": "2026-12-24T05:29:08.643Z"
     },
     "rule-8880": {
       "learning_id": "rule-8880",
@@ -291652,9 +291657,9 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5d3cd937e1fa1fd62ccf887717a32d26f47c7a6ff3679e24af9afe80ec10d67",
+      "content_hash": "a843800b6c2ae453baa915ca1d578e44dbbf8b81b2756ca09c7835e08963122a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T02:18:51.966Z"
+      "persisted_at": "2026-12-24T05:29:19.520Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings",
@@ -291664,9 +291669,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for krakend-krakend-ce-learnings",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ad6fd0cee0b8ed201d81700ed307d364b96a0806a7785937ad29d5c75169987",
+      "content_hash": "c887ff26fcd209d61f5afea64e6e2228229cbe3b4323caf412b8ebe45c0b18d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T02:18:52.399Z"
+      "persisted_at": "2026-12-24T05:29:19.776Z"
     },
     "learn-github-makecindy-cindy": {
       "learning_id": "learn-github-makecindy-cindy",
@@ -318368,26 +318373,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9295,
       "title": "Empirical Invariant Guard in Makefile",
-      "source_url": "https://github.com/meshery/meshery",
-      "source_version": "4b4ad12e",
+      "source_url": "https://github.com/krakend/krakend-ce",
+      "source_version": "1f5e0954",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-17T06:43:47.647Z"
+      "verified_at": "2026-12-24T05:29:07.218Z"
     },
     "candidate_directive-empirical-invariant-guard-in-makefile": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-makefile",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-277U-empirical-invariant-guard-in-makefile.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GE8P-empirical-invariant-guard-in-makefile.md",
       "title": "Empirical Invariant Guard in Makefile",
-      "repository": "meshery-meshery-learnings",
+      "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "eac566e1bdacd112ddebe33e4a4a0a4c61f521257a1c7fcbd3bf819c3b3c39ba",
+      "content_hash": "8894cb6258ea084bb3168b918972647360a0a34ea553e2d16dc170198d874b9f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T06:44:33.930Z"
+      "persisted_at": "2026-12-24T05:29:19.132Z"
     },
     "rule-9296": {
       "learning_id": "rule-9296",
@@ -568163,6 +568168,44 @@
       "content_hash": "57b0ef29b9af465b3b01ab6fb4b916c73aa52728b72bafb190ec598e00de116f",
       "domain_letter": "L",
       "persisted_at": "2026-12-24T05:17:34.948Z"
+    },
+    "rule-15720": {
+      "learning_id": "rule-15720",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15720,
+      "title": "keep time travel complete after failed or unsaved commits",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "df693257",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T05:29:13.736Z"
+    },
+    "candidate_directive-keep-time-travel-complete-after-failed-or-unsaved-commits": {
+      "item_id": "candidate_directive-keep-time-travel-complete-after-failed-or-unsaved-commits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GANS-keep-time-travel-complete-after-failed-or-unsaved-commits.md",
+      "title": "keep time travel complete after failed or unsaved commits",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "df693257",
+      "content_hash": "1d6578679d6e8d7cd93637f6a69af5b91b6c00613a6c632085d5ca9d0f724a9b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T05:29:14.489Z"
+    },
+    "candidate_directive-meta-keep-time-travel-complete-after-failed-or-unsaved-commits": {
+      "item_id": "candidate_directive-meta-keep-time-travel-complete-after-failed-or-unsaved-commits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GFKQ-meta-keep-time-travel-complete-after-failed-or-unsaved-commits.md",
+      "title": "meta): keep time travel complete after failed or unsaved commits",
+      "repository": "risingwavelabs-risingwave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c0cce4125b64791c5587970706f3dc7044187a9338dd283a973da1b5604df31c",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-24T05:29:20.858Z"
     }
   },
   "ai-builder-brain": {

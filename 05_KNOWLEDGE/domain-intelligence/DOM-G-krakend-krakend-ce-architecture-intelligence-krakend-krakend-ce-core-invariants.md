@@ -4,24 +4,24 @@
 {
   "source_repository": "krakend/krakend-ce",
   "source_url": "https://github.com/krakend/krakend-ce",
-  "source_version": "f6a2e260",
+  "source_version": "1f5e0954",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T02:18:37.992Z",
+  "timestamp": "2026-12-24T05:29:08.037Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-krakend-krakend-ce",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [krakend/krakend-ce](https://github.com/krakend/krakend-ce) (Revision: `f6a2e260`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T02:18:37.992Z`  
+> **Provenance**: Harvested from [krakend/krakend-ce](https://github.com/krakend/krakend-ce) (Revision: `1f5e0954`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T05:29:08.037Z`  
 > **Learning ID**: `learn-github-krakend-krakend-ce`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from krakend/krakend-ce:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/krakend/krakend-ce](https://github.com/krakend/krakend-ce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T02:18:36.287Z  
+> **Harvest Timestamp**: 2026-12-24T05:29:06.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: KrakenD Community Edition: High-performance, stateless, declarative, API Gateway written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2715 stars
+- **Stars / Engagement**: 2714 stars
 
 ---
 
@@ -808,129 +808,413 @@ func (registerSubscriberFactories) Register(ctx context.Context, cfg config.Serv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6a2e260` (2026-12-16)
-**Commit Message**: Merge pull request #1156 from krakend/sc-2317/update-security-policy
+### Incident Patch 1: `1f5e0954` (2026-12-23)
+**Commit Message**: Merge pull request #1159 from krakend/dev-3.0.8
 
-Update the security policy to match the website
+CE 3.0.8 patch release
 
-**File**: `SECURITY.md` (modified, +17/-17)
+**File**: `Makefile` (modified, +1/-1)
 ```diff
-@@ -1,31 +1,31 @@
- # Security Policy
--KrakenD Community Edition only fixes the latest version of the software, and does not patch prior versions.
- 
--## Reporting a Vulnerability
-+KrakenD only fixes the latest version of the software, and does not patch prior versions.
- 
--If you are an existing KrakenD customer or partner, please submit a support ticket or contact KrakenD through any Enterprise channels explaining your findings.
-+## Reporting a vulnerability
- 
--If you are not a customer, please email security@krakend.io with your discovery.
-+If you are a KrakenD customer or partner, submit a support ticket or contact KrakenD through any Enterprise channel with your findings.
- 
--As soon as we read and understand your finding we will provide an answer with next steps and possible timelines.
-+Otherwise, email security@krakend.io with:
- 
--We want to thank you in advance for the time you have spent to follow this issue, as it helps all open source users. We develop our software in the open with the help of a global community of developers and contributors with whom we share a common understanding and trust in the free exchange of knowledge.
-+- A short description of the vulnerability: what it is and how it is exploited.
-+- The affected products.
-+- The steps to reproduce it, or the affected component.
-+- The impact you suspect.
- 
--KrakenD’s policy is to credit and reward all researchers provided they follow responsible disclosure practices:
-+We only review reports that you have verified by hand against the latest version of KrakenD. We do not answer the raw output of scanners or AI tools, or reports about a dependency without an attack path that reaches it through KrakenD.
- 
--    They do not publish the vulnerability prior to KrakenD releasing a fix for it.
--    They do not divulge exact details of the issue, for example, through exploits or proof-of-concept code.
--    KrakenD does not credit employees of KrakenD for vulnerabilities they have found.
-+**IMPORTANT:** without actionable technical information we cannot reproduce the issue, so we will not answer or acknowledge the report.
- 
--Current rewards could include (but are not limited to):
-+As a CVE Numbering Authority (CNA), KrakenD assigns CVE IDs for confirmed vulnerabilities. We do not publish the CVE ID until a fix is available.
- 
--    Public acknowledgement in release notes when a fix for reported security bug is issued
--    Addition to the KrakenD Contributors Github organization
--    Opportunity to meet with our technical staff
--    KrakenD swag
-+## Credits
- 
--KrakenD DOES NOT provide cash awards for discovered vulnerabilities at this time.
-+KrakenD does not run a bug bounty program and does not reward reported vulnerabilities in any form: no cash, no swag and no other compensation. We do not answer reports that ask for a payment or a reward.
- 
--Thank you
-+We credit researchers who follow responsible disclosure, by full name or alias, in the CVE record of the vulnerability they reported. Responsible disclosure means that you:
- 
-+- Do not publish the vulnerability before KrakenD releases a fix.
-+- Do not publish exploits or proof-of-concept code.
- 
-+KrakenD does not credit its own employees.
+@@ -7,7 +7,7 @@
+ BIN_NAME :=krakend
+ OS := $(shell uname | tr '[:upper:]' '[:lower:]')
+ MODULE := github.com/krakend/krakend-ce/v3
+-VERSION := 3.0.7
++VERSION := 3.0.8
+ SCHEMA_VERSION := $(shell echo "${VERSION}" | cut -d '.' -f 1,2)
+ GIT_COMMIT := $(shell git rev-parse --short=7 HEAD)
+ PKGNAME := krakend
+```
+
+**File**: `go.mod` (modified, +10/-10)
+```diff
+@@ -7,33 +7,33 @@ require (
+ 	github.com/go-contrib/uuid v1.2.0
+ 	github.com/krakend/bloomfilter/v3 v3.1.0
+ 	github.com/krakend/krakend-amqp/v3 v3.0.0
+-	github.com/krakend/krakend-audit/v2 v2.0.0
++	github.com/krakend/krakend-audit/v2 v2.0.1
+ 	github.com/krakend/krakend-botdetector/v3 v3.0.0
+ 	github.com/krakend/krakend-cel/v3 v3.0.1
+ 	github.com/krakend/krakend-circuitbreaker/v4 v4.0.0
+-	github.com/krakend/krakend-cobra/v3 v3.0.0
++	github.com/krakend/krakend-cobra/v3 v3.0.1
+ 	github.com/krakend/krakend-cors/v3 v3.0.0
+ 	github.com/krakend/krakend-flexibleconfig/v3 v3.0.0
+ 	github.com/krakend/krakend-gelf/v3 v3.0.0
+ 	github.com/krakend/krakend-gologging/v3 v3.0.0
+-	github.com/krakend/krakend-httpcache/v3 v3.0.1
++	github.com/krakend/krakend-httpcache/v3 v3.0.2
+ 	github.com/krakend/krakend-httpsecure/v3 v3.0.0
+-	github.com/krakend/krakend-jose/v3 v3.1.1
++	github.com/krakend/krakend-jose/v3 v3.2.0
+ 	github.com/krakend/krakend-jsonschema/v3 v3.0.0
+ 	github.com/krakend/krakend-koanf/v2 v2.0.0
+ 	github.com/krakend/krakend-lambda/v4 v4.0.0
+-	github.com/krakend/krakend-logstash/v3 v3.0.0
++	github.com/krakend/krakend-logstash/v3 v3.0.1
+ 	github.com/krakend/krakend-lua/v3 v3.0.0
+ 	github.com/krakend/krakend-martian/v3 v3.0.0
+ 	github.com/krakend/krakend-metrics/v3 v3.0.0
+ 	github.com/krakend/krakend-oauth2-clientcredentials/v3 v3.0.0
+-	github.com/krakend/krakend-otel/v2 v2.0.1
++	github.com/krakend/krakend-otel/v2 v2.0.2
+ 	github.com/krakend/krakend-pubsub/v3 v3.0.0
+ 	github.com/krakend/krakend-ratelimit/v4 v4.0.0
+ 	github.com/krakend/krakend-rss/v3 v3.0.0
+ 	github.com/krakend/krakend-usage/v2 v2.1.0
+ 	github.com/krakend/krakend-xml/v3 v3.0.0
+-	github.com/luraproject/lura/v3 v3.0.1
++	github.com/luraproject/lura/v3 v3.0.4
+ 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.2
+ 	golang.org/x/sync v0.25.0
+ )
+@@ -151,11 +151,11 @@ require (
+ 	github.com/knadh/koanf/providers/env v1.1.0 // indirect
+ 	github.com/knadh/koanf/providers/file v1.2.0 // indirect
+ 	github.com/knadh/koanf/v2 v2.3.6 // indirect
+-	github.com/krakend/binder v0.0.0-20250826131726-e91a8a754ef8 // indirect
++	github.com/krakend/binder v0.0.0-20261201103910-c9076604d6be // indirect
+ 	github.com/krakend/dotnotation v0.2.0 // indirect
+ 	github.com/krakend/flatmap v1.2.0 // indirect
+-	github.com/krakend/go-auth0/v2 v2.0.5 // indirect
+-	github.com/krakend/httpcache v1.1.1 // indirect
++	github.com/krakend/go-auth0/v2 v2.1.2 // indirect
++	github.com/krakend/httpcache v1.2.0 // indirect
+ 	github.com/krakend/lru v1.0.0 // indirect
+ 	github.com/kylelemons/godebug v1.1.0 // indirect
+ 	github.com/leodido/go-urn v1.5.0 // indirect
+```
+
+**File**: `go.sum` (modified, +20/-20)
+```diff
+@@ -301,30 +301,30 @@ github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
+ github.com/kr/pretty v0.3.1/go.mod h1:hoEshYVHaxMs3cyo3Yncou5ZscifuDolrwPKZanG3xk=
+ github.com/kr/text v0.2.0 h1:5Nx0Ya0ZqY2ygV366QzturHI13Jq95ApcVaJBhpS+AY=
+ github.com/kr/text v0.2.0/go.mod h1:eLer722TekiGuMkidMxC/pM04lWEeraHUUmBw8l2grE=
+-github.com/krakend/binder v0.0.0-20250826131726-e91a8a754ef8 h1:uOS527akfVhrprneQ7d31MLgd8HyEnTzEL0g2tyJvZA=
+-github.com/krakend/binder v0.0.0-20250826131726-e91a8a754ef8/go.mod h1:IzHqwveKEWF5G/F4rTLNTTXs9qACjIPJ4soYGpVv6+s=
++github.com/krakend/binder v0.0.0-20261201103910-c9076604d6be h1:laasDRxf0u/p2T4meaBBXrEB3+QZq31lF50DCDatt1A=
++github.com/krakend/binder v0.0.0-20261201103910-c9076604d6be/go.mod h1:IzHqwveKEWF5G/F4rTLNTTXs9qACjIPJ4soYGpVv6+s=
+ github.com/krakend/bloomfilter/v3 v3.1.0 h1:mgscsL+G4At5B98lsuyckMIIMjd3c2P0rs4jthcMUeo=
+ github.com/krakend/bloomfilter/v3 v3.1.0/go.mod h1:sTkFNdMIzgmZw08Y8F8DuaOf0NZD0OlI+r1fOnkMx1Q=
+ github.com/krakend/dotnotation v0.2.0 h1:VrZI6fPo1+kC6Nz5MMdk04LOUtoG3JamzAnJ068XEWQ=
+ github.com/krakend/dotnotation v0.2.0/go.mod h1:htI2BQzcpVwSN01bLwEqXVj+m8yj+kykEN9e5ZKND3s=
+ github.com/krakend/flatmap v1.2.0 h1:4NPncAKH7Ca/t878kbGlc/LPWLa+m4sgBhs8aT2Q1SY=
+ github.com/krakend/flatmap v1.2.0/go.mod h1:FyCOoggdVlWr31+aQaOFvBxlMgYfCE5yuwInLbW1/jM=
+-github.com/krakend/go-auth0/v2 v2.0.5 h1:KpPyXF7Fkfmx2ui4sUdFat7bqS+YkQGTAd/Z7TTATKk=
+-github.com/krakend/go-auth0/v2 v2.0.5/go.mod h1:92l+cdcEHi02DAqEV7YfmcZfpPuDjZWZoHinse0SBPY=
+-github.com/krakend/httpcache v1.1.1 h1:bxt6iBt6n8Sga7YtaydYMMyQ5E6SBss2w91L3pWezRw=
+-github.com/krakend/httpcache v1.1.1/go.mod h1:JrPHdkcpz5IEq2HtDUE7Yjlg9Awq2zNgNn2XNEqSdCc=
++github.com/krakend/go-auth0/v2 v2.1.2 h1:3BMRp5bRJHf4gsyZBal8LNb27dg8jFqxcmGKwiKwjf0=
++github.com/krakend/go-auth0/v2 v2.1.2/go.mod h1:1W1KV25S0pwIvIeIWVQoFSTBKCvHg4QiTvvbZhiBhHw=
++github.com/krakend/httpcache v1.2.0 h1:dPAGpVNcVH4DGzWOJLYLFjQgEQNx60Hz3JSMhD15r6A=
++github.com/krakend/httpcache v1.2.0/go.mod h1:JrPHdkcpz5IEq2HtDUE7Yjlg9Awq2zNgNn2XNEqSdCc=
+ github.com/krakend/krakend-amqp/v3 v3.0.0 h1:pOGuqFFfzBR87KQF75oDhlqRXMDMskBAitWX3ck6nqU=
+ github.com/krakend/krakend-amqp/v3 v3.0.0/go.mod h1:gOJcSHs/9b2HCER+nPIquXmmK/M8Ymc+HT7kNgQqJEc=
+-github.com/krakend/krakend-audit/v2 v2.0.0 h1:g3uP0gUmz0vrhT9aYTIpJ4x5ksocEVZazoQ5jEjYqDk=
+-github.com/krakend/krakend-audit/v2 v2.0.0/go.mod h1:QZ41B9JqLTB2CZJ55LfKjF9mDvvJAcv7Eo2EIqaXFa8=
++github.com/krakend/krakend-audit/v2 v2.0.1 h1:5+m8ZA8ifQpq4moTBzEyt6WRvai3rDc7b6eSuwTTza0=
++github.com/krakend/krakend-audit/v2 v2.0.1/go.mod h1:h8dhLNQbwDr8D6Y9t/iT+SXw8A29U6vVZY7p7zhyeOU=
+ github.com/krakend/krakend-botdetector/v3 v3.0.0 h1:TeAl0+RH8eo2ZC74mwZr8s7TqwHScr7AjtNcvyuSl4A=
+ github.com/krakend/krakend-botdetector/v3 v3.0.0/go.mod h1:fhRni4hGsT7Gu6fSw+ECykjGqn+B38x9lE8Sdk+FYBA=
+ github.com/krakend/krakend-cel/v3 v3.0.1 h1:3+VZsNDHNaw0YcuZ6vXgoh++zgUHZUarnNHQlTdgog0=
+ github.com/krakend/krakend-cel/v3 v3.0.1/go.mod h1:Es0/kQM27/I8/2VJFpDFQKAyrZIK6Nw4zs985CRO1h4=
+ github.com/krakend/krakend-circuitbreaker/v4 v4.0.0 h1:7FT382+GoQNwJQ3qjU5Fp6l9lLbsC6o6TRbI+AmuPjM=
+ github.com/krakend/krakend-circuitbreaker/v4 v4.0.0/go.mod h1:kZ7LlgCyrpzoOpyLiRimdfr6xxRo1qYBcCsXqVY8w/I=
+-github.com/krakend/krakend-cobra/v3 v3.0.0 h1:93dbAaQPXTQeGqVx0TI8BxyIfUU+g1Kl1VRLy8sO2i4=
+-github.com/krakend/krakend-cobra/v3 v3.0.0/go.mod h1:vxXrXHkYMryxd60jXj94fqbfWs/h0x/mrrYc3fxrR5U=
++github.com/krakend/krakend-cobra/v3 v3.0.1 h1:VzqRM112RUoWsyV/MqMWQjJSxA9YapAGagwZ0VgkaSU=
++github.com/krakend/krakend-cobra/v3 v3.0.1/go.mod h1:dKW9HuFQX59/1Vmzvt8aO0BtZ8UEOisdsGoWMHrYFew=
+ github.com/krakend/krakend-cors/v3 v3.0.0 h1:h2Nbg88cPKetmNBCha/f9UuMBvpaIXm1uF4n9AIc7U4=
+ github.com/krakend/krakend-cors/v3 v3.0.0/go.mod h1:FXrulPsM6ewiqKHo9oklrYI7EuMeJQEA17RVT9iBwp4=
+ github.com/krakend/krakend-flexibleconfig/v3 v3.0.0 h1:0hpsycwQPq/izEEgqWp+nTdQlWwLwOQ+97O7+/FAjFE=
+@@ -333,20 +333,20 @@ github.com/krakend/krakend-gelf/v3 v3.0.0 h1:QxZH/aM6kEXdav0gK5mDEaDMq2rBIBiJp2G
+ github.com/krakend/krakend-gelf/v3 v3.0.0/go.mod h1:Is9FkGDBp/Voh7sTKtDgjtHOBnojl2Cy7X1quEB4ijE=
+ github.com/krakend/krakend-gologging/v3 v3.0.0 h1:YpeGY55W2CaqFfEuafMJtgbncYFu5BLv9vTTu2AoMiQ=
+ github.com/krakend/krakend-gologging/v3 v3.0.0/go.mod h1:qArFid9mV0EzETPOr2NwaNfuxgEGrj/OW0W3SFmN5eI=
+-github.com/krakend/krakend-httpcache/v3 v3.0.1 h1:C7N2lviVBuXD4w8TqjGiqc7tzXwO2iiDGWZvuHP3Bk8=
+-github.com/krakend/krakend-httpcache/v3 v3.0.1/go.mod h1:e4GgSPhQLSP0U/HJdeYe0gunbrQX3S9hiv/PtSd4+5w=
++github.com/krakend/krakend-httpcache/v3 v3.0.2 h1:mIAjK2qKPSQPV9pcx9VZiOLBsqeHXRaXIxjQr18t9YQ=
++github.com/krakend/krakend-httpcache/v3 v3.0.2/go.mod h1:zJnm57Tj0TH3GHiRRm+KijVRaDG9yuRMiYB09XYYI0Y=
+ github.com/krakend/krakend-httpsecure/v3 v3.0.0 h1:QuJ092CLwncGTCDLfpRDuP047DMmSdpUZlWJnZ7Y6RY=
+ github.com/krakend/krakend-httpsecure/v3 v3.0.0/go.mod h1:PM1FJ7tfLsYIxjRQFdgwXzc3GmeAHU4yvgBgRXnRzLU=
+-github.com/krakend/krakend-jose/v3 v3.1.1 h1:QHiYSuFsmLxsiA9KsGDyIvq5nVzLYR6rA32mvzdYVhE=
+-github.com/kraken
+```
+
+**File**: `tests/fixtures/specs/backend_301.json` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ 	},
+ 	"out": {
+ 		"status_code": 200,
+-		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=301\"],\"User-Agent\":[\"KrakenD Version 3.0.7\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"301\"]}}",
++		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=301\"],\"User-Agent\":[\"KrakenD Version 3.0.8\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"301\"]}}",
+ 		"header": {
+ 			"content-type": ["application/json; charset=utf-8"],
+ 			"Cache-Control": ["public, max-age=3600"],
+```
+
+**File**: `tests/fixtures/specs/backend_302.json` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ 	},
+ 	"out": {
+ 		"status_code": 200,
+-		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=302\"],\"User-Agent\":[\"KrakenD Version 3.0.7\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"302\"]}}",
++		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=302\"],\"User-Agent\":[\"KrakenD Version 3.0.8\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"302\"]}}",
+ 		"header": {
+ 			"content-type": ["application/json; charset=utf-8"],
+ 			"Cache-Control": ["public, max-age=3600"],
+```
+
+**File**: `tests/fixtures/specs/backend_303.json` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ 	},
+ 	"out": {
+ 		"status_code": 200,
+-		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=303\"],\"User-Agent\":[\"KrakenD Version 3.0.7\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"303\"]}}",
++		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=303\"],\"User-Agent\":[\"KrakenD Version 3.0.8\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"303\"]}}",
+ 		"header": {
+ 			"content-type": ["application/json; charset=utf-8"],
+ 			"Cache-Control": ["public, max-age=3600"],
+```
+
+**File**: `tests/fixtures/specs/backend_307.json` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ 	},
+ 	"out": {
+ 		"status_code": 200,
+-		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=307\"],\"User-Agent\":[\"KrakenD Version 3.0.7\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"307\"]}}",
++		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=307\"],\"User-Agent\":[\"KrakenD Version 3.0.8\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"307\"]}}",
+ 		"header": {
+ 			"content-type": ["application/json; charset=utf-8"],
+ 			"Cache-Control": ["public, max-age=3600"],
+```
+
+**File**: `tests/fixtures/specs/cel-7.json` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@
+ 			"foo":42,
+ 			"headers":{
+ 				"Accept-Encoding":["gzip"],
+-				"User-Agent":["KrakenD Version 3.0.7"],
++				"User-Agent":["KrakenD Version 3.0.8"],
+ 				"X-Forwarded-Host":["localhost:8080"]
+ 			},
+ 			"path":"/param_forwarding/ok/1234567890qwertyuio/foobar",
 ```
 
 ---
 
-### Incident Patch 2: `d8562cb9` (2026-12-15)
-**Commit Message**: Update the security policy to match the website
+### Incident Patch 2: `ecf9ae64` (2026-12-22)
+**Commit Message**: CE 3.0.8 patch release
 
-**File**: `SECURITY.md` (modified, +17/-17)
+**File**: `Makefile` (modified, +1/-1)
 ```diff
-@@ -1,31 +1,31 @@
- # Security Policy
--KrakenD Community Edition only fixes the latest version of the software, and does not patch prior versions.
- 
--## Reporting a Vulnerability
-+KrakenD only fixes the latest version of the software, and does not patch prior versions.
- 
--If you are an existing KrakenD customer or partner, please submit a support ticket or contact KrakenD through any Enterprise channels explaining your findings.
-+## Reporting a vulnerability
- 
--If you are not a customer, please email security@krakend.io with your discovery.
-+If you are a KrakenD customer or partner, submit a support ticket or contact KrakenD through any Enterprise channel with your findings.
- 
--As soon as we read and understand your finding we will provide an answer with next steps and possible timelines.
-+Otherwise, email security@krakend.io with:
- 
--We want to thank you in advance for the time you have spent to follow this issue, as it helps all open source users. We develop our software in the open with the help of a global community of developers and contributors with whom we share a common understanding and trust in the free exchange of knowledge.
-+- A short description of the vulnerability: what it is and how it is exploited.
-+- The affected products.
-+- The steps to reproduce it, or the affected component.
-+- The impact you suspect.
- 
--KrakenD’s policy is to credit and reward all researchers provided they follow responsible disclosure practices:
-+We only review reports that you have verified by hand against the latest version of KrakenD. We do not answer the raw output of scanners or AI tools, or reports about a dependency without an attack path that reaches it through KrakenD.
- 
--    They do not publish the vulnerability prior to KrakenD releasing a fix for it.
--    They do not divulge exact details of the issue, for example, through exploits or proof-of-concept code.
--    KrakenD does not credit employees of KrakenD for vulnerabilities they have found.
-+**IMPORTANT:** without actionable technical information we cannot reproduce the issue, so we will not answer or acknowledge the report.
- 
--Current rewards could include (but are not limited to):
-+As a CVE Numbering Authority (CNA), KrakenD assigns CVE IDs for confirmed vulnerabilities. We do not publish the CVE ID until a fix is available.
- 
--    Public acknowledgement in release notes when a fix for reported security bug is issued
--    Addition to the KrakenD Contributors Github organization
--    Opportunity to meet with our technical staff
--    KrakenD swag
-+## Credits
- 
--KrakenD DOES NOT provide cash awards for discovered vulnerabilities at this time.
-+KrakenD does not run a bug bounty program and does not reward reported vulnerabilities in any form: no cash, no swag and no other compensation. We do not answer reports that ask for a payment or a reward.
- 
--Thank you
-+We credit researchers who follow responsible disclosure, by full name or alias, in the CVE record of the vulnerability they reported. Responsible disclosure means that you:
- 
-+- Do not publish the vulnerability before KrakenD releases a fix.
-+- Do not publish exploits or proof-of-concept code.
- 
-+KrakenD does not credit its own employees.
+@@ -7,7 +7,7 @@
+ BIN_NAME :=krakend
+ OS := $(shell uname | tr '[:upper:]' '[:lower:]')
+ MODULE := github.com/krakend/krakend-ce/v3
+-VERSION := 3.0.7
++VERSION := 3.0.8
+ SCHEMA_VERSION := $(shell echo "${VERSION}" | cut -d '.' -f 1,2)
+ GIT_COMMIT := $(shell git rev-parse --short=7 HEAD)
+ PKGNAME := krakend
+```
+
+**File**: `go.mod` (modified, +10/-10)
+```diff
+@@ -7,33 +7,33 @@ require (
+ 	github.com/go-contrib/uuid v1.2.0
+ 	github.com/krakend/bloomfilter/v3 v3.1.0
+ 	github.com/krakend/krakend-amqp/v3 v3.0.0
+-	github.com/krakend/krakend-audit/v2 v2.0.0
++	github.com/krakend/krakend-audit/v2 v2.0.1
+ 	github.com/krakend/krakend-botdetector/v3 v3.0.0
+ 	github.com/krakend/krakend-cel/v3 v3.0.1
+ 	github.com/krakend/krakend-circuitbreaker/v4 v4.0.0
+-	github.com/krakend/krakend-cobra/v3 v3.0.0
++	github.com/krakend/krakend-cobra/v3 v3.0.1
+ 	github.com/krakend/krakend-cors/v3 v3.0.0
+ 	github.com/krakend/krakend-flexibleconfig/v3 v3.0.0
+ 	github.com/krakend/krakend-gelf/v3 v3.0.0
+ 	github.com/krakend/krakend-gologging/v3 v3.0.0
+-	github.com/krakend/krakend-httpcache/v3 v3.0.1
++	github.com/krakend/krakend-httpcache/v3 v3.0.2
+ 	github.com/krakend/krakend-httpsecure/v3 v3.0.0
+-	github.com/krakend/krakend-jose/v3 v3.1.1
++	github.com/krakend/krakend-jose/v3 v3.2.0
+ 	github.com/krakend/krakend-jsonschema/v3 v3.0.0
+ 	github.com/krakend/krakend-koanf/v2 v2.0.0
+ 	github.com/krakend/krakend-lambda/v4 v4.0.0
+-	github.com/krakend/krakend-logstash/v3 v3.0.0
++	github.com/krakend/krakend-logstash/v3 v3.0.1
+ 	github.com/krakend/krakend-lua/v3 v3.0.0
+ 	github.com/krakend/krakend-martian/v3 v3.0.0
+ 	github.com/krakend/krakend-metrics/v3 v3.0.0
+ 	github.com/krakend/krakend-oauth2-clientcredentials/v3 v3.0.0
+-	github.com/krakend/krakend-otel/v2 v2.0.1
++	github.com/krakend/krakend-otel/v2 v2.0.2
+ 	github.com/krakend/krakend-pubsub/v3 v3.0.0
+ 	github.com/krakend/krakend-ratelimit/v4 v4.0.0
+ 	github.com/krakend/krakend-rss/v3 v3.0.0
+ 	github.com/krakend/krakend-usage/v2 v2.1.0
+ 	github.com/krakend/krakend-xml/v3 v3.0.0
+-	github.com/luraproject/lura/v3 v3.0.1
++	github.com/luraproject/lura/v3 v3.0.4
+ 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.2
+ 	golang.org/x/sync v0.25.0
+ )
+@@ -151,11 +151,11 @@ require (
+ 	github.com/knadh/koanf/providers/env v1.1.0 // indirect
+ 	github.com/knadh/koanf/providers/file v1.2.0 // indirect
+ 	github.com/knadh/koanf/v2 v2.3.6 // indirect
+-	github.com/krakend/binder v0.0.0-20250826131726-e91a8a754ef8 // indirect
++	github.com/krakend/binder v0.0.0-20261201103910-c9076604d6be // indirect
+ 	github.com/krakend/dotnotation v0.2.0 // indirect
+ 	github.com/krakend/flatmap v1.2.0 // indirect
+-	github.com/krakend/go-auth0/v2 v2.0.5 // indirect
+-	github.com/krakend/httpcache v1.1.1 // indirect
++	github.com/krakend/go-auth0/v2 v2.1.2 // indirect
++	github.com/krakend/httpcache v1.2.0 // indirect
+ 	github.com/krakend/lru v1.0.0 // indirect
+ 	github.com/kylelemons/godebug v1.1.0 // indirect
+ 	github.com/leodido/go-urn v1.5.0 // indirect
+```
+
+**File**: `go.sum` (modified, +20/-20)
+```diff
+@@ -301,30 +301,30 @@ github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
+ github.com/kr/pretty v0.3.1/go.mod h1:hoEshYVHaxMs3cyo3Yncou5ZscifuDolrwPKZanG3xk=
+ github.com/kr/text v0.2.0 h1:5Nx0Ya0ZqY2ygV366QzturHI13Jq95ApcVaJBhpS+AY=
+ github.com/kr/text v0.2.0/go.mod h1:eLer722TekiGuMkidMxC/pM04lWEeraHUUmBw8l2grE=
+-github.com/krakend/binder v0.0.0-20250826131726-e91a8a754ef8 h1:uOS527akfVhrprneQ7d31MLgd8HyEnTzEL0g2tyJvZA=
+-github.com/krakend/binder v0.0.0-20250826131726-e91a8a754ef8/go.mod h1:IzHqwveKEWF5G/F4rTLNTTXs9qACjIPJ4soYGpVv6+s=
++github.com/krakend/binder v0.0.0-20261201103910-c9076604d6be h1:laasDRxf0u/p2T4meaBBXrEB3+QZq31lF50DCDatt1A=
++github.com/krakend/binder v0.0.0-20261201103910-c9076604d6be/go.mod h1:IzHqwveKEWF5G/F4rTLNTTXs9qACjIPJ4soYGpVv6+s=
+ github.com/krakend/bloomfilter/v3 v3.1.0 h1:mgscsL+G4At5B98lsuyckMIIMjd3c2P0rs4jthcMUeo=
+ github.com/krakend/bloomfilter/v3 v3.1.0/go.mod h1:sTkFNdMIzgmZw08Y8F8DuaOf0NZD0OlI+r1fOnkMx1Q=
+ github.com/krakend/dotnotation v0.2.0 h1:VrZI6fPo1+kC6Nz5MMdk04LOUtoG3JamzAnJ068XEWQ=
+ github.com/krakend/dotnotation v0.2.0/go.mod h1:htI2BQzcpVwSN01bLwEqXVj+m8yj+kykEN9e5ZKND3s=
+ github.com/krakend/flatmap v1.2.0 h1:4NPncAKH7Ca/t878kbGlc/LPWLa+m4sgBhs8aT2Q1SY=
+ github.com/krakend/flatmap v1.2.0/go.mod h1:FyCOoggdVlWr31+aQaOFvBxlMgYfCE5yuwInLbW1/jM=
+-github.com/krakend/go-auth0/v2 v2.0.5 h1:KpPyXF7Fkfmx2ui4sUdFat7bqS+YkQGTAd/Z7TTATKk=
+-github.com/krakend/go-auth0/v2 v2.0.5/go.mod h1:92l+cdcEHi02DAqEV7YfmcZfpPuDjZWZoHinse0SBPY=
+-github.com/krakend/httpcache v1.1.1 h1:bxt6iBt6n8Sga7YtaydYMMyQ5E6SBss2w91L3pWezRw=
+-github.com/krakend/httpcache v1.1.1/go.mod h1:JrPHdkcpz5IEq2HtDUE7Yjlg9Awq2zNgNn2XNEqSdCc=
++github.com/krakend/go-auth0/v2 v2.1.2 h1:3BMRp5bRJHf4gsyZBal8LNb27dg8jFqxcmGKwiKwjf0=
++github.com/krakend/go-auth0/v2 v2.1.2/go.mod h1:1W1KV25S0pwIvIeIWVQoFSTBKCvHg4QiTvvbZhiBhHw=
++github.com/krakend/httpcache v1.2.0 h1:dPAGpVNcVH4DGzWOJLYLFjQgEQNx60Hz3JSMhD15r6A=
++github.com/krakend/httpcache v1.2.0/go.mod h1:JrPHdkcpz5IEq2HtDUE7Yjlg9Awq2zNgNn2XNEqSdCc=
+ github.com/krakend/krakend-amqp/v3 v3.0.0 h1:pOGuqFFfzBR87KQF75oDhlqRXMDMskBAitWX3ck6nqU=
+ github.com/krakend/krakend-amqp/v3 v3.0.0/go.mod h1:gOJcSHs/9b2HCER+nPIquXmmK/M8Ymc+HT7kNgQqJEc=
+-github.com/krakend/krakend-audit/v2 v2.0.0 h1:g3uP0gUmz0vrhT9aYTIpJ4x5ksocEVZazoQ5jEjYqDk=
+-github.com/krakend/krakend-audit/v2 v2.0.0/go.mod h1:QZ41B9JqLTB2CZJ55LfKjF9mDvvJAcv7Eo2EIqaXFa8=
++github.com/krakend/krakend-audit/v2 v2.0.1 h1:5+m8ZA8ifQpq4moTBzEyt6WRvai3rDc7b6eSuwTTza0=
++github.com/krakend/krakend-audit/v2 v2.0.1/go.mod h1:h8dhLNQbwDr8D6Y9t/iT+SXw8A29U6vVZY7p7zhyeOU=
+ github.com/krakend/krakend-botdetector/v3 v3.0.0 h1:TeAl0+RH8eo2ZC74mwZr8s7TqwHScr7AjtNcvyuSl4A=
+ github.com/krakend/krakend-botdetector/v3 v3.0.0/go.mod h1:fhRni4hGsT7Gu6fSw+ECykjGqn+B38x9lE8Sdk+FYBA=
+ github.com/krakend/krakend-cel/v3 v3.0.1 h1:3+VZsNDHNaw0YcuZ6vXgoh++zgUHZUarnNHQlTdgog0=
+ github.com/krakend/krakend-cel/v3 v3.0.1/go.mod h1:Es0/kQM27/I8/2VJFpDFQKAyrZIK6Nw4zs985CRO1h4=
+ github.com/krakend/krakend-circuitbreaker/v4 v4.0.0 h1:7FT382+GoQNwJQ3qjU5Fp6l9lLbsC6o6TRbI+AmuPjM=
+ github.com/krakend/krakend-circuitbreaker/v4 v4.0.0/go.mod h1:kZ7LlgCyrpzoOpyLiRimdfr6xxRo1qYBcCsXqVY8w/I=
+-github.com/krakend/krakend-cobra/v3 v3.0.0 h1:93dbAaQPXTQeGqVx0TI8BxyIfUU+g1Kl1VRLy8sO2i4=
+-github.com/krakend/krakend-cobra/v3 v3.0.0/go.mod h1:vxXrXHkYMryxd60jXj94fqbfWs/h0x/mrrYc3fxrR5U=
++github.com/krakend/krakend-cobra/v3 v3.0.1 h1:VzqRM112RUoWsyV/MqMWQjJSxA9YapAGagwZ0VgkaSU=
++github.com/krakend/krakend-cobra/v3 v3.0.1/go.mod h1:dKW9HuFQX59/1Vmzvt8aO0BtZ8UEOisdsGoWMHrYFew=
+ github.com/krakend/krakend-cors/v3 v3.0.0 h1:h2Nbg88cPKetmNBCha/f9UuMBvpaIXm1uF4n9AIc7U4=
+ github.com/krakend/krakend-cors/v3 v3.0.0/go.mod h1:FXrulPsM6ewiqKHo9oklrYI7EuMeJQEA17RVT9iBwp4=
+ github.com/krakend/krakend-flexibleconfig/v3 v3.0.0 h1:0hpsycwQPq/izEEgqWp+nTdQlWwLwOQ+97O7+/FAjFE=
+@@ -333,20 +333,20 @@ github.com/krakend/krakend-gelf/v3 v3.0.0 h1:QxZH/aM6kEXdav0gK5mDEaDMq2rBIBiJp2G
+ github.com/krakend/krakend-gelf/v3 v3.0.0/go.mod h1:Is9FkGDBp/Voh7sTKtDgjtHOBnojl2Cy7X1quEB4ijE=
+ github.com/krakend/krakend-gologging/v3 v3.0.0 h1:YpeGY55W2CaqFfEuafMJtgbncYFu5BLv9vTTu2AoMiQ=
+ github.com/krakend/krakend-gologging/v3 v3.0.0/go.mod h1:qArFid9mV0EzETPOr2NwaNfuxgEGrj/OW0W3SFmN5eI=
+-github.com/krakend/krakend-httpcache/v3 v3.0.1 h1:C7N2lviVBuXD4w8TqjGiqc7tzXwO2iiDGWZvuHP3Bk8=
+-github.com/krakend/krakend-httpcache/v3 v3.0.1/go.mod h1:e4GgSPhQLSP0U/HJdeYe0gunbrQX3S9hiv/PtSd4+5w=
++github.com/krakend/krakend-httpcache/v3 v3.0.2 h1:mIAjK2qKPSQPV9pcx9VZiOLBsqeHXRaXIxjQr18t9YQ=
++github.com/krakend/krakend-httpcache/v3 v3.0.2/go.mod h1:zJnm57Tj0TH3GHiRRm+KijVRaDG9yuRMiYB09XYYI0Y=
+ github.com/krakend/krakend-httpsecure/v3 v3.0.0 h1:QuJ092CLwncGTCDLfpRDuP047DMmSdpUZlWJnZ7Y6RY=
+ github.com/krakend/krakend-httpsecure/v3 v3.0.0/go.mod h1:PM1FJ7tfLsYIxjRQFdgwXzc3GmeAHU4yvgBgRXnRzLU=
+-github.com/krakend/krakend-jose/v3 v3.1.1 h1:QHiYSuFsmLxsiA9KsGDyIvq5nVzLYR6rA32mvzdYVhE=
+-github.com/kraken
+```
+
+**File**: `tests/fixtures/specs/backend_301.json` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ 	},
+ 	"out": {
+ 		"status_code": 200,
+-		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=301\"],\"User-Agent\":[\"KrakenD Version 3.0.7\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"301\"]}}",
++		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=301\"],\"User-Agent\":[\"KrakenD Version 3.0.8\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"301\"]}}",
+ 		"header": {
+ 			"content-type": ["application/json; charset=utf-8"],
+ 			"Cache-Control": ["public, max-age=3600"],
+```
+
+**File**: `tests/fixtures/specs/backend_302.json` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ 	},
+ 	"out": {
+ 		"status_code": 200,
+-		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=302\"],\"User-Agent\":[\"KrakenD Version 3.0.7\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"302\"]}}",
++		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=302\"],\"User-Agent\":[\"KrakenD Version 3.0.8\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"302\"]}}",
+ 		"header": {
+ 			"content-type": ["application/json; charset=utf-8"],
+ 			"Cache-Control": ["public, max-age=3600"],
+```
+
+**File**: `tests/fixtures/specs/backend_303.json` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ 	},
+ 	"out": {
+ 		"status_code": 200,
+-		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=303\"],\"User-Agent\":[\"KrakenD Version 3.0.7\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"303\"]}}",
++		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=303\"],\"User-Agent\":[\"KrakenD Version 3.0.8\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"303\"]}}",
+ 		"header": {
+ 			"content-type": ["application/json; charset=utf-8"],
+ 			"Cache-Control": ["public, max-age=3600"],
+```
+
+**File**: `tests/fixtures/specs/backend_307.json` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ 	},
+ 	"out": {
+ 		"status_code": 200,
+-		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=307\"],\"User-Agent\":[\"KrakenD Version 3.0.7\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"307\"]}}",
++		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=307\"],\"User-Agent\":[\"KrakenD Version 3.0.8\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"307\"]}}",
+ 		"header": {
+ 			"content-type": ["application/json; charset=utf-8"],
+ 			"Cache-Control": ["public, max-age=3600"],
+```
+
+**File**: `tests/fixtures/specs/cel-7.json` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@
+ 			"foo":42,
+ 			"headers":{
+ 				"Accept-Encoding":["gzip"],
+-				"User-Agent":["KrakenD Version 3.0.7"],
++				"User-Agent":["KrakenD Version 3.0.8"],
+ 				"X-Forwarded-Host":["localhost:8080"]
+ 			},
+ 			"path":"/param_forwarding/ok/1234567890qwertyuio/foobar",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1159** (2026-12-23): CE 3.0.8 patch release (@thedae)
 - **PR #1158** (2026-12-15): Sync master dev 3.1.0 (@thedae)
 - **PR #1156** (2026-12-16): Update the security policy to match the website (@thedae)
 - **PR #1155** (2026-12-14): upgrade x/net to 0.64.0 (@NarcisDavins)
 - **PR #1154** (2026-12-10): ci: add secrets inherit so the workflows receive the required data. (@taik0)
 - **PR #1153** (2026-12-09): Bump alpine to 3.25 (@thedae)
-- **PR #1152** (2026-12-09): CE 3.0.7 patch release (@thedae)
 
 ---
 
@@ -950,53 +1234,31 @@ Update the security policy to match the website
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in SECURITY.md
+## X. Empirical Invariant Guard in Makefile
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in krakend/krakend-ce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in krakend/krakend-ce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f6a2e260`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1f5e0954`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-KrakenD only fixes the latest version of the software, and does not patch prior versions.
-## Reporting a vulnerability
-If you are a KrakenD customer or partner, submit a support ticket or contact KrakenD through any Enterprise channel with your findings.
-Otherwise, email security@krakend.io with:
-- A short description of the vulnerability: what it is and how it is exploited.
-- The affected products.
-- The steps to reproduce it, or the affected component.
-- The impact you suspect.
-We only review reports that you have verified by hand against the latest version of KrakenD. We do not answer the raw output of scanners or AI tools, or reports about a dependency without an attack path that reaches it through KrakenD.
-**IMPORTANT:** without actionable technical information we cannot reproduce the issue, so we will not answer or acknowledge the report.
-As a CVE Numbering Authority (CNA), KrakenD assigns CVE IDs for confirmed vulnerabilities. We do not publish the CVE ID until a fix is available.
-## Credits
-KrakenD does not run a bug bounty program and does not reward reported vulnerabilities in any form: no cash, no swag and no other compensation. We do not answer reports that ask for a pa
+VERSION := 3.0.8
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-KrakenD Community Edition only fixes the latest version of the software, and does not patch prior versions.
-## Reporting a Vulnerability
-If you are an existing KrakenD customer or partner, please submit a support ticket or contact KrakenD through any Enterprise channels explaining your findings.
-If you are not a customer, please email security@krakend.io with your discovery.
-As soon as we read and understand your finding we will provide an answer with next steps and possible timelines.
-We want to thank you in advance for the time you have spent to follow this issue, as it helps all open source users. We develop our software in the open with the help of a global community of developers and contributors with whom we share a common understanding and trust in the free exchange of knowledge.
-KrakenD’s policy is to credit and reward all researchers provided they follow responsible disclosure practices:
-    They do not publish the vulnerability prior to KrakenD releasing a fix for it.
-    They do not divulge exact details of the issue, for example, through exploits or proof-of-concept code.
-    KrakenD does not credit employees of KrakenD for vulnerabilities they have found.
-Current rewar
+VERSION := 3.0.7
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6a2e260` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1f5e0954` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

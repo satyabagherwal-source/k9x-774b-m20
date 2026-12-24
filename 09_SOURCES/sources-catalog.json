@@ -785,8 +785,8 @@
     "sourceUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
     "sourceVersion": "hf-timm-mobilenetv3_small_100.lamb_in1k",
     "license": "Open-Source",
-    "contentHash": "ddd759fe42fc1a07fdc514717cca062856bf713402ae3ee1427d912997881a21",
-    "lastHarvestedAt": "2026-12-19T07:24:54.411Z",
+    "contentHash": "aacc146252f0896090ebfd29ee0fe3428126343ce01569533bb15b214cd43201",
+    "lastHarvestedAt": "2026-12-24T05:28:58.620Z",
     "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k"
   },
   "hf-amazon-chronos-2": {
@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "49a8c554",
+    "sourceVersion": "df693257",
     "license": "Apache-2.0",
-    "contentHash": "e646dd48344d9f5ccbf9172b401b0945321a29733d76d10dfc6ac667b5a6e59b",
-    "lastHarvestedAt": "2026-12-22T16:25:51.987Z",
+    "contentHash": "6b4555eb5c6b0859061ce73da6df9feb765009c7ec382018fe08bcab5241469a",
+    "lastHarvestedAt": "2026-12-24T05:29:14.141Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -4013,10 +4013,10 @@
     "repository": "krakend/krakend-ce",
     "platform": "github",
     "sourceUrl": "https://github.com/krakend/krakend-ce",
-    "sourceVersion": "f6a2e260",
+    "sourceVersion": "1f5e0954",
     "license": "Apache-2.0",
-    "contentHash": "fa4c47ff17c7031cb90f03502260987786676672ed557c0d4d7d96066d0e03ad",
-    "lastHarvestedAt": "2026-12-17T02:18:37.356Z",
+    "contentHash": "8f0678f37fac9263cfdad0bc12b82f82501f906775cbc0070a27ba517547c180",
+    "lastHarvestedAt": "2026-12-24T05:29:07.656Z",
     "learningId": "learn-github-krakend-krakend-ce"
   },
   "trailbaseio-trailbase": {

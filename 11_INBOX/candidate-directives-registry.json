@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T05:17:34.948Z",
+  "last_updated": "2026-12-24T05:29:20.858Z",
   "directives": [
     {
       "id": "CD-001",
@@ -31205,14 +31205,14 @@
       "staged_date": "2026-11-18"
     },
     {
-      "id": "CD-277U",
+      "id": "CD-GE8P",
       "directive_title": "Empirical Invariant Guard in Makefile",
-      "source_repo": "meshery-meshery-learnings",
+      "source_repo": "krakend-krakend-ce-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-277U-empirical-invariant-guard-in-makefile.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GE8P-empirical-invariant-guard-in-makefile.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-17",
+      "date_staged": "2026-12-24",
       "domain_letter": "D"
     },
     {
@@ -185512,6 +185512,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
       "domain_letter": "L"
+    },
+    {
+      "id": "CD-GANS",
+      "directive_title": "keep time travel complete after failed or unsaved commits",
+      "source_repo": "risingwavelabs/risingwave",
+      "source_commit": "df693257",
+      "staged_file": "11_INBOX/candidate-directives/CD-GANS-keep-time-travel-complete-after-failed-or-unsaved-commits.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-028636",
+      "directive_title": "Empirical Invariant Guard in Makefile",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "krakend-krakend-ce",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-028636-empirical-invariant-guard-in-makefile.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-GFKQ",
+      "directive_title": "meta): keep time travel complete after failed or unsaved commits",
+      "source_repo": "risingwavelabs-risingwave-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GFKQ-meta-keep-time-travel-complete-after-failed-or-unsaved-commits.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "J"
     }
   ]
 }

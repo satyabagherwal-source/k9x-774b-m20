@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `49a8c554`  
+> **Source Version**: `df693257`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T16:25:49.887Z  
+> **Timestamp**: 2026-12-24T05:29:12.616Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T16:25:49.881Z  
+> **Harvest Timestamp**: 2026-12-24T05:29:12.612Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9474 stars
+- **Stars / Engagement**: 9478 stars
 
 ---
 
@@ -1076,236 +1076,898 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e137882c` (2026-12-22)
-**Commit Message**: fix(meta): reassign parallel CDC backfill splits on streaming job replacement (#28422)
+### Incident Patch 1: `63704764` (2026-12-23)
+**Commit Message**: fix(meta): keep time travel complete after failed or unsaved commits (#28472)
 
-**File**: `e2e_test/source_inline/cdc/postgres/postgres_parallel_backfill_alter_table.slt` (added, +85/-0)
-```diff
-@@ -0,0 +1,85 @@
-+control substitution on
-+
-+statement ok
-+drop source if exists pg_parallel_alter_src cascade;
-+
-+system ok retry 10 backoff 1s
-+PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
-+    SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots
-+    WHERE slot_name = 'pg_parallel_alter_slot';
-+    DROP PUBLICATION IF EXISTS rw_parallel_alter_pub;
-+    DROP TABLE IF EXISTS public.pg_parallel_alter;
-+    CREATE TABLE public.pg_parallel_alter (id int PRIMARY KEY, v text);
-+    INSERT INTO public.pg_parallel_alter SELECT id, 'orig' FROM generate_series(1, 20) AS id;
-+    ANALYZE public.pg_parallel_alter;
-+    CREATE PUBLICATION rw_parallel_alter_pub FOR TABLE public.pg_parallel_alter;
-+"
-+
-+statement ok
-+create source pg_parallel_alter_src with (
-+    connector = 'postgres-cdc',
-+    hostname = '${PGHOST:localhost}',
-+    port = '${PGPORT:5432}',
-+    username = '${PGUSER:$USER}',
-+    password = '${PGPASSWORD:}',
-+    database.name = '${PGDATABASE:postgres}',
-+    schema.name = 'public',
-+    publication.name = 'rw_parallel_alter_pub',
-+    publication.create.enable = 'false',
-+    slot.name = 'pg_parallel_alter_slot',
-+    auto.schema.change = 'false'
-+);
-+
-+statement ok
-+create table pg_parallel_alter (id int primary key, v varchar) with (
-+    backfill.parallelism = '2',
-+    backfill.num_rows_per_split = '5'
-+) from pg_parallel_alter_src table 'public.pg_parallel_alter';
-+
-+query I retry 30 backoff 1s
-+select count(*) from pg_parallel_alter;
-+----
-+20
-+
-+system ok
-+PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
-+    UPDATE public.pg_parallel_alter SET v = v WHERE id IN (1, 20);
-+"
-+
-+query I retry 30 backoff 1s
-+select count(*) from rw_catalog.rw_cdc_progress p
-+join rw_catalog.rw_tables t on p.job_id = t.id
-+where t.name = 'pg_parallel_alter'
-+  and split_total_count > 0 and split_completed_count = split_total_count;
-+----
-+1
-+
-+system ok
-+PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "ALTER TABLE public.pg_parallel_alter ADD COLUMN extra int;"
-+
-+statement ok
-+alter table pg_parallel_alter add column extra int;
-+
-+system ok
-+PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
-+    INSERT INTO public.pg_parallel_alter VALUES (102, 'after-alter', 30);
-+    UPDATE public.pg_parallel_alter SET v = 'updated', extra = 50 WHERE id = 5;
-+    DELETE FROM public.pg_parallel_alter WHERE id = 6;
-+"
-+
-+query ITI retry 30 backoff 1s
-+select id, v, extra from pg_parallel_alter where id in (5, 6, 102) order by id;
-+----
-+5 updated 50
-+102 after-alter 30
-+
-+statement ok
-+drop source pg_parallel_alter_src cascade;
-+
-+system ok retry 10 backoff 1s
-+PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
-+    SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots
-+    WHERE slot_name = 'pg_parallel_alter_slot';
-+    DROP PUBLICATION IF EXISTS rw_parallel_alter_pub;
-+    DROP TABLE IF EXISTS public.pg_parallel_alter;
-+"
-```
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/meta/src/barrier/cdc_progress.rs` (modified, +4/-0)
+**File**: `src/meta/src/hummock/manager/commit_epoch.rs` (modified, +26/-11)
 ```diff
-@@ -132,6 +132,10 @@ impl CdcTableBackfillTracker {
-         self.cdc_scan_fragment_id
-     }
- 
-+    pub fn set_cdc_scan_fragment_id(&mut self, fragment_id: FragmentId) {
-+        self.cdc_scan_fragment_id = fragment_id;
-+    }
-+
-     pub fn update_split_progress(&mut self, progress: &PbCdcTableBackfillProgress) {
-         tracing::debug!(?progress, "Complete split.");
-         let current_progress = match &mut self.status {
-```
-
-**File**: `src/meta/src/barrier/checkpoint/state.rs` (modified, +1/-1)
-```diff
-@@ -1134,7 +1134,7 @@ impl DatabaseCheckpointControl {
-                 // CDC table snapshot splits
-                 let actor_cdc_table_snapshot_splits = self
-                     .database_info
--                    .assign_cdc_backfill_splits(info.stream_job_fragments.stream_job_id())?;
-+                    .assign_cdc_backfill_splits(info.stream_job_fragments.stream_job_id(), None)?;
- 
-                 // Mutation
-                 let is_currently_paused = self.state.is_paused();
-```
-
-**File**: `src/meta/src/barrier/command.rs` (modified, +10/-1)
-```diff
-@@ -70,6 +70,7 @@ use crate::model::{
-     FragmentReplaceUpstream, StreamActor, StreamActorWithDispatchers, StreamJobActorsToCreate,
-     StreamJobFragments, StreamJobFragmentsToCreate, SubscriptionId,
+@@ -19,6 +19,7 @@ use itertools::Itertools;
+ use risingwave_common::bail;
+ use risingwave_common::catalog::TableId;
+ use risingwave_common::config::meta::default::compaction_config;
++use risingwave_common::system_param::reader::SystemParamsRead;
+ use risingwave_hummock_sdk::change_log::EpochNewChangeLog;
+ use risingwave_hummock_sdk::compaction_group::group_split::split_sst_with_table_ids;
+ use risingwave_hummock_sdk::sstable_info::SstableInfo;
+@@ -49,6 +50,7 @@ use crate::hummock::time_travel::should_mark_next_time_travel_version_snapshot;
+ use crate::hummock::{
+     CommittedTableChangeLogProgress, HummockManager, commit_multi_var_with_provided_txn,
  };
-+use crate::stream::cdc::parallel_cdc_table_backfill_fragment;
- use crate::stream::{
-     AutoRefreshSchemaSinkContext, ConnectorPropsChange, ExtendedFragmentBackfillOrder,
-     RefreshCycleActors, ReplaceJobSplitPlan, SourceSplitAssignment, SplitAssignment, SplitState,
-@@ -1177,6 +1178,7 @@ impl Command {
-     pub(super) fn replace_stream_job_to_mutation(
-         ReplaceStreamJobPlan {
-             old_fragments,
-+            new_fragments,
-             auto_refresh_schema_sinks,
-             ..
-         }: &ReplaceStreamJobPlan,
-@@ -1186,9 +1188,16 @@ impl Command {
-     ) -> MetaResult<Mutation> {
++use crate::model::VarTransaction;
+ 
+ pub struct NewTableFragmentInfo {
+     pub table_ids: HashSet<TableId>,
+@@ -244,9 +246,10 @@ impl HummockManager {
+             group_id_to_truncate_tables,
+         );
+ 
++        let mut time_travel_snapshot_interval_counter =
++            VarTransaction::new(&mut versioning.time_travel_snapshot_interval_counter);
+         if should_mark_next_time_travel_version_snapshot(&time_travel_delta) {
+-            // Unable to invoke mark_next_time_travel_version_snapshot because versioning is already mutable borrowed.
+-            versioning.time_travel_snapshot_interval_counter = u64::MAX;
++            *time_travel_snapshot_interval_counter = u64::MAX;
+         }
+ 
+         // Apply stats changes.
+@@ -285,16 +288,23 @@ impl HummockManager {
+             );
+             table_metrics.inc_write_throughput(stats_value as u64);
+         }
++        let saves_time_travel_metadata = self
++            .env
++            .system_params_reader()
++            .await
++            .time_travel_retention_ms()
++            > 0;
+         let mut time_travel_version = None;
+-        if versioning.time_travel_snapshot_interval_counter
++        if !saves_time_travel_metadata {
++            // Later versions can't be rebuilt from the last snapshot without the delta of this one.
++            *time_travel_snapshot_interval_counter = u64::MAX;
++        } else if *time_travel_snapshot_interval_counter
+             >= self.env.opts.hummock_time_travel_snapshot_interval
          {
-             {
-+                let new_cdc_scan_fragment_id =
-+                    parallel_cdc_table_backfill_fragment(new_fragments.fragments())
-+                        .map(|(fragment, _)| fragment.fragment_id);
-                 let actor_cdc_table_snapshot_splits = database_info
--                    .assign_cdc_backfill_splits(old_fragments.stream_job_id)?
-+                    .assign_cdc_backfill_splits(
-+                        old_fragments.stream_job_id,
-+                        new_cdc_scan_fragment_id,
-+                    )?
-                     .map(|splits| PbCdcTableSnapshotSplitsWithGeneration { splits });
-+
-                 let old_fragments = old_fragments.fragments.keys().copied();
-                 let auto_refresh_sink_fragment_ids = auto_refresh_schema_sinks
-                     .as_ref()
+-            versioning.time_travel_snapshot_interval_counter = 0;
++            *time_travel_snapshot_interval_counter = 0;
+             time_travel_version = Some(version.latest_version());
+         } else {
+-            versioning.time_travel_snapshot_interval_counter = versioning
+-                .time_travel_snapshot_interval_counter
+-                .saturating_add(1);
++            *time_travel_snapshot_interval_counter += 1;
+         }
+         let time_travel_tables_to_commit =
+             table_compaction_group_mapping
+@@ -313,21 +323,26 @@ impl HummockManager {
+             .into_iter()
+             .collect();
+         let mut txn = self.env.meta_store_ref().conn.begin().await?;
+-        let version_snapshot_sst_ids = self
+-            .write_time_travel_metadata(
++        let version_snapshot_sst_ids = if saves_time_travel_metadata {
++            self.write_time_travel_metadata(
+                 &txn,
+                 time_travel_version,
+                 time_travel_delta,
+                 time_travel_table_ids,
+                 &versioning.last_time_travel_snapshot_sst_ids,
+                 time_travel_tables_to_commit,
+             )
+-            .await?;
++            .await?
++        } else {
++            None
++        };
+         commit_multi_var_with_provided_txn!(
++            self.meta_store_ref(),
+             txn,
+             version,
+             version_stats,
+-            compaction_group_manager_txn
++            compaction_group_manager_txn,
++            time_travel_snapshot_interval_counter
+         )?;
+         if let Some(version_snapshot_sst_ids) = version_snapshot_sst_ids {
+             versioning.last_time_travel_snapshot_sst_ids = version_snapshot_sst_ids;
 ```
 
-**File**: `src/meta/src/barrier/info.rs` (modified, +19/-10)
+**File**: `src/meta/src/hummock/manager/tests.rs` (modified, +86/-0)
 ```diff
-@@ -600,19 +600,28 @@ impl InflightDatabaseInfo {
-     pub(super) fn assign_cdc_backfill_splits(
-         &mut self,
-         job_id: JobId,
-+        new_fragment_id: Option<FragmentId>,
-     ) -> MetaResult<Option<HashMap<ActorId, PbCdcTableSnapshotSplits>>> {
-         let job = self.jobs.get_mut(&job_id).expect("should exist");
--        if let Some(tracker) = &mut job.cdc_table_backfill_tracker {
--            let cdc_scan_fragment_id = tracker.cdc_scan_fragment_id();
--            let actors = job.fragment_infos[&cdc_scan_fragment_id]
--                .actors
--                .keys()
--                .copied()
--                .collect();
--            tracker.reassign_splits(actors).map(Some)
--        } else {
--            Ok(None)
+@@ -4299,6 +4299,92 @@ async fn test_schedule_group_split_with_normalize_disabled() {
+     assert_eq!(ranges, vec![(64, 80), (65, 81)]);
+ }
+ 
++/// Time travel finds the SSTs of each saved epoch, also after a commit that got an error or was not
++/// saved.
++#[cfg(feature = "failpoints")]
++#[tokio::test]
++async fn test_failpoints_time_travel_after_interrupted_commit() {
++    use risingwave_meta_model::table;
++    use risingwave_pb::catalog::table::PbTableType;
++    use risingwave_pb::catalog::{PbHandleConflictBehavior, PbTable};
++    use sea_orm::ActiveValue::NotSet;
++    use sea_orm::ConnectionTrait;
 +
-+        let Some(tracker) = &mut job.cdc_table_backfill_tracker else {
-+            return Ok(None);
++    // Each commit adds one SST. The commits of epochs 1 and 3, which would save a whole version and a
++    // delta, are interrupted. The numbers are the SSTs that time travel then finds at epochs 1 to 4.
++    for (fail_point, saved_sst_nums) in [
++        // The meta store does not commit the transaction.
++        (Some("commit_failed"), [0, 1, 1, 2]),
++        // The meta store commits the transaction, but the meta node gets an error.
++        (Some("commit_reply_lost"), [1, 2, 3, 4]),
++        // Time travel is disabled during the commit.
++        (None, [0, 2, 2, 4]),
++    ] {
++        let mut opts = MetaOpts::test(false);
++        opts.hummock_time_travel_snapshot_interval = 100;
++        let (env, hummock_manager, _, worker_id) = setup_compute_env_with_meta_opts(80, opts).await;
++        let conn = &env.meta_store_ref().conn;
++        let table_id = TableId::new(1);
++        let mut table = table::ActiveModel::from(PbTable {
++            id: table_id,
++            table_type: PbTableType::MaterializedView as i32,
++            handle_pk_conflict_behavior: PbHandleConflictBehavior::NoCheck as i32,
++            ..Default::default()
++        });
++        table.fragment_id = NotSet;
++        table::Entity::insert(table).exec(conn).await.unwrap();
++        register_table_ids_to_compaction_group(
++            &hummock_manager,
++            &[table_id],
++            StaticCompactionGroupId::StateDefault,
++        )
++        .await;
++        let meta_client = MockHummockMetaClient::new(hummock_manager.clone(), worker_id as _);
++        let commit = async |epoch| {
++            let sst_ids = get_sst_ids(&hummock_manager, 1).await;
++            let ssts = generate_test_sstables_with_table_id(test_epoch(epoch), table_id, sst_ids);
++            let sync_result = SyncResult {
++                uncommitted_ssts: to_local_sstable_info(&ssts),
++                ..Default::default()
++            };
++            meta_client.commit_epoch(epoch, sync_result).await
++        };
++        let set_retention_ms = async |retention_ms: u64| {
++            env.system_params_manager_impl_ref()
++                .set_param("time_travel_retention_ms", Some(retention_ms.to_string()))
++                .await
++                .unwrap();
 +        };
 +
-+        let fragment_id = new_fragment_id.unwrap_or_else(|| tracker.cdc_scan_fragment_id());
-+        let actors = job.fragment_infos[&fragment_id]
-+            .actors
-+            .keys()
-+            .copied()
-+            .collect();
++        set_retention_ms(600000).await;
++        for epoch in [1, 3] {
++            // A cancelled transaction may have left another delta with the next version id.
++            conn.execute_unprepared(
++                "INSERT INTO hummock_version_delta
++                     SELECT id + 1, id, 0, 0, trivial_move, full_version_delta
++                     FROM hummock_version_delta ORDER BY id DESC LIMIT 1",
++            )
++            .await
++            .unwrap();
++            match fail_point {
++                Some(fail_point) => fail::cfg(fail_point, "1*return").unwrap(),
++                None => set_retention_ms(0).await,
++            }
++            let is_failed = commit(epoch).await.is_err();
++            assert_eq!(is_failed, fail_point == Some("commit_failed"));
++            set_retention_ms(600000).await;
++            commit(epoch + 1).await.unwrap();
++        }
 +
-+        let assignment = tracker.reassign_splits(actors)?;
++        let mut found_sst_nums = vec![];
++        for epoch in 1..=4 {
++            let version = hummock_manager.epoch_to_version(epoch, table_id).await;
++            found_sst_nums.push(version.map_or(0, |version| version.get_sst_infos().count()));
++        }
++        assert_eq!(found_sst_nums, saved_sst_nums, "{fail_point:?}");
++    }
++}
 +
-+        if let Some(new_fragment_id) = new_fragment_id {
-+            tracker.set_cdc_scan_fragment_id(new_fragment_id);
-         }
-+
-+        Ok(Some(assignment))
-     }
+ #[tokio::test]
+ async fn test_time_travel_vacuum_with_cross_database_epoch_order() {
+     use risingwave_meta_model::{hummock_epoch_to_version, hummock_time_travel_version};
+```
+
+**File**: `src/meta/src/hummock/manager/time_travel.rs` (modified, +0/-10)
+```diff
+@@ -17,7 +17,6 @@ use std::collections::{HashMap, HashSet, VecDeque};
+ use anyhow::anyhow;
+ use futures::TryStreamExt;
+ use risingwave_common::catalog::TableId;
+-use risingwave_common::system_param::reader::SystemParamsRead;
+ use risingwave_common::util::epoch::Epoch;
+ use risingwave_hummock_sdk::compaction_group::StateTableId;
+ use risingwave_hummock_sdk::sstable_info::SstableInfo;
+@@ -656,15 +655,6 @@ impl HummockManager {
+             .metrics
+             .time_travel_write_metadata_latency
+             .start_timer();
+-        if self
+-            .env
+-            .system_params_reader()
+-            .await
+-            .time_travel_retention_ms()
+-            == 0
+-        {
+-            return Ok(None);
+-        }
+         async fn write_sstable_infos(
+             mut sst_infos: impl Iterator<Item = &SstableInfo>,
+             txn: &DatabaseTransaction,
+```
+
+**File**: `src/meta/src/hummock/manager/transaction.rs` (modified, +41/-1)
+```diff
+@@ -15,6 +15,7 @@
+ use std::collections::{BTreeMap, HashMap, HashSet};
+ use std::ops::{Deref, DerefMut};
+ use std::sync::Arc;
++use std::time::Duration;
  
-     pub(super) fn apply_collected_command(
+ use parking_lot::Mutex;
+ use risingwave_common::catalog::TableId;
+@@ -27,15 +28,18 @@ use risingwave_hummock_sdk::version::{GroupDelta, HummockVersion, HummockVersion
+ use risingwave_hummock_sdk::{
+     CompactionGroupId, FrontendHummockVersionDelta, HummockSstableId, HummockVersionId,
+ };
++use risingwave_meta_model::hummock_version_delta;
+ use risingwave_pb::hummock::{
+     CompatibilityVersion, GroupConstruct, HummockVersionDeltas, HummockVersionStats,
+     StateTableInfoDelta,
+ };
+ use risingwave_pb::meta::subscribe_response::{Info, Operation};
+-use sea_orm::{ConnectionTrait, EntityTrait};
++use sea_orm::{ConnectionTrait, EntityTrait, TransactionTrait};
++use thiserror_ext::AsReport;
+ 
+ use super::TableCommittedEpochNotifiers;
+ use super::gc::change_log_retention::RetainedChangeLogBatch;
++use crate::controller::SqlMetaStore;
+ use crate::hummock::model::CompactionGroup;
+ use crate::hummock::model::ext::to_table_change_log_meta_store_model;
+ use crate::manager::{MetaOpts, NotificationManager};
+@@ -384,6 +388,42 @@ where
+         }
+         Ok(())
+     }
++
++    /// Retries until the meta store answers, because no other version can be saved before this is known.
++    async fn is_persisted(&self, meta_store: &SqlMetaStore) -> bool {
++        let delta = match &self.pre_applied_version {
++            Some((_, deltas, _)) if !self.disable_apply_to_txn => {
++                deltas.last().expect("should not be empty")
++            }
++            _ => return false,
++        };
++        loop {
++            match is_version_delta_persisted(meta_store, delta).await {
++                Ok(is_persisted) => return is_persisted,
++                Err(err) => {
++                    tracing::warn!(error = %err.as_report(), version_id = %delta.id, "failed to check whether a version has been persisted, will retry");
++                    tokio::time::sleep(Duration::from_secs(1)).await;
++                }
++            }
++        }
++    }
++}
++
++async fn is_version_delta_persisted(
++    meta_store: &SqlMetaStore,
++    delta: &HummockVersionDelta,
++) -> MetadataModelResult<bool> {
++    // The transaction may still be in progress after its connection has been lost. Reading the row would
++    // not wait for the end of the transaction, but writing it does.
++    let mut txn = meta_store.conn.begin().await?;
++    delta.upsert_in_transaction(&mut txn).await?;
++    txn.rollback().await?;
++
++    let persisted = hummock_version_delta::Entity::find_by_id(delta.id)
++        .one(&meta_store.conn)
++        .await?;
++    // Another delta with this id may be left over from a transaction that was cancelled.
++    Ok(persisted.is_some_and(|m| m.full_version_delta.to_protobuf() == delta.to_protobuf()))
+ }
+ 
+ pub(super) struct SingleDeltaTransaction<'a, 'b> {
+```
+
+**File**: `src/meta/src/hummock/manager/utils.rs` (modified, +29/-13)
+```diff
+@@ -19,32 +19,35 @@ macro_rules! commit_multi_var {
+     ($meta_store:expr, $($val_txn:expr),*) => {
+         {
+             async {
+-                use crate::model::{MetadataModelError, InMemValTransaction, ValTransaction};
++                use crate::model::MetadataModelError;
+                 use sea_orm::TransactionTrait;
+                 let mut txn = $meta_store.conn.begin().await.map_err(MetadataModelError::from)?;
+-                $(
+-                    $val_txn.apply_to_txn(&mut txn).await?;
+-                )*
+-                txn.commit().await.map_err(MetadataModelError::from)?;
+-                $(
+-                    $val_txn.commit();
+-                )*
+-                Result::Ok(())
++                crate::hummock::manager::commit_multi_var_with_provided_txn!($meta_store, txn, $($val_txn),*)
+             }.await
+         }
+     };
+ }
+ 
+ macro_rules! commit_multi_var_with_provided_txn {
+-    ($txn:expr, $($val_txn:expr),*) => {
++    ($meta_store:expr, $txn:expr, $($val_txn:expr),*) => {
+         {
+             async {
+-                use crate::model::{InMemValTransaction, ValTransaction};
+-                use crate::model::MetadataModelError;
++                use crate::model::{InMemValTransaction, MetadataModelError, ValTransaction};
++                use thiserror_ext::AsReport;
+                 $(
+                     $val_txn.apply_to_txn(&mut $txn).await?;
+                 )*
+-                $txn.commit().await.map_err(MetadataModelError::from)?;
++                if let Err(err) = crate::hummock::manager::utils::commit_txn($txn).await {
++                    // The connection may have been lost after the meta store has committed the transaction.
++                    let mut is_persisted = false;
++                    $(
++                        is_persisted |= ValTransaction::<sea_orm::DatabaseTransaction>::is_persisted(&$val_txn, &$meta_store).await;
++                    )*
++                    tracing::warn!(error = %err.as_report(), is_persisted, "commit to meta store returned an error");
++                    if !is_persisted {
++                        return Err(MetadataModelError::from(err).into());
++                    }
++                }
+                 $(
+                     $val_txn.commit();
+                 )*
+@@ -54,9 +57,22 @@ macro_rules! commit_multi_var_with_provided_txn {
+     };
+ }
+ 
++pub(super) async fn commit_txn(txn: DatabaseTransaction) -> std::result::Result<(), DbErr> {
++    fail_point!("commit_failed", |_| Err(DbErr::Custom(
++        "commit_failed".to_owned()
++    )));
++    txn.commit().await?;
++    fail_point!("commit_reply_lost", |_| Err(DbErr::Custom(
++        "commit_reply_lost".to_owned()
++    )));
++    Ok(())
++}
++
+ pub(crate) use commit_multi_var;
+ pub(crate) use commit_multi_var_with_provided_txn;
++use fail::fail_point;
+ use risingwave_hummock_sdk::ObjectIdRange;
++use sea_orm::{DatabaseTransaction, DbErr};
+ 
+ use crate::hummock::HummockManager;
+ use crate::hummock::error::Result;
+```
+
+**File**: `src/meta/src/model/mod.rs` (modified, +23/-1)
+```diff
+@@ -23,10 +23,12 @@ use std::ops::{Deref, DerefMut};
+ use async_trait::async_trait;
+ pub use error::*;
+ pub use risingwave_common::id::{ActorId, FragmentId, SubscriptionId};
+-use sea_orm::ConnectionTrait;
++use sea_orm::{ConnectionTrait, DatabaseTransaction};
+ pub use stream::*;
+ use uuid::Uuid;
+ 
++use crate::controller::SqlMetaStore;
++
+ /// Should be used together with `ActorId` to uniquely identify a dispatcher
+ pub type DispatcherId = FragmentId;
+ 
+@@ -81,6 +83,12 @@ pub trait InMemValTransaction: Sized {
+ pub trait ValTransaction<TXN>: InMemValTransaction {
+     /// Apply the change (upsert or delete) to `txn`
+     async fn apply_to_txn(&self, txn: &mut TXN) -> MetadataModelResult<()>;
++
++    /// Whether `txn` has been committed, although its commit returned an error. `false` if the stored
++    /// data does not tell.
++    async fn is_persisted(&self, _meta_store: &SqlMetaStore) -> bool {
++        false
++    }
+ }
+ 
+ /// Transaction wrapper for a variable.
+@@ -159,6 +167,13 @@ where
+     }
+ }
+ 
++/// For a counter that is only kept in memory, but has to change together with the persisted values.
++impl ValTransaction<DatabaseTransaction> for VarTransaction<'_, u64> {
++    async fn apply_to_txn(&self, _txn: &mut DatabaseTransaction) -> MetadataModelResult<()> {
++        Ok(())
++    }
++}
++
+ /// Represent the entry of the `staging` field of a `BTreeMapTransaction`
+ enum BTreeMapTransactionStagingEntry<'a, K: Ord, V> {
+     /// The entry of a key does not exist in the `staging` field yet.
+@@ -529,6 +544,13 @@ impl<T: ValTransaction<TXN>, TXN> ValTransaction<TXN> for Option<T> {
+         }
+         Ok(())
+     }
++
++    async fn is_persisted(&self, meta_store: &SqlMetaStore) -> bool {
++        match self {
++            Some(inner) => inner.is_persisted(meta_store).await,
++            None => false,
++        }
++    }
+ }
+ 
+ pub struct DerefMutForward<
 ```
 
 ---
 
-### Incident Patch 2: `56b3dd93` (2026-12-21)
-**Commit Message**: fix(ci): compare PR coverage against PR-pipeline reports only (#28528)
+### Incident Patch 2: `df693257` (2026-12-24)
+**Commit Message**: fix(meta): abort dirty pending epochs of Iceberg pk-index sinks on recovery (#28563)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Mingzhuo Yin <[REDACTED_EMAIL]>
 
-**File**: `codecov.yml` (modified, +3/-0)
+**File**: `src/meta/src/controller/catalog/mod.rs` (modified, +7/-1)
 ```diff
-@@ -11,6 +11,9 @@ coverage:
-         only_pulls: true # no status will be posted for commits not on a pull request
-         paths:
-           - "src/"
-+        # `main-cron` also uploads coverage for some main commits. Exclude it so that base and PR are comparable.
-+        flags:
-+          - ci-pull-request
-         target: auto # compared with the coverage from the base commit
-         threshold: 0.1% # allow the coverage to drop by 0.1% and posting a success status
- codecov:
+@@ -1026,6 +1026,8 @@ impl CatalogController {
+         })
+     }
+ 
++    /// Return the state tables of the fragment that writes each sink. The committed epoch of these
++    /// tables tells which pending epochs of the sink are dirty.
+     pub async fn fetch_sink_with_state_table_ids(
+         &self,
+         sink_ids: HashSet<SinkId>,
+@@ -1038,7 +1040,11 @@ impl CatalogController {
+             .filter(
+                 fragment::Column::JobId
+                     .is_in(sink_ids)
+-                    .and(FragmentTypeMask::intersects(FragmentTypeFlag::Sink)),
++                    // The writer of an Iceberg pk-index sink does not have the `Sink` flag.
++                    .and(FragmentTypeMask::intersects_any([
++                        FragmentTypeFlag::Sink,
++                        FragmentTypeFlag::IcebergWithPkIndexWriter,
++                    ])),
+             );
+ 
+         let rows: Vec<(JobId, TableIdArray)> = query.into_tuple().all(&inner.db).await?;
+```
+
+**File**: `src/meta/src/manager/iceberg_pk_index_sink/coordinator.rs` (modified, +5/-5)
+```diff
+@@ -717,12 +717,12 @@ async fn recovery(
+                 });
+             }
+             SinkState::Aborted => {
+-                // V3 doesn't produce Aborted rows; tolerate them defensively and drop them so they don't
+-                // accumulate across restarts.
+-                tracing::warn!(
++                // Recovery aborted this epoch because Hummock did not commit it. Drop the row so
++                // that such rows don't accumulate across restarts.
++                tracing::info!(
+                     sink_id = %sink_id,
+                     epoch,
+-                    "unexpected Aborted state in pk-index sink recovery; cleaning up",
++                    "cleaning up an aborted epoch in pk-index sink recovery",
+                 );
+                 aborted_epochs.push(epoch);
+             }
+@@ -735,7 +735,7 @@ async fn recovery(
+         tracing::warn!(
+             error = %e.as_report(),
+             sink_id = %sink_id,
+-            "failed to clean unexpected Aborted rows during pk-index sink recovery",
++            "failed to clean Aborted rows during pk-index sink recovery",
+         );
+     }
+     Ok((prev_committed_epoch, pending))
+```
+
+---
+
+### Incident Patch 3: `8a20adbb` (2026-12-23)
+**Commit Message**: fix(rate_limit): coalesce sub-millisecond waits so rate limits are not capped at ~1k/s (#27775)
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Co-authored-by: xiaochong <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Co-authored-by: Xiaochong(Eddy) Wei <[REDACTED_EMAIL]>
+
+**File**: `e2e_test/slow_tests/streaming/rate_limit/arrangement_backfill_rate_limit.slt` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++# Check the achieved rate of a rate-limited arrangement backfill.
++#
++# Arrangement backfill waits on the rate limiter for each row. With a rate above 1000 rows/s the
++# wait per row is below 1 ms, which tokio rounds up to 1 ms, so the rate used to be capped at
++# ~1000 rows/s regardless of the configured limit: the 100000 rows below would take ~100 s
++# instead of ~5 s.
++
++statement ok
++set streaming_use_snapshot_backfill = false;
++
++# The rate limit applies per actor.
++statement ok
++set streaming_parallelism = 1;
++
++statement ok
++create table rate_limit_throughput_t (v int);
++
++statement ok
++insert into rate_limit_throughput_t select * from generate_series(1, 100000);
++
++statement ok
++flush;
++
++statement ok
++set backfill_rate_limit = 20000;
++
++statement ok
++create materialized view rate_limit_throughput_mv as select * from rate_limit_throughput_t;
++
++statement ok
++set backfill_rate_limit = default;
++
++query I
++select count(*) from rate_limit_throughput_mv;
++----
++100000
++
++# The backfill should take about 5 s plus the processing time (the timestamps have a 1 s
++# resolution): at least 3 s to check the limit is applied, and at most 30 s (loose, for slow CI
++# machines) to check the achieved rate is not capped at ~1000 rows/s.
++query B
++select created_at - initialized_at between interval '3 s' and interval '30 s'
++from rw_materialized_views where name = 'rate_limit_throughput_mv';
++----
++t
++
++statement ok
++drop table rate_limit_throughput_t cascade;
++
++statement ok
++set streaming_use_snapshot_backfill = default;
++
++statement ok
++set streaming_parallelism = default;
+```
+
+**File**: `e2e_test/slow_tests/streaming/rate_limit/per_chunk_rate_limit.slt` (added, +161/-0)
+```diff
+@@ -0,0 +1,161 @@
++# Check the achieved rate of the executors that wait on the rate limiter once per chunk: snapshot
++# backfill and sink.
++#
++# With 10-row chunks and a rate above 10000 rows/s the wait per chunk is below 1 ms, which tokio
++# rounds up to the next millisecond, so each chunk used to cost about 1 ms regardless of the
++# configured limit.
++#
++# The chunk size of a job can only be set after its creation, and it applies after a recovery.
++# So each job is created in the background with its backfill paused, gets the small chunk size,
++# and is resumed after the recovery. The duration is measured from the resume.
++#
++# Snapshot backfill: the materialized view only counts the rows, so the scan is much faster than
++# the limit and the 600000 rows should take 12 s at 50000 rows/s. At least 8 s to check the limit
++# is applied, and at most 30 s to check the chunks are not delayed.
++#
++# Sink: the scan feeding the sink is not much faster than the limit, so the duration depends on
++# the machine. It is compared with the same sink without a rate limit: at most 2.5 times that, or
++# 2.5 times the 6 s the 600000 rows take at 100000 rows/s if this is longer. The sink is not
++# decoupled, so its backfill cannot finish before the sink has consumed the rows.
++
++statement ok
++set streaming_parallelism = 1;
++
++statement ok
++set streaming_use_snapshot_backfill = true;
++
++statement ok
++set background_ddl = true;
++
++statement ok
++set sink_decouple = false;
++
++statement ok
++create table per_chunk_t (v int);
++
++statement ok
++insert into per_chunk_t select * from generate_series(1, 600000);
++
++statement ok
++flush;
++
++statement ok
++create table per_chunk_resumed (job varchar primary key, resumed_at timestamptz);
++
++statement ok
++create materialized view per_chunk_mv with (backfill_rate_limit = 0) as
++select count(*) as cnt from per_chunk_t;
++
++statement ok
++alter materialized view per_chunk_mv set config (streaming.developer.chunk_size = 10);
++
++statement ok
++recover;
++
++statement ok
++insert into per_chunk_resumed values ('per_chunk_mv', now());
++
++statement ok
++alter materialized view per_chunk_mv set backfill_rate_limit = 50000;
++
++statement ok
++wait;
++
++query I
++select cnt from per_chunk_mv;
++----
++600000
++
++query B
++select created_at - (select resumed_at from per_chunk_resumed where job = 'per_chunk_mv')
++    between interval '8 s' and interval '30 s'
++from rw_materialized_views where name = 'per_chunk_mv';
++----
++t
++
++statement ok
++set backfill_rate_limit = 0;
++
++statement ok
++create sink per_chunk_sink_unlimited as select * from per_chunk_t with (connector = 'blackhole');
++
++statement ok
++alter sink per_chunk_sink_unlimited set config (streaming.developer.chunk_size = 10);
++
++statement ok
++recover;
++
++statement ok
++insert into per_chunk_resumed values ('per_chunk_sink_unlimited', now());
++
++statement ok
++alter sink per_chunk_sink_unlimited set backfill_rate_limit = default;
++
++statement ok
++wait;
++
++statement ok
++set sink_rate_limit = 100000;
++
++statement ok
++create sink per_chunk_sink as select * from per_chunk_t with (connector = 'blackhole');
++
++statement ok
++set sink_rate_limit = default;
++
++statement ok
++set backfill_rate_limit = default;
++
++statement ok
++alter sink per_chunk_sink set config (streaming.developer.chunk_size = 10);
++
++statement ok
++recover;
++
++statement ok
++insert into per_chunk_resumed values ('per_chunk_sink', now());
++
++statement ok
++alter sink per_chunk_sink set backfill_rate_limit = default;
++
++statement ok
++wait;
++
++query B
++select
++    (select created_at from rw_sinks where name = 'per_chunk_sink')
++        - (select resumed_at from per_chunk_resumed where job = 'per_chunk_sink')
++    <= greatest(
++        (select created_at from rw_sinks where name = 'per_chunk_sink_unlimited')
++            - (select resumed_at from per_chunk_resumed where job = 'per_chunk_sink_unlimited'),
++        interval '6 s'
++    ) * 2.5;
++----
++t
++
++statement ok
++drop sink per_chunk_sink;
++
++statement ok
++drop sink per_chunk_sink_unlimited;
++
++statement ok
++drop materialized view per_chunk_mv;
++
++statement ok
++drop table per_chunk_resumed;
++
++statement ok
++drop table per_chunk_t;
++
++statement ok
++set sink_decouple = default;
++
++statement ok
++set background_ddl = default;
++
++statement ok
++set streaming_use_snapshot_backfill = default;
++
++statement ok
++set streaming_parallelism = default;
+```
+
+**File**: `src/common/rate_limit/src/lib.rs` (modified, +102/-3)
+```diff
+@@ -155,6 +155,11 @@ pub trait RateLimiterTrait: Send + Sync + 'static {
+     /// On failure, [`Check::Retry`] or [`Check::RetryAfter`] is returned.
+     /// The caller is supposed to retry the check after the given duration or retry after receiving the signal.
+     fn check(&self, quota: u64) -> Check;
++
++    /// Return whether [`RateLimiterTrait::check`] would allow the request with the given quota at the moment.
++    ///
++    /// The quota is never consumed.
++    fn check_only(&self, quota: u64) -> bool;
+ }
+ 
+ /// A rate limiter that supports multiple rate limit policy and online policy switch.
+@@ -210,6 +215,13 @@ impl RateLimiter {
+         self.inner.load().check(quota)
+     }
+ 
++    /// Return whether [`RateLimiter::check`] would allow the request with the given quota at the moment.
++    ///
++    /// The quota is never consumed.
++    pub fn check_only(&self, quota: u64) -> bool {
++        self.inner.load().check_only(quota)
++    }
++
+     pub async fn wait(&self, quota: u64) {
+         loop {
+             match self.check(quota) {
+@@ -245,6 +257,13 @@ impl RateLimiterTrait for RateLimiter {
+     fn check(&self, quota: u64) -> Check {
+         self.check(quota)
+     }
++
++    /// Return whether [`RateLimiterTrait::check`] would allow the request with the given quota at the moment.
++    ///
++    /// The quota is never consumed.
++    fn check_only(&self, quota: u64) -> bool {
++        self.check_only(quota)
++    }
+ }
+ 
+ /// A rate limiter that supports multiple rate limit policy, online policy switch and metrics support.
+@@ -274,6 +293,10 @@ impl RateLimiterTrait for MonitoredRateLimiter {
+         }
+         check
+     }
++
++    fn check_only(&self, quota: u64) -> bool {
++        self.inner.check_only(quota)
++    }
+ }
+ 
+ impl MonitoredRateLimiter {
+@@ -300,6 +323,10 @@ impl RateLimiterTrait for InfiniteRatelimiter {
+     fn check(&self, _: u64) -> Check {
+         Check::Ok
+     }
++
++    fn check_only(&self, _: u64) -> bool {
++        true
++    }
+ }
+ 
+ #[derive(Debug)]
+@@ -333,6 +360,10 @@ impl RateLimiterTrait for PausedRateLimiter {
+         self.waiters.lock().push(tx);
+         Check::RetryAfter(rx)
+     }
++
++    fn check_only(&self, _: u64) -> bool {
++        false
++    }
+ }
+ 
+ #[derive(Debug)]
+@@ -359,6 +390,10 @@ impl RateLimiterTrait for FixedRateLimiter {
+             Err(duration) => Check::Retry(duration),
+         }
+     }
++
++    fn check_only(&self, quota: u64) -> bool {
++        self.inner.check_only(quota)
++    }
+ }
+ 
+ /// A GCRA-like leak bucket visual scheduler that never deny request even whose weight is larger than tau and only count TAT.
+@@ -372,6 +407,8 @@ pub struct LeakBucket {
+     scale: AtomicU64,
+ 
+     /// Last request's TAT (Theoretical Arrival Time) in nanosecond.
++    ///
++    /// `ltat - now` is the current debt, it may be negative (credit) after an over-sleep.
+     ltat: AtomicU64,
+ 
+     /// Zero time instant.
+@@ -384,6 +421,21 @@ pub struct LeakBucket {
+ }
+ 
+ impl LeakBucket {
++    /// The largest credit (`now - ltat`) kept for the following requests.
++    ///
++    /// A timer fires later than asked, and the over-sleep credits the following requests. The
++    /// credit is capped so an idle limiter cannot accumulate a large burst. The cap must be
++    /// larger than the usual over-sleep of a timer, otherwise the part above it is lost on every
++    /// sleep and the achieved rate stays below the configured one.
++    ///
++    /// Consequently up to `rate * (DEBT_CAP + CREDIT_CAP)` quotas may be allowed in a burst.
++    const CREDIT_CAP: u64 = Duration::from_millis(10).as_nanos() as u64;
++    /// The largest debt (`ltat - now`) a request may leave behind.
++    ///
++    /// A request is allowed as long as the debt after it does not exceed this cap, so that many
++    /// small requests are coalesced into one sleep of at least this duration instead of many
++    /// sub-millisecond sleeps that tokio would each round up to 1 ms.
++    const DEBT_CAP: u64 = Duration::from_millis(5).as_nanos() as u64;
+     const NANO: u64 = Duration::from_secs(1).as_nanos() as u64;
+ 
+     /// calculate the weight scale per 1.0 unit quota in nanosecond.
+@@ -422,13 +474,13 @@ impl LeakBucket {
+         let tat = loop {
+             let tat = ltat + weight;
+ 
+-            if tat > tnow {
++            if tat > tnow + Self::DEBT_CAP {
+                 self.total_waited_nanos
+                     .fetch_add((tat - tnow) as i64, Ordering::Relaxed);
+                 return Err(Duration::from_nanos(tat - tnow));
+             }
+ 
+-            let ltat_new = std::cmp::max(tat, tnow);
++            let ltat_new = std::cmp::max(tat, tnow.saturating_sub(Self::CREDIT_CAP));
+ 
+             match self
+                 .ltat
+@@ -442,11 +494,21 @@ impl LeakBucket {
+         self.total_allowed_quotas
+             .fetch_add(quota, Ordering::Relaxed);
+         self.total_waited_nanos
+-            .fetch_sub((tnow - tat) as i64, Ordering::Relaxed);
++            .fetch_sub(tnow.saturating_sub(tat) as i64, Ordering::Relax
+```
+
+**File**: `src/stream/src/executor/backfill/arrangement_backfill.rs` (modified, +1/-1)
+```diff
+@@ -374,7 +374,7 @@ where
+                     //
+                     // If rate limit is set, respect the rate limit, check if we can read,
+                     // If we can't, skip it. If no rate limit set, we can read.
+-                    let rate_limit_ready = self.rate_limiter.check(1).is_ok();
++                    let rate_limit_ready = self.rate_limiter.check_only(1);
+                     if !has_snapshot_read && !paused && rate_limit_ready {
+                         debug_assert!(builders.values().all(|b| b.is_empty()));
+                         let (_, snapshot) = backfill_stream.into_inner();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #28563** (2026-12-24): fix(meta): abort dirty pending epochs of Iceberg pk-index sinks on recovery (@silver-ymz)
+- **PR #28560** (2026-12-24): chore(deps): bump walkdir from 2.5.0 to 3.1.0 (@dependabot[bot])
+- **PR #28549** (2026-12-22): ci: retry the remaining tests when their agent is reclaimed (@yuhao-su)
+- **PR #28547** (closed): chore(deps): bump walkdir from 2.5.0 to 3.0.0 (@dependabot[bot])
 - **PR #28542** (closed): fix(stream): flush buffered CDC changes before stopping a backfill actor (#28457) (@zwang28)
-- **PR #28533** (2026-12-22): chore(deps): bump prometheus-http-query from 0.9.0 to 0.10.2 (@dependabot[bot])
-- **PR #28528** (2026-12-21): fix(ci): compare PR coverage against PR-pipeline reports only (@yuhao-su)
-- **PR #28526** (2026-12-21): chore(cdc): remove commented-out low-offset filters from parallel backfill (@zwang28)
-- **PR #28522** (2026-12-22): fix(stream): flush buffered CDC changes before stopping a backfill actor (#28457) (@risingwave-ci)
-- **PR #28511** (2026-12-17): fix(compute): compare the stored value when the JNI OnceLocks are already set (@anlowee)
+- **PR #28540** (2026-12-23): perf(batch): evaluate FILTER conditions of aggregates once per chunk (@yuhao-su)
 
 ---
 
@@ -1325,61 +1987,63 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. meta): reassign parallel CDC backfill splits on streaming job replacement
+## X. meta): keep time travel complete after failed or unsaved commits
 
 **RULE**:
-When implementing operations in `e2e_test/source_inline/cdc/postgres/postgres_parallel_backfill_alter_table.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/meta/src/hummock/manager/commit_epoch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e137882c`: meta): reassign parallel CDC backfill splits on streaming job replacement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `63704764`: meta): keep time travel complete after failed or unsaved commits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/cdc/postgres/postgres_parallel_backfill_alter_table.slt`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/src/hummock/manager/commit_epoch.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-control substitution on
-
-statement ok
-drop source if exists pg_parallel_alter_src cascade;
-
-system ok retry 10 backoff 1s
-PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
-    SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots
-    WHERE slot_name = 'pg_parallel_alter_slot';
-    DROP PUBLICATION IF EXISTS rw_parallel_alter_pub;
-    DROP TABLE IF EXISTS public.pg_parallel_alter;
-    CREATE TABLE public.pg_parallel_alter (id int PRIMARY KEY, v text);
-    INSERT INTO public.pg_parallel_alter SELECT id, 'orig' FROM generate_series(1, 20) AS id;
-    ANALYZE public.pg_parallel_alter;
-    CREATE PUBLICATION rw_parallel_alter_pub FOR TABLE public.pg_parallel_alter;
-"
-
-statement ok
-create source pg_parallel_alter_src with (
-    connector = 'postgres-cdc',
-    hostname = '${PGHOST:localhost}',
-    port = '${PGPORT:5432}',
-    username = '${PGUSER:$USER}',
-    password = '${PGPASSWORD:}',
-    database.name = '${PGDATABASE:postgres}',
-    schema.name = 'public',
-    publication.name = 'rw_parallel_alter_pub',
-    publication.create.enable = 'false',
-    slot.name = 'pg_parallel_alter_slot',
-    auto.schema.change = 'false'
-);
-
-statement ok
-create table pg_paralle
+use risingwave_common::system_param::reader::SystemParamsRead;
+use crate::model::VarTransaction;
+        let mut time_travel_snapshot_interval_counter =
+            VarTransaction::new(&mut versioning.time_travel_snapshot_interval_counter);
+            *time_travel_snapshot_interval_counter = u64::MAX;
+        let saves_time_travel_metadata = self
+            .env
+            .system_params_reader()
+            .await
+            .time_travel_retention_ms()
+            > 0;
+        if !saves_time_travel_metadata {
+            // Later versions can't be rebuilt from the last snapshot without the delta of this one.
+            *time_travel_snapshot_interval_counter = u64::MAX;
+        } else if *time_travel_snapshot_interval_counter
+            *time_travel_snapshot_interval_counter = 0;
+            *time_travel_snapshot_interval_counter += 1;
+        let version_snapshot_sst_ids = if saves_time_travel_metadata {
+            self.write_time_travel_metadata(
+            .await?
+        } else {
+            None
+        };
+            self.meta_store_ref(),
+            compaction_group_manager_txn,
+            time_travel_snapshot_interval_counter
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            // Unable to invoke mark_next_time_travel_version_snapshot because versioning is already mutable borrowed.
+            versioning.time_travel_snapshot_interval_counter = u64::MAX;
+        if versioning.time_travel_snapshot_interval_counter
+            versioning.time_travel_snapshot_interval_counter = 0;
+            versioning.time_travel_snapshot_interval_counter = versioning
+                .time_travel_snapshot_interval_counter
+                .saturating_add(1);
+        let version_snapshot_sst_ids = self
+            .write_time_travel_metadata(
+            .await?;
+            compaction_group_manager_txn
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e137882c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `63704764` are properly handled with clean fallback behavior.

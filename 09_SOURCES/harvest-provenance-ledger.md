@@ -21542,3 +21542,6 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `f1668579` | Multi-dimensional audit evidence | 2026-12-24T05:16:48.221Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `8aba56be` | Multi-dimensional audit evidence | 2026-12-24T05:16:53.437Z |
 | `learn-dom-h-9dd11af4` | `project://shopify-react-native-skia` | `9e3fed76` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md` | 2026-12-24T05:17:31.249Z |
+| `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-24T05:28:58.620Z |
+| `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `1f5e0954` | Multi-dimensional audit evidence | 2026-12-24T05:29:07.656Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `df693257` | Multi-dimensional audit evidence | 2026-12-24T05:29:14.141Z |

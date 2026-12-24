@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T05:17:35.343Z",
+  "last_updated": "2026-12-24T05:29:22.257Z",
   "total_records": 4721,
   "domains": {
     "A": {
@@ -13998,8 +13998,8 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-research-knowledge-intelligence-timm-mob.md",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "8834e6be3118528392eb60ebabf2010a94cd1f7d25e85a220256f9dba22c2d12",
-      "created_at": "2026-12-19T07:24:54.787Z"
+      "content_hash": "b1cf7b9eef199171aafba5600cef219ab29e2038248ec3336579ae2fc25f1507",
+      "created_at": "2026-12-24T05:28:58.987Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants",
@@ -14085,8 +14085,8 @@
       "title": "Research & Knowledge Intelligence: hf-timm-mobilenetv3_small_100.lamb_in1k-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings",
-      "content_hash": "64ed630f526cde48b8672f36e9d5150ac46edddf60e22ced43e485b012868f3e",
-      "created_at": "2026-12-19T07:25:08.377Z"
+      "content_hash": "24e3ed6dd1582386cbe75bcf7c0573600b6ad9584e1a01b6ab4aa6d11b3ced92",
+      "created_at": "2026-12-24T05:29:22.257Z"
     },
     "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant",
@@ -16516,8 +16516,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-technical-construction-intelligence-risingwavelabs-ris.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "d07575c34997e154444f6e11497a6cdbe9bd5e714c17eb6d6a6142a058baceb0",
-      "created_at": "2026-12-16T04:28:40.154Z"
+      "content_hash": "4a338aa8dd70f406f1907c024e561894a232feb711e2ff3a991e8b1e574f09a4",
+      "created_at": "2026-12-24T05:29:14.831Z"
     },
     "DOM-D-683CD8F2": {
       "record_id": "DOM-D-683CD8F2",
@@ -16585,8 +16585,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-learnings-technical-construction-intelligence-risingwa.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "d5bdeda58cbef969ba87b99584694c40537b9058a85ea7cfca13a062edb7bf76",
-      "created_at": "2026-12-16T04:28:50.015Z"
+      "content_hash": "8b54bafd6245d1f480e9766e9cf04e309baa0d1db2a8b5ef2f4fc89aab24a70e",
+      "created_at": "2026-12-24T05:29:21.207Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -28586,8 +28586,8 @@
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "repository": "krakend/krakend-ce",
-      "content_hash": "2b6e6881b26f3f1e00b215f594a5b48b477680dfc57efb4d47bbe5542e1ef516",
-      "created_at": "2026-12-17T02:18:38.414Z"
+      "content_hash": "7feb9cf0af3fd1d9cc76a1695edb516eedf779a624087d7876dc102e873e2f2f",
+      "created_at": "2026-12-24T05:29:08.380Z"
     },
     "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants",
@@ -28604,8 +28604,8 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-learnings-architecture-intelligence-krakend-krakend-ce-learni.md",
       "repository": "krakend-krakend-ce-learnings",
-      "content_hash": "e5d3cd937e1fa1fd62ccf887717a32d26f47c7a6ff3679e24af9afe80ec10d67",
-      "created_at": "2026-12-17T02:18:51.966Z"
+      "content_hash": "a843800b6c2ae453baa915ca1d578e44dbbf8b81b2756ca09c7835e08963122a",
+      "created_at": "2026-12-24T05:29:19.520Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants",

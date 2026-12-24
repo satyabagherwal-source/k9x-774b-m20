@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T05:16:53.448Z",
+  "last_updated": "2026-12-24T05:29:14.149Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1010,14 +1010,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-      "content_hash": "ddd759fe42fc1a07fdc514717cca062856bf713402ae3ee1427d912997881a21",
-      "verified_at": "2026-12-19T07:24:54.427Z",
+      "content_hash": "aacc146252f0896090ebfd29ee0fe3428126343ce01569533bb15b214cd43201",
+      "verified_at": "2026-12-24T05:28:58.628Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T07:24:54.427Z"
+      "last_updated": "2026-12-24T05:28:58.628Z"
     },
     "amazon/chronos-2": {
       "repository": "amazon/chronos-2",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "e646dd48344d9f5ccbf9172b401b0945321a29733d76d10dfc6ac667b5a6e59b",
-      "verified_at": "2026-12-22T16:25:51.999Z",
+      "content_hash": "6b4555eb5c6b0859061ce73da6df9feb765009c7ec382018fe08bcab5241469a",
+      "verified_at": "2026-12-24T05:29:14.148Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T16:25:51.999Z"
+      "last_updated": "2026-12-24T05:29:14.148Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -6141,14 +6141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-krakend-krakend-ce",
-      "content_hash": "fa4c47ff17c7031cb90f03502260987786676672ed557c0d4d7d96066d0e03ad",
-      "verified_at": "2026-12-17T02:18:37.484Z",
+      "content_hash": "8f0678f37fac9263cfdad0bc12b82f82501f906775cbc0070a27ba517547c180",
+      "verified_at": "2026-12-24T05:29:07.664Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T02:18:37.484Z"
+      "last_updated": "2026-12-24T05:29:07.664Z"
     },
     "trailbaseio/trailbase": {
       "repository": "trailbaseio/trailbase",

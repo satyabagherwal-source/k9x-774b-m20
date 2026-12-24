@@ -21509,3 +21509,6 @@
 | `CYCLE-20261224-0ATZ` | `2026-12-24T05:16:48.215Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15718` | Yes (`bc68bb33...`) |
 | `CYCLE-20261224-0EUV` | `2026-12-24T05:16:53.431Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15719` | Yes (`27533a0e...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T05:17:31.249Z` | `shopify-react-native-skia` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9DD11AF4` [Domain H] | Yes (`986d43c3...`) |
+| `CYCLE-20261224-FYEW` | `2026-12-24T05:28:58.616Z` | `timm/mobilenetv3_small_100.lamb_in1k` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md` | Yes (`aacc1462...`) |
+| `CYCLE-20261224-G5DU` | `2026-12-24T05:29:07.650Z` | `krakend/krakend-ce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9295` | Yes (`8f0678f3...`) |
+| `CYCLE-20261224-GAE1` | `2026-12-24T05:29:14.137Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15720` | Yes (`6b4555eb...`) |
