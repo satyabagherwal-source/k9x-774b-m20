@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T08:06:37.504Z",
+  "updated_at": "2026-12-24T08:35:36.426Z",
   "stats": {
-    "total_discovered": 22381,
-    "approved_pending_harvest": 21294,
+    "total_discovered": 22387,
+    "approved_pending_harvest": 21300,
     "harvested_count": 0,
     "rejected_count": 1087,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21233,
+      "COMMUNITY_AND_EXPERT": 21239,
       "OFFICIAL_DOCUMENTATION": 682,
       "STANDARDS_AND_SPECIFICATIONS": 258,
       "ENGINEERING_BLOGS": 16,
@@ -484805,6 +484805,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
         "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-E96ADF8D2380": {
+      "id": "SRC-E96ADF8D2380",
+      "url": "https://example.test/a.png",
+      "title": "https://example.test/a.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:35:34.898Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-02F94E8E68F0": {
+      "id": "SRC-02F94E8E68F0",
+      "url": "https://github.com/user-attachments/assets/8251614d-8687-4921-831b-9f0d1f980604",
+      "title": "https://github.com/user-attachments/assets/8251614d-8687-4921-831b-9f0d1f980604",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:35:35.207Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-67AD34935A21": {
+      "id": "SRC-67AD34935A21",
+      "url": "https://github.com/user-attachments/assets/6532c6c2-ca6d-4ade-8a0e-82150e687774",
+      "title": "https://github.com/user-attachments/assets/6532c6c2-ca6d-4ade-8a0e-82150e687774",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:35:35.522Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-CED566B78440": {
+      "id": "SRC-CED566B78440",
+      "url": "https://github.com/ZSeven-W/op-studio/commit/2c48f178c29ddbf9296187be0ce4b4e5a3b68955",
+      "title": "https://github.com/ZSeven-W/op-studio/commit/2c48f178c29ddbf9296187be0ce4b4e5a3b68955",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:35:35.807Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-58FDE64C9177": {
+      "id": "SRC-58FDE64C9177",
+      "url": "https://github.com/ZSeven-W/op-studio/commit/268da4e52b9c6c5f99c4a5badeed1a8c36afb12e",
+      "title": "https://github.com/ZSeven-W/op-studio/commit/268da4e52b9c6c5f99c4a5badeed1a8c36afb12e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:35:36.092Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-3CBE0EF680E3": {
+      "id": "SRC-3CBE0EF680E3",
+      "url": "https://github.com/ZSeven-W/op-studio/blob/ce7d0a296287152e547332e439cd74682046a871/crates/op-host-native/tests/large_doc_frame_probe.rs",
+      "title": "https://github.com/ZSeven-W/op-studio/blob/ce7d0a296287152e547332e439cd74682046a871/crates/op-host-native/tests/large_doc_frame_probe.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:35:36.426Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
       }
     }
   }

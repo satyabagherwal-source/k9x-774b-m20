@@ -4,22 +4,22 @@
 {
   "source_repository": "openyurtio/openyurt",
   "source_url": "https://github.com/openyurtio/openyurt",
-  "source_version": "5ff5a27b",
+  "source_version": "3d1c0e64",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T07:46:06.497Z",
+  "timestamp": "2026-12-24T08:35:22.346Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-openyurtio-openyurt",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [openyurtio/openyurt](https://github.com/openyurtio/openyurt) (Revision: `5ff5a27b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T07:46:06.497Z`  
+> **Provenance**: Harvested from [openyurtio/openyurt](https://github.com/openyurtio/openyurt) (Revision: `3d1c0e64`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T08:35:22.346Z`  
 > **Learning ID**: `learn-github-openyurtio-openyurt`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `openyurtio/openyurt` (Commit: `5ff5a27b`)
+- **Target Repository**: `openyurtio/openyurt` (Commit: `3d1c0e64`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openyurtio-openyurt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openyurtio/openyurt](https://github.com/openyurtio/openyurt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:46:04.723Z  
+> **Harvest Timestamp**: 2026-12-24T08:35:08.957Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: OpenYurt - Extending your native Kubernetes to edge(project under CNCF)
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2011 stars
+- **Stars / Engagement**: 2014 stars
 
 ---
 
@@ -1293,11 +1293,14 @@ func GetMatchingTolerations(taints []v1.Taint, tolerations []v1.Toleration) (boo
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2916** (2026-12-21): **build(deps): bump github/codeql-action from 4.39.3 to 4.39.6**
+  *Symptoms*: Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.39.3 to 4.39.6. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/releases">github/codeql-action's releases</a>.</em></p> <blockquote> <h2>v4.39.6</h2> <p>No user facing changes.</p> <h2>v4.39.5</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li> </ul> <h2>v4.39.4</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.5">2.27.5</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4333">#4333</a></li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action's changelog</a>.</em></p> <blockquote> <h2>4.39.6 - 09 Dec 2026</h2> <p>No user facing changes.</p> <h2>4.39.5 - 24 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li> </ul> <h2>4.39.4 - 20 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/
+  **Post-Mortem & Fix Analysis**:
+  > ## [![Quality Gate Passed](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/checks/QualityGateBadge/qg-passed-20px.png 'Quality Gate Passed')](https://sonarcloud.io/dashboard?id=openyurtio_openyurt&pullRequest=2916) **Quality Gate passed**   Issues   ![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 New issues](https://sonarcloud.io/project/issues?id=openyurtio_openyurt&pullRequest=2916&issueStatuses=OPEN,CONFIRMED&sinceLeakPeriod=true)   ![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/accepted-16px.png '') [0 Accepted issues](https://sonarcloud.io/project/issues?id=openyurtio_openyurt&pullRequest=2916&issueStatuses=ACCEPTED)  Measures   ![](https://sonarsource.github.io/sonarcloud-github-static-resources/v2/common/passed-16px.png '') [0 Security Hotspots](https://sonarcloud.io/project/security_hotspots?id=openyurtio_openyurt&pullRequest=2916&issueStatuses=OPEN,CONFIRMED&sinceLeakPerio
+  > Superseded by #2922.
+
 - **Issue #2913** (2026-12-08): **build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0**
   *Symptoms*: Bumps [crate-ci/typos](https://github.com/crate-ci/typos) from 1.52.0 to 1.53.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/crate-ci/typos/releases">crate-ci/typos's releases</a>.</em></p> <blockquote> <h2>v1.53.0</h2> <h2>[1.53.0] - 2026-12-01</h2> <h3>Features</h3> <ul> <li>Updated the dictionary with the <a href="https://redirect.github.com/crate-ci/typos/issues/1639">November 2026</a> changes</li> </ul> <h2>v1.52.2</h2> <h2>[1.52.2] - 2026-11-11</h2> <h3>Compatibility</h3> <ul> <li><em>(pypi)</em> Don't publish wheels for x86</li> </ul> <h2>v1.52.1</h2> <h2>[1.52.1] - 2026-11-09</h2> <h3>Fixes</h3> <ul> <li>Don't correct <code>extraversion</code></li> <li>Don't correct <code>causalities</code></li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/crate-ci/typos/blob/main/CHANGELOG.md">crate-ci/typos's changelog</a>.</em></p> <blockquote> <h2>[1.53.0] - 2026-12-01</h2> <h3>Features</h3> <ul> <li>Updated the dictionary with the <a href="https://redirect.github.com/crate-ci/typos/issues/1639">November 2026</a> changes</li> </ul> <h2>[1.52.2] - 2026-11-11</h2> <h3>Compatibility</h3> <ul> <li><em>(pypi)</em> Don't publish wheels for x86</li> </ul> <h2>[1.52.1] - 2026-11-09</h2> <h3>Fixes</h3> <ul> <li>Don't correct <code>extraversion</code></li> <li>Don't correct <code>causalities</code></li> </ul> </blockquote> </details> <details> <summary>Commits</summary> <u
-
-- **Issue #2912** (2026-12-08): **fix(yurtmanager): require node identity for serving cert CSR approval**
-  *Symptoms*: #### What type of PR is this? /kind bug  #### What this PR does / why we need it: `isYurtTLSServerCert` in `pkg/yurtmanager/controller/csrapprover` auto-approves `kubernetes.io/kubelet-serving` CSRs with `O=system:nodes` and `CN=system:node:<name>`, and only compares the requester with the CN when the requester is itself a node. Any other identity that can create CSRs gets a serving certificate for any node name with whatever SANs it puts in the request. In a kubeadm based cluster that includes every holder of a bootstrap token (`system:node-bootstrapper` is bound to `system:bootstrappers`), and the join token is kept on each edge node in `bootstrap-hub.conf` and the kubeadm join config.  kube-controller-manager signs an approved kubelet-serving CSR without looking at the requester, so the result is a cluster CA signed certificate for DNS names and IPs chosen by the requester, such as `kubernetes.default.svc` or the kube-apiserver address. Upstream Kubernetes leaves kubelet-serving approval manual for exactly this reason.  yurthub requests its serving certificate through its own node client certificate (`pkg/yurthub/certificate/server/server.go`), so for the real caller the requester is always `system:node:<name>` and equals the CN. The generic recognizer now requires that, in `isYurtHubServerCert`. The raven path keeps `isYurtTLSServerCert` as a template check; it already pins the requester to the raven-agent service account before calling it.  #### Which issue(s) this PR fi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1314,309 +1317,240 @@ func GetMatchingTolerations(taints []v1.Taint, tolerations []v1.Toleration) (boo
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c2ff093` (2026-12-08)
-**Commit Message**: build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0 (#2913)
+### Incident Patch 1: `3d1c0e64` (2026-12-23)
+**Commit Message**: fix(yurtadm): honor --yurthub-binary-url on edge and cloud joins (#2748)
 
-Bumps [crate-ci/typos](https://github.com/crate-ci/typos) from 1.52.0 to 1.53.0.
-- [Release notes](https://github.com/crate-ci/typos/releases)
-- [Changelog](https://github.com/crate-ci/typos/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/crate-ci/typos/compare/v1.52.0...v1.53.0)
+The flag is registered for every node type but only local mode reads it.
+Edge and cloud derive the yurthub download URL from yurtadm's GitVersion
+alone, so the flag is silently ignored and only the release matching the
+yurtadm build can be installed.
 
----
-updated-dependencies:
-- dependency-name: crate-ci/typos
-  dependency-version: 1.53.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+Thread it through to CheckAndInstallYurthub and use it when set. Behaviour
+is unchanged when the flag is empty.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Signed-off-by: Rolando Medina Rosner <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/ci.yaml` (modified, +1/-1)
+**File**: `pkg/yurtadm/cmd/join/join.go` (modified, +1/-1)
 ```diff
-@@ -28,7 +28,7 @@ jobs:
-       - name: Checkout Actions Repository
-         uses: actions/checkout@v7
-       - name: Check spelling with custom config file
--        uses: crate-ci/typos@v1.52.0
-+        uses: crate-ci/typos@v1.53.0
-         with:
-           config: ./typos.toml
+@@ -160,7 +160,7 @@ func addJoinConfigFlags(flagSet *flag.FlagSet, joinOptions *joinOptions) {
+ 	)
+ 	flagSet.StringVar(
+ 		&joinOptions.yurthubBinaryURL, yurtconstants.YurtHubBinaryURL, joinOptions.yurthubBinaryURL,
+-		"Sets the binary URL of yurthub (tar.gz), we will download and untar it automatically, then deploy local mode yurthub in systemd",
++		"Sets the binary URL of yurthub (tar.gz), we will download and untar it automatically. Required for local mode, optional for edge and cloud nodes where it overrides the default download URL",
+ 	)
+ 	flagSet.StringVar(
+ 		&joinOptions.hostControlPlaneAddr, yurtconstants.HostControlPlaneAddr, joinOptions.hostControlPlaneAddr,
+```
+
+**File**: `pkg/yurtadm/cmd/join/phases/prepare.go` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ func RunPrepare(data joindata.YurtJoinData) error {
+ 
+ 	if data.NodeRegistration().WorkingMode != constants.LocalNode {
+ 		// All non-local nodes: install yurthub binary
+-		if err := yurthub.CheckAndInstallYurthub(projectinfo.Get().GitVersion); err != nil {
++		if err := yurthub.CheckAndInstallYurthub(projectinfo.Get().GitVersion, data.YurtHubBinaryURL()); err != nil {
+ 			return err
+ 		}
  
 ```
 
----
-
-### Incident Patch 2: `5ff5a27b` (2026-12-08)
-**Commit Message**: Fix kubelet EnvironmentFile parsing in GetNodeName (#2868)
-
-* Initial plan
-
-* Fix kubelet EnvironmentFile parsing
-
-Co-authored-by: zyjhtangtang <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
-Co-authored-by: zyjhtangtang <[REDACTED_EMAIL]>
-
-**File**: `pkg/yurtadm/util/edgenode/edgenode.go` (modified, +9/-11)
+**File**: `pkg/yurtadm/util/yurthub/yurthub.go` (modified, +19/-7)
 ```diff
-@@ -108,7 +108,7 @@ func GetNodeName(kubeadmConfPath string) (string, error) {
- 	//2. find --hostname-override in 10-kubeadm.conf
- 	nodeName, err := GetSingleContentFromFile(kubeadmConfPath, constants.KubeletHostname)
- 	if nodeName != "" {
--		nodeName = strings.Split(nodeName, NodeNameSplit)[1]
-+		nodeName = strings.SplitN(nodeName, NodeNameSplit, 2)[1]
- 		return nodeName, nil
- 	} else {
- 		klog.V(4).Info("get nodename err: ", err)
-@@ -121,9 +121,12 @@ func GetNodeName(kubeadmConfPath string) (string, error) {
- 	}
- 	for _, ef := range environmentFiles {
- 		ef = parseEnvironmentFilePath(ef)
-+		if ef == "" {
-+			continue
-+		}
- 		nodeName, err = GetSingleContentFromFile(ef, constants.KubeletHostname)
- 		if nodeName != "" {
--			nodeName = strings.Split(nodeName, NodeNameSplit)[1]
-+			nodeName = strings.SplitN(nodeName, NodeNameSplit, 2)[1]
- 			return nodeName, nil
- 		} else {
- 			klog.V(4).Info("get nodename err: ", err)
-@@ -139,20 +142,15 @@ func GetNodeName(kubeadmConfPath string) (string, error) {
- 	return nodeName, nil
- }
- 
--// parseEnvironmentFilePath extracts the file path from a systemd `EnvironmentFile=`
--// directive, e.g. `EnvironmentFile=-/var/lib/kubelet/kubeadm-flags.env`. It strips the
--// `EnvironmentFile=` key and the optional leading `-` (which only tells systemd to ignore
--// the file when it is missing).
--//
--// Using strings.Split(directive, "-")[1] here was unsafe: it panics when the directive
--// contains no "-" (e.g. `EnvironmentFile=/opt/kubelet/config.env`), and it truncates paths
--// that contain a hyphen such as the kubeadm default `kubeadm-flags.env`.
-+// parseEnvironmentFilePath extracts a path from a systemd EnvironmentFile directive,
-+// removing the directive key and optional leading "-" while preserving hyphens in the path.
- func parseEnvironmentFilePath(directive string) string {
- 	path := directive
- 	if i := strings.IndexByte(path, '='); i >= 0 {
- 		path = path[i+1:]
- 	}
--	return strings.TrimPrefix(strings.TrimSpace(path), "-")
-+	path = strings.TrimPrefix(strings.TrimSpace(path), "-")
-+	return strings.TrimSpace(path)
- }
- 
- // GetHostname returns OS's hostname if 'hostnameOverride' is empty; otherwise, return 'hostnameOverride'.
-```
-
-**File**: `pkg/yurtadm/util/edgenode/edgenode_test.go` (modified, +54/-0)
-```diff
-@@ -17,6 +17,8 @@ limitations under the License.
- package edgenode
- 
- import (
-+	"os"
-+	"path/filepath"
- 	"testing"
+@@ -58,20 +58,32 @@ var (
+ 	yurthubVersionWithCommitRegexp = regexp.MustCompile(`^(v[0-9]+\.[0-9]+\.[0-9]+)-[0-9a-f]{7,40}$`)
  )
  
-@@ -122,6 +124,11 @@ func TestParseEnvironmentFilePath(t *testing.T) {
- 			directive: "EnvironmentFile= -/var/lib/kubelet/kubeadm-flags.env ",
- 			expected:  "/var/lib/kubelet/kubeadm-flags.env",
- 		},
-+		{
-+			name:      "directive without a path",
-+			directive: "EnvironmentFile=",
-+			expected:  "",
-+		},
+-func CheckAndInstallYurthub(yurthubVersion string) error {
++// customYurthubPackageName is the local file name for a package downloaded from
++// --yurthub-binary-url. Using a fixed name rather than the URL's base name keeps a URL
++// ending in "/yurthub" from being picked up by findYurthubBinary as the binary itself.
++const customYurthubPackageName = "yurthub.tar.gz"
++
++// CheckAndInstallYurthub installs the yurthub binary. When yurthubBinaryURL is set, that
++// package is used, otherwise it is derived from the yurtadm release version.
++func CheckAndInstallYurthub(yurthubVersion, yurthubBinaryURL string) error {
+ 	if _, err := lookPath(yurthubExecStartPath); err == nil {
+ 		klog.Infof("Yurthub binary already exists, skip install.")
+ 		return nil
  	}
  
- 	for _, tt := range tests {
-@@ -133,6 +140,53 @@ func TestParseEnvironmentFilePath(t *testing.T) {
+-	yurthubVersion, err := resolveYurthubReleaseVersion(yurthubVersion)
+-	if err != nil {
+-		return err
++	packageName := customYurthubPackageName
++	packageURL := yurthubBinaryURL
++	if packageURL == "" {
++		yurthubVersion, err := resolveYurthubReleaseVersion(yurthubVersion)
++		if err != nil {
++			return err
++		}
++		klog.Infof("Check and install yurthub %s", yurthubVersion)
++
++		packageName = fmt.Sprintf("yurthub-%s-linux-%s.tar.gz", yurthubVersion, runtime.GOARCH)
++		packageURL = fmt.Sprintf(constants.YurthubExecURLFormat, yurthubVersion, yurthubVersion, runtime.GOARCH)
  	}
+-	klog.Infof("Check and install yurthub %s", yurthubVersion)
+ 
+-	packageName := fmt.Sprintf("yurthub-%s-linux-%s.tar.gz", yurthubVersion, runtime.GOARCH)
+-	packageURL := fmt.Sprintf(constants.YurthubExecURLFormat, yurthubVersion, yurthubVersion, runtime.GOARCH)
+ 	tmpDir, err := os.MkdirTemp(constants.TmpDownloadDir, "yurthub-")
+ 	if err != nil {
+ 		return err
+```
+
+**File**: `pkg/yurtadm/util/yurthub/yurthub_test.go` (modified, +41/-4)
+```diff
+@@ -446,7 +446,7 @@ func TestCheckAndInstallYurthub(t *testing.T) {
+ 			return oldLookPath(file)
+ 		}
+ 
+-		err = CheckAndInstallYurthub("v1.7.0")
++		err = CheckAndInstallYurthub("v1.7.0", "")
+ 		if err != nil {
+ 			t.Errorf("CheckAndInstallYurthub() error = %v, wantErr %v", err, nil)
+ 		}
+@@ -497,7 +497,7 @@ func TestCheckAndInstallYurthub(t *testing.T) {
+ 			return nil
+ 		}
+ 
+-		err := CheckAndInstallYurthub("v1.7.0-6fc029d")
++		err := CheckAndInstallYurthub("v1.7.0-6fc029d", "")
+ 		assert.NoError(t, err)
+ 	})
+ 
+@@ -514,10 +514,47 @@ func TestCheckAndInstallYurthub(t *testing.T) {
+ 			return nil
+ 		}
+ 
+-		err := CheckAndInstallYurthub("6fc029d")
++		err := CheckAndInstallYurthub("6fc029d", "")
+ 		assert.Error(t, err)
+ 		assert.Contains(t, err.Error(), "can not parse yurthub release version")
+ 	})
++
++	t.Run("Yurthub binary URL is used and skips version resolution", func(t *testing.T) {
++		lookPath = func(file string) (string, error) {
++			if file == yurthubExecStartPath {
++				return "", &os.PathError{Op: "stat", Path: file, Err: os.ErrNotExist}
++			}
++			return oldLookPath(file)
++		}
++
++		wantURL := "https://example.com/releases/download/yurthub-linux-amd64.tar.gz"
++		downloadFile = func(url, savePath string, retry int) error {
++			if url != wantURL {
++				t.Fatalf("unexpected download url: %s, want %s", url, wantURL)
++			}
++			if filepath.Base(savePath) != customYurthubPackageName {
++				t.Fatalf("unexpected save path: %s", savePath)
++			}
++			return nil
++		}
++		untar = func(src, dst string) error {
++			binaryDir := filepath.Join(dst, fmt.Sprintf("linux-%s", runtime.GOARCH))
++			if err := os.MkdirAll(binaryDir, 0755); err != nil {
++				return err
++			}
++			return os.WriteFile(filepath.Join(binaryDir, constants.Yurthub), []byte("dummy"), 0755)
++		}
++		copyFile = func(src, dest string, mode os.FileMode) error {
++			if dest != yurthubExecStartPath {
++				t.Fatalf("unexpected copy destination: %s", dest)
++			}
++			return nil
++		}
++
++		// The version is unresolvable on purpose: an explicit URL must make it irrelevant.
++		err := CheckAndInstallYurthub("dev-6fc029d", wantURL)
++		assert.NoError(t, err)
++	})
  }
  
-+func TestGetNodeNameFromEnvironmentFile(t *testing.T) {
-+	tests := []struct {
-+		name        string
-+		envFileName string
-+		dashPrefix  bool
-+	}{
-+		{
-+			name:        "path with a hyphen and ignore prefix",
-+			envFileName: "kubeadm-flags.env",
-+			dashPrefix:  true,
-+		},
-+		{
-+			name:        "path without a hyphen",
-+			envFileName: "config.env",
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			t.Setenv(NodeName, "")
-+
-+			dir := t.TempDir()
-+			envFile := filepath.Join(dir, tt.envFileName)
-+			if err := os.WriteFile(envFile, []byte(`KUBELET_KUBEADM_ARGS="--hostname-override=edge-node-1"`+"\n"), 0644); err != nil {
-+				t.Fatalf("could not write environment file: %v", err)
-+			}
-+
-+			directive := "EnvironmentFile="
-+			if tt.dashPrefix {
-+				directive += "-"
-+			}
-+			kubeadmConf := filepath.Join(dir, "10-kubeadm.conf")
-+			if err := os.WriteFile(kubeadmConf, []byte("[Service]\n"+directive+envFile+"\n"), 0644); err != nil {
-+				t.Fatalf("could not write kubelet configuration: %v", err)
-+			}
-+
-+			nodeName, err := GetNodeName(kubeadmConf)
-+			if err != nil {
-+				t.Fatalf("unexpected error: %v", err)
-+			}
-+			if nodeName != "edge-node-1" {
-+				t.Errorf("GetNodeName() = %q, want %q", nodeName, "edge-node-1")
-+			}
-+		})
-+	}
-+}
-+
- func TestDeployStaticYaml(t *testing.T) {
- 	tests := []struct {
- 		name            string
+ func TestResolveYurthubReleaseVersion(t *testing.T) {
+@@ -797,7 +834,7 @@ func Test_CheckAndInstallYurthub_LookPathErrorCausesDownloadAttempt(t *testing.T
+ 		return errors.New("simulated download failure")
+ 	}
+ 
+-	err := CheckAndInstallYurthub("v0.0.0-test")
++	err := CheckAndInstallYurthub("v0.0.0-test", "")
+ 	if err == nil {
+ 		t.Fatalf("CheckAndInstallYurthub() expected to return an error when binary missing and download/copy fails, but got nil")
+ 	}
 ```
 
 ---
 
-### Incident Patch 3: `12c97b0d` (2026-12-08)
-**Commit Message**: fix(yurtmanager): require node identity for serving cert CSR approval (#2912)
+### Incident Patch 2: `cbc45803` (2026-12-23)
+**Commit Message**: Bugfix: reject WatchList on the offline path so clients fall back (#2745)
 
-isYurtTLSServerCert approves kubelet-serving CSRs for CN=system:node:<name>
-and only compares the requester with the CN when the requester is itself a
-node. Any other identity that can create CSRs, including every holder of a
-bootstrap token, could obtain a cluster CA signed serving certificate for
-any node name and any SANs, and kube-controller-manager signs such a CSR
-without checking the requester.
+While the cloud is unreachable, LocalProxy.localWatch answered a WatchList request (sendInitialEvents=true) with 200 but never sends the initial-events-end bookmark, so client-go's reflector blocks forever and the informer never syncs. Return 400 before the header instead, so the client falls back to LIST+WATCH. The non-WatchList path is unchanged.
 
-yurthub requests its serving certificate with its node client certificate,
-so the requester always equals the CN. Require that in the generic
-recognizer; the raven path keeps the template check and already pins the
-requester to the raven-agent service account.
+Signed-off-by: Rolando Medina Rosner <[REDACTED_EMAIL]>
 
-Signed-off-by: Sharadhi V <[REDACTED_EMAIL]>
-
-**File**: `pkg/yurtmanager/controller/csrapprover/csr_approver_controller.go` (modified, +16/-3)
+**File**: `pkg/yurthub/proxy/local/local.go` (modified, +13/-0)
 ```diff
-@@ -86,7 +86,7 @@ var (
- 			successMsg: "Auto approving yurthub node client certificate",
- 		},
- 		{
--			recognize:  isYurtTLSServerCert,
-+			recognize:  isYurtHubServerCert,
- 			successMsg: "Auto approving openyurt tls server certificate",
- 		},
- 		{
-@@ -388,11 +388,24 @@ func isYurtTLSServerCert(csr *certificatesv1.CertificateSigningRequest, x509cr *
- 		return false
+@@ -175,6 +175,19 @@ func (lp *LocalProxy) localWatch(w http.ResponseWriter, req *http.Request) error
+ 		return apierrors.NewBadRequest(err.Error())
  	}
  
--	if strings.HasPrefix(csr.Spec.Username, "system:node:") && csr.Spec.Username != x509cr.Subject.CommonName {
-+	if !serverRequiredUsages.Equal(usagesToSet(csr.Spec.Usages)) {
- 		return false
- 	}
- 
--	if !serverRequiredUsages.Equal(usagesToSet(csr.Spec.Usages)) {
-+	return true
-+}
-+
-+// isYurtHubServerCert is used to recognize csr from yurthub https server. yurthub requests the
-+// certificate with its node client certificate, and the certificate carries the kube-apiserver
-+// service names as SANs, so only the node named in the CommonName may request it.
-+func isYurtHubServerCert(csr *certificatesv1.CertificateSigningRequest, x509cr *x509.CertificateRequest) bool {
-+	if !isYurtTLSServerCert(csr, x509cr) {
-+		return false
++	// A WatchList client (sendInitialEvents=true) waits for a synthetic
++	// "k8s.io/initial-events-end" bookmark before it considers its store synced, and this
++	// watch never emits any event at all. Answering 200 would therefore hang the client
++	// forever: the missing bookmark is only ever logged as a warning by client-go's
++	// reflector, never surfaced as an error, so it neither fails nor falls back.
++	// Reject the request instead. client-go treats any error that is not a 429 or a
++	// connection refusal as a signal to fall back to LIST+WATCH, which this proxy can serve
++	// from the local cache.
++	if opts.SendInitialEvents != nil && *opts.SendInitialEvents {
++		klog.V(2).Infof("rejecting watchlist request %s while disconnected, so the client falls back to list+watch", hubutil.ReqString(req))
++		return apierrors.NewBadRequest("yurthub does not support sendInitialEvents(WatchList) while disconnected from the cloud, use list+watch instead")
 +	}
 +
-+	if csr.Spec.Username != x509cr.Subject.CommonName {
-+		klog.Warningf("CSR %s: requester username %q does not match requested CommonName %q",
-+			csr.Name, csr.Spec.Username, x509cr.Subject.CommonName)
- 		return false
- 	}
- 
+ 	ctx := req.Context()
+ 	contentType, _ := hubutil.ReqContentTypeFrom(ctx)
+ 	w.Header().Set(yurtutil.HTTPHeaderContentType, contentType)
 ```
 
-**File**: `pkg/yurtmanager/controller/csrapprover/csr_approver_controller_test.go` (modified, +19/-0)
+**File**: `pkg/yurthub/proxy/local/local_test.go` (modified, +20/-0)
 ```diff
-@@ -65,6 +65,7 @@ func TestReconcile(t *testing.T) {
- 					Namespace: "default",
- 				},
- 				Spec: certificatesv1.CertificateSigningRequestSpec{
-+					Username:   "system:node:xxx",
- 					SignerName: certificatesv1.KubeletServingSignerName,
- 					Usages: []certificatesv1.KeyUsage{
- 						certificatesv1.UsageDigitalSignature,
-@@ -83,6 +84,7 @@ func TestReconcile(t *testing.T) {
- 					Namespace: "default",
- 				},
- 				Spec: certificatesv1.CertificateSigningRequestSpec{
-+					Username:   "system:node:xxx",
- 					SignerName: certificatesv1.KubeletServingSignerName,
- 					Usages: []certificatesv1.KeyUsage{
- 						certificatesv1.UsageDigitalSignature,
-@@ -173,6 +175,7 @@ func TestReconcile(t *testing.T) {
- 					Namespace: "default",
- 				},
- 				Spec: certificatesv1.CertificateSigningRequestSpec{
-+					Username:   "system:node:xxx",
- 					SignerName: certificatesv1.KubeletServingSignerName,
- 					Usages: []certificatesv1.KeyUsage{
- 						certificatesv1.UsageDigitalSignature,
-@@ -191,6 +194,7 @@ func TestReconcile(t *testing.T) {
- 					Namespace: "default",
- 				},
- 				Spec: certificatesv1.CertificateSigningRequestSpec{
-+					Username:   "system:node:xxx",
- 					SignerName: certificatesv1.KubeletServingSignerName,
- 					Usages: []certificatesv1.KeyUsage{
- 						certificatesv1.UsageDigitalSignature,
-@@ -864,6 +868,21 @@ func TestReconcileNonRavenCSR(t *testing.T) {
- 			signerName: certificatesv1.KubeletServingSignerName, username: "system:node:worker",
- 			authUsage: certificatesv1.UsageServerAuth, wantApproved: true,
+@@ -100,6 +100,26 @@ func TestServeHTTPForWatch(t *testing.T) {
+ 			code:      http.StatusOK,
+ 			ceil:      61 * time.Second,
  		},
-+		{
-+			name: "TLS server from bootstrap token", commonName: "system:node:worker", organization: []string{user.NodesGroup},
-+			signerName: certificatesv1.KubeletServingSignerName, username: "system:bootstrap:abcdef",
-+			authUsage: certificatesv1.UsageServerAuth, wantApproved: false,
++		// A WatchList client must be rejected rather than parked on a 200 that never
++		// carries the initial-events-end bookmark, so client-go falls back to list+watch.
++		// The tight ceiling is the point: it must fail fast, not hang for the timeout.
++		"watchlist request is rejected immediately": {
++			userAgent: "kubelet",
++			accept:    "application/json",
++			verb:      "GET",
++			path:      "/api/v1/nodes?watch=true&sendInitialEvents=true&resourceVersionMatch=NotOlderThan&allowWatchBookmarks=true&timeoutSeconds=60",
++			code:      http.StatusBadRequest,
++			ceil:      5 * time.Second,
 +		},
-+		{
-+			name: "TLS server from another node", commonName: "system:node:worker", organization: []string{user.NodesGroup},
-+			signerName: certificatesv1.KubeletServingSignerName, username: "system:node:other",
-+			authUsage: certificatesv1.UsageServerAuth, wantApproved: false,
-+		},
-+		{
-+			name: "TLS server from service account", commonName: "system:node:worker", organization: []string{user.NodesGroup},
-+			signerName: certificatesv1.KubeletServingSignerName, username: "system:serviceaccount:default:attacker",
-+			authUsage: certificatesv1.UsageServerAuth, wantApproved: false,
++		"watch request with sendInitialEvents=false is unaffected": {
++			userAgent: "kubelet",
++			accept:    "application/json",
++			verb:      "GET",
++			path:      "/api/v1/nodes?watch=true&sendInitialEvents=false&timeoutSeconds=5",
++			code:      http.StatusOK,
++			floor:     4 * time.Second,
++			ceil:      6 * time.Second,
 +		},
  	}
- 	for _, tc := range testcases {
- 		t.Run(tc.name, func(t *testing.T) {
+ 
+ 	resolver := newTestRequestInfoResolver()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2916** (closed): build(deps): bump github/codeql-action from 4.39.3 to 4.39.6 (@dependabot[bot])
 - **PR #2913** (2026-12-08): build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0 (@dependabot[bot])
 - **PR #2912** (2026-12-08): fix(yurtmanager): require node identity for serving cert CSR approval (@Sharadhi-v98)
+- **PR #2908** (closed): build(deps): bump github/codeql-action from 4.39.3 to 4.39.5 (@dependabot[bot])
 - **PR #2888** (2026-11-24): fix(raven): only report tunnel endpoints as v1alpha1 activeEndpoint (@Jonny-ee)
 - **PR #2882** (closed): build(deps): bump crate-ci/typos from 1.52.0 to 1.52.2 (@dependabot[bot])
-- **PR #2873** (2026-11-11): test(yurthub): fix pool scope metadata key format in multiplexer tests (@zyjhtangtang)
-- **PR #2871** (closed): [WIP] Fix failing GitHub Actions job golangci-lint (@Copilot)
 
 ---
 
@@ -1636,31 +1570,31 @@ Signed-off-by: Sharadhi V <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0
+## X. yurtadm): honor --yurthub-binary-url on edge and cloud joins
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openyurtio/openyurt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/yurtadm/cmd/join/join.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openyurtio/openyurt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c2ff093`: build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3d1c0e64`: yurtadm): honor --yurthub-binary-url on edge and cloud joins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/yurtadm/cmd/join/join.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: crate-ci/typos@v1.53.0
+		"Sets the binary URL of yurthub (tar.gz), we will download and untar it automatically. Required for local mode, optional for edge and cloud nodes where it overrides the default download URL",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: crate-ci/typos@v1.52.0
+		"Sets the binary URL of yurthub (tar.gz), we will download and untar it automatically, then deploy local mode yurthub in systemd",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c2ff093` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3d1c0e64` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

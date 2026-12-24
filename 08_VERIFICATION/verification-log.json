@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-RNH8",
-    "timestamp": "2026-12-22T10:42:39.644Z",
-    "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
-    "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
-    "contentHash": "d5784ddf32b39b6a1ab7e218f70b0625c8e58e337549e482331b5b670b06bcd2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-QYJO",
-    "timestamp": "2026-12-22T11:10:06.948Z",
-    "repository": "lioensky/VCPToolBox",
-    "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "bb71ded05687087de77de275a25a6afa60c68b9ffda5e1692674c76fcd221f6f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-VKLE",
-    "timestamp": "2026-12-22T11:13:42.146Z",
-    "repository": "patrickdevivo/askgit",
-    "learningId": "learn-github-patrickdevivo-askgit",
-    "contentHash": "379ff9c9d749dfa021bcf53b76fd46efd6fcce9d7cc4dbcc9c14489b5a3ab07f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-W087",
-    "timestamp": "2026-12-22T11:14:02.407Z",
-    "repository": "prithivMLmods/Gender-Classifier-Mini",
-    "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-    "contentHash": "1efc6a6eeca8f78097098c3f6e3a547091cf9b3733ef2f65f831535e276cc739",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-O9DO",
     "timestamp": "2026-12-22T11:36:00.636Z",
     "repository": "openbmb/MiniCPM-OCR-1.0",
@@ -7492,6 +7432,66 @@
     "contentHash": "4a7f7328ee5888d9a2b45256ba562880f51b7ef1b5004163a9df6efaeb65a6fa",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-3MX4",
+    "timestamp": "2026-12-24T08:35:21.160Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "1dbb910ca6626dd4c2eec36135c5aabf5c438eec138bb55f3f213e3d61c9ef7b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-3NF4",
+    "timestamp": "2026-12-24T08:35:21.808Z",
+    "repository": "openyurtio/openyurt",
+    "learningId": "learn-github-openyurtio-openyurt",
+    "contentHash": "e42703b2c83ffbffa25430de1a4e3d220d84eb05243ff3af6e37337e735eb9f5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-3Q6V",
+    "timestamp": "2026-12-24T08:35:25.399Z",
+    "repository": "ZSeven-W/op-studio",
+    "learningId": "learn-github-zseven-w-op-studio",
+    "contentHash": "d041895bf75ba12353dc2334219fb80d8fc994615a28c76cdd359c66458ab696",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-3QX7",
+    "timestamp": "2026-12-24T08:35:26.347Z",
+    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+    "contentHash": "3de3e6a34894bee8783a3a25f1701aaa37655f34a110c99661770cc1d9edeed1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

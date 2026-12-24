@@ -21565,3 +21565,7 @@ Every entry in this ledger must capture:
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `e3e399c0` | Multi-dimensional audit evidence | 2026-12-24T07:44:07.290Z |
 | `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-24T08:01:00.592Z |
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `1db99d3d` | Multi-dimensional audit evidence | 2026-12-24T08:06:31.455Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `6c27a38e` | Multi-dimensional audit evidence | 2026-12-24T08:35:21.168Z |
+| `learn-github-openyurtio-openyurt` | `https://github.com/openyurtio/openyurt` | `3d1c0e64` | Multi-dimensional audit evidence | 2026-12-24T08:35:21.816Z |
+| `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/openpencil` | `108718ec` | Multi-dimensional audit evidence | 2026-12-24T08:35:25.406Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-24T08:35:26.354Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T08:06:42.283Z",
-  "total_records": 4721,
+  "last_updated": "2026-12-24T08:35:37.585Z",
+  "total_records": 4723,
   "domains": {
     "A": {
       "total": 60,
@@ -4306,7 +4306,7 @@
       ]
     },
     "K": {
-      "total": 390,
+      "total": 392,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4697,7 +4697,9 @@
         "domain_intelligence-quality-verification-intelligence-akhilaaa3-jev-omni-core-invariants",
         "domain_intelligence-quality-verification-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariant",
         "domain_intelligence-quality-verification-intelligence-openziti-zrok-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-openziti-zrok-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-openziti-zrok-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants"
       ]
     },
     "L": {
@@ -12237,8 +12239,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "d0e96bec70c7e2651d7eabeb9a65361b42ca7f83a855aa83a5366a9b707a449d",
-      "created_at": "2026-12-21T23:05:15.401Z"
+      "content_hash": "ba0d613f2aef319a49841167d0915b5bedd22560b9bd5dc23a54044cc28fe663",
+      "created_at": "2026-12-24T08:35:22.241Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -12306,8 +12308,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "a202ceb0799cc2f441ef45f122e165e55be9bbcc9f5ad9ff820f7a040c78eea7",
-      "created_at": "2026-12-21T23:05:35.794Z"
+      "content_hash": "8b5a0bff396b95b1908750e91e4ac61cc0a4e76bb3f04626da7633095761a351",
+      "created_at": "2026-12-24T08:35:32.531Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -15255,8 +15257,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-instruct-research-knowledge-intelligence-meta-llam.md",
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-      "content_hash": "8b80c633f680aaf9d0225f8ebb1f2e986d44c70995268015e32ea8009825ad51",
-      "created_at": "2026-12-13T21:49:32.308Z"
+      "content_hash": "12f5bb4612a53f2c3007f0156cac9368a2a31f9ff212f252eda7652db9e771de",
+      "created_at": "2026-12-24T08:35:26.964Z"
     },
     "DOM-J-B241A1ED": {
       "record_id": "DOM-J-B241A1ED",
@@ -15312,8 +15314,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-instruct-learnings-research-knowledge-intelligence.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
-      "content_hash": "648739c4d08b968285f17bda56fc157ea171daf6bbd59449a26536761280ff17",
-      "created_at": "2026-12-13T21:49:43.957Z"
+      "content_hash": "07cbe22f67a80dd6c9eadb25c9e1b40e0dda749a41bed6bc0d8f06674ce20ac7",
+      "created_at": "2026-12-24T08:35:34.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-2-core-invariants",
@@ -65130,8 +65132,8 @@
       "title": "Technical Construction Intelligence: openyurtio/openyurt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openyurtio-openyurt-technical-construction-intelligence-openyurtio-openyurt-core.md",
       "repository": "openyurtio/openyurt",
-      "content_hash": "1c7939a054e1008c87a98024fb4cdb020dd67226ca363b491e3207e21d75d4d2",
-      "created_at": "2026-12-09T07:46:06.747Z"
+      "content_hash": "872bc9993b033de0737ef9246ee01ea66d5a6751f512e2f3cf323f7fedf9053f",
+      "created_at": "2026-12-24T08:35:23.021Z"
     },
     "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-learnings-core-invariant",
@@ -85801,6 +85803,24 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-24T05:17:31.179Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: ZSeven-W/op-studio Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-quality-verification-intelligence-zseven-w-op-studio-core-in.md",
+      "repository": "ZSeven-W/op-studio",
+      "content_hash": "8ec9e4355722c574d796386c06a69513c3566232645d03d5aa3a7dca7d12aaf6",
+      "created_at": "2026-12-24T08:35:26.526Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
+      "repository": "zseven-w-openpencil-learnings",
+      "content_hash": "79f569a35e8ac564e7b0206df6696643a605cf9eb51d069976f626f3ca09e176",
+      "created_at": "2026-12-24T08:35:37.585Z"
     }
   }
 }

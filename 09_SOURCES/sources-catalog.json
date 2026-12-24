@@ -905,8 +905,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "b68fbb0991f39fb1dca70ec34a9bfb104b61961f0c96de8a191c36b85669284e",
-    "lastHarvestedAt": "2026-12-19T11:29:16.326Z",
+    "contentHash": "3de3e6a34894bee8783a3a25f1701aaa37655f34a110c99661770cc1d9edeed1",
+    "lastHarvestedAt": "2026-12-24T08:35:26.354Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct"
   },
   "hf-openai-gpt-oss-120b": {
@@ -4563,10 +4563,10 @@
     "repository": "openyurtio/openyurt",
     "platform": "github",
     "sourceUrl": "https://github.com/openyurtio/openyurt",
-    "sourceVersion": "5ff5a27b",
+    "sourceVersion": "3d1c0e64",
     "license": "Apache-2.0",
-    "contentHash": "d5e14d115f4ef50eab091293dd919293f40997261f9049eeb47b3e780b3a6352",
-    "lastHarvestedAt": "2026-12-09T07:46:06.170Z",
+    "contentHash": "e42703b2c83ffbffa25430de1a4e3d220d84eb05243ff3af6e37337e735eb9f5",
+    "lastHarvestedAt": "2026-12-24T08:35:21.816Z",
     "learningId": "learn-github-openyurtio-openyurt"
   },
   "slatedb-slatedb": {
@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "dbf21340",
+    "sourceVersion": "6c27a38e",
     "license": "Apache-2.0",
-    "contentHash": "68104ed89abd0cfc468ec922a81e1c41f41b6aca2ddc529c0db790d259bd20e0",
-    "lastHarvestedAt": "2026-12-21T23:05:14.402Z",
+    "contentHash": "1dbb910ca6626dd4c2eec36135c5aabf5c438eec138bb55f3f213e3d61c9ef7b",
+    "lastHarvestedAt": "2026-12-24T08:35:21.168Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
@@ -5253,10 +5253,10 @@
     "repository": "ZSeven-W/op-studio",
     "platform": "github",
     "sourceUrl": "https://github.com/ZSeven-W/openpencil",
-    "sourceVersion": "cc491efb",
+    "sourceVersion": "108718ec",
     "license": "MIT",
-    "contentHash": "f80998577def9b5f209eefaf7985067445cfe3df17eb32f0c31985c3e38ed20f",
-    "lastHarvestedAt": "2026-12-20T14:03:42.441Z",
+    "contentHash": "d041895bf75ba12353dc2334219fb80d8fc994615a28c76cdd359c66458ab696",
+    "lastHarvestedAt": "2026-12-24T08:35:25.406Z",
     "learningId": "learn-github-zseven-w-op-studio"
   },
   "diggerhq-digger": {

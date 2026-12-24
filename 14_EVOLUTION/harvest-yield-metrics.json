@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T08:06:31.463Z",
-  "total_cycles_completed": 20206,
-  "total_learnings_persisted": 20206,
-  "total_rules_promoted": 17011,
+  "last_updated": "2026-12-24T08:35:26.405Z",
+  "total_cycles_completed": 20210,
+  "total_learnings_persisted": 20210,
+  "total_rules_promoted": 17014,
   "history": [
-    {
-      "timestamp": "2026-12-23T13:44:16.319Z",
-      "repository": "prometheus/prometheus",
-      "learningId": "learn-github-prometheus-prometheus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T13:55:36.896Z",
-      "repository": "KORMo-VL/KORMo-Web-11B",
-      "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T13:55:44.272Z",
-      "repository": "NervJS/taro",
-      "learningId": "learn-github-nervjs-taro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T13:55:46.874Z",
-      "repository": "fabio-rovai/open-ontologies",
-      "learningId": "learn-github-fabio-rovai-open-ontologies",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T13:55:52.931Z",
       "repository": "t8y2/dbx",
@@ -1403,6 +1375,34 @@
       "repository": "kucherenko/jscpd",
       "learningId": "learn-github-kucherenko-jscpd",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T08:35:21.177Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T08:35:21.826Z",
+      "repository": "openyurtio/openyurt",
+      "learningId": "learn-github-openyurtio-openyurt",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T08:35:25.416Z",
+      "repository": "ZSeven-W/op-studio",
+      "learningId": "learn-github-zseven-w-op-studio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T08:35:26.405Z",
+      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

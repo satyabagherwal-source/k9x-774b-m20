@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T08:06:42.713Z",
+  "last_updated": "2026-12-24T08:35:38.061Z",
   "total_verified_learnings": 9400,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40399,
+  "total_items": 40408,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b81dde3458ef3fe0c54871a42677dcca89e6a100ae80c9ad8318ce47c05e3987",
+      "content_hash": "4e3fb3ea85c82c7604b37b6dd2294f9c4d9f3f8d35ccb3a8d514a631ae644529",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T08:06:42.713Z"
+      "persisted_at": "2026-12-24T08:35:38.061Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -115047,9 +115047,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "a202ceb0799cc2f441ef45f122e165e55be9bbcc9f5ad9ff820f7a040c78eea7",
+      "content_hash": "8b5a0bff396b95b1908750e91e4ac61cc0a4e76bb3f04626da7633095761a351",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T23:05:35.794Z"
+      "persisted_at": "2026-12-24T08:35:32.531Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115059,9 +115059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f6baf3644d25d7d895b3b77025f4426b7a6b17e59fb74d1733aff5f84d8b0c0",
+      "content_hash": "c5d6b19ef40dd558c030ab29b08d2376e8e8f121adeabdecd57f75cb8555e164",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:05:36.191Z"
+      "persisted_at": "2026-12-24T08:35:33.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -228607,9 +228607,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "648739c4d08b968285f17bda56fc157ea171daf6bbd59449a26536761280ff17",
+      "content_hash": "07cbe22f67a80dd6c9eadb25c9e1b40e0dda749a41bed6bc0d8f06674ce20ac7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T21:49:43.957Z"
+      "persisted_at": "2026-12-24T08:35:34.098Z"
     },
     "learn-huggingface-zai-org-glm-5-2": {
       "learning_id": "learn-huggingface-zai-org-glm-5-2",
@@ -267913,8 +267913,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "dbf21340",
-      "content_hash": "68104ed89abd0cfc468ec922a81e1c41f41b6aca2ddc529c0db790d259bd20e0",
+      "source_version": "6c27a38e",
+      "content_hash": "1dbb910ca6626dd4c2eec36135c5aabf5c438eec138bb55f3f213e3d61c9ef7b",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -268017,6 +268017,11 @@
           "number": 15348,
           "title": "avoid reentrant borrow panic in Payload Debug",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15730,
+          "title": "docs(actix-web): advise callers to stop reading after `Readlines` overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268024,7 +268029,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T23:05:13.927Z",
+      "verified_at": "2026-12-24T08:35:20.448Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -366777,8 +366782,8 @@
       "slug": "openyurtio-openyurt",
       "platform": "github",
       "source_url": "https://github.com/openyurtio/openyurt",
-      "source_version": "5ff5a27b",
-      "content_hash": "d5e14d115f4ef50eab091293dd919293f40997261f9049eeb47b3e780b3a6352",
+      "source_version": "3d1c0e64",
+      "content_hash": "e42703b2c83ffbffa25430de1a4e3d220d84eb05243ff3af6e37337e735eb9f5",
       "dossier_path": "07_PROJECT_LEARNING/openyurtio-openyurt-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openyurtio-openyurt-learnings.md",
       "promoted_rules": [
@@ -366791,6 +366796,11 @@
           "number": 13082,
           "title": "build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15731,
+          "title": "honor --yurthub-binary-url on edge and cloud joins",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -366798,7 +366808,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:46:05.872Z",
+      "verified_at": "2026-12-24T08:35:21.167Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -366852,10 +366862,10 @@
       "relative_path": "08_VERIFICATION/openyurtio-openyurt-verification-protocol-empirical-defect-shield-for-openyurtio.md",
       "title": "Verification Protocol: Empirical Defect Shield for openyurtio/openyurt",
       "repository": "openyurtio/openyurt",
-      "source_version": "5ff5a27b",
-      "content_hash": "f33780d81d2bfd3fb5e34b965d0d6516a6825d01f5bd87ee9618701e436176a4",
+      "source_version": "3d1c0e64",
+      "content_hash": "2e4b7827792849ee84bae2fffae793bcae5d305b26062e8068fe3c8299a4167d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T07:46:06.990Z"
+      "persisted_at": "2026-12-24T08:35:23.579Z"
     },
     "candidate_directive-ohos-clean-up-text-selection-resources-in-ondestroy": {
       "item_id": "candidate_directive-ohos-clean-up-text-selection-resources-in-ondestroy",
@@ -469715,10 +469725,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openyurtio-openyurt-technical-construction-intelligence-openyurtio-openyurt-core.md",
       "title": "Technical Construction Intelligence: openyurtio/openyurt Core Invariants",
       "repository": "openyurtio/openyurt",
-      "source_version": "5ff5a27b",
-      "content_hash": "1c7939a054e1008c87a98024fb4cdb020dd67226ca363b491e3207e21d75d4d2",
+      "source_version": "3d1c0e64",
+      "content_hash": "872bc9993b033de0737ef9246ee01ea66d5a6751f512e2f3cf323f7fedf9053f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T07:46:06.747Z"
+      "persisted_at": "2026-12-24T08:35:23.021Z"
     },
     "candidate_directive-cli-take-the-byte-count-argument-in-the-file_read-filter": {
       "item_id": "candidate_directive-cli-take-the-byte-count-argument-in-the-file_read-filter",
@@ -545037,8 +545047,8 @@
       "slug": "zseven-w-openpencil",
       "platform": "github",
       "source_url": "https://github.com/ZSeven-W/openpencil",
-      "source_version": "cc491efb",
-      "content_hash": "f80998577def9b5f209eefaf7985067445cfe3df17eb32f0c31985c3e38ed20f",
+      "source_version": "108718ec",
+      "content_hash": "d041895bf75ba12353dc2334219fb80d8fc994615a28c76cdd359c66458ab696",
       "dossier_path": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "promoted_rules": [
@@ -545046,6 +545056,11 @@
           "number": 15074,
           "title": "give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15732,
+          "title": "avoid panicking design-system timer outside tokio time driver",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -545053,7 +545068,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T14:03:41.946Z",
+      "verified_at": "2026-12-24T08:35:24.840Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -545107,10 +545122,10 @@
       "relative_path": "08_VERIFICATION/zseven-w-openpencil-verification-protocol-empirical-defect-shield-for-zseven-w-o.md",
       "title": "Verification Protocol: Empirical Defect Shield for ZSeven-W/op-studio",
       "repository": "ZSeven-W/op-studio",
-      "source_version": "cc491efb",
-      "content_hash": "7da74f178408aee06abcd1d8eb6146e5c3c471a378803d08b9b27ee2cbf9e739",
+      "source_version": "108718ec",
+      "content_hash": "ddc883c4978bd0cad71d4c2db3ca4bb394daeadaf031bffb008a54ada5897d3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T14:03:43.860Z"
+      "persisted_at": "2026-12-24T08:35:27.081Z"
     },
     "rule-15075": {
       "learning_id": "rule-15075",
@@ -568509,6 +568524,120 @@
       "content_hash": "ed647b61608223e719c693fde7a2808ea2cbc7ae5cf2c1248f431b226c310bac",
       "domain_letter": "D",
       "persisted_at": "2026-12-24T08:06:38.158Z"
+    },
+    "rule-15730": {
+      "learning_id": "rule-15730",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15730,
+      "title": "docs(actix-web): advise callers to stop reading after `Readlines` overflow",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "6c27a38e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T08:35:20.448Z"
+    },
+    "rule-15731": {
+      "learning_id": "rule-15731",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15731,
+      "title": "honor --yurthub-binary-url on edge and cloud joins",
+      "source_url": "https://github.com/openyurtio/openyurt",
+      "source_version": "3d1c0e64",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T08:35:21.167Z"
+    },
+    "candidate_directive-docs-actix-web-advise-callers-to-stop-reading-after-readlines-overflow": {
+      "item_id": "candidate_directive-docs-actix-web-advise-callers-to-stop-reading-after-readlines-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3VAQ-docs-actix-web-advise-callers-to-stop-reading-after-readlines-overflow.md",
+      "title": "docs(actix-web): advise callers to stop reading after `Readlines` overflow",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "edcb3fdedfdce82764d442376881411025a7f91dedd3ae97c45c62b580fcc0a4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T08:35:32.019Z"
+    },
+    "candidate_directive-honor-yurthub-binary-url-on-edge-and-cloud-joins": {
+      "item_id": "candidate_directive-honor-yurthub-binary-url-on-edge-and-cloud-joins",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3NU1-honor-yurthub-binary-url-on-edge-and-cloud-joins.md",
+      "title": "honor --yurthub-binary-url on edge and cloud joins",
+      "repository": "openyurtio/openyurt",
+      "source_version": "3d1c0e64",
+      "content_hash": "e4564766a63d69dba6322b0fe32e22caad35a7ab9b25fa0939f51c982bfb8659",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T08:35:22.347Z"
+    },
+    "rule-15732": {
+      "learning_id": "rule-15732",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15732,
+      "title": "avoid panicking design-system timer outside tokio time driver",
+      "source_url": "https://github.com/ZSeven-W/openpencil",
+      "source_version": "108718ec",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T08:35:24.840Z"
+    },
+    "candidate_directive-avoid-panicking-design-system-timer-outside-tokio-time-driver": {
+      "item_id": "candidate_directive-avoid-panicking-design-system-timer-outside-tokio-time-driver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3QMZ-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "title": "avoid panicking design-system timer outside tokio time driver",
+      "repository": "ZSeven-W/op-studio",
+      "source_version": "108718ec",
+      "content_hash": "427fdc985d323897fbcff14a3b1b86977ba99f223657ec41db6ede31748619a7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T08:35:25.981Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-quality-verification-intelligence-zseven-w-op-studio-core-in.md",
+      "title": "Quality & Verification Intelligence: ZSeven-W/op-studio Core Invariants",
+      "repository": "ZSeven-W/op-studio",
+      "source_version": "108718ec",
+      "content_hash": "8ec9e4355722c574d796386c06a69513c3566232645d03d5aa3a7dca7d12aaf6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T08:35:26.526Z"
+    },
+    "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver": {
+      "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3Z6K-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "repository": "zseven-w-openpencil-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8e729ed1e1d090c680badbd20cd7ae8043459c706dd2d67e7226e3d63144936b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T08:35:37.053Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
+      "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
+      "repository": "zseven-w-openpencil-learnings",
+      "source_version": "HEAD",
+      "content_hash": "79f569a35e8ac564e7b0206df6696643a605cf9eb51d069976f626f3ca09e176",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T08:35:37.585Z"
     }
   },
   "ai-builder-brain": {

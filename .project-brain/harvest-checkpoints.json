@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T08:06:31.467Z",
+  "last_updated": "2026-12-24T08:35:26.426Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1175,14 +1175,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "b68fbb0991f39fb1dca70ec34a9bfb104b61961f0c96de8a191c36b85669284e",
-      "verified_at": "2026-12-19T11:29:16.335Z",
+      "content_hash": "3de3e6a34894bee8783a3a25f1701aaa37655f34a110c99661770cc1d9edeed1",
+      "verified_at": "2026-12-24T08:35:26.425Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T11:29:16.335Z"
+      "last_updated": "2026-12-24T08:35:26.425Z"
     },
     "openai/gpt-oss-120b": {
       "repository": "openai/gpt-oss-120b",
@@ -6966,14 +6966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openyurtio-openyurt",
-      "content_hash": "d5e14d115f4ef50eab091293dd919293f40997261f9049eeb47b3e780b3a6352",
-      "verified_at": "2026-12-09T07:46:06.179Z",
+      "content_hash": "e42703b2c83ffbffa25430de1a4e3d220d84eb05243ff3af6e37337e735eb9f5",
+      "verified_at": "2026-12-24T08:35:21.830Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:46:06.179Z"
+      "last_updated": "2026-12-24T08:35:21.830Z"
     },
     "slatedb/slatedb": {
       "repository": "slatedb/slatedb",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "68104ed89abd0cfc468ec922a81e1c41f41b6aca2ddc529c0db790d259bd20e0",
-      "verified_at": "2026-12-21T23:05:14.416Z",
+      "content_hash": "1dbb910ca6626dd4c2eec36135c5aabf5c438eec138bb55f3f213e3d61c9ef7b",
+      "verified_at": "2026-12-24T08:35:21.181Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T23:05:14.416Z"
+      "last_updated": "2026-12-24T08:35:21.182Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",
@@ -22971,14 +22971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zseven-w-op-studio",
-      "content_hash": "f80998577def9b5f209eefaf7985067445cfe3df17eb32f0c31985c3e38ed20f",
-      "verified_at": "2026-12-20T14:03:42.455Z",
+      "content_hash": "d041895bf75ba12353dc2334219fb80d8fc994615a28c76cdd359c66458ab696",
+      "verified_at": "2026-12-24T08:35:25.420Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T14:03:42.455Z"
+      "last_updated": "2026-12-24T08:35:25.421Z"
     },
     "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF": {
       "repository": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",

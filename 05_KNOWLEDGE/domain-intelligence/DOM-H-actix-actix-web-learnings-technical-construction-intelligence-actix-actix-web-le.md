@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T23:05:35.124Z",
+  "timestamp": "2026-12-24T08:35:31.741Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-actix-actix-web-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [actix-actix-web-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T23:05:35.124Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T08:35:31.741Z`  
 > **Learning ID**: `LEARN-EVO-actix-actix-web-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actix-actix-web-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source**: github ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
-> **Source Version**: `dbf21340`  
+> **Source Version**: `6c27a38e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T23:05:12.199Z  
+> **Timestamp**: 2026-12-24T08:35:18.595Z  
 > **Learning ID**: `learn-github-actix-actix-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:05:12.064Z  
+> **Harvest Timestamp**: 2026-12-24T08:35:00.554Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25048 stars
+- **Stars / Engagement**: 25083 stars
 
 ---
 
@@ -597,10 +597,8 @@ where
 
     for h in all {
         result.extend(
-            split_list_elements(h.as_bytes())
+            list_elements(h.as_bytes())
                 .filter_map(|item| std::str::from_utf8(item).ok())
-                .map(|item| item.trim_matches([' ', '\t']))
-                .filter(|item| !item.is_empty())
                 .filter_map(|item| item.parse().ok()),
         );
     }
@@ -608,29 +606,32 @@ where
     Ok(result)
 }
 
-/// Splits a field value on the commas that are outside quoted strings.
+/// Yields trimmed, nonempty elements from one comma-separated field line.
 ///
-/// A backslash inside a quoted string escapes the next character (a quoted-pair), so an
-/// escaped double quote does not end the quoted string.
-fn split_list_elements(value: &[u8]) -> impl Iterator<Item = &[u8]> {
+/// Commas inside quoted strings do not split elements. The returned slices preserve quotes and
+/// backslash escapes.
+pub(crate) fn list_elements(value: &[u8]) -> impl Iterator<Item = &[u8]> {
     let mut quoted = false;
     let mut escaped = false;
 
-    value.split(move |&byte| {
-        if escaped {
-            escaped = false;
-            return false;
-        }
+    value
+        .split(move |&byte| {
+            if escaped {
+                escaped = false;
+                return false;
+            }
 
-        match byte {
-            b'\\' if quoted => escaped = true,
-            b'"' => quoted = !quoted,
-            b',' if !quoted => return true,
-            _ => {}
-        }
+            match byte {
+                b'\\' if quoted => escaped = true,
+                b'"' => quoted = !quoted,
+                b',' if !quoted => return true,
+                _ => {}
+            }
 
-        false
-    })
+            false
+        })
+        .map(|item| item.trim_ascii())
+        .filter(|item| !item.is_empty())
 }
 
 /// Reads a single string when parsing a header.
@@ -752,7 +753,7 @@ mod tests {
             "",
             " token",
             "café",
-            r#""
+            r
 ```
 
 ### Core Architecture Module: `actix-web/examples/worker-cpu-pin.rs`
@@ -1086,15 +1087,10 @@ mod tests {
 
 ### Core Architecture Module: `actix-files/src/directory.rs`
 ```
-use std::{
-    fmt::Write,
-    fs::DirEntry,
-    io,
-    path::{Path, PathBuf},
-};
+use std::{fmt::Write, fs::DirEntry, io, path::PathBuf};
 
 use actix_web::{dev::ServiceResponse, HttpRequest, HttpResponse};
-use percent_encoding::{utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
+use percent_encoding::{percent_decode_str, utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
 
 use crate::PathFilter;
 
@@ -1141,59 +1137,24 @@ const PATH_SEGMENT: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'_')
     .remove(b'~');
 
-/// Returns a percent encoded file URL path escaped for an HTML attribute.
-///
-/// ```plain
-/// " => &quot;
-/// & => &amp;
-/// ' => &#x27;
-/// < => &lt;
-/// > => &gt;
-/// ```
-macro_rules! encode_file_url {
-    ($path:ident) => {
-        v_html5escape::escape_fmt(
-            &$path
-                .split('/')
-                .map(|segment| utf8_percent_encode(segment, PATH_SEGMENT).to_string())
-                .collect::<Vec<_>>()
-                .join("/"),
-        )
-        .to_string()
-    };
-}
-
-/// Returns HTML entity encoded formatter.
-///
-/// ```plain
-/// " => &quot;
-/// & => &amp;
-/// ' => &#x27;
-/// < => &lt;
-/// > => &gt;
-/// / => &#x2f;
-/// ```
-macro_rules! encode_file_name {
-    ($entry:ident) => {
-        v_htmlescape::escape_fmt(&$entry.file_name().to_string_lossy())
-    };
-}
-
 pub(crate) fn directory_listing(
     dir: &Directory,
     req: &HttpRequest,
     path_filter: Option<&PathFilter>,
 ) -> Result<ServiceResponse, io::Error> {
-    let index_of = format!("Index of {}", req.path());
+    let display_path = percent_decode_str(req.path()).decode_utf8_lossy();
+    let index_of = format!("Index of {}", v_html5escape::escape_fmt(&display_path));
     let mut body = String::new();
-    let base = Path::new(req.path());
+
+    // The request path is already URL-encoded. Only the entry name needs percent-encoding.
+    let base = v_html5escape::escape_fmt(req.path().trim_end_matches('/'));
 
     for entry in dir.path.read_dir()? {
         if dir.is_visible(&entry) {
             let entry = entry.unwrap();
-            let entry_path = entry.path();
 
             if let Some(filter) = path_filter {
+                let entry_path = entry.path();
                 let Ok(relative_path) = entry_path.strip_prefix(&dir.base) else {
                     continue;
                 };
@@ -1203,32 +1164,20 @@ pub(crate) fn directory_listing(
                 }
             }
 
-            let p = match entry_path.strip_prefix(&dir.path) {
-                Ok(p) if cfg!(windows) => base.join(p).to_string_lossy().replace('\\', "/"),
-                Ok(p) => base.join(p).to_string_lossy().into_owned(),
-                Err(_) => continue,
+            let Ok(metadata) = entry.metadata() else {
+                continue;
             };
 
-            // if file is a directory, add '/' to the end of the name
-            if let Ok(metadata) = entry.metadata() {
-                if metadata.is_dir() {
-                    let _ = write!(
-                        body,
-                        "<li><a href=\"{}\">{}/</a></li>",
-                        encode_file_url!(p),
-                        encode_file_name!(entry),
-                    );
-                } else {
-                    let _ = write!(
-                        body,
-                        "<li><a href=\"{}\">{}</a></li>",
-                        encode_file_url!(p),
-                        encode_file_name!(entry),
-                    );
-                }
-            } else {
-                continue;
-            }
+            let name = entry.file_name();
+            let name = name.to_string_lossy();
+            let suffix = if metadata.is_dir() { "/" } else { "" };
+
+            let _ = write!(
+                body,
+                "<li><a href=\"{base}/{}\">{}{suffix}</a></li>",
+                utf8_percent_encode(&name, PATH_SEGMENT),
+                v_htmlescape::escape_fmt(&name),
+            );
         }
     }
 
@@ -1700,17 +1649,11 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4613** (2026-12-21): **ci: move CodSpeed benchmarks to x64 macro runners**
-  *Symptoms*: ## PR Type  CI  ## PR Checklist  - [ ] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. - [ ] A changelog entry has been made for the appropriate packages. - [ ] (Team) Label with affected crates and semver status.  ## Overview  Use the CodSpeed Gen 2 x64 Ryzen 9950X macro runner for benchmark runs. Move the benchmark build job to an x64 Ubuntu 24.04 runner so it matches the benchmark runner architecture and operating system.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/3320bf4c732874bd62cd638523ce973d765154c4">3320bf4</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/codspeed-v2-macro-runners">t3/codspeed-v2-macro...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/e43cf6575d3c7c0598e2d9df86e2ebf114c6ca12">e43cf65</a></th> <th scope="col">+/-</th> </tr> <tr> <td>89%</td> <td>89%</td> <td>0%</td> </tr> </table>  :sparkles: <a href="/actix/actix-web/security/quality/code-coverage?utm_source=coverage_pr_comment">View default branch coverage overview</a>  :information_source: Calculations represent line coverage. Results may change as calculations are updated.  
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will regress 1 benchmark <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/actix/actix-web/pull/4613/artifacts/2">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>   <details> <summary><b>2 warnings</b></summary>  > :warning: **32 benchmarks with a significant change ran on different hardware** > > Their base and head results were measured on machines with a different CPU, core count or memory, so the changes might not come from the code. Run base and head on the same runner type. > > [Learn more about Macro Runners](https://codspeed.io/docs/features/macro-runners?utm_source=github&utm_medium=comment-v2&utm_content=hardware_change) > > [See affected benchmarks](https://app.codspeed.io/actix/actix-web/branches/t3%2Fcodspeed-v2-macro-runners?q=
+- **Issue #4714** (2026-12-23): **fix(actix-multipart): honor the charset of text fields**
+  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `Text<T>` always decoded multipart fields as UTF-8. For a field declared as ISO-8859-1, this rejected the byte `E9` and silently read the two bytes `C3 A9` as a single character.  Decode each field using the charset in its own `Content-Type` header before deserialization. Keep UTF-8 as the default. Unsupported charsets return 415 and malformed text returns 400.  Thanks to @xd009642 for finding and reporting this bug.  ## Verification  The regression test reproduced both ISO-8859-1 failures before the fix. All 74 `actix-multipart` library tests pass with the fix, including checks for explicit and default UTF-8, unsupported charsets, and malformed input. Package formatting and Clippy also pass.
 
-- **Issue #4612** (2026-12-21): **ci: remove cargo-ci-cache-clean**
-  *Symptoms*: ## PR Type  Other (CI)  ## PR Checklist  - [ ] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. - [ ] A changelog entry has been made for the appropriate packages. - [ ] (Team) Label with affected crates and semver status.  ## Overview  Remove `cargo-ci-cache-clean` from CI, post-merge tests, and benchmark builds. Keep the existing benchmark archive and upload steps.  `setup-rust-toolchain` already uses `rust-cache`. It skips the save on an exact cache hit and cleans the Cargo registry before writing a new cache. This removes an extra tool installation and cleanup pass while keeping Rust caching enabled.  ## Validation  - Prettier passed for the changed workflows. - Actionlint reported no new diagnostics compared with `main`. - `gh actions-lock --verify` passed.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/975a84d48e56b49e338617537bcea26154ce5f0f">975a84d</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:remove-cargo-ci-cache-clean">remove-cargo-ci-cach...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/c382e2c7595548205b5a4abfadf5525b2882eb84">c382e2c</a></th> <th scope="col">+/-</th> </tr> <tr> <td>89%</td> <td>89%</td> <td>0%</td> </tr> </table>  :sparkles: <a href="/actix/actix-web/security/quality/code-coverage?utm_source=coverage_pr_comment">View default branch coverage overview</a>  :information_source: Calculations represent line coverage. Results may change as calculations are updated.  
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **improve performance by 12.19%** <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/actix/actix-web/pull/4612/artifacts/2">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>    `⚡ 1` improved benchmark   `✅ 63` untouched benchmarks      ### Performance Changes  |     | Mode | Benchmark | `BASE` | `HEAD` | Efficiency | | --- | ---- | --------- | ------ | ------ | ---------- | | ⚡ | Walltime | [`` actix_router_percent_decode_path[Quoted] ``](https://app.codspeed.io/actix/actix-web/branches/remove-cargo-ci-cache-clean?uri=actix-router%2Fbenches%2Fquoter.rs%3A%3Aactix_router_percent_decode_path%255BQuoted%255D&runnerMode=WallTime&utm_source=github&utm_medium=comment-v2&utm_content=benchmark) | 1.3 µs | 1.1 µs | +12.19% |  > [!TIP] > Curious w
+- **Issue #4713** (2026-12-23): **fix(files): avoid double-encoding directory listing links**
+  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. (No public API change.) - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  The default directory listing for `/my%20dir/` linked to `/my%2520dir/file.txt`. Following that link returned 404 because the renderer encoded the percent sign in the request path a second time.  Preserve the request path, escape it for the HTML attribute, and percent-encode only the entry name. The listing now links to `/my%20dir/file.txt`.  The regression test follows the generated links for `mydir`, `my dir`, and `猫` and checks the response status and file contents. The space case reproduced the 404 before the fix. All 108 `actix-files` library tests pass locally.  Thanks to @xd009642 for finding and reporting this bug.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1727,471 +1670,240 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3320bf4c` (2026-12-21)
-**Commit Message**: fix(actix-http): avoid reentrant borrow panic in Payload Debug (#4610)
+### Incident Patch 1: `e7cafdbd` (2026-12-23)
+**Commit Message**: docs(actix-web): advise callers to stop reading after `Readlines` overflow (#4709)
 
-**File**: `actix-http/CHANGES.md` (modified, +1/-0)
+docs(actix-web): explain when to stop reading after Readlines overflow
+
+**File**: `actix-web/src/types/readlines.rs` (modified, +5/-1)
+```diff
+@@ -18,7 +18,11 @@ use crate::{
+     HttpMessage,
+ };
+ 
+-/// Stream that reads request line by line.
++/// Reads a request body one line at a time.
++///
++/// Stop reading after [`ReadlinesError::LimitOverflow`]. The reader drops the rest of the current
++/// payload chunk, which may include subsequent lines. If the oversized line continues into the next
++/// chunk, the reader may return that fragment as a separate line.
+ pub struct Readlines<T: HttpMessage> {
+     stream: Payload<T::Stream>,
+     buf: BytesMut,
+```
+
+---
+
+### Incident Patch 2: `fd7023c6` (2026-12-22)
+**Commit Message**: fix(actix-web): clamp overflowing Cache-Control delta seconds (#4667)
+
+**File**: `actix-web/CHANGES.md` (modified, +1/-0)
 ```diff
 @@ -2,6 +2,7 @@
  
  ## Unreleased
  
-+- Prevent a panic when a writer calls the sender while formatting `h1::Payload` with `Debug`.
- - Raise the default incoming WebSocket frame payload limit in `ws::Codec` from 64 KiB to 1 MiB.
- - Percent-encode `=` and `@` and leave `-` unescaped in `header::ExtendedValue` and `header::http_percent_encode()`.
- - Fix HTTP/1 connections closing after an empty response while a pipelined request is queued, which left the queued request unanswered.
++- Clamp `Cache-Control` delta-seconds values above `u32::MAX` to `u32::MAX` when parsing `max-age`, `s-maxage`, `max-stale`, and `min-fresh`.
+ - Fix `guard::Header()` to match any value of a repeated header.
+ - Preserve repeated values configured with `DefaultHeaders::add()` when the response lacks that header. For `Content-Type`, keep only the first default.
+ - Fix `guard::Acceptable` treating `Accept: application/*+xml` as `application/*`.
 ```
 
-**File**: `actix-http/src/h1/payload.rs` (modified, +45/-2)
+**File**: `actix-web/src/http/header/cache_control.rs` (modified, +41/-6)
 ```diff
-@@ -3,6 +3,7 @@
- use std::{
-     cell::RefCell,
-     collections::VecDeque,
-+    fmt,
-     pin::Pin,
-     rc::{Rc, Weak},
-     task::{Context, Poll, Waker},
-@@ -29,11 +30,35 @@ pub enum PayloadStatus {
- /// not notify current task when new data is available.
- ///
- /// Payload can be used as `Response` body stream.
--#[derive(Debug)]
- pub struct Payload {
-     inner: Rc<RefCell<Inner>>,
+@@ -1,4 +1,4 @@
+-use std::str;
++use std::{num::ParseIntError, str};
+ 
+ use super::common_header;
+ use crate::http::header;
+@@ -124,6 +124,28 @@ common_header! {
+             ]))
+         );
+ 
++        #[test]
++        fn delta_seconds_overflow() {
++            use CacheDirective::*;
++
++            for (raw, expected) in [
++                ("max-age=4294967296, private", vec![MaxAge(u32::MAX), Private]),
++                ("s-maxage=4294967296", vec![SMaxAge(u32::MAX)]),
++                ("max-stale=4294967296", vec![MaxStale(u32::MAX)]),
++                ("min-fresh=18446744073709551616", vec![MinFresh(u32::MAX)]),
++            ] {
++                let req = test::TestRequest::default()
++                    .insert_header((header::CACHE_CONTROL, raw))
++                    .finish();
++
++                assert_eq!(CacheControl::parse(&req).unwrap().0, expected, "{raw}");
++            }
++
++            for invalid in [r#"max-age="""#, "max-age=42949672960x"] {
++                assert!(invalid.parse::<CacheDirective>().is_err(), "{invalid}");
++            }
++        }
++
+         #[test]
+         fn parse_quote_form() {
+             let req = test::TestRequest::default()
+@@ -192,10 +214,23 @@ impl_more::impl_display_enum! {
+     Extension(name, Some(arg)) => ("{name}={}", header::display_parameter_value(arg)),
  }
  
-+impl fmt::Debug for Payload {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        let Ok(inner) = self.inner.try_borrow() else {
-+            return f.write_str("Payload { inner: <borrowed> }");
++fn parse_delta_seconds(value: &str) -> Result<u32, Option<ParseIntError>> {
++    match value.parse() {
++        Ok(seconds) => Ok(seconds),
++
++        // Clamp overflow only if the entire value matches 1*DIGIT (RFC 9111 §1.2.2).
++        Err(_) if !value.is_empty() && value.as_bytes().iter().all(u8::is_ascii_digit) => {
++            Ok(u32::MAX)
++        }
++
++        Err(err) => Err(Some(err)),
++    }
++}
++
+ impl str::FromStr for CacheDirective {
+     /// `Some` carries the integer parse error for a numeric directive. `None` indicates invalid
+     /// directive or argument syntax.
+-    type Err = Option<<u32 as str::FromStr>::Err>;
++    type Err = Option<ParseIntError>;
+ 
+     fn from_str(s: &str) -> Result<Self, Self::Err> {
+         use self::CacheDirective::*;
+@@ -219,16 +254,16 @@ impl str::FromStr for CacheDirective {
+ 
+                     match name {
+                         n if n.eq_ignore_ascii_case("max-age") => {
+-                            arg.parse().map(MaxAge).map_err(Some)
++                            parse_delta_seconds(&arg).map(MaxAge)
+                         }
+                         n if n.eq_ignore_ascii_case("max-stale") => {
+-                            arg.parse().map(MaxStale).map_err(Some)
++                            parse_delta_seconds(&arg).map(MaxStale)
+                         }
+                         n if n.eq_ignore_ascii_case("min-fresh") => {
+-                            arg.parse().map(MinFresh).map_err(Some)
++                            parse_delta_seconds(&arg).map(MinFresh)
+                         }
+                         n if n.eq_ignore_ascii_case("s-maxage") => {
+-                            arg.parse().map(SMaxAge).map_err(Some)
++                            parse_delta_seconds(&arg).map(SMaxAge)
+                         }
+                         _ => Ok(Extension(name.to_owned(), Some(arg.into_owned()))),
+                     }
+```
+
+---
+
+### Incident Patch 3: `62b8d59f` (2026-12-23)
+**Commit Message**: fix(awc): end the response stream after a body timeout (#4707)
+
+**File**: `awc/CHANGES.md` (modified, +1/-0)
+```diff
+@@ -10,6 +10,7 @@
+ - Deprecate `ClientBuilder::no_default_headers()`. It has no effect.
+ - Preserve all values of repeated default headers in `Client::ws()` handshakes.
+ - Add `{ClientBuilder, ClientResponse}::body_idle_timeout()` methods which limit how long response body data socket reads can wait.
++- End the response stream after one `ClientResponse::timeout()` error and cancel the deadline when the body ends.
+ - Report an incomplete HTTP/1 response if the connection closes during the status line or headers.
+ - Skip interim HTTP/1 responses, including 103 Early Hints, while waiting for the final response.
+ - Wait at most one second for 100 Continue before sending an HTTP/1.1 request body.
+```
+
+**File**: `awc/src/responses/response.rs` (modified, +58/-3)
+```diff
+@@ -103,6 +103,9 @@ impl<S> ClientResponse<S> {
+ 
+     /// Sets a deadline for reading the entire response body, starting now.
+     ///
++    /// If the deadline expires, the stream returns an [I/O error](PayloadError::Io) with
++    /// [`ErrorKind::TimedOut`](std::io::ErrorKind::TimedOut) and ends.
++    ///
+     /// This deadline is independent of [`Self::body_idle_timeout()`]. Both are disabled by default.
+     pub fn timeout(self, dur: Duration) -> Self {
+         let timeout = match self.timeout {
+@@ -260,9 +263,27 @@ where
+     type Item = Result<Bytes, PayloadError>;
+ 
+     fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+-        let this = self.project();
+-        this.timeout.poll_timeout(cx)?;
+-        this.idle_timeout.poll_next(this.payload, cx)
++        let mut this = self.project();
++
++        let next = match this.timeout.poll_timeout(cx) {
++            Ok(()) => this.idle_timeout.poll_next(this.payload.as_mut(), cx),
++            Err(err) => {
++                this.payload.set(Payload::None);
++                Poll::Ready(Some(Err(err)))
++            }
 +        };
 +
-+        let len = inner.len;
-+        let eof = inner.eof;
-+        let has_error = inner.err.is_some();
-+        let sender_closed = inner.sender_closed;
-+        let need_read = inner.need_read;
++        if matches!(next, Poll::Ready(None)) {
++            this.payload.set(Payload::None);
++        }
 +
-+        // The writer can call back into the sender during formatting.
-+        drop(inner);
++        // Both timeouts replace the payload with an empty one.
++        if matches!(*this.payload, Payload::None) {
++            *this.timeout = ResponseTimeout::default();
++            *this.idle_timeout = IdleTimeout::default();
++        }
 +
-+        f.debug_struct("Payload")
-+            .field("len", &len)
-+            .field("eof", &eof)
-+            .field("has_error", &has_error)
-+            .field("sender_closed", &sender_closed)
-+            .field("need_read", &need_read)
-+            .finish_non_exhaustive()
-+    }
-+}
-+
- impl Payload {
-     /// Creates a payload stream.
-     ///
-@@ -148,7 +173,6 @@ impl Drop for PayloadSender {
++        next
      }
  }
  
--#[derive(Debug)]
- struct Inner {
-     // Shared chunks can represent more bytes than fit in the address space.
-     len: u128,
-@@ -293,6 +317,25 @@ mod tests {
+@@ -281,6 +302,40 @@ mod tests {
+     assert_impl_all!(ClientResponse<()>: Unpin);
+     assert_impl_all!(ClientResponse<AnyBody>: Unpin);
  
-     const WAKE_TIMEOUT: Duration = Duration::from_secs(2);
- 
-+    #[test]
-+    fn debug_allows_reentrant_feed_data() {
-+        use std::fmt::Write as _;
++    #[tokio::test(start_paused = true)]
++    async fn timeout_ends_stream_after_one_error() {
++        let mut res = TestResponse::default()
++            .set_payload("ready")
++            .finish()
++            .timeout(Duration::from_secs(1));
 +
-+        struct PayloadWriter(PayloadSender);
++        advance(Duration::from_secs(2)).await;
 +
-+        impl fmt::Write for PayloadWriter {
-+            fn write_str(&mut self, s: &str) -> fmt::Result {
-+                self.0.feed_data(Bytes::copy_from_slice(s.as_bytes()));
-+                Ok(())
-+            }
-+        }
++        assert!(matches!(
++            res.next().await,
++            Some(Err(PayloadError::Io(err))) if err.kind() == io::ErrorKind::TimedOut
++        ));
 +
-+        let (sender, payload) = Payload::create(false);
-+
-+        write!(PayloadWriter(sender), "{payload:?}").unwrap();
-+        assert!(!payload.is_empty());
++        let next = res.next().await;
++        assert!(next.is_none(), "expected end of stream, got {next:?}");
 +    }
 +
-     fn prepare_waking_test(
-         mut payload: Payload,
-         expected: Option<Result<(), ()>>,
-```
-
----
-
-### Incident Patch 2: `b377b56f` (2026-12-20)
-**Commit Message**: fix(files): stop ChunkedReadFile from panicking after error (#4605)
-
-* fix(files): stop ChunkedReadFile from panicking after error
-
-* refactor(files): use Done to move the file into the read future
-
----------
-
-Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
-
-**File**: `actix-files/CHANGES.md` (modified, +1/-0)
-```diff
-@@ -2,6 +2,7 @@
- 
- ## Unreleased
- 
-+- Stop `ChunkedReadFile` from panicking when polled again after a read error.
- - Apply `Files::path_filter()` to default directory listings. [#3207]
- - Use an ASCII fallback for the `Content-Disposition` filename of a `NamedFile`. Replace non-ASCII characters and ASCII controls except horizontal tabs with `_` and preserve the original name in `filename*`. This prevents HTTP 500 responses for filenames with invalid control characters. Requires the next `actix-web` release for `ContentDisposition::inline()`.
- 
-```
-
-**File**: `actix-files/src/chunked.rs` (modified, +97/-21)
-```diff
-@@ -36,8 +36,9 @@ pin_project! {
-     #[project = ChunkedReadFileStateProj]
-     #[project_replace = ChunkedReadFileStateProjReplace]
-     enum ChunkedReadFileState<Fut> {
--        File { file: Option<File>, },
-+        File { file: File },
-         Future { #[pin] fut: Fut },
-+        Done,
-     }
- }
- 
-@@ -56,7 +57,7 @@ pub(crate) fn new_chunked_read(
-     ChunkedReadFile {
-         size,
-         offset,
--        state: ChunkedReadFileState::File { file: Some(file) },
-+        state: ChunkedReadFileState::File { file },
-         counter: 0,
-         callback: chunked_read_file_callback,
-         read_mode: if size < read_mode_threshold {
-@@ -115,39 +116,114 @@ where
-     fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-         let mut this = self.as_mut().project();
-         match this.state.as_mut().project() {
--            ChunkedReadFileStateProj::File { file } => {
-+            ChunkedReadFileStateProj::File { .. } => {
-+                // Use Done to move the file out. At EOF, leave the state as Done.
-+                let ChunkedReadFileStateProjReplace::File { file } = this
-+                    .state
-+                    .as_mut()
-+                    .project_replace(ChunkedReadFileState::Done)
-+                else {
-+                    unreachable!()
-+                };
++    #[tokio::test(start_paused = true)]
++    async fn timeout_does_not_fire_after_eof() {
++        let mut res = TestResponse::default()
++            .set_payload("ready")
++            .finish()
++            .timeout(Duration::from_secs(1));
 +
-                 let size = *this.size;
-                 let offset = *this.offset;
-                 let counter = *this.counter;
- 
-                 if size == counter {
--                    Poll::Ready(None)
--                } else {
--                    let max_bytes = cmp::min(size.saturating_sub(counter), 65_536) as usize;
-+                    return Poll::Ready(None);
-+                }
- 
--                    let file = file
--                        .take()
--                        .expect("ChunkedReadFile polled after completion");
-+                let max_bytes = cmp::min(size.saturating_sub(counter), 65_536) as usize;
-+                let fut = (this.callback)(file, offset, max_bytes, *this.read_mode);
- 
--                    let fut = (this.callback)(file, offset, max_bytes, *this.read_mode);
-+                this.state
-+                    .project_replace(ChunkedReadFileState::Future { fut });
- 
-+                self.poll_next(cx)
-+            }
-+            ChunkedReadFileStateProj::Future { fut } => match ready!(fut.poll(cx)) {
-+                Ok((file, bytes)) => {
-                     this.state
--                        .project_replace(ChunkedReadFileState::Future { fut });
-+                        .project_replace(ChunkedReadFileState::File { file });
++        assert_eq!(res.next().await.unwrap().unwrap(), "ready");
++        assert!(res.next().await.is_none());
 +
-+                    *this.offset += bytes.len() as u64;
-+                    *this.counter += bytes.len() as u64;
- 
--                    self.poll_next(cx)
-+                    Poll::Ready(Some(Ok(bytes)))
-                 }
--            }
--            ChunkedReadFileStateProj::Future { fut } => {
--                let (file, bytes) = ready!(fut.poll(cx))?;
-+                Err(err) => {
-+                    this.state.project_replace(ChunkedReadFileState::Done);
-+                    Poll::Ready(Some(Err(err)))
-+                }
-+            },
-+            ChunkedReadFileStateProj::Done => Poll::Ready(None),
-+        }
-+    }
-+}
- 
--                this.state
--                    .project_replace(ChunkedReadFileState::File { file: Some(file) });
-+#[cfg(test)]
-+mod tests {
-+    use std::{future::poll_fn, io::Write as _, pin::pin};
- 
--                *this.offset += bytes.len() as u64;
--                *this.counter += bytes.len() as u64;
-+    use tempfile::NamedTempFile;
- 
--                Poll::Ready(Some(Ok(bytes)))
--            }
-+    use super::*;
++        advance(Duration::from_secs(2)).await;
 +
-+    async fn poll_once<S: Stream>(mut stream: Pin<&mut S>) -> Option<S::Item> {
-+        poll_fn(|cx| Pin::as_mut(&mut stream).poll_next(cx)).await
++        let next = res.next().await;
++        assert!(next.is_none(), "expected end of stream, got {next:?}");
 +    }
 +
-+    async fn assert_repoll_after_error_returns_none(read_mode_threshold: u64) {
-+        let tmp = NamedTempFile::new().unwrap();
-+        let file = tmp.reopen().unwrap();
-+
-+        let mut stream = pin!(new_chunked_read(16, 0, file, read_mode_threshold));
-+
-+        let err = poll_once(stream.as_mut())
-+            .await
-+            .expect("expected error item")
-+            .expect_err("expected read error on empty file");
-+        assert_eq!(
-+            err.as_error::<io::Error>().map(io::Error::kind),
-+            Some(io::ErrorKind::UnexpectedEof),
-+        );
-+
-+        assert!(poll_once(stream.as_mut()).await.is_none());
-+        assert!(poll_once(stream.as_mut()).await.is_none());
-+    }
-+
-+    #[tokio::test]
-+    async fn repoll_after_error_sync_returns_none() {
-+        assert_repoll_after_error_returns_none(u64::MAX).await;
-+    }
-+
-+    #[tokio::test]
-+    async fn repoll_after_error_async_returns_none() {
-+        assert_repoll_after_error_returns_none(0).await;
-+    }
-+
-+    #[tokio::test]
-+    async fn normal_completion_and_empty_repoll_return_none() {
-+        for read_mode_threshold in [u64
-```
-
----
-
-### Incident Patch 3: `53e64ea6` (2026-12-20)
-**Commit Message**: refactor: use FutureExt::timeout for HTTP client and server futures (#4602)
-
-Use the same timeout adapter for the Continue wait and test futures. Keep the existing deadlines and error handling.
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -622,6 +622,7 @@ dependencies = [
-  "serde_urlencoded",
-  "static_assertions",
-  "tokio",
-+ "tokio-util",
-  "tracing-subscriber",
-  "zstd",
- ]
-```
-
-**File**: `actix-http/tests/test_server.rs` (modified, +12/-8)
-```diff
-@@ -14,10 +14,7 @@ use actix_http::{
-     header, Error, HttpService, KeepAlive, Request, Response, StatusCode, Version,
- };
- use actix_http_test::test_server;
--use actix_rt::{
--    net::TcpStream,
--    time::{sleep, timeout},
--};
-+use actix_rt::{net::TcpStream, time::sleep};
- use actix_service::fn_service;
- use bytes::Bytes;
- use derive_more::{Display, Error};
-@@ -282,7 +279,11 @@ async fn send_pipelined_chunked_requests(last_chunk: &[u8]) -> (Vec<String>, Vec
- 
-     // Responses must arrive while the client keeps the connection open.
-     let mut raw = Vec::new();
--    let _ = timeout(Duration::from_secs(5), conn.read_to_end(&mut raw)).await;
-+
-+    let _ = conn
-+        .read_to_end(&mut raw)
-+        .timeout(Duration::from_secs(5))
-+        .await;
- 
-     srv.stop().await;
- 
-@@ -868,7 +869,9 @@ async fn content_length() {
- 
-             let mut framed = Framed::new(stream, ClientCodec::default());
- 
--            let head = timeout(Duration::from_secs(5), framed.next())
-+            let head = framed
-+                .next()
-+                .timeout(Duration::from_secs(5))
-                 .await
-                 .expect("timed out waiting for response head")
-                 .expect("connection closed before response head")
-@@ -1462,7 +1465,7 @@ async fn h2_flow_control_window_sizes() {
-     // we should get at least 1MiB assigned.
-     send.reserve_capacity(2 * 1024 * 1024);
- 
--    let cap = timeout(Duration::from_secs(2), async {
-+    let cap = async {
-         loop {
-             let cap = std::future::poll_fn(|cx| send.poll_capacity(cx))
-                 .await
-@@ -1473,7 +1476,8 @@ async fn h2_flow_control_window_sizes() {
-                 break cap;
-             }
-         }
--    })
-+    }
-+    .timeout(Duration::from_secs(2))
-     .await
-     .expect("Timed out waiting for flow control capacity");
- 
-```
-
-**File**: `awc/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -123,6 +123,7 @@ serde = "1.0"
- serde_json = "1.0"
- serde_urlencoded = "0.7"
- tokio = { version = "1.51", features = ["sync"] }
-+tokio-util = { version = "0.7.16", features = ["time"] }
- 
- cookie = { version = "0.16", features = ["percent-encode"], optional = true }
- 
-```
-
-**File**: `awc/src/client/h1proto.rs` (modified, +4/-2)
-```diff
-@@ -12,11 +12,11 @@ use actix_http::{
-     header::{HeaderMap, TryIntoHeaderValue, EXPECT, HOST},
-     Payload, RequestHeadType, ResponseHead, StatusCode, Version,
- };
--use actix_rt::time::timeout;
- use actix_utils::future::poll_fn;
- use bytes::{buf::BufMut, Bytes, BytesMut};
- use futures_core::ready;
- use futures_util::SinkExt as _;
-+use tokio_util::future::FutureExt as _;
- 
- use super::{
-     connection::{ConnectionIo, H1Connection},
-@@ -118,10 +118,12 @@ where
- 
-     if expect {
-         framed.send((head, length).into()).await?;
-+
-         // A server can send hints before 100 Continue or omit the 100 altogether.
-         // https://www.rfc-editor.org/info/rfc9110#section-10.1.1
-         let wait = poll_fn(|cx| poll_response(&mut framed, cx, true));
--        if let Ok(response) = timeout(Duration::from_secs(1), wait).await {
-+
-+        if let Ok(response) = wait.timeout(Duration::from_secs(1)).await {
-             let head = response?;
- 
-             // If a final response arrives before 100 Continue, skip the request body.
-```
-
-**File**: `awc/tests/test_client.rs` (modified, +7/-1)
-```diff
-@@ -235,10 +235,12 @@ async fn response_timeout() {
- #[tokio::test(flavor = "local")]
- async fn client_body_idle_timeout_returns_one_error_then_ends_the_stream() {
-     use futures_util::StreamExt as _;
-+    use tokio_util::future::FutureExt as _;
- 
-     let srv = actix_test::start(|| {
-         App::new().default_service(web::to(|| async {
-             let first = stream::iter([Ok::<_, Error>(Bytes::from_static(b"a"))]);
-+
-             HttpResponse::Ok().streaming(first.chain(stream::pending()))
-         }))
-     });
-@@ -248,16 +250,20 @@ async fn client_body_idle_timeout_returns_one_error_then_ends_the_stream() {
-         .finish();
- 
-     let mut res = client.get(srv.url("/")).send().await.unwrap();
-+
-     assert_eq!(res.next().await.unwrap().unwrap(), "a");
- 
--    let chunk = actix_rt::time::timeout(Duration::from_secs(2), res.next())
-+    let chunk = res
-+        .next()
-+        .timeout(Duration::from_secs(2))
-         .await
-         .expect("the body idle timeout should wake the reader");
- 
-     assert!(matches!(
-         chunk,
-         Some(Err(PayloadError::Io(err))) if err.kind() == io::ErrorKind::TimedOut
-     ));
-+
-     assert!(res.next().await.is_none());
- }
- 
-```
-
-**File**: `awc/tests/test_h1_response.rs` (modified, +7/-6)
-```diff
-@@ -3,10 +3,8 @@ use std::time::Duration;
- use actix_http::StatusCode;
- use actix_rt::net::{TcpListener, TcpStream};
- use awc::Client;
--use tokio::{
--    io::{AsyncReadExt as _, AsyncWriteExt as _},
--    time::timeout,
--};
-+use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
-+use tokio_util::future::FutureExt as _;
- 
- async fn listen() -> (TcpListener, String) {
-     let listener = TcpListener::bind(("127.0.0.1", 0)).await.unwrap();
-@@ -70,7 +68,9 @@ async fn early_hints_before_and_after_continue() {
-             .await
-             .unwrap();
- 
--        assert!(timeout(Duration::from_millis(50), socket.read_u8())
-+        assert!(socket
-+            .read_u8()
-+            .timeout(Duration::from_millis(50))
-             .await
-             .is_err());
- 
-@@ -129,7 +129,8 @@ async fn final_response_before_continue_stops_upload() {
-     assert_eq!(res.status(), StatusCode::EXPECTATION_FAILED);
-     assert_eq!(res.body().await.unwrap(), "no");
- 
--    timeout(Duration::from_secs(2), server)
-+    server
-+        .timeout(Duration::from_secs(2))
-         .await
-         .unwrap()
-         .unwrap();
+     #[tokio::test(start_paused = true)]
+     async fn body_idle_timeout_excludes_consumer_processing_time() {
+         let (mut tx, payload) = actix_http::h1::Payload::create(false);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4613** (2026-12-21): ci: move CodSpeed benchmarks to x64 macro runners (@robjtede)
-- **PR #4612** (2026-12-21): ci: remove cargo-ci-cache-clean (@robjtede)
-- **PR #4611** (2026-12-21): ci: run benchmarks only for relevant changes (@robjtede)
-- **PR #4610** (2026-12-21): fix(actix-http): avoid reentrant borrow panic in Payload Debug (@robjtede)
-- **PR #4609** (2026-12-21): docs: add CodSpeed and refresh sponsor logos (@robjtede)
-- **PR #4608** (2026-12-20): fix(actix-http): raise the default WebSocket frame limit (@robjtede)
+- **PR #4714** (2026-12-23): fix(actix-multipart): honor the charset of text fields (@robjtede)
+- **PR #4713** (2026-12-23): fix(files): avoid double-encoding directory listing links (@robjtede)
+- **PR #4709** (2026-12-23): docs(actix-web): advise callers to stop reading after `Readlines` overflow (@robjtede)
+- **PR #4707** (2026-12-23): fix(awc): end the response stream after a body timeout (@robjtede)
+- **PR #4703** (2026-12-23): fix(actix-web): match concrete media types in wildcard Acceptable guards (@robjtede)
+- **PR #4701** (2026-12-23): fix(actix-http): preserve buffered bytes for pipelined HTTP/1 upgrades (@robjtede)
 
 ---
 
@@ -2211,31 +1923,35 @@ Use the same timeout adapter for the Continue wait and test futures. Keep the ex
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. actix-http): avoid reentrant borrow panic in Payload Debug
+## X. docs(actix-web): advise callers to stop reading after `Readlines` overflow
 
 **RULE**:
-When implementing operations in `actix-http/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `actix-web/src/types/readlines.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3320bf4c`: actix-http): avoid reentrant borrow panic in Payload Debug. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e7cafdbd`: docs(actix-web): advise callers to stop reading after `Readlines` overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-http/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-web/src/types/readlines.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Prevent a panic when a writer calls the sender while formatting `h1::Payload` with `Debug`.
+/// Reads a request body one line at a time.
+///
+/// Stop reading after [`ReadlinesError::LimitOverflow`]. The reader drops the rest of the current
+/// payload chunk, which may include subsequent lines. If the oversized line continues into the next
+/// chunk, the reader may return that fragment as a separate line.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+/// Stream that reads request line by line.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3320bf4c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e7cafdbd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

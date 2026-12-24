@@ -21532,3 +21532,7 @@
 | `CYCLE-20261224-9R3O` | `2026-12-24T07:44:07.284Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15728` | Yes (`5f2bf9e3...`) |
 | `CYCLE-20261224-VGYY` | `2026-12-24T08:01:00.586Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`ff193b67...`) |
 | `CYCLE-20261224-2K9M` | `2026-12-24T08:06:31.450Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15729` | Yes (`4a7f7328...`) |
+| `CYCLE-20261224-3MX4` | `2026-12-24T08:35:21.160Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15730` | Yes (`1dbb910c...`) |
+| `CYCLE-20261224-3NF4` | `2026-12-24T08:35:21.808Z` | `openyurtio/openyurt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15731` | Yes (`e42703b2...`) |
+| `CYCLE-20261224-3Q6V` | `2026-12-24T08:35:25.399Z` | `ZSeven-W/op-studio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15732` | Yes (`d041895b...`) |
+| `CYCLE-20261224-3QX7` | `2026-12-24T08:35:26.347Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`3de3e6a3...`) |

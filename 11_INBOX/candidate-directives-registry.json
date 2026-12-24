@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T08:06:41.783Z",
+  "last_updated": "2026-12-24T08:35:37.053Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185826,6 +185826,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2E271E-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-3VAQ",
+      "directive_title": "docs(actix-web): advise callers to stop reading after `Readlines` overflow",
+      "source_repo": "actix-actix-web-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3VAQ-docs-actix-web-advise-callers-to-stop-reading-after-readlines-overflow.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3NU1",
+      "directive_title": "honor --yurthub-binary-url on edge and cloud joins",
+      "source_repo": "openyurtio/openyurt",
+      "source_commit": "3d1c0e64",
+      "staged_file": "11_INBOX/candidate-directives/CD-3NU1-honor-yurthub-binary-url-on-edge-and-cloud-joins.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3QMZ",
+      "directive_title": "avoid panicking design-system timer outside tokio time driver",
+      "source_repo": "ZSeven-W/op-studio",
+      "source_commit": "108718ec",
+      "staged_file": "11_INBOX/candidate-directives/CD-3QMZ-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-99486A",
+      "directive_title": "docs(actix-web): advise callers to stop reading after `Readlines` overflow",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "actix-actix-web",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-99486A-docs-actix-web-advise-callers-to-stop-re.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-3Z6K",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "source_repo": "zseven-w-openpencil-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3Z6K-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "K"
     }
   ]
 }
