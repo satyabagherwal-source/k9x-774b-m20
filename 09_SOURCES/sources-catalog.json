@@ -1255,8 +1255,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-base-en-v1.5",
     "sourceVersion": "hf-baai-bge-base-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "15e37e18cd70b59b24cdcb3da43e4ef49f9775c9936f7ba5bb821ec4d6abf97b",
-    "lastHarvestedAt": "2026-12-19T19:48:35.816Z",
+    "contentHash": "24cacb2406c0918da03ae0c4bb143579c4dce03ea164e2c2b91debe6472fe7a1",
+    "lastHarvestedAt": "2026-12-24T18:16:07.850Z",
     "learningId": "learn-huggingface-baai-bge-base-en-v1-5"
   },
   "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "4610f1c1",
+    "sourceVersion": "ed7c5a25",
     "license": "MIT",
-    "contentHash": "f53d30ea086f1c38081e4b1e68e03d3ffbced4d5d576dbf1da8e403e811cc321",
-    "lastHarvestedAt": "2026-12-24T01:38:12.440Z",
+    "contentHash": "c8fe6f62e97e4399c69d9dd34d03ff1a2bcf26d9b3a33fe0f6edc7d360ab850b",
+    "lastHarvestedAt": "2026-12-24T18:16:20.605Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "5a23cb27",
+    "sourceVersion": "0625b642",
     "license": "Apache-2.0",
-    "contentHash": "c8e757433bba0d1e49dd7fe2c389ce4d3381866d1d3418dc69060f0b6b64c7cc",
-    "lastHarvestedAt": "2026-12-23T10:36:10.933Z",
+    "contentHash": "9c48830647dd5f27a788448fd0a2d5ece7601875589a516680cf7c007aea9ecb",
+    "lastHarvestedAt": "2026-12-24T18:16:18.450Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -6693,10 +6693,10 @@
     "repository": "sqldelight/sqldelight",
     "platform": "github",
     "sourceUrl": "https://github.com/sqldelight/sqldelight",
-    "sourceVersion": "520a0604",
+    "sourceVersion": "20a8d09f",
     "license": "Apache-2.0",
-    "contentHash": "689c01efaf9fe76280128b47077b8f948652a55c5bc62cc37561d7dbab202b92",
-    "lastHarvestedAt": "2026-12-20T21:28:21.074Z",
+    "contentHash": "427ad75cd3f56cd143175f3d3a29234bba5eea708283232f2aed354b7fb07751",
+    "lastHarvestedAt": "2026-12-24T18:16:16.355Z",
     "learningId": "learn-github-sqldelight-sqldelight"
   },
   "kubernetes-sigs-aws-load-balancer-controller": {

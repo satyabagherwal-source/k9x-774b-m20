@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T18:03:14.208Z",
+  "last_updated": "2026-12-24T18:16:28.175Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187009,6 +187009,46 @@
       "source_repo": "lysine-dev-okio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-74DCFD-parallelize-test-execution-and-build-tas.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-UYHA",
+      "directive_title": "build(deps): bump the github-dependencies group across 1 directory with 9 update",
+      "source_repo": "rook-rook-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UYHA-build-deps-bump-the-github-dependencies-group-across-1-directory-with-9-update.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-USY6",
+      "directive_title": "remove the signal flags from the identify page",
+      "source_repo": "bee-san/Ciphey",
+      "source_commit": "ed7c5a25",
+      "staged_file": "11_INBOX/candidate-directives/CD-USY6-remove-the-signal-flags-from-the-identify-page.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F81644",
+      "directive_title": "Forensic Learning Record (Deep Inspection): sqldelight/sqldelight",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sqldelight-sqldelight",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F81644-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-8B1380",
+      "directive_title": "build(deps): bump the github-dependencies group across 1 directory with 9 update",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rook-rook",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8B1380-build-deps-bump-the-github-dependencies-.md",
       "staged_date": "2026-12-24"
     }
   ]

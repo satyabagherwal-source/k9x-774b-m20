@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T18:03:14.557Z",
-  "total_records": 4739,
+  "last_updated": "2026-12-24T18:16:28.535Z",
+  "total_records": 4741,
   "domains": {
     "A": {
       "total": 60,
@@ -4321,7 +4321,7 @@
       ]
     },
     "K": {
-      "total": 393,
+      "total": 395,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4715,7 +4715,9 @@
         "domain_intelligence-quality-verification-intelligence-openziti-zrok-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-core-invariants",
         "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
-        "DOM-K-84AB6111"
+        "DOM-K-84AB6111",
+        "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-learnings-core-invariant"
       ]
     },
     "L": {
@@ -12579,8 +12581,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "74235a658be2db9e827c7a5d433aa4d2223b6011402104513fb27c3de66905fb",
-      "created_at": "2026-12-23T10:36:11.917Z"
+      "content_hash": "e00437ead8dc24e5eb8c8e3420eb3eb60c173afbec333ade104d276dcf23d313",
+      "created_at": "2026-12-24T18:16:19.292Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -18433,8 +18435,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-base-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-research-knowledge-intelligence-baai-bge-base-en-v1-5-c.md",
       "repository": "BAAI/bge-base-en-v1.5",
-      "content_hash": "db3099fadd3fdc86c2c0ec0acf27784bc67e05b5d0218e8e9010f733bc9dcdcb",
-      "created_at": "2026-12-19T19:48:36.279Z"
+      "content_hash": "03e63338399399fe94ff183bd42c87b309ce95b25cee8ada6eba72927d991758",
+      "created_at": "2026-12-24T18:16:08.244Z"
     },
     "DOM-D-641F7D27": {
       "record_id": "DOM-D-641F7D27",
@@ -18484,8 +18486,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-base-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-b.md",
       "repository": "hf-baai-bge-base-en-v1.5-learnings",
-      "content_hash": "240700736824ef9cec47d61367dfc577615a176a063563a6cb40760ecf74b9ca",
-      "created_at": "2026-12-19T19:48:48.092Z"
+      "content_hash": "272d4856afadef2712565c302612f65dccaea7b9cc1778aa7513bd80f6e5eedb",
+      "created_at": "2026-12-24T18:16:25.260Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants",
@@ -22160,8 +22162,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "82f1974fa1a133c95351517c6b453bec2fc6813d0a1546739874019f8c71cc4d",
-      "created_at": "2026-12-23T10:36:19.180Z"
+      "content_hash": "d95a7166cbfde1637c696c99420e15289d6aa2cdf1df3c4ba31cbd2cc1ed1e8e",
+      "created_at": "2026-12-24T18:16:28.535Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",
@@ -82640,8 +82642,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "9ccd4372f7669093fd4e96e40c39a32213f5ae7941901b9bc412b0e5ad793800",
-      "created_at": "2026-12-24T01:38:13.372Z"
+      "content_hash": "118469b26048818b9caaaf8abe671b8fcde3c5e66c2aef54f7cacafc7db78dd0",
+      "created_at": "2026-12-24T18:16:21.363Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -86122,6 +86124,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-24T17:34:42.183Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: sqldelight/sqldelight Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sqldelight-sqldelight-quality-verification-intelligence-sqldelight-sqldelight-co.md",
+      "repository": "sqldelight/sqldelight",
+      "content_hash": "392e710f2379d401cd6578c16508b73c50d19bc8e3b8312e168889b8aa14f1cb",
+      "created_at": "2026-12-24T18:16:16.776Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-learnings-core-invariant": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-learnings-core-invariant",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: sqldelight-sqldelight-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sqldelight-sqldelight-learnings-quality-verification-intelligence-sqldelight-sql.md",
+      "repository": "sqldelight-sqldelight-learnings",
+      "content_hash": "e797fb2dcd1ad9c0528effa85fbf504835f6e6abd2255ac83bf179561e2a1d23",
+      "created_at": "2026-12-24T18:16:26.466Z"
     }
   }
 }

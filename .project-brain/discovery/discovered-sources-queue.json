@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T18:03:13.658Z",
+  "updated_at": "2026-12-24T18:16:27.594Z",
   "stats": {
-    "total_discovered": 22539,
-    "approved_pending_harvest": 21439,
+    "total_discovered": 22540,
+    "approved_pending_harvest": 21440,
     "harvested_count": 0,
     "rejected_count": 1100,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21375,
+      "COMMUNITY_AND_EXPERT": 21376,
       "OFFICIAL_DOCUMENTATION": 685,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -488190,6 +488190,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lysine-dev-okio-learnings.md",
         "fileName": "lysine-dev-okio-learnings.md"
+      }
+    },
+    "SRC-6B52908865AA": {
+      "id": "SRC-6B52908865AA",
+      "url": "https://github.com/prometheus-operator/prometheus-operator",
+      "title": "https://github.com/prometheus-operator/prometheus-operator",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T18:16:27.594Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
+        "fileName": "rook-rook-learnings.md"
       }
     }
   }

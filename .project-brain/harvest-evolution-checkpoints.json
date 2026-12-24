@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T18:03:15.269Z",
+  "last_updated": "2026-12-24T18:16:29.413Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T16:54:50.825Z",
@@ -133,7 +133,7 @@
       "staged_for_review": 0
     },
     "rook-rook-learnings.md": {
-      "processed_at": "2026-12-23T10:36:17.113Z",
+      "processed_at": "2026-12-24T18:16:26.859Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -173,7 +173,7 @@
       "staged_for_review": 1
     },
     "sqldelight-sqldelight-learnings.md": {
-      "processed_at": "2026-12-20T21:28:25.657Z",
+      "processed_at": "2026-12-24T18:16:25.648Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2603,7 +2603,7 @@
       "staged_for_review": 1
     },
     "hf-baai-bge-base-en-v1.5-learnings.md": {
-      "processed_at": "2026-12-19T19:48:47.609Z",
+      "processed_at": "2026-12-24T18:16:24.796Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5293,7 +5293,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13500,
+  "total_dossiers_evaluated": 13503,
   "total_canonical_promoted": 1195,
-  "total_staged_for_review": 9959
+  "total_staged_for_review": 9961
 }

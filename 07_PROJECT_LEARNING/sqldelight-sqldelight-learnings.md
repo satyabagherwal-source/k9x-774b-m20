@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md`  
 > **Source**: github ([https://github.com/sqldelight/sqldelight](https://github.com/sqldelight/sqldelight))  
-> **Source Version**: `520a0604`  
+> **Source Version**: `20a8d09f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T21:28:19.627Z  
+> **Timestamp**: 2026-12-24T18:16:15.388Z  
 > **Learning ID**: `learn-github-sqldelight-sqldelight`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqldelight/sqldelight](https://github.com/sqldelight/sqldelight))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T21:28:14.522Z  
+> **Harvest Timestamp**: 2026-12-24T18:16:15.384Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -509,51 +509,558 @@ expect fun createDefaultWebWorkerDriver(): SqlDriver
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `520a0604` (2026-12-20)
-**Commit Message**: Update agp to v9.5.3 (#6423)
+### Incident Patch 1: `20a8d09f` (2026-12-22)
+**Commit Message**: Get rid of Burst (#6425)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+We're getting rid of Cash App Burst everywhere, and lo and behold we still had our old Square Burst. That's long-been deprecated, so replace with its successor Test Parameter Injector by Google.
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `gradle/libs.versions.toml` (modified, +0/-1)
 ```diff
-@@ -9,7 +9,7 @@ sqliter = "1.3.3"
- sqljs = "1.8.0"
- paging = "3.4.2"
- ktlint = "1.7.1"
--agp = "9.4.1"
-+agp = "9.5.3"
- compileSdk = "35"
- minSdk = "23"
- sqlPsi = "0.8.1"
+@@ -80,7 +80,6 @@ sqliter = { module = "co.touchlab:sqliter-driver", version.ref = "sqliter" }
+ stately-concurrency = { module = "co.touchlab:stately-concurrency", version = "2.1.0" }
+ 
+ testhelp = { module = "co.touchlab:testhelp", version = "0.6.13" }
+-burst = { module = "com.squareup.burst:burst-junit4", version = "1.2.0" }
+ testParameterInjector = { module = "com.google.testparameterinjector:test-parameter-injector", version = "1.25" }
+ 
+ r2dbc = { module = "io.r2dbc:r2dbc-spi", version = "1.0.0.RELEASE" }
+```
+
+**File**: `sqldelight-compiler/build.gradle` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ dependencies {
+     targetConfiguration = "shadow"
+   }
+ 
+-  testImplementation libs.burst
++  testImplementation libs.testParameterInjector
+   testImplementation libs.sqliteJdbc
+   testImplementation(projects.sqldelightCompiler.environment) {
+     targetConfiguration = "shadow"
+```
+
+**File**: `sqldelight-compiler/src/test/kotlin/app/cash/sqldelight/core/queries/ExpressionTest.kt` (modified, +16/-15)
+```diff
+@@ -11,7 +11,8 @@ import app.cash.sqldelight.core.test.fileContents
+ import app.cash.sqldelight.dialects.sqlite_3_18.SqliteDialect
+ import app.cash.sqldelight.test.util.FixtureCompiler
+ import com.google.common.truth.Truth.assertThat
+-import com.squareup.burst.BurstJUnit4
++import com.google.testing.junit.testparameterinjector.TestParameter
++import com.google.testing.junit.testparameterinjector.TestParameterInjector
+ import com.squareup.kotlinpoet.BOOLEAN
+ import com.squareup.kotlinpoet.ClassName
+ import com.squareup.kotlinpoet.DOUBLE
+@@ -26,7 +27,7 @@ import org.junit.Test
+ import org.junit.rules.TemporaryFolder
+ import org.junit.runner.RunWith
+ 
+-@RunWith(BurstJUnit4::class)
++@RunWith(TestParameterInjector::class)
+ class ExpressionTest {
+   @get:Rule val tempFolder = TemporaryFolder()
+ 
+@@ -900,7 +901,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `coalesce returns the kotlin type for given homogeneous argument types`(dialect: TestDialect) {
++  @Test fun `coalesce returns the kotlin type for given homogeneous argument types`(@TestParameter dialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       """
+       |import com.example.Foo;
+@@ -930,7 +931,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `coalesce returns the dialect type for given heterogeneous argument types`(dialect: TestDialect) {
++  @Test fun `coalesce returns the dialect type for given heterogeneous argument types`(@TestParameter dialect: TestDialect) {
+     val dialectTextType = when {
+       dialect.dialect.isSqlite -> "TEXT"
+       else -> "VARCHAR(1)"
+@@ -979,7 +980,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `max takes the proper type`(dialect: TestDialect) {
++  @Test fun `max takes the proper type`(@TestParameter dialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       """
+       |CREATE TABLE test (
+@@ -1017,7 +1018,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `max returns the kotlin type for given homogeneous argument types`(dialect: TestDialect) {
++  @Test fun `max returns the kotlin type for given homogeneous argument types`(@TestParameter dialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       """
+       |import com.example.Foo;
+@@ -1043,7 +1044,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `max returns the dialect type for given heterogeneous argument types`(dialect: TestDialect) {
++  @Test fun `max returns the dialect type for given heterogeneous argument types`(@TestParameter dialect: TestDialect) {
+     val dialectTextType = when {
+       dialect.dialect.isSqlite -> "TEXT"
+       else -> "VARCHAR(1)"
+@@ -1087,7 +1088,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `greatest returns the kotlin type for given homogeneous argument types`(dialect: TestDialect) {
++  @Test fun `greatest returns the kotlin type for given homogeneous argument types`(@TestParameter dialect: TestDialect) {
+     assumeFalse(dialect.dialect.isSqlite)
+     val file = FixtureCompiler.parseSql(
+       """
+@@ -1114,7 +1115,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `greatest returns the dialect type for given heterogeneous argument types`(dialect: TestDialect) {
++  @Test fun `greatest returns the dialect type for given heterogeneous argument types`(@TestParameter dialect: TestDialect) {
+     assumeFalse(dialect.dialect.isSqlite)
+     val file = FixtureCompiler.parseSql(
+       """
+@@ -1213,7 +1214,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `min returns the kotlin type for given homogeneous argument types`(dialect: TestDialect) {
++  @Test fun `min returns the kotlin type for given homogeneous argument types`(@TestParameter dialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       """
+       |import com.example.Foo;
+@@ -1239,7 +1240,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `min returns the dialect type for given heterogeneous argument types`(dialect: TestDialect) {
++  @Test fun `min returns the dialect type for given heterogeneous argument types`(@TestParameter dialect: TestDialect) {
+     val dialectTextType = when {
+       dialect.dialect.isSqlite -> "TEXT"
+       else -> "VARCHAR(1)"
+@@ -1283,7 +1284,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `least returns the kotlin type for given homogeneous argument types`(dialect: TestDialect) {
++  @Test fun `least returns the kotlin type for given homogeneous argument types`(@TestParameter dialect: TestDialect) {
+     assumeFalse(dialect.dialect.isSqlite)
+     val file = FixtureCompiler.parseSql(
+       """
+@@ -1310,7 +1311,7 @@ class ExpressionTest {
+     ).inOrder()
+   }
+ 
+-  @Test fun `least returns the dialect type for given heterogeneous argument types`(dialect: TestDialect) {
++  @Test fun `least returns the dialect type for given heterogeneous argument types`(@TestParameter dialect: TestDialect) {
+     assumeFalse(dialect.dialect.isSqlite)
+     val file = 
+```
+
+**File**: `sqldelight-compiler/src/test/kotlin/app/cash/sqldelight/core/queries/JavadocTest.kt` (modified, +11/-10)
+```diff
+@@ -11,17 +11,18 @@ import app.cash.sqldelight.core.test.fileContents
+ import app.cash.sqldelight.test.util.FixtureCompiler
+ import app.cash.sqldelight.test.util.withUnderscores
+ import com.google.common.truth.Truth.assertThat
+-import com.squareup.burst.BurstJUnit4
++import com.google.testing.junit.testparameterinjector.TestParameter
++import com.google.testing.junit.testparameterinjector.TestParameterInjector
+ import org.junit.Rule
+ import org.junit.Test
+ import org.junit.rules.TemporaryFolder
+ import org.junit.runner.RunWith
+ 
+-@RunWith(BurstJUnit4::class)
++@RunWith(TestParameterInjector::class)
+ class JavadocTest {
+   @get:Rule val tempFolder = TemporaryFolder()
+ 
+-  @Test fun `select - properly formatted javadoc`(testDialect: TestDialect) {
++  @Test fun `select - properly formatted javadoc`(@TestParameter testDialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       createTable(testDialect) + """
+       |/**
+@@ -52,7 +53,7 @@ class JavadocTest {
+     )
+   }
+ 
+-  @Test fun `select - properly formatted javadoc when there are two`(testDialect: TestDialect) {
++  @Test fun `select - properly formatted javadoc when there are two`(@TestParameter testDialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       createTable(testDialect) + """
+       |/**
+@@ -90,7 +91,7 @@ class JavadocTest {
+     )
+   }
+ 
+-  @Test fun `select - multiline javadoc`(testDialect: TestDialect) {
++  @Test fun `select - multiline javadoc`(@TestParameter testDialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       createTable(testDialect) + """
+       |/**
+@@ -127,7 +128,7 @@ class JavadocTest {
+     )
+   }
+ 
+-  @Test fun `select - javadoc containing star symbols`(testDialect: TestDialect) {
++  @Test fun `select - javadoc containing star symbols`(@TestParameter testDialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       createTable(testDialect) + """
+       |/**
+@@ -164,7 +165,7 @@ class JavadocTest {
+     )
+   }
+ 
+-  @Test fun `select - single line javadoc`(testDialect: TestDialect) {
++  @Test fun `select - single line javadoc`(@TestParameter testDialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       createTable(testDialect) + """
+       |/** Queries all values. */
+@@ -207,7 +208,7 @@ class JavadocTest {
+     )
+   }
+ 
+-  @Test fun `select - misformatted javadoc`(testDialect: TestDialect) {
++  @Test fun `select - misformatted javadoc`(@TestParameter testDialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       createTable(testDialect) + """
+       |/**
+@@ -238,7 +239,7 @@ class JavadocTest {
+     )
+   }
+ 
+-  @Test fun `insert`(testDialect: TestDialect) {
++  @Test fun `insert`(@TestParameter testDialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       createTable(testDialect) + """
+       |/**
+@@ -326,7 +327,7 @@ class JavadocTest {
+     )
+   }
+ 
+-  @Test fun `delete`(testDialect: TestDialect) {
++  @Test fun `delete`(@TestParameter testDialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       createTable(testDialect) + """
+       |/**
+```
+
+**File**: `sqldelight-compiler/src/test/kotlin/app/cash/sqldelight/core/queries/MutatorQueryFunctionTest.kt` (modified, +6/-6)
+```diff
+@@ -3,25 +3,25 @@ package app.cash.sqldelight.core.queries
+ import app.cash.sqldelight.core.TestDialect
+ import app.cash.sqldelight.core.compiler.ExecuteQueryGenerator
+ import app.cash.sqldelight.core.compiler.MutatorQueryGenerator
+-import app.cash.sqldelight.core.compiler.SelectQueryGenerator
+ import app.cash.sqldelight.core.dialects.binderCheck
+ import app.cash.sqldelight.core.dialects.textType
+ import app.cash.sqldelight.dialects.sqlite_3_24.SqliteDialect
+ import app.cash.sqldelight.test.util.FixtureCompiler
+ import app.cash.sqldelight.test.util.withUnderscores
+ import com.google.common.truth.Truth.assertThat
+-import com.squareup.burst.BurstJUnit4
++import com.google.testing.junit.testparameterinjector.TestParameter
++import com.google.testing.junit.testparameterinjector.TestParameterInjector
+ import org.junit.Rule
+ import org.junit.Test
+ import org.junit.rules.TemporaryFolder
+ import org.junit.runner.RunWith
+ 
+-@RunWith(BurstJUnit4::class)
++@RunWith(TestParameterInjector::class)
+ class MutatorQueryFunctionTest {
+   @get:Rule val tempFolder = TemporaryFolder()
+ 
+   @Test
+-  fun `mutator method generates proper method signature`(dialect: TestDialect) {
++  fun `mutator method generates proper method signature`(@TestParameter dialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       """
+       |CREATE TABLE data (
+@@ -63,7 +63,7 @@ class MutatorQueryFunctionTest {
+   }
+ 
+   @Test
+-  fun `mutator lambda generates proper method signature`(dialect: TestDialect) {
++  fun `mutator lambda generates proper method signature`(@TestParameter dialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       """
+       |CREATE TABLE data (
+@@ -482,7 +482,7 @@ class MutatorQueryFunctionTest {
+     )
+   }
+ 
+-  @Test fun `coalesce in update uses custom type for bind argument`(dialect: TestDialect) {
++  @Test fun `coalesce in update uses custom type for bind argument`(@TestParameter dialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       """
+       |CREATE TABLE data (
+```
+
+**File**: `sqldelight-compiler/src/test/kotlin/app/cash/sqldelight/core/queries/MutatorQueryTypeTest.kt` (modified, +6/-5)
+```diff
+@@ -8,14 +8,15 @@ import app.cash.sqldelight.dialects.postgresql.PostgreSqlDialect
+ import app.cash.sqldelight.test.util.FixtureCompiler
+ import app.cash.sqldelight.test.util.withUnderscores
+ import com.google.common.truth.Truth.assertThat
+-import com.squareup.burst.BurstJUnit4
++import com.google.testing.junit.testparameterinjector.TestParameter
++import com.google.testing.junit.testparameterinjector.TestParameterInjector
+ import org.junit.Assume.assumeTrue
+ import org.junit.Rule
+ import org.junit.Test
+ import org.junit.rules.TemporaryFolder
+ import org.junit.runner.RunWith
+ 
+-@RunWith(BurstJUnit4::class)
++@RunWith(TestParameterInjector::class)
+ class MutatorQueryTypeTest {
+   @get:Rule val tempFolder = TemporaryFolder()
+ 
+@@ -514,7 +515,7 @@ class MutatorQueryTypeTest {
+     )
+   }
+ 
+-  @Test fun `types bind fine in HSQL`(dialect: TestDialect) {
++  @Test fun `types bind fine in HSQL`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect == TestDialect.HSQL)
+ 
+     val file = FixtureCompiler.parseSql(
+@@ -618,7 +619,7 @@ class MutatorQueryTypeTest {
+     )
+   }
+ 
+-  @Test fun `types bind fine in MySQL`(dialect: TestDialect) {
++  @Test fun `types bind fine in MySQL`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect == TestDialect.MYSQL)
+ 
+     val file = FixtureCompiler.parseSql(
+@@ -722,7 +723,7 @@ class MutatorQueryTypeTest {
+     )
+   }
+ 
+-  @Test fun `types bind fine in PostgreSQL`(dialect: TestDialect) {
++  @Test fun `types bind fine in PostgreSQL`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect == TestDialect.POSTGRESQL)
+ 
+     val file = FixtureCompiler.parseSql(
+```
+
+**File**: `sqldelight-compiler/src/test/kotlin/app/cash/sqldelight/core/queries/SelectQueryFunctionTest.kt` (modified, +6/-5)
+```diff
+@@ -7,7 +7,8 @@ import app.cash.sqldelight.core.test.fileContents
+ import app.cash.sqldelight.test.util.FixtureCompiler
+ import app.cash.sqldelight.test.util.withUnderscores
+ import com.google.common.truth.Truth.assertThat
+-import com.squareup.burst.BurstJUnit4
++import com.google.testing.junit.testparameterinjector.TestParameter
++import com.google.testing.junit.testparameterinjector.TestParameterInjector
+ import com.squareup.kotlinpoet.ParameterSpec
+ import com.squareup.kotlinpoet.asTypeName
+ import org.junit.Assume.assumeTrue
+@@ -16,7 +17,7 @@ import org.junit.Test
+ import org.junit.rules.TemporaryFolder
+ import org.junit.runner.RunWith
+ 
+-@RunWith(BurstJUnit4::class)
++@RunWith(TestParameterInjector::class)
+ class SelectQueryFunctionTest {
+   @get:Rule val tempFolder = TemporaryFolder()
+ 
+@@ -496,7 +497,7 @@ class SelectQueryFunctionTest {
+     )
+   }
+ 
+-  @Test fun `types are exposed properly in HSQL`(dialect: TestDialect) {
++  @Test fun `types are exposed properly in HSQL`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect == TestDialect.HSQL)
+ 
+     val file = FixtureCompiler.parseSql(
+@@ -591,7 +592,7 @@ class SelectQueryFunctionTest {
+     )
+   }
+ 
+-  @Test fun `types are exposed properly in MySQL`(dialect: TestDialect) {
++  @Test fun `types are exposed properly in MySQL`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect == TestDialect.MYSQL)
+ 
+     val file = FixtureCompiler.parseSql(
+@@ -706,7 +707,7 @@ class SelectQueryFunctionTest {
+     )
+   }
+ 
+-  @Test fun `types are exposed properly in PostgreSQL`(dialect: TestDialect) {
++  @Test fun `types are exposed properly in PostgreSQL`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect == TestDialect.POSTGRESQL)
+ 
+     val file = FixtureCompiler.parseSql(
+```
+
+**File**: `sqldelight-compiler/src/test/kotlin/app/cash/sqldelight/core/queries/SelectQueryTypeTest.kt` (modified, +13/-12)
+```diff
+@@ -12,18 +12,19 @@ import app.cash.sqldelight.dialects.postgresql.PostgreSqlDialect
+ import app.cash.sqldelight.test.util.FixtureCompiler
+ import app.cash.sqldelight.test.util.withUnderscores
+ import com.google.common.truth.Truth.assertThat
+-import com.squareup.burst.BurstJUnit4
++import com.google.testing.junit.testparameterinjector.TestParameter
++import com.google.testing.junit.testparameterinjector.TestParameterInjector
+ import org.junit.Assume.assumeTrue
+ import org.junit.Rule
+ import org.junit.Test
+ import org.junit.rules.TemporaryFolder
+ import org.junit.runner.RunWith
+ 
+-@RunWith(BurstJUnit4::class)
++@RunWith(TestParameterInjector::class)
+ class SelectQueryTypeTest {
+   @get:Rule val tempFolder = TemporaryFolder()
+ 
+-  @Test fun `returning clause correctly generates a query function`(dialect: TestDialect) {
++  @Test fun `returning clause correctly generates a query function`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect in listOf(TestDialect.POSTGRESQL, TestDialect.SQLITE_3_35))
+     val file = FixtureCompiler.parseSql(
+       """
+@@ -67,7 +68,7 @@ class SelectQueryTypeTest {
+     )
+   }
+ 
+-  @Test fun `returning clause in an update correctly generates a query function - postgres`(dialect: TestDialect) {
++  @Test fun `returning clause in an update correctly generates a query function - postgres`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect == TestDialect.POSTGRESQL)
+     val file = FixtureCompiler.parseSql(
+       """
+@@ -116,7 +117,7 @@ class SelectQueryTypeTest {
+     )
+   }
+ 
+-  @Test fun `returning clause in an update correctly generates a query function - sqlite`(dialect: TestDialect) {
++  @Test fun `returning clause in an update correctly generates a query function - sqlite`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect == TestDialect.SQLITE_3_35)
+     val file = FixtureCompiler.parseSql(
+       """
+@@ -1088,7 +1089,7 @@ class SelectQueryTypeTest {
+   }
+ 
+   @Test
+-  fun `query type generates properly if argument is compared using IS NULL`(dialect: TestDialect) {
++  fun `query type generates properly if argument is compared using IS NULL`(@TestParameter dialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       """
+       |CREATE TABLE data (
+@@ -1203,7 +1204,7 @@ class SelectQueryTypeTest {
+   }
+ 
+   @Test
+-  fun `proper exposure of greatest function`(dialect: TestDialect) {
++  fun `proper exposure of greatest function`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect in listOf(TestDialect.MYSQL, TestDialect.POSTGRESQL))
+     val file = FixtureCompiler.parseSql(
+       """
+@@ -1239,7 +1240,7 @@ class SelectQueryTypeTest {
+   }
+ 
+   @Test
+-  fun `proper exposure of concat function`(dialect: TestDialect) {
++  fun `proper exposure of concat function`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect in listOf(TestDialect.MYSQL, TestDialect.POSTGRESQL))
+     val file = FixtureCompiler.parseSql(
+       """
+@@ -1275,7 +1276,7 @@ class SelectQueryTypeTest {
+   }
+ 
+   @Test
+-  fun `compatible java types from different columns checks for adapter equivalence`(dialect: TestDialect) {
++  fun `compatible java types from different columns checks for adapter equivalence`(@TestParameter dialect: TestDialect) {
+     val file = FixtureCompiler.parseSql(
+       """
+       |CREATE TABLE children(
+@@ -1337,7 +1338,7 @@ class SelectQueryTypeTest {
+   }
+ 
+   @Test
+-  fun `equivalent adapters from different tables are all required`(dialect: TestDialect) {
++  fun `equivalent adapters from different tables are all required`(@TestParameter dialect: TestDialect) {
+     val file = FixtureCompiler.compileSql(
+       """
+       |CREATE TABLE children(
+@@ -1375,7 +1376,7 @@ class SelectQueryTypeTest {
+   }
+ 
+   @Test
+-  fun `proper exposure of month and year functions`(dialect: TestDialect) {
++  fun `proper exposure of month and year functions`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect in listOf(TestDialect.MYSQL))
+     val file = FixtureCompiler.parseSql(
+       """
+@@ -1413,7 +1414,7 @@ class SelectQueryTypeTest {
+   }
+ 
+   @Test
+-  fun `proper exposure of math functions`(dialect: TestDialect) {
++  fun `proper exposure of math functions`(@TestParameter dialect: TestDialect) {
+     assumeTrue(dialect in listOf(TestDialect.MYSQL))
+     val file = FixtureCompiler.parseSql(
+       """
 ```
 
 ---
 
-### Incident Patch 2: `707db374` (2026-12-20)
-**Commit Message**: Update softprops/action-gh-release action to v3.0.6 (#6422)
+### Incident Patch 2: `f4377aef` (2026-12-22)
+**Commit Message**: Update python tool constraint to v3.15.3 (#6419)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/Release.yml` (modified, +1/-1)
+**File**: `.github/renovate.json5` (modified, +1/-1)
 ```diff
-@@ -137,7 +137,7 @@ jobs:
-         uses: ffurrer2/extract-release-notes@273da39a24fb7db106a35526c8162815faffd31d # v3.1.0
- 
-       - name: Create release
--        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
-+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+@@ -4,7 +4,7 @@
+     'github>lysine-dev/renovate-config:default.json5',
+   ],
+   constraints: {
+-    python: '3.14',
++    python: '3.15',
+   },
+   ignoreDeps: [
+     'com.jetbrains.intellij.platform',
+```
+
+**File**: `.github/workflows/PR.yml` (modified, +1/-1)
+```diff
+@@ -202,7 +202,7 @@ jobs:
+       - name: Set up Python
+         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
          with:
-           body: ${{ steps.release_notes.outputs.release_notes }}
-         env:
+-          python-version: 3.14
++          python-version: 3.15
+       - name: Get Docs Version
+         id: version
+         run: cat gradle.properties | grep --color=never VERSION_NAME >> $GITHUB_OUTPUT
+```
+
+**File**: `.github/workflows/Publish-Website.yml` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ jobs:
+       - name: Set up Python
+         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+         with:
+-          python-version: 3.14 # See the pinned version in renovate.json5 too
++          python-version: 3.15 # See the pinned version in renovate.json5 too
+ 
+       - name: Get Docs Version
+         run: cat gradle.properties | grep --color=never VERSION_NAME >> $GITHUB_OUTPUT
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6425** (2026-12-22): Get rid of Burst (@JakeWharton)
+- **PR #6424** (2026-12-21): Publish wasm-wasi targets (@swankjesse)
 - **PR #6423** (2026-12-20): Update agp to v9.5.3 (@renovate[bot])
 - **PR #6422** (2026-12-20): Update softprops/action-gh-release action to v3.0.6 (@renovate[bot])
 - **PR #6421** (2026-12-18): Update gradle/actions action to v6.5.0 (@renovate[bot])
 - **PR #6420** (2026-12-18): Update dependency node to v26 (@renovate[bot])
-- **PR #6418** (2026-12-17): Update plugin intellij to v2.20.1 (@renovate[bot])
-- **PR #6417** (2026-12-17): Update plugin com.gradle.develocity to v4.6.2 (@renovate[bot])
 
 ---
 
@@ -567,34 +1074,3 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Update agp to v9.5.3
-
-**RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqldelight/sqldelight. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `520a0604`: Update agp to v9.5.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```kotlin
-// Verified production-grade fix pattern:
-agp = "9.5.3"
-```
-
-**NEGATIVE CONSTRAINT**:
-```kotlin
-// Induced defect failure mode:
-agp = "9.4.1"
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `520a0604` are properly handled with clean fallback behavior.

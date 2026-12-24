@@ -21661,3 +21661,7 @@ Every entry in this ledger must capture:
 | `learn-github-lysine-dev-okio` | `https://github.com/lysine-dev/okio` | `0ad572ba` | Multi-dimensional audit evidence | 2026-12-24T18:03:00.933Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `fa6eb60d` | Multi-dimensional audit evidence | 2026-12-24T18:03:03.014Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `2008f9b2` | Multi-dimensional audit evidence | 2026-12-24T18:03:06.208Z |
+| `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-24T18:16:07.850Z |
+| `learn-github-sqldelight-sqldelight` | `https://github.com/sqldelight/sqldelight` | `20a8d09f` | Multi-dimensional audit evidence | 2026-12-24T18:16:16.355Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `0625b642` | Multi-dimensional audit evidence | 2026-12-24T18:16:18.450Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `ed7c5a25` | Multi-dimensional audit evidence | 2026-12-24T18:16:20.605Z |

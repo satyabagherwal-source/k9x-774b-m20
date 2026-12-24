@@ -21628,3 +21628,7 @@
 | `CYCLE-20261224-DNLT` | `2026-12-24T18:03:00.929Z` | `lysine-dev/okio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15786` | Yes (`74a30d7a...`) |
 | `CYCLE-20261224-DP7L` | `2026-12-24T18:03:03.009Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15787` | Yes (`db7a5889...`) |
 | `CYCLE-20261224-DROB` | `2026-12-24T18:03:06.203Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/startrail-org-leann-learnings.md` | Yes (`6386abf8...`) |
+| `CYCLE-20261224-UISJ` | `2026-12-24T18:16:07.843Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`24cacb24...`) |
+| `CYCLE-20261224-UPCS` | `2026-12-24T18:16:16.348Z` | `sqldelight/sqldelight` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md` | Yes (`427ad75c...`) |
+| `CYCLE-20261224-UQYZ` | `2026-12-24T18:16:18.443Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15788` | Yes (`9c488306...`) |
+| `CYCLE-20261224-USMV` | `2026-12-24T18:16:20.599Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15789` | Yes (`c8fe6f62...`) |

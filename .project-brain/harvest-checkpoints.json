@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T18:03:06.314Z",
+  "last_updated": "2026-12-24T18:16:20.616Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1655,14 +1655,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-base-en-v1-5",
-      "content_hash": "15e37e18cd70b59b24cdcb3da43e4ef49f9775c9936f7ba5bb821ec4d6abf97b",
-      "verified_at": "2026-12-19T19:48:35.835Z",
+      "content_hash": "24cacb2406c0918da03ae0c4bb143579c4dce03ea164e2c2b91debe6472fe7a1",
+      "verified_at": "2026-12-24T18:16:07.859Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T19:48:35.835Z"
+      "last_updated": "2026-12-24T18:16:07.859Z"
     },
     "sentence-transformers/paraphrase-multilingual-mpnet-base-v2": {
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "f53d30ea086f1c38081e4b1e68e03d3ffbced4d5d576dbf1da8e403e811cc321",
-      "verified_at": "2026-12-24T01:38:12.453Z",
+      "content_hash": "c8fe6f62e97e4399c69d9dd34d03ff1a2bcf26d9b3a33fe0f6edc7d360ab850b",
+      "verified_at": "2026-12-24T18:16:20.615Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T01:38:12.453Z"
+      "last_updated": "2026-12-24T18:16:20.615Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "c8e757433bba0d1e49dd7fe2c389ce4d3381866d1d3418dc69060f0b6b64c7cc",
-      "verified_at": "2026-12-23T10:36:10.945Z",
+      "content_hash": "9c48830647dd5f27a788448fd0a2d5ece7601875589a516680cf7c007aea9ecb",
+      "verified_at": "2026-12-24T18:16:18.461Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T10:36:10.945Z"
+      "last_updated": "2026-12-24T18:16:18.461Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",
@@ -10101,14 +10101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqldelight-sqldelight",
-      "content_hash": "689c01efaf9fe76280128b47077b8f948652a55c5bc62cc37561d7dbab202b92",
-      "verified_at": "2026-12-20T21:28:21.084Z",
+      "content_hash": "427ad75cd3f56cd143175f3d3a29234bba5eea708283232f2aed354b7fb07751",
+      "verified_at": "2026-12-24T18:16:16.364Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T21:28:21.084Z"
+      "last_updated": "2026-12-24T18:16:16.364Z"
     },
     "kubernetes-sigs/aws-load-balancer-controller": {
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
