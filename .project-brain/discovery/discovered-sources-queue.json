@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T23:03:37.531Z",
+  "updated_at": "2026-12-24T23:30:08.973Z",
   "stats": {
-    "total_discovered": 22606,
-    "approved_pending_harvest": 21502,
+    "total_discovered": 22610,
+    "approved_pending_harvest": 21506,
     "harvested_count": 0,
     "rejected_count": 1104,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21441,
+      "COMMUNITY_AND_EXPERT": 21445,
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -489636,6 +489636,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
         "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-4DE108F2E70A": {
+      "id": "SRC-4DE108F2E70A",
+      "url": "https://github.com/rerun-io/reality/pull/5961",
+      "title": "https://github.com/rerun-io/reality/pull/5961",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T23:30:08.395Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-39931EB3CB54": {
+      "id": "SRC-39931EB3CB54",
+      "url": "https://buildkite.com/rerun/foundry-reality/builds/22608",
+      "title": "https://buildkite.com/rerun/foundry-reality/builds/22608",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T23:30:08.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-7AFA83E0C610": {
+      "id": "SRC-7AFA83E0C610",
+      "url": "https://buildkite.com/rerun/foundry-reality/builds/23238",
+      "title": "https://buildkite.com/rerun/foundry-reality/builds/23238",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T23:30:08.802Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-B4BA6FA0A956": {
+      "id": "SRC-B4BA6FA0A956",
+      "url": "https://github.com/rerun-io/reality/blob/grtlr/cloud-provider-test-matrix/rerun/rerun_py/tests/e2e_redap_tests/README.md",
+      "title": "https://github.com/rerun-io/reality/blob/grtlr/cloud-provider-test-matrix/rerun/rerun_py/tests/e2e_redap_tests/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T23:30:08.973Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
       }
     }
   }

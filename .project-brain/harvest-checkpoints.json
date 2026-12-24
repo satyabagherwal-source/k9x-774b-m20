@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T23:16:40.018Z",
+  "last_updated": "2026-12-24T23:30:00.660Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1355,14 +1355,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
-      "content_hash": "5c63669d9cdb44694851034137d0f4341b738b1e1b524fac9f05876a1608401b",
-      "verified_at": "2026-12-20T00:41:03.014Z",
+      "content_hash": "5c33cf13b1771f019d3ff17b25f9a64ad98aca7e9849ece8f69238256bf34273",
+      "verified_at": "2026-12-24T23:29:44.088Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T00:41:03.014Z"
+      "last_updated": "2026-12-24T23:29:44.088Z"
     },
     "FermionResearch/Phonon-2": {
       "repository": "FermionResearch/Phonon-2",
@@ -11226,14 +11226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nativescript-nativescript",
-      "content_hash": "c874d0d5d9e3d9a0e08f86c2c2ae922368b58dac24a5f955f0fdfac450ff183e",
-      "verified_at": "2026-12-21T03:08:17.174Z",
+      "content_hash": "73631a7869e046ff192b2da1696bc4603d471412ee14db8ded7b1917c781033f",
+      "verified_at": "2026-12-24T23:29:51.876Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T03:08:17.174Z"
+      "last_updated": "2026-12-24T23:29:51.876Z"
     },
     "oramasearch/orama": {
       "repository": "oramasearch/orama",
@@ -21936,14 +21936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rerun-io-rerun",
-      "content_hash": "1ff23887c3d6517bf8078165beee535fc2e8691c7350aa5936896a71ee917bf5",
-      "verified_at": "2026-12-23T07:31:30.829Z",
+      "content_hash": "41f01381908e8147ed3c9c20a20b0e723165e9fdbb5aaa1cb7a3f25eca173170",
+      "verified_at": "2026-12-24T23:30:00.659Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T07:31:30.829Z"
+      "last_updated": "2026-12-24T23:30:00.659Z"
     },
     "jesdga/Qwen4-35B-A3B-Basalt": {
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",

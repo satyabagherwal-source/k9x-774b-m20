@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-DEUH",
-    "timestamp": "2026-12-23T00:31:23.753Z",
-    "repository": "gravitl/netmaker",
-    "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "4ddf64ba415de96f5062e4312d5f12c78e8b498d82837bd07ed4a65469b6b7a6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-DI9I",
-    "timestamp": "2026-12-23T00:31:28.182Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "a2a89920370b284a28b20157823be0bfef5f5b4345b136e1b3a49385c6c7e965",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-WWSW",
-    "timestamp": "2026-12-23T00:46:33.488Z",
-    "repository": "PrunaAI/P-Image-OSS",
-    "learningId": "learn-huggingface-prunaai-p-h3-image",
-    "contentHash": "babe67897c205a8d005a7cceed43c331424cc51b491d5bc34c7339d5961ba1f9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-X9CO",
     "timestamp": "2026-12-23T00:46:49.752Z",
     "repository": "ydb-platform/ydb",
@@ -7492,6 +7447,51 @@
     "contentHash": "706c75ba2c5be10b24efe74c80af6cd4f02e6ac6dba16cf0ffac5884a0e4b2ac",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-1THM",
+    "timestamp": "2026-12-24T23:29:44.074Z",
+    "repository": "Qwen/Qwen3-4B",
+    "learningId": "learn-huggingface-qwen-qwen3-4b",
+    "contentHash": "5c33cf13b1771f019d3ff17b25f9a64ad98aca7e9849ece8f69238256bf34273",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-1ZHZ",
+    "timestamp": "2026-12-24T23:29:51.863Z",
+    "repository": "NativeScript/NativeScript",
+    "learningId": "learn-github-nativescript-nativescript",
+    "contentHash": "73631a7869e046ff192b2da1696bc4603d471412ee14db8ded7b1917c781033f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-269X",
+    "timestamp": "2026-12-24T23:30:00.645Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "41f01381908e8147ed3c9c20a20b0e723165e9fdbb5aaa1cb7a3f25eca173170",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

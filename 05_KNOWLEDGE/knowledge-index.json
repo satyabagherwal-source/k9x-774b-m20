@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T23:16:56.102Z",
+  "last_updated": "2026-12-24T23:30:10.098Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40647,
+  "total_items": 40652,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -251619,7 +251619,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "5c63669d9cdb44694851034137d0f4341b738b1e1b524fac9f05876a1608401b",
+      "content_hash": "5c33cf13b1771f019d3ff17b25f9a64ad98aca7e9849ece8f69238256bf34273",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "promoted_rules": [],
@@ -251628,7 +251628,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T00:41:02.513Z",
+      "verified_at": "2026-12-24T23:29:43.666Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251645,9 +251645,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "repository": "Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "e7bfb0f1d4404d89de400cae1dce06ed4dd2a4b1447ce5a5c036bed235fd160c",
+      "content_hash": "7d091d37f91bb4979db23e9590b1ba644aa05690f2b07a0e7a1ac4f1b7a24977",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T00:41:03.553Z"
+      "persisted_at": "2026-12-24T23:29:44.487Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants",
@@ -251657,9 +251657,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4f8e12c56cd9853c16e484ad2286cb02231a3d21385b4947270d05e62be4684",
+      "content_hash": "9363ae16ca1831d6293ca6a05161a02b15000bcd3afa5ef639bd7939b09bf3a0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T00:41:25.317Z"
+      "persisted_at": "2026-12-24T23:30:05.270Z"
     },
     "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext": {
       "item_id": "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext",
@@ -260429,8 +260429,8 @@
       "slug": "nativescript-nativescript",
       "platform": "github",
       "source_url": "https://github.com/NativeScript/NativeScript",
-      "source_version": "3525b342",
-      "content_hash": "c874d0d5d9e3d9a0e08f86c2c2ae922368b58dac24a5f955f0fdfac450ff183e",
+      "source_version": "cfc46817",
+      "content_hash": "73631a7869e046ff192b2da1696bc4603d471412ee14db8ded7b1917c781033f",
       "dossier_path": "07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
       "promoted_rules": [
@@ -260493,6 +260493,11 @@
           "number": 15208,
           "title": "keep the image cache usable when it is cleared or reconfigured",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15823,
+          "title": "keep other platforms' files out of require.context",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260500,7 +260505,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T03:08:16.673Z",
+      "verified_at": "2026-12-24T23:29:51.400Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260554,10 +260559,10 @@
       "relative_path": "08_VERIFICATION/nativescript-nativescript-verification-protocol-empirical-defect-shield-for-nati.md",
       "title": "Verification Protocol: Empirical Defect Shield for NativeScript/NativeScript",
       "repository": "NativeScript/NativeScript",
-      "source_version": "3525b342",
-      "content_hash": "ff47100bd9475f75e2269a9779a64f7ec31840459e9b5d9d835fb73697832881",
+      "source_version": "cfc46817",
+      "content_hash": "78ed12076fc8b75e83ad49157ba093ae52b0137b58fb4b1a2d16f657343c56fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T03:08:18.662Z"
+      "persisted_at": "2026-12-24T23:29:53.146Z"
     },
     "rule-8574": {
       "learning_id": "rule-8574",
@@ -260629,9 +260634,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nativescript-nativescript-learnings",
       "repository": "nativescript-nativescript-learnings",
       "source_version": "HEAD",
-      "content_hash": "96c69d6dff5b307c9d872a29f4e07b9a0c841c33ba00c050e470df1e441a1835",
+      "content_hash": "22882c80dc71ace200c73d5f1c65fbcecc4c732cb511470ecb225d794db08def",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T03:08:28.203Z"
+      "persisted_at": "2026-12-24T23:30:07.595Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants",
@@ -347538,10 +347543,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-technical-construction-intelligence-nativescript-nativ.md",
       "title": "Technical Construction Intelligence: NativeScript/NativeScript Core Invariants",
       "repository": "NativeScript/NativeScript",
-      "source_version": "9faacdbc",
-      "content_hash": "fd758525e3851c866df9c376310bf5ed6640e64bc872ae38dc4c8794a30cc9ad",
+      "source_version": "cfc46817",
+      "content_hash": "02a71cc0dc7e14337e53073203e79144b3dd9927c753cfb5fd50693c860203ad",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T16:58:31.821Z"
+      "persisted_at": "2026-12-24T23:29:52.633Z"
     },
     "candidate_directive-webpack-keep-source-map-positions-in-native-class-loaders": {
       "item_id": "candidate_directive-webpack-keep-source-map-positions-in-native-class-loaders",
@@ -347563,9 +347568,9 @@
       "title": "Technical Construction Intelligence: nativescript-nativescript-learnings Core Invariants",
       "repository": "nativescript-nativescript-learnings",
       "source_version": "HEAD",
-      "content_hash": "364e378a19a009656f305a7977421c870636d6e83ff6a49c114bbbb47136902c",
+      "content_hash": "521956c3338bcc2e4d2cb91a0103504a2e5672fb31657139b81762b882f9efb4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T16:58:45.986Z"
+      "persisted_at": "2026-12-24T23:30:07.219Z"
     },
     "rule-9930": {
       "learning_id": "rule-9930",
@@ -466444,8 +466449,8 @@
       "slug": "rerun-io-rerun",
       "platform": "github",
       "source_url": "https://github.com/rerun-io/rerun",
-      "source_version": "16d5c90a",
-      "content_hash": "1ff23887c3d6517bf8078165beee535fc2e8691c7350aa5936896a71ee917bf5",
+      "source_version": "99ed9a2b",
+      "content_hash": "41f01381908e8147ed3c9c20a20b0e723165e9fdbb5aaa1cb7a3f25eca173170",
       "dossier_path": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "promoted_rules": [
@@ -466523,6 +466528,11 @@
           "number": 15585,
           "title": "Python SDK: Linux build ID and `release-symbols` profile",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15824,
+          "title": "flaky settle budget in viewer tests after startup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -466530,7 +466540,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T07:31:30.246Z",
+      "verified_at": "2026-12-24T23:30:00.169Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -466584,10 +466594,10 @@
       "relative_path": "08_VERIFICATION/rerun-io-rerun-verification-protocol-empirical-defect-shield-for-rerun-io-rerun.md",
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io/rerun",
       "repository": "rerun-io/rerun",
-      "source_version": "16d5c90a",
-      "content_hash": "d4efe67ea1e6566c7c4fcbffefdf1dbd40178dfa98525d1fd63669f50450820c",
+      "source_version": "99ed9a2b",
+      "content_hash": "65dfb0d90b29175eb9b9f7454f85c8f27e0c68372623f23518158d8e06fac7d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T07:31:32.249Z"
+      "persisted_at": "2026-12-24T23:30:01.790Z"
     },
     "rule-12979": {
       "learning_id": "rule-12979",
@@ -466635,9 +466645,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io-rerun-learnings",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "55e78295db1ab6777c706af9cbc5f6c5d4b0a41c1e16343c5ea1c0acb6d5e149",
+      "content_hash": "236400acbd43105c95f96cc6b133e273709bbd7ed73789619d9a6718c8839ea9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T07:31:39.552Z"
+      "persisted_at": "2026-12-24T23:30:10.098Z"
     },
     "candidate_directive-deps-dev-update-uvicorn-requirement": {
       "item_id": "candidate_directive-deps-dev-update-uvicorn-requirement",
@@ -475537,10 +475547,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "repository": "rerun-io/rerun",
-      "source_version": "16d5c90a",
-      "content_hash": "e9b8aadae89a999bb7415f640c3bbe5f7a4184a83262a4c739b89d1f0f093f1f",
+      "source_version": "99ed9a2b",
+      "content_hash": "7fa1a505aa72134294f126f56205d29a6d6310d888c533e65b7b60f7b13a983a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T07:31:31.821Z"
+      "persisted_at": "2026-12-24T23:30:01.396Z"
     },
     "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages": {
       "item_id": "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages",
@@ -475562,9 +475572,9 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b57abca7473d967453487a3982ff0271754675eab8cda07e0189fbb7de62f81",
+      "content_hash": "1bc6e398e7d0e8b9cd7313a9c335f37d4a5c52a10eb39299007e3ee4d1f32e30",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T07:31:39.132Z"
+      "persisted_at": "2026-12-24T23:30:09.819Z"
     },
     "rule-13226": {
       "learning_id": "rule-13226",
@@ -572215,6 +572225,70 @@
       "content_hash": "bd5686602c688873d7d4599afb1586c1a62f7143651beb444c74c80a0326fd89",
       "domain_letter": "G",
       "persisted_at": "2026-12-24T23:03:38.193Z"
+    },
+    "rule-15823": {
+      "learning_id": "rule-15823",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15823,
+      "title": "keep other platforms' files out of require.context",
+      "source_url": "https://github.com/NativeScript/NativeScript",
+      "source_version": "cfc46817",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T23:29:51.400Z"
+    },
+    "candidate_directive-keep-other-platforms-files-out-of-require-context": {
+      "item_id": "candidate_directive-keep-other-platforms-files-out-of-require-context",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1ZSV-keep-other-platforms-files-out-of-require-context.md",
+      "title": "keep other platforms' files out of require.context",
+      "repository": "NativeScript/NativeScript",
+      "source_version": "cfc46817",
+      "content_hash": "a5b513f2443321f0d1209cad455d2246d41736fd5e37d5437f6e347931b0b6f8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T23:29:52.256Z"
+    },
+    "rule-15824": {
+      "learning_id": "rule-15824",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15824,
+      "title": "flaky settle budget in viewer tests after startup",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "99ed9a2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T23:30:00.169Z"
+    },
+    "candidate_directive-flaky-settle-budget-in-viewer-tests-after-startup": {
+      "item_id": "candidate_directive-flaky-settle-budget-in-viewer-tests-after-startup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2D1N-flaky-settle-budget-in-viewer-tests-after-startup.md",
+      "title": "flaky settle budget in viewer tests after startup",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f6b6e58c05f116feb1119b528aeeab7835189a5dda09bef5b22e3e7281c086ed",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-24T23:30:09.419Z"
+    },
+    "candidate_directive-webpack-keep-other-platforms-files-out-of-require-context": {
+      "item_id": "candidate_directive-webpack-keep-other-platforms-files-out-of-require-context",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2B1A-webpack-keep-other-platforms-files-out-of-require-context.md",
+      "title": "webpack): keep other platforms' files out of require.context",
+      "repository": "nativescript-nativescript-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c32ac81e528698f6db3b2ed664a51ed79727cc3c77dfddc7987d568c72cd8bd9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T23:30:06.815Z"
     }
   },
   "ai-builder-brain": {

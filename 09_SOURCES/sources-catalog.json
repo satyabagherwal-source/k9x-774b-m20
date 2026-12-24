@@ -1035,8 +1035,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-4B",
     "sourceVersion": "hf-qwen-qwen3-4b",
     "license": "Open-Source",
-    "contentHash": "5c63669d9cdb44694851034137d0f4341b738b1e1b524fac9f05876a1608401b",
-    "lastHarvestedAt": "2026-12-20T00:41:02.992Z",
+    "contentHash": "5c33cf13b1771f019d3ff17b25f9a64ad98aca7e9849ece8f69238256bf34273",
+    "lastHarvestedAt": "2026-12-24T23:29:44.079Z",
     "learningId": "learn-huggingface-qwen-qwen3-4b"
   },
   "hf-fermionresearch-phonon-2": {
@@ -7453,10 +7453,10 @@
     "repository": "NativeScript/NativeScript",
     "platform": "github",
     "sourceUrl": "https://github.com/NativeScript/NativeScript",
-    "sourceVersion": "3525b342",
+    "sourceVersion": "cfc46817",
     "license": "MIT",
-    "contentHash": "c874d0d5d9e3d9a0e08f86c2c2ae922368b58dac24a5f955f0fdfac450ff183e",
-    "lastHarvestedAt": "2026-12-21T03:08:17.162Z",
+    "contentHash": "73631a7869e046ff192b2da1696bc4603d471412ee14db8ded7b1917c781033f",
+    "lastHarvestedAt": "2026-12-24T23:29:51.868Z",
     "learningId": "learn-github-nativescript-nativescript"
   },
   "oramasearch-orama": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "16d5c90a",
+    "sourceVersion": "99ed9a2b",
     "license": "Apache-2.0",
-    "contentHash": "1ff23887c3d6517bf8078165beee535fc2e8691c7350aa5936896a71ee917bf5",
-    "lastHarvestedAt": "2026-12-23T07:31:30.817Z",
+    "contentHash": "41f01381908e8147ed3c9c20a20b0e723165e9fdbb5aaa1cb7a3f25eca173170",
+    "lastHarvestedAt": "2026-12-24T23:30:00.650Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {

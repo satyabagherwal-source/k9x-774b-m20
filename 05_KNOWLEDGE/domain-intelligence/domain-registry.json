@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T23:16:55.781Z",
+  "last_updated": "2026-12-24T23:30:09.819Z",
   "total_records": 4752,
   "domains": {
     "A": {
@@ -20273,8 +20273,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants.md",
       "repository": "Qwen/Qwen3-4B",
-      "content_hash": "e7bfb0f1d4404d89de400cae1dce06ed4dd2a4b1447ce5a5c036bed235fd160c",
-      "created_at": "2026-12-20T00:41:03.553Z"
+      "content_hash": "7d091d37f91bb4979db23e9590b1ba644aa05690f2b07a0e7a1ac4f1b7a24977",
+      "created_at": "2026-12-24T23:29:44.487Z"
     },
     "DOM-D-B7601B75": {
       "record_id": "DOM-D-B7601B75",
@@ -20324,8 +20324,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-4b-lear.md",
       "repository": "hf-qwen-qwen3-4b-learnings",
-      "content_hash": "b4f8e12c56cd9853c16e484ad2286cb02231a3d21385b4947270d05e62be4684",
-      "created_at": "2026-12-20T00:41:25.317Z"
+      "content_hash": "9363ae16ca1831d6293ca6a05161a02b15000bcd3afa5ef639bd7939b09bf3a0",
+      "created_at": "2026-12-24T23:30:05.270Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants",
@@ -42015,8 +42015,8 @@
       "title": "Technical Construction Intelligence: NativeScript/NativeScript Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-technical-construction-intelligence-nativescript-nativ.md",
       "repository": "NativeScript/NativeScript",
-      "content_hash": "fd758525e3851c866df9c376310bf5ed6640e64bc872ae38dc4c8794a30cc9ad",
-      "created_at": "2026-12-17T16:58:31.821Z"
+      "content_hash": "02a71cc0dc7e14337e53073203e79144b3dd9927c753cfb5fd50693c860203ad",
+      "created_at": "2026-12-24T23:29:52.633Z"
     },
     "domain_intelligence-technical-construction-intelligence-nativescript-nativescript-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nativescript-nativescript-learnings-core-inv",
@@ -42024,8 +42024,8 @@
       "title": "Technical Construction Intelligence: nativescript-nativescript-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-learnings-technical-construction-intelligence-nativesc.md",
       "repository": "nativescript-nativescript-learnings",
-      "content_hash": "364e378a19a009656f305a7977421c870636d6e83ff6a49c114bbbb47136902c",
-      "created_at": "2026-12-17T16:58:45.986Z"
+      "content_hash": "521956c3338bcc2e4d2cb91a0103504a2e5672fb31657139b81762b882f9efb4",
+      "created_at": "2026-12-24T23:30:07.219Z"
     },
     "domain_intelligence-technical-construction-intelligence-comfy-org-minimax-h3-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-minimax-h3-core-invariants",
@@ -66630,8 +66630,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "repository": "rerun-io/rerun",
-      "content_hash": "e9b8aadae89a999bb7415f640c3bbe5f7a4184a83262a4c739b89d1f0f093f1f",
-      "created_at": "2026-12-23T07:31:31.821Z"
+      "content_hash": "7fa1a505aa72134294f126f56205d29a6d6310d888c533e65b7b60f7b13a983a",
+      "created_at": "2026-12-24T23:30:01.396Z"
     },
     "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
@@ -66639,8 +66639,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-learnings-research-knowledge-intelligence-rerun-io-rerun-learning.md",
       "repository": "rerun-io-rerun-learnings",
-      "content_hash": "2b57abca7473d967453487a3982ff0271754675eab8cda07e0189fbb7de62f81",
-      "created_at": "2026-12-23T07:31:39.132Z"
+      "content_hash": "1bc6e398e7d0e8b9cd7313a9c335f37d4a5c52a10eb39299007e3ee4d1f32e30",
+      "created_at": "2026-12-24T23:30:09.819Z"
     },
     "DOM-D-72F2DA95": {
       "record_id": "DOM-D-72F2DA95",

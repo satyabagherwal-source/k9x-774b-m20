@@ -21725,3 +21725,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-24T23:03:24.234Z |
 | `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `2b025016` | Multi-dimensional audit evidence | 2026-12-24T23:03:31.295Z |
 | `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-24T23:16:40.008Z |
+| `learn-huggingface-qwen-qwen3-4b` | `https://huggingface.co/Qwen/Qwen3-4B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-24T23:29:44.079Z |
+| `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `cfc46817` | Multi-dimensional audit evidence | 2026-12-24T23:29:51.868Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `99ed9a2b` | Multi-dimensional audit evidence | 2026-12-24T23:30:00.650Z |

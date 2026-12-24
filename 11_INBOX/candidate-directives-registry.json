@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T23:16:55.416Z",
+  "last_updated": "2026-12-24T23:30:09.419Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187770,6 +187770,48 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E31EA4-agent-avoid-panicking-design-system-time.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-1ZSV",
+      "directive_title": "keep other platforms' files out of require.context",
+      "source_repo": "NativeScript/NativeScript",
+      "source_commit": "cfc46817",
+      "staged_file": "11_INBOX/candidate-directives/CD-1ZSV-keep-other-platforms-files-out-of-require-context.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2D1N",
+      "directive_title": "flaky settle budget in viewer tests after startup",
+      "source_repo": "rerun-io-rerun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2D1N-flaky-settle-budget-in-viewer-tests-after-startup.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-2B1A",
+      "directive_title": "webpack): keep other platforms' files out of require.context",
+      "source_repo": "nativescript-nativescript-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2B1A-webpack-keep-other-platforms-files-out-of-require-context.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B03AFE",
+      "directive_title": "flaky settle budget in viewer tests after startup",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rerun-io-rerun",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B03AFE-flaky-settle-budget-in-viewer-tests-afte.md",
       "staged_date": "2026-12-24"
     }
   ]

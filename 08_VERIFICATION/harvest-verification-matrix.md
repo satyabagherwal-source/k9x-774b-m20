@@ -21692,3 +21692,6 @@
 | `CYCLE-20261224-3YH0` | `2026-12-24T23:03:24.228Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`4a61c518...`) |
 | `CYCLE-20261224-43X5` | `2026-12-24T23:03:31.289Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15822` | Yes (`85f7d13c...`) |
 | `CYCLE-20261224-L0HT` | `2026-12-24T23:16:40.001Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`706c75ba...`) |
+| `CYCLE-20261224-1THM` | `2026-12-24T23:29:44.074Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`5c33cf13...`) |
+| `CYCLE-20261224-1ZHZ` | `2026-12-24T23:29:51.863Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15823` | Yes (`73631a78...`) |
+| `CYCLE-20261224-269X` | `2026-12-24T23:30:00.645Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15824` | Yes (`41f01381...`) |

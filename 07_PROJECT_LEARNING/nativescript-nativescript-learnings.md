@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source**: github ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
-> **Source Version**: `3525b342`  
+> **Source Version**: `cfc46817`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T03:08:14.643Z  
+> **Timestamp**: 2026-12-24T23:29:50.147Z  
 > **Learning ID**: `learn-github-nativescript-nativescript`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T03:08:14.632Z  
+> **Harvest Timestamp**: 2026-12-24T23:29:50.141Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚡ Write Native with TypeScript ✨
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 25720 stars
+- **Stars / Engagement**: 25727 stars
 
 ---
 
@@ -947,1053 +947,621 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c44e0891` (2026-12-17)
-**Commit Message**: fix(android): keep the image cache usable when it is cleared or reconfigured (#11818)
+### Incident Patch 1: `b0d91507` (2026-12-22)
+**Commit Message**: fix(webpack): keep other platforms' files out of require.context (#11825)
 
-Changing the image cache mode clears the cache on a background thread while
-the main thread sets up the new one on the same object, without a lock. The
-clear could drop half of the new cache, and every cached image load then
-threw a NullPointerException.
+The exclusion pattern was built in a template literal without escaping its backslashes, so it compiled to /.(android|...).(w+)$/ and never matched a file such as home.android.ts. Every platform's files were bundled, and an iOS app with an .android.ts file importing ns:interop/android failed at launch with "No such built-in module".
 
-Clearing now empties the memory cache instead of discarding it, and access
-to the cache state is synchronized. Before, caching also stayed off for good
-after a clear.
-
-**File**: `apps/automated/src/ui/image/image-tests.ts` (modified, +15/-0)
+**File**: `packages/webpack5/__tests__/configuration/__snapshots__/angular.spec.ts.snap` (modified, +2/-2)
 ```diff
-@@ -27,6 +27,21 @@ if (__ANDROID__) {
- 	appHelpers.initImageCache(Application.android.startActivity, appHelpers.CacheMode.memory); // use memory cache only.
- }
- 
-+export function test_ImageCacheStaysUsableAfterBeingCleared() {
-+	if (!__ANDROID__) {
-+		return;
-+	}
-+
-+	const cache: any = org.nativescript.widgets.image.Cache.getInstance(new org.nativescript.widgets.image.Cache.CacheParams());
-+	const bitmap = android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888);
-+	cache.addBitmapToCache('before-clear', bitmap);
-+	cache.clearCache();
-+	cache.addBitmapToCache('after-clear', bitmap);
-+
-+	TKUnit.assertNull(cache.getBitmapFromMemCache('before-clear'), 'bitmap added before the clear');
-+	TKUnit.assertNotNull(cache.getBitmapFromMemCache('after-clear'), 'bitmap added after the clear');
-+}
-+
- export const test_Image_Members = function () {
- 	const image = new ImageModule.Image();
- 	TKUnit.assert(types.isUndefined(image.src), 'Image.src is defined');
+@@ -386,7 +386,7 @@ exports[`angular configuration for android 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(ios|visionos|tvos).(w+)$/
++      /\\.(ios|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -859,7 +859,7 @@ exports[`angular configuration for ios 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(android|visionos|tvos).(w+)$/
++      /\\.(android|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
 ```
 
-**File**: `packages/ui-mobile-base/android/widgets/src/main/java/org/nativescript/widgets/image/Cache.java` (modified, +11/-16)
+**File**: `packages/webpack5/__tests__/configuration/__snapshots__/base.spec.ts.snap` (modified, +2/-2)
 ```diff
-@@ -57,7 +57,8 @@ public class Cache {
- 	private static final boolean DEFAULT_DISK_CACHE_ENABLED = true;
- 
- 	private static Cache instance;
--	private HashMap<String, Integer> mMemoryCacheUsage;
-+	// Counts the owners displaying each bitmap, so it has to outlive the memory cache
-+	private final HashMap<String, Integer> mMemoryCacheUsage = new HashMap<String, Integer>();
- 	private LruCache<String, Bitmap> mMemoryCache;
- 	private CacheParams mParams;
- 
-@@ -94,8 +95,9 @@ public static Cache getInstance(CacheParams cacheParams) {
- 	 *
- 	 * @param cacheParams The cache parameters to initialize the cache
- 	 */
--	private void init(CacheParams cacheParams) {
-+	private synchronized void init(CacheParams cacheParams) {
- 		clearCache();
-+		mMemoryCache = null;
- 		if (mReusableBitmaps != null) {
- 			mReusableBitmaps.clear();
- 			mReusableBitmaps = null;
-@@ -123,7 +125,6 @@ private void init(CacheParams cacheParams) {
- 					Collections.synchronizedSet(new HashSet<SoftReference<Bitmap>>());
- 			}
- 
--			mMemoryCacheUsage = new HashMap<String, Integer>();
- 			mMemoryCache = new LruCache<String, Bitmap>(mParams.memCacheSize) {
- 
- 				/**
-@@ -159,7 +160,7 @@ protected int sizeOf(String key, Bitmap value) {
- 	 * @param data  Unique identifier for the bitmap to store
- 	 * @param value The bitmap drawable to store
- 	 */
--	public void addBitmapToCache(String data, Bitmap value) {
-+	public synchronized void addBitmapToCache(String data, Bitmap value) {
- 		if (data == null || value == null) {
- 			return;
- 		}
-@@ -185,7 +186,7 @@ public void addBitmapToCache(String data, Bitmap value) {
- 	 * @param data Unique identifier for which item to get
- 	 * @return The bitmap if found in cache, null otherwise
- 	 */
--	public Bitmap getBitmapFromMemCache(String data) {
-+	public synchronized Bitmap getBitmapFromMemCache(String data) {
- 		Bitmap memValue = null;
- 
- 		if (mMemoryCache != null) {
-@@ -203,7 +204,7 @@ public Bitmap getBitmapFromMemCache(String data) {
- 		return memValue;
- 	}
- 
--	public void reduceDisplayedCounter(String uri) {
-+	public synchronized void reduceDisplayedCounter(String uri) {
- 		if (mMemoryCache != null) {
- 			Integer count = mMemoryCacheUsage.get(uri);
- 			if (count != null) {
-@@ -220,7 +221,7 @@ public void reduceDisplayedCounter(String uri) {
- 	 * @param options - BitmapFactory.Options with out* options populated
- 	 * @return Bitmap that case be used for inBitmap
- 	 */
--	protected Bitmap getBitmapFromReusableSet(BitmapFactory.Options options) {
-+	protected synchronized Bitmap getBitmapFromReusableSet(BitmapFactory.Options options) {
- 		//BEGIN_INCLUDE(get_bitmap_from_reusable_set)
- 		Bitmap bitmap = null;
- 
-@@ -254,22 +255,16 @@ protected Bitmap getBitmapFromReusableSet(BitmapFactory.Options options) {
- 	}
- 
- 	/**
--	 * Clears both the memory and disk cache associated with this Cache object. Note that
--	 * this includes disk access so this should not be executed on the main/UI thread.
-+	 * Empties the memory cache, which stays usable. {@link Worker#clearCache()} calls this from a
-+	 * background thread, possibly after {@link Cache#getInstance(CacheParams)} set up a new one.
- 	 */
--	public void clearCache() {
-+	public synchronized void clearCache() {
- 		if (mMemoryCache != null) {
- 			mMemoryCache.evictAll();
- 			if (Worker.debuggable > 0) {
- 				Log.v(TAG, "Memory cache cleared");
- 			}
- 		}
--		if (mMemoryCacheUsage != null) {
--			mMemoryCacheUsage.clear();
--		}
--
--		mMemoryCacheUsage = null;
--		mMemoryCache = null;
- 	}
- 
- 	/**
+@@ -296,7 +296,7 @@ exports[`base configuration for android 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(ios|visionos|tvos).(w+)$/
++      /\\.(ios|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -672,7 +672,7 @@ exports[`base configuration for ios 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(android|visionos|tvos).(w+)$/
++      /\\.(android|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
 ```
 
-**File**: `packages/ui-mobile-base/native-build-state.json` (modified, +2/-2)
+**File**: `packages/webpack5/__tests__/configuration/__snapshots__/javascript.spec.ts.snap` (modified, +2/-2)
 ```diff
-@@ -5,7 +5,7 @@
- 		"artifactHash": "sha256:0ff6f0eff63c238f9441e473745f5e11380aeaf82f7e1601c25096b6d8acca6b"
- 	},
- 	"android": {
--		"sourceHash": "sha256:922c71a2db3203620f7ab43a12415fa127b44dc9eff23f4327734fb179356af1",
--		"artifactHash": "sha256:f99db4b6269c24cc58c7e31f790406614e1826b6dcd9384b29c5a8d669832994"
-+		"sourceHash": "sha256:ef84a3411183617db9114bda81cf047ebed5a3c4d33ce42fa40821318e3e1445",
-+		"artifactHash": "sha256:23d5900fe031b0590f45879f74753e1571f6ea102eeda8da482f41983a851c71"
- 	}
- }
+@@ -296,7 +296,7 @@ exports[`javascript configuration for android 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(ios|visionos|tvos).(w+)$/
++      /\\.(ios|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -671,7 +671,7 @@ exports[`javascript configuration for ios 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(android|visionos|tvos).(w+)$/
++      /\\.(android|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
 ```
 
----
-
-### Incident Patch 2: `02ad867b` (2026-12-18)
-**Commit Message**: fix(vite): sync an emptied assets or fonts folder (#11821)
-
-vite-plugin-static-copy fails a copy when one of its targets matches no
-file. The app's assets and fonts share one copy, so once app/assets was
-empty no copy succeeded: the HMR dev output kept syncing the last good
-copy, with the deleted file in it, and stopped syncing font changes; a
-vite build of an app with an empty assets folder failed outright.
-
-The default copy is now silent, which matches nothing without failing.
-It also drops the plugin's own log lines for that copy.
-
-**File**: `packages/vite/configuration/base-static-copy.spec.ts` (modified, +13/-0)
+**File**: `packages/webpack5/__tests__/configuration/__snapshots__/react.spec.ts.snap` (modified, +4/-4)
 ```diff
-@@ -51,4 +51,17 @@ describe('HMR static copies', () => {
- 		expect(fs.readFileSync(copy.files().get('fonts/icons.ttf')!, 'utf8')).toBe('ttf');
- 		expect(fs.readFileSync(copy.files().get('assets/images/logo.png')!, 'utf8')).toBe('png');
- 	});
-+
-+	it('copies nothing from an assets folder that became empty, and still copies the fonts', async () => {
-+		const builds = ((plugins as unknown[]).flat(Infinity) as Plugin[]).filter((plugin) => plugin?.name === 'vite-plugin-static-copy:build');
-+		const errors: string[] = [];
-+		const copy = createDevStaticCopy({ plugins: () => builds, root, mode: 'development', dir: path.join(root, 'node_modules/.vite/ios/ns-static-copy-empty'), error: (message) => errors.push(message) });
-+		await copy.run();
-+		fs.rmSync(path.join(root, 'src/assets/images'), { recursive: true });
-+		fs.writeFileSync(path.join(root, 'src/fonts/icons.ttf'), 'ttf 2');
-+		await copy.run();
-+		expect(errors).toEqual([]);
-+		expect([...copy.files().keys()]).toEqual(['fonts/icons.ttf']);
-+		expect(fs.readFileSync(copy.files().get('fonts/icons.ttf')!, 'utf8')).toBe('ttf 2');
-+	});
- });
+@@ -318,7 +318,7 @@ exports[`react configuration > android > adds ReactRefreshWebpackPlugin when HMR
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(ios|visionos|tvos).(w+)$/
++      /\\.(ios|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -703,7 +703,7 @@ exports[`react configuration > android > base config 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(ios|visionos|tvos).(w+)$/
++      /\\.(ios|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -1097,7 +1097,7 @@ exports[`react configuration > ios > adds ReactRefreshWebpackPlugin when HMR ena
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(android|visionos|tvos).(w+)$/
++      /\\.(android|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -1483,7 +1483,7 @@ exports[`react configuration > ios > base config 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(android|visionos|tvos).(w+)$/
++      /\\.(android|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
 ```
 
-**File**: `packages/vite/configuration/base.ts` (modified, +3/-0)
+**File**: `packages/webpack5/__tests__/configuration/__snapshots__/svelte.spec.ts.snap` (modified, +4/-4)
 ```diff
-@@ -311,6 +311,9 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback }:
- 			...(staticCopyTargets.length
- 				? viteStaticCopy({
- 						targets: staticCopyTargets,
-+						// The folders are optional: one that is or becomes empty copies
-+						// nothing, where the plugin would fail every target's copy.
-+						silent: true,
- 						watch: { reloadPageOnChange: true },
- 					})
- 				: []),
+@@ -333,7 +333,7 @@ exports[`svelte 5 configuration for android 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(ios|visionos|tvos).(w+)$/
++      /\\.(ios|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -740,7 +740,7 @@ exports[`svelte 5 configuration for ios 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(android|visionos|tvos).(w+)$/
++      /\\.(android|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -1138,7 +1138,7 @@ exports[`svelte configuration for android 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(ios|visionos|tvos).(w+)$/
++      /\\.(ios|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -1535,7 +1535,7 @@ exports[`svelte configuration for ios 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(android|visionos|tvos).(w+)$/
++      /\\.(android|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
 ```
 
----
-
-### Incident Patch 3: `d6eb4a91` (2026-12-20)
-**Commit Message**: fix(core): stop leaking and spinning animations on detached views (#11783)
-
-* fix(core): stop leaking and spinning animations on detached views
-
-Every Animation is now registered with each of its targets when it
-plays and removed when it ends. Before, only animations created through
-View.createAnimation were tracked:
-- `new Animation()`, TouchManager, RootLayout and KeyframeAnimation never
-  registered theirs;
-- iOS never removed any.
-
-A target without a native view no longer settles the promise. The
-animation is pending and starts when every target has one, on the next
-`loaded`, as CSS animations do on the web. On Android a detached view
-used to resolve synchronously inside play(), so a
-`.then(() => animate())` loop on a disposed view spun and leaked until
-the app ran out of memory.
-
-A loaded target that can never have a native view, such as a
-ProxyViewContainer, and an animation with nothing to animate both
-resolve on a later macrotask instead.
-
-Tearing down a view now stops its running animations at their end
-values. Before, Android let the AnimatorSet finish on the detached view.
-If starting the native animation throws, the animation no longer stays
-registered and playing.
-
-iOS
-
-**File**: `apps/automated/src/ui/animation/animation-tests.ts` (modified, +127/-0)
+**File**: `packages/webpack5/__tests__/configuration/__snapshots__/typescript.spec.ts.snap` (modified, +2/-2)
 ```diff
-@@ -628,6 +628,133 @@ export function test_PlayPromiseIsRejectedWhenAnimationIsCancelled(done) {
- 	animation.cancel();
- }
- 
-+export function test_AnimateOnViewWithoutNativeView_StartsWhenLoaded(done) {
-+	const label = new Label();
-+	label.text = 'label';
-+	let settled = false;
-+
-+	label
-+		.animate({ opacity: 0.5, duration: 5 })
-+		.then(() => {
-+			settled = true;
-+			TKUnit.assert(label.isLoaded, 'Animation should only finish once the view is loaded.');
-+			TKUnit.assertEqual(label.opacity, 0.5, 'label.opacity');
-+			done();
-+		})
-+		.catch(done);
-+
-+	setTimeout(() => {
-+		try {
-+			TKUnit.assertFalse(settled, 'Animation should wait for the view to be loaded.');
-+			const stackLayout = new StackLayout();
-+			stackLayout.addChild(label);
-+			helper.getCurrentPage().content = stackLayout;
-+		} catch (e) {
-+			done(e);
-+		}
-+	}, 50);
-+}
-+
-+export function test_TearDownStopsRunningAnimationAtEndValues() {
-+	const label = prepareTest();
-+	const animation = label.createAnimation({ opacity: 0.2, translate: { x: 30, y: 40 }, duration: 5000 });
-+	animation.play().catch(() => {});
-+
-+	(<StackLayout>label.parent).removeChild(label);
-+
-+	TKUnit.assertFalse(animation.isPlaying, 'animation.isPlaying');
-+	TKUnit.assertEqual(label.opacity, 0.2, 'label.opacity');
-+	TKUnit.assertEqual(label.translateX, 30, 'label.translateX');
-+	TKUnit.assertEqual(label.translateY, 40, 'label.translateY');
-+}
-+
-+export function test_AnimationLoopStopsWhenViewIsTornDown(done) {
-+	const label = prepareTest();
-+	let iterations = 0;
-+	const loop = (up: boolean) => {
-+		iterations++;
-+		label
-+			.animate({ scale: up ? { x: 1.5, y: 1.5 } : { x: 1, y: 1 }, duration: 20 })
-+			.then(() => loop(!up))
-+			.catch(() => {});
-+	};
-+	loop(true);
-+
-+	setTimeout(() => {
-+		(<StackLayout>label.parent).removeChild(label);
-+		const iterationsAtTearDown = iterations;
-+		setTimeout(() => {
-+			try {
-+				TKUnit.assert(iterations - iterationsAtTearDown <= 1, `Loop kept running after tear down: ${iterations - iterationsAtTearDown} iterations`);
-+				done();
-+			} catch (e) {
-+				done(e);
-+			}
-+		}, 200);
-+	}, 100);
-+}
-+
-+export function test_AnimationCanBePlayedAgainAfterCancel(done) {
-+	const label = prepareTest();
-+	const animation = label.createAnimation({ opacity: 0.3, duration: 1000 });
-+
-+	animation.play().catch(() => {});
-+	animation.cancel();
-+	TKUnit.assertFalse(animation.isPlaying, 'animation.isPlaying after cancel');
-+
-+	animation
-+		.play()
-+		.then(() => {
-+			TKUnit.assertEqual(label.opacity, 0.3, 'label.opacity');
-+			done();
-+		})
-+		.catch(done);
-+}
-+
-+export function test_PlaySequentiallyResolvesAfterTheLastStep(done) {
-+	const label = prepareTest();
-+	const animation = new Animation(
-+		[
-+			{ target: label, opacity: 0.4, duration: 50 },
-+			{ target: label, translate: { x: 60, y: 0 }, duration: 50 },
-+			{ target: label, backgroundColor: new Color('red'), duration: 50 },
-+		],
-+		true,
-+	);
-+
-+	animation
-+		.play()
-+		.then(() => {
-+			TKUnit.assertEqual(label.opacity, 0.4, 'label.opacity');
-+			TKUnit.assertEqual(label.translateX, 60, 'label.translateX');
-+			TKUnit.assert((<Color>label.backgroundColor).equals(new Color('red')), 'label.backgroundColor');
-+			TKUnit.assertFalse(animation.isPlaying, 'animation.isPlaying');
-+			done();
-+		})
-+		.catch(done);
-+}
-+
-+export function test_PlaySequentiallyResolvesOnAViewWithBoxShadow(done) {
-+	const label = prepareTest();
-+	label.style.boxShadow = '0 2 4 rgba(0, 0, 0, 0.5)';
-+	const animation = new Animation(
-+		[
-+			{ target: label, opacity: 0.4, duration: 50 },
-+			{ target: label, translate: { x: 60, y: 0 }, duration: 50 },
-+		],
-+		true,
-+	);
-+
-+	animation
-+		.play()
-+		.then(() => {
-+			TKUnit.assertEqual(label.opacity, 0.4, 'label.opacity');
-+			TKUnit.assertEqual(label.translateX, 60, 'label.translateX');
-+			done();
-+		})
-+		.catch(done);
-+}
-+
- function assertIOSNativeTransformIsCorrect(view: View) {
- 	if (__APPLE__) {
- 		const errorMessage = (<any>require('@nativescript/core/ui/animation'))._getTransformMismatchErrorMessage(view);
+@@ -296,7 +296,7 @@ exports[`typescript configuration for android 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(ios|visionos|tvos).(w+)$/
++      /\\.(ios|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -671,7 +671,7 @@ exports[`typescript configuration for ios 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(android|visionos|tvos).(w+)$/
++      /\\.(android|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
 ```
 
-**File**: `packages/core/ui/animation/animation-common.spec.ts` (added, +342/-0)
+**File**: `packages/webpack5/__tests__/configuration/__snapshots__/vue.spec.ts.snap` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,342 @@
-+import { afterEach, describe, expect, it, vi } from 'vitest';
-+import { AnimationBase } from './animation-common';
-+
-+class FakeTarget {
-+	nativeViewProtected: any = null;
-+	isLoaded = false;
-+	animations = new Set<AnimationBase>();
-+	private listeners = new Map<string, Set<() => void>>();
-+
-+	on(event: string, listener: () => void) {
-+		if (!this.listeners.has(event)) {
-+			this.listeners.set(event, new Set());
-+		}
-+		this.listeners.get(event).add(listener);
-+	}
-+
-+	off(event: string, listener: () => void) {
-+		this.listeners.get(event)?.delete(listener);
-+	}
-+
-+	listenerCount(event: string) {
-+		return this.listeners.get(event)?.size ?? 0;
-+	}
-+
-+	load(nativeView: any = {}) {
-+		this.nativeViewProtected = nativeView;
-+		this.isLoaded = true;
-+		Array.from(this.listeners.get('loaded') ?? []).forEach((listener) => listener());
-+	}
-+
-+	_addAnimation(animation: AnimationBase) {
-+		this.animations.add(animation);
-+	}
-+
-+	_removeAnimation(animation: AnimationBase) {
-+		return this.animations.delete(animation);
-+	}
-+}
-+
-+class FakeAnimation extends AnimationBase {
-+	started = 0;
-+	cancelledNative = 0;
-+	endedNative = 0;
-+	startError: Error;
-+
-+	_resolveAnimationCurve(curve: any) {
-+		return curve;
-+	}
-+
-+	protected _startNative() {
-+		if (this.startError) {
-+			throw this.startError;
-+		}
-+		this.started++;
-+	}
-+
-+	protected _cancelNative() {
-+		this.cancelledNative++;
-+		this._settleCancelled();
-+	}
-+
-+	protected _endNative() {
-+		this.endedNative++;
-+		this._settleCancelled();
-+	}
-+
-+	finish() {
-+		this._resolveAnimationFinishedPromise();
-+	}
-+}
-+
-+function attachedTarget() {
-+	const target = new FakeTarget();
-+	target.nativeViewProtected = {};
-+	target.isLoaded = true;
-+
-+	return target;
-+}
-+
-+function animationOf(...targets: FakeTarget[]) {
-+	return new FakeAnimation(targets.map((target) => ({ target: <any>target, opacity: 0 })));
-+}
-+
-+function settled(promise: Promise<void>) {
-+	let state = 'pending';
-+	promise.then(
-+		() => (state = 'resolved'),
-+		() => (state = 'rejected'),
-+	);
-+
-+	return async () => {
-+		await new Promise((resolve) => setTimeout(resolve));
-+
-+		return state;
-+	};
-+}
-+
-+describe('AnimationBase lifecycle', () => {
-+	afterEach(() => {
-+		vi.unstubAllGlobals();
-+	});
-+
-+	it('starts at once and registers with its target when the target has a native view', async () => {
-+		const target = attachedTarget();
-+		const animation = animationOf(target);
-+
-+		const state = settled(animation.play());
-+
-+		expect(animation.started).toBe(1);
-+		expect(target.animations.has(animation)).toBe(true);
-+
-+		animation.finish();
-+
-+		expect(await state()).toBe('resolved');
-+		expect(animation.isPlaying).toBe(false);
-+		expect(target.animations.has(animation)).toBe(false);
-+	});
-+
-+	it('stays pending until a target without a native view is loaded', async () => {
-+		const target = new FakeTarget();
-+		const animation = animationOf(target);
-+
-+		const state = settled(animation.play());
-+
-+		expect(animation.started).toBe(0);
-+		expect(animation.isPlaying).toBe(true);
-+		expect(animation._isPending).toBe(true);
-+		expect(await state()).toBe('pending');
-+
-+		target.load();
-+
-+		expect(animation.started).toBe(1);
-+		expect(animation._isPending).toBe(false);
-+		expect(target.listenerCount('loaded')).toBe(0);
-+	});
-+
-+	it('waits for every target to have a native view', () => {
-+		const first = new FakeTarget();
-+		const second = new FakeTarget();
-+		const animation = animationOf(first, second);
-+
-+		animation.play();
-+		first.load();
-+
-+		expect(animation.started).toBe(0);
-+
-+		second.load();
-+
-+		expect(animation.started).toBe(1);
-+	});
-+
-+	it('rejects a second play while pending', async () => {
-+		const animation = animationOf(new FakeTarget());
-+
-+		animation.play();
-+
-+		await expect(animation.play()).rejects.toBe('Animation is already playing.');
-+	});
-+
-+	it('stops waiting and unregisters when cancelled while pending', () => {
-+		const target = new FakeTarget();
-+		const animation = animationOf(target);
-+
-+		animation.play();
-+		animation.cancel();
-+
-+		expect(animation.isPlaying).toBe(false);
-+		expect(animation.cancelledNative).toBe(0);
-+		expect(target.listenerCount('loaded')).toBe(0);
-+		expect(target.animations.has(animation)).toBe(false);
-+
-+		target.load();
-+
-+		expect(animation.started).toBe(0);
-+	});
-+
-+	it('leaves the promise pending on cancel on iOS', async () => {
-+		const animation = animationOf(attachedTarget());
-+
-+		const state = settled(animation.play());
-+		animation.cancel();
-+
-+		expect(animation.cancelledNative).toBe(1);
-+		expect(animation.isPlaying).toBe(false);
-+		expect(await state()).toBe('pending');
-+	});
-+
-+	it('resolves the promise on cancel on Android', async () => {
-+		vi.stubGlobal('__ANDROID__', true);
-+		const animation = animationOf(attachedTarget());
-+
-+		const state = settled(animation.play());
-+		animation.cancel();
-+
-+		expect(await state()).toBe('resolved');
-+	});
-+
-+	it('can be played again after a cancel', () => {
-+		const animation = animationOf(at
+@@ -331,7 +331,7 @@ exports[`vue configuration for android 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(ios|visionos|tvos).(w+)$/
++      /\\.(ios|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
+@@ -736,7 +736,7 @@ exports[`vue configuration for ios 1`] = `
+     ),
+     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+     new ContextExclusionPlugin(
+-      /.(android|visionos|tvos).(w+)$/
++      /\\.(android|visionos|tvos)\\.(\\w+)$/
+     ),
+     /* config.plugin('DefinePlugin') */
+     new CompatDefinePlugin(
 ```
 
-**File**: `packages/core/ui/animation/animation-common.ts` (modified, +152/-3)
+**File**: `packages/webpack5/__tests__/configuration/base.spec.ts` (modified, +24/-0)
 ```diff
-@@ -2,6 +2,7 @@
- import { Point3D } from './animation-types';
- import { AnimationDefinition, AnimationPromise as AnimationPromiseDefinition, Pair } from './animation-shared';
- import { PropertyAnimation } from './animation-shared';
-+import type { View } from '../core/view';
- import { Color } from '../../color';
- import { Trace } from '../../trace';
- import { PercentLength } from '../styling/length-shared';
-@@ -24,6 +25,9 @@ export abstract class AnimationBase {
- 	private _isPlaying: boolean;
- 	private _resolve;
- 	private _reject;
-+	private _pendingTargets: Map<View, () => void>;
-+	private _nativeStarted: boolean;
-+	private _playToken: object;
- 
- 	constructor(animationDefinitions: Array<AnimationDefinition>, playSequentially?: boolean) {
- 		if (!animationDefinitions || animationDefinitions.length === 0) {
-@@ -68,6 +72,10 @@ export abstract class AnimationBase {
- 	}
- 
- 	public play(): AnimationPromiseDefinition {
-+		if (this.isPlaying) {
-+			return this._rejectAlreadyPlaying();
-+		}
-+
- 		// We have to actually create a "Promise" due to a bug in the v8 engine and decedent promises
- 		// We just cast it to a animationPromise so that all the rest of the code works fine
- 		const animationFinishedPromise = <AnimationPromiseDefinition>new Promise<void>((resolve, reject) => {
-@@ -78,10 +86,117 @@ export abstract class AnimationBase {
- 		this.fixupAnimationPromise(animationFinishedPromise);
- 
- 		this._isPlaying = true;
-+		this._nativeStarted = false;
-+		this._playToken = {};
-+		this._registerWithTargets();
-+		this._startWhenTargetsAreReady();
- 
- 		return animationFinishedPromise;
- 	}
- 
-+	// Called only once every target has a native view
-+	protected abstract _startNative(): void;
-+
-+	protected abstract _cancelNative(): void;
-+
-+	// Stops at the end values instead of restoring the original ones
-+	protected abstract _endNative(): void;
-+
-+	private _getTargets(): View[] {
-+		const targets: View[] = [];
-+		this._propertyAnimations?.forEach((animation) => {
-+			if (!targets.includes(animation.target)) {
-+				targets.push(animation.target);
-+			}
-+		});
-+
-+		return targets;
-+	}
-+
-+	private _registerWithTargets(): void {
-+		this._getTargets().forEach((target) => target._addAnimation?.(this));
-+	}
-+
-+	private _unregisterFromTargets(): void {
-+		this._getTargets().forEach((target) => target._removeAnimation?.(this));
-+	}
-+
-+	private _startWhenTargetsAreReady(): void {
-+		const targets = this._getTargets();
-+		if (this._startOrSkip(targets, true)) {
-+			return;
-+		}
-+
-+		if (Trace.isEnabled()) {
-+			Trace.write('Animation is pending until its targets are loaded.', Trace.categories.Animation);
-+		}
-+
-+		const onLoaded = () => this._startOrSkip(targets, false);
-+		this._pendingTargets = new Map();
-+		for (const target of targets) {
-+			this._pendingTargets.set(target, onLoaded);
-+			target.on('loaded', onLoaded);
-+		}
-+	}
-+
-+	// Returns false while a target still has to load
-+	private _startOrSkip(targets: View[], throwErrors: boolean): boolean {
-+		if (targets.length && targets.every((target) => target.nativeViewProtected)) {
-+			this._clearPendingTargets();
-+			this._startNativeOrStop(throwErrors);
-+
-+			return true;
-+		}
-+
-+		// A loaded target without a native view, e.g. a ProxyViewContainer, can never animate
-+		if (targets.length && !targets.some((target) => !target.nativeViewProtected && target.isLoaded)) {
-+			return false;
-+		}
-+
-+		if (targets.length) {
-+			Trace.write('Animation target is loaded but has no native view; nothing to animate.', Trace.categories.Animation, Trace.messageType.warn);
-+		}
-+		this._clearPendingTargets();
-+		const token = this._playToken;
-+		// A macrotask keeps `.then(() => animate())` loops from starving the event loop
-+		setTimeout(() => {
-+			if (this._playToken === token && this._isPlaying) {
-+				this._resolveAnimationFinishedPromise();
-+			}
-+		});
-+
-+		return true;
-+	}
-+
-+	private _startNativeOrStop(throwErrors: boolean): void {
-+		this._nativeStarted = true;
-+		try {
-+			this._startNative();
-+		} catch (error) {
-+			this._markStopped();
-+			if (throwErrors) {
-+				throw error;
-+			}
-+			this._reject(error);
-+		}
-+	}
-+
-+	private _markStopped(): void {
-+		this._isPlaying = false;
-+		this._nativeStarted = false;
-+		this._clearPendingTargets();
-+		this._unregisterFromTargets();
-+	}
-+
-+	private _clearPendingTargets(): void {
-+		this._pendingTargets?.forEach((onLoaded, target) => target.off('loaded', onLoaded));
-+		this._pendingTargets = null;
-+	}
-+
-+	public get _isPending(): boolean {
-+		return !!this._pendingTargets;
-+	}
-+
- 	private fixupAnimationPromise(promise: AnimationPromiseDefinition): void {
- 		// Since we are using function() below because of arguments, TS won't automatically do a _this for those functions.
- 		const _this = this;
-@@ -107,23 +222,57 @@ export abstract class AnimationBase {
- 	}
- 
- 	public cancel(): void {
--		// Implemented in platform specific files
-+		if (!this.isPlaying) {
-+			Trace.write('Animation is not currently playing.', Trace.categories.Animation, Trace.mess
-```
-
-**File**: `packages/core/ui/animation/index.android.ts` (modified, +16/-37)
-```diff
-@@ -1,4 +1,4 @@
--import { AnimationDefinitionInternal, AnimationPromise, PropertyAnimation, AnimationBase, Properties } from './animation-common';
-+import { AnimationDefinitionInternal, PropertyAnimation, AnimationBase, Properties } from './animation-common';
- import { View } from '../core/view';
- import { CubicBezierAnimationCurve } from '../../core-types/animation-types';
- import { Color } from '../../color';
-@@ -113,8 +113,7 @@ export class Animation extends AnimationBase {
- 	private _propertyUpdateCallbacks: Array<Function>;
- 	private _propertyResetCallbacks: Array<Function>;
- 	private _valueSource: 'animation' | 'keyframe';
--	private _target: View;
--	private _resetOnFinish = true;
-+	private _endingForTearDown = false;
- 
- 	constructor(animationDefinitions: Array<AnimationDefinitionInternal>, playSequentially?: boolean) {
- 		super(animationDefinitions, playSequentially);
-@@ -157,17 +156,7 @@ export class Animation extends AnimationBase {
+@@ -23,6 +23,30 @@ describe('base configuration', () => {
  		});
  	}
  
--	public play(resetOnFinish?: boolean): AnimationPromise {
--		if (resetOnFinish !== undefined) {
--			this._resetOnFinish = resetOnFinish;
--		}
--
--		if (this.isPlaying) {
--			return this._rejectAlreadyPlaying();
--		}
--
--		const animationFinishedPromise = super.play();
--
-+	protected _startNative(): void {
- 		if (!this._animatorSet) {
- 			this._animators = new Array<android.animation.Animator>();
- 			this._propertyUpdateCallbacks = new Array<Function>();
-@@ -185,22 +174,19 @@ export class Animation extends AnimationBase {
- 			this._animatorSet = new android.animation.AnimatorSet();
- 			this._animatorSet.addListener(this._animatorListener);
- 		}
-+		this._endingForTearDown = false;
- 		this._play();
--		return animationFinishedPromise;
- 	}
- 
--	public cancel(): void {
--		if (!this.isPlaying) {
--			Trace.write('Animation is not currently playing.', Trace.categories.Animation, Trace.messageType.warn);
--
--			return;
--		}
--
--		Trace.write('Cancelling AnimatorSet.', Trace.categories.Animation);
--
-+	protected _cancelNative(): void {
- 		this._animatorSet.cancel();
- 	}
- 
-+	protected _endNative(): void {
-+		this._endingForTearDown = true;
-+		this._animatorSet.end();
++	for (const [platform, other] of [
++		['ios', 'android'],
++		['android', 'ios'],
++	]) {
++		it(`excludes .${other} files from require.context for ${platform}`, () => {
++			init({ [platform]: true });
++
++			let exclude: RegExp;
++			base(new Config())
++				.plugin('ContextExclusionPlugin|Other_Platforms')
++				.tap((args) => {
++					exclude = args[0];
++					return args;
++				});
++
++			for (const ext of ['ts', 'js', 'xml', 'css']) {
++				expect(`./pages/home.${other}.${ext}`).toMatch(exclude);
++				expect(`./pages/home.${platform}.${ext}`).not.toMatch(exclude);
++			}
++			expect('./pages/home.ts').not.toMatch(exclude);
++			expect(`./pages/${other}.ts`).not.toMatch(exclude);
++		});
 +	}
 +
- 	public _resolveAnimationCurve(curve: string | CubicBezierAnimationCurve | android.view.animation.Interpolator): android.view.animation.Interpolator {
- 		return _resolveAnimationCurve(curve);
- 	}
-@@ -228,28 +214,23 @@ export class Animation extends AnimationBase {
- 	}
- 
- 	private _onAndroidAnimationEnd() {
--		// tslint:disable-line
- 		if (!this.isPlaying) {
- 			// It has been cancelled
- 			return;
- 		}
- 
- 		this._propertyUpdateCallbacks.forEach((v) => v());
--		this._resolveAnimationFinishedPromise();
--
--		if (this._resetOnFinish && this._target) {
--			this._target._removeAnimation(this);
-+		if (this._endingForTearDown) {
-+			this._endingForTearDown = false;
-+			this._settleCancelled();
-+		} else {
-+			this._resolveAnimationFinishedPromise();
- 		}
- 	}
- 
- 	private _onAndroidAnimationCancel() {
--		// tslint:disable-line
- 		this._propertyResetCallbacks.forEach((v) => v());
--		this._resolveAnimationFinishedPromise();
--
--		if (this._target) {
--			this._target._removeAnimation(this);
--		}
-+		this._settleCancelled();
- 	}
- 
- 	private _createAnimators(propertyAnimation: PropertyAnimation): void {
-@@ -273,8 +254,6 @@ export class Animation extends AnimationBase {
- 			throw new Error(`Animation value cannot be null or undefined; target: ${propertyAnimation.target}; property: ${propertyAnimation.property};`);
- 		}
- 
--		this._target = propertyAnimation.target;
--
- 		const nativeView = <android.view.View>propertyAnimation.target.nativeViewProtected;
- 		const animators = new Array<android.animation.Animator>();
- 		const propertyUpdateCallbacks = new Array<Function>();
+ 	it('supports tsconfig.app.json if exists', () => {
+ 		const fsSpy = jest.spyOn(fs, 'existsSync');
+ 		fsSpy.withImplementation(
 ```
 
-**File**: `packages/core/ui/animation/index.d.ts` (modified, +1/-0)
-```diff
-@@ -11,6 +11,7 @@ export class Animation {
- 	public cancel: () => void;
- 	public isPlaying: boolean;
- 	public _resolveAnimationCurve(curve: any): any;
-+	public _stopForTearDown(): void;
- }
- 
- export function _resolveAnimationCurve(curve: any): any;
-```
+---
 
-**File**: `packages/core/ui/animation/index.ios.ts` (modified, +174/-150)
+### Incident Patch 2: `5fcaa58f` (2026-12-23)
+**Commit Message**: fix(vite): keep unitless css sizes in release builds (#11830)
+
+[skip ci]
+
+**File**: `packages/vite/configuration/base-css-minify.spec.ts` (added, +52/-0)
 ```diff
-@@ -1,5 +1,5 @@
- // Types
--import { AnimationDefinitionInternal, AnimationPromise, IOSView, PropertyAnimation, PropertyAnimationInfo, AnimationBase, Properties } from './animation-common';
-+import { AnimationDefinitionInternal, IOSView, PropertyAnimation, PropertyAnimationInfo, AnimationBase, Properties } from './animation-common';
- import { View } from '../core/view';
- import { CubicBezierAnimationCurve } from '../../core-types/animation-types';
- import { Trace } from '../../trace';
-@@ -29,6 +29,57 @@ class AnimationInfo {
- 	public delay: number;
- }
- 
-+function applyEndValue(propertyAnimation: PropertyAnimationInfo, valueSource: 'animation' | 'keyframe'): void {
-+	const value = propertyAnimation.value;
-+	const setLocal = valueSource === 'animation';
-+	const targetStyle = propertyAnimation.target.style;
+@@ -0,0 +1,52 @@
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { afterAll, describe, expect, it, vi } from 'vitest';
++import { build, type Rollup, type UserConfig } from 'vite';
 +
-+	switch (propertyAnimation.property) {
-+		case Properties.backgroundColor:
-+			targetStyle[setLocal ? backgroundColorProperty.name : backgroundColorProperty.keyframe] = value;
-+			break;
-+		case Properties.opacity:
-+			targetStyle[setLocal ? opacityProperty.name : opacityProperty.keyframe] = value;
-+			break;
-+		case Properties.rotate:
-+			targetStyle[setLocal ? rotateXProperty.name : rotateXProperty.keyframe] = value.x;
-+			targetStyle[setLocal ? rotateYProperty.name : rotateYProperty.keyframe] = value.y;
-+			targetStyle[setLocal ? rotateProperty.name : rotateProperty.keyframe] = value.z;
-+			break;
-+		case Properties.translate:
-+			targetStyle[setLocal ? translateXProperty.name : translateXProperty.keyframe] = value.x;
-+			targetStyle[setLocal ? translateYProperty.name : translateYProperty.keyframe] = value.y;
-+			break;
-+		case Properties.height:
-+			targetStyle[setLocal ? heightProperty.name : heightProperty.keyframe] = value;
-+			break;
-+		case Properties.width:
-+			targetStyle[setLocal ? widthProperty.name : widthProperty.keyframe] = value;
-+			break;
-+		case Properties.scale:
-+			targetStyle[setLocal ? scaleXProperty.name : scaleXProperty.keyframe] = value.x === 0 ? 0.001 : value.x;
-+			targetStyle[setLocal ? scaleYProperty.name : scaleYProperty.keyframe] = value.y === 0 ? 0.001 : value.y;
-+			break;
-+		case _transform:
-+			if (value[Properties.translate] !== undefined) {
-+				targetStyle[setLocal ? translateXProperty.name : translateXProperty.keyframe] = value[Properties.translate].x;
-+				targetStyle[setLocal ? translateYProperty.name : translateYProperty.keyframe] = value[Properties.translate].y;
-+			}
-+			if (value[Properties.rotate] !== undefined) {
-+				targetStyle[setLocal ? rotateXProperty.name : rotateXProperty.keyframe] = value[Properties.rotate].x;
-+				targetStyle[setLocal ? rotateYProperty.name : rotateYProperty.keyframe] = value[Properties.rotate].y;
-+				targetStyle[setLocal ? rotateProperty.name : rotateProperty.keyframe] = value[Properties.rotate].z;
-+			}
-+			if (value[Properties.scale] !== undefined) {
-+				const x = value[Properties.scale].x;
-+				const y = value[Properties.scale].y;
-+				targetStyle[setLocal ? scaleXProperty.name : scaleXProperty.keyframe] = x === 0 ? 0.001 : x;
-+				targetStyle[setLocal ? scaleYProperty.name : scaleYProperty.keyframe] = y === 0 ? 0.001 : y;
-+			}
-+			break;
-+	}
++vi.mock('../helpers/cli-flags.js', () => ({
++	getCliFlags: vi.fn(() => ({ android: true })),
++}));
++
++const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-css-minify-')));
++const files: Record<string, string> = {
++	'package.json': '{"name":"app","private":true,"main":"src/main.ts"}',
++	'node_modules/@nativescript/core/package.json': '{"name":"@nativescript/core","version":"9.0.0"}',
++	'src/app.css': '.app { margin: 12 8; font-size: 16; flex: 1 1 100; transform: translate(4, 0); --gap: 12 8; }\n',
++	'src/main.ts': "import css from './app.css?inline';\nconst unusedName = css;\nconsole.log(unusedName);\n",
++};
++for (const [name, content] of Object.entries(files)) {
++	fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
++	fs.writeFileSync(path.join(root, name), content);
 +}
 +
- @NativeClass
- class AnimationDelegateImpl extends NSObject implements CAAnimationDelegate {
- 	public nextAnimation: Function;
-@@ -39,6 +90,7 @@ class AnimationDelegateImpl extends NSObject implements CAAnimationDelegate {
- 	private _finishedCallback: Function;
- 	private _propertyAnimation: PropertyAnimationInfo;
- 	private _valueSource: 'animation' | 'keyframe';
-+	private _stopped = false;
- 
- 	public static initWithFinishedCallback(finishedCallback: Function, propertyAnimation: PropertyAnimationInfo, valueSource: 'animation' | 'keyframe'): AnimationDelegateImpl {
- 		const delegate = <AnimationDelegateImpl>AnimationDelegateImpl.new();
-@@ -50,66 +102,22 @@ class AnimationDelegateImpl extends NSObject implements CAAnimationDelegate {
- 	}
- 
- 	animationDidStart(anim: CAAnimation): void {
--		const value = this._propertyAnimation.value;
--		const setLocal = this._valueSource === 'animation';
--		const targetStyle = this._propertyAnimation.target.style;
--
- 		(<IOSView>this._propertyAnimation.target)._suspendPresentationLayerUpdates();
--
--		switch (this._propertyAnimation.property) {
--			case Properties.backgroundColor:
--				targetStyle[setLocal ? backgroundColorProperty.name : backgroundColorProperty.keyframe] = value;
--				break;
--			case Properties.opacity:
--				targetStyle[setLocal ? opacityProperty.name : opacityProperty.keyframe] = value;
--				break;
--			case Properties.rotate:
--				targetStyle[setLocal ? rotateXProperty.name : rotateXProperty.keyframe] = value.x;
--				targetStyle[setLocal ? rotateYProperty.name : rotateYProperty.keyframe] = value.y;
--				targetStyle[setLocal ? rotateProperty.name : rotateProperty.keyframe] = value.z;
--				break;
--			case Properties.translate:
--				targetStyle[setLocal ? translateXProperty.name : translateXProperty.keyframe] = value.x;
--				targetStyle[
++afterAll(() => {
++	vi.restoreAllMocks();
++	fs.rmSync(root, { recursive: true, force: true });
++});
++
++async function buildApp(userBuild: UserConfig['build'] = {}): Promise<string> {
++	vi.spyOn(process, 'cwd').mockReturnValue(root);
++	const { baseConfig } = await import('./base.js');
++	const { target, minify, cssMinify } = baseConfig({ mode: 'production', flavor: 'typescript' }).build!;
++	const output = (await build({
++		root,
++		configFile: false,
++		logLevel: 'silent',
++		build: { target, minify, cssMinify, ...userBuild, write: false, rolldownOptions: { input: path.join(root, 'src/main.ts') } },
++	})) as Rollup.RollupOutput;
++
++	return output.output[0].code;
++}
++
++describe('CSS in release builds', () => {
++	it('keeps sizes without a unit', async () => {
++		const code = await buildApp();
++		expect(code).toContain('margin: 12 8; font-size: 16; flex: 1 1 100; transform: translate(4, 0); --gap: 12 8;');
++		expect(code, 'the script is still minified').not.toContain('unusedName');
++	});
++
++	it('can be minified by an app that asks for it', async () => {
++		expect(await buildApp({ cssMinify: true })).toContain('margin:12px 8px');
++	});
++});
 ```
 
-**File**: `packages/core/ui/animation/keyframe-animation.ts` (modified, +9/-7)
+**File**: `packages/vite/configuration/base.ts` (modified, +2/-0)
 ```diff
-@@ -90,6 +90,7 @@ export class KeyframeAnimation {
- 
- 	private _resolve;
- 	private _isPlaying: boolean;
-+	private _runId = 0;
- 	private _isForwards: boolean;
- 	private _nativeAnimations: Array<Animation>;
- 	private _target: View;
-@@ -224,17 +225,18 @@ export class KeyframeAnimation {
- 		this._target = view;
- 		this._fillImplicitKeyframes(view);
- 
-+		const runId = ++this._runId;
- 		if (this.delay !== 0) {
--			setTimeout(() => this.animate(view, 0, this.iterations), this.delay);
-+			setTimeout(() => this.animate(view, 0, this.iterations, runId), this.delay);
- 		} else {
--			this.animate(view, 0, this.iterations);
-+			this.animate(view, 0, this.iterations, runId);
- 		}
- 
- 		return animationFinishedPromise;
- 	}
- 
--	private animate(view: View, index: number, iterations: number) {
--		if (!this._isPlaying) {
-+	private animate(view: View, index: number, iterations: number, runId: number) {
-+		if (!this._isPlaying || runId !== this._runId) {
- 			return;
- 		}
- 		if (index === 0) {
-@@ -266,11 +268,11 @@ export class KeyframeAnimation {
- 				view.style[widthProperty.keyframe] = animation.width;
- 			}
- 
--			setTimeout(() => this.animate(view, 1, iterations), 1);
-+			setTimeout(() => this.animate(view, 1, iterations, runId), 1);
- 		} else if (index < 0 || index >= this.animations.length) {
- 			iterations -= 1;
- 			if (iterations > 0) {
--				this.animate(view, 0, iterations);
-+				this.animate(view, 0, iterations, runId);
- 			} else {
- 				if (this._isForwards === false) {
- 					const animation = this.animations[this.animations.length - 1];
-@@ -297,7 +299,7 @@ export class KeyframeAnimation {
- 				.play(isLastIteration)
- 				.then(
- 					() => {
--						this.animate(view, index + 1, iterations);
-+						this.animate(view, index + 1, iterations, runId);
- 					},
- 					(error: any) => {
- 						Trace.write(typeof error === 'string' ? error : error.message, Trace.categories.Animation, Trace.messageType.warn);
+@@ -416,6 +416,8 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback }:
+ 			outDir: path.resolve(projectRoot, distOutputFolder),
+ 			target: 'esnext',
+ 			minify: !debug,
++			// Minifiers turn unitless (dip) sizes into `px`, which are physical pixels.
++			cssMinify: false,
+ 			// NativeScript apps commonly produce larger single-file bundles than web apps.
+ 			// Keep the default threshold high, while still allowing standard Vite per-project override
+ 			// through `build.chunkSizeWarningLimit` in the app's vite.config.ts.
 ```
 
-**File**: `packages/core/ui/core/view-base/index.ts` (modified, +8/-0)
+---
+
+### Incident Patch 3: `b55d5126` (2026-12-23)
+**Commit Message**: feat(core): pass host view to Builder.createViewFromEntry (#11769)
+
+The handwritten ui/frame/index.d.ts declares its own ViewEntry, which
+shadows the frame-interfaces re-export, so consumers still saw
+create?: () => View. Widen it (and the navigate(create) overload) to
+accept the host. Pass the Frame to entry.create during livesync without
+a module context, and apply prettier to view-common.ts.
+
+[skip ci]
+
+**File**: `packages/core/ui/builder/create-view-from-entry.spec.ts` (added, +131/-0)
 ```diff
-@@ -1154,6 +1154,13 @@ export abstract class ViewBase extends Observable {
- 		//
- 	}
- 
-+	/**
-+	 * Stops running animations at their end values before the native view is disposed.
-+	 */
-+	public _stopAnimationsForTearDown(): void {
-+		//
+@@ -0,0 +1,131 @@
++import { describe, it, expect, afterEach, vi } from 'vitest';
++import { Builder } from './index';
++import { FrameBase } from '../frame/frame-common';
++import { frameStack, _pushInFrameStack } from '../frame/frame-stack';
++import type { BackstackEntry } from '../frame/frame-interfaces';
++import { ViewCommon } from '../core/view/view-common';
++import type { View } from '../core/view';
++import type { ViewBase } from '../core/view-base';
++import '../../globals';
++
++describe('Builder.createViewFromEntry host forwarding', () => {
++	const registeredModules: string[] = [];
++
++	function registerTestModule(name: string, loader: () => any) {
++		registeredModules.push(name);
++		global.registerModule(name, loader);
 +	}
 +
- 	private resetNativeViewInternal(): void {
- 		// const nativeView = this.nativeViewProtected;
- 		// if (nativeView && __ANDROID__) {
-@@ -1310,6 +1317,7 @@ export abstract class ViewBase extends Observable {
- 		this.resetNativeViewInternal();
++	afterEach(() => {
++		vi.restoreAllMocks();
++		while (registeredModules.length) {
++			global._unregisterModule(registeredModules.pop());
++		}
++		frameStack.splice(0).forEach((frame) => (frame._isInFrameStack = false));
++	});
++
++	it('passes host to entry.create(host)', () => {
++		const host = new ViewCommon();
++		const created = new ViewCommon() as unknown as View;
++		const create = vi.fn((receivedHost?: ViewBase) => {
++			expect(receivedHost).toBe(host);
++			return created;
++		});
++
++		const result = Builder.createViewFromEntry({ create }, host);
++
++		expect(create).toHaveBeenCalledWith(host);
++		expect(result).toBe(created);
++	});
++
++	it('passes host to moduleExports.createPage(host)', () => {
++		const host = new ViewCommon();
++		const created = new ViewCommon() as unknown as View;
++		const createPage = vi.fn((receivedHost?: ViewBase) => {
++			expect(receivedHost).toBe(host);
++			return created;
++		});
++		registerTestModule('host-test-page', () => ({ createPage }));
++
++		const result = Builder.createViewFromEntry({ moduleName: 'host-test-page' }, host);
++
++		expect(createPage).toHaveBeenCalledWith(host);
++		expect(result).toBe(created);
++	});
++
++	it('calls createPage with undefined when no host is provided', () => {
++		const created = new ViewCommon() as unknown as View;
++		const createPage = vi.fn(() => created);
++		registerTestModule('no-host-page', () => ({ createPage }));
++
++		const result = Builder.createViewFromEntry({ moduleName: 'no-host-page' });
++
++		expect(createPage).toHaveBeenCalledWith(undefined);
++		expect(result).toBe(created);
++	});
++
++	it('passes the Frame instance as host from FrameBase.navigate', () => {
++		const frame = new FrameBase();
++		const created = new ViewCommon() as unknown as View;
++		const spy = vi.spyOn(Builder, 'createViewFromEntry').mockReturnValue(created);
++		vi.spyOn(frame as any, '_processNavigationQueue').mockImplementation(() => {});
++
++		frame.navigate('details-page');
++
++		expect(spy).toHaveBeenCalledWith(expect.objectContaining({ moduleName: 'details-page' }), frame);
++	});
++
++	it('passes the target Frame (not Frame.topmost) as host from FrameBase.replacePage', () => {
++		const backgroundFrame = new FrameBase();
++		const activeFrame = new FrameBase();
++		_pushInFrameStack(backgroundFrame);
++		_pushInFrameStack(activeFrame);
++
++		backgroundFrame['_currentEntry'] = {
++			entry: { moduleName: 'old-page' },
++			resolvedPage: undefined,
++			navDepth: 0,
++			fragmentTag: 'frag-0',
++			frameId: backgroundFrame._domId,
++		} as BackstackEntry;
++
++		const created = new ViewCommon() as unknown as View;
++		const spy = vi.spyOn(Builder, 'createViewFromEntry').mockReturnValue(created);
++		vi.spyOn(backgroundFrame as any, '_processNavigationQueue').mockImplementation(() => {});
++
++		backgroundFrame.replacePage('reloaded-page');
++
++		expect(spy).toHaveBeenCalledWith(expect.objectContaining({ moduleName: 'reloaded-page' }), backgroundFrame);
++	});
++
++	it('passes the Frame as host to entry.create during livesync without a module context', () => {
++		const frame = new FrameBase();
++		const created = new ViewCommon() as unknown as View;
++		const create = vi.fn((_host?: ViewBase) => created);
++		frame['_currentEntry'] = {
++			entry: { create },
++			resolvedPage: undefined,
++			navDepth: 0,
++			fragmentTag: 'frag-0',
++			frameId: frame._domId,
++		} as BackstackEntry;
++		vi.spyOn(frame as any, '_processNavigationQueue').mockImplementation(() => {});
++
++		frame['_onLivesyncWithoutContext']();
++
++		expect(create).toHaveBeenCalledTimes(2);
++		expect(create.mock.calls.every(([host]) => host === frame)).toBe(true);
++	});
++
++	it('passes the calling View instance as host from ViewCommon.showModal', () => {
++		const ownerView = new ViewCommon();
++		const modalView = new ViewCommon();
++		const showNativeSpy = vi.spyOn(modalView as any, '_showNativeModalView').mockImplementation(() => {});
++		const builderSpy = vi.spyOn(Builder, 'createViewFromEntry').mockReturnValue(modalView as unknown as View);
++
++		ownerView.showModal('modal-sheet', { context: {}, closeCallback: () => {} });
++
++		expect(builderSpy).toHaveBeenCalledWith({ moduleName: 'modal-sheet' }, ownerView);
++		expect(showNativeSpy).toHaveBeenCalled();
++	});
++});
+```
+
+**File**: `packages/core/ui/builder/index.ts` (modified, +6/-5)
+```diff
+@@ -63,10 +63,11 @@ export class Builder {
+ 	/**
+ 	 * Creates view from navigation entry
+ 	 * @param entry NavigationEntry
++	 * @param host Optional host view (e.g. Frame or modal owner View) initiating creation
+ 	 */
+-	static createViewFromEntry(entry: ViewEntry): View {
++	static createViewFromEntry(entry: ViewEntry, host?: ViewBase): View {
+ 		if (entry.create) {
+-			const view = entry.create();
++			const view = entry.create(host);
+ 			if (!view) {
+ 				throw new Error('Failed to create View with entry.create() function.');
+ 			}
+@@ -78,7 +79,7 @@ export class Builder {
+ 			const moduleExports = resolvedCodeModuleName ? loadCodeModule(resolvedCodeModuleName) : null;
+ 			if (moduleExports && moduleExports.createPage) {
+ 				// Exports has a createPage() method
+-				const view = moduleExports.createPage();
++				const view = moduleExports.createPage(host);
+ 				const resolvedCssModuleName = resolveModuleName(moduleName, 'css'); //entry.moduleName + ".css";
+ 				if (resolvedCssModuleName) {
+ 					view.addCssFile(resolvedCssModuleName);
+@@ -175,10 +176,10 @@ export async function load(pathOrOptions: string | LoadOptions, context?: any):
+ /**
+  * @deprecated Use Builder.createViewFromEntry() instead.
+  */
+-export function createViewFromEntry(entry: ViewEntry): View {
++export function createViewFromEntry(entry: ViewEntry, host?: ViewBase): View {
+ 	console.log('createViewFromEntry() is deprecated. Use Builder.createViewFromEntry() instead.');
  
- 		if (!preserveNativeView) {
-+			this._stopAnimationsForTearDown();
- 			this.eachChild((child) => {
- 				// if we decided to tear down the current view, we should also tear down the children, even if they are reusable
- 				// the developer is responsible to detach them if they need to reuse them somewhere else
+-	return Builder.createViewFromEntry(entry);
++	return Builder.createViewFromEntry(entry, host);
+ }
+ 
+ /**
+```
+
+**File**: `packages/core/ui/core/view/view-common.ts` (modified, +6/-3)
+```diff
+@@ -476,9 +476,12 @@ export abstract class ViewCommon extends ViewBase {
+ 			}
+ 
+ 			const firstArgument = args[0];
+-			const view = firstArgument instanceof ViewCommon ? firstArgument : <ViewCommon>Builder.createViewFromEntry({
+-							moduleName: firstArgument,
+-						});
++			const view = firstArgument instanceof ViewCommon ? firstArgument : <ViewCommon>Builder.createViewFromEntry(
++							{
++								moduleName: firstArgument,
++							},
++							this,
++						);
+ 
+ 			return { view, options };
+ 		}
+```
+
+**File**: `packages/core/ui/frame/frame-common.ts` (modified, +3/-3)
+```diff
+@@ -258,7 +258,7 @@ export class FrameBase extends CustomLayoutView implements FrameDefinition {
+ 		this._pushInFrameStack();
+ 
+ 		const entry = buildEntryFromArgs(param);
+-		const page = Builder.createViewFromEntry(entry) as Page;
++		const page = Builder.createViewFromEntry(entry, this) as Page;
+ 
+ 		const backstackEntry: BackstackEntry = {
+ 			entry: entry,
+@@ -755,7 +755,7 @@ export class FrameBase extends CustomLayoutView implements FrameDefinition {
+ 		// Instead of navigation set activity content.
+ 		// This could happen if current page was set in XML as a Page instance.
+ 		if (currentEntry.create) {
+-			const page = currentEntry.create();
++			const page = currentEntry.create(this);
+ 			if (page === this.currentPage) {
+ 				return false;
+ 			}
+@@ -782,7 +782,7 @@ export class FrameBase extends CustomLayoutView implements FrameDefinition {
+ 			entry = { moduleName: contextModuleName };
+ 		}
+ 
+-		const newPage = Builder.createViewFromEntry(entry) as Page;
++		const newPage = Builder.createViewFromEntry(entry, this) as Page;
+ 
+ 		const newBackstackEntry: BackstackEntry = {
+ 			entry: Object.assign({}, currentBackstackEntry.entry, entry),
+```
+
+**File**: `packages/core/ui/frame/frame-interfaces.ts` (modified, +2/-1)
+```diff
+@@ -1,4 +1,5 @@
+ import type { View } from '../core/view';
++import type { ViewBase } from '../core/view-base';
+ import type { Page } from '../page';
+ import type { Transition } from '../transition';
+ import type { Observable, EventData } from '../../data/observable';
+@@ -11,7 +12,7 @@ export enum NavigationType {
+ 
+ export interface ViewEntry {
+ 	moduleName?: string;
+-	create?: () => View;
++	create?: (host?: ViewBase) => View;
+ }
+ 
+ export interface NavigationEntry extends ViewEntry {
+```
+
+**File**: `packages/core/ui/frame/index.d.ts` (modified, +6/-4)
+```diff
+@@ -2,6 +2,7 @@ import type { NavigationType, FrameBase } from './frame-common';
+ import type { NavigatedData, Page } from '../page';
+ import type { Observable, EventData } from '../../data/observable';
+ import type { Property, View } from '../core/view';
++import type { ViewBase } from '../core/view-base';
+ import type { Transition } from '../transition';
+ import type { BackstackEntry, NavigationData } from './frame-interfaces';
+ import type { WindowBase } from '../../native-window';
+@@ -105,15 +106,15 @@ export class Frame extends FrameBase {
+ 
+ 	/**
+ 	 * Creates a new Page instance using the provided callback and navigates to that Page.
+-	 * @param create The function to be used to create the new Page instance.
++	 * @param create The function to be used to create the new Page instance. Receives this Frame as its host.
+ 	 */
+-	navigate(create: () => Page);
++	navigate(create: (host?: ViewBase) => Page);
+ 
+ 	/**
+ 	 * Navigates to a Page resolved by the provided NavigationEntry object.
+ 	 * Since there are a couple of  ways to specify a Page instance through an entry, there is a resolution priority:
+ 	 *     1. entry.moduleName
+-	 *     2. entry.create()
++	 *     2. entry.create(host), called with this Frame as host
+ 	 * @param entry The NavigationEntry instance.
+ 	 */
+ 	navigate(entry: NavigationEntry);
+@@ -363,8 +364,9 @@ export interface ViewEntry {
+ 
+ 	/**
+ 	 * A function used to create the View instance. Optional.
++	 * Receives the Frame or View that initiated creation, or undefined when there is none (e.g. the app root).
+ 	 */
+-	create?: () => View;
++	create?: (host?: ViewBase) => View;
+ }
+ /**
+  * Represents an entry in passed to navigate method.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11823** (2026-12-20): fix(core): inspector margins for views laid out by a plugin on Android (@triniwiz)
-- **PR #11821** (2026-12-18): fix(vite): sync an emptied assets or fonts folder (@edusperoni)
-- **PR #11818** (2026-12-17): fix(android): keep the image cache usable when it is cleared or reconfigured (@edusperoni)
-- **PR #11816** (2026-12-17): feat(vite,webpack): choose which dependencies' bundler configs apply (@edusperoni)
-- **PR #11811** (2026-12-17): fix(core): skip natively hidden views in the inspector hit test (@NathanWalker)
-- **PR #11810** (2026-12-17): fix(vite): make the dev strict global require opt-in, and let builtins through it (@NathanWalker)
+- **PR #11833** (closed): fix(windows): include NativeScript.Widgets in Release packages (@triniwiz)
+- **PR #11831** (2026-12-23): feat(vite): expand unicode properties in regular expression literals (@james-pre)
+- **PR #11830** (2026-12-23): fix(vite): keep unitless css sizes in release builds (@james-pre)
+- **PR #11829** (2026-12-23): fix(ios): recognize app delegates that declare ios.protocols (@NathanWalker)
+- **PR #11826** (2026-12-22): fix(core): find views inside box-less containers in the inspector hit test (@edusperoni)
+- **PR #11825** (2026-12-22): fix(webpack): keep other platforms' files out of require.context (@NathanWalker)
 
 ---
 
@@ -2013,42 +1581,30 @@ iOS
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android): keep the image cache usable when it is cleared or reconfigured
+## X. webpack): keep other platforms' files out of require.context
 
 **RULE**:
-When implementing operations in `apps/automated/src/ui/image/image-tests.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/webpack5/__tests__/configuration/__snapshots__/angular.spec.ts.snap`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c44e0891`: android): keep the image cache usable when it is cleared or reconfigured. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0d91507`: webpack): keep other platforms' files out of require.context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/automated/src/ui/image/image-tests.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/webpack5/__tests__/configuration/__snapshots__/angular.spec.ts.snap`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-export function test_ImageCacheStaysUsableAfterBeingCleared() {
-	if (!__ANDROID__) {
-		return;
-	}
-
-	const cache: any = org.nativescript.widgets.image.Cache.getInstance(new org.nativescript.widgets.image.Cache.CacheParams());
-	const bitmap = android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888);
-	cache.addBitmapToCache('before-clear', bitmap);
-	cache.clearCache();
-	cache.addBitmapToCache('after-clear', bitmap);
-
-	TKUnit.assertNull(cache.getBitmapFromMemCache('before-clear'), 'bitmap added before the clear');
-	TKUnit.assertNotNull(cache.getBitmapFromMemCache('after-clear'), 'bitmap added after the clear');
-}
-
+      /\\.(ios|visionos|tvos)\\.(\\w+)$/
+      /\\.(android|visionos|tvos)\\.(\\w+)$/
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      /.(ios|visionos|tvos).(w+)$/
+      /.(android|visionos|tvos).(w+)$/
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c44e0891` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0d91507` are properly handled with clean fallback behavior.

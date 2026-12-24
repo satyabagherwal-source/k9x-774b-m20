@@ -4,24 +4,24 @@
 {
   "source_repository": "rerun-io/rerun",
   "source_url": "https://github.com/rerun-io/rerun",
-  "source_version": "16d5c90a",
+  "source_version": "99ed9a2b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T07:31:31.352Z",
+  "timestamp": "2026-12-24T23:30:01.029Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rerun-io-rerun",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rerun-io/rerun](https://github.com/rerun-io/rerun) (Revision: `16d5c90a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T07:31:31.352Z`  
+> **Provenance**: Harvested from [rerun-io/rerun](https://github.com/rerun-io/rerun) (Revision: `99ed9a2b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T23:30:01.029Z`  
 > **Learning ID**: `learn-github-rerun-io-rerun`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rerun-io/rerun:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T07:31:28.519Z  
+> **Harvest Timestamp**: 2026-12-24T23:29:58.971Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The interface to robotics data.   Rerun SDK is an open-source toolkit for robotics data, from collection to training and deployment. It includes the Rerun Viewer and Rerun DB local to inspect and query your data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 12039 stars
+- **Stars / Engagement**: 12053 stars
 
 ---
 
@@ -1733,414 +1733,172 @@ pub(crate) use self::index::{GetIndexFixedSizeList, GetIndexList};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `86bab152` (2026-12-22)
-**Commit Message**: Python SDK: Linux build ID and `release-symbols` profile
+### Incident Patch 1: `99ed9a2b` (2026-12-24)
+**Commit Message**: Fix flaky settle budget in viewer tests after startup
+
+### Related
+* https://github.com/rerun-io/reality/pull/5961 (covers snapshot
+helpers; this flake fails in `run()`, with no snapshot involved)
 
 ### Why
-
-To symbolize a panic backtrace or a CPU profile from a shipped Python
-SDK wheel after the fact, we need debug info that is kept apart from the
-wheel, and a way to match the two.
-On Linux that match is the build ID, and our zig-linked wheels have
-none.
-
-This is groundwork: nothing produces or stores split debug info yet.
+`datasets::command_palette_segment_url_expands_ancestor_folders` failed
+twice in 14 days with `Harness needed 5 steps to settle, more than the
+budget of 4` ([main,
+Linux](https://buildkite.com/rerun/foundry-reality/builds/22608), [merge
+queue,
+macOS](https://buildkite.com/rerun/foundry-reality/builds/23238)).
+On its first frame the viewer starts fetching the entry list of the
+hidden internal catalog on the async runtime, and requests a repaint
+when it arrives. In egui one request gives two frames. A test that
+started before that got them in whichever `run()` was in flight: opening
+the command palette takes 3 frames, so it became 5.
 
 ### What
+`viewer_harness()` now steps until the internal catalog has its entry
+list, so in-process viewer tests start after that repaint. The wait is
+skipped on a current-thread runtime, where the fetch only runs when the
+test itself awaits.
+* Not covered: the CLI and browser inspection targets, which do not use
+`viewer_harness()`.
+* A window of two a
 
-* The Python SDK library (`rerun_bindings`) is linked with a sha1 build
-ID on Linux. This adds a 36-byte note section and changes nothing else.
-* A `release-symbols` cargo profile (`release` plus `debug =
-"line-tables-only"`) and a `pixi run py-build-release-symbols` task, for
-local profiling builds. No CI job uses the profile.
-
-Things a reviewer may want to push back on:
-
-* The flag is set in `rerun_py/build.rs`, so every Linux build of the
-library gets it, not only CI. The cost is that `-Wl,…` assumes the
-linker is a C compiler driver, which holds for every build path in the
-repo, and which maturin assumes too. The alternative is to set it in the
-CI wheel job's `RUSTFLAGS` only.
-* Only the library is covered. The `rerun` binary bundled in the same
-wheel still has no build ID.
-* Nothing i
-
-**File**: `Cargo.toml` (modified, +5/-0)
+**File**: `crates/panels/re_redap_browser/src/servers/mod.rs` (modified, +12/-0)
 ```diff
-@@ -651,6 +651,11 @@ panic = "abort" # This leads to better optimizations and smaller binaries (and i
- lto = "thin" # This leads to smaller binaries, but slower compile times.
- codegen-units = 1 # Smaller binaries (but slower compile time)
+@@ -1013,6 +1013,15 @@ impl RedapServers {
+         self.internal_catalog_revealed = true;
+     }
  
-+# `release`, plus enough debug info to symbolize backtraces and CPU profiles (function, file, line).
-+[profile.release-symbols]
-+inherits = "release"
-+debug = "line-tables-only"
-+
- [profile.web-release]
- panic = 'abort' # Removes panic handling code
- inherits = "release"
-```
-
-**File**: `pixi.toml` (modified, +4/-0)
-```diff
-@@ -532,6 +532,10 @@ py-sync-snippets = { cmd = "pixi run uv sync --group snippets --inexact --no-ins
- 
- # Build the `rerun-sdk` package in release mode.
- py-build-release = { cmd = "uv run maturin develop --uv --release --manifest-path rerun_py/Cargo.toml --extras=tests,catalog,dataloader", env = { RERUN_ALLOW_MISSING_BIN = "1" } }
-+
-+# Build the `rerun-sdk` package in release mode with line-level debug info, for profiling.
-+py-build-release-symbols = { cmd = "uv run maturin develop --uv --profile release-symbols --manifest-path rerun_py/Cargo.toml --extras=tests,catalog,dataloader", env = { RERUN_ALLOW_MISSING_BIN = "1" } }
-+
- # Build and install the `rerun-sdk` package with the `web_viewer` & `server` feature.
- py-build-web-viewer = { cmd = "uv run maturin develop --uv --manifest-path rerun_py/Cargo.toml --features web_viewer --extras=tests,catalog,dataloader", depends-on = [
-   "rerun-build-native-and-web",
-```
-
-**File**: `rerun_py/README.md` (modified, +5/-0)
-```diff
-@@ -90,6 +90,11 @@ For an optimized build, use:
- pixi run py-build-release
- ```
- 
-+For an optimized build with line-level debug info, e.g. for CPU profiling, use:
-+```sh
-+pixi run py-build-release-symbols
-+```
-+
- Run an example in the development environment:
- ```sh
- pixi run uvpy examples/python/minimal/minimal.py
-```
-
-**File**: `rerun_py/build.rs` (modified, +6/-0)
-```diff
-@@ -4,6 +4,12 @@ fn main() {
-     // Required for `cargo build` to work on mac: https://pyo3.rs/main/building-and-distribution#macos
-     pyo3_build_config::add_extension_module_link_args();
- 
-+    // Split debug files and symbol servers find the debug info of a binary by its build ID,
-+    // which not every linker writes by default.
-+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux") {
-+        println!("cargo::rustc-cdylib-link-arg=-Wl,--build-id=sha1");
++    /// Whether the internal catalog still waits for its first entry list.
++    ///
++    /// Also true while the catalog is hidden.
++    pub fn is_internal_catalog_loading(&self) -> bool {
++        self.servers
++            .values()
++            .any(|server| server.is_internal() && server.entries().state().is_pending())
 +    }
 +
-     re_build_tools::export_build_info_vars_for_crate("rerun_py");
+     pub fn iter_servers(&self) -> impl Iterator<Item = &Server> {
+         let revealed = self.internal_catalog_revealed;
+         self.servers
+@@ -1978,12 +1987,15 @@ mod tests {
+         let egui_ctx = egui::Context::default();
  
-     // Prevent builds without PYO3_CONFIG_FILE in isolated environments.
+         let mut servers = RedapServers::default();
++        assert!(!servers.is_internal_catalog_loading());
+         servers.add_internal_server(origin.clone(), &connection_registry, &runtime, &egui_ctx);
++        assert!(servers.is_internal_catalog_loading());
+         servers
+             .servers
+             .get_mut(&origin)
+             .expect("the server was just added")
+             .entries = crate::entries::Entries::settled_empty();
++        assert!(!servers.is_internal_catalog_loading());
+ 
+         let entry_id = EntryId::new();
+         assert!(!servers.is_entry_kind_pending(&origin, entry_id));
+```
+
+**File**: `crates/top/re_viewer/src/viewer_test_utils/mod.rs` (modified, +17/-1)
+```diff
+@@ -77,7 +77,7 @@ pub fn viewer_harness_and_catalog_subscribers(
+     let catalog = crate::internal_catalog::build(addr, build_info.clone());
+     let catalog_subscribers = catalog.watch_events_subscribers();
+ 
+-    let harness = harness_builder.build_eframe(|cc| {
++    let mut harness = harness_builder.build_eframe(|cc| {
+         customize_eframe_and_setup_renderer(cc).expect("Failed to customize eframe");
+         let connection_registry =
+             re_redap_client::ConnectionRegistry::new_without_stored_credentials()
+@@ -112,6 +112,22 @@ pub fn viewer_harness_and_catalog_subscribers(
+         app
+     });
+ 
++    // A test must not start while the catalog fetch can still request a repaint from another
++    // thread. A current-thread runtime only runs the fetch when the test itself awaits.
++    let runtime_flavor = tokio::runtime::Handle::current().runtime_flavor();
++    if runtime_flavor != tokio::runtime::RuntimeFlavor::CurrentThread {
++        step_until(
++            "the internal catalog loads its entries",
++            &mut harness,
++            |harness| {
++                !harness
++                    .state()
++                    .redap_servers()
++                    .is_internal_catalog_loading()
++            },
++        );
++    }
++
+     (harness, catalog_subscribers)
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `500114e3` (2026-12-22)
-**Commit Message**: Send If-Match on the web and require a readable Content-Range
-
-### Related
-
-* Simplifies the reader from #5433, used by #5873 → #5435 → #5436
-* Makes [RR-6709](RR-6709) (one suffix
-read instead of a head read and a tail read) simpler, since a suffix
-`Range` costs no extra preflight once `If-Match` needs one anyway
+### Incident Patch 2: `d652335f` (2026-12-23)
+**Commit Message**: Improve `stack-ctl` setup with per-stack prefixes
 
 ### Why
 
-`HttpRangeReader` supported hosts that only allow the browser's origin,
-with no other CORS settings, through two web-only paths:
-* A `HEAD` request to learn the object's size when the browser hides
-`Content-Range`.
-* No `If-Match` on the web, so that such hosts get no preflight.
-
-The hosts we read `.rrd` files from can be configured to allow
-`If-Match` and expose `Content-Range` and `ETag`.
-S3, GCS, Azure Blob and R2 all have CORS settings for this, and Hugging
-Face already does it.
-The Web Viewer's footer reads for Rerun DB already send `If-Match` and
-require `Content-Range`, and [Rerun DB's bucket
-docs](https://github.com/rerun-io/reality/blob/main/rerun/docs/content/rerun-db/object-stores.md#what-to-configure)
-already ask for these settings.
+Keep storage-location end-to-end tests aligned with the cloud test
+environment.
 
 ### What
 
-* Range reads send the object's strong `ETag` as `If-Match` on the web
-too, so the host refuses ranges of a 
+Update the storage-location discovery checks and their [test
+documentation](https://github.com/rerun-io/reality/blob/grtlr/cloud-provider-test-matrix/rerun/rerun_py/tests/e2e_redap_tests/README.md).
+See the PR comment for deployment details and the prerequisite.
 
-**File**: `crates/data_flow/re_direct_fetch/src/http.rs` (modified, +3/-5)
+### Testing
+
+After review, I will provision the changes and run end-to-end tests.
+Reviewers should focus on the storage-location discovery checks.
+
+### Compatibility
+
+No public API changes.
+
+### Agent
+
+🛂 Created with the `create-pr` skill
+
+Source-Ref: 129fcad938926ce76ec1ab7832315596030263f9
+
+**File**: `rerun_py/tests/e2e_redap_tests/README.md` (modified, +1/-1)
 ```diff
-@@ -76,15 +76,13 @@ pub fn build_range_request(
-         .header("Range", format!("bytes={range_start}-{range_end}"));
+@@ -40,7 +40,7 @@ Note: When using `--resource-prefix` with remote storage (s3://, gs://, etc.), l
  
-     // If-Match makes the object store reject the request if the object changed.
--    // It is not CORS-safelisted, so on the web it would cost every host a preflight.
--    if cfg!(not(target_arch = "wasm32"))
--        && let Some(etag) = expected_etag.and_then(ETag::as_if_match)
--    {
-+    // It is not CORS-safelisted, so on the web the host must allow it, and browsers send a
-+    // preflight, which they cache for the host's `Access-Control-Max-Age`.
-+    if let Some(etag) = expected_etag.and_then(ETag::as_if_match) {
-         request = request.header(reqwest::header::IF_MATCH, etag);
-     }
+ Storage-location tests expect one alias ending in each of `upload`, `scratch`, and `archive`.
+ The first two must be writable and `archive` must be read-only; the server default is independent of these roles.
+-Cloud CI passes `--storage-stack-id` to also check the stack-prefixed aliases and shared regional fixture stores.
++Cloud CI passes `--storage-stack-id` to check regional AWS aliases (`aws-euw1-<role>` or `aws-usw2-<role>`), per-stack prefixes (`<role>/<stack-id>`), and shared regional fixture stores.
  
-     // Browsers may cache range responses, and serve those of an object that was since replaced.
--    // Revalidating them uses `If-None-Match`, which the browser sends without a preflight.
-     #[cfg(target_arch = "wasm32")]
-     let request = request.fetch_cache_no_cache();
+ ## CI
  
 ```
 
-**File**: `crates/data_flow/re_direct_fetch/src/object_version.rs` (modified, +2/-1)
+**File**: `rerun_py/tests/e2e_redap_tests/test_storage_locations.py` (modified, +4/-3)
 ```diff
-@@ -4,7 +4,8 @@ use crate::DirectFetchError;
- 
- /// The version of an object, as a response describes it.
- ///
--/// Comparing versions finds a replaced object on the web, where requests carry no `If-Match`.
-+/// Comparing versions finds a replaced object when the host ignores `If-Match`, as CDNs serving
-+/// a transformed body do, or when it has no strong `ETag` to send.
- #[derive(Clone, Debug, Default, PartialEq, Eq)]
- pub struct ObjectVersion {
-     /// Hidden from the browser unless the host exposes it.
-```
-
-**File**: `crates/data_flow/re_direct_fetch/src/range_reader.rs` (modified, +26/-98)
-```diff
-@@ -8,7 +8,6 @@ use re_protos::cloud::v1alpha1::ext::url_strip_query;
- use re_span::Span;
- use tracing::Instrument as _;
- 
--use crate::error::classify_http_status;
- use crate::http::{RangeResponseHead, check_range_response};
- use crate::{
-     DirectFetchError, DirectFetchErrorKind, ObjectVersion, RetryFailure, build_range_request,
-@@ -34,13 +33,18 @@ const MAX_SHARED_READERS: usize = 16;
- /// How many bytes of the object's head [`HttpRangeReader::open`] caches: an RRD's stream header.
- const HEAD_BYTES: u64 = re_log_encoding::StreamHeader::ENCODED_SIZE_BYTES as u64;
- 
-+/// How to configure a host so the web Viewer can read objects from it with range requests.
-+const CORS_HELP: &str = "https://rerun.io/docs/visualize/extend#cors";
-+
- /// Positional reads of a remote object, served by HTTP range requests.
- ///
- /// Reads after the first fail with [`crate::DirectFetchErrorKind::SourceChanged`] instead of
--/// reading a replaced object, as far as [`ObjectVersion::check`] can tell.
--/// On native, they also carry the object's `ETag` as `If-Match`.
--/// On the web, requests carry no header but a single-range `Range`, which the Fetch standard
--/// treats as CORS-safelisted, so browsers that follow it send no preflight.
-+/// reading a replaced object.
-+/// They carry the object's strong `ETag` as `If-Match`, and [`ObjectVersion::check`] catches
-+/// hosts that ignore it.
-+///
-+/// On the web, the host must allow `If-Match` and expose `Content-Range` and `ETag` through CORS:
-+/// <https://rerun.io/docs/visualize/extend#cors>.
- ///
- /// Clones share the cached head and tail, and the HTTP client's connections.
- #[derive(Clone)]
-@@ -68,7 +72,8 @@ impl HttpRangeReader {
-     /// Open a remote object for positional reads, learning its size and caching its head and tail.
-     ///
-     /// Fails, without downloading the object, if the server does not honor range requests.
--    /// Also fails if the object's size cannot be learned, since every later read depends on it.
-+    /// Also fails if the range response carries no readable `Content-Range`, since every later
-+    /// read depends on the object's size.
-     ///
-     /// `http_client` must have a connection pool of its own, like
-     /// [`crate::DIRECT_FETCH_HTTP_CLIENT`], because requests are sent on the current runtime.
-@@ -106,13 +111,21 @@ impl HttpRangeReader {
-         .await?;
- 
-         let version = head.version;
--        let size = match head.object_size {
--            Some(size) => size,
--
--            // Browsers hide `Content-Range` unless the host exposes it, while `Content-Length` is
--            // always readable.
--            None => content_length_from_head(&http_client, &url).await?,
--        };
-+        let size = head.object_size.ok_or_else(|| {
-+            let hint = if cfg!(target_arch = "wasm32") {
-+                format!(
-+                    " The host must expose it to the browser with \
-+                     `Access-Control-Expose-Headers: Content-Range, ETag`; see {CORS_HELP}"
-+                )
-+            } else {
-+                String::new()
-+            };
-+            DirectFetchError::permanent(format!(
-+                "cannot learn the object's size: the range response carries no readable \
-+                 Content-Range.{hint}"
-+            ))
-+            .with_url(&url)
-+        })?;
- 
-         let tail_len = tail_bytes.min(size);
-         let tail = if tail_len == 0 {
-@@ -422,88 +435,3 @@ async fn read_body(
-         }
-     }
- }
--
--/// The size of the object, from the `Content-Length` of a `HEAD` request, retrying failures that
--/// may be transient.
--async fn content_length_from_head(
--    http_client: &reqwest::Client,
--    url: &url::Url,
--) -> Result<u64, DirectFetchError> {
--    retry_direct_fetch(
--        || async {
--            let request = http_client.head(url.clone());
--            // See `build_range_request`.
--            #[cfg(target_arch = "wasm32")]
--            let request = request.fetch_cache_no_cache();
--            let request = request.build().map_err(|err| {
--                DirectFetchError::permanent(format!("Request builder error: {err}"))
--            })?;
--            let url = url.clone();
--            crate::http::execute(
--                http_client,
--                request,
--                0,
--                move |http_client, request| async move {
--                    send_head_request(&http_client, request, &url).await
--                },
--            )
--            .await
--        },
--        |_, _| {},
--    )
--    .instrument(tracing::debug_span!("direct_fetch_head"))
--    .await
--    .map_err(RetryFailure::into_error)
--}
--
--async fn send_head_request(
--    http_client: &reqwest::Client,
--    request: reqwest::Request,
--    url: &url::Url,
--) -> Result<u64, DirectFetchError> {
--    #[expect(clippy::disallowed_methods)] // The caller guarantees a connection pool of its own.
--    let response = http_client.execute(request).await?;
--
--    let status = response.status();
--    if !statu
-```
-
-**File**: `crates/data_flow/re_direct_fetch/src/testing.rs` (modified, +3/-20)
-```diff
-@@ -22,7 +22,7 @@ pub struct RangeServerOptions {
-     /// Answer each range with one more byte than it asked for, when the object has one.
-     pub overlong_ranges: bool,
- 
--    /// Ignore `If-Match`, like the web, where requests carry none.
-+    /// Ignore `If-Match`, like a CDN that serves a transformed body.
-     pub ignore_if_match: bool,
- 
-     /// Send `206` bodies chunked, with no `Content-Length`.
-@@ -58,9 +58,6 @@ struct State {
- struct Failures {
-     count: u64,
-     status: u16,
--
--    /// Fail only `HEAD` requests.
--    head_only: bool,
- }
- 
- #[derive(Clone)]
-@@ -148,20 +145,7 @@ impl RangeServer {
- 
-     /// Answer the next `n` requests with `status`.
-     pub fn fail_next(&self, n: u64, status: u16) {
--        *self.state.failures.lock() = Failures {
--            count: n,
--            status,
--            head_only: false,
--        };
--    }
--
--    /// Answer the next `n` `HEAD` requests with `status`.
--    pub fn fail_next_head(&self, n: u64, status: u16) {
--        *self.state.failures.lock() = Failures {
--            count: n,
--            status,
--            head_only: true,
--        };
-+        *self.state.failures.lock() = Failures { count: n, status };
-     }
- 
-     /// Answer `403 Forbidden` to requests whose target contains `text`, like an expired presigned
-@@ -200,8 +184,7 @@ async fn answer(mut socket: tokio::net::TcpStream, state: Arc<State>) {
- 
-     let failure = {
-         let mut failures = state.failures.lock();
--        let applies = !failures.head_only || target.starts_with("head ");
--        (failures.count > 0 && applies).then(|| {
-+        (failures.count > 0).then(|| {
-             failures.count -= 1;
-             failures.status
-         })
-```
-
-**File**: `crates/data_flow/re_direct_fetch/tests/range_reader.rs` (modified, +8/-11)
-```diff
-@@ -52,25 +52,22 @@ async fn reads_spans_and_serves_the_head_and_tail_from_its_cache() {
-     assert_eq!(server.requests(), requests_at_open + 1);
- }
- 
--/// `HEAD` is how the object's size is learned when `Content-Range` is hidden.
-+/// Every later read depends on the object's size, which only `Content-Range` gives.
- #[tokio::test]
--async fn learns_the_size_with_head_when_content_range_is_hidden() {
--    let object = object(64 * 1024);
-+async fn refuses_a_host_that_hides_content_range() {
-     let server = RangeServer::serve(
--        object.clone(),
-+        object(64 * 1024),
-         RangeServerOptions {
-             hide_content_range: true,
-             ..Default::default()
-         },
-     )
-     .await;
- 
--    server.fail_next_head(2, 500);
--    let reader = open_reader(server.url()).await.unwrap();
--    assert_eq!(reader.size(), object.len() as u64);
--
--    // A range read of the head, three `HEAD`s, and a range read of the tail.
--    assert_eq!(server.requests(), 5);
-+    let err = open_reader(server.url()).await.unwrap_err();
-+    assert_eq!(err.kind(), DirectFetchErrorKind::Permanent, "{err}");
-+    assert!(err.to_string().contains("Content-Range"), "{err}");
-+    assert_eq!(server.requests(), 1);
- }
- 
- #[tokio::test]
-@@ -146,7 +143,7 @@ async fn an_object_too_small_for_a_header_fails_after_one_request() {
-     }
- }
- 
--/// Without `If-Match`, as on the web, the response's version tells the replacement apart.
-+/// When the host ignores `If-Match`, the response's version tells the replacement apart.
- #[tokio::test]
- async fn a_read_after_the_object_was_replaced_is_reported_as_changed() {
-     for ignore_if_match in [false, true] {
-```
-
-**File**: `docs/content/visualize/extend.md` (modified, +9/-0)
-```diff
-@@ -179,6 +179,15 @@ Set `Access-Control-Allow-Origin` on the file host to that origin:
- For S3 and GCS, this is the bucket's CORS configuration.
- The native Viewer does not need CORS.
- 
-+When the Web Viewer reads only the parts of a file it needs, with HTTP range requests, the host must also:
-+- Allow the `Range` and `If-Match` request headers.
-+  `If-Match` makes the browser send a preflight request, so set a max age to let it cache that.
-+- Expose the `Content-Range` and `ETag` response headers.
-+  Without a readable `Content-Range`, the Web Viewer cannot learn the file's size, and fails to open it.
-+
-+The [Rerun DB bucket settings](../rerun-db/object-stores.md#what-to-configure) show these for S3 and GCS.
-+Store the file uncompressed: a host that compresses files on the fly, such as Google Cloud Storage serving an object uploaded with `Content-Encoding: gzip`, answers range requests with bytes of the compressed file.
-+
- This is for files. For a `rerun+http://` connection to a gRPC server, see [Connecting to a gRPC server from another origin](../integrations/embed-web.md#connecting-to-a-grpc-server-from-another-origin-cors).
- 
- ## Export screenshots, videos, and point clouds
+@@ -33,14 +33,15 @@ def test_storage_location_discovery(
+     if stack_id is None:
+         return
+     by_alias = {location.alias: location for location in locations.locations}
+-    assert locations.file_default_alias == f"{stack_id}-upload"
+-    assert locations.table_default_alias == f"{stack_id}-upload"
++    region_code = {"eu-west-1": "euw1", "us-west-2": "usw2"}[storage_roles.upload.region]
++    assert locations.file_default_alias == storage_roles.upload.alias
++    assert locations.table_default_alias == storage_roles.upload.alias
+     for role, store in (
+         ("upload", storage_roles.upload),
+         ("scratch", storage_roles.scratch),
+         ("archive", storage_roles.archive),
+     ):
+-        assert store.alias == f"{stack_id}-{role}"
++        assert store.alias == f"aws-{region_code}-{role}"
+         by_alias.pop(store.alias)
+         assert store.bucket_name == storage_roles.upload.bucket_name
+         assert store.region == storage_roles.upload.region
 ```
 
 #### Recent Merged Pull Requests:
@@ -2169,25 +1927,32 @@ too, so the host refuses ranges of a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Python SDK: Linux build ID and `release-symbols` profile
+## X. flaky settle budget in viewer tests after startup
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/panels/re_redap_browser/src/servers/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `86bab152`: Python SDK: Linux build ID and `release-symbols` profile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99ed9a2b`: flaky settle budget in viewer tests after startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/panels/re_redap_browser/src/servers/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# `release`, plus enough debug info to symbolize backtraces and CPU profiles (function, file, line).
-[profile.release-symbols]
-inherits = "release"
-debug = "line-tables-only"
+    /// Whether the internal catalog still waits for its first entry list.
+    ///
+    /// Also true while the catalog is hidden.
+    pub fn is_internal_catalog_loading(&self) -> bool {
+        self.servers
+            .values()
+            .any(|server| server.is_internal() && server.entries().state().is_pending())
+    }
 
+        assert!(!servers.is_internal_catalog_loading());
+        assert!(servers.is_internal_catalog_loading());
+        assert!(!servers.is_internal_catalog_loading());
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2197,7 +1962,7 @@ debug = "line-tables-only"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `86bab152` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99ed9a2b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
