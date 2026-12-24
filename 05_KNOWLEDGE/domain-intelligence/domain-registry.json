@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T20:56:40.826Z",
-  "total_records": 4745,
+  "last_updated": "2026-12-24T21:08:45.922Z",
+  "total_records": 4746,
   "domains": {
     "A": {
       "total": 60,
@@ -2630,7 +2630,7 @@
       ]
     },
     "H": {
-      "total": 1290,
+      "total": 1291,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3921,7 +3921,8 @@
         "domain_intelligence-technical-construction-intelligence-tencentcloud-octop-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-greptimeteam-greptimedb-core-invariants",
         "domain_intelligence-technical-construction-intelligence-mirabase-mirabase-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-mirabase-mirabase-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-mirabase-mirabase-learnings-core-invariants",
+        "DOM-H-4B1EED4C"
       ]
     },
     "I": {
@@ -19513,8 +19514,8 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-research-knowledge-intelligence-google-embeddinggemma.md",
       "repository": "google/embeddinggemma-2",
-      "content_hash": "f00cb6deaa8977c359f36f58c6361460dcf1917c27db25faedc3c355815504c1",
-      "created_at": "2026-12-19T22:14:44.272Z"
+      "content_hash": "96ea58dafb88d32535bc5331cc73f3f78d6af2da200709557b088492cf822589",
+      "created_at": "2026-12-24T21:07:50.297Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants",
@@ -19600,8 +19601,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-learnings-research-knowledge-intelligence-hf-google-e.md",
       "repository": "hf-google-embeddinggemma-2-learnings",
-      "content_hash": "6d9519c431e81443ceb34ce55ca3959d74cab0c8ab203801262eebac9994d9ed",
-      "created_at": "2026-12-19T22:15:05.062Z"
+      "content_hash": "c268c160dc2db9f652dba17f871006d25d571a8207477c5bc2019f1458cedf7a",
+      "created_at": "2026-12-24T21:08:10.159Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari",
@@ -21473,8 +21474,8 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-learnings-technical-construction-intelligence-necolas-r.md",
       "repository": "necolas-react-native-web-learnings",
-      "content_hash": "2fea84ff415f78f71149fa7f4ee2dc1205ea21ee00a98305c44dc798f7d768d7",
-      "created_at": "2026-12-21T00:28:38.735Z"
+      "content_hash": "79f90c4c353a192c01f84a71955757d0e6638a4834c6cd99acaceb380ecfc1b7",
+      "created_at": "2026-12-24T21:08:39.997Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i",
@@ -38586,8 +38587,8 @@
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "0fc5e7d7cd023309b2ddeaa3950ef641545aef85a6875809154b635e42148997",
-      "created_at": "2026-12-23T05:07:43.891Z"
+      "content_hash": "c2f4ed35598cb1a2189998c4505b30ab859b54c2160dc61eca7e3fdd440c978e",
+      "created_at": "2026-12-24T21:08:06.199Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-",
@@ -38595,8 +38596,8 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-learnings-search-distribution-intelligence-open-.md",
       "repository": "open-source-legal-opencontracts-learnings",
-      "content_hash": "987436156094cbc0ea00de78d741f9494e2dd526f2703c2fb681af65319b2620",
-      "created_at": "2026-12-23T05:07:58.139Z"
+      "content_hash": "c2730f5d04441b2bfc2c0df4a6985f01c59a0766dcbfb04a240cd635f460ef20",
+      "created_at": "2026-12-24T21:08:45.922Z"
     },
     "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants",
@@ -66786,8 +66787,8 @@
       "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-react-react-native-.md",
       "repository": "react/react-native-web",
-      "content_hash": "8a01359976ce2582ddfefcdb683d2783ba0eae6e0b022a8cfad9988114f4fb00",
-      "created_at": "2026-12-21T00:28:30.924Z"
+      "content_hash": "b5dea0ccdf3e4aa115b3db79825029836566784efb092f9865e5af380b5601a6",
+      "created_at": "2026-12-24T21:08:00.267Z"
     },
     "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants",
@@ -86182,6 +86183,48 @@
       "repository": "axoviq-ai-synthadoc-learnings",
       "content_hash": "20d932e12c0670b47c58e3f0883ee7cb896ddfe4824a293fa14bb409792184a1",
       "created_at": "2026-12-24T20:13:46.602Z"
+    },
+    "DOM-H-4B1EED4C": {
+      "record_id": "DOM-H-4B1EED4C",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "Dimensions height jumping during pinch zoom on iOS",
+      "content": "When implementing operations in `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "3f9c27171ea84ca75eafab3f90ad46d5a720b1282ea4d07c2af02f7c430d958d",
+      "summary": "Prevents defects observed in production commit `7b5ab03c`: Dimensions height jumping during pinch zoom on iOS. Unvalidated execution paths c -> When implementing operations in `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`, engineers MUST enforce rigorous ",
+      "provenance": {
+        "source_uri": "project://necolas-react-native-web/necolas-react-native-web-learnings.md",
+        "source_version": "711aeea6",
+        "observed_at": "2026-12-24T21:07:57.790Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (necolas-react-native-web)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of necolas-react-native-web"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.69,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-24T21:08:38.226Z"
     }
   }
 }

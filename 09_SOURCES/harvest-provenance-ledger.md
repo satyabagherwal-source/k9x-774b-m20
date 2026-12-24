@@ -21696,3 +21696,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-24T20:55:01.432Z |
 | `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `9e6b6b42` | Multi-dimensional audit evidence | 2026-12-24T20:55:20.387Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `8f48234e` | Multi-dimensional audit evidence | 2026-12-24T20:56:27.757Z |
+| `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-24T21:07:49.903Z |
+| `learn-github-react-react-native-web` | `https://github.com/necolas/react-native-web` | `711aeea6` | Multi-dimensional audit evidence | 2026-12-24T21:07:59.450Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `cf89d14b` | Multi-dimensional audit evidence | 2026-12-24T21:08:05.464Z |
+| `learn-dom-h-4b1eed4c` | `project://necolas-react-native-web` | `711aeea6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/necolas-react-native-web-learnings.md` | 2026-12-24T21:08:38.296Z |

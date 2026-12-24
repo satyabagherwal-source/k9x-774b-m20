@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-JNNM",
-    "timestamp": "2026-12-22T22:44:16.642Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "21520803d567847a3adaa1de92e44de31d2ed20f802f521f2142125f8d6434c6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-023F",
-    "timestamp": "2026-12-22T22:57:01.851Z",
-    "repository": "KingNish/Chotu-TTS-v0.3",
-    "learningId": "learn-huggingface-kingnish-chotu-tts-v0-3",
-    "contentHash": "2970f0a3ce34aa1bcc6dd1f7f75be35e26478a1895f250147a280325ca694a6d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-042I",
-    "timestamp": "2026-12-22T22:57:04.410Z",
-    "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
-    "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
-    "contentHash": "59c647aef4d07fbd373fa0962dbf9f2efb507796dc5d6f339683e3e1da469a1e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-09ZI",
     "timestamp": "2026-12-22T22:57:12.078Z",
     "repository": "wcandillon/react-native-skia",
@@ -7490,6 +7445,51 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "dba2821450c5fbafaf3d830b394504d5a2a9578b1a0feab65c82fdba3df9d4a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-ZBWR",
+    "timestamp": "2026-12-24T21:07:49.899Z",
+    "repository": "google/embeddinggemma-2",
+    "learningId": "learn-huggingface-google-embeddinggemma-2",
+    "contentHash": "3ac0bbe7e2889bd7f10320fff964fa6ee6d19e74803db01dd9ed6668fda2b9d2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-ZJ9V",
+    "timestamp": "2026-12-24T21:07:59.443Z",
+    "repository": "react/react-native-web",
+    "learningId": "learn-github-react-react-native-web",
+    "contentHash": "c677ef68ad4efad98ff50206e17b4a4a5eb6d1a2cc301f2de31db2ab730395e0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-ZNX0",
+    "timestamp": "2026-12-24T21:08:05.460Z",
+    "repository": "Open-Source-Legal/OpenContracts",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "2bba00fb822da27c8fa24b65fb2771866e9cf389a14fe7dc96346273d730d9ed",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T20:56:32.120Z",
-    "lastVerified": "2026-12-24T20:56:32.120Z",
+    "lastChecked": "2026-12-24T21:08:09.515Z",
+    "lastVerified": "2026-12-24T21:08:09.515Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T20:13:34.789Z",
+    "lastChecked": "2026-12-24T21:08:01.427Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T20:13:34.789Z"
+    "lastVerified": "2026-12-24T21:08:01.427Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1534,9 +1534,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-24T13:23:34.109Z",
+    "lastChecked": "2026-12-24T21:07:56.253Z",
     "revisionIdentifier": "f3f035b9",
-    "lastVerified": "2026-12-24T13:23:34.109Z"
+    "lastVerified": "2026-12-24T21:07:56.253Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -6606,6 +6606,71 @@
     "contentHash": "dba2821450c5fbafaf3d830b394504d5a2a9578b1a0feab65c82fdba3df9d4a6",
     "promotedRulesCount": 1,
     "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pauljuliusmartinez-jless": {
+    "name": "jless",
+    "officialUrl": "https://github.com/PaulJuliusMartinez/jless",
+    "lastChecked": "2026-12-24T21:07:46.127Z",
+    "revisionIdentifier": "e6cdef71",
+    "lastVerified": "2026-12-24T21:07:46.127Z"
+  },
+  "hf-google-embeddinggemma-2": {
+    "name": "google/embeddinggemma-2",
+    "officialUrl": "https://huggingface.co/google/embeddinggemma-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T21:07:48.975Z",
+    "lastVerified": "2026-12-24T21:07:48.975Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-embeddinggemma-2",
+    "contentHash": "3ac0bbe7e2889bd7f10320fff964fa6ee6d19e74803db01dd9ed6668fda2b9d2",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "necolas-react-native-web": {
+    "name": "react/react-native-web",
+    "officialUrl": "https://github.com/necolas/react-native-web",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-24T21:07:57.786Z",
+    "lastVerified": "2026-12-24T21:07:57.786Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-react-react-native-web",
+    "contentHash": "c677ef68ad4efad98ff50206e17b4a4a5eb6d1a2cc301f2de31db2ab730395e0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "aquasecurity-trivy-operator": {
+    "name": "trivy-operator",
+    "officialUrl": "https://github.com/aquasecurity/trivy-operator",
+    "lastChecked": "2026-12-24T21:07:53.708Z",
+    "revisionIdentifier": "afd392c9",
+    "lastVerified": "2026-12-24T21:07:53.708Z"
+  },
+  "open-source-legal-opencontracts": {
+    "name": "Open-Source-Legal/OpenContracts",
+    "officialUrl": "https://github.com/Open-Source-Legal/OpenContracts",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-24T21:08:03.835Z",
+    "lastVerified": "2026-12-24T21:08:03.835Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "2bba00fb822da27c8fa24b65fb2771866e9cf389a14fe7dc96346273d730d9ed",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 20,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

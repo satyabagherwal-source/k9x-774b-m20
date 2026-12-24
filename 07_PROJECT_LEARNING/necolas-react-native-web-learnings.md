@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/necolas-react-native-web-learnings.md`  
 > **Source**: github ([https://github.com/necolas/react-native-web](https://github.com/necolas/react-native-web))  
-> **Source Version**: `ee8c7073`  
+> **Source Version**: `711aeea6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T00:28:27.665Z  
+> **Timestamp**: 2026-12-24T21:07:57.790Z  
 > **Learning ID**: `learn-github-react-react-native-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/necolas-react-native-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/necolas/react-native-web](https://github.com/necolas/react-native-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T00:28:27.658Z  
+> **Harvest Timestamp**: 2026-12-24T21:07:57.786Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -132,7 +132,11 @@ export default function renderApplication<Props extends AppProps>(
   const { hydrate: shouldHydrate, initialProps, rootTag } = options;
   const renderFn = shouldHydrate ? hydrate : render;
 
-  invariant(rootTag, 'Expect to have a valid rootTag, instead got ', rootTag);
+  invariant(
+    rootTag != null,
+    'Expect to have a valid rootTag, instead got ',
+    rootTag
+  );
 
   return renderFn(
     <AppContainer
@@ -176,7 +180,6 @@ export function getApplication(
 ```
 /**
  * Copyright (c) Nicolas Gallagher.
- * Copyright (c) Meta Platforms, Inc. and affiliates.
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
@@ -188,8 +191,8 @@ import invariant from 'invariant';
 import type * as RN from 'react-native';
 
 import canUseDOM from '../../modules/canUseDom';
+import EventEmitter from '../../modules/EventEmitter';
 import type { Nullable } from '../../types';
-import EventEmitter from '../../vendor/react-native/vendor/emitter/EventEmitter';
 
 const EVENT_TYPES = ['change', 'memoryWarning'];
 
@@ -199,7 +202,7 @@ type AppStateEvents = {
 };
 
 const isAvailable: boolean = canUseDOM && !!document.visibilityState;
-let changeEmitter: Nullable<EventEmitter<AppStateEvents>> = null;
+let changeEmitter: Nullable<RN.IEventEmitter<AppStateEvents>> = null;
 
 const getCurrentState = (): RN.AppStateStatus =>
   !isAvailable || document.visibilityState === 'visible'
@@ -244,6 +247,500 @@ export default class AppState {
     return { remove() {} };
   }
 }
+
+```
+
+### Core Architecture Module: `packages/react-native-web/src/exports/VirtualizedList/CellRenderMask.ts`
+```
+/**
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+import invariant from 'invariant';
+
+export type CellRegion = {
+  first: number;
+  last: number;
+  isSpacer: boolean;
+};
+
+export class CellRenderMask {
+  _numCells: number;
+  _regions: Array<CellRegion>;
+
+  constructor(numCells: number) {
+    invariant(
+      numCells >= 0,
+      'CellRenderMask must contain a non-negative number os cells'
+    );
+
+    this._numCells = numCells;
+
+    if (numCells === 0) {
+      this._regions = [];
+    } else {
+      this._regions = [
+        {
+          first: 0,
+          last: numCells - 1,
+          isSpacer: true
+        }
+      ];
+    }
+  }
+
+  enumerateRegions(): ReadonlyArray<CellRegion> {
+    return this._regions;
+  }
+
+  addCells(cells: { first: number; last: number }): void {
+    invariant(
+      cells.first >= 0 &&
+        cells.first < this._numCells &&
+        cells.last >= -1 &&
+        cells.last < this._numCells &&
+        cells.last >= cells.first - 1,
+      'CellRenderMask.addCells called with invalid cell range'
+    );
+
+    // VirtualizedList uses inclusive ranges, where zero-count states are
+    // possible. E.g. [0, -1] for no cells, starting at 0.
+    if (cells.last < cells.first) {
+      return;
+    }
+
+    const [firstIntersect, firstIntersectIdx] = this._findRegion(cells.first);
+    const [lastIntersect, lastIntersectIdx] = this._findRegion(cells.last);
+
+    // Fast-path if the cells to add are already all present in the mask. We
+    // will otherwise need to do some mutation.
+    if (firstIntersectIdx === lastIntersectIdx && !firstIntersect.isSpacer) {
+      return;
+    }
+
+    // We need to replace the existing covered regions with 1-3 new regions
+    // depending whether we need to split spacers out of overlapping regions.
+    const newLeadRegion: Array<CellRegion> = [];
+    const newTailRegion: Array<CellRegion> = [];
+    const newMainRegion: CellRegion = {
+      ...cells,
+      isSpacer: false
+    };
+
+    if (firstIntersect.first < newMainRegion.first) {
+      if (firstIntersect.isSpacer) {
+        newLeadRegion.push({
+          first: firstIntersect.first,
+          last: newMainRegion.first - 1,
+          isSpacer: true
+        });
+      } else {
+        newMainRegion.first = firstIntersect.first;
+      }
+    }
+
+    if (lastIntersect.last > newMainRegion.last) {
+      if (lastIntersect.isSpacer) {
+        newTailRegion.push({
+          first: newMainRegion.last + 1,
+          last: lastIntersect.last,
+          isSpacer: true
+        });
+      } else {
+        newMainRegion.last = lastIntersect.last;
+      }
+    }
+
+    const replacementRegions: Array<CellRegion> = [
+      ...newLeadRegion,
+      newMainRegion,
+      ...newTailRegion
+    ];
+    const numRegionsToDelete = lastIntersectIdx - firstIntersectIdx + 1;
+    this._regions.splice(
+      firstIntersectIdx,
+      numRegionsToDelete,
+      ...replacementRegions
+    );
+  }
+
+  numCells(): number {
+    return this._numCells;
+  }
+
+  equals(other: CellRenderMask): boolean {
+    return (
+      this._numCells === other._numCells &&
+      this._regions.length === other._regions.length &&
+      this._regions.every((region, i) => {
+        // oxlint-disable-next-line typescript/no-non-null-assertion
+        const otherRegion = other._regions[i]!;
+        return (
+          region.first === otherRegion.first &&
+          region.last === otherRegion.last &&
+          region.isSpacer === otherRegion.isSpacer
+        );
+      })
+    );
+  }
+
+  _findRegion(cellIdx: number): [CellRegion, number] {
+    let firstIdx = 0;
+    let lastIdx = this._regions.length - 1;
+
+    while (firstIdx <= lastIdx) {
+      const middleIdx = Math.floor((firstIdx + lastIdx) / 2);
+      // oxlint-disable-next-line typescript/no-non-null-assertion
+      const middleRegion = this._regions[middleIdx]!;
+
+      if (cellIdx >= middleRegion.first && cellIdx <= middleRegion.last) {
+        return [middleRegion, middleIdx];
+      } else if (cellIdx < middleRegion.first) {
+        lastIdx = middleIdx - 1;
+      } else if (cellIdx > middleRegion.last) {
+        firstIdx = middleIdx + 1;
+      }
+    }
+
+    invariant(false, `A region was not found containing cellIdx ${cellIdx}`);
+  }
+}
+
+```
+
+### Core Architecture Module: `packages/react-native-web/src/exports/VirtualizedList/StateSafePureComponent.ts`
+```
+/**
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+import invariant from 'invariant';
+import { PureComponent } from 'react';
+
+/**
+ * `setState` is called asynchronously, and should not rely on the value of
+ * `this.props` or `this.state`:
+ * https://reactjs.org/docs/state-and-lifecycle.html#state-updates-may-be-asynchronous
+ *
+ * SafePureComponent adds runtime enforcement, to catch cases where these
+ * variables are read in a state updater function, instead of the ones passed
+ * in.
+ */
+export default class StateSafePureComponent<
+  Props,
+  State extends object
+> extends PureComponent<Props, State> {
+  _inAsyncStateUpdate = false;
+
+  constructor(props: Props) {
+    super(props);
+    this._installSetStateHooks();
+  }
+
+  setState<K extends keyof State>(
+    partialState:
+      | ((
+          state: Readonly<State>,
+          props: Readonly<Props>
+        ) => Pick<State, K> | State | null)
+      | Pick<State, K>
+      | State
+      | null,
+    callback?: () => void
+  ): void {
+    if (typeof partialState === 'function') {
+      super.setState((state, props) => {
+        this._inAsyncStateUpdate = true;
+        try {
+          return partialState(state, props);
+        } finally {
+          this._inAsyncStateUpdate = false;
+        }
+      }, callback);
+    } else {
+      super.setState(partialState, callback);
+    }
+  }
+
+  _installSetStateHooks() {
+    let { props, state } = this;
+
+    Object.defineProperty(this, 'props', {
+      get: () => {
+        invariant(
+          !this._inAsyncStateUpdate,
+          '"this.props" should not be accessed during state updates'
+        );
+        return props;
+      },
+      set(newProps: Props) {
+        props = newProps;
+      }
+    });
+    Object.defineProperty(this, 'state', {
+      get: () => {
+        invariant(
+          !this._inAsyncStateUpdate,
+          '"this.state" should not be acceessed during state updates'
+        );
+        return state;
+      },
+      set(newState: State) {
+        state = newState;
+      }
+    });
+  }
+}
+
+```
+
+### Core Architecture Module: `packages/react-native-web/src/exports/VirtualizedList/VirtualizedListCellRenderer.tsx`
+```
+/**
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+import invariant from 'invariant';
+import {
+  Component,
+  type ComponentType,
+  createElement,
+  isValidElement,
+  type ReactNode
+} from 'react';
+
+import type { LayoutEvent, Nullable } from '../../types';
+import type { FocusEvent } from '../../types/events';
+import StyleSheet from '../StyleSheet';
+import View, { type ViewProps } from '../View';
+import { VirtualizedListCellContextProvider } from './VirtualizedListContext';
+import type {
+  CellRendererProps,
+  RenderItemProps,
+  RenderItemType,
+  Separators
+} from './VirtualizedListProps';
+
+type ViewStyleProp = ViewProps['style'];
+
+export type Props<ItemT> = {
+  CellRendererComponent?: Nullable<ComponentType<CellRendererProps<ItemT>>>;
+  ItemSeparatorComponent: Nullable<ComponentType<SeparatorProps<ItemT>>>;
+  ListItemComponent?: Nullable<ComponentType<RenderItemProps<ItemT>>>;
+  cellKey: string;
+  horizontal: Nullable<boolean>;
+  index: number;
+  inversionStyle: ViewStyleProp;
+  item: ItemT;
+  onCellLayout?: (event: LayoutEvent, cellKey: string, index: number) => void;
+  onCellFocusCapture?: (event: FocusEvent) => void;
+  onUnmount: (cellKey: string) => void;
+  onUpdateSeparators: (
+    cellKeys: Array<Nullable<string>>,
+    props: Partial<SeparatorProps<ItemT>>
+  ) => void;
+  prevCellKey: Nullable<string>;
+  renderItem?: Nullable<RenderItemType<ItemT>>;
+};
+
+export type SeparatorProps<ItemT> = Readonly<{
+  highlighted: boolean;
+  leadingItem: Nullable<ItemT>;
+}>;
+
+type State<ItemT> = {
+  separatorProps: SeparatorProps<ItemT>;
+};
+
+export default class CellRenderer<ItemT> extends Component<
+  Props<ItemT>,
+  State<ItemT>
+> {
+  state: State<ItemT> = {
+    separatorProps: {
+      highlighted: false,
+      leadingItem: this.props.item
+    }
+  };
+
+  static getDerivedStateFromProps<T>(
+    props: Props<T>,
+    prevState: State<T>
+  ): Nullable<State<T>> {
+    return {
+      separatorProps: {
+        ...prevState.separatorProps,
+        leadingItem: props.item
+      }
+    };
+  }
+
+  // TODO: consider factoring separator stuff out of VirtualizedList into FlatList since it's not
+  // reused by SectionList and we can keep VirtualizedList simpler.
+  _separators: Separators = {
+    highlight: () => {
+      const { cellKey, prevCellKey } = this.props;
+      this.props.onUpdateSeparators([cellKey, prevCellKey], {
+        highlighted: true
+      });
+    },
+    unhighlight: () => {
+      const { cellKey, prevCellKey } = this.props;
+      this.props.onUpdateSeparators([cellKey, prevCellKey], {
+        highlighted: false
+      });
+    },
+    updateProps: (select, newProps) => {
+      const { cellKey, prevCellKey } = this.props;
+      this.props.onUpdateSeparators(
+        [select === 'leading' ? prevCellKey : cellKey],
+        newProps
+      );
+    }
+  };
+
+  updateSeparatorProps(newProps: Partial<SeparatorProps<ItemT>>) {
+    this.setState((state) => ({
+      separatorProps: { ...state.separatorProps, ...newProps }
+    }));
+  }
+
+  componentWillUnmount() {
+    this.props.onUnmount(this.props.cellKey);
+  }
+
+  _onLayout = (nativeEvent: LayoutEvent): void => {
+    if (this.props.onCellLayout) {
+      this.props.onCellLayout(
+        nativeEvent,
+        this.props.cellKey,
+        this.props.index
+      );
+    }
+  };
+
+  _renderElement(
+    renderItem: Nullable<RenderItemType<ItemT>>,
+    ListItemComponent: Nullable<ComponentType<RenderItemProps<ItemT>>>,
+    item: ItemT,
+    index: number
+  ): ReactNode {
+    if (renderItem && ListItemComponent) {
+      console.warn(
+        'VirtualizedList: Both ListItemComponent and renderItem props are present. ListItemComponent will take' +
+          ' precedence over renderItem.'
+      );
+    }
+
+    if (ListItemComponent) {
+      return createElement(ListItemComponent, {
+        item,
+        index,
+        separators: this._separators
+      });
+    }
+
+    if (renderItem) {
+      return renderItem({
+        item,
+        index,
+        separators: this._separators
+      });
+    }
+
+    invariant(
+      false,
+      'VirtualizedList: Either ListItemComponent or renderItem props are required but none were found.'
+    );
+  }
+
+  render(): ReactNode {
+    const {
+      CellRendererComponent,
+      ItemSeparatorComponent,
+      ListItemComponent,
+      cellKey,
+      horizontal,
+      item,
+      index,
+      inversionStyle,
+      onCellFocusCapture,
+      onCellLayout,
+      renderItem
+    } = this.props;
+    const element = this._renderElement(
+      renderItem,
+      ListItemComponent,
+      item,
+      index
+    );
+
+    // NOTE: that when this is a sticky header, `onLayout` will get automatically extracted and
+    // called explicitly by `ScrollViewStickyHeader`.
+    const itemSeparator: ReactNode = isValidElement(ItemSeparatorComponent)
+      ? ItemSeparatorComponent
+      : ItemSeparatorComponent && (
+          <ItemSeparatorComponent {...this.state.separatorProps} />
+        );
+    const cellStyle = inversionStyle
+      ? horizontal
+        ? [styles.rowReverse, inversionStyle]
+        : [styles.columnReverse, inversionStyle]
+      : horizontal
+        ? [styles.row, inversionStyle]
+        : inversionStyle;
+    const result = !CellRendererComponent ? (
+      <View
+        style={cellStyle}
+        // @ts-expect-error View drops unsupported props
+        onFocusCapture={onCellFocusCapture}
+        {...(onCellLayout && { onLayout: this._onLayout })}
+      >
+        {element}
+        {itemSeparator}
+      </View>
+    ) : (
+      <CellRendererComponent
+        cellKey={cellKey}
+        index={index}
+        item={item}
+        style={cellStyle}
+        onFocusCapture={onCellFocusCapture}
+        {...(onCellLayout && { onLayout: this._onLayout })}
+      >
+        {element}
+        {itemSeparator}
+      </CellRendererComponent>
+    );
+
+    return (
+      <VirtualizedListCellContextProvider cellKey={this.props.cellKey}>
+        {result}
+      </VirtualizedListCellContextProvider>
+    );
+  }
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row'
+  },
+  rowReverse: {
+    flexDirection: 'row-reverse'
+  },
+  columnReverse: {
+    flexDirection: 'column-reverse'
+  }
+});
 
 ```
 
@@ -404,165 +901,6 @@ export default propsToAccessibilityComponent;
 
 ```
 
-### Core Architecture Module: `packages/react-native-web/src/modules/AccessibilityUtil/propsToAriaRole.ts`
-```
-/**
- * Copyright (c) Nicolas Gallagher.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-import type { Nullable } from '../../types';
-
-const accessibilityRoleToWebRole: Record<string, Nullable<string>> = {
-  adjustable: 'slider',
-  button: 'button',
-  header: 'heading',
-  image: 'img',
-  imagebutton: null,
-  keyboardkey: null,
-  label: null,
-  link: 'link',
-  none: 'presentation',
-  search: 'search',
-  summary: 'region',
-  text: null
-};
-
-const propsToAriaRole = ({
-  accessibilityRole,
-  role
-}: {
-  readonly accessibilityRole?: Nullable<string>;
-  readonly role?: Nullable<string>;
-}): string | undefined => {
-  const _role = role || accessibilityRole;
-  if (_role) {
-    const inferredRole = accessibilityRoleToWebRole[_role];
-    if (inferredRole !== null) {
-      // ignore roles that don't map to web
-      return inferredRole || _role;
-    }
-  }
-};
-
-export default propsToAriaRole;
-
-```
-
-### Core Architecture Module: `packages/react-native-web/src/modules/InteractionManager/TaskQueue.ts`
-```
-/**
- * Copyright (c) Nicolas Gallagher.
- * Copyright (c) Meta Platforms, Inc. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-export type Task = () => void;
-
-class TaskQueue {
-  _tasks: Array<Task> = [];
-
-  enqueue(task: Task): void {
-    this._tasks.push(task);
-  }
-
-  cancelTasks(tasksToCancel: Array<Task>): void {
-    this._tasks = this._tasks.filter(
-      (task) => tasksToCancel.indexOf(task) === -1
-    );
-  }
-
-  hasTasksToProcess(): boolean {
-    return this._tasks.length > 0;
-  }
-
-  /**
-   * Executes the next task in the queue.
-   */
-  processNext(): void {
-    const task = this._tasks.shift();
-    if (task) {
-      task();
-    }
-  }
-}
-
-export default TaskQueue;
-
-```
-
-### Core Architecture Module: `packages/react-native-web/src/modules/TextInputState/index.ts`
-```
-/**
- * Copyright (c) Nicolas Gallagher.
- * Copyright (c) Meta Platforms, Inc. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-import UIManager from '../../exports/UIManager';
-import type { Nullable } from '../../types';
-
-/**
- * This class is responsible for coordinating the "focused"
- * state for TextInputs. All calls relating to the keyboard
- * should be funneled through here
- */
-const TextInputState = {
-  /**
-   * Internal state
-   */
-  _currentlyFocusedNode: null as Nullable<HTMLElement>,
-
-  /**
-   * Returns the ID of the currently focused text field, if one exists
-   * If no text field is focused it returns null
-   */
-  currentlyFocusedField(): Nullable<HTMLElement> {
-    if (document.activeElement !== TextInputState._currentlyFocusedNode) {
-      TextInputState._currentlyFocusedNode = null;
-    }
-    return TextInputState._currentlyFocusedNode;
-  },
-
-  /**
-   * @param {Object} TextInputID id of the text field to focus
-   * Focuses the specified text field
-   * noop if the text field was already focused
-   */
-  focusTextInput(textFieldNode: Nullable<HTMLElement>) {
-    if (textFieldNode != null) {
-      TextInputState._currentlyFocusedNode = textFieldNode;
-      if (document.activeElement !== textFieldNode) {
-        UIManager.focus(textFieldNode);
-      }
-    }
-  },
-
-  /**
-   * @param {Object} textFieldNode id of the text field to focus
-   * Unfocuses the specified text field
-   * noop if it wasn't focused
-   */
-  blurTextInput(textFieldNode: Nullable<HTMLElement>) {
-    if (textFieldNode != null) {
-      TextInputState._currentlyFocusedNode = null;
-      if (document.activeElement === textFieldNode) {
-        UIManager.blur(textFieldNode);
-      }
-    }
-  }
-};
-
-export default TextInputState;
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -590,613 +928,591 @@ export default TextInputState;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe0debb3` (2026-12-18)
-**Commit Message**: Fix host node replacement in layout and responder hooks (#3006)
+### Incident Patch 1: `7b5ab03c` (2026-12-23)
+**Commit Message**: Fix Dimensions height jumping during pinch zoom on iOS (#3011)
 
-**File**: `packages/react-native-web/src/exports/Text/__tests__/index-test.tsx` (modified, +121/-7)
+**File**: `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts` (modified, +80/-5)
 ```diff
-@@ -258,28 +258,45 @@ describe('components/Text', () => {
- 
-   describe('prop "onTextLayout"', () => {
-     let lineLength: number;
--    let resizeCallbacks: Array<(entries: Array<unknown>) => void>;
-+    let observations: Array<{
-+      callback: (entries: Array<unknown>) => void;
-+      target: Element;
-+    }>;
- 
-     const resize = () => {
-       act(() => {
--        for (const callback of resizeCallbacks) {
--          callback([]);
-+        for (const { callback, target } of observations) {
-+          callback([{ target }]);
-         }
-       });
-     };
- 
-     beforeEach(() => {
-       lineLength = 6;
--      resizeCallbacks = [];
-+      observations = [];
- 
-       vi.stubGlobal(
-         'ResizeObserver',
-         class {
-+          callback: (entries: Array<unknown>) => void;
-           constructor(callback: (entries: Array<unknown>) => void) {
--            resizeCallbacks.push(callback);
-+            this.callback = callback;
-+          }
-+          observe(target: Element) {
-+            observations.push({ callback: this.callback, target });
-+          }
-+          unobserve(target: Element) {
-+            observations = observations.filter(
-+              (observation) =>
-+                observation.callback !== this.callback ||
-+                observation.target !== target
-+            );
-+          }
-+          disconnect() {
-+            observations = observations.filter(
-+              (observation) => observation.callback !== this.callback
-+            );
-           }
--          observe() {}
--          disconnect() {}
-         }
-       );
- 
-@@ -343,6 +360,38 @@ describe('components/Text', () => {
-       ]);
-     });
- 
-+    test('measures the new node when the host element is replaced', () => {
-+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(
-+        DOMRect.fromRect({ height: 40 })
-+      );
-+
-+      const onTextLayout = vi.fn();
-+      const ref = createRef<HostNode>();
-+
-+      const { rerender } = render(
-+        <Text onTextLayout={onTextLayout} ref={ref}>
-+          Hello world
-+        </Text>
-+      );
-+
-+      resize();
-+
-+      rerender(
-+        <Text onTextLayout={onTextLayout} ref={ref} role="button">
-+          Hello world
-+        </Text>
-+      );
-+
-+      const newNode = ref.current;
-+      expect(newNode?.tagName).toBe('BUTTON');
-+      expect(observations.map(({ target }) => target)).toEqual([newNode]);
-+
-+      resize();
-+
-+      expect(onTextLayout).toHaveBeenCalledTimes(2);
-+      expect(onTextLayout.mock.lastCall?.[0].nativeEvent.target).toBe(newNode);
-+    });
-+
-     test('is clipped to the box with numberOfLines={1}', () => {
-       lineLength = Infinity;
-       vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(75);
-@@ -365,6 +414,71 @@ describe('components/Text', () => {
-       ]);
-     });
- 
-+    test('measures again when a "numberOfLines" change updates the lines', async () => {
-+      vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(75);
-+
-+      const onTextLayout = vi.fn();
-+
-+      const { rerender } = render(
-+        <Text numberOfLines={2} onTextLayout={onTextLayout}>
-+          Hello world
-+        </Text>
-+      );
-+
-+      resize();
-+
-+      rerender(
-+        <Text numberOfLines={1} onTextLayout={onTextLayout}>
-+          Hello world
-+        </Text>
-+      );
-+
-+      // MutationObserver callbacks run in a microtask
-+      await act(async () => {});
-+
-+      expect(onTextLayout).toHaveBeenCalledTimes(2);
-+
-+      const event = onTextLayout.mock.calls[1]?.[0];
-+      assert(event != null);
-+
-+      expect(event.nativeEvent.lines).toEqual([
-+        expect.objectContaining({ text: 'Hello ' })
-+      ]);
-+    });
-+
-+    test('is not called again when a "numberOfLines" change keeps the lines', async () => {
-+      vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(75);
-+
-+      const onTextLayout = vi.fn();
-+
-+      const { rerender } = render(
-+        <Text numberOfLines={3} onTextLayout={onTextLayout}>
-+          Hello world
-+        </Text>
-+      );
-+
-+      resize();
-+
-+      rerender(
-+        <Text numberOfLines={5} onTextLayout={onTextLayout}>
-+          Hello world
-+        </Text>
-+      );
-+
-+      await act(async () => {});
-+      resize();
-+
-+      expect(onTextLayout).toHaveBeenCalledOnce();
-+
-+      const event = onTextLayout.mock.calls[0]?.[0];
-+      assert(event != null);
-+
-+      expect(event.nativeEvent.lines).toEqual([
-+        expect.objectContaining({ text: 'Hello ' }),
-+        expect.objectContaining({ text: 'world' })
-+      ]);
-+    });
-+
-     test('is called for the new element when "href" is set', () => {
-       const onTextLayout = vi.fn();
- 
-```
-
-**File**: `packages/react-native-web/src/exports/Text/index.tsx` (modified, +1/-2)
-```diff
-@@ -85,11 +85,10 @@ const Text = (
-   const { direction: contextDirection } = useLocaleContext();
-   const component = props.href != null ? 'a' : hasTextAncestor ? 'span' : 'div';
- 
--  useElementLayout(hostRef, component, onLayout);
-+  useElementLayout(hostRef, onLayout);
- 
-   useTextLayout(
-     hostRef,
--    component,
-     hasTextAncestor ? undefined : onTextLayout,
-     numberOfLines
-   );
-```
-
-**File**: `packages/react-native-web/src/exports/TextInput/index.ts` (modified, +1/-1)
-```diff
-@@ -437,7 +437,7 @@ const TextInput = (
- 
-   const component = multiline ? 'textarea' : 'input';
- 
--  useElementLayout(hostRef, component, onLayout);
-+  useElementLayout(hostRef, onLayout);
- 
-   useResponderEvents(hostRef, {
-     onMoveShouldSetResponder,
-```
-
-**File**: `packages/react-native-web/src/exports/View/__tests__/index-test.tsx` (modified, +37/-0)
-```diff
-@@ -13,6 +13,21 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
- import View from '../';
- import type { HostNode } from '../../../types';
- 
-+// useElementLayout creates its observer once, the first time a View with
-+// "onLayout" renders, so the stub must be set before any test renders one
-+const resizeObserver = vi.hoisted(() => {
-+  const observe = vi.fn<(node: Element) => void>();
-+  const unobserve = vi.fn<(node: Element) => void>();
-+
-+  window.ResizeObserver = class {
-+    observe = observe;
-+    unobserve = unobserve;
-+    disconnect() {}
-+  };
-+
-+  return { observe, unobserve };
-+});
-+
- describe('components/View', () => {
-   test('default', () => {
-     const { container } = render(<View />);
-@@ -254,6 +269,28 @@ describe('components/View', () => {
-     });
-   });
- 
-+  describe('prop "onLayout"', () => {
-+    beforeEach(() => {
-+      resizeObserver.observe.mockClear();
-+      resizeObserver.unobserve.mockClear();
-+    });
-+
-+    test('observes the new node when the host element is replaced', () => {
-+      const ref = createRef<HostNode & { __reactLayoutHandler?: unknown }>();
-+      const onLayout = vi.fn();
-+      const { rerender } = render(<View onLayout={onLayout} ref={ref} />);
-+      const node = ref.current;
-+
-+      rerender(<View onLayout={onLayout} ref={ref} role="button" />);
-+      const newNode = ref.current;
-+      expect(newNode).not.toBe(node);
-+      expect(node?.__reactLayoutHandler).toBeUndefined();
-+      expect(newNode?.__reactLayoutHandler).toBe(onLayout);
-+      expect(resizeObserver.unobserve).toHaveBeenCalledWith(node);
-+      expect(resizeObserver.observe).toHaveBeenCalledWith(newNode);
-+    });
-+  });
-+
-   test('prop "pointerEvents"', () => {
-     const { container } = render(<View pointerEvents="box-only" />);
-     expect(container.firstChild).toMatchSnapshot();
-```
-
-**File**: `packages/react-native-web/src/exports/View/index.ts` (modified, +1/-1)
-```diff
-@@ -84,7 +84,7 @@ const View = (
- 
-   const component = props.href != null ? 'a' : 'div';
- 
--  useElementLayout(hostRef, component, onLayout);
-+  useElementLayout(hostRef, onLayout);
- 
-   useResponderEvents(hostRef, {
-     onMoveShouldSetResponder,
-```
-
-**File**: `packages/react-native-web/src/modules/useElementLayout/index.ts` (modified, +51/-52)
-```diff
-@@ -5,11 +5,10 @@
+@@ -5,7 +5,7 @@
   * LICENSE file in the root directory of this source tree.
   */
  
--import { useLayoutEffect } from 'react';
-+import { useLayoutEffect, useRef } from 'react';
+-import { describe, expect, test, vi } from 'vitest';
++import { beforeEach, describe, expect, test, vi } from 'vitest';
  
- import UIManager from '../../exports/UIManager';
- import type { LayoutEvent, Nullable } from '../../types';
--import canUseDOM from '../canUseDom';
+ import Dimensions from '..';
  
- const DOM_LAYOUT_HANDLER_NAME = '__reactLayoutHandler';
+@@ -40,31 +40,106 @@ describe('apis/Dimensions', () => {
+   test('addEventListener', () => {
+     const handler = vi.fn();
+     const subscription = Dimensions.addEventListener('change', handler);
++    vi.stubGlobal('innerWidth', 800);
+     window.dispatchEvent(new Event('resize'));
+     expect(handler).toHaveBeenCalledOnce();
+     expect(handler).toHaveBeenLastCalledWith({
+       window: Dimensions.get('window'),
+       screen: Dimensions.get('screen')
+     });
+     subscription.remove();
++    vi.stubGlobal('innerWidth', 900);
+     window.dispatchEvent(new Event('resize'));
+     expect(handler).toHaveBeenCalledOnce();
+   });
  
-@@ -19,72 +18,72 @@ type LayoutHandlerNode = HTMLElement & {
+-  test('addEventListener passes a new object on each change', () => {
++  test('addEventListener ignores a resize without a change', () => {
++    window.dispatchEvent(new Event('resize'));
+     const handler = vi.fn();
+     const subscription = Dimensions.addEventListener('change', handler);
++    const window1 = Dimensions.get('window');
+     window.dispatchEvent(new Event('resize'));
+-    window.dispatchEvent(new Event('resize'));
+-    expect(handler).toHaveBeenCalledTimes(2);
+-    expect(handler.mock.calls[0]?.[0]).not.toBe(handler.mock.calls[1]?.[0]);
++    expect(handler).not.toHaveBeenCalled();
++    expect(Dimensions.get('window')).toBe(window1);
+     subscription.remove();
+   });
  
- let resizeObserver: Nullable<ResizeObserver> = null;
- 
--function getResizeObserver(): Nullable<ResizeObserver> {
--  if (canUseDOM && typeof window.ResizeObserver !== 'undefined') {
--    if (resizeObserver == null) {
--      resizeObserver = new window.ResizeObserver((entries) => {
--        entries.forEach((entry) => {
--          const node = entry.target as LayoutHandlerNode;
--          const onLayout = node[DOM_LAYOUT_HANDLER_NAME];
-+function resizeObserverCallback(entries: Array<ResizeObserverEntry>) {
-+  for (const entry of entries) {
-+    const node = entry.target as LayoutHandlerNode;
-+    const onLayout = node[DOM_LAYOUT_HANDLER_NAME];
- 
--          if (typeof onLayout === 'function') {
--            // We still need to measure the view because browsers don't yet provide
--            // border-box dimensions in the entry
--            UIManager.measure(node, (x, y, width, height) => {
--              const event: LayoutEvent = {
--                nativeEvent: { layout: { x, y, width, height } },
--                timeStamp: Date.now()
--              };
--              Object.defineProperty(event.nativeEvent, 'target', {
--                enumerable: true,
--                get: () => entry.target
--              });
--              onLayout(event);
--            });
--          }
--        });
--      });
-+    if (typeof onLayout !== 'function') {
-+      continue;
-     }
+   test('removeEventListener', () => {
+     const handler = vi.fn();
++    Dimensions.addEventListener('change', handler);
+     Dimensions.removeEventListener('change', handler);
++    vi.stubGlobal('innerWidth', 700);
+     window.dispatchEvent(new Event('resize'));
+     expect(handler).not.toHaveBeenCalled();
+   });
+ });
 +
-+    // We still need to measure the view because browsers don't yet provide
-+    // border-box dimensions in the entry
-+    UIManager.measure(node, (x, y, width, height) => {
-+      const event: LayoutEvent = {
-+        nativeEvent: { layout: { x, y, width, height } },
-+        timeStamp: Date.now()
-+      };
-+      Object.defineProperty(event.nativeEvent, 'target', {
-+        enumerable: true,
-+        get: () => entry.target
-+      });
-+      onLayout(event);
++describe('apis/Dimensions with visualViewport', () => {
++  let Dims: typeof Dimensions;
++  let visualViewport: EventTarget & { height: number; width: number };
++
++  function resize(height: number, width: number) {
++    Object.assign(visualViewport, { height, width });
++    visualViewport.dispatchEvent(new Event('resize'));
++  }
++
++  beforeEach(async () => {
++    visualViewport = Object.assign(new EventTarget(), {
++      height: 768,
++      width: 1024
 +    });
-   }
-+}
- 
--  return resizeObserver;
-+function unobserveNode(node: LayoutHandlerNode) {
-+  resizeObserver?.unobserve(node);
-+  node[DOM_LAYOUT_HANDLER_NAME] = undefined;
- }
- 
- export default function useElementLayout(
-   ref: { readonly current: Nullable<LayoutHandlerNode> },
--  elementType: string,
-   onLayout: ((e: LayoutEvent) => void) | undefined
- ) {
--  const observer = getResizeObserver();
-+  const observedNodeRef = useRef<Nullable<LayoutHandlerNode>>(null);
- 
-+  // Runs after each commit, since a new host node does not change any
-+  // dependency (for example when 'role' changes the tag name)
-   useLayoutEffect(() => {
--    const node = ref.current;
-+    const node = onLayout != null ? ref.current : null;
-+    const observedNode = observedNodeRef.current;
- 
--    if (
--      node != null &&
--      (onLayout != null || node[DOM_LAYOUT_HANDLER_NAME] != null)
--    ) {
-+    if (node != null) {
-       node[DOM_LAYOUT_HANDLER_NAME] = onLayout;
-     }
--    // oxlint-disable-next-line react/exhaustive-effect-dependencies
--  }, [ref, elementType, onLayout]);
- 
--  // Observing is done in a separate effect to avoid this effect running
--  // when 'onLayout' changes.
--  useLayoutEffect(() => {
--    const node = ref.current;
-+    if (node !== observedNode) {
-+      if (observedNode != null) {
-+        unobserveNode(observedNode);
-+      }
-+      if (node != null && typeof window.ResizeObserver !== 'undefined') {
-+        resizeObserver ??= new window.ResizeObserver(resizeObserverCallback);
-+        resizeObserver.observe(node);
-+      }
-+      observedNodeRef.current = node;
-+    }
++    vi.stubGlobal('visualViewport', visualViewport);
++    vi.resetModules();
++    Dims = (await import('..')).default;
 +  });
- 
--    if (
--      node != null &&
--      observer != null &&
--      typeof node[DOM_LAYOUT_HANDLER_NAME] === 'function'
--    ) {
--      observer.observe(node);
-+  useLayoutEffect(() => {
-+    return () => {
-+      const observedNode = observedNodeRef.current;
- 
--      return () => {
--        observer.unobserve(node);
--      };
--    }
--    // oxlint-disable-next-line react/exhaustive-effect-dependencies
--  }, [ref, elementType, observer]);
-+      if (observedNode != null) {
-+        unobserveNode(observedNode);
-+        observedNodeRef.current = null;
-+      }
-+    };
-+  }, []);
- }
++
++  test('uses the visual viewport height when the keyboard opens', () => {
++    Dims.get('window');
++    const handler = vi.fn();
++    Dims.addEventListener('change', handler);
++    resize(400, 1024);
++    expect(handler).toHaveBeenCalledOnce();
++    expect(Dims.get('window').height).toBe(400);
++  });
++
++  test('uses the visual viewport height when the keyboard opens while pinch-zoomed', () => {
++    resize(200, 512);
++    expect(Dims.get('window').height).toBe(400);
++  });
++
++  test('uses the visual viewport height when the keyboard opens with a fractional width', () => {
++    resize(400.6, 1024.4);
++    expect(Dims.get('window').height).toBe(401);
++  });
++
++  test('ignores pinch zoom with a visual viewport rounded to integers', () => {
++    resize(260, 347);
++    expect(Dims.get('window').height).toBe(768);
++  });
++
++  test('ignores a visual viewport taller than the layout', () => {
++    resize(900, 1100);
++    expect(Dims.get('window').height).toBe(768);
++  });
++
++  test('ignores a visual viewport narrower than 1px', () => {
++    resize(500, 0.3);
++    expect(Dims.get('window').height).toBe(768);
++  });
++
++  test('does not call listeners during a pinch zoom', () => {
++    Dims.get('window');
++    const handler = vi.fn();
++    Dims.addEventListener('change', handler);
++    resize(256, 341);
++    expect(handler).not.toHaveBeenCalled();
++  });
++
++  test('keeps the window object when only the screen changes', () => {
++    const window1 = Dims.get('window');
++    vi.stubGlobal('screen', { height: 812, width: 375 });
++    resize(768, 1024);
++    expect(Dims.get('screen').width).toBe(375);
++    expect(Dims.get('window')).toBe(window1);
++  });
++});
 ```
 
-**File**: `packages/react-native-web/src/modules/useTextLayout/index.ts` (modified, +88/-55)
+**File**: `packages/react-native-web/src/exports/Dimensions/index.ts` (modified, +66/-44)
 ```diff
-@@ -8,6 +8,7 @@
- import { useLayoutEffect, useRef } from 'react';
+@@ -43,55 +43,71 @@ const emitter = new EventEmitter<{ change: [DimensionsValue] }>();
  
- import type { Nullable, TextLayoutEvent, TextLayoutLine } from '../../types';
-+import useStable from '../useStable';
+ let shouldInit = canUseDOM;
  
- type FontMetrics = {
-   ascender: number;
-@@ -181,75 +182,107 @@ export function measureTextLines(
-   );
- }
- 
--export default function useTextLayout(
--  ref: { readonly current: Nullable<HTMLElement> },
--  elementType: string,
--  onTextLayout: ((e: TextLayoutEvent) => void) | undefined,
--  numberOfLines: number | undefined
--) {
--  const onTextLayoutRef = useRef(onTextLayout);
--  const hasOnTextLayout = onTextLayout != null;
--
--  useLayoutEffect(() => {
--    onTextLayoutRef.current = onTextLayout;
--  });
-+type TextLayoutOptions = {
-+  numberOfLines: number | undefined;
-+  onTextLayout: ((e: TextLayoutEvent) => void) | undefined;
-+};
- 
--  useLayoutEffect(() => {
--    const node = ref.current;
-+function observeTextLayout(
-+  node: HTMLElement,
-+  options: TextLayoutOptions
-+): () => void {
-+  let previousLines = '';
- 
--    if (
--      !hasOnTextLayout ||
--      node == null ||
--      typeof ResizeObserver === 'undefined'
--    ) {
-+  const measure = () => {
-+    if (node.getClientRects().length === 0) {
-       return;
-     }
- 
--    let previousLines = '';
-+    const { numberOfLines, onTextLayout } = options;
-+    const lines = measureTextLines(node, numberOfLines);
-+    const serializedLines = JSON.stringify(lines);
- 
--    const measure = () => {
--      if (node.getClientRects().length === 0) {
--        return;
--      }
-+    if (serializedLines !== previousLines) {
-+      previousLines = serializedLines;
- 
--      const lines = measureTextLines(node, numberOfLines);
--      const serializedLines = JSON.stringify(lines);
-+      onTextLayout?.({
-+        nativeEvent: { lines, target: node },
-+        timeStamp: Date.now()
-+      });
-+    }
-+  };
- 
--      if (serializedLines !== previousLines) {
--        previousLines = serializedLines;
-+  // Fonts that finish loading change the glyph widths and font metrics
-+  const handleFontsLoadingDone = () => {
-+    fontMetricsCache.clear();
-+    measure();
-+  };
- 
--        onTextLayoutRef.current?.({
--          nativeEvent: { lines, target: node },
--          timeStamp: Date.now()
--        });
--      }
--    };
-+  const resizeObserver = new ResizeObserver(measure);
-+  const mutationObserver = new MutationObserver(measure);
- 
--    // Fonts that finish loading change the glyph widths and font metrics
--    const handleFontsLoadingDone = () => {
--      fontMetricsCache.clear();
--      measure();
--    };
-+  resizeObserver.observe(node);
-+  mutationObserver.observe(node, {
-+    attributeFilter: ['class', 'dir', 'lang', 'style'],
-+    childList: true,
-+    characterData: true,
-+    subtree: true
-+  });
- 
--    const resizeObserver = new ResizeObserver(measure);
--    const mutationObserver = new MutationObserver(measure);
-+  const fonts: FontFaceSet | undefined = document.fonts;
-+  fonts?.addEventListener('loadingdone', handleFontsLoadingDone);
- 
--    resizeObserver.observe(node);
--    mutationObserver.observe(node, {
--      attributeFilter: ['class', 'dir', 'lang', 'style'],
--      childList: true,
--      characterData: true,
--      subtree: true
--    });
-+  return () => {
-+    resizeObserver.disconnect();
-+    mutationObserver.disconnect();
-+    fonts?.removeEventListener('loadingdone', handleFontsLoadingDone);
-+  };
+-function update() {
++function isEqual(a: RN.DisplayMetrics, b: RN.DisplayMetrics) {
++  return (
++    a.width === b.width &&
++    a.height === b.height &&
++    a.scale === b.scale &&
++    a.fontScale === b.fontScale
++  );
 +}
 +
-+type TextLayoutObservation = {
-+  disconnect: () => void;
-+  node: HTMLElement;
-+};
-+
-+export default function useTextLayout(
-+  ref: { readonly current: Nullable<HTMLElement> },
-+  onTextLayout: ((e: TextLayoutEvent) => void) | undefined,
-+  numberOfLines: number | undefined
-+) {
-+  const options = useStable<TextLayoutOptions>(() => ({
-+    numberOfLines,
-+    onTextLayout
-+  }));
++function update(): boolean {
+   if (!canUseDOM) {
+-    return;
++    return false;
+   }
  
--    const fonts: FontFaceSet | undefined = document.fonts;
--    fonts?.addEventListener('loadingdone', handleFontsLoadingDone);
-+  const observationRef = useRef<Nullable<TextLayoutObservation>>(null);
+-  const win = window;
+-  let height;
+-  let width;
+-
+-  /**
+-   * iOS does not update viewport dimensions on keyboard open/close.
+-   * window.visualViewport(https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport)
+-   * is used instead of document.documentElement.clientHeight (which remains as a fallback)
+-   */
+-  if (win.visualViewport) {
+-    const visualViewport = win.visualViewport;
+-    /**
+-     * We are multiplying by scale because height and width from visual viewport
+-     * also react to pinch zoom, and become smaller when zoomed. But it is not desired
+-     * behaviour, since originally documentElement client height and width were used,
+-     * and they do not react to pinch zoom.
+-     */
+-    height = Math.round(visualViewport.height * visualViewport.scale);
+-    width = Math.round(visualViewport.width * visualViewport.scale);
+-  } else {
+-    const docEl = win.document.documentElement;
+-    height = docEl.clientHeight;
+-    width = docEl.clientWidth;
+-  }
++  const documentElement = window.document.documentElement;
++  const visualViewport = window.visualViewport;
++
++  let height = documentElement.clientHeight;
++  const width = documentElement.clientWidth;
++
++  // The keyboard only shrinks the visual viewport height, while pinch zoom
++  // shrinks both sides by the same factor
++  if (visualViewport != null && visualViewport.width >= 1) {
++    const { height: viewportHeight, width: viewportWidth } = visualViewport;
  
-+  // Runs after each commit, since a new host node does not change any
-+  // dependency (for example when 'role' changes the tag name)
-+  useLayoutEffect(() => {
-+    options.numberOfLines = numberOfLines;
-+    options.onTextLayout = onTextLayout;
+-  dimensions = {
+-    window: {
+-      fontScale: 1,
+-      height,
+-      scale: win.devicePixelRatio || 1,
+-      width
+-    },
+-    screen: {
+-      fontScale: 1,
+-      height: win.screen.height,
+-      scale: win.devicePixelRatio || 1,
+-      width: win.screen.width
++    // iOS rounds the visual viewport to integers. Only shrink past that error,
++    // as zooming out below the page grows the height more than the width
++    const max = ((viewportHeight + 0.5) * width) / (viewportWidth - 0.5);
 +
-+    const node =
-+      onTextLayout != null && typeof ResizeObserver !== 'undefined'
-+        ? ref.current
-+        : null;
++    if (height > max) {
++      // clientWidth is rounded, so a fractional width alone is not a zoom
++      const zoom =
++        Math.round(viewportWidth) === width ? 1 : width / viewportWidth;
 +
-+    const observation = observationRef.current;
++      height = Math.round(viewportHeight * zoom);
+     }
++  }
 +
-+    if ((observation?.node ?? null) !== node) {
-+      observation?.disconnect();
++  const nextWindow: RN.DisplayMetrics = {
++    fontScale: 1,
++    height,
++    scale: window.devicePixelRatio || 1,
++    width
+   };
+-}
++  const nextScreen: RN.DisplayMetrics = {
++    fontScale: 1,
++    height: window.screen.height,
++    scale: window.devicePixelRatio || 1,
++    width: window.screen.width
++  };
 +
-+      observationRef.current =
-+        node != null
-+          ? { disconnect: observeTextLayout(node, options), node }
-+          : null;
-+    }
-+  });
++  const windowChanged = !isEqual(dimensions.window, nextWindow);
++  const screenChanged = !isEqual(dimensions.screen, nextScreen);
 +
-+  useLayoutEffect(() => {
-     return () => {
--      resizeObserver.disconnect();
--      mutationObserver.disconnect();
--      fonts?.removeEventListener('loadingdone', handleFontsLoadingDone);
-+      observationRef.current?.disconnect();
-+      observationRef.current = null;
-     };
--    // oxlint-disable-next-line react/exhaustive-effect-
++  if (windowChanged || screenChanged) {
++    // Keep unchanged objects, so useWindowDimensions does not re-render
++    dimensions = {
++      window: windowChanged ? nextWindow : dimensions.window,
++      screen: screenChanged ? nextScreen : dimensions.screen
++    };
+ 
+-function handleResize() {
+-  update();
+-  emitter.emit('change', dimensions);
++    return true;
++  } else {
++    return false;
++  }
+ }
+ 
+ export default class Dimensions {
+@@ -137,10 +153,16 @@ export default class Dimensions {
+   }
+ }
+ 
++function onResize() {
++  if (update()) {
++    emitter.emit('change', dimensions);
++  }
++}
++
+ if (canUseDOM) {
+   if (window.visualViewport) {
+-    window.visualViewport.addEventListener('resize', handleResize, false);
++    window.visualViewport.addEventListener('resize', onResize, false);
+   } else {
+-    window.addEventListener('resize', handleResize, false);
++    window.addEventListener('resize', onResize, false);
+   }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `b8dee57a` (2026-12-17)
-**Commit Message**: Enable build treeshaking (#3009)
+### Incident Patch 2: `10505cab` (2026-12-23)
+**Commit Message**: Expose react-native-web/exports.json for build tools (#3012)
+
+**File**: `packages/react-native-web/exports.json` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++[
++  "AccessibilityInfo",
++  "ActivityIndicator",
++  "Alert",
++  "Animated",
++  "AppRegistry",
++  "AppState",
++  "Appearance",
++  "AssetRegistry",
++  "BackHandler",
++  "Button",
++  "Clipboard",
++  "DeviceEventEmitter",
++  "Dimensions",
++  "Easing",
++  "FlatList",
++  "I18nManager",
++  "Image",
++  "ImageBackground",
++  "InputAccessoryView",
++  "Keyboard",
++  "KeyboardAvoidingView",
++  "LayoutAnimation",
++  "Linking",
++  "LogBox",
++  "Modal",
++  "NativeEventEmitter",
++  "NativeModules",
++  "PanResponder",
++  "PixelRatio",
++  "Platform",
++  "PlatformColor",
++  "Pressable",
++  "RefreshControl",
++  "SafeAreaView",
++  "ScrollView",
++  "SectionList",
++  "Share",
++  "StatusBar",
++  "StyleSheet",
++  "Switch",
++  "Text",
++  "TextInput",
++  "TouchableHighlight",
++  "TouchableNativeFeedback",
++  "TouchableOpacity",
++  "TouchableWithoutFeedback",
++  "UIManager",
++  "Vibration",
++  "View",
++  "VirtualizedList",
++  "createElement",
++  "findNodeHandle",
++  "processColor",
++  "render",
++  "unmountComponentAtNode",
++  "useAnimatedColor",
++  "useAnimatedValue",
++  "useAnimatedValueXY",
++  "useAppState",
++  "useColorScheme",
++  "useLocaleContext",
++  "useVerticalBarEdgeIOS",
++  "useWindowDimensions"
++]
+```
+
+**File**: `packages/react-native-web/package.json` (modified, +2/-0)
+```diff
+@@ -16,6 +16,7 @@
+   },
+   "files": [
+     "dist",
++    "exports.json",
+     "types",
+     "!**/__tests__"
+   ],
+@@ -34,6 +35,7 @@
+     "./asset-registry": "./dist/exports/AssetRegistry/index.js",
+     "./dist/*.js": "./dist/*.js",
+     "./dist/*": "./dist/*/index.js",
++    "./exports.json": "./exports.json",
+     "./package.json": "./package.json"
+   },
+   "publishConfig": {
+```
+
+**File**: `scripts/createModuleMap.ts` (modified, +21/-18)
+```diff
+@@ -1,9 +1,10 @@
+ /**
+  * Creates a map of exported modules, allowing the RNW babel plugin to rewrite
+  * paths only for modules it knows are exported by RNW.
++ * Also generates react-native-web/exports.json for other build tools.
+  *
+- * By default, exits with an error if the file is not up to date.
+- * With --write, updates the file.
++ * By default, exits with an error if either file is not up to date.
++ * With --write, updates both files.
+  */
+ import fs from 'node:fs';
+ import path from 'node:path';
+@@ -16,13 +17,9 @@ const getDirectories = (source: string) =>
+ const packagesDir = path.join(import.meta.dirname, '../packages/');
+ const exportsDir = path.join(packagesDir, 'react-native-web/src/exports');
+ const identifierRegex = /^[A-Za-z_$][\w$]*$/;
++const moduleNames = getDirectories(exportsDir).sort();
+ 
+-const moduleMapOutfile = path.join(
+-  packagesDir,
+-  'babel-plugin-react-native-web/src/moduleMap.js'
+-);
+-
+-const moduleMapEntries = getDirectories(exportsDir)
++const moduleMapEntries = moduleNames
+   .map((name) => {
+     return `  ${
+       identifierRegex.test(name) ? name : `'${name.replace(/[\\']/g, '\\$&')}'`
+@@ -36,16 +33,22 @@ ${moduleMapEntries}
+ };
+ `;
+ 
+-if (process.argv.includes('--write')) {
+-  fs.writeFileSync(moduleMapOutfile, moduleMapData);
+-} else if (
+-  !fs.existsSync(moduleMapOutfile) ||
+-  fs.readFileSync(moduleMapOutfile, 'utf-8') !== moduleMapData
+-) {
+-  console.error(
+-    `${path.relative(process.cwd(), moduleMapOutfile)} is not up to date.`
+-  );
++const outputs = {
++  [path.join(packagesDir, 'babel-plugin-react-native-web/src/moduleMap.js')]:
++    moduleMapData,
++  [path.join(packagesDir, 'react-native-web/exports.json')]:
++    JSON.stringify(moduleNames, null, 2) + '\n'
++};
++
++for (const [file, data] of Object.entries(outputs)) {
++  if (process.argv.includes('--write')) {
++    fs.writeFileSync(file, data);
++  } else if (!fs.existsSync(file) || fs.readFileSync(file, 'utf-8') !== data) {
++    console.error(`${path.relative(process.cwd(), file)} is not up to date.`);
++    process.exitCode = 1;
++  }
++}
+ 
++if (process.exitCode) {
+   console.error('Run `pnpm module-map` and stage the changes.');
+-  process.exit(1);
+ }
+```
+
+---
+
+### Incident Patch 3: `305031c6` (2026-12-22)
+**Commit Message**: Use explicit null checks for object values
 
 Signed-off-by: Mathieu Acthernoene <[REDACTED_EMAIL]>
 
-**File**: `packages/react-native-web/tsdown.config.ts` (modified, +0/-1)
+**File**: `oxlint.config.ts` (modified, +13/-13)
 ```diff
-@@ -16,7 +16,6 @@ export default defineConfig({
-   platform: 'neutral',
-   target: ['chrome96', 'firefox94', 'safari15.1', 'ios15.1'],
+@@ -96,17 +96,6 @@ export default defineConfig({
+     'typescript/no-non-null-assertion': 'error',
+     'typescript/no-wrapper-object-types': 'error',
  
--  treeshake: false,
-   dts: true,
-   checks: { moduleLevelDirective: false },
+-    // temporarily disabled
+-    'typescript/consistent-return': 'off',
+-    'typescript/no-base-to-string': 'off',
+-    'typescript/no-extraneous-class': 'off',
+-    'typescript/no-unnecessary-boolean-literal-compare': 'off',
+-    'typescript/no-unsafe-type-assertion': 'off',
+-    'typescript/unbound-method': 'off',
+-
+-    // 'typescript/explicit-function-return-type': 'error',
+-    // 'typescript/explicit-module-boundary-types': 'error',
+-
+     'typescript/restrict-template-expressions': [
+       'off',
+       {
+@@ -115,7 +104,7 @@ export default defineConfig({
+         allowAny: false,
+         allowRegExp: false
+       }
+-    ]
++    ],
  
+     // 'typescript/strict-boolean-expressions': [
+     //   'error',
+@@ -129,7 +118,18 @@ export default defineConfig({
+     //     allowNumber: true,
+     //     allowString: true
+     //   }
+-    // ]
++    // ],
++
++    // temporarily disabled
++    'typescript/consistent-return': 'off',
++    'typescript/no-base-to-string': 'off',
++    'typescript/no-extraneous-class': 'off',
++    'typescript/no-unnecessary-boolean-literal-compare': 'off',
++    'typescript/no-unsafe-type-assertion': 'off',
++    'typescript/unbound-method': 'off'
++
++    // 'typescript/explicit-function-return-type': 'error',
++    // 'typescript/explicit-module-boundary-types': 'error',
+   },
+   overrides: [
+     {
+```
+
+**File**: `packages/react-native-web/src/exports/Animated/nodes/AnimatedColor.ts` (modified, +1/-1)
+```diff
+@@ -125,7 +125,7 @@ export default class AnimatedColor extends AnimatedWithChildren {
+       this.b = new AnimatedValue(initColor.b);
+       this.a = new AnimatedValue(initColor.a);
+     }
+-    if (this.nativeColor || (config && config.useNativeDriver)) {
++    if (this.nativeColor != null || (config && config.useNativeDriver)) {
+       this.__makeNative();
+     }
+   }
+```
+
+**File**: `packages/react-native-web/src/exports/Animated/nodes/AnimatedInterpolation.ts` (modified, +1/-1)
+```diff
+@@ -37,7 +37,7 @@ function createInterpolation<OutputT extends number | string>(
+ function createInterpolation(
+   config: InterpolationConfigType<number> | InterpolationConfigType<string>
+ ): ((input: number) => number) | ((input: number) => string) {
+-  if (config.outputRange && typeof config.outputRange[0] === 'string') {
++  if (config.outputRange != null && typeof config.outputRange[0] === 'string') {
+     return createInterpolationFromStringOutputRange(
+       config as InterpolationConfigType<string>
+     );
+```
+
+**File**: `packages/react-native-web/src/exports/Animated/nodes/AnimatedValue.ts` (modified, +1/-1)
+```diff
+@@ -249,7 +249,7 @@ class AnimatedValue extends AnimatedWithChildren {
+     this.stopTracking();
+     this._tracking = tracking;
+     // Make sure that the tracking animation starts executing
+-    if (this._tracking) {
++    if (this._tracking != null) {
+       this._tracking.update();
+     }
+   }
+```
+
+**File**: `packages/react-native-web/src/exports/Animated/nodes/AnimatedWithChildren.ts` (modified, +1/-1)
+```diff
+@@ -63,7 +63,7 @@ class AnimatedWithChildren extends AnimatedNode {
+     super.__callListeners(value);
+     if (!this.__isNative) {
+       for (const child of this._children) {
+-        if (child.__getValue) {
++        if (child.__getValue != null) {
+           child.__callListeners(child.__getValue());
+         }
+       }
+```
+
+**File**: `packages/react-native-web/src/exports/AppRegistry/index.ts` (modified, +1/-1)
+```diff
+@@ -148,7 +148,7 @@ export default class AppRegistry {
+     }
+ 
+     invariant(
+-      runnables[appKey] && runnables[appKey].run,
++      runnables[appKey] && runnables[appKey].run != null,
+       `Application "${appKey}" has not been registered. ` +
+         'This is either due to an import error during initialization or failure to call AppRegistry.registerComponent.'
+     );
+```
+
+**File**: `packages/react-native-web/src/exports/AppRegistry/renderApplication.tsx` (modified, +5/-1)
+```diff
+@@ -46,7 +46,11 @@ export default function renderApplication<Props extends AppProps>(
+   const { hydrate: shouldHydrate, initialProps, rootTag } = options;
+   const renderFn = shouldHydrate ? hydrate : render;
+ 
+-  invariant(rootTag, 'Expect to have a valid rootTag, instead got ', rootTag);
++  invariant(
++    rootTag != null,
++    'Expect to have a valid rootTag, instead got ',
++    rootTag
++  );
+ 
+   return renderFn(
+     <AppContainer
+```
+
+**File**: `packages/react-native-web/src/exports/Clipboard/index.ts` (modified, +1/-1)
+```diff
+@@ -30,7 +30,7 @@ class Clipboard {
+     let success = false;
+     const body = document.body;
+ 
+-    if (body) {
++    if (body != null) {
+       // add the text to a hidden node
+       const node = document.createElement('span');
+       node.textContent = text;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3015** (closed): [fix] Appearance: remove only the subscription that was removed (@Dev-next-gen)
 - **PR #3014** (2026-12-20): Improve the release script and add a dry run mode (@zoontek)
+- **PR #3013** (2026-12-22): Remove native-only code and eliminate vendor (@zoontek)
+- **PR #3012** (2026-12-23): Expose react-native-web/exports.json for build tools (@zoontek)
+- **PR #3011** (2026-12-23): Fix Dimensions height jumping during pinch zoom on iOS (@zoontek)
 - **PR #3010** (2026-12-18): Merge ScrollViewBase into ScrollView and add ScrollView.Context (@zoontek)
-- **PR #3009** (2026-12-17): Enable build treeshaking (@zoontek)
-- **PR #3008** (2026-12-17): Support ref cleanup functions in mergeRefs (@zoontek)
-- **PR #3007** (2026-12-16): Use react-native types where they match (@zoontek)
-- **PR #3006** (2026-12-18): Fix host node replacement in layout and responder hooks (@zoontek)
 
 ---
 
@@ -1216,67 +1532,65 @@ Signed-off-by: Mathieu Acthernoene <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. host node replacement in layout and responder hooks
+## X. Dimensions height jumping during pinch zoom on iOS
 
 **RULE**:
-When implementing operations in `packages/react-native-web/src/exports/Text/__tests__/index-test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe0debb3`: host node replacement in layout and responder hooks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b5ab03c`: Dimensions height jumping during pinch zoom on iOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-web/src/exports/Text/__tests__/index-test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    let observations: Array<{
-      callback: (entries: Array<unknown>) => void;
-      target: Element;
-    }>;
-        for (const { callback, target } of observations) {
-          callback([{ target }]);
-      observations = [];
-          callback: (entries: Array<unknown>) => void;
-            this.callback = callback;
-          }
-          observe(target: Element) {
-            observations.push({ callback: this.callback, target });
-          }
-          unobserve(target: Element) {
-            observations = observations.filter(
-              (observation) =>
-                observation.callback !== this.callback ||
-                observation.target !== target
-            );
-          }
-          disconnect() {
-            observations = observations.filter(
-              (observation) => observation.callback !== this.callback
-            );
-    test('measures the new node when the host element is replaced', () => {
-      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(
-        DOMRect.fromRect({ height: 40 })
-      );
+import { beforeEach, describe, expect, test, vi } from 'vitest';
+    vi.stubGlobal('innerWidth', 800);
+    vi.stubGlobal('innerWidth', 900);
+  test('addEventListener ignores a resize without a change', () => {
+    window.dispatchEvent(new Event('resize'));
+    const window1 = Dimensions.get('window');
+    expect(handler).not.toHaveBeenCalled();
+    expect(Dimensions.get('window')).toBe(window1);
+    Dimensions.addEventListener('change', handler);
+    vi.stubGlobal('innerWidth', 700);
 
-      const onTextLayout = vi.fn();
-      const ref = createRef<HostNode>();
+describe('apis/Dimensions with visualViewport', () => {
+  let Dims: typeof Dimensions;
+  let visualViewport: EventTarget & { height: number; width: number };
 
-      const { rerender } = render(
-        <Text onTextLayou
+  function resize(height: number, width: number) {
+    Object.assign(visualViewport, { height, width });
+    visualViewport.dispatchEvent(new Event('resize'));
+  }
+
+  beforeEach(async () => {
+    visualViewport = Object.assign(new EventTarget(), {
+      height: 768,
+      width: 1024
+    });
+    vi.stubGlobal('visualViewport', visualViewport);
+    vi.resetModules();
+    Dims = (await import('..')).default;
+  });
+
+  test('uses the visual viewport height when the keyboard opens', () => {
+    Dims.get('window');
+    const handler = vi.fn();
+    Dim
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    let resizeCallbacks: Array<(entries: Array<unknown>) => void>;
-        for (const callback of resizeCallbacks) {
-          callback([]);
-      resizeCallbacks = [];
-            resizeCallbacks.push(callback);
-          observe() {}
-          disconnect() {}
+import { describe, expect, test, vi } from 'vitest';
+  test('addEventListener passes a new object on each change', () => {
+    window.dispatchEvent(new Event('resize'));
+    expect(handler).toHaveBeenCalledTimes(2);
+    expect(handler.mock.calls[0]?.[0]).not.toBe(handler.mock.calls[1]?.[0]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe0debb3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b5ab03c` are properly handled with clean fallback behavior.

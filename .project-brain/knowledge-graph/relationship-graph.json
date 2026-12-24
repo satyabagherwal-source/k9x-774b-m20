@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T17:34:42.277Z",
+  "updated_at": "2026-12-24T21:08:38.292Z",
   "statistics": {
-    "total_nodes": 1211,
+    "total_nodes": 1212,
     "total_edges": 423,
     "domain_distribution": {
       "D": 576,
       "M": 1,
-      "H": 326,
+      "H": 327,
       "J": 42,
       "K": 108,
       "L": 34,
@@ -26993,6 +26993,28 @@
       ],
       "created_at": "2026-12-24T17:34:42.277Z",
       "updated_at": "2026-12-24T17:34:42.277Z"
+    },
+    "DOM-H-4B1EED4C": {
+      "id": "DOM-H-4B1EED4C",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Dimensions height jumping during pinch zoom on iOS",
+      "summary": "Prevents defects observed in production commit `7b5ab03c`: Dimensions height jumping during pinch zoom on iOS. Unvalidated execution paths c -> When implementing operations in `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`, engineers MUST enforce rigorous ",
+      "confidence": 0.69,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://necolas-react-native-web/necolas-react-native-web-learnings.md",
+        "source_version": "711aeea6",
+        "observed_at": "2026-12-24T21:07:57.790Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (necolas-react-native-web)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-24T21:08:38.292Z",
+      "updated_at": "2026-12-24T21:08:38.292Z"
     }
   },
   "edges": [

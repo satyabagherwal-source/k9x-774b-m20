@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T20:56:27.770Z",
+  "last_updated": "2026-12-24T21:08:05.473Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -200,14 +200,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "e5b9463c4268da8933eb10170459f7acc92a615ba4fe00110ed0c9ec789e7811",
-      "verified_at": "2026-12-23T05:07:42.898Z",
+      "content_hash": "2bba00fb822da27c8fa24b65fb2771866e9cf389a14fe7dc96346273d730d9ed",
+      "verified_at": "2026-12-24T21:08:05.472Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T05:07:42.898Z"
+      "last_updated": "2026-12-24T21:08:05.472Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -830,14 +830,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-embeddinggemma-2",
-      "content_hash": "02f503b8177d4ef23cd74c6f122d4f1c0d499d248e7fdd355cdcdd95d7d99359",
-      "verified_at": "2026-12-19T22:14:43.813Z",
+      "content_hash": "3ac0bbe7e2889bd7f10320fff964fa6ee6d19e74803db01dd9ed6668fda2b9d2",
+      "verified_at": "2026-12-24T21:07:49.911Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T22:14:43.813Z"
+      "last_updated": "2026-12-24T21:07:49.911Z"
     },
     "unsloth/embeddinggemma-2-GGUF": {
       "repository": "unsloth/embeddinggemma-2-GGUF",
@@ -22086,14 +22086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native-web",
-      "content_hash": "aabe0e2b3d32b6b3942f7fba5eebb840d6653cce7c9840f36ffa10f06466c040",
-      "verified_at": "2026-12-21T00:28:29.968Z",
+      "content_hash": "c677ef68ad4efad98ff50206e17b4a4a5eb6d1a2cc301f2de31db2ab730395e0",
+      "verified_at": "2026-12-24T21:07:59.459Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T00:28:29.968Z"
+      "last_updated": "2026-12-24T21:07:59.459Z"
     },
     "1Password/typeshare": {
       "repository": "1Password/typeshare",

@@ -21663,3 +21663,7 @@
 | `CYCLE-20261224-IUY9` | `2026-12-24T20:55:01.425Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`af5f1f94...`) |
 | `CYCLE-20261224-J9KT` | `2026-12-24T20:55:20.381Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15807` | Yes (`624d03bb...`) |
 | `CYCLE-20261224-KPK7` | `2026-12-24T20:56:27.751Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15626` | Yes (`dba28214...`) |
+| `CYCLE-20261224-ZBWR` | `2026-12-24T21:07:49.899Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md` | Yes (`3ac0bbe7...`) |
+| `CYCLE-20261224-ZJ9V` | `2026-12-24T21:07:59.443Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15808` | Yes (`c677ef68...`) |
+| `CYCLE-20261224-ZNX0` | `2026-12-24T21:08:05.460Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15809` | Yes (`2bba00fb...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T21:08:38.296Z` | `necolas-react-native-web` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4B1EED4C` [Domain H] | Yes (`3f9c2717...`) |

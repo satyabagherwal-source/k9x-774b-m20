@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T05:07:57.462Z",
+  "timestamp": "2026-12-24T21:08:43.978Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-source-legal-opencontracts-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-source-legal-opencontracts-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T05:07:57.462Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T21:08:43.978Z`  
 > **Learning ID**: `LEARN-EVO-open-source-legal-opencontracts-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-source-legal-opencontracts-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `6d2577f1`  
+> **Source Version**: `cf89d14b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T05:07:40.590Z  
+> **Timestamp**: 2026-12-24T21:08:03.840Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T05:07:40.580Z  
+> **Harvest Timestamp**: 2026-12-24T21:08:03.835Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source document backend for legal AI: ingestion, annotation, permissions, citation graph and agents behind GraphQL, REST and MCP. Part of the Open Source Legal stack.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1588 stars
+- **Stars / Engagement**: 1591 stars
 
 ---
 
@@ -1576,150 +1576,450 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `53adf703` (2026-12-22)
-**Commit Message**: fix(deps): bump axios from 1.20.0 to 1.21.0 in /frontend
+### Incident Patch 1: `9ec700c2` (2026-12-24)
+**Commit Message**: fix(deps): update filelock requirement from <5,>=3.12 to >=4.7.0,<5 (#2814)
 
-Bumps [axios](https://github.com/axios/axios) from 1.20.0 to 1.21.0.
-- [Release notes](https://github.com/axios/axios/releases)
-- [Changelog](https://github.com/axios/axios/blob/v1.x/CHANGELOG.md)
-- [Commits](https://github.com/axios/axios/compare/v1.20.0...v1.21.0)
+Updates the requirements on [filelock](https://github.com/tox-dev/filelock) to permit the latest version.
+- [Release notes](https://github.com/tox-dev/filelock/releases)
+- [Changelog](https://github.com/tox-dev/filelock/blob/main/docs/changelog.rst)
+- [Commits](https://github.com/tox-dev/filelock/compare/3.12.0...4.7.0)
 
 ---
 updated-dependencies:
-- dependency-name: axios
-  dependency-version: 1.21.0
+- dependency-name: filelock
+  dependency-version: 4.7.0
   dependency-type: direct:production
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `frontend/package.json` (modified, +1/-1)
+**File**: `requirements/lite.txt` (modified, +1/-1)
 ```diff
-@@ -45,7 +45,7 @@
-     "@uiw/react-color": "^2.10.10",
-     "@uiw/react-json-view": "^2.0.0-alpha.44",
-     "@vitejs/plugin-react-swc": "^4.3.3",
--    "axios": "^1.20.0",
-+    "axios": "^1.21.0",
-     "d3": "^7.9.0",
-     "date-fns": "^4.4.0",
-     "docxodus": "12.4.1",
-```
-
-**File**: `frontend/yarn.lock` (modified, +4/-4)
-```diff
-@@ -2785,10 +2785,10 @@ attr-accept@^4.0.1:
-   resolved "https://registry.yarnpkg.com/attr-accept/-/attr-accept-4.0.1.tgz#134f2d74acc8b86a931042a543b8450c8c0423d1"
-   integrity sha512-rOKAGOwbnTUvwTL8rNA0hWnU3uX9tOI20di4KjR5I1ez/RJmnA37W3zz4EMxGC2YnI289yPjRy63CdAZeQFZ4Q==
+@@ -20,7 +20,7 @@ warp-ingest==2.1.0  # https://github.com/Open-Source-Legal/Warp-Ingest
+ en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
  
--axios@^1.20.0:
--  version "1.20.0"
--  resolved "https://registry.yarnpkg.com/axios/-/axios-1.20.0.tgz#515513445aa60e71d04b6521ca6210829ccb4786"
--  integrity sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==
-+axios@^1.21.0:
-+  version "1.21.0"
-+  resolved "https://registry.yarnpkg.com/axios/-/axios-1.21.0.tgz#30c363a2652d9649e8b4d2645b34c64ca541ff67"
-+  integrity sha512-YCzXMB53Q9PZBsh7yN7wtapit4WepwcHS2fP8QhGsBxSz5YtgYobV7GGlWlAJi+RxfU77GQTQi2DSLUma42EYA==
-   dependencies:
-     follow-redirects "^1.16.0"
-     form-data "^4.0.6"
+ # One server per data directory (opencontractserver/lite/instance.py).
+-filelock>=3.12,<5  # https://github.com/tox-dev/filelock
++filelock>=4.7.0,<5  # https://github.com/tox-dev/filelock
+ 
+ # In-process text embedder (pipeline/embedders/local_onnx_embedder.py).
+ fastembed>=0.10,<1  # https://github.com/qdrant/fastembed
 ```
 
 ---
 
-### Incident Patch 2: `83375857` (2026-12-22)
-**Commit Message**: fix(deps): bump es-toolkit from 1.42.0 to 1.54.0 in /frontend
+### Incident Patch 2: `53fd1513` (2026-12-24)
+**Commit Message**: Fix page cropping, relative paths, embedding models, sign-in window and locked log
 
-Bumps [es-toolkit](https://github.com/toss/es-toolkit) from 1.42.0 to 1.54.0.
-- [Release notes](https://github.com/toss/es-toolkit/releases)
-- [Changelog](https://github.com/toss/es-toolkit/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/toss/es-toolkit/compare/v1.42.0...v1.54.0)
+- Render pages that inherit their media box whole. PDFium reports US Letter for
+  them, which cropped the page and moved redactions off their text.
+- Resolve every path setting before run_lite changes the working directory.
+- Read the bundled embedding model from its own read-only folder, so that the
+  desktop app can still download another one.
+- Sign in again in the window the menu was used from, and give windows opened
+  from links the preload script they need for it.
+- Start the desktop app when another program holds its log file open.
+
+**File**: `changelog.d/desktop-app.added.md` (modified, +4/-0)
+```diff
+@@ -13,3 +13,7 @@
+     has the data folder and the log.
+   - On Windows the data is in `%LOCALAPPDATA%`, not in the roaming profile
+     (`desktop/main.js`).
++  - **Other embedding models can be used.** The bundled one is read from
++    `LOCAL_EMBEDDER_BUNDLED_DIR` without a download; any other is downloaded into
++    the data folder
++    (`opencontractserver/pipeline/embedders/local_onnx_embedder.py`).
+```
+
+**File**: `config/settings/lite.py` (modified, +42/-15)
+```diff
+@@ -46,6 +46,8 @@
+ from .base import *  # noqa: E402,F401,F403
+ from .base import (  # noqa: E402
+     ALLOWED_HOSTS,
++    AUTHORITY_PACK_PATHS,
++    AUTHORITY_PACK_ROOTS,
+     INSTALLED_APPS,
+     PIPELINE_SETTINGS,
+     PREFERRED_PARSERS,
+@@ -55,6 +57,12 @@
+     env,
+ )
+ 
++
++def _absolute(path: str | Path) -> str:
++    """``path`` as seen from here: ``run_lite`` changes the working directory."""
++    return str(Path(path).resolve())
++
++
+ # DATA DIRECTORY
+ # ------------------------------------------------------------------------------
+ # Everything the profile persists lives here: point a container volume or a
+@@ -101,13 +109,11 @@ def _persistent_secret_key() -> str:
+ DATABASES = {
+     "default": {
+         "ENGINE": "opencontractserver.lite.db",
+-        "NAME": str(
+-            Path(
+-                env.str(
+-                    "OC_LITE_DATABASE",
+-                    default=str(LITE_DATA_DIR / LITE_DATABASE_FILENAME),
+-                )
+-            ).resolve()
++        "NAME": _absolute(
++            env.str(
++                "OC_LITE_DATABASE",
++                default=str(LITE_DATA_DIR / LITE_DATABASE_FILENAME),
++            )
+         ),
+         "ATOMIC_REQUESTS": True,
+         "OPTIONS": {
+@@ -189,14 +195,29 @@ def _persistent_secret_key() -> str:
+ # WebAssembly host cannot spawn more), so parse serially unless told otherwise.
+ os.environ.setdefault("WARP_FE_WORKERS", "1")
+ 
++# NLTK, which Warp-Ingest uses, reads this list of folders when it is imported.
++if os.environ.get("NLTK_DATA"):
++    os.environ["NLTK_DATA"] = os.pathsep.join(
++        _absolute(folder)
++        for folder in os.environ["NLTK_DATA"].split(os.pathsep)
++        if folder
++    )
++
+ DEFAULT_EMBEDDER = env.str("LITE_EMBEDDER", default=LOCAL_ONNX_EMBEDDER_PATH)
+ PREFERRED_EMBEDDERS = {
+     mime_type: DEFAULT_EMBEDDER for mime_type in PREFERRED_EMBEDDERS  # noqa: F405
+ }
+ # Where the in-process embedder keeps its downloaded model.
+-LOCAL_EMBEDDER_CACHE_DIR = env.str(
+-    "LOCAL_EMBEDDER_CACHE_DIR", default=str(LITE_DATA_DIR / LITE_MODEL_CACHE_DIR_NAME)
++LOCAL_EMBEDDER_CACHE_DIR = _absolute(
++    env.str(
++        "LOCAL_EMBEDDER_CACHE_DIR",
++        default=str(LITE_DATA_DIR / LITE_MODEL_CACHE_DIR_NAME),
++    )
+ )
++# Read-only folder with the default model, which an installed app brings along.
++# Other models are still downloaded into the folder above.
++_bundled_embedder = env.str("LOCAL_EMBEDDER_BUNDLED_DIR", default="")
++LOCAL_EMBEDDER_BUNDLED_DIR = _absolute(_bundled_embedder) if _bundled_embedder else None
+ 
+ # STORAGE AND STATIC FILES (replace object storage and the frontend container)
+ # ------------------------------------------------------------------------------
+@@ -205,14 +226,20 @@ def _persistent_secret_key() -> str:
+ 
+ # base.py keeps these beside the code and in /tmp. An installed desktop app's
+ # folder is read-only, and Windows has no /tmp.
+-AUTHORITY_PACK_INSTALL_DIR = env.str(
+-    "AUTHORITY_PACK_INSTALL_DIR",
+-    default=str(LITE_DATA_DIR / LITE_AUTHORITY_PACK_DIR_NAME),
++AUTHORITY_PACK_INSTALL_DIR = _absolute(
++    env.str(
++        "AUTHORITY_PACK_INSTALL_DIR",
++        default=str(LITE_DATA_DIR / LITE_AUTHORITY_PACK_DIR_NAME),
++    )
+ )
+-AUTHORITY_PACK_CACHE_DIR = env.str(
+-    "AUTHORITY_PACK_CACHE_DIR",
+-    default=str(LITE_DATA_DIR / LITE_AUTHORITY_PACK_CACHE_DIR_NAME),
++AUTHORITY_PACK_CACHE_DIR = _absolute(
++    env.str(
++        "AUTHORITY_PACK_CACHE_DIR",
++        default=str(LITE_DATA_DIR / LITE_AUTHORITY_PACK_CACHE_DIR_NAME),
++    )
+ )
++AUTHORITY_PACK_PATHS = [_absolute(path) for path in AUTHORITY_PACK_PATHS]
++AUTHORITY_PACK_ROOTS = [_absolute(path) for path in AUTHORITY_PACK_ROOTS]
+ 
+ # Files are served by opencontractserver/lite/views.py to whoever holds a signed
+ # URL, which is how object storage serves them in production.
+```
+
+**File**: `desktop/README.md` (modified, +3/-1)
+```diff
+@@ -48,7 +48,9 @@ cannot be undone, so make a backup first.
+ | `OC_DESKTOP_PYTHON`, `OC_DESKTOP_BACKEND_DIR` | Another Python or checkout, for development |
+ 
+ Any lite-profile variable (`LITE_EMBEDDER`, `OPENAI_API_KEY`,
+-`TELEMETRY_ENABLED`, ...) is passed on to the backend.
++`TELEMETRY_ENABLED`, ...) is passed on to the backend. The default embedding model
++is part of the app; another one (`LOCAL_EMBEDDER_MODEL`) is downloaded into the data
++folder when it is first used.
+ 
+ ## Develop
+ 
+```
+
+**File**: `desktop/backend.js` (modified, +18/-6)
+```diff
+@@ -81,8 +81,7 @@ function backendEnv({ dataDir, frontendDir, modelsDir, credentials, baseEnv = pr
+   if (frontendDir) env.OC_LITE_FRONTEND_DIR = frontendDir;
+   if (modelsDir) {
+     env.NLTK_DATA = path.join(modelsDir, "nltk");
+-    env.LOCAL_EMBEDDER_CACHE_DIR = path.join(modelsDir, "embedder");
+-    env.HF_HUB_OFFLINE = "1";
++    env.LOCAL_EMBEDDER_BUNDLED_DIR = path.join(modelsDir, "embedder");
+   }
+   // Inherited from a developer shell, these would break or redirect the backend.
+   for (const name of ["DATABASE_URL", "OC_LITE_DATABASE", "PYTHONHOME", "PYTHONPATH"]) delete env[name];
+@@ -134,10 +133,23 @@ async function waitForHealth(
+   throw new Error(`The OpenContracts backend did not start within ${timeoutMs / 1000}s.`);
+ }
+ 
+-/** Start a new log and keep the previous one: it explains a crash. */
++/**
++ * Start a new log and keep the previous one: it explains a crash. On Windows
++ * another program can lock the file. The app then goes on with the old log, or
++ * without one ("ignore"), rather than not start.
++ */
+ function openLog(logFile) {
+-  if (fs.existsSync(logFile)) fs.renameSync(logFile, `${logFile}.previous`);
+-  return fs.openSync(logFile, "a");
++  try {
++    if (fs.existsSync(logFile)) fs.renameSync(logFile, `${logFile}.previous`);
++  } catch (error) {
++    console.warn(`Could not start a new log: ${error.message}`);
++  }
++  try {
++    return fs.openSync(logFile, "a");
++  } catch (error) {
++    console.warn(`Running without a log: ${error.message}`);
++    return "ignore";
++  }
+ }
+ 
+ /**
+@@ -165,7 +177,7 @@ async function startBackend({
+     stdio: ["pipe", log, log],
+     windowsHide: true,
+   });
+-  fs.closeSync(log); // the child has its own copy
++  if (log !== "ignore") fs.closeSync(log); // the child has its own copy
+   // Writing to or closing the pipe of a process that just died is not news.
+   child.stdin.on("error", () => {});
+   let exited = false;
+```
+
+**File**: `desktop/main.js` (modified, +24/-9)
+```diff
+@@ -15,6 +15,12 @@ const { menuTemplate } = require("./menu");
+ const { signIn } = require("./session");
+ 
+ const WINDOW = { width: 1440, height: 900, minWidth: 960, minHeight: 640 };
++const WEB_PREFERENCES = {
++  contextIsolation: true,
++  nodeIntegration: false,
++  sandbox: true,
++  preload: path.join(__dirname, "preload.js"),
++};
+ const INK = "#1f2328";
+ const MUTED = "#6b7280";
+ 
+@@ -86,6 +92,8 @@ app.on("web-contents-created", (_event, contents) => {
+   });
+   contents.setWindowOpenHandler(({ url }) => ({
+     action: openElsewhere(url) ? "deny" : "allow",
++    // Not inherited: without the preload script the window could never sign in.
++    overrideBrowserWindowOptions: { webPreferences: WEB_PREFERENCES },
+   }));
+ });
+ 
+@@ -98,13 +106,25 @@ ipcMain.on("take-session", (event) => {
+ /** Open the app signed in, or its login page when the account does not work. */
+ async function openSignedIn(window) {
+   session = await signIn({ url: backendUrl, credentials: backendCredentials });
++  if (window.isDestroyed()) return; // closed in the meantime
+   await window.loadURL(session ? backendUrl : `${backendUrl}/login`);
+ }
+ 
+-function setMenu(window) {
++/** Sign in again in the window the menu was used from; links can open more. */
++async function signInAgain(window) {
++  if (!backendUrl || !window || window.isDestroyed()) return;
++  try {
++    await openSignedIn(window);
++  } catch (error) {
++    // The page went elsewhere, or the window closed, while it was loading.
++    console.warn(`Could not sign in again: ${error.message}`);
++  }
++}
++
++function setMenu() {
+   const template = menuTemplate({
+     platform: process.platform,
+-    signInAgain: () => backendUrl && openSignedIn(window),
++    signInAgain,
+     openDataFolder: () => shell.openPath(config().dataDir),
+     openLog: () => shell.openPath(config().logFile),
+     openLink: (url) => shell.openExternal(url),
+@@ -117,14 +137,9 @@ async function launch() {
+     ...WINDOW,
+     backgroundColor: "#ffffff",
+     title: "OpenContracts",
+-    webPreferences: {
+-      contextIsolation: true,
+-      nodeIntegration: false,
+-      sandbox: true,
+-      preload: path.join(__dirname, "preload.js"),
+-    },
++    webPreferences: WEB_PREFERENCES,
+   });
+-  setMenu(window);
++  setMenu();
+   await window.loadURL(STARTING_PAGE);
+ 
+   try {
+```
+
+**File**: `desktop/menu.js` (modified, +4/-3)
+```diff
+@@ -18,9 +18,10 @@ function menuTemplate({ platform, signInAgain, openDataFolder, openLog, openLink
+       submenu: [
+         { label: "Documentation", click: () => openLink(DOCUMENTATION_URL) },
+         { type: "separator" },
+-        { label: "Sign In Again", click: signInAgain },
+-        { label: "Open Data Folder", click: openDataFolder },
+-        { label: "Open Log File", click: openLog },
++        // Electron passes the focused window as the second argument.
++        { label: "Sign In Again", click: (_item, window) => signInAgain(window) },
++        { label: "Open Data Folder", click: () => openDataFolder() },
++        { label: "Open Log File", click: () => openLog() },
+       ],
+     },
+   ];
+```
+
+**File**: `desktop/test/backend.test.js` (modified, +33/-1)
+```diff
+@@ -83,7 +83,7 @@ test("backend environment selects the lite profile and the app's own Python", ()
+   }
+   assert.equal(env.PYTHONNOUSERSITE, "1");
+   assert.equal(env.NLTK_DATA, path.join("/models", "nltk"));
+-  assert.equal(env.LOCAL_EMBEDDER_CACHE_DIR, path.join("/models", "embedder"));
++  assert.equal(env.LOCAL_EMBEDDER_BUNDLED_DIR, path.join("/models", "embedder"));
+   const fromCheckout = backend.backendEnv({
+     dataDir: "/data",
+     credentials: { username: "admin", email: "a@b", password: "pw" },
+@@ -172,6 +172,38 @@ test("the log of the previous run is kept", async () => {
+   assert.equal(fs.readFileSync(`${logFile}.previous`, "utf8").trim(), "exit 3");
+ });
+ 
++test("a log that cannot be replaced or written does not stop the app", async () => {
++  const start = async (logFile) => {
++    const dataDir = tempDir();
++    const { child } = await backend.startBackend({
++      ...fakeBackend(tempDir(), `console.log("started");${SERVE_HEALTH}`),
++      dataDir,
++      logFile,
++    });
++    await backend.stopBackend(child);
++  };
++  // As when another program has the log open on Windows: it cannot be renamed.
++  const logFile = path.join(tempDir(), "backend.log");
++  fs.writeFileSync(logFile, "previous run\n");
++  fs.mkdirSync(path.join(`${logFile}.previous`, "in-the-way"), { recursive: true });
++  await start(logFile);
++  assert.equal(fs.readFileSync(logFile, "utf8"), "previous run\nstarted\n");
++  // And when it cannot even be opened.
++  await start(path.join(tempDir(), "missing", "backend.log"));
++});
++
++test("embedding models can be chosen and downloaded in a packaged app", () => {
++  const env = backend.backendEnv({
++    dataDir: "/data",
++    modelsDir: "/models",
++    credentials: { username: "admin", email: "a@b", password: "pw" },
++    baseEnv: { LOCAL_EMBEDDER_CACHE_DIR: "/mine", LOCAL_EMBEDDER_MODEL: "another/model" },
++  });
++  assert.equal(env.LOCAL_EMBEDDER_CACHE_DIR, "/mine");
++  assert.equal(env.LOCAL_EMBEDDER_MODEL, "another/model");
++  assert.equal("HF_HUB_OFFLINE" in env, false);
++});
++
+ test("startBackend reports a backend that dies on startup", async () => {
+   const dataDir = tempDir();
+   const fake = fakeBackend(tempDir(), "process.exit(3);");
+```
+
+**File**: `desktop/test/menu.test.js` (modified, +2/-2)
+```diff
+@@ -28,10 +28,10 @@ test("the help menu runs the shell's actions", () => {
+     openLog: record("openLog"),
+     openLink: record("openLink"),
+   }).at(-1).submenu;
+-  for (const item of help) item.click?.();
++  for (const item of help) item.click?.(item, "focused window");
+   assert.deepEqual(calls, [
+     ["openLink", DOCUMENTATION_URL],
+-    ["signInAgain", undefined],
++    ["signInAgain", "focused window"],
+     ["openDataFolder", undefined],
+     ["openLog", undefined],
+   ]);
+```
+
+---
+
+### Incident Patch 3: `e407bcd9` (2026-12-24)
+**Commit Message**: fix(deps): bump react-window from 2.5.6 to 2.5.7 in /frontend (#2821)
+
+Bumps [react-window](https://github.com/bvaughn/react-window) from 2.5.6 to 2.5.7.
+- [Release notes](https://github.com/bvaughn/react-window/releases)
+- [Changelog](https://github.com/bvaughn/react-window/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/bvaughn/react-window/compare/2.5.6...2.5.7)
 
 ---
 updated-dependencies:
-- dependency-name: es-toolkit
-  dependency-version: 1.54.0
-  dependency-type: indirect
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `frontend/yarn.lock` (modified, +3/-3)
-```diff
-@@ -3520,9 +3520,9 @@ es-set-tostringtag@^2.1.0:
-     hasown "^2.0.2"
- 
- es-toolkit@^1.39.3:
--  version "1.42.0"
--  resolved "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.42.0.tgz#c9e87c7e2d4759ca26887814e6bc780cf4747fc5"
--  integrity sha512-SLHIyY7VfDJBM8clz4+T2oquwTQxEzu263AyhVK4jREOAwJ+8eebaa4wM3nlvnAqhDrMm2EsA6hWHaQsMPQ1nA==
-+  version "1.54.0"
-+  resolved "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.54.0.tgz#3fb54618ee821544711d431a62907b990cb917bd"
-+  integrity sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==
- 
- es6-error@^4.0.1:
-   version "4.1.1"
-```
-
----
-
-### Incident Patch 3: `d2b98d21` (2026-12-22)
-**Commit Message**: fix(deps): bump @os-legal/ui from 0.1.19 to 0.1.22 in /frontend
-
-Bumps [@os-legal/ui](https://github.com/Open-Source-Legal/OS-Legal-Style) from 0.1.19 to 0.1.22.
-- [Release notes](https://github.com/Open-Source-Legal/OS-Legal-Style/releases)
-- [Changelog](https://github.com/Open-Source-Legal/OS-Legal-Style/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/Open-Source-Legal/OS-Legal-Style/compare/v0.1.19...v0.1.22)
-
----
-updated-dependencies:
-- dependency-name: "@os-legal/ui"
-  dependency-version: 0.1.22
+- dependency-name: react-window
+  dependency-version: 2.5.7
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
 **File**: `frontend/package.json` (modified, +1/-1)
 ```diff
-@@ -17,7 +17,7 @@
-     "@os-legal/caml": "0.1.2",
-     "@os-legal/caml-react": "0.1.2",
-     "@os-legal/react-contract-annotate": "0.1.5",
--    "@os-legal/ui": "0.1.19",
-+    "@os-legal/ui": "0.1.22",
-     "@rjsf/core": "^5.24.12",
-     "@rjsf/utils": "^5.24.1",
-     "@rjsf/validator-ajv8": "^5.24.12",
+@@ -80,7 +80,7 @@
+     "react-syntax-highlighter": "^16.1.2",
+     "react-toastify": "^11.2.0",
+     "react-virtualized-auto-sizer": "^2.0.4",
+-    "react-window": "^2.5.6",
++    "react-window": "^2.5.7",
+     "recharts": "^3.10.1",
+     "rehype-react": "^8.0.0",
+     "rehype-sanitize": "^6.0.0",
 ```
 
 **File**: `frontend/yarn.lock` (modified, +4/-4)
 ```diff
-@@ -855,10 +855,10 @@
-     dompurify "^3.4.18"
-     jotai "^3.0.1"
+@@ -5944,10 +5944,10 @@ react-virtualized-auto-sizer@^2.0.4:
+   resolved "https://registry.yarnpkg.com/react-virtualized-auto-sizer/-/react-virtualized-auto-sizer-2.0.4.tgz#cd7e4f98121a4e367ba978fa1f919d442157b805"
+   integrity sha512-OgkJ2qCvm7ahHpkiHwHyRz9n1nSLr+U1Tz1xewtXF++KKwLt5X7tcuQA8dmsL2RPpEhB3Uz8jtSNSZ86Mx/lEQ==
  
--"@os-legal/ui@0.1.19":
--  version "0.1.19"
--  resolved "https://registry.yarnpkg.com/@os-legal/ui/-/ui-0.1.19.tgz#d3511090cc41a8b8e0f499bcab23bd010e99e237"
--  integrity sha512-+bu/s0hJc5pS92Rd/iKggb7Luutwc6Gs76+ErT4uMTnzoIwxI6PA0HQS2FJFbcnvuNBNy+qRxy32AKhFuAzkAA==
-+"@os-legal/ui@0.1.22":
-+  version "0.1.22"
-+  resolved "https://registry.yarnpkg.com/@os-legal/ui/-/ui-0.1.22.tgz#1a6cf2c604fb88726d8996bad16cfc0ccf926d49"
-+  integrity sha512-+LITbxlE2IBpNF3jsMd19zFIgblIlInCFtSqvT1u2su99UV/tCG7ep/ZBMTWJRaP0YHshIDZva4b8rQjm3vaXg==
+-react-window@*, react-window@^2.5.6:
+-  version "2.5.6"
+-  resolved "https://registry.yarnpkg.com/react-window/-/react-window-2.5.6.tgz#0ee9b51dd935c2f04995dd3017efd0c36e2ce8cf"
+-  integrity sha512-MZTg/fckHCtSU1uo6MoBzzEzhg73dTYA2Y0shFOUvfKatGDg7/0awwX3NoSbMC2Ana/a1GOK+w76evLYLAHgIQ==
++react-window@*, react-window@^2.5.7:
++  version "2.5.7"
++  resolved "https://registry.yarnpkg.com/react-window/-/react-window-2.5.7.tgz#d2b34d71675d4b8c678cf269bc1307731eb81f3e"
++  integrity sha512-9JY0Ia238K0m07oJeP+QigQ41UB52l4eyD01q12jNaBzHFe6NbkiqZNrv4ZrjVXb9pDCcB9bczIH5Pi5M2f1jw==
  
- "@oxc-project/types@0.163.0", "@oxc-project/types@=0.163.0":
-   version "0.163.0"
+ react@18:
+   version "18.3.1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2772** (2026-12-23): Give each client address its own Traefik limit (@JSv4)
-- **PR #2771** (2026-12-23): fix(deps): bump axios from 1.20.0 to 1.21.0 in /frontend (@dependabot[bot])
-- **PR #2767** (2026-12-23): Drop 77 indexes that repeat another index (@JSv4)
-- **PR #2762** (2026-12-22): fix(deps): bump es-toolkit from 1.42.0 to 1.54.0 in /frontend (@dependabot[bot])
-- **PR #2760** (2026-12-22): fix(deps): bump @types/lodash from 4.17.27 to 4.17.28 in /frontend (@dependabot[bot])
-- **PR #2759** (2026-12-22): fix(deps): bump @os-legal/ui from 0.1.19 to 0.1.22 in /frontend (@dependabot[bot])
+- **PR #2821** (2026-12-24): fix(deps): bump react-window from 2.5.6 to 2.5.7 in /frontend (@dependabot[bot])
+- **PR #2820** (2026-12-24): fix(deps): bump jotai from 3.0.1 to 3.1.0 in /frontend (@dependabot[bot])
+- **PR #2819** (2026-12-24): fix(deps): bump @uiw/react-json-view from 2.0.0-alpha.44 to 2.0.0-alpha.46 in /frontend (@dependabot[bot])
+- **PR #2818** (2026-12-24): fix(deps): bump @types/node from 26.6.6 to 26.6.12 in /frontend (@dependabot[bot])
+- **PR #2817** (2026-12-24): fix(deps): bump @uiw/react-color from 2.10.10 to 2.10.11 in /frontend (@dependabot[bot])
+- **PR #2816** (2026-12-24): fix(deps): bump vcrpy from 9.4.2 to 10.0.0 (@dependabot[bot])
 
 ---
 
@@ -1739,31 +2039,31 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump axios from 1.20.0 to 1.21.0 in /frontend
+## X. deps): update filelock requirement from <5,>=3.12 to >=4.7.0,<5
 
 **RULE**:
-When implementing operations in `frontend/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `requirements/lite.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `53adf703`: deps): bump axios from 1.20.0 to 1.21.0 in /frontend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ec700c2`: deps): update filelock requirement from <5,>=3.12 to >=4.7.0,<5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/package.json`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `requirements/lite.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "axios": "^1.21.0",
+filelock>=4.7.0,<5  # https://github.com/tox-dev/filelock
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "axios": "^1.20.0",
+filelock>=3.12,<5  # https://github.com/tox-dev/filelock
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `53adf703` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ec700c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

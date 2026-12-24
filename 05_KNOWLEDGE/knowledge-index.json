@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T20:56:41.239Z",
+  "last_updated": "2026-12-24T21:08:46.352Z",
   "total_verified_learnings": 9405,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40607,
+  "total_items": 40612,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113187,9 +113187,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-source-legal-opencontracts-learnings",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d7f7ae5c9b951fbb4092db5cc921c1b200fe0fc89367246fbf67893ac795371",
+      "content_hash": "cceef0c722f14f97d33c7b6875ae07b41b0f5db1368d7f9e3a0081f4e846a139",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:07:58.545Z"
+      "persisted_at": "2026-12-24T21:08:46.352Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning",
@@ -246947,7 +246947,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/embeddinggemma-2",
       "source_version": "hf-google-embeddinggemma-2",
-      "content_hash": "02f503b8177d4ef23cd74c6f122d4f1c0d499d248e7fdd355cdcdd95d7d99359",
+      "content_hash": "3ac0bbe7e2889bd7f10320fff964fa6ee6d19e74803db01dd9ed6668fda2b9d2",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md",
       "promoted_rules": [
@@ -246972,7 +246972,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T22:14:43.190Z",
+      "verified_at": "2026-12-24T21:07:49.540Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246989,9 +246989,9 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-2 Core Invariants",
       "repository": "google/embeddinggemma-2",
       "source_version": "hf-google-embeddinggemma-2",
-      "content_hash": "f00cb6deaa8977c359f36f58c6361460dcf1917c27db25faedc3c355815504c1",
+      "content_hash": "96ea58dafb88d32535bc5331cc73f3f78d6af2da200709557b088492cf822589",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T22:14:44.272Z"
+      "persisted_at": "2026-12-24T21:07:50.297Z"
     },
     "learn-github-astral-sh-uv": {
       "learning_id": "learn-github-astral-sh-uv",
@@ -247606,9 +247606,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
       "repository": "hf-google-embeddinggemma-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d9519c431e81443ceb34ce55ca3959d74cab0c8ab203801262eebac9994d9ed",
+      "content_hash": "c268c160dc2db9f652dba17f871006d25d571a8207477c5bc2019f1458cedf7a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T22:15:05.062Z"
+      "persisted_at": "2026-12-24T21:08:10.159Z"
     },
     "candidate_directive-ios-confirm-foldable-rotation-from-the-lit-panel-in-either-simulator-set": {
       "item_id": "candidate_directive-ios-confirm-foldable-rotation-from-the-lit-panel-in-either-simulator-set",
@@ -257371,9 +257371,9 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fea84ff415f78f71149fa7f4ee2dc1205ea21ee00a98305c44dc798f7d768d7",
+      "content_hash": "79f90c4c353a192c01f84a71955757d0e6638a4834c6cd99acaceb380ecfc1b7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T00:28:38.735Z"
+      "persisted_at": "2026-12-24T21:08:39.997Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn",
@@ -257383,9 +257383,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for necolas-react-native-web-learnings",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "af7763803b614a5f863f9f1591e25a5a4e8fdb7e5105edbb58a2928a3eed2261",
+      "content_hash": "7bd2133c76dcfb9a0b5d543c134de3468b6af6fe23e9f67d14f7d70499013fe3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:28:39.206Z"
+      "persisted_at": "2026-12-24T21:08:40.366Z"
     },
     "learn-huggingface-autotrust-jev-35b-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
@@ -331705,8 +331705,8 @@
       "slug": "open-source-legal-opencontracts",
       "platform": "github",
       "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-      "source_version": "6d2577f1",
-      "content_hash": "e5b9463c4268da8933eb10170459f7acc92a615ba4fe00110ed0c9ec789e7811",
+      "source_version": "cf89d14b",
+      "content_hash": "2bba00fb822da27c8fa24b65fb2771866e9cf389a14fe7dc96346273d730d9ed",
       "dossier_path": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "promoted_rules": [
@@ -331769,6 +331769,11 @@
           "number": 15572,
           "title": "bump axios from 1.20.0 to 1.21.0 in /frontend",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15809,
+          "title": "update filelock requirement from <5,>=3.12 to >=4.7.0,<5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -331776,7 +331781,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T05:07:42.318Z",
+      "verified_at": "2026-12-24T21:08:05.069Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -331818,10 +331823,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "repository": "Open-Source-Legal/OpenContracts",
-      "source_version": "6d2577f1",
-      "content_hash": "0fc5e7d7cd023309b2ddeaa3950ef641545aef85a6875809154b635e42148997",
+      "source_version": "cf89d14b",
+      "content_hash": "c2f4ed35598cb1a2189998c4505b30ab859b54c2160dc61eca7e3fdd440c978e",
       "domain_letter": "J",
-      "persisted_at": "2026-12-23T05:07:43.891Z"
+      "persisted_at": "2026-12-24T21:08:06.199Z"
     },
     "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1": {
       "item_id": "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1",
@@ -331843,9 +331848,9 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "987436156094cbc0ea00de78d741f9494e2dd526f2703c2fb681af65319b2620",
+      "content_hash": "c2730f5d04441b2bfc2c0df4a6985f01c59a0766dcbfb04a240cd635f460ef20",
       "domain_letter": "J",
-      "persisted_at": "2026-12-23T05:07:58.139Z"
+      "persisted_at": "2026-12-24T21:08:45.922Z"
     },
     "rule-9581": {
       "learning_id": "rule-9581",
@@ -477104,8 +477109,8 @@
       "slug": "necolas-react-native-web",
       "platform": "github",
       "source_url": "https://github.com/necolas/react-native-web",
-      "source_version": "ee8c7073",
-      "content_hash": "aabe0e2b3d32b6b3942f7fba5eebb840d6653cce7c9840f36ffa10f06466c040",
+      "source_version": "711aeea6",
+      "content_hash": "c677ef68ad4efad98ff50206e17b4a4a5eb6d1a2cc301f2de31db2ab730395e0",
       "dossier_path": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "promoted_rules": [
@@ -477133,6 +477138,11 @@
           "number": 15191,
           "title": "host node replacement in layout and responder hooks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15808,
+          "title": "Dimensions height jumping during pinch zoom on iOS",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -477140,7 +477150,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T00:28:29.335Z",
+      "verified_at": "2026-12-24T21:07:59.013Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -477156,10 +477166,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-react-react-native-.md",
       "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
       "repository": "react/react-native-web",
-      "source_version": "ee8c7073",
-      "content_hash": "8a01359976ce2582ddfefcdb683d2783ba0eae6e0b022a8cfad9988114f4fb00",
+      "source_version": "711aeea6",
+      "content_hash": "b5dea0ccdf3e4aa115b3db79825029836566784efb092f9865e5af380b5601a6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T00:28:30.924Z"
+      "persisted_at": "2026-12-24T21:08:00.267Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web",
@@ -477168,10 +477178,10 @@
       "relative_path": "08_VERIFICATION/necolas-react-native-web-verification-protocol-empirical-defect-shield-for-react.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/react-native-web",
       "repository": "react/react-native-web",
-      "source_version": "ee8c7073",
-      "content_hash": "72f6b430e204e0b14d363aca4391abc7c14d778c53a52488feb9500cf4d0a58c",
+      "source_version": "711aeea6",
+      "content_hash": "e3101c2a8a86100ec8589ca8cc1fd1ed36e473789b94368951eb9010f9ad556e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:28:31.411Z"
+      "persisted_at": "2026-12-24T21:08:00.665Z"
     },
     "learn-github-insertkoinio-koin": {
       "learning_id": "learn-github-insertkoinio-koin",
@@ -571600,6 +571610,70 @@
       "content_hash": "4c575acbd8ab120f645f18d780d205a33ed7711c49f92bf6366fdc1a9a0b498f",
       "domain_letter": "K",
       "persisted_at": "2026-12-24T20:56:35.011Z"
+    },
+    "rule-15808": {
+      "learning_id": "rule-15808",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15808,
+      "title": "Dimensions height jumping during pinch zoom on iOS",
+      "source_url": "https://github.com/necolas/react-native-web",
+      "source_version": "711aeea6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T21:07:59.013Z"
+    },
+    "candidate_directive-dimensions-height-jumping-during-pinch-zoom-on-ios": {
+      "item_id": "candidate_directive-dimensions-height-jumping-during-pinch-zoom-on-ios",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0E7V-dimensions-height-jumping-during-pinch-zoom-on-ios.md",
+      "title": "Dimensions height jumping during pinch zoom on iOS",
+      "repository": "necolas-react-native-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b5cf497c2dd8df99323492751a9ec01f7a4196a782858f75c8fa17cb0d3a726",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T21:08:39.547Z"
+    },
+    "rule-15809": {
+      "learning_id": "rule-15809",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15809,
+      "title": "update filelock requirement from <5,>=3.12 to >=4.7.0,<5",
+      "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "source_version": "cf89d14b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T21:08:05.069Z"
+    },
+    "candidate_directive-update-filelock-requirement-from-5-3-12-to-4-7-0-5": {
+      "item_id": "candidate_directive-update-filelock-requirement-from-5-3-12-to-4-7-0-5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZO7E-update-filelock-requirement-from-5-3-12-to-4-7-0-5.md",
+      "title": "update filelock requirement from <5,>=3.12 to >=4.7.0,<5",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "source_version": "cf89d14b",
+      "content_hash": "9296f3e49c8a9bbec0459ca157ee96d93aea114689f1b29542231e326086bc7c",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-24T21:08:05.835Z"
+    },
+    "candidate_directive-deps-update-filelock-requirement-from-5-3-12-to-4-7-0-5": {
+      "item_id": "candidate_directive-deps-update-filelock-requirement-from-5-3-12-to-4-7-0-5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0HS7-deps-update-filelock-requirement-from-5-3-12-to-4-7-0-5.md",
+      "title": "deps): update filelock requirement from <5,>=3.12 to >=4.7.0,<5",
+      "repository": "open-source-legal-opencontracts-learnings",
+      "source_version": "HEAD",
+      "content_hash": "410f0e885dc7834ec010b3cd693eb81c8fb138b5aa042255f40a3c6625438b17",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-24T21:08:44.183Z"
     }
   },
   "ai-builder-brain": {

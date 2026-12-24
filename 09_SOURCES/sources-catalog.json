@@ -665,8 +665,8 @@
     "sourceUrl": "https://huggingface.co/google/embeddinggemma-2",
     "sourceVersion": "hf-google-embeddinggemma-2",
     "license": "Open-Source",
-    "contentHash": "02f503b8177d4ef23cd74c6f122d4f1c0d499d248e7fdd355cdcdd95d7d99359",
-    "lastHarvestedAt": "2026-12-19T22:14:43.791Z",
+    "contentHash": "3ac0bbe7e2889bd7f10320fff964fa6ee6d19e74803db01dd9ed6668fda2b9d2",
+    "lastHarvestedAt": "2026-12-24T21:07:49.903Z",
     "learningId": "learn-huggingface-google-embeddinggemma-2"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "6d2577f1",
+    "sourceVersion": "cf89d14b",
     "license": "MIT",
-    "contentHash": "e5b9463c4268da8933eb10170459f7acc92a615ba4fe00110ed0c9ec789e7811",
-    "lastHarvestedAt": "2026-12-23T05:07:42.885Z",
+    "contentHash": "2bba00fb822da27c8fa24b65fb2771866e9cf389a14fe7dc96346273d730d9ed",
+    "lastHarvestedAt": "2026-12-24T21:08:05.464Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -7123,10 +7123,10 @@
     "repository": "react/react-native-web",
     "platform": "github",
     "sourceUrl": "https://github.com/necolas/react-native-web",
-    "sourceVersion": "ee8c7073",
+    "sourceVersion": "711aeea6",
     "license": "MIT",
-    "contentHash": "aabe0e2b3d32b6b3942f7fba5eebb840d6653cce7c9840f36ffa10f06466c040",
-    "lastHarvestedAt": "2026-12-21T00:28:29.955Z",
+    "contentHash": "c677ef68ad4efad98ff50206e17b4a4a5eb6d1a2cc301f2de31db2ab730395e0",
+    "lastHarvestedAt": "2026-12-24T21:07:59.450Z",
     "learningId": "learn-github-react-react-native-web"
   },
   "zvec-ai-zvec-grep": {
