@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T02:53:18.634Z",
+  "last_updated": "2026-12-24T03:04:37.748Z",
   "total_records": 4714,
   "domains": {
     "A": {
@@ -10529,8 +10529,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "1d103a04d8e53836e087dd6666a9abbdb72d1ff4ff55ffcbd1d636bcc0d820a6",
-      "created_at": "2026-12-24T00:58:14.937Z"
+      "content_hash": "eb40f5b7c79548ea82c59bab0db03833b13720f43058e72a0e82aa2604a42c06",
+      "created_at": "2026-12-24T03:04:37.748Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -12860,8 +12860,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-research-knowledge-intelligence-cloudflare-clef-core-invarian.md",
       "repository": "Cloudflare/clef",
-      "content_hash": "e67e4f39c7be4b3746a324fdd0b291e2c062f81c3fc36bbbcc74f76dbe893d1e",
-      "created_at": "2026-12-19T05:15:08.281Z"
+      "content_hash": "5067f65cdd34ed5dba8c6ed7ebc5218b286ccf933291b3eaa887d15278431870",
+      "created_at": "2026-12-24T03:04:15.339Z"
     },
     "domain_intelligence-research-knowledge-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -12929,8 +12929,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-learnings-research-knowledge-intelligence-hf-cloudflare-clef-.md",
       "repository": "hf-cloudflare-clef-learnings",
-      "content_hash": "a5b598d6553545a0f1b216904a3a4bcff759e44c10540f4e37ea0053ed42b223",
-      "created_at": "2026-12-19T05:15:22.122Z"
+      "content_hash": "8c200681b39bf33dbcc6125e5092946728cdbc1c6c7e5c2f05d5c8eb7a276422",
+      "created_at": "2026-12-24T03:04:34.842Z"
     },
     "domain_intelligence-architecture-intelligence-linkerd-linkerd2-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-linkerd-linkerd2-learnings-core-invariants",
@@ -24284,8 +24284,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "541e0d624e30303a654a1c39807d593389fd6093c29e1257b66374d37afe61f6",
-      "created_at": "2026-12-22T13:26:07.109Z"
+      "content_hash": "fa64055203116e36950a9ec5fb1b891022ca544e38bd17812f7eedfee607bd27",
+      "created_at": "2026-12-24T03:04:30.997Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -24293,8 +24293,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-learnings-quality-verification-intelligence-matrixorigin-.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "664fa431899277b186820c8d0d8643e9f31bf1d71aaa9361d87ef7521b35a78e",
-      "created_at": "2026-12-21T04:59:11.295Z"
+      "content_hash": "26a15c0f1e9375508f671478946b9b2f6777f7e9d752013ae75fc27bea75334c",
+      "created_at": "2026-12-24T03:04:36.087Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant",

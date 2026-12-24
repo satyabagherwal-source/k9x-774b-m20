@@ -21511,3 +21511,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-24T02:52:58.104Z |
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `3f41593f` | Multi-dimensional audit evidence | 2026-12-24T02:53:00.468Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `8b64fdf2` | Multi-dimensional audit evidence | 2026-12-24T02:53:07.952Z |
+| `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-24T03:04:14.975Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `4e167906` | Multi-dimensional audit evidence | 2026-12-24T03:04:30.237Z |

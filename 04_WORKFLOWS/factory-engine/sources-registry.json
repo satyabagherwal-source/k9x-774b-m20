@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T02:07:33.929Z",
+    "lastChecked": "2026-12-24T03:04:26.346Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T02:07:33.929Z"
+    "lastVerified": "2026-12-24T03:04:26.346Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T02:53:12.383Z",
-    "lastVerified": "2026-12-24T02:53:12.383Z",
+    "lastChecked": "2026-12-24T03:04:34.224Z",
+    "lastVerified": "2026-12-24T03:04:34.224Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1201,9 +1201,9 @@
   "rustcrypto-hashes": {
     "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
-    "lastChecked": "2026-12-23T20:01:55.864Z",
+    "lastChecked": "2026-12-24T03:04:21.428Z",
     "revisionIdentifier": "b5c9ce30",
-    "lastVerified": "2026-12-23T20:01:55.864Z"
+    "lastVerified": "2026-12-24T03:04:21.428Z"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -2880,5 +2880,60 @@
     "lastChecked": "2026-12-24T02:53:06.787Z",
     "revisionIdentifier": "0d6a0201",
     "lastVerified": "2026-12-24T02:53:06.787Z"
+  },
+  "imsnif-bandwhich": {
+    "name": "bandwhich",
+    "officialUrl": "https://github.com/imsnif/bandwhich",
+    "lastChecked": "2026-12-24T03:04:11.391Z",
+    "revisionIdentifier": "1899870c",
+    "lastVerified": "2026-12-24T03:04:11.391Z"
+  },
+  "hf-cloudflare-clef": {
+    "name": "Cloudflare/clef",
+    "officialUrl": "https://huggingface.co/Cloudflare/clef",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T03:04:14.012Z",
+    "lastVerified": "2026-12-24T03:04:14.012Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-cloudflare-clef",
+    "contentHash": "181196924dd2c3f4ad1521a66a2ebece3f41c6d884cdcdbdaab07da8bfa6fe98",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "margelo-react-native-vision-camera": {
+    "name": "react-native-vision-camera",
+    "officialUrl": "https://github.com/margelo/react-native-vision-camera",
+    "lastChecked": "2026-12-24T03:04:16.551Z",
+    "revisionIdentifier": "d54fc486",
+    "lastVerified": "2026-12-24T03:04:16.551Z"
+  },
+  "okteto-okteto": {
+    "name": "okteto",
+    "officialUrl": "https://github.com/okteto/okteto",
+    "lastChecked": "2026-12-24T03:04:18.936Z",
+    "revisionIdentifier": "7b7ca9fa",
+    "lastVerified": "2026-12-24T03:04:18.936Z"
+  },
+  "matrixorigin-matrixone": {
+    "name": "matrixorigin/matrixone",
+    "officialUrl": "https://github.com/matrixorigin/matrixone",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T03:04:28.748Z",
+    "lastVerified": "2026-12-24T03:04:28.748Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "36cd3713629e0e02ddc55c01527cd5fea7a112e2149f09fd3591c2fd410051cb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

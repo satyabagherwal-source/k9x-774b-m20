@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-INGH",
-    "timestamp": "2026-12-22T04:59:44.321Z",
-    "repository": "open-policy-agent/opa",
-    "learningId": "learn-github-open-policy-agent-opa",
-    "contentHash": "c3876aa1021fafd4d2b1be68f877f6a0931e2fc06da304788bebd3ded50040df",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-YVCP",
-    "timestamp": "2026-12-22T05:12:21.049Z",
-    "repository": "Qwen/Qwen3-14B",
-    "learningId": "learn-huggingface-qwen-qwen3-14b",
-    "contentHash": "02c06d2ef6897bcade95b263effc644a526996416c951c37588af4c5ef4aafb6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-Z35W",
     "timestamp": "2026-12-22T05:12:31.172Z",
     "repository": "kubeshark/kubeshark",
@@ -7490,6 +7460,36 @@
     "repository": "skyhook-io/radar",
     "learningId": "learn-github-skyhook-io-radar",
     "contentHash": "bd8abbae6f88dccba34c5818c527954c98089d240a760d88d6b5d842d7198ac9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-9U2J",
+    "timestamp": "2026-12-24T03:04:14.971Z",
+    "repository": "Cloudflare/clef",
+    "learningId": "learn-huggingface-cloudflare-clef",
+    "contentHash": "181196924dd2c3f4ad1521a66a2ebece3f41c6d884cdcdbdaab07da8bfa6fe98",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-A5UH",
+    "timestamp": "2026-12-24T03:04:30.233Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "36cd3713629e0e02ddc55c01527cd5fea7a112e2149f09fd3591c2fd410051cb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

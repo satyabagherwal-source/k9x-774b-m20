@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T04:59:10.654Z",
+  "timestamp": "2026-12-24T03:04:35.548Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-matrixorigin-matrixone-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [matrixorigin-matrixone-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T04:59:10.654Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T03:04:35.548Z`  
 > **Learning ID**: `LEARN-EVO-matrixorigin-matrixone-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source**: github ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
-> **Source Version**: `042dd57d`  
+> **Source Version**: `4e167906`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T04:58:57.387Z  
+> **Timestamp**: 2026-12-24T03:04:28.753Z  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T04:58:57.381Z  
+> **Harvest Timestamp**: 2026-12-24T03:04:28.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2076 stars
+- **Stars / Engagement**: 2077 stars
 
 ---
 
@@ -1060,7 +1060,29 @@ def result_returns_rows(result):
     declared = getattr(result, 'returns_rows', None)
     if declared is not None:
         return bool(declared)
-    return callable(getattr(result, 'keys', None)) and callable(getattr(result, 'fetchall', None))
+    from sqlalchemy.exc import ResourceClosedError
+
+    if not callable(getattr(result, 'keys', None)) or not callable(getattr(result, 'fetchall', None)):
+        return False
+    try:
+        result.keys()
+    except ResourceClosedError:
+        # ORM bulk DML may return an IteratorResult without row metadata.
+        return False
+    return True
+
+
+def affected_rows(result, statement, params):
+    count = getattr(result, 'rowcount', None)
+    if count is not None:
+        return count
+    # ORM executemany omits rowcount. Only plain inserts have a known
+    # one-to-one mapping; updates and conflict handlers may affect fewer rows.
+    from sqlalchemy.sql.dml import Insert
+
+    if type(statement) is Insert and isinstance(params, list) and not statement._prefixes:
+        return len(params)
+    return -1
 
 
 def rows_from_result(result):
@@ -2399,11 +2421,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35399** (2026-12-21): **perf: evaluate on the dictionary where the consumer reads DICT natively, and expand dense DICT selections faster (TPC-H Q1 -18%)**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  issue #35398  ## What this PR does / why we need it:  TPC-H Q1 got ~10% slower with #34117. The CPU scan expanded every DICT column back to plain values, and nothing downstream evaluated on the dictionary. This PR does two things.  ### 1. Faster DICT expansion (`pkg/container/vector/dict.go`)  With Q1's `l_shipdate` filter (keeps ~98% of rows, scattered holes), the mask branch of `dictGather` visited every selected row through its set bit. When at least half the rows are selected, `dictGatherDense` now writes each 64-row word without a branch per row: each row's value is stored at the next output slot and the slot advances by the row's mask bit. Full words take a plain loop; sparser selections keep the old loop.  | `BenchmarkDictUnionByMask` (8192-row int64, one A725 core) | 20% | 90% | 98% | 100% | |---|---:|---:|---:|---:| | before | 2.09 µs | 9.6 µs | 10.2 µs | 9.8 µs | | after | 2.09 µs | 6.6 µs | 6.3 µs | 5.0 µs |  ### 2. Evaluation on the dictionary, where the consumer reads DICT natively  The scan passes DICT columns up **coded** only when compile finds that the operator above it reads every codable column through the dictionary (`scope.go` `scanDictOutput` → `Group.ReadsDictInput`). Otherwise it expands them as before: a consumer that flattens per batch costs more than the scan's expansi
+- **Issue #35886** (2026-12-23): **disttae: avoid scanning unrelated CN statistics on logtail unsubscribe [4.2-dev]**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #35881. Main counterpart #35884.  ## What this PR does / why we need it:  A logtail unsubscribe holds the subscription write lock through `GlobalStats.RemoveTid`. The former cleanup examined unrelated keys once per retired table. During a QA wave, all four consumers were in unsubscribe cleanup across six samples. One held the lock in map iteration while the others waited in four of those samples. The resulting queue also delayed callers waiting for a logtail timestamp.  Group cache entries by table ID, keeping the first full `StatsInfoKey` inline and allocating a secondary map only for additional keys of the same table. Lookups still compare the full key and distinguish a cached nil from a miss. Cleanup is independent of unrelated tables. No reverse index, asynchronous cleanup or new lock is needed.  On 4.2-dev, change only the published statistics cache. This branch has a separate lifetime for its scheduling records. Keep that lifetime, existing lock scope, and all waiter notifications intact.  This leaves the subscription protocol, timestamps, unsubscribe interval, transaction logic, and SQL semantics unchanged. Independent contention on application hot rows can still occur. No deployment or hotfix change is part of this PR.  ### Verification  - Ran the full `./pkg/vm/engine/disttae
 
-- **Issue #35396** (2026-12-21): **docs: keep the MatrixOne quickstart hostname stable across Compose recreations**
-  *Symptoms*: ## What type of PR is this?  - [x] Documentation  ## Which issue(s) this PR fixes:  Refs #35331. Keep open for the replacement and readback test.  ## What this PR does / why we need it:  The [QA run](https://github.com/matrixorigin/motr/actions/runs/50640467840) covered all seven storage locations but the replacement container failed to bootstrap. The example now sets a stable hostname alongside the data mount, following [the LogService recovery guidance](https://github.com/matrixorigin/matrixone/issues/27335#issuecomment-5390090944). Existing installations must retain their original hostname, which may differ from their container name.  Base 224bd94896b96caad34d18e4e760b8aa9ee5f0b5, head e3e2d03f06e8e963ea10aae8547cfcc0f26ceb96. Parsed the documented YAML with PyYAML: the fixed-hostname assertion failed before and passed after; verified the mount and port are unchanged. Independent documentation review: Approve. Docker unavailable locally; no runtime recovery claim. Please test a fresh disposable volume, recreate with the same hostname and verify the committed rows before closing #35331.  核验、个人 fork 分支创建、提交、PR、指派及请求 XuPeng-SH 审阅：由 LW 授权的 ChatGPT Personal 智能体提交。
+- **Issue #35878** (2026-12-23): **[4.2-dev] test(iscp): wait for each async IVFFLAT index before checking top-k results**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  issue #35592  ## What this PR does / why we need it:  The original multi-CN PROXY run returned the old top three IDs on three tables after a 30-second wait. The logs showed zero rows affected when those jobs tried to record completion. An index write can become visible before the job records progress, so a fixed delay cannot establish that every index has caught up.  Both vector suites now wait for each of their four async IVFFLAT jobs to finish the initial snapshot and report a nonempty watermark. After INSERT and UPDATE, each test reads the actual commit timestamp for each table from `table_changes` and waits for the corresponding error-free job to reach it. A stalled job fails the bounded progress check. All 40 ordered top-k checks remain in place, including the change from `[1, 7, 2]` to `[7, 2, 3]` after UPDATE.  This PR adds regression coverage on `4.2-dev`, which already guards against missed completion writes. It changes only the two SQL cases and their expected results. It leaves scheduling, vector algorithms and the reported `4.2.9-hotfix` build unchanged.  QA required: yes  Please verify both cases through multi-CN PROXY on 4.2-dev with all four indexes active in each case. Confirm that every job advances through UPDATE and that row 1 leaves the low cluster. The same-instance runs bel
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2420,8 +2442,8 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21d2402a` (2026-12-21)
-**Commit Message**: fix(proxy): close the admitted client socket only once (#35385)
+### Incident Patch 1: `4c1422a3` (2026-12-23)
+**Commit Message**: fix(sql): prevent a filter from failing on rows that other filters drop (#35795)
 
 ## What type of PR is this?
 
@@ -2435,941 +2457,1326 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-Fixes #35378
+Fixes #35574
 
 ## What this PR does / why we need it:
 
-Proxy interrupts a blocked read by closing the client socket. Frontend
-and Goetty cleanup can then close that same socket again, producing an
-ERROR on a normal disconnect.
+The filters of one scan or filter step run in the order of their
+estimated cost. If the first one fails on a row (integer overflow, a bad
+cast, a bad regular expression), the query fails, even if another filter
+of the same step drops that row:
 
-Guard the transport close with `sync.Once` in `connectionAdmissionConn`.
-The first caller still receives the underlying error. Later callers wait
-for that close and return nil. Lease handoff, worker shutdown and cache
-reuse ordering stay unchanged.
-
-**Validation**
-
-- Reproduced the double close on the unpatched implementation. The TCP
-regression waits for Goetty to finish session cleanup before checking
-the logs. It passes with the cache enabled and disabled.
-- Ran the full native CGO `./pkg/proxy` suite normally and with `-race`
-(676 passes each), plus 100 race iterations of the focused close and
-ownership tests.
-- Verified login, an allowed query and an expected permission denial
-through an isolated authenticated
-
-**File**: `pkg/proxy/client_close_logging_test.go` (modified, +139/-0)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"errors"
- 	"io"
- 	"net"
-+	"sync"
- 	"sync/atomic"
- 	"syscall"
- 	"testing"
-@@ -119,3 +120,141 @@ func TestHandlerClientCloseReportsUnexpectedErrors(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestConnectionAdmissionConnCloseOnce(t *testing.T) {
-+	t.Run("unexpected first close remains visible", func(t *testing.T) {
-+		local, peer := net.Pipe()
-+		defer peer.Close()
-+		closeErr := errors.New("injected admission transport close failure")
-+		raw := &scriptedClientCloseConn{Conn: local, failAt: 1, err: closeErr}
-+		limiter := newConnectionLimiter(1, 1)
-+		lease, ok := limiter.acquire()
-+		require.True(t, ok)
-+		require.True(t, lease.bindTenant("tenant-a"))
-+		conn := &connectionAdmissionConn{Conn: raw, lease: lease}
-+
-+		require.ErrorIs(t, conn.Close(), closeErr)
-+		require.NoError(t, conn.Close())
-+		require.Equal(t, int32(1), raw.closes.Load())
-+		require.Equal(t, 0, limiter.total)
-+		require.Empty(t, limiter.byTenant)
-+	})
-+
-+	t.Run("concurrent closes execute transport close once", func(t *testing.T) {
-+		const closerCount = 16
-+		local, peer := net.Pipe()
-+		defer peer.Close()
-+		closeErr := errors.New("injected concurrent transport close failure")
-+		raw := &scriptedClientCloseConn{Conn: local, failAt: 1, err: closeErr}
-+		limiter := newConnectionLimiter(1, 1)
-+		lease, ok := limiter.acquire()
-+		require.True(t, ok)
-+		conn := &connectionAdmissionConn{Conn: raw, lease: lease}
-+
-+		start := make(chan struct{})
-+		errs := make(chan error, closerCount)
-+		var wg sync.WaitGroup
-+		wg.Add(closerCount)
-+		for range closerCount {
-+			go func() {
-+				defer wg.Done()
-+				<-start
-+				errs <- conn.Close()
-+			}()
-+		}
-+		close(start)
-+		wg.Wait()
-+		close(errs)
-+
-+		firstCloseErrors := 0
-+		for err := range errs {
-+			if errors.Is(err, closeErr) {
-+				firstCloseErrors++
-+			} else {
-+				require.NoError(t, err)
-+			}
-+		}
-+		require.Equal(t, 1, firstCloseErrors)
-+		require.Equal(t, int32(1), raw.closes.Load())
-+		require.Equal(t, 0, limiter.total)
-+	})
-+}
-+
-+func TestProxyNormalDisconnectWithTCP(t *testing.T) {
-+	for _, tc := range []struct {
-+		name         string
-+		cacheEnabled bool
-+	}{
-+		{name: "cache disabled"},
-+		{name: "cache enabled", cacheEnabled: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			core, logs := observer.New(zapcore.ErrorLevel)
-+			logger := zap.New(core)
-+			listener, err := newProxyListener("127.0.0.1:0")
-+			require.NoError(t, err)
-+			limiter := newConnectionLimiter(1, 1)
-+			admissionListener := newConnectionAdmissionListener(listener, limiter, nil)
-+			h := &handler{
-+				ctx:               context.Background(),
-+				config:            Config{ConnCacheEnabled: tc.cacheEnabled},
-+				logger:            log.GetServiceLogger(logger, metadata.ServiceType_PROXY, ""),
-+				counterSet:        newCounterSet(),
-+				connectionLimiter: limiter,
-+			}
-+			if tc.cacheEnabled {
-+				h.connCache = &mockConnCache{}
-+			}
-+			handlerDone := make(chan error, 1)
-+			app, err := goetty.NewApplicationWithListeners([]net.Listener{admissionListener}, nil,
-+				goetty.WithAppLogger(logger),
-+				goetty.WithAppHandleSessionFunc(func(session goetty.IOSession) error {
-+					err := h.handle(session)
-+					handlerDone <- err
-+					return err
-+				}),
-+				goetty.WithAppSessionOptions(
-+					goetty.WithSessionCodec(WithProxyProtocolCodec(frontend.NewSqlCodec())),
-+					goetty.WithSessionLogger(logger),
-+				),
-+			)
-+			require.NoError(t, err)
-+			stopAndWait := func() {
-+				done := make(chan error, 1)
-+				go func() { done <- app.StopAndWait() }()
-+				select {
-+				case err := <-done:
-+					require.NoError(t, err)
-+				case <-time.After(5 * time.Second):
-+					t.Fatal("goetty application did not finish final session cleanup")
-+				}
-+			}
-+			t.Cleanup(stopAndWait)
-+			require.NoError(t, app.Start())
-+
-+			client, err := net.DialTimeout("tcp4", listener.Addr().String(), time.Second)
-+			require.NoError(t, err)
-+			t.Cleanup(func() { _ = client.Close() })
-+			require.NoError(t, client.SetReadDeadline(time.Now().Add(5*time.Second)))
-+			var header [4]byte
-+			_, err = io.ReadFull(client, header[:])
-+			require.NoError(t, err)
-+			length := int(header[0]) | int(header[1])<<8 | int(header[2])<<16
-+			_, err = io.ReadFull(client, make([]byte, length))
-+			require.NoError(t, err)
-+
-+			// A normal client exit interrupts the pending handshake read. The proxy
-+			// handler and goetty then converge on the same admitted TCP transport.
-+			require.NoError(t, client.Close())
-+			select {
-+			case err = <-handlerDone:
-+				require.NoError(t, err)
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("proxy handler did not finish after client disconnect")
-+			}
-+			stopAndWait()
-+			require.Empty(t, logs.FilterMessage("close conneciton failed").All())
-+			require.Equal(t, 0, limiter.total)
-+		})
-+	}
-+}
+```sql
+create table t (id bigint, v bigint);
+insert into t values (1, 1), (2, 9223372036854775807);
+select id from t where v + 1 > 0 and id <> 2;   -- could fail with an overflow; now: 1
 ```
 
-**File**: `pkg/proxy/connection_limit.go` (modified, +17/-8)
+**Change.** A filter that fails on a row's value moves behind the other
+filters of its step and is evaluated again on the rows they leave. A
+single failing filter then fails the query only for a row that passes
+all the others. It stays behind for the later batches. The plan does not
+change.
+
+**Errors.** If a batch fails after all, the query reports the first
+error of that batch. Up to there the filters run in their given order,
+as on main,
+
+**File**: `pkg/sql/colexec/filter/filter.go` (modified, +20/-3)
 ```diff
-@@ -92,8 +92,9 @@ func (l *connectionAdmissionListener) Accept() (net.Conn, error) {
- // handler's existing defer is the sole release owner.
- type connectionAdmissionConn struct {
- 	net.Conn
--	mu    sync.Mutex
--	lease *connectionLease
-+	mu        sync.Mutex
-+	lease     *connectionLease
-+	closeOnce sync.Once
+@@ -98,11 +98,12 @@ func (filter *Filter) Prepare(proc *process.Process) (err error) {
+ 
+ 	filter.ctr.allExecutors = append(filter.ctr.allExecutors, filter.ctr.runtimeExecutors...)
+ 	filter.ctr.allExecutors = append(filter.ctr.allExecutors, filter.ctr.executors...)
++	filter.ctr.retry.Reset()
+ 
+ 	return
  }
  
- func (c *connectionAdmissionConn) takeAdmission() *connectionLease {
-@@ -107,15 +108,23 @@ func (c *connectionAdmissionConn) takeAdmission() *connectionLease {
- 	return lease
- }
- 
-+// Close executes the transport close at most once. Only the caller performing
-+// that first close receives its error; repeated cleanup is an idempotent no-op.
- func (c *connectionAdmissionConn) Close() error {
--	lease := c.takeAdmission()
--	if lease != nil {
--		lease.release()
--	}
--	if c == nil || c.Conn == nil {
-+	if c == nil {
- 		return nil
- 	}
--	return c.Conn.Close()
-+	var closeErr error
-+	c.closeOnce.Do(func() {
-+		lease := c.takeAdmission()
-+		if lease != nil {
-+			lease.release()
-+		}
-+		if c.Conn != nil {
-+			closeErr = c.Conn.Close()
-+		}
-+	})
-+	return closeErr
- }
- 
- func takeConnectionAdmission(conn net.Conn) (*connectionLease, bool) {
-```
-
----
-
-### Incident Patch 2: `59a6be44` (2026-12-20)
-**Commit Message**: fix(plan): resolve the recursive CTE reference inside nested joins (#35328)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Fixes #35327
-
-## What this PR does / why we need it:
-
-A recursive CTE member that names the CTE without an alias inside nested
-joins failed with `Unknown column 'r.d' in 'on clause'`. With a NATURAL
-JOIN, or below an outer query with a table of the same name, it returned
-wrong rows.
-
-**Cause:** the reference was bound only in the context of the member's
-query block. Each side of a join has a context of its own, which did not
-see it.
-
-**Fix**
-- `bindRecursiveRef` makes the existing binding visible in the context
-of the FROM item that names the reference.
-- `bindingOfColumn` looks up unqualified columns of the reference, after
-those of the other tables. Column references, USING and NATURAL use it.
-- `mergeContexts` no longer sees a conflict between the block's binding
-and the reference itself. Another table may have the name of the CTE
-when the reference has an alias.
-- `setRecursiveRef` keeps the alias authoritative for unqual
-
-**File**: `pkg/sql/plan/base_binder.go` (modified, +2/-2)
-```diff
-@@ -951,7 +951,7 @@ func (b *baseBinder) baseBindColRef(astExpr *tree.UnresolvedName, depth int32, i
- 		table = deferred.binding.table
- 		col = deferred.binding.cols[colPos]
- 	} else if len(table) == 0 {
--		if binding, ok := b.ctx.bindingByCol[col]; ok {
-+		if binding, ok := b.ctx.bindingOfColumn(col); ok {
- 			if binding != nil {
- 				resolvedBinding = binding
- 				relPos = binding.tag
-@@ -2957,7 +2957,7 @@ func (b *baseBinder) numericColumnTypeInContext(
- 	col := astExpr.ColName()
- 	table := astExpr.TblName()
- 	if table == "" {
--		if binding, ok := ctx.bindingByCol[col]; ok {
-+		if binding, ok := ctx.bindingOfColumn(col); ok {
- 			if binding == nil {
- 				return Type{}, false, true
- 			}
-```
-
-**File**: `pkg/sql/plan/bind_context.go` (modified, +80/-4)
-```diff
-@@ -466,6 +466,72 @@ func (bc *BindContext) recordViews(views []string) {
- 	}
- }
- 
-+// bindRecursiveRef makes the recursive reference with the given tag visible in
-+// bc, the context of the FROM item that names it without an alias.
-+// bindRecursiveCte binds the reference only in the context of the member's
-+// query block. That is bc itself when the reference is the whole FROM clause.
-+// A join gives each of its sides a context of its own, whose ON, USING and
-+// NATURAL conditions cannot see the block.
-+func (bc *BindContext) bindRecursiveRef(tag int32) {
-+	if bc.bindingByTag[tag] != nil {
-+		return
-+	}
-+	for scope := bc.parent; scope != nil; scope = scope.parent {
-+		binding := scope.bindingByTag[tag]
-+		if binding == nil {
-+			continue
-+		}
-+		bc.bindings = append(bc.bindings, binding)
-+		bc.bindingByTag[tag] = binding
-+		bc.bindingByTable[binding.table] = binding
-+		bc.bindingTree = &BindingTreeNode{binding: binding}
-+		bc.recursiveRef = binding
-+		return
-+	}
-+}
-+
-+// bindingOfColumn returns the binding an unqualified column belongs to, or nil
-+// if the column is ambiguous. The columns of the recursive reference come last:
-+// another table of the FROM item with a column of the same name wins. That is
-+// not an ambiguity error, as it is in MySQL, because recursive members have
-+// always been accepted that way.
-+func (bc *BindContext) bindingOfColumn(col string) (*Binding, bool) {
-+	if binding, ok := bc.bindingByCol[col]; ok {
-+		return binding, true
-+	}
-+	if bc.recursiveRef == nil {
-+		return nil, false
-+	}
-+	pos, ok := bc.recursiveRef.colIdByName[col]
-+	if !ok {
-+		return nil, false
-+	}
-+	if pos == AmbiguousName {
-+		return nil, true
-+	}
-+	return bc.recursiveRef, true
-+}
-+
-+// setRecursiveRef makes binding the recursive reference of bc. The block of a
-+// recursive member knows the columns of the reference under the name of the CTE
-+// before its FROM clause is bound. They move to binding, because with an alias
-+// for the reference that name can belong to another table.
-+func (bc *BindContext) setRecursiveRef(binding *Binding) {
-+	bc.recursiveRef = binding
-+	for col, existing := range bc.bindingByCol {
-+		if existing != nil && bc.hiddenByAlias(existing) {
-+			bc.bindingByCol[col] = binding
-+		}
-+	}
-+}
-+
-+// hiddenByAlias reports whether binding is the recursive reference under the
-+// name of its CTE while the FROM clause gives it an alias. Another table may
-+// then use that name.
-+func (bc *BindContext) hiddenByAlias(binding *Binding) bool {
-+	return bc.recursiveRef != nil && binding != bc.recursiveRef && binding.tag == bc.recursiveRef.tag
-+}
-+
- func (bc *BindContext) mergeContexts(ctx context.Context, left, right *BindContext) error {
- 	left.parent = bc
- 	right.parent = bc
-@@ -476,14 +542,20 @@ func (bc *BindContext) mergeContexts(ctx context.Context, left, right *BindConte
- 		bc.nullExtendedTags[tag] = true
- 	}
- 
-+	if left.recursiveRef != nil {
-+		bc.setRecursiveRef(left.recursiveRef)
-+	} else if right.recursiveRef != nil {
-+		bc.setRecursiveRef(right.recursiveRef)
-+	}
-+
- 	for _, binding := range left.bindings {
- 		bc.bindings = append(bc.bindings, binding)
- 		bc.bindingByTag[binding.tag] = binding
- 		bc.bindingByTable[binding.table] = binding
- 	}
- 
- 	for _, binding := range right.bindings {
--		if _, ok := bc.bindingByTable[binding.table]; ok {
-+		if existing, ok := bc.bindingByTable[binding.table]; ok && existing != binding && !bc.hiddenByAlias(existing) {
- 			return moerr.NewInvalidInputf(ctx, "table '%s' specified more than once", binding.table)
- 		}
- 
-@@ -497,7 +569,11 @@ func (bc *BindContext) mergeContexts(ctx context.Context, left, right *BindConte
- 	}
- 
- 	for col, binding := range right.bindingByCol {
--		if _, ok := bc.bindingByCol[col]; ok {
-+		// The block of a recursive member knows the columns of the recursive
-+		// reference before its FROM clause is merged into it. They do not
-+		// conflict with the same columns of the reference itself.
-+		existing, ok := bc.bindingByCol[col]
-+		if ok && (existing == nil || binding == nil || existing.tag != binding.tag) {
- 			bc.bindingByCol[col] = nil
- 		} else {
- 			bc.bindingByCol[col] = binding
-@@ -562,15 +638,15 @@ func (bc *BindContext) replaceBinding(oldBinding, newBinding *Binding) {
- }
- 
- func (bc *BindContext) addUsingCol(col string, typ plan.Node_JoinType, left, right *BindContext) (*plan.Expr, error) {
--	leftBinding, ok := left.bindingByCol[col]
-+	leftBinding, ok := left.bindingOfColumn(col)
- 	if !ok {
- 		return nil, moerr.NewBadFieldErrorf(bc.binder.GetContext(), "invalid input: column '%s' specified in USING clause does not exist in left table", col)
- 	}
- 	if leftBinding == nil {
- 		return nil, moerr.NewInvalidInputf(bc.binder.GetContext(), "common column '%s' appears more than once in left table", col)
- 	}
- 
--	rightBinding, ok := right.bindingByCol[col]
-+	rightBinding, ok := right.bindingOfColumn(col)
- 	if !ok {
- 		return nil, moerr.NewBadFieldErrorf(bc.binder.GetContext(), "invalid input: column '%s' specified in USING clause d
-```
-
-**File**: `pkg/sql/plan/query_builder.go` (modified, +9/-1)
-```diff
-@@ -18814,7 +18814,11 @@ func (builder *QueryBuilder) addBinding(nodeID int32, alias tree.AliasClause, ct
- 			if node.NodeType == plan.Node_FUNCTION_SCAN {
- 				return moerr.NewSyntaxError(builder.GetContext(), "Every table function must have an alias")
- 			}
--			if node.NodeType == plan.Node_RECURSIVE_SCAN || node.NodeType == plan.Node_SINK_SCAN {
-+			if node.NodeType == plan.Node_RECURSIVE_SCAN {
-+				ctx.bindRecursiveRef(node.BindingTags[0])
-+				return nil
-+			}
-+			if node.NodeType == plan.Node_SINK_SCAN {
- 				return nil
- 			}
- 			table = tree.NewCStr(table, lower).Compare()
-@@ -19002,6 +19006,10 @@ func (builder *QueryBuilder) addBinding(nodeID int32, alias tree.AliasClause, ct
- 		}
- 	}
- 
-+	if node.NodeType == plan.Node_RECURSIVE_SCAN {
-+		ctx.setRecursiveRef(binding)
-+	}
-+
- 	ctx.bindingTree = &BindingTreeNode{binding: binding}
- 
- 	return nil
-```
-
-**File**: `pkg/sql/plan/recursive_test.go` (modified, +164/-0)
-```diff
-@@ -17,6 +17,7 @@ package plan
- import (
- 	"context"
- 	"fmt"
-+	"strings"
- 	"testing"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/runtime"
-@@ -661,3 +662,166 @@ func TestRecursiveCTEMemberLocalWithShadowsOuterName(t *testing.T) {
- 		"with recursive t(n) as (select 1 union all (with u as (select 2) select n+1 from t where n < 3)) select n from t")
- 	require.Len(t, members, 1, "a local WITH with a different name must not disable recursion")
- }
-+
-+// A recursive member over nation (n_nationkey, n_regionkey), region
-+// (r_regionkey) and dept (deptno), with the reference at every place of a
-+// join tree. No condition on the reference may be lost: that would leave a
-+// cross join.
-+func TestRecursiveCTEReferenceInNestedJoin(t *testing.T) {
-+	const tail = " where r.n < 3"
-+	const aliasTail = " where x.n < 3"
-+	tests := []struct {
-+		name   string
-+		member string
-+		joins  int
-+	}{
-+		{"comma form", "select b.r_regionkey, r.n + 1 from r, nation a, region b where r.d = a.n_nationkey and b.r_regionkey = a.n_regionkey and r.n < 3", 2},
-+		{"first of three", "select b.r_regionkey, r.n + 1 from r join nation a on r.d = a.n_nationkey join region b on b.r_regionkey = a.n_regionkey" + tail, 2},
-+		{"middle of three", "select b.r_regionkey, r.n + 1 from nation a join r on r.d = a.n_nationkey join region b on b.r_regionkey = a.n_regionkey" + tail, 2},
-+		{"last of three", "select b.r_regionkey, r.n + 1 from nation a join region b on b.r_regionkey = a.n_regionkey join r on r.d = a.n_nationkey" + tail, 2},
-+		{"first of four", "select b.r_regionkey, r.n + 1 from r join nation a on r.d = a.n_nationkey join region b on b.r_regionkey = a.n_regionkey join dept c on c.deptno = b.r_regionkey" + tail, 3},
-+		{"third of four", "select b.r_regionkey, r.n + 1 from nation a join region b on b.r_regionkey = a.n_regionkey join r on r.d = a.n_nationkey join dept c on c.deptno = b.r_regionkey" + tail, 3},
-+		{"parenthesized left side", "select b.r_regionkey, r.n + 1 from (r join nation a on r.d = a.n_nationkey) join region b on b.r_regionkey = a.n_regionkey" + tail, 2},
-+		{"parenthesized right side", "select b.r_regionkey, r.n + 1 from region b join (nation a join r on r.d = a.n_nationkey) on b.r_regionkey = a.n_regionkey" + tail, 2},
-+		{"join then comma", "select b.r_regionkey, r.n + 1 from r join nation a on r.d = a.n_nationkey, region b where b.r_regionkey = a.n_regionkey and r.n < 3", 2},
-+		{"unqualified columns", "select r_regionkey, n + 1 from r join nation on d = n_nationkey join region on r_regionkey = n_regionkey where n < 3", 2},
-+		{"alias", "select b.r_regionkey, x.n + 1 from r x join nation a on x.d = a.n_nationkey join region b on b.r_regionkey = a.n_regionkey" + aliasTail, 2},
-+		{"alias and unqualified columns", "select r_regionkey, n + 1 from r x join nation on d = n_nationkey join region on r_regionkey = n_regionkey where n < 3", 2},
-+		{"alias frees the name of the CTE", "select r.n_regionkey, x.n + 1 from r x join nation r on x.d = r.n_nationkey" + aliasTail, 1},
-+		{"two members", "select b.r_regionkey, r.n + 1 from r join nation a on r.d = a.n_nationkey join region b on b.r_regionkey = a.n_regionkey" + tail +
-+			" union select b.r_regionkey, r.n + 2 from nation a join r on r.d = a.n_regionkey join region b on b.r_regionkey = a.n_nationkey" + tail, 4},
-+	}
-+	for _, test := range tests {
-+		for _, union := range []string{"union", "union all"} {
-+			t.Run(test.name+"/"+union, func(t *testing.T) {
-+				member := strings.ReplaceAll(test.member, " union ", " "+union+" ")
-+				requireRecursiveMemberJoins(t, test.joins,
-+					"with recursive r(d, n) as (select n_nationkey, 0 from nation "+union+" "+member+") select d, n from r")
-+			})
-+		}
-+	}
-+
-+	for _, join := range []string{
-+		"r join nation using (n_nationkey)",
-+		"nation join r using (n_nationkey)",
-+		"r x join nation using (n_nationkey)",
-+		"r natural join nation",
-+		"nation natural join r",
-+		"r x natural join nation",
-+	} {
-+		t.Run(join, func(t *testing.T) {
-+			requireRecursiveMemberJoins(t, 1,
-+				"with recursive r(n_nationkey, n) as (select n_nationkey, 0 from nation union select n_regionkey, n + 1 from "+
-+					join+" where n < 3) select * from r")
-+			requireRecursiveMemberJoins(t, 2,
-+				"with recursive r(n_nationkey, n) as (select n_nationkey, 0 from nation union select r_regionkey, n + 1 from ("+
-+					join+") join region on r_regionkey = n_regionkey where n < 3) select * from r")
-+		})
-+	}
-+}
-+
-+// An outer query may have a table, or a column, with the name that the
-+// recursive reference has inside the member.
-+func TestRecursiveCTEReferenceInNestedJoinHidesOuterQuery(t *testing.T) {
-+	for _, key := range []string{"r.n_nationkey", "n_nationkey"} {
-+		t.Run(key, func(t *testing.T) {
-+			query := requireRecursiveMemberJoins(t, 2, `
-+				select (with recursive r(n_nationkey, n) as (
-+					select 1, 0
-+					union
-+					select b.r_regionkey, r.n + 1 from r
-+					join dept a on `+key+` = a.deptno
-+					join region b on b.r_regionkey = a.deptn
-```
-
-**File**: `pkg/sql/plan/types.go` (modified, +4/-0)
-```diff
-@@ -1337,6 +1337,10 @@ type BindContext struct {
- 	bindingByTag   map[int32]*Binding //rel_pos
- 	bindingByTable map[string]*Binding
- 	bindingByCol   map[string]*Binding
-+	// recursiveRef is the binding of the recursive CTE's reference to itself
-+	// when the FROM item of this context contains it. Its columns are not in
-+	// bindingByCol; see bindingOfColumn.
-+	recursiveRef *Binding
- 	// outerUsingCols maps an unqualified column name to the ordered list of
- 	// leaf tables whose values must be COALESCEd to produce the merged value.
- 	// Only populated when the column has been merged through at least one
-```
-
-**File**: `test/distributed/cases/recursive_cte/recursive_cte.result` (modified, +157/-0)
-```diff
-@@ -760,3 +760,160 @@ count(*)    sum(n)    min(n)    max(n)
- 4    20    2    8
- drop table cte_26812_unfiltered_step;
- drop table cte_26812_seed_src;
-+drop table if exists cte_join_person;
-+drop table if exists cte_join_knows;
-+create table cte_join_person(id bigint primary key, name varchar(16));
-+create table cte_join_knows(d bigint, dst bigint, primary key(d, dst));
-+insert into cte_join_person values (1, 'a'), (2, 'b'), (3, 'c'), (4, 'd'), (5, 'e'), (6, 'f');
-+insert into cte_join_knows values (1, 2), (1, 3), (2, 4), (3, 4), (4, 5), (5, 6), (6, 1);
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union all select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union all select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_knows k join r on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_knows k join cte_join_person p on p.id = k.dst join r on r.d = k.d where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst join cte_join_person q on q.id = p.id where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from (r join cte_join_knows k on r.d = k.d) join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_person p join (cte_join_knows k join r on r.d = k.d) on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, x.n + 1 from r x join cte_join_knows r on x.d = r.d join cte_join_person p on p.id = r.dst where x.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select id, 0 from cte_join_person where name = 'a' union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+4  ¦  2  𝄀
-+5  ¦  3
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 2 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.dst and p.id = k.d and r.n < 2) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+6  ¦  1  𝄀
-+1  ¦  2  𝄀
-+4  ¦  2  𝄀
-+5  ¦  2
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 2 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.dst join cte_join_person p on p.id = k.d where r.n < 2) select d, n from r order by n, d;
-+➤ d[-5,64,0]  ¦  n[-5,64,0]  𝄀
-+1  ¦  0  𝄀
-+2  ¦  1  𝄀
-+3  ¦  1  𝄀
-+6  ¦  1  𝄀
-+1  ¦  2  𝄀
-+4  ¦  2  𝄀
-+5  ¦  2
-+with recursive r(d, n) as (select cast(1 as signe
-```
-
-**File**: `test/distributed/cases/recursive_cte/recursive_cte.sql` (modified, +50/-0)
-```diff
-@@ -87,3 +87,53 @@ with recursive base as (select n from cte_26812_unfiltered_step), r(n) as (selec
- with recursive base as (select id, n from cte_26812_seed_src), r(n) as (select n from base where id = 2 union all select r.n + base.n from r join base on base.id = 2 where r.n < 8) select count(*), sum(n), min(n), max(n) from r;
- drop table cte_26812_unfiltered_step;
- drop table cte_26812_seed_src;
-+
-+-- the recursive reference in a tree of explicit joins: every query of this
-+-- section returns the rows of its comma form
-+drop table if exists cte_join_person;
-+drop table if exists cte_join_knows;
-+create table cte_join_person(id bigint primary key, name varchar(16));
-+create table cte_join_knows(d bigint, dst bigint, primary key(d, dst));
-+insert into cte_join_person values (1, 'a'), (2, 'b'), (3, 'c'), (4, 'd'), (5, 'e'), (6, 'f');
-+insert into cte_join_knows values (1, 2), (1, 3), (2, 4), (3, 4), (4, 5), (5, 6), (6, 1);
-+
-+-- comma form, UNION and UNION ALL
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union all select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 3) select d, n from r order by n, d;
-+
-+-- the reference as first, middle and last table of two joins
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union all select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_knows k join r on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_knows k join cte_join_person p on p.id = k.dst join r on r.d = k.d where r.n < 3) select d, n from r order by n, d;
-+
-+-- three joins, parentheses, an alias, a table in the anchor
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst join cte_join_person q on q.id = p.id where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from (r join cte_join_knows k on r.d = k.d) join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from cte_join_person p join (cte_join_knows k join r on r.d = k.d) on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, x.n + 1 from r x join cte_join_knows r on x.d = r.d join cte_join_person p on p.id = r.dst where x.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select id, 0 from cte_join_person where name = 'a' union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order by n, d;
-+
-+-- two recursive members: the comma form, then explicit joins
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.d and p.id = k.dst and r.n < 2 union select p.id, r.n + 1 from r, cte_join_knows k, cte_join_person p where r.d = k.dst and p.id = k.d and r.n < 2) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.d join cte_join_person p on p.id = k.dst where r.n < 2 union select p.id, r.n + 1 from r join cte_join_knows k on r.d = k.dst join cte_join_person p on p.id = k.d where r.n < 2) select d, n from r order by n, d;
-+
-+-- USING and NATURAL joins compare the common column d
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select k.dst, r.n + 1 from r join cte_join_knows k using (d) where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select k.dst, r.n + 1 from r natural join cte_join_knows k where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select k.dst, r.n + 1 from cte_join_knows k natural join r where r.n < 3) select d, n from r order by n, d;
-+with recursive r(d, n) as (select cast(1 as signed), 0 union select p.id, r.n + 1 from r natural join cte_join_knows k join cte_join_person p on p.id = k.dst where r.n < 3) select d, n from r order
-```
-
----
-
-### Incident Patch 3: `b301720c` (2026-12-21)
-**Commit Message**: fix(hashjoin): count matched build rows against the statement's memory (#35387)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Fixes #35386
-
-## What this PR does / why we need it:
-
-A hash join that returns build rows (FULL OUTER JOIN, and right semi,
-anti, single and outer joins) keeps a bitmap of matched build rows, as
-large as the build, in each probe worker. It was allocated from
-`proc.Mp()`, outside the statement's allocation account, so the
-statement's memory limit did not see it.
-
-- **Charged to the statement.** `newRightRowsMatched` allocates the
-bitmap through the join's allocation account, at the site the hash join
-already reserved for it (`hashJoinAllocationSiteMatchedRows`). The first
-build and each spilled bucket both use it. The loop join does the same
-since #35375.
-- **Freed when the join stops.** Once the unmatched build rows are out,
-the bitmap is freed instead of at the pipeline's reset, so a parent hash
-build in the same pipeline does not see it as used. Joins that need the
-bitmap always pass the bitmap sync before they stop. A 
-
-**File**: `pkg/sql/colexec/hashjoin/exhaustion_test.go` (modified, +59/-0)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"testing"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/hashmap"
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
- 	"github.com/matrixorigin/matrixone/pkg/container/batch"
- 	"github.com/matrixorigin/matrixone/pkg/container/types"
- 	"github.com/matrixorigin/matrixone/pkg/container/vector"
-@@ -359,3 +360,61 @@ func BenchmarkRightSemiProbeExhaustion(b *testing.B) {
- 		})
- 	}
- }
-+
-+// The bitmap of matched build rows counts against the statement's memory: each
-+// probe worker has one, as large as the build.
-+func TestRightJoinMatchedRowsUseAllocationAccount(t *testing.T) {
-+	build := make([]int32, 3*colexec.DefaultBatchSize)
-+	for i := range build {
-+		build[i] = int32(i)
-+	}
-+	newCase := func(t *testing.T) joinTestCase {
-+		mp := mpool.MustNewZero()
-+		t.Cleanup(func() { mpool.DeleteMPool(mp) })
-+		typ := types.T_int32.ToType()
-+		tc := newTestCaseWithMPool(t, mp, []types.Type{typ}, nil, [][]*plan.Expr{{newExpr(0, typ)}, {newExpr(0, typ)}})
-+		t.Cleanup(func() { freeRightExistentialExhaustion(tc) })
-+		return tc
-+	}
-+	t.Run("charged", func(t *testing.T) {
-+		tc := newCase(t)
-+		account := tc.arg.allocationAccount
-+		require.NotNil(t, account)
-+		probe := newHashJoinScriptChild([]*batch.Batch{makeInt32Batch(tc.proc, []int32{0})})
-+		prepareRightExistentialExhaustion(t, tc, plan.Node_SEMI, makeInt32Batch(tc.proc, build), probe, false)
-+		require.NotNil(t, tc.arg.ctr.rightRowsMatched)
-+		require.Same(t, account, tc.arg.ctr.rightRowsMatched.MPool().ViewAccount())
-+		withBitmap := account.Snapshot().Used
-+		// The join frees the bitmap when it stops, not only at Reset.
-+		got, _, err := collectRightExistentialExhaustion(tc)
-+		require.NoError(t, err)
-+		require.Equal(t, []int32{0}, got)
-+		require.Nil(t, tc.arg.ctr.rightRowsMatched)
-+		// The result batch takes a few bytes; the bitmap had one bit per row.
-+		after := account.Snapshot().Used
-+		require.Less(t, after, withBitmap)
-+		require.Greater(t, withBitmap-after, uint64(len(build)/16))
-+	})
-+	t.Run("over the limit", func(t *testing.T) {
-+		tc := newCase(t)
-+		registry, err := mpool.NewAllocationAccountRegistry(1, 16)
-+		require.NoError(t, err)
-+		account, err := registry.Open(64) // less than the bitmap
-+		require.NoError(t, err)
-+		require.NoError(t, tc.arg.ClearAllocationAccount(tc.arg.allocationAccount))
-+		require.NoError(t, tc.arg.SetAllocationAccount(account))
-+		tc.arg.JoinType = plan.Node_SEMI
-+		tc.arg.IsRightJoin = true
-+		tc.arg.ResultCols = []colexec.ResultPos{colexec.NewResultPos(1, 0)}
-+		tc.arg.AppendChild(newHashJoinScriptChild(nil))
-+		resetHashBuildChildrenWithBatch(tc.barg, makeInt32Batch(tc.proc, build))
-+		require.NoError(t, tc.arg.Prepare(tc.proc))
-+		require.NoError(t, tc.barg.Prepare(tc.proc))
-+		_, err = vm.Exec(tc.barg, tc.proc)
-+		require.NoError(t, err)
-+		err = tc.arg.build(tc.arg.OpAnalyzer, tc.proc)
-+		require.ErrorIs(t, err, mpool.ErrAllocationAccountCapacity)
-+		require.Nil(t, tc.arg.ctr.rightRowsMatched)
-+		require.Zero(t, account.Snapshot().Used)
-+	})
-+}
-```
-
-**File**: `pkg/sql/colexec/hashjoin/join.go` (modified, +7/-8)
-```diff
-@@ -448,12 +448,15 @@ func (hashJoin *HashJoin) Call(proc *process.Process) (vm.CallResult, error) {
- 			return result, nil
- 
- 		default:
-+			// The unmatched build rows have been emitted: the bitmap is no
-+			// longer needed, and keeping it until Reset would hold its memory
-+			// while a parent in the same pipeline builds its own hash table.
-+			ctr.rightMatchedIter = nil
-+			ctr.freeRightRowsMatched(proc)
- 			// A local shuffle probe has consumed the last result, including
- 			// unmatched build rows. Do not pin the build through a blocking
- 			// parent (partition, sort or aggregation) until pipeline Reset.
- 			if hashJoin.IsShuffle && hashJoin.NumCPU <= 1 && ctr.spillEngine == nil && !hashJoin.IsAsof() && ctr.mp != nil {
--				ctr.rightMatchedIter = nil
--				ctr.freeRightRowsMatched(proc)
- 				ctr.cleanHashMap()
- 			}
- 			result.Batch = nil
-@@ -635,9 +638,7 @@ func (hashJoin *HashJoin) build(analyzer process.Analyzer, proc *process.Process
- 
- 	if hashJoin.EmitUnmatchedBuild() {
- 		if ctr.rightRowCnt > 0 {
--			ctr.rightRowsMatched.Free()
--			ctr.rightRowsMatched, err = colexec.NewRowBitmap(ctr.rightRowCnt, proc.Mp())
--			if err != nil {
-+			if err = ctr.newRightRowsMatched(hashJoin, proc); err != nil {
- 				return err
- 			}
- 		}
-@@ -722,9 +723,7 @@ func (hashJoin *HashJoin) getSpilledInputBatch(proc *process.Process, analyzer p
- 						ctr.rightRowCnt = jm.GetRowCount()
- 						ctr.probeHashOnPK = hashJoin.HashOnPK || ctr.mp.HashOnUnique()
- 						if hashJoin.EmitUnmatchedBuild() && ctr.rightRowCnt > 0 {
--							ctr.rightRowsMatched.Free()
--							ctr.rightRowsMatched, allocationErr =
--								colexec.NewRowBitmap(ctr.rightRowCnt, proc.Mp())
-+							allocationErr = ctr.newRightRowsMatched(hashJoin, proc)
- 							ctr.rightMatchedIter = nil
- 						}
- 					}
-```
-
-**File**: `pkg/sql/colexec/hashjoin/spill_integration_test.go` (modified, +9/-0)
-```diff
-@@ -16,6 +16,8 @@ package hashjoin
- 
- import (
- 	"slices"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
- 	"testing"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-@@ -476,16 +478,23 @@ func TestShuffleFullOuterSpillTracksBuildMatchesWithoutRightOrientation(t *testi
- 	require.Nil(t, buildResult.Batch)
- 
- 	resultRows := 0
-+	var bitmaps []*bitmap.Bitmap // each spilled bucket gets its own
- 	for {
- 		result, err := vm.Exec(tc.arg, tc.proc)
- 		require.NoError(t, err)
- 		if result.Batch != nil {
- 			resultRows += result.Batch.RowCount()
- 		}
-+		if m := tc.arg.ctr.rightRowsMatched; m != nil && !slices.Contains(bitmaps, m) {
-+			bitmaps = append(bitmaps, m)
-+			// The bitmap counts against the statement's memory.
-+			require.Same(t, tc.arg.allocationAccount, m.MPool().ViewAccount())
-+		}
- 		if result.Status == vm.ExecStop {
+-func (filter *Filter) Call(proc *process.Process) (vm.CallResult, error) {
++func (filter *Filter) Call(proc *process.Process) (_ vm.CallResult, err error) {
+ 	analyzer := filter.OpAnalyzer
+ 	if filter.ctr.rejectWithoutInput {
+ 		filter.ctr.subjectReuseAdmissionDone = true
+@@ -142,11 +143,14 @@ func (filter *Filter) Call(proc *process.Process) (vm.CallResult, error) {
+ 	rows := filter.ctr.predBitmap(proc)
+ 	firstInvocation := !filter.ctr.subjectReuseAdmissionDone
+ 	filter.ctr.subjectReuseAdmissionDone = true
+-	for i := range filter.ctr.allExecutors {
++	order := filter.ctr.retry.Begin(len(filter.ctr.allExecutors))
++	defer filter.ctr.retry.FirstError(&err)
++	for pos := 0; pos < len(order); pos++ {
++		i := order[pos]
+ 		if filterBat.IsEmpty() {
  			break
  		}
- 	}
-+	require.Greater(t, len(bitmaps), 1, "the bitmaps of the spilled buckets")
+-		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) {
++		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) && !filter.ctr.retry.Retried(i) {
+ 			staticIndex := i - len(filter.ctr.runtimeExecutors)
+ 			executor := colexec.ReuseFilterExpressionExecutor(filter.FilterExprs[staticIndex], filter.ctr.executors[staticIndex], filterBat.RowCount())
+ 			filter.ctr.executors[staticIndex] = executor
+@@ -156,6 +160,10 @@ func (filter *Filter) Call(proc *process.Process) (vm.CallResult, error) {
+ 		var vec *vector.Vector
+ 		vec, err = filter.ctr.allExecutors[i].Eval(proc, []*batch.Batch{filterBat}, nil)
+ 		if err != nil {
++			if filter.postpone(proc, pos, i, err, filterBat, nil) {
++				pos--
++				continue
++			}
+ 			return vm.CancelResult, err
+ 		}
  
- 	// Half of each side overlaps: left-only + matched + right-only.
- 	require.Equal(t, rows+rows/2, resultRows)
-```
-
-**File**: `pkg/sql/colexec/hashjoin/types.go` (modified, +23/-0)
-```diff
-@@ -589,6 +589,29 @@ func (ctr *container) cleanBatch(proc *process.Process) {
- 	ctr.freeRightRowsMatched(proc)
+@@ -213,6 +221,15 @@ func (filter *Filter) Call(proc *process.Process) (vm.CallResult, error) {
+ 	return result, nil
  }
  
-+// newRightRowsMatched replaces the bitmap of matched build rows with an empty
-+// one for the current build. Each probe worker keeps its own, as large as the
-+// build, and those of workers that are done wait for the merger: they count
-+// against the statement's memory.
-+func (ctr *container) newRightRowsMatched(hashJoin *HashJoin, proc *process.Process) (err error) {
-+	ctr.rightRowsMatched.Free()
-+	ctr.rightRowsMatched = nil
-+	mp := proc.Mp()
-+	if hashJoin.allocationAccount != nil {
-+		mp, err = mp.WithAccount(
-+			hashJoin.allocationAccount,
-+			mpool.AllocationOwnerHashBuild,
-+			hashJoinAllocationSiteMatchedRows,
-+			mpool.AllocationCapacityClassDefault,
-+		)
-+		if err != nil {
-+			return err
-+		}
-+	}
-+	ctr.rightRowsMatched, err = colexec.NewRowBitmap(ctr.rightRowCnt, mp)
-+	return err
++// postpone moves filter i, which failed at position pos, behind the others if
++// they may drop the row it failed on. An assertion reports its violation as an
++// error and is never postponed.
++func (filter *Filter) postpone(proc *process.Process, pos, i int, err error, bat *batch.Batch, mask *bitmap.Bitmap) bool {
++	static := i - len(filter.ctr.runtimeExecutors)
++	return static >= 0 && !filter.IsAssert &&
++		filter.ctr.retry.Postpone(proc, pos, err, filter.FilterExprs, len(filter.ctr.runtimeExecutors), filter.ctr.allExecutors[i], bat, mask)
 +}
 +
- func (ctr *container) freeRightRowsMatched(proc *process.Process) {
- 	ctr.rightRowsMatched.Free()
- 	ctr.rightRowsMatched = nil
+ // predBitmap returns the filter's scratch bitmap for one predicate's TRUE
+ // rows, owned by the filter's pool; a pool change (a new execution) releases
+ // the old words.
+```
+
+**File**: `pkg/sql/colexec/filter/filter_retry_test.go` (added, +221/-0)
+```diff
+@@ -0,0 +1,221 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package filter
++
++import (
++	"math"
++	"math/rand"
++	"strconv"
++	"testing"
++
++	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
++	"github.com/matrixorigin/matrixone/pkg/testutil"
++	"github.com/matrixorigin/matrixone/pkg/vm"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++	"github.com/stretchr/testify/require"
++)
++
++// big is the largest BIGINT, on which v + 1 overflows.
++const big = math.MaxInt64
++
++func retryTestExprs(t *testing.T, proc *process.Process) (overflowV, overflowW, idNot2, idNot3, idOver9, constant, fixed *plan.Expr) {
++	bigint := types.T_int64.ToType().PlanType()
++	col := func(pos int32) *plan.Expr {
++		return &plan.Expr{Typ: bigint, Expr: &plan.Expr_Col{Col: &plan.ColRef{ColPos: pos}}}
++	}
++	lit := func(v int64) *plan.Expr {
++		return &plan.Expr{Typ: bigint, Expr: &plan.Expr_Lit{Lit: &plan.Literal{Value: &plan.Literal_I64Val{I64Val: v}}}}
++	}
++	overflow := func(arg *plan.Expr) *plan.Expr {
++		return orLikeOperatorBind(t, proc, ">", orLikeOperatorBind(t, proc, "+", arg, lit(1)), lit(0))
++	}
++	return overflow(col(1)), overflow(col(2)), orLikeOperatorBind(t, proc, "<>", col(0), lit(2)),
++		orLikeOperatorBind(t, proc, "<>", col(0), lit(3)), orLikeOperatorBind(t, proc, ">", col(0), lit(9)), overflow(lit(big)),
++		orLikeOperatorBind(t, proc, "<", col(0), orLikeOperatorBind(t, proc, "+", lit(big), lit(1)))
++}
++
++func retryTestBatch(t *testing.T, mp *mpool.MPool, rows [][3]int64) *batch.Batch {
++	bat := batch.NewWithSize(3)
++	for i := range bat.Vecs {
++		bat.Vecs[i] = vector.NewVec(types.T_int64.ToType(), mp)
++		for _, row := range rows {
++			require.NoError(t, vector.AppendFixed(bat.Vecs[i], row[i], false, mp))
++		}
++	}
++	bat.SetRowCount(len(rows))
++	return bat
++}
++
++type retryTestCase struct {
++	name    string
++	filters []*plan.Expr
++	blocks  [][][3]int64
++	want    [][]int64 // the ids kept per block; nil: the query fails
++}
++
++func retryTestCases(t *testing.T, proc *process.Process) []retryTestCase {
++	v, w, not2, not3, over9, constant, fixed := retryTestExprs(t, proc)
++	bad2 := [][3]int64{{1, 1, 1}, {2, big, 1}, {3, 1, 1}, {4, 1, 1}}
++	bad23 := [][3]int64{{1, 1, 1}, {2, big, 1}, {3, 1, big}, {4, 1, 1}}
++	good := [][3]int64{{2, 5, 5}, {5, 5, 5}}
++	return []retryTestCase{
++		{"no row fails", []*plan.Expr{v, not2}, [][][3]int64{good}, [][]int64{{5}}},
++		{"a later filter drops the row", []*plan.Expr{v, not2}, [][][3]int64{bad2, good, bad2}, [][]int64{{1, 3, 4}, {5}, {1, 3, 4}}},
++		{"the last of three drops the row", []*plan.Expr{v, not3, not2}, [][][3]int64{bad2}, [][]int64{{1, 4}}},
++		{"in the middle", []*plan.Expr{not3, v, not2}, [][][3]int64{bad2}, [][]int64{{1, 4}}},
++		{"two filters fail", []*plan.Expr{v, w, not2, not3}, [][][3]int64{bad23, good}, [][]int64{{1, 4}, {5}}},
++		{"no row is left", []*plan.Expr{v, over9}, [][][3]int64{bad2, bad2}, [][]int64{{}, {}}},
++		{"the row passes the others", []*plan.Expr{v, not3}, [][][3]int64{bad2}, nil},
++		{"the others drop nothing", []*plan.Expr{v, over9}, [][][3]int64{{{10, big, 1}}}, nil},
++		{"one of two rows stays", []*plan.Expr{v, w, not2}, [][][3]int64{bad23}, nil},
++		{"alone", []*plan.Expr{v}, [][][3]int64{bad2}, nil},
++		{"a fixed part fails", []*plan.Expr{fixed, not2}, [][][3]int64{{{2, 1, 1}}}, nil},
++		{"no column", []*plan.Expr{constant, not2}, [][][3]int64{bad2}, nil},
++	}
++}
++
++// A filter fails the query only for a row that passes all other filters.
++func TestFilterRetriesFailedFilter(t *testing.T) {
++	for _, selected := range []bool{false, true} {
++		proc := testutil.NewProc(t)
++		for _, tc := range retryTestCases(t, proc) {
++			name := tc.name + map[bool]string{false: ", compacted", true: ", selected"}[selected]
++			t.Run(name, func(t *testing.T) {
++				inputs := make([]*batch.Batch, len(tc.blocks))
++				for i, rows := range tc.blocks {
++					inputs[i] = retryTestBatch(t, proc.Mp(), rows)
++				}
++				arg := &Filter{FilterExprs: tc.filters}
++				// Twice: a second execution starts with the given order again.
++				for range 2 {
++					arg.Children = nil
++					arg.AppendChild(colexec.NewM
+```
+
+**File**: `pkg/sql/colexec/filter/selection.go` (modified, +10/-3)
+```diff
+@@ -50,7 +50,7 @@ func (filter *Filter) SetSelectionOutput(allowed bool) { filter.ctr.selection.ou
+ // is ANDed into the selection bitmap. The result is the input itself, an
+ // empty batch, a selected view (when the parent accepts it) or a compacted
+ // copy.
+-func (filter *Filter) selectionCall(proc *process.Process, input *batch.Batch) (*batch.Batch, error) {
++func (filter *Filter) selectionCall(proc *process.Process, input *batch.Batch) (_ *batch.Batch, err error) {
+ 	analyzer := filter.OpAnalyzer
+ 	s := &filter.ctr.selection
+ 	input.PhysicalView(&s.physical)
+@@ -78,8 +78,11 @@ func (filter *Filter) selectionCall(proc *process.Process, input *batch.Batch) (
+ 	filter.ctr.picks.NewBatch()
+ 	firstInvocation := !filter.ctr.subjectReuseAdmissionDone
+ 	filter.ctr.subjectReuseAdmissionDone = true
+-	for i := range filter.ctr.allExecutors {
+-		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) {
++	order := filter.ctr.retry.Begin(len(filter.ctr.allExecutors))
++	defer filter.ctr.retry.FirstError(&err)
++	for pos := 0; pos < len(order); pos++ {
++		i := order[pos]
++		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) && !filter.ctr.retry.Retried(i) {
+ 			staticIndex := i - len(filter.ctr.runtimeExecutors)
+ 			executor := colexec.ReuseFilterExpressionExecutor(filter.FilterExprs[staticIndex], filter.ctr.executors[staticIndex], physicalRows)
+ 			filter.ctr.executors[staticIndex] = executor
+@@ -93,6 +96,10 @@ func (filter *Filter) selectionCall(proc *process.Process, input *batch.Batch) (
+ 		}
+ 		vec, err := filter.ctr.allExecutors[i].Eval(proc, []*batch.Batch{physical}, mask)
+ 		if err != nil {
++			if filter.postpone(proc, pos, i, err, physical, mask) {
++				pos--
++				continue
++			}
+ 			return nil, err
+ 		}
+ 		if proc.OperatorOutofMemory(int64(vec.Size())) {
+```
+
+**File**: `pkg/sql/colexec/filter/types.go` (modified, +1/-0)
+```diff
+@@ -75,6 +75,7 @@ type container struct {
+ 	buf                       *batch.Batch
+ 	executors                 []colexec.ExpressionExecutor
+ 	picks                     *colexec.ValuePicks // the value picks executors share
++	retry                     colexec.FilterRetry
+ 	runtimeExecutors          []colexec.ExpressionExecutor
+ 	allExecutors              []colexec.ExpressionExecutor // = executors + runtimeExecutor, do not free this executors
+ 	subjectReuseAdmissionDone bool
+```
+
+**File**: `pkg/sql/colexec/filter_retry.go` (added, +203/-0)
+```diff
+@@ -0,0 +1,203 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package colexec
++
++import (
++	"errors"
++	"regexp/syntax"
++	"slices"
++
++	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++)
++
++// FilterRetry is the evaluation order of an operator's filters. The order is
++// the given one until a filter fails on a row's value. That filter then moves
++// behind the others and is evaluated again on the rows they leave. So a single
++// failing filter fails the query only for a row that passes all others. If
++// several fail, each on a row that only another failing one would drop, the
++// query fails, as it does in any order. A failed filter stays behind for the
++// later batches, which likely hold such rows too.
++//
++// If the batch fails after all, its error is the first one (FirstError). Up to
++// there every filter ran in the given order, so the retry changes no error of the
++// first batch that has one.
++//
++// The operator must narrow the batch only after a successful evaluation.
++type FilterRetry struct {
++	order []int
++	// failedAt[i] is the number of rows filter i last failed on in this
++	// batch, or -1.
++	failedAt []int
++	// first is the first error of this batch, set once a filter has failed.
++	first error
++}
++
++// Reset restores the given order, for the operator's next execution.
++func (r *FilterRetry) Reset() { r.order = r.order[:0] }
++
++// Begin starts a batch and returns the order of the n filters. Postpone
++// changes the returned slice.
++func (r *FilterRetry) Begin(n int) []int {
++	if len(r.order) != n {
++		r.order, r.failedAt = slices.Grow(r.order[:0], n)[:n], slices.Grow(r.failedAt[:0], n)[:n]
++		for i := range n {
++			r.order[i], r.failedAt[i] = i, -1
++		}
++	} else if r.first != nil {
++		for i := range r.failedAt {
++			r.failedAt[i] = -1
++		}
++	}
++	r.first = nil
++	return r.order
++}
++
++// FirstError replaces *err, with which the operator ends a batch, by the first
++// error of the batch if a filter was postponed. Begin must have started the batch.
++func (r *FilterRetry) FirstError(err *error) {
++	if *err != nil && r.first != nil {
++		*err = r.first
++	}
++}
++
++// Retried reports whether filter i has failed in this batch.
++func (r *FilterRetry) Retried(i int) bool { return r.failedAt[i] >= 0 }
++
++// Postpone moves the filter at pos, which failed with err on bat's rows (those
++// mask selects), behind the others. It reports whether it did: position pos
++// then holds the next filter to evaluate. If not, the batch fails.
++// exprs are the expressions of the filters from first on.
++func (r *FilterRetry) Postpone(
++	proc *process.Process, pos int, err error, exprs []*plan.Expr, first int,
++	executor ExpressionExecutor, bat *batch.Batch, mask *bitmap.Bitmap,
++) bool {
++	i := r.order[pos]
++	rows := bat.RowCount()
++	if mask != nil {
++		rows = mask.Count()
++	}
++	// Another filter can only help if it has not failed on these rows itself.
++	if r.failedAt[i] == rows || !isRowValueError(err) ||
++		!slices.ContainsFunc(r.order[pos+1:], func(j int) bool { return r.failedAt[j] != rows }) {
++		return false
++	}
++	if reads, again := canEvaluateAgain(exprs[i-first]); !reads || !again {
++		return false
++	}
++	// The filters behind it now run although this one failed. One with an effect
++	// must not: the query may still fail, and the effect would remain.
++	for _, j := range r.order[pos+1:] {
++		if _, again := canEvaluateAgain(exprs[j-first]); !again {
++			return false
++		}
++	}
++	// The failed evaluation may have left warnings with the statement, and the
++	// next one would add them again: see whether it has any.
++	probe := &process.WarningProbe{}
++	child := proc.NewNoContextChildProc(0)
++	child.Ctx = proc.Ctx
++	child.WarningSink = probe
++	if _, again := executor.Eval(child, []*batch.Batch{bat}, mask); !isRowValueError(again) || probe.Warned() ||
++		fixedPartFails(child, exprs[i-first]) {
++		return false
++	}
++	if r.first == nil {
++		r.first = err
++	}
++	r.failedAt[i] = rows
++	copy(r.order[pos:], r.order[pos+1:])
++	r.order[len(r.order)-1] = i
++	return true
++}
++
++// fixedPartFails reports whether a part of expr that reads no column fails, such
++// as an overflow between literals. Such an error is 
+```
+
+**File**: `pkg/sql/colexec/filter_retry_test.go` (added, +206/-0)
+```diff
+@@ -0,0 +1,206 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package colexec
++
++import (
++	"cmp"
++	"math"
++	"regexp"
++	"testing"
++
++	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
++	"github.com/matrixorigin/matrixone/pkg/testutil"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++	"github.com/stretchr/testify/require"
++)
++
++// failingExecutor is a filter that fails with err and may warn.
++type failingExecutor struct {
++	ExpressionExecutor
++	err   error
++	warns bool
++	calls int
++}
++
++func (e *failingExecutor) Eval(proc *process.Process, _ []*batch.Batch, _ *bitmap.Bitmap) (*vector.Vector, error) {
++	e.calls++
++	if e.warns {
++		proc.GetWarningSink().(interface{ AppendWarningCount(uint64) }).AppendWarningCount(1)
++	}
++	return nil, e.err
++}
++
++func retryTestCall(t *testing.T, proc *process.Process, name string, args ...*plan.Expr) *plan.Expr {
++	argTypes := make([]types.Type, len(args))
++	for i, arg := range args {
++		argTypes[i] = types.MustTypeFromPlan(arg.Typ)
++	}
++	f, err := function.GetFunctionByName(proc.Ctx, name, argTypes)
++	require.NoError(t, err)
++	ret := f.GetReturnType()
++	return &plan.Expr{Typ: ret.PlanType(), Expr: &plan.Expr_F{F: &plan.Function{
++		Func: &plan.ObjectRef{Obj: f.GetEncodedOverloadID(), ObjName: name}, Args: args}}}
++}
++
++func TestFilterRetry(t *testing.T) {
++	proc := testutil.NewProc(t)
++	outer := &process.WarningProbe{}
++	proc.WarningSink = outer
++	column := &plan.Expr{Typ: types.T_int64.ToType().PlanType(), Expr: &plan.Expr_Col{Col: &plan.ColRef{}}}
++	rowError := moerr.NewOutOfRangeNoCtx("int", "")
++	rows := func(n int) *batch.Batch {
++		bat := batch.NewWithSize(0)
++		bat.SetRowCount(n)
++		return bat
++	}
++	columns := []*plan.Expr{column, column, column}
++	executor := &failingExecutor{err: rowError}
++	postpone := func(r *FilterRetry, pos, n int) bool {
++		return r.Postpone(proc, pos, rowError, columns, 0, executor, rows(n), nil)
++	}
++
++	t.Run("one filter fails", func(t *testing.T) {
++		var r FilterRetry
++		order := r.Begin(3)
++		require.Equal(t, []int{0, 1, 2}, order)
++		require.True(t, postpone(&r, 0, 10))
++		require.Equal(t, []int{1, 2, 0}, order)
++		require.True(t, r.Retried(0))
++		require.False(t, r.Retried(1))
++		require.False(t, postpone(&r, 2, 5), "no filter is left to drop the row")
++		require.Equal(t, []int{1, 2, 0}, r.Begin(3), "it stays behind for the next batch")
++		require.False(t, r.Retried(0))
++		r.Reset()
++		require.Equal(t, []int{0, 1, 2}, r.Begin(3))
++		require.Equal(t, []int{0, 1}, r.Begin(2))
++	})
++	t.Run("two filters fail", func(t *testing.T) {
++		var r FilterRetry
++		order := r.Begin(3)
++		require.True(t, postpone(&r, 0, 10))
++		require.True(t, postpone(&r, 0, 10))
++		require.Equal(t, []int{2, 0, 1}, order)
++		// Filter 2 dropped rows: 0 fails again, and 1 may drop its row.
++		require.True(t, postpone(&r, 1, 6))
++		require.Equal(t, []int{2, 1, 0}, order)
++		require.False(t, postpone(&r, 1, 6), "all others failed on the same rows")
++	})
++	t.Run("the rest dropped no row", func(t *testing.T) {
++		var r FilterRetry
++		r.Begin(2)
++		require.True(t, postpone(&r, 0, 10))
++		require.False(t, postpone(&r, 1, 10))
++	})
++	t.Run("the first error of a batch", func(t *testing.T) {
++		result := func(r *FilterRetry, err error) error {
++			r.FirstError(&err)
++			return err
++		}
++		later := moerr.NewQueryInterrupted(proc.Ctx)
++		var r FilterRetry
++		r.Begin(2)
++		require.Equal(t, later, result(&r, later), "no filter was postponed")
++		require.True(t, postpone(&r, 0, 10))
++		require.NoError(t, result(&r, nil))
++		require.Equal(t, rowError, result(&r, later))
++		r.Begin(2)
++		require.Equal(t, later, result(&r, later), "another batch")
++		require.True(t, postpone(&r, 0, 10))
++		r.Reset()
++		r.Begin(2)
++		require.Equal(t, later, result(&r, later), "another execution")
++	})
++	t.Run("a mask selects the rows", func(t *testing.T) {
++		mask := &bitmap.Bitmap{}
++		mask.InitWithSize(10, proc.Mp())
++		defer mask.Free()
++		mask.AddRange(0, 4)
++		var r FilterRetry
++		r.Begin(2)
++		require.True(t, r.Postpone(proc, 0, rowError, columns, 0, executor, rows(10), mask))
++		require.Equal(t, 4, r.fail
+```
+
+**File**: `pkg/sql/colexec/table_scan/filter_retry_test.go` (added, +220/-0)
+```diff
+@@ -0,0 +1,220 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package table_scan
++
++import (
++	"math"
++	"math/rand"
++	"strconv"
++	"testing"
++
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/testutil"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++	"github.com/stretchr/testify/require"
++)
++
++// big is the largest BIGINT, on which v + 1 overflows.
++const big = math.MaxInt64
++
++func retryTestExprs(t *testing.T, proc *process.Process) (overflowV, overflowW, idNot2, idNot3, idOver9, constant, fixed *plan.Expr) {
++	bigint := types.T_int64.ToType().PlanType()
++	col := func(pos int32) *plan.Expr {
++		return &plan.Expr{Typ: bigint, Expr: &plan.Expr_Col{Col: &plan.ColRef{ColPos: pos}}}
++	}
++	lit := func(v int64) *plan.Expr {
++		return &plan.Expr{Typ: bigint, Expr: &plan.Expr_Lit{Lit: &plan.Literal{Value: &plan.Literal_I64Val{I64Val: v}}}}
++	}
++	overflow := func(arg *plan.Expr) *plan.Expr {
++		return orLikeOperatorBind(t, proc, ">", orLikeOperatorBind(t, proc, "+", arg, lit(1)), lit(0))
++	}
++	return overflow(col(1)), overflow(col(2)), orLikeOperatorBind(t, proc, "<>", col(0), lit(2)),
++		orLikeOperatorBind(t, proc, "<>", col(0), lit(3)), orLikeOperatorBind(t, proc, ">", col(0), lit(9)), overflow(lit(big)),
++		orLikeOperatorBind(t, proc, "<", col(0), orLikeOperatorBind(t, proc, "+", lit(big), lit(1)))
++}
++
++func retryTestBatch(t *testing.T, mp *mpool.MPool, rows [][3]int64) *batch.Batch {
++	bat := batch.NewWithSize(3)
++	for i := range bat.Vecs {
++		bat.Vecs[i] = vector.NewVec(types.T_int64.ToType(), mp)
++		for _, row := range rows {
++			require.NoError(t, vector.AppendFixed(bat.Vecs[i], row[i], false, mp))
++		}
++	}
++	bat.SetRowCount(len(rows))
++	return bat
++}
++
++type retryTestCase struct {
++	name    string
++	filters []*plan.Expr
++	blocks  [][][3]int64
++	want    [][]int64 // the ids kept per block; nil: the query fails
++}
++
++func retryTestCases(t *testing.T, proc *process.Process) []retryTestCase {
++	v, w, not2, not3, over9, constant, fixed := retryTestExprs(t, proc)
++	bad2 := [][3]int64{{1, 1, 1}, {2, big, 1}, {3, 1, 1}, {4, 1, 1}}
++	bad23 := [][3]int64{{1, 1, 1}, {2, big, 1}, {3, 1, big}, {4, 1, 1}}
++	good := [][3]int64{{2, 5, 5}, {5, 5, 5}}
++	return []retryTestCase{
++		{"no row fails", []*plan.Expr{v, not2}, [][][3]int64{good}, [][]int64{{5}}},
++		{"a later filter drops the row", []*plan.Expr{v, not2}, [][][3]int64{bad2, good, bad2}, [][]int64{{1, 3, 4}, {5}, {1, 3, 4}}},
++		{"the last of three drops the row", []*plan.Expr{v, not3, not2}, [][][3]int64{bad2}, [][]int64{{1, 4}}},
++		{"in the middle", []*plan.Expr{not3, v, not2}, [][][3]int64{bad2}, [][]int64{{1, 4}}},
++		{"two filters fail", []*plan.Expr{v, w, not2, not3}, [][][3]int64{bad23, good}, [][]int64{{1, 4}, {5}}},
++		{"no row is left", []*plan.Expr{v, over9}, [][][3]int64{bad2, bad2}, [][]int64{{}, {}}},
++		{"the row passes the others", []*plan.Expr{v, not3}, [][][3]int64{bad2}, nil},
++		{"the others drop nothing", []*plan.Expr{v, over9}, [][][3]int64{{{10, big, 1}}}, nil},
++		{"one of two rows stays", []*plan.Expr{v, w, not2}, [][][3]int64{bad23}, nil},
++		{"alone", []*plan.Expr{v}, [][][3]int64{bad2}, nil},
++		{"a fixed part fails", []*plan.Expr{fixed, not2}, [][][3]int64{{{2, 1, 1}}}, nil},
++		{"no column", []*plan.Expr{constant, not2}, [][][3]int64{bad2}, nil},
++	}
++}
++
++// A filter fails the query only for a row that passes all other filters, in
++// each way a scan evaluates its filters.
++func TestTableScanRetriesFailedFilter(t *testing.T) {
++	bigint := types.T_int64.ToType().PlanType()
++	for _, mode := range []string{"eager", "late", "select"} {
++		proc := testutil.NewProc(t)
++		for _, tc := range retryTestCases(t, proc) {
++			t.Run(tc.name+", "+mode, func(t *testing.T) {
++				scan := &TableScan{Attrs: []string{"id", "v", "w"}, Types: []plan.Type{bigint, bigint, bigint}, FilterExprs: tc.filters}
++				for range 2 {
++					require.NoError(t, scan.Prepare(proc))
++					for i, rows := range tc.blocks {
++						bat := retryTestBatch(t, scan.mp(proc), rows)
++						var res engine.ReaderFilterResult
++						var err error
++						switch mode {
++						case "eager":
++							_, err = scan.eva
+```
+
+**File**: `pkg/sql/colexec/table_scan/reader_selection.go` (modified, +11/-4)
+```diff
+@@ -38,7 +38,7 @@ func (tableScan *TableScan) selectReaderFilter(proc *process.Process, bat *batch
+ // first partial selection is evaluated only over the surviving rows, gathered
+ // into a private flat batch, and its result is composed back onto the
+ // block's rows with InitDeposit. No row list is built.
+-func (tableScan *TableScan) selectPredicateMask(proc *process.Process, input *batch.Batch, loaded []int) (engine.ReaderFilterResult, error) {
++func (tableScan *TableScan) selectPredicateMask(proc *process.Process, input *batch.Batch, loaded []int) (_ engine.ReaderFilterResult, err error) {
+ 	executors := tableScan.ctr.allFilterExecutors
+ 	first := !tableScan.ctr.subjectReuseAdmissionDone
+ 	tableScan.ctr.subjectReuseAdmissionDone = true
+@@ -74,15 +74,22 @@ func (tableScan *TableScan) selectPredicateMask(proc *process.Process, input *ba
+ 
+ 	current := input
+ 	selected := false
+-	for i := range executors {
+-		if first && i >= len(tableScan.ctr.runtimeFilterExecutors) {
++	order := tableScan.ctr.filterRetry.Begin(len(executors))
++	defer tableScan.ctr.filterRetry.FirstError(&err)
++	for at := 0; at < len(order); at++ {
++		i := order[at]
++		if first && i >= len(tableScan.ctr.runtimeFilterExecutors) && !tableScan.ctr.filterRetry.Retried(i) {
+ 			index := i - len(tableScan.ctr.runtimeFilterExecutors)
+ 			executor := colexec.ReuseFilterExpressionExecutor(tableScan.FilterExprs[index], tableScan.ctr.filterExecutors[index], current.RowCount())
+ 			tableScan.ctr.filterExecutors[index] = executor
+ 			tableScan.ctr.allFilterExecutors[i] = executor
+ 		}
+ 		value, err := executors[i].Eval(proc, []*batch.Batch{current}, nil)
+ 		if err != nil {
++			if tableScan.postponeFilter(proc, at, i, err, current) {
++				at--
++				continue
++			}
+ 			return engine.ReaderFilterResult{}, err
+ 		}
+ 		if !value.GetType().IsBoolean() {
+@@ -135,7 +142,7 @@ func (tableScan *TableScan) selectPredicateMask(proc *process.Process, input *ba
+ 		if keep.IsEmpty() {
+ 			return engine.ReaderFilterResult{Mask: keep}, nil
+ 		}
+-		if i+1 < len(executors) {
++		if at+1 < len(order) {
+ 			// The survivors are gathered from input by keep, so they may be
+ 			// refilled while current still names them: value, the only
+ 			// thing read from current, has been consumed into keep.
+```
+
+---
+
+### Incident Patch 2: `8f00e3d5` (2026-12-23)
+**Commit Message**: fix(sql): reject DECIMAL foreign-key matches across packed lengths (#34473)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+issue #33574
+
+## What this PR does / why we need it:
+
+A non-NULL child `DECIMAL(10,3)` value could reference a `DECIMAL(10,2)`
+parent with the same numeric value. MySQL 8.0.46 rejects that write when
+the declarations have different packed index lengths.
+
+Extend the planner's existing TIME foreign-key check to DECIMAL for
+cross-table child writes, existing-row validation during ALTER, and
+parent UPDATE and DELETE actions. Keep schema creation, scalar DECIMAL
+equality, and the composite-key NULL exemption. Equal packed lengths,
+self-references, and declarations outside MySQL's DECIMAL limits retain
+their existing MatrixOne semantics.
+
+Legacy catalog entries that encode a self-reference with the table ID
+now retain numeric DECIMAL matching for row-level checks. The
+zero-sentinel form continues to use statement-level FK validation.
+
+For `INSERT IGNORE ... ON DUPLICATE KEY UPDATE`, exempt rows with any
+NULL foreign-key component f
+
+**File**: `pkg/sql/colexec/fklookup/membership.go` (modified, +4/-0)
+```diff
+@@ -38,6 +38,7 @@ type Constraint struct {
+ 	OfferedCols           []int32
+ 	ParentKeys, ChildKeys []*plan.Expr
+ 	PointLookup           bool
++	EmptyParent           bool // planner proved that no parent key can match
+ 	// A nil key visits all projected parent rows. A point visit returns at
+ 	// most one nonempty batch after verifying the predicate on visible rows.
+ 	Visit func(*process.Process, *mpool.MPool, *mpool.AllocationAccount, *vector.Vector, func(*batch.Batch) error) error
+@@ -104,6 +105,9 @@ func (p *Membership) Lookup(proc *process.Process, bat *batch.Batch, row int, co
+ 			return true, nil // MATCH SIMPLE
+ 		}
+ 	}
++	if p.EmptyParent {
++		return false, nil // avoid opening the parent or evaluating comparison casts
++	}
+ 	if p.index == nil && p.PointLookup {
+ 		key := bat.Vecs[cols[0]]
+ 		if p.pointKeys == nil {
+```
+
+**File**: `pkg/sql/compile/odku_parent.go` (modified, +8/-6)
+```diff
+@@ -44,21 +44,23 @@ func (c *Compile) compileODKUParents(checks []plan.ODKUForeignKeyCheck) []fklook
+ 		if check.ParentScan == nil {
+ 			continue
+ 		}
+-		emptyParent := slices.ContainsFunc(check.ParentScan.FilterList, plan2.IsFalseExpr)
+-		sourceFactory := c.compileTableSource(check.ParentScan)
+ 		input := make([]int32, len(check.OfferedCols))
+ 		for j, ref := range check.OfferedCols {
+ 			input[j] = ref.ColPos
+ 		}
++		if slices.ContainsFunc(check.ParentScan.FilterList, plan2.IsFalseExpr) {
++			parents = append(parents, fklookup.Constraint{
++				Index: i, Cols: check.ColIdxList, OfferedCols: input, EmptyParent: true,
++			})
++			continue
++		}
++		sourceFactory := c.compileTableSource(check.ParentScan)
+ 		parents = append(parents, fklookup.Constraint{
+ 			Index: i, Cols: check.ColIdxList,
+ 			OfferedCols: input,
+ 			ParentKeys:  check.ParentKeys, ChildKeys: check.ChildKeys,
+-			PointLookup: !emptyParent && canProbeODKUParentKey(check),
++			PointLookup: canProbeODKUParentKey(check),
+ 			Visit: func(proc *process.Process, mp *mpool.MPool, account *mpool.AllocationAccount, key *vector.Vector, visit func(*batch.Batch) error) (err error) {
+-				if emptyParent {
+-					return nil
+-				}
+ 				var filter *plan.Expr
+ 				if key != nil {
+ 					filter, err = readutil.ConstructInExpr(proc.Ctx, check.ParentScan.TableDef.Cols[0].Name, key)
+```
+
+**File**: `pkg/sql/plan/bind_insert.go` (modified, +3/-3)
+```diff
+@@ -2379,7 +2379,7 @@ func (builder *QueryBuilder) appendModernChildFkMarkOks(
+ 					return 0, nil, moerr.NewInternalErrorf(builder.GetContext(),
+ 						"foreign-key parent column %s not found", referencedNames[i])
+ 				}
+-				if !foreignKeyTimeTypesCanMatch(declaredChildType, parentCol.Typ) {
++				if !foreignKeyTypesCanMatch(declaredChildType, parentCol.Typ, fk.ForeignTbl == tableDef.TblId) {
+ 					// No parent key can match. Keep row validation without
+ 					// casting or locking a key that cannot reference a parent.
+ 					continue lockFK
+@@ -2548,7 +2548,7 @@ func (builder *QueryBuilder) appendModernChildFkMarkOks(
+ 			}
+ 			parentPos := parentColId2Pos[fk.ForeignCols[k]]
+ 			parentTyp := parentTableDef.Cols[parentPos].Typ
+-			canMatch = canMatch && foreignKeyTimeTypesCanMatch(childDef.Typ, parentTyp)
++			canMatch = canMatch && foreignKeyTypesCanMatch(childDef.Typ, parentTyp, fk.ForeignTbl == tableDef.TblId)
+ 
+ 			childExpr := &plan.Expr{Typ: childTyp, Expr: &plan.Expr_Col{Col: &plan.ColRef{RelPos: selectTag, ColPos: int32(childPos)}}}
+ 			// Under statement IGNORE a NULL in this column never reaches the write:
+@@ -2762,7 +2762,7 @@ func (builder *QueryBuilder) bindODKUForeignKey(bindCtx *BindContext, child *pla
+ 		col := parent.Cols[idx]
+ 		projection.Cols = append(projection.Cols, col)
+ 		childPos := check.ColIdxList[i]
+-		if !foreignKeyTimeTypesCanMatch(child.Cols[childPos].Typ, col.Typ) {
++		if !foreignKeyTypesCanMatch(child.Cols[childPos].Typ, col.Typ, fk.ForeignTbl == child.TblId) {
+ 			check.ParentScan.FilterList = []*plan.Expr{MakeFalseExpr()}
+ 		}
+ 		equal, err := BindFuncExprImplByPlanExpr(builder.GetContext(), "=", []*plan.Expr{
+```
+
+**File**: `pkg/sql/plan/build_delete_fk.go` (modified, +2/-2)
+```diff
+@@ -1024,7 +1024,7 @@ func buildGeneratedFkSharedLockTarget(
+ 			return nil, nil, nil, plan.Type{}, false, false, moerr.NewInternalErrorf(
+ 				builder.GetContext(), "missing foreign-key column for %s", fk.Name)
+ 		}
+-		if !isSelfRef && !foreignKeyTimeTypesCanMatch(cCol.Typ, pCol.Typ) {
++		if !foreignKeyTypesCanMatch(cCol.Typ, pCol.Typ, isSelfRef) {
+ 			return nil, nil, nil, plan.Type{}, false, false, nil
+ 		}
+ 		referencedNames[i] = pCol.Name
+@@ -1465,7 +1465,7 @@ func appendRecomputedGeneratedParentFkCheck(
+ 				lExpr := GetColExpr(cCol.Typ, leftRelPos, posByID[childColID])
+ 				rExpr := GetColExpr(pCol.Typ, rightKeyRelPos, int32(i))
+ 				lExpr.GetCol().Name, rExpr.GetCol().Name = cCol.Name, pCol.Name
+-				if !isSelfRef && !foreignKeyTimeTypesCanMatch(cCol.Typ, pCol.Typ) {
++				if !foreignKeyTypesCanMatch(cCol.Typ, pCol.Typ, isSelfRef) {
+ 					joinConds[i] = MakeFalseExpr()
+ 					continue
+ 				}
+```
+
+**File**: `pkg/sql/plan/build_dml_util.go` (modified, +1/-1)
+```diff
+@@ -3516,7 +3516,7 @@ func appendJoinNodeForParentFkCheck(builder *QueryBuilder, bindCtx *BindContext,
+ 
+ 				parentColumnName := col.Name
+ 				childColumnName := id2name[fk.Cols[fkIdx]]
+-				if !foreignKeyTimeTypesCanMatch(typMap[childColumnName], col.Typ) {
++				if !foreignKeyTypesCanMatch(typMap[childColumnName], col.Typ, fk.ForeignTbl == tableDef.TblId) {
+ 					parentFilters = []*plan.Expr{MakeFalseExpr()}
+ 				}
+ 
+```
+
+**File**: `pkg/sql/plan/build_test.go` (modified, +39/-0)
+```diff
+@@ -8767,6 +8767,45 @@ func TestChildInsertLockKeyUsesParentDecimalType(t *testing.T) {
+ 	t.Fatal("decimal parent shared lock not found")
+ }
+ 
++func TestInsertDecimalSelfForeignKeyCatalogEncodings(t *testing.T) {
++	for _, encoding := range []string{"zero_sentinel", "physical_table_id", "external_table_id"} {
++		t.Run(encoding, func(t *testing.T) {
++			mock := NewMockOptimizer(true, newPlanTestProcess(t))
++			table := mock.ctxt.tables["replace_fk_c"]
++			table.Cols[0].Typ = plan.Type{Id: int32(types.T_decimal64), Width: 10, Scale: 2}
++			table.Cols[1].Typ = plan.Type{Id: int32(types.T_decimal64), Width: 10, Scale: 3}
++			fk := DeepCopyFkey(table.Fkeys[0])
++			switch encoding {
++			case "zero_sentinel":
++				fk.ForeignTbl = 0
++			case "physical_table_id":
++				fk.ForeignTbl = table.TblId
++			case "external_table_id":
++				mock.ctxt.tables["replace_fk_p"].Cols[0].Typ = table.Cols[0].Typ
++			}
++			table.Fkeys = []*plan.ForeignKeyDef{fk}
++
++			pl, err := runOneStmt(mock, t, "INSERT INTO replace_fk_c VALUES (2.00, 1.000)")
++			require.NoError(t, err)
++			query := pl.GetQuery()
++			parentLookup := slices.ContainsFunc(query.Nodes, func(node *plan.Node) bool {
++				return node.NodeType == plan.Node_JOIN && node.JoinType == plan.Node_MARK
++			})
++			assert.Equal(t, encoding == "physical_table_id", parentLookup, "row-level FK parent lookup")
++			if encoding == "zero_sentinel" {
++				require.NotEmpty(t, query.DetectSqls)
++				require.Contains(t, query.DetectSqls[0], "except select distinct")
++			} else {
++				require.Empty(t, query.DetectSqls)
++				builder := NewQueryBuilder(plan.Query_INSERT, mock.CurrentContext(), false, true)
++				check, err := builder.bindODKUForeignKey(NewBindContext(builder, nil), table, fk, 0, nil, true)
++				require.NoError(t, err)
++				require.Equal(t, encoding == "external_table_id", slices.ContainsFunc(check.ParentScan.FilterList, IsFalseExpr))
++			}
++		})
++	}
++}
++
+ func TestChildInsertChainsMultipleForeignKeyLocks(t *testing.T) {
+ 	mock := NewMockOptimizer(true, newPlanTestProcess(t))
+ 	child := mock.ctxt.tables["replace_fk_c"]
+```
+
+**File**: `pkg/sql/plan/build_util.go` (modified, +45/-20)
+```diff
+@@ -3661,17 +3661,41 @@ func makeForeignKeyLockExpr(ctx context.Context, child *Expr, parent plan.Type,
+ 	return expr, false, err
+ }
+ 
+-// InnoDB matches TIME foreign keys using the packed index value, which has
+-// zero, one, two or three fractional bytes for precisions 0, 1–2, 3–4 and 5–6.
+-// Different lengths cannot match. Within a length, the encoding represents
+-// the same value on both sides and the ordinary TIME comparison suffices.
+-func foreignKeyTimeTypesCanMatch(child, parent plan.Type) bool {
+-	return child.Id != int32(types.T_time) || parent.Id != int32(types.T_time) ||
+-		(child.Scale+1)/2 == (parent.Scale+1)/2
++// InnoDB compares packed index values in foreign key lookups. TIME and
++// cross-table DECIMAL keys with different packed lengths cannot match.
++func foreignKeyTypesCanMatch(child, parent plan.Type, selfReference bool) bool {
++	if child.Id != parent.Id {
++		return true
++	}
++	if selfReference {
++		return true
++	}
++	oid := types.T(child.Id)
++	if oid == types.T_time {
++		// Precisions 0, 1–2, 3–4 and 5–6 use 0, 1, 2 and 3 fractional bytes.
++		return (child.Scale+1)/2 == (parent.Scale+1)/2
++	}
++	// Legacy self FKs can reach row-level validation with the physical table ID.
++	// Keep the existing numeric DECIMAL comparison for those checks.
++	if !oid.IsDecimal() || child.Width == parent.Width && child.Scale == parent.Scale {
++		return true
++	}
++	childBytes, parentBytes := mysqlDecimalPackedBytes(child), mysqlDecimalPackedBytes(parent)
++	return childBytes == 0 || parentBytes == 0 || childBytes == parentBytes
++}
++
++// mysqlDecimalPackedBytes returns zero for declarations outside MySQL's range.
++// The integer and fractional parts are each packed in nine-digit groups.
++func mysqlDecimalPackedBytes(typ plan.Type) int32 {
++	if typ.Width < 1 || typ.Width > 65 || typ.Scale < 0 || typ.Scale > 30 || typ.Scale > typ.Width {
++		return 0
++	}
++	integerDigits := typ.Width - typ.Scale
++	return 4*(integerDigits/9+typ.Scale/9) + (integerDigits%9+1)/2 + (typ.Scale%9+1)/2
+ }
+ 
+-// A cross-table FK with different packed TIME widths cannot identify any
+-// child rows for a parent action. Self references retain their existing rules.
++// An external FK whose packed lengths differ cannot identify any child rows
++// for a parent action. Self references retain their existing rules.
+ func foreignKeyReferencesMatchableParent(fk *plan.ForeignKeyDef, child, parent *plan.TableDef) bool {
+ 	if child.TblId == parent.TblId {
+ 		return fk.ForeignTbl == 0 || fk.ForeignTbl == parent.TblId
+@@ -3680,16 +3704,17 @@ func foreignKeyReferencesMatchableParent(fk *plan.ForeignKeyDef, child, parent *
+ 		return false
+ 	}
+ 	for i, id := range fk.Cols {
+-		for _, col := range child.Cols {
+-			if col.ColId != id || col.Typ.Id != int32(types.T_time) {
+-				continue
+-			}
+-			for _, refCol := range parent.Cols {
+-				if refCol.ColId == fk.ForeignCols[i] && !foreignKeyTimeTypesCanMatch(col.Typ, refCol.Typ) {
+-					return false
+-				}
+-			}
+-			break
++		col := FindColumnByColId(child.Cols, id)
++		if col == nil {
++			continue
++		}
++		oid := types.T(col.Typ.Id)
++		if oid != types.T_time && !oid.IsDecimal() {
++			continue
++		}
++		refCol := FindColumnByColId(parent.Cols, fk.ForeignCols[i])
++		if refCol != nil && !foreignKeyTypesCanMatch(col.Typ, refCol.Typ, false) {
++			return false
+ 		}
+ 	}
+ 	return true
+@@ -3743,7 +3768,7 @@ func genSqlForCheckFKConstraints(ctx context.Context,
+ 		for i, childID := range fkey.Cols {
+ 			child := FindColumnByColId(colsOfChild, childID)
+ 			parent := FindColumnByColId(colsOfParent, fkey.ForeignCols[i])
+-			if !foreignKeyTimeTypesCanMatch(child.Typ, parent.Typ) {
++			if !foreignKeyTypesCanMatch(child.Typ, parent.Typ, false) {
+ 				// A composite foreign key with any NULL is exempt under MATCH SIMPLE.
+ 				return fmt.Sprintf("select count(*) = 0 from %s %s", childTableClause, where), nil
+ 			}
+```
+
+**File**: `pkg/sql/plan/build_util_test.go` (modified, +61/-0)
+```diff
+@@ -2115,3 +2115,64 @@ func TestExternalRoutineTypeRejectsUnrepresentableDecimalAttributes(t *testing.T
+ 		})
+ 	}
+ }
++
++func TestMySQLDecimalPackedBytes(t *testing.T) {
++	tests := []struct {
++		name         string
++		width, scale int32
++		bytes        int32
++	}{
++		{"eight_integer_digits", 8, 0, 4},
++		{"nine_integer_digits", 9, 0, 4},
++		{"ten_integer_digits", 10, 0, 5},
++		{"eight_fractional_digits", 8, 8, 4},
++		{"nine_fractional_digits", 9, 9, 4},
++		{"ten_fractional_digits", 10, 10, 5},
++		{"separate_integer_and_fractional_groups", 18, 8, 9},
++		{"maximum_precision", 65, 0, 29},
++		{"maximum_precision_and_scale", 65, 30, 30},
++		{"precision_above_limit", 66, 0, 0},
++		{"scale_above_limit", 65, 31, 0},
++		{"scale_above_precision", 8, 9, 0},
++		{"zero_precision", 0, 0, 0},
++		{"negative_scale", 9, -1, 0},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			typ := plan.Type{Id: int32(types.T_decimal256), Width: tt.width, Scale: tt.scale}
++			require.Equal(t, tt.bytes, mysqlDecimalPackedBytes(typ))
++		})
++	}
++}
++
++func TestForeignKeyDecimalTypesCanMatch(t *testing.T) {
++	decimal := func(width, scale int32) plan.Type {
++		return plan.Type{Id: int32(types.T_decimal256), Width: width, Scale: scale}
++	}
++	tests := []struct {
++		name          string
++		child, parent plan.Type
++		canMatch      bool
++	}{
++		{"same_declaration", decimal(65, 30), decimal(65, 30), true},
++		{"same_length", decimal(62, 0), decimal(63, 0), true},
++		{"different_length", decimal(65, 0), decimal(65, 30), false},
++		{"different_precision", decimal(63, 30), decimal(65, 30), false},
++		{"precision_fallback", decimal(66, 0), decimal(65, 30), true},
++		{"scale_fallback", decimal(65, 31), decimal(65, 30), true},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			require.Equal(t, tt.canMatch, foreignKeyTypesCanMatch(tt.child, tt.parent, false))
++			require.Equal(t, tt.canMatch, foreignKeyTypesCanMatch(tt.parent, tt.child, false))
++		})
++	}
++}
++
++func TestForeignKeySelfReferenceCanMatchDifferentPackedWidths(t *testing.T) {
++	child := plan.Type{Id: int32(types.T_time), Scale: 3}
++	parent := plan.Type{Id: int32(types.T_time), Scale: 0}
++
++	require.True(t, foreignKeyTypesCanMatch(child, parent, true))
++	require.False(t, foreignKeyTypesCanMatch(child, parent, false))
++}
+```
+
+---
+
+### Incident Patch 3: `e038b8dd` (2026-12-23)
+**Commit Message**: fix(plan): resolve mixed JSON results in IFNULL, IF and CASE (#35864)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+issue #31544
+
+## What this PR does / why we need it:
+
+In MySQL mode, `IFNULL(JSON_EXTRACT(doc, '$.a'), 'x')` failed during type resolution even when the path existed. The binder lowers `IFNULL` to `CASE`, so the planner must resolve the JSON value and the fallback before it can select a branch.
+
+Share the existing `COALESCE` result-type rules with `IF` and `CASE`. JSON mixed with character or numeric values uses unbounded `TEXT`. JSON with only JSON or untyped NULL peers stays JSON. Binary peers still produce an error. Condition evaluation and native-mode rules are unchanged.
+
+QA required: yes
+
+Please verify the user-visible SQL results in MySQL mode after merge. A JSON null should render as `null`, a present number as `7`, and a missing path should select `x`. The reported JSON-null condition already returned `n` on the target base and remains covered as a control.
+
+### Validation
+
+- On base `1ecfdd9d822e`, all three reported `IFN
+
+**File**: `pkg/sql/plan/function/func_binary.go` (modified, +17/-10)
+```diff
+@@ -1303,9 +1303,10 @@ func coalesceBinaryStringReturnType(resultOID types.T, parameters []types.Type)
+ 	return resultOID.ToType()
+ }
+ 
+-// coalesceJSONResult must run before the generic string-numeric rule. It scans
+-// every branch so a numeric argument cannot hide a bounded or binary JSON cast.
+-func coalesceJSONResult(overloads []overload, inputs []types.Type) (checkResult, bool) {
++// conditionalJSONType checks all value branches before the generic string/numeric
++// rule can select a bounded VARCHAR or hide a binary peer. JSON with only JSON
++// or untyped NULL peers stays on the ordinary JSON resolution path.
++func conditionalJSONType(inputs []types.Type) (target types.Type, handled, valid bool) {
+ 	hasJSON := false
+ 	hasCharacter := false
+ 	hasNumeric := false
+@@ -1328,19 +1329,25 @@ func coalesceJSONResult(overloads []overload, inputs []types.Type) (checkResult,
+ 		}
+ 	}
+ 	if !hasJSON {
+-		return checkResult{}, false
++		return types.Type{}, false, true
+ 	}
+ 	if hasBinary {
+-		return newCheckResultWithFailure(failedFunctionParametersWrong), true
++		return types.Type{}, true, false
+ 	}
+-	if hasOther && !hasNumeric {
+-		return checkResult{}, false
++	if !hasNumeric && (hasOther || !hasCharacter) {
++		return types.Type{}, false, true
+ 	}
+-	if !hasCharacter && !hasNumeric {
++	return commonConditionalStringType(types.T_text.ToType(), inputs), true, true
++}
++
++func coalesceJSONResult(overloads []overload, inputs []types.Type) (checkResult, bool) {
++	target, handled, valid := conditionalJSONType(inputs)
++	if !handled {
+ 		return checkResult{}, false
+ 	}
+-
+-	target := commonConditionalStringType(types.T_text.ToType(), inputs)
++	if !valid {
++		return newCheckResultWithFailure(failedFunctionParametersWrong), true
++	}
+ 	for i, over := range overloads {
+ 		if len(over.args) != 1 || over.args[0] != target.Oid {
+ 			continue
+```
+
+**File**: `pkg/sql/plan/function/operatorSet.go` (modified, +20/-0)
+```diff
+@@ -923,6 +923,20 @@ func caseCheckTypes(_ []overload, inputs []types.Type) checkResult {
+ 			return newCheckResultWithCast(0, finalTypes)
+ 		}
+ 
++		if retType, handled, valid := conditionalJSONType(source); handled {
++			if !valid {
++				return newCheckResultWithFailure(failedFunctionParametersWrong)
++			}
++			finalTypes := make([]types.Type, l)
++			for i := range finalTypes {
++				if isValue(i) {
++					finalTypes[i] = retType
++				} else {
++					finalTypes[i] = caseConditionFinalType(inputs, i)
++				}
++			}
++			return newCheckResultWithCast(0, finalTypes)
++		}
+ 		if retType, ok := binaryStringCommonType(source); ok {
+ 			finalTypes := make([]types.Type, len(inputs))
+ 			for i := range finalTypes {
+@@ -1399,6 +1413,12 @@ func iffCheckTypes(_ []overload, inputs []types.Type) checkResult {
+ 				return newCheckResultWithCast(0, finalTypes)
+ 			}
+ 		}
++		if retType, handled, valid := conditionalJSONType(source); handled {
++			if !valid {
++				return newCheckResultWithFailure(failedFunctionParametersWrong)
++			}
++			return newCheckResultWithCast(0, []types.Type{conditionType, retType, retType})
++		}
+ 		if retType, ok := binaryStringCommonType(source); ok {
+ 			return newCheckResultWithCast(0, []types.Type{conditionType, retType, retType})
+ 		}
+```
+
+**File**: `pkg/sql/plan/function/operatorSet_test.go` (modified, +55/-0)
+```diff
+@@ -2600,6 +2600,61 @@ func TestCoalesceBoundedStringBranchesKeepTheirDomain(t *testing.T) {
+ 	}
+ }
+ 
++func TestConditionalJSONResultBranches(t *testing.T) {
++	ctx := context.Background()
++	j, b, n := types.T_json.ToType(), types.T_bool.ToType(), types.T_int64.ToType()
++	v, null := types.New(types.T_varchar, 1, 0), types.T_any.ToType()
++
++	for _, tt := range []struct {
++		name   string
++		fn     string
++		inputs []types.Type
++		want   []types.T
++	}{
++		{"ifnull lowering", "case", []types.Type{b, v, j}, []types.T{types.T_bool, types.T_text, types.T_text}},
++		{"if JSON condition", "if", []types.Type{j, j, v}, []types.T{types.T_json, types.T_text, types.T_text}},
++		{"if null condition", "if", []types.Type{null, types.T_char.ToType(), j}, []types.T{types.T_bool, types.T_text, types.T_text}},
++		{"if numeric peer", "if", []types.Type{n, j, n}, []types.T{types.T_int64, types.T_text, types.T_text}},
++		{"case without else", "case", []types.Type{n, j, j, types.T_text.ToType()}, []types.T{types.T_bool, types.T_text, types.T_json, types.T_text}},
++		{"late JSON after numeric", "case", []types.Type{b, v, b, n, b, null, j}, []types.T{types.T_bool, types.T_text, types.T_bool, types.T_text, types.T_bool, types.T_text, types.T_text}},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			res, err := GetFunctionByName(ctx, tt.fn, tt.inputs)
++			require.NoError(t, err)
++			require.Equal(t, types.T_text, res.GetReturnType().Oid)
++			require.Zero(t, res.GetReturnType().Width)
++			casts, ok := res.ShouldDoImplicitTypeCast()
++			require.True(t, ok)
++			require.Len(t, casts, len(tt.want))
++			for i, oid := range tt.want {
++				require.Equal(t, oid, casts[i].Oid)
++				if oid == types.T_text {
++					require.Zero(t, casts[i].Width)
++				}
++			}
++		})
++	}
++
++	for _, fn := range []string{"case", "if"} {
++		for _, peer := range []types.Type{j, null} {
++			res, err := GetFunctionByName(ctx, fn, []types.Type{b, j, peer})
++			require.NoError(t, err)
++			require.Equal(t, types.T_json, res.GetReturnType().Oid)
++		}
++		for _, binary := range []types.T{types.T_binary, types.T_varbinary, types.T_blob} {
++			_, err := GetFunctionByName(ctx, fn, []types.Type{b, j, binary.ToType()})
++			require.Error(t, err)
++		}
++		native := WithMySQLConditionalBooleanContracts(ctx, false)
++		_, err := GetFunctionByName(native, fn, []types.Type{b, v, j})
++		require.Error(t, err)
++	}
++	for _, binary := range []types.T{types.T_binary, types.T_varbinary, types.T_blob} {
++		_, err := GetFunctionByName(ctx, "case", []types.Type{b, n, b, binary.ToType(), j})
++		require.Error(t, err)
++	}
++}
++
+ func Test_CoalesceCheck_JSONCharacterResolution(t *testing.T) {
+ 	proc := testutil.NewProcess(t)
+ 
+```
+
+**File**: `test/distributed/cases/function/conditional_json_branch.result` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++select ifnull(json_extract('{"a":null}', '$.a'), 'x') as json_null, ifnull(json_extract('{"a":7}', '$.a'), 'x') as present_value, ifnull(json_extract('{"a":1}', '$.zz'), 'x') as missing_value, if(json_extract('{"a":null}', '$.a'), 'y', 'n') as truth_value;
++json_null    present_value    missing_value    truth_value
++null    7    x    n
++select coalesce(json_extract('{"a":null}', '$.a'), 'x') as coalesced, nullif(json_extract('{"a":null}', '$.a'), 'x') as compared, ifnull(null, 'x') as sql_null, ifnull('n', 'x') as plain_text;
++coalesced    compared    sql_null    plain_text
++null    null    x    n
++drop database if exists issue31544_json_branches;
++create database issue31544_json_branches;
++use issue31544_json_branches;
++create table docs (id int primary key, doc json);
++insert into docs values (1, '{"a":null}'), (2, '{"a":7}'), (3, '{}'), (4, null), (5, '{"a":"abc"}');
++select id, ifnull(json_extract(doc, '$.a'), 'x') as val, ifnull(json_extract(doc, '$.a'), 'x') is null as is_sql_null from docs order by id;
++id    val    is_sql_null
++1    null    0
++2    7    0
++3    x    0
++4    x    0
++5    abc    0
++select id, if(id = 2, json_extract(doc, '$.a'), 'x') as picked, case when id = 1 then 'x' when id = 2 then 0 else json_extract(doc, '$.a') end as mixed from docs order by id;
++id    picked    mixed
++1    x    x
++2    7    0
++3    x    null
++4    x    null
++5    x    abc
++select length(ifnull(cast(json_quote(repeat('a', 66560)) as json), 'x')) as json_bytes;
++json_bytes
++66560
++select if(true, cast('7' as json), cast('x' as binary(1)));
++invalid argument function if, bad value [BOOL JSON BINARY]
++select case when true then cast('7' as json) when false then 0 else cast('x' as binary(1)) end;
++invalid argument operator case, bad value [BOOL JSON BOOL BIGINT BINARY]
++drop database issue31544_json_branches;
+```
+
+**File**: `test/distributed/cases/function/conditional_json_branch.sql` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++-- Issue #31544. JSON null is a value, while a missing path is SQL NULL.
++select ifnull(json_extract('{"a":null}', '$.a'), 'x') as json_null, ifnull(json_extract('{"a":7}', '$.a'), 'x') as present_value, ifnull(json_extract('{"a":1}', '$.zz'), 'x') as missing_value, if(json_extract('{"a":null}', '$.a'), 'y', 'n') as truth_value;
++select coalesce(json_extract('{"a":null}', '$.a'), 'x') as coalesced, nullif(json_extract('{"a":null}', '$.a'), 'x') as compared, ifnull(null, 'x') as sql_null, ifnull('n', 'x') as plain_text;
++
++drop database if exists issue31544_json_branches;
++create database issue31544_json_branches;
++use issue31544_json_branches;
++create table docs (id int primary key, doc json);
++insert into docs values (1, '{"a":null}'), (2, '{"a":7}'), (3, '{}'), (4, null), (5, '{"a":"abc"}');
++select id, ifnull(json_extract(doc, '$.a'), 'x') as val, ifnull(json_extract(doc, '$.a'), 'x') is null as is_sql_null from docs order by id;
++select id, if(id = 2, json_extract(doc, '$.a'), 'x') as picked, case when id = 1 then 'x' when id = 2 then 0 else json_extract(doc, '$.a') end as mixed from docs order by id;
++-- Implicit JSON-to-text casts return the unquoted payload, even above 64 KiB.
++select length(ifnull(cast(json_quote(repeat('a', 66560)) as json), 'x')) as json_bytes;
++select if(true, cast('7' as json), cast('x' as binary(1)));
++select case when true then cast('7' as json) when false then 0 else cast('x' as binary(1)) end;
++drop database issue31544_json_branches;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35399** (2026-12-21): perf: evaluate on the dictionary where the consumer reads DICT natively, and expand dense DICT selections faster (TPC-H Q1 -18%) (@fengttt)
-- **PR #35396** (2026-12-21): docs: keep the MatrixOne quickstart hostname stable across Compose recreations (@MatrixAdventurer)
-- **PR #35393** (2026-12-21): test(issues): wait for cross-CN catalog replay in the query publication lock test (@XuPeng-SH)
-- **PR #35387** (2026-12-21): fix(hashjoin): count matched build rows against the statement's memory (@zuyu)
-- **PR #35385** (2026-12-21): fix(proxy): close the admitted client socket only once (@aptend)
-- **PR #35384** (2026-12-21): perf(mergecte): deduplicate keys of several integers without strings (@zuyu)
+- **PR #35886** (2026-12-23): disttae: avoid scanning unrelated CN statistics on logtail unsubscribe [4.2-dev] (@LeftHandCold)
+- **PR #35878** (2026-12-23): [4.2-dev] test(iscp): wait for each async IVFFLAT index before checking top-k results (@VioletQwQ-0)
+- **PR #35876** (2026-12-24): sql: support JSON_MEMBER_OF, JSON_GROUP_ARRAY and JSON_GROUP_OBJECT aliases (@VioletQwQ-0)
+- **PR #35867** (2026-12-23): fix(fulltext): prevent stale matches after early updates to async clones (@VioletQwQ-0)
+- **PR #35864** (2026-12-23): fix(plan): resolve mixed JSON results in IFNULL, IF and CASE (@VioletQwQ-0)
+- **PR #35862** (2026-12-23): docs: explain FULLTEXT and FULLTEXT2 relevance scoring and session settings (@VioletQwQ-0)
 
 ---
 
@@ -3389,63 +3796,52 @@ bitmap always pass the bitmap sync before they stop. A
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. proxy): close the admitted client socket only once
+## X. sql): prevent a filter from failing on rows that other filters drop
 
 **RULE**:
-When implementing operations in `pkg/proxy/client_close_logging_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sql/colexec/filter/filter.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21d2402a`: proxy): close the admitted client socket only once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c1422a3`: sql): prevent a filter from failing on rows that other filters drop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/proxy/client_close_logging_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sql/colexec/filter/filter.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync"
+	filter.ctr.retry.Reset()
+func (filter *Filter) Call(proc *process.Process) (_ vm.CallResult, err error) {
+	order := filter.ctr.retry.Begin(len(filter.ctr.allExecutors))
+	defer filter.ctr.retry.FirstError(&err)
+	for pos := 0; pos < len(order); pos++ {
+		i := order[pos]
+		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) && !filter.ctr.retry.Retried(i) {
+			if filter.postpone(proc, pos, i, err, filterBat, nil) {
+				pos--
+				continue
+			}
+// postpone moves filter i, which failed at position pos, behind the others if
+// they may drop the row it failed on. An assertion reports its violation as an
+// error and is never postponed.
+func (filter *Filter) postpone(proc *process.Process, pos, i int, err error, bat *batch.Batch, mask *bitmap.Bitmap) bool {
+	static := i - len(filter.ctr.runtimeExecutors)
+	return static >= 0 && !filter.IsAssert &&
+		filter.ctr.retry.Postpone(proc, pos, err, filter.FilterExprs, len(filter.ctr.runtimeExecutors), filter.ctr.allExecutors[i], bat, mask)
+}
 
-func TestConnectionAdmissionConnCloseOnce(t *testing.T) {
-	t.Run("unexpected first close remains visible", func(t *testing.T) {
-		local, peer := net.Pipe()
-		defer peer.Close()
-		closeErr := errors.New("injected admission transport close failure")
-		raw := &scriptedClientCloseConn{Conn: local, failAt: 1, err: closeErr}
-		limiter := newConnectionLimiter(1, 1)
-		lease, ok := limiter.acquire()
-		require.True(t, ok)
-		require.True(t, lease.bindTenant("tenant-a"))
-		conn := &connectionAdmissionConn{Conn: raw, lease: lease}
-
-		require.ErrorIs(t, conn.Close(), closeErr)
-		require.NoError(t, conn.Close())
-		require.Equal(t, int32(1), raw.closes.Load())
-		require.Equal(t, 0, limiter.total)
-		require.Empty(t, limiter.byTenant)
-	})
-
-	t.Run("concurrent closes execute transport close once", func(t *testing.T) {
-		const closerCount = 16
-		local, peer := net.Pipe()
-		defer peer.Close()
-		closeErr := errors.New("injected concurrent transport close failure")
-		raw := &scriptedClientCloseConn{Conn: local, failAt: 1, err: closeErr}
-		limiter := newConnectionLimiter(1, 1)
-		lease, ok := limiter.acquire()
-		require.True(t, ok)
-		conn := &connectionAdmissionConn{Conn: raw, lease: lease}
-
-		star
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+func (filter *Filter) Call(proc *process.Process) (vm.CallResult, error) {
+	for i := range filter.ctr.allExecutors {
+		if firstInvocation && !filter.OwnsConstantCastWarnings && i >= len(filter.ctr.runtimeExecutors) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21d2402a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c1422a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
