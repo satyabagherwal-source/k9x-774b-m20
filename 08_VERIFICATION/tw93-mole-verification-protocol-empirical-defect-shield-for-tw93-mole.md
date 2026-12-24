@@ -4,22 +4,22 @@
 {
   "source_repository": "tw93/Mole",
   "source_url": "https://github.com/tw93/Mole",
-  "source_version": "659bfd3d",
+  "source_version": "2b025016",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-21T02:37:50.896Z",
+  "timestamp": "2026-12-24T23:03:31.764Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tw93-mole",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `659bfd3d`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-21T02:37:50.896Z`  
+> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `2b025016`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-24T23:03:31.764Z`  
 > **Learning ID**: `learn-github-tw93-mole`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tw93/Mole` (Commit: `659bfd3d`)
+- **Target Repository**: `tw93/Mole` (Commit: `2b025016`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T02:37:48.713Z  
+> **Harvest Timestamp**: 2026-12-24T23:03:29.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 78617 stars
+- **Stars / Engagement**: 78994 stars
 
 ---
 
@@ -55,6 +55,7 @@ PROVENANCE_END -->
 package main
 
 import (
+	"bytes"
 	"container/heap"
 	"context"
 	"encoding/gob"
@@ -336,7 +337,7 @@ func updateOverviewSnapshots(update func() bool) error {
 	if err != nil {
 		return err
 	}
-	lock, err := os.OpenFile(storePath+".lock", os.O_CREATE|os.O_RDWR, 0
+	lock, err := os.OpenFile(storePath+".lock", os.O_CREATE|os.
 ```
 
 ### Core Architecture Module: `cmd/analyze/cleanable.go`
@@ -1122,6 +1123,16 @@ func trashDirectoryForPath(absPath string) (string, error) {
 		return "", fmt.Errorf("failed to resolve home directory: %w", err)
 	}
 
+	// A rename moves the link itself. Statfs follows its target, which may
+	// be missing or on a different volume. Keep mount points on their own volume.
+	info, err := os.Lstat(absPath)
+	if err != nil {
+		return "", fmt.Errorf("failed to inspect Trash item: %w", err)
+	}
+	if info.Mode()&os.ModeSymlink != 0 {
+		absPath = filepath.Dir(absPath)
+	}
+
 	var pathFS, homeFS unix.Statfs_t
 	if err := unix.Statfs(absPath, &pathFS); err != nil {
 		return "", fmt.Errorf("failed to inspect target volume: %w", err)
@@ -1227,18 +1238,7 @@ func isProtectedAnalyzeDeletePath(path string) bool {
 	cleanPath := filepath.Clean(path)
 
 	// EDR / Darwin-cache protection is based on the absolute path and does not
-	// depend on HOME, so check it first: an unset HOME must not let a Falcon
-	// cache slip through (e.g. `env -u HOME mo analyze`).
-	if isEndpointSecurityCachePath(cleanPath) {
-		return true
-	}
-	if isCriticalAnalyzeDeletePath(cleanPath) {
-		return true
-	}
-	if isSessionSocketFolderPath(cleanPath) || isTempSocketPath(cleanPath) {
-		return true
-	}
-	if isLibraryHeadFolder(clean
+	// depend on HOME, so check 
 ```
 
 ### Core Architecture Module: `cmd/analyze/format.go`
@@ -2094,14 +2094,11 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2566** (2026-12-20): **什么时候优惠？**
-  *Symptoms*: ## Before submitting  Run `mo update` to install the latest stable version, then check `mo --version`. Reproduce the problem with that version. If updating itself fails, report that failure and your installed version.  - [ ] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  Describe what happened. English is preferred so more contributors can help triage.  If you believe the issue may allow unsafe deletion, path validation bypass, privilege boundary bypass, or release/install integrity issues, do not file a public bug report. Report it privately using the contact details in [SECURITY.md](https://github.com/tw93/Mole/blob/main/SECURITY.md).  ## Steps to reproduce  1. Run command: `mo ...` 2. ... 3. See error  ## Expected behavior  What did you expect to happen instead?  ## Debug logs  Run the command with `--debug` and paste the output:  ```bash mo <command> --debug # Example: mo clean --debug ```  <details> <summary>Debug output</summary>  ```text Paste debug output here ```  </details>  ## Environment  Paste the output of `mo --version` from the version used to reproduce the problem:  ```text Paste mo --version output here ```  ## Additional context  Screenshots, error messages, or related details (optional). 
+- **Issue #2644** (2026-12-22): **[Mac App Bug]**
+  *Symptoms*: ### Mole Mac app version  1.25.0 (432)  ### macOS version  27.3.0  ### Mac model  Mac14,10 (Apple M2 Pro)  ### Affected area  Uninstall  ### What happened?  On Apps> Uninstall Teamviewer  'uninstall instructions' button doesn't do anything  <img width="1058" height="172" alt="Screenshot 2026-12-22 at 12 40 16 AM" src="https://github.com/user-attachments/assets/bda913a9-58a8-4055-9ad8-b4fd8b9e3f28" />  ### Steps to reproduce  Apps> Uninstall Teamviewer  'uninstall instructions' button doesn't do anything  ### Expected behavior  show instructions  ### Screenshots or safe logs  _No response_  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
 
-- **Issue #2543** (2026-12-17): **[BUG] With Raycast script commands it opens two window of terminal instead of one**
-  *Symptoms*: Description is overhead; sorry it takes too much time for such a simple bug.  Raycast Version 1.104.39  Mole version 1.77.0 macOS: 15.8.3 Architecture: arm64 Kernel: 24.6.0 SIP: Enabled Disk Free: 142.71GB Install: Homebrew Shell: /bin/zsh  
-  **Post-Mortem & Fix Analysis**:
-  > @uigywnkiub If you're using Apple's Terminal.app, does the extra window show just a shell prompt, and only when Terminal wasn't already running? Running **Mole Status** again from Raycast with Terminal still open would help narrow this down.  I generated all five launchers and captured the AppleScript with a stub. Each made one `osascript` call. The [Terminal branch](https://github.com/tw93/Mole/blob/13b09a8376b674b9b721e08cb271b195471d54bb/scripts/setup-quick-launchers.sh#L131-L138) calls `activate` before `do script targetCommand`. On a cold start that could open a default shell first, then a separate window for Mole. I haven't verified the window count in Raycast.  If that matches, I'd try moving `activate` immediately after `do script targetCommand` in that branch. That keeps Mole in its own window without sending input to an existing shell. 
-  > <!-- Failed to upload "Screen Recording 2026-12-17 at 13.11.51.mov" -->  > [@uigywnkiub](https://github.com/uigywnkiub) If you're using Apple's Terminal.app, does the extra window show just a shell prompt, and only when Terminal wasn't already running? Running **Mole Status** again from Raycast with Terminal still open would help narrow this down. >  > I generated all five launchers and captured the AppleScript with a stub. Each made one `osascript` call. The [Terminal branch](https://github.com/tw93/Mole/blob/13b09a8376b674b9b721e08cb271b195471d54bb/scripts/setup-quick-launchers.sh#L131-L138) calls `activate` before `do script targetCommand`. On a cold start that could open a default shell first, then a separate window for Mole. I haven't verified the window count in Raycast. >  > If that matches, I'd try moving `activate` immediately after `do script targetCommand` in that branch. That keeps Mole in its own window without sending input to an existing shell.  Yes, it's the default Mac
+- **Issue #2643** (2026-12-22): **[Mac App Bug] 外设低电量提醒，无法正常推送**
+  *Symptoms*: ### Mole Mac app version  1.25.0  ### macOS version  macOS 27.3.1  ### Mac model  Macbook pro M3  ### Affected area  Status  ### What happened?  连接一个支持电量数据回传到蓝牙鼠标，开启Mole菜单栏，在提醒中开启蓝牙配件低电量提醒，当外设电量低于20%时，应当出现低电量提醒，但实际上没有出现。  注：之前没有关注这项功能的行为是什么，但如果这个提醒功能使用系统原生通知实现，则可能是通知权限问题，目前Mole没有通知权限，且Mole似乎并没有请求通知权限。系统设置-通知中没有Mole，在启动Mole时，Mole似乎也不检查自己是否获得了通知权限。 个人建议如果用户开启提醒功能，且该功能需要系统通知权限进行实现，应在App启动时检查是否拥有权限。并在未能获得权限时，给用户相关提示，允许用户手动让Mole请求权限，并赋予权限，以保证功能正常。  ### Steps to reproduce  1.开启Mole，并开启菜单栏常驻 2.开启提醒中的，蓝牙配件低电量提醒。 3.连接支持电量回传的蓝牙配件 4.在Mole状态页，系统小组件中可看到蓝牙外设电量 5.蓝牙外设电量低于20%，未能有效提醒。  ### Expected behavior  当受支持的蓝牙设备电量低于20%时，应当提醒。  ### Screenshots or safe logs  _No response_  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2118,374 +2115,422 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aed6343c` (2026-12-20)
-**Commit Message**: fix(core): restore shell glob options after cache probes (#2579)
+### Incident Patch 1: `fdf48058` (2026-12-24)
+**Commit Message**: fix(clean): stop on Ctrl-C during the Homebrew autoremove preview (#2677)
 
-Isolate local GLOBIGNORE='' expansion in _mole_expand_cache_candidates and restore dotglob/failglob outside that variable scope in _mole_collect_cache_candidates so Bash 3.2 does not leak dotglob.
+Use run_with_interruptible_timeout in run_brew_autoremove_preview and propagate signal cancellations so Ctrl-C stops clean immediately without writing the cleanup stamp, while keeping timeouts and ordinary failures local.
 
-**File**: `lib/core/file_ops.sh` (modified, +36/-45)
+**File**: `lib/clean/brew.sh` (modified, +27/-34)
 ```diff
-@@ -343,6 +343,31 @@ _mole_is_electron_updater_cache_dir() {
-     esac
+@@ -131,12 +131,32 @@ brew_cleanup_ran_recently() {
+     return 0
  }
  
-+# Populate the caller's local cache_candidates without letting GLOBIGNORE
-+# hide an active transfer or database. Restoring a nonempty GLOBIGNORE can
-+# itself enable dotglob, so restore the options outside this variable scope.
-+_mole_expand_cache_candidates() {
-+    local GLOBIGNORE="" || return 2
-+    shopt -u failglob
-+    case "$1" in
-+        updater) cache_candidates=("$2"/temp-* "$2"/*-temp-*) ;;
-+        sqlite)
-+            shopt -s dotglob
-+            cache_candidates=("$2"/*)
-+            ;;
-+    esac
-+}
-+
-+_mole_collect_cache_candidates() {
-+    local had_dotglob=false had_failglob=false rc=0
-+    if shopt -q dotglob; then had_dotglob=true; fi
-+    if shopt -q failglob; then had_failglob=true; fi
-+    _mole_expand_cache_candidates "$1" "$2" || rc=$?
-+    if [[ "$had_dotglob" == true ]]; then shopt -s dotglob; else shopt -u dotglob; fi
-+    if [[ "$had_failglob" == true ]]; then shopt -s failglob; fi
-+    return "$rc"
-+}
-+
- # Check whether path is an in-use incomplete download file or an
- # electron-updater cache directory holding an active `pending/temp-*` transfer.
- # Returns: 0 = in use, 1 = idle or no partial download present, 2 = could not
-@@ -364,25 +389,13 @@ _mole_incomplete_download_open_state() {
-     [[ -d "$pending_dir" && ! -L "$pending_dir" ]] || return 1
-     [[ -r "$pending_dir" ]] || return 2
- 
--    # Shadow GLOBIGNORE and turn off failglob so caller shell state cannot hide
--    # in-flight temp-* files or abort an empty pending/ directory.
--    local GLOBIGNORE=""
--    local restore_failglob=false
--    if shopt -q failglob; then
--        restore_failglob=true
--        shopt -u failglob
--    fi
--    # Broad *-temp-* glob avoids a shfmt v3.13 parser quirk on [0-9]* inside
--    # arrays; the regex check below narrows to <n>-temp-* and temp-*.
--    local -a raw_candidates=("$pending_dir"/temp-* "$pending_dir"/*-temp-*)
--    if [[ "$restore_failglob" == "true" ]]; then
--        shopt -s failglob
--    fi
-+    local -a cache_candidates=()
-+    _mole_collect_cache_candidates updater "$pending_dir" || return $?
- 
-     local -a partial_files=()
-     local candidate base
--    if [[ ${#raw_candidates[@]} -gt 0 ]]; then
--        for candidate in "${raw_candidates[@]}"; do
-+    if [[ ${#cache_candidates[@]} -gt 0 ]]; then
-+        for candidate in "${cache_candidates[@]}"; do
-             [[ -f "$candidate" && ! -L "$candidate" ]] || continue
-             base="${candidate##*/}"
-             [[ "$base" == temp-* || "$base" =~ ^[0-9]+-temp- ]] || continue
-@@ -1150,38 +1163,16 @@ _mole_should_refuse_live_user_cache_path() {
-             return 0
-         fi
-     elif [[ -d "$path" ]]; then
--        # A caller's GLOBIGNORE would silently hide database files from this
--        # glob, which reads as "no SQLite here" and unblocks the delete. Shadow
--        # it with an empty local: bash restores the caller's value AND its
--        # attributes on return, so no manual save, `declare -p` parsing, or
--        # export-state replay is needed. An empty GLOBIGNORE also turns off the
--        # dotglob that bash auto-enables for a non-empty one, so dotglob is set
--        # explicitly below and restored by hand (shopt state is not scoped).
--        # failglob off keeps an empty cache directory yielding a literal that
--        # the -f test drops. Both shopt flags are saved because cleanup helpers
--        # elsewhere in the tree set them without restoring. nullglob is left
--        # alone: either state reaches the same -f filter.
--        local GLOBIGNORE=""
-         local candidate open_state family_base seen_base already_seen
--        local restore_dotglob=false
--        local restore_failglob=false
--        local -a sqlite_candidates=()
-+        local -a cache_candidates=()
-         local -a sqlite_family_bases=()
-+        local glob_rc=0
-+        _mole_collect_cache_candidates sqlite "$path" || glob_rc=$?
-+        if mole_rc_timeout_or_signal "$glob_rc"; then return "$glob_rc"; fi
-+        [[ $glob_rc -eq 0 ]] || return 0
- 
--        if shopt -q dotglob; then
--            restore_dotglob=true
--        fi
--        if shopt -q failglob; then
--            restore_failglob=true
--        fi
--        shopt -s dotglob
--        shopt -u failglob
--        sqlite_candidates=("$path"/*)
--        if [[ "$restore_dotglob" != "true" ]]; then shopt -u dotglob; fi
--        if [[ "$restore_failglob" == "true" ]]; then shopt -s failglob; fi
++# Both cleanup modes only preview autoremove. Once brew owns the terminal
++# its exit status can be the only indication that the user pressed Ctrl-C.
+ run_brew_autoremove_preview() {
+-    local timeout_seconds="$1"
+-    local preview_file="$2"
 -
--        if [[ ${#sqlite_candidates[@]} -gt 0 ]]; then
--            for candidate in "${sqlite_candidates[@]}"; do
-+        if [[ ${#cache_candidates[@]} -gt 0 ]]; then
-+            for candidate in "${cache_candidates[@]}"; do
-                 [[ -f "$candidate" ]] || continue
-                 _mole_is_user_cache_sqlite_family_path "$candidate" || continue
-                 family_base=$(_mole_sqlite_family_base_path "$candidate")
+-    HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_COLOR=1 NONINTERACTIVE=1 \
+-        run_with_timeout "$timeout_seconds" brew autoremove --dry-run > "$preview_file" 2>&1
++    local preview_file preview_rc=0
++    if preview_file=$(create_temp_file); then
++        if [[ -t 1 ]]; then MOLE_SPINNER_PREFIX="  " start_inline_spinner "Checking Homebrew dependencies..."; fi
++        HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_COLOR=1 NONINTERACTIVE=1 \
++            run_with_interruptible_timeout "${MOLE_TIMEOUT_PKG_LIST_SEC:-10}" brew autoremove --dry-run > "$preview_file" 2>&1 || preview_rc=$?
++        if [[ -t 1 ]]; then stop_inline_spinner; fi
++    else
++        preview_rc=$?
++    fi
++    if mole_rc_signal "$preview_rc"; then
++        _mole_record_clean_cancellation "$preview_rc" "Homebrew autoremove preview"
++        return "$preview_rc"
++    elif mole_rc_timeout "$preview_rc"; then
++        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview timed out · run ${GRAY}brew autoremove --dry-run${NC} manually"
++        note_activity
++    elif [[ $preview_rc -ne 0 ]]; then
++        [[ "${DRY_RUN:-false}" == "true" ]] && return 0
++        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview failed · run ${GRAY}brew autoremove --dry-run${NC} manually"
++        note_activity
++    elif brew_autoremove_preview_has_items "$preview_file"; then
++        show_brew_autoremove_preview "$preview_file"
++        note_activity
++    fi
+ }
+ 
+ # Resolve an existing path through any symlink chain without requiring GNU
+@@ -319,7 +339,6 @@ clean_homebrew() {
+     # of it the cabal_cache a source build left). It gets the 120s mo update
+     # gives brew, interruptible so Ctrl-C need not wait that out (#2121).
+     local cleanup_timeout=120
+-    local autoremove_preview_timeout="${MOLE_TIMEOUT_PKG_LIST_SEC:-10}"
+     local brew_cache_file="${HOME}/.cache/mole/brew_last_cleanup"
+     if [[ "${DRY_RUN:-false}" == "true" ]]; then
+         # Check if Homebrew cache is whitelisted
+@@ -349,17 +368,7 @@ clean_homebrew() {
+                     note_activity
+                 fi
+                 # Autoremove sits after the window check in the real run too.
+-                local dry_run_autoremove_file
+-                dry_run_autoremove_file=$(create_temp_file)
+-                local dry_run_autoremove_exit=0
+-                if [[ -t 1 ]]; then MOLE_SPINNER_PREFIX="  " start_inline_spinner "Checking Homebrew dependencies..."; fi
+-                run_brew_autoremove_preview "$autoremove_preview_timeout" "$dry_run_autoremove_file" || dry_run_autoremove_exit=$?
+-                if [[ -t 1 ]]; then stop_inline_spinner; fi
+-                if [[ $dry_run_autoremove_exit -eq 0 ]] && brew_autoremove_preview_has_items "$dry_run_autoremove_file"; then
+-                    show_brew_autoremove_preview "$dry_run_autoremove_file"
+-                elif mole_rc_timeout "$dry_run_autoremove_exit"; then
+-                    echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview timed out · run ${GRAY}brew autoremove --dry-run${NC} manually"
+-                fi
++                run_brew_autoremove_preview || return $?
+             fi
+         fi
+         return 0
+@@ -433,23 +442,7 @@ clean_homebrew() {
+         echo -e "  ${GRAY}${ICON_WARNING}${NC} Homebrew cleanup timed out · run ${GRAY}brew cleanup${NC} manually"
+         note_activity
+     fi
+-    local autoremove_preview_file
+-    autoremove_preview_file=$(create_temp_file)
+-    local autoremove_preview_exit=0
+-    if [[ -t 1 ]]; then MOLE_SPINNER_PREFIX="  " start_inline_spinner "Checking Homebrew dependencies..."; fi
+-    run_brew_autoremove_preview "$autoremove_preview_timeout" "$autoremove_preview_file" || autoremove_preview_exit=$?
+-    if [[ -t 1 ]]; then stop_inline_spinner; fi
+-    if mole_rc_timeout "$autoremove_preview_exit"; then
+-        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview timed out · run ${GRAY}brew autoremove --dry-run${NC} manually"
+-        # Keep the manual-action guidance visible past the idle-section erase.
+-        note_activity
+-    elif [[ $autoremove_preview_exit -ne 0 ]]; then
+-        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview failed · run ${GRAY}brew autoremove --dry-run${NC} manually"
+-        note_activity
+-    elif brew_autoremove_preview_has_items "$autoremove_preview_file"; then
+-        show_brew_autoremove_preview "$autoremove_preview_file"
+-        note_activity
+-    fi
++    run_brew_autoremove_preview || return $?
+     # Stamp only a finished cleanup; a timed-out one resumes on the next run.
+     if [[ "$brew_success" == "true" ]]; then
+         ensure_user_file "$brew_cache_fi
 ```
 
-**File**: `tests/core_safe_functions.bats` (modified, +29/-0)
+**File**: `tests/clean_system_maintenance.bats` (modified, +53/-0)
 ```diff
-@@ -4893,3 +4893,32 @@ _mole_user_cache_owner_process_state "com.example.MissingApp" || rc=$?
- BASH
-     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+@@ -1426,6 +1426,59 @@ EOF
+     printf "%s\n" "$output" | grep -Fxq "DRY=false BREW=130 RC=130 CANCEL=130 budget=120 bin= args=brew cleanup --prune=30" || { echo "$output"; return 1; }
  }
-+
-+@test "cache probes preserve explicitly disabled dotglob even when GLOBIGNORE is exported" {
-+    mkdir -p "$HOME/Library/Caches/example-updater/pending" "$HOME/Library/Caches/com.example.State"
-+    touch "$HOME/Library/Caches/example-updater/pending/temp-active" "$HOME/Library/Caches/com.example.State/.hidden.db"
-+
-+    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
+ 
++@test "clean_homebrew stops on an interrupted autoremove preview but keeps advisory failures local" {
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_CURRENT_COMMAND=clean \
++        /bin/bash --noprofile --norc <<'EOF'
 +set -euo pipefail
 +source "$PROJECT_ROOT/lib/core/common.sh"
-+_mole_user_cache_owner_process_state() { return 1; }
-+_mole_paths_have_open_handle() { [[ "$1" == */temp-active ]] || exit 2; return 130; }
-+_mole_user_cache_sqlite_has_open_handle() { [[ "$1" == */.hidden.db ]] || exit 2; return 130; }
-+export GLOBIGNORE='*.db:temp-*'
-+shopt -s failglob
-+for probe in updater sqlite; do
-+    shopt -u dotglob
-+    rc=0
-+    if [[ "$probe" == updater ]]; then
-+        _mole_incomplete_download_open_state "$HOME/Library/Caches/example-updater" || rc=$?
-+    else
-+        validate_path_for_deletion "$HOME/Library/Caches/com.example.State" || rc=$?
++source "$PROJECT_ROOT/lib/clean/dev.sh"
++source "$PROJECT_ROOT/lib/clean/brew.sh"
++snapshot_homebrew_active_links() { :; }
++restore_homebrew_active_links() { :; }
++note_activity() { :; }
++brew() { return 0; }
++later_step() { later=ran; }
++run_with_timeout() {
++    shift
++    if [[ "$*" == "brew autoremove --dry-run" ]]; then
++        printf 'timeout_bin=%s\n' "${MO_TIMEOUT_BIN-unset}" >> "$BREW_PREVIEW_TRACE"
++        return "$BREW_AUTOREMOVE_RC"
 +    fi
-+    [[ $rc -eq 130 ]] || { echo "$probe returned $rc"; exit 1; }
-+    if shopt -q dotglob; then echo "$probe enabled dotglob"; exit 1; fi
-+    shopt -q failglob || exit 1
-+    [[ "$GLOBIGNORE" == '*.db:temp-*' ]] || exit 1
++    "$@"
++}
++MO_TIMEOUT_BIN=/usr/bin/timeout
++BREW_PREVIEW_TRACE="$HOME/autoremove-interrupt.trace"
++for DRY_RUN in true false; do
++    for BREW_AUTOREMOVE_RC in 130 143 124 1 0; do
++        rm -f "$HOME/.cache/mole/brew_last_cleanup"
++        : > "$BREW_PREVIEW_TRACE"
++        MOLE_CLEAN_CANCEL_STATUS=0
++        MOLE_CLEAN_CANCEL_SOURCE=""
++        rc=0
++        clean_homebrew > /dev/null || rc=$?
++        # Even a caller that ignored the return code must not resume cleanup.
++        later=skipped
++        _run_developer_cleanup_step later_step || true
++        stamped=no
++        [[ -s "$HOME/.cache/mole/brew_last_cleanup" ]] && stamped=yes
++        printf 'dry=%s preview=%s rc=%s cancel=%s later=%s stamp=%s %s\n' \
++            "$DRY_RUN" "$BREW_AUTOREMOVE_RC" "$rc" "$MOLE_CLEAN_CANCEL_STATUS" "$later" "$stamped" "$(cat "$BREW_PREVIEW_TRACE")"
++    done
 +done
 +EOF
 +    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    for dry in true false; do
++        for rc in 130 143; do
++            grep -Fxq "dry=$dry preview=$rc rc=$rc cancel=$rc later=skipped stamp=no timeout_bin=" <<< "$output" || { echo "$output"; return 1; }
++        done
++        stamped=no
++        [[ $dry == false ]] && stamped=yes
++        for rc in 124 1 0; do
++            grep -Fxq "dry=$dry preview=$rc rc=0 cancel=0 later=ran stamp=$stamped timeout_bin=" <<< "$output" || { echo "$output"; return 1; }
++        done
++    done
 +}
++
+ @test "clean_homebrew prevents cleanup from implicitly autoremoving formulae" {
+     run /bin/bash --noprofile --norc << 'EOF'
+ set -euo pipefail
 ```
 
 ---
 
-### Incident Patch 2: `a2652957` (2026-12-20)
-**Commit Message**: fix(status): keep proxy credentials out of status output and bracket IPv6 hosts (#2577)
+### Incident Patch 2: `4dd5c5a7` (2026-12-23)
+**Commit Message**: test: give the Trash deadline fixtures room on a busy machine
 
-Strip scheme, path/query/fragment, and userinfo up to the last @ when url.Parse fails in parseProxyHost, fall back to Proxy rather than raw credential-bearing env values, and bracket IPv6 proxy hosts via net.JoinHostPort.
+The 1s deadline covers every step, so under load an earlier step timed out and the case stopped in the wrong place, which failed three full runs on 2026-12-23. The deadline is 3s and the stall 7s, past the 2s kill grace; the assertions are unchanged. Verified: all eight cases pass idle and with 54 busy loops running.
 
-**File**: `cmd/status/metrics_network.go` (modified, +22/-8)
+**File**: `tests/file_ops_mole_delete.bats` (modified, +5/-3)
 ```diff
-@@ -3,6 +3,7 @@ package main
- import (
- 	"context"
- 	"fmt"
-+	stdnet "net"
- 	"net/url"
- 	"os"
- 	"runtime"
-@@ -273,7 +274,11 @@ func collectProxyFromEnv(getenv func(string) string) ProxyStatus {
+@@ -34,8 +34,10 @@ source "$PROJECT_ROOT/lib/core/common.sh"
+ EOF
+ }
  
- 		host := parseProxyHost(val)
- 		if host == "" {
--			host = val
-+			if strings.Contains(val, "@") {
-+				host = "Proxy"
-+			} else {
-+				host = val
-+			}
++# Every step runs under the deadline, so it leaves room for the ones that must
++# finish on a busy machine; the stall outlasts it by far.
+ run_privileged_trash_deadline_fixture() {
+-    run env PROJECT_ROOT="$PROJECT_ROOT" STALL_AT="$1" MOLE_TIMEOUT_DISK_VERIFY_SEC=1 /bin/bash --noprofile --norc <<'EOF'
++    run env PROJECT_ROOT="$PROJECT_ROOT" STALL_AT="$1" MOLE_TIMEOUT_DISK_VERIFY_SEC=3 /bin/bash --noprofile --norc <<'EOF'
+ set -euo pipefail
+ export HOME="$SANDBOX/home"
+ mkdir -p "$HOME/.Trash" "$SANDBOX/bin" "$SANDBOX/victim" "$SANDBOX/stage"
+@@ -52,7 +54,7 @@ for arg in "$@"; do
+     case "$arg" in /*) [[ "$arg" == "$SANDBOX/"* ]] || exit 98 ;; esac
+ done
+ printf '%s %s\n' "$command_name" "$*" >> "$SANDBOX/sudo-trace"
+-stall() { /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 5;'; }
++stall() { /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 7;'; }
+ case "$command_name" in
+     /bin/mv)
+         [[ "$STALL_AT" == stage-before ]] && stall
+@@ -75,7 +77,7 @@ cat > "$SANDBOX/bin/mv" <<'MOCK'
+ [[ "$1" == -n && "$2" == "$SANDBOX/stage/item" && "$3" == "$HOME/.Trash/victim" ]] || exit 97
+ printf 'final\n' >> "$SANDBOX/final-trace"
+ if [[ "$STALL_AT" == final ]]; then
+-    /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 5;'
++    /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 7;'
+ fi
+ exec /bin/mv "$@"
+ MOCK
+```
+
+**File**: `tests/uninstall_timeout.bats` (modified, +3/-2)
+```diff
+@@ -78,8 +78,9 @@ SCRIPT
+ 
+ # Keep the production batch, direct mover and timeout wrapper. Only the
+ # external mv executable and the live-owner probes are fixture seams.
++# The deadline leaves room for the first move on a busy machine.
+ check_direct_trash_deadline() {
+-    run env TIMEOUT_BACKEND="$1" MOLE_TIMEOUT_DISK_VERIFY_SEC=1 /bin/bash --noprofile --norc <<'SCRIPT'
++    run env TIMEOUT_BACKEND="$1" MOLE_TIMEOUT_DISK_VERIFY_SEC=3 /bin/bash --noprofile --norc <<'SCRIPT'
+ set -euo pipefail
+ source "$PROJECT_ROOT/bin/uninstall.sh"
+ source "$PROJECT_ROOT/tests/helpers/uninstall.bash"
+@@ -95,7 +96,7 @@ cat > "$SANDBOX/bin/mv" <<'MOCK'
+ [[ "$1" == -n && "$2" == "$HOME/"* && "$3" == "$HOME/.Trash/"* ]] || exit 97
+ printf '%s\n' "$2" >> "$SANDBOX/direct-moves"
+ if [[ "$2" == "$HOME/stalled" ]]; then
+-    /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 5;'
++    /usr/bin/perl -e '$SIG{TERM} = "IGNORE"; sleep 7;'
+ fi
+ exec /bin/mv "$@"
+ MOCK
+```
+
+---
+
+### Incident Patch 3: `1b3fed8f` (2026-12-24)
+**Commit Message**: fix(status): confirm zero CPU before skipping idle threads (#2683)
+
+Require two consecutive zero-CPU samples before putting a process into idle skip state in libprocReader.
+
+**File**: `cmd/status/metrics_process_darwin.go` (modified, +33/-9)
+```diff
+@@ -103,7 +103,8 @@ type libprocReader struct {
+ 	usage   [sizeofCoalitionUsage]byte
+ 	// idle holds the processes whose threads summed to zero usage in the
+ 	// last sample, and idleNext collects them for the next one.
+-	idle, idleNext map[int32]idleProcess
++	idle, idleNext map[int32]idleSample
++	sampleAt       time.Time
+ 	// others holds other users' rows that ps printed at zero pcpu in the
+ 	// last sample, with the CPU time of their coalition then; othersNext
+ 	// collects them for the next sample.
+@@ -127,10 +128,7 @@ type idleOtherProcess struct {
+ 	row ProcessInfo
+ }
+ 
+-// idleProcess identifies a process and the CPU time it had used when its
+-// threads last summed to zero usage. pth_cpu_usage only grows while a thread
+-// runs and decays otherwise, so while that CPU time stands still the sum
+-// stays zero and the thread walk, most of a sample's cost, can be skipped.
++// idleProcess identifies one process and its cumulative CPU time.
+ type idleProcess struct {
+ 	startSec, startUsec uint64
+ 	cpuTime             uint64
+@@ -146,11 +144,36 @@ func idleKey(info []byte) idleProcess {
+ 	}
+ }
+ 
++// A task's CPU time can advance before pth_cpu_usage reflects the burst.
++// Recheck a zero after one process refresh interval before reusing it.
++// A full collection can follow a process-only one much sooner than that.
++type idleSample struct {
++	key       idleProcess
++	confirmAt time.Time // zero once confirmed
++}
++
++// idleCandidate returns what to remember if usage is zero and whether the
++// last sample already confirmed it, in which case no thread walk is needed.
++func (r *libprocReader) idleCandidate(pid int32, key idleProcess) (idleSample, bool) {
++	last, ok := r.idle[pid]
++	if !ok || last.key != key {
++		return idleSample{key: key, confirmAt: r.sampleAt.Add(processWatchInterval)}, false
++	}
++	if last.confirmAt.IsZero() {
++		return last, true
++	}
++	if !r.sampleAt.Before(last.confirmAt) {
++		last.confirmAt = time.Time{}
++	}
++	return last, false
++}
++
+ // beginSample makes the idle processes found by the last sample the ones
+ // this sample may skip.
+ func (r *libprocReader) beginSample() {
++	r.sampleAt = time.Now()
+ 	if r.idle == nil {
+-		r.idle, r.idleNext = make(map[int32]idleProcess), make(map[int32]idleProcess)
++		r.idle, r.idleNext = make(map[int32]idleSample), make(map[int32]idleSample)
+ 	}
+ 	r.idle, r.idleNext = r.idleNext, r.idle
+ 	clear(r.idleNext)
+@@ -237,15 +260,16 @@ func (r *libprocReader) readOwn(pid int32) (ProcessInfo, bool) {
+ 	ppid := binary.LittleEndian.Uint32(info[taskAllInfoPPIDOff:])
+ 	resident := binary.LittleEndian.Uint64(info[taskAllInfoResidentOff:])
+ 	threadCount := int(int32(binary.LittleEndian.Uint32(info[taskAllInfoThreadNumOff:])))
+-	key := idleKey(info)
++	next, skip := r.idleCandidate(pid, idleKey(info))
+ 	var usage int64
+-	if last, ok := r.idle[pid]; !ok || last != key {
++	if !skip {
++		var ok bool
+ 		if usage, ok = r.cpuUsage(pid, threadCount); !ok {
+ 			return ProcessInfo{}, false
  		}
- 		return ProxyStatus{Enabled: true, Type: proxyType, Host: host}
  	}
-@@ -385,14 +390,23 @@ func parseProxyHost(raw string) string {
- 		target = "http://" + target
+ 	if usage == 0 && r.idleNext != nil {
+-		r.idleNext[pid] = key
++		r.idleNext[pid] = next
  	}
- 	parsed, err := url.Parse(target)
--	if err != nil {
--		return ""
-+	if err == nil && parsed.Host != "" {
-+		return strings.TrimPrefix(parsed.Host, "@")
- 	}
--	host := parsed.Host
--	if host == "" {
--		return ""
-+
-+	// Fall back without userinfo when unescaped password characters (such as %,
-+	// @, or [) prevent url.Parse from parsing the authority.
-+	authority := raw
-+	if idx := strings.Index(authority, "://"); idx != -1 {
-+		authority = authority[idx+3:]
-+	}
-+	if idx := strings.IndexAny(authority, "/?#"); idx != -1 {
-+		authority = authority[:idx]
-+	}
-+	if at := strings.LastIndex(authority, "@"); at != -1 {
-+		authority = authority[at+1:]
- 	}
--	return strings.TrimPrefix(host, "@")
-+	return strings.TrimSpace(authority)
- }
- 
- func joinHostPort(host, port string) string {
-@@ -407,5 +421,5 @@ func joinHostPort(host, port string) string {
- 	if _, err := strconv.Atoi(port); err != nil {
- 		return host
- 	}
--	return host + ":" + port
-+	return stdnet.JoinHostPort(strings.Trim(host, "[]"), port)
- }
+ 	return ProcessInfo{
+ 		PID:         int(pid),
 ```
 
-**File**: `cmd/status/metrics_network_test.go` (modified, +65/-0)
+**File**: `cmd/status/metrics_process_darwin_test.go` (modified, +51/-3)
 ```diff
-@@ -31,6 +31,71 @@ func TestCollectProxyFromEnvSupportsAllProxy(t *testing.T) {
+@@ -10,6 +10,8 @@ import (
+ 	"strconv"
+ 	"testing"
+ 	"time"
++
++	"github.com/ebitengine/purego"
+ )
+ 
+ // The C expressions ps uses for pcpu and pmem, printed with %.1f and parsed
+@@ -112,6 +114,52 @@ func TestNativeProcessSampleMatchesPS(t *testing.T) {
  	}
  }
  
-+func TestCollectProxyFromEnvNeverLeaksCredentialsOnParseFailure(t *testing.T) {
-+	cases := []struct {
-+		name     string
-+		raw      string
-+		wantHost string
-+	}{
-+		{
-+			name:     "percent_in_password",
-+			raw:      "http://alice:sec%ZZret@proxy.corp.local:8080/path",
-+			wantHost: "proxy.corp.local:8080",
-+		},
-+		{
-+			name:     "at_sign_in_password",
-+			raw:      "https://alice:p@ssword@proxy.corp.local:8443",
-+			wantHost: "proxy.corp.local:8443",
-+		},
-+		{
-+			name:     "brackets_in_password",
-+			raw:      "socks5://alice:pa[1]ss@10.0.0.5:1080",
-+			wantHost: "10.0.0.5:1080",
-+		},
-+		{
-+			name:     "credentials_with_no_host",
-+			raw:      "http://alice:sec%ZZret@",
-+			wantHost: "Proxy",
-+		},
-+	}
++// The process time can stop changing before the last burst appears in
++// pth_cpu_usage. Two close samples can both see zero before the update.
++func TestReadOwnRechecksZeroBeforeSkippingThreads(t *testing.T) {
++	r := &libprocReader{memsize: 1 << 30}
++	var usage uint32
++	var walked bool
++	cpuTime := uint64(123)
++	r.pidInfoFn = purego.NewCallback(func(_, flavor, _, _, size uintptr) uintptr {
++		switch flavor {
++		case procPIDTaskAllInfo:
++			binary.LittleEndian.PutUint64(r.info[taskAllInfoUserTimeOff:], cpuTime)
++		case procPIDListThreads:
++			walked = true
++			return 8 // one thread
++		case procPIDThreadInfo:
++			binary.LittleEndian.PutUint32(r.thread[threadInfoCPUUsageOff:], usage)
++		}
++		return size
++	})
 +
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			got := collectProxyFromEnv(func(key string) string {
-+				if key == "HTTP_PROXY" {
-+					return tc.raw
-+				}
-+				return ""
-+			})
-+			if !got.Enabled {
-+				t.Fatalf("expected proxy enabled")
-+			}
-+			if got.Host != tc.wantHost {
-+				t.Fatalf("host = %q, want %q", got.Host, tc.wantHost)
-+			}
-+			if strings.Contains(got.Host, "alice") || strings.Contains(got.Host, "sec%ZZret") || strings.Contains(got.Host, "p@ssword") || strings.Contains(got.Host, "pa[1]ss") {
-+				t.Fatalf("proxy credentials leaked in host: %q", got.Host)
-+			}
-+		})
++	start := time.Now()
++	check := func(at time.Duration, wantCPU float64, wantWalk bool) {
++		t.Helper()
++		r.beginSample()
++		r.sampleAt = start.Add(at)
++		walked = false
++		row, ok := r.readOwn(42)
++		if !ok || row.CPU != wantCPU || walked != wantWalk {
++			t.Fatalf("at %v: CPU = %g, walked = %t, ok = %t, want %g, %t", at, row.CPU, walked, ok, wantCPU, wantWalk)
++		}
 +	}
++	check(0, 0, true)
++	check(75*time.Millisecond, 0, true)
++	usage = 75
++	check(150*time.Millisecond, 7.5, true)
++
++	usage = 0
++	check(processWatchInterval, 0, true)
++	check(2*processWatchInterval-time.Nanosecond, 0, true)
++	check(2*processWatchInterval, 0, true)
++	check(3*processWatchInterval, 0, false)
++	cpuTime++
++	usage = 50
++	check(4*processWatchInterval, 5, true)
 +}
 +
-+func TestCollectProxyFromScutilOutputIPv6HostPort(t *testing.T) {
-+	out := `
-+<dictionary> {
-+  SOCKSEnable : 1
-+  SOCKSProxy : ::1
-+  SOCKSPort : 1080
-+}`
-+	got := collectProxyFromScutilOutput(out)
-+	if !got.Enabled || got.Type != "SOCKS" {
-+		t.Fatalf("unexpected proxy status: %+v", got)
-+	}
-+	if got.Host != "[::1]:1080" {
-+		t.Fatalf("host = %q, want [::1]:1080", got.Host)
-+	}
-+}
-+
- func TestCollectProxyFromScutilOutputPAC(t *testing.T) {
- 	out := `
- <dictionary> {
-```
-
----
-
-### Incident Patch 3: `29cc1bd6` (2026-12-20)
-**Commit Message**: fix(log): avoid a shell error when initializing mole.log in a read-only directory (#2550)
-
-Redirect stderr on the initial best-effort diagnostic log setup in lib/core/log.sh so sourcing it in a read-only log directory does not print a Bash redirection error before the audit warning, and add regression coverage plus I-243.
-
-**File**: `docs/incidents.md` (modified, +1/-0)
-```diff
-@@ -277,3 +277,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
- | I-240 | 2026-12-17 | `mole --version` reported Manual through the Homebrew opt alias because bin/mole points to ../libexec/mole | unknown | 19062997 | unit | `mole --version recognizes only a same-prefix Homebrew opt alias` |
- | I-241 | 2026-12-17 | A read-only clean-list.txt stopped `mo clean --dry-run` before the terminal preview | unknown | af12f28a | unit | `mo clean --dry-run keeps the terminal preview when the detailed list is read-only` |
- | I-242 | 2026-12-17 | Raycast opened a blank shell alongside the Mole window when Terminal was not running (#2543) | unknown | 3e4ded35 | unit | `Raycast runs the command before activating Terminal on cold start (#2543)` |
-+| I-243 | 2026-12-17 | Loading the logger printed a shell redirection error for mole.log before the audit warning in a read-only log directory | unknown | 37e31723 | unit | `a read-only log directory reports only the audit warning during preview` |
-```
-
-**File**: `lib/core/log.sh` (modified, +2/-1)
-```diff
-@@ -84,7 +84,8 @@ _mole_ensure_private_file() {
- # Do not eagerly create operations.log before the first write: leaving it
- # absent after rotation prevents a concurrent startup from recreating a 0-byte
- # file that another rotating process would move over the .old archive.
--ensure_user_file "$LOG_FILE"
-+# The diagnostic log is best-effort. Audit writes report their own failures.
-+ensure_user_file "$LOG_FILE" 2> /dev/null
- 
- # ============================================================================
- # Log Rotation
-```
-
-**File**: `tests/file_ops_mole_delete.bats` (modified, +21/-0)
-```diff
-@@ -1178,6 +1178,27 @@ EOF
-     grep -Fq "] [clean] SKIPPED $victim (protected)" "$oplog" || { cat "$oplog"; return 1; }
- }
- 
-+@test "a read-only log directory reports only the audit warning during preview" {
-+    local preview_home="$SANDBOX/preview-home"
-+    local logs="$preview_home/Library/Logs/mole"
-+    mkdir -p "$logs"
-+    chmod 0500 "$logs"
-+
-+    run env HOME="$preview_home" MOLE_DRY_RUN=1 MO_NO_OPLOG=0 /bin/bash --noprofile --norc <<EOF
-+$(prelude)
-+log_operation_session_start clean
-+log_operation clean SKIPPED /tmp/preview
-+log_operation_session_end clean 0 0
-+EOF
-+
-+    chmod 0700 "$logs"
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [ "${#lines[@]}" -eq 1 ] || { echo "$output"; return 1; }
-+    [[ "$output" == *"audit log unavailable"*"operations.log"* ]] || return 1
-+    [ ! -e "$logs/mole.log" ]
-+    [ ! -e "$logs/operations.log" ]
-+}
-+
- @test "an unwritable operations.log warns once instead of failing silently" {
-     local oplog_home="$SANDBOX/readonly-oplog-home"
-     mkdir -p "$oplog_home/Library/Logs/mole"
+ // A process skipped as idle must be one whose threads still sum to zero, or
+ // the skip would show 0.0% for a process ps shows as busy. This walks every
+ // skipped process anyway and compares.
+@@ -137,20 +185,20 @@ func TestIdleProcessSkipMatchesThreadWalk(t *testing.T) {
+ 			if pid <= 0 || r.pidInfo(pid, procPIDTaskAllInfo, 0, info) != len(info) {
+ 				continue
+ 			}
+-			key := idleKey(info)
++			next, skip := r.idleCandidate(pid, idleKey(info))
+ 			threadCount := int(int32(binary.LittleEndian.Uint32(info[taskAllInfoThreadNumOff:])))
+ 			usage, ok := r.cpuUsage(pid, threadCount)
+ 			if !ok {
+ 				continue
+ 			}
+-			if last, ok := r.idle[pid]; ok && last == key {
++			if skip {
+ 				skipped++
+ 				if usage != 0 {
+ 					t.Errorf("pid %d would be skipped as idle, but its threads sum to %d", pid, usage)
+ 				}
+ 			}
+ 			if usage == 0 {
+-				r.idleNext[pid] = key
++				r.idleNext[pid] = next
+ 			}
+ 		}
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2580** (2026-12-20): test(core): reject directory swaps after sizing before deletion (@Yuxin-Qiao)
-- **PR #2579** (2026-12-20): fix(core): restore shell glob options after cache probes (@Yuxin-Qiao)
-- **PR #2578** (2026-12-20): fix(check): include nested library scripts in shell checks (@Yuxin-Qiao)
-- **PR #2577** (2026-12-20): fix(status): keep proxy credentials out of status output and bracket IPv6 hosts (@rodrigomcps)
-- **PR #2576** (2026-12-20): test(clean): exercise real preview guards for user caches (@Yuxin-Qiao)
-- **PR #2575** (2026-12-20): fix(clean): preserve trailing newlines in active agent version paths (@Yuxin-Qiao)
+- **PR #2684** (2026-12-24): test(clean): isolate package manager probes from the host (@taogezhizun)
+- **PR #2683** (2026-12-24): fix(status): confirm zero CPU before skipping idle threads (@taogezhizun)
+- **PR #2682** (2026-12-24): fix(status): keep APFS usage within the corrected disk capacity (@taogezhizun)
+- **PR #2681** (2026-12-24): fix(status): size the XDG Trash by allocated blocks and count hard links once (@r266-tech)
+- **PR #2680** (2026-12-24): fix(analyze): count a bind-mounted folder once (@rodrigomcps)
+- **PR #2678** (2026-12-24): fix(whitelist): keep paths copied whole from the dry-run file list (@karthikodes)
 
 ---
 
@@ -2505,84 +2550,66 @@ Redirect stderr on the initial best-effort diagnostic log setup in lib/core/log.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): restore shell glob options after cache probes
+## X. clean): stop on Ctrl-C during the Homebrew autoremove preview
 
 **RULE**:
-When implementing operations in `lib/core/file_ops.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/clean/brew.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aed6343c`: core): restore shell glob options after cache probes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fdf48058`: clean): stop on Ctrl-C during the Homebrew autoremove preview. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/core/file_ops.sh`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/clean/brew.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-# Populate the caller's local cache_candidates without letting GLOBIGNORE
-# hide an active transfer or database. Restoring a nonempty GLOBIGNORE can
-# itself enable dotglob, so restore the options outside this variable scope.
-_mole_expand_cache_candidates() {
-    local GLOBIGNORE="" || return 2
-    shopt -u failglob
-    case "$1" in
-        updater) cache_candidates=("$2"/temp-* "$2"/*-temp-*) ;;
-        sqlite)
-            shopt -s dotglob
-            cache_candidates=("$2"/*)
-            ;;
-    esac
-}
-
-_mole_collect_cache_candidates() {
-    local had_dotglob=false had_failglob=false rc=0
-    if shopt -q dotglob; then had_dotglob=true; fi
-    if shopt -q failglob; then had_failglob=true; fi
-    _mole_expand_cache_candidates "$1" "$2" || rc=$?
-    if [[ "$had_dotglob" == true ]]; then shopt -s dotglob; else shopt -u dotglob; fi
-    if [[ "$had_failglob" == true ]]; then shopt -s failglob; fi
-    return "$rc"
-}
-
-    local -a cache_candidates=()
-    _mole_collect_cache_candidates updater "$pending_dir" || return $?
-    if [[ ${#cache_candidates[@]} -gt 0 ]]; then
-        for candidate in "${cache_candidates[@]}"; do
-        local -a cache_candidates=()
-        local glob_rc=0
-       
+# Both cleanup modes only preview autoremove. Once brew owns the terminal
+# its exit status can be the only indication that the user pressed Ctrl-C.
+    local preview_file preview_rc=0
+    if preview_file=$(create_temp_file); then
+        if [[ -t 1 ]]; then MOLE_SPINNER_PREFIX="  " start_inline_spinner "Checking Homebrew dependencies..."; fi
+        HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_COLOR=1 NONINTERACTIVE=1 \
+            run_with_interruptible_timeout "${MOLE_TIMEOUT_PKG_LIST_SEC:-10}" brew autoremove --dry-run > "$preview_file" 2>&1 || preview_rc=$?
+        if [[ -t 1 ]]; then stop_inline_spinner; fi
+    else
+        preview_rc=$?
+    fi
+    if mole_rc_signal "$preview_rc"; then
+        _mole_record_clean_cancellation "$preview_rc" "Homebrew autoremove preview"
+        return "$preview_rc"
+    elif mole_rc_timeout "$preview_rc"; then
+        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview timed out · run ${GRAY}brew autoremove --dry-run${NC} manually"
+        note_activity
+    elif [[ $preview_rc -ne 0 ]]; then
+        [[ "${DRY_RUN:-false}" == "true" ]] && return 0
+        echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview failed · ru
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```shell
 // Induced defect failure mode:
-    # Shadow GLOBIGNORE and turn off failglob so caller shell state cannot hide
-    # in-flight temp-* files or abort an empty pending/ directory.
-    local GLOBIGNORE=""
-    local restore_failglob=false
-    if shopt -q failglob; then
-        restore_failglob=true
-        shopt -u failglob
-    fi
-    # Broad *-temp-* glob avoids a shfmt v3.13 parser quirk on [0-9]* inside
-    # arrays; the regex check below narrows to <n>-temp-* and temp-*.
-    local -a raw_candidates=("$pending_dir"/temp-* "$pending_dir"/*-temp-*)
-    if [[ "$restore_failglob" == "true" ]]; then
-        shopt -s failglob
-    fi
-    if [[ ${#raw_candidates[@]} -gt 0 ]]; then
-        for candidate in "${raw_candidates[@]}"; do
-        # A caller's GLOBIGNORE would silently hide database files from this
-        # glob, which reads as "no SQLite here" and unblocks the delete. Shadow
-        # it with an empty local: bash restores the caller's value AND its
-        # attributes on return, so no manual save, `declare -p` parsing, or
-        # export-state replay is needed. An empty GLOBIGNORE also turns off the
-        # dotglob that bash auto-enables for a non-empty one, so dotglob is set
-        # explicitly below and
+    local timeout_seconds="$1"
+    local preview_file="$2"
+
+    HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_COLOR=1 NONINTERACTIVE=1 \
+        run_with_timeout "$timeout_seconds" brew autoremove --dry-run > "$preview_file" 2>&1
+    local autoremove_preview_timeout="${MOLE_TIMEOUT_PKG_LIST_SEC:-10}"
+                local dry_run_autoremove_file
+                dry_run_autoremove_file=$(create_temp_file)
+                local dry_run_autoremove_exit=0
+                if [[ -t 1 ]]; then MOLE_SPINNER_PREFIX="  " start_inline_spinner "Checking Homebrew dependencies..."; fi
+                run_brew_autoremove_preview "$autoremove_preview_timeout" "$dry_run_autoremove_file" || dry_run_autoremove_exit=$?
+                if [[ -t 1 ]]; then stop_inline_spinner; fi
+                if [[ $dry_run_autoremove_exit -eq 0 ]] && brew_autoremove_preview_has_items "$dry_run_autoremove_file"; then
+                    show_brew_autoremove_preview "$dry_run_autoremove_file"
+                elif mole_rc_timeout "$dry_run_autoremove_exit"; then
+                    echo -e "  ${GRAY}${ICON_WARNING}${NC} Autoremove preview timed out · run ${GRAY}brew autoremove --dry-run${NC} manually"
+ 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aed6343c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fdf48058` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

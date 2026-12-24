@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T22:49:52.157Z",
+  "last_updated": "2026-12-24T23:03:42.688Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T18:32:33.021Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-24T20:39:43.980Z",
+      "processed_at": "2026-12-24T23:03:39.965Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -383,7 +383,7 @@
       "staged_for_review": 0
     },
     "tw93-mole-learnings.md": {
-      "processed_at": "2026-12-21T02:38:04.102Z",
+      "processed_at": "2026-12-24T23:03:37.327Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2713,7 +2713,7 @@
       "staged_for_review": 1
     },
     "hf-autotrust-gev-26b-decide-nvfp4-learnings.md": {
-      "processed_at": "2026-12-20T00:00:19.874Z",
+      "processed_at": "2026-12-24T23:03:36.284Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5313,7 +5313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13554,
+  "total_dossiers_evaluated": 13557,
   "total_canonical_promoted": 1198,
-  "total_staged_for_review": 9993
+  "total_staged_for_review": 9995
 }

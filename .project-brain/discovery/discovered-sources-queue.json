@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T22:49:49.925Z",
+  "updated_at": "2026-12-24T23:03:37.531Z",
   "stats": {
-    "total_discovered": 22605,
-    "approved_pending_harvest": 21501,
+    "total_discovered": 22606,
+    "approved_pending_harvest": 21502,
     "harvested_count": 0,
     "rejected_count": 1104,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21440,
+      "COMMUNITY_AND_EXPERT": 21441,
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -489614,6 +489614,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
         "fileName": "kividbio-kividb-learnings.md"
+      }
+    },
+    "SRC-749B44B5BA1D": {
+      "id": "SRC-749B44B5BA1D",
+      "url": "https://github.com/user-attachments/assets/bda913a9-58a8-4055-9ad8-b4fd8b9e3f28",
+      "title": "https://github.com/user-attachments/assets/bda913a9-58a8-4055-9ad8-b4fd8b9e3f28",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T23:03:37.531Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
       }
     }
   }

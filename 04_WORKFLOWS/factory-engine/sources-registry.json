@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T21:56:48.207Z",
+    "lastChecked": "2026-12-24T23:03:35.572Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T21:56:48.207Z"
+    "lastVerified": "2026-12-24T23:03:35.572Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T22:49:43.766Z",
-    "lastVerified": "2026-12-24T22:49:43.766Z",
+    "lastChecked": "2026-12-24T23:03:36.045Z",
+    "lastVerified": "2026-12-24T23:03:36.045Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -463,12 +463,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "open-policy-agent-gatekeeper": {
-    "name": "open-policy-agent/gatekeeper",
+    "name": "gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-23T17:26:52.070Z",
-    "lastVerified": "2026-12-23T17:26:52.070Z",
+    "lastChecked": "2026-12-24T23:03:27.940Z",
+    "lastVerified": "2026-12-24T23:03:27.940Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-gatekeeper",
@@ -477,7 +477,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6b00df1f"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -2062,9 +2063,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-24T15:30:39.413Z",
+    "lastChecked": "2026-12-24T23:03:30.403Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-24T15:30:39.413Z"
+    "lastVerified": "2026-12-24T23:03:30.403Z"
   },
   "infiniflow-infinity": {
     "name": "infiniflow/infinity",
@@ -7032,5 +7033,53 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jhspetersson-fselect": {
+    "name": "fselect",
+    "officialUrl": "https://github.com/jhspetersson/fselect",
+    "lastChecked": "2026-12-24T23:03:20.402Z",
+    "revisionIdentifier": "633018cd",
+    "lastVerified": "2026-12-24T23:03:20.403Z"
+  },
+  "hf-autotrust-gev-26b-decide-nvfp4": {
+    "name": "autotrust/GEV-26B-Decide-NVFP4",
+    "officialUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T23:03:22.989Z",
+    "lastVerified": "2026-12-24T23:03:22.989Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+    "contentHash": "4a61c518170b3638697861ede567e34a24d623a0cf04622319a017d612a42b78",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tw93-mole": {
+    "name": "tw93/Mole",
+    "officialUrl": "https://github.com/tw93/Mole",
+    "sourceType": "github",
+    "technology": "Shell",
+    "lastChecked": "2026-12-24T23:03:29.261Z",
+    "lastVerified": "2026-12-24T23:03:29.261Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tw93-mole",
+    "contentHash": "85f7d13c8e172c75d707928d71dfe3b960667523c0a85d05aebfa22ec1893a99",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oracle-devrel-oracle-ai-developer-hub": {
+    "name": "oracle-ai-developer-hub",
+    "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+    "lastChecked": "2026-12-24T23:03:33.356Z",
+    "revisionIdentifier": "b93959d2",
+    "lastVerified": "2026-12-24T23:03:33.356Z"
   }
 }

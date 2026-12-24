@@ -21722,3 +21722,5 @@ Every entry in this ledger must capture:
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `4db7345d` | Multi-dimensional audit evidence | 2026-12-24T22:49:24.214Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `8476f7b3` | Multi-dimensional audit evidence | 2026-12-24T22:49:39.097Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6f6502ce` | Multi-dimensional audit evidence | 2026-12-24T22:49:40.026Z |
+| `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-24T23:03:24.234Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `2b025016` | Multi-dimensional audit evidence | 2026-12-24T23:03:31.295Z |

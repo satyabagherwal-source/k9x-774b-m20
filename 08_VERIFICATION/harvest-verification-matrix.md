@@ -21689,3 +21689,5 @@
 | `CYCLE-20261224-LYB2` | `2026-12-24T22:49:24.206Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15819` | Yes (`b1aa9ec7...`) |
 | `CYCLE-20261224-M9SI` | `2026-12-24T22:49:39.090Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15820` | Yes (`fc10381b...`) |
 | `CYCLE-20261224-MAIA` | `2026-12-24T22:49:40.018Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15821` | Yes (`afe17d91...`) |
+| `CYCLE-20261224-3YH0` | `2026-12-24T23:03:24.228Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`4a61c518...`) |
+| `CYCLE-20261224-43X5` | `2026-12-24T23:03:31.289Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15822` | Yes (`85f7d13c...`) |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T22:49:40.059Z",
-  "total_cycles_completed": 20355,
-  "total_learnings_persisted": 20355,
-  "total_rules_promoted": 17114,
+  "last_updated": "2026-12-24T23:03:31.302Z",
+  "total_cycles_completed": 20357,
+  "total_learnings_persisted": 20357,
+  "total_rules_promoted": 17115,
   "history": [
-    {
-      "timestamp": "2026-12-24T03:04:14.980Z",
-      "repository": "Cloudflare/clef",
-      "learningId": "learn-huggingface-cloudflare-clef",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T03:04:30.242Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T03:15:52.222Z",
       "repository": "facebook/ActionMeshV2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-24T22:49:40.059Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T23:03:24.242Z",
+      "repository": "autotrust/GEV-26B-Decide-NVFP4",
+      "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T23:03:31.302Z",
+      "repository": "tw93/Mole",
+      "learningId": "learn-github-tw93-mole",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

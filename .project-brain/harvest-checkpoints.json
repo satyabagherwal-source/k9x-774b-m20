@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T22:49:40.096Z",
+  "last_updated": "2026-12-24T23:03:31.307Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -260,14 +260,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "f5609e6acd1e2768a73d2b3e1123d9c20c7adae62bdb7f273857b70daf0dfb5f",
-      "verified_at": "2026-12-20T00:00:02.805Z",
+      "content_hash": "4a61c518170b3638697861ede567e34a24d623a0cf04622319a017d612a42b78",
+      "verified_at": "2026-12-24T23:03:24.245Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T00:00:02.805Z"
+      "last_updated": "2026-12-24T23:03:24.245Z"
     },
     "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF": {
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -11106,14 +11106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-mole",
-      "content_hash": "41fb345f9f985816aeccf98b8af0468e3755fa1047b5deea44562c44b8a6bcdf",
-      "verified_at": "2026-12-21T02:37:50.539Z",
+      "content_hash": "85f7d13c8e172c75d707928d71dfe3b960667523c0a85d05aebfa22ec1893a99",
+      "verified_at": "2026-12-24T23:03:31.306Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T02:37:50.539Z"
+      "last_updated": "2026-12-24T23:03:31.306Z"
     },
     "siderolabs/talos": {
       "repository": "siderolabs/talos",

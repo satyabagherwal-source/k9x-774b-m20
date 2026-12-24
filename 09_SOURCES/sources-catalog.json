@@ -245,8 +245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
     "sourceVersion": "hf-autotrust-gev-26b-decide-nvfp4",
     "license": "Open-Source",
-    "contentHash": "f5609e6acd1e2768a73d2b3e1123d9c20c7adae62bdb7f273857b70daf0dfb5f",
-    "lastHarvestedAt": "2026-12-20T00:00:02.779Z",
+    "contentHash": "4a61c518170b3638697861ede567e34a24d623a0cf04622319a017d612a42b78",
+    "lastHarvestedAt": "2026-12-24T23:03:24.234Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4"
   },
   "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf": {
@@ -7373,10 +7373,10 @@
     "repository": "tw93/Mole",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Mole",
-    "sourceVersion": "659bfd3d",
+    "sourceVersion": "2b025016",
     "license": "GPL-3.0",
-    "contentHash": "41fb345f9f985816aeccf98b8af0468e3755fa1047b5deea44562c44b8a6bcdf",
-    "lastHarvestedAt": "2026-12-21T02:37:50.527Z",
+    "contentHash": "85f7d13c8e172c75d707928d71dfe3b960667523c0a85d05aebfa22ec1893a99",
+    "lastHarvestedAt": "2026-12-24T23:03:31.295Z",
     "learningId": "learn-github-tw93-mole"
   },
   "siderolabs-talos": {
