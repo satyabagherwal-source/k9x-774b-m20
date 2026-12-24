@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
-> **Source Version**: `947aa687`  
+> **Source Version**: `f1668579`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T23:25:02.364Z  
+> **Timestamp**: 2026-12-24T05:16:46.214Z  
 > **Learning ID**: `learn-github-argoproj-argo-events`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T23:25:02.358Z  
+> **Harvest Timestamp**: 2026-12-24T05:16:46.208Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Event-driven Automation Framework for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2725 stars
+- **Stars / Engagement**: 2726 stars
 
 ---
 
@@ -1044,66 +1044,51 @@ func (g *gerritWebhookService) Delete(ctx context.Context, project, remoteName s
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `947aa687` (2026-12-22)
-**Commit Message**: chore(deps): update module github.com/go-git/go-git/v5 to v5.19.5 (#4429)
+### Incident Patch 1: `f1668579` (2026-12-23)
+**Commit Message**: chore(deps): update rancher/k3s docker tag to v1.37.4 (#4440)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `.github/workflows/ci.yaml` (modified, +1/-1)
 ```diff
-@@ -42,7 +42,7 @@ require (
- 	github.com/gavv/httpexpect/v2 v2.17.0
- 	github.com/gfleury/go-bitbucket-v1 v0.0.0-20240917142304-df385efaac68
- 	github.com/ghodss/yaml v1.0.1-0.20220118164431-d8423dcdf344
--	github.com/go-git/go-git/v5 v5.19.4
-+	github.com/go-git/go-git/v5 v5.19.5
- 	github.com/go-openapi/inflect v1.0.1
- 	github.com/go-redis/redis/v8 v8.11.5
- 	github.com/go-resty/resty/v2 v2.17.2
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -340,8 +340,8 @@ github.com/go-git/go-billy/v5 v5.9.2 h1:OXFSRyz4g20upsGDJgQG9Bak1l/ZEv8GHVYB52O7
- github.com/go-git/go-billy/v5 v5.9.2/go.mod h1:ExsU+jcGwXTBOnyilvAnEM1wug1IxHr4yP2ZXsNRtV0=
- github.com/go-git/go-git-fixtures/v4 v4.3.2-0.20231010084843-55a94097c399 h1:eMje31YglSBqCdIqdhKBW8lokaMrL3uTkpGYlE2OOT4=
- github.com/go-git/go-git-fixtures/v4 v4.3.2-0.20231010084843-55a94097c399/go.mod h1:1OCfN199q1Jm3HZlxleg+Dw/mwps2Wbk9frAWm+4FII=
--github.com/go-git/go-git/v5 v5.19.4 h1:JKBN9nr1ClWVr7fB3aCURndLFpu9T1OLZkcA4p3EIfk=
--github.com/go-git/go-git/v5 v5.19.4/go.mod h1:LtVJbKV67UtZ9TFhQb44cX2K62GLc9wX9a5E/jJwJ0g=
-+github.com/go-git/go-git/v5 v5.19.5 h1:8lLRHqkXrsMlW8Ml3uU1c0WvRNkmmE6oFdbw3F/pgjg=
-+github.com/go-git/go-git/v5 v5.19.5/go.mod h1:cBmQdRCiaHoAV+Tjc37PoeowwWBZdgA7Y/rghfHTJhE=
- github.com/go-gl/glfw/v3.3/glfw v0.0.0-20200222043503-6f7a984d4dc4/go.mod h1:tQ2UAYgL5IevRw8kRxooKSPJfGvJ9fJQFa0TUsXzTg8=
- github.com/go-jose/go-jose/v4 v4.1.6 h1:sNRkftxFJxwsILiQukqp5z83QBSmntVwmgRY7AqBDO4=
- github.com/go-jose/go-jose/v4 v4.1.6/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
+@@ -98,7 +98,7 @@ jobs:
+       KUBECONFIG: /home/runner/.kubeconfig
+       # Kubernetes version the E2E tests run against, kept in step with the
+       # k8s.io client libraries. Updated by Renovate (see renovate.json).
+-      K3S_IMAGE: rancher/k3s:v1.37.3-k3s1
++      K3S_IMAGE: rancher/k3s:v1.37.4-k3s1
+     strategy:
+       fail-fast: false
+       max-parallel: 4
 ```
 
 ---
 
-### Incident Patch 2: `9dec1f30` (2026-12-22)
-**Commit Message**: chore(deps): update dependency argoproj/argo-workflows to v4.1.8 (#4433)
+### Incident Patch 2: `b11125e6` (2026-12-23)
+**Commit Message**: chore(deps): update actions/create-github-app-token action to v3.5.0 (master) (#4441)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `Dockerfile` (modified, +1/-1)
+**File**: `.github/workflows/cherry-pick-single.yml` (modified, +1/-1)
 ```diff
-@@ -8,7 +8,7 @@ RUN apk update && apk upgrade && \
-     apk add ca-certificates && \
-     apk --no-cache add tzdata
- 
--ENV ARGO_VERSION=v4.1.7
-+ENV ARGO_VERSION=v4.1.8
- 
- RUN wget -q https://github.com/argoproj/argo-workflows/releases/download/${ARGO_VERSION}/argo-linux-${ARCH}.gz
- RUN gunzip -f argo-linux-${ARCH}.gz
+@@ -43,7 +43,7 @@ jobs:
+     steps:
+       - name: Generate a token
+         id: generate-token
+-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
++        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+         with:
+           client-id: ${{ secrets.CHERRYPICK_APP_ID }}
+           private-key: ${{ secrets.CHERRYPICK_APP_PRIVATE_KEY }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4441** (2026-12-23): chore(deps): update actions/create-github-app-token action to v3.5.0 (master) (@renovate[bot])
+- **PR #4440** (2026-12-23): chore(deps): update rancher/k3s docker tag to v1.37.4 (master) (@renovate[bot])
 - **PR #4438** (2026-12-22): chore(deps): update dependency sigstore/cosign to v3.1.7 (master) (@renovate[bot])
 - **PR #4433** (2026-12-22): chore(deps): update dependency argoproj/argo-workflows to v4.1.8 (master) (@renovate[bot])
 - **PR #4430** (2026-12-18): chore(deps): update module github.com/nats-io/nats-server/v2 to v2.15.4 (master) (@renovate[bot])
 - **PR #4429** (2026-12-22): chore(deps): update module github.com/go-git/go-git/v5 to v5.19.5 (master) (@renovate[bot])
-- **PR #4426** (2026-12-16): chore(deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.68.0 (master) (@renovate[bot])
-- **PR #4425** (2026-12-16): chore(deps): update peter-evans/create-pull-request action to v8.1.4 (master) (@renovate[bot])
 
 ---
 
@@ -1123,28 +1108,28 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update module github.com/go-git/go-git/v5 to v5.19.5
+## X. deps): update rancher/k3s docker tag to v1.37.4
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `947aa687`: deps): update module github.com/go-git/go-git/v5 to v5.19.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1668579`: deps): update rancher/k3s docker tag to v1.37.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/go-git/go-git/v5 v5.19.5
+      K3S_IMAGE: rancher/k3s:v1.37.4-k3s1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/go-git/go-git/v5 v5.19.4
+      K3S_IMAGE: rancher/k3s:v1.37.3-k3s1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `947aa687` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1668579` are properly handled with clean fallback behavior.

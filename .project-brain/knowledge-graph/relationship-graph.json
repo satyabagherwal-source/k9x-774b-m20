@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T04:05:26.995Z",
+  "updated_at": "2026-12-24T05:17:31.244Z",
   "statistics": {
-    "total_nodes": 1205,
+    "total_nodes": 1206,
     "total_edges": 422,
     "domain_distribution": {
       "D": 574,
       "M": 1,
-      "H": 325,
+      "H": 326,
       "J": 42,
       "K": 107,
       "L": 34,
@@ -26860,6 +26860,28 @@
       ],
       "created_at": "2026-12-24T04:05:26.995Z",
       "updated_at": "2026-12-24T04:05:26.995Z"
+    },
+    "DOM-H-9DD11AF4": {
+      "id": "DOM-H-9DD11AF4",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "🤖): ask for the highest refresh rate from a TextureView",
+      "summary": "Prevents defects observed in production commit `b6ed0dbf`: 🤖): ask for the highest refresh rate from a TextureView. Unvalidated execution p -> When implementing operations in `apps/docs/content/docs/canvas/canvas.mdx`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "confidence": 0.69,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://shopify-react-native-skia/shopify-react-native-skia-learnings.md",
+        "source_version": "9e3fed76",
+        "observed_at": "2026-12-24T05:16:46.098Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (shopify-react-native-skia)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-24T05:17:31.243Z",
+      "updated_at": "2026-12-24T05:17:31.243Z"
     }
   },
   "edges": [

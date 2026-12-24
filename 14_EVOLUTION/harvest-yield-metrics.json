@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T05:03:36.151Z",
-  "total_cycles_completed": 20179,
-  "total_learnings_persisted": 20179,
-  "total_rules_promoted": 16996,
+  "last_updated": "2026-12-24T05:16:53.444Z",
+  "total_cycles_completed": 20183,
+  "total_learnings_persisted": 20183,
+  "total_rules_promoted": 16999,
   "history": [
-    {
-      "timestamp": "2026-12-23T11:15:42.289Z",
-      "repository": "open-policy-agent/opa",
-      "learningId": "learn-github-open-policy-agent-opa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T11:15:47.943Z",
-      "repository": "topoteretes/cognee",
-      "learningId": "learn-github-topoteretes-cognee",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T11:15:50.012Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T11:20:32.525Z",
-      "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
-      "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T11:37:22.374Z",
       "repository": "internlm/Sage-S2.1-Flash",
@@ -1403,6 +1375,34 @@
       "repository": "amazon/chronos-2",
       "learningId": "learn-huggingface-amazon-chronos-2",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T05:16:37.664Z",
+      "repository": "Comfy-Org/MiniMax-H3",
+      "learningId": "learn-huggingface-comfy-org-minimax-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T05:16:48.185Z",
+      "repository": "wcandillon/react-native-skia",
+      "learningId": "learn-github-wcandillon-react-native-skia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T05:16:48.228Z",
+      "repository": "argoproj/argo-events",
+      "learningId": "learn-github-argoproj-argo-events",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T05:16:53.444Z",
+      "repository": "pixeltable/pixeltable",
+      "learningId": "learn-github-pixeltable-pixeltable",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

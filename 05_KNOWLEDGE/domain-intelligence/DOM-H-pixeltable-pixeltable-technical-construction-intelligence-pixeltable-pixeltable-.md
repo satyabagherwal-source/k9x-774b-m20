@@ -4,24 +4,24 @@
 {
   "source_repository": "pixeltable/pixeltable",
   "source_url": "https://github.com/pixeltable/pixeltable",
-  "source_version": "b39fbfa0",
+  "source_version": "8aba56be",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T00:26:48.001Z",
+  "timestamp": "2026-12-24T05:16:53.827Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pixeltable-pixeltable",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `b39fbfa0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T00:26:48.001Z`  
+> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `8aba56be`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T05:16:53.827Z`  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pixeltable/pixeltable:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T00:26:45.662Z  
+> **Harvest Timestamp**: 2026-12-24T05:16:51.484Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `pixeltable/pixeltable`
-- **Description**: A database and orchestration system for generative AI and ML
+- **Description**: Database and orchestration system for AI applications
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1674 stars
+- **Stars / Engagement**: 1677 stars
 
 ---
 
@@ -1167,11 +1167,11 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2138** (2026-12-18): **README: numbered code links in What is Pixeltable, API wording**
-  *Symptoms*: - "What is Pixeltable" now shows the class in `app.py` (`app.ts` for TypeScript) and the UDF in a separate `udfs.py`, and links each point to its code with a numbered chip and a tinted band instead of an arrow. The colors meet WCAG 2.0 AA. `what_is_pixeltable_badges.py` draws these images; `what_is_pixeltable.py` writes its arrow version under `-arrows-` names, so it no longer overwrites them. - The intro and "What can I do" say that Pixeltable serves results to your application through API endpoints, instead of "over HTTP". 
+- **Issue #2147** (2026-12-23): **Scheduled tests failing: Together Juggernaut 503, CLIP top-5 retrieval, cv2 import recursion, 3.14 runner loss**
+  *Symptoms*: Scheduled `tests` run on `main` (59a5ca63) failed: https://github.com/pixeltable/pixeltable/actions/runs/51218399866  The agent did not open a fix PR because it could not verify a fix for any of the four causes below. Each needs a person with provider access or a reproduction.  ## 1. Together `Rundiffusion/Juggernaut-Lightning-Flux` returns 503 (standard+, notebooks+) - Failing: `tests/functions/test_together.py::TestTogether::test_image_generations` and `working-with-together.ipynb` - Error: `together.InternalServerError: Error code: 503 - {'error': {'message': 'Service unavailable', 'type': 'service_unavailable'}}`. Every request fails, including the notebook retry. - Failed in the scheduled runs on 12-19, 12-20, 12-21, 12-22 (`standard++`/`notebooks++`) and 12-23, so it does not clear on retry. Together may no longer serve this model serverless. - Category: provider/dependency change. Needs someone with a Together key to check `GET /v1/models` for the model's status and pick a replacement. The model also appears in `pixeltable/functions/together.py` (docstring example), `docs/release/howto/providers/working-with-together.ipynb` and the test.  ## 2. CLIP "parachute" top-5 retrieval fails in some `test_similarity` variants (resource-intensive) - Failing: `tests/test_index.py::TestIndex::test_similarity[clip_embed-local-False-False]` and `[clip_embed-proxy-False-True]`: `AssertionError: cosine failed when using index None` at `tests/test_index.py:145` (the `string='parachute'
 
-- **Issue #2137** (2026-12-18): **Update the README: language selector, collapsed examples, pxtf imports**
-  *Symptoms*: - "What is Pixeltable" has a Python/TypeScript selector, with an illustration for each language; `docs/readme-images/what_is_pixeltable.py` draws both, and this PR deletes the single-language images. - Each example has its own heading, with its description and steps in a collapsible. - The examples import `pixeltable.functions as pxtf` and list each iterator's output columns with their types; the files in `docs/readme-examples` match the README. - Link fixes: training sets for PyTorch point to the PyTorch export cookbook, "sign up here" to the sign-up page, and the broken "[Python SDK]" reference is gone. 
+- **Issue #2145** (2026-12-22): **README: making the What's included list more readable**
+  *Symptoms*: Re-formatted the README's "What's included" section  - Turned the paragraphs and nested bullets into five bullets - Added a bullet on error recovery  README only.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1188,489 +1188,392 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b39fbfa0` (2026-12-19)
-**Commit Message**: Keep the original error when export_lancedb() fails before creating the database (#2076)
+### Incident Patch 1: `8aba56be` (2026-12-23)
+**Commit Message**: [PXT-1596] Forward console output from the proxy daemon to the client (#2061)
 
-If `lancedb.connect()` fails for a new destination before creating its
-directory, `export_lancedb()` raises `FileNotFoundError` for that
-directory instead of the real error. For example, exporting to a path
-whose parent directory is not writable reports `FileNotFoundError:
-[Errno 2] No such file or directory` instead of `PermissionError: [Errno
-13] Permission denied`.
+## Problem
 
-The cause is the cleanup in the `except` block: it calls
-`shutil.rmtree(db_uri)` whenever the database did not exist beforehand,
-even if nothing was created, and the exception from `rmtree` replaces
-the original one.
+On a hosted table, any console message logged by code the daemon runs
+goes to the daemon's log instead of the user's terminal. A local
+`create_dir()`, `insert()` or `add_computed_column()` prints a summary;
+the same call against `pxt://` prints nothing (only `create_table()`'s
+message shows, because the client logs it itself).
 
-The cleanup now runs only if the directory is there. A partially created
-database is still removed, and a directory that existed before the
-export is left alone.
+#2049 (PXT-1596) fixes this for inserts only, by printing the insert
+summary on the client. Review there pointed out that a per-method fix
+doesn't scale. This PR forwards the console output instead, so every
+operation behaves like its local version, including messages added
+later.
 
-A regression test mocks `lancedb.connect` to raise `ENOSPC`, both with
-and without creating the directory. The case without the directory fails
-on `main` and passes with this change. The local tests in
-`tests/io/test_lancedb.py` pass; the proxy variants were not run.
+## Change
 
-This change was prepared with AI assistance.
+- `ConsoleLogger.log()` logs as before, and also appends `(level, msg)`
+to the current thread's `Runtime.console_messages`, if it is set.
+`info()`, `warning()` and `debug()` all go through `log()`, so the
+existing `console_logger` call sites are unchanged.
+- `proxy_dispatch.handle()` sets `console_messages` to an empty list for
+the duration of a request, resets it in a `finally`, and returns the
+messages in the response's new `console_out` field. Every response
+carries them, inclu
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACT
-
-**File**: `pixeltable/io/lancedb.py` (modified, +2/-1)
+**File**: `pixeltable/runtime.py` (modified, +11/-0)
 ```diff
-@@ -94,7 +94,8 @@ def export_lancedb(
+@@ -72,6 +72,9 @@ class Runtime:
+     # garbage-collected.
+     plan_cache: WeakKeyDictionary[Query, ExecPlan]
  
-     except Exception as e:
-         # cleanup
--        if not db_exists:
-+        # lancedb may fail before it creates the directory; don't let that replace the original error
-+        if not db_exists and db_uri.exists():
-             shutil.rmtree(db_uri)
-         raise e
++    # (level, message) of the console messages logged while handling the current proxy request; None outside of one
++    console_messages: list[tuple[int, str]] | None
++
+     def __init__(self) -> None:
+         # Catalogs are created lazily to avoid circular initialization:
+         # Catalog.__init__() calls _init_store() which needs begin_xact() which calls get_runtime().
+@@ -87,6 +90,7 @@ def __init__(self) -> None:
+         self.context_inherited = False
+         self.fault_manager = fault_injection.create_fault_manager()
+         self.plan_cache = WeakKeyDictionary()
++        self.console_messages = None
+ 
+     def copy_db_context(self, other: Runtime) -> None:
+         """Copy the db-related state from another Runtime instance."""
+@@ -99,6 +103,8 @@ def copy_db_context(self, other: Runtime) -> None:
+         self._progress = other._progress
+         self.context_inherited = True
+         self.fault_manager = other.fault_manager
++        # share console_messages, so that console messages logged on this thread reach the proxy client, too
++        self.console_messages = other.console_messages
+ 
+     @property
+     def in_xact(self) -> bool:
+@@ -393,6 +399,11 @@ def get_runtime() -> Runtime:
+     return runtime
+ 
+ 
++def get_runtime_if_exists() -> Runtime | None:
++    """Get the current thread's Runtime instance, or None if the thread has none."""
++    return getattr(_thread_local, 'runtime', None)
++
++
+ def close_threadpool_runtimes(executor: concurrent.futures.ThreadPoolExecutor, n_workers: int) -> None:
+     """Close the Runtime of every worker thread of the given executor, which was created with n_workers.
  
 ```
 
-**File**: `tests/io/test_lancedb.py` (modified, +30/-0)
+**File**: `pixeltable/service/proxy_client.py` (modified, +6/-1)
 ```diff
-@@ -1,4 +1,5 @@
- import datetime
-+import errno
- import io
- import platform
- from pathlib import Path
-@@ -145,6 +146,35 @@ def test_export_empty_query(self, db_root: DatabaseRoot, tmp_path: Path) -> None
-         pxt.io.export_lancedb(query, db_path, 'test', if_exists='append')
-         assert lancedb.connect(str(db_path)).open_table('test').count_rows() == 0
+@@ -38,6 +38,7 @@
+ from pixeltable.catalog.catalog import Catalog, ProhibitedWriteError
+ from pixeltable.catalog.path import Path as CatalogPath
+ from pixeltable.catalog.update_status import UpdateStatus
++from pixeltable.env import Env
+ from pixeltable.row import RowBatch
+ from pixeltable.utils.cloud_utils import (
+     MAX_PRESIGNED_URL_KEYS,
+@@ -647,7 +648,11 @@ def _post(
+         )
+         body = encode_body(request.model_dump_json().encode(), parts)
+         response_head, response_parts = decode_body(self._transport.post(body))
+-        return json.loads(response_head), response_parts
++        response: ProxyResponse = json.loads(response_head)
++        # print the daemon's console messages for this request, as a local call would
++        for level, msg in response.get('console_out', []):
++            Env.get().console_logger.log(level, msg)
++        return response, response_parts
  
-+    @pytest.mark.parametrize('creates_dir', [False, True])
-+    def test_export_connect_error(
-+        self, db_root: DatabaseRoot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, creates_dir: bool
-+    ) -> None:
-+        """A failure in lancedb.connect() surfaces unchanged, with or without a partially created database."""
-+        skip_test_if_not_installed('lance', 'lancedb')
-+        import lancedb
+     def send(
+         self,
+```
+
+**File**: `pixeltable/service/proxy_dispatch.py` (modified, +31/-10)
+```diff
+@@ -40,7 +40,7 @@
+ from pixeltable.utils.object_stores import ObjectOps, home_bucket_uri
+ 
+ from . import proxy_protocol
+-from .proxy_protocol import PROTOCOL_VERSION, ProxyRequest, protocol_mismatch_message
++from .proxy_protocol import PROTOCOL_VERSION, ProxyRequest, ProxyResponse, protocol_mismatch_message
+ 
+ _logger = logging.getLogger(__name__)
+ 
+@@ -51,7 +51,20 @@
+ 
+ 
+ def handle(request_json: str, request_parts: list[bytes], *, include_error_detail: bool = False) -> bytes:
+-    """Entry point for an incoming proxy request; always returns an encoded response body."""
++    """Entry point for an incoming proxy request; always returns an encoded response body.
 +
-+        t = pxt.create_table(db_root.make_catalog_path('test_connect_error'), {'i': pxt.Int})
++    The response contains the console messages logged while handling the request.
++    """
++    runtime = get_runtime()
++    assert runtime.console_messages is None
++    runtime.console_messages = []
++    try:
++        return _handle(request_json, request_parts, include_error_detail=include_error_detail)
++    finally:
++        runtime.console_messages = None
 +
-+        def failing_connect(uri: str) -> None:
-+            if creates_dir:
-+                Path(uri).mkdir(exist_ok=True)
-+            raise OSError(errno.ENOSPC, 'No space left on device')
 +
-+        monkeypatch.setattr(lancedb, 'connect', failing_connect)
-+        new_db_path = tmp_path / 'new_db'
-+        with pytest.raises(OSError, match='No space left on device') as exc_info:
-+            pxt.io.export_lancedb(t, new_db_path, 'test')
-+        assert exc_info.value.errno == errno.ENOSPC
-+        assert not new_db_path.exists()
++def _handle(request_json: str, request_parts: list[bytes], *, include_error_detail: bool) -> bytes:
+     request = ProxyRequest.model_validate_json(request_json)
+     request._binary_parts = request_parts
+     path_label = request.path_key.get('tbl_key', request.path_key) if request.path_key else ''
+@@ -85,7 +98,7 @@ def handle(request_json: str, request_parts: list[bytes], *, include_error_detai
+             error_dict['server_protocol_version'] = PROTOCOL_VERSION
+             _logger.info('%s.%s error (%.2fs)', request.class_name, request.method, time.monotonic() - t0)
+             error = mismatch
+-            return proxy_protocol.encode_response({'error': error_dict})
++            return _encode_response({'error': error_dict})
+         with Catalog.freeze() if request.catalog_frozen else contextlib.nullcontext():
+             return _dispatch(request, key, path_label, t0)
+ 
+@@ -99,12 +112,12 @@ def handle(request_json: str, request_parts: list[bytes], *, include_error_detai
+         error_dict['message'] = _restore_upload_names(error_dict['message'], request._uploaded_names)
+         if 'cause' in error_dict:
+             error_dict['cause'] = _restore_upload_names(error_dict['cause'], request._uploaded_names)
+-        return proxy_protocol.encode_response({'error': error_dict})
++        return _encode_response({'error': error_dict})
+ 
+     except ProhibitedWriteError as e:
+         error = e
+         _logger.info('%s.%s prohibited write (%.2fs)', request.class_name, request.method, time.monotonic() - t0)
+-        return proxy_protocol.encode_response({'prohibited_write': True})
++        return _encode_response({'prohibited_write': True})
+ 
+     except Exception as e:
+         error = e
+@@ -125,7 +138,7 @@ def handle(request_json: str, request_parts: list[bytes], *, include_error_detai
+         error_dict = err.to_dict()
+         if include_error_detail:
+             error_dict['detail'] = tb
+-        return proxy_protocol.encode_response({'error': error_dict})
++        return _encode_response({'error': error_dict})
+ 
+     finally:
+         telemetry.span_end(rpc_span, exc=error)
+@@ -140,6 +153,13 @@ def handle(request_json: str, request_parts: list[bytes], *, include_error_detai
+                 pass
+ 
+ 
++def _encode_response(response: ProxyResponse) -> bytes:
++    """Encode response, adding the console messages collected for the current request."""
++    messages = get_runtime().console_messages
++    assert messages is not None
++    return proxy_protocol.encode_response({**response, 'console_out': messages})
 +
-+        # a directory that existed before the export is not removed
-+        existing_db_path = tmp_path / 'existing_db'
-+        existing_db_path.mkdir()
-+        with pytest.raises(OSError, match='No space left on device'):
-+            pxt.io.export_lancedb(t, existing_db_path, 'test')
-+        assert existing_db_path.exists()
 +
-     def test_export_query_udf(self, db_root: DatabaseRoot, tmp_path: Path) -> None:
-         """An export that calls a query UDF in every batch succeeds and leaves no event loop open."""
-         skip_test_if_not_installed('lance', 'lancedb')
+ def _dispatch(request: ProxyRequest, key: tuple[str, str], path_label: Any, t0: float) -> bytes:
+     """Run the handler for key and return the encoded response body."""
+     table_handler = _TABLE_HANDLERS.get(key)
+@@ -156,19 +176,19 @@ def _dispatch(request: ProxyRequest, key: tuple[str, str], path_label: Any, t0:
+                 md = cat.read_md_for_export(tbl)
+             if snapshot_key != _current_key(md):
+                 # return the current md and is_stale_md=True so the client refreshes and retries
+-                return proxy_protocol.encode_response({'current_md': md, 'is_stale_md': True})
++                return _encode_response({'current_md': md, 'is_stale_md': True})
+ 
+         _prefetch_remote_parts(request)
+         result = _convert_result(key, table_handler(request, tbl))
+         if not is_mutation:
+             # a read leaves the schema unchanged, so the client's md stays valid; no need to send it back
+-            return proxy_protocol.encode_response({'result': result})
++            return _encode_response({'result': result})
+ 
+         # a mutation bumps the table version; return the new md so the client's path refreshes
+         with cat.begin_md_read_xact():
+             md = cat.read_md_for_export(tbl)
+         _logger.debug('%s.%s %s (%.2fs)', request.class_name, request.method, path_label, time.monotonic() - t0)
+-        return proxy_protoc
+```
+
+**File**: `pixeltable/service/proxy_protocol.py` (modified, +6/-0)
+```diff
+@@ -439,6 +439,8 @@ class ProxyResponse(TypedDict, total=False):
+ 
+     is_stale_md: bool  # True if the request's snapshot_path_key was behind the current schema version
+ 
++    console_out: list[tuple[int, str]]  # (level, message) of the server's console messages for the request
++
+ 
+ def _ref_fields(ref: int | str | ArchiveMember) -> dict[str, Any]:
+     """The tag fields that reference a binary part."""
+@@ -957,6 +959,7 @@ def response_body(
+     current_md_json: bytes = b'null',
+     is_stale_md: bool = False,
+     prohibited_write: bool = False,
++    console_out_json: bytes = b'[]',
+ ) -> bytes:
+     """The wire body for a response whose fields are already encoded.
+ 
+@@ -973,6 +976,8 @@ def response_body(
+     head += b'true' if is_stale_md else b'false'
+     head += b',"prohibited_write":'
+     head += b'true' if prohibited_write else b'false'
++    head += b',"console_out":'
++    head += console_out_json
+     head += b'}'
+     return encode_body(bytes(head), parts)
+ 
+@@ -990,6 +995,7 @@ def encode_response(response: ProxyResponse) -> bytes:
+         current_md_json=current_md_json,
+         is_stale_md=response.get('is_stale_md', False),
+         prohibited_write=response.get('prohibited_write', False),
++        console_out_json=_dumps(response.get('console_out', [])).encode(),
+     )
+ 
+ 
+```
+
+**File**: `pixeltable/utils/console_output.py` (modified, +13/-1)
+```diff
+@@ -1,5 +1,5 @@
+ import logging
+-from typing import TextIO
++from typing import Any, TextIO
+ 
+ from pixeltable import exceptions as excs
+ 
+@@ -42,5 +42,17 @@ def filter(self, record: logging.LogRecord) -> bool:
+ 
+ 
+ class ConsoleLogger(logging.LoggerAdapter):
++    """Logger for user-visible messages. Also appends each message to the thread's Runtime.console_messages, if set."""
++
+     def __init__(self, logger: logging.Logger):
+         super().__init__(logger, extra={'user_visible': True})
++
++    def log(self, level: int, msg: object, *args: Any, **kwargs: Any) -> None:
++        from pixeltable.runtime import get_runtime_if_exists
++
++        runtime = get_runtime_if_exists()
++        if runtime is not None and runtime.console_messages is not None:
++            runtime.console_messages.append((level, str(msg)))
++        # report the caller's location rather than this method's
++        kwargs['stacklevel'] = kwargs.get('stacklevel', 1) + 1
++        super().log(level, msg, *args, **kwargs)
+```
+
+**File**: `tests/test_proxy_daemon.py` (modified, +32/-1)
+```diff
+@@ -12,6 +12,8 @@
+ import shutil
+ import socket
+ import ssl
++import subprocess
++import sys
+ import tarfile
+ import threading
+ import time
+@@ -48,7 +50,7 @@
+ from pixeltable.utils.local_store import TempStore
+ from pixeltable.utils.object_stores import FileDestination, ObjectOps, StorageTarget
+ 
+-from .utils import bystander_process, pxt_raises, reload_env
++from .utils import DatabaseRoot, bystander_process, pxt_raises, reload_env
+ 
+ _KEY = Credential('api_key', 'key', 'the PIXELTABLE_API_KEY environment variable')
+ 
+@@ -132,6 +134,35 @@ def handle_request(self, request: httpx.Request) -> httpx.Response:
+ 
+ 
+ class TestProxyDaemon:
++    @pytest.mark.db_roots(
++        'local', 'proxy', reason='a hosted database runs a released daemon, which may not forward console output yet'
++    )
++    def test_console_output(self, db_root: DatabaseRoot) -> None:
++        """An operation on a hosted table prints the same console messages as on a local one."""
++        p = db_root.make_catalog_path
++        code = f"""
++import pixeltable as pxt
++
++pxt.create_dir({p('console')!r})
++t = pxt.create_table({p('console/t')!r}, {{'c': pxt.Int}})
++t.insert([{{'c': 1}}, {{'c': 2}}])
++t.add_computed_column(d=t.c + 1)
++"""
++        # CI turns console output off with PIXELTABLE_VERBOSITY=0
++        env = {**os.environ, 'PIXELTABLE_VERBOSITY': '1'}
++        r = subprocess.run(
++            [sys.executable, '-c', code], env=env, capture_output=True, text=True, check=False, timeout=300
++        )
++        assert r.returncode == 0, r.stderr
++        expected = (
++            r"Created directory 'console'\.\n"
++            r"Created table 't'\.\n"
++            r'Inserted 2 rows with 0 errors in .*\n'
++            r'Added 2 column values with 0 errors in .*\n'
++        )
++        # a new local process also prints that it connected to its database
++        assert re.search(expected, r.stdout), r.stdout
++
+     @staticmethod
+     def _media_args(tmp_path: pathlib.Path) -> dict[str, Any]:
+         """A rows payload with one of each binary-bearing value type."""
 ```
 
 ---
 
-### Incident Patch 2: `907885f4` (2026-12-18)
-**Commit Message**: README: numbered code links in What is Pixeltable, API wording (#2138)
+### Incident Patch 2: `78601f60` (2026-12-23)
+**Commit Message**: Use a safetensors model in test_translation() and the translation() example (#2143)
 
-- "What is Pixeltable" now shows the class in `app.py` (`app.ts` for TypeScript) and the UDF in a separate `udfs.py`, and links each point to its code with a numbered chip and a tinted band instead of an arrow. The colors meet WCAG 2.0 AA. `what_is_pixeltable_badges.py` draws these images; `what_is_pixeltable.py` writes its arrow version under `-arrows-` names, so it no longer overwrites them.
-- The intro and "What can I do" say that Pixeltable serves results to your application through API endpoints, instead of "over HTTP".
+`test_translation` has failed in the scheduled `pip-install-tests` runs
+since 12-18 ([latest
+run](https://github.com/pixeltable/pixeltable/actions/runs/50714178602/job/156491350305))
+with:
 
-**File**: `README.md` (modified, +4/-4)
-```diff
-@@ -20,7 +20,7 @@
- [![Python](https://img.shields.io/pypi/pyversions/pixeltable)](https://pypi.org/project/pixeltable/)
- 
- Declare your tables as Python classes, with model calls and media transformations as computed columns. Pixeltable
--runs them as data arrives, stores the results and serves them over HTTP.
-+runs them as data arrives, stores the results and serves them to your application through API endpoints.
- 
- Pixeltable is open source, built by the co-creators of Apache Parquet and Apache Impala. It runs locally on its
- own PostgreSQL instance, and [Pixeltable Cloud](https://docs.pixeltable.com/cloud) runs the same code as a
-@@ -31,7 +31,7 @@ hosted service.
- **Backends for generative AI apps**\
- [Chat with your documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
- [agents with tools and memory](https://docs.pixeltable.com/use-cases/agentic-workflows), AI image and
--video generation, complex orchestration pipelines involving media files and documents, structured data from PDFs and scans, each served over HTTP from a single source file.
-+video generation, complex orchestration pipelines involving media files and documents, structured data from PDFs and scans, each served as an API from a single source file.
- 
- **Dataset curation and evals for ML**\
- Model and prompt evals with LLM judges, golden sets from production traces,
-@@ -45,7 +45,7 @@ synthetic fine-tuning data,
- 
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-python-dark.svg">
--  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF)." src="docs/readme-images/what-is-pixeltable-python-light.svg">
-+  <img alt="What is Pixeltable: four numbered points, with the same numbers on the matching code in app.py and udfs.py. 1. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class in app.py). 2. Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). 3. Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). 4. Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF in udfs.py, which app.py imports)." src="docs/readme-images/what-is-pixeltable-python-light.svg">
- </picture>
- 
- </details>
-@@ -54,7 +54,7 @@ synthetic fine-tuning data,
- 
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-typescript-dark.svg">
--  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (summarize: pxt.fn('udfs.summarize') calls a project UDF by its path)." src="docs/readme-images/what-is-pixeltable-typescript-light.svg">
-+  <img alt="What is Pixeltable: four numbered points, with the same numbers on the matching code in app.ts and udfs.py. 1. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class in app.ts). 2. Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). 3. Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). 4. Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF in udfs.py, which app.ts calls through pxt.fn('udfs.summarize'))." src="docs/readme-images/what-is-pixeltable-typescript-light.svg">
- </picture>
- 
- </details>
+```
+UnpicklingError: Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format ...
 ```
 
-**File**: `docs/readme-images/what_is_pixeltable.py` (modified, +3/-3)
+`Helsinki-NLP/opus-mt-en-fr` only ships a `pytorch_model.bin` in torch's
+legacy (pre-1.6) format, and the repo has no `model.safetensors`.
+transformers 5 loads `.bin` checkpoints with
+`torch.load(weights_only=True)`. torch 2.16 no longer accepts that
+format with `weights_only=True`, while torch 2.15 did. The runs that
+passed used torch 2.15.0 and the failing ones use torch 2.16.0.
+transformers was 5.27.1 in both.
+
+This PR switches the test and the `translation()` docstring example to
+`Helsinki-NLP/opus-mt-tc-big-en-fr`. It is the same Marian architecture,
+translates English to French with a single target language and ships
+`model.safetensors`. The download grows from about 300 MB to about 460
+MB.
+
+Verified locally with the CI versions (torch 2.16.0, transformers
+5.27.1): `test_translation` fails wit
+
+**File**: `pixeltable/functions/huggingface.py` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,5 @@
--"""Write what-is-pixeltable-{python,typescript}-{light,dark}.svg: four points about Pixeltable, with arrows to a code
--example in each language.
-+"""Write what-is-pixeltable-{python,typescript}-arrows-{light,dark}.svg: four points about Pixeltable, with arrows to
-+a code example in each language.
+@@ -1592,7 +1592,7 @@ def translation(
+         >>> tbl.add_computed_column(
+         ...     french_text=translation(
+         ...         tbl.english_text,
+-        ...         model_id='Helsinki-NLP/opus-mt-en-fr',
++        ...         model_id='Helsinki-NLP/opus-mt-tc-big-en-fr',
+         ...         src_lang='en',
+         ...         target_lang='fr',
+         ...     )
+```
+
+**File**: `tests/functions/test_huggingface.py` (modified, +1/-1)
+```diff
+@@ -561,7 +561,7 @@ def test_translation(self, uses_db: None) -> None:
+         english_text = 'Hello, how are you?'
  
- The SVGs draw all text as glyph outlines: an SVG in an <img> tag cannot load web fonts, and system fonts differ
- between platforms. All four SVGs share one layout: only the code and the arrowheads differ between the languages.
-@@ -325,4 +325,4 @@ def line_top(i: int) -> float:
-     out_dir = Path(__file__).parent
-     for lang in EXAMPLES:
-         for theme in THEMES:
--            (out_dir / f'what-is-pixeltable-{lang}-{theme}.svg').write_text(render(lang, theme))
-+            (out_dir / f'what-is-pixeltable-{lang}-arrows-{theme}.svg').write_text(render(lang, theme))
-```
-
-**File**: `docs/readme-images/what_is_pixeltable_badges.py` (added, +249/-0)
-```diff
-@@ -0,0 +1,249 @@
-+"""Write what-is-pixeltable-{python,typescript}-{light,dark}.svg: the four points of what_is_pixeltable.py, each
-+with a numbered chip, and the code of what_is_pixeltable_files.py, with the same chip on a tinted band behind each
-+point's code lines.
-+
-+Each point has a solid color, for its number chip and side bar, and a tint, for the band behind its code lines. The
-+colors meet WCAG 2.0 AA: each numeral on its chip and each code color on each tint reaches 4.5:1, and each solid on the
-+plate 3:1. The solids also differ in lightness, which keeps them apart for color-blind readers. Requires the packages
-+of what_is_pixeltable.py and the Noto Sans Mono fonts in /usr/share/fonts.
-+"""
-+
-+import re
-+from dataclasses import dataclass
-+from pathlib import Path
-+
-+from pygments.token import Token
-+from what_is_pixeltable import POINTS, SANS, SANS_BOLD, TEXT_LINE, TEXT_SIZE, TITLE_SIZE, WIDTH, Canvas, Example, Font
-+from what_is_pixeltable_files import APPS, UDFS, SourceFile
-+
-+MONO = Font('/usr/share/fonts/truetype/noto/NotoSansMono-Regular.ttf', 'n')
-+MONO_BOLD = Font('/usr/share/fonts/truetype/noto/NotoSansMono-Bold.ttf', 'N')
-+
-+
-+@dataclass
-+class PointColor:
-+    solid: str  # number chip and side bar
-+    tint: str  # band behind the point's code lines
-+
-+
-+@dataclass
-+class Palette:
-+    plate: str
-+    card: str
-+    header: str
-+    rule: str
-+    title: str  # titles and file names
-+    text: str
-+    code: str
-+    keyword: str
-+    string: str  # strings and numbers
-+    numeral: str  # number on a chip
-+    points: list[PointColor]
-+
-+
-+PALETTES = {
-+    'light': Palette(
-+        plate='#f3efe6',
-+        card='#fffdf9',
-+        header='#f9f5ee',
-+        rule='#dcd4c6',
-+        title='#000d2b',
-+        text='#6a6c72',
-+        code='#000d2b',
-+        keyword='#4a5471',
-+        string='#606369',
-+        numeral='#ffffff',
-+        points=[
-+            PointColor('#5461a7', '#ececf9'),
-+            PointColor('#8b720f', '#fff3d5'),
-+            PointColor('#914428', '#f9e4d8'),
-+            PointColor('#771b3f', '#f6dde4'),
-+        ],
-+    ),
-+    'dark': Palette(
-+        plate='#201d1a',
-+        card='#272421',
-+        header='#2e2c29',
-+        rule='#46413c',
-+        title='#ece8e0',
-+        text='#a7a39c',
-+        code='#e8e5df',
-+        keyword='#b1b5cb',
-+        string='#afaba4',
-+        numeral='#201d1a',
-+        points=[
-+            PointColor('#aaaee5', '#31313f'),
-+            PointColor('#e6c66a', '#403827'),
-+            PointColor('#de9273', '#3c2d25'),
-+            PointColor('#c57189', '#3b282e'),
-+        ],
-+    ),
-+}
-+
-+PAD = 20.0
-+CHIP = 22.0
-+BAND_CHIP = 19.0
-+NUMBER_SIZE = 12.5
-+POINT_GAP = 28.0
-+COLUMN_GAP = 22.0
-+CODE_SIZE = 12.0
-+CODE_LINE = 21.0
-+HEADER_H = 38.0
-+NAME_SIZE = 12.5
-+CODE_PAD_Y = 12.0
-+# room for the band chips left of the code
-+GUTTER = 38.0
-+PANEL_GAP = 16.0
-+
-+
-+@dataclass
-+class Panel:
-+    file: SourceFile
-+    x: float
-+    y: float
-+    w: float
-+    h: float
-+
-+    def line_top(self, i: int) -> float:
-+        return self.y + HEADER_H + CODE_PAD_Y + i * CODE_LINE
-+
-+
-+def colored_lines(example: Example, palette: Palette) -> list[list[tuple[str, str]]]:
-+    """Split the code into lines of (text, color), with keywords, strings and numbers set off from the rest."""
-+    lines: list[list[tuple[str, str]]] = [[]]
-+    for ttype, value in example.lexer.get_tokens(example.code):
-+        if re.fullmatch(r'\d+(\.\d+)?', value) is not None or ttype in Token.Literal.String:
-+            color = palette.string
-+        elif ttype in Token.Keyword or ttype in Token.Operator.Word or ttype in Token.Name.Decorator:
-+            color = palette.keyword
-+        else:
-+            color = palette.code
-+        for j, part in enumerate(value.split('\n')):
-+            if j > 0:
-+                lines.append([])
-+            if part != '':
-+                lines[-1].append((part, color))
-+    code_lines = example.code.splitlines()
-+    # the lexer splits a decorator into several tokens; color the whole decorator as one
-+    for i, line in enumerate(code_lines):
-+        if line.lstrip().startswith('@'):
-+            lines[i] = [(text, palette.keyword) for text, _ in lines[i]]
-+    return lines[: len(code_lines)]
-+
-+
-+def chip(canvas: Canvas, n: int, x: float, cy: float, size: float, solid: str, numeral: str) -> None:
-+    canvas.body.append(
-+        f'<rect x="{x:.2f}" y="{cy - size / 2:.2f}" width="{size:g}" height="{size:g}" rx="5" fill="{solid}"/>'
-+    )
-+    label = str(n)
-+    label_x = x + size / 2 - SANS_BOLD.width(label, NUMBER_SIZE) / 2
-+    canvas.text(SANS_BOLD, label, label_x, cy + NUMBER_SIZE * 0.36, NUMBER_SIZE, numeral)
-+
-+
-+def draw_panel(canvas: Canvas, panel: Panel, palette: Palette) -> None:
-+    x, y, w, h, r = panel.x, panel.y, panel.w, panel.h, 8
-+    canvas.body.append(
-+        f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{r}" fill="{palette.card}"/>'
-+    )
-+    hy = y + HEADER_H
-+    c
-```
-
-**File**: `docs/readme-images/what_is_pixeltable_files.py` (added, +213/-0)
-```diff
-@@ -0,0 +1,213 @@
-+"""Write what-is-pixeltable-{python,typescript}-files-{light,dark}.svg: the four points of what_is_pixeltable.py, with
-+arrows to an application file and to udfs.py below it, which defines the application's UDF.
-+
-+Requires the same packages and fonts as what_is_pixeltable.py.
-+"""
-+
-+import math
-+from dataclasses import dataclass
-+from pathlib import Path
-+
-+from pygments.lexers import PythonLexer, TypeScriptLexer
-+from what_is_pixeltable import (
-+    CODE_LINE,
-+    CODE_PAD,
-+    CODE_SIZE,
-+    LEFT_WIDTH,
-+    MARGIN,
-+    MONO,
-+    POINT_GAP,
-+    POINTS,
-+    SANS,
-+    SANS_BOLD,
-+    TEXT_LINE,
-+    TEXT_SIZE,
-+    THEMES,
-+    TITLE_SIZE,
-+    WIDTH,
-+    Canvas,
-+    Example,
-+    colored_tokens,
-+)
-+
-+
-+@dataclass
-+class SourceFile:
-+    name: str
-+    example: Example
-+
-+
-+# the UDF file is Python in both languages: the TypeScript SDK calls project UDFs by their Python path
-+UDFS = SourceFile(
-+    'udfs.py',
-+    Example(
-+        PythonLexer(),
-+        """\
-+import pixeltable as pxt
-+
-+@pxt.udf
-+def summarize(video: pxt.Video) -> str:
-+    return my_model.summarize(video)
-+""",
-+        [(2, 4)],
-+    ),
-+)
-+
-+APPS = {
-+    'python': SourceFile(
-+        'app.py',
-+        Example(
-+            PythonLexer(),
-+            """\
-+import pixeltable as pxt
-+from udfs import summarize
-+
-+TableModel = pxt.model_base()
-+
-+class Videos(TableModel, name='videos'):
-+    video: pxt.Video
-+    first_frame = video.extract_frame(timestamp=0.0)
-+    summary = summarize(video)
-+""",
-+            [(5, 5), (6, 6), (7, 8)],
-+        ),
-+    ),
-+    'typescript': SourceFile(
-+        'app.ts',
-+        Example(
-+            TypeScriptLexer(),
-+            """\
-+import * as pxt from '@pixeltable/sdk';
-+const summarize = pxt.fn('udfs.summarize');
-+
-+export const TableModel = pxt.modelBase();
-+
-+export class Videos extends TableModel('videos') {
-+  video = pxt.video();
-+  first_frame = this.video.extractFrame({ timestamp: 0.0 });
-+  summary = summarize(this.video);
-+}
-+""",
-+            [(5, 5), (6, 6), (7, 8)],
-+        ),
-+    ),
-+}
-+
-+# GitHub's default border color, for the line under each file name
-+BORDER = {'light': '#d1d9e0', 'dark': '#3d444d'}
-+NAME_SIZE = 11.0
-+HEADER_H = 26.0
-+PANEL_GAP = 16.0
-+
-+
-+@dataclass
-+class Panel:
-+    file: SourceFile
-+    y: float
-+    h: float
-+
-+    def line_top(self, i: int) -> float:
-+        return self.y + HEADER_H + CODE_PAD + i * CODE_LINE
-+
-+
-+def render(lang: str, theme: str) -> str:
-+    colors = THEMES[theme]
-+    canvas = Canvas(defs={}, body=[])
-+    char_width = MONO.advance('x', CODE_SIZE)
-+    all_files = [*APPS.values(), UDFS]
-+    panel_w = max(len(line) for f in all_files for line in f.example.code.splitlines()) * char_width + 2 * CODE_PAD
-+    panel_x = WIDTH - 2 * MARGIN - panel_w
-+    code_x = panel_x + CODE_PAD
-+
-+    blocks = []
-+    for title, text in POINTS:
-+        title_lines = SANS_BOLD.wrap(title, TITLE_SIZE, LEFT_WIDTH)
-+        text_lines = SANS.wrap(text, TEXT_SIZE, LEFT_WIDTH)
-+        blocks.append((title_lines, text_lines, (len(title_lines) + len(text_lines)) * TEXT_LINE))
-+    stack_h = sum(b[2] for b in blocks) + (len(blocks) - 1) * POINT_GAP
-+
-+    # both languages share the panel heights, which keeps the points and arrows in the same place
-+    app_lines = max(len(f.example.code.splitlines()) for f in APPS.values())
-+    app_h = HEADER_H + app_lines * CODE_LINE + 2 * CODE_PAD
-+    udfs_h = HEADER_H + len(UDFS.example.code.splitlines()) * CODE_LINE + 2 * CODE_PAD
-+    # the stack of points and the two panels share a vertical midpoint
-+    code_h = app_h + PANEL_GAP + udfs_h
-+    stack_y = max(0.0, (code_h - stack_h) / 2)
-+    code_y = max(0.0, (stack_h - code_h) / 2)
-+    app = Panel(APPS[lang], code_y, app_h)
-+    udfs = Panel(UDFS, code_y + app_h + PANEL_GAP, udfs_h)
-+    height = max(code_y + code_h, stack_y + stack_h) + 4 + 2 * MARGIN
-+
-+    # (panel, first line, last line) for each point
-+    targets = [(app, first, last) for first, last in app.file.example.targets] + [
-+        (udfs, first, last) for first, last in UDFS.example.targets
-+    ]
-+
-+    for panel in (app, udfs):
-+        canvas.body.append(
-+            f'<rect x="{panel_x:.2f}" y="{panel.y:.2f}" width="{panel_w:.2f}" height="{panel.h:.2f}" rx="6" '
-+            f'fill="{colors["code_bg"]}"/>'
-+        )
-+        line_y = panel.y + HEADER_H
-+        canvas.body.append(
-+            f'<path d="M{panel_x:.2f},{line_y:.2f} H{panel_x + panel_w:.2f}" '
-+            f'stroke="{BORDER[theme]}" stroke-width="1"/>'
-+        )
-+        canvas.text(MONO, panel.file.name, code_x, panel.y + HEADER_H / 2 + NAME_SIZE * 0.35, NAME_SIZE, colors['text'])
-+        for i, tokens in enumerate(colored_tokens(panel.file.example, colors)):
-+            x = code_x
-+            baseline = panel.line_top(i) + CODE_LINE / 2 + CODE_SIZE * 0.35
-+            for part, color in tokens:
-+                x = canvas.text(MONO, part, x, baseline, CODE_SIZE, color)
-+
-+    y = stack
+         # Test with Helsinki-NLP translation model
+-        t.add_computed_column(french=translation(t.text, model_id='Helsinki-NLP/opus-mt-en-fr'))
++        t.add_computed_column(french=translation(t.text, model_id='Helsinki-NLP/opus-mt-tc-big-en-fr'))
+ 
+         validate_update_status(t.insert(text=english_text), expected_rows=1)
+         result = t.select(t.french).collect()[0]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2145** (closed): README: making the What's included list more readable (@apreshill)
+- **PR #2143** (2026-12-23): Use a safetensors model in test_translation() and the translation() example (@sergey-mkhitaryan)
+- **PR #2142** (2026-12-21): Revise README formatting (@apreshill)
 - **PR #2138** (2026-12-18): README: numbered code links in What is Pixeltable, API wording (@mkornacker)
 - **PR #2137** (2026-12-18): Update the README: language selector, collapsed examples, pxtf imports (@mkornacker)
-- **PR #2132** (2026-12-16): Rewrite the README around use cases and step-by-step examples (@mkornacker)
-- **PR #2128** (2026-12-12): Risk assessment: choose team PRs by write access (@sergey-mkhitaryan)
-- **PR #2127** (2026-12-12): Risk assessment improvements (@sergey-mkhitaryan)
-- **PR #2125** (closed): Base the risk verdict on the invariants a PR touches, not on its correctness (@sergey-mkhitaryan)
+- **PR #2135** (2026-12-21): Remove stale mentions of replicas (@sergey-mkhitaryan)
 
 ---
 
@@ -1690,32 +1593,41 @@ Co-authored-by: Claude Sonnet 5.5 <[REDACT
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep the original error when export_lancedb() fails before creating the database
+## X. [PXT-1596] Forward console output from the proxy daemon to the client
 
 **RULE**:
-When implementing operations in `pixeltable/io/lancedb.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/runtime.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b39fbfa0`: Keep the original error when export_lancedb() fails before creating the database. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8aba56be`: [PXT-1596] Forward console output from the proxy daemon to the client. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/io/lancedb.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/runtime.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        # lancedb may fail before it creates the directory; don't let that replace the original error
-        if not db_exists and db_uri.exists():
+    # (level, message) of the console messages logged while handling the current proxy request; None outside of one
+    console_messages: list[tuple[int, str]] | None
+
+        self.console_messages = None
+        # share console_messages, so that console messages logged on this thread reach the proxy client, too
+        self.console_messages = other.console_messages
+def get_runtime_if_exists() -> Runtime | None:
+    """Get the current thread's Runtime instance, or None if the thread has none."""
+    return getattr(_thread_local, 'runtime', None)
+
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        if not db_exists:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b39fbfa0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8aba56be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

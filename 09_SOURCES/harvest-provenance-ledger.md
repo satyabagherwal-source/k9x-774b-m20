@@ -21537,3 +21537,8 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `0a172787` | Multi-dimensional audit evidence | 2026-12-24T04:45:51.337Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `818fd077` | Multi-dimensional audit evidence | 2026-12-24T04:45:57.426Z |
 | `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-24T05:03:36.142Z |
+| `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-24T05:16:37.657Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `9e3fed76` | Multi-dimensional audit evidence | 2026-12-24T05:16:48.178Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `f1668579` | Multi-dimensional audit evidence | 2026-12-24T05:16:48.221Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `8aba56be` | Multi-dimensional audit evidence | 2026-12-24T05:16:53.437Z |
+| `learn-dom-h-9dd11af4` | `project://shopify-react-native-skia` | `9e3fed76` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md` | 2026-12-24T05:17:31.249Z |

@@ -765,8 +765,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
     "sourceVersion": "hf-comfy-org-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "e2f9044972809ac0dff3364afb629b512fd960396c7629111783addd015a7a31",
-    "lastHarvestedAt": "2026-12-19T07:12:35.718Z",
+    "contentHash": "a75903be750974c959edd2af6d19e2747204be61e50bb47ac2c8137e0a6976be",
+    "lastHarvestedAt": "2026-12-24T05:16:37.657Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "59a5ca63",
+    "sourceVersion": "8aba56be",
     "license": "Apache-2.0",
-    "contentHash": "924163afffe377a1fd107d5b4395139fb78194667ae257af2166b7a63a7ec385",
-    "lastHarvestedAt": "2026-12-22T16:01:52.187Z",
+    "contentHash": "27533a0e1dae0793f446249e647e2517087235e0119f38d2eb70ee95e26e5603",
+    "lastHarvestedAt": "2026-12-24T05:16:53.437Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {
@@ -3963,10 +3963,10 @@
     "repository": "argoproj/argo-events",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-events",
-    "sourceVersion": "947aa687",
+    "sourceVersion": "f1668579",
     "license": "Apache-2.0",
-    "contentHash": "ddd7eb9632f9b3311ce87384b11823665386eb49924d995a9f318c20beafb72f",
-    "lastHarvestedAt": "2026-12-22T23:25:03.711Z",
+    "contentHash": "bc68bb33529455ee0f448c20a952b5c2e9d706664538540fdc07b9183c1cbdd8",
+    "lastHarvestedAt": "2026-12-24T05:16:48.221Z",
     "learningId": "learn-github-argoproj-argo-events"
   },
   "helixdb-helix-db": {
@@ -4753,10 +4753,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/Shopify/react-native-skia",
-    "sourceVersion": "8fae13fa",
+    "sourceVersion": "9e3fed76",
     "license": "MIT",
-    "contentHash": "91510eb5fe1ade86404b0e31db5cb30ee83f6425458fb6489d4237bb9f4c4415",
-    "lastHarvestedAt": "2026-12-20T10:35:16.457Z",
+    "contentHash": "decfabd48b3af17427afb4066a5b86873c4d5f05526fb3e42db22938e4a03707",
+    "lastHarvestedAt": "2026-12-24T05:16:48.178Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "saltstack-salt": {

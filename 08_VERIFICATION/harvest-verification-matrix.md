@@ -21504,3 +21504,8 @@
 | `CYCLE-20261224-WI1V` | `2026-12-24T04:45:51.331Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15716` | Yes (`b64f6bdd...`) |
 | `CYCLE-20261224-WMR0` | `2026-12-24T04:45:57.420Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15717` | Yes (`733ca3a4...`) |
 | `CYCLE-20261224-JBNR` | `2026-12-24T05:03:36.135Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`c162d874...`) |
+| `CYCLE-20261224-02OJ` | `2026-12-24T05:16:37.651Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`a75903be...`) |
+| `CYCLE-20261224-0ASR` | `2026-12-24T05:16:48.171Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15718` | Yes (`decfabd4...`) |
+| `CYCLE-20261224-0ATZ` | `2026-12-24T05:16:48.215Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15718` | Yes (`bc68bb33...`) |
+| `CYCLE-20261224-0EUV` | `2026-12-24T05:16:53.431Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15719` | Yes (`27533a0e...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T05:17:31.249Z` | `shopify-react-native-skia` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9DD11AF4` [Domain H] | Yes (`986d43c3...`) |

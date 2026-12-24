@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T05:03:53.651Z",
-  "total_records": 4720,
+  "last_updated": "2026-12-24T05:17:35.343Z",
+  "total_records": 4721,
   "domains": {
     "A": {
       "total": 60,
@@ -2619,7 +2619,7 @@
       ]
     },
     "H": {
-      "total": 1284,
+      "total": 1285,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3904,7 +3904,8 @@
         "domain_intelligence-technical-construction-intelligence-flox-flox-learnings-core-invariants",
         "DOM-H-2F93A9B2",
         "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-learnings-core-invari"
+        "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-learnings-core-invari",
+        "DOM-H-9DD11AF4"
       ]
     },
     "I": {
@@ -13901,8 +13902,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-research-knowledge-intelligence-comfy-org-minimax-h3-cor.md",
       "repository": "Comfy-Org/MiniMax-H3",
-      "content_hash": "5fec55179892f4cb015c8d8d94264d0fb85491770a12b4579962ae190853e6d0",
-      "created_at": "2026-12-19T07:12:36.305Z"
+      "content_hash": "52bb198807a3c4361e541e13b11ba640f3684c0c7b33862bdccaf034f5dfdd2d",
+      "created_at": "2026-12-24T05:16:38.062Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -13979,8 +13980,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-minimax-h3-learnings",
-      "content_hash": "00762edcb1ec27a54cb4600aed6d2666e1df7e0b87fddc34f41267a6e8fada88",
-      "created_at": "2026-12-19T07:12:59.472Z"
+      "content_hash": "a6be3f86c453d3781f2eebdc8e1a77b78803fbcab073d4d15b17955148485b89",
+      "created_at": "2026-12-24T05:16:58.340Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari",
@@ -16419,8 +16420,8 @@
       "title": "Technical Construction Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pixeltable-pixeltable-technical-construction-intelligence-pixeltable-pixeltable-.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "abfff96e5c690233c1b0427cc78123d5a8973d59a9b573643805e5298e095f5e",
-      "created_at": "2026-12-20T00:26:48.412Z"
+      "content_hash": "f45bee710613751225f34899a8daa75dcfa4cfd5db0375b7fb9bfe2540d6e228",
+      "created_at": "2026-12-24T05:16:54.192Z"
     },
     "DOM-D-2C3ED23B": {
       "record_id": "DOM-D-2C3ED23B",
@@ -16636,10 +16637,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "0a4156aaffa0eefdd582befb091179ef29c6ada0e93d77c65f6c276c984c7a99",
-      "created_at": "2026-12-22T22:57:12.815Z"
+      "content_hash": "19bbc5630a79cda755904da321ff050374648cd73fc9cbd967a2c570f52966be",
+      "created_at": "2026-12-24T05:16:48.991Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -16749,8 +16750,8 @@
       "title": "Technical Construction Intelligence: shopify-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-learnings-technical-construction-intelligence-shopify-.md",
       "repository": "shopify-react-native-skia-learnings",
-      "content_hash": "0162ee1e41419a9a07f61e64c45276078775ac568da253d590e4100e0a2ba762",
-      "created_at": "2026-12-20T10:35:57.858Z"
+      "content_hash": "5ed55ccaaa8e9238ba4b5e14a97bdcb7e8c7ecb21e17d4be893b2c0bdf08b83a",
+      "created_at": "2026-12-24T05:17:32.893Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar",
@@ -18588,8 +18589,8 @@
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "repository": "argoproj/argo-events",
-      "content_hash": "078caded8e0a7de872af30a09bae7a18abc4c191328b72855619b50aec338c78",
-      "created_at": "2026-12-17T02:04:56.835Z"
+      "content_hash": "e9986f551002a1c08dda5342926ab98d6ca9a47630019108cd18b2be0e475949",
+      "created_at": "2026-12-24T05:16:49.127Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants",
@@ -18717,8 +18718,8 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-learnings-architecture-intelligence-argoproj-argo-events-le.md",
       "repository": "argoproj-argo-events-learnings",
-      "content_hash": "20e8889345b99751a88dea042cde25e8b88121a43af96bd5c074e95f18d7ca01",
-      "created_at": "2026-12-17T02:05:06.626Z"
+      "content_hash": "8976c2e625c90f43a9029dc6e6d69b10840cb21d46e19d6cc4d636f9c8377c16",
+      "created_at": "2026-12-24T05:17:35.343Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",
@@ -85758,6 +85759,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-24T04:05:26.899Z"
+    },
+    "DOM-H-9DD11AF4": {
+      "record_id": "DOM-H-9DD11AF4",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "🤖): ask for the highest refresh rate from a TextureView",
+      "content": "When implementing operations in `apps/docs/content/docs/canvas/canvas.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "986d43c3f5e941aa82f851fffc75543d7ee7eb3c4a3d63ea2e77cdb85b378618",
+      "summary": "Prevents defects observed in production commit `b6ed0dbf`: 🤖): ask for the highest refresh rate from a TextureView. Unvalidated execution p -> When implementing operations in `apps/docs/content/docs/canvas/canvas.mdx`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "provenance": {
+        "source_uri": "project://shopify-react-native-skia/shopify-react-native-skia-learnings.md",
+        "source_version": "9e3fed76",
+        "observed_at": "2026-12-24T05:16:46.098Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (shopify-react-native-skia)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of shopify-react-native-skia"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.69,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-24T05:17:31.179Z"
     }
   }
 }

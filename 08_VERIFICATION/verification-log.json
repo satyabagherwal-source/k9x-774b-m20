@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-LLTD",
-    "timestamp": "2026-12-22T07:22:00.241Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "81a1854108cddfe7f9dafc977e267ddf6dbb09b180fb43dd884b400f8ad92245",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-2L18",
-    "timestamp": "2026-12-22T07:35:12.380Z",
-    "repository": "FacebookAI/roberta-base",
-    "learningId": "learn-huggingface-facebookai-roberta-base",
-    "contentHash": "6dd3082b9320f5cc0bdcdd688f84382e0821ccfa14ba9dfdff702df04858b040",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-2N2E",
-    "timestamp": "2026-12-22T07:35:15.014Z",
-    "repository": "HuggingFaceBio/Carbon-X",
-    "learningId": "learn-huggingface-huggingfacebio-carbon-x",
-    "contentHash": "600913e2c6fb71ef3dd65e347d66d27aaaef58cc538e7c75fd6048cbfa2c9f83",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-2SJR",
-    "timestamp": "2026-12-22T07:35:22.119Z",
-    "repository": "RevenueCat/purchases-ios",
-    "learningId": "learn-github-revenuecat-purchases-ios",
-    "contentHash": "ae232e11bd8430a6019e768162a3087d096cf1bd0033fdec1ad65fe1da4c20c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-OOZV",
     "timestamp": "2026-12-22T07:52:23.947Z",
     "repository": "Nanbeige/Nanbeige4.3-33B",
@@ -7492,6 +7432,66 @@
     "contentHash": "c162d874ee36202be8e328be1357efb88cb98cb6653691f61bedc6955e1f9557",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-02OJ",
+    "timestamp": "2026-12-24T05:16:37.651Z",
+    "repository": "Comfy-Org/MiniMax-H3",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3",
+    "contentHash": "a75903be750974c959edd2af6d19e2747204be61e50bb47ac2c8137e0a6976be",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-0ASR",
+    "timestamp": "2026-12-24T05:16:48.171Z",
+    "repository": "wcandillon/react-native-skia",
+    "learningId": "learn-github-wcandillon-react-native-skia",
+    "contentHash": "decfabd48b3af17427afb4066a5b86873c4d5f05526fb3e42db22938e4a03707",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-0ATZ",
+    "timestamp": "2026-12-24T05:16:48.215Z",
+    "repository": "argoproj/argo-events",
+    "learningId": "learn-github-argoproj-argo-events",
+    "contentHash": "bc68bb33529455ee0f448c20a952b5c2e9d706664538540fdc07b9183c1cbdd8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-0EUV",
+    "timestamp": "2026-12-24T05:16:53.431Z",
+    "repository": "pixeltable/pixeltable",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "27533a0e1dae0793f446249e647e2517087235e0119f38d2eb70ee95e26e5603",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

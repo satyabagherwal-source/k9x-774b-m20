@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T05:03:47.128Z",
-    "lastVerified": "2026-12-24T05:03:47.128Z",
+    "lastChecked": "2026-12-24T05:16:57.621Z",
+    "lastVerified": "2026-12-24T05:16:57.621Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T04:21:24.409Z",
+    "lastChecked": "2026-12-24T05:16:49.107Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T04:21:24.409Z"
+    "lastVerified": "2026-12-24T05:16:49.107Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1788,9 +1788,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-23T22:24:35.863Z",
+    "lastChecked": "2026-12-24T05:16:43.826Z",
     "revisionIdentifier": "71dd0c84",
-    "lastVerified": "2026-12-23T22:24:35.863Z"
+    "lastVerified": "2026-12-24T05:16:43.826Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -3404,5 +3404,80 @@
     "lastChecked": "2026-12-24T05:03:44.643Z",
     "revisionIdentifier": "338fd687",
     "lastVerified": "2026-12-24T05:03:44.643Z"
+  },
+  "pemistahl-grex": {
+    "name": "grex",
+    "officialUrl": "https://github.com/pemistahl/grex",
+    "lastChecked": "2026-12-24T05:16:33.754Z",
+    "revisionIdentifier": "99cc3477",
+    "lastVerified": "2026-12-24T05:16:33.754Z"
+  },
+  "hf-comfy-org-minimax-h3": {
+    "name": "Comfy-Org/MiniMax-H3",
+    "officialUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T05:16:36.577Z",
+    "lastVerified": "2026-12-24T05:16:36.577Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3",
+    "contentHash": "a75903be750974c959edd2af6d19e2747204be61e50bb47ac2c8137e0a6976be",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "shopify-react-native-skia": {
+    "name": "wcandillon/react-native-skia",
+    "officialUrl": "https://github.com/Shopify/react-native-skia",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-24T05:16:46.092Z",
+    "lastVerified": "2026-12-24T05:16:46.092Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-wcandillon-react-native-skia",
+    "contentHash": "decfabd48b3af17427afb4066a5b86873c4d5f05526fb3e42db22938e4a03707",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "argoproj-argo-events": {
+    "name": "argoproj/argo-events",
+    "officialUrl": "https://github.com/argoproj/argo-events",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T05:16:46.208Z",
+    "lastVerified": "2026-12-24T05:16:46.208Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-argoproj-argo-events",
+    "contentHash": "bc68bb33529455ee0f448c20a952b5c2e9d706664538540fdc07b9183c1cbdd8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pixeltable-pixeltable": {
+    "name": "pixeltable/pixeltable",
+    "officialUrl": "https://github.com/pixeltable/pixeltable",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-24T05:16:51.484Z",
+    "lastVerified": "2026-12-24T05:16:51.484Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "27533a0e1dae0793f446249e647e2517087235e0119f38d2eb70ee95e26e5603",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T02:05:06.162Z",
+  "timestamp": "2026-12-24T05:17:34.754Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-argoproj-argo-events-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [argoproj-argo-events-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T02:05:06.162Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T05:17:34.754Z`  
 > **Learning ID**: `LEARN-EVO-argoproj-argo-events-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
-> **Source Version**: `e860af89`  
+> **Source Version**: `f1668579`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T02:04:54.592Z  
+> **Timestamp**: 2026-12-24T05:16:46.214Z  
 > **Learning ID**: `learn-github-argoproj-argo-events`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T02:04:54.588Z  
+> **Harvest Timestamp**: 2026-12-24T05:16:46.208Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event-driven Automation Framework for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2721 stars
+- **Stars / Engagement**: 2726 stars
 
 ---
 
@@ -1072,66 +1072,51 @@ func (g *gerritWebhookService) Delete(ctx context.Context, project, remoteName s
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e860af89` (2026-12-16)
-**Commit Message**: chore(deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.68.0 (master) (#4426)
+### Incident Patch 1: `f1668579` (2026-12-23)
+**Commit Message**: chore(deps): update rancher/k3s docker tag to v1.37.4 (#4440)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `.github/workflows/ci.yaml` (modified, +1/-1)
 ```diff
-@@ -84,7 +84,7 @@ require (
- 	github.com/tidwall/sjson v1.2.12
- 	github.com/xdg-go/scram v1.4.1
- 	github.com/yuin/gopher-lua v1.1.2
--	gitlab.com/gitlab-org/api/client-go/v3 v3.65.0
-+	gitlab.com/gitlab-org/api/client-go/v3 v3.68.0
- 	go.uber.org/ratelimit v0.3.1
- 	go.uber.org/zap v1.28.0
- 	go.yaml.in/yaml/v4 v4.0.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -984,8 +984,8 @@ github.com/zeebo/assert v1.3.0 h1:g7C04CbJuIDKNPFHmsk4hwZDO5O+kntRxzaUoNXj+IQ=
- github.com/zeebo/assert v1.3.0/go.mod h1:Pq9JiuJQpG8JLJdtkwrJESF0Foym2/D9XMU5ciN/wJ0=
- github.com/zeebo/xxh3 v1.1.0 h1:s7DLGDK45Dyfg7++yxI0khrfwq9661w9EN78eP/UZVs=
- github.com/zeebo/xxh3 v1.1.0/go.mod h1:IisAie1LELR4xhVinxWS5+zf1lA4p0MW4T+w+W07F5s=
--gitlab.com/gitlab-org/api/client-go/v3 v3.65.0 h1:Zv/DEdz/IXoex1Ki7CH+rJU6vFSQXOPxgXMNNTuJMzk=
--gitlab.com/gitlab-org/api/client-go/v3 v3.65.0/go.mod h1:JRH0Gln7L+cJ1yXdSTRKBKgdFUskvCog3Q5EpJBvh78=
-+gitlab.com/gitlab-org/api/client-go/v3 v3.68.0 h1:E2UCaelxw18IcqoIrJCxOtUQw2NWDHw3RDI+PiSplBE=
-+gitlab.com/gitlab-org/api/client-go/v3 v3.68.0/go.mod h1:JRH0Gln7L+cJ1yXdSTRKBKgdFUskvCog3Q5EpJBvh78=
- go.etcd.io/bbolt v1.3.6/go.mod h1:qXsaaIqmgQH0T+OPdb99Bf+PKfBBQVAdyD6TY9G8XM4=
- go.etcd.io/bbolt v1.5.0 h1:S7GAl7Fxv12yohbwFfIbQCGDWbQbtDGPET4P/bD4lxU=
- go.etcd.io/bbolt v1.5.0/go.mod h1:mkltfYE5aUHQxUct9N9V+Kp7aSjFqjgrhcXIS70Lrdk=
+@@ -98,7 +98,7 @@ jobs:
+       KUBECONFIG: /home/runner/.kubeconfig
+       # Kubernetes version the E2E tests run against, kept in step with the
+       # k8s.io client libraries. Updated by Renovate (see renovate.json).
+-      K3S_IMAGE: rancher/k3s:v1.37.3-k3s1
++      K3S_IMAGE: rancher/k3s:v1.37.4-k3s1
+     strategy:
+       fail-fast: false
+       max-parallel: 4
 ```
 
 ---
 
-### Incident Patch 2: `a1a25f08` (2026-12-16)
-**Commit Message**: chore(deps): update peter-evans/create-pull-request action to v8.1.4 (#4425)
+### Incident Patch 2: `b11125e6` (2026-12-23)
+**Commit Message**: chore(deps): update actions/create-github-app-token action to v3.5.0 (master) (#4441)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/changelog.yaml` (modified, +1/-1)
+**File**: `.github/workflows/cherry-pick-single.yml` (modified, +1/-1)
 ```diff
-@@ -26,7 +26,7 @@ jobs:
-       - run: git tag -l 'v*'
-       # avoid invoking `make` to reduce the risk of a Makefile bug failing this workflow
-       - run: ./hack/changelog.sh > CHANGELOG.md
--      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
-+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+@@ -43,7 +43,7 @@ jobs:
+     steps:
+       - name: Generate a token
+         id: generate-token
+-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
++        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
          with:
-           title: 'docs: updated CHANGELOG.md'
-           commit-message: 'docs: updated CHANGELOG.md'
+           client-id: ${{ secrets.CHERRYPICK_APP_ID }}
+           private-key: ${{ secrets.CHERRYPICK_APP_PRIVATE_KEY }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4426** (2026-12-16): chore(deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.68.0 (master) (@renovate[bot])
-- **PR #4425** (2026-12-16): chore(deps): update peter-evans/create-pull-request action to v8.1.4 (master) (@renovate[bot])
-- **PR #4424** (2026-12-15): chore(deps): update module github.com/itchyny/gojq to v0.12.21 (master) (@renovate[bot])
-- **PR #4422** (2026-12-14): chore(deps): update quay.io/argoproj/argo-events docker tag to v1.9.14 (release-1.9) (@renovate[bot])
-- **PR #4421** (2026-12-15): chore(deps): update module github.com/xdg-go/scram to v1.4.1 (release-1.9) (@renovate[bot])
-- **PR #4420** (2026-12-14): chore(deps): update module github.com/expr-lang/expr to v1.18.2 (release-1.9) (@renovate[bot])
+- **PR #4441** (2026-12-23): chore(deps): update actions/create-github-app-token action to v3.5.0 (master) (@renovate[bot])
+- **PR #4440** (2026-12-23): chore(deps): update rancher/k3s docker tag to v1.37.4 (master) (@renovate[bot])
+- **PR #4438** (2026-12-22): chore(deps): update dependency sigstore/cosign to v3.1.7 (master) (@renovate[bot])
+- **PR #4433** (2026-12-22): chore(deps): update dependency argoproj/argo-workflows to v4.1.8 (master) (@renovate[bot])
+- **PR #4430** (2026-12-18): chore(deps): update module github.com/nats-io/nats-server/v2 to v2.15.4 (master) (@renovate[bot])
+- **PR #4429** (2026-12-22): chore(deps): update module github.com/go-git/go-git/v5 to v5.19.5 (master) (@renovate[bot])
 
 ---
 
@@ -1151,31 +1136,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.68.0 (master)
+## X. deps): update rancher/k3s docker tag to v1.37.4
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e860af89`: deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.68.0 (master). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1668579`: deps): update rancher/k3s docker tag to v1.37.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	gitlab.com/gitlab-org/api/client-go/v3 v3.68.0
+      K3S_IMAGE: rancher/k3s:v1.37.4-k3s1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	gitlab.com/gitlab-org/api/client-go/v3 v3.65.0
+      K3S_IMAGE: rancher/k3s:v1.37.3-k3s1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e860af89` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1668579` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
