@@ -725,8 +725,8 @@
     "sourceUrl": "https://huggingface.co/google/electra-base-discriminator",
     "sourceVersion": "hf-google-electra-base-discriminator",
     "license": "Open-Source",
-    "contentHash": "b44501178a75756591349dab5fe0fddaa6f193d1932b3c0691f4039e6213f72a",
-    "lastHarvestedAt": "2026-12-19T05:52:36.492Z",
+    "contentHash": "694484e893f5220dd8887b4eb9fbecd9c768dea294e6bc20b91707fdfa5656f7",
+    "lastHarvestedAt": "2026-12-24T03:48:14.526Z",
     "learningId": "learn-huggingface-google-electra-base-discriminator"
   },
   "hf-baai-bge-m3": {
@@ -3353,10 +3353,10 @@
     "repository": "SeekStorm/SeekStorm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeekStorm/SeekStorm",
-    "sourceVersion": "1b09c1de",
+    "sourceVersion": "cd224fa2",
     "license": "Apache-2.0",
-    "contentHash": "1578890b2f2fef0163382e03bf87ad647d1f303ef9927af198f60ecc46c1775a",
-    "lastHarvestedAt": "2026-12-22T14:28:30.899Z",
+    "contentHash": "4884085c8dfd92d44ecf4d9ba164516c063c0485826dd726ec83ad6c018cf96d",
+    "lastHarvestedAt": "2026-12-24T03:48:29.356Z",
     "learningId": "learn-github-seekstorm-seekstorm"
   },
   "serafimcloud-21st": {
@@ -3633,10 +3633,10 @@
     "repository": "koderover/zadig",
     "platform": "github",
     "sourceUrl": "https://github.com/koderover/zadig",
-    "sourceVersion": "f3bda8c2",
+    "sourceVersion": "363ef76d",
     "license": "NOASSERTION",
-    "contentHash": "911f61864fd3eb9f34d1161eecd8adf20be75f46856a97ab5c9fd3079c907d27",
-    "lastHarvestedAt": "2026-12-18T04:03:54.693Z",
+    "contentHash": "cfedff7eed3607bd111ae45bea55b17a74ef5c92ae90d151710abc9b2216d2ea",
+    "lastHarvestedAt": "2026-12-24T03:48:24.339Z",
     "learningId": "learn-github-koderover-zadig"
   },
   "trufflesecurity-trufflehog": {
@@ -4403,10 +4403,10 @@
     "repository": "keybase/client",
     "platform": "github",
     "sourceUrl": "https://github.com/keybase/client",
-    "sourceVersion": "1b25959b",
+    "sourceVersion": "5004df86",
     "license": "BSD-3-Clause",
-    "contentHash": "c18da3df1565cd91af596a458185e750b4ec3aa00c5a2414a438e01137efb9eb",
-    "lastHarvestedAt": "2026-12-20T08:30:33.826Z",
+    "contentHash": "a9da8e1cf4d8b8861734d1931c99a9938de22c0f4b627cab4ba6509867952b7b",
+    "lastHarvestedAt": "2026-12-24T03:48:21.646Z",
     "learningId": "learn-github-keybase-client"
   },
   "sealerio-sealer": {
@@ -15418,5 +15418,15 @@
     "contentHash": "f2be750690d275a35bf16719fba5c4eda9bdd4e7b95a0ff1c5802e93cdce76aa",
     "lastHarvestedAt": "2026-12-24T03:15:52.216Z",
     "learningId": "learn-huggingface-facebook-actionmeshv2"
+  },
+  "inclusionai-antomnievo": {
+    "repository": "inclusionAI/AntOmniEvo",
+    "platform": "github",
+    "sourceUrl": "https://github.com/inclusionAI/AntOmniEvo",
+    "sourceVersion": "c93d85bc",
+    "license": "Apache-2.0",
+    "contentHash": "5ab15a26ee0d1f57a42829e0b43378933a90cf33b3fd4c2aff4638f9f74ff7f5",
+    "lastHarvestedAt": "2026-12-24T03:48:11.301Z",
+    "learningId": "learn-github-inclusionai-antomnievo"
   }
 }

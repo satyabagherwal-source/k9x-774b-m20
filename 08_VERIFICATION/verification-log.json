@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-GTXN",
-    "timestamp": "2026-12-22T05:54:18.635Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "2b33414f40382eb4f744854e321895c1ccdb42bc8a03633682cee859af4abcde",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-GX6W",
-    "timestamp": "2026-12-22T05:54:22.856Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "6c904f5940669ef5f7c64f992d1f1cf745454f18a58dbc85657a6cb7e62e5841",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-ZY0C",
-    "timestamp": "2026-12-22T06:09:10.380Z",
-    "repository": "fishaudio/realtime1-mini-thinker",
-    "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker",
-    "contentHash": "6d4a633ad60a57466c0daf16a8ceb929ce4cf5c4ff6272c687899cfed75fde99",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-07DJ",
-    "timestamp": "2026-12-22T06:09:22.519Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "9a857fb7c0956d12d85339964e72161641daed3d8b397bbb4be8a3161ee6d6ec",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-LUIW",
-    "timestamp": "2026-12-22T06:26:12.296Z",
-    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-    "contentHash": "8fc352d14770cae6ff395ffc9fb47cf402786ba5d765490e4029faa806bee87f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-M3M0",
     "timestamp": "2026-12-22T06:26:24.072Z",
     "repository": "k3s-io/k3s",
@@ -7490,6 +7415,81 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "16c3909468007e42ad23d4bcaebd58307c0265a74995f605e57e0d443e7b9279",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-UC9R",
+    "timestamp": "2026-12-24T03:48:11.295Z",
+    "repository": "inclusionAI/AntOmniEvo",
+    "learningId": "learn-github-inclusionai-antomnievo",
+    "contentHash": "5ab15a26ee0d1f57a42829e0b43378933a90cf33b3fd4c2aff4638f9f74ff7f5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-UERC",
+    "timestamp": "2026-12-24T03:48:14.520Z",
+    "repository": "google/electra-base-discriminator",
+    "learningId": "learn-huggingface-google-electra-base-discriminator",
+    "contentHash": "694484e893f5220dd8887b4eb9fbecd9c768dea294e6bc20b91707fdfa5656f7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-UK93",
+    "timestamp": "2026-12-24T03:48:21.639Z",
+    "repository": "keybase/client",
+    "learningId": "learn-github-keybase-client",
+    "contentHash": "a9da8e1cf4d8b8861734d1931c99a9938de22c0f4b627cab4ba6509867952b7b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-UMBW",
+    "timestamp": "2026-12-24T03:48:24.332Z",
+    "repository": "koderover/zadig",
+    "learningId": "learn-github-koderover-zadig",
+    "contentHash": "cfedff7eed3607bd111ae45bea55b17a74ef5c92ae90d151710abc9b2216d2ea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-UQ7A",
+    "timestamp": "2026-12-24T03:48:29.350Z",
+    "repository": "SeekStorm/SeekStorm",
+    "learningId": "learn-github-seekstorm-seekstorm",
+    "contentHash": "4884085c8dfd92d44ecf4d9ba164516c063c0485826dd726ec83ad6c018cf96d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

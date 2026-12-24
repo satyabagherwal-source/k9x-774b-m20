@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T03:30:29.972Z",
+  "updated_at": "2026-12-24T03:48:37.452Z",
   "stats": {
-    "total_discovered": 22341,
-    "approved_pending_harvest": 21254,
+    "total_discovered": 22353,
+    "approved_pending_harvest": 21266,
     "harvested_count": 0,
     "rejected_count": 1087,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21195,
+      "COMMUNITY_AND_EXPERT": 21207,
       "OFFICIAL_DOCUMENTATION": 681,
       "STANDARDS_AND_SPECIFICATIONS": 257,
       "ENGINEERING_BLOGS": 16,
@@ -483925,6 +483925,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
         "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-89B8D45A8036": {
+      "id": "SRC-89B8D45A8036",
+      "url": "https://github.com/inclusionAI/AntOmniEvo",
+      "title": "https://github.com/inclusionAI/AntOmniEvo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:34.250Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-56AA1A9083FD": {
+      "id": "SRC-56AA1A9083FD",
+      "url": "https://github.com/browserslist/browserslist",
+      "title": "https://github.com/browserslist/browserslist",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:34.548Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-017753C08D65": {
+      "id": "SRC-017753C08D65",
+      "url": "https://github.com/browserslist/browserslist/releases",
+      "title": "https://github.com/browserslist/browserslist/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:34.814Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-5BDABF9B9701": {
+      "id": "SRC-5BDABF9B9701",
+      "url": "https://github.com/snoopuppy582",
+      "title": "https://github.com/snoopuppy582",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:35.083Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-FFD8FC5E7E32": {
+      "id": "SRC-FFD8FC5E7E32",
+      "url": "https://github.com/wozhenbang2004",
+      "title": "https://github.com/wozhenbang2004",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:35.379Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-F5D45E0A2A98": {
+      "id": "SRC-F5D45E0A2A98",
+      "url": "https://github.com/minilan677-netizen",
+      "title": "https://github.com/minilan677-netizen",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:35.660Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-357D0882A42B": {
+      "id": "SRC-357D0882A42B",
+      "url": "https://github.com/blueDaydreaming725",
+      "title": "https://github.com/blueDaydreaming725",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:35.935Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-6B9BA9E35AE1": {
+      "id": "SRC-6B9BA9E35AE1",
+      "url": "https://github.com/RafuCyberSec",
+      "title": "https://github.com/RafuCyberSec",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:36.227Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-51658FA9C854": {
+      "id": "SRC-51658FA9C854",
+      "url": "https://github.com/bardrop-oss",
+      "title": "https://github.com/bardrop-oss",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:36.499Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-5A9F976B0C7E": {
+      "id": "SRC-5A9F976B0C7E",
+      "url": "https://github.com/7rulnik/source-map-js/releases",
+      "title": "https://github.com/7rulnik/source-map-js/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:36.908Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-050D50A754A6": {
+      "id": "SRC-050D50A754A6",
+      "url": "https://redirect.github.com/7rulnik/source-map-js/pull/125",
+      "title": "https://redirect.github.com/7rulnik/source-map-js/pull/125",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:37.177Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
+      }
+    },
+    "SRC-8CD92E63CF3F": {
+      "id": "SRC-8CD92E63CF3F",
+      "url": "https://redirect.github.com/7rulnik/source-map-js/pull/132",
+      "title": "https://redirect.github.com/7rulnik/source-map-js/pull/132",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T03:48:37.451Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inclusionai-antomnievo-learnings.md",
+        "fileName": "inclusionai-antomnievo-learnings.md"
       }
     }
   }

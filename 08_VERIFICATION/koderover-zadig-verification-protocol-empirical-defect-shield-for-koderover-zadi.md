@@ -4,22 +4,22 @@
 {
   "source_repository": "koderover/zadig",
   "source_url": "https://github.com/koderover/zadig",
-  "source_version": "f3bda8c2",
+  "source_version": "363ef76d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-18T04:03:55.206Z",
+  "timestamp": "2026-12-24T03:48:24.867Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-koderover-zadig",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [koderover/zadig](https://github.com/koderover/zadig) (Revision: `f3bda8c2`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-18T04:03:55.206Z`  
+> **Provenance**: Harvested from [koderover/zadig](https://github.com/koderover/zadig) (Revision: `363ef76d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-24T03:48:24.867Z`  
 > **Learning ID**: `learn-github-koderover-zadig`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `koderover/zadig` (Commit: `f3bda8c2`)
+- **Target Repository**: `koderover/zadig` (Commit: `363ef76d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:03:52.576Z  
+> **Harvest Timestamp**: 2026-12-24T03:48:21.722Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Zadig: An AI-powered, cloud-native, distributed DevOps platform designed for developers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3295 stars
+- **Stars / Engagement**: 3299 stars
 
 ---
 
@@ -1213,152 +1213,657 @@ func isSubdirectory(rootDir, subDir string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f3bda8c2` (2026-12-17)
-**Commit Message**: fix(cron): release env resource scheduler lock before skipping unchanged resources (#5153)
+### Incident Patch 1: `834ad21c` (2026-12-23)
+**Commit Message**: fix: archive Helm charts when reparsing image rules (#5163)
 
-UpsertEnvResourceSyncScheduler took lastEnvResourceSchedulerDataRWMutex and
-then `continue`d without unlocking when an env resource had not changed. From
-the second round on, the loop blocked on that lock forever (and every later
-20s round leaked one more blocked goroutine), so env resources whose auto sync
-was turned on after cron started never got a sync scheduler, and merging to
-the repo never updated them.
+* fix: archive Helm charts when reparsing image rules
 
-Unlock before `continue`, the same as UpsertEnvValueSyncScheduler does, and add
-a regression test that runs three rounds against unchanged resources.
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
 
-Signed-off-by: Min Min <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* fix: preserve existing Helm service cleanup and error logs
 
-**File**: `pkg/microservice/cron/core/service/scheduler/shedule_env_resource_update.go` (modified, +2/-0)
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+* fix: copy Helm revision archives within S3
+
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+* fix: remove redundant HeadObject before chart copy
+
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+**File**: `pkg/microservice/aslan/core/common/service/fs/s3.go` (modified, +15/-0)
 ```diff
-@@ -84,7 +84,9 @@ func (c *CronClient) UpsertEnvResourceSyncScheduler(log *zap.SugaredLogger) {
+@@ -101,6 +101,21 @@ func archiveAndUploadFiles(fileTree fs.FS, names []string, s3Base string, s3Stor
+ 	return nil
+ }
  
- 			c.lastEnvResourceSchedulerDataRWMutex.Lock()
- 			if lastEnvResConfig, ok := c.lastEnvResourceSchedulerData[envResourceKey]; ok {
-+				// resource not changed, no need to update scheduler
- 				if envResource.CreateTime == lastEnvResConfig.CreateTime {
-+					c.lastEnvResourceSchedulerDataRWMutex.Unlock()
++// CopyArchivedFileInS3 copies an existing archive within the default storage.
++func CopyArchivedFileInS3(sourceName, targetName, s3Base string) error {
++	storage, err := s3service.FindDefaultS3()
++	if err != nil {
++		return err
++	}
++	client, err := s3tool.NewClient(storage.Endpoint, storage.Ak, storage.Sk, storage.Region, storage.Insecure, storage.Provider)
++	if err != nil {
++		return err
++	}
++	sourcePath := filepath.Join(storage.Subfolder, s3Base, sourceName+".tar.gz")
++	targetPath := filepath.Join(storage.Subfolder, s3Base, targetName+".tar.gz")
++	return client.CopyObject(storage.Bucket, sourcePath, targetPath)
++}
++
+ func DownloadAndExtractFilesFromS3(name, localBase, s3Base string, logger *zap.SugaredLogger) error {
+ 	tmpDir, err := os.MkdirTemp("", "")
+ 	if err != nil {
+```
+
+**File**: `pkg/microservice/aslan/core/project/service/product.go` (modified, +37/-21)
+```diff
+@@ -46,6 +46,7 @@ import (
+ 	templaterepo "github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/repository/mongodb/template"
+ 	commonservice "github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/service"
+ 	"github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/service/collaboration"
++	fsservice "github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/service/fs"
+ 	"github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/service/kube"
+ 	"github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/service/render"
+ 	"github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/service/repository"
+@@ -1110,6 +1111,7 @@ func UpdateCustomMatchRules(productName, userName, requestID string, matchRules
+ // reparse values.yaml for each service
+ func reParseServices(userName, requestID string, serviceList []*commonmodels.Service, matchRules []*template.ImageSearchingRule, production bool) error {
+ 	updatedServiceTmpls := make([]*commonmodels.Service, 0)
++	createdServiceCount := 0
+ 
+ 	var err error
+ 	var projectName string
+@@ -1138,7 +1140,11 @@ func reParseServices(userName, requestID string, serviceList []*commonmodels.Ser
+ 
+ 		serviceTmpl.CreateBy = userName
+ 
+-		// TODO optimize me: use common function to generate nex service revision
++		// Image rules change metadata, not Chart contents. Copy the exact source
++		// revision instead of latest, which may already contain another Chart.
++		sourceName := config.ServiceNameWithRevision(serviceTmpl.ServiceName, serviceTmpl.Revision)
++		s3Base := config.ObjectStorageServicePath(serviceTmpl.ProductName, serviceTmpl.ServiceName, production)
++
+ 		rev, errRevision := commonutil.GenerateServiceNextRevision(production, serviceTmpl.ServiceName, serviceTmpl.ProductName)
+ 		if errRevision != nil {
+ 			err = fmt.Errorf("get next helm service revision error: %v", errRevision)
+@@ -1151,42 +1157,52 @@ func reParseServices(userName, requestID string, serviceList []*commonmodels.Ser
+ 				log.Errorf("helmService.update delete %s error: %v", serviceTmpl.ServiceName, err)
+ 				break
+ 			}
+-
+-			if err = repository.Create(serviceTmpl, production); err != nil {
+-				log.Errorf("helmService.update serviceName:%s error:%v", serviceTmpl.ServiceName, err)
+-				err = e.ErrUpdateTemplate.AddDesc(err.Error())
+-				break
+-			}
+ 		} else {
+ 			if err = commonrepo.NewProductionServiceColl().Delete(serviceTmpl.ServiceName, "", serviceTmpl.ProductName, setting.ProductStatusDeleting, serviceTmpl.Revision); err != nil {
+ 				log.Errorf("helmService.update delete production service %s error: %v", serviceTmpl.ServiceName, err)
+ 				break
+ 			}
++		}
+ 
+-			if err = repository.Create(serviceTmpl, production); err != nil {
++		// Track this revision before copying so a failed copy or insert also
++		// cleans up its archive. Never write the unversioned Chart archive here.
++		updatedServiceTmpls = append(updatedServiceTmpls, serviceTmpl)
++		archiveName := config.ServiceNameWithRevision(serviceTmpl.ServiceName, rev)
++		if err = fsservice.CopyArchivedFileInS3(sourceName, archiveName, s3Base); err != nil {
++			err = fmt.Errorf("failed to copy chart for service %s from %s to %s: %w", serviceTmpl.ProductName, sourceName, archiveName, err)
++			break
++		}
++
++		if err = repository.Create(serviceTmpl, production); err != nil {
++			if !production {
++				log.Errorf("helmService.update serviceName:%s error:%v", serviceTmpl.ServiceName, err)
++			} else {
+ 				log.Errorf("helmService.update production service, serviceName:%s error:%v", serviceTmpl.ServiceName, err)
+-				err = e.ErrUpdateTemplate.AddDesc(err.Error())
+-				break
+ 			}
++			err = e.ErrUpdateTemplate.AddDesc(err.Error())
++			break
+ 		}
+-
+-		updatedServiceTmpls = append(updatedServiceTmpls, serviceTmpl)
++		createdServiceCount++
+ 	}
+ 
+ 	// roll back all template services if error occurs
+ 	if err != nil {
+-		for _, serviceTmpl := range updatedServiceTmpls {
+-			if !production {
+-				if err = commonrepo.NewServiceColl().Delete(serviceTmpl.ServiceName, setting.HelmDeployType, serviceTmpl.ProductName, "", serviceTmpl.Revision); err != nil {
+-					log.Errorf("helmService.update delete %s error: %v", serviceTmpl.ServiceName, err)
+-					continue
+-				}
+-			} else {
+-				if err = commonrepo.NewProductionServiceColl().Delete(serviceTmpl.ServiceName, "", serviceTmpl.ProductName, "", serviceTmpl.Revision); err != nil {
+-					log.Errorf("helmService.update delete %s error: %v", serviceTmpl.ServiceName, err)
++		serviceType := setting.HelmDeployType
++		if production {
++			serviceType = ""
++		}
++		for i, serviceTmpl := range updatedServiceTmpls {
++			if i < createdServiceCount {
++				if rollbackErr := repository.Delete(serviceTmpl.ServiceName, serviceType, serviceTmpl.ProductName, "", serviceTmpl.Revision, production); rollbackErr != nil {
++					log.Errorf("helmService.update delete %s error: %v", serviceTmpl.ServiceName, rollbackErr)
  					continue
  				}
  			}
++			archiveName := config.ServiceNameWithRevision(serviceTmp
 ```
 
-**File**: `pkg/microservice/cron/core/service/scheduler/shedule_env_resource_update_test.go` (added, +104/-0)
+---
+
+### Incident Patch 2: `179494dd` (2026-12-23)
+**Commit Message**: fix(kube): preserve resources across API version changes (#5161)
+
+* fix(kube): preserve resources across API version changes
+
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
+
+* fix(kube): prefer exact manifest matches and fall back across API versions
+
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
+
+**File**: `pkg/microservice/aslan/core/common/service/kube/apply.go` (modified, +19/-59)
 ```diff
-@@ -0,0 +1,104 @@
-+/*
-+Copyright 2026 The KodeRover Authors.
+@@ -285,6 +285,19 @@ func ManifestToUnstructured(manifest string) ([]*unstructured.Unstructured, map[
+ 	return resources, resourceMap, errList.ErrorOrNil()
+ }
+ 
++func originalManifestLookup(current []*unstructured.Unstructured, resources map[string]*Resource) func(*unstructured.Unstructured) string {
++	manifests := make(map[string]string, len(resources))
++	for _, old := range current {
++		manifests[resourceGroupKindNameKey(old)] = resources[resourceGVKNKey(old)].Manifest
++	}
++	return func(u *unstructured.Unstructured) string {
++		if exact, ok := resources[resourceGVKNKey(u)]; ok {
++			return exact.Manifest
++		}
++		return manifests[resourceGroupKindNameKey(u)]
++	}
++}
 +
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
+ func CheckReleaseDuplicate(serviceName string, releaseName string, productInfo *commonmodels.Product) error {
+ 	for _, svc := range productInfo.GetSvcList() {
+ 		if svc.ServiceName == serviceName {
+@@ -651,7 +664,6 @@ func CreateOrPatchResource(applyParam *ResourceApplyParam, log *zap.SugaredLogge
+ 	}
+ 
+ 	// calc resources to be removed and resources to be created or updated
+-	removeRes := []*unstructured.Unstructured{}
+ 	unchangedResources := []*unstructured.Unstructured{}
+ 	for _, u := range curResources {
+ 		GVKN := resourceGVKNKey(u)
+@@ -660,18 +672,14 @@ func CreateOrPatchResource(applyParam *ResourceApplyParam, log *zap.SugaredLogge
+ 			continue
+ 		}
+ 		r, ok := updateResourceMap[GVKN]
+-		if !ok {
+-			removeRes = append(removeRes, cr.Unstructured)
+-		} else {
+-			if r.Manifest == cr.Manifest && !applyParam.ForceUpdateYaml {
+-				unchangedResources = append(unchangedResources, cr.Unstructured)
+-				delete(updateResourceMap, GVKN)
+-			}
++		if ok && r.Manifest == cr.Manifest && !applyParam.ForceUpdateYaml {
++			unchangedResources = append(unchangedResources, cr.Unstructured)
++			delete(updateResourceMap, GVKN)
+ 		}
+ 	}
+ 	updateResources = orderedResourcesToUpdate(updateResources, updateResourceMap)
+ 
+-	err = removeResources(removeRes, nil, namespace, applyParam.WaitForUninstall, applyParam.KubeClient, applyParam.JobLogContext, log)
++	err = removeResources(curResources, allUpdateResources, namespace, applyParam.WaitForUninstall, applyParam.KubeClient, applyParam.JobLogContext, log)
+ 	if err != nil {
+ 		return nil, errors.Wrapf(err, "failed to remove old resources")
+ 	}
+@@ -715,10 +723,12 @@ func CreateOrPatchResource(applyParam *ResourceApplyParam, log *zap.SugaredLogge
+ 			mapper.Reset()
+ 		}
+ 	}
++	lookupOriginal := originalManifestLookup(curResources, curResourceMap)
+ 	for _, u := range updateResources {
+ 		if isCRD(u) {
+ 			continue
+ 		}
++		originalYAML := lookupOriginal(u)
+ 		switch u.GetKind() {
+ 		case setting.Ingress:
+ 			ls := MergeLabels(labels, u.GetLabels())
+@@ -735,11 +745,6 @@ func CreateOrPatchResource(applyParam *ResourceApplyParam, log *zap.SugaredLogge
+ 				errList = multierror.Append(errList, marshalErr)
+ 				continue
+ 			}
+-			gvkn := resourceGVKNKey(u)
+-			originalYAML := ""
+-			if curRes, ok := curResourceMap[gvkn]; ok {
+-				originalYAML = curRes.Manifest
+-			}
+ 			err = updater.CreateOrPatchIngressV2(context.TODO(), productInfo.ClusterID, namespace, originalYAML, string(targetYAML), applyParam.OverrideResource)
+ 			if err != nil {
+ 				log.Errorf("Failed to create or update %s, manifest is\n%v\n, error: %v", u.GetKind(), u, err)
+@@ -759,11 +764,6 @@ func CreateOrPatchResource(applyParam *ResourceApplyParam, log *zap.SugaredLogge
+ 				errList = multierror.Append(errList, marshalErr)
+ 				continue
+ 			}
+-			gvkn := resourceGVKNKey(u)
+-			originalYAML := ""
+-			if curRes, ok := curResourceMap[gvkn]; ok {
+-				originalYAML = curRes.Manifest
+-			}
+ 			err = updater.CreateOrPatchServiceV2(context.TODO(), productInfo.ClusterID, namespace, originalYAML, string(targetYAML), applyParam.OverrideResource)
+ 			if err != nil {
+ 				log.Errorf("Failed to create or update %s, manifest is\n%v\n, error: %v", u.GetKind(), u, err)
+@@ -874,11 +874,6 @@ func CreateOrPatchResource(applyParam *ResourceApplyParam, log *zap.SugaredLogge
+ 					errList = multierror.Append(errList, marshalErr)
+ 					continue
+ 				}
+-				gvkn := resourceGVKNKey(u)
+-				originalYAML := ""
+-				if curRes, ok := curResourceMap[gvkn]; ok {
+-					originalYAML = curRes.Manifest
+-				}
+ 				err = updater.CreateOrPatchDeploymentV2(context.TODO(), productInfo.ClusterID, namespace, originalYAML, string(resYAML), applyParam.OverrideResource)
+ 				if err != nil {
+ 					log.Errorf("Failed to create or update %s, manifest is\n%v\n, error: %v", u.GetKind(), res, err)
+@@ -910,11 +905,6 @@ func CreateOrPatchResource(applyParam *ResourceApplyParam, log *zap.SugaredLogge
+ 					errList = multierror.Append(errList, marshalErr)
+ 					continue
+ 				}
+-				gvkn := resourceGVKNKey(u)
+-				originalYAML := ""
+-				if curRes, ok := curResourceMap[gvkn]; ok {
+-					originalYAML = curRes.Manifest
+-				}
+ 				err = updater.CreateOrPatchDaemonSet(context.TODO(), productInfo.ClusterID, namespace, originalYAML, string(resYAML), applyParam.OverrideResource)
+ 				if err != nil {
+ 					log.Errorf("Fa
+```
+
+**File**: `pkg/microservice/aslan/core/common/service/kube/deploy_order.go` (modified, +7/-5)
+```diff
+@@ -47,8 +47,10 @@ func resourceGVKNKey(u *unstructured.Unstructured) string {
+ 	return fmt.Sprintf("%s-%s", u.GroupVersionKind(), u.GetName())
+ }
+ 
+-func resourceKindNameKey(u *unstructured.Unstructured) string {
+-	return fmt.Sprintf("%s/%s", u.GetKind(), u.GetName())
++func resourceGroupKindNameKey(u *unstructured.Unstructured) string {
++	// All namespaced objects are applied to the same environment namespace.
++	// Different served versions of a resource refer to the same object.
++	return fmt.Sprintf("%s/%s", u.GroupVersionKind().GroupKind(), u.GetName())
+ }
+ 
+ func isCRD(u *unstructured.Unstructured) bool {
+@@ -96,15 +98,15 @@ func deletionPriority(u *unstructured.Unstructured) int {
+ func orderedResourcesToRemove(current, desired []*unstructured.Unstructured) []*unstructured.Unstructured {
+ 	keep := make(map[string]bool, len(desired))
+ 	for _, u := range desired {
+-		keep[resourceKindNameKey(u)] = true
++		keep[resourceGroupKindNameKey(u)] = true
+ 	}
+ 	last := make(map[string]*unstructured.Unstructured, len(current))
+ 	for _, u := range current {
+-		last[resourceKindNameKey(u)] = u
++		last[resourceGroupKindNameKey(u)] = u
+ 	}
+ 	ordered := make([]*unstructured.Unstructured, 0, len(current))
+ 	for _, u := range current {
+-		key := resourceKindNameKey(u)
++		key := resourceGroupKindNameKey(u)
+ 		if !keep[key] && last[key] == u {
+ 			ordered = append(ordered, u)
+ 		}
+```
+
+**File**: `pkg/microservice/aslan/core/common/service/kube/deploy_order_test.go` (modified, +56/-0)
+```diff
+@@ -464,3 +464,59 @@ func TestWaitForDeletedResourcesDetectsDeletionWithinWindow(t *testing.T) {
+ 		t.Fatalf("expected repeated checks before timeout, got %d", checks)
+ 	}
+ }
 +
-+    http://www.apache.org/licenses/LICENSE-2.0
++func TestAPIVersionChangePreservesResource(t *testing.T) {
++	for _, tc := range []struct{ kind, before, after string }{
++		{"HorizontalPodAutoscaler", "autoscaling/v1", "autoscaling/v2"},
++		{"ApisixRoute", "apisix.apache.org/v2beta3", "apisix.apache.org/v2"},
++	} {
++		t.Run(tc.kind, func(t *testing.T) {
++			old := &unstructured.Unstructured{}
++			old.SetAPIVersion(tc.before)
++			old.SetKind(tc.kind)
++			old.SetName("example")
++			next := old.DeepCopy()
++			next.SetAPIVersion(tc.after)
++			current := []*unstructured.Unstructured{old}
++			desired := []*unstructured.Unstructured{next}
++			if removed := orderedResourcesToRemove(current, desired); len(removed) != 0 {
++				t.Fatalf("version change scheduled deletion: %v", removed)
++			}
++			next.SetAPIVersion("other.example.org/v2")
++			if removed := orderedResourcesToRemove(current, desired); len(removed) != 1 || removed[0] != old {
++				t.Fatal("a different API group must not retain the old resource")
++			}
++		})
++	}
++}
 +
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
++func TestOriginalManifestsAcrossVersions(t *testing.T) {
++	const manifest = "apiVersion: batch/v1beta1\nkind: CronJob\nmetadata:\n  name: backup"
++	current, resources, err := ManifestToUnstructured(manifest)
++	if err != nil {
++		t.Fatal(err)
++	}
++	lookup := originalManifestLookup(current, resources)
++	next := current[0].DeepCopy()
++	next.SetAPIVersion("batch/v1")
++	if got := lookup(next); got != manifest {
++		t.Fatalf("expected previous CronJob manifest, got %q", got)
++	}
++	next.SetAPIVersion("other.example.org/v1")
++	if lookup(next) != "" {
++		t.Fatal("unexpected match across API groups")
++	}
++}
 +
-+package scheduler
++func TestOriginalManifestPrefersExactVersion(t *testing.T) {
++	const stable = "apiVersion: batch/v1\nkind: CronJob\nmetadata:\n  name: backup"
++	beta := strings.Replace(stable, "batch/v1", "batch/v1beta1", 1)
++	current, resources, err := ManifestToUnstructured(stable + "\n---\n" + beta)
++	if err != nil {
++		t.Fatal(err)
++	}
++	lookup := originalManifestLookup(current, resources)
++	if got := lookup(current[0]); got != stable {
++		t.Fatalf("later beta manifest shadowed exact match: %q", got)
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `363ef76d` (2026-12-23)
+**Commit Message**: fix(workflow): reject builds from other projects in build jobs (#5128)
+
+* fix(workflow): reject builds from other projects in build jobs
+
+A workflow YAML copied from another project could reference that
+project's builds and still run without error.
+
+Validate that every build in options and selections belongs to the
+workflow's project, and take the selected build name from the
+configured option instead of user input.
+
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+* perf(workflow): batch build project checks on save
+
+Check build options and selections in one query per workflow validation. Reuse the resolved build in ToTask to check ownership during execution.
+
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/build.go` (modified, +11/-0)
+```diff
+@@ -120,6 +120,17 @@ func (c *BuildColl) Find(opt *BuildFindOption) (*models.Build, error) {
+ 	return resp, nil
+ }
+ 
++func (c *BuildColl) FindOutsideProject(names []string, project string) (*models.Build, error) {
++	filter := bson.M{"name": bson.M{"$in": names}, "product_name": bson.M{"$ne": project}}
++	opts := options.FindOne().SetProjection(bson.M{"_id": 0, "name": 1, "product_name": 1})
++	build := new(models.Build)
++	err := c.FindOne(context.Background(), filter, opts).Decode(build)
++	if err == mongo.ErrNoDocuments {
++		return nil, nil
++	}
++	return build, err
++}
 +
-+import (
-+	"fmt"
-+	"io"
-+	"net/http"
-+	"strings"
-+	"testing"
-+	"time"
+ func (c *BuildColl) List(opt *BuildListOption) ([]*models.Build, error) {
+ 	if opt == nil {
+ 		return nil, errors.New("nil ListOption")
+```
+
+**File**: `pkg/microservice/aslan/core/workflow/service/workflow/controller/job/job_build.go` (modified, +9/-1)
+```diff
+@@ -143,6 +143,10 @@ func (j BuildJobController) Validate(isExecution bool) error {
+ 	return nil
+ }
+ 
++func BuildProjectMismatchError(jobName, project string, build *commonmodels.Build) error {
++	return fmt.Errorf("job %s: build %s belongs to project %s, not project %s", jobName, build.Name, build.ProductName, project)
++}
 +
-+	"github.com/jasonlvhit/gocron"
-+	"go.uber.org/zap"
+ func (j BuildJobController) Update(useUserInput bool, ticket *commonmodels.ApprovalTicket) error {
+ 	latestJob, err := j.workflow.FindJob(j.name, j.jobType)
+ 	if err != nil {
+@@ -260,10 +264,11 @@ func (j BuildJobController) Update(useUserInput bool, ticket *commonmodels.Appro
+ 				continue
+ 			}
+ 
++			// the build is decided by the configured option, not by user input
+ 			item := &commonmodels.ServiceAndBuild{
+ 				ServiceName:      configuredSelection.ServiceName,
+ 				ServiceModule:    configuredSelection.ServiceModule,
+-				BuildName:        configuredSelection.BuildName,
++				BuildName:        newOptionMap[key].BuildName,
+ 				Image:            configuredSelection.Image,
+ 				Package:          configuredSelection.Package,
+ 				ImageName:        configuredSelection.ImageName,
+@@ -380,6 +385,9 @@ func (j BuildJobController) ToTask(taskID int64) ([]*commonmodels.JobTask, error
+ 		if err != nil {
+ 			return nil, fmt.Errorf("find build: %s error: %v", build.BuildName, err)
+ 		}
++		if buildInfo.ProductName != j.workflow.Project {
++			return nil, BuildProjectMismatchError(j.name, j.workflow.Project, buildInfo)
++		}
+ 		if !needRegistry && buildInfo.PostBuild != nil && buildInfo.PostBuild.DockerBuild != nil {
+ 			return nil, fmt.Errorf("build %s/%s has docker build configured but no docker registry selected", build.ServiceName, build.ServiceModule)
+ 		}
+```
+
+**File**: `pkg/microservice/aslan/core/workflow/service/workflow/controller/workflow.go` (modified, +36/-6)
+```diff
+@@ -19,8 +19,10 @@ package controller
+ import (
+ 	"encoding/json"
+ 	"fmt"
++	"maps"
+ 	"net/url"
+ 	"regexp"
++	"slices"
+ 	"strings"
+ 	"time"
+ 
+@@ -727,11 +729,16 @@ func buildRuntimeReferableVariables(workflow *commonmodels.WorkflowV4) []*common
+ 	return resp
+ }
+ 
+-func (w *Workflow) Validate(isExecution bool) error {
+-	return w.ValidateWithWorkflowSettings(isExecution, nil)
+-}
++type ValidationMode int
 +
-+	"github.com/koderover/zadig/v2/pkg/microservice/cron/core/service"
-+	"github.com/koderover/zadig/v2/pkg/microservice/cron/core/service/client"
-+	"github.com/koderover/zadig/v2/pkg/tool/log"
++const (
++	ValidateDefinition ValidationMode = iota
++	ValidateTaskInput
++	ValidateExecution
 +)
-+
-+type roundTripFunc func(req *http.Request) (*http.Response, error)
-+
-+func (f roundTripFunc) RoundTrip(req *http.Request) (*http.Response, error) {
-+	return f(req)
-+}
-+
-+func jsonResponse(body string) *http.Response {
-+	return &http.Response{
-+		StatusCode: http.StatusOK,
-+		Body:       io.NopCloser(strings.NewReader(body)),
-+		Header:     make(http.Header),
-+	}
-+}
-+
-+// Every round after the first sees the same, unchanged env resources. Such rounds used to `continue`
-+// while still holding lastEnvResourceSchedulerDataRWMutex, so the round itself (or the next one)
-+// blocked forever and env resources whose auto sync was turned on later never got a scheduler.
-+func TestUpsertEnvResourceSyncSchedulerReturnsWhenResourcesAreUnchanged(t *testing.T) {
-+	// deleteEnvResourceScheduler logs through the global logger
-+	log.Init(&log.Config{Level: "error"})
-+
-+	aslanCli := &client.Client{
-+		APIBase: "http://aslan.local/api",
-+		Conn: &http.Client{
-+			Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
-+				switch req.URL.Path {
-+				case "/api/environment/revision/productsnaps":
-+					return jsonResponse(`[{"product_name":"demo","env_name":"dev"}]`), nil
-+				case "/api/environment/envcfgs":
-+					return jsonResponse(`[
-+						{"product_name":"demo","env_name":"dev","type":"ConfigMap","name":"cm-a","create_time":1},
-+						{"product_name":"demo","env_name":"dev","type":"ConfigMap","name":"cm-b","create_time":1}
-+					]`), nil
+ 
+-func (w *Workflow) ValidateWithWorkflowSettings(isExecution bool, latestWorkflowSettings *commonmodels.WorkflowV4) error {
++func (w *Workflow) Validate(mode ValidationMode, latestWorkflowSettings *commonmodels.WorkflowV4) error {
++	isExecution := mode == ValidateExecution
+ 	if w.Project == "" {
+ 		err := fmt.Errorf("project should not be empty")
+ 		return e.ErrLintWorkflow.AddErr(err)
+@@ -766,6 +773,7 @@ func (w *Workflow) ValidateWithWorkflowSettings(isExecution bool, latestWorkflow
+ 			return e.ErrLintWorkflow.AddDesc("common workflow only support k8s and helm project")
+ 		}
+ 	}
++	jobByBuild := make(map[string]string)
+ 	stageNameMap := make(map[string]bool)
+ 	jobNameMap := make(map[string]string)
+ 
+@@ -831,11 +839,33 @@ func (w *Workflow) ValidateWithWorkflowSettings(isExecution bool, latestWorkflow
+ 			if err := ctrl.Validate(isExecution); err != nil {
+ 				return e.ErrLintWorkflow.AddErr(err)
+ 			}
+-			if spec, ok := ctrl.GetSpec().(*commonmodels.FreestyleJobSpec); isExecution && ok && spec.FreestyleJobType == config.VariableGroupFreeStyleJobType {
+-				job.Spec = spec
++			switch spec := ctrl.GetSpec().(type) {
++			case *commonmodels.ZadigBuildJobSpec:
++				// ToTask checks the final targets after resolving upstream jobs.
++				if mode != ValidateDefinition {
++					continue
 +				}
-+				return nil, fmt.Errorf("unexpected request path: %s", req.URL.Path)
-+			}),
-+		},
-+	}
-+
-+	cronClient := &CronClient{
-+		AslanCli:                     aslanCli,
-+		Schedulers:                   make(map[string]*gocron.Scheduler),
-+		SchedulerController:          make(map[string]chan bool),
-+		lastEnvResourceSchedulerData: make(map[string]*service.EnvResource),
-+	}
-+	defer func() {
-+		for _, envResource := range cronClient.lastEnvResourceSchedulerData {
-+			cronClient.deleteEnvResourceScheduler(buildEnvResourceCronKey(envResource))
++				for _, build := range slices.Concat(spec.ServiceAndBuildsOptions, spec.ServiceAndBuilds) {
++					if build.BuildName != "" {
++						jobByBuild[build.BuildName] = job.Name
++					}
++				}
++			case *commonmodels.FreestyleJobSpec:
++				if isExecution && spec.FreestyleJobType == config.VariableGroupFreeStyleJobType {
++					job.Spec = spec
++				}
+ 			}
+ 		}
+ 	}
++	if len(jobByBuild) > 0 {
++		build, err := commonrepo.NewBuildColl().FindOutsideProject(slices.Collect(maps.Keys(jobByBuild)), w.Project)
++		if err != nil {
++			return e.ErrLintWorkflow.AddErr(err)
 +		}
-+	}()
-+
-+	logger := zap.NewNop().Sugar()
-+	for round := 1; round <= 3; round++ {
-+		roundFinished := make(chan struct{})
-+		go func() {
-+			cronClient.UpsertEnvResourceSyncScheduler(logger)
-+			close(roundFinished)
-+		}()
-+
-+		select {
-+		case <-roundFinished:
-+		case <-time.After(5 * time.Second):
-+			t.Fatalf("round %d of UpsertEnvResourceSyncScheduler did not return within 5s", round)
++		if build != nil {
++			return e.ErrLintWorkflow.AddErr(jobctrl.BuildProjectMismatchError(jobByBuild[build.Name], w.Project, build))
 +		}
 +	}
-+
-+	if len(cronClient.Schedulers) != 2 {
-+		t.Fatalf("expected 2 env resource schedulers, got %d", len(cronClient.Schedulers))
-+	}
-+}
+ 	return nil
+ }
+ 
+```
+
+**File**: `pkg/microservice/aslan/core/workflow/service/workflow/openapi.go` (modified, +1/-1)
+```diff
+@@ -690,7 +690,7 @@ func OpenAPIUpdateWorkflowTemplateBinding(workflow *commonmodels.WorkflowV4, use
+ 	updated.TemplateBinding.InvalidPatches = nil
+ 	applyTemplateBindingInheritedFields(updated, rendered)
+ 
+-	if err := controller.CreateWorkflowController(updated).Validate(false); err != nil {
++	if err := controller.CreateWorkflowController(updated).Validate(controller.ValidateDefinition, nil); err != nil {
+ 		return e.ErrUpsertWorkflow.AddErr(err)
+ 	}
+ 	if err := runtimeJobController.PrepareAIReleaseSpecialistRulePlans(updated, workflow); err != nil {
+```
+
+**File**: `pkg/microservice/aslan/core/workflow/service/workflow/workflow_task_v4.go` (modified, +2/-2)
+```diff
+@@ -546,7 +546,8 @@ func CreateWorkflowTaskV4(args *CreateWorkflowTaskV4Args, workflow *commonmodels
+ 		ProjectName:  workflow.Project,
+ 		WorkflowName: workflow.Name,
+ 	}
+-	if err := LintWorkflowV4(workflow, log); err != nil {
++	workflowCtrl := workflowController.CreateWorkflowController(workflow)
++	if err := workflowCtrl.Validate(workflowController.ValidateTaskInput, nil); err != nil {
+ 		return resp, err
+ 	}
+ 
+@@ -699,7 +700,6 @@ func CreateWorkflowTaskV4(args *CreateWorkflowTaskV4Args, workflow *commonmodels
+ 	workflowTask.LarkWorkItemAPIName = args.LarkWorkItemAPIName
+ 	workflowTask.ReleasePlan = args.ReleasePlan
+ 
+-	workflowCtrl := workflowController.CreateWorkflowController(workflow)
+ 	if (args.Type == config.WorkflowTaskTypeWorkflow || args.Type == "") && !args.SkipWorkflowUpdate {
+ 		err = UpdateWorkflowControllerWithLatestRenderedWorkflow(workflowCtrl, nil, log)
+ 		if err != nil {
+```
+
+**File**: `pkg/microservice/aslan/core/workflow/service/workflow/workflow_template_binding.go` (modified, +1/-1)
+```diff
+@@ -208,7 +208,7 @@ func prepareTemplateBoundWorkflowForUpdate(existing, input *commonmodels.Workflo
+ 		return err
+ 	}
+ 	workflowController := controller.CreateWorkflowController(rendered)
+-	if err := workflowController.Validate(false); err != nil {
++	if err := workflowController.Validate(controller.ValidateDefinition, nil); err != nil {
+ 		return err
+ 	}
+ 	return nil
+```
+
+**File**: `pkg/microservice/aslan/core/workflow/service/workflow/workflow_v4.go` (modified, +5/-5)
+```diff
+@@ -100,7 +100,7 @@ func CreateWorkflowV4(user string, workflow *commonmodels.WorkflowV4, logger *za
+ 	}
+ 
+ 	workflowController := controller.CreateWorkflowController(workflow)
+-	if err := workflowController.Validate(false); err != nil {
++	if err := workflowController.Validate(controller.ValidateDefinition, nil); err != nil {
+ 		return err
+ 	}
+ 	if err := runtimeJobController.PrepareAIReleaseSpecialistRulePlans(workflow, nil); err != nil {
+@@ -282,7 +282,7 @@ func UpdateWorkflowV4(name, user string, inputWorkflow *commonmodels.WorkflowV4,
+ 	}
+ 
+ 	workflowController := controller.CreateWorkflowController(inputWorkflow)
+-	if err := workflowController.Validate(false); err != nil {
++	if err := workflowController.Validate(controller.ValidateDefinition, nil); err != nil {
+ 		return err
+ 	}
+ 	if err := runtimeJobController.PrepareAIReleaseSpecialistRulePlans(inputWorkflow, workflow); err != nil {
+@@ -362,7 +362,7 @@ func ValidateWorkflowControllerWithLatestRenderedWorkflow(workflowController *co
+ 	if err != nil {
+ 		return err
+ 	}
+-	return workflowController.ValidateWithWorkflowSettings(true, latestWorkflowSettings)
++	return workflowController.Validate(controller.ValidateExecution, latestWorkflowSettings)
+ }
+ 
+ func prepareWorkflowTriggerArgWithLatestRenderedWorkflow(workflowArg *commonmodels.WorkflowV4, logger *zap.SugaredLogger) (*commonmodels.WorkflowV4, error) {
+@@ -374,7 +374,7 @@ func prepareWorkflowTriggerArgWithLatestRenderedWorkflow(workflowArg *commonmode
+ 	if err := workflowController.UpdateWithWorkflowSettings(latestWorkflowSettings, nil); err != nil {
+ 		return nil, err
+ 	}
+-	if err := workflowController.ValidateWithWorkflowSettings(true, latestWorkflowSettings); err != nil {
++	if err := workflowController.Validate(controller.ValidateExecution, latestWorkflowSettings); err != nil {
+ 		return nil, err
+ 	}
+ 	return workflowController.WorkflowV4, nil
+@@ -1686,7 +1686,7 @@ func ensureWorkflowV4JobResp(job *commonmodels.Job, logger *zap.SugaredLogger, b
+ 
+ func LintWorkflowV4(workflow *commonmodels.WorkflowV4, logger *zap.SugaredLogger) error {
+ 	workflowController := controller.CreateWorkflowController(workflow)
+-	err := workflowController.Validate(false)
++	err := workflowController.Validate(controller.ValidateDefinition, nil)
+ 	if err != nil {
+ 		logger.Errorf(err.Error())
+ 		return err
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5153** (2026-12-17): fix(cron): release env resource scheduler lock before skipping unchanged resources (@jamsman94)
-- **PR #5151** (2026-12-09): cp: cherry pick #5150 to release-5.1.0 (@Cynthia-0203)
-- **PR #5150** (2026-12-09): fix(registry): support OCI and manifest list image info and preserve system CA pool (@Cynthia-0203)
-- **PR #5148** (2026-12-07): fix(ua): migrate host project scope from existing references (@huanghongbo-hhb)
-- **PR #5147** (2026-12-07): fix(env): use production global variable options for production envs (@huanghongbo-hhb)
-- **PR #5146** (2026-12-07): fix(project): return accurate project deploy type (@huanghongbo-hhb)
+- **PR #5163** (2026-12-23): fix: archive Helm charts when reparsing image rules (@huanghongbo-hhb)
+- **PR #5161** (2026-12-23): fix(kube): preserve resources across API version changes (@PetrusZ)
+- **PR #5160** (2026-12-23): feat(registry): support anonymous image pulls (@Cynthia-0203)
+- **PR #5157** (2026-12-23): perf: batch scanning task statistics for scan lists (@PetrusZ)
+- **PR #5156** (2026-12-23): feat(registry): support IAM role auth for AWS ECR (@huanghongbo-hhb)
+- **PR #5155** (2026-12-23): feat(workflow): add deploy env and task remark variables (@huanghongbo-hhb)
 
 ---
 
@@ -1378,22 +1883,35 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cron): release env resource scheduler lock before skipping unchanged resources
+## X. archive Helm charts when reparsing image rules
 
 **RULE**:
-When implementing operations in `pkg/microservice/cron/core/service/scheduler/shedule_env_resource_update.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/microservice/aslan/core/common/service/fs/s3.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f3bda8c2`: cron): release env resource scheduler lock before skipping unchanged resources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `834ad21c`: archive Helm charts when reparsing image rules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/cron/core/service/scheduler/shedule_env_resource_update.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/common/service/fs/s3.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				// resource not changed, no need to update scheduler
-					c.lastEnvResourceSchedulerDataRWMutex.Unlock()
+// CopyArchivedFileInS3 copies an existing archive within the default storage.
+func CopyArchivedFileInS3(sourceName, targetName, s3Base string) error {
+	storage, err := s3service.FindDefaultS3()
+	if err != nil {
+		return err
+	}
+	client, err := s3tool.NewClient(storage.Endpoint, storage.Ak, storage.Sk, storage.Region, storage.Insecure, storage.Provider)
+	if err != nil {
+		return err
+	}
+	sourcePath := filepath.Join(storage.Subfolder, s3Base, sourceName+".tar.gz")
+	targetPath := filepath.Join(storage.Subfolder, s3Base, targetName+".tar.gz")
+	return client.CopyObject(storage.Bucket, sourcePath, targetPath)
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1403,7 +1921,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f3bda8c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `834ad21c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

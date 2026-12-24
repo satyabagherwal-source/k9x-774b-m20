@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T03:30:33.145Z",
-  "total_records": 4717,
+  "last_updated": "2026-12-24T03:48:41.932Z",
+  "total_records": 4719,
   "domains": {
     "A": {
       "total": 60,
@@ -2618,7 +2618,7 @@
       ]
     },
     "H": {
-      "total": 1282,
+      "total": 1284,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3901,7 +3901,9 @@
         "DOM-H-7B740D2C",
         "domain_intelligence-technical-construction-intelligence-flox-flox-core-invariants",
         "domain_intelligence-technical-construction-intelligence-flox-flox-learnings-core-invariants",
-        "DOM-H-2F93A9B2"
+        "DOM-H-2F93A9B2",
+        "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-learnings-core-invari"
       ]
     },
     "I": {
@@ -13151,8 +13153,8 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-research-knowledge-intelligence-google-elec.md",
       "repository": "google/electra-base-discriminator",
-      "content_hash": "db30b21333c56d44220e363f99bb9735e8a38f63ba86eeee22e050797739f82d",
-      "created_at": "2026-12-19T05:52:36.867Z"
+      "content_hash": "fc0e1e292ce8aeda165803addfc415e372eb38a2bbd0f82c891ccc8cc51b947a",
+      "created_at": "2026-12-24T03:48:15.080Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants",
@@ -13229,8 +13231,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-google-electra-base-discriminator-learnings",
-      "content_hash": "40e9796c3e4184c68cdcfb4a0586c1b072762b96dc5cba76e62449e2f38a75a6",
-      "created_at": "2026-12-19T05:52:51.833Z"
+      "content_hash": "c63ac58b99211d6d40083ec04280e1dba859d09d735a2c28142961085899f418",
+      "created_at": "2026-12-24T03:48:40.063Z"
     },
     "DOM-H-169AAD95": {
       "record_id": "DOM-H-169AAD95",
@@ -16088,8 +16090,8 @@
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "repository": "keybase/client",
-      "content_hash": "19bd01d1ad1ed1f9cd61781d44bffae0cd4be304d9878cf6136d561a25c2c152",
-      "created_at": "2026-12-20T08:30:34.718Z"
+      "content_hash": "6321191b1a218b04f69b3beac68b70bc3e4c0c73f6c29440ded957792744bc06",
+      "created_at": "2026-12-24T03:48:22.826Z"
     },
     "DOM-D-C791DEC9": {
       "record_id": "DOM-D-C791DEC9",
@@ -16148,8 +16150,8 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-learnings-architecture-intelligence-keybase-client-learnings-core.md",
       "repository": "keybase-client-learnings",
-      "content_hash": "f9be70fb5bd051fccae6f46fccb5866a0254707a615d73fe5a1b5ef9fe0347f1",
-      "created_at": "2026-12-20T08:31:22.924Z"
+      "content_hash": "8fb777cb04132170eb63833d3249b6d795b2a26207fc04f5e93f8e7c8a1dc723",
+      "created_at": "2026-12-24T03:48:41.932Z"
     },
     "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
@@ -27887,8 +27889,8 @@
       "title": "Technical Construction Intelligence: SeekStorm/SeekStorm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seekstorm-seekstorm-technical-construction-intelligence-seekstorm-seekstorm-core.md",
       "repository": "SeekStorm/SeekStorm",
-      "content_hash": "de9ef02bb93c5c66deb46684aa64a354311dc3472f3d2868acf2701cee1caf8f",
-      "created_at": "2026-12-22T14:28:32.030Z"
+      "content_hash": "2e0b3da71585bd4fcc6852508dd6391756ccdec0794bbc04d6b783d6a141a287",
+      "created_at": "2026-12-24T03:48:30.363Z"
     },
     "DOM-D-BFBE4A28": {
       "record_id": "DOM-D-BFBE4A28",
@@ -36727,8 +36729,8 @@
       "title": "Human & Need Intelligence: koderover/zadig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-koderover-zadig-human-need-intelligence-koderover-zadig-core-invariants.md",
       "repository": "koderover/zadig",
-      "content_hash": "656a9d05da036c2314ff1d24d8a84dad31545ca6157af81197ab0b3a4a1678ae",
-      "created_at": "2026-11-19T22:07:07.369Z"
+      "content_hash": "1298aaa323469469f14096f7930d8a167a77cb685618023af4c9843c4691eeba",
+      "created_at": "2026-12-24T03:48:25.355Z"
     },
     "DOM-L-453B4D1D": {
       "record_id": "DOM-L-453B4D1D",
@@ -85695,6 +85697,24 @@
       "repository": "hf-facebook-actionmeshv2-learnings",
       "content_hash": "1fed042b0cfa7c47b196f40bbef823fd9237916bc4c6a38dd48be9024e070e1a",
       "created_at": "2026-12-24T03:16:36.973Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: inclusionAI/AntOmniEvo Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inclusionai-antomnievo-technical-construction-intelligence-inclusionai-antomniev.md",
+      "repository": "inclusionAI/AntOmniEvo",
+      "content_hash": "d1a82a76de3f37ba4a0d36a3e2ba243cf8a7ed106fed0e679d6eb091ae725da8",
+      "created_at": "2026-12-24T03:48:12.307Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-learnings-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-learnings-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: inclusionai-antomnievo-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inclusionai-antomnievo-learnings-technical-construction-intelligence-inclusionai.md",
+      "repository": "inclusionai-antomnievo-learnings",
+      "content_hash": "ba80bf65819aaf768823c03b9a460a485a6eca1f34e80d2b7f4b10f2e640e9e6",
+      "created_at": "2026-12-24T03:48:38.613Z"
     }
   }
 }

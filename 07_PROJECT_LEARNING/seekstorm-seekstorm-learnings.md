@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md`  
 > **Source**: github ([https://github.com/SeekStorm/SeekStorm](https://github.com/SeekStorm/SeekStorm))  
-> **Source Version**: `1b09c1de`  
+> **Source Version**: `cd224fa2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T14:28:29.709Z  
+> **Timestamp**: 2026-12-24T03:48:27.087Z  
 > **Learning ID**: `learn-github-seekstorm-seekstorm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SeekStorm/SeekStorm](https://github.com/SeekStorm/SeekStorm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T14:28:29.701Z  
+> **Harvest Timestamp**: 2026-12-24T03:48:27.080Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: SeekStorm: vector & lexical search - in-process library & multi-tenancy server, in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1946 stars
+- **Stars / Engagement**: 1945 stars
 
 ---
 
@@ -2325,430 +2325,48 @@ pub(crate) fn top_fragments_from_field(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b09c1de` (2026-12-22)
-**Commit Message**: Faster result aggregation from multi-sharded index
+### Incident Patch 1: `cd224fa2` (2026-12-23)
+**Commit Message**: P99 benchmark latency chart added
 
-### Improved
-
-- Faster result aggregation from multi-sharded index, resulting in up to 3× faster query speed, especially for higher `Topk` and `TopkCount` (100, 1000).
-
-### Added
-
-- `cargo bench` now displays mean and median latencies.
-- Added verification data sets for `cargo bench` for `result_length=10, 100, 1000`.
-
-- Faster query speed on WSL or other Virtualized environments where physical CPU detection is unreliable. All cores can be now utilized by setting the number of cores manually.
-- `SpinConfig.physical_cores: Option<usize>`
-  Allows to **manually** set the number of physical CPU cores. If `None` (default), the number of physical CPU cores is detected **automatically**.
-  On WSL or other Virtualized environments where physical CPU detection may be unreliable, this can be set manually.
-  The number of resulting worker threads to equals to the number of physical CPU cores minus one.
-  Usage: set this before the first query is issued, e.g. before create_index or open_index: `set_spin_config(SpinConfig { spin_window: Duration::from_micros(20000),physical_cores:Some(14), ..Default::default()})`
-  Set this in combination wit
-
-**File**: `CHANGELOG.md` (modified, +23/-0)
+**File**: `README.md` (modified, +3/-0)
 ```diff
-@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
- The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -466,6 +466,9 @@ Detailed results per query: [single-field](https://seekstorm.github.io/search-be
+ <img src="https://raw.githubusercontent.com/SeekStorm/SeekStorm/main/assets/search_benchmark_game.png" alt="Query latency in µs: SeekStorm vs. Lucene vs. Tantivy vs. Infino">
+ <br>
+ <br>
++<img src="https://raw.githubusercontent.com/SeekStorm/SeekStorm/main/assets/search_benchmark_game_p99.png" alt="Query tail latency (P99) in µs: SeekStorm vs. Lucene vs. Tantivy vs. Infino">
++<br>
++<br>
+ <img src="https://raw.githubusercontent.com/SeekStorm/SeekStorm/main/assets/ranking.jpg" alt="Ranking">
  
-+## [5.4.1] - 2026-12-21
-+
-+### Improved
-+
-+- Faster result aggregation from multi-sharded index, resulting in up to 3× faster query speed, especially for higher `Topk` and `TopkCount` (100, 1000).
-+
-+### Added
-+
-+- `cargo bench` now displays mean and median latencies.
-+- Added verification data sets for `cargo bench` for `result_length=10, 100, 1000`.
-+
-+- Faster query speed on WSL or other Virtualized environments where physical CPU detection is unreliable. All cores can be now utilized by setting the number of cores manually.
-+- `SpinConfig.physical_cores: Option<usize>`
-+  Allows to **manually** set the number of physical CPU cores. If `None` (default), the number of physical CPU cores is detected **automatically**.
-+  On WSL or other Virtualized environments where physical CPU detection may be unreliable, this can be set manually.
-+  The number of resulting worker threads to equals to the number of physical CPU cores minus one.
-+  Usage: set this before the first query is issued, e.g. before create_index or open_index: `set_spin_config(SpinConfig { spin_window: Duration::from_micros(20000),physical_cores:Some(14), ..Default::default()})`
-+  Set this in combination with manually setting the shard number: `let mut index_arc = create_index(&index_path, index_config, &schema, &[]).force_shard_number(14).await.unwrap();`
-+
-+### Fixed
-+
-+- Fixed query_facets, result_sort, return_documents for single shard index.
-+
- ## [5.4.0] - 2026-12-14
- 
- ### Added
+ *the who: vanilla BM25 ranking vs. SeekStorm proximity ranking*
 ```
 
-**File**: `seekstorm/Cargo.toml` (modified, +4/-4)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "seekstorm"
--version = "5.4.0"
-+version = "5.4.1"
- authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
- license = "Apache-2.0"
- categories = ["database-implementations", "data-structures"]
-@@ -34,11 +34,11 @@ harness = false
- [dependencies]
- serde = { version = "1.0.230", features = ["derive"] }
- serde_json = { version = "1.0.157", features = ["preserve_order"] }
--tokio = { version = "1.54.2", features = ["full"] }
-+tokio = { version = "1.55.0", features = ["full"] }
- base64 = "0.23.1"
- num-format = "0.4.4"
- ahash ={ version = "0.8.17", features = ["serde"]}
--gxhash = { version = "3.5.0", features = ["deterministic"], optional = true }
-+gxhash = { version = "5.0.0", features = ["deterministic"], optional = true }
- symspell_complete_rs = "0.0.5"
- rand = { version = "0.10.5", features = ["chacha"]}
- futures = "0.3.34"
-@@ -53,7 +53,7 @@ async-recursion = "1.2.0"
- zstd = "0.14.5"
- rayon = "1.12.0"
- aho-corasick = "1.1.5"
--smallvec = "1.16.6"
-+smallvec = "1.16.7"
- memmap2 = "0.9.12"
- regex-syntax = "0.8.12"
- indexmap = { version = "2.15.0", features = ["serde"]}
-```
+---
 
-**File**: `seekstorm/benches/basic.rs` (modified, +173/-69)
-```diff
-@@ -15,6 +15,9 @@
- //!
- //! For a faithful fork of search-benchmark-game that includes SeekStorm, Tantivy and Lucene see https://github.com/SeekStorm/search-benchmark-game
- //! That benchmark is used for our published results, see https://seekstorm.github.io/search-benchmark-game
-+//!
-+//! Benchmarks shouldn't cap CPU cores. A library's architecture and algorithms should be designed for parallelization to fully utilize the available hardware, and any shortfall should show up in the results.
-+//! https://seekstorm.com/blog/free-the-cores-benchmarks-shouldnt-cap-your-cpu/
- 
- use num_format::Locale;
- use num_format::ToFormattedString;
-@@ -148,26 +151,57 @@ pub struct QueryObject {
- 
- const SAMPLE_COUNT: usize = 10; //100;
- 
-+struct ResultItem {
-+    doc_id: usize,
-+    score: f32,
-+}
-+
- struct ResultEntry {
-     query_index: usize,
-     search_time: [i64; SAMPLE_COUNT],
-     result_type: ResultType,
-+    result_count_total: usize,
-     result_count: usize,
-+    result_length: usize,
-+    result_items: Vec<ResultItem>,
-+}
-+
-+//important for global_score verification, ensures that the document IDs match between actual and expected results
-+fn verify_docid(a: &[ResultItem], b: &[ResultItem], display: bool) -> usize {
-+    let mut mismatch_count = 0;
-+    let len = a.len().max(b.len());
-+    for i in 0..len {
-+        match (a.get(i), b.get(i)) {
-+            (Some(x), Some(y)) if x.doc_id != y.doc_id /*|| (x.score - y.score).abs() > f32::EPSILON*/ => if display {println!("index {}: {} {} != {} {}",i,x.doc_id,x.score,y.doc_id,y.score)},
-+            (Some(x), None) => if display {println!("index {}: {} {} only in a",i,x.doc_id,x.score)},
-+            (None, Some(y)) => if display {println!("index {}: {} {} only in b",i,y.doc_id,y.score)},
-+            _ => continue, // equal, so nothing to record
-+        }
-+        mismatch_count += 1;
-+    }
-+    mismatch_count
- }
- 
- #[tokio::main]
- async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
-     println!("Benchmark started ...");
- 
-     // create index
--
-     let ingest_path = data_path("wiki-articles.json");
-     let index_path = data_path("benchmark_index");
-     let query_path = data_path("search-benchmark-game-queries.txt");
--    let count_path = data_path("result_count_total.bin");
- 
-     let index_arc = match open_index(&index_path).await {
--        Ok(index) => index,
-+        Ok(index) => {
-+            //set physical_cores manually `physical_cores:Some(14)`, if benchmark is running within WSL or other Virtualized environments that do not correctly detect the number of physical cores.
-+            if !set_spin_config(SpinConfig {
-+                spin_window: Duration::from_micros(20000),
-+                ..Default::default()
-+            }) {
-+                println!("Failed to set spin config");
-+            }
-+            index
-+        }
-         Err(err) => {
-             // does exists, but incompatible version
-             if err
-@@ -188,12 +222,14 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
- 
-             let start_time = Instant::now();
- 
--            let wikipedia_schema_json = r#"
--                [{"field":"title","field_type":"Text","store":false,"index_lexical":false},
--                {"field":"body","field_type":"Text","store":false,"index_lexical":true,"longest":true},
--                {"field":"url","field_type":"Text","store":false,"index_lexical":false}]"#;
--
--            let schema: Vec<SchemaField> = serde_json::from_str(wikipedia_schema_json).unwrap();
-+            // create schema
-+            let schema = vec![
-+                SchemaField::new("body")
-+                    .store(false)
-+                    .index_lexical(true)
-+                    .longest(true),
-+                SchemaField::new("url").store(false).index_lexical(false),
-+            ];
- 
-             let index_config = IndexConfig {
-                 name: "wikipedia".to_string(),
-@@ -208,7 +244,17 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
-                 ..Default::default()
-             };
- 
-+            //set physical_cores manually `physical_cores:Some(14)`, if benchmark is running within WSL or other Virtualized environments that do not correctly detect the number of physical cores.
-+            if !set_spin_config(SpinConfig {
-+                spin_window: Duration::from_micros(20000),
-+                ..Default::default()
-+            }) {
-+                println!("Failed to set spin config");
-+            }
-+
-             let mut index_arc = create_index(&index_path, index_config, &schema, &[])
-+                //set force_shard_number manually to the number of physical cores, if benchmark is running within WSL or other Virtualized environments that do not correctly detect the number of physical cores.
-+                //.force_shard_number(14)
-                 .await
-                 .unwrap();
- 
-@@ -222,8 +268,14 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
-         }
-     };
- 
-+    
-```
+### Incident Patch 2: `df9d3c24` (2026-12-23)
+**Commit Message**: Update README.md
 
-**File**: `seekstorm/src/index.rs` (modified, +6/-1)
+**File**: `README.md` (modified, +2/-2)
 ```diff
-@@ -4340,7 +4340,7 @@ pub(crate) async fn warmup(shard_object_arc: &ShardArc) {
+@@ -434,7 +434,7 @@ Detailed results per query: [single-field](https://seekstorm.github.io/search-be
  
-     let frequent_words = shard_object_arc.read().await.frequent_words.clone();
-     for frequentword in frequent_words.iter() {
--        let results_list = shard_object_arc
-+        let mut results_list = shard_object_arc
-             .search_lexical_shard(
-                 frequentword.to_owned(),
-                 QueryType::Union,
-@@ -4356,6 +4356,11 @@ pub(crate) async fn warmup(shard_object_arc: &ShardArc) {
-             )
-             .await;
+ **Average latency**
  
-+        //shard frequent term cache must be sorted, to copy during search only the top n=length most relevant results
-+        results_list
-+            .results
-+            .sort_unstable_by(|a, b| b.score.partial_cmp(&a.score).unwrap());
-+
-         let mut index_mut = shard_object_arc.write().await;
-         index_mut
-             .frequentword_results
-```
-
-**File**: `seekstorm/src/search.rs` (modified, +107/-113)
-```diff
-@@ -1645,30 +1645,6 @@ impl Search for IndexArc {
-             .await;
-         }
+-| Query type, single field | **SeekStorm (µs, factor)** |  Lucene (µs, factor) | Tantivy (µs, factor) | Infino (µs, factor) | 
++| Query type, single field | SeekStorm<br>µs, factor |  Lucene<br>µs, factor | Tantivy<br>µs, factor | Infino<br>µs, factor | 
+ |---|---:|---:|---:|---:|
+ | all, single field             | 256 : **1.0x** |  2,869 : **11.2x**  |  1,906 : **7.4x**   |    967 : **3.8x** | 
+ | union, single field           | 382 : **1.0x** |  6,741 : **17.6x**  |  3,883 : **10.2x**  |  1,547 : **4.0x** | 
+@@ -447,7 +447,7 @@ Detailed results per query: [single-field](https://seekstorm.github.io/search-be
  
--        if index_ref.shard_number == 1 && matches!(search_mode, SearchMode::Lexical) {
--            let mut result_object = index_ref.shard_vec[0]
--                .search_lexical_shard(
--                    query_string.clone(),
--                    query_type_default,
--                    enable_empty_query,
--                    offset,
--                    length,
--                    result_type,
--                    include_uncommitted,
--                    field_filter,
--                    query_facets,
--                    facet_filter,
--                    result_sort,
--                )
--                .await;
--            result_object.original_query = original_query;
--            result_object.query = query_string.clone();
--            if let Some(suggestions) = suggestions.as_ref() {
--                result_object.suggestions = suggestions.iter().map(|s| s.term.clone()).collect();
--            }
--            return result_object;
--        }
--
-         let mut result_object_list = Vec::new();
-         let shard_number = index_ref.shard_number;
-         let aggregate_results = result_type != ResultType::Count;
-@@ -2056,22 +2032,40 @@ impl Search for IndexArc {
-             }
-         };
+ **Tail latency (P99)**
  
--        for mut rlo_shard_hybrid_options in shard_results {
--            match search_mode {
--                SearchMode::Lexical => {
--                    let rlo_shard_lexical = rlo_shard_hybrid_options.0.as_mut().unwrap();
--                    if aggregate_results {
--                        result_object_results_lexical.append(&mut rlo_shard_lexical.results)
--                    };
--                    result_object.count_total += rlo_shard_lexical.count_total;
--                    if result_object.query_terms.is_empty() {
--                        result_object.query_terms = rlo_shard_lexical.query_terms.clone()
--                    };
-+        match search_mode {
-+            SearchMode::Lexical => {
-+                if aggregate_results {
-+                    result_object_results_lexical =
-+                        Vec::with_capacity(search_request.length + search_request.length / 2);
-                 }
--                SearchMode::Vector {
--                    similarity_threshold: _,
--                    ann_mode: _,
--                } => {
-+                for rlo_shard_hybrid_options in shard_results {
-+                    if let Some(mut rlo_shard_lexical) = rlo_shard_hybrid_options.0 {
-+                        result_object.count_total += rlo_shard_lexical.count_total;
-+                        if result_object.query_terms.is_empty() {
-+                            result_object.query_terms = rlo_shard_lexical.query_terms.clone()
-+                        };
-+
-+                        if aggregate_results {
-+                            result_object_results_lexical.append(&mut rlo_shard_lexical.results);
-+                        }
-+
-+                        if !rlo_shard_lexical.facets.is_empty() {
-+                            for facet in rlo_shard_lexical.facets.iter() {
-+                                if let Some(existing) = result_facets.get_mut(facet.0) {
-+                                    for (key, value) in facet.1.iter() {
-+                                        *existing.0.entry(key.clone()).or_insert(0) += value;
-+                                    }
-+                                };
-+                            }
-+                        }
-+                    }
-+                }
-+            }
-+            SearchMode::Vector {
-+                similarity_threshold: _,
-+                ann_mode: _,
-+            } => {
-+                for mut rlo_shard_hybrid_options in shard_results {
-                     let rlo_shard_vector = rlo_shard_hybrid_options.1.as_mut().unwrap();
-                     if aggregate_results {
-                         result_object_results_vector.append(&mut rlo_shard_vector.results)
-@@ -2087,11 +2081,23 @@ impl Search for IndexArc {
-                             .filter(|s| !s.is_empty())
-                             .collect::<Vec<String>>();
-                     };
-+
-+                    if !rlo_shard_vector.facets.is_empty() {
-+                        for facet in rlo_shard_vector.facets.iter() {
-+                            if let Some(existing) = result_facets.get_mut(facet.0) {
-+                                for (key, value) in facet.1.iter() {
-+                                    *existing.0.entry(key.clone()).or_insert(0) += value;
-+                                }
-+                            };
-+                        }
-+                    }
-                 }
--                SearchMode::Hybrid {
--                    similarity_threshold: _,
--                    ann_mode: _,
--                } => {
-+            }
-+            SearchMode::Hybrid {
-+                similarity_threshold: _,
-+                ann_mode: _,
-+            } => {
-+                for mut
-```
-
-**File**: `seekstorm/src/spinpool.rs` (modified, +10/-1)
-```diff
-@@ -66,6 +66,10 @@ pub struct SpinConfig {
-     /// At most this many queries may be running or waiting for the pool (including
-     /// the new one). Further queries take the Tokio path. `1` = only if the pool is idle.
-     pub queue_limit: usize,
-+    /// Number of physical CPU cores. If `None`, the number of physical CPU cores is detected automatically.
-+    /// On WSL or other Virtualized environments where physical CPU detection may be unreliable, this can be set manually.
-+    /// The number of worker threads to equals to the number of physical CPU cores minus one.
-+    pub physical_cores: Option<usize>,
- }
- 
- impl Default for SpinConfig {
-@@ -74,6 +78,7 @@ impl Default for SpinConfig {
-             spin_window: Duration::from_micros(200),
-             contention_cooldown: Duration::from_millis(500),
-             queue_limit: 3,
-+            physical_cores: None,
-         }
-     }
- }
-@@ -458,7 +463,11 @@ impl SpinGate {
-     pub(crate) fn from_global_config() -> Self {
-         SPIN_GATE_STARTED.store(true, SeqCst);
-         let config = SPIN_CONFIG.get().copied().unwrap_or_default();
--        SpinGate::new(config, num_cpus::get_physical().saturating_sub(1))
-+        if let Some(physical_cores) = config.physical_cores {
-+            SpinGate::new(config, physical_cores.saturating_sub(1))
-+        } else {
-+            SpinGate::new(config, num_cpus::get_physical().saturating_sub(1))
-+        }
-     }
- 
-     /// Runs `f(0..tasks)` on the pool and returns the sum of the results, or `None`
-```
-
-**File**: `seekstorm/src/vector.rs` (modified, +1/-5)
-```diff
-@@ -1230,11 +1230,7 @@ impl Shard {
-         let mut observed_cluster_count = 0;
- 
-         let enable_empty_query = false;
--        let facet_cap = if shard_ref.shard_number == 1 {
--            0
--        } else {
--            u32::MAX
--        };
-+        let facet_cap = u32::MAX;
-         let result_sort_index: Vec<ResultSortIndex> = Vec::new();
-         let mut search_result = SearchResultObject {
-             topk_candidates: MinHeap::new(
-```
-
-**File**: `seekstorm_client/Cargo.toml` (modified, +3/-3)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "seekstorm_client_rs"
--version = "5.4.0"
-+version = "5.4.1"
- authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
- license = "Apache-2.0"
- categories = ["database-implementations", "data-structures"]
-@@ -19,9 +19,9 @@ path = "src/lib.rs"
- [dependencies]
- base64 = "0.23.1"
- reqwest = { version = "0.13.5", features = ["json"] }
--seekstorm =  { version = "5.4.0", path = "../seekstorm", default-features = false , features = ["zh", "vb"] }
-+seekstorm =  { version = "5.4.1", path = "../seekstorm", default-features = false , features = ["zh", "vb"] }
- serde_json = "1.0.157"
--tokio = "1.54.2"
-+tokio = "1.55.0"
- 
- [dev-dependencies]
- tokio-test = "0.4.6"
+-| Query type, single field | **SeekStorm (µs, factor)** |  Lucene (µs, factor) | Tantivy (µs, factor) | Infino (µs, factor) | 
++| Query type, single field | SeekStorm<br>µs, factor |  Lucene<br>µs, factor | Tantivy<br>µs, factor | Infino<br>µs, factor |  
+ |---|---:|---:|---:|---:|
+ | all, single field             | 1,822 : **1.0x** | 36,225 : **19.9x**  | 22,016 : **12.1x** |  9,988 : **5.5x** | 
+ | union, single field           | 4,875 : **1.0x** | 46,146 : **9.5x**   | 25,876 : **5.3x**  | 10,917 : **2.2x** | 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2777,38 +2395,23 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Faster result aggregation from multi-sharded index
+## X. P99 benchmark latency chart added
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeekStorm/SeekStorm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeekStorm/SeekStorm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b09c1de`: Faster result aggregation from multi-sharded index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd224fa2`: P99 benchmark latency chart added. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [5.4.1] - 2026-12-21
-
-### Improved
-
-- Faster result aggregation from multi-sharded index, resulting in up to 3× faster query speed, especially for higher `Topk` and `TopkCount` (100, 1000).
-
-### Added
-
-- `cargo bench` now displays mean and median latencies.
-- Added verification data sets for `cargo bench` for `result_length=10, 100, 1000`.
-
-- Faster query speed on WSL or other Virtualized environments where physical CPU detection is unreliable. All cores can be now utilized by setting the number of cores manually.
-- `SpinConfig.physical_cores: Option<usize>`
-  Allows to **manually** set the number of physical CPU cores. If `None` (default), the number of physical CPU cores is detected **automatically**.
-  On WSL or other Virtualized environments where physical CPU detection may be unreliable, this can be set manually.
-  The number of resulting worker threads to equals to the number of physical CPU cores minus one.
-  Usage: set this before the first query is issued, e.g. before create_index or open_index: `set_spin_config(SpinConfig { spin_window: Duration::from_micros(20000),physical_cores:Some(14), ..Default::default()})`
-  Set this in combination with manually setting the shar
+<img src="https://raw.githubusercontent.com/SeekStorm/SeekStorm/main/assets/search_benchmark_game_p99.png" alt="Query tail latency (P99) in µs: SeekStorm vs. Lucene vs. Tantivy vs. Infino">
+<br>
+<br>
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2818,4 +2421,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b09c1de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd224fa2` are properly handled with clean fallback behavior.

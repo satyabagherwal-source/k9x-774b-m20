@@ -24892,5 +24892,20 @@
     "downloads": 1635,
     "qualityScore": 3995,
     "discoveredAt": "2026-12-24T03:13:37.799Z"
+  },
+  {
+    "name": "AntOmniEvo",
+    "fullName": "inclusionAI/AntOmniEvo",
+    "url": "https://github.com/inclusionAI/AntOmniEvo",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "An auto-evolution framework that optimizes anything — your 7×24 team of algorithm engineers.",
+    "stars": 1232,
+    "forks": 123,
+    "openIssues": 9,
+    "language": "Python",
+    "qualityScore": 821,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-24T03:44:46.999Z"
   }
 ]

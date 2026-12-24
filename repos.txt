@@ -6180,3 +6180,7 @@ https://huggingface.co/google/embeddinggemma-biomed
 # --- Automatically Discovered by AI Scout Engine [2026-12-24T03:15:45.542Z] ---
 # [HUGGINGFACE-AI-MODELS] facebook/ActionMeshV2 (3995 score) - Verified Hugging Face Model: facebook/ActionMeshV2 (236 likes, 1635 downloads)
 https://huggingface.co/facebook/ActionMeshV2
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-24T03:48:04.682Z] ---
+# [AI-AGENTS] inclusionAI/AntOmniEvo (821 score) - An auto-evolution framework that optimizes anything — your 7×24 team of algorith
+https://github.com/inclusionAI/AntOmniEvo

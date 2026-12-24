@@ -21521,3 +21521,8 @@ Every entry in this ledger must capture:
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `4d21fa0e` | Multi-dimensional audit evidence | 2026-12-24T03:30:15.990Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `7557a91b` | Multi-dimensional audit evidence | 2026-12-24T03:30:20.972Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `1431f4ea` | Multi-dimensional audit evidence | 2026-12-24T03:30:23.495Z |
+| `learn-github-inclusionai-antomnievo` | `https://github.com/inclusionAI/AntOmniEvo` | `c93d85bc` | Multi-dimensional audit evidence | 2026-12-24T03:48:11.301Z |
+| `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-24T03:48:14.526Z |
+| `learn-github-keybase-client` | `https://github.com/keybase/client` | `5004df86` | Multi-dimensional audit evidence | 2026-12-24T03:48:21.646Z |
+| `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `363ef76d` | Multi-dimensional audit evidence | 2026-12-24T03:48:24.339Z |
+| `learn-github-seekstorm-seekstorm` | `https://github.com/SeekStorm/SeekStorm` | `cd224fa2` | Multi-dimensional audit evidence | 2026-12-24T03:48:29.356Z |
