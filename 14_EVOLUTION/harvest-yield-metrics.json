@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T23:58:02.129Z",
-  "total_cycles_completed": 20123,
-  "total_learnings_persisted": 20123,
-  "total_rules_promoted": 16967,
+  "last_updated": "2026-12-24T00:11:48.943Z",
+  "total_cycles_completed": 20126,
+  "total_learnings_persisted": 20126,
+  "total_rules_promoted": 16969,
   "history": [
-    {
-      "timestamp": "2026-12-23T05:20:50.230Z",
-      "repository": "metalbear-co/mirrord",
-      "learningId": "learn-github-metalbear-co-mirrord",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T05:20:55.553Z",
-      "repository": "Kianuni/Erosion-CN",
-      "learningId": "learn-github-kianuni-erosion-cn",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T05:20:59.065Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T05:21:04.213Z",
       "repository": "tickernelz/opencode-mem",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T23:58:02.129Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T00:11:35.549Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T00:11:43.968Z",
+      "repository": "invertase/react-native-firebase",
+      "learningId": "learn-github-invertase-react-native-firebase",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T00:11:48.943Z",
+      "repository": "openziti/zrok",
+      "learningId": "learn-github-openziti-zrok",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

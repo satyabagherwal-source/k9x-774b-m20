@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T23:58:11.910Z",
-  "total_records": 4707,
+  "last_updated": "2026-12-24T00:11:58.822Z",
+  "total_records": 4709,
   "domains": {
     "A": {
       "total": 60,
@@ -4294,7 +4294,7 @@
       ]
     },
     "K": {
-      "total": 388,
+      "total": 390,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4683,7 +4683,9 @@
         "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-learning",
         "DOM-K-5A35B881",
         "domain_intelligence-quality-verification-intelligence-akhilaaa3-jev-omni-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariant"
+        "domain_intelligence-quality-verification-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariant",
+        "domain_intelligence-quality-verification-intelligence-openziti-zrok-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-openziti-zrok-learnings-core-invariants"
       ]
     },
     "L": {
@@ -11647,8 +11649,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-research-knowledge-intelligence-deepseek-ai-d.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "content_hash": "4ea4d52cd9a796d74bf3f06309293524c07beb12882bcb37b702bbd39bc8becb",
-      "created_at": "2026-12-19T02:30:10.378Z"
+      "content_hash": "1216fb45cc2a9d80f7013d5e51b0a93c6c4dd3af9a52b799e72240c860963367",
+      "created_at": "2026-12-24T00:11:36.015Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants",
@@ -11716,8 +11718,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
-      "content_hash": "49da913f568d9dfe579010db030bf505e0e8f26388bdb4058758aeaeeca2fa93",
-      "created_at": "2026-12-19T02:30:31.746Z"
+      "content_hash": "adc41d12410082a54267683d9bdcae12dc0dff440c49ab2d644b0bb181112cc4",
+      "created_at": "2026-12-24T00:11:54.037Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -14496,8 +14498,8 @@
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "repository": "invertase/react-native-firebase",
-      "content_hash": "8c03c192049f8dd7199c02c57aefba62deedfdffc300f236d988c4313a0d19c3",
-      "created_at": "2026-12-16T19:59:39.065Z"
+      "content_hash": "a88024bbce907d344b80ed9d0fe73ba08626c75ed9267f16538c8fa000201c47",
+      "created_at": "2026-12-24T00:11:44.915Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -14599,8 +14601,8 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-learnings-technical-construction-intelligence-in.md",
       "repository": "invertase-react-native-firebase-learnings",
-      "content_hash": "7e6a10e3867350a0345546534f20850a68b93a6a4cb1fc91b3154dea3007fcb5",
-      "created_at": "2026-12-16T20:00:32.183Z"
+      "content_hash": "8181760fc34f1bb502a1af700c43b247c0fae6105ac646a71fbd50609b146feb",
+      "created_at": "2026-12-24T00:11:56.220Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants",
@@ -85457,6 +85459,24 @@
       "repository": "hf-akhilaaa3-jev-omni-learnings",
       "content_hash": "c6637ec4d188a553a3a6a3bc7409fd4c4ad4483afd606771d4461b5f82d28237",
       "created_at": "2026-12-23T23:25:45.497Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-openziti-zrok-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-openziti-zrok-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: openziti/zrok Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-openziti-zrok-quality-verification-intelligence-openziti-zrok-core-invariants.md",
+      "repository": "openziti/zrok",
+      "content_hash": "e7d75f9c72752fa4d38abcf2df49113f125743a5730ebafbf3c62bf13940d74b",
+      "created_at": "2026-12-24T00:11:49.819Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-openziti-zrok-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-openziti-zrok-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: openziti-zrok-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-openziti-zrok-learnings-quality-verification-intelligence-openziti-zrok-learning.md",
+      "repository": "openziti-zrok-learnings",
+      "content_hash": "c17efc548f22b47dcba7ac4cb8b0e1c04ee845659b2ae85b24d67c2e42483fb7",
+      "created_at": "2026-12-24T00:11:58.822Z"
     }
   }
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T23:58:10.778Z",
+  "updated_at": "2026-12-24T00:11:57.781Z",
   "stats": {
-    "total_discovered": 22278,
-    "approved_pending_harvest": 21192,
+    "total_discovered": 22281,
+    "approved_pending_harvest": 21195,
     "harvested_count": 0,
     "rejected_count": 1086,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21138,
+      "COMMUNITY_AND_EXPERT": 21141,
       "OFFICIAL_DOCUMENTATION": 676,
       "STANDARDS_AND_SPECIFICATIONS": 257,
       "ENGINEERING_BLOGS": 16,
@@ -482546,6 +482546,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
         "fileName": "ontos-ai-knowhere-learnings.md"
+      }
+    },
+    "SRC-242D1B1C3336": {
+      "id": "SRC-242D1B1C3336",
+      "url": "https://github.com/actions/runner-images/issues/15553",
+      "title": "https://github.com/actions/runner-images/issues/15553",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T00:11:55.030Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
+        "fileName": "invertase-react-native-firebase-learnings.md"
+      }
+    },
+    "SRC-0D37CB72E486": {
+      "id": "SRC-0D37CB72E486",
+      "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+      "title": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T00:11:57.329Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openziti-zrok-learnings.md",
+        "fileName": "openziti-zrok-learnings.md"
+      }
+    },
+    "SRC-A7A730DD6B31": {
+      "id": "SRC-A7A730DD6B31",
+      "url": "https://github.com/openziti/zrok/blob/main/etc/caddy/README.md",
+      "title": "https://github.com/openziti/zrok/blob/main/etc/caddy/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T00:11:57.781Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openziti-zrok-learnings.md",
+        "fileName": "openziti-zrok-learnings.md"
       }
     }
   }

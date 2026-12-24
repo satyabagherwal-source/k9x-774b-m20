@@ -1247921,3 +1247921,161 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `9180fe73` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15691. messaging, android): store notification messages off the main thread (Harvested from invertase/react-native-firebase)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "messaging, android): store notification messages off the main thread",
+  "source": "invertase/react-native-firebase",
+  "source_url": "https://github.com/invertase/react-native-firebase",
+  "source_version": "bd559f68",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-24T00:11:42.935Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-invertase-react-native-firebase",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [invertase/react-native-firebase](https://github.com/invertase/react-native-firebase) (Revision: `bd559f68`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/messaging/android/src/main/java/io/invertase/firebase/messaging/ReactNativeFirebaseMessagingReceiver.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in invertase/react-native-firebase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `603e9a82`: messaging, android): store notification messages off the main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/messaging/android/src/main/java/io/invertase/firebase/messaging/ReactNativeFirebaseMessagingReceiver.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+  // onReceive runs on the main thread, often right after a push has started the app in the
+  // background. Storing the message there (serializing it, and waiting for the SharedPreferences
+  // file to load) can outlast the broadcast timeout, and Android then kills the app with an ANR.
+  // Store on one background thread instead, so messages are stored in arrival order.
+  private static final ExecutorService storeExecutor = Executors.newSingleThreadExecutor();
+      // Initialize RemoteMessage's unsynchronized data cache before sharing the message.
+      remoteMessage.getData();
+      storeExecutor.execute(
+          () ->
+              ReactNativeFirebaseMessagingStoreHelper.getInstance()
+                  .getMessagingStore()
+                  .storeFirebaseMessage(remoteMessage));
+      ReactNativeFirebaseEventEmitter emitter = ReactNativeFirebaseEventEmitter.getSharedInstance();
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+    ReactNativeFirebaseEventEmitter emitter = ReactNativeFirebaseEventEmitter.getSharedInstance();
+      ReactNativeFirebaseMessagingStoreHelper.getInstance()
+          .getMessagingStore()
+          .storeFirebaseMessage(remoteMessage);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `603e9a82` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15692. stage 8: correct Node namespace lookup and eliminate streaming test timer race (Harvested from openziti/zrok)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "stage 8: correct Node namespace lookup and eliminate streaming test timer race",
+  "source": "openziti/zrok",
+  "source_url": "https://github.com/openziti/zrok",
+  "source_version": "0cd93b9d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-24T00:11:47.937Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-openziti-zrok",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [openziti/zrok](https://github.com/openziti/zrok) (Revision: `0cd93b9d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/journal/2026-12-22.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openziti/zrok. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5f36a92b`: stage 8: correct Node namespace lookup and eliminate streaming test timer race. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/journal/2026-12-22.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+- The intermittent `TestForwardingChecks` failure above is explained and fixed. The streaming check had a timer of its own beside the request's deadline, and the two could end in either order: a read ended by the deadline handed over the partial event before the timer reported it as incomplete. Both orders rejected the event, with different messages, and the fault control accepts only one. The check now reads exactly the first event's bytes with `io.ReadFull` under the request's deadline alone. Running the test alone does not show the race; 32 concurrent processes do.
+- A namespace's token and its name are different things. The compose instance's public namespace has the token `public` and the DNS zone as its name, so the Node suite looks it up by `namespaceToken`. A stand-in controller that answers `public` for both hides a lookup by the wrong field.
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5f36a92b` are properly handled with clean fallback behavior.

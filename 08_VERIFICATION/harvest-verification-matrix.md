@@ -21443,3 +21443,6 @@
 | `CYCLE-20261223-M6TR` | `2026-12-23T23:57:54.063Z` | `Permify/permify` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15689` | Yes (`de875caa...`) |
 | `CYCLE-20261223-MB3F` | `2026-12-23T23:57:59.595Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15690` | Yes (`6a3474c9...`) |
 | `CYCLE-20261223-MD1E` | `2026-12-23T23:58:02.114Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3556` | Yes (`253e45fa...`) |
+| `CYCLE-20261224-3SOH` | `2026-12-24T00:11:35.537Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`ef22611e...`) |
+| `CYCLE-20261224-3Z6C` | `2026-12-24T00:11:43.956Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15691` | Yes (`4ebd2431...`) |
+| `CYCLE-20261224-430J` | `2026-12-24T00:11:48.931Z` | `openziti/zrok` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15692` | Yes (`2161f384...`) |

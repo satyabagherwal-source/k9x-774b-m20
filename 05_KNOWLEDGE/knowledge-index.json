@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T23:58:12.324Z",
+  "last_updated": "2026-12-24T00:11:59.271Z",
   "total_verified_learnings": 9397,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40291,
+  "total_items": 40297,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114075,9 +114075,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash",
-      "content_hash": "4ea4d52cd9a796d74bf3f06309293524c07beb12882bcb37b702bbd39bc8becb",
+      "content_hash": "1216fb45cc2a9d80f7013d5e51b0a93c6c4dd3af9a52b799e72240c860963367",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T02:30:10.378Z"
+      "persisted_at": "2026-12-24T00:11:36.015Z"
     },
     "candidate_directive-ios-js-timers-when-the-system-clock-changes": {
       "item_id": "candidate_directive-ios-js-timers-when-the-system-clock-changes",
@@ -114147,9 +114147,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "49da913f568d9dfe579010db030bf505e0e8f26388bdb4058758aeaeeca2fa93",
+      "content_hash": "adc41d12410082a54267683d9bdcae12dc0dff440c49ab2d644b0bb181112cc4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T02:30:31.746Z"
+      "persisted_at": "2026-12-24T00:11:54.037Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -225477,8 +225477,8 @@
       "slug": "invertase-react-native-firebase",
       "platform": "github",
       "source_url": "https://github.com/invertase/react-native-firebase",
-      "source_version": "98e434ee",
-      "content_hash": "d3bdc8932bc37e0eef970094d431412f690815ea6443e22699c80b5195b57f36",
+      "source_version": "bd559f68",
+      "content_hash": "4ebd2431fc4150fc7060f7e6daa14b5e1cd79b38ac0cb09ffb66579bf1a10a0a",
       "dossier_path": "07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
       "promoted_rules": [
@@ -225531,6 +225531,11 @@
           "number": 14475,
           "title": "build(deps): dependency updates 20261214",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15691,
+          "title": "messaging, android): store notification messages off the main thread",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225538,7 +225543,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T19:59:37.713Z",
+      "verified_at": "2026-12-24T00:11:43.450Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225580,10 +225585,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "repository": "invertase/react-native-firebase",
-      "source_version": "98e434ee",
-      "content_hash": "8c03c192049f8dd7199c02c57aefba62deedfdffc300f236d988c4313a0d19c3",
+      "source_version": "bd559f68",
+      "content_hash": "a88024bbce907d344b80ed9d0fe73ba08626c75ed9267f16538c8fa000201c47",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T19:59:39.065Z"
+      "persisted_at": "2026-12-24T00:11:44.915Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-invertase-react-native-firebas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-invertase-react-native-firebas",
@@ -225593,9 +225598,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for invertase-react-native-firebase-learnings",
       "repository": "invertase-react-native-firebase-learnings",
       "source_version": "HEAD",
-      "content_hash": "374ed614b875c2cf575e428567176f36a2cc48162eed1dc8a0f4c5d4ed3b0f82",
+      "content_hash": "fee7b6de8671a94cd5786425be0c3edf2b33067519f83233e4378de8e0b2452c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T20:00:32.585Z"
+      "persisted_at": "2026-12-24T00:11:56.670Z"
     },
     "learn-github-freenet-freenet-core": {
       "learning_id": "learn-github-freenet-freenet-core",
@@ -226312,9 +226317,9 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "repository": "invertase-react-native-firebase-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e6a10e3867350a0345546534f20850a68b93a6a4cb1fc91b3154dea3007fcb5",
+      "content_hash": "8181760fc34f1bb502a1af700c43b247c0fae6105ac646a71fbd50609b146feb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T20:00:32.183Z"
+      "persisted_at": "2026-12-24T00:11:56.220Z"
     },
     "learn-huggingface-black-forest-labs-flux-1-schnell": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
@@ -282198,8 +282203,8 @@
       "slug": "openziti-zrok",
       "platform": "github",
       "source_url": "https://github.com/openziti/zrok",
-      "source_version": "1e97e201",
-      "content_hash": "f332a3ffd91850d688b6c8157fac35df768a90759f0365d1f1baa3fbeb49ad65",
+      "source_version": "0cd93b9d",
+      "content_hash": "2161f384d0d5ac6f223ec727fa870ee180d501c03e7c3df15b14a824df3f1af2",
       "dossier_path": "07_PROJECT_LEARNING/openziti-zrok-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openziti-zrok-learnings.md",
       "promoted_rules": [
@@ -282227,6 +282232,11 @@
           "number": 14848,
           "title": "Empirical Invariant Guard in cla.yml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15692,
+          "title": "stage 8: correct Node namespace lookup and eliminate streaming test timer race",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282234,7 +282244,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T21:46:57.395Z",
+      "verified_at": "2026-12-24T00:11:48.454Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282288,10 +282298,10 @@
       "relative_path": "08_VERIFICATION/openziti-zrok-verification-protocol-empirical-defect-shield-for-openziti-zrok.md",
       "title": "Verification Protocol: Empirical Defect Shield for openziti/zrok",
       "repository": "openziti/zrok",
-      "source_version": "e41bf4e1",
-      "content_hash": "7c78ad632d9ed9e8a170502cced997212d8f78553bcb99393f00db0c38e62ab2",
+      "source_version": "0cd93b9d",
+      "content_hash": "3b64a7395fa0bf162a5f9c1491de8bd3d11b5d1f9370db6a9186a82f807ace87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T19:07:03.383Z"
+      "persisted_at": "2026-12-24T00:11:50.315Z"
     },
     "rule-8778": {
       "learning_id": "rule-8778",
@@ -282375,9 +282385,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openziti-zrok-learnings",
       "repository": "openziti-zrok-learnings",
       "source_version": "HEAD",
-      "content_hash": "776829919688272cbea9e5e0b44d9d689919f0e73a40146a143faca0ea4241d5",
+      "content_hash": "b4f2f21ca8e09341b1ab7e8df43b724bfeeed38c8c192410ba4f21498635d84d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T21:47:07.256Z"
+      "persisted_at": "2026-12-24T00:11:59.271Z"
     },
     "learn-github-inikulin-parse5": {
       "learning_id": "learn-github-inikulin-parse5",
@@ -309367,7 +309377,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash",
-      "content_hash": "9b50ef74f8e7bfadb22ea376a6ad97866450c6fb7b203b81ce248ad9ce02da1d",
+      "content_hash": "ef22611efd6812b7b19e174e1cb079921e8521f151edf5cc86003a76a810f6e3",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md",
       "promoted_rules": [],
@@ -309376,7 +309386,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:30:09.597Z",
+      "verified_at": "2026-12-24T00:11:35.000Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -566901,6 +566911,82 @@
       "content_hash": "c27ff013e197aa7eb31a09265792bcfc719f2d1602394b91800a838297adca35",
       "domain_letter": "D",
       "persisted_at": "2026-12-23T23:58:11.453Z"
+    },
+    "rule-15691": {
+      "learning_id": "rule-15691",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15691,
+      "title": "messaging, android): store notification messages off the main thread",
+      "source_url": "https://github.com/invertase/react-native-firebase",
+      "source_version": "bd559f68",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T00:11:43.450Z"
+    },
+    "candidate_directive-messaging-android-store-notification-messages-off-the-main-thread": {
+      "item_id": "candidate_directive-messaging-android-store-notification-messages-off-the-main-thread",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-48AQ-messaging-android-store-notification-messages-off-the-main-thread.md",
+      "title": "messaging, android): store notification messages off the main thread",
+      "repository": "invertase-react-native-firebase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3b9c5b9e218d15ef01b5ba9b1b554f98484421003444a0c3baa2e6edf5908b82",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T00:11:55.778Z"
+    },
+    "rule-15692": {
+      "learning_id": "rule-15692",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15692,
+      "title": "stage 8: correct Node namespace lookup and eliminate streaming test timer race",
+      "source_url": "https://github.com/openziti/zrok",
+      "source_version": "0cd93b9d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T00:11:48.454Z"
+    },
+    "candidate_directive-stage-8-correct-node-namespace-lookup-and-eliminate-streaming-test-timer-race": {
+      "item_id": "candidate_directive-stage-8-correct-node-namespace-lookup-and-eliminate-streaming-test-timer-race",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4AAS-stage-8-correct-node-namespace-lookup-and-eliminate-streaming-test-timer-race.md",
+      "title": "stage 8: correct Node namespace lookup and eliminate streaming test timer race",
+      "repository": "openziti-zrok-learnings",
+      "source_version": "HEAD",
+      "content_hash": "24771fe343c8e714ca0e8058ec1e2ae08824766d0e5a0d04b802f28b4819592e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T00:11:58.373Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-openziti-zrok-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-openziti-zrok-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-openziti-zrok-quality-verification-intelligence-openziti-zrok-core-invariants.md",
+      "title": "Quality & Verification Intelligence: openziti/zrok Core Invariants",
+      "repository": "openziti/zrok",
+      "source_version": "0cd93b9d",
+      "content_hash": "e7d75f9c72752fa4d38abcf2df49113f125743a5730ebafbf3c62bf13940d74b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T00:11:49.819Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-openziti-zrok-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-openziti-zrok-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-openziti-zrok-learnings-quality-verification-intelligence-openziti-zrok-learning.md",
+      "title": "Quality & Verification Intelligence: openziti-zrok-learnings Core Invariants",
+      "repository": "openziti-zrok-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c17efc548f22b47dcba7ac4cb8b0e1c04ee845659b2ae85b24d67c2e42483fb7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T00:11:58.822Z"
     }
   },
   "ai-builder-brain": {

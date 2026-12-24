@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  
 > **Source**: github ([https://github.com/invertase/react-native-firebase](https://github.com/invertase/react-native-firebase))  
-> **Source Version**: `98e434ee`  
+> **Source Version**: `bd559f68`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T19:59:36.115Z  
+> **Timestamp**: 2026-12-24T00:11:42.007Z  
 > **Learning ID**: `learn-github-invertase-react-native-firebase`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/invertase/react-native-firebase](https://github.com/invertase/react-native-firebase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T19:59:36.108Z  
+> **Harvest Timestamp**: 2026-12-24T00:11:42.002Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🔥 A well-tested feature-rich modular Firebase implementation for React Native. Supports both iOS & Android platforms for all Firebase services.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 12337 stars
+- **Stars / Engagement**: 12338 stars
 
 ---
 
@@ -1569,13 +1569,11 @@ extern NSString *const DEFAULT_APP_NAME;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9580** (2026-12-16): **feat(app, sdk): bump Firebase iOS SDK to 13.3.0**
-  *Symptoms*: Adopts firebase-ios-sdk 13.3.0 ([release](https://github.com/firebase/firebase-ios-sdk/releases/tag/13.3.0), 2026-12-09).  - Bump `sdkVersions.ios.firebase` 13.2.0 → 13.3.0 - Raise `spmDeps` to firebase-ios-sdk's new lower bounds: `googleUtilities` 8.1.4 → 8.1.5, `appCheck` 12.0.0 → 12.1.0 (same values `update-firebase-sdk-versions.sh --apply` writes) - Sync SPM exact pins: `RNFBFirebase/Package.swift`, `tests/ios` and `test-rn-bare` Xcode project references - Docs: version references in `docs/index.mdx`, `docs/ios-spm.mdx`, `docs/platforms.mdx` and the two messaging docs  13.3.0 raises its own GoogleUtilities floor to 8.1.5, which carries the swizzler fix phone auth needs in SwiftUI apps that call `FirebaseApp.configure()` in their `App` init. The old 8.1.4 floor still overlapped, so SPM would resolve the same thing either way, this just keeps the declared minimum honest.  Rest of the release is fixes (Auth, Crashlytics, Database, Firestore TLS verification moving to `SecTrust`), nothing breaking that I saw. iOS e2e/build hasn't been run locally, so relying on CI. `iosSpmDeps` / `iosProbeSdkPin` jest suites, `yarn tests:ios:ruby` and `lint:markdown` pass.  Supersedes #9497.
+- **Issue #9595** (2026-12-23): **ci(ios): run simulator jobs on self-hosted Macs while the hosted image is broken**
+  *Symptoms*: **Temporary workaround.** iOS jobs that boot a simulator now run on our self-hosted Macs instead of GitHub's hosted `xcode-27` runners. Revert this PR once https://github.com/actions/runner-images/issues/15553 is fixed.  **What is happening**  GitHub released a new `xcode-27` image (`20261216.0451`) on Dec 16. On that image a booted simulator can keep the runner overloaded, so jobs stall until they hit their time limit, or Xcode can't find the booted device. It isn't caused by our code or by the PRs that are failing. We select the runner by label, so we moved to the new image automatically.  - The `test-rn-bare` jobs have mostly timed out or failed on hosted runners since then, after passing consistently before. - In #9590, iOS release spent 42 minutes failing to boot the simulator, and iOS debug sat for 77 minutes in a load-settle step that is capped at 20. - The same jobs have been passing on our self-hosted Macs.  **What changes**  - Adds a `force-overflow` option to the runner routing. It picks `macos-self-hosted` without checking for free capacity, so jobs queue for one of our Macs when they are all busy. - Turns it on for iOS e2e (debug and release), both `test-rn-bare` jobs, and the `test-expo` link + launch smoke. - iOS Release Archive, the Expo duplicate class checks and macOS e2e don't boot a simulator, so their routing is unchanged.  **Limits**  - Fork and Dependabot PRs still use hosted runners, because they don't get the placement token. That keeps untrusted fork
 
-- **Issue #9578** (2026-12-15): **test(app, ios): expect GULAppDelegateSwizzler in shared GoogleUtilities products**
-  *Symptoms*: - Related to #9539 - Related to #9561  The iOS debug e2e job has failed on every run since #9539 merged, at the \`Verify Firebase SPM Ruby helpers\` step (\`yarn tests:ios:ruby\`), before the app is built.  #9539 added \`GULAppDelegateSwizzler\` to the shared GoogleUtilities products. It was branched before #9561, so the two auth-only and app-distribution-only tests that #9561 added still expected the old three-product list. Each PR was green on its own. This updates those two expectations to match.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/invertase/react-native-firebase/pull/9578?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 75.92%. Comparing base ([`db5fbf8`](https://app.codecov.io/gh/invertase/react-native-firebase/commit/db5fbf8f63bc317db827249b06602f89e9f9cd1b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase)) to head ([`b77413a`](https://app.codecov.io/gh/invertase/react-native-firebase/commit/b77413a32ebb7b289c8d7d7ac9de4938f81b3723?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase)).  <details><summary>Additional details and impacted files</summary>    ```diff @@             Coverage Diff              @@ ##          
+- **Issue #9584** (2026-12-23): **fix(app): clear macOS xcframework signatures before archive too**
+  *Symptoms*: ### Description  A react-native-macos app that takes Firebase from SPM archives with the same pods as iOS and hits the same Signatures copy collision, on `FirebaseAnalytics.xcframework-macos.signature`. The clean-up phase only removes the `-ios` and `-ios-simulator` files, so the macOS archive still fails.  This adds `macos` to `RNFIREBASE_SPM_SIGNATURE_FIX_SLICES`, so the phase also removes `<name>.xcframework-macos.signature`, and adds the macOS file to the fallback warning and the docs. The artifact list and the no-glob scoping are unchanged.  ### Related issues  None filed.  ### Release Summary  fix(app): the SPM archive signature clean-up also covers macOS archives  ### Checklist  - I read the [Contributor Guide](https://github.com/invertase/react-native-firebase/blob/main/CONTRIBUTING.md) and followed the process outlined there for submitting PRs.   - [x] Yes - My change supports the following platforms;   - [ ] `Android`   - [x] `iOS`   - [x] `Other` (macOS, web) - My change includes tests;   - [ ] `e2e` tests added or updated in `packages/\*\*/e2e`   - [ ] `jest` tests added or updated in `packages/\*\*/__tests__`   - [x] Ruby tests updated in `packages/app/__tests__/firebase_spm_test.rb` - [ ] I have updated TypeScript types that are affected by my change. - This is a breaking change;   - [ ] Yes   - [x] No  ### Test Plan  - `bundle exec ruby packages/app/__tests__/firebase_spm_test.rb`: 162 runs, 0 failures. - `rubocop` on both Ruby files: no offenses. `prettier --c
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1592,169 +1590,714 @@ extern NSString *const DEFAULT_APP_NAME;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98e434ee` (2026-12-16)
-**Commit Message**: build(deps): dependency updates 20261214 (#9560)
+### Incident Patch 1: `603e9a82` (2026-12-23)
+**Commit Message**: fix(messaging, android): store notification messages off the main thread (#9545)
 
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/dependabot.yml` (modified, +7/-0)
+**File**: `packages/messaging/android/src/main/java/io/invertase/firebase/messaging/ReactNativeFirebaseMessagingReceiver.java` (modified, +15/-4)
 ```diff
-@@ -76,6 +76,13 @@ updates:
-       default-days: 7
-     labels:
-       - 'dependencies'
-+    # ruby/setup-ruby 1.346.0 resolves `ruby-version: 3` to 3.4.13 on macOS
-+    # runners, and that build fails `gem install bundler` with "OpenSSL is not
-+    # available". 1.338.0 resolves 3.4.12, which works. Revisit when upstream
-+    # ships a fixed 3.4.13 macOS build.
-+    ignore:
-+      - dependency-name: 'ruby/setup-ruby'
-+        versions: ['>= 1.339.0']
-     groups:
-       github-actions-minor-patch:
-         update-types:
+@@ -10,11 +10,18 @@
+ import io.invertase.firebase.app.ReactNativeFirebaseApp;
+ import io.invertase.firebase.common.ReactNativeFirebaseEventEmitter;
+ import io.invertase.firebase.common.SharedUtils;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
+ 
+ public class ReactNativeFirebaseMessagingReceiver extends BroadcastReceiver {
+   private static final String TAG = "RNFirebaseMsgReceiver";
+   static final RNFBMessagingNotificationRegistry<RemoteMessage> notifications =
+       new RNFBMessagingNotificationRegistry<>();
++  // onReceive runs on the main thread, often right after a push has started the app in the
++  // background. Storing the message there (serializing it, and waiting for the SharedPreferences
++  // file to load) can outlast the broadcast timeout, and Android then kills the app with an ANR.
++  // Store on one background thread instead, so messages are stored in arrival order.
++  private static final ExecutorService storeExecutor = Executors.newSingleThreadExecutor();
+ 
+   @Override
+   public void onReceive(Context context, Intent intent) {
+@@ -43,21 +50,25 @@ public void onReceive(Context context, Intent intent) {
+       return;
+     }
+     RemoteMessage remoteMessage = new RemoteMessage(intent.getExtras());
+-    ReactNativeFirebaseEventEmitter emitter = ReactNativeFirebaseEventEmitter.getSharedInstance();
+ 
+     // Add a RemoteMessage if the message contains a notification payload.
+     // Last-wins upsert (matches prior HashMap.put and storeFirebaseMessage overwrite).
+     if (remoteMessage.getNotification() != null) {
++      // Initialize RemoteMessage's unsynchronized data cache before sharing the message.
++      remoteMessage.getData();
+       notifications.putReplacing(remoteMessage.getMessageId(), remoteMessage);
+-      ReactNativeFirebaseMessagingStoreHelper.getInstance()
+-          .getMessagingStore()
+-          .storeFirebaseMessage(remoteMessage);
++      storeExecutor.execute(
++          () ->
++              ReactNativeFirebaseMessagingStoreHelper.getInstance()
++                  .getMessagingStore()
++                  .storeFirebaseMessage(remoteMessage));
+     }
+ 
+     //  |-> ---------------------
+     //      App in Foreground
+     //   ------------------------
+     if (SharedUtils.isAppInForeground(context)) {
++      ReactNativeFirebaseEventEmitter emitter = ReactNativeFirebaseEventEmitter.getSharedInstance();
+       emitter.sendEvent(
+           ReactNativeFirebaseMessagingSerializer.remoteMessageToEvent(remoteMessage, false));
+       return;
 ```
 
-**File**: `.github/workflows/create_test_patches.yml` (modified, +1/-1)
+**File**: `packages/messaging/android/src/main/java/io/invertase/firebase/messaging/ReactNativeFirebaseMessagingStoreHelper.java` (modified, +6/-6)
 ```diff
-@@ -46,7 +46,7 @@ jobs:
-       # - make into an action, parameterize directories to pack, and package names to install
-       # - name patches w/PR as "semver prerelease" and SHA as "semver build info". Needs patch-package enhancement.
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
+@@ -2,18 +2,18 @@
+ 
+ public class ReactNativeFirebaseMessagingStoreHelper {
+ 
+-  private ReactNativeFirebaseMessagingStore messagingStore;
++  // Created when the class loads: the receiver's store thread and the notification-open paths
++  // call getInstance() from different threads.
++  private static final ReactNativeFirebaseMessagingStoreHelper _instance =
++      new ReactNativeFirebaseMessagingStoreHelper();
++
++  private final ReactNativeFirebaseMessagingStore messagingStore;
+ 
+   private ReactNativeFirebaseMessagingStoreHelper() {
+     messagingStore = new ReactNativeFirebaseMessagingStoreImpl();
+   }
+ 
+-  private static ReactNativeFirebaseMessagingStoreHelper _instance;
+-
+   public static ReactNativeFirebaseMessagingStoreHelper getInstance() {
+-    if (_instance == null) {
+-      _instance = new ReactNativeFirebaseMessagingStoreHelper();
+-    }
+     return _instance;
+   }
  
 ```
 
-**File**: `.github/workflows/deploy-api-reference.yml` (modified, +1/-1)
+**File**: `packages/messaging/android/src/main/java/io/invertase/firebase/messaging/ReactNativeFirebaseMessagingStoreImpl.java` (modified, +36/-29)
 ```diff
-@@ -23,7 +23,7 @@ jobs:
-         with:
-           fetch-depth: 0
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
-           registry-url: 'https://registry.npmjs.org'
+@@ -26,6 +26,9 @@ public class ReactNativeFirebaseMessagingStoreImpl implements ReactNativeFirebas
+   private static final int DEFAULT_MAX_SIZE_NOTIFICATIONS = 100;
+   private final String DELIMITER = ",";
+   private static volatile int maxNotificationSize = -1;
++  // The receiver stores messages on a background thread while opening a notification clears
++  // them on other threads. Serialize the updates to stored messages and their ID list.
++  private static final Object STORE_LOCK = new Object();
+ 
+   private static int resolveMaxNotificationSize() {
+     int maxSize = DEFAULT_MAX_SIZE_NOTIFICATIONS;
+@@ -66,31 +69,33 @@ private static int getMaxNotificationSize() {
+ 
+   @Override
+   public void storeFirebaseMessage(RemoteMessage remoteMessage) {
+-    UniversalFirebasePreferences preferences = UniversalFirebasePreferences.getSharedInstance();
+-    int limit = getMaxNotificationSize();
+-    String notificationIds = preferences.getStringValue(S_KEY_ALL_NOTIFICATION_IDS, "");
+-    List<String> allNotificationList = convertToArray(notificationIds);
+-    int retainedNotificationCount = limit > 0 ? limit - 1 : 0;
+-    while (!allNotificationList.isEmpty()
+-        && allNotificationList.size() > retainedNotificationCount) {
+-      clearFirebaseMessage(allNotificationList.get(0));
+-      allNotificationList.remove(0);
+-    }
++    synchronized (STORE_LOCK) {
++      UniversalFirebasePreferences preferences = UniversalFirebasePreferences.getSharedInstance();
++      int limit = getMaxNotificationSize();
++      String notificationIds = preferences.getStringValue(S_KEY_ALL_NOTIFICATION_IDS, "");
++      List<String> allNotificationList = convertToArray(notificationIds);
++      int retainedNotificationCount = limit > 0 ? limit - 1 : 0;
++      while (!allNotificationList.isEmpty()
++          && allNotificationList.size() > retainedNotificationCount) {
++        clearFirebaseMessage(allNotificationList.get(0));
++        allNotificationList.remove(0);
++      }
+ 
+-    if (limit <= 0) {
+-      return;
+-    }
++      if (limit <= 0) {
++        return;
++      }
+ 
+-    try {
+-      String remoteMessageString =
+-          reactToJSON(remoteMessageToWritableMap(remoteMessage)).toString();
+-
+-      notificationIds = preferences.getStringValue(S_KEY_ALL_NOTIFICATION_IDS, "");
+-      preferences.setStringValue(remoteMessage.getMessageId(), remoteMessageString);
+-      notificationIds += remoteMessage.getMessageId() + DELIMITER;
+-      preferences.setStringValue(S_KEY_ALL_NOTIFICATION_IDS, notificationIds);
+-    } catch (JSONException e) {
+-      e.printStackTrace();
++      try {
++        String remoteMessageString =
++            reactToJSON(remoteMessageToWritableMap(remoteMessage)).toString();
++
++        notificationIds = preferences.getStringValue(S_KEY_ALL_NOTIFICATION_IDS, "");
++        preferences.setStringValue(remoteMessage.getMessageId(), remoteMessageString);
++        notificationIds += remoteMessage.getMessageId() + DELIMITER;
++        preferences.setStringValue(S_KEY_ALL_NOTIFICATION_IDS, notificationIds);
++      } catch (JSONException e) {
++        e.printStackTrace();
++      }
+     }
+   }
+ 
+@@ -124,12 +129,14 @@ public WritableMap getFirebaseMessageMap(String remoteMessageId) {
+ 
+   @Override
+   public void clearFirebaseMessage(String remoteMessageId) {
+-    UniversalFirebasePreferences preferences = UniversalFirebasePreferences.getSharedInstance();
+-    preferences.remove(remoteMessageId).apply();
+-    String notificationIds = preferences.getStringValue(S_KEY_ALL_NOTIFICATION_IDS, "");
+-    if (!notificationIds.isEmpty()) {
+-      notificationIds = removeRemoteMessageId(remoteMessageId, notificationIds);
+-      preferences.setStringValue(S_KEY_ALL_NOTIFICATION_IDS, notificationIds);
++    synchronized (STORE_LOCK) {
++      UniversalFirebasePreferences preferences = UniversalFirebasePreferences.getSharedInstance();
++      preferences.remove(remoteMessageId).apply();
++      String notificationIds = preferences.getStringValue(S_KEY_ALL_NOTIFICATION_IDS, "");
++      if (!notificationIds.isEmpty()) {
++        notificationIds = removeRemoteMessageId(remoteMessageId, notificationIds);
++        preferences.setStringValue(S_KEY_ALL_NOTIFICATION_IDS, notificationIds);
++      }
+     }
+   }
+ 
 ```
 
-**File**: `.github/workflows/docs.yml` (modified, +1/-1)
+**File**: `packages/messaging/android/src/test/java/io/invertase/firebase/messaging/ReactNativeFirebaseMessagingReceiverTest.java` (added, +119/-0)
 ```diff
-@@ -31,7 +31,7 @@ jobs:
-         with:
-           fetch-depth: 1
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
-       # https://github.com/actions/cache/releases
+@@ -0,0 +1,119 @@
++package io.invertase.firebase.messaging;
++
++/*
++ * Copyright (c) 2016-present Invertase Limited & Contributors
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this library except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *   http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++
++import static org.junit.Assert.assertEquals;
++import static org.junit.Assert.assertNotNull;
++import static org.junit.Assert.assertNotSame;
++import static org.junit.Assert.assertTrue;
++import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.Mockito.doAnswer;
++import static org.mockito.Mockito.mock;
++
++import android.app.ActivityManager;
++import android.app.Application;
++import android.content.Intent;
++import android.os.Looper;
++import com.google.firebase.messaging.RemoteMessage;
++import java.lang.reflect.Field;
++import java.util.Collections;
++import java.util.concurrent.ArrayBlockingQueue;
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.TimeUnit;
++import org.junit.After;
++import org.junit.Before;
++import org.junit.Test;
++import org.junit.runner.RunWith;
++import org.robolectric.RobolectricTestRunner;
++import org.robolectric.RuntimeEnvironment;
++import org.robolectric.shadow.api.Shadow;
++import org.robolectric.shadows.ShadowActivityManager;
++
++/**
++ * {@link ReactNativeFirebaseMessagingReceiver#onReceive} runs on the main thread, so it must not
++ * wait for the notification store: a slow SharedPreferences load there makes Android kill the app
++ * with a broadcast ANR.
++ */
++@RunWith(RobolectricTestRunner.class)
++public class ReactNativeFirebaseMessagingReceiverTest {
++  private static final long STORE_TIMEOUT_SECONDS = 10;
++  private static final String MESSAGE_ID = "receiver-test";
++
++  private final CountDownLatch releaseStore = new CountDownLatch(1);
++  private final CountDownLatch storeFinished = new CountDownLatch(1);
++  private final ArrayBlockingQueue<Thread> storeThreads = new ArrayBlockingQueue<>(1);
++  private Application application;
++  private Object defaultStore;
++
++  @Before
++  public void setUp() throws Exception {
++    application = RuntimeEnvironment.getApplication();
++    defaultStore = messagingStoreField().get(ReactNativeFirebaseMessagingStoreHelper.getInstance());
++  }
++
++  @After
++  public void tearDown() throws Exception {
++    releaseStore.countDown();
++    boolean finished = storeFinished.await(STORE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
++    messagingStoreField().set(ReactNativeFirebaseMessagingStoreHelper.getInstance(), defaultStore);
++    ReactNativeFirebaseMessagingReceiver.notifications.take(MESSAGE_ID);
++    assertTrue("storeFirebaseMessage did not finish", finished);
++  }
++
++  @Test
++  public void onReceive_storesNotificationOffTheMainThread() throws Exception {
++    ReactNativeFirebaseMessagingStore store = mock(ReactNativeFirebaseMessagingStore.class);
++    // Blocks like a stalled SharedPreferences load until tearDown releases it.
++    doAnswer(
++            invocation -> {
++              storeThreads.offer(Thread.currentThread());
++              releaseStore.await(STORE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
++              storeFinished.countDown();
++              return null;
++            })
++        .when(store)
++        .storeFirebaseMessage(any(RemoteMessage.class));
++    messagingStoreField().set(ReactNativeFirebaseMessagingStoreHelper.getInstance(), store);
++    // No foreground process: the receiver takes the background path, as when a push starts the
++    // app in the background.
++    ShadowActivityManager activityManager =
++        Shadow.extract(application.getSystemService(ActivityManager.class));
++    activityManager.setProcesses(Collections.emptyList());
++
++    new ReactNativeFirebaseMessagingReceiver().onReceive(application, notificationIntent());
++
++    assertEquals("onReceive waited for the store", 1, storeFinished.getCount());
++    Thread storeThread = storeThreads.poll(STORE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
++    assertNotNull("storeFirebaseMessage was not called", storeThread);
++    assertNotSame(Looper.getMainLooper().getThread(), storeThread);
++  }
++
++  private Intent notificationIntent() {
++    return new Intent("com.google.android.c2dm.intent.RECEIVE")
++        .setPackage(application.getPackageName())
++        .putExtra("google.message_id", MESSAGE_ID)
++        .putExtra("gcm.n.e", "1")
++        .putExtra("gcm.n.title", "Title");
++  }
++
++  private static Field messagingStoreField() throws NoSuchFieldException {
++    Field field = ReactNativeFirebaseMessagingStoreHelper.class.getDeclaredField("messagingStore");
 ```
 
-**File**: `.github/workflows/linting.yml` (modified, +5/-5)
+---
+
+### Incident Patch 2: `61aa26fc` (2026-12-22)
+**Commit Message**: fix(crashlytics): pass setCrashlyticsCollectionEnabled to the native SDK immediately (#9529)
+
+**File**: `docs/crashlytics/usage/index.mdx` (modified, +1/-0)
 ```diff
-@@ -39,7 +39,7 @@ jobs:
-         with:
-           fetch-depth: 1
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
-       - name: Configure JDK
-@@ -128,7 +128,7 @@ jobs:
-         with:
-           fetch-depth: 1
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
-       # https://github.com/actions/cache/releases
-@@ -195,7 +195,7 @@ jobs:
-         with:
-           fetch-depth: 1
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
-       # https://github.com/actions/cache/releases
-@@ -248,7 +248,7 @@ jobs:
-         with:
-           fetch-depth: 1
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
-       # https://github.com/actions/cache/releases
-@@ -317,7 +317,7 @@ jobs:
-         with:
-           fetch-depth: 1
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
-       # https://github.com/actions/cache/releases
+@@ -204,6 +204,7 @@ This can be done throughout the app with a simple method call to `setCrashlytics
+ 
+ - `setCrashlyticsCollectionEnabled(crashlytics, enabled)` throws if `enabled` is not a boolean and returns a `Promise`.
+ - The module stores the value on the device, so it is used on later launches and takes priority over the `crashlytics_auto_collection_enabled` value in `firebase.json`.
++- The value is also passed to the native Crashlytics SDK straight away. Firebase guarantees the change from the next app launch, so don't rely on it for crashes later in the same run.
+ - `crashlytics.isCrashlyticsCollectionEnabled` is a read-only property that reflects the last value you set, or the startup value if you have not set one.
+ - In a debug build without `crashlytics_debug_enabled`, native collection stays disabled even after you call `setCrashlyticsCollectionEnabled(crashlytics, true)`, although the property then reads `true`.
+ 
 ```
 
-**File**: `.github/workflows/pr_title.yml` (modified, +2/-2)
+**File**: `packages/crashlytics/android/src/main/java/io/invertase/firebase/crashlytics/NativeRNFBTurboCrashlytics.java` (modified, +13/-1)
 ```diff
-@@ -18,11 +18,11 @@ jobs:
-       GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-     steps:
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
-       # https://github.com/amannn/action-semantic-pull-request/releases
--      - uses: amannn/action-semantic-pull-request@c5e23b7e584519ee15caa684cf60d056aa9f035f # v6.1.3
-+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
-         with:
-           validateSingleCommit: true
-           validateSingleCommitMatchesPrTitle: true
+@@ -182,9 +182,21 @@ public void setUserId(String userId, Promise promise) {
+ 
+   @Override
+   public void setCrashlyticsCollectionEnabled(boolean enabled, Promise promise) {
++    saveAndApplyCollectionEnabled(enabled);
++    promise.resolve(null);
++  }
++
++  /**
++   * Saves the value for later launches and passes the native SDK the effective value straight away.
++   * The effective value still honours crashlytics_debug_enabled in debug builds. Firebase
++   * guarantees the change from the next app launch.
++   */
++  static void saveAndApplyCollectionEnabled(boolean enabled) {
+     ReactNativeFirebasePreferences.getSharedInstance()
+         .setBooleanValue(Constants.KEY_CRASHLYTICS_AUTO_COLLECTION_ENABLED, enabled);
+-    promise.resolve(null);
++    FirebaseCrashlytics.getInstance()
++        .setCrashlyticsCollectionEnabled(
++            ReactNativeFirebaseCrashlyticsInitProvider.isCrashlyticsCollectionEnabled());
+   }
+ 
+   @Override
 ```
 
-**File**: `.github/workflows/publish.yml` (modified, +1/-1)
+**File**: `packages/crashlytics/android/src/test/java/io/invertase/firebase/crashlytics/NativeRNFBTurboCrashlyticsCollectionEnabledTest.java` (added, +78/-0)
 ```diff
-@@ -30,7 +30,7 @@ jobs:
-       - name: Configure Apple CI (Xcode 27)
-         run: bash .github/workflows/scripts/configure-apple-ci.sh
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
-           registry-url: 'https://registry.npmjs.org'
+@@ -0,0 +1,78 @@
++package io.invertase.firebase.crashlytics;
++
++/*
++ * Copyright (c) 2016-present Invertase Limited & Contributors
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this library except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *   http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++
++import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.mockStatic;
++import static org.mockito.Mockito.verify;
++
++import com.google.firebase.crashlytics.FirebaseCrashlytics;
++import io.invertase.firebase.common.ReactNativeFirebasePreferences;
++import org.junit.Test;
++import org.junit.runner.RunWith;
++import org.mockito.MockedStatic;
++import org.robolectric.RobolectricTestRunner;
++
++/**
++ * JVM coverage for {@link NativeRNFBTurboCrashlytics#saveAndApplyCollectionEnabled(boolean)}. The
++ * SDK must receive the init provider's effective value, not the raw argument, so a debug build
++ * without crashlytics_debug_enabled stays disabled after setCrashlyticsCollectionEnabled(true).
++ */
++@RunWith(RobolectricTestRunner.class)
++public class NativeRNFBTurboCrashlyticsCollectionEnabledTest {
++
++  /** Runs the helper with the SDK, preferences and init provider stubbed; returns the SDK mock. */
++  private static FirebaseCrashlytics saveAndApply(boolean enabled, boolean effective) {
++    FirebaseCrashlytics crashlytics = mock(FirebaseCrashlytics.class);
++    ReactNativeFirebasePreferences prefs = mock(ReactNativeFirebasePreferences.class);
++
++    try (MockedStatic<FirebaseCrashlytics> firebaseCrashlytics =
++            mockStatic(FirebaseCrashlytics.class);
++        MockedStatic<ReactNativeFirebasePreferences> preferences =
++            mockStatic(ReactNativeFirebasePreferences.class);
++        MockedStatic<ReactNativeFirebaseCrashlyticsInitProvider> initProvider =
++            mockStatic(ReactNativeFirebaseCrashlyticsInitProvider.class)) {
++      firebaseCrashlytics.when(FirebaseCrashlytics::getInstance).thenReturn(crashlytics);
++      preferences.when(ReactNativeFirebasePreferences::getSharedInstance).thenReturn(prefs);
++      initProvider
++          .when(ReactNativeFirebaseCrashlyticsInitProvider::isCrashlyticsCollectionEnabled)
++          .thenReturn(effective);
++
++      NativeRNFBTurboCrashlytics.saveAndApplyCollectionEnabled(enabled);
++
++      verify(prefs).setBooleanValue(Constants.KEY_CRASHLYTICS_AUTO_COLLECTION_ENABLED, enabled);
++    }
++    return crashlytics;
++  }
++
++  @Test
++  public void passesTheEffectiveValueNotTheArgument() {
++    // A debug build without crashlytics_debug_enabled: the provider computes false.
++    verify(saveAndApply(true, false)).setCrashlyticsCollectionEnabled(false);
++  }
++
++  @Test
++  public void passesTrueWhenCollectionIsEffectivelyEnabled() {
++    verify(saveAndApply(true, true)).setCrashlyticsCollectionEnabled(true);
++  }
++
++  @Test
++  public void passesFalseOnWithdrawal() {
++    verify(saveAndApply(false, false)).setCrashlyticsCollectionEnabled(false);
++  }
++}
 ```
 
-**File**: `.github/workflows/rnfb-js-sdk-comparison.yml` (modified, +1/-1)
+**File**: `packages/crashlytics/ios/RNFBCrashlytics/RNFBCrashlyticsHelper.h` (modified, +2/-0)
 ```diff
-@@ -47,7 +47,7 @@ jobs:
-         with:
-           fetch-depth: 50
-       # https://github.com/actions/setup-node/releases
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 24
-       # https://github.com/actions/cache/releases
+@@ -34,6 +34,8 @@
+ 
+ + (void)deleteUnsentReports;
+ 
+++ (void)setCrashlyticsCollectionEnabled:(BOOL)enabled;
++
+ + (BOOL)didCrashDuringPreviousExecution;
+ 
+ + (void)log:(NSString *)message;
+```
+
+**File**: `packages/crashlytics/ios/RNFBCrashlytics/RNFBCrashlyticsHelper.m` (modified, +4/-0)
+```diff
+@@ -57,6 +57,10 @@ + (void)deleteUnsentReports {
+   [[FIRCrashlytics crashlytics] deleteUnsentReports];
+ }
+ 
+++ (void)setCrashlyticsCollectionEnabled:(BOOL)enabled {
++  [[FIRCrashlytics crashlytics] setCrashlyticsCollectionEnabled:enabled];
++}
++
+ + (BOOL)didCrashDuringPreviousExecution {
+   return [[FIRCrashlytics crashlytics] didCrashDuringPreviousExecution];
+ }
+```
+
+**File**: `packages/crashlytics/ios/RNFBCrashlytics/RNFBCrashlyticsModule.mm` (modified, +4/-0)
+```diff
+@@ -194,6 +194,10 @@ - (void)setCrashlyticsCollectionEnabled:(BOOL)enabled
+   (void)reject;
+   [[RNFBPreferences shared] setBooleanValue:@"crashlytics_auto_collection_enabled"
+                                   boolValue:enabled];
++  // Also pass the SDK the value straight away. Firebase guarantees it from the next app launch.
++  // The effective value still honours crashlytics_debug_enabled in debug builds.
++  [RNFBCrashlyticsHelper
++      setCrashlyticsCollectionEnabled:[RNFBCrashlyticsInitProvider isCrashlyticsCollectionEnabled]];
+   resolve([NSNull null]);
+ }
+ 
+```
+
+**File**: `packages/crashlytics/ios/RNFBCrashlyticsUnitTests/HostStubs/Firebase/FIRCrashlyticsHostStub.m` (modified, +14/-0)
+```diff
+@@ -63,6 +63,7 @@ @implementation FIRCrashlytics
+ static NSString *sUserIDValue;
+ static NSUInteger sDeleteUnsentReportsCallCount;
+ static NSUInteger sSendUnsentReportsCallCount;
++static NSNumber *sCollectionEnabledValue;
+ static FIRExceptionModel *sLastRecordedExceptionModel;
+ static NSMutableArray<FIRExceptionModel *> *sSavedExceptionModels;
+ static void (^sOnExceptionModelSaved)(FIRExceptionModel *);
+@@ -151,6 +152,14 @@ + (void)setSendUnsentReportsCallCount:(NSUInteger)sendUnsentReportsCallCount {
+   sSendUnsentReportsCallCount = sendUnsentReportsCallCount;
+ }
+ 
+++ (NSNumber *)collectionEnabledValue {
++  return sCollectionEnabledValue;
++}
++
+++ (void)setCollectionEnabledValue:(NSNumber *)collectionEnabledValue {
++  sCollectionEnabledValue = [collectionEnabledValue copy];
++}
++
+ + (FIRExceptionModel *)lastRecordedExceptionModel {
+   return sLastRecordedExceptionModel;
+ }
+@@ -197,6 +206,7 @@ + (void)resetTestState {
+   sUserIDValue = nil;
+   sDeleteUnsentReportsCallCount = 0;
+   sSendUnsentReportsCallCount = 0;
++  sCollectionEnabledValue = nil;
+   sLastRecordedExceptionModel = nil;
+   [sSavedExceptionModels removeAllObjects];
+   sOnExceptionModelSaved = nil;
+@@ -217,6 +227,10 @@ - (void)deleteUnsentReports {
+   sDeleteUnsentReportsCallCount += 1;
+ }
+ 
++- (void)setCrashlyticsCollectionEnabled:(BOOL)enabled {
++  sCollectionEnabledValue = @(enabled);
++}
++
+ - (BOOL)didCrashDuringPreviousExecution {
+   return sDidCrashDuringPreviousExecutionValue;
+ }
+```
+
+**File**: `packages/crashlytics/ios/RNFBCrashlyticsUnitTests/HostStubs/Firebase/Firebase.h` (modified, +3/-0)
+```diff
+@@ -25,6 +25,7 @@
+ 
+ - (void)checkForUnsentReportsWithCompletion:(void (^)(BOOL unsentReports))completion;
+ - (void)deleteUnsentReports;
++- (void)setCrashlyticsCollectionEnabled:(BOOL)enabled;
+ - (BOOL)didCrashDuringPreviousExecution;
+ - (void)log:(NSString *)message;
+ - (void)sendUnsentReports;
+@@ -40,6 +41,8 @@
+ @property(class, nonatomic, copy, nullable) NSString *userIDValue;
+ @property(class, nonatomic, assign) NSUInteger deleteUnsentReportsCallCount;
+ @property(class, nonatomic, assign) NSUInteger sendUnsentReportsCallCount;
++/** Last value passed to setCrashlyticsCollectionEnabled:, nil if it was not called. */
++@property(class, nonatomic, copy, nullable) NSNumber *collectionEnabledValue;
+ @property(class, nonatomic, copy, nullable) FIRExceptionModel *lastRecordedExceptionModel;
+ /** Models whose main-queue save block has run (see recordExceptionModel:). */
+ @property(class, nonatomic, readonly, copy) NSArray<FIRExceptionModel *> *savedExceptionModels;
+```
+
+---
+
+### Incident Patch 3: `1b2ff96b` (2026-12-22)
+**Commit Message**: fix(android): skip explicit Kotlin plugin when AGP registers the kotlin extension (#9557)
+
+Co-authored-by: russellwheatley <[REDACTED_EMAIL]>
+
+**File**: `packages/analytics/android/build.gradle` (modified, +2/-0)
+```diff
+@@ -156,6 +156,8 @@ android {
+   sourceSets {
+     main {
+       java.srcDirs = ['src/main/java', 'src/reactnative/java']
++      // AGP 9 built-in Kotlin only compiles .kt files from kotlin source dirs; mirror java.srcDirs.
++      kotlin.srcDirs = ['src/main/java', 'src/reactnative/java']
+       java.excludes = ['**/generated/jni/**']
+     }
+   }
+```
+
+**File**: `packages/app-check/android/build.gradle` (modified, +6/-1)
+```diff
+@@ -22,7 +22,10 @@ plugins {
+   id 'io.invertase.gradle.build' version '1.5'
+ }
+ 
+-apply plugin: "org.jetbrains.kotlin.android"
++// AGP 9+ built-in Kotlin already registers the `kotlin` extension.
++if (project.extensions.findByName("kotlin") == null) {
++  apply plugin: "org.jetbrains.kotlin.android"
++}
+ 
+ def appProject
+ if (findProject(':@react-native-firebase_app')) {
+@@ -91,6 +94,8 @@ android {
+   sourceSets {
+     main {
+       java.srcDirs = ['src/main/java', 'src/reactnative/java']
++      // AGP 9 built-in Kotlin only compiles .kt files from kotlin source dirs; mirror java.srcDirs.
++      kotlin.srcDirs = ['src/main/java', 'src/reactnative/java']
+       java.excludes = ['**/generated/jni/**']
+     }
+   }
+```
+
+**File**: `packages/app-distribution/android/build.gradle` (modified, +2/-0)
+```diff
+@@ -81,6 +81,8 @@ android {
+   sourceSets {
+     main {
+       java.srcDirs = ['src/main/java', 'src/reactnative/java']
++      // AGP 9 built-in Kotlin only compiles .kt files from kotlin source dirs; mirror java.srcDirs.
++      kotlin.srcDirs = ['src/main/java', 'src/reactnative/java']
+       java.excludes = ['**/generated/jni/**']
+     }
+   }
+```
+
+**File**: `packages/app/android/build.gradle` (modified, +6/-1)
+```diff
+@@ -23,7 +23,10 @@ plugins {
+   id "io.invertase.gradle.build" version "1.5"
+ }
+ 
+-apply plugin: "org.jetbrains.kotlin.android"
++// AGP 9+ built-in Kotlin already registers the `kotlin` extension.
++if (project.extensions.findByName("kotlin") == null) {
++  apply plugin: "org.jetbrains.kotlin.android"
++}
+ 
+ def packageJson = PackageJson.getForProject(project)
+ def firebaseBomVersion = packageJson['sdkVersions']['android']['firebase']
+@@ -95,6 +98,8 @@ android {
+   sourceSets {
+     main {
+       java.srcDirs = ['src/main/java', 'src/reactnative/java']
++      // AGP 9 built-in Kotlin only compiles .kt files from kotlin source dirs; mirror java.srcDirs.
++      kotlin.srcDirs = ['src/main/java', 'src/reactnative/java']
+       java.excludes = ['**/generated/jni/**']
+     }
+   }
+```
+
+**File**: `packages/auth/android/build.gradle` (modified, +4/-1)
+```diff
+@@ -22,7 +22,10 @@ plugins {
+   id "io.invertase.gradle.build" version "1.5"
+ }
+ 
+-apply plugin: "org.jetbrains.kotlin.android"
++// AGP 9+ built-in Kotlin already registers the `kotlin` extension.
++if (project.extensions.findByName("kotlin") == null) {
++  apply plugin: "org.jetbrains.kotlin.android"
++}
+ 
+ def appProject
+ if (findProject(':@react-native-firebase_app')) {
+```
+
+**File**: `packages/crashlytics/android/build.gradle` (modified, +4/-1)
+```diff
+@@ -22,7 +22,10 @@ plugins {
+   id "io.invertase.gradle.build" version "1.5"
+ }
+ 
+-apply plugin: "org.jetbrains.kotlin.android"
++// AGP 9+ built-in Kotlin already registers the `kotlin` extension.
++if (project.extensions.findByName("kotlin") == null) {
++  apply plugin: "org.jetbrains.kotlin.android"
++}
+ 
+ def appProject
+ if (findProject(':@react-native-firebase_app')) {
+```
+
+**File**: `packages/database/android/build.gradle` (modified, +6/-1)
+```diff
+@@ -22,7 +22,10 @@ plugins {
+   id "io.invertase.gradle.build" version "1.5"
+ }
+ 
+-apply plugin: "org.jetbrains.kotlin.android"
++// AGP 9+ built-in Kotlin already registers the `kotlin` extension.
++if (project.extensions.findByName("kotlin") == null) {
++  apply plugin: "org.jetbrains.kotlin.android"
++}
+ 
+ def appProject
+ if (findProject(':@react-native-firebase_app')) {
+@@ -82,6 +85,8 @@ android {
+   sourceSets {
+     main {
+       java.srcDirs = ['src/main/java', 'src/reactnative/java']
++      // AGP 9 built-in Kotlin only compiles .kt files from kotlin source dirs; mirror java.srcDirs.
++      kotlin.srcDirs = ['src/main/java', 'src/reactnative/java']
+       java.excludes = ['**/generated/jni/**']
+     }
+   }
+```
+
+**File**: `packages/firestore/android/build.gradle` (modified, +6/-1)
+```diff
+@@ -22,7 +22,10 @@ plugins {
+   id "io.invertase.gradle.build" version "1.5"
+ }
+ 
+-apply plugin: "org.jetbrains.kotlin.android"
++// AGP 9+ built-in Kotlin already registers the `kotlin` extension.
++if (project.extensions.findByName("kotlin") == null) {
++  apply plugin: "org.jetbrains.kotlin.android"
++}
+ 
+ def appProject
+ if (findProject(':@react-native-firebase_app')) {
+@@ -82,6 +85,8 @@ android {
+   sourceSets {
+     main {
+       java.srcDirs = ['src/main/java', 'src/reactnative/java']
++      // AGP 9 built-in Kotlin only compiles .kt files from kotlin source dirs; mirror java.srcDirs.
++      kotlin.srcDirs = ['src/main/java', 'src/reactnative/java']
+       java.excludes = ['**/generated/jni/**']
+     }
+   }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9595** (2026-12-23): ci(ios): run simulator jobs on self-hosted Macs while the hosted image is broken (@russellwheatley)
+- **PR #9584** (closed): fix(app): clear macOS xcframework signatures before archive too (@brondavies)
 - **PR #9580** (2026-12-16): feat(app, sdk): bump Firebase iOS SDK to 13.3.0 (@russellwheatley)
 - **PR #9578** (2026-12-15): test(app, ios): expect GULAppDelegateSwizzler in shared GoogleUtilities products (@russellwheatley)
 - **PR #9577** (2026-12-16): feat(app, sdk): bump Firebase JS SDK to 13.5.1 (@SelaseKay)
 - **PR #9575** (closed): build(deps): bump the github-actions-minor-patch group across 1 directory with 4 updates (@dependabot[bot])
-- **PR #9567** (closed): test(firestore): tolerate UNAVAILABLE in the deeply nested pipeline e2e (@Mastersam07)
-- **PR #9565** (closed): build(deps): bump the github-actions-minor-patch group across 1 directory with 3 updates (@dependabot[bot])
 
 ---
 
@@ -1774,34 +2317,45 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): dependency updates 20261214
+## X. messaging, android): store notification messages off the main thread
 
 **RULE**:
-When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in invertase/react-native-firebase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/messaging/android/src/main/java/io/invertase/firebase/messaging/ReactNativeFirebaseMessagingReceiver.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in invertase/react-native-firebase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98e434ee`: build(deps): dependency updates 20261214. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `603e9a82`: messaging, android): store notification messages off the main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/messaging/android/src/main/java/io/invertase/firebase/messaging/ReactNativeFirebaseMessagingReceiver.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    # ruby/setup-ruby 1.346.0 resolves `ruby-version: 3` to 3.4.13 on macOS
-    # runners, and that build fails `gem install bundler` with "OpenSSL is not
-    # available". 1.338.0 resolves 3.4.12, which works. Revisit when upstream
-    # ships a fixed 3.4.13 macOS build.
-    ignore:
-      - dependency-name: 'ruby/setup-ruby'
-        versions: ['>= 1.339.0']
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+  // onReceive runs on the main thread, often right after a push has started the app in the
+  // background. Storing the message there (serializing it, and waiting for the SharedPreferences
+  // file to load) can outlast the broadcast timeout, and Android then kills the app with an ANR.
+  // Store on one background thread instead, so messages are stored in arrival order.
+  private static final ExecutorService storeExecutor = Executors.newSingleThreadExecutor();
+      // Initialize RemoteMessage's unsynchronized data cache before sharing the message.
+      remoteMessage.getData();
+      storeExecutor.execute(
+          () ->
+              ReactNativeFirebaseMessagingStoreHelper.getInstance()
+                  .getMessagingStore()
+                  .storeFirebaseMessage(remoteMessage));
+      ReactNativeFirebaseEventEmitter emitter = ReactNativeFirebaseEventEmitter.getSharedInstance();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    ReactNativeFirebaseEventEmitter emitter = ReactNativeFirebaseEventEmitter.getSharedInstance();
+      ReactNativeFirebaseMessagingStoreHelper.getInstance()
+          .getMessagingStore()
+          .storeFirebaseMessage(remoteMessage);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98e434ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `603e9a82` are properly handled with clean fallback behavior.

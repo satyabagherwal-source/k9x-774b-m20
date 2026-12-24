@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-JLUB",
-    "timestamp": "2026-12-22T02:12:31.187Z",
-    "repository": "qdrant/qdrant",
-    "learningId": "learn-github-qdrant-qdrant",
-    "contentHash": "a5e8ed6a9e3d211739d596aa4a77906fa6a3989823f20448e616b1f5c458512c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-0MIN",
-    "timestamp": "2026-12-22T02:25:45.215Z",
-    "repository": "mistralai/Timestral-209M",
-    "learningId": "learn-huggingface-mistralai-timestral-209m",
-    "contentHash": "6ac17882b0715df6003eef7a9b35290762e1af0fd78cd2f6e7bd6df6f9b24f37",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-0WTB",
-    "timestamp": "2026-12-22T02:25:58.559Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "8577f16dd12b357bad574ee6b6c298090b723c70cc3465b4c6954358dc1eae93",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-JQXK",
     "timestamp": "2026-12-22T02:40:37.400Z",
     "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "253e45fafa623b4edbe1105be4d40f3f69e7b904b0d2bd651e20e697609bbb8e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-3SOH",
+    "timestamp": "2026-12-24T00:11:35.537Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+    "contentHash": "ef22611efd6812b7b19e174e1cb079921e8521f151edf5cc86003a76a810f6e3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-3Z6C",
+    "timestamp": "2026-12-24T00:11:43.956Z",
+    "repository": "invertase/react-native-firebase",
+    "learningId": "learn-github-invertase-react-native-firebase",
+    "contentHash": "4ebd2431fc4150fc7060f7e6daa14b5e1cd79b38ac0cb09ffb66579bf1a10a0a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-430J",
+    "timestamp": "2026-12-24T00:11:48.931Z",
+    "repository": "openziti/zrok",
+    "learningId": "learn-github-openziti-zrok",
+    "contentHash": "2161f384d0d5ac6f223ec727fa870ee180d501c03e7c3df15b14a824df3f1af2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

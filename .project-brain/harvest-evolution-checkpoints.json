@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T23:58:12.685Z",
+  "last_updated": "2026-12-24T00:11:59.678Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-23T22:54:31.079Z",
@@ -1313,7 +1313,7 @@
       "staged_for_review": 1
     },
     "openziti-zrok-learnings.md": {
-      "processed_at": "2026-12-18T21:47:05.875Z",
+      "processed_at": "2026-12-24T00:11:57.135Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2278,7 +2278,7 @@
       "staged_for_review": 0
     },
     "invertase-react-native-firebase-learnings.md": {
-      "processed_at": "2026-12-16T20:00:29.573Z",
+      "processed_at": "2026-12-24T00:11:54.554Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3378,7 +3378,7 @@
       "staged_for_review": 0
     },
     "hf-deepseek-ai-deepseek-v4.1-flash-learnings.md": {
-      "processed_at": "2026-12-19T02:30:31.319Z",
+      "processed_at": "2026-12-24T00:11:53.485Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5258,7 +5258,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13314,
+  "total_dossiers_evaluated": 13317,
   "total_canonical_promoted": 1184,
-  "total_staged_for_review": 9837
+  "total_staged_for_review": 9839
 }

@@ -21476,3 +21476,6 @@ Every entry in this ledger must capture:
 | `learn-github-permify-permify` | `https://github.com/Permify/permify` | `b2615316` | Multi-dimensional audit evidence | 2026-12-23T23:57:54.069Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `5fbf8f24` | Multi-dimensional audit evidence | 2026-12-23T23:57:59.601Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e263ca71` | Multi-dimensional audit evidence | 2026-12-23T23:58:02.121Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-24T00:11:35.543Z |
+| `learn-github-invertase-react-native-firebase` | `https://github.com/invertase/react-native-firebase` | `bd559f68` | Multi-dimensional audit evidence | 2026-12-24T00:11:43.962Z |
+| `learn-github-openziti-zrok` | `https://github.com/openziti/zrok` | `0cd93b9d` | Multi-dimensional audit evidence | 2026-12-24T00:11:48.936Z |
