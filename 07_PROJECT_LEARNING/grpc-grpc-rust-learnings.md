@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source**: github ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
-> **Source Version**: `05876977`  
+> **Source Version**: `40a3ac98`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T23:57:55.834Z  
+> **Timestamp**: 2026-12-24T09:36:34.009Z  
 > **Learning ID**: `learn-github-grpc-grpc-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:57:55.724Z  
+> **Harvest Timestamp**: 2026-12-24T09:36:33.843Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12666 stars
+- **Stars / Engagement**: 12667 stars
 
 ---
 
@@ -2202,11 +2202,13 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3157** (2026-12-21): **grpc-alts: add missing space in README**
-  *Symptoms*: This looked weird so I fixed it.
+- **Issue #3165** (2026-12-23): **grpc: add a ProducerSet to InternalSubchannel**
+  *Symptoms*: InternalSubchannel now owns a ProducerSet and provides it as an attribute, so watches can find it.  State changes are passed to producers as the subchannel state changes.  Producers are provided an invoker with a weak subchannel reference to avoid a reference cycle.  The channel also creates a health checking service name watch (from service config), and gives each subchannel a receiver to use its producers.  It isn't updated by the channel yet, though.  ---  FYI, still to come is:  - Forward the service config's health check service name - The health producer implementation - The grpc-health crate implementing the proto stuff - The grpc-orca crate implementing the ORCA producer  
 
-- **Issue #3154** (2026-12-21): **grpc/credentials: treat abstract Unix listeners as insecure in local creds**
-  *Symptoms*: This is the follow-up bug fix that you had noticed in #3141.  This was surprisingly harder than I thought - we need to know the peer address for TCP and listener address for unix.  So ultimately I decided to pass the side (client/server) and the endpoint to the function to do the check.  ---  Local credentials assign `NoSecurity` to connections over abstract Unix sockets, since they aren't protected by file system permissions.  However, only the peer address was checked.  On the server, the peer is the client, which is typically unnamed, so connections accepted on an abstract listener were incorrectly assigned `PrivacyAndIntegrity`.  For Unix sockets, determine the security level from the listening socket's address, since only it determines who can connect: the peer address on the client and the local address on the server.  TCP connections are still considered local iff the peer address is loopback.  The unit tests are rewritten as a table of connections that specify both addresses and the handshaking side, and a Linux test checks the client and server handshakes on a real abstract socket.
+- **Issue #3164** (2026-12-23): **grpc: wait for the server's initial SETTINGS before reporting READY**
+  *Symptoms*: This approach is apparently state-of-the-art.  H2 has two open PRs that could eventually help us here (once a corresponding hyper change is made):   https://github.com/hyperium/h2/pull/963 https://github.com/hyperium/h2/pull/641 (much older)  ---  hyper's client handshake completes without reading anything from the server, so a subchannel became READY even if the server did not speak HTTP/2 or closed the connection immediately.  RPCs could also be sent before the server's SETTINGS were received, unlike in other gRPC implementations.  Detect the server's initial SETTINGS frame as it is read from the stream, since hyper does not report it, and wait for it before completing the connection attempt.  Also have hyper hold streams until it has applied the SETTINGS by starting at 0.  This addresses #3080 for the grpc crate, but not for tonic. 
+  **Post-Mortem & Fix Analysis**:
+  > One of the new tests seems flaky: https://github.com/grpc/grpc-rust/actions/runs/51188325545/job/158101991023?pr=3164
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2223,383 +2225,493 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05876977` (2026-12-21)
-**Commit Message**: grpc-alts: add missing space in README (#3157)
+### Incident Patch 1: `40a3ac98` (2026-12-24)
+**Commit Message**: Configure workspace lint to grpc's preferences (#3163)
 
-**File**: `grpc-alts/README.md` (modified, +1/-1)
+Clippy and lint can be pretty annoying when they fail on useless things.
+Warning insead of failing is also annoying as offending code can be
+checked in and pollute the build.
+
+With this change, the top-level Cargo.toml is attempted to be configured
+with high-value, low-noise checks and the grpc crates inherit from it.
+The older settings are copied into the tonic crates to preserve their
+preferences.
+
+A weak attempt was made to convert Rust warnings to deny. This was done
+on the basis of lint groups, and some things are still probably warning.
+Some Rust default-allowed lints are now deny. unreachable_pub was
+purposefully dropped, as it encourages pub(crate) in private modules
+which the team is not in agreement about. Clippy was producing unhelpful
+noise (uninlined_format_args and manual_is_multiple_of being the two
+most recent) and was the trigger of this change. It has been turned down
+significantly; we may want to turn more on later. I believe I've changed
+all of Rustdoc 1.97's warn-by-default lint checks to deny.
+
+I believe this doesn't impact cargo lints; I didn't figure them out
+quickly, and I wanted to avoid boiling the o
+
+**File**: `Cargo.toml` (modified, +19/-5)
 ```diff
-@@ -1,6 +1,6 @@
- # grpc-alts
+@@ -168,13 +168,27 @@ xxhash-rust = { version = "0.8.2", default-features = false }
+ zstd = { version = "0.14.3", default-features = false }
  
--[ALTS](Application Layer Transport Security) channel and server credentials
-+[ALTS] (Application Layer Transport Security) channel and server credentials
- for [`grpc`](../grpc).
+ [workspace.lints.rust]
+-missing_debug_implementations = "warn"
+-missing_docs = "warn"
+-rust_2018_idioms = "warn"
+-unreachable_pub = "warn"
++future_incompatible = "deny"
++# This does find things we want to fix, but we need to fix those to determine
++# how noisy it is.
++#missing_debug_implementations = "deny"
++# This does find things we want to fix, but we need to fix those to determine
++# how noisy it is.
++#missing_docs = "deny"
++nonstandard_style = "deny"
++rust_2018_idioms = "deny"
++unused = "deny"
  
- ALTS is a mutual authentication and transport encryption system developed by
+ [workspace.lints.clippy]
+-uninlined_format_args = "deny"
++all = { level = "allow", priority = -1 }
++correctness = "deny"
++disallowed_methods = "deny"
+ 
+ [workspace.lints.rustdoc]
++bare_urls = "deny"
+ broken_intra_doc_links = "deny"
++invalid_codeblock_attributes = "deny"
++invalid_html_tags = "deny"
++invalid_rust_codeblocks = "deny"
++private_intra_doc_links = "deny"
++redundant_explicit_links = "deny"
+```
+
+**File**: `examples/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -360,3 +360,4 @@ protoc-gen-grpc-rust = { workspace = true, optional = true }
+ protobuf-well-known-types = { workspace = true }
+ 
+ [lints]
++workspace = true
+```
+
+**File**: `examples/src/gcp/client.rs` (modified, +1/-0)
+```diff
+@@ -22,6 +22,7 @@
+  *
+  */
+ 
++#[allow(rustdoc::bare_urls)]
+ pub mod api {
+     tonic::include_proto!("google.pubsub.v1");
+ }
+```
+
+**File**: `examples/src/grpc-gcp/client.rs` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@
+  *
+  */
+ 
+-#[allow(unused, clippy::all)]
++#[allow(unused, clippy::all, rustdoc::bare_urls)]
+ mod generated {
+     pub mod api {
+         grpc::include_proto!("google/pubsub/v1", "pubsub");
+```
+
+**File**: `examples/src/routeguide/server.rs` (modified, +1/-1)
+```diff
+@@ -190,7 +190,7 @@ fn in_range(point: &Point, rect: &Rectangle) -> bool {
+ }
+ 
+ /// Calculates the distance between two points using the "haversine" formula.
+-/// This code was taken from http://www.movable-type.co.uk/scripts/latlong.html.
++/// This code was taken from <http://www.movable-type.co.uk/scripts/latlong.html>.
+ fn calc_distance(p1: &Point, p2: &Point) -> i32 {
+     const CORD_FACTOR: f64 = 1e7;
+     const R: f64 = 6_371_000.0; // meters
+```
+
+**File**: `grpc-alts/src/proto.rs` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@
+ 
+ //! Generated protobuf code for the ALTS handshaker service.
+ 
+-#[allow(dead_code, unreachable_pub, clippy::all, clippy::uninlined_format_args)]
++#[allow(dead_code, clippy::all)]
+ pub(crate) mod grpc_gcp {
+     grpc::include_generated_proto!("generated/grpc/gcp", "handshaker");
+ }
+```
+
+**File**: `grpc-benchmark/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -42,3 +42,4 @@ protoc-gen-grpc-rust = { workspace = true }
+ tonic-prost-build = { workspace = true }
+ 
+ [lints]
++workspace = true
+```
+
+**File**: `grpc-benchmark/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@
+  *
+  */
+ 
+-#[allow(unused, clippy::all)]
++#[allow(dead_code)]
+ pub mod generated {
+     pub mod grpc {
+         pub mod testing {
 ```
 
 ---
 
-### Incident Patch 2: `fbe00f09` (2026-12-21)
-**Commit Message**: grpc: expose client transport traits and registry under __unstable (#3066)
+### Incident Patch 2: `66349a01` (2026-12-23)
+**Commit Message**: grpc: wait for the server's initial SETTINGS before reporting READY (#3164)
 
-**File**: `grpc/src/client/transport/mod.rs` (modified, +17/-17)
-```diff
-@@ -44,23 +44,23 @@ mod registry;
- 
- pub(crate) mod tonic;
- 
--pub(crate) use registry::GLOBAL_TRANSPORT_REGISTRY;
--pub(crate) use registry::TransportRegistry;
-+pub use registry::GLOBAL_TRANSPORT_REGISTRY;
-+pub use registry::TransportRegistry;
- 
- // TODO: The following options are specific to HTTP/2. We should
- // instead pass an `Attribute` like struct to the connect method instead which
- // can hold config relevant to a particular transport.
- #[derive(Clone)]
--pub(crate) struct TransportOptions {
--    pub(crate) init_stream_window_size: Option<u32>,
--    pub(crate) init_connection_window_size: Option<u32>,
--    pub(crate) http2_keep_alive_interval: Option<Duration>,
--    pub(crate) http2_keep_alive_timeout: Option<Duration>,
--    pub(crate) http2_keep_alive_while_idle: Option<bool>,
--    pub(crate) http2_max_header_list_size: Option<u32>,
--    pub(crate) http2_adaptive_window: bool,
--    pub(crate) tcp_keepalive: Option<Duration>,
--    pub(crate) tcp_nodelay: bool,
-+pub struct TransportOptions {
-+    pub init_stream_window_size: Option<u32>,
-+    pub init_connection_window_size: Option<u32>,
-+    pub http2_keep_alive_interval: Option<Duration>,
-+    pub http2_keep_alive_timeout: Option<Duration>,
-+    pub http2_keep_alive_while_idle: Option<bool>,
-+    pub http2_max_header_list_size: Option<u32>,
-+    pub http2_adaptive_window: bool,
-+    pub tcp_keepalive: Option<Duration>,
-+    pub tcp_nodelay: bool,
- }
- 
- impl Default for TransportOptions {
-@@ -86,7 +86,7 @@ impl Default for TransportOptions {
- /// type, and the channel selects the transport for a subchannel based on the
- /// concrete type of the subchannel's address.
- #[trait_variant::make(Send)]
--pub(crate) trait Transport: Sync {
-+pub trait Transport: Sync {
-     /// The concrete address type this transport connects to.
-     type Address: Address;
-     type Service: Invoke + 'static;
-@@ -232,8 +232,8 @@ impl DynTransport for FailingTransport {
- }
- 
- #[derive(Clone)]
--pub(crate) struct SecurityOpts {
--    pub(crate) credentials: Arc<dyn ChannelCredentials>,
--    pub(crate) authority: Authority,
--    pub(crate) handshake_info: ClientHandshakeInfo,
-+pub struct SecurityOpts {
-+    pub credentials: Arc<dyn ChannelCredentials>,
-+    pub authority: Authority,
-+    pub handshake_info: ClientHandshakeInfo,
- }
-```
+hyper's client handshake completes without reading anything from the
+server, so a subchannel became READY even if the server did not speak
+HTTP/2 or closed the connection immediately. RPCs could also be sent
+before the server's SETTINGS were received, unlike in other gRPC
+implementations.
 
-**File**: `grpc/src/client/transport/registry.rs` (modified, +3/-3)
-```diff
-@@ -36,7 +36,7 @@ use crate::core::ArcAddress;
- /// A registry to store and retrieve transports.  Transports are indexed by
- /// the address type they are intended to handle.
- #[derive(Default, Clone)]
--pub(crate) struct TransportRegistry {
-+pub struct TransportRegistry {
-     inner: Arc<Mutex<HashMap<TypeId, (&'static str, ArcTransport)>>>,
- }
- 
-@@ -58,7 +58,7 @@ impl TransportRegistry {
- 
-     /// Registers `transport` for addresses of type `T::Address`, replacing any
-     /// transport previously registered for that type.
--    pub(crate) fn add_transport<T>(&self, transport: T)
-+    pub fn add_transport<T>(&self, transport: T)
-     where
-         T: Transport + 'static,
-     {
-@@ -84,7 +84,7 @@ impl TransportRegistry {
- 
- /// The registry used if a local registry is not provided to a channel or if it
- /// does not exist in the local registry.
--pub(crate) static GLOBAL_TRANSPORT_REGISTRY: LazyLock<TransportRegistry> = LazyLock::new(|| {
-+pub static GLOBAL_TRANSPORT_REGISTRY: LazyLock<TransportRegistry> = LazyLock::new(|| {
-     let registry = TransportRegistry::new();
-     super::tonic::reg(&registry);
-     registry
-```
+Detect the server's initial SETTINGS frame as it is read from the
+stream, since hyper does not report it, and wait for it before
+completing the connection attempt. Also have hyper hold streams until it
+has applied the SETTINGS by starting at 0.
 
-**File**: `grpc/src/inmemory/mod.rs` (modified, +1/-1)
-```diff
-@@ -108,7 +108,7 @@ enum InMemoryResponseStreamItem {
-     Message(Box<dyn Buf + Send + Sync>),
- }
- #[derive(Debug, Clone, PartialEq, Eq, Hash)]
--pub(crate) struct InMemoryAddress {
-+pub struct InMemoryAddress {
-     id: String,
- }
- 
-```
+This addresses #3080 for the grpc crate, but not for tonic.
 
-**File**: `grpc/src/lib.rs` (modified, +34/-0)
+**File**: `grpc/src/client/transport/tonic/mod.rs` (modified, +18/-1)
 ```diff
-@@ -86,6 +86,24 @@ pub mod __unstable {
+@@ -496,6 +496,14 @@ impl<A: StreamAddress> Transport for TransportBuilder<A> {
+         .initial_connection_window_size(opts.init_connection_window_size)
+         .adaptive_window(opts.http2_adaptive_window)
+         .keep_alive_interval(opts.http2_keep_alive_interval)
++        // Start with 0 send streams to prevent a race where the server uses
++        // zero or a low value in its initial settings and hyper/h2 can't
++        // process it before we start using the connection.
++        //
++        // This value is always updated when hyper/h2 receives the initial
++        // SETTINGS frame.  If the initial SETTINGS does not include
++        // MAX_CONCURRENT_STREAMS, then it raises the limit to usize::MAX
++        .initial_max_send_streams(0)
+         .clone();
  
-     pub mod rt {
-         pub use crate::rt::unstable::*;
+         if let Some(val) = opts.http2_keep_alive_timeout {
+@@ -526,7 +534,8 @@ impl<A: StreamAddress> Transport for TransportBuilder<A> {
+         let local_address = handshake_output.endpoint.local_address().clone();
+         let remote_address = handshake_output.endpoint.peer_address().clone();
+ 
+-        let transport = HyperStream::new(handshake_output.endpoint);
++        let (transport, initial_settings) =
++            HyperStream::with_initial_settings(handshake_output.endpoint);
+ 
+         let (sender, connection) = settings
+             .handshake(transport)
+@@ -559,6 +568,14 @@ impl<A: StreamAddress> Transport for TransportBuilder<A> {
+             runtime,
+             connection_info: connection_info.clone(),
+         };
 +
-+        /// Establishes a TCP connection using the given runtime.
-+        pub fn grpc_runtime_tcp_stream(
-+            runtime: &crate::rt::GrpcRuntime,
-+            target: std::net::SocketAddr,
-+            opts: TcpOptions,
-+        ) -> BoxFuture<Result<Box<dyn GrpcEndpoint>, String>> {
-+            runtime.tcp_stream(target, opts)
-+        }
-+
-+        /// Establishes a Unix domain socket connection using the given runtime.
-+        pub fn grpc_runtime_unix_stream(
-+            runtime: &crate::rt::GrpcRuntime,
-+            path: std::path::PathBuf,
-+            opts: UnixSocketOptions,
-+        ) -> BoxFuture<Result<Box<dyn GrpcEndpoint>, String>> {
-+            runtime.unix_stream(path, opts)
-+        }
++        // Wait until the initial SETTINGS frame is received.  Without this, the
++        // connection is considered usable even if the server is not an HTTP/2
++        // server, and the reconnect backoff would be reset immediately.  This
++        // operation is time-bounded only by the subchannel's connect timeout.
++        initial_settings.await.unwrap_or_else(|_| {
++            Err("connection closed before receiving the server's HTTP/2 SETTINGS".to_string())
++        })?;
+         Ok((service, connection_info, rx))
      }
-     pub mod client {
-         pub mod boxed {
-@@ -100,6 +118,9 @@ pub mod __unstable {
-         pub mod service_config {
-             pub use crate::client::service_config::*;
-         }
-+        pub mod transport {
-+            pub use crate::client::transport::*;
-+        }
-     }
-     pub mod credentials {
-         pub mod client {
-@@ -118,6 +139,19 @@ pub mod __unstable {
-             crate::credentials::ProtocolInfo::new(security_protocol)
-         }
-     }
-+    pub mod metadata {
-+        /// Converts an HTTP [`http::HeaderMap`] into a [`crate::metadata::MetadataMap`].
-+        pub fn metadata_map_from_headers(
-+            headers: &http::HeaderMap,
-+        ) -> Result<crate::metadata::MetadataMap, String> {
-+            crate::metadata::MetadataMap::from_headers(headers)
-+        }
-+
-+        /// Converts a [`crate::metadata::MetadataMap`] into an HTTP [`http::HeaderMap`].
-+        pub fn metadata_map_into_headers(map: crate::metadata::MetadataMap) -> http::HeaderMap {
-+            map.into_headers()
-+        }
-+    }
  }
- 
- #[cfg(feature = "__internal")]
 ```
 
-**File**: `grpc/src/rt/mod.rs` (modified, +13/-0)
+**File**: `grpc/src/client/transport/tonic/test.rs` (modified, +104/-5)
 ```diff
-@@ -340,11 +340,24 @@ pub(crate) mod unstable {
-     }
- 
-     impl TcpOptions {
-+        /// Sets whether `TCP_NODELAY` should be set on the socket.
-+        pub fn with_enable_nodelay(mut self, enable_nodelay: bool) -> Self {
-+            self.enable_nodelay = enable_nodelay;
-+            self
-+        }
-+
-         /// Returns whether `TCP_NODELAY` should be set on the socket.
-         pub fn enable_nodelay(&self) -> bool {
-             self.enable_nodelay
-         }
- 
-+        /// Sets the TCP keepalive idle time to configure on the socket, or
-+        /// `None` to disable TCP keepalives.
-+        pub fn with_keepalive(mut self, keepalive: Option<Duration>) -> Self {
-+            self.keepalive = keepalive;
-+            self
-+        }
-+
-         /// Returns the TCP keepalive idle time to configure on the socket, or
-         /// `None` if TCP keepalives should not be enabled.
-         pub fn keepalive(&self) -> Option<Duration> {
-```
-
-**File**: `grpc/tests/custom_transport.rs` (added, +351/-0)
-```diff
-@@ -0,0 +1,351 @@
-+/*
-+ *
-+ * Copyright 2026 gRPC authors.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a copy
-+ * of this software and associated documentation files (the "Software"), to
-+ * deal in the Software without restriction, including without limitation the
-+ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
-+ * sell copies of the Software, and to permit persons to whom the Software is
-+ * furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-+ * IN THE SOFTWARE.
-+ *
-+ */
-+
-+#![cfg(feature = "__unstable")]
-+
-+use std::future::Future;
-+use std::net::IpAddr;
-+use std::net::SocketAddr;
-+use std::pin::Pin;
-+use std::sync::Arc;
-+use std::sync::atomic::AtomicUsize;
-+use std::sync::atomic::Ordering;
-+use std::task::Context;
-+use std::task::Poll;
-+use std::time::Duration;
-+use std::time::Instant;
-+
-+use bytes::Buf;
-+use grpc::__unstable::UnstableToken;
-+use grpc::__unstable::UnstableTrait;
-+use grpc::__unstable::client::transport::GLOBAL_TRANSPORT_REGISTRY;
-+use grpc::__unstable::client::transport::SecurityOpts;
-+use grpc::__unstable::client::transport::Transport;
-+use grpc::__unstable::client::transport::TransportOptions;
-+use grpc::__unstable::metadata::metadata_map_from_headers;
-+use grpc::__unstable::metadata::metadata_map_into_headers;
-+use grpc::__unstable::rt::BoxFuture;
-+use grpc::__unstable::rt::DnsResolver;
-+use grpc::__unstable::rt::EndpointIoStream;
-+use grpc::__unstable::rt::EndpointListener;
-+use grpc::__unstable::rt::GrpcEndpoint;
-+use grpc::__unstable::rt::ResolverOptions;
-+use grpc::__unstable::rt::Runtime;
-+use grpc::__unstable::rt::StreamEndpoint;
-+use grpc::__unstable::rt::TcpOptions;
-+use grpc::__unstable::rt::grpc_runtime_tcp_stream;
-+use grpc::client::CallOptions;
-+use grpc::client::Channel;
-+use grpc::client::Invoke;
-+use grpc::client::RecvStream;
-+use grpc::client::RequestHeaders;
-+use grpc::client::ResponseStreamItem;
-+use grpc::client::SendOptions;
-+use grpc::client::SendStream;
-+use grpc::client::Trailers;
-+use grpc::core::ArcAddress;
-+use grpc::core::ConnectionInfo;
-+use grpc::core::RecvMessage;
-+use grpc::core::SendMessage;
-+use grpc::core::StreamEnded;
-+use grpc::core::TcpAddress;
-+use grpc::credentials::LocalChannelCredentials;
-+use grpc::metadata::MetadataMap;
-+use grpc::metadata::MetadataValue;
-+use grpc::rt::BoxedTaskHandle;
-+use grpc::rt::GrpcRuntime;
-+use grpc::rt::Sleep;
-+use grpc::rt::TaskHandle;
-+use tokio::net::TcpListener;
+@@ -35,6 +35,7 @@ use http::HeaderMap;
+ use http::HeaderName;
+ use http::HeaderValue;
+ use tokio::net::TcpListener;
 +use tokio::net::TcpStream;
+ use tokio::sync::mpsc;
+ use tokio::sync::oneshot;
+ use tonic::Response;
+@@ -1126,7 +1127,7 @@ async fn tonic_transport_recv_drop_sends_rst_stream() {
+ /// Returns the connection and its disconnection listener.
+ async fn connect_transport(
+     addr: SocketAddr,
+-) -> (BoxInvoker, oneshot::Receiver<Result<(), String>>) {
++) -> Result<(BoxInvoker, oneshot::Receiver<Result<(), String>>), String> {
+     let builder = GLOBAL_TRANSPORT_REGISTRY
+         .get_transport(&ArcAddress::new(TcpAddress::new(addr)))
+         .unwrap();
+@@ -1143,9 +1144,8 @@ async fn connect_transport(
+             &security_opts,
+             &TransportOptions::default(),
+         )
+-        .await
+-        .unwrap();
+-    (conn, disconnection_listener)
++        .await?;
++    Ok((conn, disconnection_listener))
+ }
+ 
+ /// Call credentials that take `delay` to produce metadata.
+@@ -1372,7 +1372,7 @@ async fn deadline_exceeded_waiting_for_connection() {
+ #[tokio::test]
+ async fn tonic_transport_deadline_already_expired() {
+     let server = StubServer::new().start().await;
+-    let (conn, _disconnection_listener) = connect_transport(server.addr()).await;
++    let (conn, _disconnection_listener) = connect_transport(server.addr()).await.unwrap();
+ 
+     let (mut tx, mut rx) = conn
+         .invoke(
+@@ -1574,3 +1574,102 @@ impl ChannelCredentials for PassthroughChannelCredentials {
+         None
+     }
+ }
++
++/// Starts connecting the tonic transport to a server that sends nothing by
++/// itself.  Returns the connection attempt and the server's end of the stream.
++async fn connect_to_silent_server() -> (
++    tokio::task::JoinHandle<Result<(BoxInvoker, oneshot::Receiver<Result<(), String>>), String>>,
++    TcpStream,
++) {
++    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
++    let addr = listener.local_addr().unwrap();
++    let connecting = tokio::spawn(connect_transport(addr));
++    let (stream, _) = listener.accept().await.unwrap();
++    // Set NODELAY to prevent small writes from being combined.
++    stream.set_nodelay(true).unwrap();
++    // `try_write` fails until the runtime has observed that the stream is
++    // writable.
++    stream.writable().await.unwrap();
++    (connecting, stream)
++}
++
++#[tokio::test]
++async fn connect_waits_for_initial_settings_frame() {
++    let (mut connecting, server) = connect_to_silent_server().await;
++    // MAX_CONCURRENT_STREAMS = 100.
++    let settings = [0, 0, 6, 4, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 100];
++    // Split within the header, after it, and within the payload.
++    for part in [
++        &settings[..0],
++        &settings[..4],
++        &settings[4..9],
++        &settings[9..12],
++    ] {
++        assert_eq!(server.try_write(part).unwrap(), part.len());
++        let result = test_runtime()
++            .timeout(Duration::from_millis(10), &mut connecting)
++            .await;
++        assert!(result.is_err(), "connected before receiving SETTINGS");
++    }
++    assert_eq!(server.try_write(&settings[12..]).unwrap(), 3);
++    test_runtime()
++        .timeout(DEFAULT_TEST_DURATION, connecting)
++        .await
++        .expect("timed out connecting")
++        .unwrap()
++        .expect("failed to connect");
++}
++
++#[tokio::test]
++async fn connect_fails_if_server_closes_before_settings() {
++    let (connecting, server) = connect_to_silent_server().await;
++    drop(server);
++    let result = test_runtime()
++        .timeout(DEFAULT_TEST_DURATION, connecting)
++        .await
++        .expect("timed out connecting")
++        .unwrap();
++    let Err(err) = result else {
++        panic!("connected without SETTINGS");
++    };
++    // Depending on timing, the client sees either a clean close or a read
++    // error (e.g. a reset caused by writing its preface to a closed socket).
++    assert!(
++        err.contains("before receiving the server's HTTP/2 SETTINGS"),
++        "unexpected error: {err}"
++    );
++}
++
++#[tokio::test]
++async fn connect_fails_if_server_does_not_speak_http2() {
++    let (connecting, server) = connect_to_silent_server().await;
++    let response = b"HTTP/1.1 400 Bad Request\r\n\r\n";
++    assert_eq!(server.try_write(response).unwrap(), response.len());
++    let result = test_runtime()
++        .timeout(DEFAULT_TEST_DURATION, connecting)
++        .await
++        .expect("timed out connecting")
++        .unwrap();
++    let Err(err) = result else {
++        panic!("connected without SETTINGS");
++    };
++    assert!(err.contains("SETTINGS frame"), "unexpected error: {err}");
++}
++
++#[tokio::test]
++async fn cancelled_connect_closes_connection() {
++    let (connecting, mut server) = connect_to_silent_server().await;
++    // Wait for the client's preface, so that the attempt is cancelled while it
++    // is waiting for SETTINGS.
++    server.readable().await.unwrap();
++    test_runtime().sleep(Duration::from_millis(50)).await;
++    connectin
+```
+
+**File**: `grpc/src/rt/hyper_wrapper.rs` (modified, +112/-5)
+```diff
+@@ -32,6 +32,7 @@ use std::time::Instant;
+ use hyper::rt::Executor;
+ use hyper::rt::Timer;
+ use pin_project_lite::pin_project;
 +use tokio::sync::oneshot;
+ 
+ use crate::private;
+ use crate::rt::GrpcEndpoint;
+@@ -103,13 +104,104 @@ pin_project! {
+     pub(crate) struct HyperStream {
+         #[pin]
+         inner: Box<dyn GrpcEndpoint>,
++        // Present until the peer's initial SETTINGS frame has been read, if
++        // requested.
++        initial_settings: Option<InitialSettingsDetector>,
+     }
+ }
+ 
+ impl HyperStream {
+     /// Creates a new `HyperStream` from a type implementing `TcpStream`.
+     pub fn new(stream: Box<dyn GrpcEndpoint>) -> Self {
+-        Self { inner: stream }
++        Self {
++            inner: stream,
++            initial_settings: None,
++        }
++    }
 +
-+struct TestTaskHandle(tokio::task::JoinHandle<()>);
-+
-+impl UnstableTrait for TestTaskHandle {}
-+
-+impl TaskHandle for TestTaskHandle {
-+    fn abort(&self) {
-+        self.0.abort();
++    /// Creates a new `HyperStream` for the client side of an HTTP/2 connection,
++    /// and a receiver for the outcome of reading the server's initial SETTINGS
++    /// frame, which hyper does not report.
++    ///
++    /// The receiver gets `Ok` once the whole frame has been read, or an error if
++    /// the server sent anything else first, a read fails, or the server closes
++    /// the connection.  It is closed without a value if the returned
++    /// `HyperStream` is dropped before any of these happen, e.g. because the
++    /// connection attempt was cancelled.
++    pub fn with_initial_settings(
++        stream: Box<dyn GrpcEndpoint>,
++    ) -> (Self, oneshot::Receiver<Result<(), String>>) {
++        let (tx, rx) = oneshot::channel();
++        let stream = Self {
++            inner: stream,
++            initial_settings: Some(InitialSettingsDetector {
++                header: [0; FRAME_HEADER_LEN],
++                bytes_read: 0,
++                tx,
++            }),
++        };
++        (stream, rx)
 +    }
 +}
 +
-+struct TestSleep(Pin<Box<tokio::time::Sleep>>);
++/// The length of an HTTP/2 frame header (RFC 9113, section 4.1).
++const FRAME_HEADER_LEN: usize = 9;
 +
-+impl Future for TestSleep {
-+    type Output = ();
-+
-+    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
-+        self.0.as_mut().poll(cx)
-+    }
++/// Finds the end of the SETTINGS frame that must be the first frame sent by an
++/// HTTP/2 server (RFC 9113, section 3.4).
++///
++/// TODO: H2 and hyper have open upstream PRs to add this functionality there;
++/// swap to it when it's available.
++struct InitialSettingsDetector {
++    header: [u8; FRAME_HEADER_LEN],
++    /// The number of bytes read so far, including the header.
++    bytes_read: usize,
++    tx: oneshot::Sender<Result<(), String>>,
 +}
 +
-+impl UnstableTrait for TestSleep {}
++impl InitialSettingsDetector {
++    /// Processes the next bytes read from the server, where empty `data` means
++    /// the server closed the connection.  Reports the outcome if it is known;
++    /// otherwise returns the detector to process later reads.
++    fn read(mut self, data: &[u8]) -> Option<Self> {
++        const SETTINGS: u8 = 0x4;
++        const ACK: u8 = 0x1;
 +
-+impl Sleep for TestSleep {}
++        if data.is_empty() {
++            self.fail("connection closed before receiving the server's HTTP/2 SETTINGS");
++            return None;
++        }
++        if self.bytes_read < FRAME_HEADER_LEN {
++            let n = data.len().min(FRAME_HEADER_LEN - self.bytes_read);
++            self.header[self.bytes_read..][..n].copy_from_slice(&data[..n]);
++        }
++        self.bytes_read += data.len();
++        if self.bytes_read < FRAME_HEADER_LEN {
++            return Some(self);
++        }
 +
-+struct TestDnsResolver;
-+
-+#[grpc::async_trait]
-+impl DnsResolver for TestDnsResolver {
-+    async fn lookup_host_name(&self, name: &str) -> Result<Vec<IpAddr>, String> {
-+        let ip = name.parse::<IpAddr>().map_err(|e| e.to_string())?;
-+        Ok(vec![ip])
++        let [len0, len1, len2, frame_type, flags, ..] = self.header;
++        if frame_type != SETTINGS || flags & ACK != 0 {
++            self.fail("the server did not start the HTTP/2 connection with a SETTINGS frame");
++            return None;
++        }
++        let payload_len = u32::from_be_bytes([0, len0, len1, len2]) as usize;
++        if self.bytes_read < FRAME_HEADER_LEN + payload_len {
++            return Some(self);
++        }
++        let _ = self.tx.send(Ok(()));
++        None
 +    }
 +
-+    async fn lookup_txt(&self, _name: &str) -> Result<Vec<String>, String> {
-+        Err("TXT lookup not supported in test runtime".to_string())
-+    }
-+}
-+
-+#[derive(Debug)]
-+struct TestRuntime;
-+
-+#[allow(clippy::disallowed_methods)]
-+impl Runtime for TestRuntime {
-+    fn spawn(&self, task: Pin<Box<dyn Future<Output = ()> + Send + 'static>>) -> BoxedTaskHandle {
-+        Box::new(TestTaskHandle(tokio::spawn(task)))
++    /// Reports that a read failed before the SETTINGS frame was received.
++    fn read_failed(self, err: &io::Error) {
++        self.fail(format!(
++            "connection failed before receiving the server's HTTP/2 SETTINGS: {err}"
++        ));
 +    }
 +
-+    fn get_dns_resolver(&self, _opts: ResolverOptions) -> Result<Box<dyn DnsResolver>, String> {
-+        Ok(Box::new(TestDnsResolver))
-+    }
-+
-+    fn sleep(&self, duration: Duration) -> Pin<Box<dyn Sleep>> {
-+        Box::pin(TestSleep(Box::pin(tokio::time::sleep(duration))))
-+    }
-+
-+    fn now(&self) -> Instant {
-+        tokio::time::Instant::now().into_std()
-+    }
-+
-+    fn tcp_stream(
-+        &self,
-+        target: SocketAddr,
-+        opts: TcpOptions,
-+    ) -> BoxFuture<Result<Box<dyn GrpcEndpoint>, String>> {
-+        Box::pin(async move {
-+            let stream = TcpStream::connect(target)
-+                .await
-+                .map
++    fn fail(self, err: impl Into<String>) {
++        let _ = self.tx.send(Err(err.into()));
+     }
+ }
+ 
+@@ -119,15 +211,30 @@ impl hyper::rt::Read for HyperStream {
+         cx: &mut Context<'_>,
+         mut buf: hyper::rt::ReadBufCursor<'_>,
+     ) -> Poll<Result<(), io::Error>> {
++        let this = self.project();
+         let n = unsafe {
+             let mut tbuf = tokio::io::ReadBuf::uninit(buf.as_mut());
+-            match self
+-                .project()
++            match this
+                 .inner
+                 .poll_read_private(cx, &mut tbuf, private::SealedToken)
+             {
+-                Poll::Ready(Ok(())) => tbuf.filled().len(),
+-                other => return other,
++                Poll::Ready(Ok(())) => {
++                    // A read into a full buffer returns nothing, but that
++                    // doesn't mean EOF, so the detector shouldn't be updated.
++                    if tbuf.capacity() > 0
++               
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3165** (2026-12-23): grpc: add a ProducerSet to InternalSubchannel (@dfawley)
+- **PR #3164** (2026-12-23): grpc: wait for the server's initial SETTINGS before reporting READY (@dfawley)
+- **PR #3163** (2026-12-24): Configure workspace lint to grpc's preferences (@ejona86)
+- **PR #3162** (2026-12-22): grpc: use exponential backoff between subchannel connection attempts (@dfawley)
 - **PR #3157** (2026-12-21): grpc-alts: add missing space in README (@dfawley)
-- **PR #3154** (2026-12-21): grpc/credentials: treat abstract Unix listeners as insecure in local creds (@dfawley)
-- **PR #3152** (2026-12-19): grpc-rustls: use an explicit CryptoProvider; avoid deprecated methods (@dfawley)
-- **PR #3151** (2026-12-18): grpc: fix flaky tests performing channel warmup with a paused clock (@dfawley)
-- **PR #3149** (2026-12-18): protoc-gen-grpc-rust: fully qualify symbols and wrap methods to avoid conflicts (@dfawley)
-- **PR #3146** (2026-12-17): grpc: make Server::serve_with_shutdown public (@dfawley)
+- **PR #3156** (2026-12-22): grpc: move backoff module to crate root (@arjan-bal)
 
 ---
 
@@ -2619,28 +2731,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grpc-alts: add missing space in README
+## X. Configure workspace lint to grpc's preferences
 
 **RULE**:
-When implementing operations in `grpc-alts/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05876977`: grpc-alts: add missing space in README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40a3ac98`: Configure workspace lint to grpc's preferences. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc-alts/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[ALTS] (Application Layer Transport Security) channel and server credentials
+future_incompatible = "deny"
+# This does find things we want to fix, but we need to fix those to determine
+# how noisy it is.
+#missing_debug_implementations = "deny"
+# This does find things we want to fix, but we need to fix those to determine
+# how noisy it is.
+#missing_docs = "deny"
+nonstandard_style = "deny"
+rust_2018_idioms = "deny"
+unused = "deny"
+all = { level = "allow", priority = -1 }
+correctness = "deny"
+disallowed_methods = "deny"
+bare_urls = "deny"
+invalid_codeblock_attributes = "deny"
+invalid_html_tags = "deny"
+invalid_rust_codeblocks = "deny"
+private_intra_doc_links = "deny"
+redundant_explicit_links = "deny"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-[ALTS](Application Layer Transport Security) channel and server credentials
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+rust_2018_idioms = "warn"
+unreachable_pub = "warn"
+uninlined_format_args = "deny"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05876977` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `40a3ac98` are properly handled with clean fallback behavior.

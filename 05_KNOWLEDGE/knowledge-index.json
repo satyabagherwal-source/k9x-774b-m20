@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T09:09:45.199Z",
+  "last_updated": "2026-12-24T09:39:54.035Z",
   "total_verified_learnings": 9400,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40416,
+  "total_items": 40420,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212715,8 +212715,8 @@
       "slug": "grpc-grpc-rust",
       "platform": "github",
       "source_url": "https://github.com/grpc/grpc-rust",
-      "source_version": "05876977",
-      "content_hash": "8f844f75617723aedb7d750ac62a40c5b4494f933db9418668cbc27c5016e14c",
+      "source_version": "40a3ac98",
+      "content_hash": "21a5c114bb325cd6252baae1f33ca9a66fc2f2f17aa54f31d9822c7247791890",
       "dossier_path": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "promoted_rules": [
@@ -212814,6 +212814,11 @@
           "number": 15359,
           "title": "add missing space in README",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15736,
+          "title": "Configure workspace lint to grpc's preferences",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212821,7 +212826,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T23:57:57.289Z",
+      "verified_at": "2026-12-24T09:36:35.530Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212875,10 +212880,10 @@
       "relative_path": "08_VERIFICATION/grpc-grpc-rust-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for grpc/grpc-rust",
       "repository": "grpc/grpc-rust",
-      "source_version": "05876977",
-      "content_hash": "d2c3cd67963ae7601e656dbb73c9229403c8021080a60ffbeba53739719ba217",
+      "source_version": "40a3ac98",
+      "content_hash": "027ad8c0e95e2a32502034528ab6b86f4044b9200e05cd286da0ab5a8dd7b925",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:57:58.773Z"
+      "persisted_at": "2026-12-24T09:36:37.551Z"
     },
     "learn-github-mattermost-mattermost": {
       "learning_id": "learn-github-mattermost-mattermost",
@@ -213516,9 +213521,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for grpc-grpc-rust-learnings",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "70d8412caebe20a8619e15e4b6d40ae5b53577c17fa68ee8714c8ea945976643",
+      "content_hash": "42a6cae107c55370032ccb53e74f920ac8d78f7f8c9a29b0750626c9fbaf9b15",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:58:15.426Z"
+      "persisted_at": "2026-12-24T09:39:44.430Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -230170,7 +230175,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "430aa8b7d8b6059486e995498523cac8e923e61e1038b05799c6cae39fa86b2d",
+      "content_hash": "495dc573a7289f8a6bae1b6cc8cf1c55db75d517cc01456b3a6dc0cf91481514",
       "dossier_path": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "promoted_rules": [],
@@ -230179,7 +230184,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T22:22:51.965Z",
+      "verified_at": "2026-12-24T09:39:37.612Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230196,9 +230201,9 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "repository": "bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "1aa9e51eb4e44cf4bbe362828ce2790061b5a6350445e7a7b143843a86804c22",
+      "content_hash": "5a98e59641f4ea1edeb61fd8239316581a66175720234e01db3a4e8d8163f01e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T12:15:49.071Z"
+      "persisted_at": "2026-12-24T09:39:38.546Z"
     },
     "learn-github-moby-buildkit": {
       "learning_id": "learn-github-moby-buildkit",
@@ -230905,9 +230910,9 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "repository": "hf-bigscience-bloom-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f9053bbca9a4108e738a4374a5fc601010ae21db7573a111433aa30ba5c3433",
+      "content_hash": "ebf304de594843186383bae4bfc72699379409312af407f7e0e36cfc7b3df4ed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T12:16:43.898Z"
+      "persisted_at": "2026-12-24T09:39:45.322Z"
     },
     "candidate_directive-session-allow-large-filesync-pattern-lists": {
       "item_id": "candidate_directive-session-allow-large-filesync-pattern-lists",
@@ -250586,8 +250591,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "86a5f473",
-      "content_hash": "b8a39da462c1eb07297866698c97428c8ac5beed17f54ad067d2c6e60973adf5",
+      "source_version": "c2e1ee69",
+      "content_hash": "bdc7fddc82819053a3845db9a29c4e84fa16ad731b603e6d965012cdcad71c00",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -250745,6 +250750,11 @@
           "number": 15550,
           "title": "race in replace with tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15737,
+          "title": "Improve the error for object config values not nested under `value`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250752,7 +250762,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T03:11:01.994Z",
+      "verified_at": "2026-12-24T09:36:43.431Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250794,10 +250804,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "a73dc7e7",
-      "content_hash": "d8107b697fdedd7c9cf175572fc1469df407585d09dad5d9e6b6538c25f57850",
+      "source_version": "c2e1ee69",
+      "content_hash": "8f402fe88c4390ebcbaef2b7fe309d2a45c5794d44308d79d217f7f3da90ec61",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T08:51:59.610Z"
+      "persisted_at": "2026-12-24T09:36:44.861Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi",
@@ -250806,10 +250816,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "86a5f473",
-      "content_hash": "94c7b6feb0b3ea25dcd40f4ef028c75adccd33066c63d4705d46410903fb7d6e",
+      "source_version": "c2e1ee69",
+      "content_hash": "06d81a50eee09fecb70a563a5fcef22638c59f96fd7bb64d30aa182bffba833e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:11:03.377Z"
+      "persisted_at": "2026-12-24T09:36:45.349Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -251084,9 +251094,9 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "1dcf389899183e95e6a1078d52efbaea417278f2aa4180b75afb406588731cc6",
+      "content_hash": "4e631acb2268f2603b2fb97057048e5e872c61a5e297c09ee19d43c563a40544",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T22:22:01.719Z"
+      "persisted_at": "2026-12-24T09:39:53.682Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings",
@@ -251096,9 +251106,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2b9828bc464ced64bd7d19c09ba2b4c6008d92ce46935aa2eb93079c2107305",
+      "content_hash": "10da6036d34444e514c160b45dccb95ad74217d281ed9fcdc56eeb26f41d3b23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:11:11.776Z"
+      "persisted_at": "2026-12-24T09:39:54.035Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -330905,10 +330915,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-grpc-grpc-rust-technical-construction-intelligence-grpc-grpc-rust-core-invariant.md",
       "title": "Technical Construction Intelligence: grpc/grpc-rust Core Invariants",
       "repository": "grpc/grpc-rust",
-      "source_version": "7935ec08",
-      "content_hash": "efdc434d1d2eaa32c5a5cf773ea9cedfdbc9fb35f9946fe6f44a31a682045b0a",
+      "source_version": "40a3ac98",
+      "content_hash": "b42786bee74fb929d76f7b025044933307d1ff8edae802e0d90799e0a6767ec8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T12:08:15.617Z"
+      "persisted_at": "2026-12-24T09:36:37.139Z"
     },
     "rule-9569": {
       "learning_id": "rule-9569",
@@ -330970,9 +330980,9 @@
       "title": "Technical Construction Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9742f56627a0d6fd3b984d6d123261ee6bb70177c40182b6aa36988c7b7b24a",
+      "content_hash": "bddf65f4d71319030bd1a5c24d1ccbd3c05a010e8d224e29e5c23f23ca79e84c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T12:08:33.661Z"
+      "persisted_at": "2026-12-24T09:39:43.965Z"
     },
     "learn-github-actions-actions-runner-controller": {
       "learning_id": "learn-github-actions-actions-runner-controller",
@@ -568755,6 +568765,58 @@
       "content_hash": "9bc2b429a1466f99edd593a8403ddee7204fd3b13bb02372dafae102ab35ef8c",
       "domain_letter": "H",
       "persisted_at": "2026-12-24T09:09:41.805Z"
+    },
+    "rule-15736": {
+      "learning_id": "rule-15736",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15736,
+      "title": "Configure workspace lint to grpc's preferences",
+      "source_url": "https://github.com/grpc/grpc-rust",
+      "source_version": "40a3ac98",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T09:36:35.530Z"
+    },
+    "candidate_directive-configure-workspace-lint-to-grpc-s-preferences": {
+      "item_id": "candidate_directive-configure-workspace-lint-to-grpc-s-preferences",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EF41-configure-workspace-lint-to-grpc-s-preferences.md",
+      "title": "Configure workspace lint to grpc's preferences",
+      "repository": "grpc-grpc-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "001354a93b23f59e51a8391d9d60837b1d95ecfa8e3f43466442a93006ffaa68",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T09:39:43.490Z"
+    },
+    "rule-15737": {
+      "learning_id": "rule-15737",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15737,
+      "title": "Improve the error for object config values not nested under `value`",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "c2e1ee69",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T09:36:43.431Z"
+    },
+    "candidate_directive-improve-the-error-for-object-config-values-not-nested-under-value": {
+      "item_id": "candidate_directive-improve-the-error-for-object-config-values-not-nested-under-value",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EMOB-improve-the-error-for-object-config-values-not-nested-under-value.md",
+      "title": "Improve the error for object config values not nested under `value`",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "af2aff1f170bfc78d64e85216a3bc77ae5155dec038377a0fefb3585f859096e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-24T09:39:53.292Z"
     }
   },
   "ai-builder-brain": {

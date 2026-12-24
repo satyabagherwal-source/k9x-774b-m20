@@ -21542,3 +21542,6 @@
 | `CYCLE-20261224-B8O1` | `2026-12-24T09:09:15.553Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15734` | Yes (`3b6111c6...`) |
 | `CYCLE-20261224-BLU6` | `2026-12-24T09:09:32.622Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15735` | Yes (`f2e0672a...`) |
 | `CYCLE-20261224-BO1H` | `2026-12-24T09:09:35.477Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`978db61c...`) |
+| `CYCLE-20261224-AEJT` | `2026-12-24T09:36:36.137Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15736` | Yes (`21a5c114...`) |
+| `CYCLE-20261224-AKJD` | `2026-12-24T09:36:43.897Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15737` | Yes (`bdc7fddc...`) |
+| `CYCLE-20261224-EAXY` | `2026-12-24T09:39:38.086Z` | `bigscience/bloom` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md` | Yes (`495dc573...`) |

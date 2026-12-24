@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T09:09:35.488Z",
-  "total_cycles_completed": 20216,
-  "total_learnings_persisted": 20216,
-  "total_rules_promoted": 17017,
+  "last_updated": "2026-12-24T09:39:38.099Z",
+  "total_cycles_completed": 20219,
+  "total_learnings_persisted": 20219,
+  "total_rules_promoted": 17019,
   "history": [
-    {
-      "timestamp": "2026-12-23T14:26:27.938Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T14:26:36.683Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T14:43:24.297Z",
-      "repository": "svenstaro/miniserve",
-      "learningId": "learn-github-svenstaro-miniserve",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T14:43:28.346Z",
       "repository": "maotoumao/MusicFree",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-24T09:09:35.488Z",
       "repository": "openai/gpt-oss-20b",
       "learningId": "learn-huggingface-openai-gpt-oss-20b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T09:36:36.151Z",
+      "repository": "grpc/grpc-rust",
+      "learningId": "learn-github-grpc-grpc-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T09:36:43.910Z",
+      "repository": "pulumi/pulumi",
+      "learningId": "learn-github-pulumi-pulumi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T09:39:38.099Z",
+      "repository": "bigscience/bloom",
+      "learningId": "learn-huggingface-bigscience-bloom",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

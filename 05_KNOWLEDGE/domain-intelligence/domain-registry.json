@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T09:09:44.922Z",
+  "last_updated": "2026-12-24T09:39:53.682Z",
   "total_records": 4723,
   "domains": {
     "A": {
@@ -15559,8 +15559,8 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-research-knowledge-intelligence-bigscience-bloom-core-invari.md",
       "repository": "bigscience/bloom",
-      "content_hash": "1aa9e51eb4e44cf4bbe362828ce2790061b5a6350445e7a7b143843a86804c22",
-      "created_at": "2026-12-19T12:15:49.071Z"
+      "content_hash": "5a98e59641f4ea1edeb61fd8239316581a66175720234e01db3a4e8d8163f01e",
+      "created_at": "2026-12-24T09:39:38.546Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants",
@@ -15619,8 +15619,8 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-learnings-research-knowledge-intelligence-hf-bigscience-bloo.md",
       "repository": "hf-bigscience-bloom-learnings",
-      "content_hash": "8f9053bbca9a4108e738a4374a5fc601010ae21db7573a111433aa30ba5c3433",
-      "created_at": "2026-12-19T12:16:43.898Z"
+      "content_hash": "ebf304de594843186383bae4bfc72699379409312af407f7e0e36cfc7b3df4ed",
+      "created_at": "2026-12-24T09:39:45.322Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants",
@@ -20130,8 +20130,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "0aec220e7a24c5f378cb96744cdb836c03b67506ababe8dde270259e99bc56ba",
-      "created_at": "2026-12-21T22:21:47.779Z"
+      "content_hash": "8f402fe88c4390ebcbaef2b7fe309d2a45c5794d44308d79d217f7f3da90ec61",
+      "created_at": "2026-12-24T09:36:44.861Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -20199,8 +20199,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "1dcf389899183e95e6a1078d52efbaea417278f2aa4180b75afb406588731cc6",
-      "created_at": "2026-12-21T22:22:01.719Z"
+      "content_hash": "4e631acb2268f2603b2fb97057048e5e872c61a5e297c09ee19d43c563a40544",
+      "created_at": "2026-12-24T09:39:53.682Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -38450,8 +38450,8 @@
       "title": "Technical Construction Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-grpc-grpc-rust-technical-construction-intelligence-grpc-grpc-rust-core-invariant.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "efdc434d1d2eaa32c5a5cf773ea9cedfdbc9fb35f9946fe6f44a31a682045b0a",
-      "created_at": "2026-12-08T12:08:15.617Z"
+      "content_hash": "b42786bee74fb929d76f7b025044933307d1ff8edae802e0d90799e0a6767ec8",
+      "created_at": "2026-12-24T09:36:37.139Z"
     },
     "domain_intelligence-technical-construction-intelligence-grpc-grpc-rust-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-grpc-grpc-rust-learnings-core-invariants",
@@ -38459,8 +38459,8 @@
       "title": "Technical Construction Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-grpc-grpc-rust-learnings-technical-construction-intelligence-grpc-grpc-rust-lear.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "b9742f56627a0d6fd3b984d6d123261ee6bb70177c40182b6aa36988c7b7b24a",
-      "created_at": "2026-12-08T12:08:33.661Z"
+      "content_hash": "bddf65f4d71319030bd1a5c24d1ccbd3c05a010e8d224e29e5c23f23ca79e84c",
+      "created_at": "2026-12-24T09:39:43.965Z"
     },
     "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-core-invariants",

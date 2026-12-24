@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T08:01:09.831Z",
+    "lastChecked": "2026-12-24T09:36:42.928Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T08:01:09.831Z"
+    "lastVerified": "2026-12-24T09:36:42.928Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T09:09:38.678Z",
-    "lastVerified": "2026-12-24T09:09:38.678Z",
+    "lastChecked": "2026-12-24T09:39:41.436Z",
+    "lastVerified": "2026-12-24T09:39:41.436Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -905,9 +905,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-24T02:07:28.988Z",
+    "lastChecked": "2026-12-24T09:36:38.484Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-24T02:07:28.988Z"
+    "lastVerified": "2026-12-24T09:36:38.484Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -4272,5 +4272,70 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "grpc-grpc-rust": {
+    "name": "grpc/grpc-rust",
+    "officialUrl": "https://github.com/grpc/grpc-rust",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T09:36:33.843Z",
+    "lastVerified": "2026-12-24T09:36:33.843Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-grpc-grpc-rust",
+    "contentHash": "21a5c114bb325cd6252baae1f33ca9a66fc2f2f17aa54f31d9822c7247791890",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-bigscience-bloom": {
+    "name": "bigscience/bloom",
+    "officialUrl": "https://huggingface.co/bigscience/bloom",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T09:36:30.816Z",
+    "lastVerified": "2026-12-24T09:36:30.816Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-bigscience-bloom",
+    "contentHash": "495dc573a7289f8a6bae1b6cc8cf1c55db75d517cc01456b3a6dc0cf91481514",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crazycodeboy-react-native-splash-screen": {
+    "name": "react-native-splash-screen",
+    "officialUrl": "https://github.com/crazycodeboy/react-native-splash-screen",
+    "lastChecked": "2026-12-24T09:36:32.917Z",
+    "revisionIdentifier": "b616fdf9",
+    "lastVerified": "2026-12-24T09:36:32.917Z"
+  },
+  "pulumi-pulumi": {
+    "name": "pulumi/pulumi",
+    "officialUrl": "https://github.com/pulumi/pulumi",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T09:36:41.920Z",
+    "lastVerified": "2026-12-24T09:36:41.920Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "bdc7fddc82819053a3845db9a29c4e84fa16ad731b603e6d965012cdcad71c00",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tako8ki-gobang": {
+    "name": "gobang",
+    "officialUrl": "https://github.com/TaKO8Ki/gobang",
+    "lastChecked": "2026-12-24T09:36:40.376Z",
+    "revisionIdentifier": "7b1b5f7e",
+    "lastVerified": "2026-12-24T09:36:40.376Z"
   }
 }

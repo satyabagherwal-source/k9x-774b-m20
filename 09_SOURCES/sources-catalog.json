@@ -945,8 +945,8 @@
     "sourceUrl": "https://huggingface.co/bigscience/bloom",
     "sourceVersion": "hf-bigscience-bloom",
     "license": "Open-Source",
-    "contentHash": "c49ba7d6ecf85c70ae65ece764519b72de4324ce1f6d566daaa06addb170c07b",
-    "lastHarvestedAt": "2026-12-19T12:15:48.609Z",
+    "contentHash": "495dc573a7289f8a6bae1b6cc8cf1c55db75d517cc01456b3a6dc0cf91481514",
+    "lastHarvestedAt": "2026-12-24T09:39:38.092Z",
     "learningId": "learn-huggingface-bigscience-bloom"
   },
   "hf-openai-gpt-oss-20b": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "86a5f473",
+    "sourceVersion": "c2e1ee69",
     "license": "Apache-2.0",
-    "contentHash": "b8a39da462c1eb07297866698c97428c8ac5beed17f54ad067d2c6e60973adf5",
-    "lastHarvestedAt": "2026-12-23T03:11:02.342Z",
+    "contentHash": "bdc7fddc82819053a3845db9a29c4e84fa16ad731b603e6d965012cdcad71c00",
+    "lastHarvestedAt": "2026-12-24T09:36:43.903Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "05876977",
+    "sourceVersion": "40a3ac98",
     "license": "MIT",
-    "contentHash": "8f844f75617723aedb7d750ac62a40c5b4494f933db9418668cbc27c5016e14c",
-    "lastHarvestedAt": "2026-12-21T23:57:57.687Z",
+    "contentHash": "21a5c114bb325cd6252baae1f33ca9a66fc2f2f17aa54f31d9822c7247791890",
+    "lastHarvestedAt": "2026-12-24T09:36:36.143Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {

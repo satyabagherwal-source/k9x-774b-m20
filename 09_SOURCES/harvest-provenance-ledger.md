@@ -21575,3 +21575,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `862e82f7` | Multi-dimensional audit evidence | 2026-12-24T09:09:15.558Z |
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `9d934e0d` | Multi-dimensional audit evidence | 2026-12-24T09:09:32.627Z |
 | `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-24T09:09:35.482Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `40a3ac98` | Multi-dimensional audit evidence | 2026-12-24T09:36:36.143Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `c2e1ee69` | Multi-dimensional audit evidence | 2026-12-24T09:36:43.903Z |
+| `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-24T09:39:38.092Z |

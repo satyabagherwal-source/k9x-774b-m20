@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T09:09:44.551Z",
+  "last_updated": "2026-12-24T09:39:53.292Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185960,6 +185960,46 @@
       "source_repo": "slatedb-slatedb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-01E43F-panic-when-sst-metadata-sets-both-writer.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-EF41",
+      "directive_title": "Configure workspace lint to grpc's preferences",
+      "source_repo": "grpc-grpc-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EF41-configure-workspace-lint-to-grpc-s-preferences.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EMOB",
+      "directive_title": "Improve the error for object config values not nested under `value`",
+      "source_repo": "pulumi-pulumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EMOB-improve-the-error-for-object-config-values-not-nested-under-value.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-F04DD4",
+      "directive_title": "Configure workspace lint to grpc's preferences",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "grpc-grpc-rust",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F04DD4-configure-workspace-lint-to-grpc-s-prefe.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-A07C8A",
+      "directive_title": "Improve the error for object config values not nested under `value`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pulumi-pulumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A07C8A-improve-the-error-for-object-config-valu.md",
       "staged_date": "2026-12-24"
     }
   ]

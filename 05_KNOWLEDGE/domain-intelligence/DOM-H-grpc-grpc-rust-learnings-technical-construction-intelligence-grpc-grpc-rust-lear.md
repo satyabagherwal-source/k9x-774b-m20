@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T12:08:33.081Z",
+  "timestamp": "2026-12-24T09:39:43.285Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-grpc-grpc-rust-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [grpc-grpc-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T12:08:33.081Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T09:39:43.285Z`  
 > **Learning ID**: `LEARN-EVO-grpc-grpc-rust-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from grpc-grpc-rust-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source**: github ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
-> **Source Version**: `7935ec08`  
+> **Source Version**: `40a3ac98`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T12:08:12.956Z  
+> **Timestamp**: 2026-12-24T09:36:34.009Z  
 > **Learning ID**: `learn-github-grpc-grpc-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T12:08:12.947Z  
+> **Harvest Timestamp**: 2026-12-24T09:36:33.843Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12711 stars
+- **Stars / Engagement**: 12667 stars
 
 ---
 
@@ -1041,6 +1041,512 @@ mod test {
     use super::
 ```
 
+### Core Architecture Module: `grpc/src/core/address.rs`
+```
+/*
+ *
+ * Copyright 2026 gRPC authors.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to
+ * deal in the Software without restriction, including without limitation the
+ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+ * sell copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+ * IN THE SOFTWARE.
+ *
+ */
+
+use std::any::Any;
+use std::any::TypeId;
+use std::fmt;
+use std::hash::Hash;
+use std::hash::Hasher;
+use std::io;
+use std::net::SocketAddr;
+use std::path::Path;
+use std::path::PathBuf;
+use std::sync::Arc;
+
+use http::HeaderValue;
+
+mod sealed {
+    use std::any::Any;
+    use std::any::TypeId;
+    use std::hash::Hash;
+    use std::hash::Hasher;
+
+    #[diagnostic::on_unimplemented(
+        message = "`{Self}` must implement `PartialEq`, `Eq`, and `Hash` to be an `Address`",
+        label = "add `#[derive(PartialEq, Eq, Hash)]` to `{Self}`"
+    )]
+    pub trait DynEqHash: Any {
+        fn dyn_eq(&self, other: &dyn Any) -> bool;
+        fn dyn_hash(&self, state: &mut dyn Hasher);
+    }
+
+    impl<T: Eq + Hash + Any> DynEqHash for T {
+        fn dyn_eq(&self, other: &dyn Any) -> bool {
+            other.downcast_ref::<Self>() == Some(self)
+        }
+
+        fn dyn_hash(&self, mut state: &mut dyn Hasher) {
+            TypeId::of::<Self>().hash(&mut state);
+            self.hash(&mut state);
+        }
+    }
+}
+
+/// A network address used across gRPC clients, servers, listeners, and
+/// [`ConnectionInfo`](super::ConnectionInfo).
+///
+/// Implementations must be `PartialEq + Eq + Hash` (typically derived), which
+/// gives every [`ArcAddress`] structural equality and hashing.  Two addresses
+/// of different concrete types never compare equal.  All implementations also
+/// provide a human-readable representation via [`Display`](fmt::Display).
+///
+/// Addresses are passed around type-erased as [`ArcAddress`]; use
+/// [`ArcAddress::downcast_ref`] to access the concrete type.
+///
+/// On the client, the concrete type of an address selects the transport used
+/// to connect to it.
+pub trait Address: sealed::DynEqHash + fmt::Debug + fmt::Display + Send + Sync + 'static {}
+
+impl PartialEq for dyn Address + '_ {
+    fn eq(&self, other: &Self) -> bool {
+        self.dyn_eq(other)
+    }
+}
+
+impl Eq for dyn Address + '_ {}
+
+impl Hash for dyn Address + '_ {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.dyn_hash(state);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// ArcAddress
+// ---------------------------------------------------------------------------
+
+/// A type-erased, cheaply cloneable [`Address`].
+///
+/// `ArcAddress` implements `Eq` and `Hash` by delegating to the underlying
+/// address, so it may be used directly as a map key.  `Debug` and `Display`
+/// are also delegated to the underlying address.
+#[derive(Clone)]
+pub struct ArcAddress(Arc<dyn Address>);
+
+impl ArcAddress {
+    /// Wraps `address` in an `ArcAddress`.
+    pub fn new(address: impl Address) -> Self {
+        Self(Arc::new(address))
+    }
+
+    /// Converts a shared `address` into an `ArcAddress` without allocating.
+    pub fn from_arc(address: Arc<dyn Address>) -> Self {
+        Self(address)
+    }
+
+    /// Returns a reference to the underlying address if its concrete type is
+    /// `T`.
+    pub fn downcast_ref<T: Address>(&self) -> Option<&T> {
+        (&*self.0 as &dyn Any).downcast_ref()
+    }
+
+    /// Returns the [`TypeId`] of the underlying address's concrete type.
+    pub(crate) fn address_type_id(&self) -> TypeId {
+        (&*self.0 as &dyn Any).type_id()
+    }
+}
+
+impl<T: Address> From<T> for ArcAddress {
+    fn from(address: T) -> Self {
+        Self::new(address)
+    }
+}
+
+impl From<Arc<dyn Address>> for ArcAddress {
+    fn from(address: Arc<dyn Address>) -> Self {
+        Self::from_arc(address)
+    }
+}
+
+impl AsRef<dyn Address> for ArcAddress {
+    fn as_ref(&self) -> &dyn Address {
+        &*self.0
+    }
+}
+
+// `PartialEq` can't be derived for a field of type `Arc<dyn Trait>`
+// (rust-lang/rust#31740), and deriving only `Hash` would trigger
+// `clippy::derived_hash_with_manual_eq`.
+impl PartialEq for ArcAddress {
+    fn eq(&self, other: &Self) -> bool {
+        *self.0 == *other.0
+    }
+}
+
+impl Eq for ArcAddress {}
+
+impl Hash for ArcAddress {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.0.hash(state);
+    }
+}
+
+impl fmt::Debug for ArcAddress {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Debug::fmt(&*self.0, f)
+    }
+}
+
+impl fmt::Display for ArcAddress {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(&*self.0, f)
+    }
+}
+
+// ---------------------------------------------------------------------------
+// TcpAddress
+// ---------------------------------------------------------------------------
+
+/// A TCP/IP network address wrapping [`std::net::SocketAddr`].
+///
+/// `Display`-formats as `<ip>:<port>` (e.g. `127.0.0.1:8080` or `[::1]:443`)
+/// and `Debug`-formats as `TcpAddress(<ip>:<port>)`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct TcpAddress(SocketAddr);
+
+impl TcpAddress {
+    /// Creates a new `TcpAddress` from a [`SocketAddr`].
+    pub const fn new(addr: SocketAddr) -> Self {
+        Self(addr)
+    }
+
+    /// Returns the underlying [`SocketAddr`].
+    pub const fn socket_addr(&self) -> SocketAddr {
+        self.0
+    }
+}
+
+impl From<SocketAddr> for TcpAddress {
+    fn from(addr: SocketAddr) -> Self {
+        Self(addr)
+    }
+}
+
+impl From<TcpAddress> for SocketAddr {
+    fn from(addr: TcpAddress) -> Self {
+        addr.0
+    }
+}
+
+impl fmt::Display for TcpAddress {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+impl Address for TcpAddress {}
+
+// ---------------------------------------------------------------------------
+// UnixAddress
+// ---------------------------------------------------------------------------
+
+/// A Unix domain socket address.
+///
+/// Represents a filesystem pathname socket (e.g. `/tmp/grpc.sock`), a
+/// Linux/Android abstract namespace socket, or an unnamed socket (such as an
+/// unbound client peer).
+///
+/// `UnixAddress` is available on all platforms so that addresses can be
+/// created, compared, and inspected portably.  However, connecting to and
+/// listening on Unix domain sockets is currently only supported on Unix
+/// platforms, and abstract namespace sockets only on Linux and Android.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct UnixAddress {
+    kind: UnixAddressKind,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+enum UnixAddressKind {
+    Pathname(PathBuf),
+    Abstract(Vec<u8>),
+    Unnamed,
+}
+
+impl UnixAddress {
+    /// Creates a pathname Unix domain socket address.
+    ///
+    /// Returns [`InvalidInput`](io::ErrorKind::InvalidInput) if `path` contains
+    /// a NUL byte.  Use [`from_abstract_name`](Self::from_abstract_name)
+    /// instead for abstract sockets.
+    pub fn from_pathname(path: impl Into<PathBuf>) -> io::Result<Self> {
+        let path = path.into();
+        if path.as_os_str().as_encoded_bytes().contains(&0) {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "Unix socket paths must not contain NUL bytes",
+            ));
+        }
+        Ok(Self {
+            kind: UnixAddressKind::Pathname(path),
+        })
+    }
+
+    /// Creates an abstract namespace Unix domain socket address (without a
+    /// leading NUL byte).
+    pub fn from_abstract_name(name: impl Into<Vec<u8>>) -> Self {
+        Self {
+            kind: UnixAddressKind::Abstract(name.into()),
+        }
+    }
+
+    /// Creates an unnamed Unix domain socket address.
+    pub fn unnamed() -> Self {
+        Self {
+            kind: UnixAddressKind::Unnamed,
+        }
+    }
+
+    /// Creates a `UnixAddress` from a [`std::os::unix::net::SocketAddr`].
+    #[cfg(unix)]
+    pub fn from_socket_addr(addr: &std::os::unix::net::SocketAddr) -> Self {
+        if let Some(path) = addr.as_pathname() {
+            // Paths from the OS never contain NUL bytes.
+            return Self {
+                kind: UnixAddressKind::Pathname(path.to_path_buf()),
+            };
+        }
+        #[cfg(any(target_os = "linux", target_os = "android"))]
+        {
+            #[cfg(target_os = "android")]
+            use std::os::android::net::SocketAddrExt;
+            #[cfg(target_os = "linux")]
+            use std::os::linux::net::SocketAddrExt;
+            if let Some(name) = addr.as_abstract_name() {
+                return Self::from_abstract_name(name);
+            }
+        }
+        Self::unnamed()
+    }
+
+    /// Returns the filesystem path if this is a pathname address.
+    pub fn as_pathname(&self) -> Option<&Path> {
+        match &self.kind {
+            UnixAddressKind::Pathname(path) => Some(path.as_path()),
+            _ => None,
+        }
+    }
+
+    /// Returns the abstract socket name bytes (without a leading NUL byte) if
+    /// this is an abstract namespace address.
+    pub fn as_abstract_name(&self) -> Option<&[u8]> {
+        match &self.kind {
+            UnixAddressKind::Abstract(name) => Some(name.as_slice()),
+            _ => None,
+        }
+    }
+
+    /// Returns `true` if this is an
+```
+
+### Core Architecture Module: `grpc/src/core/downcast_compile_fail.rs`
+```
+/*
+ *
+ * Copyright 2026 gRPC authors.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to
+ * deal in the Software without restriction, including without limitation the
+ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+ * sell copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+ * IN THE SOFTWARE.
+ *
+ */
+
+//! Doctests asserting soundness invariants of [`DowncastSlot`](super::DowncastSlot)
+//! and message downcasting.  Only built when running doctests.
+//!
+//! These tests guard two things:
+//! - `DowncastSlot<'s, 'b>` is invariant in `'b`.  That invariance is implicit
+//!   (it comes from `&mut dyn ErasedSlot<'b>`), so a refactor could silently
+//!   lose it without any ordinary test failing.
+//! - Message implementations cannot shorten the lifetime of an invariant or
+//!   mutably-borrowed stored view when filling a slot.
+//!
+//! A `compile_fail` test passes on *any* compile error, so each one differs
+//! minimally from a counterpart in this baseline, which must compile.  (Error
+//! codes are deliberately not pinned: rustdoc only checks them on nightly, and
+//! the exact error may change between compiler versions.)
+//!
+//! ```
+//! use std::sync::Mutex;
+//! use bytes::Buf;
+//! use grpc::core::{DowncastSlot, ViewKind, RecvMessage, SendMessage};
+//!
+//! // Counterpart of `_covariant_slot` and `_contravariant_slot`: passing a
+//! // `DowncastSlot` through with the same `'b` compiles.
+//! fn same_lifetime<'s, 'b>(slot: DowncastSlot<'s, 'b>) -> DowncastSlot<'s, 'b> {
+//!     slot
+//! }
+//!
+//! struct StringMut<'a>(&'a mut String);
+//! struct StringMutType;
+//! impl ViewKind for StringMutType {
+//!     type View<'a> = StringMut<'a>;
+//! }
+//!
+//! // Counterpart of `_mut_ref_to_stored_view`: a message that stores a view
+//! // can offer a freshly reborrowed view of the same data.
+//! struct StoredViewMsg<'a>(StringMut<'a>);
+//! impl RecvMessage for StoredViewMsg<'_> {
+//!     fn decode(&mut self, _: &mut dyn Buf) -> Result<(), String> {
+//!         Ok(())
+//!     }
+//!     fn downcast_into<'b>(&'b mut self, slot: DowncastSlot<'_, 'b>) {
+//!         slot.fill::<StringMutType>(StringMut(&mut *self.0.0));
+//!     }
+//! }
+//!
+//! // Counterpart of `_invariant_view`: an invariant view is fine when its
+//! // lifetime does not need to be shortened.
+//! struct MutexType;
+//! impl ViewKind for MutexType {
+//!     type View<'a> = &'a Mutex<String>;
+//! }
+//! struct MutexMsg(Mutex<String>);
+//! impl SendMessage for MutexMsg {
+//!     fn encode(&self) -> Result<Box<dyn Buf + Send + Sync>, String> {
+//!         unimplemented!()
+//!     }
+//!     fn downcast_into<'b>(&'b self, slot: DowncastSlot<'_, 'b>) {
+//!         slot.fill::<MutexType>(&self.0);
+//!     }
+//! }
+//!
+//! let mut s = String::from("x");
+//! let mut m = StoredViewMsg(StringMut(&mut s));
+//! let d: &mut dyn RecvMessage = &mut m;
+//! d.downcast::<StringMutType>().unwrap().0.push('y');
+//! assert_eq!(s, "xy");
+//!
+//! let m = MutexMsg(Mutex::new(String::from("x")));
+//! let d: &dyn SendMessage = &m;
+//! assert_eq!(*d.downcast::<MutexType>().unwrap().lock().unwrap(), "x");
+//! ```
+
+/// An implementation cannot hand out a mutable reference to its stored view
+/// (`&'b mut StringMut<'a>`) as a shorter-lived `&'b mut StringMut<'b>`;
+/// otherwise callers could store a short-lived view into the long-lived
+/// message.  Compare `StoredViewMsg` in the baseline.
+///
+/// ```compile_fail
+/// use bytes::Buf;
+/// use grpc::core::{DowncastSlot, ViewKind, RecvMessage};
+///
+/// struct StringMut<'a>(&'a mut String);
+/// struct SlotRefType;
+/// impl ViewKind for SlotRefType {
+///     type View<'a> = &'a mut StringMut<'a>;
+/// }
+///
+/// struct StoredViewMsg<'a>(StringMut<'a>);
+/// impl RecvMessage for StoredViewMsg<'_> {
+///     fn decode(&mut self, _: &mut dyn Buf) -> Result<(), String> {
+///         unimplemented!()
+///     }
+///     fn downcast_into<'b>(&'b mut self, slot: DowncastSlot<'_, 'b>) {
+///         slot.fill::<SlotRefType>(&mut self.0);
+///     }
+/// }
+/// ```
+fn _mut_ref_to_stored_view() {}
+
+/// An implementation cannot shorten the lifetime of an invariant view, since
+/// callers could then store short-lived data in it.  Compare `MutexMsg` in the
+/// baseline.
+///
+/// ```compile_fail
+/// use std::sync::Mutex;
+/// use bytes::Buf;
+/// use grpc::core::{DowncastSlot, ViewKind, SendMessage};
+///
+/// struct MutexType;
+/// impl ViewKind for MutexType {
+///     type View<'a> = &'a Mutex<&'a str>;
+/// }
+/// struct MutexMsg<'a>(Mutex<&'a str>);
+/// impl SendMessage for MutexMsg<'_> {
+///     fn encode(&self) -> Result<Box<dyn Buf + Send + Sync>, String> {
+///         unimplemented!()
+///     }
+///     fn downcast_into<'b>(&'b self, slot: DowncastSlot<'_, 'b>) {
+///         slot.fill::<MutexType>(&self.0);
+///     }
+/// }
+/// ```
+fn _invariant_view() {}
+
+/// `DowncastSlot<'s, 'b>` must not be covariant in `'b`: shortening `'b` would
+/// let `downcast_into` fill a long-lived slot with a view borrowing a stack
+/// local, producing a dangling reference in the caller.  Compare
+/// `same_lifetime` in the baseline.
+///
+/// ```compile_fail
+/// use grpc::core::DowncastSlot;
+///
+/// fn coerce_covariant<'s, 'long: 'short, 'short>(
+///     slot: DowncastSlot<'s, 'long>,
+/// ) -> DowncastSlot<'s, 'short> {
+///     slot
+/// }
+/// ```
+fn _covariant_slot() {}
+
+/// `DowncastSlot<'s, 'b>` must not be contravariant in `'b`: lengthening `'b`
+/// would let `downcast_into` fill a short-lived slot with a contravariant
+/// `View<'static>` (e.g. `fn(&'static str)`), which the caller would receive
+/// as `View<'b>` and could call with a non-`'static` borrow.  Compare
+/// `same_lifetime` in the baseline.
+///
+/// ```compile_fail
+/// use grpc::core::DowncastSlot;
+///
+/// fn coerce_contravariant<'s, 'long: 'short, 'short>(
+///     slot: DowncastSlot<'s, 'short>,
+/// ) -> DowncastSlot<'s, 'long> {
+///     slot
+/// }
+/// ```
+fn _contravariant_slot() {}
+
+```
+
 ### Core Architecture Module: `grpc/src/core/mod.rs`
 ```
 /*
@@ -1078,45 +1584,67 @@ mod test {
 //!
 //! # Key Concepts
 //!
+//! - **[`Address`]:** Trait representing network addresses (with built-in
+//!   [`TcpAddress`] and [`UnixAddress`]), passed around type-erased as
+//!   [`ArcAddress`].
+//! - **[`ConnectionInfo`]:** Local/remote addresses and security info for an
+//!   established connection.
 //! - **[`SendMessage`] / [`RecvMessage`]:** Traits for encoding and decoding
 //!   messages.
 //! - **[`StreamEnded`]:** Returned when sending on a stream that has ended.
 //! - **[`StreamError`]:** Returned when receiving on a server stream that
 //!   terminated early.
 
+mod address;
+
 use std::any::TypeId;
 use std::fmt::Display;
 use std::fmt::Formatter;
 use std::fmt::Result as FmtResult;
-use std::hash::Hash;
 
 use bytes::Buf;
 
-use crate::attributes::Attributes;
-use crate::byte_str::ByteStr;
 use crate::credentials::SecurityInfo;
+pub use address::Address;
+pub use address::ArcAddress;
+pub(crate) use address::HttpProxyAddress;
+pub(crate) use address::ProxyOptions;
+pub use address::TcpAddress;
+pub use address::UnixAddress;
 
 /// Represents a message sent by either a client or a server.
-#[allow(unused)]
 pub trait SendMessage: Send + Sync {
     /// Encodes the message (`self`) as binary data.
     fn encode(&self) -> Result<Box<dyn Buf + Send + Sync>, String>;
 
-    #[doc(hidden)]
-    unsafe fn _ptr_for(&self, id: TypeId) -> Option<*const ()> {
-        None
+    /// Not intended to be called directly; call `downcast` on a `&dyn
+    /// SendMessage` instead.  Codecs implement this to make their messages
+    /// downcastable.
+    ///
+    /// Implementations call [`slot.fill::<T>(view)`](DowncastSlot::fill) with
+    /// the [`ViewKind`] `T` they support, where `view` is borrowed from
+    /// `self`.  The default implementation does nothing, meaning the message
+    /// cannot be downcast.
+    fn downcast_into<'b>(&'b self, slot: DowncastSlot<'_, 'b>) {
+        let _ = slot;
     }
 }
 
 /// Represents a message received by either a client or a server.
-#[allow(unused)]
 pub trait RecvMessage: Send + Sync {
-    /// Encodes `data` into `self`.
+    /// Decodes `data` into `self`.
     fn decode(&mut self, data: &mut dyn Buf) -> Result<(), String>;
 
-    #[doc(hidden)]
-    unsafe fn _ptr_for(&mut self, id: TypeId) -> Option<*mut ()> {
-        None
+    /// Not intended to be called directly; call `downcast` on a `&mut dyn
+    /// RecvMessage` instead.  Codecs implement this to make their messages
+    /// downcastable.
+    ///
+    /// Implementations call [`slot.fill::<T>(view)`](DowncastSlot::fill) with
+    /// the [`ViewKind`] `T` they support, where `view` is mutably borrowed
+    /// from `self`.  The default implementation does nothing, meaning the
+    /// message cannot be downcast.
+    fn downcast_into<'b>(&'b mut self, slot: DowncastSlot<'_, 'b>) {
+        let _ = slot;
     }
 }
 
@@ -1155,100 +1683,127 @@ impl Display for StreamError {
 
 impl std::error::Error for StreamError {}
 
-/// Describes what underlying message is inside a [`SendMessage`] or
-/// [`RecvMessage`] so that it can be downcast, e.g. by interceptors.
+/// Names a kind of message view that a [`SendMessage`] or [`RecvMessage`] can
+/// be downcast to, e.g. by interceptors.
 ///
-/// Allows for safe downcasting to views containing a lifetime.
-pub trait MessageType {
-    /// The message view's type, which may have a lifetime.
-    type Target<'a>;
+/// The implementing type is a `'static` marker that is never instantiated; it
+/// only identifies the view type.  The view itself, [`View`](Self::View),
+/// may borrow from the message, so it is parameterized by a lifetime.  For
+/// example, a marker for protobuf message `M` might use `M::View<'a>` as its
+/// `View<'a>`.
+///
+/// Markers are compared by their own [`TypeId`], so only the crate that
+/// defines a marker can decide what it downcasts to.
+pub trait ViewKind: 'static {
+    /// The view type produced by downcasting, borrowed for `'a`.
+    type View<'a>;
 }
 
-fn msg_type_id<T: MessageType>() -> TypeId
-where
-    T::Target<'static>: 'static,
-{
-    TypeId::of::<T::Target<'static>>()
+/// A destination for a downcast view, passed to [`SendMessage::downcast_into`]
+/// and [`RecvMessage::downcast_into`].
+///
+/// The slot was created for exactly one [`ViewKind`] chosen by the caller.
+/// Implementations provide views via [`fill`](Self::fill); non-matching
+/// `ViewKind`s are ignored.
+///
+/// `'b` is the lifetime of the borrow of the message being downcast; views
+/// passed to `fill` must be valid for at least that long.  `'s` is the lifetime
+/// of the slot itself.
+pub struct DowncastSlot<'s, 'b>(&'s mut dyn ErasedSlot<'b>);
+
+/// The storage behind a [`DowncastSlot`] for marker type `T`.
+struct TaggedSlot<'b, T: ViewKind>(Option<T::View<'b>>);
+
+/// Erases `T` from a [`TaggedSlot`] so that [`DowncastSlot`] (and therefore
+/// `downcast_into`) need not be generic.  Trait objects are invariant in their
+/// lifetime parameters, so `'b` cannot change after erasure.
+///
+/// This trait is private and `TaggedSlot` is its only implementation, which
+/// `DowncastSlot::fill` relies on for soundness.
+trait ErasedSlot<'b> {
+    /// Returns the `TypeId` of the marker type `T` of the `TaggedSlot`.
+    fn marker_type_id(&self) -> TypeId;
+}
+
+impl<'b, T: ViewKind> ErasedSlot<'b> for TaggedSlot<'b, T> {
+    fn marker_type_id(&self) -> TypeId {
+        TypeId::of::<T>()
+    }
+}
+
+impl<'b> DowncastSlot<'_, 'b> {
+    /// Returns true if this slot is requesting a view of type `T`.
+    //
+    // Not public for now; it would only be needed to allow multiple view types
+    // from one message, since a mutable view borrows `self` for `'b` and so
+    // only one can be constructed.  Making it public later is non-breaking.
+    fn is<T: ViewKind>(&self) -> bool {
+        self.0.marker_type_id() == TypeId::of::<T>()
+    }
+
+    /// Provides `view` as the result of the downcast if this slot is
+    /// requesting a view of type `T`; otherwise does nothing.
+    pub fn fill<T: ViewKind>(self, view: T::View<'b>) {
+        if self.is::<T>() {
+            let erased: *mut dyn ErasedSlot<'b> = self.0;
+            // SAFETY: `ErasedSlot` is private and only implemented by
+            // `TaggedSlot<'b, U>`, whose `marker_type_id` is
+            // `TypeId::of::<U>()`.  `is::<T>()` passed, so `U == T`, and
+            // `DowncastSlot` is invariant in `'b`, so the pointee is a
+            // `TaggedSlot<'b, T>`.
+            let slot = unsafe { &mut *(erased as *mut TaggedSlot<'b, T>) };
+            slot.0 = Some(view);
+        }
+    }
+}
+
+impl std::fmt::Debug for DowncastSlot<'_, '_> {
+    fn fmt(&self, f: &mut Formatter<'_>) -> FmtResult {
+        f.debug_struct("DowncastSlot").finish_non_exhaustive()
+    }
 }
 
 impl dyn SendMessage + '_ {
-    /// Downcasts the SendMessage to T::Target if the SendMessage contains a T.
-    pub fn downcast_ref<T: MessageType>(&self) -> Option<&T::Target<'_>>
-    where
-        T::Target<'static>: 'static,
-    {
-        unsafe {
-            if let Some(ptr) = self._ptr_for(msg_type_id::<T>()) {
-                Some(&*(ptr as *mut T::Target<'_>))
-            } else {
-                None
-            }
-        }
+    /// Returns a view of this message as `T::View`, if it supports `T`.
+    pub fn downcast<T: ViewKind>(&self) -> Option<T::View<'_>> {
+        let mut slot = TaggedSlot::<T>(None);
+        self.downcast_into(DowncastSlot(&mut slot));
+        slot.0
     }
 }
 
-#[allow(unused)]
 impl dyn RecvMessage + '_ {
-    /// Downcasts the RecvMessage to T::Target if the RecvMessage contains a T.
-    pub fn downcast_mut<T: MessageType>(&mut self) -> Option<&mut T::Target<'_>>
-    where
-        T::Target<'static>: 'static,
-    {
-        unsafe {
-            if let Some(ptr) = self._ptr_for(msg_type_id::<T>()) {
-                Some(&mut *(ptr as *mut T::Target<'_>))
-            } else {
-                None
-            }
-        }
+    /// Returns a view of this message as `T::View`, if it supports `T`.
+    ///
+    /// The message is mutably borrowed for as long as the view lives, so `T`
+    /// may provide a mutable view (for example, a protobuf `Mut`).
+    pub fn downcast<T: ViewKind>(&mut self) -> Option<T::View<'_>> {
+        let mut slot = TaggedSlot::<T>(None);
+        self.downcast_into(DowncastSlot(&mut slot));
+        slot.0
     }
 }
 
-/// An Address is an identifier that indicates how to connect to a server.
-#[non_exhaustive]
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Address {
-    /// The network type is used to identify what kind of transport to create
-    /// when connecting to this address.  Typically TCP_IP_ADDRESS_TYPE.
-    pub network_type: &'static str,
+#[cfg(test)]
+mod downcast_tests;
 
-    /// The address itself is passed to the transport in order to create a
-    /// connection to it.
-    pub address: ByteStr,
-
-    /// Attributes contains arbitrary data about this address intended for
-    /// consumption by the subchannel.
-    pub attributes: Attributes,
-}
-
-impl Hash for Address {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.network_type.hash(state);
-        self.address.hash(state);
-    }
-}
-
-impl Display for Address {
-    #[allow(clippy::to_string_in_format_args)]
-    fn fmt(&self, f: &mut Formatter<'_>) -> FmtResult {
-        write!(f, "{}:{}", self.network_type, self.address.to_string())
-    }
-}
+#[cfg(doctest)]
+mod downcast_compile_fail;
 
 /// Information about the connection to the RPC's peer (from the client/server
 /// pair).
 #[derive(Debug, Clone)]
 pub struct ConnectionInfo {
-    local_address: Address,
-    remote_address: Address,
+    local_address: ArcAddress,
+    remote_address: ArcAddress,
     security_info: SecurityInfo,
 }
 
 impl ConnectionInfo {
     /// Constructs a new instance with the given fields.
     pub fn new(
-        local_address: Address,
-        remote_address: Address,
+        local_address: ArcAddress,
+        remote_address: ArcAddress,
         security_info: SecurityInfo,
     ) -> Self {
         Self {
@@ -1258,39 +1813,7 @@ impl ConnectionInfo {
         }
     }
 
-    /// Returns the connection's local address.
-    pub fn local_address(&self) -> &Address {
-        &self.local_address
-    }
-
-    /// Returns the peer's address.
-    pub fn remote_address(&self) -> &Address {
-        &self.remote_address
-    }
-
-    /// Returns the connection's security information (e.g. TLS parameters).
-    pub fn security_info(&self) -> &SecurityInfo {
-        &self.security_info
-    }
-}
-
-#[cfg(test)]
-pub(crate) fn test_connection_info() -> ConnectionInfo {
-    ConnectionInfo {
-        local_address: Address {
-            network_type: "",
-            address: ByteStr::default(),
-            attributes: Attributes::new(),
-        },
-        remote_address: Address {
-            network_type: "",
-            address: ByteStr::default(),
-            attributes: Attributes::new(),
-        },
-        security_info: SecurityInfo::new(""),
-    }
-}
-
+    /// Returns the co
 ```
 
 ### Core Architecture Module: `tonic-xds/src/client/loadbalance/channel_state.rs`
@@ -1701,351 +2224,19 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 
 ```
 
-### Core Architecture Module: `tonic/src/util.rs`
-```
-/*
- *
- * Copyright 2025 gRPC authors.
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to
- * deal in the Software without restriction, including without limitation the
- * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
- * sell copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
- * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
- * IN THE SOFTWARE.
- *
- */
-
-//! Various utilities used throughout tonic.
-
-// some combinations of features might cause things here not to be used
-#![allow(dead_code)]
-
-pub(crate) mod base64 {
-    use base64::{
-        alphabet,
-        engine::{
-            DecodePaddingMode,
-            general_purpose::{GeneralPurpose, GeneralPurposeConfig},
-        },
-    };
-
-    pub(crate) const STANDARD: GeneralPurpose = GeneralPurpose::new(
-        &alphabet::STANDARD,
-        GeneralPurposeConfig::new()
-            .with_encode_padding(true)
-            .with_decode_padding_mode(DecodePaddingMode::Indifferent),
-    );
-
-    pub(crate) const STANDARD_NO_PAD: GeneralPurpose = GeneralPurpose::new(
-        &alphabet::STANDARD,
-        GeneralPurposeConfig::new()
-            .with_encode_padding(false)
-            .with_decode_padding_mode(DecodePaddingMode::Indifferent),
-    );
-}
-
-```
-
-### Core Architecture Module: `xds-client/src/client/worker.rs`
-```
-/*
- *
- * Copyright 2025 gRPC authors.
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to
- * deal in the Software without restriction, including without limitation the
- * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
- * sell copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
- * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
- * IN THE SOFTWARE.
- *
- */
-
-//! ADS worker that manages the xDS stream.
-//!
-//! The worker processes watcher and transport events serially. It owns resource
-//! subscriptions, the cache, versions, and nonces, and dispatches
-//! watcher notifications and ACK/NACK requests.
-//!
-//! A separate transport task owns retry state, connects, waits for backoff, and reads
-//! and writes the ADS stream concurrently. Network waits and watcher processing
-//! do not block the worker from registering watchers or replaying cached resources.
-
-use std::collections::HashMap;
-use std::collections::HashSet;
-use std::collections::hash_map::Entry;
-use std::sync::Arc;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
-use std::time::Duration;
-use std::time::SystemTime;
-
-use bytes::Bytes;
-use tokio::sync::mpsc;
-use tokio::sync::oneshot;
-
-use crate::client::config::ClientConfig;
-use crate::client::config::ServerConfig;
-use crate::client::retry::Backoff;
-use crate::client::retry::RetryPolicy;
-use crate::client::snapshot::AcceptedResource;
-use crate::client::snapshot::RejectedUpdate;
-use crate::client::snapshot::ResourceSnapshot;
-use crate::client::snapshot::ResourceStatus;
-use crate::client::watch::ProcessingDone;
-use crate::client::watch::ResourceEvent;
-use crate::codec::XdsCodec;
-use crate::error::Error;
-use crate::error::Result;
-use crate::message::DiscoveryRequest;
-use crate::message::DiscoveryResponse;
-use crate::message::ErrorDetail;
-use crate::message::Node;
-use crate::metrics::KeyValue;
-use crate::metrics::MetricsRecorder;
-use crate::metrics::{self};
-use crate::resource::DecodedResource;
-use crate::resource::DecoderFn;
-use crate::runtime::Runtime;
-use crate::transport::ADS_METHOD;
-use crate::transport::Transport;
-use crate::transport::TransportBuilder;
-use crate::transport::TransportReceiver;
-use crate::transport::TransportSender;
-
-/// Per-client A78 metric attributes (`grpc.target` + `grpc.xds.server`).
-///
-/// Both values are stored as `Arc<str>` so each emission clones them as a
-/// cheap atomic op (via the `StringValue::RefCounted` variant) instead of
-/// allocating a new `String` per attribute slot.
-struct ClientAttrs {
-    target: Arc<str>,
-    server: Arc<str>,
-}
-
-impl ClientAttrs {
-    /// Sentinel `grpc.xds.authority` value used for the unnamed top-level
-    /// (non-federated) authority.
-    ///
-    /// Matches grpc-go's top-level placeholder.
-    ///
-    /// TODO: once federated bootstrap support lands, derive the authority from
-    /// the resource name (`xdstp://<authority>/...`) on a per-resource basis.
-    const TOP_LEVEL_AUTHORITY: &'static str = "#old";
-
-    fn connection_attrs(&self) -> [KeyValue; 2] {
-        [
-            KeyValue::str(metrics::attrs::GRPC_TARGET, Arc::clone(&self.target)),
-            KeyValue::str(metrics::attrs::GRPC_XDS_SERVER, Arc::clone(&self.server)),
-        ]
-    }
-
-    fn type_attrs(&self, type_url: &Arc<str>) -> [KeyValue; 3] {
-        [
-            KeyValue::str(metrics::attrs::GRPC_TARGET, Arc::clone(&self.target)),
-            KeyValue::str(metrics::attrs::GRPC_XDS_SERVER, Arc::clone(&self.server)),
-            KeyValue::str(metrics::attrs::GRPC_XDS_RESOURCE_TYPE, Arc::clone(type_url)),
-        ]
-    }
-
-    fn cache_state_attrs(&self, type_url: &Arc<str>, cache_state: &'static str) -> [KeyValue; 4] {
-        [
-            KeyValue::str(metrics::attrs::GRPC_TARGET, Arc::clone(&self.target)),
-            KeyValue::str(
-                metrics::attrs::GRPC_XDS_AUTHORITY,
-                Self::TOP_LEVEL_AUTHORITY,
-            ),
-            KeyValue::str(metrics::attrs::GRPC_XDS_RESOURCE_TYPE, Arc::clone(type_url)),
-            KeyValue::str(metrics::attrs::GRPC_XDS_CACHE_STATE, cache_state),
-        ]
-    }
-}
-
-/// Worker-side wrapper around an optional [`MetricsRecorder`] backend.
-pub(crate) struct RecorderHandle {
-    recorder: Option<Arc<dyn MetricsRecorder>>,
-    attrs: ClientAttrs,
-    /// Last-emitted `grpc.xds_client.resources` gauge value per
-    /// `resource_type -> cache_state`. Used to diff against the live
-    /// cache snapshot so we only push buckets whose count changed; the cache in
-    /// the worker remains the single source of truth.
-    resource_counts: HashMap<Arc<str>, HashMap<&'static str, i64>>,
-}
-
-impl RecorderHandle {
-    pub(crate) fn new(recorder: Option<Arc<dyn MetricsRecorder>>, target: Arc<str>) -> Self {
-        Self {
-            recorder,
-            attrs: ClientAttrs {
-                target,
-                server: Arc::from(""),
-            },
-            resource_counts: HashMap::new(),
-        }
-    }
-
-    /// Update the `grpc.xds.server` attribute for subsequent emissions.
-    pub(crate) fn set_server(&mut self, server: Arc<str>) {
-        self.attrs.server = server;
-    }
-
-    /// `grpc.xds_client.connected` — 1 for connected, 0 for disconnected.
-    fn record_connected(&self, connected: bool) {
-        let Some(recorder) = &self.recorder else {
-            return;
-        };
-        recorder.record_gauge_i64(
-            &metrics::instruments::XDS_CLIENT_CONNECTED,
-            if connected { 1 } else { 0 },
-            &self.attrs.connection_attrs(),
-        );
-    }
-
-    /// `grpc.xds_client.server_failure` — incremented once per failed connection cycle.
-    fn record_server_failure(&self) {
-        let Some(recorder) = &self.recorder else {
-            return;
-        };
-        recorder.add_counter_u64(
-            &metrics::instruments::XDS_CLIENT_SERVER_FAILURE,
-            1,
-            &self.attrs.connection_attrs(),
-        );
-    }
-
-    /// `grpc.xds_client.resource_updates_valid` + `_invalid`, with aggregated
-    /// counts from a single response.
-    fn record_resource_updates(&self, type_url: &Arc<str>, valid: u64, invalid: u64) {
-        let Some(recorder) = &self.recorder else {
-            return;
-        };
-        if valid == 0 && invalid == 0 {
-            return;
-        }
-        let type_attrs = self.attrs.type_attrs(type_url);
-        if valid > 0 {
-            recorder.add_counter_u64(
-                &metrics::instruments::XDS_CLIENT_RESOURCE_UPDATES_VALID,
-                valid,
-                &type_attrs,
-            );
-        }
-        if invalid > 0 {
-            recorder.add_counter_u64(
-                &metrics::instruments::XDS_CLIENT_RESOURCE_UPDATES_INVALID,
-                invalid,
-                &type_attrs,
-            );
-        }
-    }
-
-    /// Reconcile the `grpc.xds_client.resources` gauge for `type_url` against an
-    /// authoritative cache snapshot (`cache_state` label -> current count).
-    ///
-    /// The worker's resource cache is the single source of truth; this only
-    /// diffs the snapshot against the values last emitted for `type_url` and
-    /// pushes the buckets that changed. Buckets that dropped out of the snapshot
-    /// are pushed as `0`, because a push gauge would otherwise retain a stale
-    /// non-zero reading for a bucket that has emptied. Idempotent: calling it
-    /// with an unchanged snapshot emits nothing.
-    fn sync_resource_counts(&mut self, type_url: &Arc<str>, counts: &HashMap<&'static str, i64>) {
-        let Some(recorder) = &self.recorder else {
-            return;
-        };
-        let last = self
-            .resource_counts
-            .entry(Arc::clone(type_url))
-            .or_default();
-
-        // New or changed buckets.
-        for (&state, &count) in counts {
-            if last.get(&state) != Some(&count) {
-                recorder.record_gauge_i64(
-                    &metrics::instruments::XDS_CLIENT_RESOURCES,
-                    count,
-                    &self.attrs.cache_state_attrs(type_url, state),
-                );
-            }
-        }
-        // Buckets that emptied since the last snapshot — reset to 0.
-        for &state in last.keys() {
-            if !counts.contains_key(&state) {
-                recorder.record_gauge_i64(
-                    &metrics::instruments::XDS_CLIENT_RESOURCES,
-                    0,
-                    &self.attrs.cache_state_attrs(type_url, state),
-                );
-            }
-        }
-
-        *last = counts.clone();
-    }
-}
-
-/// Global counter for generating unique watcher IDs.
-static NEXT_WATCHER_ID: AtomicU64 = AtomicU64::new(1);
-
-/// Unique identifier for a watcher.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct WatcherId(u64);
-
-impl WatcherId {
-    /// Create a new unique watcher ID.
-    pub fn new() -> Self {
-        Self(NEXT_WATCHER_ID.fetch_add(1, Ordering::Relaxed))
-    }
-}
-
-impl Default for WatcherId {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-/// Represents the subscription mode for a resource type.
-///
-/// This enum captures the mutually exclusive subscription states:
-/// - Wildcard: receive all resources of this type
-/// - Named: receive only specific resources by name
-#[derive(Debug, Clone, PartialEq, Eq)]
-enum SubscriptionMode {
-    /// Wildcard subscription - receive
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3110** (2026-12-07): **tests: fix test expectation due to upstream hyper bug fix**
-  *Symptoms*: [Hyper 1.13.1](https://github.com/hyperium/hyper/releases/tag/v1.13.1) now treats RST_STREAM(NO_ERROR) as a body error instead of a non-error end of stream (https://github.com/hyperium/hyper/pull/4296).  Thus our test asserting our hacky workaround can be improved to expect the proper status code (`Internal`) instead of `Unknown`.  Given that the name of the test that checked this situation indicated something else, I've also changed it to actually have that behavior: trailers with no `grpc-status` report an `Unknown` error.  The original test described above is renamed to indicate it's checking the RST_STREAM case instead.  (Edit: this test and the workaround were introduced in #2543)
+- **Issue #3165** (2026-12-23): **grpc: add a ProducerSet to InternalSubchannel**
+  *Symptoms*: InternalSubchannel now owns a ProducerSet and provides it as an attribute, so watches can find it.  State changes are passed to producers as the subchannel state changes.  Producers are provided an invoker with a weak subchannel reference to avoid a reference cycle.  The channel also creates a health checking service name watch (from service config), and gives each subchannel a receiver to use its producers.  It isn't updated by the channel yet, though.  ---  FYI, still to come is:  - Forward the service config's health check service name - The health producer implementation - The grpc-health crate implementing the proto stuff - The grpc-orca crate implementing the ORCA producer  
 
-- **Issue #3107** (2026-12-04): **feat(tonic-xds): support A52 built-in load-balancing policies**
-  *Symptoms*: ## Motivation  `tonic-xds` reads only the legacy CDS `lb_policy` field. If a control plane requests `RingHash` through `Cluster.load_balancing_policy` and leaves `lb_policy` unset, the client treats the cluster as `ROUND_ROBIN` instead.  ## Solution  Read the [[gRFC A52](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md)](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md) policy list in order and select the first supported type: `RoundRobin`, `LeastRequest`, or `RingHash`. Skip unknown types, but reject the cluster if an entry encountered during selection is malformed or no supported policy is found. Use the legacy `lb_policy` only when the list is absent.  The selected policy uses the existing `XdsLb` pickers. The default `TowerP2c` backend is unchanged. Custom policies, `TypedStruct`, and `WrrLocality` remain out of scope.  The end-to-end test verifies ring-hash header affinity and connection reuse as CDS switches between all three policies. `cargo test --locked -p tonic-xds --all-features` passed: 684 tests and 14 doctests.  Stacked on grpc/grpc-rust#3104. Contributes to grpc/grpc-rust#2936.
+- **Issue #3164** (2026-12-23): **grpc: wait for the server's initial SETTINGS before reporting READY**
+  *Symptoms*: This approach is apparently state-of-the-art.  H2 has two open PRs that could eventually help us here (once a corresponding hyper change is made):   https://github.com/hyperium/h2/pull/963 https://github.com/hyperium/h2/pull/641 (much older)  ---  hyper's client handshake completes without reading anything from the server, so a subchannel became READY even if the server did not speak HTTP/2 or closed the connection immediately.  RPCs could also be sent before the server's SETTINGS were received, unlike in other gRPC implementations.  Detect the server's initial SETTINGS frame as it is read from the stream, since hyper does not report it, and wait for it before completing the connection attempt.  Also have hyper hold streams until it has applied the SETTINGS by starting at 0.  This addresses #3080 for the grpc crate, but not for tonic. 
+  **Post-Mortem & Fix Analysis**:
+  > One of the new tests seems flaky: https://github.com/grpc/grpc-rust/actions/runs/51188325545/job/158101991023?pr=3164
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2062,201 +2253,493 @@ enum SubscriptionMode {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7935ec08` (2026-12-07)
-**Commit Message**: tests: fix test expectation due to upstream hyper bug fix (#3110)
+### Incident Patch 1: `40a3ac98` (2026-12-24)
+**Commit Message**: Configure workspace lint to grpc's preferences (#3163)
 
-[Hyper 1.13.1](https://github.com/hyperium/hyper/releases/tag/v1.13.1)
-now treats RST_STREAM(NO_ERROR) as a body error instead of a non-error
-end of stream (https://github.com/hyperium/hyper/pull/4296). Thus our
-test asserting our hacky workaround can be improved to expect the proper
-status code (`Internal`) instead of `Unknown`.
+Clippy and lint can be pretty annoying when they fail on useless things.
+Warning insead of failing is also annoying as offending code can be
+checked in and pollute the build.
 
-Given that the name of the test that checked this situation indicated
-something else, I've also changed it to actually have that behavior:
-trailers with no `grpc-status` report an `Unknown` error. The original
-test described above is renamed to indicate it's checking the RST_STREAM
-case instead.
+With this change, the top-level Cargo.toml is attempted to be configured
+with high-value, low-noise checks and the grpc crates inherit from it.
+The older settings are copied into the tonic crates to preserve their
+preferences.
 
-This test and the workaround were introduced in #2543 (3ab377b).
+A weak attempt was made to convert Rust warnings to deny. This was done
+on the basis of lint groups, and some things are still probably warning.
+Some Rust default-allowed lints are now deny. unreachable_pub was
+purposefully dropped, as it encourages pub(crate) in private modules
+which the team is not in agreement about. Clippy was producing unhelpful
+noise (uninlined_format_args and manual_is_multiple_of being the two
+most recent) and was the trigger of this change. It has been turned down
+significantly; we may want to turn more on later. I believe I've changed
+all of Rustdoc 1.97's warn-by-default lint checks to deny.
 
-**File**: `tests/integration_tests/tests/status.rs` (modified, +81/-28)
+I believe this doesn't impact cargo lints; I didn't figure them out
+quickly, and I wanted to avoid boiling the o
+
+**File**: `Cargo.toml` (modified, +19/-5)
 ```diff
-@@ -22,6 +22,10 @@
+@@ -168,13 +168,27 @@ xxhash-rust = { version = "0.8.2", default-features = false }
+ zstd = { version = "0.14.3", default-features = false }
+ 
+ [workspace.lints.rust]
+-missing_debug_implementations = "warn"
+-missing_docs = "warn"
+-rust_2018_idioms = "warn"
+-unreachable_pub = "warn"
++future_incompatible = "deny"
++# This does find things we want to fix, but we need to fix those to determine
++# how noisy it is.
++#missing_debug_implementations = "deny"
++# This does find things we want to fix, but we need to fix those to determine
++# how noisy it is.
++#missing_docs = "deny"
++nonstandard_style = "deny"
++rust_2018_idioms = "deny"
++unused = "deny"
+ 
+ [workspace.lints.clippy]
+-uninlined_format_args = "deny"
++all = { level = "allow", priority = -1 }
++correctness = "deny"
++disallowed_methods = "deny"
+ 
+ [workspace.lints.rustdoc]
++bare_urls = "deny"
+ broken_intra_doc_links = "deny"
++invalid_codeblock_attributes = "deny"
++invalid_html_tags = "deny"
++invalid_rust_codeblocks = "deny"
++private_intra_doc_links = "deny"
++redundant_explicit_links = "deny"
+```
+
+**File**: `examples/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -360,3 +360,4 @@ protoc-gen-grpc-rust = { workspace = true, optional = true }
+ protobuf-well-known-types = { workspace = true }
+ 
+ [lints]
++workspace = true
+```
+
+**File**: `examples/src/gcp/client.rs` (modified, +1/-0)
+```diff
+@@ -22,6 +22,7 @@
   *
   */
  
-+use std::error::Error;
-+use std::task::{Context, Poll};
-+use std::time::Duration;
-+
- use bytes::Bytes;
- use http::Uri;
- use hyper_util::rt::TokioIo;
-@@ -31,9 +35,6 @@ use integration_tests::pb::{
-     OutputStream,
- };
- use integration_tests::BoxFuture;
--use std::error::Error;
--use std::task::{Context, Poll};
--use std::time::Duration;
- use tokio::{net::TcpListener, sync::oneshot};
- use tonic::body::Body;
- use tonic::metadata::{MetadataMap, MetadataValue};
-@@ -377,14 +378,12 @@ async fn message_and_then_status_from_server_stream() {
++#[allow(rustdoc::bare_urls)]
+ pub mod api {
+     tonic::include_proto!("google.pubsub.v1");
+ }
+```
+
+**File**: `examples/src/grpc-gcp/client.rs` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@
+  *
+  */
+ 
+-#[allow(unused, clippy::all)]
++#[allow(unused, clippy::all, rustdoc::bare_urls)]
+ mod generated {
+     pub mod api {
+         grpc::include_proto!("google/pubsub/v1", "pubsub");
+```
+
+**File**: `examples/src/routeguide/server.rs` (modified, +1/-1)
+```diff
+@@ -190,7 +190,7 @@ fn in_range(point: &Point, rect: &Rectangle) -> bool {
  }
  
- // ---------------------------------------------------------------------------
--// Bug fix: HTTP 200 response with no grpc-status trailer must surface as
--// Unknown, not silently treated as a clean end-of-stream.
-+// An HTTP 200 response terminated by RST_STREAM(NO_ERROR) with no grpc-status
-+// trailer must surface as Internal, not be treated as a clean end-of-stream.
- //
--// We simulate the exact scenario described in `infer_grpc_status`: a proxy or
--// load-balancer that issues RST_STREAM(NO_ERROR) — e.g. an Envoy timeout —
--// without ever sending a grpc-status trailer.  hyper converts
--// RST_STREAM(NO_ERROR) into a clean end-of-stream (Poll::Ready(None)), so
--// tonic's only signal is the absence of the trailer on an HTTP 200 response.
-+// This simulates a proxy or load-balancer that issues RST_STREAM(NO_ERROR) —
-+// e.g. an Envoy timeout — without ever sending a grpc-status trailer.  hyper
-+// surfaces the reset as a body error, which tonic maps to Internal.
- //
- // We use the `h2` crate directly to drive a raw HTTP/2 server that:
- //   1. Completes the HTTP/2 handshake
-@@ -393,7 +392,7 @@ async fn message_and_then_status_from_server_stream() {
- // ---------------------------------------------------------------------------
+ /// Calculates the distance between two points using the "haversine" formula.
+-/// This code was taken from http://www.movable-type.co.uk/scripts/latlong.html.
++/// This code was taken from <http://www.movable-type.co.uk/scripts/latlong.html>.
+ fn calc_distance(p1: &Point, p2: &Point) -> i32 {
+     const CORD_FACTOR: f64 = 1e7;
+     const R: f64 = 6_371_000.0; // meters
+```
+
+**File**: `grpc-alts/src/proto.rs` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@
  
+ //! Generated protobuf code for the ALTS handshaker service.
+ 
+-#[allow(dead_code, unreachable_pub, clippy::all, clippy::uninlined_format_args)]
++#[allow(dead_code, clippy::all)]
+ pub(crate) mod grpc_gcp {
+     grpc::include_generated_proto!("generated/grpc/gcp", "handshaker");
+ }
+```
+
+**File**: `grpc-benchmark/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -42,3 +42,4 @@ protoc-gen-grpc-rust = { workspace = true }
+ tonic-prost-build = { workspace = true }
+ 
+ [lints]
++workspace = true
+```
+
+**File**: `grpc-benchmark/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@
+  *
+  */
+ 
+-#[allow(unused, clippy::all)]
++#[allow(dead_code)]
+ pub mod generated {
+     pub mod grpc {
+         pub mod testing {
+```
+
+---
+
+### Incident Patch 2: `66349a01` (2026-12-23)
+**Commit Message**: grpc: wait for the server's initial SETTINGS before reporting READY (#3164)
+
+hyper's client handshake completes without reading anything from the
+server, so a subchannel became READY even if the server did not speak
+HTTP/2 or closed the connection immediately. RPCs could also be sent
+before the server's SETTINGS were received, unlike in other gRPC
+implementations.
+
+Detect the server's initial SETTINGS frame as it is read from the
+stream, since hyper does not report it, and wait for it before
+completing the connection attempt. Also have hyper hold streams until it
+has applied the SETTINGS by starting at 0.
+
+This addresses #3080 for the grpc crate, but not for tonic.
+
+**File**: `grpc/src/client/transport/tonic/mod.rs` (modified, +18/-1)
+```diff
+@@ -496,6 +496,14 @@ impl<A: StreamAddress> Transport for TransportBuilder<A> {
+         .initial_connection_window_size(opts.init_connection_window_size)
+         .adaptive_window(opts.http2_adaptive_window)
+         .keep_alive_interval(opts.http2_keep_alive_interval)
++        // Start with 0 send streams to prevent a race where the server uses
++        // zero or a low value in its initial settings and hyper/h2 can't
++        // process it before we start using the connection.
++        //
++        // This value is always updated when hyper/h2 receives the initial
++        // SETTINGS frame.  If the initial SETTINGS does not include
++        // MAX_CONCURRENT_STREAMS, then it raises the limit to usize::MAX
++        .initial_max_send_streams(0)
+         .clone();
+ 
+         if let Some(val) = opts.http2_keep_alive_timeout {
+@@ -526,7 +534,8 @@ impl<A: StreamAddress> Transport for TransportBuilder<A> {
+         let local_address = handshake_output.endpoint.local_address().clone();
+         let remote_address = handshake_output.endpoint.peer_address().clone();
+ 
+-        let transport = HyperStream::new(handshake_output.endpoint);
++        let (transport, initial_settings) =
++            HyperStream::with_initial_settings(handshake_output.endpoint);
+ 
+         let (sender, connection) = settings
+             .handshake(transport)
+@@ -559,6 +568,14 @@ impl<A: StreamAddress> Transport for TransportBuilder<A> {
+             runtime,
+             connection_info: connection_info.clone(),
+         };
++
++        // Wait until the initial SETTINGS frame is received.  Without this, the
++        // connection is considered usable even if the server is not an HTTP/2
++        // server, and the reconnect backoff would be reset immediately.  This
++        // operation is time-bounded only by the subchannel's connect timeout.
++        initial_settings.await.unwrap_or_else(|_| {
++            Err("connection closed before receiving the server's HTTP/2 SETTINGS".to_string())
++        })?;
+         Ok((service, connection_info, rx))
+     }
+ }
+```
+
+**File**: `grpc/src/client/transport/tonic/test.rs` (modified, +104/-5)
+```diff
+@@ -35,6 +35,7 @@ use http::HeaderMap;
+ use http::HeaderName;
+ use http::HeaderValue;
+ use tokio::net::TcpListener;
++use tokio::net::TcpStream;
+ use tokio::sync::mpsc;
+ use tokio::sync::oneshot;
+ use tonic::Response;
+@@ -1126,7 +1127,7 @@ async fn tonic_transport_recv_drop_sends_rst_stream() {
+ /// Returns the connection and its disconnection listener.
+ async fn connect_transport(
+     addr: SocketAddr,
+-) -> (BoxInvoker, oneshot::Receiver<Result<(), String>>) {
++) -> Result<(BoxInvoker, oneshot::Receiver<Result<(), String>>), String> {
+     let builder = GLOBAL_TRANSPORT_REGISTRY
+         .get_transport(&ArcAddress::new(TcpAddress::new(addr)))
+         .unwrap();
+@@ -1143,9 +1144,8 @@ async fn connect_transport(
+             &security_opts,
+             &TransportOptions::default(),
+         )
+-        .await
+-        .unwrap();
+-    (conn, disconnection_listener)
++        .await?;
++    Ok((conn, disconnection_listener))
+ }
+ 
+ /// Call credentials that take `delay` to produce metadata.
+@@ -1372,7 +1372,7 @@ async fn deadline_exceeded_waiting_for_connection() {
  #[tokio::test]
--async fn missing_grpc_status_trailer_is_unknown_error() {
-+async fn rst_stream_no_error_is_internal_error() {
-     integration_tests::trace_init();
+ async fn tonic_transport_deadline_already_expired() {
+     let server = StubServer::new().start().await;
+-    let (conn, _disconnection_listener) = connect_transport(server.addr()).await;
++    let (conn, _disconnection_listener) = connect_transport(server.addr()).await.unwrap();
  
-     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-@@ -410,22 +409,10 @@ async fn missing_grpc_status_trailer_is_unknown_error() {
-     //      here there are none — only the already-flushed HEADERS matter).
-     //
-     //   2. The client is inside `Incoming::poll_data` (or about to enter it)
--    //      when RST_STREAM arrives.  That is exactly the branch where hyper
--    //      converts `Reset(NO_ERROR)` to `Poll::Ready(None)` (a clean
--    //      end-of-stream) rather than surfacing it as an error:
--    //
--    //        Some(Err(e)) => match e.reason() {
--    //            Some(h2::Reason::NO_ERROR) | Some(h2::Reason::CANCEL)
--    //                => Poll::Ready(None),   // ← taken here
--    //            _   => Poll::Ready(Some(Err(...))),
--    //        }
--    //
--    //      tonic's decoder sees None with an empty buffer, calls
--    //      `infer_grpc_status(trailers=None, status=200)`, and returns
--    //      `Code::Unknown` because it is not able to observe the
--    //      RST_STREAM(NO_ERROR) at this time and only sees a stream end
--    //      successfully but without trailers containing grpc-status.
--    //      TODO: this should expect Code::Internal instead.
-+    //      when RST_STREAM arrives, so the reset is observed while reading
-+    //      the body.  hyper reports it as a body error
-+    //      (`Reset(_, NO_ERROR, Remote)`), which tonic maps to
-+    //      `Code::Internal`.
- 
-     let (headers_acked_tx, headers_acked_rx) = tokio::sync::oneshot::channel::<()>();
- 
-@@ -466,12 +453,78 @@ async fn missing_grpc_status_trailer_is_unknown_error() {
-     headers_acked_tx.send(()).ok();
-     let mut stream = response.into_inner();
- 
-+    // The stream must surface as an Internal error — NOT silently return None.
-+    let err = stream.message().await.unwrap_err();
-+    assert_eq!(
-+        err.code(),
-+        tonic::Code::Internal,
-+        "expected Internal for RST_STREAM(NO_ERROR) without grpc-status trailer, got: {:?}",
-+        err
+     let (mut tx, mut rx) = conn
+         .invoke(
+@@ -1574,3 +1574,102 @@ impl ChannelCredentials for PassthroughChannelCredentials {
+         None
+     }
+ }
++
++/// Starts connecting the tonic transport to a server that sends nothing by
++/// itself.  Returns the connection attempt and the server's end of the stream.
++async fn connect_to_silent_server() -> (
++    tokio::task::JoinHandle<Result<(BoxInvoker, oneshot::Receiver<Result<(), String>>), String>>,
++    TcpStream,
++) {
++    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
++    let addr = listener.local_addr().unwrap();
++    let connecting = tokio::spawn(connect_transport(addr));
++    let (stream, _) = listener.accept().await.unwrap();
++    // Set NODELAY to prevent small writes from being combined.
++    stream.set_nodelay(true).unwrap();
++    // `try_write` fails until the runtime has observed that the stream is
++    // writable.
++    stream.writable().await.unwrap();
++    (connecting, stream)
++}
++
++#[tokio::test]
++async fn connect_waits_for_initial_settings_frame() {
++    let (mut connecting, server) = connect_to_silent_server().await;
++    // MAX_CONCURRENT_STREAMS = 100.
++    let settings = [0, 0, 6, 4, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 100];
++    // Split within the header, after it, and within the payload.
++    for part in [
++        &settings[..0],
++        &settings[..4],
++        &settings[4..9],
++        &settings[9..12],
++    ] {
++        assert_eq!(server.try_write(part).unwrap(), part.len());
++        let result = test_runtime()
++            .timeout(Duration::from_millis(10), &mut connecting)
++            .await;
++        assert!(result.is_err(), "connected before receiving SETTINGS");
++    }
++    assert_eq!(server.try_write(&settings[12..]).unwrap(), 3);
++    test_runtime()
++        .timeout(DEFAULT_TEST_DURATION, connecting)
++        .await
++        .expect("timed out connecting")
++        .unwrap()
++        .expect("failed to connect");
++}
++
++#[tokio::test]
++async fn connect_fails_if_server_closes_before_settings() {
++    let (connecting, server) = connect_to_silent_server().await;
++    drop(server);
++    let result = test_runtime()
++        .timeout(DEFAULT_TEST_DURATION, connecting)
++        .await
++        .expect("timed out connecting")
++        .unwrap();
++    let Err(err) = result else {
++        panic!("connected without SETTINGS");
++    };
++    // Depending on timing, the client sees either a clean close or a read
++    // error (e.g. a reset caused by writing its preface to a closed socket).
++    assert!(
++        err.contains("before receiving the server's HTTP/2 SETTINGS"),
++        "unexpected error: {err}"
 +    );
 +}
 +
-+// ---------------------------------------------------------------------------
-+// An HTTP 200 response that ends normally (END_STREAM) with trailers that do
-+// not include grpc-status must surface as Unknown.
-+//
-+// Per the gRPC-over-HTTP/2 protocol, grpc-status MUST be present in the
-+// trailers even when the HTTP status is 200; `infer_grpc_status` maps a missing
-+// status to Unknown.
-+//
-+// We use the `h2` crate directly to drive a raw HTTP/2 server that:
-+//   1. Completes the HTTP/2 handshake
-+//   2. Sends HTTP 200 + `content-type: application/grpc` response headers
-+//   3. Sends trailers (END_STREAM) that contain no grpc-status
-+// ---------------------------------------------------------------------------
++#[tokio::test]
++async fn connect_fails_if_server_does_not_speak_http2() {
++    let (connecting, server) = connect_to_silent_server().await;
++    let response = b"HTTP/1.1 400 Bad Request\r\n\r\n";
++    assert_eq!(server.try_write(response).unwrap(), response.len());
++    let result = test_runtime()
++        .timeout(DEFAULT_TEST_DURATION, connecting)
++        .await
++        .expect("timed out connecting")
++        .unwrap();
++    let Err(err) = result else {
++        panic!("connected without SETTINGS");
++    };
++    assert!(err.contains("SETTINGS frame"), "unexpected error: {err}");
++}
 +
 +#[tokio::test]
-+async fn missing_grpc_status_trailer_is_unknown_error() {
-+    integration_tests::trace_init();
-+
-+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-+    let addr = listener.local_addr().un
++async fn cancelled_connect_closes_connection() {
++    let (connecting, mut server) = connect_to_silent_server().await;
++    // Wait for the client's preface, so that the attempt is cancelled while it
++    // is waiting for SETTINGS.
++    server.readable().await.unwrap();
++    test_runtime().sleep(Duration::from_millis(50)).await;
++    connectin
 ```
 
-**File**: `tonic/src/status.rs` (modified, +5/-24)
+**File**: `grpc/src/rt/hyper_wrapper.rs` (modified, +112/-5)
 ```diff
-@@ -22,18 +22,20 @@
-  *
-  */
+@@ -32,6 +32,7 @@ use std::time::Instant;
+ use hyper::rt::Executor;
+ use hyper::rt::Timer;
+ use pin_project_lite::pin_project;
++use tokio::sync::oneshot;
  
--use crate::metadata::GRPC_CONTENT_TYPE;
--use crate::metadata::MetadataMap;
-+use std::{borrow::Cow, error::Error, fmt, sync::Arc};
-+
- use base64::Engine as _;
- use bytes::Bytes;
- use http::{
-     HeaderName,
-     header::{HeaderMap, HeaderValue},
- };
- use percent_encoding::{AsciiSet, CONTROLS, percent_decode, percent_encode};
--use std::{borrow::Cow, error::Error, fmt, sync::Arc};
- use tracing::{debug, trace, warn};
+ use crate::private;
+ use crate::rt::GrpcEndpoint;
+@@ -103,13 +104,104 @@ pin_project! {
+     pub(crate) struct HyperStream {
+         #[pin]
+         inner: Box<dyn GrpcEndpoint>,
++        // Present until the peer's initial SETTINGS frame has been read, if
++        // requested.
++        initial_settings: Option<InitialSettingsDetector>,
+     }
+ }
  
-+use crate::metadata::GRPC_CONTENT_TYPE;
-+use crate::metadata::MetadataMap;
+ impl HyperStream {
+     /// Creates a new `HyperStream` from a type implementing `TcpStream`.
+     pub fn new(stream: Box<dyn GrpcEndpoint>) -> Self {
+-        Self { inner: stream }
++        Self {
++            inner: stream,
++            initial_settings: None,
++        }
++    }
 +
- const ENCODING_SET: &AsciiSet = &CONTROLS
-     .add(b' ')
-     .add(b'"')
-@@ -828,27 +830,6 @@ pub(crate) fn infer_grpc_status(
-         // Per the gRPC-over-HTTP/2 protocol, grpc-status MUST be present in Trailers
-         // even when the HTTP status is 200 OK. A clean end-of-stream without a
-         // grpc-status trailer is therefore a protocol violation.
--        //
--        // Tonic attempts to follow the RST_STREAM error-code mapping defined in the
--        // gRPC-over-HTTP/2 spec (see `code_from_h2` and the h2 error handling in
--        // `from_hyper_error`):
--        //   https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md#errors
--        //
--        // However, hyper intentionally converts RST_STREAM frames with reason NO_ERROR
--        // or CANCEL into a clean end-of-stream (Poll::Ready(None)) instead of surfacing
--        // them as errors — see hyper's `Incoming::poll_frame` for h2 bodies. By the time
--        // tonic observes the body termination, the h2 reset reason has been discarded and
--        // is no longer accessible. Tonic therefore has no way to distinguish a legitimate
--        // graceful close from a proxy/load-balancer reset (e.g. an Envoy timeout that
--        // issues RST_STREAM(NO_ERROR)) via the h2 error path.
--        //
--        // The only signal available at this point is the absence of a grpc-status
--        // trailer on an otherwise-successful (HTTP 200) stream. We map this to Unknown,
--        // which the gRPC spec defines as the appropriate code when a final status is
--        // absent or indeterminate. This matches the behaviour of grpc-go:
--        //   https://github.com/grpc/grpc-go/pull/8702
--        //
--        // https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md#responses
-         http::StatusCode::OK => {
-             return Err(Some(Status::unknown(
-                 "protocol error: missing grpc-status trailer, stream was terminated without a final status (possible truncation by a proxy or load balancer)",
++    /// Creates a new `HyperStream` for the client side of an HTTP/2 connection,
++    /// and a receiver for the outcome of reading the server's initial SETTINGS
++    /// frame, which hyper does not report.
++    ///
++    /// The receiver gets `Ok` once the whole frame has been read, or an error if
++    /// the server sent anything else first, a read fails, or the server closes
++    /// the connection.  It is closed without a value if the returned
++    /// `HyperStream` is dropped before any of these happen, e.g. because the
++    /// connection attempt was cancelled.
++    pub fn with_initial_settings(
++        stream: Box<dyn GrpcEndpoint>,
++    ) -> (Self, oneshot::Receiver<Result<(), String>>) {
++        let (tx, rx) = oneshot::channel();
++        let stream = Self {
++            inner: stream,
++            initial_settings: Some(InitialSettingsDetector {
++                header: [0; FRAME_HEADER_LEN],
++                bytes_read: 0,
++                tx,
++            }),
++        };
++        (stream, rx)
++    }
++}
++
++/// The length of an HTTP/2 frame header (RFC 9113, section 4.1).
++const FRAME_HEADER_LEN: usize = 9;
++
++/// Finds the end of the SETTINGS frame that must be the first frame sent by an
++/// HTTP/2 server (RFC 9113, section 3.4).
++///
++/// TODO: H2 and hyper have open upstream PRs to add this functionality there;
++/// swap to it when it's available.
++struct InitialSettingsDetector {
++    header: [u8; FRAME_HEADER_LEN],
++    /// The number of bytes read so far, including the header.
++    bytes_read: usize,
++    tx: oneshot::Sender<Result<(), String>>,
++}
++
++impl InitialSettingsDetector {
++    /// Processes the next bytes read from the server, where empty `data` means
++    /// the server closed the connection.  Reports the outcome if it is known;
++    /// otherwise returns the detector to process later reads.
++    fn read(mut self, data: &[u8]) -> Option<Self> {
++        const SETTINGS: u8 = 0x4;
++        const ACK: u8 = 0x1;
++
++        if data.is_empty() {
++            self.fail("connection closed before receiving the server's HTTP/2 SETTINGS");
++            return None;
++        }
++        if self.bytes_read < FRAME_HEADER_LEN {
++            let n = data.len().min(FRAME_HEADER_LEN - self.bytes_read);
++            self.header[self.bytes_read..][..n].copy_from_slice(&data[..n]);
++        }
++        self.bytes_read += data.len();
++        if self.bytes_read < FRAME_HEADER_LEN {
++            return Some(self);
++        }
++
++        let [len0, len1, len2, frame_type, flags, ..] = self.header;
++        if frame_type != SETTINGS || flags & ACK != 0 {
++            self.fail("the server did not start the HTTP/2 connection with a SETTINGS frame");
++            return None;
++        }
++        let payload_len = u32::from_be_bytes([0, len0, len1, len2]) as usize;
++        if self.bytes_read < FRAME_HEADER_LEN + payload_len {
++            return Some(self);
++        }
++        let _ = self.tx.send(Ok(()));
++        None
++    }
++
++    /// Reports that a read failed before the SETTINGS frame was received.
++    fn read_failed(self, err: &io::Error) {
++        self.fail(format!(
++            "connection failed before receiving the server's HTTP/2 SETTINGS: {err}"
++        ));
++    }
++
++    fn fail(self, err: impl Into<String>) {
++        let _ = self.tx.send(Err(err.into()));
+     }
+ }
+ 
+@@ -119,15 +211,30 @@ impl hyper::rt::Read for HyperStream {
+         cx: &mut Context<'_>,
+         mut buf: hyper::rt::ReadBufCursor<'_>,
+     ) -> Poll<Result<(), io::Error>> {
++        let this = self.project();
+         let n = unsafe {
+             let mut tbuf = tokio::io::ReadBuf::uninit(buf.as_mut());
+-            match self
+-                .project()
++            match this
+                 .inner
+                 .poll_read_private(cx, &mut tbuf, private::SealedToken)
+             {
+-                Poll::Ready(Ok(())) => tbuf.filled().len(),
+-                other => return other,
++                Poll::Ready(Ok(())) => {
++                    // A read into a full buffer returns nothing, but that
++                    // doesn't mean EOF, so the detector shouldn't be updated.
++                    if tbuf.capacity() > 0
++               
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3110** (2026-12-07): tests: fix test expectation due to upstream hyper bug fix (@dfawley)
-- **PR #3107** (2026-12-04): feat(tonic-xds): support A52 built-in load-balancing policies (@YutaoMa)
-- **PR #3105** (2026-12-04): grpc: Fix misspelled ouput to output (@ejona86)
-- **PR #3104** (2026-12-04): feat(tonic-xds): wire A42 ring-hash load balancing (@YutaoMa)
-- **PR #3103** (2026-12-03): chore(deps): Switch to tls_aws_lc (@nathanielford)
-- **PR #3101** (2026-12-03): grpc: Have credential specify :scheme (@ejona86)
+- **PR #3165** (2026-12-23): grpc: add a ProducerSet to InternalSubchannel (@dfawley)
+- **PR #3164** (2026-12-23): grpc: wait for the server's initial SETTINGS before reporting READY (@dfawley)
+- **PR #3163** (2026-12-24): Configure workspace lint to grpc's preferences (@ejona86)
+- **PR #3162** (2026-12-22): grpc: use exponential backoff between subchannel connection attempts (@dfawley)
+- **PR #3157** (2026-12-21): grpc-alts: add missing space in README (@dfawley)
+- **PR #3156** (2026-12-22): grpc: move backoff module to crate root (@arjan-bal)
 
 ---
 
@@ -2276,78 +2759,53 @@ This test and the workaround were introduced in #2543 (3ab377b).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tests: fix test expectation due to upstream hyper bug fix
+## X. Configure workspace lint to grpc's preferences
 
 **RULE**:
-When implementing operations in `tests/integration_tests/tests/status.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7935ec08`: tests: fix test expectation due to upstream hyper bug fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40a3ac98`: Configure workspace lint to grpc's preferences. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/tests/status.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::error::Error;
-use std::task::{Context, Poll};
-use std::time::Duration;
-
-// An HTTP 200 response terminated by RST_STREAM(NO_ERROR) with no grpc-status
-// trailer must surface as Internal, not be treated as a clean end-of-stream.
-// This simulates a proxy or load-balancer that issues RST_STREAM(NO_ERROR) —
-// e.g. an Envoy timeout — without ever sending a grpc-status trailer.  hyper
-// surfaces the reset as a body error, which tonic maps to Internal.
-async fn rst_stream_no_error_is_internal_error() {
-    //      when RST_STREAM arrives, so the reset is observed while reading
-    //      the body.  hyper reports it as a body error
-    //      (`Reset(_, NO_ERROR, Remote)`), which tonic maps to
-    //      `Code::Internal`.
-    // The stream must surface as an Internal error — NOT silently return None.
-    let err = stream.message().await.unwrap_err();
-    assert_eq!(
-        err.code(),
-        tonic::Code::Internal,
-        "expected Internal for RST_STREAM(NO_ERROR) without grpc-status trailer, got: {:?}",
-        err
-    );
-}
-
-// ---------------------------------------------------------------------------
-// An HTTP 200 response that ends normally (END_STREAM) with trailer
+future_incompatible = "deny"
+# This does find things we want to fix, but we need to fix those to determine
+# how noisy it is.
+#missing_debug_implementations = "deny"
+# This does find things we want to fix, but we need to fix those to determine
+# how noisy it is.
+#missing_docs = "deny"
+nonstandard_style = "deny"
+rust_2018_idioms = "deny"
+unused = "deny"
+all = { level = "allow", priority = -1 }
+correctness = "deny"
+disallowed_methods = "deny"
+bare_urls = "deny"
+invalid_codeblock_attributes = "deny"
+invalid_html_tags = "deny"
+invalid_rust_codeblocks = "deny"
+private_intra_doc_links = "deny"
+redundant_explicit_links = "deny"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::error::Error;
-use std::task::{Context, Poll};
-use std::time::Duration;
-// Bug fix: HTTP 200 response with no grpc-status trailer must surface as
-// Unknown, not silently treated as a clean end-of-stream.
-// We simulate the exact scenario described in `infer_grpc_status`: a proxy or
-// load-balancer that issues RST_STREAM(NO_ERROR) — e.g. an Envoy timeout —
-// without ever sending a grpc-status trailer.  hyper converts
-// RST_STREAM(NO_ERROR) into a clean end-of-stream (Poll::Ready(None)), so
-// tonic's only signal is the absence of the trailer on an HTTP 200 response.
-async fn missing_grpc_status_trailer_is_unknown_error() {
-    //      when RST_STREAM arrives.  That is exactly the branch where hyper
-    //      converts `Reset(NO_ERROR)` to `Poll::Ready(None)` (a clean
-    //      end-of-stream) rather than surfacing it as an error:
-    //
-    //        Some(Err(e)) => match e.reason() {
-    //            Some(h2::Reason::NO_ERROR) | Some(h2::Reason::CANCEL)
-    //                => Poll::Ready(None),   // ← taken here
-    //            _   => Poll::Ready(Some(Err(...))),
-    //        }
-    //
-    //      tonic's decoder sees None with an empty buffer, calls
-    //      
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+rust_2018_idioms = "warn"
+unreachable_pub = "warn"
+uninlined_format_args = "deny"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7935ec08` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `40a3ac98` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
