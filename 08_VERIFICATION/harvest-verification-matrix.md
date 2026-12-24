@@ -21553,3 +21553,5 @@
 | `CYCLE-20261224-H82V` | `2026-12-24T10:37:53.575Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2631` | Yes (`04e1c31a...`) |
 | `CYCLE-20261224-HA31` | `2026-12-24T10:37:56.173Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15742` | Yes (`2845e48f...`) |
 | `CYCLE-20261224-J363` | `2026-12-24T10:39:20.523Z` | `meta-llama/Llama-2-7b-chat-hf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15743, Rule 15744, Rule 15745` | Yes (`8d99efb7...`) |
+| `CYCLE-20261224-DK69` | `2026-12-24T11:03:02.241Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`d9e50231...`) |
+| `CYCLE-20261224-DWVU` | `2026-12-24T11:03:18.714Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15746` | Yes (`8a03304a...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T10:39:30.404Z",
+  "last_updated": "2026-12-24T11:03:30.019Z",
   "total_records": 4727,
   "domains": {
     "A": {
@@ -14118,8 +14118,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "778ce22eb37690a274861046d0b1aa1bcc84d7c2b4cf17e650d4d86faf3682cc",
-      "created_at": "2026-12-24T07:01:45.613Z"
+      "content_hash": "c0c19358d3ff568b94e329a7f92124491f9aefc5872996f68ef17e0550bfcbac",
+      "created_at": "2026-12-24T11:03:30.019Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -15839,8 +15839,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mixtral-8x7B-Instruct-v0.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-research-knowledge-intelligence-mistrala.md",
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-      "content_hash": "51dc097875d1da7504fc6356f2c3b9a3fbd70917e94dbb13e0411fac51eb6690",
-      "created_at": "2026-12-19T13:17:13.854Z"
+      "content_hash": "87af1e6400d10e435bdcca4fbfa3eca091fe17d5737c4c6a1ff7587dd9a2b2bd",
+      "created_at": "2026-12-24T11:03:02.736Z"
     },
     "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-domcyrus-rustnet-core-invariants",
@@ -15917,8 +15917,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mixtral-8x7b-instruct-v0-1-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings",
-      "content_hash": "5fee637566df0a9c6dd4e94cb8a7b4457e62ae685bc5549772c293ef9d0382ce",
-      "created_at": "2026-12-19T13:17:34.909Z"
+      "content_hash": "1f8adb738bd06f393e1d8b0714b75110cf69211bd7632b165aa8753da1b1da4a",
+      "created_at": "2026-12-24T11:03:24.335Z"
     },
     "DOM-K-F74DEC74": {
       "record_id": "DOM-K-F74DEC74",
@@ -18490,8 +18490,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "f8528e3dd8b1da9ac5b3cfcade73407265bd720dfa2dab32ce3ce96b9fc1ce28",
-      "created_at": "2026-12-24T05:44:49.280Z"
+      "content_hash": "071087c547eaf7d428f79b7e8e720cda3f9011dcdbbc9be2d300d7234ad79997",
+      "created_at": "2026-12-24T11:03:19.651Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18550,8 +18550,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "d089303bed045e50f87beb76e753c6ce3c806d2059eb855a5722f677a0a8ce41",
-      "created_at": "2026-12-24T05:45:00.257Z"
+      "content_hash": "0f9278e57773a11849d8d414ebd32d4c5931ce75b1baa443e59aafa9722c1ff0",
+      "created_at": "2026-12-24T11:03:27.349Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",

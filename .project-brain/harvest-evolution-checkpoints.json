@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T10:39:30.969Z",
+  "last_updated": "2026-12-24T11:03:30.850Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-24T08:55:55.595Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-24T07:01:44.284Z",
+      "processed_at": "2026-12-24T11:03:28.617Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-24T06:42:46.063Z",
+      "processed_at": "2026-12-24T11:03:24.873Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2388,7 +2388,7 @@
       "staged_for_review": 1
     },
     "hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md": {
-      "processed_at": "2026-12-19T13:17:34.299Z",
+      "processed_at": "2026-12-24T11:03:23.770Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5278,7 +5278,7 @@
       "staged_for_review": 2
     }
   },
-  "total_dossiers_evaluated": 13431,
+  "total_dossiers_evaluated": 13434,
   "total_canonical_promoted": 1190,
-  "total_staged_for_review": 9915
+  "total_staged_for_review": 9917
 }

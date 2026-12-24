@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-8RRF",
-    "timestamp": "2026-12-22T14:11:55.659Z",
-    "repository": "Diffuspace/Clover-35B-A3B-Preview",
-    "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-    "contentHash": "3057bb307d1bef5fe6ef1adf39e54c7b2d87e64dae2f89cb4db23cfd71ef038d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-90CA",
-    "timestamp": "2026-12-22T14:12:06.778Z",
-    "repository": "nats-io/nats-server",
-    "learningId": "learn-github-nats-io-nats-server",
-    "contentHash": "74514138420436b8b85177de42671a7d27d826f7f8db71f765ffddaac9dd6f44",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-94OL",
     "timestamp": "2026-12-22T14:12:12.405Z",
     "repository": "doobidoo/mcp-memory-service",
@@ -7492,6 +7462,36 @@
     "contentHash": "8d99efb715c70e438a4c31e9aae2d9b005dd692fd7d3c93b1c842f83e3cc23de",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-DK69",
+    "timestamp": "2026-12-24T11:03:02.241Z",
+    "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
+    "contentHash": "d9e50231fc3c67502ea11ba6c2a1b5e55829172218061431757f5996aba1543f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-DWVU",
+    "timestamp": "2026-12-24T11:03:18.714Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "8a03304ae94f7303787a1be7f1a4251f678d13c2a220918800e9f2324c55b77c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

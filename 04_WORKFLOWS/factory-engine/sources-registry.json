@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T10:39:24.971Z",
-    "lastVerified": "2026-12-24T10:39:24.971Z",
+    "lastChecked": "2026-12-24T11:03:23.518Z",
+    "lastVerified": "2026-12-24T11:03:23.518Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -252,12 +252,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T09:09:13.720Z",
-    "lastVerified": "2026-12-24T09:09:13.720Z",
+    "lastChecked": "2026-12-24T11:03:16.679Z",
+    "lastVerified": "2026-12-24T11:03:16.679Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3b6111c685b93574f2cb7e5f134c49b2be112eef3408ef245c37b9eee19801e9",
+    "contentHash": "8a03304ae94f7303787a1be7f1a4251f678d13c2a220918800e9f2324c55b77c",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1141,9 +1141,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-24T02:53:04.433Z",
+    "lastChecked": "2026-12-24T11:03:08.416Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-24T02:53:04.433Z"
+    "lastVerified": "2026-12-24T11:03:08.416Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4477,5 +4477,50 @@
     "lastChecked": "2026-12-24T10:37:53.107Z",
     "revisionIdentifier": "7dc1af6b",
     "lastVerified": "2026-12-24T10:37:53.107Z"
+  },
+  "telemt-telemt": {
+    "name": "telemt",
+    "officialUrl": "https://github.com/telemt/telemt",
+    "lastChecked": "2026-12-24T11:02:58.436Z",
+    "revisionIdentifier": "dac7aeee",
+    "lastVerified": "2026-12-24T11:02:58.436Z"
+  },
+  "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
+    "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "officialUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T11:03:01.010Z",
+    "lastVerified": "2026-12-24T11:03:01.010Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
+    "contentHash": "d9e50231fc3c67502ea11ba6c2a1b5e55829172218061431757f5996aba1543f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "thecodingmachine-react-native-boilerplate": {
+    "name": "react-native-boilerplate",
+    "officialUrl": "https://github.com/thecodingmachine/react-native-boilerplate",
+    "lastChecked": "2026-12-24T11:03:03.803Z",
+    "revisionIdentifier": "1a8b1d5b",
+    "lastVerified": "2026-12-24T11:03:03.803Z"
+  },
+  "infracost-infracost": {
+    "name": "infracost",
+    "officialUrl": "https://github.com/infracost/infracost",
+    "lastChecked": "2026-12-24T11:03:05.970Z",
+    "revisionIdentifier": "5179e435",
+    "lastVerified": "2026-12-24T11:03:05.970Z"
+  },
+  "skytable-skytable": {
+    "name": "skytable",
+    "officialUrl": "https://github.com/skytable/skytable",
+    "lastChecked": "2026-12-24T11:03:10.914Z",
+    "revisionIdentifier": "b5e93bbc",
+    "lastVerified": "2026-12-24T11:03:10.914Z"
   }
 }

@@ -21586,3 +21586,5 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `d4a56f7f` | Multi-dimensional audit evidence | 2026-12-24T10:37:53.581Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `356bdbb7` | Multi-dimensional audit evidence | 2026-12-24T10:37:56.180Z |
 | `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-24T10:39:20.530Z |
+| `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-24T11:03:02.247Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f8261515` | Multi-dimensional audit evidence | 2026-12-24T11:03:18.720Z |
