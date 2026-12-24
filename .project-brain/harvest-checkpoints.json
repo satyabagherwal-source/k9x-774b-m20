@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T14:14:25.742Z",
+  "last_updated": "2026-12-24T14:28:39.079Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1430,14 +1430,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-naiveai-naive-n0-5-flash",
-      "content_hash": "346b4d2962e6a8371872843cfe364d27bfb3433f73db75979c10d77359782601",
-      "verified_at": "2026-12-19T16:25:14.677Z",
+      "content_hash": "abac61bf5e05abcd4348a15fc3ffb3a50ecd353d10114509b370cff620aa7939",
+      "verified_at": "2026-12-24T14:28:24.111Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:25:14.677Z"
+      "last_updated": "2026-12-24T14:28:24.111Z"
     },
     "openai/clip-vit-base-patch32": {
       "repository": "openai/clip-vit-base-patch32",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "af4d1932710940274dd27141dd0d092f72271f55581199f504e8ea8124e9a637",
-      "verified_at": "2026-12-23T13:05:54.269Z",
+      "content_hash": "7ff20afd60358983e10dd5f8b02c780464cca6b247aeee8e704bd74638403e35",
+      "verified_at": "2026-12-24T14:28:35.548Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T13:05:54.269Z"
+      "last_updated": "2026-12-24T14:28:35.548Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "6b948667a0f3636894f364bdbfca66432d8aa9ca5c2fa1c57139a0f2e69b45a0",
-      "verified_at": "2026-12-22T23:09:21.152Z",
+      "content_hash": "c2e36be73bb654e22ef9c0b7876ac4f97f58b8e062b2927d93b3929c9d795cef",
+      "verified_at": "2026-12-24T14:28:39.078Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T23:09:21.152Z"
+      "last_updated": "2026-12-24T14:28:39.078Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -8781,14 +8781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nvidia-cuda-rust",
-      "content_hash": "47c7526a6c475448b68ef9d84d07dfb0d3790e9732cbf8c0d88cc92e1c7a569e",
-      "verified_at": "2026-12-18T18:19:33.252Z",
+      "content_hash": "d688254d9e099240594de7b1837affe1b532471fb1683a8c7cf16983e402de65",
+      "verified_at": "2026-12-24T14:28:25.945Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T18:19:33.252Z"
+      "last_updated": "2026-12-24T14:28:25.945Z"
     },
     "typestack/routing-controllers": {
       "repository": "typestack/routing-controllers",

@@ -21616,3 +21616,7 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `464f8b02` | Multi-dimensional audit evidence | 2026-12-24T14:14:21.108Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `8f70b7c6` | Multi-dimensional audit evidence | 2026-12-24T14:14:21.187Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `57e188a2` | Multi-dimensional audit evidence | 2026-12-24T14:14:25.729Z |
+| `learn-huggingface-naiveai-naive-n0-5-flash` | `https://huggingface.co/NaiveAI/Naive-N0.5-Flash` | `hf-naiveai` | Multi-dimensional audit evidence | 2026-12-24T14:28:24.100Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `92b68869` | Multi-dimensional audit evidence | 2026-12-24T14:28:25.935Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `de08ba54` | Multi-dimensional audit evidence | 2026-12-24T14:28:35.538Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `7168becd` | Multi-dimensional audit evidence | 2026-12-24T14:28:39.067Z |

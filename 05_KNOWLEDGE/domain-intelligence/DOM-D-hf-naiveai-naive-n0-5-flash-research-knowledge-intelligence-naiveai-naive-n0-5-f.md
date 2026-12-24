@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
   "source_version": "hf-naiveai-naive-n0.5-flash",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T16:25:15.019Z",
+  "timestamp": "2026-12-24T14:28:24.593Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-naiveai-naive-n0-5-flash",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [NaiveAI/Naive-N0.5-Flash](https://huggingface.co/NaiveAI/Naive-N0.5-Flash) (Revision: `hf-naiveai`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T16:25:15.019Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T14:28:24.593Z`  
 > **Learning ID**: `learn-huggingface-naiveai-naive-n0-5-flash`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/NaiveAI/Naive-N0.5-Flash](https://huggingface.co/NaiveAI/Naive-N0.5-Flash))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:25:13.920Z  
+> **Harvest Timestamp**: 2026-12-24T14:28:22.926Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 14225 downloads | 217 likes
+- **Stars / Engagement**: 3990 downloads | 212 likes
 
 ---
 

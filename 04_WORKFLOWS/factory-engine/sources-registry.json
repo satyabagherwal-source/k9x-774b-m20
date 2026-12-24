@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T13:04:48.435Z",
+    "lastChecked": "2026-12-24T14:28:35.379Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T13:04:48.435Z"
+    "lastVerified": "2026-12-24T14:28:35.379Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T14:14:30.458Z",
-    "lastVerified": "2026-12-24T14:14:30.458Z",
+    "lastChecked": "2026-12-24T14:28:43.419Z",
+    "lastVerified": "2026-12-24T14:28:43.419Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1746,11 +1746,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflehog",
+    "name": "trufflesecurity/trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2026-12-24T05:03:42.235Z",
-    "revisionIdentifier": "569617c8",
-    "lastVerified": "2026-12-24T05:03:42.235Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T14:28:33.556Z",
+    "lastVerified": "2026-12-24T14:28:33.556Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "7ff20afd60358983e10dd5f8b02c780464cca6b247aeee8e704bd74638403e35",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -5008,6 +5018,71 @@
     "contentHash": "909ef8b054fac5a92e9ad1524d59c3562912f4aa7112fd62db75fc9802ebce31",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nvidia-cuda-rust": {
+    "name": "NVIDIA/cuda-rust",
+    "officialUrl": "https://github.com/NVIDIA/cuda-rust",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T14:28:23.824Z",
+    "lastVerified": "2026-12-24T14:28:23.824Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nvidia-cuda-rust",
+    "contentHash": "d688254d9e099240594de7b1837affe1b532471fb1683a8c7cf16983e402de65",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-naiveai-naive-n0.5-flash": {
+    "name": "NaiveAI/Naive-N0.5-Flash",
+    "officialUrl": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T14:28:22.926Z",
+    "lastVerified": "2026-12-24T14:28:22.926Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
+    "contentHash": "abac61bf5e05abcd4348a15fc3ffb3a50ecd353d10114509b370cff620aa7939",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tiajinsha-jkvideo": {
+    "name": "JKVideo",
+    "officialUrl": "https://github.com/tiajinsha/JKVideo",
+    "lastChecked": "2026-12-24T14:28:25.568Z",
+    "revisionIdentifier": "3592d036",
+    "lastVerified": "2026-12-24T14:28:25.568Z"
+  },
+  "diggerhq-digger": {
+    "name": "digger",
+    "officialUrl": "https://github.com/diggerhq/digger",
+    "lastChecked": "2026-12-24T14:28:28.295Z",
+    "revisionIdentifier": "46af362b",
+    "lastVerified": "2026-12-24T14:28:28.295Z"
+  },
+  "trinodb-trino": {
+    "name": "trinodb/trino",
+    "officialUrl": "https://github.com/trinodb/trino",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-24T14:28:36.978Z",
+    "lastVerified": "2026-12-24T14:28:36.978Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "c2e36be73bb654e22ef9c0b7876ac4f97f58b8e062b2927d93b3929c9d795cef",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

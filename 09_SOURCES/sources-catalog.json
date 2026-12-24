@@ -1085,8 +1085,8 @@
     "sourceUrl": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
     "sourceVersion": "hf-naiveai-naive-n0.5-flash",
     "license": "Open-Source",
-    "contentHash": "346b4d2962e6a8371872843cfe364d27bfb3433f73db75979c10d77359782601",
-    "lastHarvestedAt": "2026-12-19T16:25:14.662Z",
+    "contentHash": "abac61bf5e05abcd4348a15fc3ffb3a50ecd353d10114509b370cff620aa7939",
+    "lastHarvestedAt": "2026-12-24T14:28:24.100Z",
     "learningId": "learn-huggingface-naiveai-naive-n0-5-flash"
   },
   "hf-openai-clip-vit-base-patch32": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "569617c8",
+    "sourceVersion": "de08ba54",
     "license": "AGPL-3.0",
-    "contentHash": "af4d1932710940274dd27141dd0d092f72271f55581199f504e8ea8124e9a637",
-    "lastHarvestedAt": "2026-12-23T13:05:54.260Z",
+    "contentHash": "7ff20afd60358983e10dd5f8b02c780464cca6b247aeee8e704bd74638403e35",
+    "lastHarvestedAt": "2026-12-24T14:28:35.538Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "8eda1632",
+    "sourceVersion": "7168becd",
     "license": "Apache-2.0",
-    "contentHash": "6b948667a0f3636894f364bdbfca66432d8aa9ca5c2fa1c57139a0f2e69b45a0",
-    "lastHarvestedAt": "2026-12-22T23:09:21.143Z",
+    "contentHash": "c2e36be73bb654e22ef9c0b7876ac4f97f58b8e062b2927d93b3929c9d795cef",
+    "lastHarvestedAt": "2026-12-24T14:28:39.067Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "42786cc8",
+    "sourceVersion": "92b68869",
     "license": "Apache-2.0",
-    "contentHash": "47c7526a6c475448b68ef9d84d07dfb0d3790e9732cbf8c0d88cc92e1c7a569e",
-    "lastHarvestedAt": "2026-12-18T18:19:33.243Z",
+    "contentHash": "d688254d9e099240594de7b1837affe1b532471fb1683a8c7cf16983e402de65",
+    "lastHarvestedAt": "2026-12-24T14:28:25.935Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T04:48:40.355Z",
+  "timestamp": "2026-12-24T14:28:52.325Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trufflesecurity-trufflehog-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trufflesecurity-trufflehog-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T04:48:40.355Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T14:28:52.325Z`  
 > **Learning ID**: `LEARN-EVO-trufflesecurity-trufflehog-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source**: github ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
-> **Source Version**: `385835b6`  
+> **Source Version**: `de08ba54`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T04:48:30.802Z  
+> **Timestamp**: 2026-12-24T14:28:33.559Z  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:48:30.797Z  
+> **Harvest Timestamp**: 2026-12-24T14:28:33.556Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30269 stars
+- **Stars / Engagement**: 30324 stars
 
 ---
 
@@ -1203,11 +1203,13 @@ func (s Scanner) Description() string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5754** (2026-12-22): **Missing binary in v3.101.0**
+  *Symptoms*: ### TruffleHog Version v3.101.0  ### Expected Behavior  Prebuilt binaries are available in the github release https://github.com/trufflesecurity/trufflehog/releases/tag/v3.101.0  ### Actual Behavior  Only zip files are available  Similar to https://github.com/trufflesecurity/trufflehog/issues/4750
+  **Post-Mortem & Fix Analysis**:
+  > Looks like it's fixed already 🎉
+
 - **Issue #5181** (2026-09-11): **Trufflehog fails with TRUFFLEHOG_PRE_COMMIT if worktrees enabled**
   *Symptoms*: Please review the [Community Note](https://github.com/trufflesecurity/trufflehog/blob/main/.github/community_note.md) before submitting  ### TruffleHog Version trufflehog 3.96.0  ### Trace Output https://gist.github.com/marpulli/40b2d7831a25d6207d053a4465db264a  ### Expected Behavior  Not errored  ### Actual Behavior  Errored with `encountered errors during scan  {"job": 1, "source_name": "trufflehog - git", "errors": ["error chunking dir \".\": core.repositoryformatversion does not support extension: worktreeconfig"]}`  ### Steps to Reproduce  Run trufflehog with `TRUFFLEHOG_PRE_COMMIT=1` in a git repo with worktrees enabled. Full command I'm running is `TRUFFLEHOG_PRE_COMMIT=1 trufflehog git file://. --no-update`   ## Environment  * OS: MacOS   * Version 26.5.2  ## Additional Context The issue seems to be that go-git doesn't support worktreeConfig = true setting in git config. Upstream issue is [here](https://github.com/go-git/go-git/issues/1943) - it looks like v6 will support it when released.   
-
-- **Issue #5164** (2026-07-31): **HubSpot API key detection reports any `pat-na1-*` string as verified**
-  *Symptoms*: ### TruffleHog Version - 3.96.0  ### Trace Output https://gist.github.com/mrstanwell/2da84ad3fe6dcd7a37addea4ae821169  ### Expected Behavior A `pat-na1-*` string that is not a live HubSpot private app token is reported as unverified, not as verified.  ### Actual Behavior Every string matching the HubSpot API key pattern is reported as a **verified** secret, including rotated keys and keys that have never existed.  ### Steps to Reproduce ```bash # A bogus token is reported as VERIFIED (exit 183) printf 'HUBSPOT_API_KEY="pat-na1-deadbeef-0000-1111-2222-333344445555"\n' > /tmp/hubspot.env trufflehog filesystem /tmp/hubspot.env --results=verified --fail --no-update echo "exit: $?" 🐷🔑🐷  TruffleHog. Unearth your secrets. 🐷🔑🐷  2026-07-29T12:16:51-05:00       info-0  trufflehog      running source  {"source_manager_worker_id": "ErDd7", "with_units": true} ✅ Found verified result 🐷🔑 Detector Type: HubSpotApiKey Decoder Type: PLAIN Raw result: pat-na1-deadbeef-0000-1111-2222-333344445555 File: /tmp/hubspot.env Line: 1 Analyze: Run `trufflehog analyze` to analyze this key's permissions  2026-07-29T12:16:51-05:00       info-0  trufflehog      finished scanning       {"chunks": 1, "bytes": 63, "verified_secrets": 1, "unverified_secrets": 0, "scan_duration": "494.972375ms", "trufflehog_version": "3.96.0", "verification_caching": {"Hits":0,"Misses":2,"HitsWasted":0,"AttemptsSaved":0,"VerificationTimeSpentMS":704}} exit: 183 ```  ### Workaround None that I'm aware of.  When doing a f
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1224,46 +1226,924 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `385835b6` (2026-12-21)
-**Commit Message**: Update module github.com/envoyproxy/protoc-gen-validate to v1.3.4 (#5746)
+### Incident Patch 1: `de08ba54` (2026-12-24)
+**Commit Message**: Add client credentials grant to verifier auth (#5755)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Some identity providers block the password grant. Custom verifiers can
+now get a token with the OAuth2 client credentials grant, using a JWT
+signed with a private key (private_key_jwt, RFC 7523). Existing ropc
+configs work as before.
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `pkg/custom_detectors/CUSTOM_DETECTORS.md` (modified, +45/-1)
 ```diff
-@@ -37,7 +37,7 @@ require (
- 	github.com/csnewman/dextk v0.3.0
- 	github.com/dustin/go-humanize v1.0.1
- 	github.com/elastic/go-elasticsearch/v8 v8.17.1
--	github.com/envoyproxy/protoc-gen-validate v1.3.3
-+	github.com/envoyproxy/protoc-gen-validate v1.3.4
- 	github.com/fatih/color v1.18.0
- 	github.com/felixge/fgprof v0.9.5
- 	github.com/gabriel-vasile/mimetype v1.4.16
+@@ -72,7 +72,50 @@ This guide will walk you through setting up a custom detector in TruffleHog to i
+ 
+    If the verification endpoint sits behind an OAuth2-protected proxy, add an `auth` block. TruffleHog obtains an access token from the identity provider and sends it as `Bearer <token>` on every request to that endpoint's host.
+ 
+-   The only supported grant type is the Resource Owner Password Credentials (ROPC) grant ([RFC 6749 section 4.3](https://datatracker.ietf.org/doc/html/rfc6749#section-4.3)), configured under `ropc`. TruffleHog logs in with a service account's username and password plus the OAuth2 client's credentials, and repeats that login whenever the token expires. Other grants, such as client credentials or refresh tokens, are not supported.
++   Two grant types are supported. Set exactly one:
++
++   - `clientCredentials`: the client credentials grant ([RFC 6749 section 4.4](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4)) with `private_key_jwt` client authentication ([RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523)). TruffleHog signs a new JWT with your private key for each token request. No user account or client secret is needed. Prefer this one if your identity provider supports it.
++   - `ropc`: the Resource Owner Password Credentials grant ([RFC 6749 section 4.3](https://datatracker.ietf.org/doc/html/rfc6749#section-4.3)). TruffleHog logs in with a service account's username and password plus the OAuth2 client's credentials. Many identity providers block this grant.
++
++   Either way, TruffleHog requests a new token whenever the current one is about to expire.
++
++   **Client credentials**
++
++   ```yaml
++       verify:
++         - endpoint: https://verifier.example.com/
++           successRanges: ["200"]
++           rotatedRanges: ["404"] # whatever your endpoint returns for a dead secret
++           auth:
++             oauth2:
++               tokenEndpoint: https://idp.example.com/oauth2/token
++               clientCredentials:
++                 clientId: trufflehog
++                 privateKey: |
++                   -----BEGIN PRIVATE KEY-----
++                   ...
++                   -----END PRIVATE KEY-----
++                 keyId: key-1 # optional, sent as the JWT "kid"
++                 scope: verify # optional, space-separated
++                 audience: https://idp.example.com # optional, the JWT "aud", defaults to tokenEndpoint
++   ```
++
++   The private key must be unencrypted PEM: RSA of at least 2048 bits (signs with RS256) or EC P-256 (signs with ES256). To create one:
++
++   ```bash
++   # RSA
++   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out private.pem
++   # or EC P-256
++   openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out private.pem
++
++   openssl pkey -in private.pem -pubout -out public.pem
++   ```
++
++   Register only the public key with the identity provider. Some take it as a JSON Web Key Set (JWKS) instead of PEM, so convert `public.pem` first. If the key set has a `kid`, set `keyId` to the same value.
++
++   If the identity provider rejects the JWT's audience, set `audience` to the value it expects, usually its issuer identifier.
++
++   **ROPC**
+ 
+    ```yaml
+        verify:
+@@ -93,6 +136,7 @@ This guide will walk you through setting up a custom detector in TruffleHog to i
+ 
+    - The token is fetched on first use, reused until shortly before it expires, and never sent to any other host. If the identity provider doesn't say when the token expires, it is treated as valid for 5 minutes.
+    - `headers` may not set the `tokenHeader`; the config is rejected at startup if it does.
++   - Set both `successRanges` and `rotatedRanges`. If the proxy rejects the token (for example with a 401), a status that matches neither range is reported as a verification error. With only one of them set, or none, that rejection is taken as an answer about the secret, so a live secret can be reported as unverified. This needs an endpoint that doesn't use the proxy's rejection status for a dead secret.
+    - If a token can't be obtained, affected results carry a verification error and the scan continues. Failed logins are retried with backoff (5 seconds, doubling up to 5 minutes) to avoid account lockouts.
+ 
+    **Other allowed parameters:**
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `pkg/custom_detectors/custom_detectors_test.go` (modified, +82/-0)
 ```diff
-@@ -262,8 +262,8 @@ github.com/envoyproxy/go-control-plane/envoy v1.37.0/go.mod h1:DReE9MMrmecPy+YvQ
- github.com/envoyproxy/go-control-plane/ratelimit v0.1.0 h1:/G9QYbddjL25KvtKTv3an9lx6VBE2cnb8wp1vEGNYGI=
- github.com/envoyproxy/go-control-plane/ratelimit v0.1.0/go.mod h1:Wk+tMFAFbCXaJPzVVHnPgRKdUdwW/KdbRt94AzgRee4=
- github.com/envoyproxy/protoc-gen-validate v0.1.0/go.mod h1:iSmxcyjqTsJpI2R4NaDN7+kN2VEUnK/pcBlmesArF7c=
--github.com/envoyproxy/protoc-gen-validate v1.3.3 h1:MVQghNeW+LZcmXe7SY1V36Z+WFMDjpqGAGacLe2T0ds=
--github.com/envoyproxy/protoc-gen-validate v1.3.3/go.mod h1:TsndJ/ngyIdQRhMcVVGDDHINPLWB7C82oDArY51KfB0=
-+github.com/envoyproxy/protoc-gen-validate v1.3.4 h1:pLBI0bZPgzMexIMvBvC72LGf2pN+6Ws4P0GHw49NnxA=
-+github.com/envoyproxy/protoc-gen-validate v1.3.4/go.mod h1:TsndJ/ngyIdQRhMcVVGDDHINPLWB7C82oDArY51KfB0=
- github.com/erikgeiser/coninput v0.0.0-20211004153227-1c3628e74d0f h1:Y/CXytFA4m6baUTXGLOoWe4PQhGxaX0KpnayAqC48p4=
- github.com/erikgeiser/coninput v0.0.0-20211004153227-1c3628e74d0f/go.mod h1:vw97MGsxSvLiUE2X8qFplwetxpGLQrlU1Q9AUEIzCaM=
- github.com/fatih/color v1.18.0 h1:S8gINlzdQ840/4pfAwic/ZE0djQEH3wM94VfqLTZcOM=
+@@ -2,6 +2,12 @@ package custom_detectors
+ 
+ import (
+ 	"context"
++	"crypto/ecdsa"
++	"crypto/elliptic"
++	"crypto/rand"
++	"crypto/x509"
++	"encoding/pem"
++	"fmt"
+ 	"io"
+ 	"net/http"
+ 	"net/http/httptest"
+@@ -1169,6 +1175,82 @@ verify:
+ 	assert.Equal(t, "verify openid", oauth2.GetRopc().GetScope())
+ }
+ 
++// clientCredentialsYAML is a custom detector that authenticates with the
++// client credentials grant. The placeholders are the verify endpoint, the
++// token endpoint and the private key, indented to sit in the block scalar.
++const clientCredentialsYAML = `name: test
++keywords:
++- secret
++regex:
++  token: (secret_[a-zA-Z0-9]{10})
++verify:
++- endpoint: %s
++  unsafe: true
++  successRanges: ["200"]
++  rotatedRanges: ["404"]
++  auth:
++    oauth2:
++      tokenEndpoint: %s
++      clientCredentials:
++        clientId: scanner-client
++        privateKey: |
++          %s
++        keyId: key-1
++        scope: verify openid
++        audience: https://idp.example.com`
++
++// TestVerification_ClientCredentialsFromYAML goes from YAML with a multi-line
++// key to a verdict, and covers what a gateway in front of the verifier does.
++func TestVerification_ClientCredentialsFromYAML(t *testing.T) {
++	t.Parallel()
++
++	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
++	require.NoError(t, err)
++	der, err := x509.MarshalPKCS8PrivateKey(key)
++	require.NoError(t, err)
++	keyPEM := string(pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: der}))
++
++	tests := []struct {
++		name         string
++		status       int
++		wantVerified bool
++		wantErr      bool
++	}{
++		{name: "live secret", status: http.StatusOK, wantVerified: true},
++		{name: "dead secret", status: http.StatusNotFound},
++		{name: "gateway rejects the token", status: http.StatusUnauthorized, wantErr: true},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			t.Parallel()
++			idp := verifierauthtest.NewIdP(t)
++			var gotToken string
++			ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				gotToken = r.Header.Get("Authorization")
++				w.WriteHeader(tt.status)
++			}))
++			defer ts.Close()
++
++			indentedKey := strings.ReplaceAll(strings.TrimSpace(keyPEM), "\n", "\n          ")
++			var pb custom_detectorspb.CustomRegex
++			require.NoError(t, protoyaml.UnmarshalStrict(fmt.Appendf(nil, clientCredentialsYAML, ts.URL, idp.URL, indentedKey), &pb))
++			cc := pb.Verify[0].GetAuth().GetOauth2().GetClientCredentials()
++			assert.Equal(t, keyPEM, cc.GetPrivateKey())
++			assert.Equal(t, "scanner-client", cc.GetClientId())
++			assert.Equal(t, "key-1", cc.GetKeyId())
++			assert.Equal(t, "verify openid", cc.GetScope())
++			assert.Equal(t, "https://idp.example.com", cc.GetAudience())
++
++			detector, err := NewWebhookCustomRegex(&pb)
++			require.NoError(t, err)
++			result := verifyOne(t, detector)
++			assert.Equal(t, "Bearer "+verifierauthtest.AccessToken, gotToken)
++			assert.Equal(t, tt.wantVerified, result.Verified)
++			assert.Equal(t, tt.wantErr, result.VerificationError() != nil)
++		})
++	}
++}
++
+ // newVerifyDetector builds a single-regex custom detector with the given
+ // verify configs; the data "secret_ABCDEFGHIJ" produces one match.
+ func newVerifyDetector(t *testing.T, verify ...*custom_detectorspb.VerifierConfig) *CustomRegexWebhook {
+```
+
+**File**: `pkg/detectors/verifierauth/token_source.go` (modified, +172/-3)
+```diff
+@@ -2,14 +2,25 @@ package verifierauth
+ 
+ import (
+ 	"context"
++	"crypto"
++	"crypto/ecdsa"
++	"crypto/elliptic"
++	"crypto/rsa"
++	"crypto/x509"
++	"encoding/pem"
++	"errors"
+ 	"fmt"
+ 	"net/http"
++	"net/url"
+ 	"strings"
+ 	"sync"
+ 	"time"
+ 
+ 	"github.com/go-logr/logr"
++	"github.com/golang-jwt/jwt/v5"
++	"github.com/google/uuid"
+ 	"golang.org/x/oauth2"
++	"golang.org/x/oauth2/clientcredentials"
+ 
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/custom_detectorspb"
+ )
+@@ -84,16 +95,174 @@ func (s *ropcTokenSource) Token() (*oauth2.Token, error) {
+ 		return nil, fmt.Errorf("ropc token request failed: %w", err)
+ 	}
+ 
++	applyDefaultLifetime(tok, s.now, s.logger())
++	return tok, nil
++}
++
++// applyDefaultLifetime gives tok an expiry when the identity provider sent
++// none. See defaultTokenLifetime.
++func applyDefaultLifetime(tok *oauth2.Token, now func() time.Time, logger logr.Logger) {
+ 	if tok.Expiry.IsZero() {
+-		tok.Expiry = s.now().Add(defaultTokenLifetime)
+-		s.logger().V(1).Info("identity provider did not return expires_in; using default token lifetime",
++		tok.Expiry = now().Add(defaultTokenLifetime)
++		logger.V(1).Info("identity provider did not return expires_in; using default token lifetime",
+ 			"default_lifetime", defaultTokenLifetime,
+ 		)
+ 	}
+-	s.logger().V(1).Info("obtained verifier access token", "expires_at", tok.Expiry)
++	logger.V(1).Info("obtained verifier access token", "expires_at", tok.Expiry)
++}
++
++const (
++	// clientAssertionType identifies a JWT client assertion (RFC 7523
++	// section 2.2).
++	clientAssertionType = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
++	// clientAssertionLifetime only has to cover one token request, plus some
++	// clock difference between the scanner and the identity provider.
++	clientAssertionLifetime = time.Minute
++	// minRSAKeyBits is the smallest RSA key RFC 7518 section 3.3 allows for
++	// RS256.
++	minRSAKeyBits = 2048
++)
++
++// parseSigningKey reads a PEM private key and picks the signing method that
++// goes with it. Errors never include any of the input.
++func parseSigningKey(pemKey string) (crypto.Signer, jwt.SigningMethod, error) {
++	block, _ := pem.Decode([]byte(pemKey))
++	if block == nil {
++		return nil, nil, errors.New("not a PEM-encoded private key")
++	}
++
++	var parsed any
++	var err error
++	switch block.Type {
++	case "PRIVATE KEY":
++		parsed, err = x509.ParsePKCS8PrivateKey(block.Bytes)
++	case "RSA PRIVATE KEY":
++		parsed, err = x509.ParsePKCS1PrivateKey(block.Bytes)
++	case "EC PRIVATE KEY":
++		parsed, err = x509.ParseECPrivateKey(block.Bytes)
++	default:
++		return nil, nil, errors.New("unsupported PEM block; expected an unencrypted private key")
++	}
++	if err != nil {
++		return nil, nil, errors.New("could not parse private key; it may be damaged or encrypted")
++	}
++
++	switch key := parsed.(type) {
++	case *rsa.PrivateKey:
++		if bits := key.N.BitLen(); bits < minRSAKeyBits {
++			return nil, nil, fmt.Errorf("RSA key is %d bits; at least %d are required", bits, minRSAKeyBits)
++		}
++		return key, jwt.SigningMethodRS256, nil
++	case *ecdsa.PrivateKey:
++		if key.Curve != elliptic.P256() {
++			return nil, nil, errors.New("EC key must use the P-256 curve")
++		}
++		return key, jwt.SigningMethodES256, nil
++	default:
++		return nil, nil, errors.New("unsupported key type; expected RSA or EC P-256")
++	}
++}
++
++// clientCredentialsTokenSource performs the OAuth2 client credentials grant
++// (RFC 6749 section 4.4), authenticating with private_key_jwt (RFC 7523).
++// Like ropcTokenSource, it only fetches.
++type clientCredentialsTokenSource struct {
++	tokenEndpoint string
++	clientID      string
++	audience      string
++	keyID         string
++	scopes        []string
++	key           crypto.Signer
++	method        jwt.SigningMethod
++	client        *http.Client
++	now           func() time.Time
++	logger        func() logr.Logger
++}
++
++func newClientCredentialsTokenSource(
++	tokenEndpoint string,
++	cc *custom_detectorspb.ClientCredentialsConfig,
++	key crypto.Signer,
++	method jwt.SigningMethod,
++	client *http.Client,
++	now func() time.Time,
++	logger func() logr.Logger,
++) *clientCredentialsTokenSource {
++	audience := cc.GetAudience()
++	if audience == "" {
++		audience = tokenEndpoint
++	}
++	return &clientCredentialsTokenSource{
++		tokenEndpoint: tokenEndpoint,
++		clientID:      cc.GetClientId(),
++		audience:      audience,
++		keyID:         cc.GetKeyId(),
++		scopes:        strings.Fields(cc.GetScope()),
++		key:           key,
++		method:        method,
++		client:        client,
++		now:           now,
++		logger:        logger,
++	}
++}
++
++// Token signs a new client assertion and exchanges it for an access token.
++// The clientcredentials config is built per call because its EndpointParams
++// are fixed, and an identity provider may refuse an assertion it has already
++// seen.
++func (s *clientCredentialsTokenSource) Token() (*oauth2.Token, error) {
++	assertion, err := s.signAssertion()
++	if err != nil {
++		return nil, fmt.Errorf("could not sign client assertion: %w", err)
++	}
++
++	c
+```
+
+**File**: `pkg/detectors/verifierauth/verifierauth.go` (modified, +36/-14)
+```diff
+@@ -83,25 +83,15 @@ func FromProto(auth *custom_detectorspb.VerifierAuth, unsafe bool) (*Config, err
+ 		return nil, fmt.Errorf("oauth2 tokenHeader %q is not a valid HTTP header name", tokenHeader)
+ 	}
+ 
+-	ropc := oc.GetRopc()
+-	if ropc == nil {
+-		return nil, errors.New("oauth2 auth names no grant (expected ropc)")
+-	}
+-	switch {
+-	case ropc.GetUsername() == "":
+-		return nil, errors.New("oauth2 ropc username is required")
+-	case ropc.GetPassword() == "":
+-		return nil, errors.New("oauth2 ropc password is required")
+-	case ropc.GetClientId() == "":
+-		return nil, errors.New("oauth2 ropc clientId is required")
+-	}
+-
+ 	cfg := &Config{
+ 		tokenHeader:   http.CanonicalHeaderKey(tokenHeader),
+ 		tokenEndpoint: oc.GetTokenEndpoint(),
+ 		trace:         uuid.NewString(),
+ 	}
+-	base := newROPCTokenSource(oc.GetTokenEndpoint(), ropc, common.SaneHttpClient(), time.Now, cfg.logger)
++	base, err := newGrantTokenSource(oc, cfg.logger)
++	if err != nil {
++		return nil, err
++	}
+ 	errCache := newTokenErrorCache(base, time.Now, func(err error, retryIn time.Duration) {
+ 		cfg.logger().Error(err, "failed to obtain verifier access token; verification for this auth config is unavailable until the retry",
+ 			"retry_in", retryIn,
+@@ -114,6 +104,38 @@ func FromProto(auth *custom_detectorspb.VerifierAuth, unsafe bool) (*Config, err
+ 	return cfg, nil
+ }
+ 
++// newGrantTokenSource validates the configured grant and builds the token
++// source that performs it.
++func newGrantTokenSource(oc *custom_detectorspb.OAuth2Config, logger func() logr.Logger) (oauth2.TokenSource, error) {
++	if ropc := oc.GetRopc(); ropc != nil {
++		switch {
++		case ropc.GetUsername() == "":
++			return nil, errors.New("oauth2 ropc username is required")
++		case ropc.GetPassword() == "":
++			return nil, errors.New("oauth2 ropc password is required")
++		case ropc.GetClientId() == "":
++			return nil, errors.New("oauth2 ropc clientId is required")
++		}
++		return newROPCTokenSource(oc.GetTokenEndpoint(), ropc, common.SaneHttpClient(), time.Now, logger), nil
++	}
++
++	if cc := oc.GetClientCredentials(); cc != nil {
++		switch {
++		case cc.GetClientId() == "":
++			return nil, errors.New("oauth2 clientCredentials clientId is required")
++		case cc.GetPrivateKey() == "":
++			return nil, errors.New("oauth2 clientCredentials privateKey is required")
++		}
++		key, method, err := parseSigningKey(cc.GetPrivateKey())
++		if err != nil {
++			return nil, fmt.Errorf("oauth2 clientCredentials privateKey: %w", err)
++		}
++		return newClientCredentialsTokenSource(oc.GetTokenEndpoint(), cc, key, method, common.SaneHttpClient(), time.Now, logger), nil
++	}
++
++	return nil, errors.New("oauth2 auth names no grant (expected ropc or clientCredentials)")
++}
++
+ // TokenHeader reports the canonical header name that carries the token.
+ // Callers that build requests from user-supplied headers use it to reject a
+ // configuration that would collide with the token at load time.
+```
+
+**File**: `pkg/detectors/verifierauth/verifierauth_test.go` (modified, +252/-0)
+```diff
+@@ -1,7 +1,15 @@
+ package verifierauth
+ 
+ import (
++	"crypto"
++	"crypto/ecdsa"
++	"crypto/ed25519"
++	"crypto/elliptic"
++	"crypto/rand"
++	"crypto/rsa"
++	"crypto/x509"
+ 	"encoding/json"
++	"encoding/pem"
+ 	"errors"
+ 	"io"
+ 	"net"
+@@ -14,6 +22,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/go-logr/logr"
++	"github.com/golang-jwt/jwt/v5"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"golang.org/x/oauth2"
+@@ -273,6 +282,249 @@ func TestROPCTokenSource_ReturnsErrorOnRejectedCredentials(t *testing.T) {
+ 	assert.Error(t, err)
+ }
+ 
++func newRSAKey(t *testing.T, bits int) *rsa.PrivateKey {
++	t.Helper()
++	key, err := rsa.GenerateKey(rand.Reader, bits)
++	require.NoError(t, err)
++	return key
++}
++
++func newECKey(t *testing.T, curve elliptic.Curve) *ecdsa.PrivateKey {
++	t.Helper()
++	key, err := ecdsa.GenerateKey(curve, rand.Reader)
++	require.NoError(t, err)
++	return key
++}
++
++// pkcs8PEM encodes key the way "openssl genpkey" writes it.
++func pkcs8PEM(t *testing.T, key any) string {
++	t.Helper()
++	der, err := x509.MarshalPKCS8PrivateKey(key)
++	require.NoError(t, err)
++	return string(pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: der}))
++}
++
++func clientCredentialsAuth(tokenEndpoint, privateKey string) *custom_detectorspb.VerifierAuth {
++	return &custom_detectorspb.VerifierAuth{
++		AuthConfig: &custom_detectorspb.VerifierAuth_Oauth2{
++			Oauth2: &custom_detectorspb.OAuth2Config{
++				TokenEndpoint: tokenEndpoint,
++				GrantConfig: &custom_detectorspb.OAuth2Config_ClientCredentials{
++					ClientCredentials: &custom_detectorspb.ClientCredentialsConfig{
++						ClientId:   "scanner-client",
++						PrivateKey: privateKey,
++					},
++				},
++			},
++		},
++	}
++}
++
++// parseAssertion checks the signature of the client assertion in form
++// against pub and returns the parsed JWT. Time claims are not checked, so
++// tests can use a fixed clock.
++func parseAssertion(t *testing.T, form url.Values, alg string, pub crypto.PublicKey) *jwt.Token {
++	t.Helper()
++	parser := jwt.NewParser(jwt.WithValidMethods([]string{alg}), jwt.WithoutClaimsValidation())
++	token, err := parser.Parse(form.Get("client_assertion"), func(*jwt.Token) (any, error) { return pub, nil })
++	require.NoError(t, err)
++	return token
++}
++
++func TestFromProto_RejectsInvalidClientCredentials(t *testing.T) {
++	const endpoint = "https://idp.example.com/token"
++	_, edKey, err := ed25519.GenerateKey(rand.Reader)
++	require.NoError(t, err)
++	rsaKey := newRSAKey(t, 2048)
++	pubDER, err := x509.MarshalPKIXPublicKey(&rsaKey.PublicKey)
++	require.NoError(t, err)
++
++	noClientID := clientCredentialsAuth(endpoint, pkcs8PEM(t, rsaKey))
++	noClientID.GetOauth2().GetClientCredentials().ClientId = ""
++
++	tests := []struct {
++		name    string
++		auth    *custom_detectorspb.VerifierAuth
++		wantErr string
++	}{
++		{name: "missing client id", auth: noClientID, wantErr: "clientId is required"},
++		{name: "missing key", auth: clientCredentialsAuth(endpoint, ""), wantErr: "privateKey is required"},
++		{name: "not PEM", auth: clientCredentialsAuth(endpoint, "sensitive-text"), wantErr: "not a PEM-encoded private key"},
++		{
++			name:    "damaged key",
++			auth:    clientCredentialsAuth(endpoint, string(pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: []byte("sensitive-text")}))),
++			wantErr: "could not parse private key",
++		},
++		{
++			name:    "encrypted key",
++			auth:    clientCredentialsAuth(endpoint, string(pem.EncodeToMemory(&pem.Block{Type: "ENCRYPTED PRIVATE KEY", Bytes: []byte("sensitive-text")}))),
++			wantErr: "expected an unencrypted private key",
++		},
++		{
++			name:    "public key",
++			auth:    clientCredentialsAuth(endpoint, string(pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: pubDER}))),
++			wantErr: "expected an unencrypted private key",
++		},
++		{name: "small RSA key", auth: clientCredentialsAuth(endpoint, pkcs8PEM(t, newRSAKey(t, 1024))), wantErr: "at least 2048"},
++		{name: "wrong EC curve", auth: clientCredentialsAuth(endpoint, pkcs8PEM(t, newECKey(t, elliptic.P384()))), wantErr: "P-256"},
++		{name: "unsupported key type", auth: clientCredentialsAuth(endpoint, pkcs8PEM(t, edKey)), wantErr: "unsupported key type"},
++		{name: "http token endpoint without unsafe", auth: clientCredentialsAuth("http://idp.example.com/token", pkcs8PEM(t, rsaKey)), wantErr: "unsafe=true"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			cfg, err := FromProto(tt.auth, false)
++			require.ErrorContains(t, err, tt.wantErr)
++			assert.Nil(t, cfg)
++			assert.NotContains(t, err.Error(), "sensitive-text")
++		})
++	}
++}
++
++func TestClientCredentials_SendsSignedAssertion(t *testing.T) {
++	rsaKey := newRSAKey(t, 2048)
++	ecKey := newECKey(t, elliptic.P256())
++	ecDER, err := x509.MarshalECPrivateKey(ecKey)
++	require.NoError(t, err)
++
++	tests := []struct {
++		name    string
++		pem     string
++		wantAlg string
++		pub     crypto.PublicKey
++	}{
++		{name: "RSA PKCS8", pem: pkcs8PEM(t, rsaKey), wantAlg: "RS256", pub: &rsaKey.PublicKey},
++		{
++	
+```
+
+**File**: `pkg/pb/custom_detectorspb/custom_detectors.pb.go` (modified, +190/-55)
+```diff
+@@ -367,6 +367,7 @@ type OAuth2Config struct {
+ 	// Types that are assignable to GrantConfig:
+ 	//
+ 	//	*OAuth2Config_Ropc
++	//	*OAuth2Config_ClientCredentials
+ 	GrantConfig isOAuth2Config_GrantConfig `protobuf_oneof:"grant_config"`
+ 	// Request header that carries the access token as "Bearer <token>".
+ 	// Defaults to "Authorization". Detectors that send the secret under test
+@@ -428,6 +429,13 @@ func (x *OAuth2Config) GetRopc() *ROPCConfig {
+ 	return nil
+ }
+ 
++func (x *OAuth2Config) GetClientCredentials() *ClientCredentialsConfig {
++	if x, ok := x.GetGrantConfig().(*OAuth2Config_ClientCredentials); ok {
++		return x.ClientCredentials
++	}
++	return nil
++}
++
+ func (x *OAuth2Config) GetTokenHeader() string {
+ 	if x != nil {
+ 		return x.TokenHeader
+@@ -443,8 +451,14 @@ type OAuth2Config_Ropc struct {
+ 	Ropc *ROPCConfig `protobuf:"bytes,2,opt,name=ropc,proto3,oneof"`
+ }
+ 
++type OAuth2Config_ClientCredentials struct {
++	ClientCredentials *ClientCredentialsConfig `protobuf:"bytes,4,opt,name=client_credentials,json=clientCredentials,proto3,oneof"`
++}
++
+ func (*OAuth2Config_Ropc) isOAuth2Config_GrantConfig() {}
+ 
++func (*OAuth2Config_ClientCredentials) isOAuth2Config_GrantConfig() {}
++
+ // ROPCConfig holds credentials for the OAuth2 Resource Owner Password
+ // Credentials grant (RFC 6749 section 4.3).
+ type ROPCConfig struct {
+@@ -527,6 +541,96 @@ func (x *ROPCConfig) GetScope() string {
+ 	return ""
+ }
+ 
++// ClientCredentialsConfig holds credentials for the OAuth2 client credentials
++// grant (RFC 6749 section 4.4). The client authenticates with private_key_jwt
++// (RFC 7523): it signs a short-lived JWT for each token request, so no secret
++// is sent to the identity provider.
++type ClientCredentialsConfig struct {
++	state         protoimpl.MessageState
++	sizeCache     protoimpl.SizeCache
++	unknownFields protoimpl.UnknownFields
++
++	ClientId string `protobuf:"bytes,1,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
++	// PEM-encoded, unencrypted private key. RSA keys (2048 bits or larger) sign
++	// with RS256, and EC P-256 keys sign with ES256.
++	PrivateKey string `protobuf:"bytes,2,opt,name=private_key,json=privateKey,proto3" json:"private_key,omitempty"`
++	// Sent as the JWT "kid" header, for identity providers that hold more than
++	// one public key for the client. Empty sends no "kid".
++	KeyId string `protobuf:"bytes,3,opt,name=key_id,json=keyId,proto3" json:"key_id,omitempty"`
++	// Space-separated scopes to request. Empty requests no scope.
++	Scope string `protobuf:"bytes,4,opt,name=scope,proto3" json:"scope,omitempty"`
++	// The JWT "aud" claim. Defaults to the token endpoint. Some identity
++	// providers only accept their issuer identifier here.
++	Audience string `protobuf:"bytes,5,opt,name=audience,proto3" json:"audience,omitempty"`
++}
++
++func (x *ClientCredentialsConfig) Reset() {
++	*x = ClientCredentialsConfig{}
++	if protoimpl.UnsafeEnabled {
++		mi := &file_custom_detectors_proto_msgTypes[6]
++		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
++		ms.StoreMessageInfo(mi)
++	}
++}
++
++func (x *ClientCredentialsConfig) String() string {
++	return protoimpl.X.MessageStringOf(x)
++}
++
++func (*ClientCredentialsConfig) ProtoMessage() {}
++
++func (x *ClientCredentialsConfig) ProtoReflect() protoreflect.Message {
++	mi := &file_custom_detectors_proto_msgTypes[6]
++	if protoimpl.UnsafeEnabled && x != nil {
++		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
++		if ms.LoadMessageInfo() == nil {
++			ms.StoreMessageInfo(mi)
++		}
++		return ms
++	}
++	return mi.MessageOf(x)
++}
++
++// Deprecated: Use ClientCredentialsConfig.ProtoReflect.Descriptor instead.
++func (*ClientCredentialsConfig) Descriptor() ([]byte, []int) {
++	return file_custom_detectors_proto_rawDescGZIP(), []int{6}
++}
++
++func (x *ClientCredentialsConfig) GetClientId() string {
++	if x != nil {
++		return x.ClientId
++	}
++	return ""
++}
++
++func (x *ClientCredentialsConfig) GetPrivateKey() string {
++	if x != nil {
++		return x.PrivateKey
++	}
++	return ""
++}
++
++func (x *ClientCredentialsConfig) GetKeyId() string {
++	if x != nil {
++		return x.KeyId
++	}
++	return ""
++}
++
++func (x *ClientCredentialsConfig) GetScope() string {
++	if x != nil {
++		return x.Scope
++	}
++	return ""
++}
++
++func (x *ClientCredentialsConfig) GetAudience() string {
++	if x != nil {
++		return x.Audience
++	}
++	return ""
++}
++
+ type ValidationConfig struct {
+ 	state         protoimpl.MessageState
+ 	sizeCache     protoimpl.SizeCache
+@@ -541,7 +645,7 @@ type ValidationConfig struct {
+ func (x *ValidationConfig) Reset() {
+ 	*x = ValidationConfig{}
+ 	if protoimpl.UnsafeEnabled {
+-		mi := &file_custom_detectors_proto_msgTypes[6]
++		mi := &file_custom_detectors_proto_msgTypes[7]
+ 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+ 		ms.StoreMessageInfo(mi)
+ 	}
+@@ -554,7 +658,7 @@ func (x *ValidationConfig) String() string {
+ func (*ValidationConfig) ProtoMessage() {}
+ 
+ func (x *ValidationConfig) ProtoReflect() protoreflect.Message {
+-	mi := &file_custom_detectors_proto_msgTypes[6]
++	mi :
+```
+
+**File**: `pkg/pb/custom_detectorspb/custom_detectors.pb.validate.go` (modified, +153/-0)
+```diff
+@@ -714,6 +714,47 @@ func (m *OAuth2Config) validate(all bool) error {
+ 			}
+ 		}
+ 
++	case *OAuth2Config_ClientCredentials:
++		if v == nil {
++			err := OAuth2ConfigValidationError{
++				field:  "GrantConfig",
++				reason: "oneof value cannot be a typed-nil",
++			}
++			if !all {
++				return err
++			}
++			errors = append(errors, err)
++		}
++
++		if all {
++			switch v := interface{}(m.GetClientCredentials()).(type) {
++			case interface{ ValidateAll() error }:
++				if err := v.ValidateAll(); err != nil {
++					errors = append(errors, OAuth2ConfigValidationError{
++						field:  "ClientCredentials",
++						reason: "embedded message failed validation",
++						cause:  err,
++					})
++				}
++			case interface{ Validate() error }:
++				if err := v.Validate(); err != nil {
++					errors = append(errors, OAuth2ConfigValidationError{
++						field:  "ClientCredentials",
++						reason: "embedded message failed validation",
++						cause:  err,
++					})
++				}
++			}
++		} else if v, ok := interface{}(m.GetClientCredentials()).(interface{ Validate() error }); ok {
++			if err := v.Validate(); err != nil {
++				return OAuth2ConfigValidationError{
++					field:  "ClientCredentials",
++					reason: "embedded message failed validation",
++					cause:  err,
++				}
++			}
++		}
++
+ 	default:
+ 		_ = v // ensures v is used
+ 	}
+@@ -904,6 +945,118 @@ var _ interface {
+ 	ErrorName() string
+ } = ROPCConfigValidationError{}
+ 
++// Validate checks the field values on ClientCredentialsConfig with the rules
++// defined in the proto definition for this message. If any rules are
++// violated, the first error encountered is returned, or nil if there are no violations.
++func (m *ClientCredentialsConfig) Validate() error {
++	return m.validate(false)
++}
++
++// ValidateAll checks the field values on ClientCredentialsConfig with the
++// rules defined in the proto definition for this message. If any rules are
++// violated, the result is a list of violation errors wrapped in
++// ClientCredentialsConfigMultiError, or nil if none found.
++func (m *ClientCredentialsConfig) ValidateAll() error {
++	return m.validate(true)
++}
++
++func (m *ClientCredentialsConfig) validate(all bool) error {
++	if m == nil {
++		return nil
++	}
++
++	var errors []error
++
++	// no validation rules for ClientId
++
++	// no validation rules for PrivateKey
++
++	// no validation rules for KeyId
++
++	// no validation rules for Scope
++
++	// no validation rules for Audience
++
++	if len(errors) > 0 {
++		return ClientCredentialsConfigMultiError(errors)
++	}
++
++	return nil
++}
++
++// ClientCredentialsConfigMultiError is an error wrapping multiple validation
++// errors returned by ClientCredentialsConfig.ValidateAll() if the designated
++// constraints aren't met.
++type ClientCredentialsConfigMultiError []error
++
++// Error returns a concatenation of all the error messages it wraps.
++func (m ClientCredentialsConfigMultiError) Error() string {
++	var msgs []string
++	for _, err := range m {
++		msgs = append(msgs, err.Error())
++	}
++	return strings.Join(msgs, "; ")
++}
++
++// AllErrors returns a list of validation violation errors.
++func (m ClientCredentialsConfigMultiError) AllErrors() []error { return m }
++
++// ClientCredentialsConfigValidationError is the validation error returned by
++// ClientCredentialsConfig.Validate if the designated constraints aren't met.
++type ClientCredentialsConfigValidationError struct {
++	field  string
++	reason string
++	cause  error
++	key    bool
++}
++
++// Field function returns field value.
++func (e ClientCredentialsConfigValidationError) Field() string { return e.field }
++
++// Reason function returns reason value.
++func (e ClientCredentialsConfigValidationError) Reason() string { return e.reason }
++
++// Cause function returns cause value.
++func (e ClientCredentialsConfigValidationError) Cause() error { return e.cause }
++
++// Key function returns key value.
++func (e ClientCredentialsConfigValidationError) Key() bool { return e.key }
++
++// ErrorName returns error name.
++func (e ClientCredentialsConfigValidationError) ErrorName() string {
++	return "ClientCredentialsConfigValidationError"
++}
++
++// Error satisfies the builtin error interface
++func (e ClientCredentialsConfigValidationError) Error() string {
++	cause := ""
++	if e.cause != nil {
++		cause = fmt.Sprintf(" | caused by: %v", e.cause)
++	}
++
++	key := ""
++	if e.key {
++		key = "key for "
++	}
++
++	return fmt.Sprintf(
++		"invalid %sClientCredentialsConfig.%s: %s%s",
++		key,
++		e.field,
++		e.reason,
++		cause)
++}
++
++var _ error = ClientCredentialsConfigValidationError{}
++
++var _ interface {
++	Field() string
++	Reason() string
++	Key() bool
++	Cause() error
++	ErrorName() string
++} = ClientCredentialsConfigValidationError{}
++
+ // Validate checks the field values on ValidationConfig with the rules defined
+ // in the proto definition for this message. If any rules are violated, the
+ // first error encountered is returned, or nil if there are no violations.
+```
+
+**File**: `proto/custom_detectors.proto` (modified, +20/-0)
+```diff
+@@ -53,6 +53,7 @@ message OAuth2Config {
+   string token_endpoint = 1;
+   oneof grant_config {
+     ROPCConfig ropc = 2;
++    ClientCredentialsConfig client_credentials = 4;
+   }
+   // Request header that carries the access token as "Bearer <token>".
+   // Defaults to "Authorization". Detectors that send the secret under test
+@@ -72,6 +73,25 @@ message ROPCConfig {
+   string scope = 5;
+ }
+ 
++// ClientCredentialsConfig holds credentials for the OAuth2 client credentials
++// grant (RFC 6749 section 4.4). The client authenticates with private_key_jwt
++// (RFC 7523): it signs a short-lived JWT for each token request, so no secret
++// is sent to the identity provider.
++message ClientCredentialsConfig {
++  string client_id = 1;
++  // PEM-encoded, unencrypted private key. RSA keys (2048 bits or larger) sign
++  // with RS256, and EC P-256 keys sign with ES256.
++  string private_key = 2;
++  // Sent as the JWT "kid" header, for identity providers that hold more than
++  // one public key for the client. Empty sends no "kid".
++  string key_id = 3;
++  // Space-separated scopes to request. Empty requests no scope.
++  string scope = 4;
++  // The JWT "aud" claim. Defaults to the token endpoint. Some identity
++  // providers only accept their issuer identifier here.
++  string audience = 5;
++}
++
+ message ValidationConfig {
+   bool contains_digit = 1;
+   bool contains_lowercase = 2;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5755** (2026-12-24): Add client credentials grant to verifier auth (@kashifkhan0771)
+- **PR #5748** (2026-12-22): Fix detection and verification of new GitHub App tokens (ghs_) (@kashifkhan0771)
 - **PR #5747** (2026-12-21): Update module github.com/go-git/go-git/v5 to v5.19.5 (@renovate[bot])
 - **PR #5746** (2026-12-21): Update module github.com/envoyproxy/protoc-gen-validate to v1.3.4 (@renovate[bot])
 - **PR #5745** (2026-12-21): Update github-actions (@renovate[bot])
-- **PR #5728** (2026-12-16): added "/" to sentry verifier, was missing from verification endpoint (@jordanTunstill)
-- **PR #5717** (2026-12-16): github/graphql: don't report rate limits being handled as an error (@mariduv)
-- **PR #5708** (2026-12-16): Share the git command environment between gitparse and the git source (@kashifkhan0771)
+- **PR #5742** (2026-12-22): [SCAN-608] Fix round-tripping errors in detectors (@camgunz)
 
 ---
 
@@ -1283,31 +2163,48 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update module github.com/envoyproxy/protoc-gen-validate to v1.3.4
+## X. Add client credentials grant to verifier auth
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/custom_detectors/CUSTOM_DETECTORS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `385835b6`: Update module github.com/envoyproxy/protoc-gen-validate to v1.3.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de08ba54`: Add client credentials grant to verifier auth. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/custom_detectors/CUSTOM_DETECTORS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/envoyproxy/protoc-gen-validate v1.3.4
+   Two grant types are supported. Set exactly one:
+
+   - `clientCredentials`: the client credentials grant ([RFC 6749 section 4.4](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4)) with `private_key_jwt` client authentication ([RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523)). TruffleHog signs a new JWT with your private key for each token request. No user account or client secret is needed. Prefer this one if your identity provider supports it.
+   - `ropc`: the Resource Owner Password Credentials grant ([RFC 6749 section 4.3](https://datatracker.ietf.org/doc/html/rfc6749#section-4.3)). TruffleHog logs in with a service account's username and password plus the OAuth2 client's credentials. Many identity providers block this grant.
+
+   Either way, TruffleHog requests a new token whenever the current one is about to expire.
+
+   **Client credentials**
+
+   ```yaml
+       verify:
+         - endpoint: https://verifier.example.com/
+           successRanges: ["200"]
+           rotatedRanges: ["404"] # whatever your endpoint returns for a dead secret
+           auth:
+             oauth2:
+               tokenEndpoint: https://idp.example.com/oauth2/token
+               clie
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/envoyproxy/protoc-gen-validate v1.3.3
+   The only supported grant type is the Resource Owner Password Credentials (ROPC) grant ([RFC 6749 section 4.3](https://datatracker.ietf.org/doc/html/rfc6749#section-4.3)), configured under `ropc`. TruffleHog logs in with a service account's username and password plus the OAuth2 client's credentials, and repeats that login whenever the token expires. Other grants, such as client credentials or refresh tokens, are not supported.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `385835b6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de08ba54` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

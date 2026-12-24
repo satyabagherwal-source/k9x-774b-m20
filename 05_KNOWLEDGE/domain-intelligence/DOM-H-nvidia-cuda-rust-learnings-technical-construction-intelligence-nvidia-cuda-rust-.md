@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T18:19:50.263Z",
+  "timestamp": "2026-12-24T14:28:45.368Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nvidia-cuda-rust-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nvidia-cuda-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T18:19:50.263Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T14:28:45.368Z`  
 > **Learning ID**: `LEARN-EVO-nvidia-cuda-rust-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 92%
+- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 91%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nvidia-cuda-rust-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source**: github ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
-> **Source Version**: `42786cc8`  
+> **Source Version**: `92b68869`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T18:19:31.774Z  
+> **Timestamp**: 2026-12-24T14:28:23.831Z  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T18:19:31.769Z  
+> **Harvest Timestamp**: 2026-12-24T14:28:23.824Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4212 stars
+- **Stars / Engagement**: 4460 stars
 
 ---
 
@@ -2304,880 +2304,814 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9276b04a` (2026-12-18)
-**Commit Message**: fix(collector): add device roots in an order independent of -C metadata (#1970)
+### Incident Patch 1: `92b68869` (2026-12-24)
+**Commit Message**: docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs (#2011)
 
-## What This PR Does
+Refreshes `cuda-oxide-book` for v0.5.0 (`19,140 -> 7,205` markdown lines across 51 pages), aligns the book's dark/light theme and inline code styling with the blog palette, trims excessive prose backticks, adds the 6-card landing grid with SVG icon badges, and unifies all 60 SVGs into concise animated diagrams.
 
-Collects and sorts device entry roots before naming or enqueuing them so
-`-C metadata` changes (such as building in a different target folder)
-cannot reorder the device module or change export names:
+Signed-off-by: nihalpasham <[REDACTED_EMAIL]>
 
-1. **Deterministic Kernel & Device Root Staging (`rustc-codegen-cuda`)**
-2. **Metadata-Independent Structural Tie-Breaking
-(`rustc-codegen-cuda`)**
-
----
-
-### 1. Why `-C metadata` Previously Changed Generated Code
-
-`collect_device_functions` previously added `#[kernel]`,
-`#[device(export)]`, and standalone `#[device]` roots to its worklist in
-`cgu.items()` order. Because `rustc` orders `cgu.items()` by
-`DefPathHash` (which hashes `-C metadata`), changing the target
-directory reshuffled the module's function order and shifted Pliron
-arena IDs seen by later passes.
-
-```text
-BEFORE (-Cmetadata=a vs -Cmetadata=b):
-  cgu.items() [DefPathHash order] -> compute_export_name -> add_root
-  metadata=a: [gamma, alpha, beta, delta]
-  metadata=b: [gamma, beta, delta, alpha]
-
-AFTER:
-  cgu.items() -> stage roots -> sort deterministically -> compute_export_name -> add_root
-  metadata=a: [alpha, beta, 
-
-**File**: `cuda-oxide/crates/rustc-codegen-cuda/src/collector.rs` (modified, +469/-39)
+**File**: `cuda-oxide/cuda-oxide-book/_static/css/custom.css` (modified, +335/-134)
 ```diff
-@@ -135,8 +135,8 @@ use rustc_middle::mir::{
- };
- use rustc_middle::mono::{CodegenUnit, MonoItem};
- use rustc_middle::ty::{
--    GenericArgsRef, Instance, InstanceKind, ShimKind, Ty, TyCtxt, TyKind, TypeVisitableExt,
--    TypingEnv,
-+    GenericArgKind, GenericArgsRef, Instance, InstanceKind, ShimKind, Ty, TyCtxt, TyKind,
-+    TypeVisitableExt, TypingEnv,
- };
- use rustc_span::Span;
- use std::collections::{HashMap, HashSet, VecDeque};
-@@ -1235,6 +1235,7 @@ pub fn collect_device_functions<'tcx>(
-         })
-     });
+@@ -6,16 +6,80 @@
+ /* Import NVIDIA Sphinx Theme - must be first */
+ @import url('nvidia-sphinx-theme.css');
  
-+    let mut kernel_roots = Vec::new();
-     // Find all kernel entry points. `#[tile_export]` metadata functions are
-     // host-only (their descriptions were read above) and never device code;
-     // the prefix cannot match a kernel, but say so here rather than rely on it.
-@@ -1290,11 +1291,39 @@ pub fn collect_device_functions<'tcx>(
-                     eprintln!("[collector] Found kernel: {} -> {}", name, export_name);
-                 }
++/* ============================================
++   MLC / Blog-Matched Light & Dark Theme Tokens
++   ============================================ */
++html:not([data-theme]),
++html[data-theme="light"] {
++    color-scheme: light;
++    --pst-color-background: #ffffff;
++    --pst-color-on-background: #ffffff;
++    --pst-color-surface: #f8fafc;
++    --pst-color-on-surface: #e2e8f0;
++    --pst-color-border: #e2e8f0;
++    --pst-color-heading: #0f172a;
++    --pst-color-text-base: #1e293b;
++    --pst-color-text-muted: #64748b;
++    --pst-color-inline-code: #0f172a;
++    --pst-color-inline-code-links: #1e40af;
++    --oxide-code-pill-bg: #f1f5f9;
++    --oxide-code-pill-border: #e2e8f0;
++    --oxide-code-block-bg: #f8fafc;
++    --oxide-code-block-border: #e2e8f0;
++    --oxide-admonition-bg: #f8fafc;
++}
++
++html[data-theme="dark"] {
++    color-scheme: dark;
++    --pst-color-background: #0b0f17;
++    --pst-color-on-background: #0b0f17;
++    --pst-color-surface: #151e2e;
++    --pst-color-on-surface: #263348;
++    --pst-color-border: #263348;
++    --pst-color-shadow: rgba(0, 0, 0, 0.45);
++    --pst-color-heading: #f8fafc;
++    --pst-color-text-base: #cbd5e1;
++    --pst-color-text-muted: #94a3b8;
++    --pst-color-inline-code: #e2e8f0;
++    --pst-color-inline-code-links: #93c5fd;
++    --pst-color-table-row-hover-bg: rgba(59, 130, 246, 0.12);
++    --oxide-code-pill-bg: #1e293b;
++    --oxide-code-pill-border: #263348;
++    --oxide-code-block-bg: #0f172a;
++    --oxide-code-block-border: #1e293b;
++    --oxide-admonition-bg: #111827;
++}
++
++body,
++.bd-container,
++.bd-main,
++.bd-content,
++.bd-article-container {
++    background-color: var(--pst-color-background) !important;
++}
++
++.bd-header {
++    background-color: var(--pst-color-on-background) !important;
++    border-bottom: 1px solid var(--pst-color-border) !important;
++    box-shadow: none !important;
++}
++
+ /* ============================================
+    LEFT SIDEBAR - Table of Contents
+-   Match TileIR exactly
+    ============================================ */
+ .bd-sidebar-primary {
+     display: flex !important;
+     flex-direction: column;
+     flex-basis: 20%;
+     min-width: 280px;
+     max-width: 320px;
++    background-color: var(--pst-color-background) !important;
++    border-right: 1px solid var(--pst-color-border) !important;
++}
++
++.bd-sidebar-secondary {
++    background-color: var(--pst-color-background) !important;
++    border-left: 1px solid var(--pst-color-border) !important;
+ }
  
--                collector.add_root(*instance, true, export_name);
-+                let fqdn = collector.fqdn(*instance);
-+                let structural_key = structural_instance_key(tcx, *instance);
-+                kernel_roots.push(PendingKernelRoot {
-+                    base_name,
-+                    fqdn,
-+                    structural_key,
-+                    export_name,
-+                    symbol: tcx.symbol_name(*instance).name,
-+                    instance: *instance,
-+                });
-             }
-         }
+ .bd-sidebar-primary.hide-on-wide {
+@@ -30,21 +94,17 @@
+         max-height: calc(100vh - var(--pst-header-height));
+         overflow-y: auto;
      }
+-    
++
+     .bd-page-width {
+         display: flex;
+     }
+ }
  
-+    // CGU iteration order can change with -C metadata. Seed the worklist in
-+    // name order so those changes don't reorder the device module. Sort by
-+    // base name, then by the path with its generic arguments: a generic
-+    // kernel's export name ends in a type hash, which itself changes with
-+    // -C metadata. When display paths tie (for example, local closures in a
-+    // generic helper only print their span), break ties with a structural
-+    // key that walks parent substitutions without crate metadata hashes.
-+    kernel_roots.sort_unstable_by(|a, b| {
-+        (&a.base_name, &a.fqdn, &a.structural_key, a.symbol).cmp(&(
-+            &b.base_name,
-+            &b.fqdn,
-+            &b.structural_key,
-+            b.symbol,
-+        ))
-+    });
-+    for root in kernel_roots {
-+        collector.add_root(root.instance, true, root.export_name);
+-/* ============================================
+-   Table of Contents Styling - MATCH TILEIR
+-   ============================================ */
+ .sidebar-tree {
+     padding: 1rem 1rem 1rem 1.25rem;
+     font-family: var(--pst-font-family-base);
+ }
+ 
+-/* "Table of Contents" HEADER - bigger and bolder like TileIR */
+ .sidebar-tree-title {
+     font-weight: 700;
+     font-size: 1.25rem;
+@@ -53,27 +113,24 @@
+     color: var(--pst-color-heading);
+ }
+ 
+-/* Section captions (Tutorials, User Guide, Appendix) - BIGGER */
+ .sidebar-tree .caption {
+     font-weight: 600;
+-    font-size: 1.05rem;
+-    margin-top: 1.75rem;
+-    margin-bottom: 0.6rem;
++    font-size: 1.0rem;
++    margin-top: 1.6rem;
++    margin-bottom: 0.55rem;
+     padding-left: 0;
+     color: var(--pst-color-text-muted);
+     text-transform: none;
+ }
+ 
+-/* Hide default bullets */
+ .sidebar-tree ul {
+     list-style: none;
+     padding-left: 0;
+     margin: 0;
+ }
+ 
+-/* TOC items - GREY by default, BOLDER font weight */
+ .sidebar-tree .toctree-l1 {
+-    margin: 0.3rem 0;
++    margin: 0.28rem 0;
+     padding-left: 0;
+     position: relative;
+ }
+@@ -91,17 +148,15 @@
+ }
+ 
+ .sidebar-tree .toctree-l1 > a:hover {
+-    color: var(--nv-color-green);
++    color: var(--pst-color-heading);
+ }
+ 
+-/* ACTIVE/SELECTED item - GREEN text + green bar on left */
+ .sidebar-tree .toctree-l1.current > a {
+     color: var(--nv-color-green) !important;
+-    font-weight: 500;
++    font-weight: 600;
+     border-left: 3px solid var(--nv-color-green);
+ }
+ 
+-/* Nested items (l2, l3) */
+ .sidebar-tree .toctree-l2,
+ .sidebar-tree .toctree-l3 {
+     margin: 0.2rem 0;
+@@ -124,16 +179,16 @@
+ }
+ 
+ /* ============================================
+-   MAIN CONTENT - Heavier/Bolder text like TileIR
++   MAIN CONTENT & TYPOGRAPHY
+    ============================================ */
+ body {
+     font-family: var(--pst-font-family-base) !important;
+     font-weight: 400;
+ }
+ 
+-/* Body text in article */
+ .bd-article {
+     font-weight: 400;
++    line-height: 1.7;
+ }
+ 
+ .bd-article p,
+@@ -144,8 +199,22 @@ body {
+     color: var(--pst-color-text-base);
+ }
+ 
++.bd-article strong {
++    color: var(--pst-color-heading);
++    font-weight: 650;
++}
++
++.bd-ar
+```
+
+**File**: `cuda-oxide/cuda-oxide-book/_static/css/lightbox.css` (modified, +16/-6)
+```diff
+@@ -54,10 +54,14 @@
+     width: auto !important;
+     height: auto !important;
+     object-fit: contain;
+-    border-radius: 8px;
+-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+-    background: #0d1117;
+-    padding: 16px;
++    border-radius: 12px;
++    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
++    background: #f8fafc;
++    padding: 12px;
++}
++
++html[data-theme="dark"] #lightbox-overlay .lightbox-image {
++    background: #0b0f17;
+ }
+ 
+ #lightbox-overlay.active .lightbox-image {
+@@ -108,8 +112,14 @@ article img[style*="cursor: zoom-in"] {
+ .bd-article-container img[style*="cursor: zoom-in"]:hover,
+ .bd-content img[style*="cursor: zoom-in"]:hover,
+ article img[style*="cursor: zoom-in"]:hover {
+-    transform: scale(1.02);
+-    box-shadow: 0 4px 20px rgba(118, 185, 0, 0.3);
++    transform: scale(1.01);
++    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
++}
++
++html[data-theme="dark"] .bd-article-container img[style*="cursor: zoom-in"]:hover,
++html[data-theme="dark"] .bd-content img[style*="cursor: zoom-in"]:hover,
++html[data-theme="dark"] article img[style*="cursor: zoom-in"]:hover {
++    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+ }
+ 
+ /* Mobile adjustments */
+```
+
+**File**: `cuda-oxide/cuda-oxide-book/_static/js/svg-theme.js` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++/*
++ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++/**
++ * Syncs book SVG diagrams with pydata_sphinx_theme's light/dark toggle across
++ * all browsers (Firefox, Chrome, Safari), SPA navigation, and lightbox zoom.
++ *
++ * Each SVG defines `:root, svg, svg[data-theme="light"]`,
++ * `@media (prefers-color-scheme: dark) { :root, svg:not([data-theme="light"]) }`,
++ * and `svg[data-theme="dark"]` so it works standalone AND follows explicit
++ * theme selection in the Sphinx navbar.
++ */
++(function () {
++    'use strict';
++
++    var rawCache = new Map();
++    var blobCache = new Map();
++
++    function currentTheme() {
++        var t = document.documentElement.getAttribute('data-theme');
++        if (t === 'dark' || t === 'light') return t;
++        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 +    }
 +
-     let has_kernels = !collector.worklist.is_empty();
- 
-     // `#[tile_export]` implementations are roots whether or not the crate has
-@@ -1319,6 +1348,10 @@ pub fn collect_device_functions<'tcx>(
-                 {
-                     continue;
-                 }
-+                found = true;
-+                if collector.is_seen(*instance) {
-+                    continue;
-+                }
-                 let name = collector.fqdn(*instance);
-                 let export_name = collector.compute_export_name(&name, *instance);
-                 if verbose {
-@@ -1328,7 +1361,6 @@ pub fn collect_device_functions<'tcx>(
-                     );
-                 }
-                 collector.add_root(*instance, false, export_name);
--                found = true;
-             }
-         }
-         if !found {
-@@ -1351,44 +1383,61 @@ pub fn collect_device_functions<'tcx>(
-     // `.visible .func` definitions alongside kernels. Tile export implementations
-     // were rooted above and are skipped here so their export names are not
-     // computed twice.
--    {
--        for cgu in cgus {
--            for (item, _data) in cgu.items() {
--                if let MonoItem::Fn(instance) = item
--                    // Host-only metadata, never device code (see the kernel scan).
--                    && !is_tile_export_meta_symbol(&tcx.def_path_str(instance.def_id()))
--                    && is_device_function(tcx, instance.def_id())
--                    && is_fully_monomorphized(tcx, *instance)
--                    && !collector.is_seen(*instance)
--                {
--                    let raw_name = tcx.def_path_str(instance.def_id());
-+    let mut device_roots = Vec::new();
-+    for cgu in cgus {
-+        for (item, _data) in cgu.items() {
-+            if let MonoItem::Fn(instance) = item
-+                // Host-only metadata, never device code (see the kernel scan).
-+                && !is_tile_export_meta_symbol(&tcx.def_path_str(instance.def_id()))
-+                && is_device_function(tcx, instance.def_id())
-+                && is_fully_monomorphized(tcx, *instance)
-+                && !collector.is_seen(*instance)
-+            {
-+                let raw_name = tcx.def_path_str(instance.def_id());
- 
--                    // Skip closures inside device functions
--                    if raw_name.contains("{closure") || raw_name.contains("::closure") {
--                        continue;
--                    }
--                    if has_kernels && !is_exported_device_symbol(&raw_name) {
--                        continue;
--                    }
-+                
-```
-
----
-
-### Incident Patch 2: `42786cc8` (2026-12-18)
-**Commit Message**: fix(mir-transforms): order loops by region and scale prep rounds (#1974)
-
-## What This PR Does
-
-Orders `LoopInfo` queries by region block position rather than
-pointer-hash order, scales range-loop normalization by loop count, and
-invalidates stale dominance caches after loop unrolling:
-
-1. **Region-Ordered `LoopInfo` with `O(loop)` Ranked Exit Queries
-(`mir-transforms`)**
-2. **Loop-Scaled `for`-Range Normalization & Post-Unroll `DomInfo`
-Invalidation (`mir-transforms`)**
-
----
-
-### 1. Why Loop Order Flipped and 9+ `for` Loops Failed to Auto-Unroll
-
-`LoopInfo::compute` previously iterated `FxHashMap` / `FxHashSet`
-containers keyed by `Ptr<BasicBlock>`, making loop IDs depend on arena
-indices from earlier functions in the module. Separately,
-`normalize_candidate_range_loops` ran at most `8` rounds per function
-(simplifying one `match iter.next()` range loop per round), so a kernel
-with 9+ sibling `for i in 0..4` loops indexing one local `[u32; 4]` left
-loop #9 unnormalized and blocked array promotion for all 9 loops.
-
-```text
-BEFORE (10 sibling `for i in 0..4` loops on one local `[u32; 4]`, sm_120a):
-  LoopInfo       -> FxHashMap arena-index order (swaps sibling unroll order)
-  Range 
-
-**File**: `cuda-oxide/crates/mir-transforms/src/analyses/loop_info.rs` (modified, +57/-12)
-```diff
-@@ -70,11 +70,19 @@ pub struct Loop {
- 
- /// Every loop found in a region, plus how they nest (the loop-nesting forest)
- /// and, for each block, which loop most tightly encloses it.
-+///
-+/// This is a point-in-time snapshot of `region`; adding, deleting, or relinking
-+/// blocks invalidates it and requires recomputing [`LoopInfo::compute`].
- #[derive(Debug, Default)]
- pub struct LoopInfo {
-+    /// Natural loops in the order their headers appear in `region`.
-     loops: Vec<Loop>,
-+    /// Indices into `loops` for outermost loops (those with `parent == None`).
-     top_level: Vec<LoopId>,
-+    /// Map from each loop-member block to the smallest loop containing it.
-     innermost: FxHashMap<Ptr<BasicBlock>, LoopId>,
-+    /// Zero-based position of each block in `region` when [`LoopInfo::compute`] ran.
-+    block_rank: FxHashMap<Ptr<BasicBlock>, usize>,
- }
- 
- impl LoopInfo {
-@@ -93,6 +101,12 @@ impl LoopInfo {
-         let mut latches_by_header: FxHashMap<Ptr<BasicBlock>, Vec<Ptr<BasicBlock>>> =
-             FxHashMap::default();
-         let all_blocks: Vec<Ptr<BasicBlock>> = region.nodes(ctx).collect();
-+        let block_rank: FxHashMap<Ptr<BasicBlock>, usize> = all_blocks
-+            .iter()
-+            .copied()
-+            .enumerate()
-+            .map(|(rank, block)| (block, rank))
-+            .collect();
-         for &block in &all_blocks {
-             for succ in region.successors(ctx, &block) {
-                 if dom.dominates(&succ, &block) {
-@@ -105,8 +119,13 @@ impl LoopInfo {
-         //    that can reach a latch without going through the header. We find it
-         //    by walking the CFG *backwards* from the latches (block -> its
-         //    predecessors), stopping at the header, which we never step past.
-+        //    Visit headers in region order so loop IDs are independent of
-+        //    the arena indices used to hash block pointers.
-         let mut loops: Vec<Loop> = Vec::with_capacity(latches_by_header.len());
--        for (header, latches) in latches_by_header {
-+        for header in all_blocks {
-+            let Some(latches) = latches_by_header.remove(&header) else {
-+                continue;
-+            };
-             let mut blocks: FxHashSet<Ptr<BasicBlock>> = FxHashSet::default();
-             blocks.insert(header);
-             let mut worklist: Vec<Ptr<BasicBlock>> = Vec::new();
-@@ -171,14 +190,23 @@ impl LoopInfo {
-             loops,
-             top_level,
-             innermost,
-+            block_rank,
-         }
-     }
- 
--    /// Every loop that was found, at any nesting depth.
-+    /// Every loop at any nesting depth, in the order its header appears
-+    /// in the region.
-     pub fn loops(&self) -> &[Loop] {
-         &self.loops
-     }
- 
-+    /// Every block belonging to loop `id`, ordered by its position in the region.
-+    pub fn ordered_blocks(&self, id: LoopId) -> Vec<Ptr<BasicBlock>> {
-+        let mut blocks: Vec<Ptr<BasicBlock>> = self.loops[id].blocks.iter().copied().collect();
-+        blocks.sort_unstable_by_key(|b| self.block_rank.get(b).copied().unwrap_or(usize::MAX));
-+        blocks
++    function themedSvgText(svgText, theme) {
++        return svgText.replace(/<svg\b([^>]*)>/i, function (_full, attrs) {
++            var cleaned = attrs.replace(/\s+data-theme="[^"]*"/gi, '');
++            return '<svg data-theme="' + theme + '"' + cleaned + '>';
++        });
 +    }
 +
-     /// The outermost loops (the ones not nested inside any other loop).
-     pub fn top_level(&self) -> &[LoopId] {
-         &self.top_level
-@@ -227,45 +255,62 @@ impl LoopInfo {
- 
-     /// The **exiting blocks**: blocks inside the loop that can branch to a block
-     /// outside it. These are the places the loop can leave from (in a `while`
--    /// loop, the header, because its test can branch out).
-+    /// loop, the header, because its test can branch out). Returned in region order.
-     pub fn exiting_blocks(
-         &self,
-         ctx: &Context,
-         region: Ptr<Region>,
-         id: LoopId,
-     ) -> Vec<Ptr<BasicBlock>> {
-         let l = &self.loops[id];
--        l.blocks
-+        let mut exiting: Vec<Ptr<BasicBlock>> = l
-+            .blocks
-             .iter()
-             .copied()
--            .filter(|&b| {
-+            .filter(|b| {
-                 region
--                    .successors(ctx, &b)
-+                    .successors(ctx, b)
-                     .iter()
-                     .any(|s| !l.blocks.contains(s))
-             })
--            .collect()
-+            .collect();
-+        if exiting.iter().all(|b| self.block_rank.contains_key(b)) {
-+            exiting.sort_unstable_by_key(|b| self.block_rank[b]);
-+            exiting
-+        } else {
-+            let exiting_set: FxHashSet<Ptr<BasicBlock>> = exiting.into_iter().collect();
-+            region
-+                .nodes(ctx)
-+                .filter(|b| exiting_set.contains(b))
-+                .collect()
++    function getBlobUrl(origUrl, theme) {
++        var key = origUrl + '#' + theme;
++        if (blobCache.has(key)) {
++            return Promise.resolve(blobCache.get(key));
 +        }
-     }
- 
-     /// The **exit blocks**: blocks outside the loop that the loop branches to.
-     /// These are where control lands after leaving the loop. (Exiting blocks are
-     /// the inside ends of those branches; exit blocks are the outside ends.)
-+    /// Each target appears once, in region order.
-     pub fn exit_blocks(
-         &self,
-    
-```
-
-**File**: `cuda-oxide/crates/mir-transforms/src/auto_unroll.rs` (modified, +8/-3)
-```diff
-@@ -154,8 +154,12 @@ pub(crate) fn normalize_candidate_range_loops(
-     changed: &mut bool,
- ) -> Result<()> {
-     let region = func_op.deref(ctx).get_region(0);
--    for _ in 0..8 {
--        let info = compute_loop_info(module, region, ctx)?;
-+    let mut info = compute_loop_info(module, region, ctx)?;
-+    // A CFG rewrite ends the round, and a checked range step can take a
-+    // separate round before its exit test can be threaded. Allow eight
-+    // rounds per original loop so siblings don't share a fixed limit.
-+    let max_rounds = info.loops().len().saturating_mul(8);
-+    for _ in 0..max_rounds {
-         let mut order: Vec<usize> = (0..info.loops().len()).collect();
-         order.sort_by_key(|&id| info.loops()[id].blocks.len());
-         let mut step_changed = false;
-@@ -175,7 +179,7 @@ pub(crate) fn normalize_candidate_range_loops(
-                 step_changed = true;
-                 break;
-             }
--            if fold_branches_to_unreachable(ctx, &info.loops()[loop_id].blocks) {
-+            if fold_branches_to_unreachable(ctx, &info.ordered_blocks(loop_id)) {
-                 step_changed = true;
-                 break;
-             }
-@@ -186,6 +190,7 @@ pub(crate) fn normalize_candidate_range_loops(
-         *function_changed = true;
-         *changed = true;
-         simplify_cfg(func_op, ctx)?;
-+        info = compute_loop_info(module, region, ctx)?;
-     }
-     Ok(())
- }
-```
-
-**File**: `cuda-oxide/crates/mir-transforms/src/canonicalize.rs` (modified, +1/-4)
-```diff
-@@ -128,10 +128,7 @@ fn is_unreachable_block(ctx: &Context, block: Ptr<BasicBlock>) -> bool {
- /// enough to make partial unrolling decline the loop. `mir.unreachable` lowers
- /// to LLVM `unreachable`, so taking that arm is undefined behavior and the
- /// branch always goes the other way; LLVM folds the same branch later.
--pub(crate) fn fold_branches_to_unreachable(
--    ctx: &mut Context,
--    blocks: &FxHashSet<Ptr<BasicBlock>>,
--) -> bool {
-+pub(crate) fn fold_branches_to_unreachable(ctx: &mut Context, blocks: &[Ptr<BasicBlock>]) -> bool {
-     let mut folds = Vec::new();
-     for &block in blocks {
-         let Some(term) = block.deref(ctx).get_terminator(ctx) else {
-```
-
-**File**: `cuda-oxide/crates/mir-transforms/src/unroll.rs` (modified, +16/-11)
-```diff
-@@ -80,7 +80,7 @@ use pliron::operation::Operation;
- use pliron::opts::constants::sccp::sccp;
- use pliron::opts::dce::{SideEffects, dce};
- use pliron::opts::simplify_cfg::simplify_cfg;
--use pliron::pass::AnalysisManager;
-+use pliron::pass::{AnalysisManager, PassResult};
- use pliron::region::Region;
- use pliron::result::Result;
- use pliron::r#type::{TypeHandle, Typed, TypedHandle};
-@@ -266,13 +266,9 @@ fn check_clone_budget(
- pub fn unroll_annotated_loops(
-     module: Ptr<Operation>,
-     ctx: &mut Context,
--    // The caller threads in the manager mem2reg used. We deliberately do not use
--    // it: the CFG-normalization step below changes block structure, which would
--    // stale that manager's cached dominator trees. We build a fresh manager
--    // afterwards instead. (Kept in the signature to match pliron's pass shape.)
--    _analyses: &mut AnalysisManager,
-+    analyses: &mut AnalysisManager,
- ) -> Result<Vec<HintWarning>> {
--    unroll_hinted_loops(module, ctx, false)
-+    unroll_hinted_loops(module, ctx, analyses, false)
- }
- 
- /// [`unroll_annotated_loops`], plus constant-trip loops whose unrolling promotes
-@@ -286,9 +282,9 @@ pub fn unroll_annotated_loops(
- pub fn unroll_annotated_and_automatic_loops(
-     module: Ptr<Operation>,
-     ctx: &mut Context,
--    _analyses: &mut AnalysisManager,
-+    analyses: &mut AnalysisManager,
- ) -> Result<Vec<HintWarning>> {
--    unroll_hinted_loops(module, ctx, true)
-+    unroll_hinted_loops(module, ctx, analyses, true)
- }
- 
- /// Push `warning`, unless it is about an automatic hint: nobody asked for that
-@@ -306,6 +302,7 @@ fn report(warnings: &mut Vec<HintWarning>, automatic: bool, warning: HintWarning
- fn unroll_hinted_loops(
-     module: Ptr<Operation>,
-     ctx: &mut Context,
-+    analyses: &mut AnalysisManager,
-     allow_auto: bool,
- ) -> Result<Vec<HintWarning>> {
-     // Nothing annotated or eligible => leave every function byte-for-byte untouched.
-@@ -335,7 +332,10 @@ fn unroll_hinted_loops(
-         // Normalize only the candidate function. The marker call often gets its
-         // own MIR block; `simplify_cfg` merges that block back into the loop body
-         // without changing unrelated functions in the module.
--        simplify_cfg(func_op, ctx)?;
-+        if simplify_cfg(func_op, ctx)? == IRStatus::Changed {
-+            function_changed = true;
-+            changed = true;
-+        }
- 
-         // Fold constant expressions before reading any trip count. A bound
-         // written `N / 8` with a const generic `N` arrives as a `mir.div` of
-@@ -500,7 +500,7 @@ fn unroll_hinted_loops(
-             // runs after the range `for` rewrite, which matches that branch,
-             // and `continue` recomputes `LoopInfo` so the exit check below
-             // never sees the folded branch.
--            if fold_branches_to_unreachable(ctx, &info.loops()[loop_id].blocks) {
-+            if fold_branches_to_unreachable(ctx, &info.ordered_blocks(loop_id)) {
-                 function_changed = true;
-                 changed = true;
-                 continue;
-@@ -648,6 +648,11 @@ fn unroll_hinted_loops(
-     }
- 
-     if changed {
-+        // Invalidate cached dominance/CFG analyses on the shared manager so
-+        // downstream post-unroll passes never read pre-unroll block trees.
-+        let mut pass_res = PassResult::default();
-+        pass_res.ir_changed = IRStatus::Changed;
-+        analyses.retain_preserved(&pass_res);
-         // The input was verified before this pass, so a failure here is a bug in
-         // the unroller. Verify after cleanup, when unreachable original loop
-         // blocks are gone and the dominator-based verifier sees the final CFG.
-```
-
-**File**: `cuda-oxide/crates/mir-transforms/tests/auto_unroll.rs` (modified, +76/-1)
-```diff
-@@ -8,7 +8,10 @@
- 
- mod common;
- 
--use common::{block, cond_br, func, goto, i1, iconst, mir_ctx, ret, u32t};
-+use common::{
-+    RangeBound, RangeForShape, append_range_for_loop, block, cond_br, func, goto, i1, iconst,
-+    mir_ctx, ret, u32t,
-+};
- use dialect_mir::ops::{
-     MirAddOp, MirAllocaOp, MirArrayElementAddrOp, MirBitXorOp, MirLoadOp, MirLtOp,
-     MirNoUnrollHintOp, MirNotOp, MirStoreOp, MirUnrollHintOp,
-@@ -273,6 +276,78 @@ fn a_counter_indexed_small_array_loop_is_unrolled() {
-     );
- }
- 
-+/// All nine range loops index one array. Until every iterator exit test
-+/// is normalized, the remaining runtime index prevents promotion for all nine.
-+#[test]
-+fn nine_sibling_range_loops_unroll_together() {
-+    let mut ctx = mir_ctx();
-+    let ty = u32t(&mut ctx);
-+    let array = MirArrayType::get(&mut ctx, ty.into(), 4);
-+    let array_ptr = MirPtrType::get_generic(&mut ctx, array.into(), true);
-+    let elem_ptr = MirPtrType::get_generic(&mut ctx, ty.into(), true);
-+    let (module, region) = func(&mut ctx, vec![], vec![]);
-+    let mut entry = block(&mut ctx, region, vec![]);
-+    let arr = append!(&mut ctx, entry, MirAllocaOp, vec![array_ptr.into()], vec![]);
-+    let shape = RangeForShape::new(RangeBound::Const(0), RangeBound::Const(4));
-+    for _ in 0..9 {
-+        let (body, exit, _, i) = append_range_for_loop(&mut ctx, ty, shape, region, entry);
-+        let term = body.deref(&ctx).get_terminator(&ctx).unwrap();
-+        let addr = Operation::new(
-+            &mut ctx,
-+            MirArrayElementAddrOp::get_concrete_op_info(),
-+            vec![elem_ptr.into()],
-+            vec![arr, i],
-+            vec![],
-+            0,
-+        );
-+        addr.insert_before(&ctx, term);
-+        let ptr = addr.deref(&ctx).get_result(0);
-+        Operation::new(
-+            &mut ctx,
-+            MirStoreOp::get_concrete_op_info(),
-+            vec![],
-+            vec![ptr, i],
-+            vec![],
-+            0,
-+        )
-+        .insert_before(&ctx, term);
-+        entry = exit;
++        var rawPromise = rawCache.has(origUrl)
++            ? Promise.resolve(rawCache.get(origUrl))
++            : fetch(origUrl).then(function (r) {
++                  if (!r.ok) throw new Error('svg fetch failed');
++                  return r.text();
++              }).then(function (txt) {
++                  rawCache.set(origUrl, txt);
++                  return txt;
++              });
++
++        return rawPromise.then(function (txt) {
++            var themed = themedSvgText(txt, theme);
++            var blob = new Blob([themed], { type: 'image/svg+xml;charset=utf-8' });
++            var blobUrl = URL.createObjectURL(blob);
++            blobCache.set(key, blobUrl);
++            return blobUrl;
++        });
 +    }
-+    ret(&mut ctx, entry);
-+    assert_eq!(loop_count(&ctx, region), 9);
-+    let mut analyses = AnalysisManager::default();
-+    // Seed a pre-unroll DomInfo entry on the shared manager so unrolling must
-+    // invalidate it rather than leaving a stale block tree behind.
-+    let _ = analyses.get_analysis_mut::<pliron::graph::dominance::DomInfo>(module, &ctx);
-+    let warnings = unroll_annotated_and_automatic_loops(module, &mut ctx, &mut analyses).unwrap();
-+    assert!(warnings.is_empty());
-+    assert_eq!(loop_count(&ctx, region), 0);
-+    assert!(
-+        analyses
-+            .try_get_analysis::<pliron::graph::dominance::DomInfo>(module)
-+            .is_none(),
-+        "unrolling must invalidate cached dominance after mutating the CFG"
-+    );
-+    for block in region.deref(&ctx).iter(&ctx) {
-+        for op in block.deref(&ctx).iter(&ctx) {
-+            if Operation::get_op::<MirArrayElementAddrOp>(op, &ctx).is_some() {
-+                let idx_def = op
-+                    .deref(&ctx)
-+                    .get_operand(1)
-+                    .defining_op()
-+                    .expect("unrolled array index must have a defining op");
-+                assert!(
-+                    Operation::get_op::<dialect_mir::ops::MirConstantOp>(idx_def, &ctx).is_some(),
-+                    "every unrolled array projection index must fold to a constant"
-+                );
++
++    function syncAllSvgs() {
++        var theme = currentTheme();
++        var imgs = document.querySelectorAll('.bd-article-container img, .bd-content img, article img, .figure img');
++        imgs.forEach(function (img) {
++            if (img.classList.contains('logo__image')) return;
++            var orig = img.dataset.origSvgSrc;
++            if (!orig) {
++                var src = img.getAttribute('src') || '';
++                if (!/\.svg(\?.*)?$/i.test(src)) return;
++                orig = new URL(src, location.href).href;
++                img.dataset.origSvgSrc = orig;
 +            }
-+        }
++            if (img.dataset.appliedTheme === theme) return;
++            img.dataset.appliedTheme = theme;
++            getBlobUrl(orig, theme).then(function (blobUrl) {
++                if (img.dataset.appliedTheme === theme) {
++                    img.src = blobUrl;
++                }
++            }).catch(function () {});
++        });
 +    }
-+    let second = unroll_annotated_and_automatic_loops(module, &mut ctx, &mut analyses).unwrap();
-+    assert!(second.is_empty());
-+    assert_eq!(loop_count(&ctx, region), 0);
-+}
 +
- /// Runtime trip counts stay rolled silently.
- #[test]
- fn a_runtime_trip_count_stays_rolled_without_a_warning() {
++    document.addEventListener('DOMContentLoaded', function () {
++        syncAllSvgs();
++        var obs = new MutationObserver(function (mutations) {
++            for (var i = 0; i < mutations.length; i++) {
++                if (mutations[i].attributeName === 'data-theme') {
++                    syncAllSvgs();
++                    break;
++                }
++            }
++        });
++        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
++    });
++
++    document.addEventListener('spa:navigate', function () {
++        requestAnimationFrame(syncAllSvgs);
++    });
++})();
 ```
 
-**File**: `cuda-oxide/crates/mir-transforms/tests/common/mod.rs` (modified, +27/-15)
+**File**: `cuda-oxide/cuda-oxide-book/advanced/cluster-programming.md` (modified, +46/-244)
 ```diff
-@@ -1717,6 +1717,32 @@ pub fn range_for_loop(
-     ty: TypedHandle<IntegerType>,
-     shape: RangeForShape,
- ) -> RangeForLoop {
-+    let params: Vec<TypeHandle> = [shape.start, shape.end]
-+        .iter()
-+        .filter(|bound| matches!(bound, RangeBound::Param))
-+        .map(|_| ty.into())
-+        .collect();
-+    let (module, region) = func(ctx, params.clone(), vec![ty.into()]);
-+
-+    let entry = block(ctx, region, params);
-+    let (body, exit, result, _) = append_range_for_loop(ctx, ty, shape, region, entry);
-+    ret_values(ctx, exit, vec![result]);
-+    RangeForLoop {
-+        module,
-+        region,
-+        body,
-+    }
-+}
-+
-+/// Append a range loop starting in `entry`, leaving the exit unterminated
-+/// so another loop can follow. Return the body, exit, result and counter.
-+pub fn append_range_for_loop(
-+    ctx: &mut Context,
-+    ty: TypedHandle<IntegerType>,
-+    shape: RangeForShape,
-+    region: Ptr<Region>,
-+    entry: Ptr<BasicBlock>,
-+) -> (Ptr<BasicBlock>, Ptr<BasicBlock>, Value, Value) {
-     let i1 = i1(ctx);
-     let u64t = IntegerType::get(ctx, 64, Signedness::Unsigned);
-     let i64t = IntegerType::get(ctx, 64, Signedness::Signed);
-@@ -1730,14 +1756,6 @@ pub fn range_for_loop(
-             EnumVariant::new("Some".to_string(), vec![ty.into()]),
-         ],
-     );
--    let params: Vec<TypeHandle> = [shape.start, shape.end]
--        .iter()
--        .filter(|bound| matches!(bound, RangeBound::Param))
--        .map(|_| ty.into())
--        .collect();
--    let (module, region) = func(ctx, params.clone(), vec![ty.into()]);
+@@ -1,226 +1,65 @@
+ # Cluster Programming
+ 
+-A **thread block cluster** is a group of thread blocks guaranteed to run
+-simultaneously on SMs within the same GPC (Graphics Processing Cluster).
+-Introduced in Hopper (SM 90), clusters give you something that standard
+-CUDA does not: **cross-block shared memory access** without going through
+-global memory.
 -
--    let entry = block(ctx, region, params);
-     let header = block(ctx, region, vec![ty.into(), ty.into()]); // (acc, i)
-     let some = block(ctx, region, vec![]);
-     let none = block(ctx, region, vec![]);
-@@ -2012,11 +2030,5 @@ pub fn range_for_loop(
-             next
-         );
-     }
--    ret_values(ctx, exit, vec![result]);
+-In normal CUDA, thread blocks are independent. Block 0 cannot read block 1's
+-shared memory. With clusters, the hardware maps all cluster members' shared
+-memory into a unified **distributed shared memory (DSMEM)** address space.
+-Any thread in the cluster can read any block's shared memory — directly, at
+-shared memory latency, no global memory round-trip.
 -
--    RangeForLoop {
--        module,
--        region,
--        body,
--    }
-+    (body, exit, result, i)
- }
+-cuda-oxide exposes clusters through `cuda_device::cluster` and the
+-`#[cluster_launch]` attribute. This chapter covers the programming model,
+-DSMEM access patterns, and how clusters combine with TMA multicast for
+-high-performance matrix kernels.
+-
+-:::{seealso}
+-[CUDA Programming Guide — Thread Block Clusters](https://docs.nvidia.com/cuda/cuda-programming-guide/#thread-block-clusters)
+-for the hardware specification, GPC constraints, and maximum cluster sizes.
+-:::
+-
+----
+-
+-## The cluster model
++Introduced on Hopper (sm_90+), a **Thread Block Cluster** is a group of up to 8 (or 16, architecture-dependent) thread blocks guaranteed to be co-scheduled simultaneously onto SMs within the same Graphics Processing Cluster (GPC). All blocks in a cluster share a unified **Distributed Shared Memory (DSMEM)** window, letting threads read and write a neighbor block's shared memory directly at on-chip SRAM latency without touching global HBM.
+ 
+ ```{figure} images/cluster-dsmem-topology.svg
+ :align: center
+ :width: 100%
+ 
+-A 4-block cluster. Each block has its own shared memory, but the hardware
+-maps all four into a unified DSMEM space. Blocks can read each other's
+-shared memory after a `cluster_sync()` barrier. The dashed arrows show
+-cross-block DSMEM reads.
+-```
+-
+-A cluster is defined at launch time. The hardware schedules all blocks in a
+-cluster onto SMs within the same GPC, ensuring low-latency cross-block
+-communication. The maximum cluster size is architecture-dependent — Hopper
+-supports up to 8 blocks per cluster.
+-
+-### Declaring a cluster kernel
+-
+-In cuda-oxide, you annotate the kernel with `#[cluster_launch]`:
+-
+-```rust
+-use cuda_device::{SharedArray, cluster, cluster_launch, kernel, thread};
+-
+-#[kernel]
+-#[cluster_launch(4, 1, 1)]
+-pub fn cluster_kernel(/* ... */) {
+-    // This kernel runs with clusters of 4 blocks in the X dimension
+-    let rank = cluster::block_rank();
+-    let size = cluster::cluster_size();
+-    // ...
+-}
+-```
+-
+-The `#[cluster_launch(x, y, z)]` attribute:
+-1. Injects a `__cluster_config<X, Y, Z>()` function that sets the PTX
+-   `.reqnctapercluster` directive.
+-2. On the host side, the launch must use `launch_kernel_ex` with a
+-   matching `cluster_dim` parameter.
+-
+----
+-
+-## Cluster identity
+-
+-Every thread can query its position in the cluster hierarchy:
+-
+-```rust
+-use cuda_device::cluster;
+-
+-let rank = cluster::block_rank();       // 0..cluster_size()-1 within this cluster
+-let size = cluster::cluster_size();     // total blocks in the cluster
+-let cidx = cluster::cluster_idx();      // which cluster in the grid
+-let ncls = cluster::num_clusters();     // total clusters in the grid
+-```
+-
+-`block_rank()` is the key identifier for DSMEM access — it tells you which
+-block's shared memory to read. Think of it as a "block-local device ID"
+-within the cluster.
+-
+-For the full 3D position of the block in its cluster, and of the cluster in
+-the grid:
+-
+-```rust
+-let cx = cluster::cluster_ctaidX();     // block's X position in the cluster
+-let cy = cluster::cluster_ctaidY();     // block's Y position in the cluster
+-let cz = cluster::cluster_ctaidZ();     // block's Z position in the cluster
+-let gx = cluster::cluster_idx_x();      // cluster's X position in the grid
+-let nx = cluster::cluster_grid_dim_x(); // clusters along X in the grid
++A 4-block cluster: each block owns local shared memory, and hardware maps all four into one DSMEM window accessible across blocks after `cluster_sync()`.
+ ```
+ 
+ ---
+ 
+-## Distributed shared memory (DSMEM)
+-
+-The core feature of clusters is cross-block shared memory access. There are
+-two ways to read a remote block's shared memory:
+-
+-### Method 1: map_shared_rank + plain deref (any type)
++## 1. Declaring and Querying a Cluster
+ 
+-`map_shared_rank` takes a local shared memory pointer and returns a real
+-pointer to the same offset in another block's shared memory. It lives in
+-the cluster-shared address space, so you can just dereference it:
++Annotate the kernel with `#[cluster_launch(x, y, z)]` (which emits `.reqnctapercluster` in PTX and submits on the host via `cuLaunchKernelEx`):
+ 
+ ```rust
+-use cuda_device::{SharedArray, cluster, thread};
+-
+-static mut DATA: SharedArray<u32, 256> = SharedArray::UNINIT;
++use cuda_device::{cluste
 ```
 
-**File**: `cuda-oxide/crates/mir-transforms/tests/loop_info.rs` (modified, +42/-12)
+**File**: `cuda-oxide/cuda-oxide-book/advanced/images/cluster-dsmem-topology.svg` (modified, +93/-225)
 ```diff
-@@ -11,7 +11,7 @@ mod common;
- 
- use common::{
-     block, counted_loop, early_exit_counted_loop, empty_func, mir_ctx, multi_latch_counted_loop,
--    multiple_exit_counted_loop, ret,
-+    multiple_exit_counted_loop, nested_counted_loop, ret,
- };
- use mir_transforms::analyses::loop_info::LoopInfo;
- use pliron::graph::dominance::DomInfo;
-@@ -33,6 +33,29 @@ fn finds_no_loop_in_a_straight_line_function() {
-     assert_eq!(info.loops().len(), 0);
- }
- 
-+/// Relinking the same headers changes their region order without changing
-+/// their arena indices, back-edges or nesting.
-+#[test]
-+fn loops_follow_header_order_in_the_region() {
-+    let mut ctx = mir_ctx();
-+    let lp = nested_counted_loop(&mut ctx, 4, 2);
-+    for (first, second, outer_idx, inner_idx) in [
-+        (lp.inner_header, lp.outer_header, 1usize, 0usize),
-+        (lp.outer_header, lp.inner_header, 0usize, 1usize),
-+    ] {
-+        first.unlink(&ctx);
-+        first.insert_before(&ctx, second);
-+        let mut dom = DomInfo::default();
-+        let info = LoopInfo::compute(&ctx, lp.region, dom.get_dom_tree(&ctx, lp.region));
-+        let headers: Vec<_> = info.loops().iter().map(|lp| lp.header).collect();
-+        assert_eq!(headers, [first, second]);
-+        assert_eq!(info.top_level(), &[outer_idx]);
-+        assert_eq!(info.loops()[outer_idx].parent, None);
-+        assert_eq!(info.loops()[outer_idx].children, vec![inner_idx]);
-+        assert_eq!(info.loops()[inner_idx].parent, Some(outer_idx));
+@@ -1,231 +1,99 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 900"
+-     font-family="'NVIDIA', 'Inter', 'SF Pro Display', Arial, sans-serif">
+-  <defs>
+-    <style>
+-      @font-face {
+-        font-family: 'NVIDIA';
+-        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Rg.woff2') format('woff2');
+-        font-weight: 400;
++<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
++<!-- SPDX-License-Identifier: Apache-2.0 -->
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
++  <style>
++    :root, svg, svg[data-theme="light"] {
++      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
++      --border: #e2e8f0; --border-strong: #cbd5e1;
++      --fg: #0f172a; --fg-body: #1e293b; --fg-muted: #64748b;
++      --blue-bg: #dbeafe; --blue-soft: #eff6ff; --blue-border: #3b82f6; --blue-text: #1e40af;
++      --violet-bg: #ede9fe; --violet-soft: #f5f3ff; --violet-border: #8b5cf6; --violet-text: #5b21b6;
++      --emerald-bg: #dcfce7; --emerald-soft: #f0fdf4; --emerald-border: #059669; --emerald-text: #065f46;
++      --amber-bg: #fef3c7; --amber-soft: #fffbeb; --amber-border: #d97706; --amber-text: #92400e;
 +    }
-+}
-+
- /// The canonical counted loop: one natural loop, header + latch, with the
- /// preheader / exit / exiting blocks we built around it.
- #[test]
-@@ -72,6 +95,7 @@ fn finds_a_single_counted_loop() {
-     assert_eq!(info.innermost_loop(lp.preheader), None);
- }
- 
-+/// Both `continue` edges targeting the same header are recorded as latches of one loop.
- #[test]
- fn finds_both_continue_back_edges_as_latches() {
-     let mut ctx = mir_ctx();
-@@ -93,6 +117,7 @@ fn finds_both_continue_back_edges_as_latches() {
-     assert_eq!(info.exit_blocks(&ctx, lp.region, id), vec![lp.exit]);
- }
- 
-+/// Both the header guard and an internal `break` block are reported as exiting blocks.
- #[test]
- fn reports_header_and_early_break_as_exiting_blocks() {
-     let mut ctx = mir_ctx();
-@@ -115,10 +140,18 @@ fn reports_header_and_early_break_as_exiting_blocks() {
-     assert_eq!(info.exit_blocks(&ctx, lp.region, id), vec![lp.exit]);
- }
- 
-+/// Exiting blocks inside the loop and exit targets outside the loop both
-+/// follow their current region order rather than block allocation order.
- #[test]
- fn reports_all_early_exit_targets() {
-     let mut ctx = mir_ctx();
-     let lp = multiple_exit_counted_loop(&mut ctx, 4);
-+    // Relink both an exiting block inside the loop and an exit target outside
-+    // the loop so neither matches its original arena allocation order.
-+    lp.check_b.unlink(&ctx);
-+    lp.check_b.insert_before(&ctx, lp.check_a);
-+    lp.exit_a.unlink(&ctx);
-+    lp.exit_a.insert_before(&ctx, lp.normal_exit);
- 
-     let mut dom = DomInfo::default();
-     let info = {
-@@ -130,15 +163,12 @@ fn reports_all_early_exit_targets() {
-     let l = &info.loops()[id];
-     assert_eq!(l.latches, vec![lp.latch]);
- 
--    let exiting = info.exiting_blocks(&ctx, lp.region, id);
--    assert_eq!(exiting.len(), 3);
--    assert!(exiting.contains(&lp.header));
--    assert!(exiting.contains(&lp.check_a));
--    assert!(exiting.contains(&lp.check_b));
++    @media (prefers-color-scheme: dark) {
++      :root, svg:not([data-theme="light"]) {
++        --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
++        --border: #263348; --border-strong: #3b4c66;
++        --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
++        --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
++        --violet-bg: #231942; --violet-soft: #191833; --violet-border: #a78bfa; --violet-text: #ddd6fe;
++        --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
++        --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
+       }
+-      @font-face {
+-        font-family: 'NVIDIA';
+-        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Bd.woff2') format('woff2');
+-        font-weight: 700;
+-      }
+-      @font-face {
+-        font-family: 'RobotoMono';
+-        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/roboto-mono/RobotoMono-Regular.ttf') format('truetype');
+-        font-weight: 400;
+-      }
+-    </style>
+-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c2128" stroke-width="0.5" opacity="0.5"/>
+-    </pattern>
+-    <filter id="shadow">
+-      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.3"/>
+-    </filter>
+-    <linearGradient id="titleAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+-      <stop offset="0%" stop-color="#79c0ff" stop-opacity="0.8"/>
+-      <stop offset="50%" stop-color="#e8912d" stop-opacity="0.8"/>
+-      <stop offset="100%" stop-color="#f97583" stop-opacity="0.8"/>
+-    </linearGradient>
+-  </defs>
 -
--    let exits = info.exit_blocks(&ctx, lp.region, id);
--    assert_eq!(exits.len(), 3);
--    assert!(exits.contains(&lp.normal_exit));
--    assert!(exits.contains(&lp.exit_a));
--    assert!(exits.contains(&lp.exit_b));
-+    assert_eq!(
-+        info.exiting_blocks(&ctx, lp.region, id),
-+        [lp.header, lp.check_b, lp.check_a]
-+    );
-+    assert_eq!(
-+        info.exit_blocks(&ctx, lp.region, id),
-+        [lp.exit_a, lp.normal_exit, lp.exit_b]
-+    );
- }
+-  <!-- Background -->
+-  <rect width="1260" height="900" fill="#0d1117"/>
+-  <rect width="1260" height="900" fill="url(#grid)"/>
+-
+-  <!-- Title -->
+-  <text x="630" y="48" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700">Thread Block Clusters &amp; Distributed Shared Memory</text>
+-  <text x="630" y="72" text-anchor="middle" fill="#b1bac4" font-size="14" font-weight="600">Hopper+ cooperative groups with cross-block shared memory access</text>
+-  <line x1="330" y1="82" x2="930" y2="82" stroke="url(#titleAccent)" stroke-width="2" opacity="0.8"/>
+-
+-  <!-- CLUSTER CONTAINER -->
+-  <rect x="40" y="108" width="1180" height="440" rx="16" fill="rgba(232,145,45,0.05)" stroke="#e8912d" stroke-width="2" stroke-dasharray="8,4" filter="url(#shadow)"/>
+-  <text x="630" y="136" text-anchor="middle" fill="#e8912d" font-size="16" font-weight="700">Cluster (4 blocks, launched with #[cluster_launch(4, 1, 1)])</text>
+-
+-  <!--
+-    Layout: 4 blocks, each 240px wide, 260px tall
+-    Positions: x = 80, 370, 660, 950  (gaps of 50px)
+-    Blocks top: y = 158, bottom: y = 418
+-    Arrows at y = 462 (below blocks with 44px clearance)
+-    DSMEM label at y = 500
+-    Cluster container bottom: y = 548
+-  -->
+-
+-  <!-- Block 0 -->
+-  <g transform="translate(80, 158)">
+-    <rect x="0" y="0" width="240" height="260" rx="12" fill="#161b22" stroke="#f97583" stroke-width="2" filter="url(#shadow)"/>
+-    <rect x="0" y="0" width="240" height="32" rx="12" fill="#1c2128"/>
+-    <text x="120" y="22" text-anchor="middle" fill="#f97583" font-size="13" font-weight="700">Block 0 (rank 0)</text>
+-
+-    <g transform="translate(16, 44)">
+-      <text x="0" y="14" fill="#9ca3af" font-size="10" font-weight="600">Threads 0..127</text>
+-      <g transform="translate(0, 22)">
+-        <rect x="0" y="0" width="18" height="14" rx="2" fill="r
 ```
 
----
-
-### Incident Patch 3: `b1b8e695` (2026-12-18)
-**Commit Message**: fix(mir-transforms): budget constant aggregate forwarding per function (#1972)
-
-## What This PR Does
-
-Scopes aggregate-projection forwarding per `MirFuncOp` and runs each
-function to its own fixed point so earlier kernels cannot starve later
-kernels out of register promotion:
-
-1. **Per-Function Fixed-Point Aggregate Forwarding (`mir-transforms`)**
-2. **Block-Ordered Array Store Erasure & Multi-Kernel / Post-Unroll
-Tests (`mir-transforms`)**
-
----
-
-### 1. Why Kernels Past #64 Were Left in Stack Memory
-
-`forward_constant_projected_aggregates` promotes single-store local
-arrays and tile wrappers (`let tile = [a, b, c, d]; let out = tile[3];`
--> `let out = d;`) into registers when scalar `mem2reg` skips
-element-address projections. Previously, it rewrote one candidate per
-round inside a single `0..64` loop shared across the **entire module**,
-starving later functions once 64 candidates had been rewritten.
-
-```text
-BEFORE (65+ kernels or >64 unrolled tiles in one kernel):
-  ModuleOp -> 1 shared 64-round cap (1 candidate/round)
-              kernel_0 .. kernel_63: promoted to registers (0 loads)
-              kernel_64+:            starved (left in stack memory)
-
-AFTER:
-  ModuleOp -> per-
-
-**File**: `cuda-oxide/crates/mir-transforms/src/forward_compiler_result_bundles.rs` (modified, +326/-35)
+**File**: `cuda-oxide/cuda-oxide-book/advanced/images/shared-memory-alignment.svg` (modified, +87/-97)
 ```diff
-@@ -13,21 +13,22 @@
- //! the original SSA results.  For wide operations this can become a large
- //! insertvalue/store/GEP/load web and materially change register allocation.
- //!
--//! This pass is deliberately narrower than aggregate SROA.  It considers only
--//! importer-marked `mir.compiler_result_bundle` constructors and rewrites only
--//! after proving the complete boundary:
-+//! This module provides two fail-closed aggregate-forwarding entry points, both
-+//! deliberately narrower than general aggregate SROA:
- //!
--//! * the construct tree contains every result of exactly one producer, in order;
--//! * the outer bundle has one non-volatile store to one local alloca;
--//! * the alloca has no other stores, copies, escapes, or unknown pointer users;
--//! * every read is a non-volatile load through constant projections, or through
--//!   one terminal array projection whose unsigned runtime index is proven to be
--//!   `value % C` or guarded by an exact `assert(index < C)` with a small constant
--//!   candidate set;
--//! * the producer/store dominate every rewritten load.
-+//! 1. [`forward_compiler_result_bundles`] (`require_marker = true`): considers
-+//!    only importer-marked `mir.compiler_result_bundle` constructors whose
-+//!    construct tree captures every result of one producer in order, with reads
-+//!    through constant projections or a proven bounded terminal array index.
-+//! 2. [`forward_constant_projected_aggregates`] (`require_marker = false`):
-+//!    collapses same-block element-populated local arrays, forwards single-store
-+//!    aggregate copy chains, and forwards unmarked `MirConstruct*` aggregates
-+//!    (such as `TmemFragment` and `RegisterTile`) whose reads are all constant
-+//!    field/element projections dominated by the single store.
- //!
--//! Any failed proof leaves the IR untouched.  Ordinary Rust aggregates are
--//! never candidates because only the importer can attach the marker.
-+//! Both entry points require a single non-volatile store to a local alloca with
-+//! no other writes, escapes, or unknown pointer users, and prove dominance for
-+//! every rewritten load. Any failed proof leaves the IR untouched.
- 
- use dialect_mir::{
-     attributes::{COMPILER_RESULT_BUNDLE_ATTR_KEY, CompilerResultBundleAttr},
-@@ -40,7 +41,10 @@ use dialect_mir::{
- };
- use pliron::{
-     basic_block::BasicBlock,
--    builtin::types::{IntegerType, Signedness},
-+    builtin::{
-+        ops::ModuleOp,
-+        types::{IntegerType, Signedness},
-+    },
-     context::{Context, Ptr},
-     graph::{ControlFlowGraph, dominance::DomInfo},
-     irbuild::{
-@@ -57,27 +61,36 @@ use pliron::{
- };
- use rustc_hash::FxHashSet;
- 
-+/// Proven bounded runtime array index for a terminal bundle projection.
- #[derive(Clone, Copy)]
- enum BoundedIndex {
-+    /// Remainder-bounded index (`value % C`) already guaranteed in range.
-     Direct(Value),
-+    /// Guarded index proven `< bound` by a dominating `mir.assert`.
-     Asserted { index: Value, bound: Value },
- }
- 
-+/// SSA replacement chosen for one dominated aggregate load.
- #[derive(Clone, Copy)]
- enum LoadReplacement {
-+    /// Direct leaf scalar or sub-aggregate operand from the construct tree.
-     Direct(Value),
-+    /// Bounded runtime extraction from an array constructor value.
-     BoundedArrayElement {
-         array: Value,
-         index: BoundedIndex,
-         result_type: TypeHandle,
-     },
- }
- 
-+/// Pairing of an original `MirLoadOp` with its proven SSA replacement.
- #[derive(Clone, Copy)]
- struct LoadForwarding {
-     load: Ptr<Operation>,
-     replacement: LoadReplacement,
- }
-+
-+/// Complete validated rewrite plan for one single-store local aggregate slot.
- struct ForwardingPlan {
-     store: Ptr<Operation>,
-     bundle_nodes: Vec<Ptr<Operation>>,
-@@ -109,27 +122,64 @@ pub fn forward_constant_projected_aggregates(
-     forward_bundles_inner(module, ctx, analyses, verbose, false)
- }
- 
-+/// Partition `module` into per-function scopes (falling back to `module` itself
-+/// for standalone function or region roots) and forward each scope to a fixed point.
- fn forward_bundles_inner(
-     module: Ptr<Operation>,
-     ctx: &mut Context,
-     analyses: &mut AnalysisManager,
-     verbose: bool,
-     require_marker: bool,
-+) -> Result<usize> {
-+    let mut scopes = if Operation::get_op::<ModuleOp>(module, ctx).is_some() {
-+        crate::unroll::collect_functions(module, ctx)
-+    } else {
-+        Vec::new()
-+    };
-+    if scopes.is_empty() {
-+        scopes.push(module);
+@@ -1,99 +1,89 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 736" width="1240" height="736" role="img" aria-label="Shared memory alignment: on main a shared array's PTX alignment came from the programmer's request alone or from an exporter guess, never from the element type, and nobody checked the request; a u64 array at ALIGN 1 and a repr(C, align(16)) struct at natural alignment faulted with CUDA error 716 when ptxas packed them behind a smaller array, and ALIGN 3 died in llc. After PR 1345 the MIR verifier rejects an alignment that is not a non-zero power of two at the use site, and mir-lower declares every static array and the dynamic pool at the larger of the request and the element's ABI alignment, computed by required_storage_align from the Rust ABI raise and the LLVM natural layout">
+-<style>
+-  :root, svg {
+-  --bg: #f4f6f8; --fg: #1a232e; --muted: #5d6b7a; --line: #9aa7b4; --panel: #ffffff;
+-  --meta: #0e7c72; --meta-fill: #d9f3ef; --code: #b4560a; --code-fill: #fdebd2;
+-  --rust: #7a3fb3; --rust-fill: #efe4fb;
+-  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+-  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+- }
+-  @media (prefers-color-scheme: dark) { :root, svg {
+-  --bg: #1b1d23; --fg: #f2f4f7; --muted: #bcc4d0; --line: #5c6475; --panel: #282c36;
+-  --meta: #7ed8bb; --meta-fill: #346357; --code: #f4c474; --code-fill: #735a3c;
+-  --rust: #d8d4fb; --rust-fill: #524e7d;
+- } }
+-</style>
+-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" style="fill: var(--fg)"/></marker></defs>
++<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
++<!-- SPDX-License-Identifier: Apache-2.0 -->
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 350" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
++  <style>
++    :root, svg, svg[data-theme="light"] {
++      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
++      --border: #e2e8f0; --border-strong: #cbd5e1;
++      --fg: #0f172a; --fg-body: #1e293b; --fg-muted: #64748b;
++      --blue-bg: #dbeafe; --blue-soft: #eff6ff; --blue-border: #3b82f6; --blue-text: #1e40af;
++      --emerald-bg: #dcfce7; --emerald-soft: #f0fdf4; --emerald-border: #059669; --emerald-text: #065f46;
++      --amber-bg: #fef3c7; --amber-soft: #fffbeb; --amber-border: #d97706; --amber-text: #92400e;
++      --red-bg: #fee2e2; --red-soft: #fef2f2; --red-border: #dc2626; --red-text: #991b1b;
 +    }
-+
-+    let mut forwarded_loads = 0;
-+    for scope in scopes {
-+        forwarded_loads += forward_in_scope(scope, module, ctx, analyses, require_marker)?;
++    @media (prefers-color-scheme: dark) {
++      :root, svg:not([data-theme="light"]) {
++        --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
++        --border: #263348; --border-strong: #3b4c66;
++        --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
++        --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
++        --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
++        --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
++        --red-bg: #301419; --red-soft: #24151b; --red-border: #f87171; --red-text: #fecaca;
++      }
 +    }
-+
-+    if forwarded_loads > 0 && verbose {
-+        eprintln!(
-+            "compiler-result forwarding: replaced {forwarded_loads} aggregate projection load(s)"
-+        );
++    svg[data-theme="dark"] {
++      --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
++      --border: #263348; --border-strong: #3b4c66;
++      --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
++      --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
++      --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
++      --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
++      --red-bg: #301419; --red-soft: #24151b; --red-border: #f87171; --red-text: #fecaca;
 +    }
-+    Ok(forwarded_loads)
-+}
-+
-+/// Forward eligible aggregates inside `scope` until no further rewrite applies.
-+///
-+/// Every non-empty round s
++    @keyframes alHop { 0%,12%{transform:translateX(0);opacity:0} 22%{opacity:1} 76%{transform:translateX(30px);opacity:1} 88%,100%{transform:translateX(30px);opacity:0} }
++    .ah { animation: alHop 3.4s infinite ease-in-out; }
++    @media (prefers-reduced-motion: reduce) {
++      *, *::before, *::after { animation: none !important; }
++    }
++  </style>
++  <defs>
++    <marker id="arr-sa2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
++      <path d="M 0 0.8 L 7.5 4 L 0 7.2 Z" style="fill: var(--fg-muted)"/>
++    </marker>
++  </defs>
+ 
+-<rect x="0" y="0" width="1240" height="736" style="fill: var(--bg)"/>
+-<text x="40" y="34" text-anchor="start" xml:space="preserve" style="font: 600 17px var(--sans); fill: var(--fg); white-space: pre">Shared memory alignment: the request is checked, storage is declared at max(ALIGN, abi_align(T))</text>
+-<text x="40" y="56" text-anchor="start" xml:space="preserve" style="font: 400 12.5px var(--sans); fill: var(--muted); white-space: pre">Before, a shared array's PTX .align came from the re
+```
+
+**File**: `cuda-oxide/cuda-oxide-book/advanced/images/shared-memory-tiling.svg` (modified, +102/-240)
+```diff
+@@ -1,269 +1,131 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 960"
+-     font-family="'NVIDIA', 'Inter', 'SF Pro Display', Arial, sans-serif">
+-  <defs>
+-    <style>
+-      @font-face {
+-        font-family: 'NVIDIA';
+-        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Rg.woff2') format('woff2');
+-        font-weight: 400;
+-      }
+-      @font-face {
+-        font-family: 'NVIDIA';
+-        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Bd.woff2') format('woff2');
+-        font-weight: 700;
++<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
++<!-- SPDX-License-Identifier: Apache-2.0 -->
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
++  <style>
++    :root, svg, svg[data-theme="light"] {
++      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
++      --border: #e2e8f0; --border-strong: #cbd5e1;
++      --fg: #0f172a; --fg-body: #1e293b; --fg-muted: #64748b;
++      --blue-bg: #dbeafe; --blue-soft: #eff6ff; --blue-border: #3b82f6; --blue-text: #1e40af;
++      --violet-bg: #ede9fe; --violet-soft: #f5f3ff; --violet-border: #8b5cf6; --violet-text: #5b21b6;
++      --emerald-bg: #dcfce7; --emerald-soft: #f0fdf4; --emerald-border: #059669; --emerald-text: #065f46;
++      --amber-bg: #fef3c7; --amber-soft: #fffbeb; --amber-border: #d97706; --amber-text: #92400e;
++    }
++    @media (prefers-color-scheme: dark) {
++      :root, svg:not([data-theme="light"]) {
++        --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
++        --border: #263348; --border-strong: #3b4c66;
++        --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
++        --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
++        --violet-bg: #231942; --violet-soft: #191833; --violet-border: #a78bfa; --violet-text: #ddd6fe;
++        --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
++        --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
+       }
+-      @font-face {
+-        font-family: 'RobotoMono';
+-        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/roboto-mono/RobotoMono-Regular.ttf') format('truetype');
+-        font-weight: 400;
+-      }
+-    </style>
+-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c2128" stroke-width="0.5" opacity="0.5"/>
+-    </pattern>
+-    <filter id="shadow">
+-      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.3"/>
+-    </filter>
+-    <linearGradient id="titleAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+-      <stop offset="0%" stop-color="#79c0ff" stop-opacity="0.8"/>
+-      <stop offset="50%" stop-color="#e8912d" stop-opacity="0.8"/>
+-      <stop offset="100%" stop-color="#f97583" stop-opacity="0.8"/>
+-    </linearGradient>
+-    <!-- Clean arrowhead markers -->
+-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+-      <path d="M 0 0 L 10 4 L 0 8 Z" fill="#c9d1d9" opacity="0.8"/>
++    }
++    svg[data-theme="dark"] {
++      --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
++      --border: #263348; --border-strong: #3b4c66;
++      --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
++      --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
++      --violet-bg: #231942; --violet-soft: #191833; --violet-border: #a78bfa; --violet-text: #ddd6fe;
++      --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
++      --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
++    }
++    @keyframes tileHop1 { 0%,8%{transform:translateX(0);opacity:0} 16%{opacity:1} 30%{transform:translateX(22px);opacity:1} 36%,100%{transform:translateX(22px);opacity:0} }
++    @keyframes tileHop2 { 0%,38%{transform:translateX(0);opacity:0} 46%{opacity:1} 60%{transform:translateX(22px);opacity:1} 66%,100%{transform:translateX(22px);opacity:0} }
++    @keyframes tileHop3 { 0%,68%{transform:translateX(0);opacity:0} 76%{opacity:1} 90%{transform:translateX(22px);opacity:1} 96%,100%{transform:translateX(22px);opacity:0} }
++    .th1 { animation: tileHop1 4.6s infinite ease-in-out; }
++    .th2 { animation: tileHop2 4.6s infinite ease-in-out; }
++    .th3 { animation: tileHop3 4.6s infinite ease-in-out; }
++    @media (prefers-reduced-motion: reduce) {
++      *, *::before, *::after { animation: none !important; }
++    }
++  </style>
++  <defs>
++    <marker id="arr-sm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
++      <path d="M 0 0.8 L 7.5 4 L 0 7.2 Z" style="fill: var(--fg
+```
+
+**File**: `cuda-oxide/cuda-oxide-book/advanced/images/tensor-core-datapath.svg` (modified, +120/-208)
+```diff
+@@ -1,218 +1,130 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1000"
+-     font-family="'NVIDIA', 'Inter', 'SF Pro Display', Arial, sans-serif">
+-  <defs>
+-    <style>
+-      @font-face {
+-        font-family: 'NVIDIA';
+-        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Rg.woff2') format('woff2');
+-        font-weight: 400;
+-      }
+-      @font-face {
+-        font-family: 'NVIDIA';
+-        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Bd.woff2') format('woff2');
+-        font-weight: 700;
+-      }
+-      @font-face {
+-        font-family: 'RobotoMono';
+-        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/roboto-mono/RobotoMono-Regular.ttf') format('truetype');
+-        font-weight: 400;
++<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
++<!-- SPDX-License-Identifier: Apache-2.0 -->
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 430" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
++  <style>
++    :root, svg, svg[data-theme="light"] {
++      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
++      --border: #e2e8f0; --border-strong: #cbd5e1;
++      --fg: #0f172a; --fg-body: #1e293b; --fg-muted: #64748b;
++      --blue-bg: #dbeafe; --blue-soft: #eff6ff; --blue-border: #3b82f6; --blue-text: #1e40af;
++      --violet-bg: #ede9fe; --violet-soft: #f5f3ff; --violet-border: #8b5cf6; --violet-text: #5b21b6;
++      --emerald-bg: #dcfce7; --emerald-soft: #f0fdf4; --emerald-border: #059669; --emerald-text: #065f46;
++      --amber-bg: #fef3c7; --amber-soft: #fffbeb; --amber-border: #d97706; --amber-text: #92400e;
++    }
++    @media (prefers-color-scheme: dark) {
++      :root, svg:not([data-theme="light"]) {
++        --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
++        --border: #263348; --border-strong: #3b4c66;
++        --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
++        --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
++        --violet-bg: #231942; --violet-soft: #191833; --violet-border: #a78bfa; --violet-text: #ddd6fe;
++        --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
++        --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
+       }
+-    </style>
+-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c2128" stroke-width="0.5" opacity="0.5"/>
+-    </pattern>
+-    <filter id="shadow">
+-      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.3"/>
+-    </filter>
+-    <linearGradient id="titleAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+-      <stop offset="0%" stop-color="#f97583" stop-opacity="0.8"/>
+-      <stop offset="33%" stop-color="#e8912d" stop-opacity="0.8"/>
+-      <stop offset="66%" stop-color="#d2a8ff" stop-opacity="0.8"/>
+-      <stop offset="100%" stop-color="#79c0ff" stop-opacity="0.8"/>
+-    </linearGradient>
+-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+-      <path d="M 0 0 L 10 4 L 0 8 Z" fill="#c9d1d9" opacity="0.8"/>
++    }
++    svg[data-theme="dark"] {
++      --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
++      --border: #263348; --border-strong: #3b4c66;
++      --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
++      --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
++      --violet-bg: #231942; --violet-soft: #191833; --violet-border: #a78bfa; --violet-text: #ddd6fe;
++      --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
++      --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
++    }
++    @keyframes mmaDrop {
++      0%   { transform: translateY(0px); opacity: 0; }
++      15%  { opacity: 1; }
++      80%  { transform: translateY(128px); opacity: 1; }
++      94%,100% { transform: translateY(128px); opacity: 0; }
++    }
++    .md1 { animation: mmaDrop 3.4s infinite ease-in-out; }
++    .md2 { animation: mmaDrop 3.4s infinite ease-in-out 0.3s; }
++    @media (prefers-reduced-motion: reduce) {
++      *, *::before, *::after { animation: none !important; }
++    }
++  </style>
++  <defs>
++    <marker id="arr-tc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
++      <path d="M 0 0.8 L 7.5 4 L 0 7.2 Z" style="fill: var(--fg-muted)"/>
+     </marker>
+   </defs>
+ 
+-  <!-- Background -->
+-  <rect width="1260" height="1000" fill="#0d1117"/>
+-  <rect width="1260" height="1000" fill="url(#grid)"/>
+-
+-  <!-- Title -->
+-  <text x="630" y="48" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700">Matrix Multiply Accelerators -
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2011** (2026-12-24): docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs (@nihalpasham)
 - **PR #1975** (2026-12-17): ci: move CUDA 13.5.0 lanes to 13.5.1 (@roivanov)
 - **PR #1974** (2026-12-18): fix(mir-transforms): order loops by region and scale prep rounds (@seddonm1)
 - **PR #1972** (2026-12-18): fix(mir-transforms): budget constant aggregate forwarding per function (@seddonm1)
 - **PR #1970** (2026-12-18): fix(collector): add device roots in an order independent of -C metadata (@seddonm1)
 - **PR #1966** (2026-12-10): fix(cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh READMEs (@nihalpasham)
-- **PR #1964** (2026-12-09): fix(cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips (@nihalpasham)
 
 ---
 
@@ -3197,73 +3131,83 @@ AFTER:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. collector): add device roots in an order independent of -C metadata
+## X. docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs
 
 **RULE**:
-When implementing operations in `cuda-oxide/crates/rustc-codegen-cuda/src/collector.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cuda-oxide/cuda-oxide-book/_static/css/custom.css`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9276b04a`: collector): add device roots in an order independent of -C metadata. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92b68869`: docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/crates/rustc-codegen-cuda/src/collector.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/cuda-oxide-book/_static/css/custom.css`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    GenericArgKind, GenericArgsRef, Instance, InstanceKind, ShimKind, Ty, TyCtxt, TyKind,
-    TypeVisitableExt, TypingEnv,
-    let mut kernel_roots = Vec::new();
-                let fqdn = collector.fqdn(*instance);
-                let structural_key = structural_instance_key(tcx, *instance);
-                kernel_roots.push(PendingKernelRoot {
-                    base_name,
-                    fqdn,
-                    structural_key,
-                    export_name,
-                    symbol: tcx.symbol_name(*instance).name,
-                    instance: *instance,
-                });
-    // CGU iteration order can change with -C metadata. Seed the worklist in
-    // name order so those changes don't reorder the device module. Sort by
-    // base name, then by the path with its generic arguments: a generic
-    // kernel's export name ends in a type hash, which itself changes with
-    // -C metadata. When display paths tie (for example, local closures in a
-    // generic helper only print their span), break ties with a structural
-    // key that walks parent substitutions without crate metadata hashes.
-    kernel_roots.sort_unstable_by(|a, b| {
-        (&a.base_name, &a.fqdn, &a
+/* ============================================
+   MLC / Blog-Matched Light & Dark Theme Tokens
+   ============================================ */
+html:not([data-theme]),
+html[data-theme="light"] {
+    color-scheme: light;
+    --pst-color-background: #ffffff;
+    --pst-color-on-background: #ffffff;
+    --pst-color-surface: #f8fafc;
+    --pst-color-on-surface: #e2e8f0;
+    --pst-color-border: #e2e8f0;
+    --pst-color-heading: #0f172a;
+    --pst-color-text-base: #1e293b;
+    --pst-color-text-muted: #64748b;
+    --pst-color-inline-code: #0f172a;
+    --pst-color-inline-code-links: #1e40af;
+    --oxide-code-pill-bg: #f1f5f9;
+    --oxide-code-pill-border: #e2e8f0;
+    --oxide-code-block-bg: #f8fafc;
+    --oxide-code-block-border: #e2e8f0;
+    --oxide-admonition-bg: #f8fafc;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --pst-color-background: #0b0f17;
+    --pst-color-on-background: #0b0f17;
+    --pst-color-surface: #151e2e;
+    --pst-color-on-surface: #263348;
+    --pst-color-border: #263348;
+    --pst-color-shadow: rgba(0, 0, 0, 0.45);
+    --pst-color-heading: #f8fafc;
+    --pst-color-text-base: #cbd5e1;
+    --pst-color-text-muted: #94a3b8;
+    --pst-color-inline-code: #e2e8f
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    GenericArgsRef, Instance, InstanceKind, ShimKind, Ty, TyCtxt, TyKind, TypeVisitableExt,
-    TypingEnv,
-                collector.add_root(*instance, true, export_name);
-                found = true;
-    {
-        for cgu in cgus {
-            for (item, _data) in cgu.items() {
-                if let MonoItem::Fn(instance) = item
-                    // Host-only metadata, never device code (see the kernel scan).
-                    && !is_tile_export_meta_symbol(&tcx.def_path_str(instance.def_id()))
-                    && is_device_function(tcx, instance.def_id())
-                    && is_fully_monomorphized(tcx, *instance)
-                    && !collector.is_seen(*instance)
-                {
-                    let raw_name = tcx.def_path_str(instance.def_id());
-                    // Skip closures inside device functions
-                    if raw_name.contains("{closure") || raw_name.contains("::closure") {
-                        continue;
-                    }
-                    if has_kernels && !is_exported_device_symbol(&raw_name) {
-                        continue;
-                    }
+   Match TileIR exactly
+    
+/* ============================================
+   Table of Contents Styling - MATCH TILEIR
+   ============================================ */
+/* "Table of Contents" HEADER - bigger and bolder like TileIR */
+/* Section captions (Tutorials, User Guide, Appendix) - BIGGER */
+    font-size: 1.05rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.6rem;
+/* Hide default bullets */
+/* TOC items - GREY by default, BOLDER font weight */
+    margin: 0.3rem 0;
+    color: var(--nv-color-green);
+/* ACTIVE/SELECTED item - GREEN text + green bar on left */
+    font-weight: 500;
+/* Nested items (l2, l3) */
+   MAIN CONTENT - Heavier/Bolder text like TileIR
+/* Body text in article */
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9276b04a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92b68869` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

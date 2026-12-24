@@ -21583,3 +21583,7 @@
 | `CYCLE-20261224-7LBH` | `2026-12-24T14:14:21.101Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15764` | Yes (`475e99fe...`) |
 | `CYCLE-20261224-7LDO` | `2026-12-24T14:14:21.180Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10489` | Yes (`909ef8b0...`) |
 | `CYCLE-20261224-7OVU` | `2026-12-24T14:14:25.722Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15765` | Yes (`0b951611...`) |
+| `CYCLE-20261224-PNRY` | `2026-12-24T14:28:24.094Z` | `NaiveAI/Naive-N0.5-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md` | Yes (`abac61bf...`) |
+| `CYCLE-20261224-PP6X` | `2026-12-24T14:28:25.929Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15766` | Yes (`d688254d...`) |
+| `CYCLE-20261224-PWLO` | `2026-12-24T14:28:35.532Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15767` | Yes (`7ff20afd...`) |
+| `CYCLE-20261224-PZBP` | `2026-12-24T14:28:39.061Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15768` | Yes (`c2e36be7...`) |

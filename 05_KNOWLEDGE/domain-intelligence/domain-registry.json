@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T14:14:40.584Z",
+  "last_updated": "2026-12-24T14:28:52.962Z",
   "total_records": 4731,
   "domains": {
     "A": {
@@ -13459,8 +13459,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "2656fa411c2d3c8b483df60529e64f4e7787b3d55f8f80d7bd3187f9b53697ff",
-      "created_at": "2026-12-18T18:19:33.915Z"
+      "content_hash": "0f954203c55081d5ad264b9a601ab6fb2d9fa9cfe57bf6fac93ba643db987da7",
+      "created_at": "2026-12-24T14:28:26.918Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -13495,8 +13495,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "6ba8ac4d73cc614a4fc0d55d2cb4ba10903d2d7cb6602b2185e8883786c298d3",
-      "created_at": "2026-12-18T18:19:50.785Z"
+      "content_hash": "eb200a58ef723f1895b4f86f8693b6ca028fe20c16587a1bf2df7159bffff8ea",
+      "created_at": "2026-12-24T14:28:46.017Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -15445,8 +15445,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "c7a8cd1bb1f5a73e5277a96c3387245da1a8b2b94228c34cba2b6814278aea39",
-      "created_at": "2026-12-23T13:05:54.849Z"
+      "content_hash": "28366c9f10fb9e9f50d86b9c74565bbbe8bb6301bfb5c78594f14d923d300c14",
+      "created_at": "2026-12-24T14:28:36.487Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -18989,8 +18989,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "a3aa3e42c94c70f38edf3cd2f073bb62e1f8f8d77f9619a01ce47af780e7b410",
-      "created_at": "2026-12-22T23:09:21.916Z"
+      "content_hash": "784d61d8dc5043ba5db7985fe729feb9229bb8fd601de63dfa88e473cf1cbca5",
+      "created_at": "2026-12-24T14:28:39.990Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25189,8 +25189,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "80fd5ce26c23674b0dc40fc7a7d311bcfcb6f472750ea8f315ac55cb12ea14c0",
-      "created_at": "2026-12-22T04:48:41.248Z"
+      "content_hash": "cbe41ab14d98c6b9630048c03f1bcb9b6af8597435300a3e32bd7ab7ed4f277c",
+      "created_at": "2026-12-24T14:28:52.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -34958,8 +34958,8 @@
       "title": "Research & Knowledge Intelligence: NaiveAI/Naive-N0.5-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naiveai-naive-n0-5-flash-research-knowledge-intelligence-naiveai-naive-n0-5-f.md",
       "repository": "NaiveAI/Naive-N0.5-Flash",
-      "content_hash": "a2163124d52c0f6845abccd1e5e056d64a591f19d4ebf55f298807ded6f04683",
-      "created_at": "2026-12-19T16:25:15.019Z"
+      "content_hash": "223b2ce44fab4414f1f4bbdc155b1448684ddab92c08bca9cd741fcb24ff1cf0",
+      "created_at": "2026-12-24T14:28:24.594Z"
     },
     "DOM-D-0BC48FAB": {
       "record_id": "DOM-D-0BC48FAB",
@@ -35009,8 +35009,8 @@
       "title": "Research & Knowledge Intelligence: hf-naiveai-naive-n0.5-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-naiveai-naive-n0-5-flash-learnings-research-knowledge-intelligence-hf-naiveai.md",
       "repository": "hf-naiveai-naive-n0.5-flash-learnings",
-      "content_hash": "bb6da34ca625021e5f3767aa31d10fe1610e210492c1532b65d3088db4723dac",
-      "created_at": "2026-12-19T16:26:00.156Z"
+      "content_hash": "4bf435b0da5434c2d0c4cfad8404d9f872c281b45cd8193d43ae0f64afb914e8",
+      "created_at": "2026-12-24T14:28:47.228Z"
     },
     "DOM-H-6F9CB66B": {
       "record_id": "DOM-H-6F9CB66B",

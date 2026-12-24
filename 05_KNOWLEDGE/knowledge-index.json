@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T14:14:41.000Z",
+  "last_updated": "2026-12-24T14:28:53.391Z",
   "total_verified_learnings": 9402,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40490,
+  "total_items": 40496,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216873,9 +216873,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity-trufflehog-learnings",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ba5acc98aac183d31f0f005bd348c0c9449a9464e01431f8983fed13bd7f0a8",
+      "content_hash": "f04cf836a962b40de49b80a10490ce3e6970739c43146265a4dd66d8e7e7e68c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:48:41.679Z"
+      "persisted_at": "2026-12-24T14:28:53.391Z"
     },
     "learn-huggingface-cloudflare-clef-flash": {
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
@@ -219499,8 +219499,8 @@
       "slug": "nvidia-cuda-rust",
       "platform": "github",
       "source_url": "https://github.com/NVIDIA/cuda-rust",
-      "source_version": "42786cc8",
-      "content_hash": "47c7526a6c475448b68ef9d84d07dfb0d3790e9732cbf8c0d88cc92e1c7a569e",
+      "source_version": "92b68869",
+      "content_hash": "d688254d9e099240594de7b1837affe1b532471fb1683a8c7cf16983e402de65",
       "dossier_path": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "promoted_rules": [
@@ -219603,6 +219603,11 @@
           "number": 14822,
           "title": "add device roots in an order independent of -C metadata",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15766,
+          "title": "docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219610,7 +219615,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T18:19:32.902Z",
+      "verified_at": "2026-12-24T14:28:25.395Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219652,10 +219657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "42786cc8",
-      "content_hash": "2656fa411c2d3c8b483df60529e64f4e7787b3d55f8f80d7bd3187f9b53697ff",
+      "source_version": "92b68869",
+      "content_hash": "0f954203c55081d5ad264b9a601ab6fb2d9fa9cfe57bf6fac93ba643db987da7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T18:19:33.915Z"
+      "persisted_at": "2026-12-24T14:28:26.918Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust",
@@ -219664,10 +219669,10 @@
       "relative_path": "08_VERIFICATION/nvidia-cuda-rust-verification-protocol-empirical-defect-shield-for-nvidia-cuda-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for NVIDIA/cuda-rust",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "42786cc8",
-      "content_hash": "7e51b4c801399b8e4f613fca03d75b0fb7f7256d336d45daf0e9f8dc599117ba",
+      "source_version": "92b68869",
+      "content_hash": "37288c9d7fb5fcebf483befc0ed16db723d500dd5035eee8f038747be7117969",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:19:34.268Z"
+      "persisted_at": "2026-12-24T14:28:27.372Z"
     },
     "learn-github-infinitered-reactotron": {
       "learning_id": "learn-github-infinitered-reactotron",
@@ -220261,9 +220266,9 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ba8ac4d73cc614a4fc0d55d2cb4ba10903d2d7cb6602b2185e8883786c298d3",
+      "content_hash": "eb200a58ef723f1895b4f86f8693b6ca028fe20c16587a1bf2df7159bffff8ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T18:19:50.785Z"
+      "persisted_at": "2026-12-24T14:28:46.017Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings",
@@ -220273,9 +220278,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nvidia-cuda-rust-learnings",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "111d04ad3ec91ff9df151e5981c8a9852afc62858ac54b6daae618f924e8cac9",
+      "content_hash": "3c8a802743586036eb43cf99308feec1f4a2a4a7901a14f0a377ac009d0be24a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:19:51.082Z"
+      "persisted_at": "2026-12-24T14:28:46.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants",
@@ -229437,8 +229442,8 @@
       "slug": "trufflesecurity-trufflehog",
       "platform": "github",
       "source_url": "https://github.com/trufflesecurity/trufflehog",
-      "source_version": "3dc82c45",
-      "content_hash": "f81ecbde1271ec92db303a5bc930da764fc9ad9637b7869168e35eb09924519d",
+      "source_version": "de08ba54",
+      "content_hash": "7ff20afd60358983e10dd5f8b02c780464cca6b247aeee8e704bd74638403e35",
       "dossier_path": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "promoted_rules": [
@@ -229621,6 +229626,11 @@
           "number": 15510,
           "title": "detection and verification of new GitHub App tokens (ghs_)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15767,
+          "title": "Add client credentials grant to verifier auth",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229628,7 +229638,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T21:25:13.449Z",
+      "verified_at": "2026-12-24T14:28:35.041Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229670,10 +229680,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "569617c8",
-      "content_hash": "c7a8cd1bb1f5a73e5277a96c3387245da1a8b2b94228c34cba2b6814278aea39",
+      "source_version": "de08ba54",
+      "content_hash": "28366c9f10fb9e9f50d86b9c74565bbbe8bb6301bfb5c78594f14d923d300c14",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T13:05:54.849Z"
+      "persisted_at": "2026-12-24T14:28:36.487Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog",
@@ -229682,10 +229692,10 @@
       "relative_path": "08_VERIFICATION/trufflesecurity-trufflehog-verification-protocol-empirical-defect-shield-for-tru.md",
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity/trufflehog",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "3dc82c45",
-      "content_hash": "704d922de5315f28cdca8d7d3e4ecc2bb783cf85917e4038c9664e260b71261e",
+      "source_version": "de08ba54",
+      "content_hash": "baa162584ffc0d09dbdd746fede2c962758f7f46729a8fdc8a6a181deab8fe5d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T21:25:14.971Z"
+      "persisted_at": "2026-12-24T14:28:36.943Z"
     },
     "learn-github-matrixorigin-matrixone": {
       "learning_id": "learn-github-matrixorigin-matrixone",
@@ -236476,7 +236486,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash",
       "source_version": "hf-naiveai-naive-n0.5-flash",
-      "content_hash": "346b4d2962e6a8371872843cfe364d27bfb3433f73db75979c10d77359782601",
+      "content_hash": "abac61bf5e05abcd4348a15fc3ffb3a50ecd353d10114509b370cff620aa7939",
       "dossier_path": "07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-naiveai-naive-n0.5-flash-learnings.md",
       "promoted_rules": [
@@ -236501,7 +236511,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T16:25:14.285Z",
+      "verified_at": "2026-12-24T14:28:23.532Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244967,8 +244977,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "8eda1632",
-      "content_hash": "6b948667a0f3636894f364bdbfca66432d8aa9ca5c2fa1c57139a0f2e69b45a0",
+      "source_version": "7168becd",
+      "content_hash": "c2e36be73bb654e22ef9c0b7876ac4f97f58b8e062b2927d93b3929c9d795cef",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -245146,6 +245156,11 @@
           "number": 15525,
           "title": "Check only null rows when building row blocks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15768,
+          "title": "exchange hang with even request multiplier",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245153,7 +245168,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T23:09:20.790Z",
+      "verified_at": "2026-12-24T14:28:38.464Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245195,10 +245210,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "8eda1632",
-      "content_hash": "a3aa3e42c94c70f38edf3cd2f073bb62e1f8f8d77f9619a01ce47af780e7b410",
+      "source_version": "7168becd",
+      "content_hash": "784d61d8dc5043ba5db7985fe729feb9229bb8fd601de63dfa88e473cf1cbca5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T23:09:21.916Z"
+      "persisted_at": "2026-12-24T14:28:39.990Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -245207,10 +245222,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "56789880",
-      "content_hash": "7971d67ae7fa9b4d435bba7fee626df2ef08f24991ef8443950538a77b32f791",
+      "source_version": "7168becd",
+      "content_hash": "2176284a3006a4422b16b5106ac284eccdd22cbdb23cf3e6b74031ae8d5a3eb3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T15:57:49.928Z"
+      "persisted_at": "2026-12-24T14:28:40.435Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -271248,9 +271263,9 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "80fd5ce26c23674b0dc40fc7a7d311bcfcb6f472750ea8f315ac55cb12ea14c0",
+      "content_hash": "cbe41ab14d98c6b9630048c03f1bcb9b6af8597435300a3e32bd7ab7ed4f277c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T04:48:41.248Z"
+      "persisted_at": "2026-12-24T14:28:52.962Z"
     },
     "learn-huggingface-microsoft-florence-2-base": {
       "learning_id": "learn-huggingface-microsoft-florence-2-base",
@@ -318810,9 +318825,9 @@
       "title": "Research & Knowledge Intelligence: NaiveAI/Naive-N0.5-Flash Core Invariants",
       "repository": "NaiveAI/Naive-N0.5-Flash",
       "source_version": "hf-naiveai-naive-n0.5-flash",
-      "content_hash": "a2163124d52c0f6845abccd1e5e056d64a591f19d4ebf55f298807ded6f04683",
+      "content_hash": "223b2ce44fab4414f1f4bbdc155b1448684ddab92c08bca9cd741fcb24ff1cf0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T16:25:15.019Z"
+      "persisted_at": "2026-12-24T14:28:24.594Z"
     },
     "rule-9306": {
       "learning_id": "rule-9306",
@@ -318886,9 +318901,9 @@
       "title": "Research & Knowledge Intelligence: hf-naiveai-naive-n0.5-flash-learnings Core Invariants",
       "repository": "hf-naiveai-naive-n0.5-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb6da34ca625021e5f3767aa31d10fe1610e210492c1532b65d3088db4723dac",
+      "content_hash": "4bf435b0da5434c2d0c4cfad8404d9f872c281b45cd8193d43ae0f64afb914e8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T16:26:00.156Z"
+      "persisted_at": "2026-12-24T14:28:47.228Z"
     },
     "candidate_directive-bump-the-web-ui-dependencies-group": {
       "item_id": "candidate_directive-bump-the-web-ui-dependencies-group",
@@ -569870,6 +569885,84 @@
       "content_hash": "83bf82e093828fa0f59e72bfc0f5b33e8f7bd6137313513c7934f54f98bf4847",
       "domain_letter": "G",
       "persisted_at": "2026-12-24T14:14:34.252Z"
+    },
+    "rule-15766": {
+      "learning_id": "rule-15766",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15766,
+      "title": "docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs",
+      "source_url": "https://github.com/NVIDIA/cuda-rust",
+      "source_version": "92b68869",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T14:28:25.395Z"
+    },
+    "candidate_directive-docs-cuda-oxide-refresh-cuda-oxide-book-for-0-5-0-with-unified-animated-svgs": {
+      "item_id": "candidate_directive-docs-cuda-oxide-refresh-cuda-oxide-book-for-0-5-0-with-unified-animated-svgs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q4CA-docs-cuda-oxide-refresh-cuda-oxide-book-for-0-5-0-with-unified-animated-svgs.md",
+      "title": "docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs",
+      "repository": "nvidia-cuda-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fe2efa847be55a23638f1800b1581617a01e4b256aaba159e2c238a4dee8c76f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-24T14:28:45.564Z"
+    },
+    "rule-15767": {
+      "learning_id": "rule-15767",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15767,
+      "title": "Add client credentials grant to verifier auth",
+      "source_url": "https://github.com/trufflesecurity/trufflehog",
+      "source_version": "de08ba54",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T14:28:35.041Z"
+    },
+    "candidate_directive-add-client-credentials-grant-to-verifier-auth": {
+      "item_id": "candidate_directive-add-client-credentials-grant-to-verifier-auth",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q9PM-add-client-credentials-grant-to-verifier-auth.md",
+      "title": "Add client credentials grant to verifier auth",
+      "repository": "trufflesecurity-trufflehog-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c03b632033f4737eb4943cbe63bb23a10bb711b8bffde9f96b4f00aebcfbc82c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T14:28:52.526Z"
+    },
+    "rule-15768": {
+      "learning_id": "rule-15768",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15768,
+      "title": "exchange hang with even request multiplier",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "7168becd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T14:28:38.464Z"
+    },
+    "candidate_directive-exchange-hang-with-even-request-multiplier": {
+      "item_id": "candidate_directive-exchange-hang-with-even-request-multiplier",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PZP7-exchange-hang-with-even-request-multiplier.md",
+      "title": "exchange hang with even request multiplier",
+      "repository": "trinodb/trino",
+      "source_version": "7168becd",
+      "content_hash": "d2cebc19a96b96fb41f0abcfdb2d522510ef7201253aea3ce78fdeee585f733a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T14:28:39.548Z"
     }
   },
   "ai-builder-brain": {
