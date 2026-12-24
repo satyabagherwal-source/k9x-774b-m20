@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T23:03:41.642Z",
+  "last_updated": "2026-12-24T23:16:55.781Z",
   "total_records": 4752,
   "domains": {
     "A": {
@@ -20246,8 +20246,8 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-research-knowledge-intellig.md",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "content_hash": "a5b1fc916cc1d26555aa896d0d422ba64af970316a149a0d9b8a64f8478ecd30",
-      "created_at": "2026-12-20T00:26:33.657Z"
+      "content_hash": "dc66d58adf7d83096967be50b97ce5830cd1030a6daa36375e030337943d187d",
+      "created_at": "2026-12-24T23:16:40.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-",
@@ -20255,8 +20255,8 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-learnings-research-knowledg.md",
       "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
-      "content_hash": "35b231519dc042235b3c63cd3246b01ad0234b0fa262f028f724736dd8738b17",
-      "created_at": "2026-12-20T00:26:55.460Z"
+      "content_hash": "617d9859de505a30026340948046d135235a5adf74c73c0345f9032195245289",
+      "created_at": "2026-12-24T23:16:51.850Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-core-invariants",
@@ -81159,8 +81159,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "5b7938871b405a8649bcd901732237456a32a9c06f16af07901e892b6277e6d8",
-      "created_at": "2026-12-24T22:33:36.516Z"
+      "content_hash": "87b3e4d300f5e55514895b6c94a4bbd5eaa662d93d49ac491ecf0972db5ea4cd",
+      "created_at": "2026-12-24T23:16:53.684Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -85848,8 +85848,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "23adef62bf87f8488d4937212ec70ed5afebfccedcf651757f1e2cb6513f9dec",
-      "created_at": "2026-12-24T23:03:41.642Z"
+      "content_hash": "98d30520d1678b452b020f9659f5c0d970a474612dede3a1289633a73033eb03",
+      "created_at": "2026-12-24T23:16:55.781Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

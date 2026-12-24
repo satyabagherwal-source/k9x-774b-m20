@@ -255,8 +255,8 @@
     "sourceUrl": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
     "sourceVersion": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "b95be3ffd696b6b8c6096f6fe43924c12bd11ad3050105f3264730854d077872",
-    "lastHarvestedAt": "2026-12-20T00:26:33.179Z",
+    "contentHash": "706c75ba2c5be10b24efe74c80af6cd4f02e6ac6dba16cf0ffac5884a0e4b2ac",
+    "lastHarvestedAt": "2026-12-24T23:16:40.008Z",
     "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf"
   },
   "hf-deepseek-ai-deepseek-r1": {

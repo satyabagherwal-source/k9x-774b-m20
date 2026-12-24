@@ -21724,3 +21724,4 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6f6502ce` | Multi-dimensional audit evidence | 2026-12-24T22:49:40.026Z |
 | `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-24T23:03:24.234Z |
 | `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `2b025016` | Multi-dimensional audit evidence | 2026-12-24T23:03:31.295Z |
+| `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-24T23:16:40.008Z |
