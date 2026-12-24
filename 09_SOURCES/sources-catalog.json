@@ -595,8 +595,8 @@
     "sourceUrl": "https://huggingface.co/PSRben/VisionHOPE",
     "sourceVersion": "hf-psrben-visionhope",
     "license": "Open-Source",
-    "contentHash": "6b47a05aa482cbd56231fae7299a4afc910037f699a279609ba247653b0190ff",
-    "lastHarvestedAt": "2026-12-19T04:02:21.688Z",
+    "contentHash": "e949f9e17443e9781d137f05888cb41d282ad052932c88064aa765c407947296",
+    "lastHarvestedAt": "2026-12-24T01:54:10.732Z",
     "learningId": "learn-huggingface-psrben-visionhope"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "34190341",
+    "sourceVersion": "16eda191",
     "license": "Apache-2.0",
-    "contentHash": "61246f412f50c5966d20d31ecc99609c80f07c8dd6469e631af5fbf778005095",
-    "lastHarvestedAt": "2026-12-24T00:58:03.555Z",
+    "contentHash": "93a2a5d975c9e25b5e196bc580941cb698c0d002d6d0abc98e9141eebdd36b53",
+    "lastHarvestedAt": "2026-12-24T01:54:28.809Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "77d683d7",
+    "sourceVersion": "ad613e66",
     "license": "NOASSERTION",
-    "contentHash": "bb71ded05687087de77de275a25a6afa60c68b9ffda5e1692674c76fcd221f6f",
-    "lastHarvestedAt": "2026-12-22T11:10:06.955Z",
+    "contentHash": "32661ab94756848bd6f4614e0f7459424cc4cbc708449cc83ddf746073a646eb",
+    "lastHarvestedAt": "2026-12-24T01:54:26.746Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {

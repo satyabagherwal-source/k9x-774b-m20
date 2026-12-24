@@ -21498,3 +21498,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-24T01:38:00.848Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `4610f1c1` | Multi-dimensional audit evidence | 2026-12-24T01:38:12.440Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0d2e25e4` | Multi-dimensional audit evidence | 2026-12-24T01:38:17.925Z |
+| `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-24T01:54:10.732Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `ad613e66` | Multi-dimensional audit evidence | 2026-12-24T01:54:26.746Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `16eda191` | Multi-dimensional audit evidence | 2026-12-24T01:54:28.809Z |

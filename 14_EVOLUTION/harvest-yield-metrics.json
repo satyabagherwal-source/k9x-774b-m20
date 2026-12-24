@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T01:38:17.933Z",
-  "total_cycles_completed": 20143,
-  "total_learnings_persisted": 20143,
-  "total_rules_promoted": 16977,
+  "last_updated": "2026-12-24T01:54:28.817Z",
+  "total_cycles_completed": 20146,
+  "total_learnings_persisted": 20146,
+  "total_rules_promoted": 16979,
   "history": [
-    {
-      "timestamp": "2026-12-23T06:57:52.672Z",
-      "repository": "Kuddev/pebrel",
-      "learningId": "learn-github-kuddev-pebrel",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T06:57:59.389Z",
-      "repository": "GeoPortApp/geoport-desktop",
-      "learningId": "learn-github-geoportapp-geoport-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T07:11:04.192Z",
-      "repository": "deepseek-ai/DeepSeek-V3.2",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T07:11:05.957Z",
       "repository": "zeronsh/zeron",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-24T01:38:17.933Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T01:54:10.740Z",
+      "repository": "PSRben/VisionHOPE",
+      "learningId": "learn-huggingface-psrben-visionhope",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T01:54:26.754Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T01:54:28.817Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

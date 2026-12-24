@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T01:38:22.259Z",
-    "lastVerified": "2026-12-24T01:38:22.259Z",
+    "lastChecked": "2026-12-24T01:54:33.728Z",
+    "lastVerified": "2026-12-24T01:54:33.728Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -251,12 +251,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T00:58:02.128Z",
-    "lastVerified": "2026-12-24T00:58:02.128Z",
+    "lastChecked": "2026-12-24T01:54:26.391Z",
+    "lastVerified": "2026-12-24T01:54:26.391Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "61246f412f50c5966d20d31ecc99609c80f07c8dd6469e631af5fbf778005095",
+    "contentHash": "93a2a5d975c9e25b5e196bc580941cb698c0d002d6d0abc98e9141eebdd36b53",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -816,12 +816,12 @@
     "lastVerified": "2026-12-23T18:44:41.046Z"
   },
   "rustls-rustls": {
-    "name": "rustls/rustls",
+    "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T18:44:48.379Z",
-    "lastVerified": "2026-12-23T18:44:48.379Z",
+    "lastChecked": "2026-12-24T01:54:16.461Z",
+    "lastVerified": "2026-12-24T01:54:16.461Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -830,7 +830,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e3b09eeb"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -2602,5 +2603,60 @@
     "lastChecked": "2026-12-24T01:38:09.483Z",
     "revisionIdentifier": "b2be8cc8",
     "lastVerified": "2026-12-24T01:38:09.483Z"
+  },
+  "xampprocky-tokei": {
+    "name": "tokei",
+    "officialUrl": "https://github.com/XAMPPRocky/tokei",
+    "lastChecked": "2026-12-24T01:54:06.447Z",
+    "revisionIdentifier": "c14f7447",
+    "lastVerified": "2026-12-24T01:54:06.447Z"
+  },
+  "hf-psrben-visionhope": {
+    "name": "PSRben/VisionHOPE",
+    "officialUrl": "https://huggingface.co/PSRben/VisionHOPE",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T01:54:09.386Z",
+    "lastVerified": "2026-12-24T01:54:09.386Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-psrben-visionhope",
+    "contentHash": "e949f9e17443e9781d137f05888cb41d282ad052932c88064aa765c407947296",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jhen0409-react-native-debugger": {
+    "name": "react-native-debugger",
+    "officialUrl": "https://github.com/jhen0409/react-native-debugger",
+    "lastChecked": "2026-12-24T01:54:11.936Z",
+    "revisionIdentifier": "bd3435a4",
+    "lastVerified": "2026-12-24T01:54:11.936Z"
+  },
+  "sorintlab-stolon": {
+    "name": "stolon",
+    "officialUrl": "https://github.com/sorintlab/stolon",
+    "lastChecked": "2026-12-24T01:54:14.163Z",
+    "revisionIdentifier": "bcea7a75",
+    "lastVerified": "2026-12-24T01:54:14.163Z"
+  },
+  "lioensky-vcptoolbox": {
+    "name": "lioensky/VCPToolBox",
+    "officialUrl": "https://github.com/lioensky/VCPToolBox",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-24T01:54:24.453Z",
+    "lastVerified": "2026-12-24T01:54:24.453Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "32661ab94756848bd6f4614e0f7459424cc4cbc708449cc83ddf746073a646eb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

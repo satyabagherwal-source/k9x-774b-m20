@@ -21465,3 +21465,6 @@
 | `CYCLE-20261224-6XOQ` | `2026-12-24T01:38:00.842Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`1be3a8a3...`) |
 | `CYCLE-20261224-76MQ` | `2026-12-24T01:38:12.434Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15698` | Yes (`f53d30ea...`) |
 | `CYCLE-20261224-7AV3` | `2026-12-24T01:38:17.919Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15699` | Yes (`e2c6a87a...`) |
+| `CYCLE-20261224-RQ1W` | `2026-12-24T01:54:10.724Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | Yes (`e949f9e1...`) |
+| `CYCLE-20261224-S2ER` | `2026-12-24T01:54:26.739Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15700` | Yes (`32661ab9...`) |
+| `CYCLE-20261224-S401` | `2026-12-24T01:54:28.801Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15701` | Yes (`93a2a5d9...`) |

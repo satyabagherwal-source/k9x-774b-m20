@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T01:38:31.570Z",
+  "last_updated": "2026-12-24T01:54:43.075Z",
   "total_records": 4713,
   "domains": {
     "A": {
@@ -12376,8 +12376,8 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-research-knowledge-intelligence-psrben-visionhope-core-inva.md",
       "repository": "PSRben/VisionHOPE",
-      "content_hash": "909c1c71004e0db9e1545e4549414dfcee19611c46772da175e2c742eaa77215",
-      "created_at": "2026-12-19T04:02:22.043Z"
+      "content_hash": "b70e9b25a3edf71e6684987525970e5fec723c348a52ccda2a8cef3870332752",
+      "created_at": "2026-12-24T01:54:11.214Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants",
@@ -12436,8 +12436,8 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-learnings-research-knowledge-intelligence-hf-psrben-visionh.md",
       "repository": "hf-psrben-visionhope-learnings",
-      "content_hash": "d28df619fdecf2cc8d0d234629c6ead250d528435dea637462ec4eb644b734bb",
-      "created_at": "2026-12-19T04:02:43.771Z"
+      "content_hash": "714065319b62d288ae0c3002905ca26bf43a9ce76fc219d040fe8a017a87c125",
+      "created_at": "2026-12-24T01:54:34.615Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -18476,8 +18476,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "ea7caa33321b5a65ce8383435a48cf3bb1d7a033bc4ce20975981f618f320fcc",
-      "created_at": "2026-12-24T00:58:04.648Z"
+      "content_hash": "4b4e3dd1a051de9be7f5b7a83aed726a8b089d6005f2df592c032a254bd0fcd1",
+      "created_at": "2026-12-24T01:54:29.816Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18536,8 +18536,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "6df8f83f440f7e145b8e597808c989145cd6d93b8a63ddafab9acef15ccedf64",
-      "created_at": "2026-12-24T00:58:12.217Z"
+      "content_hash": "9113fc26688651886fa291c545c8bbbf82626d42574ab3ad12e2a29c528caa34",
+      "created_at": "2026-12-24T01:54:43.075Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -34157,8 +34157,8 @@
       "title": "Content & Information Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-content-information-intelligence-lioensky-vcptoolbox-core-in.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "cbc332545f2c665961025ddac887462fd92ce3a15bf024e37d45a7967315708f",
-      "created_at": "2026-12-22T11:10:07.980Z"
+      "content_hash": "496fb160263143fa83a3d12fb7d1753e2e7177a2f9b0bb9cfcd135a820c27010",
+      "created_at": "2026-12-24T01:54:27.840Z"
     },
     "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants",
@@ -34166,8 +34166,8 @@
       "title": "Content & Information Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-learnings-content-information-intelligence-lioensky-vcptoolb.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "cc67bf7387e8c5dbc046e28e1dd644edf4959f4ee81b81c7511e92103ea43040",
-      "created_at": "2026-12-22T11:17:26.584Z"
+      "content_hash": "715beb2c936d812c0d6be656f847c838ae2b49e91bbad26f65e921c9c0fd3f9d",
+      "created_at": "2026-12-24T01:54:39.360Z"
     },
     "domain_intelligence-research-knowledge-intelligence-briaai-rmbg-3-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-briaai-rmbg-3-0-core-invariants",

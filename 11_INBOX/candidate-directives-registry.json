@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T01:38:31.161Z",
+  "last_updated": "2026-12-24T01:54:42.557Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185000,6 +185000,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-SBQB",
+      "directive_title": "Empirical Invariant Guard in BilibiliFetch.py",
+      "source_repo": "lioensky-vcptoolbox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SBQB-empirical-invariant-guard-in-bilibilifetch-py.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-SEM4",
+      "directive_title": "Draft NUC 256 Simultaneous Updates",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SEM4-draft-nuc-256-simultaneous-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1BE714",
+      "directive_title": "Empirical Invariant Guard in BilibiliFetch.py",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lioensky-vcptoolbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1BE714-empirical-invariant-guard-in-bilibilifet.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-759529",
+      "directive_title": "Draft NUC 256 Simultaneous Updates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-759529-draft-nuc-256-simultaneous-updates.md",
+      "staged_date": "2026-12-24"
     }
   ]
 }

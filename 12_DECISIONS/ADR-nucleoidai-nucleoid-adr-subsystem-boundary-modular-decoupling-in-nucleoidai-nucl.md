@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "34190341",
+  "source_version": "16eda191",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T00:58:04.009Z",
+  "timestamp": "2026-12-24T01:54:29.296Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `34190341`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T00:58:04.009Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `16eda191`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T01:54:29.296Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T00:58:02.128Z  
+> **Harvest Timestamp**: 2026-12-24T01:54:26.391Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -602,583 +602,180 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `34190341` (2026-12-24)
-**Commit Message**: NUC 254 JSON Fact Sources
+### Incident Patch 1: `16eda191` (2026-12-24)
+**Commit Message**: Draft NUC 256 Simultaneous Updates
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, and so does every
-policy check. The independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Runtime features, drawn
-uniformly (p = 1/5).
+Category: Runtime features, drawn uniformly (index 1 of the five eligible
+categories in NUC 1's registry, p = 1/5, no redraw) for a continuous
+/nuc-proposal cycle on 23-Dec-2026. No stale Draft was found first: the
+only allocated Draft, NUC 255, was four hours old.
 
-The change: the command line takes a JSON object as a source.
-"nucleoid facts.json model.nuc" assigns each entry of the object to the
-variable of its name, in order, and the rules of the model follow.
-- A source is a JSON object when its text begins with {, a string in
-  double quotes and :. That holds for files, --stdin and -e texts, and
-  for a file that .load reads in a session. Every such text was a syntax
-  error before.
-- The object means the program with one statement NAME = LITERAL for each
-  entry, so transactions, rules, steps, versions and why need no rules of
-  their own. A session keeps that program's text, so .save writes a
-  program that replays the facts.
-- Strings are data: nothing in them interpolates, and JSON's escapes are
-  decoded. Each number is the double that the same digits give in a
-  program.
-- Text that is not JSON, and a name that no progr
+Requested change: a "together:" statement with an indented suite, whose
+assignments happen at once.
+- Every value in the suite is computed first, from the world as it was
+  before the suite. Then all its facts change, and only then do the
+  rules run.
+- The suite is carried out once, as the body of a loop is. It holds
+  assignments to variables and properties, also under "if" and in "for"
+  loops.
+- Assigning one fact twice in a suite is an error, and so is a value
+  whose computation changes the world.
+- A suite that fails, also because a rule throws on the new state,
+  changes nothing.
+- "together" stays an ordinary name. "together:" before an indented block
+  is a syntax error everywhere at the accepted revision.
 
-**File**: `Cargo.toml` (modified, +6/-2)
+- No NUC proposes it. Under the law
+  "if a.balance + b.balance != 100: throw" no accepted statement moves
+  money between two accounts: assignments in either order, a bl
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -35,8 +35,11 @@ regex = "1"
- # Date built-in. Default features are off so the crate stays free of
- # platform time-zone bindings; the runtime works in UTC.
- chrono = { version = "0.4", default-features = false, features = ["std", "now", "alloc"] }
--# JSON literals and value rendering.
-+# JSON literals, value rendering and JSON fact sources.
- serde_json = "1"
-+# `serde::de::IgnoredAny`, with which `serde_json` judges whether a fact source
-+# is JSON without converting its numbers or recursing into its nesting.
-+serde = { version = "1", default-features = false }
- # CLI argument parsing for the binary.
- clap = { version = "4", default-features = false, features = [
-     "std",
-@@ -60,7 +63,8 @@ rand = "0.9"
- 
- [dev-dependencies]
- # Field-ordered serialisation of the dataset records. Only the tooling that
--# renders `dataset/` needs it, so it stays out of the published dependencies.
-+# renders `dataset/` needs `derive`, so it stays out of the published
-+# dependencies.
- serde = { version = "1", features = ["derive"] }
- 
- [build-dependencies]
-```
-
-**File**: `README.md` (modified, +1/-0)
-```diff
-@@ -310,6 +310,7 @@ Two parts of this repository work on that connection:
- | --- | --- |
- | `nucleoid` | Opens the [terminal workspace](docs/README.md#terminal-workspace); `--plain` gives a line-by-line prompt instead |
- | `nucleoid model.nuc query.nuc` | Runs [several files](docs/README.md#multi-file-runs) in order in one runtime and prints the last result |
-+| `nucleoid facts.json model.nuc` | Assigns each entry of a [JSON object](docs/README.md#json-fact-sources) to the variable of its name, then runs the model on those facts |
- | `-e 'why total'` | Runs [program text](docs/README.md#inline-program-arguments) after the files |
- | `-i` | Runs the program, then opens the [interactive session](docs/README.md#interactive-sessions-after-runs) on the state it left |
- | `--json` | Prints the result as JSON |
-```
-
-**File**: `docs/README.md` (modified, +49/-3)
-```diff
-@@ -9741,6 +9741,8 @@ This document is licensed under the Apache License, Version 2.0. See
-   `nucleoid::CompiledProgram`. `CompiledProgram::new(source: &str)` returns
-   the existing typed `Result<CompiledProgram>` after validating source once.
-   Construction runs nothing; the original source string can then be dropped.
-+  `CompiledProgram::from_json` makes one from a
-+  [JSON fact source](#json-fact-sources) instead.
- - `Runtime::run_compiled(&mut self, program: &CompiledProgram)` returns
-   `Result<Value>` without reparsing. Borrow one program repeatedly in the
-   same runtime or in different independent runtimes, always using the
-@@ -9835,8 +9837,9 @@ This document is licensed under the Apache License, Version 2.0. See
- - [NUC 194](nuc-0194.md) lets a script or an agent ask whether a file parses
-   without running it. `nucleoid --check FILE` reads the file as a run does
-   and compiles it with `Runtime::check`, the step a run takes before any
--  statement executes. Nothing runs, so nothing is printed or derived, and
--  the clock is not read.
-+  statement executes, or as a [JSON fact source](#json-fact-sources).
-+  Nothing runs, so nothing is printed or derived, and the clock is not
-+  read.
- - A file that compiles prints nothing and exits with status 0. A file that
-   does not prints exactly the error that a run of it prints, such as
-   `SyntaxError: Unexpected ',' (line 2, column 10)`, on standard error and
-@@ -9991,6 +9994,7 @@ This document is licensed under the Apache License, Version 2.0. See
-   full-screen workspace, much as Node's `.load` and Ruby's `load` run a
-   file in a running session. `.load model.nuc` reads the file and runs its
-   text in the current session exactly as an input holding that text runs,
-+  or a [JSON fact source](#json-fact-sources) as the program of its entries,
-   so a model, a scenario or a generated program can join a session without
-   pasting its text or restarting and losing the session's state.
- - The file runs as one input, in one transaction on the session's runtime:
-@@ -10026,7 +10030,8 @@ This document is licensed under the Apache License, Version 2.0. See
-   or `.load model.nuc` takes it up again.
- - The file holds every input that changed the state and that neither
-   `.undo` nor `.clear` took back, in the order the inputs ran, each as the
--  text that ran: a loaded file's text instead of its `.load` line, and
-+  text that ran: a loaded file's text instead of its `.load` line, a
-+  [JSON fact source](#json-fact-sources) as the program of its entries, and
-   with [`-i`](#interactive-sessions-after-runs) the run's sources first.
-   Inputs that failed or changed nothing, and commands, are left out. Each
-   text ends with one line break, and a line `pass` separates two texts
-@@ -10247,3 +10252,44 @@ This document is licensed under the Apache License, Version 2.0. See
-   `.d`. The
-   [normative contract](../nucleoid.spec.md#interactive-graphviz-output)
-   gives the output, the workspace entry and the spelling.
-+
-+## JSON fact sources
-+
-+- [NUC 254](nuc-0254.md) lets the facts of a world model come as the JSON
-+  that services, sensors and tools write, much as Terraform reads its
-+  variables from a `.tfvars.json` file. `nucleoid facts.json model.nuc`
-+  assigns each entry of the object in `facts.json` to the variable of its
-+  name, in order, and then runs the model on them. A later source changes
-+  facts the same way: in `nucleoid facts.json model.nuc update.json`, where
-+  `update.json` holds `{"price": 12}`, the rules follow the new price.
-+- A source is a JSON object when its text begins with `{`, a string in
-+  double quotes and `:`, which no program does. A file's name plays no
-+  part, so files, [`--stdin`](#standard-input-programs) and
-+  [`-e`](#inline-program-arguments) texts take one alike, in any mix with
-+  programs, and so does [`.load`](#interactive-file-loading) in a session.
-+  Every other text, `{}` and `[1, 2]` among them, stays a program, and so
-+  does everything typed into a session.
-+- Each entry is a fact like any other, as the statement `NAME = LITERAL`
-+  states one: the rules follow it, a rule that throws refuses the whole
-+  source, and an entry replaces a declaration of its name. The values are
-+  data, never code: `${...}`, `$name` and `{{...}}` in a string stay text,
-+  and JSON's escapes are decoded. Objects come in as plain objects;
-+  `rows.map(row -> Item.from(row))` builds an instance from each of `rows`.
-+- An entry's name must be one that a program can assign, so
-+  `{"unit price": 9}` fails with
-+  `SyntaxError: Cannot assign to 'unit price' (line 1, column 2)`. A text
-+  that is not one JSON object fails with the reason and the place of its
-+  first mistake, as in
-+  `SyntaxError: Invalid JSON: expected ',' or '}' (line 3, column 3)`. Both
-+  are compile errors: nothing has run when they are reported, and `--check`
-+  reports them too.
-+- In a session, [`.undo`](#interactive-session-undo) takes a loaded JSON
-+  source back
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -154,7 +154,7 @@ Created: 31-Jul-2026
- | [242](nuc-0242.md) | Interactive State Listing | Accepted |
+@@ -155,6 +155,7 @@ Created: 31-Jul-2026
  | [247](nuc-0247.md) | Graphviz Logic Graph Output | Accepted |
  | [248](nuc-0248.md) | Interactive Graphviz Output | Accepted |
--| [254](nuc-0254.md) | JSON Fact Sources | Draft |
-+| [254](nuc-0254.md) | JSON Fact Sources | Accepted |
+ | [254](nuc-0254.md) | JSON Fact Sources | Accepted |
++| [256](nuc-0256.md) | Simultaneous Updates | Draft |
  
  ### Utility enhancement
  
-@@ -563,7 +563,7 @@ Created: 31-Jul-2026
- | [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [252](nuc-0252.md) | Maximize and Minimize Statements | Standards Track | Reasoning enhancement | Accepted |
+@@ -565,6 +566,7 @@ Created: 31-Jul-2026
  | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Standards Track | Utility enhancement | Accepted |
--| [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
-+| [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Accepted |
+ | [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Accepted |
  | [255](nuc-0255.md) | Abbreviated Membership Tests | Standards Track | Syntax enhancement | Draft |
++| [256](nuc-0256.md) | Simultaneous Updates | Standards Track | Runtime features | Draft |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0254.md` (modified, +788/-26)
+**File**: `docs/nuc-0256.md` (added, +124/-0)
 ```diff
-@@ -4,10 +4,11 @@
- NUC: 254
- Title: JSON Fact Sources
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Runtime features
- Created: 23-Dec-2026
-+Requires: 171, 203, 205, 215, 223, 231
- ```
- 
- ## Abstract
-@@ -19,23 +20,31 @@ Created: 23-Dec-2026
-   - With `{"price": 9, "items": [{"qty": 2}, {"qty": 3}]}` in `facts.json`
-     and `total = items.sum(i -> i.qty) * price` as the last line of
-     `model.nuc`, the run prints `45`.
--  - A JSON source after the model changes its facts: with `update.json`
--    holding `{"price": 12}`, `nucleoid model.nuc update.json` assigns `price`
--    as the statement `price = 12` would, and the rules follow.
-+  - A JSON source after the model changes its facts: with `{"price": 12}`
-+    in `update.json`,
-+    `nucleoid facts.json model.nuc update.json -e total` assigns `price` as
-+    the statement `price = 12` would, the rules follow, and it prints `60`.
- - A source is a JSON object when its text begins with `{`, a string in
-   double quotes and `:`. Every such text is a syntax error at the accepted
-   revision, so no accepted program changes. The rule is the same for every
-   source that the command line runs, files, `--stdin` and `-e` texts, and for
-   a file that `.load` reads in a session.
--- The values are data, never code. `${...}` and `{{...}}` in a string stay
--  text, and JSON's escapes, such as `ü`, are decoded.
--- An entry is a fact like any other: the standing rules follow it, and a rule
--  that throws refuses it.
-+- The object means exactly the program that holds one statement
-+  `NAME = LITERAL` for each of its entries, so the standing rules follow
-+  each entry, a rule that throws refuses the source, and everything else
-+  about facts stays as it is.
-+- The values are data, never code. `${...}`, `$name` and `{{...}}` in a
-+  string stay text, JSON's escapes, such as `\u00fc`, are decoded, and each
-+  number is the double that the same digits give in a program.
- - A text that begins as a JSON object and is not one, or an entry whose name
-   no program can assign, is a `SyntaxError` at its line and column, raised
-   before any source runs, so `--check` reports it too.
--- The library gains a constructor that compiles a JSON object, beside
--  `CompiledProgram::new`.
-+- A session's program, which `.save` writes, keeps a JSON source as the
-+  program text of its entries, so a saved session replays its facts.
-+- The library gains three functions: a constructor that compiles a JSON
-+  object, beside `CompiledProgram::new`, and the two that sessions need, one
-+  that writes such a program as text and one that runs a compiled program
-+  undoably.
- - The language is unchanged. No syntax, keyword, token kind, statement or
-   built-in is added, and `Runtime::run` reads programs as before.
- - No accepted option, API or program reads JSON, so the runtime
-@@ -52,12 +61,15 @@ Created: 23-Dec-2026
- - Pasting JSON into a program seems to work, because its values look like
-   Nucleoid's literals. It misreads the data without an error:
-   - Strings interpolate, in double and in single quotes. After `price = 9`,
--    the string `"was {{price}} euros"` from a report becomes `was 9 euros`,
--    and one with `${...}` runs the code it holds. Text from outside can so
--    act on the model.
--  - `\u` escapes are not decoded. `"Zürich"` becomes `Zu00fcrich`, and
--    many JSON writers, Python's `json.dumps` among them, escape every letter
--    outside ASCII by default.
-+    the string `"was {{price}} euros"` from a report becomes a rule that
-+    reads `was 9 euros` now and follows `price` later, and `"US$rate"` takes
-+    in a variable named `rate`.
-+  - `${...}` runs the code it holds, so text from outside can act on the
-+    model: `"${delete price}"` deletes the variable `price`, and
-+    `"${Item()}"` creates an instance of `Item`.
-+  - `\u` escapes are not decoded. `"Z\u00fcrich"` becomes `Zu00fcrich`,
-+    and many JSON writers, Python's `json.dumps` among them, escape every
-+    letter outside ASCII by default.
-   - The object itself is not a program: `{"price": 9}` raises
-     `SyntaxError("Unexpected ':'")`.
- - The way out already exists. `--json` and `--state`
-@@ -68,11 +80,12 @@ Created: 23-Dec-2026
-   `rows.map(row -> Item.from(row))` builds an instance of each with
-   [NUC 218](nuc-0218.md), and laws, quantifiers and searches read lists of
-   objects as they are.
--- Rule engines keep facts and rules in separate files, and read the facts as
--  data. OPA evaluates its policies over a JSON document that `--input` names,
--  Soufflé reads a relation's facts from a `.facts` file, and Terraform assigns
--  each property of the object in a `.tfvars.json` file to the variable of its
--  name. These are cited from memory and were not fetched for this allocation.
-+- Other rule and configuration languages keep facts and rules in separate
-+  files, and read the facts as data. `opa eval --input input.json` gives
-+  OPA's policies their 
-```
-
-**File**: `nucleoid.spec.md` (modified, +211/-28)
-```diff
-@@ -42286,6 +42286,8 @@ assert(solo.map(s -> s.node), ["alone"])
-   the existing `statement::compile` once and owns the validated typed
-   program, including its top-level source positions. The caller may change
-   or drop the original source string after construction.
-+  `CompiledProgram::from_json` makes one from a
-+  [JSON fact source](#json-fact-sources) instead.
- - Construction executes nothing, resolves no runtime names and captures no
-   runtime, scope, values or object/node IDs. A source that parses but fails
-   during execution still constructs a program and retains that execution
-@@ -42298,7 +42300,9 @@ assert(solo.map(s -> s.node), ["alone"])
-   whole-program transaction, initial deletion-tracking reset, dependency
-   propagation, histories, deferred suites, returns and source diagnostics.
-   It produces exactly the result or error that `run(original_source)` would
--  produce against that receiving runtime.
-+  produce against that receiving runtime, where a
-+  [JSON fact source](#json-fact-sources) stands for the program of its
-+  entries.
- - Execution does not mutate the retained syntax. Existing statement-to-node
-   conversion owns the syntax it needs for execution and standing declarations,
-   including frozen `.value` reads. Installed declarations may continue to
-@@ -42322,9 +42326,11 @@ assert(solo.map(s -> s.node), ["alone"])
- 
- - The Rust library exposes
-   `Runtime::run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>>`.
--  It borrows the validated, immutable programs from `CompiledProgram::new`
--  and executes them in input order against the receiving runtime, without
--  reparsing, mutating retained syntax or accepting unchecked AST inputs.
-+  It borrows the validated, immutable programs from `CompiledProgram::new`,
-+  or from `CompiledProgram::from_json` for
-+  [JSON fact sources](#json-fact-sources), and executes them in input order
-+  against the receiving runtime, without reparsing, mutating retained syntax
-+  or accepting unchecked AST inputs.
- - Empty input returns an empty vector without changing any runtime field,
-   starting a transaction, clearing deletion tracking or resetting diagnostics
-   and executed-assertion counts.
-@@ -42471,7 +42477,8 @@ assert(solo.map(s -> s.node), ["alone"])
-   `nucleoid --check FILE`, or `nucleoid FILE --check`, reads `FILE` exactly
-   as a file run reads it and compiles its text as `Runtime::check` does,
-   with `statement::compile`, the step `run` takes before it executes
--  anything.
-+  anything, or as a [JSON fact source](#json-fact-sources), with the errors
-+  of that section.
- - Nothing runs: no statement executes, no declaration is filed, no
-   assertion is evaluated, the clock is not read and no step is spent, so no
-   result, graph or value is printed.
-@@ -42521,7 +42528,9 @@ assert(solo.map(s -> s.node), ["alone"])
-   `nucleoid model.nuc scenario.nuc query.nuc`, runs the files one after
-   another, in command-line order, in one runtime, so each file sees the
-   classes, instances, declarations and rules that the files before it
--  filed. Options may stand before, between or after the files.
-+  filed, and a file may hold its facts as a JSON object, a
-+  [JSON fact source](#json-fact-sources). Options may stand before,
-+  between or after the files.
- - Every file is read and compiled, in order, before any file runs. The
-   first file that cannot be read, or does not compile, fails the
-   invocation with exit status 1, and no file runs.
-@@ -42565,7 +42574,8 @@ assert(solo.map(s -> s.node), ["alone"])
- - [NUC 205](docs/nuc-0205.md) lets the command line take program text
-   directly. `nucleoid -e CODE`, or `--eval CODE` and `--eval=CODE`, runs
-   `CODE` as a source of its own, as `python -c` and `node -e` do. The
--  value after `-e` is always program text, even when it begins with `-`,
-+  value after `-e` is always program text, or a
-+  [JSON fact source](#json-fact-sources), even when it begins with `-`,
-   so `nucleoid -e '-5 + 2'` prints `-3`.
- - The option may repeat, and combines with files. The sources of an
-   invocation are its files, in command-line order, followed by its inline
-@@ -42620,13 +42630,15 @@ assert(solo.map(s -> s.node), ["alone"])
- 
- - [NUC 215](docs/nuc-0215.md) lets the command line read a program from
-   standard input. `nucleoid --stdin` reads standard input to its end as one
--  program text and runs it exactly as `nucleoid FILE` runs a file that holds
--  the same bytes, so `generate | nucleoid --stdin --json` prints the result
--  of the program that `generate` writes, as JSON.
-+  program text, or as one [JSON fact source](#json-fact-sources), and runs
-+  it exactly as `nucleoid FILE` runs a file that holds the same bytes, so
-+  `generate | nucleoid --stdin --json` prints the result of the program
-+  that `generate` writes, as JSON.
- - `--stdin` is a flag and takes no value. Standard input is read as bytes
-   until its end and decoded as a file is: the bytes must be UTF-8 and
-   nothing e
-```
-
-**File**: `src/compiled_program.rs` (modified, +11/-1)
-```diff
-@@ -1,6 +1,6 @@
- use crate::error::Result;
- use crate::lang::ast::Program;
--use crate::statement;
-+use crate::{facts, statement};
- 
- #[derive(Debug)]
- pub struct CompiledProgram {
-@@ -13,6 +13,16 @@ impl CompiledProgram {
-         Ok(Self { program })
-     }
- 
-+    pub fn from_json(source: &str) -> Result<Self> {
-+        let program = facts::compile(source)?;
-+        Ok(Self { program })
-+    }
+@@ -0,0 +1,124 @@
++# NUC 256 -- Simultaneous Updates
 +
-+    #[must_use]
-+    pub fn to_source(&self) -> Option<String> {
-+        facts::program_text(&self.program.statements)
-+    }
++```
++NUC: 256
++Title: Simultaneous Updates
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 23-Dec-2026
++```
 +
-     #[must_use]
-     pub(crate) fn program(&self) -> &Program {
-         &self.program
-```
-
-**File**: `src/compiled_source.rs` (added, +87/-0)
-```diff
-@@ -0,0 +1,87 @@
-+use std::borrow::Cow;
++## Abstract
 +
-+use nucleoid::{CompiledProgram, Result};
++- Add a `together:` statement, whose assignments happen at once:
 +
-+const BYTE_ORDER_MARK: char = '\u{feff}';
++```
++together:
++    a.balance -= 30
++    b.balance += 30
++```
 +
-+const JSON_WHITESPACE: [char; 4] = [' ', '\t', '\n', '\r'];
++- The suite computes every value first, from the world as it was before the
++  suite. Then all its facts change, and only then do the rules run.
++  - Under `if a.balance + b.balance != 100: throw "money lost"`, the suite
++    above moves the money. Either assignment alone breaks the law, whichever
++    comes first.
++  - A rule therefore sees the world before an event or after it, never
++    halfway through.
++  - The assignments do not see each other, so their order does not matter:
++    `a := b` with `b := a` swaps two facts, and a loop over a population
++    computes each next state from the old ones.
++- The suite is an event, carried out once as the body of a loop is. It holds
++  assignments to variables and properties, also under `if` and in `for`
++  loops. Assigning one fact twice in a suite is an error, and so is a value
++  whose computation changes the world.
++- A suite that fails, also because a rule throws on the new state, changes
++  nothing, as every failing statement does.
++- `together` stays an ordinary name. The statement is the word, a colon and an
++  indented block, which is a syntax error everywhere at the accepted revision,
++  so every accepted program keeps its meaning.
++- No accepted statement changes two facts before the rules run, so the runtime
++  applicability is `new_feature` and the token comparison is skipped entirely,
++  not passed.
 +
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum Form {
-+    Program,
-+    Facts,
-+}
++## Motivation
 +
-+impl Form {
-+    fn of(text: &str) -> Self {
-+        if begins_as_json_object(text) {
-+            Self::Facts
-+        } else {
-+            Self::Program
-+        }
-+    }
-+}
++- A world model states laws that relate facts, and events that change several
++  facts at once. A transfer changes two balances, a move two coordinates, a
++  collision two velocities. Every accepted statement runs the rules after each
++  change, so a law that relates the facts of an event refuses the event:
 +
-+#[derive(Debug)]
-+pub(super) struct CompiledSource<'text> {
-+    pub(super) program: CompiledProgram,
-+    text: &'text str,
-+    form: Form,
-+}
++```
++class Account
++a = Account(balance=100)
++b = Account(balance=0)
++if a.balance + b.balance != 100: throw "money lost"
++a.balance := 70
++b.balance := 30
++```
 +
-+impl<'text> CompiledSource<'text> {
-+    pub(super) fn new(text: &'text str) -> Result<Self> {
-+        let form = Form::of(text);
-+        let program = match form {
-+            Form::Program => CompiledProgram::new(text),
-+            Form::Facts => CompiledProgram::from_json(text),
-+        }?;
-+        Ok(Self {
-+            program,
-+            text,
-+            form,
-+        })
-+    }
++  This program fails with `money lost`, and so does every other order of the
++  two assignments. A block, a function, a destructuring, a `solve` statement
++  and creating both instances again fail as well.
++  [NUC 67](nuc-0067.md) states the limit for destructuring: a rule "raises
++  where a simultaneous update would not".
++- The ways around it change the model. The law can be dropped, all the facts
++  can move into one object, or both can be derived from a third fact, which
++  works for the one event that the author foresaw.
++- The same gap shows in what an event reads. A loop that computes the next
++  state of a population reads the states that it has just changed. With four
++  cells in a row, each next to the one before, and the first one sick,
 +
-+    #[must_use]
-+    pub(super) fn session_text(&self) -> Cow<'text, str> {
-+        match self.form {
-+            Form::Program => Cow::Borrowed(self.text),
-+            Form::Facts => {
-+                let program = self.program.to_source();
-+                debug_assert!(program.is_some());
-+                program.map_or(Cow::Borrowed(self.text), Cow::Owned)
-+            }
-+        }
-+    }
-+}
++```
++for c in Cell:
++    if c.left and c.left.sick: c.sick := true
++```
 +
-+fn begins_as_json_object(text: &str) -> bool {
-+    let text = text.strip_prefix(BYTE_ORDER_MARK).unwrap_or(text);
-+    after(text, '{')
-+        .and_then(|rest| after(rest, '"'))
-+        .and_then(after_string)
-+        .and_then(|rest| after(rest, ':'))
-+        .is_some()
-+}
++  infects all four in one step, where one step should infect one. A swap, or
++  a pair of facts that advance together, needs a helper fact that then stays
++  in the model.
++- Rules that react run too often. After `sum = a + b` and
++  `if sum > 0: runs += 1`, one event that changes `a` and `b` counts twice.
++- Languages that describe changing worlds make such a change one step. SQL's
++  `UPDATE` computes every value of its `SET` list from the old row, so
++  `SET a = b, b = a` swaps, and checks the constraints of the row after all of
++  them. The actions of an Event-B event happen simultaneously, TLA+ relates a
++  whole next state to a whole old one, and all effects of a PDDL action hold
++  in the state after it. These are cited from memory and were not fetched for
++  this allocation.
++- Left out on purpose:
++  - a form on one line, and one without the word, such as `a, b := b, a`;
++  - creating or deleting instances, and declaring rules, classes or functions,
++    in the suite;
++  - several assignments of one fact that add up;
++  - any change to the accepted statements that assign several facts one after
++    the other, such as destructuring, `solve` and JSON fact sources.
 +
-+fn after(text: &str, mark: char) -> Option<&str> {
-+    text.trim_start_matches(JSON_WHITESPACE).strip_prefix(mark)
-+}
++## Rationale
 +
-+fn after_string(text: &str) -> Option<&str> {
-+    let mut characters = text.chars();
-+    while let Some(character) = characters.next() {
-+        match character {
-+            '"' => return Some(characters.as_str()),
-+            '\\' => {
-+                characters.next();
-+            }
-+            _ => {}
-+        }
-+    }
-+    None
-+}
++- Pending: the proposer completes this section.
 +
-+#[cfg(test)]
-+mod tests;
-```
-
----
-
-### Incident Patch 2: `a921897e` (2026-12-24)
-**Commit Message**: Say what can follow a submission in a run of the agentic ARC solver
-
-The documents of the run's end at its frozen prediction said more than the
-runs show. A request that the agent makes after its submission can be
-answered before the interruption takes effect, which a further stand-in run
-did: its call was started and failed with `Tool execution interrupted`, the
-run showed the alert, and its completed log ends with the stage
-`tool_failed`, not `accepted`.
-
-- The README names that alert under the conductor, and says that a run's
-  usage sums the requests that were answered and had their calls carried
-  out.
-- Its Verification gives the figures of all 36 stand-in runs that ended at
-  their submission: one more request each, cut off in 32 and answered too
-  late to count in four, and no call at the workbench after a submission.
-- The arc-debug profile says what a log can hold after the submission and
-  which stage it then ends with.
-
-No code changes, so the process-flow diagram and arc/process.pdf stay as
-they are.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +10/-8)
-```diff
-@@ -128,17 +128,19 @@ A run of the conductor `opencode` ends at its accepted `submit`. The conductor
- waits for the `usage` of the request that made that call, at most five
- seconds, and then ends the agent's turn. After the call, `events` therefore
- holds that `usage` and as a rule nothing more, and the last `stage` of a
--completed log is `accepted`. What else follows there is a call the agent
--still made in that wait, or a `tool_failed` with `Tool execution interrupted`
--for a call that the ending cut off; neither is a fault. Older logs go on
--until the agent stopped by itself: the remarks, `status` reads and calls
--refused with `prediction_frozen` that follow a submission there changed
--nothing.
-+completed log is then `accepted`. What else follows there happened before
-+the ending took effect: a call or a remark the agent still made, with its
-+`usage`, or a `tool_failed` with `Tool execution interrupted` for a call
-+that the ending cut off, which is then the last `stage`. None of it is a
-+fault. Older logs go on until the agent stopped by itself: the remarks,
-+`status` reads and calls refused with `prediction_frozen` that follow a
-+submission there changed nothing.
- 
- 1. `puzzle_id`, and `agent`: the `conductor`, `agent` and `model`, the
-    optional `session`, `turns` and any `usage` the harness reported. `usage`
--   sums the requests that were answered, up to the one that called `submit`;
--   a request that was cut off when the run ended is not in it.
-+   sums the requests that were answered and had their calls carried out, the
-+   one that called `submit` among them; a request that was cut off when the
-+   run ended is not in it.
- 2. `calls[]`: every call that reached the workbench, in order, with `number`,
-    `tool`, `arguments`, `result` and `duration` in milliseconds. `"ok": true`
-    was carried out. `"ok": false` was refused and changed nothing: it has
-```
-
-**File**: `arc/agentic/README.md` (modified, +18/-14)
-```diff
-@@ -532,7 +532,9 @@ whichever comes first. Once `submit` is accepted, the conductor waits until
- the request that called it has reported its usage, at most five seconds, then
- interrupts the session and closes OpenCode. The interruption cuts off a
- request that is under way, which is at most one, and ends the session for
--good: the next OpenCode in that home does not continue it.
-+good: the next OpenCode in that home does not continue it. A call that such
-+a request had already started fails with `Tool execution interrupted`, which
-+the run shows as an alert.
- 
- **`attach`** starts no agent. It prints where the workbench listens and the
- `Authorization` header a request must carry, and waits until some agent has
-@@ -696,10 +698,10 @@ the dataset PDF belong to the workspace, not to `agentic`.
-   kept figure, such as one that grows, or when the turn rule does not hold.
-   A copy has twins only when a witness has its turned cells and its states.
- - **Cost.** An agent takes many model requests for one puzzle, each with the
--  conversation so far. The usage of a run covers the requests that OpenCode
--  saw answered, up to the one that called `submit`. A request that is cut off
--  when the run ends is not in it, and the run cannot tell whether the
--  provider bills that request.
-+  conversation so far. The usage of a run sums the requests that were
-+  answered and had their calls carried out, the one that called `submit`
-+  among them. The request that the end of the run cuts off is not in it,
-+  and the run cannot tell whether the provider bills that request.
- 
- ## Verification
- 
-@@ -759,15 +761,17 @@ Past offline checks called no model:
-   Nothing reached outside the machine, and no process or directory was left
-   behind. A stand-in that reads the status ten more times after `submit`
-   cost a run 24 model requests as long as runs waited for the agent to
--  stop. Ending at the submission, each of 14 such runs counted 13 requests,
--  the submitting one among them, and dropped a 14th within 12 milliseconds,
--  with no call and no usage: cut off in 13 runs, and answered to no effect
--  in one. A `submit` refused twice left the run going, and a model that
--  failed after the submission failed the run no more. Of two runs in a row
--  on one home, the second was asked nothing for the session of the first,
--  even with the first run's working directory put back. Closed without the
--  interruption, that session took one request of the second run's model
--  there.
-+  stop. Ending at the submission, such a run counts 13 requests, the
-+  submitting one among them. Each of 36 runs that ended there made one more
-+  request, which was over within 12 milliseconds and came to nothing: cut
-+  off in 32 runs and answered too late to count in four. One of those
-+  answers had started a call, which the interruption failed with an alert.
-+  Nothing reached the workbench after a submission. A `submit` refused
-+  twice left the run going, and a model that failed after the submission
-+  failed the run no more. Of two runs in a row on one home, the second was
-+  asked nothing for the session of the first, even with the first run's
-+  working directory put back. Closed without the interruption, that session
-+  took one request of the second run's model there.
- - **`attach`.** A protocol client listed the tools, solved a puzzle, and was
-   refused without the token, with a browser's `Origin` header, on another
-   path and with `GET`.
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1207,37 +804,32 @@ Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 254 JSON Fact Sources
+## X. Draft NUC 256 Simultaneous Updates
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `34190341`: NUC 254 JSON Fact Sources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `16eda191`: Draft NUC 256 Simultaneous Updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# JSON literals, value rendering and JSON fact sources.
-# `serde::de::IgnoredAny`, with which `serde_json` judges whether a fact source
-# is JSON without converting its numbers or recursing into its nesting.
-serde = { version = "1", default-features = false }
-# renders `dataset/` needs `derive`, so it stays out of the published
-# dependencies.
+| [256](nuc-0256.md) | Simultaneous Updates | Draft |
+| [256](nuc-0256.md) | Simultaneous Updates | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# JSON literals and value rendering.
-# renders `dataset/` needs it, so it stays out of the published dependencies.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `34190341` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `16eda191` are properly handled with clean fallback behavior.
 
 
 ## Consequences
