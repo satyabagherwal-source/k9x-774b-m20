@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T11:44:41.536Z",
+  "last_updated": "2026-12-24T12:09:13.609Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1325,14 +1325,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-ocr",
-      "content_hash": "4fcf19622733ba3246c480bb9273f8dcc98988c9998bc321d15744bd474ca8dd",
-      "verified_at": "2026-12-19T14:18:01.989Z",
+      "content_hash": "2bb853fe5d257f24f45fa356ad7310b067c87de614f409ee52442e0f20b561c0",
+      "verified_at": "2026-12-24T12:09:00.313Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T14:18:01.989Z"
+      "last_updated": "2026-12-24T12:09:00.313Z"
     },
     "Aleph-Alpha/Kolibri-1": {
       "repository": "Aleph-Alpha/Kolibri-1",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "86687402f19951b25fd4bc018b2e912b30b6ecb596ab4f86bc7d66cdbacf3918",
-      "verified_at": "2026-12-23T04:35:50.680Z",
+      "content_hash": "c3c80cf60e4756e93316e73545484a16391b12231a266f59427bea94df10fd2d",
+      "verified_at": "2026-12-24T12:09:13.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T04:35:50.680Z"
+      "last_updated": "2026-12-24T12:09:13.608Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",

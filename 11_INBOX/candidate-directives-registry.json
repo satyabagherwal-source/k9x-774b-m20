@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T11:44:50.049Z",
+  "last_updated": "2026-12-24T12:09:22.559Z",
   "directives": [
     {
       "id": "CD-001",
@@ -84266,14 +84266,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-97FS",
+      "id": "CD-QTOX",
       "directive_title": "Empirical Invariant Guard in error.go",
       "source_repo": "meshery-meshery-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-97FS-empirical-invariant-guard-in-error-go.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-QTOX-empirical-invariant-guard-in-error-go.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-30",
+      "date_staged": "2026-12-24",
       "domain_letter": "D"
     },
     {
@@ -184155,11 +184155,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-U4DJ",
+      "id": "CD-QVEN",
       "directive_title": "webhooks/github: Add option to omit repository name from topics.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-U4DJ-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-QVEN-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
@@ -186278,6 +186278,24 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-FC9868",
+      "directive_title": "Empirical Invariant Guard in error.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "meshery-meshery",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FC9868-empirical-invariant-guard-in-error-go.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-E25333",
+      "directive_title": "webhooks/github: Add option to omit repository name from topics.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E25333-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-24"
     }
   ]
 }

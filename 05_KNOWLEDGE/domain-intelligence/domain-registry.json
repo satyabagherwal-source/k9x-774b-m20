@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T11:44:50.504Z",
+  "last_updated": "2026-12-24T12:09:22.991Z",
   "total_records": 4729,
   "domains": {
     "A": {
@@ -10544,8 +10544,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "dd534ef73056817c35b284ef914165b9ff21250278a77453101c1814aa38d6c3",
-      "created_at": "2026-12-24T08:55:57.350Z"
+      "content_hash": "775ad64a6c4a0536e1b454c24062891f8408bbe7c0194529a717141ef0a8ca56",
+      "created_at": "2026-12-24T12:09:22.991Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -16350,8 +16350,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-research-knowledge-intelligence-baidu-unlimited-ocr-core-.md",
       "repository": "baidu/Unlimited-OCR",
-      "content_hash": "02e1ea152be73140535fbba6255e0e42febaf0fcc5c32c14822a860b5571436a",
-      "created_at": "2026-12-19T14:18:02.702Z"
+      "content_hash": "efe12644d6ecfe03c74822bc61d95d1752eb95130654c0951d48d1771e1ffc7b",
+      "created_at": "2026-12-24T12:09:00.748Z"
     },
     "DOM-D-2A203D84": {
       "record_id": "DOM-D-2A203D84",
@@ -16401,8 +16401,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
       "repository": "hf-baidu-unlimited-ocr-learnings",
-      "content_hash": "edecb32cbaf3f08d8367f01462b70c54ec3cf1bfecb5ab2500d1ba47c17baabc",
-      "created_at": "2026-12-19T14:18:24.540Z"
+      "content_hash": "940facbef75eb4a008ef096e677da9ba76576cea35b900fa504f6bab9f0579d5",
+      "created_at": "2026-12-24T12:09:18.691Z"
     },
     "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants",
@@ -29671,8 +29671,8 @@
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "c1e7ad8d4dac2fcb20c0e77bc86d9fcadd5c6adfa52f0798180e0d975f01cdb3",
-      "created_at": "2026-12-23T04:35:51.396Z"
+      "content_hash": "b482df118a8da64446dbeb0f72ef19354494bef9a117d830c683d8ea65db4f36",
+      "created_at": "2026-12-24T12:09:14.546Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -29698,8 +29698,8 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-learnings-architecture-intelligence-meshery-meshery-learnings-co.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "07ab99094ec972797dc5f6b6fe1efc7afa967862760163ac6502c346e8ad08eb",
-      "created_at": "2026-12-23T04:36:00.282Z"
+      "content_hash": "a21ffb343ed90743bf5e19774568a31a7fdf9299aafd0a51ff22962ad0f7deed",
+      "created_at": "2026-12-24T12:09:20.740Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants",

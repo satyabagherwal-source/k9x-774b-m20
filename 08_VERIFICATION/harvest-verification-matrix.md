@@ -21564,3 +21564,5 @@
 | `CYCLE-20261224-UYOS` | `2026-12-24T11:44:33.820Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`461f5559...`) |
 | `CYCLE-20261224-V38K` | `2026-12-24T11:44:39.716Z` | `lingodotdev/lingo.dev` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15753` | Yes (`f73ff501...`) |
 | `CYCLE-20261224-V4MO` | `2026-12-24T11:44:41.520Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15754` | Yes (`95307e48...`) |
+| `CYCLE-20261224-QE89` | `2026-12-24T12:09:00.297Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`2bb853fe...`) |
+| `CYCLE-20261224-QOHJ` | `2026-12-24T12:09:13.591Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11376` | Yes (`c3c80cf6...`) |

@@ -21597,3 +21597,5 @@ Every entry in this ledger must capture:
 | `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `4b49caf4` | Multi-dimensional audit evidence | 2026-12-24T11:44:33.825Z |
 | `learn-github-lingodotdev-lingo-dev` | `https://github.com/lingodotdev/lingo.dev` | `3d3c3ecf` | Multi-dimensional audit evidence | 2026-12-24T11:44:39.721Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `4c7e56e0` | Multi-dimensional audit evidence | 2026-12-24T11:44:41.527Z |
+| `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-24T12:09:00.303Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `b6f8125d` | Multi-dimensional audit evidence | 2026-12-24T12:09:13.597Z |

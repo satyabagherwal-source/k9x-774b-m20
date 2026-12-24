@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T04:35:59.778Z",
+  "timestamp": "2026-12-24T12:09:20.156Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T04:35:59.778Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T12:09:20.156Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `665115bb`  
+> **Source Version**: `b6f8125d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T04:35:48.902Z  
+> **Timestamp**: 2026-12-24T12:09:12.163Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:35:48.897Z  
+> **Harvest Timestamp**: 2026-12-24T12:09:12.159Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12632 stars
+- **Stars / Engagement**: 12654 stars
 
 ---
 
@@ -829,11 +829,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26497** (2026-12-23): **fix(mesheryctl): validate concurrentRequests and qps integers in perf apply**
-  *Symptoms*: ## What Changed  - Added integer validation and optional parsing for `concurrent-requests` and `qps` flags when creating performance profiles in `mesheryctl perf apply`. - Added unit tests for optional integer flag parsing in `mesheryctl/internal/cli/root/perf`.  ✅ Low: The changes are well-bounded, improve error handling for optional integer flags, and include clear unit tests.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"4dca14edf365c24043f2ce9c6e11cf7e403a11b9","steps":[{"step":"intent","status":"skipped"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live_validation":{"verdict":"go","live":3,"total":3}} -->  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Invalid values for concurrent requests and queries per second are now reported as errors when creating a performance profile, rather than silently treated as zero.   * Empty values continue to be accepted as zero.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #26718** (2026-12-24): **[mesheryctl] Space the parts of the server-not-running errors**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #26711  Fixes #26711  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## What Changed  - `ErrMesheryServerNotRunning` now starts every cause and remedy part after the first with a space. MeshKit joins the parts with "." and no space, so the output used to read `unreachable.Docker or Kubernetes...` and now reads `unreachable. Docker or Kubernetes...`. - `ErrMesheryCheckRunningStatus` no longer ends each part with ". ", which gave doubled periods (`context. .Meshery`). Its parts now follow the same leading-space style. A comment on both functions explains why the spaces are there. - Added `TestServerNotRunningErrorsAreSpaced` in `mesheryctl/pkg/utils/error_test.go`. It checks the exact `errors.GetCause` and `errors.GetRemedy` output of both errors.  ✅ Low: The branch changes error message text for two errors so the parts are spaced correctly, adds a test of the joined output, and adds a comment. I checked the comment against MeshKit v1.0.33, where GetCause and GetRemedy call strings.Join(parts, "."), and it is accurate.  ## Testing  - `go test --short -count=1 ./pkg/utils/` passes. The new `TestServerNotRunningErrorsAreSpaced` checks the cause and remediation text of both errors; it fails on all four assertions without the change. - Ran `mesheryctl system login` with a context pointing at a port where nothing listens, with CLIs built from master and from this c
 
-- **Issue #26488** (2026-12-23): **fix(design): show details for deleted components and relationships**
-  *Symptoms*: ## What Changed  - Updated delete action printers to reuse component and relationship metadata helpers, preserving ID-only fallbacks. - Added table coverage for deleted component and relationship output formats.  Fixes `#26477`  <!-- no-mistakes-pr-appendix:v1 sha256=5992b096b7f2c5b7930ea1ca86b9cd9cc89eb3e0f763d7a5dcea85fa898b9722 --> ## Intent  Fix `meshery/meshery#26477`: `mesheryctl design evaluate` shows only the ID for removed components and relationships. The user wants the fix to fully and properly solve the issue, follow the contribution guidelines, and pass every test, build and CI check.  Root cause: for delete_component and delete_relationship actions the server (server/policies/actions.go toPatternAction) sends value.component / value.relationship as JSON objects. printDeleteComponentAction and printDeleteRelationshipAction in mesheryctl/internal/cli/root/design/evaluate.go read them with extractStringField as strings, so the type assertion always failed and the summary always fell back to "- component (id: X)" / "- relationship (id: X)".  Decisions and constraints: - Keep the change small and scoped to the two delete printers. As the issue suggested, reuse the existing extractComponentInfo and extractRelationshipInfo helpers, which the add_component/add_relationship printers already use. - Output format deliberately mirrors the add printers, with the id kept because delete lines already printed it: ` - Container "nginx-container" (id: ...)`, and ` - hierarchical-
+- **Issue #26716** (2026-12-24): **[mesheryctl] Keep the cause apart in the filter delete error**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #26708  Fixes #26708  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## What Changed  - `ErrDeleteFilter` in `mesheryctl/internal/cli/root/filter/error.go` now adds the underlying error to the first long-description part as `failed to delete filter <name>: <cause>`. It used to pass the cause as a separate part, and because MeshKit joins parts with `.` and no space, users saw text like `failed to delete filter X.Response Status Code 500`. - Added `TestErrDeleteFilterSeparatesCause` to `delete_test.go`. It checks that the long description reads `failed to delete filter RolloutAndIstio: Response Status Code 500`.  ✅ Low: The change is a small edit to how one error message is built. It does what the intent asks: the Sprintf part stays in errors.New, and ": "+err.Error() is added to LongDescription[0]. Its only caller (delete.go:85) always passes a non-nil error, and the new test checks the exact text the issue asks for.  ## Testing  - `go test --short -count=1 ./internal/cli/root/filter/` passes. The new `TestErrDeleteFilterSeparatesCause` checks the description reads "failed to delete filter RolloutAndIstio: <cause>"; it fails without the change. - Ran `mesheryctl filter delete RolloutAndIstio` against a local stub that lists the filter and answers the DELETE with a 500. The error now reads "failed to delete filter RolloutAndIstio: database is locked".  Updates
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -850,580 +850,222 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `176a1196` (2026-12-22)
-**Commit Message**: [Helm] Require an adapter account when the Server ServiceAccount changes
+### Incident Patch 1: `b6f8125d` (2026-12-24)
+**Commit Message**: Merge pull request #26713 from tanishgodbole/fix/mesheryctl-perf-unmarshal-error-text
 
-The Istio, Linkerd, Consul, Kuma, NSM and Traefik Mesh adapters default
-serviceAccountNameOverride to meshery-server. When serviceAccount.name
-changes, the release no longer creates meshery-server, so Kubernetes
-cannot create the adapter Pods while Helm reports the release deployed.
+[mesheryctl] Keep the cause apart in the perf unmarshal error
 
-Extend the render-time check that #26214 added for meshery-cilium to the
-other adapters: fail when an enabled adapter still uses meshery-server
-and the Server uses another account, and name the override to set.
-Default installs, explicit overrides and disabled adapters render as
-before.
-
-Fixes #26424
-
-Signed-off-by: Ayush Pratap Singh <[REDACTED_EMAIL]>
-
-**File**: `install/kubernetes/helm/adapter_service_account_test.go` (added, +147/-0)
+**File**: `mesheryctl/internal/cli/root/perf/error.go` (modified, +7/-3)
 ```diff
-@@ -0,0 +1,147 @@
-+// Copyright Meshery Authors
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package helm
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	"helm.sh/helm/v3/pkg/chart/loader"
-+	"helm.sh/helm/v3/pkg/chartutil"
-+	"helm.sh/helm/v3/pkg/engine"
-+	appsv1 "k8s.io/api/apps/v1"
-+	"sigs.k8s.io/yaml"
-+)
-+
-+// Adapters whose parent values default serviceAccountNameOverride to meshery-server.
-+// meshery-cilium has its own guard (install/scripts/test_cilium_service_account.py).
-+var sharedAccountAdapters = []string{
-+	"meshery-istio", "meshery-linkerd", "meshery-consul",
-+	"meshery-kuma", "meshery-nsm", "meshery-traefik-mesh",
-+}
-+
-+func renderAdapterAccountChart(t *testing.T, values map[string]any) (map[string]string, error) {
-+	t.Helper()
-+	chart, err := loader.LoadDir("meshery")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := chartutil.ProcessDependencies(chart, values); err != nil {
-+		t.Fatal(err)
-+	}
-+	renderValues, err := chartutil.ToRenderValues(chart, values, chartutil.ReleaseOptions{Name: "meshery", Namespace: "meshery"}, nil)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	return engine.Render(chart, renderValues)
-+}
-+
-+func renderedAdapterAccount(t *testing.T, rendered map[string]string, adapter string) string {
-+	t.Helper()
-+	manifest := rendered["meshery/charts/"+adapter+"/templates/deployment.yaml"]
-+	if manifest == "" {
-+		t.Fatalf("%s Deployment was not rendered", adapter)
-+	}
-+	var deploy appsv1.Deployment
-+	if err := yaml.Unmarshal([]byte(manifest), &deploy); err != nil {
-+		t.Fatalf("%s Deployment: %v", adapter, err)
-+	}
-+	return deploy.Spec.Template.Spec.ServiceAccountName
-+}
-+
-+func TestAdaptersShareTheDefaultServerAccount(t *testing.T) {
-+	for _, adapter := range sharedAccountAdapters {
-+		t.Run(adapter, func(t *testing.T) {
-+			rendered, err := renderAdapterAccountChart(t, map[string]any{adapter: map[string]any{"enabled": true}})
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if got := renderedAdapterAccount(t, rendered, adapter); got != "meshery-server" {
-+				t.Fatalf("serviceAccountName = %q, want meshery-server", got)
-+			}
-+		})
-+	}
-+}
-+
-+func TestAdapterOverrideFollowsCustomServerAccount(t *testing.T) {
-+	for _, adapter := range sharedAccountAdapters {
-+		t.Run(adapter, func(t *testing.T) {
-+			rendered, err := renderAdapterAccountChart(t, map[string]any{
-+				"serviceAccount": map[string]any{"name": "team-server"},
-+				adapter:          map[string]any{"enabled": true, "serviceAccountNameOverride": "team-server"},
-+			})
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if got := renderedAdapterAccount(t, rendered, adapter); got != "team-server" {
-+				t.Fatalf("serviceAccountName = %q, want team-server", got)
-+			}
-+		})
-+	}
-+}
-+
-+// Clearing the override lets the adapter use its own serviceAccount settings instead.
-+func TestClearedOverrideUsesDedicatedAdapterAccount(t *testing.T) {
-+	for _, adapter := range sharedAccountAdapters {
-+		t.Run(adapter, func(t *testing.T) {
-+			rendered, err := renderAdapterAccountChart(t, map[string]any{
-+				"serviceAccount": map[string]any{"name": "team-server"},
-+				adapter: map[string]any{
-+					"enabled":                    true,
-+					"serviceAccountNameOverride": "",
-+					"serviceAccount":             map[string]any{"create": true, "name": adapter + "-sa"},
-+				},
-+			})
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if got := renderedAdapterAccount(t, rendered, adapter); got != adapter+"-sa" {
-+				t.Fatalf("serviceAccountName = %q, want %s-sa", got, adapter)
-+			}
-+			if !strings.Contains(rendered["meshery/charts/"+adapter+"/templates/serviceaccount.yaml"], "name: "+adapter+"-sa") {
-+				t.Fatalf("%s did not render its dedicated ServiceAccount", adapter)
-+			}
-+		})
-+	}
-+}
-+
-+// With only serviceAccount.name changed, the release creates team-server, yet each adapter still
-+// references meshery-server, which no longer exists, so Kubernetes refuses to create the adapter
-+// Pods. The render must fail and say what to set, as it already does for meshery-cilium.
-+func TestCustomServerAccountRequiresAdapterSelection(t *testing.T) {
-+	for _, adapter := range sharedAccountAdapters {
-+		t.Run(adapter, func(t *testing.T) {
-+			rendered, err := renderAdapterAccountChart(t, map[string]any{
-+				"serviceAccount": map[string]any{"name": "team-server"},
-+				adapter:          map[string]any{"enabled": true},
-+			})
-+			if err == nil {
-+				t.Fatalf("rendered %s with serviceAccountName %q, a ServiceAccount this release does not create",
-+				
+@@ -73,11 +73,15 @@ func ErrFailMarshal(err error) error {
+ }
+ 
+ func ErrFailUnmarshal(err error) error {
+-	return errors.New(ErrFailUnmarshalCode, errors.Alert,
++	e := errors.New(ErrFailUnmarshalCode, errors.Alert,
+ 		[]string{"Error unmarshalling response"},
+-		[]string{"Failed to unmarshal response body", err.Error()},
++		[]string{"Failed to unmarshal response body"},
+ 		[]string{"The JSON format from the response body is not valid."},
+-		[]string{"Ensure a valid JSON is provided for processing.", formatErrorWithReference()})
++		[]string{"Ensure a valid JSON is provided for processing", formatErrorWithReference()})
++	// MeshKit joins parts with "." and no space, so the cause goes into the
++	// first part.
++	e.LongDescription[0] += ": " + err.Error()
++	return e
+ }
+ 
+ func ErrNoProfileFound() error {
 ```
 
-**File**: `install/kubernetes/helm/meshery/README.md` (modified, +4/-0)
+**File**: `mesheryctl/internal/cli/root/perf/error_test.go` (modified, +11/-0)
 ```diff
-@@ -10,6 +10,10 @@ Meshery chart for deploying Meshery
- | ---- | ------ | --- |
- | Meshery Authors | <maintainers@meshery.io> |  |
+@@ -13,3 +13,14 @@ func TestErrPerformanceProfileResultSeparatesCause(t *testing.T) {
  
-+## Adapter ServiceAccounts
+ 	assert.Equal(t, "Unable to display performance Profile: profile not found", errors.GetLDescription(err))
+ }
 +
-+The Istio, Linkerd, Consul, Kuma, NSM and Traefik Mesh adapters use `meshery-server` by default, through each adapter's `serviceAccountNameOverride`. The release creates only the Server's ServiceAccount, so when `serviceAccount.name` changes, Helm fails for each enabled adapter that still uses `meshery-server`. Set that adapter's `serviceAccountNameOverride` to the Server's account or to another ServiceAccount that already exists in the release namespace. Alternatively, set it to `""` so the adapter uses its own `serviceAccount` settings, for example `serviceAccount.create=true` to create a dedicated account.
++func TestErrFailUnmarshalSeparatesCause(t *testing.T) {
++	prevCmdUsed := cmdUsed
++	cmdUsed = "profile"
++	t.Cleanup(func() { cmdUsed = prevCmdUsed })
 +
- ## Bundled Cilium ServiceAccount
- 
- When `meshery-cilium.enabled` is `true`, the adapter uses `meshery-server` by default. If Meshery Server uses a different ServiceAccount, Helm requires an explicit Cilium account selection. Set `meshery-cilium.serviceAccountNameOverride` to the Server's account to share it, or select a separate account using these settings:
-```
-
-**File**: `install/kubernetes/helm/meshery/templates/serviceaccount.yaml` (modified, +6/-0)
-```diff
-@@ -10,6 +10,12 @@
- {{- fail (printf "Meshery Server uses ServiceAccount %q. Set meshery-cilium.serviceAccountNameOverride to that account or configure a dedicated Cilium ServiceAccount." $serverAccount) -}}
- {{- end -}}
- {{- end -}}
-+{{- else -}}
-+{{- /* Other adapters default serviceAccountNameOverride to meshery-server in this chart's values. That account exists only while the Server uses it. */ -}}
-+{{- $adapter := index $.Values .Name -}}
-+{{- if and (kindIs "map" $adapter) (ne (toJson $adapter.enabled) "false") (eq (toString $adapter.serviceAccountNameOverride) "meshery-server") (ne $serverAccount "meshery-server") -}}
-+{{- fail (printf "Meshery Server uses ServiceAccount %q, but %s still uses meshery-server, which this release does not create. Set %s.serviceAccountNameOverride to that account or another existing ServiceAccount, or clear it to use %s.serviceAccount." $serverAccount .Name .Name .Name) -}}
-+{{- end -}}
- {{- end -}}
- {{- end -}}
- apiVersion: v1
-```
-
----
-
-### Incident Patch 2: `3297f449` (2026-12-22)
-**Commit Message**: Merge pull request #22833 from tejasvasingh2004/fix/remote-provider-request-errors
-
-fix(server): return errors instead of panicking on an invalid remote provider URL
-
-**File**: `server/models/remote_provider.go` (modified, +28/-17)
-```diff
-@@ -3593,11 +3593,13 @@ func (l *RemoteProvider) RemotePatternFile(req *http.Request, resourceURL, path
- 	l.Log.Info("attempting to save design to remote provider")
- 	bf := bytes.NewBuffer(data)
- 
--	remoteProviderURL, _ := url.Parse(l.RemoteProviderURL + ep)
--	cReq, _ := http.NewRequest(http.MethodPost, remoteProviderURL.String(), bf)
--
-+	remoteProviderURL, err := url.Parse(l.RemoteProviderURL + ep)
- 	if err != nil {
--		return nil, err
-+		return nil, ErrUrlParse(err)
-+	}
-+	cReq, err := http.NewRequest(http.MethodPost, remoteProviderURL.String(), bf)
-+	if err != nil {
-+		return nil, ErrDoRequest(err, http.MethodPost, remoteProviderURL.String())
- 	}
- 
- 	tokenString, err := l.GetToken(req)
-@@ -3655,7 +3657,10 @@ func (l *RemoteProvider) SaveMesheryFilter(tokenString string, filter *MesheryFi
- 	l.Log.Info("attempting to save filter to remote provider")
- 	bf := bytes.NewBuffer(data)
- 
--	remoteProviderURL, _ := url.Parse(l.RemoteProviderURL + ep)
-+	remoteProviderURL, err := url.Parse(l.RemoteProviderURL + ep)
-+	if err != nil {
-+		return nil, ErrUrlParse(err)
-+	}
- 	cReq, err := http.NewRequest(http.MethodPost, remoteProviderURL.String(), bf)
- 	if err != nil {
- 		return nil, ErrDoRequest(err, http.MethodPost, remoteProviderURL.String())
-@@ -4112,11 +4117,13 @@ func (l *RemoteProvider) RemoteFilterFile(req *http.Request, resourceURL, path s
- 	l.Log.Info("attempting to save filter to remote provider")
- 	bf := bytes.NewBuffer(data)
- 
--	remoteProviderURL, _ := url.Parse(l.RemoteProviderURL + ep)
--	cReq, _ := http.NewRequest(http.MethodPost, remoteProviderURL.String(), bf)
--
-+	remoteProviderURL, err := url.Parse(l.RemoteProviderURL + ep)
- 	if err != nil {
--		return nil, err
-+		return nil, ErrUrlParse(err)
-+	}
-+	cReq, err := http.NewRequest(http.MethodPost, remoteProviderURL.String(), bf)
-+	if err != nil {
-+		return nil, ErrDoRequest(err, http.MethodPost, remoteProviderURL.String())
- 	}
- 
- 	tokenString, err := l.GetToken(req)
-@@ -4421,11 +4428,13 @@ func (l *RemoteProvider) SavePerformanceProfile(tokenString string, pp *Performa
- 	l.Log.Info("attempting to save performance profile to remote provider")
- 	bf := bytes.NewBuffer(data)
- 
--	remoteProviderURL, _ := url.Parse(l.RemoteProviderURL + ep)
--	cReq, _ := http.NewRequest(http.MethodPost, remoteProviderURL.String(), bf)
--
-+	remoteProviderURL, err := url.Parse(l.RemoteProviderURL + ep)
- 	if err != nil {
--		return nil, err
-+		return nil, ErrUrlParse(err)
-+	}
-+	cReq, err := http.NewRequest(http.MethodPost, remoteProviderURL.String(), bf)
-+	if err != nil {
-+		return nil, ErrDoRequest(err, http.MethodPost, remoteProviderURL.String())
- 	}
- 	resp, err := l.DoRequest(cReq, tokenString)
- 	if err != nil {
-@@ -4600,11 +4609,13 @@ func (l *RemoteProvider) SaveSchedule(tokenString string, s *Schedule) ([]byte,
- 	l.Log.Info("attempting to save schedule to remote provider")
- 	bf := bytes.NewBuffer(data)
- 
--	remoteProviderURL, _ := url.Parse(l.RemoteProviderURL + ep)
--	cReq, _ := http.NewRequest(http.MethodPost, remoteProviderURL.String(), bf)
--
-+	remoteProviderURL, err := url.Parse(l.RemoteProviderURL + ep)
- 	if err != nil {
--		return nil, err
-+		return nil, ErrUrlParse(err)
-+	}
-+	cReq, err := http.NewRequest(http.MethodPost, remoteProviderURL.String(), bf)
-+	if err != nil {
-+		return nil, ErrDoRequest(err, http.MethodPost, remoteProviderURL.String())
- 	}
- 	resp, err := l.DoRequest(cReq, tokenString)
- 	if err != nil {
-```
-
-**File**: `server/models/remote_provider_request_errors_test.go` (added, +86/-0)
-```diff
-@@ -0,0 +1,86 @@
-+package models
++	err := ErrFailUnmarshal(fmt.Errorf("invalid character 'o' in literal null (expecting 'u')"))
 +
-+import (
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+
-+	meshkiterrors "github.com/meshery/meshkit/errors"
-+)
-+
-+// invalidRemoteProviderURL does not parse as a URL: the IPv6 host is never
-+// closed with "]". Building the outbound request from it must fail.
-+const invalidRemoteProviderURL = "http://[::1"
-+
-+// expectRequestBuildError calls save and fails the test when it panics or
-+// does not return ErrUrlParse. While the errors from url.Parse and
-+// http.NewRequest were discarded, a remote provider URL that did not parse left
-+// the parsed URL nil, and calling its String method panicked before any request
-+// was sent.
-+func expectRequestBuildError(t *testing.T, name string, save func() ([]byte, error)) {
-+	t.Helper()
-+
-+	defer func() {
-+		if r := recover(); r != nil {
-+			t.Fatalf("%s panicked on a remote provider URL that does not parse: %v", name, r)
-+		}
-+	}()
-+
-+	body, err := save()
-+	if err == nil {
-+		t.Fatalf("%s returned no error for a remote provider URL that does not parse", name)
-+	}
-+	if code := meshkiterrors.GetCode(err); code != ErrUrlParseCode {
-+		t.Errorf("%s returned error code %q, want %q (ErrUrlParse): %v", name, code, ErrUrlParseCode, err)
-+	}
-+	if body != nil {
-+		t.Errorf("%s returned a body alongside the error: %q", name, body)
-+	}
-+}
-+
-+func TestRemotePatternFile_InvalidRemoteProviderURL(t *testing.T) {
-+	provider := newTestRemoteProvider(t, invalidRemoteProviderURL)
-+	provider.Capabilities = Capabilities{{Feature: PersistMesheryPatterns, Endpoint: "/api/content/patterns"}}
-+	req := httptest.NewRequest(http.MethodPost, "/api/pattern", nil)
-+
-+	expectRequestBuildError(t, "RemotePatternFile", func() ([]byte, error) {
-+		return provider.RemotePatternFile(req, "https://example.com/design.yaml", "", true)
-+	})
-+}
-+
-+func TestSaveMesheryFilter_InvalidRemoteProviderURL(t *testing.T) {
-+	provider := newTestRemoteProvider(t, invalidRemoteProviderURL)
-+	provider.Capabilities = Capabilities{{Feature: PersistMesheryFilters, Endpoint: "/api/content/filters"}}
-+
-+	expectRequestBuildError(t, "SaveMesheryFilter", func() ([]byte, error) {
-+		return provider.SaveMesheryFilter("test-token", &MesheryFilter{})
-+	})
-+}
-+
-+func TestRemoteFilterFile_InvalidRemoteProviderURL(t *testing.T) {
-+	provider := newTestRemoteProvider(t, invalidRemoteProviderURL)
-+	provider.Capabilities = Capabilities{{Feature: PersistMesheryFilters, Endpoint: "/api/content/filters"}}
-+	req := httptest.NewRequest(http.MethodPost, "/api/filter", nil)
-+
-+	expectRequestBuildError(t, "RemoteFilterFile", func() ([]byte, error) {
-+		return provider.RemoteFilterFile(req, "https://example.com/filter.wasm", "", true, "")
-+	})
-+}
-+
-+func TestSavePerformanceProfile_InvalidRemoteProviderURL(t *testing.T) {
-+	provider := newTestRemoteProvider(t, invalidRemoteProviderURL)
-+	provider.Capabilities = Capabilities{{Feature: PersistPerformanceProfiles, Endpoint: "/api/performance/profiles"}}
-+
-+	expectRequestBuildError(t, "SavePerformanceProfile", func() ([]byte, error) {
-+		return provider.SavePerformanceProfile("test-token", &PerformanceProfile{})
-+	})
-+}
-+
-+func TestSaveSchedule_InvalidRemoteProviderURL(t *testing.T) {
-+	provider := newTestRemoteProvider(t, invalidRemoteProviderURL)
-+	provider.Capabilities = Capabilities{{Feature: PersistSchedules, Endpoint: "/api/user/schedules"}}
-+
-+	expectRequestBuildError(t, "SaveSchedule", func() ([]byte, error) {
-+		return provider.SaveSchedule("test-token", &Schedule{})
-+	})
++	assert.Equal(t, "Failed to unmarshal response body: invalid character 'o' in literal null (expecting 'u')", errors.GetLDescription(err))
++	assert.Equal(t, "Ensure a valid JSON is provided for processing.\nSee https://docs.meshery.io/reference/mesheryctl/perf/profile for usage details\n", errors.GetRemedy(err))
 +}
 ```
 
 ---
 
-### Incident Patch 3: `35753586` (2026-12-22)
-**Commit Message**: Merge pull request #26467 from AYUSH-P-SINGH/fix/helm-adapter-service-account
+### Incident Patch 2: `c5247990` (2026-12-24)
+**Commit Message**: Merge pull request #26718 from tanishgodbole/fix/mesheryctl-server-not-running-error-text
 
-[Helm] Require an adapter account when the Server ServiceAccount changes
+[mesheryctl] Space the parts of the server-not-running errors
 
-**File**: `install/kubernetes/helm/adapter_service_account_test.go` (added, +204/-0)
+**File**: `mesheryctl/pkg/utils/error.go` (modified, +10/-4)
 ```diff
-@@ -0,0 +1,204 @@
-+// Copyright Meshery Authors
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package helm
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	"helm.sh/helm/v3/pkg/chart/loader"
-+	"helm.sh/helm/v3/pkg/chartutil"
-+	"helm.sh/helm/v3/pkg/engine"
-+	appsv1 "k8s.io/api/apps/v1"
-+	"sigs.k8s.io/yaml"
-+)
-+
-+// Adapters whose parent values default serviceAccountNameOverride to meshery-server.
-+// meshery-cilium has its own guard (install/scripts/test_cilium_service_account.py).
-+var sharedAccountAdapters = []string{
-+	"meshery-istio", "meshery-linkerd", "meshery-consul",
-+	"meshery-kuma", "meshery-nsm", "meshery-traefik-mesh",
-+}
-+
-+func renderAdapterAccountChart(t *testing.T, values map[string]any) (map[string]string, error) {
-+	t.Helper()
-+	chart, err := loader.LoadDir("meshery")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := chartutil.ProcessDependencies(chart, values); err != nil {
-+		t.Fatal(err)
-+	}
-+	renderValues, err := chartutil.ToRenderValues(chart, values, chartutil.ReleaseOptions{Name: "meshery", Namespace: "meshery"}, nil)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	return engine.Render(chart, renderValues)
-+}
-+
-+func renderedAdapterAccount(t *testing.T, rendered map[string]string, adapter string) string {
-+	t.Helper()
-+	manifest := rendered["meshery/charts/"+adapter+"/templates/deployment.yaml"]
-+	if manifest == "" {
-+		t.Fatalf("%s Deployment was not rendered", adapter)
-+	}
-+	var deploy appsv1.Deployment
-+	if err := yaml.Unmarshal([]byte(manifest), &deploy); err != nil {
-+		t.Fatalf("%s Deployment: %v", adapter, err)
-+	}
-+	return deploy.Spec.Template.Spec.ServiceAccountName
-+}
-+
-+func TestAdaptersShareTheDefaultServerAccount(t *testing.T) {
-+	for _, adapter := range sharedAccountAdapters {
-+		t.Run(adapter, func(t *testing.T) {
-+			rendered, err := renderAdapterAccountChart(t, map[string]any{adapter: map[string]any{"enabled": true}})
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if got := renderedAdapterAccount(t, rendered, adapter); got != "meshery-server" {
-+				t.Fatalf("serviceAccountName = %q, want meshery-server", got)
-+			}
-+		})
-+	}
-+}
-+
-+func TestAdapterOverrideFollowsCustomServerAccount(t *testing.T) {
-+	for _, adapter := range sharedAccountAdapters {
-+		t.Run(adapter, func(t *testing.T) {
-+			rendered, err := renderAdapterAccountChart(t, map[string]any{
-+				"serviceAccount": map[string]any{"name": "team-server"},
-+				adapter:          map[string]any{"enabled": true, "serviceAccountNameOverride": "team-server"},
-+			})
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if got := renderedAdapterAccount(t, rendered, adapter); got != "team-server" {
-+				t.Fatalf("serviceAccountName = %q, want team-server", got)
-+			}
-+		})
-+	}
-+}
-+
-+// Clearing the override lets the adapter use its own serviceAccount settings instead.
-+func TestClearedOverrideUsesDedicatedAdapterAccount(t *testing.T) {
-+	for _, adapter := range sharedAccountAdapters {
-+		t.Run(adapter, func(t *testing.T) {
-+			rendered, err := renderAdapterAccountChart(t, map[string]any{
-+				"serviceAccount": map[string]any{"name": "team-server"},
-+				adapter: map[string]any{
-+					"enabled":                    true,
-+					"serviceAccountNameOverride": "",
-+					"serviceAccount":             map[string]any{"create": true, "name": adapter + "-sa"},
-+				},
-+			})
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if got := renderedAdapterAccount(t, rendered, adapter); got != adapter+"-sa" {
-+				t.Fatalf("serviceAccountName = %q, want %s-sa", got, adapter)
-+			}
-+			if !strings.Contains(rendered["meshery/charts/"+adapter+"/templates/serviceaccount.yaml"], "name: "+adapter+"-sa") {
-+				t.Fatalf("%s did not render its dedicated ServiceAccount", adapter)
-+			}
-+		})
-+	}
-+}
-+
-+// sharedAccountCreator configures one adapter to create a ServiceAccount named name.
-+func sharedAccountCreator(enabled bool, name string) map[string]any {
-+	return map[string]any{
-+		"enabled":                    enabled,
-+		"serviceAccountNameOverride": "",
-+		"serviceAccount":             map[string]any{"create": true, "name": name},
-+	}
-+}
-+
-+// Another enabled adapter can create meshery-server for an adapter that keeps the bundled default.
-+func TestAdapterMayShareMesheryServerCreatedByAnotherAdapter(t *testing.T) {
-+	for _, pair := range [][2]string{
-+		{"meshery-istio", "meshery-linkerd"},
-+		{"meshery-kuma", "meshery-traefik-mesh"},
-+		{"meshery-cilium", "meshery-consul"},
-+	} {
-+		creator, user := pair[0], pair[1]
-+		t.Run(creator+" creates for "
+@@ -813,12 +813,15 @@ func ErrFlagsInvalid(err error) error {
+ 		[]string{"Provide valid flag value and try again."})
+ }
+ 
++// MeshKit joins the parts of each list with "." and no space
++// (errors.GetCause, errors.GetRemedy), so every part after the first starts
++// with a space. Keep those spaces unless that join changes.
+ func ErrMesheryServerNotRunning(platform string) error {
+ 	return errors.New(ErrMesheryServerNotRunningCode, errors.Alert,
+ 		[]string{"Meshery Server is not running"},
+ 		[]string{fmt.Sprintf("Meshery Server is not available on platform: %s", platform)},
+-		[]string{"Meshery Server is not running or is unreachable", "Docker or Kubernetes environment is not ready", "Network connectivity issues"},
+-		[]string{"Start Meshery Server with `mesheryctl system start`", "Verify system readiness with `mesheryctl system check --preflight`", "Check your network connection and firewall settings"})
++		[]string{"Meshery Server is not running or is unreachable", " Docker or Kubernetes environment is not ready", " Network connectivity issues"},
++		[]string{"Start Meshery Server with `mesheryctl system start`", " Verify system readiness with `mesheryctl system check --preflight`", " Check your network connection and firewall settings"})
+ }
+ 
+ func ErrHandlePagination(err error) error {
+@@ -1062,14 +1065,17 @@ func ErrDockerComposeLog(err error) error {
+ 		[]string{"Please ensure Docker is installed and running, and that the docker-compose file is present in the Meshery folder. If the issue persists, check the Docker and Docker Compose configuration and logs for more details."})
+ }
+ 
++// MeshKit joins the parts of each list with "." and no space
++// (errors.GetCause, errors.GetRemedy), so every part after the first starts
++// with a space. Keep those spaces unless that join changes.
+ func ErrMesheryCheckRunningStatus(err error) error {
+ 	return errors.New(
+ 		ErrMesheryCheckRunningStatusCode,
+ 		errors.Alert,
+ 		[]string{"Failed to check if Meshery is running"},
+ 		[]string{err.Error()},
+-		[]string{"You are not on correct context. ", "Meshery is not reachable. ", "There might be some issue with your Docker or Kubernetes environment. "},
+-		[]string{"Please ensure Meshery is installed. ", "Validate that you are in the correct context. "})
++		[]string{"You are not on correct context", " Meshery is not reachable", " There might be some issue with your Docker or Kubernetes environment"},
++		[]string{"Please ensure Meshery is installed", " Validate that you are in the correct context"})
+ }
+ func ErrDockerComposeStop(err error) error {
+ 	return errors.New(
 ```
 
-**File**: `install/kubernetes/helm/meshery/README.md` (modified, +4/-0)
+**File**: `mesheryctl/pkg/utils/error_test.go` (modified, +12/-0)
 ```diff
-@@ -10,6 +10,10 @@ Meshery chart for deploying Meshery
- | ---- | ------ | --- |
- | Meshery Authors | <maintainers@meshery.io> |  |
- 
-+## Adapter ServiceAccounts
+@@ -65,3 +65,15 @@ func TestTokenFileMeshKitErrorsUnwrapAndCode(t *testing.T) {
+ 		assert.Contains(t, err.Error(), "0x1f01ff")
+ 	})
+ }
 +
-+The Istio, Linkerd, Consul, Kuma, NSM and Traefik Mesh adapters use `meshery-server` by default, through each adapter's `serviceAccountNameOverride`. The release creates `meshery-server` only as the Server's ServiceAccount, so when `serviceAccount.name` changes, Helm fails for each enabled adapter that still uses `meshery-server`, unless another enabled adapter creates an account with that name. Set that adapter's `serviceAccountNameOverride` to the Server's account or to another ServiceAccount that already exists in the release namespace. Alternatively, set it to `""` so the adapter uses its own `serviceAccount` settings, for example `serviceAccount.create=true` to create a dedicated account.
++// system login, dashboard and logs show these two errors together when the
++// server is down. MeshKit joins the parts with "." and no space.
++func TestServerNotRunningErrorsAreSpaced(t *testing.T) {
++	notRunning := ErrMesheryServerNotRunning("kubernetes")
++	assert.Equal(t, "Meshery Server is not running or is unreachable. Docker or Kubernetes environment is not ready. Network connectivity issues", errors.GetCause(notRunning))
++	assert.Equal(t, "Start Meshery Server with `mesheryctl system start`. Verify system readiness with `mesheryctl system check --preflight`. Check your network connection and firewall settings", errors.GetRemedy(notRunning))
 +
- ## Bundled Cilium ServiceAccount
- 
- When `meshery-cilium.enabled` is `true`, the adapter uses `meshery-server` by default. If Meshery Server uses a different ServiceAccount, Helm requires an explicit Cilium account selection. Set `meshery-cilium.serviceAccountNameOverride` to the Server's account to share it, or select a separate account using these settings:
++	checkStatus := ErrMesheryCheckRunningStatus(notRunning)
++	assert.Equal(t, "You are not on correct context. Meshery is not reachable. There might be some issue with your Docker or Kubernetes environment", errors.GetCause(checkStatus))
++	assert.Equal(t, "Please ensure Meshery is installed. Validate that you are in the correct context", errors.GetRemedy(checkStatus))
++}
 ```
 
-**File**: `install/kubernetes/helm/meshery/templates/serviceaccount.yaml` (modified, +14/-0)
+---
+
+### Incident Patch 3: `c7c37d67` (2026-12-24)
+**Commit Message**: Merge pull request #26710 from tanishgodbole/fix/mesheryctl-port-forward-error-text
+
+[mesheryctl] Keep the port-forward error parts apart
+
+**File**: `mesheryctl/internal/cli/root/system/error.go` (modified, +18/-9)
 ```diff
-@@ -1,4 +1,12 @@
- {{- $serverAccount := include "meshery.serviceAccountName" . -}}
-+{{- /* Accounts this release creates: the Server's, plus any an enabled adapter creates for itself (its own serviceaccount.yaml renders when the override is empty and serviceAccount.create is set). */ -}}
-+{{- $createdAccounts := list $serverAccount -}}
-+{{- range .Chart.Dependencies -}}
-+{{- $values := index $.Values .Name -}}
-+{{- if and (kindIs "map" $values) (hasKey $values "serviceAccountNameOverride") (ne (toJson $values.enabled) "false") (not $values.serviceAccountNameOverride) (kindIs "map" $values.serviceAccount) $values.serviceAccount.create $values.serviceAccount.name -}}
-+{{- $createdAccounts = append $createdAccounts (toString $values.serviceAccount.name) -}}
-+{{- end -}}
-+{{- end -}}
- {{- range .Chart.Dependencies -}}
- {{- if eq .Name "meshery-cilium" -}}
- {{- $cilium := index $.Values .Name -}}
-@@ -10,6 +18,12 @@
- {{- fail (printf "Meshery Server uses ServiceAccount %q. Set meshery-cilium.serviceAccountNameOverride to that account or configure a dedicated Cilium ServiceAccount." $serverAccount) -}}
- {{- end -}}
- {{- end -}}
-+{{- else -}}
-+{{- /* Other adapters default serviceAccountNameOverride to meshery-server in this chart's values. That account exists only while the Server or another enabled adapter creates it. */ -}}
-+{{- $adapter := index $.Values .Name -}}
-+{{- if and (kindIs "map" $adapter) (ne (toJson $adapter.enabled) "false") (eq (toString $adapter.serviceAccountNameOverride) "meshery-server") (not (has "meshery-server" $createdAccounts)) -}}
-+{{- fail (printf "Meshery Server uses ServiceAccount %q, but %s still uses meshery-server, which this release does not create. Set %s.serviceAccountNameOverride to that account or another existing ServiceAccount, or clear it to use %s.serviceAccount." $serverAccount .Name .Name .Name) -}}
-+{{- end -}}
- {{- end -}}
- {{- end -}}
- apiVersion: v1
+@@ -283,37 +283,46 @@ func ErrK8SQuery(err error) error {
+ 	return errors.New(ErrK8sQueryCode, errors.Alert, []string{"The Kubernetes cluster is not accessible."}, []string{err.Error(), "\nThe Kubernetes cluster is not accessible", " Please confirm that the token is valid", " See https://docs.meshery.io/installation/quick-start for additional instructions"}, []string{"Kubernetes cluster is unavailable and that the token is invalid"}, []string{"Please confirm that your cluster is available and that the token is valid. See https://docs.meshery.io/installation/quick-start for additional instructions"})
+ }
+ 
++// The port-forward errors below put the cause in the first description part
++// and start later parts with a space: MeshKit joins parts with "." and no space.
++
+ func ErrInitPortForward(err error) error {
+-	return errors.New(
++	e := errors.New(
+ 		ErrInitPortForwardCode,
+ 		errors.Alert,
+ 		[]string{"Failed to initialize port-forward"},
+-		[]string{err.Error(), "Failed to create new Port Forward instance"},
++		[]string{"Failed to create new Port Forward instance"},
+ 		[]string{"Connection not established"},
+ 		[]string{"Ensure you have a strong network connection"})
++	e.LongDescription[0] += ": " + err.Error()
++	return e
+ }
+ 
+ func ErrRunPortForward(err error) error {
+-	return errors.New(
++	e := errors.New(
+ 		ErrRunPortForwardCode,
+ 		errors.Fatal,
+ 		[]string{"Failed to run port-forward"},
+-		[]string{err.Error(), "Error running port-forward for Meshery"},
+-		[]string{"Meshery pod is not in running phase", "mesheryctl can't connect to kubernetes with client-go"},
++		[]string{"Error running port-forward for Meshery"},
++		[]string{"Meshery pod is not in running phase", " mesheryctl can't connect to kubernetes with client-go"},
+ 		[]string{"Make sure Meshery pod exists and is in running state",
+-			"Check if mesheryctl is connected to kubernetes with `mesheryctl system check`"},
++			" Check if mesheryctl is connected to kubernetes with `mesheryctl system check`"},
+ 	)
++	e.LongDescription[0] += ": " + err.Error()
++	return e
+ }
+ 
+ func ErrFailedGetEphemeralPort(err error) error {
+-	return errors.New(
++	e := errors.New(
+ 		ErrFailedGetEphemeralPortCode,
+ 		errors.Fatal,
+ 		[]string{"Failed to get a free port"},
+-		[]string{err.Error(), "Failed to start port-forwarding"},
++		[]string{"Failed to start port-forwarding"},
+ 		[]string{"Unable to provide a free port to connect to a kubernetes cluster"},
+-		[]string{"Ensure your Meshery Server is running,", "Ensure mesheryctl is connected to kubernetes cluster with `mesheryctl system check`"},
++		[]string{"Ensure your Meshery Server is running", " Ensure mesheryctl is connected to kubernetes cluster with `mesheryctl system check`"},
+ 	)
++	e.LongDescription[0] += ": " + err.Error()
++	return e
+ }
+ 
+ func ErrCreatingDockerClient(err error) error {
+```
+
+**File**: `mesheryctl/internal/cli/root/system/error_test.go` (modified, +18/-0)
+```diff
+@@ -36,3 +36,21 @@ func TestErrorSentencesAreNotSplit(t *testing.T) {
+ 	clientErr := ErrCreatingDockerClient(fmt.Errorf("boom"))
+ 	assert.Equal(t, "Error occurred while creating Docker client from config file. Cause: boom", errors.GetLDescription(clientErr))
+ }
++
++// The port-forward errors put the cause after their description, and their
++// causes and remediations do not run together.
++func TestPortForwardErrorsKeepPartsApart(t *testing.T) {
++	cause := fmt.Errorf("pods \"meshery\" not found")
++
++	initErr := ErrInitPortForward(cause)
++	assert.Equal(t, `Failed to create new Port Forward instance: pods "meshery" not found`, errors.GetLDescription(initErr))
++
++	runErr := ErrRunPortForward(cause)
++	assert.Equal(t, `Error running port-forward for Meshery: pods "meshery" not found`, errors.GetLDescription(runErr))
++	assert.Equal(t, "Meshery pod is not in running phase. mesheryctl can't connect to kubernetes with client-go", errors.GetCause(runErr))
++	assert.Equal(t, "Make sure Meshery pod exists and is in running state. Check if mesheryctl is connected to kubernetes with `mesheryctl system check`", errors.GetRemedy(runErr))
++
++	portErr := ErrFailedGetEphemeralPort(cause)
++	assert.Equal(t, `Failed to start port-forwarding: pods "meshery" not found`, errors.GetLDescription(portErr))
++	assert.Equal(t, "Ensure your Meshery Server is running. Ensure mesheryctl is connected to kubernetes cluster with `mesheryctl system check`", errors.GetRemedy(portErr))
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26497** (closed): fix(mesheryctl): validate concurrentRequests and qps integers in perf apply (@patelshivani2283-lab)
-- **PR #26488** (2026-12-23): fix(design): show details for deleted components and relationships (@AYUSH-P-SINGH)
-- **PR #26487** (2026-12-23): test(mesheryctl): add system logs e2e coverage (@kunal0297)
-- **PR #26478** (2026-12-22): [Server] Preserve metadata, styles and dependsOn when cloning a design (@minowau)
-- **PR #26473** (2026-12-22): fix(organization): return 400 for invalid pagination parameters (@madhavzanwar)
-- **PR #26467** (2026-12-22): [Helm] Require an adapter account when the Server ServiceAccount changes (@AYUSH-P-SINGH)
+- **PR #26718** (2026-12-24): [mesheryctl] Space the parts of the server-not-running errors (@tanishgodbole)
+- **PR #26716** (2026-12-24): [mesheryctl] Keep the cause apart in the filter delete error (@tanishgodbole)
+- **PR #26715** (2026-12-24): [mesheryctl] Return a mesheryctl file error when model import cannot find its path (@tanishgodbole)
+- **PR #26713** (2026-12-24): [mesheryctl] Keep the cause apart in the perf unmarshal error (@tanishgodbole)
+- **PR #26710** (2026-12-24): [mesheryctl] Keep the port-forward error parts apart (@tanishgodbole)
+- **PR #26707** (2026-12-24): [mesheryctl] Keep the cause apart in three version errors (@tanishgodbole)
 
 ---
 
@@ -1443,65 +1085,39 @@ fix(server): return errors instead of panicking on an invalid remote provider UR
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Helm] Require an adapter account when the Server ServiceAccount changes
+## X. Empirical Invariant Guard in error.go
 
 **RULE**:
-When implementing operations in `install/kubernetes/helm/adapter_service_account_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mesheryctl/internal/cli/root/perf/error.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `176a1196`: [Helm] Require an adapter account when the Server ServiceAccount changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6f8125d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `install/kubernetes/helm/adapter_service_account_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/perf/error.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Copyright Meshery Authors
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package helm
-
-import (
-	"strings"
-	"testing"
-
-	"helm.sh/helm/v3/pkg/chart/loader"
-	"helm.sh/helm/v3/pkg/chartutil"
-	"helm.sh/helm/v3/pkg/engine"
-	appsv1 "k8s.io/api/apps/v1"
-	"sigs.k8s.io/yaml"
-)
-
-// Adapters whose parent values default serviceAccountNameOverride to meshery-server.
-// meshery-cilium has its own guard (install/scripts/test_cilium_service_account.py).
-var sharedAccountAdapters = []string{
-	"meshery-istio", "meshery-linkerd", "meshery-consul",
-	"meshery-kuma", "meshery-nsm", "meshery-traefik-mesh",
-}
-
-func renderAdapterAccountChart(t *testing.T, values map[string]any) (map[string]string, err
+	e := errors.New(ErrFailUnmarshalCode, errors.Alert,
+		[]string{"Failed to unmarshal response body"},
+		[]string{"Ensure a valid JSON is provided for processing", formatErrorWithReference()})
+	// MeshKit joins parts with "." and no space, so the cause goes into the
+	// first part.
+	e.LongDescription[0] += ": " + err.Error()
+	return e
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	return errors.New(ErrFailUnmarshalCode, errors.Alert,
+		[]string{"Failed to unmarshal response body", err.Error()},
+		[]string{"Ensure a valid JSON is provided for processing.", formatErrorWithReference()})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `176a1196` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6f8125d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

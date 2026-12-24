@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T11:44:50.786Z",
+  "last_updated": "2026-12-24T12:09:23.332Z",
   "total_verified_learnings": 9402,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd534ef73056817c35b284ef914165b9ff21250278a77453101c1814aa38d6c3",
+      "content_hash": "775ad64a6c4a0536e1b454c24062891f8408bbe7c0194529a717141ef0a8ca56",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T08:55:57.350Z"
+      "persisted_at": "2026-12-24T12:09:22.991Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0fc3c8fc72fba3a311f614a2bda026f8d0de074f4832237c71b425348fb4949",
+      "content_hash": "be51da216da19cfc4ebbf4a884117d3bfd5f01f1087642826d4e8aa4efe8dc6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T08:55:57.763Z"
+      "persisted_at": "2026-12-24T12:09:23.332Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e2d0c4a77f0d0eba2b32c509002e6825dc7df12a145a9c38797f6ab37f8a77d",
+      "content_hash": "798e660a9f81aa04778d86a4f44632335d9b43f8204525c73383267c440ab10f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:36:00.565Z"
+      "persisted_at": "2026-12-24T12:09:21.081Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -233660,7 +233660,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/Unlimited-OCR",
       "source_version": "hf-baidu-unlimited-ocr",
-      "content_hash": "4fcf19622733ba3246c480bb9273f8dcc98988c9998bc321d15744bd474ca8dd",
+      "content_hash": "2bb853fe5d257f24f45fa356ad7310b067c87de614f409ee52442e0f20b561c0",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md",
       "promoted_rules": [],
@@ -233669,7 +233669,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T14:18:01.474Z",
+      "verified_at": "2026-12-24T12:08:59.716Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233686,9 +233686,9 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "repository": "baidu/Unlimited-OCR",
       "source_version": "hf-baidu-unlimited-ocr",
-      "content_hash": "02e1ea152be73140535fbba6255e0e42febaf0fcc5c32c14822a860b5571436a",
+      "content_hash": "efe12644d6ecfe03c74822bc61d95d1752eb95130654c0951d48d1771e1ffc7b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T14:18:02.702Z"
+      "persisted_at": "2026-12-24T12:09:00.748Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-learnings-core-invariants",
@@ -233698,9 +233698,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "repository": "hf-baidu-unlimited-ocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "edecb32cbaf3f08d8367f01462b70c54ec3cf1bfecb5ab2500d1ba47c17baabc",
+      "content_hash": "940facbef75eb4a008ef096e677da9ba76576cea35b900fa504f6bab9f0579d5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T14:18:24.540Z"
+      "persisted_at": "2026-12-24T12:09:18.691Z"
     },
     "learn-huggingface-aleph-alpha-kolibri-1": {
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1",
@@ -252500,8 +252500,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "665115bb",
-      "content_hash": "86687402f19951b25fd4bc018b2e912b30b6ecb596ab4f86bc7d66cdbacf3918",
+      "source_version": "b6f8125d",
+      "content_hash": "c3c80cf60e4756e93316e73545484a16391b12231a266f59427bea94df10fd2d",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -252598,7 +252598,7 @@
         {
           "number": 11376,
           "title": "Empirical Invariant Guard in error.go",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 11532,
@@ -252711,7 +252711,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T04:35:50.267Z",
+      "verified_at": "2026-12-24T12:09:13.076Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252765,10 +252765,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "665115bb",
-      "content_hash": "76c2199395c28571da9e9aa6a56f28ad491f191bad75e80670d84e613c85f1a3",
+      "source_version": "b6f8125d",
+      "content_hash": "fd278be1a4af9bd1ac04c12bb4f84dd12a55dffb7735f2050effbe9d2321ef32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T04:35:51.704Z"
+      "persisted_at": "2026-12-24T12:09:15.003Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -296972,10 +296972,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "665115bb",
-      "content_hash": "c1e7ad8d4dac2fcb20c0e77bc86d9fcadd5c6adfa52f0798180e0d975f01cdb3",
+      "source_version": "b6f8125d",
+      "content_hash": "b482df118a8da64446dbeb0f72ef19354494bef9a117d830c683d8ea65db4f36",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T04:35:51.396Z"
+      "persisted_at": "2026-12-24T12:09:14.546Z"
     },
     "rule-8954": {
       "learning_id": "rule-8954",
@@ -297047,9 +297047,9 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "07ab99094ec972797dc5f6b6fe1efc7afa967862760163ac6502c346e8ad08eb",
+      "content_hash": "a21ffb343ed90743bf5e19774568a31a7fdf9299aafd0a51ff22962ad0f7deed",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T04:36:00.282Z"
+      "persisted_at": "2026-12-24T12:09:20.740Z"
     },
     "rule-8955": {
       "learning_id": "rule-8955",
@@ -405025,25 +405025,25 @@
       "rule_number": 11376,
       "title": "Empirical Invariant Guard in error.go",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "ad378523",
+      "source_version": "b6f8125d",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-30T14:31:21.014Z"
+      "verified_at": "2026-12-24T12:09:13.076Z"
     },
     "candidate_directive-empirical-invariant-guard-in-error-go": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-error-go",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-97FS-empirical-invariant-guard-in-error-go.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QTOX-empirical-invariant-guard-in-error-go.md",
       "title": "Empirical Invariant Guard in error.go",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce5019f06823d04c4f2b53dfe35da2ff17beee90312dd5834c5f6fed9e7b4667",
+      "content_hash": "27e20ff44aaed8f730fcd38683cb243ed1f685595bf1f6b27d48fdfe59e517fb",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T14:31:30.283Z"
+      "persisted_at": "2026-12-24T12:09:20.338Z"
     },
     "rule-11377": {
       "learning_id": "rule-11377",
@@ -566239,13 +566239,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U4DJ-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QVEN-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "053f420d87a6857526a431101513bd029c94c8504d73c4c27f671d500c90ece8",
+      "content_hash": "6a7c2d71fff1d77c790bcfcc440a8ba89175c646f792c799d1930d909732a649",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T08:55:56.840Z"
+      "persisted_at": "2026-12-24T12:09:22.559Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",

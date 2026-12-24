@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-Y6MN",
-    "timestamp": "2026-12-22T14:59:40.943Z",
-    "repository": "Pika-Labs/Pika-H3-Flex",
-    "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
-    "contentHash": "123f85f7defc39d78d21644f25d6edbf11089ea883befd25cfcc1d8881091042",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-YGRN",
-    "timestamp": "2026-12-22T14:59:54.083Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "019a803dfdd87eff8edf81c3d8b06572a45c4e8c0a89159a3c590685219473c4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-HIO8",
     "timestamp": "2026-12-22T15:14:43.016Z",
     "repository": "LiquidAI/LFM3-Audio-2B",
@@ -7490,6 +7460,36 @@
     "repository": "crossplane/crossplane",
     "learningId": "learn-github-crossplane-crossplane",
     "contentHash": "95307e48d1a9e8f2f86563c42f780e08ea5dba76c40d556652800fcc6c64abd5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-QE89",
+    "timestamp": "2026-12-24T12:09:00.297Z",
+    "repository": "baidu/Unlimited-OCR",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr",
+    "contentHash": "2bb853fe5d257f24f45fa356ad7310b067c87de614f409ee52442e0f20b561c0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-QOHJ",
+    "timestamp": "2026-12-24T12:09:13.591Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "c3c80cf60e4756e93316e73545484a16391b12231a266f59427bea94df10fd2d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

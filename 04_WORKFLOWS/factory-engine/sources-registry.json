@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T11:44:45.549Z",
-    "lastVerified": "2026-12-24T11:44:45.549Z",
+    "lastChecked": "2026-12-24T12:09:17.892Z",
+    "lastVerified": "2026-12-24T12:09:17.892Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -172,8 +172,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T10:37:55.737Z",
-    "lastVerified": "2026-12-24T10:37:55.737Z",
+    "lastChecked": "2026-12-24T12:09:11.468Z",
+    "lastVerified": "2026-12-24T12:09:11.468Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1347,9 +1347,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-24T03:30:11.460Z",
+    "lastChecked": "2026-12-24T12:09:06.353Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-24T03:30:11.460Z"
+    "lastVerified": "2026-12-24T12:09:06.353Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4682,5 +4682,60 @@
     "lastChecked": "2026-12-24T11:44:40.829Z",
     "revisionIdentifier": "193aef90",
     "lastVerified": "2026-12-24T11:44:40.829Z"
+  },
+  "smol-rs-smol": {
+    "name": "smol",
+    "officialUrl": "https://github.com/smol-rs/smol",
+    "lastChecked": "2026-12-24T12:08:56.320Z",
+    "revisionIdentifier": "41579301",
+    "lastVerified": "2026-12-24T12:08:56.320Z"
+  },
+  "hf-baidu-unlimited-ocr": {
+    "name": "baidu/Unlimited-OCR",
+    "officialUrl": "https://huggingface.co/baidu/Unlimited-OCR",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T12:08:59.087Z",
+    "lastVerified": "2026-12-24T12:08:59.087Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr",
+    "contentHash": "2bb853fe5d257f24f45fa356ad7310b067c87de614f409ee52442e0f20b561c0",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apsl-react-native-keyboard-aware-scroll-view": {
+    "name": "react-native-keyboard-aware-scroll-view",
+    "officialUrl": "https://github.com/APSL/react-native-keyboard-aware-scroll-view",
+    "lastChecked": "2026-12-24T12:09:01.693Z",
+    "revisionIdentifier": "9eee405f",
+    "lastVerified": "2026-12-24T12:09:01.693Z"
+  },
+  "meshery-meshery": {
+    "name": "meshery/meshery",
+    "officialUrl": "https://github.com/meshery/meshery",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T12:09:12.159Z",
+    "lastVerified": "2026-12-24T12:09:12.159Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "c3c80cf60e4756e93316e73545484a16391b12231a266f59427bea94df10fd2d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "etcd-io-etcd": {
+    "name": "etcd",
+    "officialUrl": "https://github.com/etcd-io/etcd",
+    "lastChecked": "2026-12-24T12:09:09.059Z",
+    "revisionIdentifier": "f85a0b35",
+    "lastVerified": "2026-12-24T12:09:09.059Z"
   }
 }

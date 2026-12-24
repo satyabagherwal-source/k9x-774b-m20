@@ -1005,8 +1005,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR",
     "sourceVersion": "hf-baidu-unlimited-ocr",
     "license": "Open-Source",
-    "contentHash": "4fcf19622733ba3246c480bb9273f8dcc98988c9998bc321d15744bd474ca8dd",
-    "lastHarvestedAt": "2026-12-19T14:18:01.966Z",
+    "contentHash": "2bb853fe5d257f24f45fa356ad7310b067c87de614f409ee52442e0f20b561c0",
+    "lastHarvestedAt": "2026-12-24T12:09:00.303Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr"
   },
   "hf-aleph-alpha-kolibri-1": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "665115bb",
+    "sourceVersion": "b6f8125d",
     "license": "Apache-2.0",
-    "contentHash": "86687402f19951b25fd4bc018b2e912b30b6ecb596ab4f86bc7d66cdbacf3918",
-    "lastHarvestedAt": "2026-12-23T04:35:50.671Z",
+    "contentHash": "c3c80cf60e4756e93316e73545484a16391b12231a266f59427bea94df10fd2d",
+    "lastHarvestedAt": "2026-12-24T12:09:13.597Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {

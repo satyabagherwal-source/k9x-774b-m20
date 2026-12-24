@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T11:44:47.338Z",
+  "updated_at": "2026-12-24T12:09:19.779Z",
   "stats": {
-    "total_discovered": 22439,
-    "approved_pending_harvest": 21344,
+    "total_discovered": 22441,
+    "approved_pending_harvest": 21346,
     "harvested_count": 0,
     "rejected_count": 1095,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 21288,
-      "OFFICIAL_DOCUMENTATION": 682,
+      "OFFICIAL_DOCUMENTATION": 684,
       "STANDARDS_AND_SPECIFICATIONS": 260,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 170,
@@ -486025,6 +486025,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
         "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-DD180C6E8B22": {
+      "id": "SRC-DD180C6E8B22",
+      "url": "https://docs.meshery.io/reference/mesheryctl/perf/profile",
+      "title": "https://docs.meshery.io/reference/mesheryctl/perf/profile",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T12:09:19.522Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-D54DB6A3C532": {
+      "id": "SRC-D54DB6A3C532",
+      "url": "https://docs.meshery.io/installation/quick-start",
+      "title": "https://docs.meshery.io/installation/quick-start",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T12:09:19.779Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
       }
     }
   }
