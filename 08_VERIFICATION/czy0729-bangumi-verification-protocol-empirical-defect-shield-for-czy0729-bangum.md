@@ -4,22 +4,22 @@
 {
   "source_repository": "czy0729/Bangumi",
   "source_url": "https://github.com/czy0729/Bangumi",
-  "source_version": "d8772b36",
+  "source_version": "91f0f9a7",
   "license": "MIT",
-  "timestamp": "2026-12-20T14:17:39.396Z",
+  "timestamp": "2026-12-24T08:55:46.863Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-czy0729-bangumi",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `d8772b36`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T14:17:39.396Z`  
+> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `91f0f9a7`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T08:55:46.863Z`  
 > **Learning ID**: `learn-github-czy0729-bangumi`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `czy0729/Bangumi` (Commit: `d8772b36`)
+- **Target Repository**: `czy0729/Bangumi` (Commit: `91f0f9a7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T14:17:37.602Z  
+> **Harvest Timestamp**: 2026-12-24T08:55:44.931Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 6363 stars
+- **Stars / Engagement**: 6362 stars
 
 ---
 
@@ -1404,199 +1404,821 @@ export async function head(url: string) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a3c11a6a` (2026-12-18)
-**Commit Message**: - [条目] 引入节流与请求控制模块，页面接入冷却、配额与定时器集合，统一处理条目页数据冷却、锐评并发与定时器清理，新增 throttle 规范文档及相关类型引用迁移
+### Incident Patch 1: `a96c9a60` (2026-12-19)
+**Commit Message**: - [开发] 新增节流判定观测：引擎事件出口与订阅机制，DEV 下采集判定事件并附加路由与调用点，批量上报至节流调试面板，支持 __RT.throttle 运行时控制，补充事件单测与文档
 
-**File**: `.claude/docs/store.md` (modified, +4/-0)
+**File**: `.claude/docs/throttle.md` (modified, +9/-0)
 ```diff
-@@ -11,6 +11,10 @@ State → Computed → Fetch → Action
- - **Fetch**（extends Computed）— API 请求 → setState() + save()
- - **Action**（extends Fetch）— 业务逻辑
- 
-+## 节流句柄
+@@ -80,3 +80,12 @@
+   - 引擎：`src/utils/throttle/__tests__/{cooldown,quota,timer}.test.ts`
+   - 底层存储删除与写队列：`src/utils/storage/__tests__/index.test.ts`
+ - 新增或修改冷却策略时，同步补充对应边界用例：过期判断、失败不写冷却、指定时间戳、空值缓存、过期清理、TimerBag 同 key 互斥
 +
-+页面请求冷却、配额与定时器规范见 [throttle.md](throttle.md)。页面 store 基类 `state.ts` 持有一个集中在 `throttle.ts` 工厂中创建的 `throttle` 实例，继承链上的 fetch/action 通过 `this.throttle` 访问，不在子类中分散声明冷却字段或新增继承层。
++## 开发观测
 +
- ## Store 文件拆分
- 
- 每个 store 目录包含：`index.ts`、`state.ts`、`computed.ts`、`fetch.ts`、`action.ts`、`common.ts`（解析器）、`init.ts`（初始状态）、`types.ts`
++节流判定观测在 DEV 下由 `src/utils/dev/throttle-trace/` 自行订阅，业务层不埋点：
++
++- 引擎出口：`@utils/throttle` 的 `subscribeThrottle(listener)`，`cooling()` / `mark()` / `takeQuota()` 派发原始判定数据（verdict、reason、ttl、markedAt、remain、expiredAgo、source、used/limit 等），不监听时零开销
++- 采集层：`startThrottleTrace()` 在 `src/utils/app/startup.ts` 启动，配置合并在 `renderTrace` 本地配置中：总开关跟随 `renderTrace.enabled`，规则取 `renderTrace.throttle`（缺省 `['*']`，写 scope / 策略名前缀，`false` 关闭）；事件附当前路由快照（`navigationReference().getCurrentRoute()`）与业务调用点栈帧
++- 上报：批量 POST `${renderTrace origin}/api/throttle`，带 `DEBUG_HEADERS` / `session` / `device`；umami 服务端 `/api/throttle` 存入并 WS 广播，面板「节流调试」（`#/throttle`）展示放行/拦截原因、页面参数与调用点
++- 运行时控制：`__RT.throttle.enable(...rules)` / `__RT.throttle.off()` / `__RT.throttle.config`
 ```
 
-**File**: `.claude/docs/throttle.md` (added, +82/-0)
+**File**: `src/utils/app/startup.ts` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,82 @@
-+# 节流与请求控制规范
-+
-+页面请求冷却、第三方配额、延迟定时器统一走 `@utils/throttle`，页面只保留策略配置与请求时机判断。
-+
-+## 引擎能力
-+
-+- `createCooldown(name, { ttl, persist })`
-+  - 返回 `cooling(key?)` / `mark(key?, timestamp?)`
-+  - `ttl` 单位为秒；`ttl <= 0` 时永不冷却
-+  - `persist: true` 写入 storage 键 `throttle|<name>|<key>`（无 key 时为 `throttle|<name>`），跨启动生效
-+  - `cooling()` 过期时自动清理存储键（经 `removeStorage` 走 storage 写队列），不要直接调用底层 `removeItem`
-+  - 内存值与 storage 值并发时以内存新值优先；清理前若已被 `mark` 更新则按新值判断
-+- `takeQuota(name, limit)`
-+  - 进程生命周期内按 `name` 全局共享计数，返回 `false` 表示满额
-+  - 计数只在放行时增加，请求失败不归还（与原全局计数语义一致）
-+- `createTimerBag()` / `useTimerBag()`
-+  - `after` / `every` 共用同一 key 空间，同 key 新定时器会取消旧定时器
-+  - 提供 `has` / `cancel(key)` / `clear()`
-+  - 组件内用 `useTimerBag()`，卸载自动 `clear()`；store 内实例由页面 `unmount` 调用 `clear()`
-+  - 页面 store 会被 `GlobalStores` 缓存复用，`unmount` 只 `clear()`，不要永久 `dispose()`
-+
-+## 页面接入方式
-+
-+以 `src/screens/home/subject` 为参考模板：
-+
-+1. 新建 `<screen>/throttle.ts`
-+   - 导出 `THROTTLE` 策略表（`ttl` + `persist`，使用 `M5` / `D1` / `D7` 等常量）
-+   - 导出 `QUOTA` 配额表
-+   - 导出 `create<Page>Throttle()` 工厂，内部统一 `createCooldown`，对外只暴露：
-+     - `cooling(name, key?)`
-+     - `mark(name, key?, timestamp?)`
-+     - `takeQuota(name)`
-+2. 在页面 store 基类 `state.ts` 持有一个实例字段：
-+
-+   ```ts
-+   protected throttle = create<Page>Throttle()
-+   ```
-+
-+   整个 store 继承链通过 `this.throttle` 访问；不要在 `fetch.ts` / `extend.ts` / `game.ts` 等子类中各自声明冷却字段，也不要为此再增加一层继承类。
-+3. 在 fetch 方法中使用：
-+
-+   ```ts
-+   if (await this.throttle.cooling('rec', this.subjectId)) return false
-+
-+   // 请求成功或确认无数据的空结果后
-+   await this.throttle.mark('rec', this.subjectId)
-+   ```
-+
-+   配额判断：
-+
-+   ```ts
-+   if (!this.throttle.takeQuota('vib')) return false
-+   ```
-+
-+4. 一次性并发锁（如 `_thumbsRefreshing`、`_chatRunning`）保留为实例布尔字段，不放入节流句柄。
-+
-+## 冷却写入时机
-+
-+- **禁止在请求发出前 `mark`**：请求失败、超时、解析异常都不应进入冷却，保留下次重试自愈机会
-+- **成功判定以本次请求实际结果为基准**
-+  - 普通接口：成功响应后 `mark(key)`；若数据层按 `_loaded` 更新（如 `subjectStore.fetchSubject`、`fetchSubjectFromHTML`），记录请求前 `startedAt`，确认状态 `_loaded >= startedAt` 后再 `mark`，避免响应无变化未写入 `_loaded` 时被误节流
-+  - 404 表示条目确定无数据：可按空结果落盘并 `mark`
-+  - 非 404 网络错误、超时、JSON 解析异常、配额不足：`return false`，不 `mark`、不覆盖已有状态
-+- **快照 / 缓存命中按数据自身时间 `mark`**
-+  - 例如 `anitabi` / `vib` 的云端快照命中：`mark('vib', key, Number(snapshot._loaded))`，且状态 `_loaded` 保持快照时间；不要用当前时间重新起算，否则旧快照可用窗口会被放大到接近 `2 × ttl`
-+  - 快照缺字段需要后台补抓时，补抓成功后再用当前时间 `mark`
-+- **页面 init 刷新**
-+  - 读回本地状态后再判断是否刷新：持久化的 `_loaded` 仍在 `ttl` 内，且持久化冷却未过期，才跳过整页刷新
-+  - `init` 冷却需要 `persist: true`
-+- **unmount 解除等待**
-+  - 主动 resolve `waitUntilScrolled` 等等待 Promise 时，后续 `queue` 任务必须全部由 `withFocus` 包裹，并在 `await` 后检查 `this.state.focused`，确保卸载后不再继续请求
-+- **环境一致**
-+  - 不为 `DEV` 单独放宽冷却或配额；开发与 release 使用同一套策略，避免漏测
-+
-+## 存储键与测试
-+
-+- 持久化冷却键统一前缀 `throttle|`，命名采用 `throttle|<scope>.<name>|<key>`，例如 `throttle|subject.rec|123`
-+- 从旧的 `_loaded` + `optimize()` 迁移后，旧 storage 键不自动清理，接受一次性缓存失效
-+- 单测位置：
-+  - 引擎：`src/utils/throttle/__tests__/{cooldown,quota,timer}.test.ts`
-+  - 底层存储删除与写队列：`src/utils/storage/__tests__/index.test.ts`
-+- 新增或修改冷却策略时，同步补充对应边界用例：过期判断、失败不写冷却、指定时间戳、空值缓存、过期清理、TimerBag 同 key 互斥
-```
-
-**File**: `AGENTS.md` (modified, +2/-0)
-```diff
-@@ -62,6 +62,7 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
- | 定义类型 / Props（含子组件、hook 参数）    | [.claude/docs/component.md](.claude/docs/component.md)       |
- | 新建/修改 Popover（长按菜单、系统菜单）    | [.claude/docs/popover.md](.claude/docs/popover.md)           |
- | 新建/修改 MobX Store；computed 依赖收窄、引用稳定与无关重渲染                       | [.claude/docs/store.md](.claude/docs/store.md)               |
-+| 新增/调整请求冷却、配额、延迟定时器、页面 init 刷新判断 | [.claude/docs/throttle.md](.claude/docs/throttle.md)         |
- | API 请求相关                               | [.claude/docs/api.md](.claude/docs/api.md)                   |
- | 测试规范                                   | [.claude/docs/testing.md](.claude/docs/testing.md)           |
- | Render Trace 可避免更新诊断与处理          | [.claude/docs/render-trace.md](.claude/docs/render-trace.md) |
-@@ -77,6 +78,7 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
- - 新增或重构了可复用组件模式 → 更新 `component.md`
- - Popover 渲染链路或能力变化 → 更新 `popover.md`
- - Store 继承链或文件结构变化 → 更新 `store.md`
-+- 新增/调整节流、冷却、配额或定时器约定 → 更新 `throttle.md`
- - API 请求方式或常量位置变化 → 更新 `api.md`
- - 双端版本矩阵或兼容红线变化 → 更新 `compatibility.md`
- - 新增路径别名、导航结构变化、技术栈升级 → 更新 `architecture.md`
-```
-
-**File**: `src/components/carousel/hooks.ts` (modified, +2/-2)
-```diff
-@@ -10,8 +10,8 @@ import { runAfter } from '@utils'
- import { useStableFn } from '@utils/hooks'
- import { getInitialIndex, getNextOffset, getUpdatedIndex, getVisibleIndex } from './utils'
- 
--import type { NativeSyntheticEvent, ScrollViewInstance } from 'react-native'
--import type { TimerRef } from '@types'
-+import type { NativeSyntheticEvent } from 'react-native'
-+import type { TimerRef, ScrollViewInstance } from '@types'
- import type { CarouselEvent, UseCarouselOptions } from './types'
- 
- /** 轮播图滚动状态与自动播放逻辑 */
-```
-
-**File**: `src/components/hold-menu/hold-item/useItemAnimation.ts` (modified, +2/-1)
-```diff
-@@ -25,8 +25,9 @@ import {
- import { useHoldMenu } from '../context'
- import { hapticFeedback } from '../utils'
- 
-+import type { ViewProps } from 'react-native'
- import type { TransformArrayItem } from 'react-native-reanimated'
--import type { ViewInstance, ViewProps } from 'react-native'
-+import type { ViewInstance } from '@types'
- import type { ItemAnimationProps } from './types'
+@@ -9,6 +9,7 @@
+ import { LogBox } from 'react-native'
+ import { startLogCapture } from '@utils/dev/render-trace/logs'
+ import { startRequestCapture } from '@utils/dev/render-trace/requests'
++import { startThrottleTrace } from '@utils/dev/throttle-trace'
+ import { initStatusBar } from '@utils/status-bar'
  
  /**
+@@ -29,5 +30,8 @@ export function startupApp() {
+   // 开发环境捕获请求, 展示在客户端日志右侧
+   startRequestCapture()
+ 
++  // 开发环境采集节流判定事件, 展示在节流调试面板
++  startThrottleTrace()
++
+   initStatusBar()
+ }
 ```
 
-**File**: `src/components/horizontal-list/scroll-view-horizontal/index.tsx` (modified, +1/-1)
+**File**: `src/utils/dev/render-trace/config.ts` (modified, +19/-1)
 ```diff
-@@ -7,7 +7,7 @@
- import React, { forwardRef, memo, useCallback } from 'react'
- import { ScrollView } from '../../scroll-view'
+@@ -28,6 +28,9 @@ export type RenderTraceConfig = {
  
--import type { ScrollViewInstance } from 'react-native'
-+import type { ScrollViewInstance } from '@types'
- import type { ScrollTo } from '../../scroll-view'
- import type { Props } from './types'
+   /** 记录父链 (组件返回值多包一层 Provider) */
+   chain: boolean
++
++  /** 节流观测观察目标 (scope / 策略名), 跟随 enabled; 为空不采集, 缺省 ['*'] */
++  throttle: string[]
+ }
+ 
+ /** 规则匹配上下文 */
+@@ -47,7 +50,8 @@ const DEFAULT_CONFIG: RenderTraceConfig = {
+   exclude: [],
+   onlyChanged: false,
+   tree: true,
+-  chain: true
++  chain: true,
++  throttle: ['*']
+ }
+ 
+ /** 出现即视为显式配置, enabled 未声明时默认开启 */
+@@ -62,6 +66,18 @@ function toRules(value: unknown): string[] {
+   return []
+ }
+ 
++/** throttle 规则: false 关闭, true / 缺省观察全部, 支持 string / string[] */
++function toThrottleRules(value: unknown): string[] | undefined {
++  if (value === false) return []
++  if (value === true) return ['*']
++  if (typeof value === 'string') return value.trim() ? [value] : []
++  if (Array.isArray(value)) {
++    return value.filter(item => typeof item === 'string' && item.trim()) as string[]
++  }
++
++  return undefined
++}
++
+ function normalize(local: Record<string, unknown>): Partial<RenderTraceConfig> {
+   const result: Partial<RenderTraceConfig> = {
+     include: toRules(local.include),
+@@ -73,6 +89,8 @@ function normalize(local: Record<string, unknown>): Partial<RenderTraceConfig> {
+   if (typeof local.onlyChanged === 'boolean') result.onlyChanged = local.onlyChanged
+   if (typeof local.tree === 'boolean') result.tree = local.tree
+   if (typeof local.chain === 'boolean') result.chain = local.chain
++  const throttle = toThrottleRules(local.throttle)
++  if (throttle) result.throttle = throttle
+ 
+   return result
+ }
+```
+
+**File**: `src/utils/dev/render-trace/index.ts` (modified, +6/-0)
+```diff
+@@ -12,6 +12,7 @@ import { invalidateTrace, RENDER_TRACE } from './config'
+ import { reportDump, reportTop } from './report'
+ import { rt, rtMute, rtProvide, useRenderTrace } from './trace'
+ import { setRenderTraceEndpoint } from './ds'
++import { throttleApi } from '../throttle-trace'
+ 
+ export { RENDER_TRACE, rt, rtMute, rtProvide, setRenderTraceEndpoint, useRenderTrace }
+ export { reportSettings } from './settings'
+@@ -98,6 +99,11 @@ export const rtApi = {
+     reportDump()
+   },
+ 
++  /** 节流调试开关与规则 */
++  get throttle() {
++    return throttleApi
++  },
++
+   config: RENDER_TRACE
+ }
  
 ```
 
-**File**: `src/components/horizontal-list/scroll-view-horizontal/index.web.tsx` (modified, +1/-1)
+**File**: `src/utils/dev/throttle-trace/collector.ts` (added, +111/-0)
 ```diff
-@@ -13,7 +13,7 @@ import { memoStyles } from './styles'
- import './index.scss'
- 
- import type { Ref } from 'react'
--import type { ScrollViewInstance } from 'react-native'
-+import type { ScrollViewInstance } from '@types'
- import type { Props } from './types'
- 
- const cls = 'scroll-view-horizontal'
+@@ -0,0 +1,111 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-19 00:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-19 00:00:00
++ *
++ * 节流事件采集: 过滤观察范围并补充页面路由与调用点
++ */
++import { isWatched, scopeOf } from './config'
++import { pushRecord } from './report'
++
++import type { ThrottleEvent } from '@utils/throttle/events'
++import type { ThrottleRoute, ThrottleTraceRecord } from './types'
++
++/** 路由参数收集上限 */
++const MAX_PARAMS = 16
++const MAX_PARAM_TEXT = 120
++
++/** 调用点最大长度 */
++const MAX_CALLER = 160
++
++/** 采集层自身栈帧, 不作为调用点 */
++const CALLER_SKIP = ['src/utils/throttle/', 'src/utils/dev/']
++
++type NavigationHolder = {
++  navigationReference: () =>
++    | {
++        getCurrentRoute?: () =>
++          | {
++              name: string
++              params?: Record<string, unknown>
++            }
++          | undefined
++      }
++    | undefined
++}
++
++function compactParams(
++  params: Record<string, unknown> | undefined
++): Record<string, string | number | boolean> | undefined {
++  if (!params || typeof params !== 'object') return undefined
++
++  const result: Record<string, string | number | boolean> = {}
++  let count = 0
++  for (const key of Object.keys(params)) {
++    if (count >= MAX_PARAMS) break
++
++    const value = params[key]
++    if (value == null) continue
++
++    if (typeof value === 'string') {
++      result[key] = value.length > MAX_PARAM_TEXT ? `${value.slice(0, MAX_PARAM_TEXT)}…` : value
++      count += 1
++    } else if (typeof value === 'number' || typeof value === 'boolean') {
++      result[key] = value
++      count += 1
++    }
++  }
++
++  return count ? result : undefined
++}
++
++/** 延迟加载导航模块, 避免入口启动链提前求值 */
++function readRoute(): ThrottleRoute | undefined {
++  try {
++    const navigation = require('@utils/app/navigation') as NavigationHolder
++    const route = navigation.navigationReference()?.getCurrentRoute?.()
++    if (!route) return undefined
++
++    const params = compactParams(route.params)
++    return params ? { name: String(route.name), params } : { name: String(route.name) }
++  } catch {
++    return undefined
++  }
++}
++
++/** 取第一个业务栈帧作为调用点 */
++function captureCaller(): string | undefined {
++  try {
++    const stack = new Error().stack
++    if (!stack) return undefined
++
++    const lines = stack.split('\n')
++    for (let index = 1; index < lines.length; index += 1) {
++      const line = lines[index]
++      if (CALLER_SKIP.some(part => line.includes(part))) continue
++
++      const location = line.match(/(src\/[^\s():]+):(\d+)(?::\d+)?/)
++      if (!location) continue
++
++      const nameMatch = line.match(/\bat\s+(?:async\s+)?(?:[\w$.]+\.)?([\w$]+)\s*\(/)
++      const text = `${location[1]}:${location[2]}${nameMatch ? ` ${nameMatch[1]}` : ''}`
++      return text.length > MAX_CALLER ? text.slice(0, MAX_CALLER) : text
++    }
++  } catch {}
++
++  return undefined
++}
++
++/** 处理引擎判定事件 */
++export function handleEvent(event: ThrottleEvent) {
++  if (!isWatched(event.name)) return
++
++  const record: ThrottleTraceRecord = {
++    ...event,
++    scope: scopeOf(event.name),
++    route: readRoute(),
++    caller: captureCaller()
++  }
++  pushRecord(record)
++}
 ```
 
-**File**: `src/components/nested-scroll/tab-bar/scroll-bar/index.tsx` (modified, +2/-1)
+**File**: `src/utils/dev/throttle-trace/config.ts` (added, +46/-0)
 ```diff
-@@ -10,7 +10,8 @@ import { observer } from 'mobx-react'
- import { stl } from '@utils'
- import { styles } from './styles'
+@@ -0,0 +1,46 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-19 00:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-19 00:00:00
++ *
++ * 节流调试配置与观察规则 (合并在 renderTrace 本地配置中)
++ */
++import { DEV } from '@src/config'
++import { RENDER_TRACE } from '../render-trace/config'
++
++export type ThrottleTraceConfig = {
++  /** 采集开关 */
++  enabled: boolean
++
++  /** 观察目标, 命中策略 scope / 全名; 为空不采集, '*' 表示全部 */
++  include: string[]
++}
++
++/** 策略名抬头即页面标识: subject.rec -> subject */
++export function scopeOf(name: string) {
++  const index = name.indexOf('.')
++  return index < 0 ? name : name.slice(0, index)
++}
++
++/** 无点规则匹配 scope, 带点规则按策略全名前缀匹配 */
++function matchRule(rule: string, name: string) {
++  const text = rule.trim().replace(/\.+$/, '')
++  if (!text) return false
++  if (text === '*') return true
++  if (text.includes('.')) return name === text || name.startsWith(`${text}.`)
++
++  return scopeOf(name) === text
++}
++
++/** 节流观测配置: 总开关跟随 renderTrace.enabled, 规则取 renderTrace.throttle */
++export function getThrottleConfig(): ThrottleTraceConfig {
++  const include = RENDER_TRACE.throttle
++  return { enabled: DEV && RENDER_TRACE.enabled && include.length > 0, include }
++}
++
++/** 事件是否需要采集 */
++export function isWatched(name: string) {
++  const { enabled, include } = getThrottleConfig()
++  return enabled && include.some(rule => matchRule(rule, name))
++}
+```
+
+**File**: `src/utils/dev/throttle-trace/index.ts` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-19 00:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-19 00:00:00
++ *
++ * 节流调试入口与运行时控制
++ */
++import { DEV } from '@src/config'
++import { subscribeThrottle } from '@utils/throttle/events'
++import { RENDER_TRACE } from '../render-trace/config'
++import { getThrottleConfig } from './config'
++import { handleEvent } from './collector'
++
++export type { ThrottleRoute, ThrottleTraceRecord } from './types'
++export { getThrottleConfig, isWatched, scopeOf } from './config'
++
++const holder = globalThis as {
++  __THROTTLE_TRACE__?: boolean
++  __RT?: Record<string, unknown>
++}
++
++/** 控制台调试句柄 (__RT.throttle) */
++export const throttleApi = {
++  /** 开启采集; 不传规则时已配置则原样启用, 未配置则观察全部 */
++  enable(...rules: string[]) {
++    const list = rules
++      .map(rule => rule.trim().replace(/\.+$/, ''))
++      .filter(Boolean)
++    if (list.length) {
++      const merged = new Set([...RENDER_TRACE.throttle, ...list])
++      RENDER_TRACE.throttle = [...merged]
++    } else if (!RENDER_TRACE.throttle.length) {
++      RENDER_TRACE.throttle = ['*']
++    }
++
++    RENDER_TRACE.enabled = true
++    return getThrottleConfig()
++  },
++
++  /** 关闭节流采集 */
++  off() {
++    RENDER_TRACE.throttle = []
++    return getThrottleConfig()
++  },
++
++  get config() {
++    return getThrottleConfig()
++  }
++}
++
++/** 开始采集节流事件; 仅 DEV 生效 */
++export function startThrottleTrace() {
++  if (!DEV) return
++  if (holder.__THROTTLE_TRACE__) return
++
++  holder.__THROTTLE_TRACE__ = true
++  subscribeThrottle(handleEvent)
++  if (holder.__RT) holder.__RT.throttle = throttleApi
++}
+```
+
+**File**: `src/utils/dev/throttle-trace/report.ts` (added, +89/-0)
+```diff
+@@ -0,0 +1,89 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-19 00:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-19 00:00:00
++ *
++ * 节流事件缓冲与批量上报
++ */
++import {
++  DEBUG_HEADERS,
++  getDeviceInfo,
++  getRenderTraceOrigin,
++  getSession,
++  withTimeout
++} from '../render-trace/ds'
++
++import type { ThrottleTraceRecord } from './types'
++
++/** 批量上报接口 */
++const API = '/api/throttle'
++
++/** 同批次合并窗口 */
++const FLUSH_INTERVAL = 600
++
++/** 单次上报超时 */
++const SEND_TIMEOUT = 5000
++
++/** 缓冲上限 / 单批上限 */
++const MAX_BUFFER = 1000
++const MAX_BATCH = 50
++
++/** 失败后的重试间隔 */
++const RETRY_DELAY = 1000
++
++const buffer: ThrottleTraceRecord[] = []
++let timer: ReturnType<typeof setTimeout> | null = null
++let flushing = false
++
++function schedule(delay: number = FLUSH_INTERVAL) {
++  if (timer) return
++
++  timer = setTimeout(() => {
++    timer = null
++    void flush()
++  }, delay)
++}
++
++export function pushRecord(record: ThrottleTraceRecord) {
++  buffer.push(record)
++  if (buffer.length > MAX_BUFFER) buffer.splice(0, buffer.length - MAX_BUFFER)
++  schedule()
++}
++
++async function sendBatch(events: ThrottleTraceRecord[]) {
++  try {
++    await withTimeout(
++      fetch(`${getRenderTraceOrigin()}${API}`, {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json', ...DEBUG_HEADERS },
++        body: JSON.stringify({
++          time: Date.now(),
++          session: getSession(),
++          device: getDeviceInfo(),
++          events
++        })
++      }),
++      SEND_TIMEOUT
++    )
++
++    return true
++  } catch {
++    return false
++  }
++}
++
++async function flush() {
++  if (flushing || !buffer.length) return
++
++  flushing = true
++  const events = buffer.splice(0, MAX_BATCH)
++  const ok = await sendBatch(events)
++  if (!ok) {
++    buffer.unshift(...events)
++    if (buffer.length > MAX_BUFFER) buffer.splice(0, buffer.length - MAX_BUFFER)
++  }
++
++  flushing = false
++  if (buffer.length) schedule(ok ? FLUSH_INTERVAL : RETRY_DELAY)
++}
+```
+
+---
+
+### Incident Patch 2: `e37ae544` (2026-12-19)
+**Commit Message**: - [年鉴] 增强资源代理与页面净化：年鉴代理支持 CSS/JS 与 GLB 模型白名单，通用 HTML 隐藏站点头部导航与底部工具栏，年鉴内同系列页面改为在 wrapped 内切换，补充相关单测
+
+**File**: `src/screens/_/wrapped/2025/__tests__/transform.test.ts` (modified, +64/-1)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2026-12-19 00:00:00
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-12-19 07:00:00
++ * @Last Modified time: 2026-12-19 20:57:22
+  *
+  * 2025 年鉴资源改写与 HTML 转换测试
+  */
+@@ -86,6 +86,35 @@ describe('2025 年鉴资源改写', () => {
+     expect(html).not.toContain('/r/400/pic/')
+   })
  
--import type { LayoutChangeEvent, ScrollViewInstance } from 'react-native'
-+import type { LayoutChangeEvent } from 'react-native'
-+import type { ScrollViewInstance } from '@types'
- import type { Layout, ScrollBarProps } from './types'
++  it('TBA 获奖页的 CSS / JS 与 GLB 模型继续走年鉴代理', () => {
++    const html = rewriteAward2025Html(
++      [
++        '<link rel="stylesheet" href="/css/award_2025_nominate.css?r785">',
++        '<link rel="stylesheet" href="/css/award_2025_winner.css?r785">',
++        '<script src="/js/event/2025/common.js?r785"></script>',
++        '<script type="module">',
++        "import { createAwardHero } from '/js/event/2025/hero_particles.js?r785';",
++        "import { createAwardModel2024 } from '/js/event/2025/model_obj.js?r785';",
++        "const modelFx = createAwardModel2024({ modelUrl: '/img/event/2025/bgm_38_min.glb' });",
++        "const fallback = 'https://bgm.tv/img/event/2025/bgm_38_min.glb';",
++        '</script>',
++        '<img src="//lain.bgm.tv/r/400/pic/cover/l/1.jpg" loading="lazy">'
++      ].join(''),
++      PROXY_BASE
++    )
++
++    expect(html).toContain(`href="${PROXY_BASE}/bgm/css/award_2025_nominate.css?r785"`)
++    expect(html).toContain(`href="${PROXY_BASE}/bgm/css/award_2025_winner.css?r785"`)
++    expect(html).toContain(`src="${PROXY_BASE}/bgm/js/event/2025/common.js?r785"`)
++    expect(html).toContain(`'${PROXY_BASE}/bgm/js/event/2025/hero_particles.js?r785'`)
++    expect(html).toContain(`'${PROXY_BASE}/bgm/js/event/2025/model_obj.js?r785'`)
++    expect(html).toContain(`'${PROXY_BASE}/bgm/img/event/2025/bgm_38_min.glb'`)
++    expect(html).toContain(`'${PROXY_BASE}/bgm/img/event/2025/bgm_38_min.glb';`)
++    expect(html).toContain(`src="${WRAPPED_BASE}/lain/r/200/pic/cover/l/1.jpg?v=${SIGN}"`)
++    expect(html).not.toContain('/wrapped/bgm/img/event/2025/bgm_38_min.glb')
++    expect(html).not.toContain("'/img/event/2025/bgm_38_min.glb'")
++  })
++
+   it('非直连模式注入代理脚本与暂停控制并延迟加载图片', () => {
+     const html = transformAward2025HTML(
+       [
+@@ -132,6 +161,40 @@ describe('2025 年鉴资源改写', () => {
+     )
+   })
  
- function ScrollBar({ style, page, children, ...props }: ScrollBarProps) {
++  it('移除 Google Analytics / gtag 统计脚本', () => {
++    const html = transformAward2025HTML(
++      [
++        '<html><body>',
++        '<script src="/js/event/2025/common.js?r785"></script>',
++        '<script>window.keep = 1;</script>',
++        '<script>',
++        'window.dataLayer = window.dataLayer || [];',
++        'function gtag(){dataLayer.push(arguments);}',
++        "gtag('config', 'G-1109JLGMHN');",
++        "(function(){var ga=document.createElement('script');ga.src='https://www.googletagmanager.com/gtag/js?id=G-1109JLGMHN';document.body.appendChild(ga);})();",
++        '</script>',
++        '<script async src="https://www.googletagmanager.com/gtag/js?id=G-1109JLGMHN"></script>',
++        '</body></html>'
++      ].join('')
++    )
++
++    expect(html).not.toContain('googletagmanager')
++    expect(html).not.toContain('G-1109JLGMHN')
++    expect(html).not.toContain('google-analytics')
++    expect(html).toContain('<script>window.keep = 1;</script>')
++    expect(html).toContain('common.js')
++  })
++
++  it('隐藏站点头部导航与底部工具栏', () => {
++    const html = transformAward2025HTML(
++      '<html><head><title>t</title></head><body><div id="headerNeue2">header</div><div id="dock">dock</div><div id="main">ok</div></body></html>'
++    )
++    expect(html).toContain(
++      '<style id="wrapped-hide-chrome">#headerNeue2,#navNeue2,#dock{display:none!important}</style>'
++    )
++    expect(html).toContain('<div id="main">ok</div>')
++  })
++
+   it('直连模式不改写地址但保留懒加载与脚本注入', () => {
+     mockedStrategy.mockReturnValue({ disabled: true, ech: false })
+     const raw = '<html><body><img src="//lain.bgm.tv/pic/cover/l/1.jpg"></body></html>'
+```
+
+**File**: `src/screens/_/wrapped/2025/transform.ts` (modified, +10/-6)
+```diff
+@@ -2,16 +2,18 @@
+  * @Author: czy0729
+  * @Date: 2026-12-19 00:00:00
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-12-19 06:56:52
++ * @Last Modified time: 2026-12-19 22:05:00
+  *
+  * 2025 年鉴 HTML 处理 (接管静态资源, 图片统一走 wrapped 图片代理并懒加载)
+  */
+ import {
+   appendWrappedScript,
+   escapeLazyAttr,
+   getWrappedInjectedJavaScript,
++  hideWrappedChrome,
+   lazyLoadImageTags,
+-  mapHtmlBlocks
++  mapHtmlBlocks,
++  stripGoogleAnalytics
+ } from '../inject'
+ import {
+   getWrappedImageUrl,
+@@ -33,11 +35,11 @@ const ESCAPED_LAIN_IMAGE_RE =
+ 
+ /** bgm.tv 完整图片与模型资源地址 */
+ const BGM_IMAGE_URL_RE =
+-  /(?:https?:)?\/\/(?:bgm\.tv|www\.bgm\.tv|bangumi\.tv|chii\.in)\/img\/[A-Za-z0-9._~/-]+\.(?:gif|png|jpe?g|webp|svg|ico|obj)(?:\?[^\s"'<>)]*)?/gi
++  /(?:https?:)?\/\/(?:bgm\.tv|www\.bgm\.tv|bangumi\.tv|chii\.in)\/img\/[A-Za-z0-9._~/-]+\.(?:gif|png|jpe?g|webp|svg|ico|obj|glb)(?:\?[^\s"'<>)]*)?/gi
+ 
+ /** HTML 属性与内联样式中的根相对图片与模型资源地址 */
+ const ROOT_IMAGE_RE =
+-  /(["'(])(\/img\/[A-Za-z0-9._~/-]+\.(?:gif|png|jpe?g|webp|svg|ico|obj)(?:\?[^\s"'<>)]*)?)/gi
++  /(["'(])(\/img\/[A-Za-z0-9._~/-]+\.(?:gif|png|jpe?g|webp|svg|ico|obj|glb)(?:\?[^\s"'<>)]*)?)/gi
+ 
+ /** 内联 JSON 中转义的根相对图片地址 */
+ const ESCAPED_ROOT_IMAGE_RE = /\\\/img\\\/((?:[^"'\\\s]|\\\/)+)/gi
+@@ -69,9 +71,9 @@ function rewriteAward2025ImageUrl(url: string, context: WrappedProxyContext, ass
+   const proxied = getWrappedImageUrl(normalized, context)
+   if (proxied !== normalized) return proxied
+ 
+-  // ico / obj 不在通用 wrapped 白名单内, 继续走年鉴自身代理
++  // ico / obj / glb 不在通用 wrapped 白名单内, 继续走年鉴自身代理
+   const path = stripWrappedBgmHost(normalized)
+-  if (path !== normalized && /^\/img\/[^?#]+\.(?:ico|obj)(?:[?#]|$)/i.test(path)) {
++  if (path !== normalized && /^\/img\/[^?#]+\.(?:ico|obj|glb)(?:[?#]|$)/i.test(path)) {
+     return `${assetBase}/bgm${path.startsWith('/') ? path : `/${path}`}`
+   }
+ 
+@@ -144,6 +146,8 @@ export function transformAward2025HTML(rawHtml: string, options: WrappedTransfor
+   const context = getWrappedProxyContext()
+   const proxyBase = getAward2025ProxyBaseUrl(context)
+   let html = rewriteAward2025Html(rawHtml, proxyBase, context)
++  html = stripGoogleAnalytics(html)
++  html = hideWrappedChrome(html)
+   html = lazyLoadImageTags(html)
+   html = markDataSrcLazyImages(html)
+   return appendWrappedScript(
+```
+
+**File**: `src/screens/_/wrapped/__tests__/wrapped.test.ts` (modified, +36/-1)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2026-12-16 00:00:00
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-12-19 05:14:02
++ * @Last Modified time: 2026-12-19 21:52:00
+  */
+ import { getSupporterConfig } from '@utils/kv/worker'
+ import { getProxyStrategy } from '@utils/proxy'
+@@ -258,3 +258,38 @@ describe('HTML 转换', () => {
+     expect(html).toContain('<!-- <img src="https://lain.bgm.tv/pic/cover/l/3.jpg"> -->')
+   })
+ })
++
++describe('Google 统计过滤', () => {
++  it('所有 wrapped 页面都移除 GA / gtag 脚本', () => {
++    const html = transformWrappedHTML(
++      [
++        '<html><body><p>ok</p>',
++        '<script>window.keep = 1;</script>',
++        '<script>',
++        'window.dataLayer = window.dataLayer || [];',
++        'function gtag(){dataLayer.push(arguments);}',
++        "gtag('config', 'G-1109JLGMHN');",
++        "(function(){var ga=document.createElement('script');ga.src='https://www.googletagmanager.com/gtag/js?id=G-1109JLGMHN';document.body.appendChild(ga);})();",
++        '</script>',
++        '<script async src="https://www.google-analytics.com/analytics.js"></script>',
++        '</body></html>'
++      ].join('')
++    )
++
++    expect(html).not.toContain('googletagmanager')
++    expect(html).not.toContain('google-analytics')
++    expect(html).not.toContain('G-1109JLGMHN')
++    expect(html).toContain('<script>window.keep = 1;</script>')
++    expect(html).toContain('<p>ok</p>')
++  })
++})
++
++describe('站点工具栏隐藏', () => {
++  it('通用 wrapped 页面隐藏 bgm 头部导航', () => {
++    const html = transformWrappedHTML(
++      '<html><head></head><body><div id="headerNeue2">header</div><div id="main">ok</div></body></html>'
++    )
++    expect(html).toContain('#headerNeue2,#navNeue2,#dock{display:none!important}')
++    expect(html).toContain('<div id="main">ok</div>')
++  })
++})
+```
+
+**File**: `src/screens/_/wrapped/hooks/useWrappedPage.ts` (modified, +20/-14)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2026-12-16 00:00:00
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-12-19 06:57:08
++ * @Last Modified time: 2026-12-19 20:42:00
+  *
+  * wrapped 页面逻辑 (按年度配置接入)
+  */
+@@ -123,6 +123,18 @@ export function useWrappedPage({
+     t(EVENT.browser, { uri })
+   })
+ 
++  const handleNavigate = useCallback(
++    (url?: string) => {
++      if (!url || !isUri(url)) return
++      if (normalizeWrappedUrl(url) === normalizeWrappedUrl(uri)) return
++
++      requestIdRef.current += 1
++      setLoading(true)
++      setUri(url)
++    },
++    [uri, isUri]
++  )
++
+   const handleDirect = useCallback(
+     (data: MessageData) => {
+       const href = data?.href
+@@ -133,6 +145,12 @@ export function useWrappedPage({
+         return
+       }
+ 
++      // 年鉴同系列页面 (如 2025 年鉴首页与 TBA 获奖页) 留在 wrapped 内切换
++      if (isUri(href)) {
++        handleNavigate(href)
++        return
++      }
++
+       const { innerHTML, nextInnerHTML } = data
+       const params: Record<string, string> = {}
+ 
+@@ -165,19 +183,7 @@ export function useWrappedPage({
+         if (!navigated) resumeWebView()
+       })
+     },
+-    [navigation, year, pauseThenRun, resumeWebView]
+-  )
+-
+-  const handleNavigate = useCallback(
+-    (url?: string) => {
+-      if (!url || !isUri(url)) return
+-      if (normalizeWrappedUrl(url) === normalizeWrappedUrl(uri)) return
+-
+-      requestIdRef.current += 1
+-      setLoading(true)
+-      setUri(url)
+-    },
+-    [uri, isUri]
++    [navigation, year, handleNavigate, pauseThenRun, resumeWebView, isUri]
+   )
+ 
+   const handleImage = useCallback((src?: string) => {
+```
+
+**File**: `src/screens/_/wrapped/inject.ts` (modified, +21/-2)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2026-12-16 00:00:00
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-12-19 06:55:34
++ * @Last Modified time: 2026-12-19 22:05:00
+  *
+  * wrapped 通用 HTML 处理与注入脚本
+  */
+@@ -223,6 +223,23 @@ export function getWrappedInjectedJavaScript(
+   })
+ }
+ 
++/** 移除页面中的 Google Analytics / gtag 统计脚本 */
++export function stripGoogleAnalytics(html: string) {
++  return html.replace(
++    /<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
++    (match: string, attrs: string, body: string) =>
++      /googletagmanager\.com|google-analytics\.com/i.test(`${attrs}${body}`) ? '' : match
++  )
++}
++
++/** 隐藏 bgm 页面头部导航与底部工具栏 */
++export function hideWrappedChrome(html: string) {
++  const style =
++    '<style id="wrapped-hide-chrome">#headerNeue2,#navNeue2,#dock{display:none!important}</style>'
++  if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, () => `${style}</head>`)
++  return `${style}${html}`
++}
++
+ /** 在 HTML 末尾追加注入脚本 */
+ export function appendWrappedScript(html: string, script: string) {
+   const tag = `<script>${script}</script>`
+@@ -233,7 +250,9 @@ export function appendWrappedScript(html: string, script: string) {
+ /** 处理 wrapped HTML */
+ export function transformWrappedHTML(rawHtml: string, options: WrappedTransformOptions = {}) {
+   const context = getWrappedProxyContext()
+-  let html = context ? rewriteWrappedImages(rawHtml, context) : rawHtml
++  let html = stripGoogleAnalytics(rawHtml)
++  html = hideWrappedChrome(html)
++  html = context ? rewriteWrappedImages(html, context) : html
+   html = lazyLoadImageTags(html)
+   if (context) {
+     html = html.replace(/<img\b[^>]*>/gi, tag =>
+```
+
+**File**: `workers/cf/src/lain/routes/award-2025.js` (modified, +18/-4)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2026-12-19 00:00:00
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-12-19 08:50:00
++ * @Last Modified time: 2026-12-19 20:40:00
+  *
+  * 2025 年鉴资源代理配置 (年度特化白名单 / 响应类型 / 根相对路径改写)
+  */
+@@ -21,7 +21,7 @@ const AWARD_2025_SIGN_LENGTH = 16
+ 
+ /** 2025 年鉴根相对资源路径的文件名校验 (避免改写普通字符串) */
+ const AWARD_2025_RESOURCE_FILE_LOOKAHEAD =
+-  '(?=[A-Za-z0-9._~@+-]+(?:\\/[A-Za-z0-9._~@+-]+)*\\.(?:js|mjs|css|png|jpe?g|gif|webp|svg|ico|obj)(?:[?#"\'`\\s)]|$))'
++  '(?=[A-Za-z0-9._~@+-]+(?:\\/[A-Za-z0-9._~@+-]+)*\\.(?:js|mjs|css|png|jpe?g|gif|webp|svg|ico|obj|glb)(?:[?#"\'`\\s)]|$))'
+ 
+ /**
+  * 2025 年鉴专用资源代理
+@@ -56,14 +56,28 @@ function getTransformBody({ assetPath, assetBase }) {
+ 
+ /** 是否允许的 2025 年鉴 bgm.tv 资源路径 */
+ function isAllowedAward2025BgmPath(path) {
+-  if (path === '/css/dist/bangumi.min.css' || path === '/css/award_2025_pre.css') return true
++  if (
++    path === '/css/dist/bangumi.min.css' ||
++    path === '/css/award_2025_pre.css' ||
++    path === '/css/award_2025_nominate.css' ||
++    path === '/css/award_2025_winner.css'
++  ) {
++    return true
++  }
+   if (path === '/js/pngfixed.js' || path === '/min/g=js') return true
+-  if (/^\/js\/event\/2025\/(?:three|poly_game|app|console)\.js$/.test(path)) return true
++  if (
++    /^\/js\/event\/2025\/(?:three|poly_game|app|console|common|hero_particles|model_obj)\.js$/.test(
++      path
++    )
++  ) {
++    return true
++  }
+   if (path === '/js/three/three.module.min.js' || path === '/js/three/three.core.min.js')
+     return true
+   if (/^\/js\/three\/jsm\/[A-Za-z0-9._~/-]+\.js$/.test(path)) return true
+   if (path === '/js/vendor/html-to-image.min.js') return true
+   if (path === '/img/event/2025/bgm_low_poly.obj') return true
++  if (path === '/img/event/2025/bgm_38_min.glb') return true
+   return isAllowedBgmPath(path) || /^\/img\/[A-Za-z0-9._~/-]+\.ico$/i.test(path)
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1625,24 +2247,29 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. - [条目] 引入节流与请求控制模块，页面接入冷却、配额与定时器集合，统一处理条目页数据冷却、锐评并发与定时器清理，新增 throttle 规范文档及相关类型引
+## X. - [开发] 新增节流判定观测：引擎事件出口与订阅机制，DEV 下采集判定事件并附加路由与调用点，批量上报至节流调试面板，支持 __RT.throttle 运行
 
 **RULE**:
-When implementing operations in `.claude/docs/store.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/docs/throttle.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a3c11a6a`: - [条目] 引入节流与请求控制模块，页面接入冷却、配额与定时器集合，统一处理条目页数据冷却、锐评并发与定时器清理，新增 throttle 规范文档及相关类型引用迁移. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a96c9a60`: - [开发] 新增节流判定观测：引擎事件出口与订阅机制，DEV 下采集判定事件并附加路由与调用点，批量上报至节流调试面板，支持 __RT.throttle 运行时控制，补充事件单测与文档. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/docs/store.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/docs/throttle.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## 节流句柄
 
-页面请求冷却、配额与定时器规范见 [throttle.md](throttle.md)。页面 store 基类 `state.ts` 持有一个集中在 `throttle.ts` 工厂中创建的 `throttle` 实例，继承链上的 fetch/action 通过 `this.throttle` 访问，不在子类中分散声明冷却字段或新增继承层。
+## 开发观测
 
+节流判定观测在 DEV 下由 `src/utils/dev/throttle-trace/` 自行订阅，业务层不埋点：
+
+- 引擎出口：`@utils/throttle` 的 `subscribeThrottle(listener)`，`cooling()` / `mark()` / `takeQuota()` 派发原始判定数据（verdict、reason、ttl、markedAt、remain、expiredAgo、source、used/limit 等），不监听时零开销
+- 采集层：`startThrottleTrace()` 在 `src/utils/app/startup.ts` 启动，配置合并在 `renderTrace` 本地配置中：总开关跟随 `renderTrace.enabled`，规则取 `renderTrace.throttle`（缺省 `['*']`，写 scope / 策略名前缀，`false` 关闭）；事件附当前路由快照（`navigationReference().getCurrentRoute()`）与业务调用点栈帧
+- 上报：批量 POST `${renderTrace origin}/api/throttle`，带 `DEBUG_HEADERS` / `session` / `device`；umami 服务端 `/api/throttle` 存入并 WS 广播，面板「节流调试」（`#/throttle`）展示放行/拦截原因、页面参数与调用点
+- 运行时控制：`__RT.throttle.enable(...rules)` / `__RT.throttle.off()` / `__RT.throttle.config`
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1652,7 +2279,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a3c11a6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a96c9a60` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

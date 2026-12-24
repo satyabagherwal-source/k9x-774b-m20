@@ -21569,3 +21569,5 @@ Every entry in this ledger must capture:
 | `learn-github-openyurtio-openyurt` | `https://github.com/openyurtio/openyurt` | `3d1c0e64` | Multi-dimensional audit evidence | 2026-12-24T08:35:21.816Z |
 | `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/openpencil` | `108718ec` | Multi-dimensional audit evidence | 2026-12-24T08:35:25.406Z |
 | `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-24T08:35:26.354Z |
+| `learn-huggingface-zai-org-glm-5-2` | `https://huggingface.co/zai-org/GLM-5.2` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-24T08:55:37.977Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `91f0f9a7` | Multi-dimensional audit evidence | 2026-12-24T08:55:46.121Z |

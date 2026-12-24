@@ -21536,3 +21536,5 @@
 | `CYCLE-20261224-3NF4` | `2026-12-24T08:35:21.808Z` | `openyurtio/openyurt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15731` | Yes (`e42703b2...`) |
 | `CYCLE-20261224-3Q6V` | `2026-12-24T08:35:25.399Z` | `ZSeven-W/op-studio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15732` | Yes (`d041895b...`) |
 | `CYCLE-20261224-3QX7` | `2026-12-24T08:35:26.347Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`3de3e6a3...`) |
+| `CYCLE-20261224-TPTE` | `2026-12-24T08:55:37.970Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`86b947ce...`) |
+| `CYCLE-20261224-TW3M` | `2026-12-24T08:55:46.114Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md` | Yes (`609798ac...`) |

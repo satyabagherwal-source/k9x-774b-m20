@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T08:35:26.405Z",
-  "total_cycles_completed": 20210,
-  "total_learnings_persisted": 20210,
+  "last_updated": "2026-12-24T08:55:46.296Z",
+  "total_cycles_completed": 20212,
+  "total_learnings_persisted": 20212,
   "total_rules_promoted": 17014,
   "history": [
-    {
-      "timestamp": "2026-12-23T13:55:52.931Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T13:55:54.364Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T14:10:21.006Z",
       "repository": "beautifulrem/tdl-next",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-24T08:35:26.405Z",
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
       "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T08:55:37.985Z",
+      "repository": "zai-org/GLM-5.2",
+      "learningId": "learn-huggingface-zai-org-glm-5-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-24T08:55:46.296Z",
+      "repository": "czy0729/Bangumi",
+      "learningId": "learn-github-czy0729-bangumi",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

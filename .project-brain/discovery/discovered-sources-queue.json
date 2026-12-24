@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T08:35:36.426Z",
+  "updated_at": "2026-12-24T08:55:53.580Z",
   "stats": {
-    "total_discovered": 22387,
-    "approved_pending_harvest": 21300,
+    "total_discovered": 22391,
+    "approved_pending_harvest": 21304,
     "harvested_count": 0,
     "rejected_count": 1087,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21239,
+      "COMMUNITY_AND_EXPERT": 21243,
       "OFFICIAL_DOCUMENTATION": 682,
       "STANDARDS_AND_SPECIFICATIONS": 258,
       "ENGINEERING_BLOGS": 16,
@@ -484937,6 +484937,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
         "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-BA1E7ED9DEF4": {
+      "id": "SRC-BA1E7ED9DEF4",
+      "url": "https://bgm.tv/img/event/2025/bgm_38_min.glb",
+      "title": "https://bgm.tv/img/event/2025/bgm_38_min.glb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:55:52.744Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-65F78A7C5FE1": {
+      "id": "SRC-65F78A7C5FE1",
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-1109JLGMHN",
+      "title": "https://www.googletagmanager.com/gtag/js?id=G-1109JLGMHN",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:55:53.012Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-B73C529DE35C": {
+      "id": "SRC-B73C529DE35C",
+      "url": "https://lain.bgm.tv/pic/cover/l/3.jpg",
+      "title": "https://lain.bgm.tv/pic/cover/l/3.jpg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:55:53.303Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-F81D4C26AFAD": {
+      "id": "SRC-F81D4C26AFAD",
+      "url": "https://www.google-analytics.com/analytics.js",
+      "title": "https://www.google-analytics.com/analytics.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T08:55:53.580Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
       }
     }
   }

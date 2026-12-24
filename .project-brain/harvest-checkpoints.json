@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T08:35:26.426Z",
+  "last_updated": "2026-12-24T08:55:46.301Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1205,14 +1205,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-2",
-      "content_hash": "da296fa9c32faad010ca8e594a723b2de77fca93ba6b9a3ed11eac032ee50a0a",
-      "verified_at": "2026-12-19T11:46:28.287Z",
+      "content_hash": "86b947ce25c1feb181e462c666c79e6640d2e484234ac904b6416e53e0180798",
+      "verified_at": "2026-12-24T08:55:37.989Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T11:46:28.287Z"
+      "last_updated": "2026-12-24T08:55:37.989Z"
     },
     "stabilityai/stable-diffusion-3-medium": {
       "repository": "stabilityai/stable-diffusion-3-medium",
@@ -8076,14 +8076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-czy0729-bangumi",
-      "content_hash": "fe811c854e7d1934bca5d2b5692de1788e66e97121855010a0347c860bf5d2cd",
-      "verified_at": "2026-12-20T14:17:39.009Z",
+      "content_hash": "609798ac21ac7c00907337b6971e371e9be4eb0f3f58e7cc22b6e31641edd444",
+      "verified_at": "2026-12-24T08:55:46.300Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T14:17:39.009Z"
+      "last_updated": "2026-12-24T08:55:46.300Z"
     },
     "aquasecurity/tfsec": {
       "repository": "aquasecurity/tfsec",

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-O9DO",
-    "timestamp": "2026-12-22T11:36:00.636Z",
-    "repository": "openbmb/MiniCPM-OCR-1.0",
-    "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
-    "contentHash": "5414ce3eecc2ab117f6d875d2d87a9e9923011438612c67a7d882d962dd0daad",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-ONBI",
-    "timestamp": "2026-12-22T11:36:18.702Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "fce85b4999889b340b2ad40de8977e9d2f456225ada512a45d682bc2ca7898fd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-JX2H",
     "timestamp": "2026-12-22T12:00:37.673Z",
     "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
@@ -7490,6 +7460,36 @@
     "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
     "contentHash": "3de3e6a34894bee8783a3a25f1701aaa37655f34a110c99661770cc1d9edeed1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-TPTE",
+    "timestamp": "2026-12-24T08:55:37.970Z",
+    "repository": "zai-org/GLM-5.2",
+    "learningId": "learn-huggingface-zai-org-glm-5-2",
+    "contentHash": "86b947ce25c1feb181e462c666c79e6640d2e484234ac904b6416e53e0180798",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-TW3M",
+    "timestamp": "2026-12-24T08:55:46.114Z",
+    "repository": "czy0729/Bangumi",
+    "learningId": "learn-github-czy0729-bangumi",
+    "contentHash": "609798ac21ac7c00907337b6971e371e9be4eb0f3f58e7cc22b6e31641edd444",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

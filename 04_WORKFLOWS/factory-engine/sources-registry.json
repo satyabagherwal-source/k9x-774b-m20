@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T08:35:30.087Z",
-    "lastVerified": "2026-12-24T08:35:30.087Z",
+    "lastChecked": "2026-12-24T08:55:50.698Z",
+    "lastVerified": "2026-12-24T08:55:50.698Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -172,8 +172,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T07:31:13.989Z",
-    "lastVerified": "2026-12-24T07:31:13.989Z",
+    "lastChecked": "2026-12-24T08:55:49.324Z",
+    "lastVerified": "2026-12-24T08:55:49.324Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -738,12 +738,12 @@
     "lastVerified": "2026-12-23T18:31:47.546Z"
   },
   "bee-san-ciphey": {
-    "name": "bee-san/Ciphey",
+    "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T01:38:10.302Z",
-    "lastVerified": "2026-12-24T01:38:10.302Z",
+    "lastChecked": "2026-12-24T08:55:44.006Z",
+    "lastVerified": "2026-12-24T08:55:44.006Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
@@ -752,7 +752,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4610f1c1"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -4152,5 +4153,60 @@
     "lastChecked": "2026-12-24T08:35:07.898Z",
     "revisionIdentifier": "43ab94ca",
     "lastVerified": "2026-12-24T08:35:07.898Z"
+  },
+  "gitui-org-gitui": {
+    "name": "gitui",
+    "officialUrl": "https://github.com/gitui-org/gitui",
+    "lastChecked": "2026-12-24T08:55:34.096Z",
+    "revisionIdentifier": "d7214ecc",
+    "lastVerified": "2026-12-24T08:55:34.096Z"
+  },
+  "hf-zai-org-glm-5.2": {
+    "name": "zai-org/GLM-5.2",
+    "officialUrl": "https://huggingface.co/zai-org/GLM-5.2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T08:55:36.690Z",
+    "lastVerified": "2026-12-24T08:55:36.690Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-zai-org-glm-5-2",
+    "contentHash": "86b947ce25c1feb181e462c666c79e6640d2e484234ac904b6416e53e0180798",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "czy0729-bangumi": {
+    "name": "czy0729/Bangumi",
+    "officialUrl": "https://github.com/czy0729/Bangumi",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-24T08:55:44.931Z",
+    "lastVerified": "2026-12-24T08:55:44.931Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-czy0729-bangumi",
+    "contentHash": "609798ac21ac7c00907337b6971e371e9be4eb0f3f58e7cc22b6e31641edd444",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hashicorp-terraform": {
+    "name": "terraform",
+    "officialUrl": "https://github.com/hashicorp/terraform",
+    "lastChecked": "2026-12-24T08:55:41.967Z",
+    "revisionIdentifier": "ff79b3b4",
+    "lastVerified": "2026-12-24T08:55:41.967Z"
+  },
+  "amrdeveloper-gql": {
+    "name": "GQL",
+    "officialUrl": "https://github.com/AmrDeveloper/GQL",
+    "lastChecked": "2026-12-24T08:55:46.751Z",
+    "revisionIdentifier": "3a76cfee",
+    "lastVerified": "2026-12-24T08:55:46.751Z"
   }
 }

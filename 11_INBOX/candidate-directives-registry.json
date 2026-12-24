@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T08:35:37.053Z",
+  "last_updated": "2026-12-24T08:55:56.840Z",
   "directives": [
     {
       "id": "CD-001",
@@ -184155,11 +184155,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-M7GG",
+      "id": "CD-U4DJ",
       "directive_title": "webhooks/github: Add option to omit repository name from topics.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-M7GG-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-U4DJ-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
@@ -185879,6 +185879,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-U2D9",
+      "directive_title": "- [开发] 新增节流判定观测：引擎事件出口与订阅机制，DEV 下采集判定事件并附加路由与调用点，批量上报至节流调试面板，支持 __RT.throttle 运行",
+      "source_repo": "czy0729-bangumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-U2D9-dev-__rt-throttle.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-CB57D0",
+      "directive_title": "- [开发] 新增节流判定观测：引擎事件出口与订阅机制，DEV 下采集判定事件并附加路由与调用点，批量上报至节流调试面板，支持 __RT.throttle 运行",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "czy0729-bangumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CB57D0--dev-rt-throttle-.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-B8813E",
+      "directive_title": "webhooks/github: Add option to omit repository name from topics.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B8813E-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-24"
     }
   ]
 }
