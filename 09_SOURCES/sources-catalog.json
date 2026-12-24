@@ -185,8 +185,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-3B",
     "sourceVersion": "hf-liquidai-d1-3b",
     "license": "Open-Source",
-    "contentHash": "6b8164617293f601d2636abf493d901afeda906f8441794ebcc79d175b611de1",
-    "lastHarvestedAt": "2026-12-19T23:12:20.085Z",
+    "contentHash": "e053ced1a3e186a615f5d357f63708d1f812a7be3b41c5c5dfdce321cfe5a67c",
+    "lastHarvestedAt": "2026-12-24T22:13:13.280Z",
     "learningId": "learn-huggingface-liquidai-d1-3b"
   },
   "hf-cactus-compute-whistle": {
@@ -6603,10 +6603,10 @@
     "repository": "actions/actions-runner-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/actions/actions-runner-controller",
-    "sourceVersion": "98a91128",
+    "sourceVersion": "4bcb0fb5",
     "license": "Apache-2.0",
-    "contentHash": "3f121fe6e9dcca9a5cd52d0ad26bd0071a21ec58a496ca289e4a7fe5802095cc",
-    "lastHarvestedAt": "2026-12-18T21:04:31.150Z",
+    "contentHash": "a0f94ef35508f124f01a5f01356c33694f513feaf1299d4857f8b145e25c4a2c",
+    "lastHarvestedAt": "2026-12-24T22:13:23.984Z",
     "learningId": "learn-github-actions-actions-runner-controller"
   },
   "vectifyai-pageindex": {
@@ -6863,10 +6863,10 @@
     "repository": "topgrade-rs/topgrade",
     "platform": "github",
     "sourceUrl": "https://github.com/topgrade-rs/topgrade",
-    "sourceVersion": "8f08ff60",
+    "sourceVersion": "7d07771d",
     "license": "GPL-3.0",
-    "contentHash": "26589124e9cdf58ddafc64ee1e21736871ba264145a996cf37a8df47cbb7331b",
-    "lastHarvestedAt": "2026-12-20T17:47:10.279Z",
+    "contentHash": "20ac3ca049bf9d048c552ae2035e7ce3a5ee2fa9e4b186bea88ec4e861323f8c",
+    "lastHarvestedAt": "2026-12-24T22:13:15.667Z",
     "learningId": "learn-github-topgrade-rs-topgrade"
   },
   "lucide-icons-lucide": {
@@ -7253,10 +7253,10 @@
     "repository": "MobileNativeFoundation/Store",
     "platform": "github",
     "sourceUrl": "https://github.com/MobileNativeFoundation/Store",
-    "sourceVersion": "74a5988f",
+    "sourceVersion": "4f97cb02",
     "license": "Apache-2.0",
-    "contentHash": "5988e494bb1659331c97a0f29d5c033b518e7a08b92e9222836e42d85ab11090",
-    "lastHarvestedAt": "2026-10-19T08:22:26.441Z",
+    "contentHash": "6c02379da738aa325576197425aabc4ee0867674409719d6282de8bfbae3d681",
+    "lastHarvestedAt": "2026-12-24T22:13:21.170Z",
     "learningId": "learn-github-mobilenativefoundation-store"
   },
   "nats-io-nats-server": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "38b15d8c",
+    "sourceVersion": "959ad281",
     "license": "Apache-2.0",
-    "contentHash": "9c45896bfb4c654b0ea95b857ff79dcb9b20f19dd0c70c10b8585ed4470efbec",
-    "lastHarvestedAt": "2026-12-23T06:04:20.708Z",
+    "contentHash": "26bbd8956c4229b284e8d1cb36e49acee57202f879c5c937479d01b8f51b1b80",
+    "lastHarvestedAt": "2026-12-24T22:13:29.014Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

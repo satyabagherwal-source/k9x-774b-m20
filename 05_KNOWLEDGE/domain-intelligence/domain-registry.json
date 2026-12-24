@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T21:57:30.912Z",
-  "total_records": 4750,
+  "last_updated": "2026-12-24T22:13:39.643Z",
+  "total_records": 4752,
   "domains": {
     "A": {
       "total": 60,
@@ -1919,7 +1919,7 @@
       ]
     },
     "G": {
-      "total": 706,
+      "total": 708,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2626,7 +2626,9 @@
         "domain_intelligence-architecture-intelligence-openreplay-openreplay-core-invariants",
         "domain_intelligence-architecture-intelligence-openreplay-openreplay-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
-        "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnin"
+        "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnin",
+        "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-core-invariants",
+        "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-learnings-core-invariants"
       ]
     },
     "H": {
@@ -19545,8 +19547,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "0672753c4abe0719c04a2f9fec029d6a6339cead939115df46febe8a871f10dc",
-      "created_at": "2026-12-23T06:04:21.752Z"
+      "content_hash": "1cb2729959bb893c71a9a940487ae05e73d9b1824171b93bdcc9b3d79ae05fc7",
+      "created_at": "2026-12-24T22:13:30.086Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -19920,8 +19922,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-research-knowledge-intelligence-liquidai-d1-3b-core-invariants.md",
       "repository": "LiquidAI/d1-3B",
-      "content_hash": "e98bccc88e2f7ef5d5edfef8fdfae8a771cfae490baab06f09c8d90e6c46e28b",
-      "created_at": "2026-12-19T23:12:20.617Z"
+      "content_hash": "b6d26e94460fcf8ca1ae1c68ec709d80797112d261a4f07af3562762e30787d1",
+      "created_at": "2026-12-24T22:13:13.928Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-tcmalloc-core-invariants",
@@ -19998,8 +20000,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-3b-learnings-research-knowledge-intelligence-hf-liquidai-d1-3b-le.md",
       "repository": "hf-liquidai-d1-3b-learnings",
-      "content_hash": "d9b2c7a31b18f34bc04f372d9edd4fa2cd9c333b9cc419e65c7a1d22b5d0366b",
-      "created_at": "2026-12-19T23:12:36.931Z"
+      "content_hash": "d1ec3e70a97e1200477620e9c38c2cdfa6f1005bf8dacd666db756f31bc58cc9",
+      "created_at": "2026-12-24T22:13:37.126Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-learnings-core-invariants",
@@ -25717,8 +25719,8 @@
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "repository": "topgrade-rs/topgrade",
-      "content_hash": "d9d9f8a2b04d6bdc590fd607b95906b1756fb61fd90eb18032b5ed0746d20135",
-      "created_at": "2026-12-20T17:47:10.992Z"
+      "content_hash": "7771a6efec30dfeb4f117c450f097aa184226bf1aa3ab7016527af78bf4859b0",
+      "created_at": "2026-12-24T22:13:16.788Z"
     },
     "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
@@ -25726,8 +25728,8 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-learnings-architecture-intelligence-topgrade-rs-topgrade-le.md",
       "repository": "topgrade-rs-topgrade-learnings",
-      "content_hash": "18278906f6590c99abe1da23002996b14bcb61f51ab78dedbfcfb325b9165d9f",
-      "created_at": "2026-12-20T17:47:19.550Z"
+      "content_hash": "1badecff4bea19beba9432be896ea7a742202b2947824a9f7121eb81845356f2",
+      "created_at": "2026-12-24T22:13:35.595Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants",
@@ -44649,8 +44651,8 @@
       "title": "Content & Information Intelligence: actions/actions-runner-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-actions-actions-runner-controller-content-information-intelligence-actions-actio.md",
       "repository": "actions/actions-runner-controller",
-      "content_hash": "cd6e8c37c91c83862699383f857d437cb3ecbf3489f9630fae029f1b0d8b611c",
-      "created_at": "2026-12-18T21:04:31.719Z"
+      "content_hash": "2c79ec7d11b9cb5b8fc92d1b6de7fd36cc891c14b41bdf18c7991919e2101fce",
+      "created_at": "2026-12-24T22:13:25.086Z"
     },
     "DOM-D-5E40C2C7": {
       "record_id": "DOM-D-5E40C2C7",
@@ -86329,6 +86331,24 @@
       "confidence": 0.71,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-24T21:57:29.217Z"
+    },
+    "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: MobileNativeFoundation/Store Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mobilenativefoundation-store-architecture-intelligence-mobilenativefoundation-st.md",
+      "repository": "MobileNativeFoundation/Store",
+      "content_hash": "9ced8c8c7564cdc31f5f24c3db38c21f3a8013bd189d211be19af5a9e07e49ed",
+      "created_at": "2026-12-24T22:13:22.507Z"
+    },
+    "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: mobilenativefoundation-store-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mobilenativefoundation-store-learnings-architecture-intelligence-mobilenativefou.md",
+      "repository": "mobilenativefoundation-store-learnings",
+      "content_hash": "ff9241fd760a8e514c97c10bfd2be6d232ab7148bf4afcde2edede4090d80644",
+      "created_at": "2026-12-24T22:13:39.643Z"
     }
   }
 }

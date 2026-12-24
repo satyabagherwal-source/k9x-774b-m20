@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-24T21:57:31.260Z",
-  "total_verified_learnings": 9406,
+  "last_updated": "2026-12-24T22:13:40.073Z",
+  "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40630,
+  "total_items": 40640,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247374,8 +247374,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "38b15d8c",
-      "content_hash": "9c45896bfb4c654b0ea95b857ff79dcb9b20f19dd0c70c10b8585ed4470efbec",
+      "source_version": "959ad281",
+      "content_hash": "26bbd8956c4229b284e8d1cb36e49acee57202f879c5c937479d01b8f51b1b80",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -247518,6 +247518,11 @@
           "number": 15578,
           "title": "Build each request of a hybrid leaf stage on its own copy of the leaf query",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15818,
+          "title": "Require all replicas to agree on valid docs in upsert compaction tasks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247525,7 +247530,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T06:04:20.125Z",
+      "verified_at": "2026-12-24T22:13:28.409Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247567,10 +247572,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "e4564621",
-      "content_hash": "e8dd7eeb948e0b208346639ace34a6fa9bfc1fbb64f7c1487cd9050920024c95",
+      "source_version": "959ad281",
+      "content_hash": "1cb2729959bb893c71a9a940487ae05e73d9b1824171b93bdcc9b3d79ae05fc7",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T22:36:59.263Z"
+      "persisted_at": "2026-12-24T22:13:30.086Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot",
@@ -247579,10 +247584,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "e4564621",
-      "content_hash": "0061d11bd0932b791d53fafbaef0576b8be19de2cedff2acfc858129d21b9807",
+      "source_version": "959ad281",
+      "content_hash": "7049ea38039e42bef177826bc3851dd91108e1107640292c9ab4d94903abc28b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T22:36:59.671Z"
+      "persisted_at": "2026-12-24T22:13:30.518Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -249454,7 +249459,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/d1-3B",
       "source_version": "hf-liquidai-d1-3b",
-      "content_hash": "6b8164617293f601d2636abf493d901afeda906f8441794ebcc79d175b611de1",
+      "content_hash": "e053ced1a3e186a615f5d357f63708d1f812a7be3b41c5c5dfdce321cfe5a67c",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md",
       "promoted_rules": [
@@ -249479,7 +249484,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T23:12:19.612Z",
+      "verified_at": "2026-12-24T22:13:12.748Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249496,9 +249501,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-3B Core Invariants",
       "repository": "LiquidAI/d1-3B",
       "source_version": "hf-liquidai-d1-3b",
-      "content_hash": "e98bccc88e2f7ef5d5edfef8fdfae8a771cfae490baab06f09c8d90e6c46e28b",
+      "content_hash": "b6d26e94460fcf8ca1ae1c68ec709d80797112d261a4f07af3562762e30787d1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T23:12:20.617Z"
+      "persisted_at": "2026-12-24T22:13:13.928Z"
     },
     "learn-github-google-tcmalloc": {
       "learning_id": "learn-github-google-tcmalloc",
@@ -249855,9 +249860,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
       "repository": "hf-liquidai-d1-3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9b2c7a31b18f34bc04f372d9edd4fa2cd9c333b9cc419e65c7a1d22b5d0366b",
+      "content_hash": "d1ec3e70a97e1200477620e9c38c2cdfa6f1005bf8dacd666db756f31bc58cc9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T23:12:36.931Z"
+      "persisted_at": "2026-12-24T22:13:37.126Z"
     },
     "candidate_directive-player-prevent-ios-video-enhancement-menu-crash": {
       "item_id": "candidate_directive-player-prevent-ios-video-enhancement-menu-crash",
@@ -273812,8 +273817,8 @@
       "slug": "topgrade-rs-topgrade",
       "platform": "github",
       "source_url": "https://github.com/topgrade-rs/topgrade",
-      "source_version": "8f08ff60",
-      "content_hash": "26589124e9cdf58ddafc64ee1e21736871ba264145a996cf37a8df47cbb7331b",
+      "source_version": "7d07771d",
+      "content_hash": "20ac3ca049bf9d048c552ae2035e7ce3a5ee2fa9e4b186bea88ec4e861323f8c",
       "dossier_path": "07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
       "promoted_rules": [
@@ -273883,7 +273888,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T17:47:09.868Z",
+      "verified_at": "2026-12-24T22:13:15.137Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273925,10 +273930,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "repository": "topgrade-rs/topgrade",
-      "source_version": "8f08ff60",
-      "content_hash": "d9d9f8a2b04d6bdc590fd607b95906b1756fb61fd90eb18032b5ed0746d20135",
+      "source_version": "7d07771d",
+      "content_hash": "7771a6efec30dfeb4f117c450f097aa184226bf1aa3ab7016527af78bf4859b0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T17:47:10.992Z"
+      "persisted_at": "2026-12-24T22:13:16.788Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-topgrade-rs-topgrade": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-topgrade-rs-topgrade",
@@ -273937,10 +273942,10 @@
       "relative_path": "08_VERIFICATION/topgrade-rs-topgrade-verification-protocol-empirical-defect-shield-for-topgrade-.md",
       "title": "Verification Protocol: Empirical Defect Shield for topgrade-rs/topgrade",
       "repository": "topgrade-rs/topgrade",
-      "source_version": "8f08ff60",
-      "content_hash": "5759cd1943042eeef6735dd0e6029a21751e98e62cdd23f0df116caffc2d4ce2",
+      "source_version": "7d07771d",
+      "content_hash": "f3eb46692af2ad7287b9dda38ac59fa8f97aab0e5d2c98c70385f1642e2a06d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T17:47:11.286Z"
+      "persisted_at": "2026-12-24T22:13:17.265Z"
     },
     "rule-8682": {
       "learning_id": "rule-8682",
@@ -273976,9 +273981,9 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "repository": "topgrade-rs-topgrade-learnings",
       "source_version": "HEAD",
-      "content_hash": "18278906f6590c99abe1da23002996b14bcb61f51ab78dedbfcfb325b9165d9f",
+      "content_hash": "1badecff4bea19beba9432be896ea7a742202b2947824a9f7121eb81845356f2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T17:47:19.550Z"
+      "persisted_at": "2026-12-24T22:13:35.595Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-topgrade-rs-topgrade-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-topgrade-rs-topgrade-learnings",
@@ -273988,9 +273993,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for topgrade-rs-topgrade-learnings",
       "repository": "topgrade-rs-topgrade-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee8232d3e1e778ffd6fdef2e4e99c8d03fdba0b460127398f7a0074becff6a7d",
+      "content_hash": "f3bd8169346b0ee88b42ee96c8859f3b78843468bd1433eb0c331d95de259abd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T17:47:19.826Z"
+      "persisted_at": "2026-12-24T22:13:36.022Z"
     },
     "learn-huggingface-comfy-org-relayvsr": {
       "learning_id": "learn-huggingface-comfy-org-relayvsr",
@@ -331283,8 +331288,8 @@
       "slug": "actions-actions-runner-controller",
       "platform": "github",
       "source_url": "https://github.com/actions/actions-runner-controller",
-      "source_version": "98a91128",
-      "content_hash": "3f121fe6e9dcca9a5cd52d0ad26bd0071a21ec58a496ca289e4a7fe5802095cc",
+      "source_version": "4bcb0fb5",
+      "content_hash": "a0f94ef35508f124f01a5f01356c33694f513feaf1299d4857f8b145e25c4a2c",
       "dossier_path": "07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
       "promoted_rules": [
@@ -331312,6 +331317,11 @@
           "number": 14628,
           "title": "runner to v2.339.1 container-hooks to v0.9.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15817,
+          "title": "update link to GitHub's Safe Harbor Policy",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -331319,7 +331329,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T21:04:30.626Z",
+      "verified_at": "2026-12-24T22:13:23.450Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -331370,13 +331380,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actions-actions-runner-control",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/actions-actions-runner-controller-learnings-verification-protocol-empirical-defe.md",
-      "title": "Verification Protocol: Empirical Defect Shield for actions-actions-runner-controller-learnings",
-      "repository": "actions-actions-runner-controller-learnings",
-      "source_version": "HEAD",
-      "content_hash": "5b5939db04ada9ea9b8df68f0aa380fbc923a6f0e4e7442810dde3a1c468245e",
+      "relative_path": "08_VERIFICATION/actions-actions-runner-controller-verification-protocol-empirical-defect-shield-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for actions/actions-runner-controller",
+      "repository": "actions/actions-runner-controller",
+      "source_version": "4bcb0fb5",
+      "content_hash": "579ae53bae6186790d32b78e6c9bdae6ec65c5d500327023e380f452c34ca7ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:09:42.148Z"
+      "persisted_at": "2026-12-24T22:13:25.623Z"
     },
     "rule-9572": {
       "learning_id": "rule-9572",
@@ -361873,10 +361883,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-actions-actions-runner-controller-content-information-intelligence-actions-actio.md",
       "title": "Content & Information Intelligence: actions/actions-runner-controller Core Invariants",
       "repository": "actions/actions-runner-controller",
-      "source_version": "98a91128",
-      "content_hash": "cd6e8c37c91c83862699383f857d437cb3ecbf3489f9630fae029f1b0d8b611c",
+      "source_version": "4bcb0fb5",
+      "content_hash": "2c79ec7d11b9cb5b8fc92d1b6de7fd36cc891c14b41bdf18c7991919e2101fce",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T21:04:31.719Z"
+      "persisted_at": "2026-12-24T22:13:25.086Z"
     },
     "rule-10273": {
       "learning_id": "rule-10273",
@@ -466322,25 +466332,25 @@
       "item_id": "candidate_directive-autoupdate",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7EE8-autoupdate.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BHIG-autoupdate.md",
       "title": "autoupdate",
       "repository": "topgrade-rs/topgrade",
-      "source_version": "2ef9e08d",
-      "content_hash": "fa80df8e569a040c0ec837d68b461bf3cc20917375c3844d3f1e872ec029fa37",
+      "source_version": "7d07771d",
+      "content_hash": "5814508c660d8c02be7f5f2e3f921382f539cf748d0e2dc75eb6a0fffd98a452",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T19:51:23.552Z"
+      "persisted_at": "2026-12-24T22:13:16.265Z"
     },
     "candidate_directive-pre-commit-autoupdate": {
       "item_id": "candidate_directive-pre-commit-autoupdate",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7MKA-pre-commit-autoupdate.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BW1N-pre-commit-autoupdate.md",
       "title": "pre-commit): autoupdate",
       "repository": "topgrade-rs-topgrade-learnings",
       "source_version": "HEAD",
-      "content_hash": "fca3133a2b65192185db145ad0ac7a8a86de32fbb7371f2e32e9cc44af599e8f",
+      "content_hash": "3c00ab8edcd13140a4e9d3e6b04e16c32f7d444baec306a51e4f91452c6efb9d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T19:51:34.139Z"
+      "persisted_at": "2026-12-24T22:13:35.103Z"
     },
     "candidate_directive-add-installation-instructions-for-guix": {
       "item_id": "candidate_directive-add-installation-instructions-for-guix",
@@ -571948,6 +571958,153 @@
       "content_hash": "d35d62733a28f5fdaa42e20a64a6440337d7520ef1a0d6fa961e0b01fd15d42d",
       "domain_letter": "H",
       "persisted_at": "2026-12-24T21:57:30.513Z"
+    },
+    "learn-github-mobilenativefoundation-store": {
+      "learning_id": "learn-github-mobilenativefoundation-store",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "MobileNativeFoundation/Store",
+      "repository": "MobileNativeFoundation/Store",
+      "slug": "mobilenativefoundation-store",
+      "platform": "github",
+      "source_url": "https://github.com/MobileNativeFoundation/Store",
+      "source_version": "4f97cb02",
+      "content_hash": "6c02379da738aa325576197425aabc4ee0867674409719d6282de8bfbae3d681",
+      "dossier_path": "07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15816,
+          "title": "Start the docs drift workflow from main",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-24T22:13:20.565Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15816": {
+      "learning_id": "rule-15816",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15816,
+      "title": "Start the docs drift workflow from main",
+      "source_url": "https://github.com/MobileNativeFoundation/Store",
+      "source_version": "4f97cb02",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T22:13:20.565Z"
+    },
+    "candidate_directive-start-the-docs-drift-workflow-from-main": {
+      "item_id": "candidate_directive-start-the-docs-drift-workflow-from-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BZ6O-start-the-docs-drift-workflow-from-main.md",
+      "title": "Start the docs drift workflow from main",
+      "repository": "mobilenativefoundation-store-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f29d3a38fef5cf2613c2312f1f7fe9826d3d44275de9294b8a88097ee16eb565",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-24T22:13:39.168Z"
+    },
+    "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mobilenativefoundation-store-architecture-intelligence-mobilenativefoundation-st.md",
+      "title": "Architecture Intelligence: MobileNativeFoundation/Store Core Invariants",
+      "repository": "MobileNativeFoundation/Store",
+      "source_version": "4f97cb02",
+      "content_hash": "9ced8c8c7564cdc31f5f24c3db38c21f3a8013bd189d211be19af5a9e07e49ed",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T22:13:22.507Z"
+    },
+    "rule-15817": {
+      "learning_id": "rule-15817",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15817,
+      "title": "update link to GitHub's Safe Harbor Policy",
+      "source_url": "https://github.com/actions/actions-runner-controller",
+      "source_version": "4bcb0fb5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T22:13:23.450Z"
+    },
+    "candidate_directive-update-link-to-github-s-safe-harbor-policy": {
+      "item_id": "candidate_directive-update-link-to-github-s-safe-harbor-policy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BNXT-update-link-to-github-s-safe-harbor-policy.md",
+      "title": "update link to GitHub's Safe Harbor Policy",
+      "repository": "actions/actions-runner-controller",
+      "source_version": "4bcb0fb5",
+      "content_hash": "4a247c5a8ca65d6320d1714b46c22cfae85a303f1e7cb5c858b9815d285fdba6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-24T22:13:24.594Z"
+    },
+    "rule-15818": {
+      "learning_id": "rule-15818",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15818,
+      "title": "Require all replicas to agree on valid docs in upsert compaction tasks",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "959ad281",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-24T22:13:28.409Z"
+    },
+    "candidate_directive-require-all-replicas-to-agree-on-valid-docs-in-upsert-compaction-tasks": {
+      "item_id": "candidate_directive-require-all-replicas-to-agree-on-valid-docs-in-upsert-compaction-tasks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BRSU-require-all-replicas-to-agree-on-valid-docs-in-upsert-compaction-tasks.md",
+      "title": "Require all replicas to agree on valid docs in upsert compaction tasks",
+      "repository": "apache/pinot",
+      "source_version": "959ad281",
+      "content_hash": "8fc6f66ae02b8ad5233881071ad2c5309d6341a8629e910a5da81a800ce02ace",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-24T22:13:29.599Z"
+    },
+    "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mobilenativefoundation-store-learnings-architecture-intelligence-mobilenativefou.md",
+      "title": "Architecture Intelligence: mobilenativefoundation-store-learnings Core Invariants",
+      "repository": "mobilenativefoundation-store-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff9241fd760a8e514c97c10bfd2be6d232ab7148bf4afcde2edede4090d80644",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-24T22:13:39.643Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mobilenativefoundation-store-l": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mobilenativefoundation-store-l",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mobilenativefoundation-store-learnings-verification-protocol-empirical-defect-sh.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mobilenativefoundation-store-learnings",
+      "repository": "mobilenativefoundation-store-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e7d1931e932b3385d382dda59fc70c36722bcade37c04cbd865867cf65597481",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-24T22:13:40.073Z"
     }
   },
   "ai-builder-brain": {

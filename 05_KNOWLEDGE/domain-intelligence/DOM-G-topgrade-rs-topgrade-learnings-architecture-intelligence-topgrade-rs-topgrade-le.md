@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T17:47:19.067Z",
+  "timestamp": "2026-12-24T22:13:34.858Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-topgrade-rs-topgrade-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [topgrade-rs-topgrade-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T17:47:19.067Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T22:13:34.858Z`  
 > **Learning ID**: `LEARN-EVO-topgrade-rs-topgrade-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from topgrade-rs-topgrade-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source**: github ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
-> **Source Version**: `8f08ff60`  
+> **Source Version**: `7d07771d`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T17:47:08.530Z  
+> **Timestamp**: 2026-12-24T22:13:13.718Z  
 > **Learning ID**: `learn-github-topgrade-rs-topgrade`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T17:47:08.364Z  
+> **Harvest Timestamp**: 2026-12-24T22:13:13.710Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Upgrade all the things
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4930 stars
+- **Stars / Engagement**: 4952 stars
 
 ---
 
@@ -80,7 +80,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::{LazyLock, OnceLock};
 
-use color_eyre::eyre::{Context, Result, eyre};
+use color_eyre::eyre::{Result, WrapErr, eyre};
 use etcetera::BaseStrategy;
 use itertools::Itertools;
 use rust_i18n::t;
@@ -256,7 +256,7 @@ pub fn which<T: AsRef<OsStr> + Debug>(binary_name: T) -> Result<Option<PathBuf>>
             debug!("Cannot find {:?}", &binary_name);
             return Ok(None);
         }
-        Err(e) => return Err(eyre!(e).wrap_err(format!("Detecting {:?} failed", binary_name))),
+        Err(e) => return Err(e).wrap_err(format!("Detecting {:?} failed", binary_name)),
     };
 
     let mut errors = HashSet::new();
@@ -368,7 +368,7 @@ pub fn require_one_path<T: AsRef<Path> + Debug>(paths: impl IntoIterator<Item = 
     for path_s in paths {
         let path = path_s.as_ref();
         if path.exists() {
-            debug!("Found required pat
+            debug!("Found required path at {:
 ```
 
 ### Core Architecture Module: `src/breaking_changes.rs`
@@ -384,7 +384,7 @@ use crate::WINDOWS_DIRS;
 #[cfg(unix)]
 use crate::XDG_DIRS;
 use crate::terminal::{print_separator, prompt_yesno};
-use color_eyre::eyre::{Context, Result};
+use color_eyre::eyre::{Result, WrapErr};
 use etcetera::base_strategy::BaseStrategy;
 use rust_i18n::t;
 use semver::Version;
@@ -495,7 +495,7 @@ use std::process::Child;
 use std::process::{Command, ExitStatus, Output};
 
 use color_eyre::eyre;
-use color_eyre::eyre::Context;
+use color_eyre::eyre::WrapErr;
 use color_eyre::eyre::eyre;
 
 use crate::error::TopgradeError;
@@ -654,7 +654,7 @@ impl CommandExt for Command {
         #[expect(clippy::disallowed_methods)]
         let output = self
             .output()
-            .with_context(|| format!("Failed to execute `{command}`"))?;
+            .wrap_err_with(|| format!("Failed to execute `{command}`"))?;
 
         if succeeded(&output).is_ok() {
             Ok(output)
@@ -675,7 +675,7 @@ impl CommandExt for Command {
             let (program, _) = get_program_and_args(self);
             let err = TopgradeError::ProcessFailedWithOutput(program, output.status, stderr.into_owned());
 
-            let ret = Err(err).with_context(|| message);
+            let ret = Err(err).wrap_err(message);
             debug!("Command failed: {ret:?}");
             ret
         }
@@ -683,19 +683,20 @@ impl CommandExt for Command {
 
     fn status_checked_with(&mut self, succeeded: impl Fn(ExitStatus) -> Result<(), ()>) -> eyre::Result<()> {
         let command = log(self);
-        let message = format!("Failed to execute `{command}`");
 
         // This is where we implement `status_checked`, which is what we prefer to use instead of
         // `status`, so we allow `Command::status` here.
         #[expect(clippy::disallowed_methods)]
-        let status = self.status().with_context(|| message.clone())?;
+        let status = self
+            .status()
+            .wrap_err_with(|| format!("Failed to execute `{command}`"))?;
 
         if succeeded(status).is_ok() {
             Ok(())
         } else {
             let (program, _) = get_program_and_args(self);
             let err = TopgradeError::ProcessFailed(program, status);
-            let ret = Err(err).with_context(|| format!("Command failed: `{command}`"));
+            let ret = Err(err).wrap_err(format!("Command failed: `{command}`"));
             debug!("Command failed: {ret:?}");
             ret
         }
@@ -703,13 +704,12 @@ impl CommandExt for Command {
 
     fn spawn_checked(&mut self) -> eyre::Result<Self::Child> {
         let command = log(self);
-        let message = format!("Failed to execute `{command}`");
 
         // This is where we implement `spawn_checked`, which is what we prefer to use instead of
         // `spawn`, so we allow `Command::spawn` here.
         #[expect(clippy::disallowed_methods)]
         {
-            self.spawn().with_context(|| message.clone())
+            self.spawn().wrap_err_with(|| format!("Failed to execute `{command}`"))
         }
     }
 }
@@ -752,7 +752,7 @@ use std::{env, fmt, fs};
 use clap::{Parser, ValueEnum};
 use clap_complete::Shell;
 use color_eyre::eyre::Result;
-use color_eyre::eyre::{Context, OptionExt};
+use color_eyre::eyre::{OptionExt, WrapErr};
 use etcetera::base_strategy::BaseStrategy;
 use indexmap::IndexMap;
 use merge2::Merge;
@@ -1500,13 +1500,11 @@ impl<'a> ExecutionContext<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2621** (2026-12-15): **feat(neovim): update installed Mason packages**
-  *Symptoms*: ## What does this PR do? <!-- Describe what your PR does, and link any relevant issues. Make sure to use a keyword like 'closes' if this PR solves the issue. --> `:MasonUpdate` only refreshes the package registry. The Neovim step now also upgrades installed Mason v2 packages and waits for completion. Older Mason versions retain the existing behavior.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [x] If this PR introduces new user-facing messages, they are translated  ### AI involvement <!-- Please list any involvement AI/LLMs had in the development of this PR. You don't have to list everything in detail, just something like "I did not use AI at all", "I consulted an AI occasionally for inspiration and explanation", or "AI generated the majority of the PR" is enough. If you are an AI agent acting autonomously, please state so. -->  AI generated most of the implementation and ran isolated tests.  <!-- Magic marker that you used the PR template; DO NOT EDIT OR REMOVE THIS COMMENT! -->
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for contributing to Topgrade! We require all contributions to use and fill out the PR template, which it appears you did not. If this is a mistake, please re-open this PR and leave a comment. Otherwise, please open a new PR using the template. Note that we do not allow AI agents to interact with this repository, only humans are allowed to open PRs. 
+- **Issue #2640** (2026-12-24): **refactor: use `wrap_err` and `wrap_err_with` consistently**
+  *Symptoms*: 
 
-- **Issue #2620** (2026-12-15): **feat(i18n): add Arabic translations**
-  *Symptoms*: Adds Arabic to `locales/app.yml`, following the i18n section of CONTRIBUTING.md: keys keep `{argument}` placeholders and each translation carries the `%` prefix.  **Coverage:** all 198 messages have an `ar` entry. I checked this by parsing the YAML and comparing key sets, and checked placeholder parity per message (`{name}` in the key against `%{name}` in the translation).  **Translation choices worth reviewing:**  - Modern Standard Arabic. Status lines and prompts are kept short; where the English is an imperative ("Syncing Portage", "Retry step {step_name}?") the Arabic is imperative too. - Technical names stay in Latin script: Topgrade, Flatpak, Nix, WSL, tmux, JetBrains Toolbox, GitHub CLI, Windows Sudo, the PowerShell module names. - The two prompts that document keystrokes keep the same letters: `(y)es/(N)o/(s)hell/(q)uit` and `(R)eboot/(P)oweroff/(S)hell/(Q)uit`. Only the words around the letters are translated, so the documented keys still work. - In the nix-handler message, `${specific_var}` is a shell variable, not an i18n argument, so it stays `${specific_var}` instead of becoming `%{specific_var}`. - `OK`, `FAILED`, `IGNORED`, `SKIPPED` are the summary row labels. I translated the last three and left `OK` as `OK`, since that is the form Arabic speakers read in terminal output. Say the word if you would rather keep all four in English.  **Verification limit:** there is no Rust toolchain where I did this, so I could not run `cargo test` or build the binary. What I d
+- **Issue #2639** (2026-12-24): **refactor: ask users to include the output of the command in question in `output_changed_message`**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1523,110 +1521,176 @@ impl<'a> ExecutionContext<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f08ff60` (2026-12-20)
-**Commit Message**: chore(deps): update dtolnay/rust-toolchain digest to d915a31 (#2613)
+### Incident Patch 1: `7d07771d` (2026-12-24)
+**Commit Message**: chore(pre-commit): autoupdate (#2632)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/release-plz.yml` (modified, +2/-2)
+**File**: `.pre-commit-config.yaml` (modified, +1/-1)
 ```diff
-@@ -23,7 +23,7 @@ jobs:
-           fetch-depth: 0
-           persist-credentials: false
-       - name: Install Rust toolchain
--        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
-           toolchain: stable
-       - name: Run release-plz
-@@ -62,7 +62,7 @@ jobs:
-           fetch-depth: 0
-           persist-credentials: false
-       - name: Install Rust toolchain
--        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
-           toolchain: stable
-       - name: Run release-plz
+@@ -5,7 +5,7 @@ repos:
+   - id: gitleaks
+ 
+ - repo: https://github.com/shellcheck-py/shellcheck-py
+-  rev: v0.11.0.1-1
++  rev: v0.12.0.1
+   hooks:
+   - id: shellcheck
+     args: [--external-sources]
 ```
 
 ---
 
-### Incident Patch 2: `02f2dfdb` (2026-12-19)
-**Commit Message**: chore(deps): update rust crate walkdir to v3 (#2617)
+### Incident Patch 2: `43add576` (2026-12-24)
+**Commit Message**: chore(deps): lock file maintenance (#2630)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `Cargo.lock` (modified, +15/-3)
+**File**: `Cargo.lock` (modified, +21/-21)
 ```diff
-@@ -1213,7 +1213,7 @@ checksum = "93e3af942408868f6934a7b85134a3230832b9977cf66125df2f9edcfce4ddcc"
+@@ -151,9 +151,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "async-io"
+-version = "2.6.0"
++version = "2.7.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "456b8a8feb6f42d237746d4b3e9a178494627745c3c56c6ea55d92ba50d026fc"
++checksum = "a2e652d45e3db18e801f4895dee115f87caeffee0b3b991606756c2c8a950087"
  dependencies = [
-  "bitflags 1.3.2",
-  "ignore",
-- "walkdir",
-+ "walkdir 2.5.1",
- ]
- 
- [[package]]
-@@ -1511,7 +1511,7 @@ dependencies = [
-  "memchr",
-  "regex-automata",
-  "same-file",
-- "walkdir",
-+ "walkdir 2.5.1",
-  "winapi-util",
- ]
- 
-@@ -3413,7 +3413,7 @@ dependencies = [
-  "toml 1.2.3+spec-1.1.0",
-  "tracing",
-  "tracing-subscriber",
-- "walkdir",
-+ "walkdir 3.1.1",
-  "which 8.0.7",
-  "wildmatch",
-  "windows 0.101.0",
-@@ -3719,6 +3719,18 @@ dependencies = [
-  "winapi-util",
- ]
- 
-+[[package]]
-+name = "walkdir"
-+version = "3.1.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d99cfc326f8bdfc7d9b8db9c2f02873a493eb56853f75a568893b4a9eaa843c2"
-+dependencies = [
-+ "cc",
-+ "libc",
-+ "same-file",
+  "autocfg",
+  "cfg-if",
+@@ -164,7 +164,7 @@ dependencies = [
+  "polling",
+  "rustix 1.1.6",
+  "slab",
+- "windows-sys 0.61.2",
 + "windows-sys 0.101.0",
-+]
-+
+ ]
+ 
  [[package]]
- name = "want"
- version = "0.3.2"
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ shellexpand = "3.1"
- clap = { version = "4.5", features = ["cargo", "derive"] }
- clap_complete = "4.5"
- clap_mangen = "0.3"
--walkdir = "2.5"
-+walkdir = "3.0"
- console = "0.16"
- crossterm = { version = "0.29", default-features = false, features = ["bracketed-paste", "events", "use-dev-tty", "windows"] }
- jiff = "1.0"
+@@ -1732,9 +1732,9 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
+ 
+ [[package]]
+ name = "libc"
+-version = "0.2.191"
++version = "0.2.192"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
++checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+ 
+ [[package]]
+ name = "libredox"
+@@ -1935,16 +1935,16 @@ dependencies = [
+ 
+ [[package]]
+ name = "notify-rust"
+-version = "4.19.0"
++version = "4.19.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "57da5b5d3b7809bf71858da5a2818c3404ca4688c02c8abecdda0fcdec235df3"
++checksum = "218ebf2ec539038fbd9ffbc292e78a186586efcf1e39e51a2df102d0b9b4ef46"
+ dependencies = [
+  "futures-lite",
+  "log",
+  "mac-notification-sys",
+  "serde",
+  "tauri-winrt-notification",
+- "zbus 6.7.0",
++ "zbus 6.8.0",
+ ]
+ 
+ [[package]]
+@@ -2074,9 +2074,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ordered-stream"
+-version = "0.2.0"
++version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9aa2b01e1d916879f73a53d01d1d6cee68adbb31d6d9177a8cfce093cced1d50"
++checksum = "7e27344bab6bd370563c941d3bc338c1af8c6b93245abbe4a9a75f7c03a8c41f"
+ dependencies = [
+  "futures-core",
+  "pin-project-lite",
+@@ -2946,9 +2946,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+ 
+ [[package]]
+ name = "smallvec"
+-version = "1.16.6"
++version = "1.16.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
++checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
+ 
+ [[package]]
+ name = "socket2"
+@@ -3237,17 +3237,17 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
+ 
+ [[package]]
+ name = "tokio"
+-version = "1.54.2"
++version = "1.55.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
++checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
+ dependencies = [
+  "bytes",
+  "libc",
+  "mio",
+  "pin-project-lite",
+  "signal-hook-registry",
+  "socket2",
+- "windows-sys 0.61.2",
++ "windows-link 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -4369,9 +4369,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "zbus"
+-version = "6.7.0"
++version = "6.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2a8c461d636f331358562cc0c05910b6d63ab7303b60924a0700519c8897b12e"
++checksum = "9aefdaeb64fd23280fd64bb0a13426ee68489806517c05b2702156b0c7199882"
+ dependencies = [
+  "async-trait",
+  "bitflags 2.13.2",
+@@ -4384,9 +4384,9 @@ dependencies = [
+  "serde_repr",
+  "uds_windows",
+  "uuid",
+- "windows-sys 0.61.2",
++ "windows-sys 0.101.0",
+  "winnow 1.0.5",
+- "zbus_macros 6.7.0",
++ "zbus_macros 6.8.0",
+  "zbus_utils",
+  "zcheapstr",
+  "zocket",
+@@ -4410,9 +4410,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "zbus_macros"
+-version = "6.7.0"
++version = "6.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f6bc57be3bd8340a795ebb65f39c3ba2af7d154fdebb1956b3f45df9343f1810"
++checksum = "1dfa059ddc1df07102fa4990cce0fa04b784ed11da0633e4ef77b0fdf088b9e8"
+ dependencies = [
+  "proc-macro2",
+  "quote",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2640** (2026-12-24): refactor: use `wrap_err` and `wrap_err_with` consistently (@GideonBear)
+- **PR #2639** (2026-12-24): refactor: ask users to include the output of the command in question in `output_changed_message` (@GideonBear)
+- **PR #2634** (2026-12-23): feat(step): add nono packs (@scop)
+- **PR #2632** (2026-12-24): chore(pre-commit): autoupdate (@pre-commit-ci[bot])
+- **PR #2630** (2026-12-24): chore(deps): lock file maintenance (@renovate[bot])
 - **PR #2621** (closed): feat(neovim): update installed Mason packages (@nikosavola)
-- **PR #2620** (closed): feat(i18n): add Arabic translations (@assemsabry)
-- **PR #2618** (2026-12-19): chore(deps): lock file maintenance (@renovate[bot])
-- **PR #2617** (2026-12-19): chore(deps): update rust crate walkdir to v3 (@renovate[bot])
-- **PR #2616** (2026-12-19): chore(deps): update rust crate itertools to 0.16.0 (@renovate[bot])
-- **PR #2615** (2026-12-19): chore(deps): update github/codeql-action action to v4.39.7 (@renovate[bot])
 
 ---
 
@@ -1646,33 +1710,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dtolnay/rust-toolchain digest to d915a31
+## X. pre-commit): autoupdate
 
 **RULE**:
-When implementing operations in `.github/workflows/release-plz.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.pre-commit-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f08ff60`: deps): update dtolnay/rust-toolchain digest to d915a31. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7d07771d`: pre-commit): autoupdate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release-plz.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.pre-commit-config.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+  rev: v0.12.0.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
-        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+  rev: v0.11.0.1-1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f08ff60` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7d07771d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

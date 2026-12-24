@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `38b15d8c`  
+> **Source Version**: `959ad281`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T06:04:18.429Z  
+> **Timestamp**: 2026-12-24T22:13:26.556Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T06:04:18.422Z  
+> **Harvest Timestamp**: 2026-12-24T22:13:26.549Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -489,7 +489,7 @@ export default TaskQueue;
  */
 
 import React, { useEffect, useState, useContext } from 'react';
-import { get, keys, last } from 'lodash';
+import { get, has, keys, last } from 'lodash';
 import moment from 'moment';
 import { formatTimeInTimezone } from '../utils/TimezoneUtils';
 import { useTimezone } from '../contexts/TimezoneContext';
@@ -582,7 +582,27 @@ const TaskQueueTable = (props) => {
 
   const handleScheduleNow = async () => {
     const res = await PinotMethodUtils.scheduleTaskAction(tableName, taskType);
-    if (get(res, `${taskType}`, null) === null) {
+    const scheduledTasks = get(res, `${taskType}`, null);
+    // baseApi resolves HTTP errors with the error body ({code, error}), which has neither errors field
+    const isScheduleResponse = has(res, 'generationErrors') && has(res, 'schedulingErrors');
+    const hasErrors = !!get(res, 'generationErrors', null) || !!get(res, 'schedulingErrors', null);
+    // A task type that created no task is left out of the response; it is only an error if an error is reported
+    if (!isScheduleResponse) {
+      dispatch({
+        type: 'error',
+        message: (
+          <Box>
+            <Typography>
+              Could not schedule task
+            </Typography>
+            <Typography>
+              {get(res, 'error', 'Unknown error')}
+            </Typography>
+          </Box>
+        ),
+        show: true
+      });
+    } else if (hasErrors && !scheduledTasks) {
       dispatch({
         type: 'error',
         message: (
@@ -600,7 +620,7 @@ const TaskQueueTable = (props) => {
         ),
         show: true
       });
-    } else if (get(res, `${taskType}`, null) === '') {
+    } else if (!scheduledTasks) {
       dispatch({
         type: 'success',
         message: `No task to schedule`,
@@ -609,7 +629,7 @@ const TaskQueueTable = (props) => {
     } else {
       dispatch({
         type: 'success',
-        message: `${get(res, `${taskType}`, null)} scheduled successfully`,
+        message: `${scheduledTasks} scheduled successfully`,
         show: true
       });
     }
@@ -1972,13 +1992,11 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20629** (2026-12-19): **Use UTF-8 for byte reads of OPEN_STRUCT keys planned as strings**
-  *Symptoms*: Follow-up to [#20605](https://github.com/apache/pinot/pull/20605#discussion_r4983821429). Missing keys now return `6e756c6c` (UTF-8 `null`) on both INT and STRING segments. All 50 focused tests passed.  ## How to reproduce With null handling off, run `SELECT bytesToHex(v['k']) FROM d` in MSE on two segments starting with `{"k":22}` and `{"k":"test"}`. Add `{"other":1}` to both. Before the fix, only the INT segment returned empty bytes for that row.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20629?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `0%` with `4 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 32.21%. Comparing base ([`7adbd0b`](https://app.codecov.io/gh/apache/pinot/commit/7adbd0b856018433fa26d6901e33da9456e4b169?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`8abd783`](https://app.codecov.io/gh/apache/pinot/commit/8abd78368aef1b43967e2de2c373453ffdcff810?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)).  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20629?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign
+- **Issue #20669** (2026-12-24): **Count all segments of a multi-segment data manager in numSegmentsQueried**
+  *Symptoms*: ## Problem A `SegmentDataManager` can hold several segments under one name. The server expands it to its segments before it prunes and processes them. `numSegmentsQueried` counts the data manager as one segment. `numSegmentsPrunedByServer` and `numSegmentsProcessed` count each of its segments. Thus a query can report more pruned segments than queried segments.  ## Change - Add `SegmentDataManager#getNumReportableSegments()`, the size of `getReportableSegments()`. The default is 1. - `numSegmentsQueried` is the sum of this number for the acquired data managers. - No data manager in Pinot overrides the method, so the stats of current tables do not change. A `DuoSegmentDataManager` still counts as 1, because it holds two copies of one segment.  This PR continues the draft #18695. The first commit is from that PR.  ## Testing New unit test in `SingleTableExecutionInfoTest`. The current test still checks that a duo counts as 1.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #20628** (2026-12-19): **Keep text index doc ids aligned when Lucene rejects a document**
-  *Symptoms*: ## Summary  A text index takes the next doc id for each document it is given, and its readers map every Lucene document back to that doc id. A document Lucene rejects for a term over its 32,766-byte limit has no live document in the index, which broke three things: - The searchable count of `RealtimeLuceneTextIndex` is its searcher's `maxDoc()`. Depending on its internal state, Lucene keeps a rejected document as a deleted one or not at all, and each one it does not keep left the count one short, so `TEXT_MATCH` and its negation left out that many of the newest documents of a consuming segment. - The consuming segment keeps such a row, but sealing it rebuilds the index from the row's value and fails on it again, so the segment cannot commit. An offline build, or adding the index on reload, fails the same way. - A failed add to the multi-column text index escaped `MutableSegmentImpl.index()`, so the row was dropped while the index had already taken its doc id. Every later row of the index was one doc id ahead of the segment, and `TEXT_MATCH` returned the wrong rows.  ### Change - `LuceneTextIndexCreator` and `MultiColumnLuceneTextIndexCreator` take the doc id before they build the document and, when Lucene rejects it for a term over the limit, add a document that holds only the doc id and no text in its place. Lucene reports that rejection as an `IllegalArgumentException` caused by `BytesRefHash.MaxBytesLengthExceededException`. Any other failure to add a document is rethrown 
+- **Issue #20657** (2026-12-24): **Apply the epoch format size to the segment start and end time**
+  *Symptoms*: ## Summary  A segment with an epoch time format of size other than 1, for example `5:MINUTES:EPOCH`, gets a wrong time interval. This PR applies the size when `BaseSegmentCreator` writes the start and end time. [#6240](https://github.com/apache/pinot/issues/6240) describes the problem. That issue is closed, but the problem still occurs on master.  ## Problem  The segment metadata has a start time, an end time and a time unit. It has no field for the format size. `BaseSegmentCreator` copied the column values and ignored the size:  | | Stored start time | Read as | |---|---|---| | Before | `4996308` minutes | 1979 | | After | `4996308 * 5 = 24981540` minutes | 2017 |  Three components read this interval:  - `TimeSegmentPruner` converts the query literal with the size. The literal and the interval do not agree, and the pruner removes segments that have matching rows. - Retention reads the end time. A segment with an end time that is too old can be deleted too early. - `TimeBoundaryManager` uses the end time to calculate the time boundary of a hybrid table.  ## Change  `BaseSegmentCreator` multiplies the minimum and maximum values by `DateTimeFormatSpec.getColumnSize()`. The metadata fields do not change, so older brokers and controllers read the new segments correctly. If the size is 1, the metadata is the same as before.  The multiplication uses `Math.multiplyExact`. An overflow follows the existing error path for time metadata.  ## Upgrade notes  - **Existing segments keep the
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1995,153 +2013,496 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6279c864` (2026-12-22)
-**Commit Message**: Build each request of a hybrid leaf stage on its own copy of the leaf query (#20619)
+### Incident Patch 1: `936056c3` (2026-12-23)
+**Commit Message**: Require all replicas to agree on valid docs in upsert compaction tasks (#20658)
 
-**File**: `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java` (modified, +8/-4)
+* Require all replicas to agree on valid docs in upsert compaction tasks
+
+Remove the UNSAFE and MOST_VALID_DOCS consensus modes and the EXECUTOR_ONLY
+validation mode. When replicas differ, they can remove rows that are still valid
+on another replica. EQUAL is now the only behavior. Table configs that still set
+a removed value stay valid: the task generators log a WARN and ignore it.
+
+Emit the UpsertCompactMergeSegmentsSkipped meter again for each segment that
+UpsertCompactMergeTask skips at the replica check. #17696 removed the only call.
+
+* Keep EXECUTOR_ONLY for scheduling and check every assigned server on delete
+
+Bring back validDocIdsValidationMode. EXECUTOR_ONLY lets the generator schedule
+a segment from one healthy replica, and the executor then checks the replicas.
+
+The generator deletes segments without valid docs by itself and no executor
+checks that. So a delete now needs all replicas to agree in both validation
+modes, and every server assigned in the ideal state must respond. A segment is
+kept while one of its servers is down.
+
+* Meter every failed replica check in upsert compaction task ge
+
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/metrics/ControllerMeter.java` (modified, +1/-1)
 ```diff
-@@ -153,6 +153,11 @@ private static void constructPinotQueryPlan(ServerPlanRequestContext serverConte
-   }
- 
-   /// Entry point to construct a list of [InstanceRequest]s for executing leaf-stage v1 runner.
-+  ///
-+  /// Each request is compiled on its own deep copy of the given [PinotQuery], so the given query does not change. The
-+  /// compilation adds the table type and the request's side of the time boundary to the query. A caller can build the
-+  /// requests from the same query again, and a query that kept them would get the boundary twice: the OFFLINE request
-+  /// of a hybrid table would then hold both sides of it and match no row.
-   public static List<InstanceRequest> constructServerQueryRequests(OpChainExecutionContext executionContext,
-       PinotQuery pinotQuery, InstanceDataManager instanceDataManager) {
-     StageMetadata stageMetadata = executionContext.getStageMetadata();
-@@ -163,19 +168,18 @@ public static List<InstanceRequest> constructServerQueryRequests(OpChainExecutio
-     int numRequests = tableSegmentsMap.size();
-     if (numRequests == 1) {
-       Map.Entry<String, SegmentsToQuery> entry = tableSegmentsMap.entrySet().iterator().next();
--      return List.of(compileInstanceRequest(executionContext, pinotQuery, timeBoundary,
-+      return List.of(compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary,
-           TableType.valueOf(entry.getKey()), rawTableName, entry.getValue(), instanceDataManager));
-     } else {
-       assert numRequests == 2;
-       SegmentsToQuery offlineSegments = tableSegmentsMap.get(TableType.OFFLINE.name());
-       SegmentsToQuery realtimeSegments = tableSegmentsMap.get(TableType.REALTIME.name());
-       assert offlineSegments != null && realtimeSegments != null;
--      // NOTE: Make a deep copy of PinotQuery for OFFLINE request.
-       return List.of(
-           compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary, TableType.OFFLINE,
-               rawTableName, offlineSegments, instanceDataManager),
--          compileInstanceRequest(executionContext, pinotQuery, timeBoundary, TableType.REALTIME, rawTableName,
--              realtimeSegments, instanceDataManager));
-+          compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary, TableType.REALTIME,
-+              rawTableName, realtimeSegments, instanceDataManager));
-     }
-   }
- 
+@@ -89,7 +89,7 @@ public enum ControllerMeter implements AbstractMetrics.Meter {
+   // Page cache warmup metrics
+   PAGE_CACHE_WARMUP_REQUESTS("pageCacheWarmupRequests", true),
+   PAGE_CACHE_WARMUP_REQUEST_ERRORS("pageCacheWarmupRequestErrors", true),
+-  // Upsert compact merge task metrics
++  // Segments whose replicas fail the validDocIds consensus in the generator of any upsert compaction task
+   UPSERT_COMPACT_MERGE_SEGMENT_SKIPPED_CONSENSUS_FAILURE("UpsertCompactMergeSegmentsSkipped", false),
+   // Query workload propagation metrics
+   QUERY_WORKLOAD_PROPAGATION_COUNT("count", true),
 ```
 
-**File**: `pinot-query-runtime/src/test/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtilsTest.java` (modified, +92/-1)
+**File**: `pinot-core/src/main/java/org/apache/pinot/core/common/MinionConstants.java` (modified, +8/-14)
 ```diff
-@@ -18,16 +18,34 @@
-  */
- package org.apache.pinot.query.runtime.plan.server;
+@@ -84,14 +84,9 @@ private MinionConstants() {
+   /// Segment download thread pool size to be set at task level.
+   public static final String SEGMENT_DOWNLOAD_PARALLELISM = "segmentDownloadParallelism";
  
-+import java.util.HashMap;
+-  /// Valid doc ids consensus mode enforced by both the task generators (pre-scheduling) and the executors.
+-  public enum ValidDocIdsConsensusMode {
+-    UNSAFE, EQUAL, MOST_VALID_DOCS
+-  }
+-
+-  /// Where validDocIds consensus is enforced. STRICT (default) runs the checks in both the task generator
+-  /// (pre-scheduling) and the executor; EXECUTOR_ONLY skips the generator-side checks and leaves the executor as the
+-  /// sole gate.
++  /// Where all replicas must agree on the valid docs before a segment is compacted or merged. STRICT (default) checks
++  /// in both the task generator (pre-scheduling) and the executor; EXECUTOR_ONLY leaves the executor as the sole gate.
++  /// Segments are deleted by the generator, so a delete always needs every assigned replica to agree.
+   public enum ValidDocIdsValidationMode {
+     STRICT, EXECUTOR_ONLY
+   }
+@@ -243,14 +238,13 @@ public static class UpsertCompactionTask {
+     /// number of segments to query in one batch to fetch valid doc id metadata, by default 500
+     public static final String NUM_SEGMENTS_BATCH_PER_SERVER_REQUEST = "numSegmentsBatchPerServerRequest";
+ 
+-    /// Valid doc ids consensus mode used by both the task generators (pre-scheduling) and the executors. UNSAFE =
+-    /// first server with matching CRC and GOOD status; EQUAL (default) = all replicas must agree; MOST_VALID_DOCS =
+-    /// the replica with the most valid docs. Shared by UpsertCompactionTask and UpsertCompactMergeTask.
++    /// No longer supported: a segment is only compacted, merged or deleted when all its replicas agree on the valid
++    /// docs. The key is kept to warn about table configs that still set it.
++    @Deprecated
+     public static final String VALID_DOC_IDS_CONSENSUS_MODE_KEY = "validDocIdsConsensusMode";
+-    public static final String DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE = "EQUAL";
+ 
+-    /// Whether the consensus checks also run in the generator. STRICT (default) = generator + executor;
+-    /// EXECUTOR_ONLY = executor only. Shared by UpsertCompactionTask and UpsertCompactMergeTask.
++    /// Whether the replica checks also run in the generator before it schedules a segment. STRICT (default) = generator
++    /// + executor; EXECUTOR_ONLY = executor only. Shared by UpsertCompactionTask and UpsertCompactMergeTask.
+     public static final String VALID_DOC_IDS_VALIDATION_MODE_KEY = "validDocIdsValidationMode";
+     public static final String DEFAULT_VALID_DOC_IDS_VALIDATION_MODE = "STRICT";
+   }
+```
+
+**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/MinionTaskUtils.java` (modified, +92/-147)
+```diff
+@@ -28,18 +28,24 @@
+ import java.util.HashMap;
  import java.util.List;
  import java.util.Map;
-+import org.apache.pinot.common.request.Expression;
-+import org.apache.pinot.common.request.InstanceRequest;
-+import org.apache.pinot.common.request.PinotQuery;
-+import org.apache.pinot.core.data.manager.InstanceDataManager;
-+import org.apache.pinot.core.routing.SegmentsToQuery;
-+import org.apache.pinot.query.mailbox.MailboxService;
-+import org.apache.pinot.query.planner.physical.DispatchablePlanFragment;
-+import org.apache.pinot.query.routing.StageMetadata;
- import org.apache.pinot.query.routing.WorkerMetadata;
-+import org.apache.pinot.query.runtime.plan.OpChainExecutionContext;
-+import org.apache.pinot.spi.config.table.TableType;
-+import org.apache.pinot.sql.parsers.CalciteSqlParser;
-+import org.testng.annotations.DataProvider;
- import org.testng.annotations.Test;
++import java.util.Set;
+ import java.util.TimeZone;
+ import java.util.concurrent.TimeUnit;
++import java.util.function.Consumer;
++import java.util.stream.Collectors;
+ import javax.annotation.Nullable;
+ import javax.ws.rs.NotFoundException;
+ import org.apache.commons.collections4.CollectionUtils;
+ import org.apache.commons.lang3.StringUtils;
+ import org.apache.helix.HelixAdmin;
+ import org.apache.helix.model.ExternalView;
++import org.apache.helix.model.IdealState;
+ import org.apache.helix.model.InstanceConfig;
+ import org.apache.pinot.common.auth.AuthProviderUtils;
+ import org.apache.pinot.common.auth.NullAuthProvider;
+ import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
++import org.apache.pinot.common.metrics.ControllerMeter;
++import org.apache.pinot.common.metrics.ControllerMetrics;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsBitmapResponse;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsMetadataInfo;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsType;
+@@ -76,12 +82,16 @@
+ public class MinionTaskUtils {
+   private static final Logger LOGGER = LoggerFactory.getLogger(MinionTaskUtils.class);
  
-+import static org.mockito.Mockito.mock;
-+import static org.mockito.Mockito.when;
- import static org.testng.Assert.assertEquals;
- 
- 
--/// Verifies request ID allocation for leaf workers sharing a server.
-+/// Verifies how the leaf stage builds its server requests: the request ID allocation for leaf workers sharing a
-+/// server, and the requests of a hybrid table.
- public class ServerPlanRequestUtilsTest {
-+  private static final String LEAF_QUERY = "SELECT col FROM testTable WHERE col > 5";
-+
-   @Test
-   public void testLeafRequestIdsPreserveTableTypeAndSeparateLocalWorkers() {
-     var workers = List.of(new WorkerMetadata(11, Map.of()), new WorkerMetadata(37, Map.of()));
-@@ -38,4 +56,77 @@ public void testLeafRequestIdsPreserveTableTypeAndSeparateLocalWorkers() {
-       assertEquals(ServerPlanRequestUtils.localLeafRequestId(base, 37, List.of(workers.get(1))), base);
+-  /// Parses the validDocIdsConsensusMode config string. Blank/null defaults to `EQUAL`.
+-  public static MinionConstants.ValidDocIdsConsensusMode parseValidDocIdsConsensusMode(String value) {
+-    if (StringUtils.isBlank(value)) {
+-      return MinionConstants.ValidDocIdsConsensusMode.EQUAL;
++  /// Warns when the task configs still set the removed consensus mode to a value other than `EQUAL`.
++  @SuppressWarnings("deprecation") // Reads the removed key only to warn about it
++  public static void warnOnIgnoredConsensusMode(String tableNameWithType, String taskType,
++      Map<String, String> taskConfigs) {
++    String consensusMode = taskConfigs.get(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY);
++    if (StringUtils.isNotBlank(consensusMode) && !consensusMode.trim().equalsIgnoreCase("EQUAL")) {
++      LOGGER.warn("Ignoring {}: {} for table: {}, task type: {}. All replicas must agree on the valid docs",
++          MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY, consensusMode, tableNameWithType,
++          taskType);
      }
+-    return MinionConstants.ValidDocIdsConsensusMode.valueOf(value.toUpperCase().trim());
    }
-+
-+  /// A server that has both table types of a hybrid table gets one request per table type, and each request holds
-+  /// only its side of the time boundary. Requests built again from the same query must be the same: with the
-+  /// REALTIME side left on the given query, the next OFFLINE request would hold both sides and match no row.
-+  @Test
-+  public void testHybridTableRequestsCanBeBuiltAgainFromTheSameQuery() {
-+    OpChainExecutionContext context = hybridTableContext(TableType.OFFLINE, TableType.REALTIME);
-+    InstanceDataManager instanceDataManager = mock(InstanceDataManager.class);
-+    PinotQuery pinotQuery = CalciteSqlParser.compileToPinotQuery(LEAF_QUERY);
-+    PinotQuery givenQuery = new PinotQuery(pinotQuery);
-+
-+    Expression offlineFilter = CalciteSqlParser.compileToExpression("col > 5 AND ts <= '100'");
-+    Expression realtimeFilter = CalciteSqlParser.compileToExpression("col > 5 AND ts > '100'");
-+    for (int i = 0; i < 2; i++) {
-+      List<InstanceRequest> requests =
-+          ServerPlanRequestUtils.constructServerQueryRequests(context, pinotQuery, instanceDataManager);
-+      assertEquals(requests.size(), 2);
-+      PinotQuery offlineQuery = requests.get(0).getQuery().getPinotQuery();
-+      assertEquals(offlineQuery.getDataSource().getTableName(), "testTable_OFFLINE");
-+      assertEquals(offlineQuery.getFilterExpression(), offlineFilter);
-+      PinotQuery realtimeQuery = requests.get(1).getQuery().getPinotQuery();
-+      assertEquals(realtimeQuery.getDataSource().getTableName(), "testTable_REALTIME");
-+      assertEquals(realtimeQuery.getFilterExpression(), realtimeFilter);
-+      assertEquals(pinotQuery, givenQuery);
-+    }
-+  }
-+
-+  /// A server that has only one table type of a hybrid table gets one request, with that side of the time boundary.
-+  /// The given query must stay as it was here too, so a request built from it again gets the boundary only once.
-+  @Test(dataProvider = "tableTypes")
-+  public void testSingleTableTypeRequestCanBeBuiltAgainFromTheSameQuery(TableType tableType, String timeFilter) {
-+    OpChainExecutionContext context = hybridTableContext(tableType);
-+    InstanceDataManager instanceDataManager = mock(InstanceDataManager.class);
-+    PinotQuery pinotQuery = CalciteSqlParser.compileToPinotQuery(LEAF_QUERY);
-+    PinotQuery givenQuery = new PinotQuery(pinotQuery);
-+
-+    Expression filter = CalciteSqlParser.compileToExpression("col > 5 AND " + timeFilter);
-+    for (int i = 0; i < 2; i++) {
-+      List<InstanceRequest> requests =
-+          ServerPlanRequestUtils.constructServerQueryRequests(context, pinotQuery, instanceDataManager);
-+      assertEquals(requests.size(), 1);
-+      PinotQuery query = requests.get(0).getQuery().getPinotQuery();
-+      assertEquals(query.getDataSource().getTableName(), "testTable_" + tableType);
-+      assertEquals(query.getFilterExpression(), filter);
-+      assertEquals(pinotQuery, givenQuery);
-+    }
-+  }
-+
-+  @DataProvider(name = "tableTypes")
-+  public Object[][] tableTypes() {
-+    return new Object[][]{{TableType.OFFLINE, "ts <= '100'"}, {TableType.REALTIME, "ts > '100'"}};
-+  }
-+
-+  /// Returns the context of a leaf worke
+ 
+   /// Parses the validDocIdsValidationMode config string. Blank/null defaults to `STRICT`.
+@@ -92,16 +102,6 @@ public static MinionConstants.ValidDocIdsValidationMode parseValidDocIdsValidati
+     return MinionConstants.ValidDocIdsValidationMode.valueOf(value.toUpperCase().trim());
+   }
+ 
+-  /// Resolves the consensus mode the generator should apply, given the configured consensus mode and validation
+-  /// mode. EXECUTOR_ONLY downgrades the generator to UNSAFE (lenient pick, no bitmaps, no cross-replica enforcement)
+-  /// so the executor stays the sole gate; STRICT keeps the configured mode.
+-  public static MinionConstants.ValidDocIdsConsensusMode resolveGeneratorConsensusMode(
+-      MinionConstants.ValidDocIdsConsensusMode consensusMode,
+-      MinionConstants.ValidDocIdsValidationMode validationMode) {
+-    return validationMode == MinionConstants.ValidDocIdsValidationMode.EXECUTOR_ONLY
+-        ? MinionConstants.ValidDocIdsConsensusMode.UNSAFE : consensusMode;
+-  }
+-
+   private static final String DEFAULT_DIR_PATH_TERMINATOR = "/";
+ 
+   public static final String DATETIME_PATTERN = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'";
+@@ -327,22 +327,15 @@ public static boolean extractMinionAllowDownloadFromServer(TableConfig tableConf
+     return defaultValue;
+   }
+ 
+-  /// Returns the validDocIds bitmap for the segment, resolved across the servers hosting it. A server contributes
+-  /// its bitmap only when its CRC matches `expectedCrc`, or - when segment CRCs differ - when `expectedDataCrc`
+-  /// matches (see [#crcMatches]). A negative `expectedDataCrc` means the data CRC is unavailable and cannot
+-  /// resolve a mismatch. `comparisonModeStr` selects the resolution mode:
+-  /// - `UNSAFE`: first usable bitmap; failing / mismatched / non-READY servers are skipped.
+-  /// - `EQUAL` (default): the bitmap every server agrees on.
+-  /// - `MOST_VALID_DOCS`: the bitmap with the highest valid-doc count.
++  /// Returns the validDocIds bitmap that every server hosting the segment agrees on. A server's CRC must match
++  /// `expectedCrc`, or - when segment CRCs differ - its data CRC must match `expectedDataCrc` (see [#crcMatches]). A
++  /// negative `expectedDataCrc` means the data CRC is unavailable and cannot resolve a mismatch.
+   ///
+-  /// Returns null if no server produced a usable bitmap. Non-`UNSAFE` modes throw instead of skipping:
+-  /// [NotFoundException] when a server has no validDocIds (e.g. snapshot not yet written); [IllegalStateException]
+-  /// for other fetch failures, CRC mismatches, non-GOOD status, or `EQ
+```
+
+**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/upsertcompaction/UpsertCompactionTaskExecutor.java` (modified, +1/-16)
+```diff
+@@ -75,24 +75,9 @@ protected SegmentConversionResult convert(PinotTaskConfig pinotTaskConfig, File
+       throw new IllegalStateException(message);
+     }
+ 
+-    // Executor-only: read comparison mode string from task config (no auth resolution or URL hits).
+-    Map<String, String> taskConfigs =
+-        tableConfig.getTaskConfig() != null ? tableConfig.getTaskConfig().getConfigsForTaskType(taskType) : null;
+-    String consensusMode = taskConfigs != null
+-        ? taskConfigs.getOrDefault(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY,
+-            MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE)
+-        : MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE;
+     RoaringBitmap validDocIds =
+         MinionTaskUtils.getValidDocIdFromServerMatchingCrc(tableNameWithType, segmentName, validDocIdsTypeStr,
+-            MINION_CONTEXT, originalSegmentCrcFromTaskGenerator, segmentMetadata.getDataCrc(), consensusMode);
+-    if (validDocIds == null) {
+-      // no valid crc match found or no validDocIds obtained from all servers
+-      // error out the task instead of silently failing so that we can track it via task-error metrics
+-      String message = "No validDocIds found from all servers. They either failed to download or did not match crc from"
+-          + " segment copy obtained from deepstore / servers. Expected crc: " + originalSegmentCrcFromTaskGenerator;
+-      LOGGER.error(message);
+-      throw new IllegalStateException(message);
+-    }
++            MINION_CONTEXT, originalSegmentCrcFromTaskGenerator, segmentMetadata.getDataCrc());
+     if (validDocIds.isEmpty()) {
+       // prevents empty segment generation
+       LOGGER.info("validDocIds is empty, skip the task. Table: {}, segment: {}", tableNameWithType, segmentName);
+```
+
+**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/upsertcompaction/UpsertCompactionTaskGenerator.java` (modified, +22/-20)
+```diff
+@@ -32,6 +32,8 @@
+ import org.apache.helix.task.TaskState;
+ import org.apache.pinot.common.exception.InvalidConfigException;
+ import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
++import org.apache.pinot.common.metrics.ControllerMeter;
++import org.apache.pinot.common.metrics.ControllerMetrics;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsMetadataInfo;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsType;
+ import org.apache.pinot.controller.helix.core.PinotHelixResourceManager;
+@@ -145,15 +147,7 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
+       ValidDocIdsType validDocIdsType = MinionTaskUtils.getValidDocIdsType(tableConfig.getUpsertConfig(), taskConfigs,
+           UpsertCompactionTask.VALID_DOC_IDS_TYPE);
+ 
+-      // Validate replicas before scheduling, matching the executor's checks, so inconsistent segments are never
+-      // scheduled. With EXECUTOR_ONLY the generator skips these checks (the executor stays the gate).
+-      MinionConstants.ValidDocIdsConsensusMode consensusMode = MinionTaskUtils.resolveGeneratorConsensusMode(
+-          MinionTaskUtils.parseValidDocIdsConsensusMode(
+-              taskConfigs.getOrDefault(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY,
+-                  MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE)),
+-          MinionTaskUtils.parseValidDocIdsValidationMode(
+-              taskConfigs.getOrDefault(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_VALIDATION_MODE_KEY,
+-                  MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_VALIDATION_MODE)));
++      MinionTaskUtils.warnOnIgnoredConsensusMode(tableNameWithType, taskType, taskConfigs);
+ 
+       // Number of segments to query per server request. If a table has a lot of segments, then we might send a
+       // huge payload to pinot-server in request. Batching the requests will help in reducing the payload size.
+@@ -171,21 +165,25 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
+           completedSegments.stream().collect(Collectors.toMap(SegmentZKMetadata::getSegmentName, Function.identity()));
+ 
+       SegmentSelectionResult segmentSelectionResult =
+-          processValidDocIdsMetadata(taskConfigs, completedSegmentsMap, validDocIdsMetadataList,
+-              validDocIdsMetadataResult.getSegmentToExpectedReplicaCount(), consensusMode);
++          processValidDocIdsMetadata(tableNameWithType, taskConfigs, completedSegmentsMap, validDocIdsMetadataList,
++              validDocIdsMetadataResult.getSegmentToExpectedReplicaCount(),
++              _clusterInfoAccessor.getControllerMetrics());
+       int skippedSegmentsCount = validDocIdsMetadataList.size()
+               - segmentSelectionResult.getSegmentsForCompaction().size()
+               - segmentSelectionResult.getSegmentsForDeletion().size();
+       LOGGER.info("Selected {} segments for compaction, {} segments for deletion and skipped {} segments for table: {}",
+           segmentSelectionResult.getSegmentsForCompaction().size(),
+               segmentSelectionResult.getSegmentsForDeletion().size(), skippedSegmentsCount, tableNameWithType);
+ 
+-      if (!segmentSelectionResult.getSegmentsForDeletion().isEmpty()) {
+-        pinotHelixResourceManager.deleteSegments(tableNameWithType, segmentSelectionResult.getSegmentsForDeletion(),
+-            "0d");
++      List<String> segmentsToDelete =
++          MinionTaskUtils.getSegmentsToDelete(tableNameWithType, segmentSelectionResult.getSegmentsForDeletion(),
++              validDocIdsMetadataList, _clusterInfoAccessor.getIdealState(tableNameWithType),
++              _clusterInfoAccessor.getControllerMetrics());
++      if (!segmentsToDelete.isEmpty()) {
++        pinotHelixResourceManager.deleteSegments(tableNameWithType, segmentsToDelete, "0d");
+         LOGGER.info(
+             "Deleted segments containing only invalid records for table: {}, number of segments to be deleted: {}",
+-            tableNameWithType, segmentSelectionResult.getSegmentsForDeletion());
++            tableNameWithType, segmentsToDelete);
+       }
+ 
+       int numTasks = 0;
+@@ -217,16 +215,18 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
+   }
+ 
+   @VisibleForTesting
+-  public static SegmentSelectionResult processValidDocIdsMetadata(Map<String, String> taskConfigs,
+-      Map<String, SegmentZKMetadata> completedSegmentsMap,
++  public static SegmentSelectionResult processValidDocIdsMetadata(String tableNameWithType,
++      Map<String, String> taskConfigs, Map<String, SegmentZKMetadata> completedSegmentsMap,
+       Map<String, List<ValidDocIdsMetadataInfo>> validDocIdsMetadataInfoMap,
+-      Map<String, Integer> segmentToReplicaCount, MinionConstants.ValidDocIdsConsensusMode consensusMode) {
++      Map<String, Integer> segmentToReplicaCount, ControllerMetrics controllerMetrics) {
+     double invalidRecordsThresholdPercent = Double.parseDoub
+```
+
+**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/upsertcompactmerge/UpsertCompactMergeTaskExecutor.java` (modified, +1/-18)
+```diff
+@@ -107,26 +107,9 @@ protected List<SegmentConversionResult> convert(PinotTaskConfig pinotTaskConfig,
+             .collect(Collectors.toList());
+     validateCRCForInputSegments(segmentMetadataList, originalSegmentCrcFromTaskGenerator);
+ 
+-    // Executor-only: read comparison mode string from task config (no auth resolution or URL hits).
+-    Map<String, String> taskConfigs =
+-        tableConfig.getTaskConfig() != null ? tableConfig.getTaskConfig().getConfigsForTaskType(taskType) : null;
+-    String consensusMode = taskConfigs != null ? taskConfigs.getOrDefault(
+-        MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY,
+-        MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE)
+-        : MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE;
+-
+     List<RecordReader> recordReaders = segmentMetadataList.stream().map(x -> {
+       RoaringBitmap validDocIds = MinionTaskUtils.getValidDocIdFromServerMatchingCrc(tableNameWithType, x.getName(),
+-          ValidDocIdsType.SNAPSHOT.name(), MINION_CONTEXT, x.getCrc(), x.getDataCrc(), consensusMode);
+-      if (validDocIds == null) {
+-        // no valid crc match found or no validDocIds obtained from all servers
+-        // error out the task instead of silently failing so that we can track it via task-error metrics
+-        String message = "No validDocIds found from all servers for segment: " + x.getName()
+-            + ". They either failed to download or did not match crc from segment copy obtained from "
+-            + "deepstore/servers. Expected crc: " + x.getCrc();
+-        LOGGER.error(message);
+-        throw new IllegalStateException(message);
+-      }
++          ValidDocIdsType.SNAPSHOT.name(), MINION_CONTEXT, x.getCrc(), x.getDataCrc());
+       return new CompactedPinotSegmentRecordReader(validDocIds);
+     }).collect(Collectors.toList());
+     List<RecordReaderFileConfig> recordReaderFileConfigs = new ArrayList<>(recordReaders.size());
+```
+
+**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/upsertcompactmerge/UpsertCompactMergeTaskGenerator.java` (modified, +19/-19)
+```diff
+@@ -34,6 +34,7 @@
+ import org.apache.helix.task.TaskState;
+ import org.apache.pinot.common.exception.InvalidConfigException;
+ import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
++import org.apache.pinot.common.metrics.ControllerMeter;
+ import org.apache.pinot.common.metrics.ControllerMetrics;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsMetadataInfo;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsType;
+@@ -178,15 +179,7 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
+           new ServerSegmentMetadataReader(_clusterInfoAccessor.getExecutor(),
+               _clusterInfoAccessor.getConnectionManager());
+ 
+-      // Reuse the compaction task's consensus-mode and validation-mode config so both tasks behave the same. With
+-      // EXECUTOR_ONLY the generator skips these checks (the executor stays the gate).
+-      MinionConstants.ValidDocIdsConsensusMode consensusMode = MinionTaskUtils.resolveGeneratorConsensusMode(
+-          MinionTaskUtils.parseValidDocIdsConsensusMode(
+-              taskConfigs.getOrDefault(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_CONSENSUS_MODE_KEY,
+-                  MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_CONSENSUS_MODE)),
+-          MinionTaskUtils.parseValidDocIdsValidationMode(
+-              taskConfigs.getOrDefault(MinionConstants.UpsertCompactionTask.VALID_DOC_IDS_VALIDATION_MODE_KEY,
+-                  MinionConstants.UpsertCompactionTask.DEFAULT_VALID_DOC_IDS_VALIDATION_MODE)));
++      MinionTaskUtils.warnOnIgnoredConsensusMode(tableNameWithType, taskType, taskConfigs);
+ 
+       // Number of segments to query per server request. If a table has a lot of segments, then we might send a
+       // huge payload to pinot-server in request. Batching the requests will help in reducing the payload size.
+@@ -207,15 +200,18 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
+ 
+       SegmentSelectionResult segmentSelectionResult =
+           processValidDocIdsMetadata(tableNameWithType, taskConfigs, candidateSegmentsMap, validDocIdsMetadataList,
+-              alreadyMergedSegments, validDocIdsMetadataResult.getSegmentToExpectedReplicaCount(), consensusMode,
++              alreadyMergedSegments, validDocIdsMetadataResult.getSegmentToExpectedReplicaCount(),
+               _clusterInfoAccessor.getControllerMetrics());
+ 
+-      if (!segmentSelectionResult.getSegmentsForDeletion().isEmpty()) {
+-        pinotHelixResourceManager.deleteSegments(tableNameWithType, segmentSelectionResult.getSegmentsForDeletion(),
+-            "0d");
++      List<String> segmentsToDelete =
++          MinionTaskUtils.getSegmentsToDelete(tableNameWithType, segmentSelectionResult.getSegmentsForDeletion(),
++              validDocIdsMetadataList, _clusterInfoAccessor.getIdealState(tableNameWithType),
++              _clusterInfoAccessor.getControllerMetrics());
++      if (!segmentsToDelete.isEmpty()) {
++        pinotHelixResourceManager.deleteSegments(tableNameWithType, segmentsToDelete, "0d");
+         LOGGER.info(
+             "Deleted segments containing only invalid records for table: {}, number of segments to be deleted: {}",
+-            tableNameWithType, segmentSelectionResult.getSegmentsForDeletion());
++            tableNameWithType, segmentsToDelete);
+       }
+ 
+       int numTasks = 0;
+@@ -262,14 +258,14 @@ public List<PinotTaskConfig> generateTasks(List<TableConfig> tableConfigs) {
+   }
+ 
+   /// Determines which segments are eligible for deletion or compact-merge. For each segment, replicas are validated
+-  /// via `consensusMode` (CRC match, server health, validDocIds agreement); segments that fail are skipped.
++  /// (CRC match, server health, validDocIds agreement); segments that fail are metered, and skipped unless the mode is
++  /// EXECUTOR_ONLY.
+   /// Segments with zero valid docs are marked for deletion, the rest are grouped by partition for compaction.
+   @VisibleForTesting
+   public static SegmentSelectionResult processValidDocIdsMetadata(String tableNameWithType,
+       Map<String, String> taskConfigs, Map<String, SegmentZKMetadata> candidateSegmentsMap,
+       Map<String, List<ValidDocIdsMetadataInfo>> validDocIdsMetadataInfoMap, Set<String> alreadyMergedSegments,
+-      Map<String, Integer> segmentToReplicaCount, MinionConstants.ValidDocIdsConsensusMode consensusMode,
+-      ControllerMetrics controllerMetrics) {
++      Map<String, Integer> segmentToReplicaCount, ControllerMetrics controllerMetrics) {
+     Map<Integer, List<SegmentMergerMetadata>> segmentsEligibleForCompactMerge = new HashMap<>();
+     Set<String> segmentsForDeletion = new HashSet<>();
+ 
+@@ -286,6 +282,8 @@ public static SegmentSelectionResult processValidDocIdsMetadata(String tableName
+     long minNumSegments = Long.parseLong(
+         taskConfigs.getOrDefault(MinionConstants.UpsertCompactMergeTask.MIN_NUM_SEGMENTS_PER_TASK_KEY,
+             String.valueOf(MinionConstants.UpsertCompactMergeTask
+```
+
+**File**: `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/test/java/org/apache/pinot/plugin/minion/tasks/MinionTaskUtilsTest.java` (modified, +83/-191)
+```diff
+@@ -25,13 +25,18 @@
+ import java.util.Map;
+ import java.util.concurrent.TimeUnit;
+ import java.util.concurrent.atomic.AtomicInteger;
++import java.util.stream.Collectors;
+ import javax.ws.rs.NotFoundException;
+ import org.apache.helix.HelixAdmin;
+ import org.apache.helix.HelixManager;
+ import org.apache.helix.model.ExternalView;
++import org.apache.helix.model.IdealState;
+ import org.apache.helix.model.InstanceConfig;
+ import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
++import org.apache.pinot.common.metrics.ControllerMeter;
++import org.apache.pinot.common.metrics.ControllerMetrics;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsBitmapResponse;
++import org.apache.pinot.common.restlet.resources.ValidDocIdsMetadataInfo;
+ import org.apache.pinot.common.restlet.resources.ValidDocIdsType;
+ import org.apache.pinot.common.utils.RoaringBitmapUtils;
+ import org.apache.pinot.common.utils.ServiceStatus;
+@@ -62,11 +67,12 @@
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.mockConstruction;
++import static org.mockito.Mockito.times;
++import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+ import static org.testng.Assert.assertEquals;
+ import static org.testng.Assert.assertFalse;
+ import static org.testng.Assert.assertNotNull;
+-import static org.testng.Assert.assertNull;
+ import static org.testng.Assert.assertTrue;
+ import static org.testng.Assert.expectThrows;
+ 
+@@ -302,74 +308,6 @@ public void testGetValidDocIdsTypeValidationErrors() {
+         "'snapshot' must not be 'DISABLE' with validDocIdsType: SNAPSHOT_WITH_DELETE");
+   }
+ 
+-  @Test
+-  public void testParseValidDocIdsConsensusMode() {
+-    // Null or blank defaults to EQUAL
+-    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode(null),
+-        MinionConstants.ValidDocIdsConsensusMode.EQUAL);
+-    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode(""),
+-        MinionConstants.ValidDocIdsConsensusMode.EQUAL);
+-    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("   "),
+-        MinionConstants.ValidDocIdsConsensusMode.EQUAL);
+-
+-    // UNSAFE
+-    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("UNSAFE"),
+-        MinionConstants.ValidDocIdsConsensusMode.UNSAFE);
+-    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("unsafe"),
+-        MinionConstants.ValidDocIdsConsensusMode.UNSAFE);
+-
+-    // EQUAL
+-    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("EQUAL"),
+-        MinionConstants.ValidDocIdsConsensusMode.EQUAL);
+-    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("  EQUAL  "),
+-        MinionConstants.ValidDocIdsConsensusMode.EQUAL);
+-
+-    // MOST_VALID_DOCS
+-    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("MOST_VALID_DOCS"),
+-        MinionConstants.ValidDocIdsConsensusMode.MOST_VALID_DOCS);
+-    assertEquals(MinionTaskUtils.parseValidDocIdsConsensusMode("most_valid_docs"),
+-        MinionConstants.ValidDocIdsConsensusMode.MOST_VALID_DOCS);
+-
+-    // Invalid value throws
+-    expectThrows(IllegalArgumentException.class,
+-        () -> MinionTaskUtils.parseValidDocIdsConsensusMode("INVALID_MODE"));
+-  }
+-
+-  @Test
+-  public void testParseValidDocIdsValidationMode() {
+-    // Blank/null defaults to STRICT
+-    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode(null),
+-        MinionConstants.ValidDocIdsValidationMode.STRICT);
+-    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode(""),
+-        MinionConstants.ValidDocIdsValidationMode.STRICT);
+-    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode("  "),
+-        MinionConstants.ValidDocIdsValidationMode.STRICT);
+-
+-    // Case-insensitive parsing
+-    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode("STRICT"),
+-        MinionConstants.ValidDocIdsValidationMode.STRICT);
+-    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode("executor_only"),
+-        MinionConstants.ValidDocIdsValidationMode.EXECUTOR_ONLY);
+-    assertEquals(MinionTaskUtils.parseValidDocIdsValidationMode("  EXECUTOR_ONLY  "),
+-        MinionConstants.ValidDocIdsValidationMode.EXECUTOR_ONLY);
+-
+-    expectThrows(IllegalArgumentException.class,
+-        () -> MinionTaskUtils.parseValidDocIdsValidationMode("INVALID_MODE"));
+-  }
+-
+-  @Test
+-  public void testResolveGeneratorConsensusMode() {
+-    // EXECUTOR_ONLY downgrades the generator to UNSAFE regardless of the configured consensus mode.
+-    for (MinionConstants.ValidDocIdsConsensusMode mode : MinionConstants.ValidDocIdsConsensusMode.values()) {
+-      assertEquals(
+-          MinionTaskUtils.resolveGeneratorConsensusMode(mode, MinionConstants.ValidDocIdsValidationMode.EXECUTOR_ONLY),
+-          MinionConstants.ValidDocIdsConsensusMode.UNSAFE);
+-      // STRICT keeps the configured mode.
+-      assertEquals(
+-          MinionTaskUtils.resolveGeneratorConsensusMode(mode, MinionConstants.ValidDocIdsValidationMode.STRICT), mode);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20656** (2026-12-22): Bump org.roaringbitmap:RoaringBitmap from 1.6.32 to 1.7.0 (@dependabot[bot])
-- **PR #20655** (2026-12-22): Bump com.google.protobuf:protobuf-bom from 4.37.0 to 4.37.1 (@dependabot[bot])
-- **PR #20654** (2026-12-22): Bump software.amazon.awssdk:bom from 2.61.3 to 2.61.4 (@dependabot[bot])
-- **PR #20648** (2026-12-21): Bump com.google.cloud:libraries-bom from 26.96.0 to 26.97.0 (@dependabot[bot])
-- **PR #20644** (2026-12-21): Bump software.amazon.awssdk:bom from 2.61.0 to 2.61.3 (@dependabot[bot])
-- **PR #20642** (2026-12-21): Bump reactor-netty.version from 1.4.0 to 1.4.1 (@dependabot[bot])
+- **PR #20687** (2026-12-24): Bump axios from 1.21.0 to 1.22.0 in /pinot-controller/src/main/resources (@dependabot[bot])
+- **PR #20686** (2026-12-24): Bump org.roaringbitmap:RoaringBitmap from 1.7.0 to 1.7.1 (@dependabot[bot])
+- **PR #20685** (2026-12-24): Bump com.h2database:h2 from 2.5.252 to 2.6.260 (@dependabot[bot])
+- **PR #20673** (2026-12-23): Bump org.glassfish.tyrus.bundles:tyrus-standalone-client from 2.2.2 to 2.2.3 (@dependabot[bot])
+- **PR #20672** (2026-12-23): Bump org.apache.pulsar:pulsar-bom from 5.0.1 to 5.0.2 (@dependabot[bot])
+- **PR #20669** (2026-12-24): Count all segments of a multi-segment data manager in numSegmentsQueried (@9aman)
 
 ---
 
@@ -2161,38 +2522,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build each request of a hybrid leaf stage on its own copy of the leaf query
+## X. Require all replicas to agree on valid docs in upsert compaction tasks
 
 **RULE**:
-When implementing operations in `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-common/src/main/java/org/apache/pinot/common/metrics/ControllerMeter.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6279c864`: Build each request of a hybrid leaf stage on its own copy of the leaf query. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `936056c3`: Require all replicas to agree on valid docs in upsert compaction tasks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-common/src/main/java/org/apache/pinot/common/metrics/ControllerMeter.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  ///
-  /// Each request is compiled on its own deep copy of the given [PinotQuery], so the given query does not change. The
-  /// compilation adds the table type and the request's side of the time boundary to the query. A caller can build the
-  /// requests from the same query again, and a query that kept them would get the boundary twice: the OFFLINE request
-  /// of a hybrid table would then hold both sides of it and match no row.
-      return List.of(compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary,
-          compileInstanceRequest(executionContext, new PinotQuery(pinotQuery), timeBoundary, TableType.REALTIME,
-              rawTableName, realtimeSegments, instanceDataManager));
+  // Segments whose replicas fail the validDocIds consensus in the generator of any upsert compaction task
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      return List.of(compileInstanceRequest(executionContext, pinotQuery, timeBoundary,
-      // NOTE: Make a deep copy of PinotQuery for OFFLINE request.
-          compileInstanceRequest(executionContext, pinotQuery, timeBoundary, TableType.REALTIME, rawTableName,
-              realtimeSegments, instanceDataManager));
+  // Upsert compact merge task metrics
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6279c864` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `936056c3` are properly handled with clean fallback behavior.

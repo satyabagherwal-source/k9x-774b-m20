@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T21:57:30.513Z",
+  "last_updated": "2026-12-24T22:13:39.168Z",
   "directives": [
     {
       "id": "CD-001",
@@ -123697,25 +123697,25 @@
       "domain_letter": "F"
     },
     {
-      "id": "CD-7EE8",
+      "id": "CD-BHIG",
       "directive_title": "autoupdate",
       "source_repo": "topgrade-rs/topgrade",
-      "source_commit": "2ef9e08d",
-      "staged_file": "11_INBOX/candidate-directives/CD-7EE8-autoupdate.md",
+      "source_commit": "7d07771d",
+      "staged_file": "11_INBOX/candidate-directives/CD-BHIG-autoupdate.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-08",
+      "date_staged": "2026-12-24",
       "domain_letter": "G"
     },
     {
-      "id": "CD-7MKA",
+      "id": "CD-BW1N",
       "directive_title": "pre-commit): autoupdate",
       "source_repo": "topgrade-rs-topgrade-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-7MKA-pre-commit-autoupdate.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BW1N-pre-commit-autoupdate.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-08",
+      "date_staged": "2026-12-24",
       "domain_letter": "G"
     },
     {
@@ -187595,6 +187595,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-24",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-BZ6O",
+      "directive_title": "Start the docs drift workflow from main",
+      "source_repo": "mobilenativefoundation-store-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BZ6O-start-the-docs-drift-workflow-from-main.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-BNXT",
+      "directive_title": "update link to GitHub's Safe Harbor Policy",
+      "source_repo": "actions/actions-runner-controller",
+      "source_commit": "4bcb0fb5",
+      "staged_file": "11_INBOX/candidate-directives/CD-BNXT-update-link-to-github-s-safe-harbor-policy.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-BRSU",
+      "directive_title": "Require all replicas to agree on valid docs in upsert compaction tasks",
+      "source_repo": "apache/pinot",
+      "source_commit": "959ad281",
+      "staged_file": "11_INBOX/candidate-directives/CD-BRSU-require-all-replicas-to-agree-on-valid-docs-in-upsert-compaction-tasks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-42AF38",
+      "directive_title": "pre-commit): autoupdate",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "topgrade-rs-topgrade",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-42AF38-pre-commit-autoupdate.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-BD3C36",
+      "directive_title": "Start the docs drift workflow from main",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mobilenativefoundation-store",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BD3C36-start-the-docs-drift-workflow-from-main.md",
+      "staged_date": "2026-12-24"
     }
   ]
 }

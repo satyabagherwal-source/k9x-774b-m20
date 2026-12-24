@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T21:57:29.943Z",
+  "updated_at": "2026-12-24T22:13:38.444Z",
   "stats": {
-    "total_discovered": 22599,
-    "approved_pending_harvest": 21495,
+    "total_discovered": 22602,
+    "approved_pending_harvest": 21498,
     "harvested_count": 0,
     "rejected_count": 1104,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21434,
+      "COMMUNITY_AND_EXPERT": 21437,
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -489482,6 +489482,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
         "fileName": "volcengine-openviking-learnings.md"
+      }
+    },
+    "SRC-971B3BA03506": {
+      "id": "SRC-971B3BA03506",
+      "url": "https://github.com/MobileNativeFoundation/Store",
+      "title": "https://github.com/MobileNativeFoundation/Store",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T22:13:37.769Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+        "fileName": "mobilenativefoundation-store-learnings.md"
+      }
+    },
+    "SRC-76B66B605A1E": {
+      "id": "SRC-76B66B605A1E",
+      "url": "https://claude.ai/code/session_0176XRGPKrLQtuyug1Lg9bo5",
+      "title": "https://claude.ai/code/session_0176XRGPKrLQtuyug1Lg9bo5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T22:13:38.164Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+        "fileName": "mobilenativefoundation-store-learnings.md"
+      }
+    },
+    "SRC-2F5C09ED02A5": {
+      "id": "SRC-2F5C09ED02A5",
+      "url": "https://claude.ai/code/session_0176XRGNMqryNEcP7pMKZF4p",
+      "title": "https://claude.ai/code/session_0176XRGNMqryNEcP7pMKZF4p",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T22:13:38.444Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mobilenativefoundation-store-learnings.md",
+        "fileName": "mobilenativefoundation-store-learnings.md"
       }
     }
   }

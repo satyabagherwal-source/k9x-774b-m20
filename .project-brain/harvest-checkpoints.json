@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-24T21:56:51.276Z",
+  "last_updated": "2026-12-24T22:13:29.029Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -170,14 +170,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-d1-3b",
-      "content_hash": "6b8164617293f601d2636abf493d901afeda906f8441794ebcc79d175b611de1",
-      "verified_at": "2026-12-19T23:12:20.107Z",
+      "content_hash": "e053ced1a3e186a615f5d357f63708d1f812a7be3b41c5c5dfdce321cfe5a67c",
+      "verified_at": "2026-12-24T22:13:13.294Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T23:12:20.107Z"
+      "last_updated": "2026-12-24T22:13:13.294Z"
     },
     "Cactus-Compute/whistle": {
       "repository": "Cactus-Compute/whistle",
@@ -9981,14 +9981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actions-actions-runner-controller",
-      "content_hash": "3f121fe6e9dcca9a5cd52d0ad26bd0071a21ec58a496ca289e4a7fe5802095cc",
-      "verified_at": "2026-12-18T21:04:31.177Z",
+      "content_hash": "a0f94ef35508f124f01a5f01356c33694f513feaf1299d4857f8b145e25c4a2c",
+      "verified_at": "2026-12-24T22:13:23.997Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T21:04:31.177Z"
+      "last_updated": "2026-12-24T22:13:23.997Z"
     },
     "VectifyAI/PageIndex": {
       "repository": "VectifyAI/PageIndex",
@@ -10356,14 +10356,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topgrade-rs-topgrade",
-      "content_hash": "26589124e9cdf58ddafc64ee1e21736871ba264145a996cf37a8df47cbb7331b",
-      "verified_at": "2026-12-20T17:47:10.288Z",
+      "content_hash": "20ac3ca049bf9d048c552ae2035e7ce3a5ee2fa9e4b186bea88ec4e861323f8c",
+      "verified_at": "2026-12-24T22:13:15.680Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T17:47:10.288Z"
+      "last_updated": "2026-12-24T22:13:15.680Z"
     },
     "lucide-icons/lucide": {
       "repository": "lucide-icons/lucide",
@@ -10926,14 +10926,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mobilenativefoundation-store",
-      "content_hash": "5988e494bb1659331c97a0f29d5c033b518e7a08b92e9222836e42d85ab11090",
-      "verified_at": "2026-10-19T08:22:26.447Z",
+      "content_hash": "6c02379da738aa325576197425aabc4ee0867674409719d6282de8bfbae3d681",
+      "verified_at": "2026-12-24T22:13:21.183Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T08:22:26.447Z"
+      "last_updated": "2026-12-24T22:13:21.183Z"
     },
     "nats-io/nats-server": {
       "repository": "nats-io/nats-server",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "9c45896bfb4c654b0ea95b857ff79dcb9b20f19dd0c70c10b8585ed4470efbec",
-      "verified_at": "2026-12-23T06:04:20.726Z",
+      "content_hash": "26bbd8956c4229b284e8d1cb36e49acee57202f879c5c937479d01b8f51b1b80",
+      "verified_at": "2026-12-24T22:13:29.028Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T06:04:20.726Z"
+      "last_updated": "2026-12-24T22:13:29.028Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",

@@ -21678,3 +21678,8 @@
 | `CYCLE-20261224-Q3FX` | `2026-12-24T21:56:38.253Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15814` | Yes (`4027c24c...`) |
 | `CYCLE-20261224-QDH7` | `2026-12-24T21:56:51.259Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15815` | Yes (`7d461121...`) |
 | `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T21:57:29.277Z` | `volcengine-openviking` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BFDB9D8C` [Domain H] | Yes (`e57e1449...`) |
+| `CYCLE-20261224-BF7D` | `2026-12-24T22:13:13.273Z` | `LiquidAI/d1-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | Yes (`e053ced1...`) |
+| `CYCLE-20261224-BH1O` | `2026-12-24T22:13:15.660Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`20ac3ca0...`) |
+| `CYCLE-20261224-BLAK` | `2026-12-24T22:13:21.164Z` | `MobileNativeFoundation/Store` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15816` | Yes (`6c02379d...`) |
+| `CYCLE-20261224-BNGP` | `2026-12-24T22:13:23.977Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15817` | Yes (`a0f94ef3...`) |
+| `CYCLE-20261224-BRCG` | `2026-12-24T22:13:29.008Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15818` | Yes (`26bbd895...`) |

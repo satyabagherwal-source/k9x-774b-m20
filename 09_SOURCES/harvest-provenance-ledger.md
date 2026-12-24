@@ -21711,3 +21711,8 @@ Every entry in this ledger must capture:
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `13b824e3` | Multi-dimensional audit evidence | 2026-12-24T21:56:38.260Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `f0b6cdcd` | Multi-dimensional audit evidence | 2026-12-24T21:56:51.266Z |
 | `learn-dom-h-bfdb9d8c` | `project://volcengine-openviking` | `f0b6cdcd` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | 2026-12-24T21:57:29.277Z |
+| `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-24T22:13:13.280Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `7d07771d` | Multi-dimensional audit evidence | 2026-12-24T22:13:15.667Z |
+| `learn-github-mobilenativefoundation-store` | `https://github.com/MobileNativeFoundation/Store` | `4f97cb02` | Multi-dimensional audit evidence | 2026-12-24T22:13:21.170Z |
+| `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `4bcb0fb5` | Multi-dimensional audit evidence | 2026-12-24T22:13:23.984Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `959ad281` | Multi-dimensional audit evidence | 2026-12-24T22:13:29.014Z |

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T21:56:55.109Z",
-    "lastVerified": "2026-12-24T21:56:55.109Z",
+    "lastChecked": "2026-12-24T22:13:33.479Z",
+    "lastVerified": "2026-12-24T22:13:33.479Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -111,9 +111,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T21:08:01.427Z",
+    "lastChecked": "2026-12-24T22:13:24.569Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T21:08:01.427Z"
+    "lastVerified": "2026-12-24T22:13:24.569Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -227,11 +227,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "actions-actions-runner-controller": {
-    "name": "actions-runner-controller",
+    "name": "actions/actions-runner-controller",
     "officialUrl": "https://github.com/actions/actions-runner-controller",
-    "lastChecked": "2026-12-23T16:33:44.423Z",
-    "revisionIdentifier": "98a91128",
-    "lastVerified": "2026-12-23T16:33:44.423Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-24T22:13:21.311Z",
+    "lastVerified": "2026-12-24T22:13:21.311Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-actions-actions-runner-controller",
+    "contentHash": "a0f94ef35508f124f01a5f01356c33694f513feaf1299d4857f8b145e25c4a2c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
@@ -1824,9 +1834,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-24T14:42:13.193Z",
+    "lastChecked": "2026-12-24T22:13:19.643Z",
     "revisionIdentifier": "71dd0c84",
-    "lastVerified": "2026-12-24T14:42:13.193Z"
+    "lastVerified": "2026-12-24T22:13:19.643Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -6844,6 +6854,74 @@
     "contentHash": "7d461121633d7d132204db9dfcc3d17941d4130a7797a76abc58fd6489d716cd",
     "promotedRulesCount": 1,
     "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "topgrade-rs-topgrade": {
+    "name": "topgrade-rs/topgrade",
+    "officialUrl": "https://github.com/topgrade-rs/topgrade",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-24T22:13:13.710Z",
+    "lastVerified": "2026-12-24T22:13:13.710Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-topgrade-rs-topgrade",
+    "contentHash": "20ac3ca049bf9d048c552ae2035e7ce3a5ee2fa9e4b186bea88ec4e861323f8c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-d1-3b": {
+    "name": "LiquidAI/d1-3B",
+    "officialUrl": "https://huggingface.co/LiquidAI/d1-3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T22:13:11.961Z",
+    "lastVerified": "2026-12-24T22:13:11.961Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-d1-3b",
+    "contentHash": "e053ced1a3e186a615f5d357f63708d1f812a7be3b41c5c5dfdce321cfe5a67c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mobilenativefoundation-store": {
+    "name": "MobileNativeFoundation/Store",
+    "officialUrl": "https://github.com/MobileNativeFoundation/Store",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-24T22:13:18.590Z",
+    "lastVerified": "2026-12-24T22:13:18.590Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mobilenativefoundation-store",
+    "contentHash": "6c02379da738aa325576197425aabc4ee0867674409719d6282de8bfbae3d681",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-pinot": {
+    "name": "apache/pinot",
+    "officialUrl": "https://github.com/apache/pinot",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-24T22:13:26.549Z",
+    "lastVerified": "2026-12-24T22:13:26.549Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-pinot",
+    "contentHash": "26bbd8956c4229b284e8d1cb36e49acee57202f879c5c937479d01b8f51b1b80",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
