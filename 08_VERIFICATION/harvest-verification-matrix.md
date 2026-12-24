@@ -21589,3 +21589,8 @@
 | `CYCLE-20261224-PZBP` | `2026-12-24T14:28:39.061Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15768` | Yes (`c2e36be7...`) |
 | `CYCLE-20261224-7ATB` | `2026-12-24T14:42:07.103Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | Yes (`4a1f74be...`) |
 | `CYCLE-20261224-7GZS` | `2026-12-24T14:42:15.112Z` | `shoutem/ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7973` | Yes (`c86fdf03...`) |
+| `CYCLE-20261224-UDID` | `2026-12-24T15:00:03.685Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`d6e7d93e...`) |
+| `CYCLE-20261224-UKFO` | `2026-12-24T15:00:12.660Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15769` | Yes (`e13092bc...`) |
+| `CYCLE-20261224-ULUC` | `2026-12-24T15:00:14.484Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md` | Yes (`0f48e510...`) |
+| `CYCLE-20261224-UPA9` | `2026-12-24T15:00:18.945Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15770` | Yes (`2dbea68d...`) |
+| `CYCLE-2026-12-24-PROJ-EVOLVE` | `2026-12-24T15:01:05.164Z` | `dnscontrol-dnscontrol` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-DB4E5741` [Domain D] | Yes (`03a9eb48...`) |

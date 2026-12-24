@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T12:38:39.814Z",
+  "updated_at": "2026-12-24T15:01:05.156Z",
   "statistics": {
-    "total_nodes": 1208,
+    "total_nodes": 1209,
     "total_edges": 422,
     "domain_distribution": {
-      "D": 574,
+      "D": 575,
       "M": 1,
       "H": 326,
       "J": 42,
@@ -26926,6 +26926,28 @@
       ],
       "created_at": "2026-12-24T12:38:39.814Z",
       "updated_at": "2026-12-24T12:38:39.814Z"
+    },
+    "DOM-D-DB4E5741": {
+      "id": "DOM-D-DB4E5741",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): DNSControl/dnscontrol",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  \n> **Source**: github ([https://github.com/DNSC -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  \n> **Source**: github ([https://github.com/DNSC",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://dnscontrol-dnscontrol/dnscontrol-dnscontrol-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-24T15:00:27.512Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dnscontrol-dnscontrol)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-24T15:01:05.156Z",
+      "updated_at": "2026-12-24T15:01:05.156Z"
     }
   },
   "edges": [

@@ -4,24 +4,24 @@
 {
   "source_repository": "DNSControl/dnscontrol",
   "source_url": "https://github.com/DNSControl/dnscontrol",
-  "source_version": "45b087fe",
+  "source_version": "4ae6a72a",
   "license": "MIT",
-  "timestamp": "2026-12-19T18:09:36.954Z",
+  "timestamp": "2026-12-24T15:00:15.026Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dnscontrol-dnscontrol",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `45b087fe`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T18:09:36.954Z`  
+> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `4ae6a72a`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T15:00:15.026Z`  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from DNSControl/dnscontrol:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T18:09:34.529Z  
+> **Harvest Timestamp**: 2026-12-24T15:00:13.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4038 stars
+- **Stars / Engagement**: 4043 stars
 
 ---
 
@@ -671,11 +671,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5256** (2026-12-19): **fix(namecheap): fix whitespace issue in apex NS warning**
-  *Symptoms*: The Namecheap provider printed its apex NS warning with:  ```go printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.") ```  `Println` puts a space between every argument, so the line after the newline started with a stray space. On current `main` the whole message is also wrapped in slice brackets (`[\n ns1.example.com. Namecheap ...]`) because of the `Println` bug fixed in #5255.  This switches the call to `printer.Printf` with an explicit format, and adds a colon after the target:  ``` ns1.example.com.: Namecheap does not support changing apex NS records. Skipping. ```  It doesn't depend on #5255, and the two PRs can merge in either order.  Tested with `go build ./...`, `go test ./providers/namecheap` and `golangci-lint`.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #5275** (2026-12-24): **fix(get-zones): Generate R53_HEALTH_CHECK_ID and R53_WEIGHT records**
+  *Symptoms*: Not verified: I used a test provider that returns the metadata which ROUTE53 sets, not a real Route 53 zone.  `dnscontrol get-zones` drops the routing of weighted ROUTE53 records. Two records with a weight, one of them with a health check, come out as:  ```js 	A("www", "192.0.2.1"), 	A("www", "192.0.2.2"), ```  The provider reads the weight, the set identifier and the health check into the metadata of the record, but get-zones doesn't print them. So for someone who imports a zone this way, the first preview wants to delete the weighted records and create plain ones.  ## Change  The `js` and `djs` formats now write the modifiers that #4175 added:  ```js 	A("www", "192.0.2.1", R53_WEIGHT(70, "east"), R53_HEALTH_CHECK_ID("hc-1")), 	A("www", "192.0.2.2", R53_WEIGHT(30, "west")), ```  `CAA` and `R53_ALIAS` records are built in their own functions, and get them too. In the `tsv` format the three values are in the last column, next to the Cloudflare and HEDNS ones.  Latency, failover and geolocation records still come out without their routing, because there is no modifier for it in dnsconfig.js. Only `tsv` now shows their set identifier and health check.  What stops working: a script that reads the last column of the `tsv` format and expects it to be empty for ROUTE53.  Callers and twins: `git grep -n 'makeR53routing(' -- commands` gives 2 hits, the function and `formatDsl()`, which passes the result on to `makeCaa()` and `makeR53alias()`. `dnscontrol init` prints records with `for
 
-- **Issue #5255** (2026-12-19): **fix(printer): make Println take ...any so it prints like fmt.Println**
-  *Symptoms*: `ConsolePrinter.Println` passed its `[]string` to `fmt.Fprintln` as a single value, so every message came out wrapped in slice brackets. For example, the obsolete `--diff2` warning in `commands/ppreviewPush.go` printed as `[WARNING: Please remove obsolete --diff2 flag. ...]`.  This changes `Println`'s parameter from `...string` to `...any` (in the `Printer` interface, the package-level `Println` and `ConsolePrinter.Println`) and spreads the arguments into `fmt.Fprintln`. It now behaves like `fmt.Println` and matches the other `Printer` methods, which already take `...any`. No copy loop is needed. All existing callers pass strings and need no changes.  This is an alternative to #5254, which kept the `...string` signature and copied the arguments into a `[]any`.  Adds `pkg/printer/println_test.go`, which fails on `main` (`expected "a b\n", actual "[a b]\n"`) and passes with the fix.  Tested with `go build ./...` and `go test ./pkg/printer ./commands/...`.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #5272** (2026-12-24): **fix(p/AZURE_DNS): report record listing errors in both Azure providers**
+  *Symptoms*: **What:** `AZURE_DNS` and `AZURE_PRIVATE_DNS` now return the error when listing a zone's records fails, including `AZURE_DNS`'s NS listing used to find nameservers.  **Why:** `fetchRecordSets` only handled 429. Any other error was ignored, and because the SDK's pager stops after a failed page, the loop ended and returned what it had. A refused request (for example 403) read as an empty zone, and a failure on a later page as a smaller zone, so `preview` would propose creating records that already exist. `AZURE_DNS`'s NS listing did the same: if it failed while the full listing worked, `preview` proposed deleting the zone's extra apex NS records.  **How:** `return nil, err` for errors other than 429, in all three listing loops.  **Before/After:** With a fake HTTP transport that answers 403:  | Failing request | Before | After | |---|---|---| | First page | 0 records, no error | the 403 error | | Second page | first page only, no error | the 403 error | | `GetNameservers`, NS listing (`AZURE_DNS`) | default nameservers only, no error | the 403 error |  **Testing and validation results:** - New `TestFetchRecordSetsReturnsListErrors` in both providers and `TestGetNameserversReturnsListErrors` (`AZURE_DNS`): they fail without the change and pass with it. - `go test ./providers/azuredns/ ./providers/azureprivatedns/` passes. - `go vet`, `gofmt` and `go fix -diff` on both packages, and `go mod tidy -diff`, report nothing. - `bin/generate-all.sh` changes no files, golangci-lint report
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -692,253 +692,584 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45b087fe` (2026-12-19)
-**Commit Message**: fix(printer): make Println take ...any so it prints like fmt.Println (#5255)
+### Incident Patch 1: `55c38543` (2026-12-24)
+**Commit Message**: fix(p/AZURE_PRIVATE_DNS): remove unused maps written by concurrent fetches (#5271)
 
-`ConsolePrinter.Println` passed its `[]string` to `fmt.Fprintln` as a
-single value, so every message came out wrapped in slice brackets. For
-example, the obsolete `--diff2` warning in `commands/ppreviewPush.go`
-printed as `[WARNING: Please remove obsolete --diff2 flag. ...]`.
+**What:** Removes two maps from `AZURE_PRIVATE_DNS` (`rawRecords`,
+`zoneName`) that every zone fetch writes and nothing reads.
 
-This changes `Println`'s parameter from `...string` to `...any` (in the
-`Printer` interface, the package-level `Println` and
-`ConsolePrinter.Println`) and spreads the arguments into `fmt.Fprintln`.
-It now behaves like `fmt.Println` and matches the other `Printer`
-methods, which already take `...any`. No copy loop is needed. All
-existing callers pass strings and need no changes.
+**Why:** `preview` and `push` gather zones concurrently by default,
+using one provider instance per `creds.json` entry. With two or more
+Azure private zones, two fetches can write these maps at once, and Go
+ends the run with `fatal error: concurrent map writes`. It depends on
+timing, so it would show up as an intermittent crash. I found it by
+reading the code and reproduced it in a test; I have not seen it against
+a real Azure account.
 
-This is an alternative to #5254, which kept the `...string` signature
-and copied the arguments into a `[]any`.
+**How:** Deletes the fields, their initialisation and the two writes. A
+lock would only protect data that nothing uses. `AZURE_DNS` had the same
+two maps; #2873 removed them when it enabled concurrency there.
 
-Adds `pkg/printer/println_test.go`, which fails on `main` (`expected "a
-b\n", actual "[a b]\n"`) and passes with the fix.
+**Before/After:** The new test fetches four zones concurrently from one
+provider, with a fake HTTP transport (old code with the maps added to
+the test, see below).
 
-Tested with `go build ./...` and `go test ./pkg/printer ./commands/...`.
+Before (without `-race`):
+```
+fatal error: concurrent map writes
+  ...azureprivatedns.(*azurednsProvider).getExistingRecords
+  providers/azureprivatedns/azurePrivateDnsProv
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `pkg/printer/printer.go` (modified, +5/-5)
+**File**: `providers/azureprivatedns/azurePrivateDnsProvider.go` (modified, +0/-7)
 ```diff
-@@ -29,7 +29,7 @@ type CLI interface {
- type Printer interface {
- 	Debugf(fmt string, args ...any)
- 	Printf(fmt string, args ...any)
--	Println(lines ...string)
-+	Println(args ...any)
- 	Warnf(fmt string, args ...any)
- 	Errorf(fmt string, args ...any)
- 	PrintfIf(prnt bool, fmt string, args ...any)
-@@ -46,8 +46,8 @@ func Printf(fmt string, args ...any) {
+@@ -28,8 +28,6 @@ type azurednsProvider struct {
+ 	zones          map[string]*adns.PrivateZone
+ 	resourceGroup  *string
+ 	subscriptionID *string
+-	rawRecords     map[string][]*adns.RecordSet
+-	zoneName       map[string]string
  }
  
- // Println is called to print/format information.
--func Println(lines ...string) {
--	DefaultPrinter.Println(lines...)
-+func Println(args ...any) {
-+	DefaultPrinter.Println(args...)
+ func (a *azurednsProvider) SetConversionObserver(observer providers.ConversionObserver) {
+@@ -80,8 +78,6 @@ func (a *azurednsProvider) Initialize(m map[string]string, _ json.RawMessage, op
+ 		recordsClient:  recordsClient,
+ 		resourceGroup:  new(rg),
+ 		subscriptionID: new(subID),
+-		rawRecords:     map[string][]*adns.RecordSet{},
+-		zoneName:       map[string]string{},
+ 	}
+ 	if err := a.getZones(); err != nil {
+ 		return err
+@@ -235,9 +231,6 @@ func (a *azurednsProvider) getExistingRecords(dc *models.DomainConfig) (models.R
+ 		existingRecords = append(existingRecords, records...)
+ 	}
+ 
+-	a.rawRecords[domain] = rawRecords
+-	a.zoneName[domain] = zoneName
+-
+ 	return existingRecords, rawRecords, zoneName, nil
  }
  
- // Warnf is called to print/format a warning.
-@@ -191,8 +191,8 @@ func (c ConsolePrinter) Printf(format string, args ...any) {
- }
- 
- // Println is called to print/format information.
--func (c ConsolePrinter) Println(lines ...string) {
--	fmt.Fprintln(c.Writer, lines)
-+func (c ConsolePrinter) Println(args ...any) {
-+	fmt.Fprintln(c.Writer, args...)
- }
- 
- // Warnf is called to print/format a warning.
 ```
 
-**File**: `pkg/printer/println_test.go` (added, +18/-0)
+**File**: `providers/azureprivatedns/azurePrivateDnsProvider_test.go` (modified, +49/-0)
 ```diff
-@@ -0,0 +1,18 @@
-+package printer
+@@ -5,11 +5,60 @@ import (
+ 	"io"
+ 	"net/http"
+ 	"strings"
++	"sync"
+ 	"testing"
+ 
+ 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/arm"
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
++	adns "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/privatedns/armprivatedns/v2"
++	"github.com/DNSControl/dnscontrol/v5/models"
+ )
+ 
++type noRecordSets struct{}
++
++func (noRecordSets) Do(req *http.Request) (*http.Response, error) {
++	return &http.Response{
++		StatusCode: http.StatusOK,
++		Header:     http.Header{},
++		Body:       io.NopCloser(strings.NewReader(`{"value":[]}`)),
++		Request:    req,
++	}, nil
++}
++
++// preview and push gather zones concurrently from one provider instance. The
++// loop lets the runtime catch concurrent map writes even without -race.
++func TestGetZoneRecordsConcurrently(t *testing.T) {
++	client, err := adns.NewRecordSetsClient("sub", &fake.TokenCredential{},
++		&arm.ClientOptions{Transport: noRecordSets{}})
++	if err != nil {
++		t.Fatal(err)
++	}
++	a := &azurednsProvider{
++		recordsClient: client,
++		resourceGroup: new("rg"),
++		zones:         map[string]*adns.PrivateZone{},
++	}
++	names := []string{"a.example", "b.example", "c.example", "d.example"}
++	for _, name := range names {
++		a.zones[name] = &adns.PrivateZone{Name: new(name)}
++	}
++
++	var wg sync.WaitGroup
++	for _, name := range names {
++		dc := models.MustNewDomainConfig(name)
++		wg.Go(func() {
++			for range 1000 {
++				if _, err := a.GetZoneRecords(dc); err != nil {
++					t.Error(err)
++					return
++				}
++			}
++		})
++	}
++	wg.Wait()
++}
++
+ func TestRetryableRecordSetMutation(t *testing.T) {
+ 	tests := []struct {
+ 		name string
+```
+
+---
+
+### Incident Patch 2: `4ae6a72a` (2026-12-24)
+**Commit Message**: fix(get-zones): keep the weight and health check of ROUTE53 records (#5275)
+
+Not verified: I used a test provider that returns the metadata which
+ROUTE53 sets, not a real Route 53 zone.
+
+`dnscontrol get-zones` drops the routing of weighted ROUTE53 records.
+Two records with a weight, one of them with a health check, come out as:
+
+```js
+	A("www", "192.0.2.1"),
+	A("www", "192.0.2.2"),
+```
+
+The provider reads the weight, the set identifier and the health check
+into the metadata of the record, but get-zones doesn't print them. So
+for someone who imports a zone this way, the first preview wants to
+delete the weighted records and create plain ones.
+
+## Change
+
+The `js` and `djs` formats now write the modifiers that #4175 added:
+
+```js
+	A("www", "192.0.2.1", R53_WEIGHT(70, "east"), R53_HEALTH_CHECK_ID("hc-1")),
+	A("www", "192.0.2.2", R53_WEIGHT(30, "west")),
+```
+
+`CAA` and `R53_ALIAS` records are built in their own functions, and get
+them too. In the `tsv` format the three values are in the last column,
+next to the Cloudflare and HEDNS ones.
+
+Latency, failover and geolocation records still come out without their
+routing, because there is no modifier for it in dnsconfig.js. Only `tsv`
+now s
+
+**File**: `commands/getZones.go` (modified, +30/-7)
+```diff
+@@ -357,6 +357,13 @@ func GetZone(args GetZoneArgs) error {
+ 					}
+ 				}
+ 
++				// Route 53 metadata
++				for _, key := range []string{"r53_weight", "r53_set_identifier", "r53_health_check_id"} {
++					if v := rec.Metadata[key]; v != "" {
++						providerMeta += "," + key + "=" + v
++					}
++				}
++
+ 				if providerMeta != "" {
+ 					providerMeta = "\t" + providerMeta[1:] // Remove leading comma, add tab
+ 				}
+@@ -463,12 +470,14 @@ func formatDsl(rec *models.RecordConfig, defaultTTL uint32) string {
+ 		}
+ 	}
+ 
++	r53routing := makeR53routing(rec)
++
+ 	fj, _ := models.RDtoFieldsJS(rec.GetRDATA())
+ 
+ 	var target string
+ 	switch rec.Type {
+ 	case "CAA":
+-		return makeCaa(rec, ttlop)
++		return makeCaa(rec, r53routing+ttlop)
+ 	case "SOA":
+ 		rec.Type = "//SOA" // Most providers don't need an SOA. Users can remove comments if they want it.
+ 		noserial := append(fj[:2], fj[3:]...)
+@@ -510,30 +519,44 @@ func formatDsl(rec *models.RecordConfig, defaultTTL uint32) string {
+ 		f := rec.AsSVCB()
+ 		target = fmt.Sprintf("%d, %s, %s", f.Priority, jsonQuoted(f.Target), jsonQuoted(models.Svcbv2ValueToString(f.Value)))
+ 	case "R53_ALIAS":
+-		return makeR53alias(rec, ttl)
++		return makeR53alias(rec, r53routing, ttl)
+ 	case "UNKNOWN":
+ 		return makeUknown(rec, ttl)
+ 	default:
+ 		target = strings.Join(fj, ", ")
+ 	}
+ 
+-	return fmt.Sprintf(`%s(%s, %s%s%s%s%s%s%s%s)`, rec.Type, jsonQuoted(rec.Name), target, cfproxy, cfflatten, cfcomment, cftags, mtmeta, hednsDynamic, ttlop)
++	return fmt.Sprintf(`%s(%s, %s%s%s%s%s%s%s%s%s)`, rec.Type, jsonQuoted(rec.Name), target, cfproxy, cfflatten, cfcomment, cftags, mtmeta, hednsDynamic, r53routing, ttlop)
+ }
+ 
+-func makeCaa(rec *models.RecordConfig, ttlop string) string {
++func makeCaa(rec *models.RecordConfig, modifiers string) string {
+ 	f := rec.AsCAA()
+ 	var target string
+ 	if f.Flag == 128 {
+ 		target = fmt.Sprintf(`%s, %s, CAA_CRITICAL`, jsonQuoted(f.Tag), jsonQuoted(f.Value))
+ 	} else {
+ 		target = fmt.Sprintf(`%s, %s`, jsonQuoted(f.Tag), jsonQuoted(f.Value))
+ 	}
+-	return fmt.Sprintf(`%s(%s, %s%s)`, rec.Type, jsonQuoted(rec.Name), target, ttlop)
++	return fmt.Sprintf(`%s(%s, %s%s)`, rec.Type, jsonQuoted(rec.Name), target, modifiers)
+ 
+ 	// TODO(tlim): Generate a CAA_BUILDER() instead?
+ }
+ 
+-func makeR53alias(rec *models.RecordConfig, ttl uint32) string {
++// makeR53routing returns the modifiers of a Route 53 weighted record.
++// There are no modifiers for the other routing policies.
++func makeR53routing(rec *models.RecordConfig) string {
++	weight := rec.Metadata["r53_weight"]
++	if weight == "" {
++		return ""
++	}
++	routing := fmt.Sprintf(", R53_WEIGHT(%s, %s)", weight, jsonQuoted(rec.Metadata["r53_set_identifier"]))
++	if id := rec.Metadata["r53_health_check_id"]; id != "" {
++		routing += fmt.Sprintf(", R53_HEALTH_CHECK_ID(%s)", jsonQuoted(id))
++	}
++	return routing
++}
++
++func makeR53alias(rec *models.RecordConfig, routing string, ttl uint32) string {
+ 	f := rec.AsR53ALIAS()
+ 	items := []string{
+ 		jsonQuoted(rec.Name),
+@@ -549,7 +572,7 @@ func makeR53alias(rec *models.RecordConfig, ttl uint32) string {
+ 	if ttl != 0 {
+ 		items = append(items, fmt.Sprintf("TTL(%d)", ttl))
+ 	}
+-	return rec.Type + "(" + strings.Join(items, ", ") + ")"
++	return rec.Type + "(" + strings.Join(items, ", ") + routing + ")"
+ }
+ 
+ func makeUknown(rc *models.RecordConfig, ttl uint32) string {
+```
+
+**File**: `commands/gz_r53_test.go` (added, +126/-0)
+```diff
+@@ -0,0 +1,126 @@
++package commands
 +
 +import (
-+	"bytes"
++	"encoding/json"
++	"maps"
++	"os"
++	"strings"
 +	"testing"
 +
-+	"github.com/stretchr/testify/assert"
++	"github.com/DNSControl/dnscontrol/v5/models"
++	"github.com/DNSControl/dnscontrol/v5/pkg/js"
++	"github.com/DNSControl/dnscontrol/v5/pkg/providers"
 +)
 +
-+// TestPrintln checks that Println prints its arguments like fmt.Println,
-+// not as a bracketed slice.
-+func TestPrintln(t *testing.T) {
-+	output := &bytes.Buffer{}
-+	p := ConsolePrinter{Writer: output}
++const getZonesR53TestType = "TEST_GET_ZONES_R53"
 +
-+	p.Println("a", "b")
-+	assert.Equal(t, "a b\n", output.String())
++// getZonesR53TestProvider has a zone with weighted records, with the metadata
++// that ROUTE53 gives them.
++type getZonesR53TestProvider struct {
++	syntaxTestProvider
++}
++
++func init() {
++	providers.Register[*getZonesR53TestProvider](getZonesR53TestType, providers.Definition{FriendlyName: "Get-zones Route 53 test"})
++}
++
++func (*getZonesR53TestProvider) Initialize(map[string]string, json.RawMessage, *providers.CreateOptions) error {
++	return nil
++}
++
++func (*getZonesR53TestProvider) GetZoneRecords(dc *models.DomainConfig) (models.Records, error) {
++	var records models.Records
++	for _, r := range []struct {
++		label, rtype string
++		args         []any
++		meta         map[string]string
++	}{
++		{"www", "A", []any{"192.0.2.1"}, map[string]string{"r53_weight": "70", "r53_set_identifier": "east", "r53_health_check_id": "hc-1"}},
++		{"www", "A", []any{"192.0.2.2"}, map[string]string{"r53_weight": "0", "r53_set_identifier": `west "2"`}},
++		{"caa", "CAA", []any{0, "issue", "ca.example.net"}, map[string]string{"r53_weight": "10", "r53_set_identifier": "caa"}},
++		{"alias", "R53_ALIAS", []any{"A", "lb.example.net.", "false", "Z1"}, map[string]string{"r53_weight": "20", "r53_set_identifier": "alias"}},
++		{"plain", "A", []any{"192.0.2.3"}, nil},
++	} {
++		rc, err := dc.NewRecordConfig(r.label, 300, r.rtype, r.args...)
++		if err != nil {
++			return nil, err
++		}
++		rc.Metadata = r.meta
++		records = append(records, rc)
++	}
++	return records, nil
++}
++
++func getZonesR53(t *testing.T, format string) string {
++	t.Helper()
++	dir := t.TempDir()
++	credsFile := dir + "/creds.json"
++	if err := os.WriteFile(credsFile, []byte(`{"account":{"TYPE":"`+getZonesR53TestType+`"}}`), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	outputFile := dir + "/zone"
++	if err := GetZone(GetZoneArgs{
++		ZoneNames:    []string{"example.com"},
++		OutputFormat: format,
++		OutputFile:   outputFile,
++		CredName:     "account",
++		CredsFile:    credsFile,
++	}); err != nil {
++		t.Fatal(err)
++	}
++	out, err := os.ReadFile(outputFile)
++	if err != nil {
++		t.Fatal(err)
++	}
++	return string(out)
++}
++
++// The generated file must give each record the routing metadata of the zone.
++func TestGetZonesR53Weighted(t *testing.T) {
++	want, err := (&getZonesR53TestProvider{}).GetZoneRecords(&models.DomainConfig{Name: "example.com"})
++	if err != nil {
++		t.Fatal(err)
++	}
++	wantMeta := map[string]map[string]string{}
++	for _, rc := range want {
++		wantMeta[rc.Name+" "+rc.GetRDATA().String()] = rc.Metadata
++	}
++
++	for _, format := range []string{"js", "djs"} {
++		t.Run(format, func(t *testing.T) {
++			script := getZonesR53(t, format)
++			conf, err := js.ExecuteJavascriptString([]byte(script), false, nil)
++			if err != nil {
++				t.Fatalf("generated file does not parse: %v\n%s", err, script)
++			}
++			records := conf.Domains[0].Records
++			if len(records) != len(want) {
++				t.Fatalf("got %d records, want %d:\n%s", len(records), len(want), script)
++			}
++			for _, rc := range records {
++				got := map[string]string{}
++				for key, value := range rc.Metadata {
++					if strings.HasPrefix(key, "r53_") {
++						got[key] = value
++					}
++				}
++				key := rc.Name + " " + rc.GetRDATA().String()
++				if !maps.Equal(got, wantMeta[key]) {
++					t.Errorf("%s: got metadata %v, want %v", key, got, wantMeta[key])
++				}
++			}
++		})
++	}
++
++	t.Run("tsv", func(t *testing.T) {
++		out := getZonesR53(t, "tsv")
++		for _, want := range []string{
++			"192.0.2.1\tr53_weight=70,r53_set_identifier=east,r53_health_check_id=hc-1\n",
++			"192.0.2.3\n",
++		} {
++			if !strings.Contains(out, want) {
++				t.Errorf("output does not contain %q:\n%s", want, out)
++			}
++		}
++	})
 +}
 ```
 
 ---
 
-### Incident Patch 2: `c2296230` (2026-12-19)
-**Commit Message**: fix(spflib): improve SPF parsing to not be tricked by typos that look like A/MX mechanisms (#5248)
+### Incident Patch 3: `f3d9f6a4` (2026-12-24)
+**Commit Message**: fix(p/AZURE_DNS): report record listing errors in both Azure providers (#5272)
 
-## Problem
+**What:** `AZURE_DNS` and `AZURE_PRIVATE_DNS` now return the error when
+listing a zone's records fails, including `AZURE_DNS`'s NS listing used
+to find nameservers.
 
-`pkg/spflib` decided whether a term is an `a`/`mx` mechanism (and
-therefore costs a DNS lookup) with a bare prefix match:
+**Why:** `fetchRecordSets` only handled 429. Any other error was
+ignored, and because the SDK's pager stops after a failed page, the loop
+ended and returned what it had. A refused request (for example 403) read
+as an empty zone, and a failure on a later page as a smaller zone, so
+`preview` would propose creating records that already exist.
+`AZURE_DNS`'s NS listing did the same: if it failed while the full
+listing worked, `preview` proposed deleting the zone's extra apex NS
+records.
 
-```go
-strings.HasPrefix(lcpart, "a") || strings.HasPrefix(lcpart, "mx")
+**How:** `return nil, err` for errors other than 429, in all three
+listing loops.
+
+**Before/After:** With a fake HTTP transport that answers 403:
+
+| Failing request | Before | After |
+|---|---|---|
+| First page | 0 records, no error | the 403 error |
+| Second page | first page only, no error | the 403 error |
+| `GetNameservers`, NS listing (`AZURE_DNS`) | default nameservers only,
+no error | the 403 error |
+
+**Testing and validation results:**
+- New `TestFetchRe
+
+**File**: `providers/azuredns/azureDnsProvider.go` (modified, +2/-0)
+```diff
+@@ -254,6 +254,7 @@ func (a *azurednsProvider) getNameNonDefaultNameServers(domain string, nss []str
+ 					goto retry
+ 				}
+ 			}
++			return nil, err
+ 		}
+ 
+ 		for _, record := range nextResult.Value {
+@@ -658,6 +659,7 @@ func (a *azurednsProvider) fetchRecordSets(zoneName string) ([]*adns.RecordSet,
+ 					goto retry
+ 				}
+ 			}
++			return nil, err
+ 		}
+ 
+ 		records = append(records, nextResult.Value...)
 ```
 
-So invalid mechanisms such as `afoo`, `address`, `mxfoo` and
-`mxfoo:example.com` were silently accepted and counted as DNS lookups,
-instead of being rejected like other unknown mechanisms. That pollutes
-the SPF flattening / lookup-count statistics for a record that is
-actually malformed.
-
-## Fix
-
-Match the mechanism name on a boundary. `isAMechanism` / `isMXMechanism`
-accept only `a`, `a:domain`, `a/cidr`, `a:domain/cidr` (including dual
-CIDR lengths) and the `mx` equivalents. Anything else falls through to
-the existing unknown-mechanism error.
-
-Note: this touches the same file as #5214 (exp= / unknown modifiers) but
-a different branch of the term dispatch; happy to rebase if that lands
-first.
-
-## Tests
-
-Added `TestParseAMXMechanismBoundaries` with 14 cases: the valid
-`a`/`mx` forms (bare, `:domain`, `/cidr`, `:domain/cidr//cidr`, with
-`+`/`~` qualifiers) still parse with 1 l
-
-**File**: `pkg/spflib/parse.go` (modified, +15/-1)
+**File**: `providers/azuredns/listerrors_test.go` (added, +63/-0)
 ```diff
-@@ -65,7 +65,7 @@ func parse(text string, dnsres Resolver, chain []string) (*SPFRecord, error) {
- 		if lcpart == "all" {
- 			// all. nothing else matters.
- 			break
--		} else if strings.HasPrefix(lcpart, "a") || strings.HasPrefix(lcpart, "mx") {
-+		} else if isAMechanism(lcpart) || isMXMechanism(lcpart) {
- 			p.IsLookup = true
- 		} else if strings.HasPrefix(lcpart, "ip4:") || strings.HasPrefix(lcpart, "ip6:") {
- 			// ip address, 0 lookups
-@@ -117,3 +117,17 @@ func inChain(chain []string, domain string) bool {
- 	}
- 	return false
- }
+@@ -0,0 +1,63 @@
++package azuredns
 +
-+// isAMechanism reports whether part is an "a" mechanism: "a", "a:domain",
-+// "a/cidr", or "a:domain/cidr" (including dual CIDR lengths). A bare prefix
-+// match would also accept invalid mechanisms such as "afoo" or "address".
-+func isAMechanism(part string) bool {
-+	return part == "a" || strings.HasPrefix(part, "a:") || strings.HasPrefix(part, "a/")
-+}
++import (
++	"io"
++	"net/http"
++	"strings"
++	"testing"
 +
-+// isMXMechanism reports whether part is an "mx" mechanism, with the same
-+// forms as isAMechanism. A bare prefix match would also accept invalid
-+// mechanisms such as "mxfoo".
-+func isMXMechanism(part string) bool {
-+	return part == "mx" || strings.HasPrefix(part, "mx:") || strings.HasPrefix(part, "mx/")
-+}
-```
-
-**File**: `pkg/spflib/parse_test.go` (modified, +34/-0)
-```diff
-@@ -314,3 +314,37 @@ func TestParseCaseInsensitiveMechanisms(t *testing.T) {
- 		})
- 	}
- }
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/arm"
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
++	adns "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dns/armdns"
++)
 +
-+func TestParseAMXMechanismBoundaries(t *testing.T) {
-+	tests := []struct {
-+		input   string
-+		wantErr bool
-+		lookups int
-+	}{
-+		{"v=spf1 a -all", false, 1},
-+		{"v=spf1 a:example.com -all", false, 1},
-+		{"v=spf1 a/24 -all", false, 1},
-+		{"v=spf1 a:example.com/24//64 -all", false, 1},
-+		{"v=spf1 +a -all", false, 1},
-+		{"v=spf1 mx -all", false, 1},
-+		{"v=spf1 mx:example.com -all", false, 1},
-+		{"v=spf1 mx/24 -all", false, 1},
-+		{"v=spf1 mx:example.com/24//64 -all", false, 1},
-+		{"v=spf1 ~mx -all", false, 1},
-+		{"v=spf1 afoo -all", true, 0},
-+		{"v=spf1 address -all", true, 0},
-+		{"v=spf1 mxfoo -all", true, 0},
-+		{"v=spf1 mxfoo:example.com -all", true, 0},
++// forbiddenAfter serves the given number of empty pages and then refuses.
++type forbiddenAfter struct{ pages int }
++
++func (f *forbiddenAfter) Do(req *http.Request) (*http.Response, error) {
++	status, body := http.StatusForbidden, `{"error":{"code":"AuthorizationFailed"}}`
++	if f.pages > 0 {
++		f.pages--
++		status, body = http.StatusOK, `{"value":[],"nextLink":"https://management.azure.com/next"}`
 +	}
-+	for _, tt := range tests {
-+		t.Run(tt.input, func(t *testing.T) {
-+			rec, err := Parse(tt.input, nil)
-+			if (err != nil) != tt.wantErr {
-+				t.Fatalf("Parse(%q) error = %v, wantErr %v", tt.input, err, tt.wantErr)
++	return &http.Response{
++		StatusCode: status,
++		Header:     http.Header{},
++		Body:       io.NopCloser(strings.NewReader(body)),
++		Request:    req,
++	}, nil
++}
++
++// A refused listing must not look like an empty or a smaller zone.
++func TestFetchRecordSetsReturnsListErrors(t *testing.T) {
++	for name, pages := range map[string]int{"first page": 0, "later page": 1} {
++		t.Run(name, func(t *testing.T) {
++			client, err := adns.NewRecordSetsClient("sub", &fake.TokenCredential{},
++				&arm.ClientOptions{Transport: &forbiddenAfter{pages}})
++			if err != nil {
++				t.Fatal(err)
 +			}
-+			if err == nil && rec.Lookups() != tt.lookups {
-+				t.Errorf("Parse(%q) lookups = %d, want %d", tt.input, rec.Lookups(), tt.lookups)
++			a := &azurednsProvider{recordsClient: client, resourceGroup: new("rg")}
++			if _, err := a.fetchRecordSets("a.example"); err == nil {
++				t.Fatal("want the listing error, got nil")
++			}
++		})
++	}
++}
++
++// A failed NS listing must not drop the zone's extra apex nameservers.
++func TestGetNameserversReturnsListErrors(t *testing.T) {
++	client, err := adns.NewRecordSetsClient("sub", &fake.TokenCredential{},
++		&arm.ClientOptions{Transport: &forbiddenAfter{}})
++	if err != nil {
++		t.Fatal(err)
++	}
++	a := &azurednsProvider{
++		recordsClient: client,
++		resourceGroup: new("rg"),
++		zones:         map[string]*adns.Zone{"a.example": {Name: new("a.example"), Properties: &adns.ZoneProperties{}}},
++	}
++	if _, err := a.GetNameservers("a.example"); err == nil {
++		t.Fatal("want the listing error, got nil")
++	}
++}
+```
+
+**File**: `providers/azureprivatedns/azurePrivateDnsProvider.go` (modified, +1/-0)
+```diff
+@@ -549,6 +549,7 @@ func (a *azurednsProvider) fetchRecordSets(zoneName string) ([]*adns.RecordSet,
+ 					goto retry
+ 				}
+ 			}
++			return nil, err
+ 		}
+ 
+ 		records = append(records, nextResult.Value...)
+```
+
+**File**: `providers/azureprivatedns/listerrors_test.go` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++package azureprivatedns
++
++import (
++	"io"
++	"net/http"
++	"strings"
++	"testing"
++
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/arm"
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
++	adns "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/privatedns/armprivatedns/v2"
++)
++
++// forbiddenAfter serves the given number of empty pages and then refuses.
++type forbiddenAfter struct{ pages int }
++
++func (f *forbiddenAfter) Do(req *http.Request) (*http.Response, error) {
++	status, body := http.StatusForbidden, `{"error":{"code":"AuthorizationFailed"}}`
++	if f.pages > 0 {
++		f.pages--
++		status, body = http.StatusOK, `{"value":[],"nextLink":"https://management.azure.com/next"}`
++	}
++	return &http.Response{
++		StatusCode: status,
++		Header:     http.Header{},
++		Body:       io.NopCloser(strings.NewReader(body)),
++		Request:    req,
++	}, nil
++}
++
++// A refused listing must not look like an empty or a smaller zone.
++func TestFetchRecordSetsReturnsListErrors(t *testing.T) {
++	for name, pages := range map[string]int{"first page": 0, "later page": 1} {
++		t.Run(name, func(t *testing.T) {
++			client, err := adns.NewRecordSetsClient("sub", &fake.TokenCredential{},
++				&arm.ClientOptions{Transport: &forbiddenAfter{pages}})
++			if err != nil {
++				t.Fatal(err)
++			}
++			a := &azurednsProvider{recordsClient: client, resourceGroup: new("rg")}
++			if _, err := a.fetchRecordSets("a.example"); err == nil {
++				t.Fatal("want the listing error, got nil")
 +			}
 +		})
 +	}
 +}
 ```
 
----
-
-### Incident Patch 3: `1f8ea723` (2026-12-19)
-**Commit Message**: fix(namecheap): fix whitespace issue in apex NS warning (#5256)
-
-The Namecheap provider printed its apex NS warning with:
-
-```go
-printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.")
-```
-
-`Println` puts a space between every argument, so the line after the
-newline started with a stray space. On current `main` the whole message
-is also wrapped in slice brackets (`[\n ns1.example.com. Namecheap
-...]`) because of the `Println` bug fixed in #5255.
-
-This switches the call to `printer.Printf` with an explicit format, and
-adds a colon after the target:
-
-```
-ns1.example.com.: Namecheap does not support changing apex NS records. Skipping.
-```
-
-It doesn't depend on #5255, and the two PRs can merge in either order.
-
-Tested with `go build ./...`, `go test ./providers/namecheap` and
-`golangci-lint`.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `providers/namecheap/namecheapProvider.go` (modified, +1/-1)
-```diff
-@@ -204,7 +204,7 @@ func (n *namecheapProvider) GetZoneRecordsCorrections(dc *models.DomainConfig, a
- 		if r.Type == "NS" && r.GetLabel() == "@" {
- 			target := r.AsNS().Ns
- 			if !strings.HasSuffix(target, "registrar-servers.com.") {
--				printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.")
-+				printer.Printf("\n%s: Namecheap does not support changing apex NS records. Skipping.\n", target)
- 			}
- 			return false
- 		}
-```
-
 #### Recent Merged Pull Requests:
-- **PR #5256** (2026-12-19): fix(namecheap): fix whitespace issue in apex NS warning (@TomOnTime)
-- **PR #5255** (2026-12-19): fix(printer): make Println take ...any so it prints like fmt.Println (@TomOnTime)
-- **PR #5254** (closed): fix(printer): print Println arguments without slice brackets (@chicks-net)
-- **PR #5253** (2026-12-19): test: add unit tests for pkg/printer (@chicks-net)
-- **PR #5252** (2026-12-19): chore: update dependencies (@TomOnTime)
-- **PR #5251** (2026-12-19): docs: add SPF idea to REFACTORING_PROJECTS.md (@TomOnTime)
+- **PR #5275** (2026-12-24): fix(get-zones): Generate R53_HEALTH_CHECK_ID and R53_WEIGHT records (@pacocartones)
+- **PR #5272** (2026-12-24): fix(p/AZURE_DNS): report record listing errors in both Azure providers (@Neaj-Morshad-101)
+- **PR #5271** (2026-12-24): fix(p/AZURE_PRIVATE_DNS): remove unused maps written by concurrent fetches (@Neaj-Morshad-101)
+- **PR #5268** (2026-12-23): fix(LOC_BUILDER_STR): carry seconds that round up to 60 (@Bungic)
+- **PR #5267** (2026-12-23): fix(p/DOMAINNAMESHOP): keep TTLs above 65535 (@pacocartones)
+- **PR #5266** (2026-12-23): fix(DMARC_BUILDER): name SPF in the alignmentSPF error (@pacocartones)
 
 ---
 
@@ -952,45 +1283,6 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. printer): make Println take ...any so it prints like fmt.Println
-
-**RULE**:
-When implementing operations in `pkg/printer/printer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `45b087fe`: printer): make Println take ...any so it prints like fmt.Println. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/printer/printer.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	Println(args ...any)
-func Println(args ...any) {
-	DefaultPrinter.Println(args...)
-func (c ConsolePrinter) Println(args ...any) {
-	fmt.Fprintln(c.Writer, args...)
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-	Println(lines ...string)
-func Println(lines ...string) {
-	DefaultPrinter.Println(lines...)
-func (c ConsolePrinter) Println(lines ...string) {
-	fmt.Fprintln(c.Writer, lines)
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45b087fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

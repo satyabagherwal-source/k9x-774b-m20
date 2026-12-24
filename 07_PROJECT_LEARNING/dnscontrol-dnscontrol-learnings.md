@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `80d41e00`  
+> **Source Version**: `4ae6a72a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T01:41:13.459Z  
+> **Timestamp**: 2026-12-24T15:00:13.264Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T01:41:13.452Z  
+> **Harvest Timestamp**: 2026-12-24T15:00:13.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4040 stars
+- **Stars / Engagement**: 4043 stars
 
 ---
 
@@ -657,11 +657,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5262** (2026-12-21): **chore: update deps and regenerate**
-  *Symptoms*: 
+- **Issue #5275** (2026-12-24): **fix(get-zones): Generate R53_HEALTH_CHECK_ID and R53_WEIGHT records**
+  *Symptoms*: Not verified: I used a test provider that returns the metadata which ROUTE53 sets, not a real Route 53 zone.  `dnscontrol get-zones` drops the routing of weighted ROUTE53 records. Two records with a weight, one of them with a health check, come out as:  ```js 	A("www", "192.0.2.1"), 	A("www", "192.0.2.2"), ```  The provider reads the weight, the set identifier and the health check into the metadata of the record, but get-zones doesn't print them. So for someone who imports a zone this way, the first preview wants to delete the weighted records and create plain ones.  ## Change  The `js` and `djs` formats now write the modifiers that #4175 added:  ```js 	A("www", "192.0.2.1", R53_WEIGHT(70, "east"), R53_HEALTH_CHECK_ID("hc-1")), 	A("www", "192.0.2.2", R53_WEIGHT(30, "west")), ```  `CAA` and `R53_ALIAS` records are built in their own functions, and get them too. In the `tsv` format the three values are in the last column, next to the Cloudflare and HEDNS ones.  Latency, failover and geolocation records still come out without their routing, because there is no modifier for it in dnsconfig.js. Only `tsv` now shows their set identifier and health check.  What stops working: a script that reads the last column of the `tsv` format and expects it to be empty for ROUTE53.  Callers and twins: `git grep -n 'makeR53routing(' -- commands` gives 2 hits, the function and `formatDsl()`, which passes the result on to `makeCaa()` and `makeR53alias()`. `dnscontrol init` prints records with `for
 
-- **Issue #5261** (2026-12-20): **docs: use gform to collect new provider info**
-  *Symptoms*: # Issue  We used to ask new provider maintainers to send email to FM.  Now we ask them to send that info via a google form.  # Resolution  Update documentation/advanced-features/writing-providers.md to use the form.
+- **Issue #5272** (2026-12-24): **fix(p/AZURE_DNS): report record listing errors in both Azure providers**
+  *Symptoms*: **What:** `AZURE_DNS` and `AZURE_PRIVATE_DNS` now return the error when listing a zone's records fails, including `AZURE_DNS`'s NS listing used to find nameservers.  **Why:** `fetchRecordSets` only handled 429. Any other error was ignored, and because the SDK's pager stops after a failed page, the loop ended and returned what it had. A refused request (for example 403) read as an empty zone, and a failure on a later page as a smaller zone, so `preview` would propose creating records that already exist. `AZURE_DNS`'s NS listing did the same: if it failed while the full listing worked, `preview` proposed deleting the zone's extra apex NS records.  **How:** `return nil, err` for errors other than 429, in all three listing loops.  **Before/After:** With a fake HTTP transport that answers 403:  | Failing request | Before | After | |---|---|---| | First page | 0 records, no error | the 403 error | | Second page | first page only, no error | the 403 error | | `GetNameservers`, NS listing (`AZURE_DNS`) | default nameservers only, no error | the 403 error |  **Testing and validation results:** - New `TestFetchRecordSetsReturnsListErrors` in both providers and `TestGetNameserversReturnsListErrors` (`AZURE_DNS`): they fail without the change and pass with it. - `go test ./providers/azuredns/ ./providers/azureprivatedns/` passes. - `go vet`, `gofmt` and `go fix -diff` on both packages, and `go mod tidy -diff`, report nothing. - `bin/generate-all.sh` changes no files, golangci-lint report
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -678,389 +678,584 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80d41e00` (2026-12-21)
-**Commit Message**: chore: update deps and regenerate (#5262)
+### Incident Patch 1: `55c38543` (2026-12-24)
+**Commit Message**: fix(p/AZURE_PRIVATE_DNS): remove unused maps written by concurrent fetches (#5271)
 
-**File**: `.github/workflows/pr_integration_tests.yml` (modified, +1/-1)
+**What:** Removes two maps from `AZURE_PRIVATE_DNS` (`rawRecords`,
+`zoneName`) that every zone fetch writes and nothing reads.
+
+**Why:** `preview` and `push` gather zones concurrently by default,
+using one provider instance per `creds.json` entry. With two or more
+Azure private zones, two fetches can write these maps at once, and Go
+ends the run with `fatal error: concurrent map writes`. It depends on
+timing, so it would show up as an intermittent crash. I found it by
+reading the code and reproduced it in a test; I have not seen it against
+a real Azure account.
+
+**How:** Deletes the fields, their initialisation and the two writes. A
+lock would only protect data that nothing uses. `AZURE_DNS` had the same
+two maps; #2873 removed them when it enabled concurrency there.
+
+**Before/After:** The new test fetches four zones concurrently from one
+provider, with a fake HTTP transport (old code with the maps added to
+the test, see below).
+
+Before (without `-race`):
+```
+fatal error: concurrent map writes
+  ...azureprivatedns.(*azurednsProvider).getExistingRecords
+  providers/azureprivatedns/azurePrivateDnsProv
+
+**File**: `providers/azureprivatedns/azurePrivateDnsProvider.go` (modified, +0/-7)
 ```diff
-@@ -91,7 +91,7 @@ jobs:
-           ENV_CONTEXT: ${{ toJson(env) }}
-           VARS_CONTEXT: ${{ toJson(vars) }}
-           # BEGIN GENERATED GHA PROFILES
--          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
-+          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NODERINGS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
-           # END GENERATED GHA PROFILES
+@@ -28,8 +28,6 @@ type azurednsProvider struct {
+ 	zones          map[string]*adns.PrivateZone
+ 	resourceGroup  *string
+ 	subscriptionID *string
+-	rawRecords     map[string][]*adns.RecordSet
+-	zoneName       map[string]string
+ }
  
-   # warm-gomod-cache: Downloads and compiles the module graph exactly once
+ func (a *azurednsProvider) SetConversionObserver(observer providers.ConversionObserver) {
+@@ -80,8 +78,6 @@ func (a *azurednsProvider) Initialize(m map[string]string, _ json.RawMessage, op
+ 		recordsClient:  recordsClient,
+ 		resourceGroup:  new(rg),
+ 		subscriptionID: new(subID),
+-		rawRecords:     map[string][]*adns.RecordSet{},
+-		zoneName:       map[string]string{},
+ 	}
+ 	if err := a.getZones(); err != nil {
+ 		return err
+@@ -235,9 +231,6 @@ func (a *azurednsProvider) getExistingRecords(dc *models.DomainConfig) (models.R
+ 		existingRecords = append(existingRecords, records...)
+ 	}
+ 
+-	a.rawRecords[domain] = rawRecords
+-	a.zoneName[domain] = zoneName
+-
+ 	return existingRecords, rawRecords, zoneName, nil
+ }
+ 
 ```
 
-**File**: `README.md` (modified, +7/-7)
+**File**: `providers/azureprivatedns/azurePrivateDnsProvider_test.go` (modified, +49/-0)
 ```diff
-@@ -47,7 +47,7 @@ Want full "GitOps" control of your DNS data? Clone the [dns-config](https://gith
+@@ -5,11 +5,60 @@ import (
+ 	"io"
+ 	"net/http"
+ 	"strings"
++	"sync"
+ 	"testing"
  
- <!-- provider-table-start -->
+ 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/arm"
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
++	adns "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/privatedns/armprivatedns/v2"
++	"github.com/DNSControl/dnscontrol/v5/models"
+ )
  
--DNSControl supports 84 DNS providers and registrars:
-+DNSControl supports 85 DNS providers and registrars:
- 
- | | | | | |
- | ----- | ----- | ----- | ----- | ----- |
-@@ -62,12 +62,12 @@ DNSControl supports 84 DNS providers and registrars:
- | [INWX](https://docs.dnscontrol.org/provider/inwx)¹ | [IONOS](https://docs.dnscontrol.org/provider/ionos) | [ISC BIND](https://docs.dnscontrol.org/provider/bind) | [Joker.com](https://docs.dnscontrol.org/provider/joker) | [Linode](https://docs.dnscontrol.org/provider/linode) |
- | [Loopia](https://docs.dnscontrol.org/provider/loopia)¹ | [LuaDNS](https://docs.dnscontrol.org/provider/luadns) | [MikroTik RouterOS](https://docs.dnscontrol.org/provider/mikrotik) | [Misaka.io](https://docs.dnscontrol.org/provider/misaka) | [mittwald mStudio](https://docs.dnscontrol.org/provider/mittwald) |
- | [Mythic Beasts](https://docs.dnscontrol.org/provider/mythicbeasts) | [Name.com](https://docs.dnscontrol.org/provider/namedotcom)¹ | [Namecheap](https://docs.dnscontrol.org/provider/namecheap)¹ | [NameOcean](https://docs.dnscontrol.org/provider/nameocean) | [Netbird](https://docs.dnscontrol.org/provider/netbird) |
--| [netcup](https://docs.dnscontrol.org/provider/netcup) | [netcup CloudDNS](https://docs.dnscontrol.org/provider/netcupv2) | [Netlify](https://docs.dnscontrol.org/provider/netlify) | [Netnod](https://docs.dnscontrol.org/provider/netnod) | [NexDNS](https://docs.dnscontrol.org/provider/nexdns) |
--| [NS1](https://docs.dnscontrol.org/provider/ns1) | [Openprovider](https://docs.dnscontrol.org/provider/openprovider) | [OpenSRS](https://docs.dnscontrol.org/provider/opensrs)² | [OpenWrt](https://docs.dnscontrol.org/provider/openwrt) | [Oracle Cloud Infrastructure](https://docs.dnscontrol.org/provider/oracle) |
--| [OVHcloud](https://docs.dnscontrol.org/provider/ovh)¹ | [Packetframe](https://docs.dnscontrol.org/provider/packetframe) | [Porkbun](https://docs.dnscontrol.org/provider/porkbun)¹ | [PowerDNS](https://docs.dnscontrol.org/provider/powerdns) | [PrimeDNS](https://docs.dnscontrol.org/provider/primedns) |
--| [questeldomains.com](https://docs.dnscontrol.org/provider/questeldomains) | [Realtime Register](https://docs.dnscontrol.org/provider/realtimeregister)¹ | [RWTH Aachen](https://docs.dnscontrol.org/provider/rwth) | [Sakura Cloud](https://docs.dnscontrol.org/provider/sakuracloud) | [Scaleway](https://docs.dnscontrol.org/provider/scaleway) |
--| [SoftLayer](https://docs.dnscontrol.org/provider/softlayer) | [Spaceship](https://docs.dnscontrol.org/provider/spaceship)¹ | [Tencent Cloud DNS](https://docs.dnscontrol.org/provider/tencentdns)¹ | [Timeweb Cloud](https://docs.dnscontrol.org/provider/timeweb) | [TransIP](https://docs.dnscontrol.org/provider/transip) |
--| [UniFi](https://docs.dnscontrol.org/provider/unifi) | [Vercel](https://docs.dnscontrol.org/provider/vercel) | [Vultr](https://docs.dnscontrol.org/provider/vultr) | [WebSupport](https://docs.dnscontrol.org/provider/websupport) |  |
-+| [netcup (Legacy)](https://docs.dnscontrol.org/provider/netcup) | [netcup CloudDNS](https://docs.dnscontrol.org/provider/netcupv2) | [Netlify](https://docs.dnscontrol.org/provider/netlify) | [Netnod](https://docs.dnscontrol.org/provider/netnod) | [NexDNS](https://docs.dnscontrol.org/provider/nexdns) |
-+| [NodeRings](https://docs.dnscontrol.org/provider/noderings) | [NS1](https://docs.dnscontrol.org/provider/ns1) | [Openprovider](https://docs.dnscontrol.org/provider/openprovider) | [OpenSRS](https://docs.dnscontrol.org/provider/opensrs)² | [OpenWrt](https://docs.dnscontrol.org/provider/openwrt) |
-+| [Oracle Cloud Infrastructure](https://docs.dnscontrol.org/provider/oracle) | [OVHcloud](https://docs.dnscontrol.org/provider/ovh)¹ | [Packetframe](https://docs.dnscontrol.org/provider/packetframe) | [Porkbun](https://docs.dnscontrol.org/provider/porkbun)¹ | [PowerDNS](https://docs.dnscontrol.org/provider/powerdns) |
-+| [PrimeDNS](https://docs.dnscontrol.org/provider/primedns) | [questeldomains.com](https://docs.dnscontrol.org/provider/questeldomains) | [Realtime Register](https://docs.dnscontrol.org/provider/realtimeregister)¹ | [RWTH Aachen](https://docs.dnscontrol.org/provider/rwth) | [Sakura Cloud](https://docs.dnscontrol.org/provider/sakuracloud) |
-+| [Scaleway](https://docs.dnscontrol.org/provider/scaleway) | [SoftLayer](https://docs.dnscontrol.org/provider/softlayer) | [Spaceship](https://docs.dnscontrol.org/provider/spaceship)¹ | [Tencent Cloud DNS](https://docs.dnscontrol.org/provider/tencentdns)¹ | [Timeweb Cloud](https://docs.dnscontrol.org/provider/timeweb) |
-+| [TransIP](https://docs.dnscontrol.org/provider/transip) | [UniFi](https://docs.dnscontrol.org/provider/unifi) | [Vercel](https://docs.dnscontrol.org/provider/vercel) | [Vultr](https://docs.dnscontrol.org/provider/vultr) | [WebSupport](https://docs.dnscontrol.org/provider/websupport) |
- 
- ¹also supports reg
-```
-
-**File**: `go.mod` (modified, +4/-4)
-```diff
-@@ -1,6 +1,6 @@
- module github.com/DNSControl/dnscontrol/v5
- 
--go 1.27.3
-+go 1.27.5
- 
- require (
- 	charm.land/bubbles/v2 v2.2.2
-@@ -44,7 +44,7 @@ require (
- 	github.com/kylelemons/godebug v1.1.0
- 	github.com/luadns/luadns-go v0.3.0
- 	github.com/mattn/go-isatty v0.0.24
--	github.com/mittwald/api-client-go v0.2.265
-+	github.com/mittwald/api-client-go v0.2.267
- 	github.com/mittwald/go-powerdns v0.6.7
- 	github.com/namecheap/go-spaceship-sdk v0.2.4
- 	github.com/namedotcom/go/v4 v4.0.2
-@@ -62,8 +62,8 @@ require (
- 	github.com/scaleway/scaleway-sdk-go v1.44.0
- 	github.com/softlayer/softlayer-go v1.2.1
- 	github.com/stretchr/testify v1.12.1
--	github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1547+incompatible
--	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235
-+	github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1548+incompatible
-+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.236
- 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/dnspod v1.3.230
- 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/domain v1.3.66
- 	github.com/transip/gotransip/v6 v6.30.0
-```
-
-**File**: `go.sum` (modified, +6/-6)
-```diff
-@@ -294,8 +294,8 @@ github.com/maxatome/go-testdeep v1.12.0 h1:Ql7Go8Tg0C1D/uMMX59LAoYK7LffeJQ6X2T04
- github.com/maxatome/go-testdeep v1.12.0/go.mod h1:lPZc/HAcJMP92l7yI6TRz1aZN5URwUBUAfUNvrclaNM=
- github.com/mitchellh/go-testing-interface v1.14.1 h1:jrgshOhYAUVNMAJiKbEu7EqAwgJJ2JqpQmpLJOu07cU=
- github.com/mitchellh/go-testing-interface v1.14.1/go.mod h1:gfgS7OtZj6MA4U1UrDRp04twqAjfvlZyCfX3sDjEym8=
--github.com/mittwald/api-client-go v0.2.265 h1:YbkCMusC9jnb2VMwdxcqZ0H0cwQC11A0lwmAy/ijh5k=
--github.com/mittwald/api-client-go v0.2.265/go.mod h1:Bt7vRruB6T40YXyH99rN1adZSSDBxKcfVDFQQkyzy08=
-+github.com/mittwald/api-client-go v0.2.267 h1:D7BUrqJzGjnOHwcUAdQfU2kumQ8xx19GqWBHk5XwM+I=
-+github.com/mittwald/api-client-go v0.2.267/go.mod h1:Bt7vRruB6T40YXyH99rN1adZSSDBxKcfVDFQQkyzy08=
- github.com/mittwald/go-powerdns v0.6.7 h1:r638QOYLWyJ5Wy+qynlq5nTRlhmfQMJvM9BDsbhyiro=
- github.com/mittwald/go-powerdns v0.6.7/go.mod h1:zFe/i17IP6/NGFkWGGsPL0t7VrL6u14HU8Hr06X4Qmg=
- github.com/modern-go/concurrent v0.0.0-20180228061459-e0a39a4cb421/go.mod h1:6dJC0mAP4ikYIbvyc7fijjWJddQyLn8Ig3JB5CqoB9Q=
-@@ -406,12 +406,12 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
- github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
- github.com/subosito/gotenv v1.6.0 h1:9NlTDc1FTs4qu0DDq7AEtTPNw6SVm7uBMsUCUjABIf8=
- github.com/subosito/gotenv v1.6.0/go.mod h1:Dk4QP5c2W3ibzajGcXpNraDfq2IrhjMIvMSWPKKo0FU=
--github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1547+incompatible h1:7huLio4TtWR32sUdohDiXeqoIcUeGhYtcXFKUqUUtjw=
--github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1547+incompatible/go.mod h1:72Wo6Gt6F8d8V+njrAmduVoT9QjPwCyXktpqCWr7PUc=
-+github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1548+incompatible h1:qDf7q29Vwd7ZrEqIQaNFt3mgCpKOCh2NOpGwYIwhNuU=
-+github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1548+incompatible/go.mod h1:72Wo6Gt6F8d8V+njrAmduVoT9QjPwCyXktpqCWr7PUc=
- github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.66/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
- github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.230/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
--github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235 h1:GFo6ExqKgVYDBy9POql0GoBWf4v+cL2Pk+mLawlGpbY=
--github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
-+github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.236 h1:0I7UOKxwftRCBhc4ckkc0XIhRxSm9S7l2NU9c2dpMz4=
-+github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.236/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
- github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/dnspod v1.3.230 h1:lBBQS+MPT6tJBvI2MkghcjWgAjEbYqhN/YrayRlJONs=
- github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/dnspod v1.3.230/go.mod h1:/tRCSvSVfEIFFW3dJ+tQT/SGjINAxPiuicLstxTLFyA=
- github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/domain v1.3.66 h1:cn5pZx45fXoqKIiNbNVzrVNfky16tPL2x1Fq6kBFlgc=
++type noRecordSets struct{}
++
++func (noRecordSets) Do(req *http.Request) (*http.Response, error) {
++	return &http.Response{
++		StatusCode: http.StatusOK,
++		Header:     http.Header{},
++		Body:       io.NopCloser(strings.NewReader(`{"value":[]}`)),
++		Request:    req,
++	}, nil
++}
++
++// preview and push gather zones concurrently from one provider instance. The
++// loop lets the runtime catch concurrent map writes even without -race.
++func TestGetZoneRecordsConcurrently(t *testing.T) {
++	client, err := adns.NewRecordSetsClient("sub", &fake.TokenCredential{},
++		&arm.ClientOptions{Transport: noRecordSets{}})
++	if err != nil {
++		t.Fatal(err)
++	}
++	a := &azurednsProvider{
++		recordsClient: client,
++		resourceGroup: new("rg"),
++		zones:         map[string]*adns.PrivateZone{},
++	}
++	names := []string{"a.example", "b.example", "c.example", "d.example"}
++	for _, name := range names {
++		a.zones[name] = &adns.PrivateZone{Name: new(name)}
++	}
++
++	var wg sync.WaitGroup
++	for _, name := range names {
++		dc := models.MustNewDomainConfig(name)
++		wg.Go(func() {
++			for range 1000 {
++				if _, err := a.GetZoneRecords(dc); err != nil {
++					t.Error(err)
++					return
++				}
++			}
++		})
++	}
++	wg.Wait()
++}
++
+ func TestRetryableRecordSetMutation(t *testing.T) {
+ 	tests := []struct {
+ 		name string
 ```
 
 ---
 
-### Incident Patch 2: `711adcb0` (2026-12-20)
-**Commit Message**: feat: add NODERINGS (NEW PROVIDER) (#5207)
+### Incident Patch 2: `4ae6a72a` (2026-12-24)
+**Commit Message**: fix(get-zones): keep the weight and health check of ROUTE53 records (#5275)
 
-This adds a DNS provider for NodeRings (https://noderings.com/geodns).
-NodeRings is a marketplace for VPS providers, founded in 2025, and it
-runs hosted authoritative DNS for customer zones.
+Not verified: I used a test provider that returns the metadata which
+ROUTE53 sets, not a real Route 53 zone.
 
-What's in here:
+`dnscontrol get-zones` drops the routing of weighted ROUTE53 records.
+Two records with a weight, one of them with a health check, come out as:
 
-- `providers/noderings`, using the public REST API (one PUT/DELETE per
-RRset, so corrections use `diff2.ByRecordSet`)
-- Record types: A, AAAA, ALIAS, CAA, CNAME, DNAME, HTTPS, LOC, MX,
-NAPTR, NS (non-apex), OPENPGPKEY, PTR, RP, SMIMEA, SRV, SSHFP, SVCB,
-TLSA, TXT, plus DS for child delegations
-- SOA, apex NS and apex DS are managed by NodeRings, so they're ignored
-when reading and skipped in the "NS only APEX" test group
-- `get-zones`, `create-domains` and `GetNameservers` are implemented
-- Docs page, provider table updates (`go generate`), CODEOWNERS, labeler
-and integration-test workflow entries
-
-Unit tests are in `providers/noderings/noderings_test.go`. I'll post the
-integration test output against a live test zone as a comment below.
-
-Please create the GitHub label 'provider-NODERINGS'.
-
-I'm happy to be listed as maintainer and will keep an eye on issues for
-this provider.
-
----------
-
-Co-authored-by: Tom Limoncelli <[REDACTED_EMA
-
-**File**: `.github/CODEOWNERS` (modified, +1/-0)
-```diff
-@@ -56,6 +56,7 @@ providers/netcupv2 @kordianbruck
- providers/netlify @SphericalKat
- providers/netnod @Netnod @vilhelmprytz
- providers/nexdns @nexdns
-+providers/noderings @shaygun
- providers/ns1 @costasd
- providers/openprovider @nvanlaerebeke
- # providers/opensrs NEEDS VOLUNTEER
+```js
+	A("www", "192.0.2.1"),
+	A("www", "192.0.2.2"),
 ```
 
-**File**: `.github/labeler.yml` (modified, +3/-0)
-```diff
-@@ -172,6 +172,9 @@ provider-NETNOD:
- provider-NEXDNS:
-   - changed-files:
-       - any-glob-to-any-file: providers/nexdns/**
-+provider-NODERINGS:
-+  - changed-files:
-+      - any-glob-to-any-file: providers/noderings/**
- provider-NS1:
-   - changed-files:
-       - any-glob-to-any-file: providers/ns1/**
+The provider reads the weight, the set identifier and the health check
+into the metadata of the record, but get-zones doesn't print them. So
+for someone who imports a zone this way, the first preview wants to
+delete the weighted records and create plain ones.
+
+## Change
+
+The `js` and `djs` formats now write the modifiers that #4175 added:
+
+```js
+	A("www", "192.0.2.1", R53_WEIGHT(70, "east"), R53_HEALTH_CHECK_ID("hc-1")),
+	A("www", "192.0.2.2", R53_WEIGHT(30, "west")),
 ```
 
-**File**: `.github/workflows/pr_integration_tests.yml` (modified, +5/-0)
-```diff
-@@ -211,6 +211,7 @@ jobs:
-       NETLIFY_DOMAIN: ${{ vars.NETLIFY_DOMAIN }}
-       NETNOD_DOMAIN: ${{ vars.NETNOD_DOMAIN }}
-       NEXDNS_DOMAIN: ${{ vars.NEXDNS_DOMAIN }}
-+      NODERINGS_DOMAIN: ${{ vars.NODERINGS_DOMAIN }}
-       NS1_DOMAIN: ${{ vars.NS1_DOMAIN }}
-       OPENPROVIDER_DOMAIN: ${{ vars.OPENPROVIDER_DOMAIN }}
-       ORACLE_DOMAIN: ${{ vars.ORACLE_DOMAIN }}
-@@ -403,6 +404,10 @@ jobs:
-       #
-       NEXDNS_API_TOKEN: ${{ secrets.NEXDNS_API_TOKEN }}
-       #
-+      NODERINGS_API_TOKEN: ${{ secrets.NODERINGS_API_TOKEN }}
-+      NODERINGS_API_URL: ${{ secrets.NODERINGS_API_URL }}
-+      NODERINGS_ORGANIZATION_ID: ${{ secrets.NODERINGS_ORGANIZATION_ID }}
-+      #
-       NS1_TOKEN: ${{ secrets.NS1_TOKEN }}
-       #
-       OPENPROVIDER_API_URL: ${{ secrets.OPENPROVIDER_API_URL }}
-```
+`CAA` and `R53_ALIAS` records are built in their own functions, and get
+them too. In the `tsv` format the three values are in the last column,
+next to the Cloudflare and HEDNS ones.
 
-**File**: `documentation/SUMMARY.md` (modified, +1/-0)
-```diff
-@@ -191,6 +191,7 @@
- * [Netlify](provider/netlify.md)
- * [Netnod](provider/netnod.md)
- * [NexDNS](provider/nexdns.md)
-+* [NodeRings](provider/noderings.md)
- * [NS1](provider/ns1.md)
- * [Openprovider](provider/openprovider.md)
- * [OpenSRS](provider/opensrs.md)
-```
+Latency, failover and geolocation records still come out without their
+routing, because there is no modifier for it in dnsconfig.js. Only `tsv`
+now s
 
-**File**: `documentation/provider/index.md` (modified, +4/-0)
+**File**: `commands/getZones.go` (modified, +30/-7)
 ```diff
-@@ -78,6 +78,7 @@ Jump to a section:
- | [NETLIFY](netlify.md) | ❌ | ✅ | ❌ |
- | [NETNOD](netnod.md) | ❌ | ✅ | ❌ |
- | [NEXDNS](nexdns.md) | ❌ | ✅ | ❌ |
-+| [NODERINGS](noderings.md) | ❌ | ✅ | ❌ |
- | [NS1](ns1.md) | ❌ | ✅ | ❌ |
- | [OPENPROVIDER](openprovider.md) | ❌ | ✅ | ❌ |
- | [OPENSRS](opensrs.md) | ❌ | ❌ | ✅ |
-@@ -168,6 +169,7 @@ Jump to a section:
- | [NETLIFY](netlify.md) | ✅ | ❌ | ❌ | ✅ | ❌ |
- | [NETNOD](netnod.md) | ✅ | ✅ | ✅ | ✅ | ❌ |
- | [NEXDNS](nexdns.md) | ✅ | ❌ | ✅ | ✅ | ❔ |
-+| [NODERINGS](noderings.md) | ✅ | ❌ | ✅ | ✅ | ❌ |
- | [NS1](ns1.md) | ✅ | ✅ | ✅ | ✅ | ✅ |
- | [OPENPROVIDER](openprovider.md) | ✅ | ❌ | ✅ | ✅ | ❔ |
- | [OPENSRS](opensrs.md) | ✅ | ✅ | ❌ | ❌ | ❌ |
-@@ -305,6 +307,7 @@ NOTE: "Unimplemented" means that the provider's API supports this record type bu
- - [NEXDNS](nexdns.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [MX](../language-reference/domain-modifiers/MX.md) [NS](../language-reference/domain-modifiers/NS.md) [PTR](../language-reference/domain-modifiers/PTR.md) [SRV](../language-reference/domain-modifiers/SRV.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
-   - Not supported: [DS](../language-reference/domain-modifiers/DS.md) (DS at the zone apex belongs in the parent zone)
-   - Not supported: [SOA](../language-reference/domain-modifiers/SOA.md) (The SOA record is maintained by the platform)
-+- [NODERINGS](noderings.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [HTTPS](../language-reference/domain-modifiers/HTTPS.md) [LOC](../language-reference/domain-modifiers/LOC.md) [MX](../language-reference/domain-modifiers/MX.md) [NAPTR](../language-reference/domain-modifiers/NAPTR.md) [NS](../language-reference/domain-modifiers/NS.md) [OPENPGPKEY](../language-reference/domain-modifiers/OPENPGPKEY.md) [PTR](../language-reference/domain-modifiers/PTR.md) [RP](../language-reference/domain-modifiers/RP.md) [SMIMEA](../language-reference/domain-modifiers/SMIMEA.md) [SRV](../language-reference/domain-modifiers/SRV.md) [SSHFP](../language-reference/domain-modifiers/SSHFP.md) [SVCB](../language-reference/domain-modifiers/SVCB.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
- - [NS1](ns1.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DHCID](../language-reference/domain-modifiers/DHCID.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [DS](../language-reference/domain-modifiers/DS.md) [HTTPS](../language-reference/domain-modifiers/HTTPS.md) [MX](../language-reference/domain-modifiers/MX.md) [NAPTR](../language-reference/domain-modifiers/NAPTR.md) [NS](../language-reference/domain-modifiers/NS.md) [PTR](../language-reference/domain-modifiers/PTR.md) [SRV](../language-reference/domain-modifiers/SRV.md) [SVCB](../language-reference/domain-modifiers/SVCB.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
- - [OPENPROVIDER](openprovider.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [MX](../language-reference/domain-modifiers/MX.md) [SRV](../language-reference/domain-modifiers/SRV.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
-   - Not supported: [DNSKEY](../language-reference/domain-modifiers/DNSKEY.md) (DNSSEC keys are managed by Openprovider)
-@@ -424,6 +427,7 @@ Providers in this category and their maintainers are:
- |[`NETCUP`](netcup.md)|@kordianbruck|
- |[`NETLIFY`](netlify.md)|@SphericalKat|
- |[`NETNOD`](netnod.md)|@Netnod @vilhelmprytz|
-+|[`NODERINGS`](noderings.md)|@shaygun|
- |[`NS1`](ns1.md)|@costasd|
- |[`OPENPROVIDER`](openprovider.md)|@nvanlaerebeke|
- |[`OPENSRS`](opensrs.md)|@philhug|
-```
-
-**File**: `documentation/provider/noderings.md` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+## Configuration
+@@ -357,6 +357,13 @@ func GetZone(args GetZoneArgs) error {
+ 					}
+ 				}
+ 
++				// Route 53 metadata
++				for _, key := range []string{"r53_weight", "r53_set_identifier", "r53_health_check_id"} {
++					if v := rec.Metadata[key]; v != "" {
++						providerMeta += "," + key + "=" + v
++					}
++				}
 +
-+To use this provider, add an entry to `creds.json` with `TYPE` set to `NODERINGS`
-+along with a NodeRings API token.
+ 				if providerMeta != "" {
+ 					providerMeta = "\t" + providerMeta[1:] // Remove leading comma, add tab
+ 				}
+@@ -463,12 +470,14 @@ func formatDsl(rec *models.RecordConfig, defaultTTL uint32) string {
+ 		}
+ 	}
+ 
++	r53routing := makeR53routing(rec)
 +
-+Example:
-+
-+{% code title="creds.json" %}
-+```json
-+{
-+  "noderings": {
-+    "TYPE": "NODERINGS",
-+    "api_token": "your-api-token"
-+  }
+ 	fj, _ := models.RDtoFieldsJS(rec.GetRDATA())
+ 
+ 	var target string
+ 	switch rec.Type {
+ 	case "CAA":
+-		return makeCaa(rec, ttlop)
++		return makeCaa(rec, r53routing+ttlop)
+ 	case "SOA":
+ 		rec.Type = "//SOA" // Most providers don't need an SOA. Users can remove comments if they want it.
+ 		noserial := append(fj[:2], fj[3:]...)
+@@ -510,30 +519,44 @@ func formatDsl(rec *models.RecordConfig, defaultTTL uint32) string {
+ 		f := rec.AsSVCB()
+ 		target = fmt.Sprintf("%d, %s, %s", f.Priority, jsonQuoted(f.Target), jsonQuoted(models.Svcbv2ValueToString(f.Value)))
+ 	case "R53_ALIAS":
+-		return makeR53alias(rec, ttl)
++		return makeR53alias(rec, r53routing, ttl)
+ 	case "UNKNOWN":
+ 		return makeUknown(rec, ttl)
+ 	default:
+ 		target = strings.Join(fj, ", ")
+ 	}
+ 
+-	return fmt.Sprintf(`%s(%s, %s%s%s%s%s%s%s%s)`, rec.Type, jsonQuoted(rec.Name), target, cfproxy, cfflatten, cfcomment, cftags, mtmeta, hednsDynamic, ttlop)
++	return fmt.Sprintf(`%s(%s, %s%s%s%s%s%s%s%s%s)`, rec.Type, jsonQuoted(rec.Name), target, cfproxy, cfflatten, cfcomment, cftags, mtmeta, hednsDynamic, r53routing, ttlop)
+ }
+ 
+-func makeCaa(rec *models.RecordConfig, ttlop string) string {
++func makeCaa(rec *models.RecordConfig, modifiers string) string {
+ 	f := rec.AsCAA()
+ 	var target string
+ 	if f.Flag == 128 {
+ 		target = fmt.Sprintf(`%s, %s, CAA_CRITICAL`, jsonQuoted(f.Tag), jsonQuoted(f.Value))
+ 	} else {
+ 		target = fmt.Sprintf(`%s, %s`, jsonQuoted(f.Tag), jsonQuoted(f.Value))
+ 	}
+-	return fmt.Sprintf(`%s(%s, %s%s)`, rec.Type, jsonQuoted(rec.Name), target, ttlop)
++	return fmt.Sprintf(`%s(%s, %s%s)`, rec.Type, jsonQuoted(rec.Name), target, modifiers)
+ 
+ 	// TODO(tlim): Generate a CAA_BUILDER() instead?
+ }
+ 
+-func makeR53alias(rec *models.RecordConfig, ttl uint32) string {
++// makeR53routing returns the modifiers of a Route 53 weighted record.
++// There are no modifiers for the other routing policies.
++func makeR53routing(rec *models.RecordConfig) string {
++	weight := rec.Metadata["r53_weight"]
++	if weight == "" {
++		return ""
++	}
++	routing := fmt.Sprintf(", R53_WEIGHT(%s, %s)", weight, jsonQuoted(rec.Metadata["r53_set_identifier"]))
++	if id := rec.Metadata["r53_health_check_id"]; id != "" {
++		routing += fmt.Sprintf(", R53_HEALTH_CHECK_ID(%s)", jsonQuoted(id))
++	}
++	return routing
 +}
-+```
-+{% endcode %}
 +
-+The token is a NodeRings service account token that can manage DNS records.
-+
-+Optional fields:
-+
-+* `organization_id`: the organization to work in. Only needed when the token can reach more than one organization.
-+* `api_url`: overrides the API base URL (default `https://api.noderings.com/v1`).
-+
-+## Metadata
-+
-+This provider does not recognize any special metadata fields unique to NodeRings.
-+
-+## Usage
-+
-+An example configuration:
-+
-+{% code title="dnsconfig.js" %}
-+```javascript
-+var REG_NONE = NewRegistrar("none");
-+var DSP_NODERINGS = NewDnsProvider("noderings");
-+
-+D("example.com", REG_NONE, DnsProvider(DSP_NODERINGS),
-+    A("@", "192.0.2.1"),
-+    A("www", "192.0.2.1"),
-+    AAAA("@", "2001:db8::1"),
-+    CNAME("blog", "example.github.io."),
-+    MX("@", 10, "mail.example.com."),
-+    TXT("@", "v=spf1 include:_spf.google.com ~all"),
-+    CAA("@", "issue", "letsencrypt.org"),
-+);
-+```
-+{% endcode %}
-+
-+## Activation
-+
-+Sign up at <https://noderings.com>, then create a service account token with access to DNS. DNS hosting is free.
-+
-+## Supported record types
-+
-+The provider manages A, AAAA, ALIAS, CAA, CNAME, DNAME, DS (for delegated subdomains), HTTPS, LOC, MX, NAPTR, NS,
-+OPENPGPKEY, PTR, RP, SMIMEA, SRV, SSHFP, SVCB, TLSA and TXT records.
-+
-+NodeRings manages the SOA record, the NS records at the apex and, with DNSSEC on, the DS record at the apex. DNSControl
-+does not show or change them. NS records for subdomains work as usual.
-+
-+GeoDNS records made in the NodeRings dashboard are not visible to DNSControl and are left alone.
-+
-+TTLs must be between 30 and 86400 seconds.
-+
-+## Nameservers
-+
-+NodeRings assigns name servers to each zone. `GetNameservers` returns them, so DNSControl can set the delegation at a
-+registrar it manages.
-+
-+## New domains
-+
-+If a domain does not exist in your NodeRings account, `dnscontrol push` creates it. It becomes active once the
-+domain is delegated to the name servers NodeRings assigned to it.
-+
-+## How changes are made
-+
-+The API replaces a whole record set (all records of one name and type) in one request. Deletions run before the other
-+changes, so a label can switch between a CNAME and other record types in one push.
-+
-+API calls that hit the rate limit (HTTP 429) or a temporary error (502, 503, 504) are retried a few times.
-+
-+## Feature Summary
-+
-+<!-- provider-features-start -->
-+- Support Level and Type
-+  - [Official Support](../provider/index.md#providers-with-official-support): ❌
-+  - DNS Provider: ✅
-+  - Registrar: ❌
-+- API-level Features
-+  - [Concurrent fetching](../advanced-features/concurrency-verified.md): ✅
-+  - [dual host](../advanced-features/dual-host.md): ❌
-+  - create-domains: ✅
-+  - [get-zones](../commands/get-zones.md): ✅
-+  - [AUTODNSSEC](../language-reference/domain-modifiers/AUTODNSSEC_ON.md): ❌
-+- Supported Record Types
-+  - [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [HTTPS](../language-reference/domain-modifiers/HTTPS.md) [LOC](../language-reference/domain-modifiers/LOC.md) [MX](../language-reference/domain-modifiers/MX.md) [NAPTR](../language-reference/domain-modifiers/NAPTR.md) [NS](../language-reference/domain-modifiers/NS.md) [OPENPGPKEY](../language-reference/domain-modifiers/OPENPGPKEY.md) [PTR](../language-reference/domain-modifiers/PTR.md) [RP](../language-reference/domain-modifiers/RP.md) [SMIMEA](../language-reference/domain-modifiers/SMIMEA.md) [SRV](../language-reference/domain-modifiers/SRV.md) [SSHFP](../language-reference/domain-modifiers/SSHFP.md) [SVCB](../language-reference/domain-modifiers/SVCB.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
-+<!-- provider-features-end -->
++func makeR53alias(rec *models.RecordConfig, routing string, ttl uint32) string {
+ 	f := rec.AsR53ALIAS()
+ 	items := []string{
+ 		jsonQuoted(rec.Name),
+@@ -549,7 +572,7 @@ func makeR53alias(rec *models.RecordConfig, ttl uint32) string {
+ 	if ttl != 0 {
+ 		items = append(items, fmt.Sprintf("TTL(%d)", ttl))
+ 	}
+-	return rec.Type + "(" + strings.Join(items, ", ") + ")"
++	return rec.Type + "(" + strings.Join(items, ", ") + routing + ")"
+ }
+ 
+ func makeUknown(rc *models.RecordConfig, ttl uint32) string {
 ```
 
-**File**: `integrationTest/integration_test.go` (modified, +1/-0)
+**File**: `commands/gz_r53_test.go` (added, +126/-0)
 ```diff
-@@ -492,6 +492,7 @@ func makeTests() []*TestGroup {
- 				"NETCUP",            // NS records not currently supported.
- 				"NETCUP_V2",         // Apex NS records are immutable in netcup CloudDNS.
- 				"NEXDNS",            // The apex NS records follow the zone's nameserver group and are not editable.
-+				"NODERINGS",         // Apex NS records are managed by NodeRings.
- 				"NS1",               // Test leaves NS1 in a confused state.
- 				"OPENPROVIDER",      // Openprovider manages the apex NS records and does not allow changing them.
- 				"PORKBUN",           // Record ignored.
+@@ -0,0 +1,126 @@
++package commands
++
++import (
++	"encoding/json"
++	"maps"
++	"os"
++	"strings"
++	"testing"
++
++	"github.com/DNSControl/dnscontrol/v5/models"
++	"github.com/DNSControl/dnscontrol/v5/pkg/js"
++	"github.com/DNSControl/dnscontrol/v5/pkg/providers"
++)
++
++const getZonesR53TestType = "TEST_GET_ZONES_R53"
++
++// getZonesR53TestProvider has a zone with weighted records, with the metadata
++// that ROUTE53 gives them.
++type getZonesR53TestProvider struct {
++	syntaxTestProvider
++}
++
++func init() {
++	providers.Register[*getZonesR53TestProvider](getZonesR53TestType, providers.Definition{FriendlyName: "Get-zones Route 53 test"})
++}
++
++func (*getZonesR53TestProvider) Initialize(map[string]string, json.RawMessage, *providers.CreateOptions) error {
++	return nil
++}
++
++func (*getZonesR53TestProvider) GetZoneRecords(dc *models.DomainConfig) (models.Records, error) {
++	var records models.Records
++	for _, r := range []struct {
++		label, rtype string
++		args         []any
++		meta         map[string]string
++	}{
++		{"www", "A", []any{"192.0.2.1"}, map[string]string{"r53_weight": "70", "r53_set_identifier": "east", "r53_health_check_id": "hc-1"}},
++		{"www", "A", []any{"192.0.2.2"}, map[string]string{"r53_weight": "0", "r53_set_identifier": `west "2"`}},
++		{"caa", "CAA", []any{0, "issue", "ca.example.net"}, map[string]string{"r53_weight": "10", "r53_set_identifier": "caa"}},
++		{"alias", "R53_ALIAS", []any{"A", "lb.example.net.", "false", "Z1"}, map[string]string{"r53_weight": "20", "r53_set_identifier": "alias"}},
++		{"plain", "A", []any{"192.0.2.3"}, nil},
++	} {
++		rc, err := dc.NewRecordConfig(r.label, 300, r.rtype, r.args...)
++		if err != nil {
++			return nil, err
++		}
++		rc.Metadata = r.meta
++		records = append(records, rc)
++	}
++	return records, nil
++}
++
++func getZonesR53(t *testing.T, format string) string {
++	t.Helper()
++	dir := t.TempDir()
++	credsFile := dir + "/creds.json"
++	if err := os.WriteFile(credsFile, []byte(`{"account":{"TYPE":"`+getZonesR53TestType+`"}}`), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	outputFile := dir + "/zone"
++	if err := GetZone(GetZoneArgs{
++		ZoneNames:    []string{"example.com"},
++		OutputFormat: format,
++		OutputFile:   outputFile,
++		CredName:     "account",
++		CredsFile:    credsFile,
++	}); err != nil {
++		t.Fatal(err)
++	}
++	out, err := os.ReadFile(outputFile)
++	if err != nil {
++		t.Fatal(err)
++	}
++	return string(out)
++}
++
++// The generated file must give each record the routing metadata of the zone.
++func TestGetZonesR53Weighted(t *testing.T) {
++	want, err := (&getZonesR53TestProvider{}).GetZoneRecords(&models.DomainConfig{Name: "example.com"})
++	if err != nil {
++		t.Fatal(err)
++	}
++	wantMeta := map[string]map[string]string{}
++	for _, rc := range want {
++		wantMeta[rc.Name+" "+rc.GetRDATA().String()] = rc.Metadata
++	}
++
++	for _, format := range []string{"js", "djs"} {
++		t.Run(format, func(t *testing.T) {
++			script := getZonesR53(t, format)
++			conf, err := js.ExecuteJavascriptString([]byte(script), false, nil)
++			if err != nil {
++				t.Fatalf("generated file does not parse: %v\n%s", err, script)
++			}
++			records := conf.Domains[0].Records
++			if len(records) != len(want) {
++				t.Fatalf("got %d records, want %d:\n%s", len(records), len(want), script)
++			}
++			for _, rc := range records {
++				got := map[string]string{}
++				for key, value := range rc.Metadata {
++					if strings.HasPrefix(key, "r53_") {
++						got[key] = value
++					}
++				}
++				key := rc.Name + " " + rc.GetRDATA().String()
++				if !maps.Equal(got, wantMeta[key]) {
++					t.Errorf("%s: got metadata %v, want %v", key, got, wantMeta[key])
++				}
++			}
++		})
++	}
++
++	t.Run("tsv", func(t *testing.T) {
++		out := getZonesR53(t, "tsv")
++		for _, want := range []string{
++			"192.0.2.1\tr53_weight=70,r53_set_identifier=east,r53_health_check_id=hc-1\n",
++			"192.0.2.3\n",
++		} {
++			if !strings.Contains(out, want) {
++				t.Errorf("output does not contain %q:\n%s", want, out)
++			}
++		}
++	})
++}
 ```
 
-**File**: `integrationTest/profiles.json` (modified, +7/-0)
+---
+
+### Incident Patch 3: `f3d9f6a4` (2026-12-24)
+**Commit Message**: fix(p/AZURE_DNS): report record listing errors in both Azure providers (#5272)
+
+**What:** `AZURE_DNS` and `AZURE_PRIVATE_DNS` now return the error when
+listing a zone's records fails, including `AZURE_DNS`'s NS listing used
+to find nameservers.
+
+**Why:** `fetchRecordSets` only handled 429. Any other error was
+ignored, and because the SDK's pager stops after a failed page, the loop
+ended and returned what it had. A refused request (for example 403) read
+as an empty zone, and a failure on a later page as a smaller zone, so
+`preview` would propose creating records that already exist.
+`AZURE_DNS`'s NS listing did the same: if it failed while the full
+listing worked, `preview` proposed deleting the zone's extra apex NS
+records.
+
+**How:** `return nil, err` for errors other than 429, in all three
+listing loops.
+
+**Before/After:** With a fake HTTP transport that answers 403:
+
+| Failing request | Before | After |
+|---|---|---|
+| First page | 0 records, no error | the 403 error |
+| Second page | first page only, no error | the 403 error |
+| `GetNameservers`, NS listing (`AZURE_DNS`) | default nameservers only,
+no error | the 403 error |
+
+**Testing and validation results:**
+- New `TestFetchRe
+
+**File**: `providers/azuredns/azureDnsProvider.go` (modified, +2/-0)
 ```diff
-@@ -363,6 +363,13 @@
-     "api_token": "$NEXDNS_API_TOKEN",
-     "domain": "$NEXDNS_DOMAIN"
-   },
-+  "NODERINGS": {
-+    "TYPE": "NODERINGS",
-+    "api_token": "$NODERINGS_API_TOKEN",
-+    "api_url": "$NODERINGS_API_URL",
-+    "domain": "$NODERINGS_DOMAIN",
-+    "organization_id": "$NODERINGS_ORGANIZATION_ID"
-+  },
-   "NS1": {
-     "TYPE": "NS1",
-     "api_token": "$NS1_TOKEN",
+@@ -254,6 +254,7 @@ func (a *azurednsProvider) getNameNonDefaultNameServers(domain string, nss []str
+ 					goto retry
+ 				}
+ 			}
++			return nil, err
+ 		}
+ 
+ 		for _, record := range nextResult.Value {
+@@ -658,6 +659,7 @@ func (a *azurednsProvider) fetchRecordSets(zoneName string) ([]*adns.RecordSet,
+ 					goto retry
+ 				}
+ 			}
++			return nil, err
+ 		}
+ 
+ 		records = append(records, nextResult.Value...)
+```
+
+**File**: `providers/azuredns/listerrors_test.go` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++package azuredns
++
++import (
++	"io"
++	"net/http"
++	"strings"
++	"testing"
++
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/arm"
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
++	adns "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dns/armdns"
++)
++
++// forbiddenAfter serves the given number of empty pages and then refuses.
++type forbiddenAfter struct{ pages int }
++
++func (f *forbiddenAfter) Do(req *http.Request) (*http.Response, error) {
++	status, body := http.StatusForbidden, `{"error":{"code":"AuthorizationFailed"}}`
++	if f.pages > 0 {
++		f.pages--
++		status, body = http.StatusOK, `{"value":[],"nextLink":"https://management.azure.com/next"}`
++	}
++	return &http.Response{
++		StatusCode: status,
++		Header:     http.Header{},
++		Body:       io.NopCloser(strings.NewReader(body)),
++		Request:    req,
++	}, nil
++}
++
++// A refused listing must not look like an empty or a smaller zone.
++func TestFetchRecordSetsReturnsListErrors(t *testing.T) {
++	for name, pages := range map[string]int{"first page": 0, "later page": 1} {
++		t.Run(name, func(t *testing.T) {
++			client, err := adns.NewRecordSetsClient("sub", &fake.TokenCredential{},
++				&arm.ClientOptions{Transport: &forbiddenAfter{pages}})
++			if err != nil {
++				t.Fatal(err)
++			}
++			a := &azurednsProvider{recordsClient: client, resourceGroup: new("rg")}
++			if _, err := a.fetchRecordSets("a.example"); err == nil {
++				t.Fatal("want the listing error, got nil")
++			}
++		})
++	}
++}
++
++// A failed NS listing must not drop the zone's extra apex nameservers.
++func TestGetNameserversReturnsListErrors(t *testing.T) {
++	client, err := adns.NewRecordSetsClient("sub", &fake.TokenCredential{},
++		&arm.ClientOptions{Transport: &forbiddenAfter{}})
++	if err != nil {
++		t.Fatal(err)
++	}
++	a := &azurednsProvider{
++		recordsClient: client,
++		resourceGroup: new("rg"),
++		zones:         map[string]*adns.Zone{"a.example": {Name: new("a.example"), Properties: &adns.ZoneProperties{}}},
++	}
++	if _, err := a.GetNameservers("a.example"); err == nil {
++		t.Fatal("want the listing error, got nil")
++	}
++}
+```
+
+**File**: `providers/azureprivatedns/azurePrivateDnsProvider.go` (modified, +1/-0)
+```diff
+@@ -549,6 +549,7 @@ func (a *azurednsProvider) fetchRecordSets(zoneName string) ([]*adns.RecordSet,
+ 					goto retry
+ 				}
+ 			}
++			return nil, err
+ 		}
+ 
+ 		records = append(records, nextResult.Value...)
+```
+
+**File**: `providers/azureprivatedns/listerrors_test.go` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++package azureprivatedns
++
++import (
++	"io"
++	"net/http"
++	"strings"
++	"testing"
++
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/arm"
++	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
++	adns "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/privatedns/armprivatedns/v2"
++)
++
++// forbiddenAfter serves the given number of empty pages and then refuses.
++type forbiddenAfter struct{ pages int }
++
++func (f *forbiddenAfter) Do(req *http.Request) (*http.Response, error) {
++	status, body := http.StatusForbidden, `{"error":{"code":"AuthorizationFailed"}}`
++	if f.pages > 0 {
++		f.pages--
++		status, body = http.StatusOK, `{"value":[],"nextLink":"https://management.azure.com/next"}`
++	}
++	return &http.Response{
++		StatusCode: status,
++		Header:     http.Header{},
++		Body:       io.NopCloser(strings.NewReader(body)),
++		Request:    req,
++	}, nil
++}
++
++// A refused listing must not look like an empty or a smaller zone.
++func TestFetchRecordSetsReturnsListErrors(t *testing.T) {
++	for name, pages := range map[string]int{"first page": 0, "later page": 1} {
++		t.Run(name, func(t *testing.T) {
++			client, err := adns.NewRecordSetsClient("sub", &fake.TokenCredential{},
++				&arm.ClientOptions{Transport: &forbiddenAfter{pages}})
++			if err != nil {
++				t.Fatal(err)
++			}
++			a := &azurednsProvider{recordsClient: client, resourceGroup: new("rg")}
++			if _, err := a.fetchRecordSets("a.example"); err == nil {
++				t.Fatal("want the listing error, got nil")
++			}
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5262** (2026-12-21): chore: update deps and regenerate (@TomOnTime)
-- **PR #5261** (2026-12-20): docs: use gform to collect new provider info (@TomOnTime)
-- **PR #5260** (2026-12-20): docs(p/NETCUP): relabel NETCUP provider as legacy and reference NETCUP_V2 (@kordianbruck)
-- **PR #5259** (2026-12-20): feat: add NETCUP_V2 / CloudDNS (NEW PROVIDER) (@kordianbruck)
-- **PR #5256** (2026-12-19): fix(namecheap): fix whitespace issue in apex NS warning (@TomOnTime)
-- **PR #5255** (2026-12-19): fix(printer): make Println take ...any so it prints like fmt.Println (@TomOnTime)
+- **PR #5275** (2026-12-24): fix(get-zones): Generate R53_HEALTH_CHECK_ID and R53_WEIGHT records (@pacocartones)
+- **PR #5272** (2026-12-24): fix(p/AZURE_DNS): report record listing errors in both Azure providers (@Neaj-Morshad-101)
+- **PR #5271** (2026-12-24): fix(p/AZURE_PRIVATE_DNS): remove unused maps written by concurrent fetches (@Neaj-Morshad-101)
+- **PR #5268** (2026-12-23): fix(LOC_BUILDER_STR): carry seconds that round up to 60 (@Bungic)
+- **PR #5267** (2026-12-23): fix(p/DOMAINNAMESHOP): keep TTLs above 65535 (@pacocartones)
+- **PR #5266** (2026-12-23): fix(DMARC_BUILDER): name SPF in the alignmentSPF error (@pacocartones)
 
 ---
 
@@ -1074,34 +1269,3 @@ Co-authored-by: Tom Limoncelli <[REDACTED_EMA
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. update deps and regenerate
-
-**RULE**:
-When implementing operations in `.github/workflows/pr_integration_tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `80d41e00`: update deps and regenerate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr_integration_tests.yml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NODERINGS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80d41e00` are properly handled with clean fallback behavior.

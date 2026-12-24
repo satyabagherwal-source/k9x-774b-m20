@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261222-3N3Q",
-    "timestamp": "2026-12-22T16:55:54.038Z",
-    "repository": "DefGuard/defguard",
-    "learningId": "learn-github-defguard-defguard",
-    "contentHash": "44bd162f19bade983f303fe9a859b96ca69fe216b3c6a42de135b3504ddef5ba",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-3QJU",
-    "timestamp": "2026-12-22T16:55:58.506Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "bf03c593f9dcd80f861cd6abdb068406f9d319fdfaeda8e29950b02d90e7d386",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-MVEX",
-    "timestamp": "2026-12-22T17:10:51.273Z",
-    "repository": "LoyalAI/loyal-6gb",
-    "learningId": "learn-huggingface-loyalai-loyal-6gb",
-    "contentHash": "e3be679685d3c31822a5901f38d6467328f0c57e64492b8dfdf3c2ca01104224",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261222-MYWW",
-    "timestamp": "2026-12-22T17:10:55.808Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "e8d6f6d4945b293eeae532096104217a2fd86e1ad5dba5d6dfa54f6550b9ab21",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261222-N2Q4",
     "timestamp": "2026-12-22T17:11:00.748Z",
     "repository": "sozercan/kaset",
@@ -7490,6 +7430,66 @@
     "repository": "shoutem/ui",
     "learningId": "learn-github-shoutem-ui",
     "contentHash": "c86fdf03ee94aba9dc125e9f1291738451a93ac2105885022c4eef2058750dc1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-UDID",
+    "timestamp": "2026-12-24T15:00:03.685Z",
+    "repository": "sentence-transformers/all-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+    "contentHash": "d6e7d93e649521833b7887aee30a30da2dd75ca2d1497dce41f42f2824b6eb3f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-UKFO",
+    "timestamp": "2026-12-24T15:00:12.660Z",
+    "repository": "callstack/agent-device",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "e13092bc734056da03061de8d0d1dadbeb202844072a6880c8363d165e68f4dc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-ULUC",
+    "timestamp": "2026-12-24T15:00:14.484Z",
+    "repository": "DNSControl/dnscontrol",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "0f48e51002a7daf8c801b0edb0d511cccef8dedddda06f9ab7734e308db6f24c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261224-UPA9",
+    "timestamp": "2026-12-24T15:00:18.945Z",
+    "repository": "citusdata/citus",
+    "learningId": "learn-github-citusdata-citus",
+    "contentHash": "2dbea68da994c6ad9e2601b3ad07c43847a8d512409975076e13a5d23ba120af",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

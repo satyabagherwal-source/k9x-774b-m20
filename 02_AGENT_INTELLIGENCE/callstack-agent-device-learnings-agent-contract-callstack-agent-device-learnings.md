@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T18:37:41.798Z",
+  "timestamp": "2026-12-24T15:00:25.527Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-agent-device-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-agent-device-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T18:37:41.798Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T15:00:25.527Z`  
 > **Learning ID**: `LEARN-EVO-callstack-agent-device-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source**: github ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
-> **Source Version**: `48d8f580`  
+> **Source Version**: `2fc626a0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T18:37:34.391Z  
+> **Timestamp**: 2026-12-24T15:00:10.595Z  
 > **Learning ID**: `learn-github-callstack-agent-device`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T18:37:34.194Z  
+> **Harvest Timestamp**: 2026-12-24T15:00:10.588Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, wearables, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5820 stars
+- **Stars / Engagement**: 5879 stars
 
 ---
 
@@ -1506,13 +1506,11 @@ export function writeDifferentialFailureArtifact(input: {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5778** (2026-12-20): **Replay drops the .ad header when a tab follows context**
-  *Symptoms*: ## Problem  In a hand-written `.ad` script, a tab between `context` and the first field makes the metadata reader stop. The action parser still recognizes the header. Suite discovery then treats the script as having no declared platform, so a platform filter can skip it. Subsequent `env` and `context` lines are also lost.  ## Reproduction  On Debian 13 with Node v24.22.3 at `de4f634b65605b7b40a67de0479aae5e6d0d1c5b`, after installing the workspace dependencies, run this from the repository root.  ```sh node --input-type=module <<'NODE' import { parseReplayInput } from './packages/ad-script/src/index.ts'; import { buildReplayTestSourceDiscovery } from './packages/replay-port/src/daemon-port/session-test-source-discovery.ts'; const entry = 'login.ad'; for (const separator of [' ', '\t']) {   const script = 'context' + separator + 'platform=ios timeout=15000\nenv LABEL=Save\ncontext retries=2\nwait 100';   const result = parseReplayInput(script, undefined);   const discover = await buildReplayTestSourceDiscovery([{entry, files: {[entry]:script}}], undefined);   console.log(JSON.stringify([separator, result.metadata, result.actionLines, (await discover())[0].manifest])); } NODE ```  With a space I get `{"platform":"ios","timeoutMs":15000,"env":{"LABEL":"Save"},"retries":2}` and a declared iOS manifest. With a tab I get `{}` and `{"device":{"platform":{"kind":"unspecified"}}}`. Both runs return line 4 as the only action.  I also ran `replay export` with the local Maestro plugin on
-  **Post-Mortem & Fix Analysis**:
-  > Confirmed on main. The metadata reader checks for a literal space after `context`, while the action parser accepts a tab. #5779 covers the fix. Please keep coverage for later headers, conflicting platforms and the first action’s line number.
+- **Issue #5910** (2026-12-24): **Restore XCTest Nightly for the iPhone fill focus read budget**
+  *Symptoms*: The iPhone full suite failed on [December 23](https://github.com/callstack/agent-device/actions/runs/51248000497/job/158300196539) and [December 24](https://github.com/callstack/agent-device/actions/runs/51510072769/job/159189098490). Both runs counted 18 field reads against the limit of 17 in `testFillThatRaisesTheSoftwareKeyboardReusesTheReadThatConfirmedFocus` at `RunnerTests+TextEntryLatencyTests.swift:193`.  The assertion runs after the software keyboard appears, the field contains the requested text and the focus log confirms one poll. Identify the extra read on that route. Check whether the runner rereads the field or the fixture counts unrelated accessibility work.  Keep the one-poll focus proof, the typed value and the read budget. Demonstrate that the test catches a redundant field read and that the iPhone suite passes with the fix. No dependency on a physical phone.
 
-- **Issue #5761** (2026-12-20): **Nested-stack sheet: extend the occlusion exemption to the sheet's own non-focused controls**
-  *Symptoms*: PR #5753 (refs #5240) added a focused-form exemption so an iOS 27 nested-navigation sheet's own `_UIFloatingBarContainerView` host stops covering its focused, editable field inside the scroll branch aligned with the nested floating-bar container.  The exemption is deliberately narrow. `isFocusedFormBranchOfNestedStack` in `packages/capture-kit/src/snapshot-occlusion.ts` gates on `FLOATING_BAR_CONTAINER_ROLE` and a focused, editable target, so only that field is uncovered. In the same sheet the navigation bar and other non-focused controls are still marked `covered` by the sheet's floating-bar host, which can cause false refusals for controls that are visible and usable.  Required behavior: - Extend the exemption to the sheet's own interactive controls within the same presentation/alignment bounds, so a nested-stack sheet does not condemn its own navigation bar or non-focused fields. - A recognized overlay over a control's point still blocks it. - Add fixture coverage for the navigation bar and other non-focused controls.  Done when: a nested-stack sheet's own navigation bar and non-focused controls are not marked covered by the sheet's floating-bar host, while a real overlay over them still blocks interaction.  Stacks on #5753. 
+- **Issue #5908** (2026-12-24): **Replay rejects a recorded .ad header when the device name ends in a space**
+  *Symptoms*: ## Problem  A valid recorded `.ad` header can prevent replay and local Maestro export. The session writer [quotes the device name as a JSON string](https://github.com/callstack/agent-device/blob/17b98ad60ae49e2bff0d54cece28c95eff73928e/packages/daemon/src/core/session-script-writer.ts#L535). When the name ends in a space, the metadata reader accepts the field, but the action parser treats the closing quote as the start of another argument and rejects the whole script.  ## Reproduction  I used Debian 13, Node 24.22.3 and `17b98ad60ae49e2bff0d54cece28c95eff73928e` with the built CLI and locally packed `@agent-device/maestro` 0.22.12-dev. No device or SDK is needed.  ```sh cat >example.ad <<'AD' context platform=android device="Pixel QA " kind=emulator theme=unknown open com.example.app --relaunch click text="Continue" AD node bin/agent-device.mjs replay export example.ad --json ```  Exit 1. The response contains this error.  ```text INVALID_ARGS Invalid replay script line: context platform=android device="Pixel QA " kind=emulator theme=unknown ```  Removing the one space before the closing quote gives exit 0 and a Maestro flow with `launchApp` and `tapOn`. I also reproduced the same error through `parseReplayInput` without a plugin.  ## Expected behavior  Both spellings should export the same flow. The parser should keep the declared platform and the action line numbers, treat the quoted name as metadata, and still reject broken quotes in action arguments. This is separate from
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1529,1414 +1527,1128 @@ export function writeDifferentialFailureArtifact(input: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33f8ddf7` (2026-12-19)
-**Commit Message**: fix(android): report partial touch injection refusals without replay (#5740)
+### Incident Patch 1: `8e92761e` (2026-12-24)
+**Commit Message**: fix(open): report a confirmed app exit after initial snapshot failure (#5901)
 
-* fix(android): name a refused touch-gesture injection with its dispatch evidence
+* fix(open): report a confirmed app exit after initial snapshot failure
 
-A gesture whose first contact opens a new window leaves the second contact
-with no receiver: the dispatcher drops it and injectInputEvent returns false.
-TouchPlanInjector stopped there with bare framework prose, so the command
-failed as an untyped COMMAND_FAILED whose dispatch verdict said nothing about
-the contact that had already landed.
+Keep the session open. Read the named app state only after capture fails, and suggest crash or log diagnostics the target supports. Android checks ActivityManager package importance so a background app cannot be mistaken for an exit.
 
-The helper now throws InputInjectionRefused, carrying the refused event and
-the count of events the dispatcher accepted, and publishes that evidence on
-both transports. The host classifies the structured errorType — never the
-message — into android-touch-injection-refused beside the evidence. The plan
-still stops at the refusal and is never replayed.
+* fix(open): preserve launch guidance for unresolved URL prompts
 
-* fix(android): prove the refusal sequence and publish only what a false return shows
+* fix(open): point confirmed app exits to crash evidence
 
-The refusal tests constructed the exception directly, so an off-by-one count
-or a replayed tap passed. The double-tap sequence now runs against a
-package-private injection seam with a virtual clock: the refused second DOWN
-is the last dispatch, the count 
+* fix(open): confirm exit on system-only Android snapshots
 
-**File**: `android/snapshot-helper/README.md` (modified, +7/-0)
+* fix(open): confirm an Android exit from the system's exit records
+
+A missing process also describes an app that never started, and the capture
+after a crash shows the launcher or the app behind it. Read the exit records
+of the launch when the snapshot does not show the app, and end the wait of
+am start -W, which does not return while the crash dialog is up.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(open): prove an Android exit or keep the result, and limit the launch wait
+
+A pending-launch watch could end a healthy launch, and an exit record alone
+could describe an earlier process, another user or a rec
+
+**File**: `packages/command-surface/src/management/app.ts` (modified, +2/-2)
 ```diff
-@@ -204,6 +204,13 @@ landmark wait when the next command requires a destination screen.
- the XML body after the header block, as described below. The response protocol literal is always
- `android-snapshot-helper-v1`, regardless of session or one-shot transport.
+@@ -45,7 +45,7 @@ const appsCommandMetadata = defineFieldCommandMetadata(
  
-+A `gesture` whose injection the framework refused reports
-+`errorType=com.callstack.agentdevice.snapshothelper.InputInjectionRefused` with `injectedEvents`,
-+the count of events whose injection returned true before the refusal, and `refusedEvent`, the
-+MotionEvent action of the refused event. A false return alone establishes neither why, nor whether
-+an earlier contact changed the screen. The plan stops at the refusal and is never replayed. No
-+other gesture failure carries these two fields.
-+
- When an input method window overlaps the application's vertical swipe path, `viewport` responses
- also include `keyboardX`, `keyboardY`, `keyboardWidth`, and `keyboardHeight`. All four fields are
- omitted when no such window is reported; their absence does not establish that the keyboard is hidden.
-```
-
-**File**: `android/snapshot-helper/src/main/java/com/callstack/agentdevice/snapshothelper/InputInjectionRefused.java` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+package com.callstack.agentdevice.snapshothelper;
-+
-+/**
-+ * The framework refused one event of a touch plan: {@code UiAutomation.injectInputEvent} returned
-+ * false. A false return alone establishes neither why, nor whether an earlier contact of the plan
-+ * changed the screen. The plan stops at the refusal and is never replayed: the injection of
-+ * earlier events returned true. The refusal carries how far the plan had reached, so the host can
-+ * publish the dispatch evidence beside the reason instead of reading prose.
-+ */
-+final class InputInjectionRefused extends IllegalStateException {
-+  /** Events of this plan whose injection returned true before the refusal. */
-+  final int injectedEvents;
-+
-+  /** MotionEvent action of the refused event, named the way the helper names it on the wire. */
-+  final String refusedEvent;
-+
-+  InputInjectionRefused(int injectedEvents, String refusedEvent) {
-+    super("injectInputEvent returned false");
-+    this.injectedEvents = injectedEvents;
-+    this.refusedEvent = refusedEvent;
-+  }
-+}
-```
-
-**File**: `android/snapshot-helper/src/main/java/com/callstack/agentdevice/snapshothelper/TouchCommandHandler.java` (modified, +50/-7)
-```diff
-@@ -4,6 +4,8 @@
- import android.graphics.Rect;
- import android.os.Bundle;
- import java.io.IOException;
-+import java.util.ArrayList;
-+import java.util.List;
- 
- /**
-  * Populates viewport/gesture results against an already-connected {@link UiAutomation}, for both
-@@ -24,13 +26,27 @@ static void populateViewport(Bundle result, UiAutomation automation)
- 
-   static void populateGesture(Bundle result, UiAutomation automation, String payloadBase64)
-       throws Exception {
-+    populateGesture(
-+        result::putString,
-+        TouchPlanInjector.uiAutomationPlatform(automation),
-+        TouchPlan.parseBase64(payloadBase64));
-+  }
-+
-+  /** The gesture producer body: inject the plan, publish its headers, or the refusal's evidence. */
-+  static void populateGesture(
-+      EvidenceSink headers, TouchPlanInjector.Platform platform, TouchPlan plan) throws Exception {
-     long startedAtMs = System.currentTimeMillis();
--    TouchPlan plan = TouchPlan.parseBase64(payloadBase64);
--    int injectedEvents = TouchPlanInjector.inject(automation, plan);
--    result.putString("ok", "true");
--    result.putString("kind", plan.kind);
--    result.putString("injectedEvents", Integer.toString(injectedEvents));
--    result.putString("elapsedMs", Long.toString(System.currentTimeMillis() - startedAtMs));
-+    int injectedEvents;
-+    try {
-+      injectedEvents = TouchPlanInjector.inject(plan, platform);
-+    } catch (InputInjectionRefused refusal) {
-+      writeRefusalEvidence(headers, refusal);
-+      throw refusal;
-+    }
-+    headers.put("ok", "true");
-+    headers.put("kind", plan.kind);
-+    headers.put("injectedEvents", Integer.toString(injectedEvents));
-+    headers.put("elapsedMs", Long.toString(System.currentTimeMillis() - startedAtMs));
-   }
- 
-   static void writeSessionViewport(
-@@ -59,7 +75,34 @@ static void writeSessionGesture(
-           populateGesture(result, automation, payloadBase64);
-           return SessionResponseWriter.encodeSessionResponse(result, new byte[0]);
-         },
--        error -> SessionResponseWriter.errorFrame(requestId, error));
-+        error -> gestureErrorFrame(requestId, error));
-+  }
-+
-+  /** The sink a refusal's evidence lands in: a one-shot Bundle header or a session frame header. */
-+  interface EvidenceSink {
-+    void put(String key, String value);
-+  }
-+
-+  /** Writes the refusal's evidence fields; both transports take their evidence from this writer. */
-+  static void writeRefusalEvidence(EvidenceSink sink, InputInjectionRefused refusal) {
-+    sink.put("injectedEvents", Integer.toString(refusal.injectedEvents));
-+    sink.put("refusedEvent", refusal.refusedEvent);
-+  }
-+
-+  /** The error frame of a failed gesture: a refusal carries its evidence, another failure does not. */
-+  static SessionResponseWriter.Frame gestureErrorFrame(String requestId, Throwable error) {
-+    if (error instanceof InputInjectionRefused) {
-+      InputInjectionRefused refusal = (InputInjectionRefused) error;
-+      List<String> headers = new ArrayList<>();
-+      writeRefusalEvidence(
-+          (key, value) -> {
-+            headers.add(key);
-+            headers.add(value);
-+          },
-+          refusal);
-+      return SessionResponseWriter.errorFrame(requestId, error, headers.toArray(new String[0]));
-+    }
-+    return SessionResponseWriter.errorFrame(requestId, error);
-   }
- 
-   private static void putViewportMetadata(Bundle result, Rect viewport) {
-```
-
-**File**: `android/snapshot-helper/src/main/java/com/callstack/agentdevice/snapshothelper/TouchPlan.java` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ final class TouchPlan {
-   final int durationMs;
-   final PointerPath[] pointers;
- 
--  private TouchPlan(String kind, int durationMs, PointerPath[] pointers) {
-+  TouchPlan(String kind, int durationMs, PointerPath[] pointers) {
-     this.kind = kind;
-     this.durationMs = durationMs;
-     this.pointers = pointers;
-```
-
-**File**: `android/snapshot-helper/src/main/java/com/callstack/agentdevice/snapshothelper/TouchPlanInjector.java` (modified, +141/-48)
-```diff
-@@ -11,9 +11,29 @@ final class TouchPlanInjector {
- 
-   private TouchPlanInjector() {}
- 
-+  /**
-+   * The platform facts one injection run needs: dispatch an event, pace against the clock, and
-+   * the framework's double-tap window.
-+   */
-+  interface Platform {
-+    /** Injects one event; false when the framework refused it. */
-+    boolean dispatch(
-+        int action, long downTime, long eventTime, PointerState pointers, boolean waitForDispatch);
-+
-+    long now();
-+
-+    void sleep(long millis);
-+
-+    int doubleTapTimeoutMs();
-+  }
-+
-   static int inject(UiAutomation automation, TouchPlan plan) {
--    if (TouchPlan.DOUBLE_TAP.equals(plan.kind)) return injectDoubleTap(automation, plan);
--    long downTime = SystemClock.uptimeMillis();
-+    return inject(plan, uiAutomationPlatform(automation));
-+  }
-+
-+  static int inject(TouchPlan plan, Platform platform) {
-+    if (TouchPlan.DOUBLE_TAP.equals(plan.kind)) return injectDoubleTap(plan, platform);
-+    long downTime = platform.now();
-     long eventTime = downTime;
-     PointerState active = pointerStateAt(plan, 0).firstN(1);
-     int count = 0;
-@@ -22,46 +42,65 @@ static int inject(UiAutomation automation, TouchPlan plan) {
-           PointerEventSchedule.create(plan.pointers.length, sampleOffsets(plan))) {
-         active = pointerStateAt(plan, step.sampleIndex).firstN(step.pointerCount);
-         eventTime = downTime + step.offsetMs;
--        injectEvent(
--            automation,
--            motionEvent(
--                downTime, eventTime, motionEventAction(step.action, step.pointerCount), active),
--            step.waitForDispatch);
--        count += 1;
-+        count = injectEvent(
-+            platform,
-+            motionEventAction(step.action, step.pointerCount),
-+            downTime,
-+            eventTime,
-+            active,
-+            step.waitForDispatch,
-+            count);
-       }
-       return count;
-     } catch (RuntimeException error) {
--      if (count > 0) injectCancel(automation, downTime, SystemClock.uptimeMillis(), active);
-+      if (count > 0) injectCancel(platform, downTime, platform.now(), active, count);
-       throw error;
-     }
-   }
- 
--  private static int injectDoubleTap(UiAutomation automation, TouchPlan plan) {
-+  private static int injectDoubleTap(TouchPlan plan, Platform platform) {
-     PointerState pointer = pointerStateAt(plan, 0);
--    long firstUp = injectTap(automation, pointer, SystemClock.uptimeMillis(), plan.durationMs, false);
--    // SystemClock.sleep ignores an interrupt and restores the flag, so a canceled request still
--    // lifts the second contact instead of leaving a lone tap behind.
--    sleepUntil(firstUp + DOUBLE_TAP_GAP_MS);
--    long secondDown = SystemClock.uptimeMillis();
--    if (secondDown - firstUp > ViewConfiguration.getDoubleTapTimeout()) {
-+    Tap first = injectTap(pointer, platform.now(), plan.durationMs, false, 0, platform);
-+    sleepUntil(platform, first.upTimeMs + DOUBLE_TAP_GAP_MS);
-+    long secondDown = platform.now();
-+    if (secondDown - first.upTimeMs > platform.doubleTapTimeoutMs()) {
-       throw new IllegalStateException("The Android double tap window elapsed after the first tap");
-     }
--    injectTap(automation, pointer, secondDown, plan.durationMs, true);
--    return 4;
-+    // The second tap starts from the counts the first tap actually injected.
-+    return injectTap(pointer, secondDown, plan.durationMs, true, first.injectedEvents, platform)
-+        .injectedEvents;
-   }
- 
--  private static long injectTap(
--      UiAutomation automation, PointerState pointer, long downTime, int durationMs,
--      boolean waitForDispatch) {
--    injectEvent(automation, motionEvent(downTime, downTime, MotionEvent.ACTION_DOWN, pointer), false);
-+  /** One tap's contact end and the plan count after it. */
-+  private static final class Tap {
-+    final long upTimeMs;
-+    final int injectedEvents;
-+
-+    Tap(long upTimeMs, int injectedEvents) {
-+      this.upTimeMs = upTimeMs;
-+      this.injectedEvents = injectedEvents;
-+    }
-+  }
-+
-+  private static Tap injectTap(
-+      PointerState pointer, long downTime, int durationMs, boolean waitForDispatch,
-+      int injectedEvents, Platform platform) {
-+    int afterDown = injectEvent(
-+        platform, MotionEvent.ACTION_DOWN, downTime, downTime, pointer, false, injectedEvents);
-     try {
--      sleepUntil(downTime + durationMs);
--      long upTime = SystemClock.uptimeMillis();
--      injectEvent(automation, motionEvent(downTime, upTime, MotionEvent.ACTION_UP, pointer),
--          waitForDispatch);
--      return upTime;
-+      sleepUntil(platform, downTime + durationMs);
-+      long upTime = platform.now();
-+      injectEvent(
-+          platform,
-+          MotionEvent.ACTION_UP,
-+          downTime,
-+          upTime,
-+          pointer,
-+          waitForDispatch,
-+          afterDown);
-+      return new Tap(upTime, afterDown + 1);
-     } catch (RuntimeException error) {
--      injectCancel(automation, downTime, SystemClock
-```
-
-**File**: `android/snapshot-helper/src/test/java/com/callstack/agentdevice/snapshothelper/GestureInjectionRefusalTest.java` (added, +258/-0)
-```diff
-@@ -0,0 +1,258 @@
-+package com.callstack.agentdevice.snapshothelper;
-+
-+import android.view.MotionEvent;
-+import java.util.ArrayList;
-+import java.util.List;
-+
-+/**
-+ * The typed refusal of a refused gesture injection (#5702): the production double-tap sequence
-+ * stops at the refused event with the right evidence and never replays, and both transports
-+ * publish that evidence.
-+ */
-+public final class GestureInjectionRefusalTest {
-+  private GestureInjectionRefusalTest() {}
-+
-+  private static final int CONTACT_MS = 40;
-+  private static final long GAP_MS = 75;
-+
-+  static void run() {
-+    doubleTapStopsAtTheRefusedSecondDownWithoutReplay();
-+    doubleTapReportsItsFullSequenceOnSuccess();
-+    firstEventRefusalCarriesNoInjectedEvents();
-+    refusedUpAttemptsCleanupAndKeepsItsOwnRefusal();
-+    refusedSecondUpCarriesThreeEvents();
-+    refusalEvidenceFeedsTheSharedFieldsAndSessionFrame();
-+    populateGestureWritesRefusalEvidenceBeforeRethrowing();
-+  }
-+
-+  private static void populateGestureWritesRefusalEvidenceBeforeRethrowing() {
-+    List<String> written = new ArrayList<>();
-+    TouchCommandHandler.EvidenceSink headers =
-+        (key, value) -> {
-+          written.add(key);
-+          written.add(value);
-+        };
-+    try {
-+      TouchCommandHandler.populateGesture(headers, new FakePlatform(2), doubleTapPlan());
-+      throw new AssertionError("Expected the refusal to reach the caller");
-+    } catch (InputInjectionRefused expected) {
-+      // The refusal under test; the evidence above is what this run must publish before it.
-+    } catch (Exception unexpected) {
-+      throw new AssertionError("Expected the refusal, got " + unexpected);
-+    }
-+    List<String> evidence = List.of("injectedEvents", "2", "refusedEvent", "DOWN");
-+    if (!written.equals(evidence)) {
-+      throw new AssertionError("Expected " + evidence + " before the rethrow, got " + written);
-+    }
-+  }
-+
-+  private static void doubleTapStopsAtTheRefusedSecondDownWithoutReplay() {
-+    FakePlatform platform = new FakePlatform(2);
-+    assertRefusal(refusalOf(platform, doubleTapPlan()), 2, "DOWN");
-+    assertCalls(
-+        platform,
-+        new long[][] {
-+          {MotionEvent.ACTION_DOWN, 0, 0},
-+          {MotionEvent.ACTION_UP, 0, CONTACT_MS},
-+          {MotionEvent.ACTION_DOWN, CONTACT_MS + GAP_MS, CONTACT_MS + GAP_MS},
-+        },
-+        "the refused second DOWN is the last dispatch");
-+  }
-+
-+  private static void doubleTapReportsItsFullSequenceOnSuccess() {
-+    FakePlatform platform = new FakePlatform(Integer.MAX_VALUE);
-+    assertInt(4, TouchPlanInjector.inject(doubleTapPlan(), platform), "injected");
-+    assertCalls(
-+        platform,
-+        new long[][] {
-+          {MotionEvent.ACTION_DOWN, 0, 0},
-+          {MotionEvent.ACTION_UP, 0, CONTACT_MS},
-+          {MotionEvent.ACTION_DOWN, CONTACT_MS + GAP_MS, CONTACT_MS + GAP_MS},
-+          {MotionEvent.ACTION_UP, CONTACT_MS + GAP_MS, 2 * CONTACT_MS + GAP_MS},
-+        },
-+        "the full double tap sequence");
-+  }
-+
-+  private static void firstEventRefusalCarriesNoInjectedEvents() {
-+    FakePlatform platform = new FakePlatform(0);
-+    assertRefusal(refusalOf(platform, doubleTapPlan()), 0, "DOWN");
-+    assertCalls(
-+        platform, new long[][] {{MotionEvent.ACTION_DOWN, 0, 0}}, "a refused first event dispatches nothing else");
-+  }
-+
-+  private static void refusedUpAttemptsCleanupAndKeepsItsOwnRefusal() {
-+    FakePlatform platform = new FakePlatform(1);
-+    assertRefusal(refusalOf(platform, doubleTapPlan()), 1, "UP");
-+    assertCalls(
-+        platform,
-+        new long[][] {
-+          {MotionEvent.ACTION_DOWN, 0, 0},
-+          {MotionEvent.ACTION_UP, 0, CONTACT_MS},
-+          {MotionEvent.ACTION_CANCEL, 0, CONTACT_MS},
-+        },
-+        "the refused UP is released by a best-effort cancel, which is itself refused and swallowed");
-+  }
-+
-+  private static void refusedSecondUpCarriesThreeEvents() {
-+    FakePlatform platform = new FakePlatform(3);
-+    assertRefusal(refusalOf(platform, doubleTapPlan()), 3, "UP");
-+    assertInt(5, platform.calls.size(), "dispatches");
-+    assertCallAt(platform, 3, MotionEvent.ACTION_UP, CONTACT_MS + GAP_MS, 2 * CONTACT_MS + GAP_MS);
-+    assertCallAt(
-+        platform, 4, MotionEvent.ACTION_CANCEL, CONTACT_MS + GAP_MS, 2 * CONTACT_MS + GAP_MS);
-+  }
-+
-+  private static void assertCallAt(
-+      FakePlatform platform, int index, int action, long downTime, long eventTime) {
-+    long[] call = platform.calls.get(index);
-+    if (call[0] != action || call[1] != downTime || call[2] != eventTime) {
-+      throw new AssertionError(
-+          "Expected dispatch "
-+              + index
-+              + " to be {"
-+              + action
-+              + ", "
-+              + downTime
-+              + ", "
-+              + eventTime
-+              + "}, got {"
-+              + call[0]
-+              + ", "
-+              + call[1]
-+              + ", "
-+              + call[2]
-+              + "}");
-+    }
-
-```
-
-**File**: `android/snapshot-helper/src/test/java/com/callstack/agentdevice/snapshothelper/SnapshotHelperTestSuite.java` (modified, +1/-0)
-```diff
-@@ -6,6 +6,7 @@ private SnapshotHelperTestSuite() {}
-   public static void main(String[] args) throws Exception {
-     PointerEventScheduleTest.run();
-     PressSequenceTest.run();
-+    GestureInjectionRefusalTest.run();
-     FillSequenceTest.run();
-     FillTextEntryTimeTest.run();
-     AccessibilityCaptureStabilizerTest.run();
-```
-
-**File**: `contracts/fixtures/dispatch-disclosure.json` (modified, +12/-0)
-```diff
-@@ -529,6 +529,12 @@
-     "trigger": "one-shot helper gesture returned a parsed final result with ok=false, which carries no count of events injected before the failure",
-     "dispatched": "unknown"
-   },
-+  {
-+    "id": "android-helper.gesture.injection-refused",
-+    "producer": "android-helper",
-+    "trigger": "one-shot helper gesture: the injector was refused an event; the typed refusal names the refused event and the count of events injected before it",
-+    "dispatched": "unknown"
-+  },
+ const openCommandMetadata = defineFieldCommandMetadata(
+   'open',
+-  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: then run snapshot); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
++  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: see warning); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
    {
-     "id": "android-helper.gesture.failed-after-result",
-     "producer": "android-helper",
-@@ -565,6 +571,12 @@
-     "trigger": "persistent helper session answered the gesture with ok=false, which carries no count of events injected before the failure",
-     "dispatched": "unknown"
-   },
-+  {
-+    "id": "android-helper.gesture-session.injection-refused",
-+    "producer": "android-helper",
-+    "trigger": "persistent helper session answered the gesture with a typed injection refusal carrying the refused event and the count of events injected before it",
-+    "dispatched": "unknown"
-+  },
-   {
-     "id": "android-helper.gesture-session.transport-failure",
-     "producer": "android-helper",
-```
-
----
-
-### Incident Patch 2: `de4f634b` (2026-12-19)
-**Commit Message**: fix(android): protect claimed emulators during failed boot cleanup (#5745)
-
-* fix(android): prove no other owner before a failed boot stops its emulator (#4993)
-
-A stopped local Android emulator launch could be terminated by the route
-that failed, after another client had bound the booting serial and taken
-its claim: only `open` supplied the optional ownership answer, every
-other daemon route (boot, deployment, install_from_source, push, apps,
-appstate, doctor) kept the pre-#4867 stop-without-asking behavior, and
-even `open`'s answer was read under the claim lock but signalled after
-it was released.
-
-Replace the query-only `isAndroidEmulatorHeldByOther` with one composed
-launch stop that every daemon route attaches to its readiness input: the
-stop answers ownership (session + claim, through the acquisition's own
-decision helpers) and signals the identity-fenced stop under one hold of
-the device's claim lock, so no owner can be recorded between the answer
-and the signal, with no reentrant locking. Policy denial and a missing
-launch identity are settled before the lock; an unreadable ownership
-answer, a lock in flight, or a held device keeps the launch and reports
-it in one `android_
-
-**File**: `docs/adr/0029-daemon-policy.md` (modified, +2/-1)
-```diff
-@@ -7,6 +7,7 @@ Amended (2026-11-14): plain close skips a denied implicit stop of a local simula
- Amended (2026-11-20): a failed `open` stops the emulator its own host launched, and a denied `device-shutdown` keeps that launch running and reports why (#4764).
- Amended (2026-11-21): the emulator host gates its own `terminate` with the capability gate, and the daemon's launched-process stop uses the request-level `deviceShutdownDenied` answer, so readiness keeps its launch when policy denies `device-shutdown` (#4863).
- Amended (2026-11-22): before a boot that failed stops the emulator it launched, the owning `open` answers whether another session or claim already holds that device, and a held emulator stays running (#4867).
-+Amended (2026-12-19): every daemon route that can stop its own failed local emulator launch stops it through the stop its request composes, which answers ownership under one hold of the device's claim lock before it signals, so a launch another client took is never signalled whichever route's boot failed; a boot with no composed stop keeps its launch (#4993).
- 
- ## Rules at a glance
- 
-@@ -28,7 +29,7 @@ Amended (2026-11-22): before a boot that failed stops the emulator it launched,
-      A plain close of a local simulator or emulator booted by this session's `open` skips the denied implicit stop, succeeds, and reports the kept local device.
-      A failed `open` that launched a stopped emulator and published no session stops that launch through the launched-process owner, and asks nothing of the host when policy denies `device-shutdown`: the emulator stays running and the open's error reports `kept_running` with `failedOpenEmulatorCleanupReason: 'daemon-policy-denied'`.
-      The host that launched an Android emulator applies this gate to its own terminate of that process, whichever request asked, so a boot that failed and a canceled boot both keep their launch running under a denied policy and report their own failure.
--     Before that terminate signals anything, the `open` whose boot has resolved the emulator's serial answers whether another session or device claim already holds it; a held device is never signaled, whichever reason failed the boot. A boot that failed before discovery named a serial stops its launch, as before: ownership is recorded under the serial, and settling that address would take an inventory pass under the canceled request's own signal. No other route answers that question, and neither does that earliest window; [issue #4993](https://github.com/callstack/agent-device/issues/4993) tracks giving both an answer from state that needs no inventory.
-+     A boot that resolved the emulator's serial settles that launch only through the stop its request composes: under one hold of the device's claim lock — the lock `acquireDeviceClaim` writes a claim under — the stop answers whether another session or device claim already holds the device, and runs the request's bound host stop only on the answer that nothing does, so no owner can be recorded for the device between the answer and the signal. A held device is never signaled, whichever route's boot failed and whichever reason failed it. The host's stop signals only while the recorded start time and the launched AVD both still name the process, and a launch is reported stopped only on that proof: an unrecorded pid, a start time never read, or a process that survived keeps the launch and reports it. Every daemon route that can launch a stopped emulator and then fail composes that stop — `open`, `boot`, app deployment, `install_from_source`, `push`, `apps`, `appstate`, and `doctor` — and a boot with no composed stop keeps its launch: stopping requires that proof. The generic device-ready wait and `close`'s ensure-ready wait on the device the request resolved and launch none — readiness keeps a serial-addressed emulator on that serial, waiting for it to boot, instead of discovering it by AVD name and cold-launching a replacement when it leaves inventory between reads — so they compose none. An ownership answer that cannot be read keeps the launch and reports it. A boot that failed before discovery named a serial has no ownership to ask about — tracked in #5759, the window where a second client's claim goes unasked — ownership is recorded under the serial, and settling that address would take an inventory pass under the failed request's own signal, which a canceled request has already aborted — and its stop signals only a process the host can still name.
-      A `close --shutdown` the caller asked for fails like any other denied request.
- 4. Denials use `UNAUTHORIZED`, `details.reason: 'DAEMON_POLICY_DENIED'`, `retriable: false`, a hint, and the policy digest.
-    They include `rule`: `command`, `device`, `capability`, or `lease`.
-```
-
-**File**: `packages/command-surface/src/management/app.ts` (modified, +1/-1)
-```diff
+     app: stringField('App name, bundle id, package, or URL.'),
+     url: stringField('Optional URL passed with an app shell.'),
 @@ -216,7 +216,7 @@ export const openCommandFacet = defineCommandFacet({
      summary: 'Open an app, deep link or URL, save replays',
      searchHint: 'relaunch',
      cliDetail:
--      'Use --platform android --serial apksim:<instance> to run a trusted APK or installed package on the daemon host with the experimental Android CLI simulator (ANDROID_CLI_APKSIM=1). Remote daemons and leased sessions reject APKSim requests. Launches are headless by default. Use --launch-args=--window for a window. APKSim reads intent extras from --launch-args, one word per flag: --launch-args=--es --launch-args=route --launch-args=settings passes the string extra route=settings. It reads --es KEY VALUE, --ez KEY true|false and --ei KEY INT32. An extra with a missing key or value, or a value of the wrong type, returns INVALID_ARGS. Other extra types return UNSUPPORTED_OPERATION. APKSim opens a URL only in the app: use open <package> <url>, or open <url> after the app is open. If the app has no activity for the URL, open fails with reason android_apksim_link_not_opened. Intent extras cannot be combined with a URL. Use --platform to bind URL/deep-link opens to the target platform. For local or Limrun iOS simulator initial stdout/stderr, put --launch-console <path> on this open command, for example agent-device open "Agent Device Tester" --platform ios --launch-console artifacts/launch-console.log. Expo Go/dev-client shells accept host + URL, for example agent-device open "Expo Go" exp://127.0.0.1:8081 --platform ios. macOS also supports --surface app|frontmost-app|desktop|menubar. Start Metro in the project directory, then run open <app> --metro-port 8085 there. It verifies /status and the project root, then forwards localhost:8085 on Android ADB or Limrun iOS until close or disconnect. --no-metro-reverse keeps localhost and verification but leaves the route to you. An explicit --metro-host or --bundle-url skips Metro verification and forwarding. Android still reverses a localhost URL unless --no-metro-reverse covers its port. --metro-host/--metro-port/--bundle-url choose the app\'s Metro server and save that address for later metro reload calls in the same session. A fresh open without Metro hints clears an older same-name binding; close also clears it. --launch-url supplies the app\'s launch URL; it does not select the reload server. A later open without these flags applies the hints and launch URL again only when it opens the same app; it opens another app without them. An open that passes hints for another app also removes the earlier hints from the app an earlier open applied them to. On Android with local Metro or on an iOS simulator without --launch-url, open connects a detected Expo development client through its expo-development-client URL, with disableAutoLaunch=1 so the dev menu stays closed at launch; Expo also saves that as the app\'s show-at-launch setting. The app must declare a single exp+<slug> scheme that no other installed app owns. If detection is inconclusive, the app opens normally. Bare React Native apps receive their server settings before launch. On an iOS simulator, when a launch URL raises an "Open in <App>?" prompt that keeps open from seeing the app, open accepts it if the URL scheme belongs to the session app (data.launchConfirmation: "accepted"). The launch URL is the one from --launch-url, from open <app> <url>, or from open <url> on a session where an earlier open named the app; open <url> leaves the prompt for alert accept with its open label as label (read the labels with alert get; alert accept alone ranks English labels only) when no earlier open named an app, even if an earlier URL open or a snapshot attach bound the session\'s app. The URL-owner lookup gets at most the time left in the open request, and the first press of Open keeps its full runner watchdog. Open is tapped only while the alert is still the launch confirmation; when another alert has replaced it, nothing is tapped and open reports launchConfirmationReason alert-unrecognized; if the scheme belongs to another installed app, the prompt stays on screen and open fails with details.reason launch_confirmation_foreign_app; if the scheme owner cannot be resolved because no single installed app owns it or the lookup failed, the prompt stays on screen and open returns with data.launchConfirmation: "unanswered", launchConfirmationReason url-owner-unresolved, and a warning; a prompt that is seen but not recognized is reported the same way with launchConfirmationReason alert-unrecognized and its own warning; for url-owner-unresolved, answer the prompt with alert accept and its open label as label; for alert-unrecognized, read the alert with alert get first, because it can be the app\'s own alert (such as a permission prompt) rather than the launch confirmation, and answer with alert accept and its open label as label only when it is the launch confirmation; when agent-device cannot read whether a prompt is up at all (the alert read, the ac
+-      "Use --platform android --serial apksim:<instance> to run a trusted APK or installed package on the daemon host with the experimental Android CLI simulator (ANDROID_CLI_APKSIM=1). Remote daemons and leased sessions reject APKSim requests. If another process already runs that package on the instance, a plain open attaches without a restart, and close leaves the app running. Attach before you open a link in it. An app that another agent-device daemon launched returns DEVICE_IN_USE. Launches are headless by default. Use --launch-args=--window for a window. APKSim reads intent extras from --launch-args, one word per flag: --launch-args=--es --launch-args=route --launch-args=settings passes the string extra route=settings. It reads --es KEY VALUE, --ez KEY true|false and --ei KEY INT32. An extra with a missing key or value, or a value of the wrong type, returns INVALID_ARGS. Other extra types return UNSUPPORTED_OPERATION. APKSim opens a URL only in the app: use open <package> <url>, or open <url> after the app is open. If the app has no activity for the URL, open fails with reason android_apksim_link_not_opened. Intent extras cannot be combined with a URL. Use --platform to bind URL/deep-link opens to the target platform. For local or Limrun iOS simulator initial stdout/stderr, put --launch-console <path> on this open command, for example agent-device open \"Agent Device Tester\" --platform ios --launch-console artifacts/launch-console.log. Expo Go/dev-client shells accept host + URL, for example agent-device open \"Expo Go\" exp://127.0.0.1:8081 --platform ios. iOS supports --surface app|springboard (SpringBoard targets the Home Screen and system UI without launching an app). macOS also supports --surface app|frontmost-app|desktop|menubar. Start Metro in the project directory, then run open <app> --metro-port 8085 there. It verifies /status and the project root, then forwards localhost:8085 on Android ADB or Limrun iOS until close or disconnect. --no-metro-reverse keeps localhost and verification but leaves the route to you. An explicit --metro-host or --bundle-url skips Metro verification and forwarding. Android still reverses a localhost URL unless --no-metro-reverse covers its port. --metro-host/--metro-port/--bundle-url choose the app's Metro server and save that address for later metro reload calls in the same session. A fresh open without Metro hints clears an older same-name binding; close also clears it. --launch-url supplies the app's launch URL; it does not select the reload server. A later open without these flags applies the hints and launch URL again only when it opens the same app; it opens another app without them. An open that passes hints for another app also removes the earlier hints from the app an earlier open applied them to. On Android with local Metro or on an iOS simulator without --launch-url, open connects a detected Expo development client through its expo-development-client URL, with disableAutoLaunch=1 so the dev menu stays closed at launch; Expo also saves that as the app's show-at-launch setting. The app must declare a single exp+<slug> scheme that no other installed app owns. If detection is inc
 ```
 
-**File**: `packages/contracts/src/device-readiness-runtime.ts` (modified, +63/-10)
+**File**: `packages/contracts/src/app-state-runtime.ts` (modified, +7/-5)
 ```diff
-@@ -6,6 +6,51 @@ export const BOOT_TIMEOUT_REASON = 'boot_timeout';
+@@ -1,17 +1,19 @@
+ import type { AppleApplicationState } from '@agent-device/kernel/snapshot';
+ import type { LocalInteractorOperationResolver } from './interactor-operation-binding.ts';
  
- export type AndroidEmulatorLaunchIdentity = Readonly<{ pid: number; startTime: string }>;
+-/** Which app a session-scoped read is about; the Android foreground read needs nothing. */
+-export type AppStateRuntimeInput = Readonly<{ appBundleId?: string }>;
++/**
++ * A named app requests its live state. Android answers it only for one launch, which
++ * `launchedAtMs` of the open outcome identifies. An unscoped Android read asks for the foreground app.
++ */
++export type AppStateRuntimeInput = Readonly<{ appBundleId?: string; launchedAtMs?: number }>;
  
-+/**
-+ * What a host's `terminate` proved about the emulator process it launched. `stopped` covers the
-+ * process that exited on its own and the one that had to be stopped by pid; `not_confirmed` means
-+ * the stop was not proved — the pid is unrecorded, the launch's start time was never read, or the
-+ * process survived every signal the host was allowed to send, which may already have signaled it —
-+ * so the launch must be assumed running and the host keeps its record.
-+ */
-+export type AndroidEmulatorTerminateConfirmation = 'stopped' | 'not_confirmed';
-+
-+/**
-+ * What one failed boot hands the composed stop of its own launch: the process it launched, the
-+ * device the boot last named — its serial is where ownership is recorded — and the host's own
-+ * stop of that process, whose answer is the host's proof, never the guard's.
-+ */
-+export type AndroidEmulatorLaunchStopRequest = Readonly<{
-+  pid: number;
-+  device: DeviceInfo;
-+  stop: () => Promise<AndroidEmulatorTerminateConfirmation>;
-+}>;
-+
-+/**
-+ * Why a composed launch stop kept the launch running instead of signalling it. The first two
-+ * values name the same concepts the failed-open cleanup reasons (#4764) name; the last is the
-+ * answer no one gave.
-+ */
-+export const ANDROID_EMULATOR_LAUNCH_KEEP_REASONS = {
-+  deviceInUse: 'device-in-use',
-+  daemonPolicyDenied: 'daemon-policy-denied',
-+  ownershipUnanswered: 'ownership-unanswered',
-+} as const;
-+
-+/**
-+ * What the composed stop of one launch decided. `stopped` means the host proved the launch's
-+ * process stopped; `not_confirmed` means the host did not prove the stop — refused, unrecorded,
-+ * unproven identity, or a process that survived the signals it was sent — so the launch must be
-+ * assumed running; `kept_running` names why the stop never ran.
-+ */
-+export type AndroidEmulatorLaunchStopOutcome =
-+  | Readonly<{ outcome: 'stopped' }>
-+  | Readonly<{
-+      outcome: 'kept_running';
-+      reason: (typeof ANDROID_EMULATOR_LAUNCH_KEEP_REASONS)[keyof typeof ANDROID_EMULATOR_LAUNCH_KEEP_REASONS];
-+    }>
-+  | Readonly<{ outcome: 'not_confirmed' }>;
-+
- export type EnsureReadyInput = Readonly<{
+ /** Neutral foreground identity returned by a selected platform/provider runtime. */
+ export type AppStateRuntimeResult = Readonly<{
+   package?: string;
+   activity?: string;
    /**
-    * Reports the emulator process THIS boot launched, once the host knows about it: the recorded
-@@ -15,13 +60,20 @@ export type EnsureReadyInput = Readonly<{
+-   * Apple: how the app named by the input is running, as a live runner reads it. It says nothing
+-   * about which app is frontmost; a session app in a background state has left the foreground.
+-   * Absent when no runner session is live to ask, so the read never starts one.
++   * Apple reports the named app's state from an already live runner. Android reports only
++   * `notRunning`, when the system recorded that the process of the named launch ended by itself.
     */
-   onAndroidEmulatorLaunch?: (identity: AndroidEmulatorLaunchIdentity | undefined) => void;
-   /**
--   * Whether a session or a device claim already names `device` as its own, asked of `device` before a
--   * boot that failed stops the emulator it launched. It is asked only of a device whose emulator serial
--   * is resolved, because ownership is recorded under that serial. Only a caller that can read session
--   * and claim state — the daemon — supplies this; a caller that answers nothing leaves the boot's own
--   * rule to decide, which is what every non-daemon route (a `boot` command, the local CLI) does.
-+   * Stops the emulator process this boot launched, but only once no other session or device claim
-+   * owns it: the caller composes this per request, answers ownership and runs the bound host stop
-+   * under one hold of the device's claim lock, so a launch another client took between the launch
-+   * and the failure is never stopped (#4993). A boot that failed before discovery named a serial
-+   * is not asked here — ownership is recorded under the serial, so there is nothing to ask yet.
-+   *
-+   * Only a caller that can read session and claim state — the daemon — composes one, and every
-+   * daemon route that can fail a boot composes it. A boot with no composed stop keeps its launch:
-+   * stopping requires the proof this operation gives, and a caller that cannot give it leaves the
-+   * process for its owner rather than risk stopping one.
-    */
--  isAndroidEmulatorHeldByOther?: (device: DeviceInfo) => Promise<boolean>;
-+  stopUnownedAndroidEmulatorLaunch?: (
-+    stop: AndroidEmulatorLaunchStopRequest,
-+  ) => Promise<AndroidEmulatorLaunchStopOutcome>;
-   serial?: string;
-   androidSerialAllowlist?: readonly string[];
-   /**
-@@ -67,10 +119,11 @@ export type DeviceReadinessRuntimeHost = Readonly<{
-       device: DeviceInfo,
-     ): Promise<AndroidEmulatorLaunchIdentity | undefined>;
-     /**
--     * Stops the emulator process this host's `launch` of `pid` started, and throws without signaling
--     * when the daemon's policy denies `device-shutdown`. A caller that must not lose its own failure
--     * catches that refusal: the launch stays running.
-+     * Stops the emulator process this host's `launch` of `pid` started, signaling it only while
-+     * the recorded start time and the launched AVD both still name it, and answers what it proved
-+     * stopped. Throws without signaling when the daemon's policy denies `device-shutdown`; a
-+     * caller that mu
-```
-
-**File**: `packages/daemon/src/core/device-readiness-input.ts` (modified, +6/-1)
-```diff
-@@ -20,16 +20,21 @@ export function resolveSortedAndroidSerialAllowlist(
- /**
-  * The readiness input of a request that readies the device its selector names. It carries the
-  * request's `--serial` and Android serial allowlist, so readiness only accepts a device the
-- * request may use.
-+ * request may use, and the request's composed launch stop, so a boot that fails settles its own
-+ * launch through the one proof-before-signal stop (#4993).
-  */
- export function resolveDeviceReadinessInput(params: {
-   flags: Pick<RequestFlags, 'serial' | 'androidDeviceAllowlist'>;
-   env: EnvMap;
-   deadlineAtMs?: number;
-+  stopUnownedAndroidEmulatorLaunch: NonNullable<
-+    EnsureReadyInput['stopUnownedAndroidEmulatorLaunch']
-+  >;
- }): EnsureReadyInput {
-   return {
-     serial: params.flags.serial,
-     androidSerialAllowlist: resolveSortedAndroidSerialAllowlist(params.flags, params.env),
-     ...(params.deadlineAtMs === undefined ? {} : { deadlineAtMs: params.deadlineAtMs }),
-+    stopUnownedAndroidEmulatorLaunch: params.stopUnownedAndroidEmulatorLaunch,
-   };
- }
-```
-
-**File**: `packages/daemon/src/core/session-runtime-admission.ts` (modified, +2/-0)
-```diff
-@@ -22,6 +22,8 @@ export type RuntimeCommandHandlerParams = Readonly<{
-   inspectFacts?: InspectDeviceRuntimeFacts;
-   platformServices: DaemonPlatformServices;
-   bindDevice?: BindDeviceRuntime;
-+  /** This daemon's policy denies `device-shutdown`, so a failed boot's launch stop may not signal. */
-+  deviceShutdownDenied?: boolean;
+   applicationState?: AppleApplicationState;
  }>;
- 
- /**
 ```
 
-**File**: `packages/daemon/src/core/stopped-local-android-device.ts` (modified, +14/-5)
+**File**: `packages/contracts/src/application-lifecycle-runtime-plan.ts` (modified, +7/-0)
 ```diff
-@@ -1,5 +1,8 @@
- import type { RuntimeOwnerRef } from '@agent-device/contracts/platform-runtime';
--import type { AndroidEmulatorLaunchIdentity } from '@agent-device/contracts/device-readiness-runtime';
-+import type {
-+  AndroidEmulatorLaunchIdentity,
-+  EnsureReadyInput,
-+} from '@agent-device/contracts/device-readiness-runtime';
- import { ensureReadyUse } from '@agent-device/contracts/platform-runtime-operations';
- import type { DeviceInfo } from '@agent-device/kernel/device';
- import type { EnvMap } from '@agent-device/kernel/source-value';
-@@ -17,6 +20,12 @@ type RequestFlags = NonNullable<DaemonRequest['flags']>;
-  *
-  * The resolved device is the boot target, so the request's `--serial` does not reach readiness.
-  * Only the Android serial allowlist does: it bounds which serial the boot may come up on.
-+ *
-+ * The composed launch stop is required: after serial discovery, a boot that fails stops the
-+ * emulator it launched only through the stop's proof that no other session or claim owns it
-+ * (#4993). Before discovery names a serial there is no ownership to ask about, and the readiness
-+ * runtime stops the launch through the host without asking the stop. A caller with no stop to
-+ * compose has no boot path here to give one.
-  */
- export async function bootStoppedLocalAndroidDevice(params: {
-   device: DeviceInfo;
-@@ -26,7 +35,9 @@ export async function bootStoppedLocalAndroidDevice(params: {
-   env: EnvMap;
-   deadlineAtMs: number | undefined;
-   onAndroidEmulatorLaunch?: (identity: AndroidEmulatorLaunchIdentity | undefined) => void;
--  isAndroidEmulatorHeldByOther?: ((device: DeviceInfo) => Promise<boolean>) | undefined;
-+  stopUnownedAndroidEmulatorLaunch: NonNullable<
-+    EnsureReadyInput['stopUnownedAndroidEmulatorLaunch']
-+  >;
- }): Promise<DeviceInfo | undefined> {
-   const { device, owner } = params;
-   if (owner.kind !== 'local-family' || device.platform !== 'android' || device.booted === true) {
-@@ -37,8 +48,6 @@ export async function bootStoppedLocalAndroidDevice(params: {
-     androidSerialAllowlist: resolveSortedAndroidSerialAllowlist(params.flags, params.env),
-     deadlineAtMs: params.deadlineAtMs,
-     onAndroidEmulatorLaunch: params.onAndroidEmulatorLaunch,
--    ...(params.isAndroidEmulatorHeldByOther
--      ? { isAndroidEmulatorHeldByOther: params.isAndroidEmulatorHeldByOther }
--      : {}),
-+    stopUnownedAndroidEmulatorLaunch: params.stopUnownedAndroidEmulatorLaunch,
+@@ -27,11 +27,18 @@ export function resolveOpenApplicationRuntimeUse(input: {
+     : openApplicationRuntimeUse;
+ }
+ 
++/** An initial capture that failed or does not show the app can need a live state read and recovery guidance. */
++export const openSnapshotFailureUse = defineUse({
++  required: [],
++  conditional: ['appState', 'pullDebugCrashes', 'appLogStart'],
++});
++
+ export const openApplicationRuntimePlanUses = Object.freeze([
+   openApplicationRuntimeUse,
+   openApplicationWithRuntimeHintApplyUse,
+   openApplicationWithRuntimeHintClearUse,
+   openApplicationWithRuntimeHintApplyAndClearUse,
++  openSnapshotFailureUse,
+ ] as const);
+ 
+ /** The normal lifecycle binding used by close when no native runtime-hint cleanup is pending. */
+```
+
+**File**: `packages/contracts/src/application-lifecycle-runtime.ts` (modified, +2/-0)
+```diff
+@@ -289,6 +289,8 @@ export type LaunchConfirmationAbsent = Readonly<{
+ type OpenApplicationOutcomeBase = Readonly<{
+   /** The app the open reached. The daemon reads it only when the input carried no `appBundleId`. */
+   appBundleId?: string;
++  /** `performance.now()` at the launch, from an owner whose `appState` can tell how it ended. */
++  launchedAtMs?: number;
+   /** The owner dispatched a URL without identifying its handler. */
+   urlHandlerUnknown?: true;
+   /** Launching the app before sending a URL can restart a running instance. */
+```
+
+**File**: `packages/daemon/src/sessions/session-lifecycle/internal/__tests__/session-open-snapshot.test.ts` (modified, +254/-0)
+```diff
+@@ -14,6 +14,7 @@ import {
+   makeSessionStore,
+   makeSession,
+   makeAndroidEmulator,
++  makeAppleSimulator,
+ } from './session-open-runtime.fixtures.ts';
+ import { AppError } from '@agent-device/kernel/errors';
+ import type { DaemonRequest } from '../../../../core/daemon-request.ts';
+@@ -24,6 +25,7 @@ import {
+ 
+ const inspectFacts = vi.fn();
+ const bindDevice = vi.fn();
++const LAUNCHED_AT_MS = 1_750_000_000_000;
+ let sessionStore: ReturnType<typeof makeSessionStore>;
+ let ref: ReturnType<typeof sessionStore.publish>;
+ 
+@@ -76,6 +78,7 @@ test('passes a failed open response through untouched', async () => {
+     ref,
+     logPath: '/tmp/daemon.log',
+     sessionStore,
++    launchedAtMs: LAUNCHED_AT_MS,
+     openResponse: failedOpenResponse,
+     inspectFacts,
+     bindDevice,
+@@ -94,6 +97,7 @@ test('skips target activation after an unreadable tvOS launch probe', async () =
+     ref: sessionStore.publish('tv', makeSession('tv', TVOS_SIMULATOR)),
+     logPath: '/tmp/daemon.log',
+     sessionStore,
++    launchedAtMs: LAUNCHED_AT_MS,
+     openResponse,
+     inspectFacts,
+     bindDevice,
+@@ -114,6 +118,7 @@ test('attaches the initial INTERACTIVE snapshot by delegating to the existing sn
+     ref,
+     logPath: '/tmp/daemon.log',
+     sessionStore,
++    launchedAtMs: LAUNCHED_AT_MS,
+     openResponse: okOpenResponse,
+     inspectFacts,
+     bindDevice,
+@@ -143,6 +148,252 @@ test('attaches the initial INTERACTIVE snapshot by delegating to the existing sn
+   });
+ });
+ 
++function openedApp(
++  target = 'com.example.app',
++  confirmation?: Record<string, unknown>,
++  address = 'demo',
++  device: Parameters<typeof makeSession>[1] = makeAppleSimulator(),
++  launchedAtMs: number | null = LAUNCHED_AT_MS,
++) {
++  sessionStore = makeSessionStore();
++  const appBundleId = 'com.example.app';
++  const opened = sessionStore.publish(address, {
++    ...makeSession(address, device),
++    appBundleId,
++  });
++  return composeOpenWithInitialSnapshot({
++    createCommandSurface: fakeCreateCommandSurface,
++    platformServices: daemonPlatformServicesFixture(),
++    req: baseRequest({
++      session: address,
++      positionals: confirmation ? [target, 'demo://cart'] : [target],
++    }),
++    ref: opened,
++    logPath: '/tmp/daemon.log',
++    sessionStore,
++    launchedAtMs: launchedAtMs ?? undefined,
++    openResponse: {
++      ok: true,
++      data: {
++        session: address,
++        appBundleId,
++        ...confirmation,
++        warnings: [confirmation ? 'Check with alert get' : 'earlier'],
++      },
++    },
++    inspectFacts,
++    bindDevice,
++  });
++}
++
++const captureError = {
++  code: 'COMMAND_FAILED',
++  message: 'capture failed',
++  hint: 'Retry snapshot -i',
++  diagnosticId: 'diag-1',
++  details: { reason: 'runner_unavailable', phase: 'capture' },
++};
++
++test.each([
++  [true, false, 'demo', 'Run agent-device debug crashes --session demo'],
++  [
++    false,
++    true,
++    'default',
++    'Run agent-device logs clear --restart --session default, then agent-device open com.example.app --relaunch --session default, then agent-device logs path --session default (or agent-device logs read --session default for a remote daemon).',
++  ],
++  [false, false, 'demo', undefined],
++] as const)(
++  'a confirmed exit recommends only admitted evidence (crashes=%s, logs=%s, session=%s)',
++  async (crashes, logs, address, hint) => {
++    dispatchSnapshotViaRuntime.mockResolvedValue({ ok: false, error: captureError });
++    const appState = vi.fn(async () => ({ applicationState: 'notRunning' }));
++    bindDevice.mockResolvedValue({
++      operations: { appState },
++      facts: {
++        pullDebugCrashes: { available: crashes },
++        appLogStart: { available: logs },
++      },
++    });
++    const result = await openedApp(undefined, undefined, address);
++    expect(appState).toHaveBeenCalledExactlyOnceWith({
++      appBundleId: 'com.example.app',
++      launchedAtMs: LAUNCHED_AT_MS,
++    });
++    expect(result).toMatchObject({
++      ok: true,
++      data: {
++        warnings: [
++          'earlier',
++          hint
++            ? `The session is open, but the app exited after launch. ${hint}`
++            : 'The session is open, but the app exited after launch.',
++        ],
++        initialSnapshotError: {
++          ...captureError,
++          hint,
++          details: {
++            phase: 'capture',
++            reason: 'app_exited_after_launch',
++            snapshotReason: 'runner_unavailable',
++          },
++        },
++      },
++    });
++    expect(sessionStore.get(address)?.appBundleId).toBe('com.example.app');
++  },
++);
++
++test('a thrown capture error also reports a confirmed exit without a prior reason', async () => {
++  dispatchSnapshotViaRuntime.mockRejectedValue(new AppError('COMMAND_FAILED', 'capture failed'));
++  bindDevice.mockResolvedValue({
++    operations: { appState: async () => ({ applicationState: 'notRunning' }) },
++    facts: { pullDebugCrashes: { available: true }, appLogStart: { available: false } },
++  })
+```
+
+**File**: `packages/daemon/src/sessions/session-lifecycle/internal/session-open-execution.ts` (modified, +7/-1)
+```diff
+@@ -99,7 +99,12 @@ const OPEN_CLAIM_REASONS = {
+ } as const satisfies ReasonTable<'open'>;
+ 
+ export type SessionOpenResult =
+-  | Readonly<{ type: 'opened'; response: DaemonResponse; ref: SessionRef }>
++  | Readonly<{
++      type: 'opened';
++      response: DaemonResponse;
++      ref: SessionRef;
++      launchedAtMs: number | undefined;
++    }>
+   | Readonly<{ type: 'response'; response: DaemonResponse }>;
+ 
+ type OpenTiming = OpenApplicationTiming & { totalDurationMs?: number };
+@@ -466,6 +471,7 @@ async function dispatchAndPublishOpen(
+   return {
+     type: 'opened',
+     ref: nextRef,
++    launchedAtMs: outcome.launchedAtMs,
+     response: {
+       ok: true,
+       data: { ...openResult, ...forward.report },
+```
+
+**File**: `packages/daemon/src/sessions/session-lifecycle/internal/session-open-snapshot.ts` (modified, +141/-35)
+```diff
+@@ -1,6 +1,14 @@
+ import type { DaemonResponse } from '@agent-device/kernel/contracts';
+ import type { DaemonPlatformServices } from '../../../core/platform-services.ts';
+-import { normalizeError, type NormalizedError } from '@agent-device/kernel/errors';
++import {
++  normalizeError,
++  type NormalizedError,
++  type ReasonTable,
++} from '@agent-device/kernel/errors';
++import { shellQuoteIfNeeded } from '@agent-device/kernel/device-shell';
++import { readSerializedSnapshotCaptureAnnotations } from '@agent-device/contracts/capture';
++import { isDeepLinkTarget } from '@agent-device/contracts/command';
++import { openSnapshotFailureUse } from '@agent-device/contracts/application-lifecycle-runtime-plan';
+ import type { CreateDaemonCommandSurface } from '@agent-device/contracts/daemon-command-surface';
+ import { dispatchSnapshotViaRuntime } from '../../snapshot-runtime.ts';
+ import type { SessionRef } from '../../../core/session-state.ts';
+@@ -13,6 +21,11 @@ import type {
+ import { isTvOsDevice } from '@agent-device/kernel/device';
+ import { readResponseWarnings } from '@agent-device/kernel/success-text';
+ 
++const OPEN_SNAPSHOT_REASONS = {
++  // The initial snapshot failed or did not show the app, and the platform confirmed that the app exited. The session remains open.
++  exited: { reason: 'app_exited_after_launch' },
++} as const satisfies ReasonTable<'open'>;
++
+ /**
+  * Whether an open returns its first interactive snapshot. An open that names an app, a URL, a
+  * surface, or a relaunch of the session app produces a screen the caller acts on next. An open with
+@@ -24,40 +37,33 @@ export function openComposesInitialSnapshot(req: DaemonRequest): boolean {
+   return Boolean(req.positionals?.[0] || req.flags?.surface || req.flags?.relaunch);
+ }
+ 
+-/**
+- * Once `handleOpenCommand` has opened the session, attach an initial
+- * interactive snapshot by delegating to the EXISTING `snapshot` runtime dispatch
+- * (`dispatchSnapshotViaRuntime`) — the same ref-issuing, session-store-updating path
+- * `agent-device snapshot -i` uses. This is deliberately composition, not a new capture
+- * pipeline: refs, snapshot lineage, and ref-frame activation all come from the one
+- * capture path already trusted for `snapshot`.
+- *
+- * #1670 P1: a capture failure must never mask the successful open — the session exists
+- * either way, and returning the capture error made a retry of the open fail
+- * with "close the current session first". Open success + snapshot failure returns
+- * `ok: true` with an explicit `initialSnapshotError` detail and a rendered warning
+- * telling the caller the session IS open and how to capture manually.
+- */
+-export async function composeOpenWithInitialSnapshot(params: {
++type OpenSnapshotParams = {
+   createCommandSurface: CreateDaemonCommandSurface;
+   req: DaemonRequest;
+   ref: SessionRef;
+   logPath: string;
+   sessionStore: SessionStore;
+   openResponse: DaemonResponse;
++  launchedAtMs: number | undefined;
+   inspectFacts: InspectDeviceRuntimeFacts;
+   platformServices: DaemonPlatformServices;
+   bindDevice: BindDeviceRuntime;
+-}): Promise<DaemonResponse> {
++};
++
++/** Use the same ref-issuing path as snapshot -i. A failed capture must preserve the open session (#1670). */
++export async function composeOpenWithInitialSnapshot(
++  params: OpenSnapshotParams,
++): Promise<DaemonResponse> {
+   const { req, ref, logPath, sessionStore, openResponse } = params;
+   if (!openResponse.ok) return openResponse;
+   // A snapshot can launch the stopped target without its URL while PineBoard is still presenting.
+   if (openResponse.data?.launchConfirmationProbeFailure && isTvOsDevice(ref.session.device)) {
+     return openResponse;
+   }
+ 
++  let snapshotResponse: DaemonResponse;
+   try {
+-    const snapshotResponse = await dispatchSnapshotViaRuntime({
++    snapshotResponse = await dispatchSnapshotViaRuntime({
+       createCommandSurface: params.createCommandSurface,
+       req: {
+         ...req,
+@@ -76,38 +82,138 @@ export async function composeOpenWithInitialSnapshot(params: {
+       platformServices: params.platformServices,
+       bindDevice: params.bindDevice,
+     });
+-    if (!snapshotResponse.ok)
+-      return openWithInitialSnapshotFailure(openResponse.data, snapshotResponse.error);
+-    return {
+-      ok: true,
+-      data: { ...openResponse.data, snapshot: snapshotResponse.data },
+-    };
+   } catch (error) {
+-    // The dispatch can also THROW (capture/runner exceptions are rethrown after
+-    // the runtime's own handling). An escaped rejection would fail the whole
+-    // open after the session was created — the exact masking this composition
+-    // exists to prevent — so a thrown capture failure gets the same
+-    // successful-open contract as a returned one.
+-    return openWithInitialSnapshotFailure(openResponse.data, normalizeError(error));
++    snapshotResponse = { ok: false, error: normalizeError(error) };
++  }
++  if (snapshotResponse.ok) {
++    return openWithCapturedSnapshot(params, openResponse
+```
+
+**File**: `packages/daemon/src/sessions/session-lifecycle/internal/session-open.ts` (modified, +1/-0)
+```diff
+@@ -418,5 +418,6 @@ export async function handleSessionOpenCommands(
+     bindDevice: requireRuntimeBinding(params.bindDevice),
+     openResponse,
+     ref: result.ref,
++    launchedAtMs: result.launchedAtMs,
    });
  }
 ```
 
-**File**: `packages/daemon/src/sessions/__tests__/android-emulator-launch-stop.test.ts` (added, +432/-0)
+---
+
+### Incident Patch 2: `b9f0cb1d` (2026-12-24)
+**Commit Message**: fix(build): share plugin lookup and report source changes during staging (#5941)
+
+* refactor(plugins): share provider inventory lookup between connect and build
+
+* fix(build): reject short Git records and report replaced source parents as changes
+
+* refactor(build): centralize plugin loading failures in provider policy
+
+**File**: `packages/plugins/src/connection.ts` (modified, +2/-23)
 ```diff
-@@ -0,0 +1,432 @@
-+// #5745: the composed launch stop's ownership answer, asked directly of the composite with a real
-+// session store — no routes, no boot harness, and no kernel errors: every case here is one claim
-+// file and the bound host stop. Two answers decide a claim under the request's session name. An
-+// `open` command's acquisition adopts its own session's claim by session, workspace, claim kind,
-+// and daemon — it never reads the claim's ownership. A non-open command's acquisition covers the
-+// claim by the caller's canonical workspace root, and a caller without a workspace of its own
-+// (SDK requests) covers what its own session claims, exactly as the acquisition path does
-+// (resources/device/device-claim-admission.ts). A claim that proves neither stays another owner's.
-+import { beforeEach, expect, test, vi } from 'vitest';
-+import crypto from 'node:crypto';
-+import fs from 'node:fs';
-+import path from 'node:path';
-+import * as hostProcess from '@agent-device/host-kit/process';
-+import { inspectProcessLock } from '@agent-device/host-kit/file';
-+import type { ProcessLockInspection } from '@agent-device/host-kit/file';
-+import { Deadline, pollUntilSettled } from '@agent-device/host-kit/retry';
-+import {
-+  bindTestCommandHost,
-+  mkdtempForTestSync,
-+  pinOwnProcessStartTime,
-+} from '@agent-device/test-kit';
-+
-+const { emitDiagnostic } = vi.hoisted(() => ({ emitDiagnostic: vi.fn() }));
-+vi.mock('@agent-device/host-kit/diagnostics', async (importOriginal) => {
-+  const actual = await importOriginal<typeof import('@agent-device/host-kit/diagnostics')>();
-+  return { ...actual, emitDiagnostic };
+@@ -1,4 +1,3 @@
+-import { AppError } from '@agent-device/kernel/errors';
+ import type { ConnectionProviderCapabilities } from '@agent-device/contracts/remote';
+ import { resolveUserConfigPath } from '@agent-device/host-kit/path-resolution';
+ import type { PluginInventoryEntry } from '@agent-device/contracts/plugin-inventory';
+@@ -55,28 +54,8 @@ export async function primePluginConnections(
+   });
+ }
+ 
+-export async function pluginBuilder(provider: string, env: NodeJS.ProcessEnv) {
+-  try {
+-    await primePluginConnections(env);
+-  } catch (error) {
+-    return { kind: 'load-failed', error } as const;
+-  }
+-  const build = primed.get(resolveUserConfigPath(env))?.builders.get(provider);
+-  if (build) return { kind: 'ready', build } as const;
+-  const inventory = pluginConnectionInventory(env);
+-  const entry =
+-    inventory.find((item) => item.provider === provider) ??
+-    inventory.find(
+-      (item) =>
+-        item.state === 'failed' && item.package === undefined && item.provider === undefined,
+-    );
+-  if (entry?.state === 'active') return { kind: 'no-builder' } as const;
+-  if (entry?.state !== 'failed') return { kind: 'absent' } as const;
+-  const { error } = entry;
+-  return {
+-    kind: 'load-failed',
+-    error: new AppError('COMMAND_FAILED', error.message, { reason: error.reason }, error),
+-  } as const;
++export function primedPluginBuilder(provider: string, env: NodeJS.ProcessEnv) {
++  return primed.get(resolveUserConfigPath(env))?.builders.get(provider);
+ }
+ 
+ /** Drops the primed store, so the next prime reads a plugin set that this process changed. */
+```
+
+**File**: `src/cli/commands/__tests__/build.test.ts` (modified, +32/-2)
+```diff
+@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { afterEach, expect, test, vi } from 'vitest';
+-import { runCmd, runCmdSync } from '@agent-device/host-kit/command';
++import { runCmd, runCmdSync, withCommandExecutorOverride } from '@agent-device/host-kit/command';
+ import {
+   mkdtempForTestSync,
+   pluginSource,
+@@ -60,6 +60,17 @@ test('keeps ignored tracked Xcode settings without marking clean CRLF conversion
+   assert.deepEqual(settings, { path: 'Debug.xcconfig', bytes: 3, edited: false });
+ });
+ 
++test('refuses incomplete Git attribute records', async () => {
++  const { preview } = checkout({ app: 'source' });
++  await withCommandExecutorOverride(
++    (_, args) => {
++      if (args.includes('check-attr'))
++        return Promise.resolve({ stdout: 'app\0filter\0', stderr: '', exitCode: 0 });
++    },
++    () => assert.rejects(preview(), { details: { reason: 'build_git_unavailable' } }),
++  );
 +});
 +
-+import { SessionStore } from '../../core/session-store.ts';
-+import { composeAndroidEmulatorLaunchStop } from '../android-emulator-launch-stop.ts';
-+import { canonicalLocalDeviceKey } from '@agent-device/daemon-contracts/device-claims';
-+import { deviceIdentity } from '@agent-device/kernel/device';
-+import type { DeviceInfo } from '@agent-device/kernel/device';
-+
-+pinOwnProcessStartTime(hostProcess);
-+bindTestCommandHost();
-+
-+const SESSION = 'launch-stop-ownership-session';
-+
-+/** The identity readiness reports for the emulator process the request launched. */
-+const LAUNCH_IDENTITY = { pid: 4112, startTime: 'launch-start-time' } as const;
-+
-+/** The emulator the stop asks about, addressed by its serial. */
-+const BOOTED_EMULATOR: DeviceInfo = {
-+  platform: 'android',
-+  id: 'emulator-5554',
-+  name: 'Pixel_9_API_37',
-+  kind: 'emulator',
-+  booted: true,
-+};
-+
-+function createRoutedSession() {
-+  const stateDir = mkdtempForTestSync('agent-device-launch-stop-ownership-');
-+  const env: NodeJS.ProcessEnv = {
-+    ...process.env,
-+    AGENT_DEVICE_CLAIMS_DIR: path.join(stateDir, 'claims'),
-+  };
-+  const sessionStore = new SessionStore(path.join(stateDir, 'sessions'), {
-+    env,
-+    cwd: process.cwd(),
+ test('excludes files with global ident attributes and tracked secrets but keeps Google app configuration', async () => {
+   const config = { 'GoogleService-Info.plist': 'apple', 'google-services.json': 'android' };
+   const secrets = { id_ecdsa: 'x', '.envrc': 'x', 'prod.env': 'x', 'credentials.json': 'x' };
+@@ -671,7 +682,11 @@ test('stages internal links and omits links to excluded files', async () => {
+     ]);
+     assert.deepEqual(fs.readdirSync(dir).sort(), ['app', 'chain', 'nested']);
+   });
+-  vi.spyOn(fs.promises, 'readlink').mockRejectedValueOnce({ code: 'ENOENT' });
++  const readlink = fs.promises.readlink;
++  vi.spyOn(fs.promises, 'readlink').mockImplementationOnce(async (file) => {
++    fs.unlinkSync(file);
++    return readlink(file);
 +  });
-+  return {
-+    claimsDir: env.AGENT_DEVICE_CLAIMS_DIR!,
-+    sessionStore,
-+  };
+   await assert.rejects(preview(), sourceChanged('alias'));
+ });
+ 
+@@ -713,6 +728,21 @@ test.each(['saved', 'reverted', 'modified', 'deleted'])(
+   },
+ );
+ 
++test('can retry when a parent becomes a regular file during the copy', async () => {
++  const { cwd, git, write, preview } = checkout();
++  const parent = path.join(cwd, 'sub');
++  fs.mkdirSync(parent);
++  write('sub/b', 'source');
++  git('add', 'sub/b');
++  const copy = fs.promises.copyFile;
++  vi.spyOn(fs.promises, 'copyFile').mockImplementationOnce(async (...args) => {
++    await copy(...args);
++    fs.renameSync(parent, parent + '.moved');
++    write('sub', 'replacement');
++  });
++  await assert.rejects(preview(), sourceChanged('sub/b'));
++});
++
+ test('refuses a parent replaced by a link to the moved directory during staging', async () => {
+   const { cwd, git, write, preview } = checkout({ a: 'first' });
+   const parent = path.join(cwd, 'sub');
+```
+
+**File**: `src/cli/commands/build-run.ts` (modified, +6/-14)
+```diff
+@@ -1,17 +1,11 @@
+ import { randomUUID } from 'node:crypto';
+ import type { CliFlags } from '@agent-device/contracts/command';
+ import { registerDiagnosticSensitiveValue } from '@agent-device/host-kit/diagnostics';
+-import { unavailableProviderPluginError } from '../connection/provider-policy.ts';
++import { loadProviderPlugin } from '../connection/provider-policy.ts';
+ import { settleWithin } from '@agent-device/host-kit/settle-within';
+-import {
+-  AppError,
+-  errorMessage,
+-  PLUGIN_INSTALLATION_REASONS,
+-  type ReasonTable,
+-} from '@agent-device/kernel/errors';
++import { AppError, errorMessage, type ReasonTable } from '@agent-device/kernel/errors';
+ import type { AgentDeviceClient } from '@agent-device/command-surface';
+ import { prepareVerification, VERIFICATION } from './build-verify.ts';
+-import { pluginBuilder } from '@agent-device/plugins/connection';
+ import type { BuildContext, BuildSupport } from '@agent-device/plugins/contract';
+ import { writeStderr } from '../process-exit.ts';
+ import type { BuildCleanup, Preview } from './build-source.ts';
+@@ -108,24 +102,22 @@ export function checkBuildPlatform(flags: CliFlags) {
+ }
+ 
+ async function resolveBuilder(builder: string, env: NodeJS.ProcessEnv, key: string) {
+-  const lookup = await pluginBuilder(builder, env);
++  const lookup = await loadProviderPlugin(builder, env);
+   if (lookup.kind === 'ready') return lookup.build;
+   if (lookup.kind === 'no-builder')
+     throw new AppError('INVALID_ARGS', `The ${builder} plugin does not support builds.`, {
+       ...JOB.provider,
+       hint: 'Run agent-device plugins list and update the plugin, or choose a builder that supports builds.',
+     });
+-  const policy = unavailableProviderPluginError(builder, env);
+-  const repair =
+-    policy?.details?.reason === PLUGIN_INSTALLATION_REASONS.unavailable.reason ? policy : undefined;
++  const policy = lookup.catalogError();
+   const list = 'Run agent-device plugins list --json to see why a plugin is missing or failed.';
+   if (lookup.kind === 'load-failed') {
+     const { message, cause, pluginReason } = pluginFailure(lookup.error, key);
+     const text = `Could not load builder ${builder}. ${message}`;
+-    const hint = repair?.details?.hint ?? list;
++    const hint = policy?.details?.hint ?? list;
+     throw new AppError('COMMAND_FAILED', text, { ...JOB.load, pluginReason, hint }, cause);
+   }
+-  if (repair) throw repair;
++  if (lookup.kind === 'unavailable') throw policy;
+   const hint = [policy?.details?.hint, list].filter(Boolean).join('\n');
+   throw new AppError(
+     policy?.code ?? 'INVALID_ARGS',
+```
+
+**File**: `src/cli/commands/build-source.ts` (modified, +22/-11)
+```diff
+@@ -8,6 +8,7 @@ import {
+   createRequestCanceledError,
+   type ReasonTable,
+ } from '@agent-device/kernel/errors';
++import { isRecord } from '@agent-device/kernel/record';
+ import type { HostEnvironment } from '@agent-device/kernel/source-value';
+ import { writeStderr } from '../process-exit.ts';
+ 
+@@ -94,6 +95,14 @@ function parseIndex(index: string) {
+   return { tracked, hidden };
+ }
+ 
++function* parseAttributes(output: string) {
++  const fields = output.split('\0');
++  if (fields.pop() !== '' || fields.length % 3 !== 0)
++    throw new AppError('INVALID_ARGS', 'Incomplete Git attribute record.', BUILD_REASONS.git);
++  for (let i = 0; i < fields.length; i += 3)
++    yield { path: fields[i]!, attribute: fields[i + 1]!, value: fields[i + 2]! };
 +}
 +
-+function writeClaimFile(
-+  claimsDir: string,
-+  device: DeviceInfo,
-+  claim: Record<string, unknown>,
-+): void {
-+  const deviceKey = canonicalLocalDeviceKey(deviceIdentity(device));
-+  fs.mkdirSync(claimsDir, { recursive: true });
-+  fs.writeFileSync(
-+    path.join(claimsDir, `${crypto.createHash('sha256').update(deviceKey).digest('hex')}.json`),
-+    JSON.stringify({ schemaVersion: 3, deviceKey, ...claim }),
+ async function sourceIndex(host: HostEnvironment, signal: AbortSignal, named: Set<string>) {
+   const top = await git(host, signal, ['rev-parse', '--show-toplevel']);
+   const root = top.replace(process.platform === 'win32' ? /\r?\n$/ : /\n$/, '');
+@@ -108,11 +117,9 @@ async function sourceIndex(host: HostEnvironment, signal: AbortSignal, named: Se
+     git(repo, signal, ['--no-optional-locks', 'status', '--ignore-submodules=all', ...statusFlags]),
+     git(repo, signal, attrs, [...tracked, ''].join('\0')),
+   ]);
+-  const fields = attributes.split('\0');
+-  for (let i = 0; i < fields.length - 1; i += 3) {
+-    const value = fields[i + 2];
++  for (const { path, attribute, value } of parseAttributes(attributes)) {
+     if (value === 'unset' || value === 'unspecified') continue;
+-    if (fields[i + 1] !== 'filter' || value !== 'lfs') hidden.add(fields[i]!);
++    if (attribute !== 'filter' || value !== 'lfs') hidden.add(path);
+   }
+   const changed = new Set([...named].filter((file) => !tracked.has(file)));
+   const untracked: string[] = [];
+@@ -124,8 +131,16 @@ async function sourceIndex(host: HostEnvironment, signal: AbortSignal, named: Se
+   return { root, entries, changed, hidden, untracked };
+ }
+ 
++function errno(error: unknown) {
++  return isRecord(error) && typeof error.code === 'string' ? error.code : '';
++}
++
+ function sourceStat(source: string) {
+-  return lstatSync(source, { bigint: true, throwIfNoEntry: false });
++  try {
++    return lstatSync(source, { bigint: true, throwIfNoEntry: false });
++  } catch (error) {
++    if (errno(error) !== 'ENOTDIR') throw error;
++  }
+ }
+ 
+ function inspect(root: string, file: string) {
+@@ -183,8 +198,7 @@ async function keepLink(root: string, link: Link) {
+     checkTarget(root, await fs.realpath(dest), link.path);
+     return true;
+   } catch (error) {
+-    if (!['ENOENT', 'ELOOP', 'ENOTDIR'].includes((error as NodeJS.ErrnoException).code ?? ''))
+-      throw error;
++    if (!['ENOENT', 'ELOOP', 'ENOTDIR'].includes(errno(error))) throw error;
+     await fs.unlink(dest);
+     for (let dir = path.dirname(dest); dir !== root; dir = path.dirname(dir)) {
+       if ((await fs.readdir(dir)).length) break;
+@@ -228,12 +242,9 @@ async function stageEntry(
+   try {
+     if (stat.isSymbolicLink()) target = await readLink(root, file);
+     else await fs.copyFile(source, dest, constants.COPYFILE_EXCL);
+-  } catch (error) {
+-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') sourceChanged(file);
++  } finally {
+     checkSource(file, stat, sourceStat(source));
+-    throw error;
+   }
+-  checkSource(file, stat, sourceStat(source));
+   if (target !== undefined) return { target };
+   const pointer = /^version https:\/\/git-lfs\.github\.com\/spec\/v1\r?\n/;
+   if (stat.size <= 1024n && pointer.test(await fs.readFile(dest, 'utf8')))
+```
+
+**File**: `src/cli/connection/provider-policy.test.ts` (modified, +10/-0)
+```diff
+@@ -121,6 +121,16 @@ test('a v2 plugin declares its capabilities in code, so they are read once the s
+   assert.deepEqual(connectionProviderCapabilities('example-v2', env), connection);
+ });
+ 
++test('connect keeps catalog guidance when the selected provider fails to load', async () => {
++  const { home, env } = pluginHome();
++  selectPlugin(home, '@agent-device/limrun', 'throw new Error("broken module");', {
++    claims: { apiVersion: 3, provider: 'limrun' },
++  });
++  await expect(primeProviderConnection('limrun', env)).rejects.toMatchObject({
++    details: { reason: 'plugin-unavailable', hint: expect.stringContaining('plugins list --json') },
++  });
++});
++
+ test('a store plugin that fails to load is named where an unknown connect provider is refused', async () => {
+   const { home, env } = pluginHome();
+   selectPlugin(home, 'broken-v2', 'throw new Error("import failed");');
+```
+
+**File**: `src/cli/connection/provider-policy.ts` (modified, +45/-27)
+```diff
+@@ -2,6 +2,7 @@ import { canonicalLeaseProvider } from '@agent-device/kernel/contracts';
+ import type { ConnectionProviderCapabilities } from '@agent-device/contracts/remote';
+ import {
+   pluginConnectionInventory,
++  primedPluginBuilder,
+   pluginConnectionCapabilities,
+   pluginLoadFailures,
+   pluginConnectionNames,
+@@ -91,7 +92,7 @@ export async function primeProviderConnection(
+   if (provider === undefined || ROUTING_PROVIDER_IDENTITIES.includes(provider)) return;
+   await primePluginConnections(env);
+   if (pluginConnectionCapabilities(provider, env) !== undefined) return;
+-  const unavailable = unavailableProviderPluginError(provider, env);
++  const unavailable = providerPlugin(provider, env).catalogError();
+   if (unavailable) throw unavailable;
+ }
+ 
+@@ -119,8 +120,6 @@ export async function readConnectProvider(
+   if (isConnectProviderName(provider, env)) {
+     return provider;
+   }
+-  const pluginError = unavailableProviderPluginError(provider, env);
+-  if (pluginError) throw pluginError;
+   throw new AppError(
+     'INVALID_ARGS',
+     `Unknown connect provider: ${provider}. Supported providers: ${connectProviderNamesForError(env)}.`,
+@@ -164,12 +163,9 @@ export async function admitProviderForRoute(
+   route: ProviderRoute,
+   env: NodeJS.ProcessEnv = process.env,
+ ): Promise<void> {
+-  if (provider === undefined || ROUTING_PROVIDER_IDENTITIES.includes(provider)) return;
+-  await primePluginConnections(env);
+-  if (route !== 'drives-connection') return;
+-  if (pluginConnectionCapabilities(provider, env) !== undefined) return;
+-  const unavailable = unavailableProviderPluginError(provider, env);
+-  if (unavailable) throw unavailable;
++  if (route === 'drives-connection') return primeProviderConnection(provider, env);
++  if (provider !== undefined && !ROUTING_PROVIDER_IDENTITIES.includes(provider))
++    await primePluginConnections(env);
+ }
+ 
+ /**
+@@ -186,20 +182,38 @@ export function providerRouteForConnection(options: {
+     : 'drives-connection';
+ }
+ 
+-export function unavailableProviderPluginError(
+-  provider: string,
+-  env: NodeJS.ProcessEnv,
+-): AppError | undefined {
++export function loadProviderPlugin(provider: string, env: NodeJS.ProcessEnv) {
++  return primePluginConnections(env).then(
++    () => providerPlugin(provider, env),
++    (error: unknown) => ({ kind: 'load-failed', error, catalogError: () => undefined }) as const,
 +  );
 +}
 +
-+/**
-+ * A claim whose recorded owner process no longer runs. With `retainedResources`, the owner's
-+ * session directory holds an unreadable durable-resource manifest, so the claim's recovery is
-+ * retained: acquisition refuses the device, and the launch stop must read it as held.
-+ */
-+function seedDeadOwnerClaim(
-+  runs: ReturnType<typeof createRoutedSession>,
-+  device: DeviceInfo,
-+  options: { retainedResources?: boolean } = {},
-+): void {
-+  const ownerStateDir = mkdtempForTestSync('agent-device-launch-stop-dead-owner-');
-+  const session = 'dead-owner-session';
-+  if (options.retainedResources === true) {
-+    const sessionDir = path.join(ownerStateDir, 'sessions', session);
-+    fs.mkdirSync(sessionDir, { recursive: true });
-+    fs.writeFileSync(path.join(sessionDir, 'perf-capture.resource.json'), 'not a manifest');
-+  }
-+  writeClaimFile(runs.claimsDir, device, {
-+    device: { ...deviceIdentity(device), name: device.name },
-+    session,
-+    workspace: '/workspaces/dead-owner',
-+    stateDir: ownerStateDir,
-+    ownerPid: 4194303,
-+    ownerStartTime: null,
-+    ownerToken: 'dead-owner-token',
-+    createdAtMs: 1,
-+    updatedAtMs: Date.now(),
-+    claimOwnerKind: 'open-session',
-+  });
-+}
-+
-+/**
-+ * An open-session claim this daemon's own test process holds under `session`, recorded from this
-+ * request's workspace — the claim a session's own command would carry.
-+ */
-+function seedOwnLiveClaim(
-+  runs: ReturnType<typeof createRoutedSession>,
-+  device: DeviceInfo,
-+  session: string,
-+): void {
-+  const owner = hostProcess.readCurrentOwnerIdentity();
-+  wri
-```
-
-**File**: `packages/daemon/src/sessions/android-emulator-launch-stop.ts` (added, +237/-0)
-```diff
-@@ -0,0 +1,237 @@
-+import type {
-+  AndroidEmulatorLaunchStopOutcome,
-+  AndroidEmulatorLaunchStopRequest,
-+  AndroidEmulatorTerminateConfirmation,
-+  EnsureReadyInput,
-+} from '@agent-device/contracts/device-readiness-runtime';
-+import { ANDROID_EMULATOR_LAUNCH_KEEP_REASONS } from '@agent-device/contracts/device-readiness-runtime';
-+import {
-+  canonicalLocalDeviceKey,
-+  deviceClaimIdentity,
-+  withDeviceClaimLockHeld,
-+  type DeviceClaim,
-+} from '@agent-device/daemon-contracts/device-claims';
-+import { inspectDeviceClaimAdmission } from '@agent-device/daemon-contracts/device-claim-recovery';
-+import type { DeviceInfo } from '@agent-device/kernel/device';
-+import { emitDiagnostic } from '@agent-device/host-kit/diagnostics';
-+import type { SessionStore } from '../core/session-store.ts';
-+import { findSessionHoldingDevice } from './open-device-contention-wait.ts';
-+import { resolveCallerScopeRoot } from './session-routing.ts';
-+
-+/** The composed stop of one request's readiness input. */
-+export type AndroidEmulatorLaunchStop = NonNullable<
-+  EnsureReadyInput['stopUnownedAndroidEmulatorLaunch']
-+>;
-+
-+/**
-+ * The request-side state the launch stop acts through: where ownership is read from (the session
-+ * store, this request's session, workspace, and command). Every daemon route that can fail a boot
-+ * composes its stop from these, so the stop is the route's own by construction (#4993).
-+ */
-+export type AndroidEmulatorLaunchStopContext = Readonly<
-+  {
-+    sessionStore: SessionStore;
-+    sessionName: string;
-+    workspace: string;
-+    /** This request's command, which is the claim decision the ownership answer mirrors. */
-+    command: string;
-+    /** This daemon's policy denies `device-shutdown`, so no launch stop may signal anything. */
-+    deviceShutdownDenied: boolean;
-+  } & CoveredClaimProof
-+>;
-+
-+/** The state the ownership answer reads: the device, and this request's place in the session store. */
-+type DeviceOwnership = Readonly<{
-+  sessionStore: SessionStore;
-+  sessionName: string;
-+  workspace: string;
-+  device: DeviceInfo;
-+}>;
-+
-+/**
-+ * The proof a non-open acquisition gives a live claim under this request's session name: the
-+ * caller's canonical workspace root, mirroring the acquisition path
-+ * (resources/device/device-claim-admission.ts). An `open` claim needs no such proof — acquisition
-+ * adopts the request's own session's claim by session, workspace, claim kind, and daemon — so only
-+ * a non-open stop asks. A claim that proves neither, from another workspace or a copied address
-+ * (#3345), is not the request's, and the stop reads it as another owner's.
-+ */
-+type CoveredClaimProof = Readonly<{
-+  /** The caller's raw cwd, the identity the implicit session address hashes. */
-+  callerCwd: string | undefined;
-+}>;
-+
-+/**
-+ * Composes the one stop a request's failed boot may take of its own launch.
-+ *
-+ * The stop is proof before signal: under one hold of the device's claim lock — the lock
-+ * `acquireDeviceClaim` writes a claim under — it asks whether another session or claim already
-+ * owns the device, and runs the request's bound host stop only on the answer that nothing does.
-+ * The termination and its proof stay the host's. A denied `device-shutdown` is answered before
-+ * the lock, asking nothing of anybody; an ownership answer that cannot be read keeps the launch
-+ * (#4764 rule).
-+ */
-+export function composeAndroidEmulatorLaunchStop(
-+  context: AndroidEmulatorLaunchStopContext,
-+): AndroidEmulatorLaunchStop {
-+  return async ({ pid, device, stop }: AndroidEmulatorLaunchStopRequest) => {
-+    if (context.deviceShutdownDenied) {
-+      return reportUnsettledLaunch(pid, device, {
-+        outcome: 'kept_running',
-+        reason: ANDROID_EMULATOR_LAUNCH_KEEP_REASONS.daemonPolicyDenied,
-+      });
-+    }
-+    const settled = await withDeviceClaimLockHeld(
-+      canonicalLocalDeviceKey(deviceClaimIdentity(device)),
-+      context.sessionStore.host.env,
-+      async () => await settleUnownedLaunch(context, pid, device, stop),
-+    );
-+    // A claim is being written for this device right now, which is the same answer a claim that
-+    // refuses this request gives: the launch belongs to whoever that claim is for.
-+    if (settled.status === 'conflict') {
-+      return reportUnsettledLaunch(pid, device, {
-+        outcome: 'kept_running',
-+        reason: ANDROID_EMULATOR_LAUNCH_KEEP_REASONS.deviceInUse,
-+      });
-+    }
-+    return settled.result;
++function providerPlugin(provider: string, env: NodeJS.ProcessEnv) {
+   const declaration = getProviderPluginDeclaration(provider);
+-  if (!declaration) return undefined;
+   const inventory = pluginConnectionInventory(env);
++  const claimed = inventory.find((entry) => entry.provider === provider);
+   const selected = inventory.find(
+-    (entry) => entry.package === declaration.package || entry.provider === provider,
++    (entry) =>
++      entry.provider === provider || (declaration && entry.package === declaration.package),
+   );
+   const failures = pluginLoadFailures(env).filter(
+     (entry) => entry === selected || entry.package === undefined,
+   );
+-  if (selected || failures.length > 0) {
++  const installed = selected !== undefined || failures.length > 0;
++  const catalogError = () => {
++    if (!declaration) return;
++    if (!installed)
++      return new AppError(
++        'UNSUPPORTED_OPERATION',
++        `${declaration.label} requires the ${declaration.package} plugin.`,
++        {
++          reason: PLUGIN_INSTALLATION_REASONS.notInstalled.reason,
++          provider,
++          package: declaration.package,
++          ...pluginInstallationHint(declaration, readVersion()),
++        },
++      );
+     const registrySelection =
+       selected?.source === 'store' && selected.package === declaration.package
+         ? readRegistryPluginSelection(env, declaration.package)
+@@ -214,17 +228,21 @@ export function unavailableProviderPluginError(
+       ...(failures.length > 0 ? { failedPlugins: failures } : {}),
+       hint: `Run agent-device plugins list --json to inspect the plugin and fix its configuration.${repair} Then retry your original command.`,
+     });
+-  }
+-  return new AppError(
+-    'UNSUPPORTED_OPERATION',
+-    `${declaration.label} requires the ${declaration.package} plugin.`,
+-    {
+-      reason: PLUGIN_INSTALLATION_REASONS.notInstalled.reason,
+-      provider,
+-      package: declaration.package,
+-      ...pluginInstallationHint(declaration, readVersion()),
+-    },
+-  );
 +  };
-+}
-+
-+/**
-+ * The one ownership question and the one stop, as a single bounded task under the device's claim
-+ * lock: the answer that nothing holds the device is the only answer that lets the stop run, and no
-+ * other owner can be recorded for the device between the two. The stop's own answer is the host's
-+ * proof: only `stopped` from the host reports `stopped` here.
-+ */
-+async function settleUnownedLaunch(
-+  context: AndroidEmulatorLaunchStopContext,
-+  pid: number,
-+  device: DeviceInfo,
-+  stop: () => Pr
++  const build = primedPluginBuilder(provider, env);
++  if (build) return { kind: 'ready', build, catalogError } as const;
++  if (claimed?.state === 'active') return { kind: 'no-builder', catalogError } as const;
++  const error = (
++    claimed ?? failures.find((f) => f.package === undefined && f.provider === undefined)
++  )?.error;
++  if (error)
++    return {
++      kind: 'load-failed',
++      error: new AppError('COMMAND_FAILED', error.message, { reason: error.reason }, error),
++      catalogError,
++    } as const;
++  if (declaration && installed) return { kin
 ```
 
 ---
 
-### Incident Patch 3: `81adce0b` (2026-12-20)
-**Commit Message**: fix(network): close the app-log redaction and scoping gaps (#5746)
+### Incident Patch 3: `f2e16c48` (2026-12-24)
+**Commit Message**: fix(host-kit): read processes through perl when macOS refuses ps (#5933)
 
-* fix(network): close the app-log redaction and scoping gaps
+* fix(host-kit): read processes through perl when macOS refuses ps
 
-Adopts the maintainer's small design and finishes #5480.
+A sandbox refuses the setuid /bin/ps, so no process identity was
+readable: daemon start stalled for 60 s, and daemon stop and recording
+stop could not confirm what they own. When macOS refuses to start ps, the
+process owner now reads the same rows through /usr/bin/perl and sysctl.
+If both are refused, daemon start and stop fail at once with
+process-table-refused.
 
-The scan renders once: each record is redacted by the writer's own rules,
-then every value the projection emits — url, method, status, duration,
-packet id, headers, bodies, enrichment, the CFNetwork opening URL and
-origin, and the raw view — meets the same rules before truncation. A
-matched string shows masked, a matched number is withheld, the record's
-raw is masked whole, and a matched opening URL suppresses the origins its
-tasks borrow. The writer replay, the multi-pass stabilization, the extra
-merge identities, and the per-reader span finders are gone; merge keeps
-its one key per record.
+Fixes #2376
 
-Every host-rule execution — the live sink, the logs mark append, the scan
-window, and the shown-value checks — runs the writer's functions in a
-disposable worker with a deadline; an overrun refuses the marker or the
-window and drops the sink chunk, never showing text the rules did not
-finish protecting.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-The simulator live stream is scoped by the install path alone, as history
-is, through one shared container
+* fix(host-kit): judge fallback process reads as strictly as ps reads
 
-**File**: `.fallowrc.json` (modified, +1/-0)
+The fallback now prints the counted arguments exactly as ps does, and an
+argument read the host withholds is no command for a named pid. It
+accepts only complete records of the requested process, and checks its
+own row before it trusts the whole list. A daemon start carries the
+refusal from its birth read instead of a separate probe, and stop and
+replacement meet it before they change any state.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(host-kit): prove the fallback reader on its own record in every run
+
+Named reads check the record
+
+**File**: `packages/daemon-client/src/__tests__/daemon-client-ensure-explicit-lifecycle.test.ts` (modified, +24/-0)
 ```diff
-@@ -57,6 +57,7 @@
-     "packages/react-native/src/companion/companion-tunnel.ts",
-     "src/daemon.ts",
-     "packages/capture-kit/src/png-worker.ts",
-+    "packages/capture-kit/src/app-log-redaction-worker.ts",
-     "packages/maestro/src/daemon-port/run-script-child.ts",
-     "packages/maestro/src/daemon-port/run-script-http-child.ts",
-     "scripts/patch-xcuitest-runner-icon.ts",
-```
-
-**File**: `packages/capture-kit/package.json` (modified, +4/-0)
-```diff
-@@ -63,6 +63,10 @@
-       "types": "./src/capture-admission/audio-probe-session-resource.ts",
-       "default": "./src/capture-admission/audio-probe-session-resource.ts"
-     },
-+    "./bounded-redaction": {
-+      "types": "./src/bounded-redaction.ts",
-+      "default": "./src/bounded-redaction.ts"
-+    },
-     "./capture-fact-grace": {
-       "types": "./src/capture-fact-grace.ts",
-       "default": "./src/capture-fact-grace.ts"
-```
-
-**File**: `packages/capture-kit/src/app-log-redaction-worker.ts` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+import { parentPort } from 'node:worker_threads';
-+import type { BoundedRedactionRequest, BoundedRedactionResponse } from './bounded-redaction.ts';
-+import { redactAppLogText, redactCompleteAppLogText } from './capture-admission/app-log-files.ts';
-+
-+/**
-+ * Worker thread entry that runs the app-log writer's redaction off the daemon event loop, so a
-+ * valid but pathological host pattern cannot stall it. Spawned lazily by `bounded-redaction.ts`
-+ * and published as the `internal/app-log-redaction-worker` build entry, which is what lets the
-+ * published CLI resolve it from the built bundle.
-+ */
-+parentPort?.on('message', (request: BoundedRedactionRequest) => {
-+  let response: BoundedRedactionResponse;
+@@ -6,6 +6,7 @@ import { closeLoopbackServer, skipWhenLoopbackUnavailable } from '@agent-device/
+ import { AppError } from '@agent-device/kernel/errors';
+ import { DAEMON_TEARDOWN_GRACE_MS } from '@agent-device/daemon-contracts/daemon-process';
+ import { DAEMON_QUIESCE_COMMAND } from '@agent-device/daemon-contracts/daemon-resolution';
++import * as hostProcess from '@agent-device/host-kit/process';
+ import { isProcessAlive } from '@agent-device/host-kit/process';
+ import { readVersion } from '@agent-device/host-kit/version';
+ import {
+@@ -424,6 +425,29 @@ test('ensureDaemon replaces an incompatible idle daemon through a fenced quiesce
+   }
+ });
+ 
++test('ensureDaemon asks no daemon to leave when the process table is refused', async (t) => {
++  if (!(await withLoopback(t))) return;
++  const { stateDir, paths } = stateDirAndPaths();
++  const stale = await startScriptedDaemon(draining);
++  const { child } = await registerDaemon(paths, {
++    httpPort: stale.port,
++    version: '0.0.0-stale',
++    capabilities: ['quiesce'],
++  });
++  const refusal = new Error('refused');
++  vi.spyOn(hostProcess, 'assertProcessTableNotRefused').mockImplementation(() => {
++    throw refusal;
++  });
 +  try {
-+    response = {
-+      id: request.id,
-+      status: 'complete',
-+      results: request.jobs.map(({ text, complete }) => {
-+        let matched = false;
-+        const onMatch = () => {
-+          matched = true;
-+        };
-+        return {
-+          text: complete
-+            ? redactCompleteAppLogText(text, request.patterns, onMatch)
-+            : redactAppLogText(text, request.patterns, onMatch),
-+          matched,
-+        };
-+      }),
-+    };
-+  } catch {
-+    response = { id: request.id, status: 'failed' };
-+  }
-+  parentPort?.postMessage(response);
-+});
-```
-
-**File**: `packages/capture-kit/src/bounded-redaction.test.ts` (added, +151/-0)
-```diff
-@@ -0,0 +1,151 @@
-+import assert from 'node:assert/strict';
-+import { Worker } from 'node:worker_threads';
-+import { test, vi } from 'vitest';
-+import {
-+  redactAppLogTextsBounded,
-+  type BoundedRedactionRequest,
-+  type BoundedRedactionResponse,
-+} from './bounded-redaction.ts';
-+
-+// The daemon must never meet a slow rule on its event loop: a worker that cannot answer holds
-+// its batches until the deadline fails them closed, the loop keeps serving, and the next call
-+// respawns a worker that redacts for real. The stall is the transport — a test spy holds the
-+// jobs the real worker never hears — so the rules stay ordinary and safe, and no pathological
-+// pattern is needed here, or anywhere it could hide.
-+test('a worker that cannot answer fails its batches closed while the loop keeps serving', async () => {
-+  const spawned: Worker[] = [];
-+  const held = vi
-+    .spyOn(Worker.prototype, 'postMessage')
-+    .mockImplementation(function (this: Worker) {
-+      spawned.push(this);
-+    });
-+  const startedAt = Date.now();
-+  let ticks = 0;
-+  const tick = setInterval(() => {
-+    ticks += 1;
-+  }, 5);
-+  try {
-+    // Two batches await the held worker at once; one generation serves both. The second's long
-+    // deadline proves it retires with its sibling: only the generation's retirement ends it,
-+    // well inside five seconds.
-+    const [first, second] = await Promise.all([
-+      redactAppLogTextsBounded([{ text: 'token=ABC', complete: false }], [/token=\w+/g], 100),
-+      redactAppLogTextsBounded([{ text: 'key=XYZ', complete: false }], [/token=\w+/g], 10_000),
-+    ]);
-+    assert.equal(first, undefined, 'the deadline fails the held batch closed');
-+    assert.equal(second, undefined, 'every batch pending on the worker fails closed');
-+    assert.equal(new Set(spawned).size, 1, 'one worker generation serves the concurrent batches');
-+    assert.ok(
-+      Date.now() - startedAt < 5_000,
-+      'the retired sibling ends the second batch inside its own ten-second deadline',
-+    );
-+    assert.ok(ticks > 0, 'the event loop kept running through the stall');
++    await assert.rejects(ensureDaemon({ stateDir, daemonTransport: 'http' }), refusal);
++    assert.deepEqual(stale.rpcCommands, []);
++    assert.equal(isProcessAlive(child.pid), true);
++    assert.equal(spawn.mock.calls.length, 0);
 +  } finally {
-+    clearInterval(tick);
-+    held.mockRestore();
++    await closeLoopbackServer(stale.server);
 +  }
-+  // The generation that follows inherits none of the retired one's late events: the reply the
-+  // held worker would send now carries the new generation's batch id and changes nothing, and
-+  // the round trip below redacts for real.
-+  const retired = spawned[0];
-+  assert.ok(retired !== undefined, 'the held worker was spawned');
-+  const recovered = redactAppLogTextsBounded(
-+    [{ text: 'token=ABC', complete: false }],
-+    [/token=\w+/g],
-+  );
-+  retired.emit('message', {
-+    id: 1,
-+    status: 'complete',
-+    results: [{ text: 'POISONED', matched: true }],
-+  });
-+  assert.deepEqual(await recovered, [{ text: '[REDACTED]', matched: true }]);
 +});
 +
-+// A rule whose replacement equals the text still reports the match: comparing outputs cannot
-+// see it, and the render boundary masks raw from the flag.
-+test('a match whose replacement equals the text reports matched', async () => {
-+  const results = await redactAppLogTextsBounded(
-+    [
-+      { text: '[REDACTED]', complete: false },
-+      { text: 'clean line\n', complete: false },
-+    ],
-+    [/^\[.*\]$/g],
-+  );
-+  assert.deepEqual(results, [
-+    { text: '[REDACTED]', matched: true },
-+    { text: 'clean line\n', matched: false },
-+  ]);
-+});
+ test.for([
+   {
+     name: 'a request in flight',
+```
+
+**File**: `packages/daemon-client/src/__tests__/daemon-client-lifecycle-server-mode.test.ts` (modified, +25/-0)
+```diff
+@@ -16,10 +16,12 @@ import {
+ } from '@agent-device/test-kit';
+ import { AppError } from '@agent-device/kernel/errors';
+ import type { EnvMap } from '@agent-device/kernel/source-value';
++import * as hostProcess from '@agent-device/host-kit/process';
+ import { isProcessAlive, readProcessStartTime } from '@agent-device/host-kit/process';
+ import { readVersion } from '@agent-device/host-kit/version';
+ import { resolveDaemonPaths } from '@agent-device/daemon-contracts/daemon-resolution';
+ import {
++  ensureStartedDaemon,
+   resolveClientSettings,
+   resolveLocalDaemonSettings,
+   type DaemonClientSettings,
+@@ -318,3 +320,26 @@ test.for([
+     fs.rmSync(stateDir, { recursive: true, force: true });
+   },
+ );
 +
-+// The worker boundary guards every consumer: a complete answer whose results miss the batch's
-+// jobs fails the batch closed like a failed answer, so no caller pairs a result with the wrong
-+// value. The batch's own deadline sits far past the assertion: the guard, not the deadline,
-+// ends it.
-+test('a complete answer whose results miss the batch fails closed', async () => {
-+  const posted: { worker: Worker; request: BoundedRedactionRequest }[] = [];
-+  const held = vi.spyOn(Worker.prototype, 'postMessage').mockImplementation(function (
-+    this: Worker,
-+    request: BoundedRedactionRequest,
-+  ) {
-+    posted.push({ worker: this, request });
++test('a takeover refuses before it announces or retires when the process table is refused', async () => {
++  const stateDir = mkdtempForTestSync('agent-device-refused-takeover-');
++  const paths = resolveDaemonPaths(stateDir);
++  writeDaemonRecord(stateDir, { port: 1, transport: 'socket' });
++  const refusal = new Error('refused');
++  const refused = vi.spyOn(hostProcess, 'assertProcessTableNotRefused').mockImplementation(() => {
++    throw refusal;
 +  });
++  const onTakeover = vi.fn();
++  const settings = settingsFor({ stateDir });
 +  try {
-+    const pending = redactAppLogTextsBounded(
-+      [
-+        { text: 'token=ABC', complete: false },
-+        { text: 'token=DEF', complete: false },
-+      ],
-+      [/token=\w+/g],
-+      10_000,
++    await assert.rejects(
++      ensureStartedDaemon({ ...settings, retireIncompatibleContender: true, onTakeover }),
++      refusal,
 +    );
-+    const latest = posted.at(-1);
-+    assert.ok(latest !== undefined, 'the batch reached the worker');
-+    latest.worker.emit('message', {
-+      id: latest.request.id,
-+      status: 'complete',
-+      results: [{ text: 'token=ABC', matched: true }],
-+    } satisfies BoundedRedactionResponse);
-+    const answeredAt = Date.now();
-+    assert.equal(await pending, undefined, 'an answer short of the batch fails closed');
-+    assert.ok(Date.now() - answeredAt < 5_000, 'the guard answered before any deadline');
 +  } finally {
-+    held.mockRestore();
++    refused.mockRestore();
 +  }
++  assert.equal(onTakeover.mock.calls.length, 0);
++  assert.equal(spawn.mock.calls.length, 0);
++  assert.equal(fs.existsSync(paths.infoPath), true);
 +});
-+
-+// A spawn that throws synchronously fails the batch closed like an overrun, and the next call
-+// spawns for real: one bad spawn neithe
 ```
 
-**File**: `packages/capture-kit/src/bounded-redaction.ts` (added, +148/-0)
+**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-race.test.ts` (modified, +39/-0)
 ```diff
-@@ -0,0 +1,148 @@
-+import { Worker } from 'node:worker_threads';
-+import { resolveInternalEntryModulePath } from './internal-entry.ts';
-+
-+/**
-+ * Host-configured redaction rules run on app-controlled text, and a valid but pathological
-+ * pattern can consume unbounded time on it. The writer's redaction runs in one long-lived
-+ * worker instead: the deadline terminates the worker and fails the batch, and the next call
-+ * respawns it, so a caller never shows text the rules did not finish protecting and the daemon
-+ * is never stalled by app-controlled text meeting a slow rule.
-+ */
-+
-+/** Measured host rules finish in milliseconds; two seconds already delays the daemon far past one request. */
-+const REDACTION_DEADLINE_MS = 2_000;
-+
-+const REDACTION_WORKER_ENTRYPOINT = 'app-log-redaction-worker';
-+
-+/** One redaction job: `complete` runs the writer's whole-text segmentation, else the single chunk. */
-+export type BoundedRedactionJob = Readonly<{ text: string; complete: boolean }>;
-+
-+/**
-+ * One job's redacted text and whether any rule matched it. `matched` holds when a rule matched
-+ * and its replacement equals the text, which comparing the texts cannot see.
-+ */
-+export type BoundedRedactionResult = Readonly<{ text: string; matched: boolean }>;
-+
-+/** One batch the host sends: the jobs to redact, in order, under the host's rules. */
-+export type BoundedRedactionRequest = Readonly<{
-+  id: number;
-+  jobs: readonly BoundedRedactionJob[];
-+  patterns: readonly RegExp[];
-+}>;
-+
-+/**
-+ * The worker's answer to one request: the batch's results, or the batch failed. Host and worker
-+ * share this one contract, so neither side resolves a second shape of the same answer.
-+ */
-+export type BoundedRedactionResponse =
-+  | Readonly<{ id: number; status: 'complete'; results: readonly BoundedRedactionResult[] }>
-+  | Readonly<{ id: number; status: 'failed' }>;
-+
-+type PendingBatch = {
-+  jobCount: number;
-+  resolve: (results: readonly BoundedRedactionResult[] | undefined) => void;
-+  timer: ReturnType<typeof setTimeout>;
-+};
-+
-+/** One worker generation: the thread and the batches awaiting it. */
-+type WorkerSession = {
-+  readonly worker: Worker;
-+  readonly pending: Map<number, PendingBatch>;
-+  nextJobId: number;
-+};
-+
-+/** The active generation, or `null` while none runs. */
-+let session: WorkerSession | null = null;
-+
-+/**
-+ * The app-log writer's own redaction over `jobs`, in order. `undefined` means the batch overran
-+ * the deadline or the worker failed: no result stands in for text the rules did not finish
-+ * redacting, and the next call respawns the worker.
-+ */
-+export async function redactAppLogTextsBounded(
-+  jobs: readonly BoundedRedactionJob[],
-+  patterns: readonly RegExp[],
-+  timeoutMs: number = REDACTION_DEADLINE_MS,
-+): Promise<readonly BoundedRedactionResult[] | undefined> {
-+  if (jobs.length === 0) return [];
-+  // No configured rules redact nothing; the text stands as it arrived without spawning.
-+  if (patterns.length === 0) return jobs.map((job) => ({ text: job.text, matched: false }));
-+  const active = startSession();
-+  // No worker can start: the batch fails closed, with nothing to retire.
-+  if (!active) return undefined;
-+  active.nextJobId += 1;
-+  const id = active.nextJobId;
-+  return new Promise<readonly BoundedRedactionResult[] | undefined>((resolve) => {
-+    const timer = setTimeout(() => retireSession(active), timeoutMs);
-+    // The worker holds the loop open only while batches await it; idle, it never does.
-+    if (active.pending.size === 0) active.worker.ref();
-+    active.pending.set(id, { jobCount: jobs.length, resolve, timer });
-+    try {
-+      const request: BoundedRedactionRequest = { id, jobs, patterns };
-+      active.worker.postMessage(request);
-+    } catch {
-+      // A batch the worker cannot hold (an unclonable job) fails closed like an overrun.
-+      retireSession(active);
-+    }
-+  });
-+}
-+
-+/** The active generation, spawning one when none runs; `null` when none can start. */
-+function startSession(): WorkerSession | null {
-+  if (session) return session;
-+  const modulePath = resolveInternalEntryModulePath(import.meta.url, REDACTION_WORKER_ENTRYPOINT);
-+  if (!modulePath) return null;
-+  let worker: Worker;
-+  try {
-+    worker = new Worker(modulePath, {
-+      env: {},
-+      execArgv: modulePath.endsWith('.ts') ? ['--experimental-strip-types'] : [],
+@@ -213,6 +213,45 @@ test('a synchronous private startup failure removes its never-started owned dire
+   assert.equal(spawn.mock.calls.length, 1);
+ });
+ 
++test.for(['shared', 'private'])(
++  'a refused process table ends a %s start at once and leaves no daemon',
++  async (scope) => {
++    const refusal = new AppError('COMMAND_FAILED', 'refused', { reason: 'process-table-refused' });
++    let launched: { exited: Promise<ExecDetachedExit> } | undefined;
++    let stateDir = '';
++    spawn.mockImplementation(
++      planRegisteredDaemonLaunches([
++        (options) => {
++          stateDir = String(options?.env?.AGENT_DEVICE_STATE_DIR);
++          return {
++            kind: 'registered',
++            paths: resolveDaemonPaths(stateDir),
++            fields: fields(1),
++            observe(child) {
++              launched = child;
++            },
++          };
++        },
++      ]),
++    );
++    vi.mocked(readProcessStartTime).mockImplementation((_pid, throwRefusal) => {
++      if (throwRefusal) throw refusal;
++      return null;
 +    });
-+  } catch {
-+    return null;
-+  }
-+  const created: WorkerSession = { worker, pending: new Map(), nextJobId: 0 };
-+  worker.on('message', (message: BoundedRedactionResponse) =>
-+    handleWorkerResponse(created, message),
-+  );
-+  worker.on('error', () => retireSession(created));
-+  worker.on('exit', () => retireSession(created));
-+  worker.unref();
-+  session = created;
-+  return created;
-+}
++    const shared = resolveDaemonPaths(mkdtempForTestSync('daemon-start-refused-'));
++    const input =
++      scope === 'shared'
++        ? request(shared)
++        : { session: 'default', command: 'test', positionals: [], flags: {} };
++    await assert.rejects(sendToDaemon(input), refusal).finally(() => {
++      vi.mocked(readProcessStartTime).mockReset();
++    });
++    assert.equal(spawn.mock.calls.length, 1);
++    assert.equal((await launched!.exited).signal, 'SIGKILL');
++    assert.equal(fs.existsSync(stateDir), scope === 'shared');
++  },
++);
 +
-+/**
-+ * One answer from the active generation: its batch leaves the pending map with the batch's
-+ * results, or fails closed. A late answer from a replaced generation changes nothing, and a
-+ * complet
+ test.for(['early exit', 'timeout'] as const)(
+   'a private startup $0 retires its owned directory after joining the child',
+   async (failure) => {
 ```
 
-**File**: `packages/capture-kit/src/capture-admission/app-log-files.ts` (modified, +43/-9)
+**File**: `packages/daemon-client/src/__tests__/daemon-client-stop.test.ts` (modified, +24/-0)
 ```diff
-@@ -77,14 +77,29 @@ function positiveIntEnv(raw: string | undefined, fallback: number): number {
- }
- 
- // Why app-log text cannot be redacted.
--export const APP_LOG_REDACTION_REASONS = {
-+const APP_LOG_REDACTION_REASONS = {
-   // A redaction pattern in `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` does not compile; `details.patternIndex` names the field and the pattern text is not echoed.
-   redactPatternInvalid: { reason: 'app_log_redact_pattern_invalid' },
-+  // The configured patterns did not finish redacting a window within their deadline, so the window was refused rather than shown.
-+  redactionIncomplete: { reason: 'app_log_redaction_incomplete' },
- } as const satisfies ReasonTable<'logs'>;
- 
-+/** The window a redaction batch could not finish: shown text would carry what the rules did not reach. */
-+export function appLogRedactionIncompleteError(): AppError {
-+  return new AppError(
-+    'COMMAND_FAILED',
-+    'AGENT_DEVICE_APP_LOG_REDACT_PATTERNS did not finish redacting the app log within its deadline, so the window was refused rather than shown.',
-+    { reason: APP_LOG_REDACTION_REASONS.redactionIncomplete.reason },
-+  );
-+}
+@@ -1,6 +1,7 @@
+ import fs from 'node:fs';
+ import { spawn } from 'node:child_process';
+ import { once } from 'node:events';
++import * as hostProcess from '@agent-device/host-kit/process';
+ import { readProcessStartTime } from '@agent-device/host-kit/process';
+ import { afterEach, expect, test, vi } from 'vitest';
+ import { mkdtempForTestSync, createTestHostEnvironment } from '@agent-device/test-kit';
+@@ -131,3 +132,26 @@ test.each([
+     }
+   },
+ );
 +
-+/** The refused-window reason for callers that report one without carrying the error. */
-+export const APP_LOG_REDACTION_INCOMPLETE_REASON =
-+  APP_LOG_REDACTION_REASONS.redactionIncomplete.reason;
-+
- /**
-- * Splits `AGENT_DEVICE_APP_LOG_REDACT_PATTERNS` on commas outside groups, character classes, and
-- * `{m,n}` quantifiers. Write `\,` for any other literal comma.
-+ * The host's configured rules, resolved once. An invalid entry is a typed refusal carrying the
-+ * field's position, never the pattern text, which can quote the secret the rule protects.
-  */
- export function resolveAppLogRedactionPatterns(env: NodeJS.ProcessEnv): RegExp[] {
-   // `patternIndex` is the field's position in the variable, empty fields included.
-@@ -126,22 +141,41 @@ function splitTopLevelPatternList(value: string): string[] {
-   return parts;
- }
- 
--/** Redacts one line segment as the app-log sink does: a complete line includes its newline. */
--export function redactAppLogText(chunk: string, patterns: readonly RegExp[]): string {
--  return patterns.reduce((output, pattern) => output.replace(pattern, '[REDACTED]'), chunk);
-+/**
-+ * Redacts one line segment as the app-log sink does: a complete line includes its newline.
-+ * `onMatch`, when given, hears every match — including one whose replacement equals the text it
-+ * covers, which comparing the outputs cannot see.
-+ */
-+export function redactAppLogText(
-+  chunk: string,
-+  patterns: readonly RegExp[],
-+  onMatch?: () => void,
-+): string {
-+  return patterns.reduce(
-+    (output, pattern) =>
-+      output.replace(pattern, () => {
-+        onMatch?.();
-+        return '[REDACTED]';
++test.each(['live', 'exited'])(
++  'a refused process table stops nothing and removes nothing for a daemon that is %s',
++  async (state) => {
++    const paths = resolveDaemonPaths(mkdtempForTestSync('agent-device-stop-refused-'));
++    const pid = state === 'live' ? process.pid : 2 ** 31 - 2;
++    const record = JSON.stringify({ pid, ownership: 'detached', processStartTime: 'posix:1000' });
++    fs.writeFileSync(paths.infoPath, record);
++    const refusal = new Error('refused');
++    vi.spyOn(hostProcess, 'assertProcessTableNotRefused').mockImplementation(() => {
++      throw refusal;
++    });
++    const signals = vi.spyOn(process, 'kill');
++    await expect(
++      stopRecordedDaemon(readDaemonStopIdentity(paths.infoPath), {
++        paths,
++        host: createTestHostEnvironment(),
 +      }),
-+    chunk,
-+  );
- }
- 
- /**
-  * Redacts text that was never written through the sink, with the sink's segmentation: each complete
-  * line with its newline, then the final fragment. A pattern that consumes a line terminator matches
-  * here as it matches in the live log.
-  */
--export function redactCompleteAppLogText(text: string, patterns: readonly RegExp[]): string {
-+export function redactCompleteAppLogText(
-+  text: string,
-+  patterns: readonly RegExp[],
-+  onMatch?: () => void,
-+): string {
-   const lines = text.split('\n');
-   const fragment = lines.pop() ?? '';
-   return [
--    ...lines.map((line) => redactAppLogText(`${line}\n`, patterns)),
--    redactAppLogText(fragment, patterns),
-+    ...lines.map((line) => redactAppLogText(`${line}\n`, patterns, onMatch)),
-+    redactAppLogText(fragment, patterns, onMatch),
-   ].join('');
- }
- 
++    ).rejects.toBe(refusal);
++    expect(signals.mock.calls.filter(([, signal]) => signal !== 0)).toEqual([]);
++    expect(fs.readFileSync(paths.infoPath, 'utf8')).toBe(record);
++  },
++);
 ```
 
-**File**: `packages/capture-kit/src/index.ts` (modified, +2/-1)
+**File**: `packages/daemon-client/src/daemon-client-ensure.ts` (modified, +2/-0)
 ```diff
-@@ -31,6 +31,7 @@ export {
- } from './app-log-session-artifacts.ts';
- export {
-   mergeNetworkScans,
--  readRecentNetworkTrafficFromText,
-+  readNetworkScan,
-+  readRecentNetworkScan,
-   type NetworkScan,
- } from './network-traffic.ts';
+@@ -9,6 +9,7 @@ import {
+   waitForDaemonExit,
+ } from '@agent-device/daemon-contracts/daemon-process';
+ import { recoverAbandonedDaemonRegistration } from '@agent-device/daemon-contracts/daemon-registration-owner';
++import { assertProcessTableNotRefused } from '@agent-device/host-kit/process';
+ import { sleep } from '@agent-device/host-kit/retry';
+ import { AppError } from '@agent-device/kernel/errors';
+ import { DAEMON_TRANSPORT_REASONS } from './daemon-client-transport-reasons.ts';
+@@ -126,6 +127,7 @@ async function ensureOnce(
+       // registered daemon, and a settings pair that cannot produce a usable daemon is not a reason to
+       // end one. The `reuse` and `connectDenied` answers above left it alone already.
+       assertServerModeAnswersClientTransport(settings);
++      assertProcessTableNotRefused();
+       return decision.cause === 'unreachable'
+         ? await replaceUnreachable(settings, info, onStart)
+         : await replaceIncompatible(settings, info, onStart);
 ```
 
-**File**: `packages/capture-kit/src/network-traffic-android.ts` (modified, +2/-2)
+**File**: `packages/daemon-client/src/daemon-client-startup.ts` (modified, +4/-0)
 ```diff
-@@ -6,7 +6,7 @@ const PACKET_SCAN_RADIUS = 12;
- 
- export function enrichNetworkEntryFromAndroidLines(
-   result: NetworkEntry,
--  lines: string[],
-+  lines: readonly string[],
-   lineIndex: number,
- ): void {
-   const nearby = collectNearbyLines(lines, lineIndex, NEARBY_LINE_RADIUS);
-@@ -44,7 +44,7 @@ export function parseAndroidDurationMs(line: string): number | null {
-   return match ? Number.parseInt(match[1] ?? '', 10) : null;
- }
- 
--function collectNearbyLines(lines: string[], index: number, radius: number): string[] {
-+function collectNearbyLines(lines: readonly string[], index: number, radius: number): string[] {
-   return lines
-     .slice(Math.max(0, index - radius), Math.min(lines.length, index + radius + 1))
-     .map((line) => line.trim())
+@@ -3,8 +3,10 @@ import { AppError, normalizeError, type NormalizedError } from '@agent-device/ke
+ import type { EnvMap, HostEnvironment } from '@agent-device/kernel/source-value';
+ import { inspectProcessLock, type ProcessLockInspection } from '@agent-device/host-kit/file';
+ import {
++  assertProcessTableNotRefused,
+   classifyOwnerLiveness,
+   isProcessAlive,
++  isProcessTableRefused,
+   readProcessIdentityFacts,
+   judgeProcessIdentity,
+ } from '@agent-device/host-kit/process';
+@@ -215,6 +217,7 @@ export async function readReusableLocalDaemon(
+   // it may not retire was refused above. This is the first point a takeover would end the registered
+   // daemon, and a configuration that cannot produce a usable one is not a reason to end it.
+   assertServerModeAnswersClientTransport(settings);
++  assertProcessTableNotRefused();
+   const notice = {
+     stateDir: settings.paths.baseDir,
+     previous: { pid: existing.pid, ...(existing.version ? { version: existing.version } : {}) },
+@@ -575,6 +578,7 @@ async function recoverFailedDaemonLaunch(
+         observed: null,
+         lockTimeoutMs: 0,
+       });
++  if (isProcessTableRefused(error)) throw error;
+   return {
+     cleanup,
+     startError: normalizeError(error).message,
+```
+
+**File**: `packages/daemon-client/src/daemon-client-stop.ts` (modified, +3/-1)
+```diff
+@@ -17,7 +17,7 @@ import {
+   ownerRefusal,
+   type DaemonStopResult,
+ } from '@agent-device/daemon-contracts/daemon-stop';
+-import type { OwnerIdentity } from '@agent-device/host-kit/process';
++import { assertProcessTableNotRefused, type OwnerIdentity } from '@agent-device/host-kit/process';
+ import { shellQuoteIfNeeded } from '@agent-device/kernel/device-shell';
+ import { AppError, type ReasonTable } from '@agent-device/kernel/errors';
+ import { daemonRecordUnreadableError } from './daemon-lifecycle-errors.ts';
+@@ -58,6 +58,8 @@ export async function stopRecordedDaemon(
+     throw daemonCleanRefusedForUnprovenOwner(target.paths, record);
+   }
+   if (record.ownership === 'unreadable') throw daemonRecordUnreadableError(target.paths);
++  // Retirement can remove state on a dead pid alone, so a refusal has to end the stop before it.
++  if (record.identity) assertProcessTableNotRefused();
+   let stopped: DaemonStopResult;
+   try {
+     stopped = await stopDaemon({
+```
+
+**File**: `packages/daemon-contracts/src/daemon-registration-owner.ts` (modified, +10/-2)
+```diff
+@@ -24,6 +24,7 @@ import {
+   readCurrentOwnerIdentity,
+   readProcessIdentityFacts,
+   readProcessStartTime,
++  signalPidsBestEffort,
+   type OwnerIdentity,
+ } from '@agent-device/host-kit/process';
+ import {
+@@ -409,7 +410,6 @@ export function launchDaemonProcess(
+       }),
+       joined: false,
+     };
+-    if (owned) owned.startups.push(startup);
+     void monitored.exited.then(() => {
+       startup.joined = true;
+       // A settled exit leaves the probe nothing to feed; an in-flight CIM query is the one
+@@ -432,8 +432,16 @@ export function launchDaemonProcess(
+         () => {},
+       );
+     } else {
+-      startup.startTime = readProcessStartTime(monitored.pid) ?? undefined;
++      try {
++        startup.startTime = readProcessStartTime(monitored.pid, true) ?? undefined;
++      } catch (error) {
++        // Nobody could prove this child is ready or stop it later. Node has not reaped it since the
++        // spawn above, so its pid still names it. A failed signal must not hide the refusal.
++        signalPidsBestEffort([monitored.pid], 'SIGKILL');
++        throw error;
++      }
+     }
++    if (owned) owned.startups.push(startup);
+     return startup.launch;
+   } finally {
+     fs.closeSync(logFd);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5788** (2026-12-20): perf(ios): skip a redundant caret tap on newly focused simulator fields (@thymikee)
-- **PR #5785** (2026-12-20): style(website): format the DeviceRouter status text (@thymikee)
-- **PR #5783** (2026-12-20): docs(website): introduce DeviceRouter and compare providers before signup (@thymikee)
-- **PR #5782** (2026-12-20): fix(cli): respect -- when formatting argument errors (@PLASMA-FR)
-- **PR #5779** (2026-12-20): fix(replay): read .ad context headers separated by tabs (@PLASMA-FR)
-- **PR #5773** (2026-12-20): fix(android): keep launched emulators when boot fails before serial discovery (@thymikee)
+- **PR #5942** (2026-12-24): fix(connect): keep booking advice when cleanup is unconfirmed (@thymikee)
+- **PR #5941** (2026-12-24): fix(build): share plugin lookup and report source changes during staging (@thymikee)
+- **PR #5940** (2026-12-24): refactor(daemon): model a launched child's birth as one state (@thymikee)
+- **PR #5938** (2026-12-24): feat(website): count DeviceRouter launch banner clicks in GA4 (@thymikee)
+- **PR #5936** (2026-12-24): fix(webdriver): read the iOS Selected trait from Appium page source (@sohammondal)
+- **PR #5935** (2026-12-24): docs(website): link the DeviceRouter announcement to early access (@thymikee)
 
 ---
 
@@ -2956,37 +2668,32 @@ is, through one shared container
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android): report partial touch injection refusals without replay
+## X. open): report a confirmed app exit after initial snapshot failure
 
 **RULE**:
-When implementing operations in `android/snapshot-helper/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/command-surface/src/management/app.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33f8ddf7`: android): report partial touch injection refusals without replay. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e92761e`: open): report a confirmed app exit after initial snapshot failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/snapshot-helper/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/command-surface/src/management/app.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-A `gesture` whose injection the framework refused reports
-`errorType=com.callstack.agentdevice.snapshothelper.InputInjectionRefused` with `injectedEvents`,
-the count of events whose injection returned true before the refusal, and `refusedEvent`, the
-MotionEvent action of the refused event. A false return alone establishes neither why, nor whether
-an earlier contact changed the screen. The plan stops at the refusal and is never replayed. No
-other gesture failure carries these two fields.
-
+  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: see warning); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: then run snapshot); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
+      "Use --platform android --serial apksim:<instance> to run a trusted APK or installed package on the daemon host with the experimental Android CLI simulator (ANDROID_CLI_APKSIM=1). Remote daemons and leased sessions reject APKSim requests. If another process already runs that package on the instance, a plain open attaches without a restart, and close leaves the app running. Attach before you open a link in it. An app that another agent-device daemon launched returns DEVICE_IN_USE. Launches are headless by defa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33f8ddf7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e92761e` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

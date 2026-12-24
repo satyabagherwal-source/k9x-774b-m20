@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T01:11:01.214Z",
+  "timestamp": "2026-12-24T15:00:25.527Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-agent-device-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-agent-device-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T01:11:01.214Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T15:00:25.527Z`  
 > **Learning ID**: `LEARN-EVO-callstack-agent-device-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from callstack-agent-device-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source**: github ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
-> **Source Version**: `496995bc`  
+> **Source Version**: `2fc626a0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T01:10:52.427Z  
+> **Timestamp**: 2026-12-24T15:00:10.595Z  
 > **Learning ID**: `learn-github-callstack-agent-device`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T01:10:52.421Z  
+> **Harvest Timestamp**: 2026-12-24T15:00:10.588Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `callstack/agent-device`
-- **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
+- **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, wearables, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5717 stars
+- **Stars / Engagement**: 5879 stars
 
 ---
 
@@ -279,6 +279,11 @@ export function stripRecordedRefGeneration(token: string): string {
   return split?.base ?? token;
 }
 
+// Only the first wait positional can be a ref. Later tokens can be literal text like "@e12-s3".
+export function stripWaitRefGeneration(token: string, index: number): string {
+  return index === 0 ? stripRecordedRefGeneration(token) : token;
+}
+
 const NUMERIC_ARG_RE = /^-?\d+(\.\d+)?$/;
 // A token may not start with `'`: the tokenizer reads a leading `'` as a
 // single-quoted literal (#3197), so the writer must quote such values or the
@@ -353,9 +358,18 @@ const FIND_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
   ['--depth', { key: 'snapshotDepth', kind: 'int' }],
 ]);
 
+/**
+ * `alert`'s button label: a recorded `alert accept --label <text>` names the button it answered,
+ * so the replayed step answers the same one instead of ranking English labels.
+ */
+const ALERT_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
+  ['--label', { key: 'label', kind: 'string' }],
+]);
+
 /** How one script flag token carries its value. */
 type ScriptFlagEntry = {
   key:
+    | 'label'
     | 'until'
     | 'maxPasses'
     | 'pixels'
@@ -369,14 +383,15 @@ type ScriptFlagEntry = {
   max?: number;
 };
 
-/** The commands whose script line carries flags (`scroll`, `wait`, `find`). */
-export type ScriptFlagCommand = 'scroll' | 'wait' | 'find';
+/** The commands whose script line carries flags (`scroll`, `wait`, `find`, `alert`). */
+export type ScriptFlagCommand = 'scroll' | 'wait' | 'find' | 'alert';
 
 /** Which script flag tokens each flag-carrying command reads. */
 const SCRIPT_FLAG_MAPS: Record<ScriptFlagCommand, Map<string, ScriptFlagEntry>> = {
   scroll: SCROLL_SCRIPT_FLAG_MAP,
   wait: WAIT_SCRIPT_FLAG_MAP,
   find: FIND_SCRIPT_FLAG_MAP,
+  alert: ALERT_SCRIPT_FLAG_MAP,
 };
 
 /** The commands whose script line carries flags, derived from the parse tables. */
@@ -479,21 +494,7 @@ export function formatScriptArg(value: string): string {
 }
 
 // Use for literal values such as device labels where leading/trailing whitespace must survive round-trips.
-export function formatScriptStringLiteral(value: string): string {
-  return JSON.stringify(value);
-}
-
-// Preserve readable CLI-ish script output for ordinary tokens while still quoting whitespace.
-function formatScriptArgQuoteIfNeeded(value: string): string {
-  return formatScriptToken(value, isBareScriptToken);
-}
-
-function formatScriptToken(value: string, canStayBare: (value: string) => boolean): string {
-  return canStayBare(value) ? value : formatScriptStringLiteral(value);
-}
-
-function isStructuralScriptToken(value: string): boolean {
-  return (isBareScriptToken(value) && value.startsWith('@')) || NUMERIC_ARG_RE.test(val
+export function 
 ```
 
 ### Core Architecture Module: `packages/apple-runner/src/runner-lifecycle.ts`
@@ -792,6 +793,45 @@ async function recoverBadCachedRunnerArtifact(params: {
     });
     return recordPrepareResult(device, recovered);
   } catch (err
+```
+
+### Core Architecture Module: `packages/capture-kit/src/app-log-redaction-worker.ts`
+```
+import { parentPort } from 'node:worker_threads';
+import type { BoundedRedactionRequest, BoundedRedactionResponse } from './bounded-redaction.ts';
+import { redactAppLogText, redactCompleteAppLogText } from './capture-admission/app-log-files.ts';
+
+/**
+ * Worker thread entry that runs the app-log writer's redaction off the daemon event loop, so a
+ * valid but pathological host pattern cannot stall it. Spawned lazily by `bounded-redaction.ts`
+ * and published as the `internal/app-log-redaction-worker` build entry, which is what lets the
+ * published CLI resolve it from the built bundle.
+ */
+parentPort?.on('message', (request: BoundedRedactionRequest) => {
+  let response: BoundedRedactionResponse;
+  try {
+    response = {
+      id: request.id,
+      status: 'complete',
+      results: request.jobs.map(({ text, complete }) => {
+        let matched = false;
+        const onMatch = () => {
+          matched = true;
+        };
+        return {
+          text: complete
+            ? redactCompleteAppLogText(text, request.patterns, onMatch)
+            : redactAppLogText(text, request.patterns, onMatch),
+          matched,
+        };
+      }),
+    };
+  } catch {
+    response = { id: request.id, status: 'failed' };
+  }
+  parentPort?.postMessage(response);
+});
+
 ```
 
 ### Core Architecture Module: `packages/capture-kit/src/capture-admission/session-state-slice.ts`
@@ -1462,321 +1502,17 @@ export function writeDifferentialFailureArtifact(input: {
 
 ```
 
-### Core Architecture Module: `packages/capture-kit/src/ios-snapshot-engine/conformance-harness.ts`
-```
-import { execFileSync } from 'node:child_process';
-import path from 'node:path';
-import type { IosSnapshotAcquisition } from '@agent-device/contracts/ios-snapshot';
-import {
-  buildIosSnapshotPresentationKey,
-  createIosSnapshotRequest,
-  deriveIosCaptureHint,
-} from '../ios-snapshot-planning.ts';
-import { IosSnapshotEngineError, presentIosSnapshot, publishIosSnapshot } from './index.ts';
-import type { RawSnapshotNode, Rect } from '@agent-device/kernel/snapshot';
-
-const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..', '..', '..');
-const SWIFT_PACKAGE_PATH = path.join(REPO_ROOT, 'apple', 'snapshot-presentation');
-const SWIFT_PRODUCT = 'snapshot-presentation-conformance';
-export const SWIFT_RUN_TIMEOUT_MS = 60_000;
-
-let swiftHarnessExecutable: string | undefined;
-
-type DifferentialCase = Readonly<{
-  name: string;
-  route: 'acquired' | 'runner-presented';
-  projection: 'regular' | 'raw';
-  interactiveOnly: boolean;
-  depth: number | null;
-  scope: string | null;
-  foldPolicy: 'cursor-projected' | 'plain-viewport';
-  viewport: Rect;
-  regularTreePolicy?: 'fullBounds' | 'originOnly' | 'tvOS';
-  nodes: readonly RawSnapshotNode[];
-  requiredLabels?: readonly string[];
-  absentLabels?: readonly string[];
-  clippedLabel?: Readonly<{ label: string; rect: Rect }>;
-}>;
-
-type DifferentialOutcome = Readonly<{
-  name?: string;
-  outcome: 'success' | 'failure';
-  nodes: readonly CanonicalNode[];
-  rawNodes?: readonly RawSnapshotNode[];
-  qualityNodes?: readonly RawSnapshotNode[];
-  canonicalQualityNodes?: readonly CanonicalNode[];
-  error?: Readonly<{ code: string; reason: string }>;
-}>;
-
-type CanonicalNode = Readonly<{
-  index: number;
-  type: string | null;
-  label: string | null;
-  rect: Rect | null;
-  depth: number | null;
-  parentIndex: number | null;
-  hittable: boolean;
-  hiddenContentAbove: boolean;
-  hiddenContentBelow: boolean;
-}>;
-
-type DifferentialMismatch = Readonly<{
-  case: DifferentialCase;
-  swift: unknown;
-  typescript: unknown;
-}>;
-
-/* c8 ignore start */
-export function compareDifferentialCases(
-  cases: readonly DifferentialCase[],
-): DifferentialMismatch | undefined {
-  const swiftCases = runSwiftCases(cases);
-  for (const testCase of cases) {
-    const swift = swiftCases.find((entry) => entry.name === testCase.name);
-    const typescript = runTypeScriptCase(testCase);
-    const normalizedSwift = swift ? withoutName(swift) : undefined;
-    if (
-      !normalizedSwift ||
-      (testCase.route === 'acquired'
-        ? JSON.stringify(normalizedSwift) !== JSON.stringify(typescript)
-        : !runnerPresentationAgrees(testCase, swift!, typescript))
-    ) {
-      return { case: testCase, swift: normalizedSwift, typescript };
-    }
-  }
-  return undefined;
-}
-/* c8 ignore stop */
-
-/* c8 ignore start */
-export function runSwiftCases(cases: readonly DifferentialCase[]): DifferentialOutcome[] {
-  const stdout = execFileSync(swiftConformanceExecutable(), [], {
-    cwd: REPO_ROOT,
-    encoding: 'utf8',
-    input: JSON.stringify({ cases: cases.map(prepareDifferentialAcquisition) }),
-    timeout: SWIFT_RUN_TIMEOUT_MS,
-    maxBuffer: 8 * 1024 * 1024,
-  });
-  const parsed = JSON.parse(stdout) as {
-    cases: Array<{
-      name: string;
-      outcome: 'success' | 'failure';
-      nodes?: RawSnapshotNode[];
-      qualityNodes?: RawSnapshotNode[];
-      error?: { code: string; reason: string };
-    }>;
-  };
-  return parsed.cases.map((entry) => ({
-    name: entry.name,
-    outcome: entry.outcome,
-    nodes: canonicalNodes(entry.nodes ?? []),
-    rawNodes: entry.nodes ?? [],
-    ...(entry.qualityNodes ? { qualityNodes: entry.qualityNodes } : {}),
-    ...(entry.error ? { error: entry.error } : {}),
-  }));
-}
-/* c8 ignore stop */
-
-/* c8 ignore start */
-function swiftConformanceExecutable(): string {
-  if (swiftHarnessExecutable) return swiftHarnessExecutable;
-  execFileSync('swift', ['build', '--package-path', SWIFT_PACKAGE_PATH], {
-    cwd: REPO_ROOT,
-    stdio: 'ignore',
-    timeout: SWIFT_RUN_TIMEOUT_MS,
-  });
-  const binPath = execFileSync(
-    'swift',
-    ['build', '--show-bin-path', '--package-path', SWIFT_PACKAGE_PATH],
-    { cwd: REPO_ROOT, encoding: 'utf8', timeout: SWIFT_RUN_TIMEOUT_MS },
-  ).trim();
-  swiftHarnessExecutable = path.join(binPath, SWIFT_PRODUCT);
-  return swiftHarnessExecutable;
-}
-/* c8 ignore stop */
-
-function prepareDifferentialAcquisition(testCase: DifferentialCase): DifferentialCase {
-  if (testCase.projection !== 'raw' || testCase.scope !== null || testCase.depth === null) {
-    return testCase;
-  }
-  return {
-    ...testCase,
-    nodes: testCase.nodes.filter((node) => (node.depth ?? 0) <= testCase.depth!),
-  };
-}
-
-/* c8 ignore start */
-function withoutName(outcome: DifferentialOutcome): Omit<DifferentialOutcome, 'name'> {
-  const {
-    name: _name,
-    rawNodes: _rawNodes,
-    qualityNodes: _qualityNodes,
-    canonicalQualityNodes: _canonicalQualityNodes,
-    ...normalized
-  } = outcome;
-  return normalized;
-}
-/* c8 ignore stop */
-
-export function runTypeScriptCase(testCase: DifferentialCase): DifferentialOutcome {
-  const acquisitionInput = prepareDifferentialAcquisition(testCase);
-  const request = createIosSnapshotRequest({
-    projection: testCase.projection,
-    interactiveOnly: testCase.interactiveOnly,
-    depth: testCase.depth,
-    scope: testCase.scope,
-  });
-  const acquisition: IosSnapshotAcquisition = {
-    producer: 'simulator-ax-bridge',
-    intent: 'full',
-    hint: { ...deriveIosCaptureHint(request), acquisitionIntent: 'full' },
-    nodes: acquisitionInput.nodes,
-    truncated: false,
-    viewport: { kind: 'reported', rect: testCase.viewport },
-    lineage: { targetId: 'differential-target', generation: 'differential-generation' },
-    residue: [],
-  };
-  try {
-    const result = presentIosSnapshot({ stage: 'acquired', acquisition }, request, {
-      foldPolicy: testCase.foldPolicy,
-    });
-    return {
-      outcome: 'success',
-      nodes: canonicalNodes(result.nodes),
-      ...(testCase.route === 'runner-presented' && result.qualityNodes
-        ? { canonicalQualityNodes: canonicalNodes(result.qualityNodes) }
-        : {}),
-    };
-  } catch (error) {
-    if (!(error instanceof IosSnapshotEngineError)) throw error;
-    return {
-      outcome: 'failure',
-      nodes: [],
-      error: { code: error.code, reason: error.reason },
-    };
-  }
-}
-
-export function runnerPresentationAgrees(
-  testCase: DifferentialCase,
-  swift: DifferentialOutcome,
-  acquired: DifferentialOutcome,
-): boolean {
-  if (swift.outcome !== acquired.outcome) return false;
-  if (swift.outcome === 'failure')
-    return JSON.stringify(swift.error) === JSON.stringify(acquired.error);
-  const { presented, published } = runRunnerComposition(testCase, swift);
-  return runnerOutputAgrees(testCase, swift, acquired, presented, published);
-}
-
-function runRunnerComposition(
-  testCase: DifferentialCase,
-  swift: DifferentialOutcome,
-): Readonly<{
-  presented: ReturnType<typeof presentIosSnapshot>;
-  published: readonly CanonicalNode[];
-}> {
-  const request = createIosSnapshotRequest(testCase);
-  const input = {
-    stage: 'presented' as const,
-    presentation: {
-      producer: 'apple-runner' as const,
-      intent: 'full' as const,
-      payload: { nodes: swift.rawNodes ?? [], truncated: false },
-      ...(swift.qualityNodes
-        ? { qualityPayload: { nodes: swift.qualityNodes, truncated: false, scope: null } }
-        : {}),
-    },
-    validation: {
-      presentationKey: buildIosSnapshotPresentationKey(request),
-      viewport: { kind: 'reported' as const, rect: testCase.viewport },
-      hittability: { kind: 'available' as const },
-      lineage: { targetId: 'differential-target', generation: 'differential-generation' },
-      residue: [],
-    },
-  };
-  const presented = presentIosSnapshot(input, request, { foldPolicy: testCase.foldPolicy });
-  const published = canonicalNodes(
-    publishIosSnapshot(input, request, { foldPolicy: testCase.foldPolicy }).payload.nodes,
-  );
-  return { presented, published };
-}
-
-function runnerOutputAgrees(
-  testCase: DifferentialCase,
-  swift: DifferentialOutcome,
-  acquired: DifferentialOutcome,
-  presented: ReturnType<typeof presentIosSnapshot>,
-  published: readonly CanonicalNode[],
-): boolean {
-  return (
-    qualityMembershipAgrees(testCase, presented.qualityNodes, acquired.canonicalQualityNodes) &&
-    representativesAreValid(swift.rawNodes ?? [], presented) &&
-    capturedMembershipAgrees(testCase, swift.rawNodes ?? [], presented, published) &&
-    semanticMembershipAgrees(published, acquired.nodes)
-  );
-}
-
-function capturedMembershipAgrees(
-  testCase: DifferentialCase,
-  sources: readonly RawSnapshotNode[],
-  presented: ReturnType<typeof presentIosSnapshot>,
-  published: readonly CanonicalNode[],
-): boolean {
-  return (
-    requiredLabelsHaveRepresentatives(
-      testCase.requiredLabels ?? [],
-      sources,
-      presented,
-      published,
-    ) &&
-    (testCase.absentLabels ?? []).every(
-      (label) => !published.some((node) => node.label === label),
-    ) &&
-    clippedLabelAgrees(testCase.clippedLabel, published)
-  );
-}
-
-function semanticMembershipAgrees(
-  left: readonly CanonicalNode[],
-  right: readonly CanonicalNode[],
-): boolean {
-  return JSON.stringify(semanticMembership(left)) === JSON.stringify(semanticMembership(right));
-}
-
-function qualityMembershipAgrees(
-  testCase: DifferentialCase,
-  actual: readonly RawSnapshotNode[] | undefined,
-  expected: readonly CanonicalNode[] | undefined,
-): boolean {
-  return (
-    testCase.scope === null ||
-    JSON.stringify(semanticMembership(canonicalNodes(actual ?? []))) ===
-      JSON.stringify(semanticMembership(expected ?? []))
-  );
-}
-
-function representativesAreValid(
-  sources: readonly RawSnapshotNode[],
-  presentation: ReturnType<typeof presentIosSnapshot>,
-): boolean {
-  const outputIndexes = new Set(presentation.nodes.map((node) => node.index));
-  if (sources.some((node) => !presentation.presentedIndexesBySourceIndex.has(node.index)))
-    return false;
-  return [...presentation.presentedIndexesBySourceIn
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5574** (2026-12-13): **iOS Simulator: every tap fails while an external display is attached (`stage=sole-screen-size screens=2`)**
-  *Symptoms*: ## Summary  On an iOS Simulator with an external display attached (Simulator → I/O → External Displays), every `press` fails, in every app. The runner's HID tap path requires `XCUIScreen.screens.count == 1`, and an external display makes it 2.  ## Steps to reproduce  1. Boot an iPhone simulator (seen on iPhone 16 Pro, iOS 18.6). 2. In Simulator, choose **I/O → External Displays → 3840 × 2160**. 3. `agent-device open com.apple.Preferences` 4. `agent-device snapshot -i`, then `agent-device press` on any element.  Settings draws nothing on the external display, so this isn't about an app's external-display scene.  ## Actual  ``` Error (UNSUPPORTED_OPERATION): simulator tap could not send a touchscreen HID contact: the display size could not be read. May have reached the device. Next: Run snapshot to check the screen before you retry. Restart the simulator. If the failure persists, rebuild the runner. ```  Runner log:  ``` AGENT_DEVICE_RUNNER_APP_SCREEN_UNRESOLVED stage=sole-screen-size screens=2 bounds=(inf,inf 0x0) scale=0 raised=no AGENT_DEVICE_RUNNER_SIMULATOR_HID_TAP outcome=unavailable reason=the display size could not be read ```  The runner did resolve the app's phone window (393 × 852) before the screen-count check rejected the tap. Detaching the external display makes taps work again.  ## Expected  Taps reach the app's window on the built-in screen while an external display is attached.  ## Cause  `RunnerSoleScreenSize()` in `RunnerXCTestEventBridge.m` returns early whe
+- **Issue #5910** (2026-12-24): **Restore XCTest Nightly for the iPhone fill focus read budget**
+  *Symptoms*: The iPhone full suite failed on [December 23](https://github.com/callstack/agent-device/actions/runs/51248000497/job/158300196539) and [December 24](https://github.com/callstack/agent-device/actions/runs/51510072769/job/159189098490). Both runs counted 18 field reads against the limit of 17 in `testFillThatRaisesTheSoftwareKeyboardReusesTheReadThatConfirmedFocus` at `RunnerTests+TextEntryLatencyTests.swift:193`.  The assertion runs after the software keyboard appears, the field contains the requested text and the focus log confirms one poll. Identify the extra read on that route. Check whether the runner rereads the field or the fixture counts unrelated accessibility work.  Keep the one-poll focus proof, the typed value and the read budget. Demonstrate that the test catches a redundant field read and that the iPhone suite passes with the fix. No dependency on a physical phone.
 
-- **Issue #5536** (2026-12-12): **test --reporter rejects absolute Windows paths to custom reporters**
-  *Symptoms*: `agent-device test` accepts a custom reporter module path. On `main` at `1a22820a`, the reporter parser rejects absolute Windows paths before it reaches the module loader.  For example, `agent-device test flow.ad --reporter 'C:\work\reporter.mjs'` should load the local module on Windows. Running the parser with that argument produced `INVALID_ARGS` and `Unknown test reporter "C"`. I reproduced the same result with `C:/work/reporter.mjs`. With `\\server\share\reporter.mjs`, it reports the entire UNC path as an unknown reporter.  The parser should recognize an absolute path for the host OS before splitting built-in reporter options at `:`. `junit:C:\reports\suite.xml` should continue to select the JUnit reporter. I verified the parser results in V8 against the upstream source. This reproduction does not require a device.
+- **Issue #5908** (2026-12-24): **Replay rejects a recorded .ad header when the device name ends in a space**
+  *Symptoms*: ## Problem  A valid recorded `.ad` header can prevent replay and local Maestro export. The session writer [quotes the device name as a JSON string](https://github.com/callstack/agent-device/blob/17b98ad60ae49e2bff0d54cece28c95eff73928e/packages/daemon/src/core/session-script-writer.ts#L535). When the name ends in a space, the metadata reader accepts the field, but the action parser treats the closing quote as the start of another argument and rejects the whole script.  ## Reproduction  I used Debian 13, Node 24.22.3 and `17b98ad60ae49e2bff0d54cece28c95eff73928e` with the built CLI and locally packed `@agent-device/maestro` 0.22.12-dev. No device or SDK is needed.  ```sh cat >example.ad <<'AD' context platform=android device="Pixel QA " kind=emulator theme=unknown open com.example.app --relaunch click text="Continue" AD node bin/agent-device.mjs replay export example.ad --json ```  Exit 1. The response contains this error.  ```text INVALID_ARGS Invalid replay script line: context platform=android device="Pixel QA " kind=emulator theme=unknown ```  Removing the one space before the closing quote gives exit 0 and a Maestro flow with `launchApp` and `tapOn`. I also reproduced the same error through `parseReplayInput` without a plugin.  ## Expected behavior  Both spellings should export the same flow. The parser should keep the declared platform and the action line numbers, treat the quoted name as metadata, and still reject broken quotes in action arguments. This is separate from
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1793,905 +1529,1128 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `222c0ad8` (2026-12-13)
-**Commit Message**: perf(release): take the Apple runner compile off the build's critical path (#5562)
+### Incident Patch 1: `8e92761e` (2026-12-24)
+**Commit Message**: fix(open): report a confirmed app exit after initial snapshot failure (#5901)
 
-* perf(release): take the Apple runner compile off the build's critical path
+* fix(open): report a confirmed app exit after initial snapshot failure
 
-The release build ran release:prepare serially on one 3-core macOS
-runner: 12.6 min for v0.22.3, 9.6 min for v0.22.2. Of that, 2.4 to
-3.7 min compiled the Apple runner for five platforms into a scratch
-directory that is deleted afterwards. Nothing from that compile is
-shipped.
+Keep the session open. Read the named app state only after capture fails, and suggest crash or log diagnostics the target supports. Android checks ActivityManager package importance so a background app cannot be mistaken for an exit.
 
-- compile-apple-runners runs that compile on its own GitHub-hosted
-  macOS runner beside the build, from the planned commit, with no
-  secrets and no cache. Publish waits for it, so a compile failure
-  still blocks the release. release:prepare keeps both halves for
-  local previews and prepack.
-- release-workspace pack runs up to 3 prepack builds at once. Each
-  builds only its own package's dist.
-- The site redeploy waits on the npm document the site build reads
-  (/agent-device/latest), with capped backoff up to 20 minutes. Its
-  old 5-minute wait failed on v0.22.3, where npm took 8 minutes.
-- The MCP Registry wait uses the same backoff and a 20-minute bound.
+* fix(open): preserve launch guidance for unresolved URL prompts
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* fix(open): point confirmed app exits to crash evidence
 
-* fix(release): keep the 0.22 route 
+* fix(open): confirm exit on system-only Android snapshots
 
-**File**: `.github/workflows/publish-mcp-registry.yml` (modified, +16/-7)
+* fix(open): confirm an Android exit from the system's exit records
+
+A missing process also describes an app that never started, and the capture
+after a crash shows the launcher or the app behind it. Read the exit records
+of the launch when the snapshot does not show the app, and end the wait of
+am start -W, which does not return while the crash dialog is up.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(open): prove an Android exit or keep the result, and limit the launch wait
+
+A pending-launch watch could end a healthy launch, and an exit record alone
+could describe an earlier process, another user or a rec
+
+**File**: `packages/command-surface/src/management/app.ts` (modified, +2/-2)
 ```diff
-@@ -27,7 +27,7 @@ jobs:
-   publish-mcp-registry:
-     name: Publish MCP Registry
-     runs-on: blacksmith-4vcpu-ubuntu-2404
--    timeout-minutes: 20
-+    timeout-minutes: 30
-     env:
-       MCP_PUBLISHER_VERSION: v1.8.1
-       MCP_PUBLISHER_ASSET: mcp-publisher_linux_amd64.tar.gz
-@@ -74,23 +74,32 @@ jobs:
-         shell: bash
+@@ -45,7 +45,7 @@ const appsCommandMetadata = defineFieldCommandMetadata(
  
-       # The registry rejects a server whose npm version it cannot see yet, and npm lists a version it
--      # just accepted only after a few minutes. Wait for the version to appear, bounded.
-+      # just accepted only after a few minutes (4 to 8 in December 2026). Wait for the version to
-+      # appear, bounded.
-       - name: Wait for the npm release to be listed
-         env:
-           RELEASE_TAG: ${{ inputs.release_tag }}
-         run: |
-           set -euo pipefail
-           package="$(node -p "require('./package.json').name")"
-           version="${RELEASE_TAG#v}"
--          for _ in $(seq 1 40); do
--            if curl --fail --silent --show-error "https://registry.npmjs.org/${package}" \
--              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version"; then
-+          # Every request, sleep and accepted answer fits inside the 20-minute budget.
-+          deadline=$((SECONDS + 20 * 60))
-+          delay=10
-+          while [ "$SECONDS" -lt "$deadline" ]; do
-+            remaining=$((deadline - SECONDS))
-+            if curl --fail --silent --show-error --max-time "$((remaining < 30 ? remaining : 30))" \
-+              "https://registry.npmjs.org/${package}" \
-+              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version" &&
-+              [ "$SECONDS" -lt "$deadline" ]; then
-               echo "${package}@${version} is listed on npm."
-               exit 0
-             fi
--            sleep 15
-+            remaining=$((deadline - SECONDS))
-+            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
-+            delay=$((delay * 2 > 60 ? 60 : delay * 2))
-           done
--          echo "::error::${package}@${version} is not listed on npm after 10 minutes."
-+          echo "::error::${package}@${version} is not listed on npm after 20 minutes."
-           exit 1
-         shell: bash
- 
+ const openCommandMetadata = defineFieldCommandMetadata(
+   'open',
+-  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: then run snapshot); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
++  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: see warning); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
+   {
+     app: stringField('App name, bundle id, package, or URL.'),
+     url: stringField('Optional URL passed with an app shell.'),
+@@ -216,7 +216,7 @@ export const openCommandFacet = defineCommandFacet({
+     summary: 'Open an app, deep link or URL, save replays',
+     searchHint: 'relaunch',
+     cliDetail:
+-      "Use --platform android --serial apksim:<instance> to run a trusted APK or installed package on the daemon host with the experimental Android CLI simulator (ANDROID_CLI_APKSIM=1). Remote daemons and leased sessions reject APKSim requests. If another process already runs that package on the instance, a plain open attaches without a restart, and close leaves the app running. Attach before you open a link in it. An app that another agent-device daemon launched returns DEVICE_IN_USE. Launches are headless by default. Use --launch-args=--window for a window. APKSim reads intent extras from --launch-args, one word per flag: --launch-args=--es --launch-args=route --launch-args=settings passes the string extra route=settings. It reads --es KEY VALUE, --ez KEY true|false and --ei KEY INT32. An extra with a missing key or value, or a value of the wrong type, returns INVALID_ARGS. Other extra types return UNSUPPORTED_OPERATION. APKSim opens a URL only in the app: use open <package> <url>, or open <url> after the app is open. If the app has no activity for the URL, open fails with reason android_apksim_link_not_opened. Intent extras cannot be combined with a URL. Use --platform to bind URL/deep-link opens to the target platform. For local or Limrun iOS simulator initial stdout/stderr, put --launch-console <path> on this open command, for example agent-device open \"Agent Device Tester\" --platform ios --launch-console artifacts/launch-console.log. Expo Go/dev-client shells accept host + URL, for example agent-device open \"Expo Go\" exp://127.0.0.1:8081 --platform ios. iOS supports --surface app|springboard (SpringBoard targets the Home Screen and system UI without launching an app). macOS also supports --surface app|frontmost-app|desktop|menubar. Start Metro in the project directory, then run open <app> --metro-port 8085 there. It verifies /status and the project root, then forwards localhost:8085 on Android ADB or Limrun iOS until close or disconnect. --no-metro-reverse keeps localhost and verification but leaves the route to you. An explicit --metro-host or --bundle-url skips Metro verification and forwarding. Android still reverses a localhost URL unless --no-metro-reverse covers its port. --metro-host/--metro-port/--bundle-url choose the app's Metro server and save that address for later metro reload calls in the same session. A fresh open without Metro hints clears an older same-name binding; close also clears it. --launch-url supplies the app's launch URL; it does not select the reload server. A later open without these flags applies the hints and launch URL again only when it opens the same app; it opens another app without them. An open that passes hints for another app also removes the earlier hints from the app an earlier open applied them to. On Android with local Metro or on an iOS simulator without --launch-url, open connects a detected Expo development client through its expo-development-client URL, with disableAutoLaunch=1 so the dev menu stays closed at launch; Expo also saves that as the app's show-at-launch setting. The app must declare a single exp+<slug> scheme that no other installed app owns. If detection is inc
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +48/-8)
+**File**: `packages/contracts/src/app-state-runtime.ts` (modified, +7/-5)
 ```diff
-@@ -257,6 +257,9 @@ jobs:
-       - name: Stamp release version
-         run: node .release-tools/scripts/release-version.mjs stamp "$VERSION"
+@@ -1,17 +1,19 @@
+ import type { AppleApplicationState } from '@agent-device/kernel/snapshot';
+ import type { LocalInteractorOperationResolver } from './interactor-operation-binding.ts';
  
-+      # The planned source can be the 0.22 branch, so this job and compile-apple-runners call only
-+      # scripts that every supported branch declares. On main, release:prepare leaves the Apple
-+      # runner compile to compile-apple-runners, because that compile ships nothing.
-       - name: Build and verify every public package
-         run: pnpm release:prepare
- 
-@@ -269,9 +272,36 @@ jobs:
-           if-no-files-found: error
-           retention-days: 14
- 
-+  # The package ships the runner source, and each host compiles it into its own cache. This job
-+  # proves that the planned source compiles for every supported Apple platform. The products are
-+  # removed, so the job uploads nothing, and the publish job waits for it.
-+  compile-apple-runners:
-+    name: Compile Apple runners
-+    needs: plan
-+    if: contains(fromJSON('["dry-run", "nightly", "stable"]'), needs.plan.outputs.mode)
-+    runs-on: macos-26
-+    timeout-minutes: 60
-+    permissions:
-+      contents: read
-+    cache-mode: none
-+    steps:
-+      - name: Checkout
-+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-+        with:
-+          persist-credentials: false
-+          ref: ${{ needs.plan.outputs.commit }}
-+
-+      - name: Setup toolchain
-+        uses: ./.github/actions/setup-node-pnpm
-+        with:
-+          cache-store: 'false'
-+
-+      - name: Compile the runner for every Apple platform
-+        run: pnpm package:xcuitest
-+
-   publish:
-     name: Publish ${{ needs.plan.outputs.version }} to npm
--    needs: [plan, build]
-+    needs: [plan, build, compile-apple-runners]
-     if: contains(fromJSON('["nightly", "stable"]'), needs.plan.outputs.mode)
-     # npm provenance requires a GitHub-hosted runner.
-     runs-on: ubuntu-latest
-@@ -451,25 +481,35 @@ jobs:
-     needs: [plan, publish]
-     if: needs.plan.outputs.mode == 'stable'
-     runs-on: blacksmith-4vcpu-ubuntu-2404
--    timeout-minutes: 10
-+    timeout-minutes: 25
-     permissions: {}
-     steps:
-       # Any latest at or past this version will do: a newer stable release may already have
--      # moved latest on, and the site only needs the current one.
-+      # moved latest on, and the site only needs the current one. The wait reads the document the
-+      # site build reads. npm served a new latest 4 to 8 minutes after publish in December 2026.
-       - name: Wait for npm to serve this release or a newer one as latest
-         env:
-           VERSION: ${{ needs.plan.outputs.version }}
-         run: |
--          for attempt in $(seq 1 30); do
--            latest="$(npm view agent-device@latest version 2>/dev/null || true)"
--            if [ -n "$latest" ] &&
-+          # Every request, sleep and accepted answer fits inside the 20-minute budget.
-+          deadline=$((SECONDS + 20 * 60))
-+          delay=10
-+          while [ "$SECONDS" -lt "$deadline" ]; do
-+            remaining=$((deadline - SECONDS))
-+            latest="$(curl --fail --silent --show-error --max-time "$((remaining < 10 ? remaining : 10))" \
-+              https://registry.npmjs.org/agent-device/latest |
-+              node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.stdout.write(JSON.parse(s).version??""))' \
-+              2>/dev/null || true)"
-+            if [ "$SECONDS" -lt "$deadline" ] && [ -n "$latest" ] &&
-               [ "$(printf '%s\n' "$VERSION" "$latest" | sort -V | head -n 1)" = "$VERSION" ]; then
-               echo "npm serves $latest as latest."
-               exit 0
-             fi
--            sleep 10
-+            remaining=$((deadline - SECONDS))
-+            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
-+            delay=$((delay * 2 > 60 ? 60 : delay * 2))
-           done
--          echo "npm does not serve $VERSION or newer as latest after 5 minutes."
-+          echo "::error::npm does not serve $VERSION or newer as latest after 20 minutes."
-           exit 1
- 
-       - name: Trigger the site's production build
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@
-     "prepare:publish-assets": "node scripts/prepare-publish-assets.mjs",
-     "build:package": "pnpm build && pnpm package:xcuitest && pnpm prepare:publish-assets",
-     "package:npm": "pnpm build:package && pnpm check:package -- --require-apple-runner",
--    "release:prepare": "rm -rf .tmp/release && pnpm check:mcp-metadata && pnpm build:package && pnpm check:package -- --pack-destination .tmp/release && node scripts/release-workspace.mjs pack",
-+    "release:prepare": "rm -rf .tmp/release && pnpm check:mcp-metadata && pnpm build && pnpm prepare:publish-assets && pnpm check:package -- --pack-destination .tmp/release && node scripts/release-workspace.mjs pack",
-     "ad": "node bin/agent-device.mjs",
-     "bench:android:automation": "node scripts/bench-android-automation.mjs",
-     "bench:help-conformance": "node scripts/help-conformance-bench.mjs",
-```
-
-**File**: `scripts/release-workspace.mjs` (modified, +58/-15)
-```diff
-@@ -1,6 +1,8 @@
--import { execFileSync } from 'node:child_process';
-+import { execFileSync, spawn } from 'node:child_process';
- import fs from 'node:fs';
-+import os from 'node:os';
- import path from 'node:path';
-+import readline from 'node:readline';
- 
- const root = process.cwd();
- const [command, ...options] = process.argv.slice(2);
-@@ -36,7 +38,7 @@ if (command === 'sync') {
-     }
-   }
-   checkInstallHints();
--  packWorkspacePackages();
-+  await packWorkspacePackages();
- }
- 
- /**
-@@ -71,23 +73,64 @@ function syncVersions() {
-   }
- }
- 
--function packWorkspacePackages() {
+-/** Which app a session-scoped read is about; the Android foreground read needs nothing. */
+-export type AppStateRuntimeInput = Readonly<{ appBundleId?: string }>;
 +/**
-+ * Each `prepack` builds only its own package, from sources and the root build that are already in
-+ * place, so packs run side by side. The bound keeps the builds within the release runner's cores.
++ * A named app requests its live state. Android answers it only for one launch, which
++ * `launchedAtMs` of the open outcome identifies. An unscoped Android read asks for the foreground app.
 + */
-+async function packWorkspacePackages() {
-   const destination = path.join(root, '.tmp', 'release');
-   fs.mkdirSync(destination, { recursive: true });
--  for (const pkg of publicPackages) {
--    const tarball = path.join(
--      destination,
--      `${pkg.manifest.name.replace('@', '').replace('/', '-')}-${version}.tgz`,
--    );
--    if (pkg.directory !== root) {
--      execFileSync('pnpm', ['pack', '--out', tarball], { cwd: pkg.directory, stdio: 'inherit' });
-+  const pending = [...publicPackages];
-+  const worker = async () => {
-+    for (let pkg = pending.shift(); pkg; pkg = pending.shift()) {
-+      await packWorkspacePackage(pkg, destination);
-     }
--    const packed = JSON.parse(
--      execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }),
--    );
--    checkPackedIdentity(packed, pkg.manifest.name);
--    checkPublishedDependencies(packed);
-+  };
-+  const concurrency = Math.min(3, os.availableParallelism());
-+  // A failed pack stops its worker only; the others finish their current pack before all failures
-+  // are reported together, so no build is still writing when this process exits.
-+  const results = await Promise.allSettled(Array.from({ length: concurrency }, worker));
-+  const failures = results.filter((result) => result.status === 'rejected');
-+  if (failures.length > 0) {
-+    throw new Error(failures.map((failure) => String(failure.reason?.message)).join('\n'), {
-+      cause: failures.map((failure) => failure.reason),
-+    });
-+  }
-+}
-+
-+async function packWorkspacePackage(pkg, destination) {
-+  const tarball = path.join(
-+    destination,
-+    `${pkg.manifest.name.replace('@', '').replace('/', '-')}-${version}.tgz`,
-+  );
-+  if (pkg.directory !== root) {
-+    await runPrefixed(pkg.manifest.name, 'pnpm', ['pack', '--out', tarball], pkg.directory);
-   }
-+  const packed = JSON.parse(
-+    execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }),
-+  );
-+  checkPackedIdentity(packed, pkg.manifest.name);
-+  checkPublishedDependencies(packed);
-+}
-+
-+/** Streams each output line as it arrives, labeled with the package, to the stream it came on. */
-+function runPrefixed(label, command, args, cwd) {
-+  return new Promise((resolve, reject) => {
-+    const child = spawn(command, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
-+    for (const [source, sink] of [
-+      [child.stdout, process.stdout],
-+      [child.stderr, process.stderr],
-+    ]) {
-+      readline
-+        .createInterface({ input: source, crlfDelay: Infinity })
-+        .on('line', (line) => sink.write(`[${label}] ${line}\n`));
-+    }
-+    child.once('error', reject);
-+    child.once('close', (code, signal) => {
-+      if (code === 0) resolve();
-+      else reject(new Error(`Packing ${label} failed (${signal ?? `exit ${code}`}).`));
-+    });
-+  });
++export type AppStateRuntimeInput = Readonly<{ appBundleId?: string; launchedAtMs?: number }>;
+ 
+ /** Neutral foreground identity returned by a selected platform/provider runtime. */
+ export type AppStateRuntimeResult = Readonly<{
+   package?: string;
+   activity?: string;
+   /**
+-   * Apple: how the app named by the input is running, as a live runner reads it. It says nothing
+-   * about which app is frontmost; a session app in a background state has left the foreground.
+-   * Absent when no runner session is live to ask, so the read never starts one.
++   * Apple reports the named app's state from an already live runner. Android reports only
++   * `notRunning`, when the system recorded that the process of the named launch ended by itself.
+    */
+   applicationState?: AppleApplicationState;
+ }>;
+```
+
+**File**: `packages/contracts/src/application-lifecycle-runtime-plan.ts` (modified, +7/-0)
+```diff
+@@ -27,11 +27,18 @@ export function resolveOpenApplicationRuntimeUse(input: {
+     : openApplicationRuntimeUse;
  }
  
- function checkPublishedDependencies(packed) {
++/** An initial capture that failed or does not show the app can need a live state read and recovery guidance. */
++export const openSnapshotFailureUse = defineUse({
++  required: [],
++  conditional: ['appState', 'pullDebugCrashes', 'appLogStart'],
++});
++
+ export const openApplicationRuntimePlanUses = Object.freeze([
+   openApplicationRuntimeUse,
+   openApplicationWithRuntimeHintApplyUse,
+   openApplicationWithRuntimeHintClearUse,
+   openApplicationWithRuntimeHintApplyAndClearUse,
++  openSnapshotFailureUse,
+ ] as const);
+ 
+ /** The normal lifecycle binding used by close when no native runtime-hint cleanup is pending. */
 ```
 
-**File**: `test/ci/release-workflow.test.ts` (modified, +61/-2)
+**File**: `packages/contracts/src/application-lifecycle-runtime.ts` (modified, +2/-0)
 ```diff
-@@ -247,9 +247,68 @@ test.each([
-   expect(readWorkflow(file).jobs[name]?.['cache-mode']).toBe('none');
+@@ -289,6 +289,8 @@ export type LaunchConfirmationAbsent = Readonly<{
+ type OpenApplicationOutcomeBase = Readonly<{
+   /** The app the open reached. The daemon reads it only when the input carried no `appBundleId`. */
+   appBundleId?: string;
++  /** `performance.now()` at the launch, from an owner whose `appState` can tell how it ended. */
++  launchedAtMs?: number;
+   /** The owner dispatched a URL without identifying its handler. */
+   urlHandlerUnknown?: true;
+   /** Launching the app before sending a URL can restart a running instance. */
+```
+
+**File**: `packages/daemon/src/sessions/session-lifecycle/internal/__tests__/session-open-snapshot.test.ts` (modified, +254/-0)
+```diff
+@@ -14,6 +14,7 @@ import {
+   makeSessionStore,
+   makeSession,
+   makeAndroidEmulator,
++  makeAppleSimulator,
+ } from './session-open-runtime.fixtures.ts';
+ import { AppError } from '@agent-device/kernel/errors';
+ import type { DaemonRequest } from '../../../../core/daemon-request.ts';
+@@ -24,6 +25,7 @@ import {
+ 
+ const inspectFacts = vi.fn();
+ const bindDevice = vi.fn();
++const LAUNCHED_AT_MS = 1_750_000_000_000;
+ let sessionStore: ReturnType<typeof makeSessionStore>;
+ let ref: ReturnType<typeof sessionStore.publish>;
+ 
+@@ -76,6 +78,7 @@ test('passes a failed open response through untouched', async () => {
+     ref,
+     logPath: '/tmp/daemon.log',
+     sessionStore,
++    launchedAtMs: LAUNCHED_AT_MS,
+     openResponse: failedOpenResponse,
+     inspectFacts,
+     bindDevice,
+@@ -94,6 +97,7 @@ test('skips target activation after an unreadable tvOS launch probe', async () =
+     ref: sessionStore.publish('tv', makeSession('tv', TVOS_SIMULATOR)),
+     logPath: '/tmp/daemon.log',
+     sessionStore,
++    launchedAtMs: LAUNCHED_AT_MS,
+     openResponse,
+     inspectFacts,
+     bindDevice,
+@@ -114,6 +118,7 @@ test('attaches the initial INTERACTIVE snapshot by delegating to the existing sn
+     ref,
+     logPath: '/tmp/daemon.log',
+     sessionStore,
++    launchedAtMs: LAUNCHED_AT_MS,
+     openResponse: okOpenResponse,
+     inspectFacts,
+     bindDevice,
+@@ -143,6 +148,252 @@ test('attaches the initial INTERACTIVE snapshot by delegating to the existing sn
+   });
  });
  
--test('release publication follows the build directly', () => {
-+test('release publication follows the build and the Apple runner compile', () => {
-   expect(workflow.jobs.build?.needs).toEqual(['plan', 'sign-helpers']);
--  expect(workflow.jobs.publish?.needs).toEqual(['plan', 'build']);
-+  expect(workflow.jobs['compile-apple-runners']?.needs).toBe('plan');
-+  expect(workflow.jobs.publish?.needs).toEqual(['plan', 'build', 'compile-apple-runners']);
-+});
-+
-+// Build and the Apple runner compile run scripts from the planned source, which can be the 0.22
-+// branch, while this release.yml comes from main. They may call only package scripts that every
-+// supported source branch declares. A new name here first has to land on each of those branches.
-+const CROSS_BRANCH_PACKAGE_SCRIPTS = ['release:prepare', 'package:xcuitest'];
-+
-+test('planned-source jobs call only package scripts every source branch declares', () => {
-+  const pnpmScripts = (job: string) =>
-+    (workflow.jobs[job]?.steps ?? []).flatMap((step) =>
-+      [...(step.run ?? '').matchAll(/\bpnpm (?:run )?([\w:-]+)/g)].map(([, name]) => name),
-+    );
-+  expect(pnpmScripts('build')).toEqual(['release:prepare']);
-+  expect(pnpmScripts('compile-apple-runners')).toEqual(['package:xcuitest']);
-+  for (const name of [...pnpmScripts('build'), ...pnpmScripts('compile-apple-runners')]) {
-+    expect(CROSS_BRANCH_PACKAGE_SCRIPTS).toContain(name);
-+  }
-+});
-+
-+// On main the two jobs split what `build:package` compiles, so a release still compiles the Apple
-+// runner and builds every package.
-+test('main splits the package build between Build and the Apple runner compile', () => {
-+  const scripts = (
-+    JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')) as {
-+      scripts: Record<string, string>;
-+    }
-+  ).scripts;
-+  for (const name of CROSS_BRANCH_PACKAGE_SCRIPTS) expect(scripts[name]).toBeTruthy();
-+  const prepare = scripts['release:prepare']!.split(' && ');
-+  expect(prepare).not.toContain('pnpm package:xcuitest');
-+  for (const step of scripts['build:package']!.split(' && ')) {
-+    if (step !== 'pnpm package:xcuitest') expect(prepare).toContain(step);
-+  }
-+});
-+
-+test('the Apple runner compile runs the planned source on a GitHub-hosted runner without secrets', () => {
-+  const job = workflow.jobs['compile-apple-runners'];
-+  expect(job?.['runs-on']).toBe('macos-26');
-+  expect(job?.['cache-mode']).toBe('none');
-+  expect(job?.permissions).toEqual({ contents: 'read' });
-+  expect(job?.environment).toBeUndefined();
-+  expect(secretsOf(job ?? {})).toEqual([]);
-+  const checkout = job?.steps?.find((step) => step.uses?.startsWith('actions/checkout@'));
-+  expect(checkout?.with?.ref).toBe('${{ needs.plan.outputs.commit }}');
-+  const setup = job?.steps?.find((step) => step.uses === './.github/actions/setup-node-pnpm');
-+  expect(setup?.with?.['cache-store']).toBe('false');
-+});
-+
-+test('the site redeploy waits on the npm document the site build reads', () => {
-+  const site = fs.readFileSync(
-+    path.join(repoRoot, 'website/src/pages/.well-known/mcp.json.ts'),
-+    'utf8',
-+  );
-+  expect(site).toContain("'https://registry.npmjs.org/agent-device/latest'");
-+  const wait = workflow.jobs['redeploy-site']?.steps?.find((step) =>
-+    step.name?.startsWith('Wait for npm'),
-+  );
-+  expect(wait?.run).toContain('https://registry.npmjs.org/agent-device/latest');
- });
- 
- test('the release build uses a GitHub-hosted runner and restores no dependency cache', () => {
-```
-
----
-
-### Incident Patch 2: `4ba7d88e` (2026-12-12)
-**Commit Message**: test(daemon-client): let the startup-timeout teardown observe the child's exit (#5559)
-
-The timeout row jumps a stubbed clock past the startup deadline, and the
-mocked sleep advanced that clock without yielding real time. The SIGKILL
-exit wait (1000 ms, 100 ms polls) therefore ran its whole budget in well
-under a millisecond on Linux, where each poll is a /proc read. A loaded
-runner that had not yet delivered SIGKILL reported exit-timeout, and the
-retirement came back retained instead of retired.
-
-After the jump, the pause now waits for the child's exit event before the
-fake clock moves, so the budget can no longer elapse before delivery.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-race.test.ts` (modified, +4/-1)
-```diff
-@@ -239,11 +239,14 @@ test.for(['early exit', 'timeout'] as const)(
-       ]),
-     );
-     pause.mockImplementation(async (ms) => {
-+      assert.ok(paths && child);
-       if (advanced) {
-+        // Past the deadline, every wait is the teardown's wait for this child to leave. The fake
-+        // clock moves only after the exit lands, or a SIGKILL budget elapses before delivery.
-+        await child.exited;
-         now += ms;
-         return;
-       }
--      assert.ok(paths && child);
-       await awaitFile(path.join(paths.baseDir, 'registration-held'));
-       if (failure === 'early exit') {
-         process.kill(child.pid, 'SIGTERM');
-```
-
----
-
-### Incident Patch 3: `28c91698` (2026-12-13)
-**Commit Message**: fix(maestro): lock no device for replays whose flow needs none (#5584)
-
-* fix(maestro): lock no device for replays whose flow needs none
-
-A Maestro replay with `--platform ios` resolved an advisory lock device
-during request binding even when its flow touched no device, so macOS
-hosts ran the simctl, xctrace, and devicectl inventory inside the replay
-deadline. The replay backend now reports `needsDevice` from source
-inspection, and request binding locks only the session when it is false.
-
-The package smoke drops its failing `xcrun` stub and runs the real path.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(maestro): apply device-free replay inspection to resume and bound sessions
-
-Source inspection now takes the request's platform and bundled flows, and
-reuses the compiler's static runFlow decision: a branch the selected
-platform or a constant condition omits no longer counts, and a bundled
-include is inspected instead of counted as a device step.
-
-Request binding applies an explicit `needsDevice: false` to a Maestro
-resume and to a replay on a bound session too. A bound session keeps its
-device id for the identity recheck, and a replay capture takes the bound
-device lo
-
-**File**: `packages/contracts/src/replay-backend.ts` (modified, +18/-1)
-```diff
-@@ -137,6 +137,19 @@ export type ReplaySourceInspection = Readonly<{
-   title: string | undefined;
-   /** A static app target the entry resolves to, for advisory device binding. */
-   appTarget: string | undefined;
-+  /**
-+   * False when no step a run of the source can take reaches a device; request binding then locks
-+   * none. Without a request, steps that depend on its platform or bundled includes count.
-+   */
-+  needsDevice: boolean;
-+}>;
-+
-+/** What request binding knows of a replay before it runs, for a request-aware inspection. */
-+export type ReplaySourceInspectionRequest = Readonly<{
-+  /** The platform the request selects, when it names one. */
-+  platform: CommandFlags['platform'];
-+  /** Reads a flow file the request carries, by resolved path. */
-+  readSource: ReplayOptionalSourceReader;
- }>;
- 
- /** Read a flow file or report that it is unavailable. */
-@@ -168,7 +181,11 @@ export type ReplayBackend<TId extends string = string> = Readonly<{
-     readSource: ReplayOptionalSourceReader;
-   }): Record<string, string>;
-   /** Reads title/app-target metadata from one source, without running it. Throws on an invalid flow. */
--  inspectSource(source: string, sourcePath: string): ReplaySourceInspection;
-+  inspectSource(
-+    source: string,
-+    sourcePath: string,
-+    request?: ReplaySourceInspectionRequest,
-+  ): ReplaySourceInspection;
-   /** Runs one replay through the backend's engine, owning no session or wire state. */
-   runReplay(command: ReplayBackendCommand): Promise<DaemonResponse>;
-   /** Converts a native `.ad` action list into the backend's own script format. */
-```
-
-**File**: `packages/daemon/src/server/__tests__/replay-device-selection.test.ts` (modified, +7/-4)
-```diff
-@@ -1,4 +1,5 @@
- import { test, expect } from 'vitest';
-+import assert from 'node:assert/strict';
- import fs from 'node:fs';
- import path from 'node:path';
- import { parseReplayInput } from '@agent-device/ad-script';
-@@ -68,8 +69,9 @@ test('native replay uses its authored Android runtime setting without an iOS app
- 
-   // The request's own flags ride through untouched, so compare the decision this function makes:
-   // the authored platform, and no iOS app-probe options.
--  expect(resolution?.flags.platform).toBe('android');
--  expect(resolution?.options).toBeUndefined();
-+  assert.ok(resolution && resolution !== 'deviceless');
-+  expect(resolution.flags.platform).toBe('android');
-+  expect(resolution.options).toBeUndefined();
- });
- 
- test('a replay whose wire bundle has a malformed entry stays advisory', async () => {
-@@ -126,6 +128,7 @@ test('a Maestro flow pre-binds an iOS replay to its static appId', async () => {
-     process.env,
-   );
- 
--  expect(resolution?.options).toEqual(appTargetResolutionOptions('com.example.demo', process.env));
--  expect(resolution?.options).toBeDefined();
-+  assert.ok(resolution && resolution !== 'deviceless');
-+  expect(resolution.options).toEqual(appTargetResolutionOptions('com.example.demo', process.env));
-+  expect(resolution.options).toBeDefined();
- });
-```
-
-**File**: `packages/daemon/src/server/__tests__/request-binding-replay.test.ts` (added, +171/-0)
-```diff
-@@ -0,0 +1,171 @@
-+import { beforeEach, expect, test, vi } from 'vitest';
-+import fs from 'node:fs';
-+import path from 'node:path';
-+import { getResolveTargetDeviceMock } from '../../__tests__/support/request-router-dispatch-mocks.ts';
-+import { maestroScriptSourceBundleFor } from '../../__tests__/support/replay-script-source-fixture.ts';
-+import { daemonPlatformServicesFixture } from '../../__tests__/support/platform-services-fixture.ts';
-+import { makeIosSession } from '../../__tests__/support/session-factories.ts';
-+import { makeSessionStore } from '../../__tests__/support/store-factory.ts';
-+import { createReplaySession } from '../../sessions/handlers/session-replay-command.ts';
-+import { resolveRequestExecutionLockPlan } from '../request-binding.ts';
-+import { makeAndroidDevice, makeIosDevice } from './request-router-open-harness.ts';
-+import { mkdtempForTestSync } from '@agent-device/test-kit';
-+import type { DaemonRequest } from '../../core/daemon-request.ts';
-+
-+// Device resolution is the only path from lock planning to the platform inventory (simctl,
-+// xctrace, devicectl), so its call count is what a device-free replay must keep at zero.
-+const mockResolveTargetDevice = vi.mocked(getResolveTargetDeviceMock());
-+
-+beforeEach(() => {
-+  mockResolveTargetDevice.mockReset();
-+});
-+
-+const SCRIPT_ONLY_FLOW = 'appId: com.example.app\n---\n- evalScript: ${output.value = "ok"}\n';
-+const LAUNCH_FLOW = 'appId: com.example.app\n---\n- launchApp\n';
-+
-+async function maestroReplay(
-+  session: string,
-+  flow: string,
-+  flags: DaemonRequest['flags'] = {},
-+): Promise<DaemonRequest> {
-+  const root = mkdtempForTestSync('agent-device-maestro-device-lock-');
-+  const flowPath = path.join(root, 'flow.yaml');
-+  fs.writeFileSync(flowPath, flow);
-+  return {
-+    token: 'test-token',
-+    session,
-+    command: 'replay',
-+    positionals: [flowPath],
-+    flags: {
-+      platform: 'ios',
-+      replayBackend: 'maestro',
-+      replayScriptSource: await maestroScriptSourceBundleFor(flowPath),
-+      ...flags,
++function openedApp(
++  target = 'com.example.app',
++  confirmation?: Record<string, unknown>,
++  address = 'demo',
++  device: Parameters<typeof makeSession>[1] = makeAppleSimulator(),
++  launchedAtMs: number | null = LAUNCHED_AT_MS,
++) {
++  sessionStore = makeSessionStore();
++  const appBundleId = 'com.example.app';
++  const opened = sessionStore.publish(address, {
++    ...makeSession(address, device),
++    appBundleId,
++  });
++  return composeOpenWithInitialSnapshot({
++    createCommandSurface: fakeCreateCommandSurface,
++    platformServices: daemonPlatformServicesFixture(),
++    req: baseRequest({
++      session: address,
++      positionals: confirmation ? [target, 'demo://cart'] : [target],
++    }),
++    ref: opened,
++    logPath: '/tmp/daemon.log',
++    sessionStore,
++    launchedAtMs: launchedAtMs ?? undefined,
++    openResponse: {
++      ok: true,
++      data: {
++        session: address,
++        appBundleId,
++        ...confirmation,
++        warnings: [confirmation ? 'Check with alert get' : 'earlier'],
++      },
 +    },
-+    meta: { cwd: root },
-+  };
++    inspectFacts,
++    bindDevice,
++  });
 +}
 +
-+test('a fresh device-free Maestro replay resolves and locks no device', async () => {
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('fresh', SCRIPT_ONLY_FLOW),
-+    sessionName: 'fresh',
-+    env: {},
-+  });
++const captureError = {
++  code: 'COMMAND_FAILED',
++  message: 'capture failed',
++  hint: 'Retry snapshot -i',
++  diagnosticId: 'diag-1',
++  details: { reason: 'runner_unavailable', phase: 'capture' },
++};
 +
-+  expect(mockResolveTargetDevice).not.toHaveBeenCalled();
-+  expect(plan).toEqual({ keys: ['session:fresh'], deviceId: undefined });
-+});
++test.each([
++  [true, false, 'demo', 'Run agent-device debug crashes --session demo'],
++  [
++    false,
++    true,
++    'default',
++    'Run agent-device logs clear --restart --session default, then agent-device open com.example.app --relaunch --session default, then agent-device logs path --session default (or agent-device logs read --session default for a remote daemon).',
++  ],
++  [false, false, 'demo', undefined],
++] as const)(
++  'a confirmed exit recommends only admitted evidence (crashes=%s, logs=%s, session=%s)',
++  async (crashes, logs, address, hint) => {
++    dispatchSnapshotViaRuntime.mockResolvedValue({ ok: false, error: captureError });
++    const appState = vi.fn(async () => ({ applicationState: 'notRunning' }));
++    bindDevice.mockResolvedValue({
++      operations: { appState },
++      facts: {
++        pullDebugCrashes: { available: crashes },
++        appLogStart: { available: logs },
++      },
++    });
++    const result = await openedApp(undefined, undefined, address);
++    expect(appState).toHaveBeenCalledExactlyOnceWith({
++      appBundleId: 'com.example.app',
++      launchedAtMs: LAUNCHED_AT_MS,
++    });
++    expect(result).toMatchObject({
++      ok: true,
++      data: {
++        warnings: [
++          'earlier',
++          hint
++            ? `The session is open, but the app exited after launch. ${hint}`
++            : 'The session is open, but the app exited after launch.',
++        ],
++        initialSnapshotError: {
++          ...captureError,
++          hint,
++          details: {
++            phase: 'capture',
++            reason: 'app_exited_after_launch',
++            snapshotReason: 'runner_unavailable',
++          },
++        },
++      },
++    });
++    expect(sessionStore.get(address)?.appBundleId).toBe('com.example.app');
++  },
++);
 +
-+test('a fresh Maestro replay that launches its app resolves and locks that app simulator', async () => {
-+  mockResolveTargetDevice.mockResolvedValue(makeIosDevice('SIM-WITH-APP'));
-+
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('fresh', LAUNCH_FLOW),
-+    sessionName: 'fresh',
-+    env: {},
-+  });
-+
-+  expect(mockResolveTargetDevice).toHaveBeenCalledWith(
-+    expect.objectContaining({ platform: 'ios' }),
-+    expect.objectContaining({ appleSimulatorAppTarget: 'com.example.app' }),
-+  );
-+  expect(plan).toEqual({
-+    keys: ['session:fresh', 'device:SIM-WITH-APP'],
-+    deviceId: 'SIM-WITH-APP',
-+  });
-+});
-+
-+test('a device-free Maestro resume resolves and locks no device', async () => {
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('resume', SCRIPT_ONLY_FLOW, { replayFrom: 1 }),
-+    sessionName: 'resume',
-+    env: {},
-+  });
-+
-+  expect(mockResolveTargetDevice).not.toHaveBeenCalled();
-+  expect(plan).toEqual({ keys: ['session:resume'], deviceId: undefined });
-+});
-+
-+test('a Maestro resume with device steps keeps selector resolution', async () => {
-+  mockResolveTargetDevice.mockResolvedValue(makeIosDevice('SIM-SELECTED'));
-+
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('resume', LAUNCH_FLOW, { replayFrom: 1 }),
-+    sessionName: 'resume',
-+    env: {},
-+  });
-+
-+  // A resume does not pre-bind its app target; the request's own selector picks the device.
-+  expect(mockResolveTargetDevice).toHaveBeenCalledWith(
-+    expect.objectContaining({ platform: 'ios' }),
-+    expect.not.objectContaining({ appleSimulatorAppTarget: expect.anything() }),
-+  );
-+  expect(plan.keys).toEqual(['session:resume', 'device:SIM-SELECTED']);
-+});
-+
-+test('a device-free Maestro replay on a bound session leaves the bound device unlocked', async () => {
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('bound', SCRIPT_ONLY_FLOW),
-+    sessionName: 'bound',
-+    existingDevice: makeIosDevice('SIM-BOUND'),
-+    env: {},
-+  });
-+
-+  // The device id stays so the scope's session identity recheck still sees a rebind.
-+  expect(plan).toEqual({ keys: ['session:bound'], deviceId: 'SIM-BOUND' });
-+});
-+
-+test('a Maestro replay with device steps on a bound session locks the bound device', async () => {
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('bound', LAUNCH_FLOW),
-+    sessionName: 'bound',
-+    existingDevic
++test('a thrown capture error also reports a confirmed exit without a prior reason', async () => {
++  dispatchSnapshotViaRuntime.mockRejectedValue(new AppError('COMMAND_FAILED', 'capture failed'));
++  bindDevice.mockResolvedValue({
++    operations: { appState: async () => ({ applicationState: 'notRunning' }) },
++    facts: { pullDebugCrashes: { available: true }, appLogStart: { available: false } },
++  })
 ```
 
-**File**: `packages/daemon/src/server/replay-device-selection.ts` (modified, +69/-28)
+**File**: `packages/daemon/src/sessions/session-lifecycle/internal/session-open-execution.ts` (modified, +7/-1)
 ```diff
-@@ -8,7 +8,8 @@ import { buildOpenTargetDeviceResolutionOptions } from '@agent-device/device-sel
- import type { EnvMap } from '@agent-device/kernel/source-value';
- import type { CommandFlags } from '@agent-device/contracts/command';
- import { readReplayScriptSourceFile } from '@agent-device/replay-port/script-source';
--import type { ReplayBackend } from '@agent-device/contracts/replay-backend';
-+import type { ReplayBackend, ReplaySourceInspection } from '@agent-device/contracts/replay-backend';
-+import type { ReplayScriptSourceBundle } from '@agent-device/contracts/replay';
- import type { DaemonRequest } from '../core/daemon-request.ts';
- import {
-   appTargetResolutionOptions,
-@@ -22,9 +23,18 @@ export type ReplayTargetDeviceResolution = {
-   options: ResolveTargetDeviceOptions | undefined;
- };
+@@ -99,7 +99,12 @@ const OPEN_CLAIM_REASONS = {
+ } as const satisfies ReasonTable<'open'>;
  
-+/** The source declares that no step can reach a device, so the replay locks only its session. */
-+type DevicelessReplay = 'deviceless';
-+
-+type ReplaySourceRead =
-+  | Readonly<{ format: 'ad'; source: string }>
-+  | Readonly<{ format: 'backend'; inspection: ReplaySourceInspection }>;
+ export type SessionOpenResult =
+-  | Readonly<{ type: 'opened'; response: DaemonResponse; ref: SessionRef }>
++  | Readonly<{
++      type: 'opened';
++      response: DaemonResponse;
++      ref: SessionRef;
++      launchedAtMs: number | undefined;
++    }>
+   | Readonly<{ type: 'response'; response: DaemonResponse }>;
+ 
+ type OpenTiming = OpenApplicationTiming & { totalDurationMs?: number };
+@@ -466,6 +471,7 @@ async function dispatchAndPublishOpen(
+   return {
+     type: 'opened',
+     ref: nextRef,
++    launchedAtMs: outcome.launchedAtMs,
+     response: {
+       ok: true,
+       data: { ...openResult, ...forward.report },
+```
+
+**File**: `packages/daemon/src/sessions/session-lifecycle/internal/session-open-snapshot.ts` (modified, +141/-35)
+```diff
+@@ -1,6 +1,14 @@
+ import type { DaemonResponse } from '@agent-device/kernel/contracts';
+ import type { DaemonPlatformServices } from '../../../core/platform-services.ts';
+-import { normalizeError, type NormalizedError } from '@agent-device/kernel/errors';
++import {
++  normalizeError,
++  type NormalizedError,
++  type ReasonTable,
++} from '@agent-device/kernel/errors';
++import { shellQuoteIfNeeded } from '@agent-device/kernel/device-shell';
++import { readSerializedSnapshotCaptureAnnotations } from '@agent-device/contracts/capture';
++import { isDeepLinkTarget } from '@agent-device/contracts/command';
++import { openSnapshotFailureUse } from '@agent-device/contracts/application-lifecycle-runtime-plan';
+ import type { CreateDaemonCommandSurface } from '@agent-device/contracts/daemon-command-surface';
+ import { dispatchSnapshotViaRuntime } from '../../snapshot-runtime.ts';
+ import type { SessionRef } from '../../../core/session-state.ts';
+@@ -13,6 +21,11 @@ import type {
+ import { isTvOsDevice } from '@agent-device/kernel/device';
+ import { readResponseWarnings } from '@agent-device/kernel/success-text';
+ 
++const OPEN_SNAPSHOT_REASONS = {
++  // The initial snapshot failed or did not show the app, and the platform confirmed that the app exited. The session remains open.
++  exited: { reason: 'app_exited_after_launch' },
++} as const satisfies ReasonTable<'open'>;
 +
  /**
-  * Finds a static first app target for fresh replay binding. Request binding
-  * must leave a first deep-link or dynamic open to normal device resolution.
-+ * A resume keeps normal selector resolution, unless its backend declares
-+ * that the run reaches no device.
-  *
-  * #1802: reads the request's replay script source bundle, never the
-  * filesystem. Before that this opened the caller's path here too, so against a
-@@ -37,42 +47,75 @@ export type ReplayTargetDeviceResolution = {
- export async function buildReplayTargetDeviceResolution(
-   req: DaemonRequest,
-   env: EnvMap,
--): Promise<ReplayTargetDeviceResolution | undefined> {
--  if (req.command !== 'replay' || req.flags?.replayFrom !== undefined) return undefined;
-+): Promise<ReplayTargetDeviceResolution | DevicelessReplay | undefined> {
-+  const read = await readReplaySource(req, req.flags?.platform);
-+  if (!read) return undefined;
-+  if (read.format === 'backend' && isDevicelessInspection(read.inspection)) return 'deviceless';
-+  if (req.flags?.replayFrom !== undefined) return undefined;
-+  if (read.format === 'backend') {
-+    return {
-+      flags: req.flags ?? {},
-+      options: buildMaestroReplayTargetDeviceResolutionOptions(
-+        read.inspection.appTarget,
-+        req.flags?.platform,
-+        env,
-+      ),
-+    };
+  * Whether an open returns its first interactive snapshot. An open that names an app, a URL, a
+  * surface, or a relaunch of the session app produces a screen the caller acts on next. An open with
+@@ -24,40 +37,33 @@ export function openComposesInitialSnapshot(req: DaemonRequest): boolean {
+   return Boolean(req.positionals?.[0] || req.flags?.surface || req.flags?.relaunch);
+ }
+ 
+-/**
+- * Once `handleOpenCommand` has opened the session, attach an initial
+- * interactive snapshot by delegating to the EXISTING `snapshot` runtime dispatch
+- * (`dispatchSnapshotViaRuntime`) — the same ref-issuing, session-store-updating path
+- * `agent-device snapshot -i` uses. This is deliberately composition, not a new capture
+- * pipeline: refs, snapshot lineage, and ref-frame activation all come from the one
+- * capture path already trusted for `snapshot`.
+- *
+- * #1670 P1: a capture failure must never mask the successful open — the session exists
+- * either way, and returning the capture error made a retry of the open fail
+- * with "close the current session first". Open success + snapshot failure returns
+- * `ok: true` with an explicit `initialSnapshotError` detail and a rendered warning
+- * telling the caller the session IS open and how to capture manually.
+- */
+-export async function composeOpenWithInitialSnapshot(params: {
++type OpenSnapshotParams = {
+   createCommandSurface: CreateDaemonCommandSurface;
+   req: DaemonRequest;
+   ref: SessionRef;
+   logPath: string;
+   sessionStore: SessionStore;
+   openResponse: DaemonResponse;
++  launchedAtMs: number | undefined;
+   inspectFacts: InspectDeviceRuntimeFacts;
+   platformServices: DaemonPlatformServices;
+   bindDevice: BindDeviceRuntime;
+-}): Promise<DaemonResponse> {
++};
++
++/** Use the same ref-issuing path as snapshot -i. A failed capture must preserve the open session (#1670). */
++export async function composeOpenWithInitialSnapshot(
++  params: OpenSnapshotParams,
++): Promise<DaemonResponse> {
+   const { req, ref, logPath, sessionStore, openResponse } = params;
+   if (!openResponse.ok) return openResponse;
+   // A snapshot can launch the stopped target without its URL while PineBoard is still presenting.
+   if (openResponse.data?.launchConfirmationProbeFailure && isTvOsDevice(ref.session.device)) {
+     return openResponse;
+   }
+ 
++  let snapshotResponse: DaemonResponse;
+   try {
+-    const snapshotResponse = await dispatchSnapshotViaRuntime({
++    snapshotResponse = await dispatchSnapshotViaRuntime({
+       createCommandSurface: params.createCommandSurface,
+       req: {
+         ...req,
+@@ -76,38 +82,138 @@ export async function composeOpenWithInitialSnapshot(params: {
+       platformServices: params.platformServices,
+       bindDevice: params.bindDevice,
+     });
+-    if (!snapshotResponse.ok)
+-      return openWithInitialSnapshotFailure(openResponse.data, snapshotResponse.error);
+-    return {
+-      ok: true,
+-      data: { ...openResponse.data, snapshot: snapshotResponse.data },
+-    };
+   } catch (error) {
+-    // The dispatch can also THROW (capture/runner exceptions are rethrown after
+-    // the runtime's own handling). An escaped rejection would fail the whole
+-    // open after the session was created — the exact masking this composition
+-    // exists to prevent — so a thrown capture failure gets the same
+-    // successful-open contract as a returned one.
+-    return openWithInitialSnapshotFailure(openResponse.data, normalizeError(error));
++    snapshotResponse = { ok: false, error: normalizeError(error) };
 +  }
-+  return await readAdvisoryResolution(async () =>
-+    readAdScriptResolution(read.source, req.flags, env),
++  if (snapshotResponse.ok) {
++    return openWithCapturedSnapshot(params, openResponse
+```
+
+**File**: `packages/daemon/src/sessions/session-lifecycle/internal/session-open.ts` (modified, +1/-0)
+```diff
+@@ -418,5 +418,6 @@ export async function handleSessionOpenCommands(
+     bindDevice: requireRuntimeBinding(params.bindDevice),
+     openResponse,
+     ref: result.ref,
++    launchedAtMs: result.launchedAtMs,
+   });
+ }
+```
+
+---
+
+### Incident Patch 2: `b9f0cb1d` (2026-12-24)
+**Commit Message**: fix(build): share plugin lookup and report source changes during staging (#5941)
+
+* refactor(plugins): share provider inventory lookup between connect and build
+
+* fix(build): reject short Git records and report replaced source parents as changes
+
+* refactor(build): centralize plugin loading failures in provider policy
+
+**File**: `packages/plugins/src/connection.ts` (modified, +2/-23)
+```diff
+@@ -1,4 +1,3 @@
+-import { AppError } from '@agent-device/kernel/errors';
+ import type { ConnectionProviderCapabilities } from '@agent-device/contracts/remote';
+ import { resolveUserConfigPath } from '@agent-device/host-kit/path-resolution';
+ import type { PluginInventoryEntry } from '@agent-device/contracts/plugin-inventory';
+@@ -55,28 +54,8 @@ export async function primePluginConnections(
+   });
+ }
+ 
+-export async function pluginBuilder(provider: string, env: NodeJS.ProcessEnv) {
+-  try {
+-    await primePluginConnections(env);
+-  } catch (error) {
+-    return { kind: 'load-failed', error } as const;
+-  }
+-  const build = primed.get(resolveUserConfigPath(env))?.builders.get(provider);
+-  if (build) return { kind: 'ready', build } as const;
+-  const inventory = pluginConnectionInventory(env);
+-  const entry =
+-    inventory.find((item) => item.provider === provider) ??
+-    inventory.find(
+-      (item) =>
+-        item.state === 'failed' && item.package === undefined && item.provider === undefined,
+-    );
+-  if (entry?.state === 'active') return { kind: 'no-builder' } as const;
+-  if (entry?.state !== 'failed') return { kind: 'absent' } as const;
+-  const { error } = entry;
+-  return {
+-    kind: 'load-failed',
+-    error: new AppError('COMMAND_FAILED', error.message, { reason: error.reason }, error),
+-  } as const;
++export function primedPluginBuilder(provider: string, env: NodeJS.ProcessEnv) {
++  return primed.get(resolveUserConfigPath(env))?.builders.get(provider);
+ }
+ 
+ /** Drops the primed store, so the next prime reads a plugin set that this process changed. */
+```
+
+**File**: `src/cli/commands/__tests__/build.test.ts` (modified, +32/-2)
+```diff
+@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { afterEach, expect, test, vi } from 'vitest';
+-import { runCmd, runCmdSync } from '@agent-device/host-kit/command';
++import { runCmd, runCmdSync, withCommandExecutorOverride } from '@agent-device/host-kit/command';
+ import {
+   mkdtempForTestSync,
+   pluginSource,
+@@ -60,6 +60,17 @@ test('keeps ignored tracked Xcode settings without marking clean CRLF conversion
+   assert.deepEqual(settings, { path: 'Debug.xcconfig', bytes: 3, edited: false });
+ });
+ 
++test('refuses incomplete Git attribute records', async () => {
++  const { preview } = checkout({ app: 'source' });
++  await withCommandExecutorOverride(
++    (_, args) => {
++      if (args.includes('check-attr'))
++        return Promise.resolve({ stdout: 'app\0filter\0', stderr: '', exitCode: 0 });
++    },
++    () => assert.rejects(preview(), { details: { reason: 'build_git_unavailable' } }),
++  );
++});
++
+ test('excludes files with global ident attributes and tracked secrets but keeps Google app configuration', async () => {
+   const config = { 'GoogleService-Info.plist': 'apple', 'google-services.json': 'android' };
+   const secrets = { id_ecdsa: 'x', '.envrc': 'x', 'prod.env': 'x', 'credentials.json': 'x' };
+@@ -671,7 +682,11 @@ test('stages internal links and omits links to excluded files', async () => {
+     ]);
+     assert.deepEqual(fs.readdirSync(dir).sort(), ['app', 'chain', 'nested']);
+   });
+-  vi.spyOn(fs.promises, 'readlink').mockRejectedValueOnce({ code: 'ENOENT' });
++  const readlink = fs.promises.readlink;
++  vi.spyOn(fs.promises, 'readlink').mockImplementationOnce(async (file) => {
++    fs.unlinkSync(file);
++    return readlink(file);
++  });
+   await assert.rejects(preview(), sourceChanged('alias'));
+ });
+ 
+@@ -713,6 +728,21 @@ test.each(['saved', 'reverted', 'modified', 'deleted'])(
+   },
+ );
+ 
++test('can retry when a parent becomes a regular file during the copy', async () => {
++  const { cwd, git, write, preview } = checkout();
++  const parent = path.join(cwd, 'sub');
++  fs.mkdirSync(parent);
++  write('sub/b', 'source');
++  git('add', 'sub/b');
++  const copy = fs.promises.copyFile;
++  vi.spyOn(fs.promises, 'copyFile').mockImplementationOnce(async (...args) => {
++    await copy(...args);
++    fs.renameSync(parent, parent + '.moved');
++    write('sub', 'replacement');
++  });
++  await assert.rejects(preview(), sourceChanged('sub/b'));
++});
++
+ test('refuses a parent replaced by a link to the moved directory during staging', async () => {
+   const { cwd, git, write, preview } = checkout({ a: 'first' });
+   const parent = path.join(cwd, 'sub');
+```
+
+**File**: `src/cli/commands/build-run.ts` (modified, +6/-14)
+```diff
+@@ -1,17 +1,11 @@
+ import { randomUUID } from 'node:crypto';
+ import type { CliFlags } from '@agent-device/contracts/command';
+ import { registerDiagnosticSensitiveValue } from '@agent-device/host-kit/diagnostics';
+-import { unavailableProviderPluginError } from '../connection/provider-policy.ts';
++import { loadProviderPlugin } from '../connection/provider-policy.ts';
+ import { settleWithin } from '@agent-device/host-kit/settle-within';
+-import {
+-  AppError,
+-  errorMessage,
+-  PLUGIN_INSTALLATION_REASONS,
+-  type ReasonTable,
+-} from '@agent-device/kernel/errors';
++import { AppError, errorMessage, type ReasonTable } from '@agent-device/kernel/errors';
+ import type { AgentDeviceClient } from '@agent-device/command-surface';
+ import { prepareVerification, VERIFICATION } from './build-verify.ts';
+-import { pluginBuilder } from '@agent-device/plugins/connection';
+ import type { BuildContext, BuildSupport } from '@agent-device/plugins/contract';
+ import { writeStderr } from '../process-exit.ts';
+ import type { BuildCleanup, Preview } from './build-source.ts';
+@@ -108,24 +102,22 @@ export function checkBuildPlatform(flags: CliFlags) {
+ }
+ 
+ async function resolveBuilder(builder: string, env: NodeJS.ProcessEnv, key: string) {
+-  const lookup = await pluginBuilder(builder, env);
++  const lookup = await loadProviderPlugin(builder, env);
+   if (lookup.kind === 'ready') return lookup.build;
+   if (lookup.kind === 'no-builder')
+     throw new AppError('INVALID_ARGS', `The ${builder} plugin does not support builds.`, {
+       ...JOB.provider,
+       hint: 'Run agent-device plugins list and update the plugin, or choose a builder that supports builds.',
+     });
+-  const policy = unavailableProviderPluginError(builder, env);
+-  const repair =
+-    policy?.details?.reason === PLUGIN_INSTALLATION_REASONS.unavailable.reason ? policy : undefined;
++  const policy = lookup.catalogError();
+   const list = 'Run agent-device plugins list --json to see why a plugin is missing or failed.';
+   if (lookup.kind === 'load-failed') {
+     const { message, cause, pluginReason } = pluginFailure(lookup.error, key);
+     const text = `Could not load builder ${builder}. ${message}`;
+-    const hint = repair?.details?.hint ?? list;
++    const hint = policy?.details?.hint ?? list;
+     throw new AppError('COMMAND_FAILED', text, { ...JOB.load, pluginReason, hint }, cause);
+   }
+-  if (repair) throw repair;
++  if (lookup.kind === 'unavailable') throw policy;
+   const hint = [policy?.details?.hint, list].filter(Boolean).join('\n');
+   throw new AppError(
+     policy?.code ?? 'INVALID_ARGS',
+```
+
+**File**: `src/cli/commands/build-source.ts` (modified, +22/-11)
+```diff
+@@ -8,6 +8,7 @@ import {
+   createRequestCanceledError,
+   type ReasonTable,
+ } from '@agent-device/kernel/errors';
++import { isRecord } from '@agent-device/kernel/record';
+ import type { HostEnvironment } from '@agent-device/kernel/source-value';
+ import { writeStderr } from '../process-exit.ts';
+ 
+@@ -94,6 +95,14 @@ function parseIndex(index: string) {
+   return { tracked, hidden };
+ }
+ 
++function* parseAttributes(output: string) {
++  const fields = output.split('\0');
++  if (fields.pop() !== '' || fields.length % 3 !== 0)
++    throw new AppError('INVALID_ARGS', 'Incomplete Git attribute record.', BUILD_REASONS.git);
++  for (let i = 0; i < fields.length; i += 3)
++    yield { path: fields[i]!, attribute: fields[i + 1]!, value: fields[i + 2]! };
++}
++
+ async function sourceIndex(host: HostEnvironment, signal: AbortSignal, named: Set<string>) {
+   const top = await git(host, signal, ['rev-parse', '--show-toplevel']);
+   const root = top.replace(process.platform === 'win32' ? /\r?\n$/ : /\n$/, '');
+@@ -108,11 +117,9 @@ async function sourceIndex(host: HostEnvironment, signal: AbortSignal, named: Se
+     git(repo, signal, ['--no-optional-locks', 'status', '--ignore-submodules=all', ...statusFlags]),
+     git(repo, signal, attrs, [...tracked, ''].join('\0')),
+   ]);
+-  const fields = attributes.split('\0');
+-  for (let i = 0; i < fields.length - 1; i += 3) {
+-    const value = fields[i + 2];
++  for (const { path, attribute, value } of parseAttributes(attributes)) {
+     if (value === 'unset' || value === 'unspecified') continue;
+-    if (fields[i + 1] !== 'filter' || value !== 'lfs') hidden.add(fields[i]!);
++    if (attribute !== 'filter' || value !== 'lfs') hidden.add(path);
+   }
+   const changed = new Set([...named].filter((file) => !tracked.has(file)));
+   const untracked: string[] = [];
+@@ -124,8 +131,16 @@ async function sourceIndex(host: HostEnvironment, signal: AbortSignal, named: Se
+   return { root, entries, changed, hidden, untracked };
+ }
+ 
++function errno(error: unknown) {
++  return isRecord(error) && typeof error.code === 'string' ? error.code : '';
++}
++
+ function sourceStat(source: string) {
+-  return lstatSync(source, { bigint: true, throwIfNoEntry: false });
++  try {
++    return lstatSync(source, { bigint: true, throwIfNoEntry: false });
++  } catch (error) {
++    if (errno(error) !== 'ENOTDIR') throw error;
++  }
+ }
+ 
+ function inspect(root: string, file: string) {
+@@ -183,8 +198,7 @@ async function keepLink(root: string, link: Link) {
+     checkTarget(root, await fs.realpath(dest), link.path);
+     return true;
+   } catch (error) {
+-    if (!['ENOENT', 'ELOOP', 'ENOTDIR'].includes((error as NodeJS.ErrnoException).code ?? ''))
+-      throw error;
++    if (!['ENOENT', 'ELOOP', 'ENOTDIR'].includes(errno(error))) throw error;
+     await fs.unlink(dest);
+     for (let dir = path.dirname(dest); dir !== root; dir = path.dirname(dir)) {
+       if ((await fs.readdir(dir)).length) break;
+@@ -228,12 +242,9 @@ async function stageEntry(
+   try {
+     if (stat.isSymbolicLink()) target = await readLink(root, file);
+     else await fs.copyFile(source, dest, constants.COPYFILE_EXCL);
+-  } catch (error) {
+-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') sourceChanged(file);
++  } finally {
+     checkSource(file, stat, sourceStat(source));
+-    throw error;
+   }
+-  checkSource(file, stat, sourceStat(source));
+   if (target !== undefined) return { target };
+   const pointer = /^version https:\/\/git-lfs\.github\.com\/spec\/v1\r?\n/;
+   if (stat.size <= 1024n && pointer.test(await fs.readFile(dest, 'utf8')))
+```
+
+**File**: `src/cli/connection/provider-policy.test.ts` (modified, +10/-0)
+```diff
+@@ -121,6 +121,16 @@ test('a v2 plugin declares its capabilities in code, so they are read once the s
+   assert.deepEqual(connectionProviderCapabilities('example-v2', env), connection);
+ });
+ 
++test('connect keeps catalog guidance when the selected provider fails to load', async () => {
++  const { home, env } = pluginHome();
++  selectPlugin(home, '@agent-device/limrun', 'throw new Error("broken module");', {
++    claims: { apiVersion: 3, provider: 'limrun' },
++  });
++  await expect(primeProviderConnection('limrun', env)).rejects.toMatchObject({
++    details: { reason: 'plugin-unavailable', hint: expect.stringContaining('plugins list --json') },
++  });
++});
++
+ test('a store plugin that fails to load is named where an unknown connect provider is refused', async () => {
+   const { home, env } = pluginHome();
+   selectPlugin(home, 'broken-v2', 'throw new Error("import failed");');
+```
+
+**File**: `src/cli/connection/provider-policy.ts` (modified, +45/-27)
+```diff
+@@ -2,6 +2,7 @@ import { canonicalLeaseProvider } from '@agent-device/kernel/contracts';
+ import type { ConnectionProviderCapabilities } from '@agent-device/contracts/remote';
+ import {
+   pluginConnectionInventory,
++  primedPluginBuilder,
+   pluginConnectionCapabilities,
+   pluginLoadFailures,
+   pluginConnectionNames,
+@@ -91,7 +92,7 @@ export async function primeProviderConnection(
+   if (provider === undefined || ROUTING_PROVIDER_IDENTITIES.includes(provider)) return;
+   await primePluginConnections(env);
+   if (pluginConnectionCapabilities(provider, env) !== undefined) return;
+-  const unavailable = unavailableProviderPluginError(provider, env);
++  const unavailable = providerPlugin(provider, env).catalogError();
+   if (unavailable) throw unavailable;
+ }
+ 
+@@ -119,8 +120,6 @@ export async function readConnectProvider(
+   if (isConnectProviderName(provider, env)) {
+     return provider;
+   }
+-  const pluginError = unavailableProviderPluginError(provider, env);
+-  if (pluginError) throw pluginError;
+   throw new AppError(
+     'INVALID_ARGS',
+     `Unknown connect provider: ${provider}. Supported providers: ${connectProviderNamesForError(env)}.`,
+@@ -164,12 +163,9 @@ export async function admitProviderForRoute(
+   route: ProviderRoute,
+   env: NodeJS.ProcessEnv = process.env,
+ ): Promise<void> {
+-  if (provider === undefined || ROUTING_PROVIDER_IDENTITIES.includes(provider)) return;
+-  await primePluginConnections(env);
+-  if (route !== 'drives-connection') return;
+-  if (pluginConnectionCapabilities(provider, env) !== undefined) return;
+-  const unavailable = unavailableProviderPluginError(provider, env);
+-  if (unavailable) throw unavailable;
++  if (route === 'drives-connection') return primeProviderConnection(provider, env);
++  if (provider !== undefined && !ROUTING_PROVIDER_IDENTITIES.includes(provider))
++    await primePluginConnections(env);
+ }
+ 
+ /**
+@@ -186,20 +182,38 @@ export function providerRouteForConnection(options: {
+     : 'drives-connection';
+ }
+ 
+-export function unavailableProviderPluginError(
+-  provider: string,
+-  env: NodeJS.ProcessEnv,
+-): AppError | undefined {
++export function loadProviderPlugin(provider: string, env: NodeJS.ProcessEnv) {
++  return primePluginConnections(env).then(
++    () => providerPlugin(provider, env),
++    (error: unknown) => ({ kind: 'load-failed', error, catalogError: () => undefined }) as const,
 +  );
 +}
 +
-+/** True when the replay's backend declares that no step of this request's run reaches a device. */
-+export async function isDevicelessReplay(
-+  req: DaemonRequest,
-+  platform: CommandFlags['platform'],
-+): Promise<boolean> {
-+  const read = await readReplaySource(req, platform);
-+  return read?.format === 'backend' && isDevicelessInspection(read.inspection);
-+}
-+
-+/** Only an explicit declaration opts out: a plugin built before the field reports none. */
-+function isDevicelessInspection(inspection: ReplaySourceInspection): boolean {
-+  return inspection.needsDevice === false;
-+}
-+
-+/** `platform` is the one the run will use, which decides the branches it can take. */
-+async function readReplaySource(
-+  req: DaemonRequest,
-+  platform: CommandFlags['platform'],
-+): Promise<ReplaySourceRead | undefined> {
-+  if (req.command !== 'replay') return undefined;
-   const bundle = req.flags?.replayScriptSource;
-   if (!bundle) return undefined;
--
--  return readAdvisoryResolution(async () => {
--    const resolved = bundle.entry;
--    const source = readReplayScriptSourceFile(bundle, resolved);
--    const backendId = resolveReplayFormat(resolved, req.flags?.replayBackend);
--    if (backendId !== 'ad') {
--      return await readBackendReplayResolution(backendId, source, resolved, req.flags, env);
--    }
--    return readAdScriptResolution(source, req.flags, env);
-+  return await readAdvisoryResolution(async (): Promise<ReplaySourceRead> => {
-+    const source = readReplayScriptSourceFile(bundle, bundle.entry);
-+    const backendId = resolveReplayFormat(bundle.entry, req.flags?.replayBackend);
-+    if (backendId === 'ad') return { format: 'ad', source };
++function providerPlugin(provider: string, env: NodeJS.ProcessEnv) {
+   const declaration = getProviderPluginDeclaration(provider);
+-  if (!declaration) return undefined;
+   const inventory = pluginConnectionInventory(env);
++  const claimed = inventory.find((entry) => entry.provider === provider);
+   const selected = inventory.find(
+-    (entry) => entry.package === declaration.package || entry.provider === provider,
++    (entry) =>
++      entry.provider === provider || (declaration && entry.package === declaration.package),
+   );
+   const failures = pluginLoadFailures(env).filter(
+     (entry) => entry === selected || entry.package === undefined,
+   );
+-  if (selected || failures.length > 0) {
++  const installed = selected !== undefined || failures.length > 0;
++  const catalogError = () => {
++    if (!declaration) return;
++    if (!installed)
++      return new AppError(
++        'UNSUPPORTED_OPERATION',
++        `${declaration.label} requires the ${declaration.package} plugin.`,
++        {
++          reason: PLUGIN_INSTALLATION_REASONS.notInstalled.reason,
++          provider,
++          package: declaration.package,
++          ...pluginInstallationHint(declaration, readVersion()),
++        },
++      );
+     const registrySelection =
+       selected?.source === 'store' && selected.package === declaration.package
+         ? readRegistryPluginSelection(env, declaration.package)
+@@ -214,17 +228,21 @@ export function unavailableProviderPluginError(
+       ...(failures.length > 0 ? { failedPlugins: failures } : {}),
+       hint: `Run agent-device plugins list --json to inspect the plugin and fix its configuration.${repair} Then retry your original command.`,
+     });
+-  }
+-  return new AppError(
+-    'UNSUPPORTED_OPERATION',
+-    `${declaration.label} requires the ${declaration.package} plugin.`,
+-    {
+-      reason: PLUGIN_INSTALLATION_REASONS.notInstalled.reason,
+-      provider,
+-      package: declaration.package,
+-      ...pluginInstallationHint(declaration, readVersion()),
+-    },
+-  );
++  };
++  const build = primedPluginBuilder(provider, env);
++  if (build) return { kind: 'ready', build, catalogError } as const;
++  if (claimed?.state === 'active') return { kind: 'no-builder', catalogError } as const;
++  const error = (
++    claimed ?? failures.find((f) => f.package === undefined && f.provider === undefined)
++  )?.error;
++  if (error)
 +    return {
-+      format: 'backend',
-+      inspection: await inspectBackendSource(backendId, source, bundle, platform),
-+    };
-   });
- }
- 
--async function readBackendReplayResolution(
-+async function inspectBackendSource(
-   backendId: ReplayBackendId,
-   source: string,
--  resolvedPath: string,
--  flags: DaemonRequest['flags'],
--  env: EnvMap,
--): Promise<ReplayTargetDeviceResolution> {
-+  bundle: ReplayScriptSourceBundle,
-+  platform: CommandFlags['platform'],
-+): Promise<ReplaySourceInspection> {
-   // Function-scoped through the #3377 registry: request binding sits in the daemon's startup
-   // closure, and the engine sits one thunk behind the backend.
-   const backend: ReplayBackend = await (
-     await import('@agent-device/replay-port/replay-backend-registry')
-   ).getR
++      kind: 'load-failed',
++      error: new AppError('COMMAND_FAILED', error.message, { reason: error.reason }, error),
++      catalogError,
++    } as const;
++  if (declaration && installed) return { kin
 ```
 
-**File**: `packages/daemon/src/server/request-binding.ts` (modified, +34/-13)
+---
+
+### Incident Patch 3: `f2e16c48` (2026-12-24)
+**Commit Message**: fix(host-kit): read processes through perl when macOS refuses ps (#5933)
+
+* fix(host-kit): read processes through perl when macOS refuses ps
+
+A sandbox refuses the setuid /bin/ps, so no process identity was
+readable: daemon start stalled for 60 s, and daemon stop and recording
+stop could not confirm what they own. When macOS refuses to start ps, the
+process owner now reads the same rows through /usr/bin/perl and sysctl.
+If both are refused, daemon start and stop fail at once with
+process-table-refused.
+
+Fixes #2376
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(host-kit): judge fallback process reads as strictly as ps reads
+
+The fallback now prints the counted arguments exactly as ps does, and an
+argument read the host withholds is no command for a named pid. It
+accepts only complete records of the requested process, and checks its
+own row before it trusts the whole list. A daemon start carries the
+refusal from its birth read instead of a separate probe, and stop and
+replacement meet it before they change any state.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(host-kit): prove the fallback reader on its own record in every run
+
+Named reads check the record
+
+**File**: `packages/daemon-client/src/__tests__/daemon-client-ensure-explicit-lifecycle.test.ts` (modified, +24/-0)
 ```diff
-@@ -10,9 +10,16 @@ import type { EnvMap } from '@agent-device/kernel/source-value';
- import { hasDeviceSelectionInput } from '../core/device/device-selector-intent.ts';
- import { applyRequestLockPolicy } from './request-lock-policy.ts';
- import type { ResolveTargetDeviceOptions } from '@agent-device/device-selection/dispatch-resolve';
--import { buildReplayTargetDeviceResolution } from './replay-device-selection.ts';
-+import {
-+  buildReplayTargetDeviceResolution,
-+  isDevicelessReplay,
-+} from './replay-device-selection.ts';
- import { type SessionStore, SessionCoordinator } from '../core/session-store.ts';
--import { hostAndDeviceIds, type DeviceInfo } from '@agent-device/kernel/device';
-+import {
-+  hostAndDeviceIds,
-+  publicPlatformString,
-+  type DeviceInfo,
-+} from '@agent-device/kernel/device';
- import type { DaemonRequest } from '../core/daemon-request.ts';
- import type { SessionRef, SessionState } from '../core/session-state.ts';
- import type { DaemonResponse } from '@agent-device/kernel/contracts';
-@@ -107,10 +114,12 @@ export function existingSessionExecutionLockKeys(
- export type RequestExecutionLockPlan = {
-   keys: RequestExecutionLockKey[];
-   /**
--   * The device {@link RequestExecutionLockPlan.keys} reserves, or `undefined` when the plan locks
--   * only the session. A caller that must look at this device before it holds the lock reads it
--   * here rather than resolving a target of its own, so one request has one answer to "which
--   * device am I waiting for"; the locked request still resolves and binds its device alone.
-+   * The device {@link RequestExecutionLockPlan.keys} reserves, or `undefined` when a fresh plan
-+   * locks only the session. A caller that must look at this device before it holds the lock reads
-+   * it here rather than resolving a target of its own, so one request has one answer to "which
-+   * device am I waiting for"; the locked request still resolves and binds its device alone. On a
-+   * bound session it is the session's device, also when a device-free replay leaves it unlocked,
-+   * so the session identity recheck still sees a rebind.
-    */
-   deviceId: string | undefined;
- };
-@@ -123,15 +132,25 @@ export type LockedRequestBinding = {
- export function resolveRequestExecutionLockPlan(params: {
-   req: DaemonRequest;
-   sessionName: string;
--  existingDeviceId?: string;
-+  /** The device the addressed session is bound to, which the request runs on. */
-+  existingDevice?: DeviceInfo;
-   env: EnvMap;
- }): RequestExecutionLockPlan | Promise<RequestExecutionLockPlan> {
--  const { req, sessionName, existingDeviceId, env } = params;
--  if (existingDeviceId !== undefined) {
--    return {
--      keys: existingSessionExecutionLockKeys(sessionName, existingDeviceId),
--      deviceId: existingDeviceId,
-+  const { req, sessionName, existingDevice, env } = params;
-+  if (existingDevice !== undefined) {
-+    const plan = {
-+      keys: existingSessionExecutionLockKeys(sessionName, existingDevice.id),
-+      deviceId: existingDevice.id,
-     };
-+    if (req.command !== 'replay') return plan;
-+    // A replay that reaches no device leaves the bound device free. A failure capture takes its
-+    // lock on demand through the request's device retention. The run uses the session device's
-+    // platform whatever the request names, so that platform decides which branches can run.
-+    return isDevicelessReplay(req, publicPlatformString(existingDevice)).then((deviceless) =>
-+      deviceless
-+        ? { keys: [sessionExecutionLockKey(sessionName)], deviceId: existingDevice.id }
-+        : plan,
-+    );
+@@ -6,6 +6,7 @@ import { closeLoopbackServer, skipWhenLoopbackUnavailable } from '@agent-device/
+ import { AppError } from '@agent-device/kernel/errors';
+ import { DAEMON_TEARDOWN_GRACE_MS } from '@agent-device/daemon-contracts/daemon-process';
+ import { DAEMON_QUIESCE_COMMAND } from '@agent-device/daemon-contracts/daemon-resolution';
++import * as hostProcess from '@agent-device/host-kit/process';
+ import { isProcessAlive } from '@agent-device/host-kit/process';
+ import { readVersion } from '@agent-device/host-kit/version';
+ import {
+@@ -424,6 +425,29 @@ test('ensureDaemon replaces an incompatible idle daemon through a fenced quiesce
    }
+ });
  
-   return resolveFreshSessionDevice(req, env).then((device) => {
-@@ -264,7 +283,9 @@ async function resolveOpenDeviceLock(req: DaemonRequest, env: EnvMap): Promise<O
- }
- 
- async function resolveReplayDeviceLock(req: DaemonRequest, env: EnvMap) {
--  return (await buildReplayTargetDeviceResolution(req, env)) ?? resolveExplicitDeviceLock(req, env);
-+  const resolution = await buildReplayTargetDeviceResolution(req, env);
-+  if (resolution === 'deviceless') return undefined;
-+  return resolution ?? resolveExplicitDeviceLock(req, env);
- }
- 
- function resolveExplicitDeviceLock(req: DaemonRequest, env: EnvMap) {
++test('ensureDaemon asks no daemon to leave when the process table is refused', async (t) => {
++  if (!(await withLoopback(t))) return;
++  const { stateDir, paths } = stateDirAndPaths();
++  const stale = await startScriptedDaemon(draining);
++  const { child } = await registerDaemon(paths, {
++    httpPort: stale.port,
++    version: '0.0.0-stale',
++    capabilities: ['quiesce'],
++  });
++  const refusal = new Error('refused');
++  vi.spyOn(hostProcess, 'assertProcessTableNotRefused').mockImplementation(() => {
++    throw refusal;
++  });
++  try {
++    await assert.rejects(ensureDaemon({ stateDir, daemonTransport: 'http' }), refusal);
++    assert.deepEqual(stale.rpcCommands, []);
++    assert.equal(isProcessAlive(child.pid), true);
++    assert.equal(spawn.mock.calls.length, 0);
++  } finally {
++    await closeLoopbackServer(stale.server);
++  }
++});
++
+ test.for([
+   {
+     name: 'a request in flight',
 ```
 
-**File**: `packages/daemon/src/server/request-execution-scope.ts` (modified, +1/-1)
+**File**: `packages/daemon-client/src/__tests__/daemon-client-lifecycle-server-mode.test.ts` (modified, +25/-0)
 ```diff
-@@ -521,7 +521,7 @@ export async function createRequestExecutionScope(params: {
-           : resolveRequestExecutionLockPlan({
-               req: scopedReq,
-               sessionName,
--              existingDeviceId: detachedObservationDevice?.id ?? observed?.session.device.id,
-+              existingDevice: detachedObservationDevice ?? observed?.session.device,
-               env: sessionStore.host.env,
-             });
-       const lockPlan = plan instanceof Promise ? await plan : plan;
+@@ -16,10 +16,12 @@ import {
+ } from '@agent-device/test-kit';
+ import { AppError } from '@agent-device/kernel/errors';
+ import type { EnvMap } from '@agent-device/kernel/source-value';
++import * as hostProcess from '@agent-device/host-kit/process';
+ import { isProcessAlive, readProcessStartTime } from '@agent-device/host-kit/process';
+ import { readVersion } from '@agent-device/host-kit/version';
+ import { resolveDaemonPaths } from '@agent-device/daemon-contracts/daemon-resolution';
+ import {
++  ensureStartedDaemon,
+   resolveClientSettings,
+   resolveLocalDaemonSettings,
+   type DaemonClientSettings,
+@@ -318,3 +320,26 @@ test.for([
+     fs.rmSync(stateDir, { recursive: true, force: true });
+   },
+ );
++
++test('a takeover refuses before it announces or retires when the process table is refused', async () => {
++  const stateDir = mkdtempForTestSync('agent-device-refused-takeover-');
++  const paths = resolveDaemonPaths(stateDir);
++  writeDaemonRecord(stateDir, { port: 1, transport: 'socket' });
++  const refusal = new Error('refused');
++  const refused = vi.spyOn(hostProcess, 'assertProcessTableNotRefused').mockImplementation(() => {
++    throw refusal;
++  });
++  const onTakeover = vi.fn();
++  const settings = settingsFor({ stateDir });
++  try {
++    await assert.rejects(
++      ensureStartedDaemon({ ...settings, retireIncompatibleContender: true, onTakeover }),
++      refusal,
++    );
++  } finally {
++    refused.mockRestore();
++  }
++  assert.equal(onTakeover.mock.calls.length, 0);
++  assert.equal(spawn.mock.calls.length, 0);
++  assert.equal(fs.existsSync(paths.infoPath), true);
++});
 ```
 
-**File**: `packages/daemon/src/sessions/__tests__/session-idle-activity.test.ts` (modified, +1/-1)
+**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-race.test.ts` (modified, +39/-0)
 ```diff
-@@ -217,7 +217,7 @@ test('the request plan for an existing session keeps the canonical session-first
-   const requestPlan = await resolveRequestExecutionLockPlan({
-     req: makeRequest({ command: 'snapshot' }),
-     sessionName: 'default',
--    existingDeviceId: session.device.id,
-+    existingDevice: session.device,
-     env: sessionStore.host.env,
-   });
+@@ -213,6 +213,45 @@ test('a synchronous private startup failure removes its never-started owned dire
+   assert.equal(spawn.mock.calls.length, 1);
+ });
  
++test.for(['shared', 'private'])(
++  'a refused process table ends a %s start at once and leaves no daemon',
++  async (scope) => {
++    const refusal = new AppError('COMMAND_FAILED', 'refused', { reason: 'process-table-refused' });
++    let launched: { exited: Promise<ExecDetachedExit> } | undefined;
++    let stateDir = '';
++    spawn.mockImplementation(
++      planRegisteredDaemonLaunches([
++        (options) => {
++          stateDir = String(options?.env?.AGENT_DEVICE_STATE_DIR);
++          return {
++            kind: 'registered',
++            paths: resolveDaemonPaths(stateDir),
++            fields: fields(1),
++            observe(child) {
++              launched = child;
++            },
++          };
++        },
++      ]),
++    );
++    vi.mocked(readProcessStartTime).mockImplementation((_pid, throwRefusal) => {
++      if (throwRefusal) throw refusal;
++      return null;
++    });
++    const shared = resolveDaemonPaths(mkdtempForTestSync('daemon-start-refused-'));
++    const input =
++      scope === 'shared'
++        ? request(shared)
++        : { session: 'default', command: 'test', positionals: [], flags: {} };
++    await assert.rejects(sendToDaemon(input), refusal).finally(() => {
++      vi.mocked(readProcessStartTime).mockReset();
++    });
++    assert.equal(spawn.mock.calls.length, 1);
++    assert.equal((await launched!.exited).signal, 'SIGKILL');
++    assert.equal(fs.existsSync(stateDir), scope === 'shared');
++  },
++);
++
+ test.for(['early exit', 'timeout'] as const)(
+   'a private startup $0 retires its owned directory after joining the child',
+   async (failure) => {
 ```
 
-**File**: `packages/daemon/src/sessions/handlers/session-replay-command.ts` (modified, +8/-0)
+**File**: `packages/daemon-client/src/__tests__/daemon-client-stop.test.ts` (modified, +24/-0)
 ```diff
-@@ -66,6 +66,11 @@ export const replayDaemonDependencies: ReplayDaemonDependencies = { resolveSessi
- export type ReplayCaptureAdmission = Readonly<{
-   meta?: DaemonRequest['meta'];
-   isActive?: () => boolean;
-+  /**
-+   * Takes the bound device's execution lock before a capture. A replay whose source reaches no
-+   * device runs on a bound session without that lock, so its failure capture takes it here.
-+   */
-+  retainDeviceExecutionLock?: (deviceId: string) => Promise<void>;
- }> &
-   RuntimeAdmissionBindings;
- 
-@@ -83,6 +88,7 @@ export const handleReplayCommand: SessionCommandHandler = async ({
-   inspectFacts,
-   bindDevice,
-   platformServices,
-+  retainDeviceExecutionLock,
- }) =>
-   await runReplayCommand({
-     ...splitReplayCommandRequest(req),
-@@ -93,6 +99,7 @@ export const handleReplayCommand: SessionCommandHandler = async ({
-       bindDevice,
-       platformServices,
-       isActive: req.internal?.sessionAuthorityActive,
-+      retainDeviceExecutionLock,
-     }),
-     invoke: replayInvokeOverDispatch(invokeReplayAction ?? invoke, req),
-     dependencies: replayDaemonDependencies,
-@@ -434,6 +441,7 @@ export function createReplaySession(
-           if (!ref) {
-             throw new AppError('NO_ACTIVE_SESSION', `Session "${name}" is no longer active.`);
-           }
-+          await capture?.retainDeviceExecutionLock?.(ref.session.device.id);
-           const captureCurrent = async () => {
-             const assertCurrent = () => {
-               signal?.throwIfAborted();
+@@ -1,6 +1,7 @@
+ import fs from 'node:fs';
+ import { spawn } from 'node:child_process';
+ import { once } from 'node:events';
++import * as hostProcess from '@agent-device/host-kit/process';
+ import { readProcessStartTime } from '@agent-device/host-kit/process';
+ import { afterEach, expect, test, vi } from 'vitest';
+ import { mkdtempForTestSync, createTestHostEnvironment } from '@agent-device/test-kit';
+@@ -131,3 +132,26 @@ test.each([
+     }
+   },
+ );
++
++test.each(['live', 'exited'])(
++  'a refused process table stops nothing and removes nothing for a daemon that is %s',
++  async (state) => {
++    const paths = resolveDaemonPaths(mkdtempForTestSync('agent-device-stop-refused-'));
++    const pid = state === 'live' ? process.pid : 2 ** 31 - 2;
++    const record = JSON.stringify({ pid, ownership: 'detached', processStartTime: 'posix:1000' });
++    fs.writeFileSync(paths.infoPath, record);
++    const refusal = new Error('refused');
++    vi.spyOn(hostProcess, 'assertProcessTableNotRefused').mockImplementation(() => {
++      throw refusal;
++    });
++    const signals = vi.spyOn(process, 'kill');
++    await expect(
++      stopRecordedDaemon(readDaemonStopIdentity(paths.infoPath), {
++        paths,
++        host: createTestHostEnvironment(),
++      }),
++    ).rejects.toBe(refusal);
++    expect(signals.mock.calls.filter(([, signal]) => signal !== 0)).toEqual([]);
++    expect(fs.readFileSync(paths.infoPath, 'utf8')).toBe(record);
++  },
++);
+```
+
+**File**: `packages/daemon-client/src/daemon-client-ensure.ts` (modified, +2/-0)
+```diff
+@@ -9,6 +9,7 @@ import {
+   waitForDaemonExit,
+ } from '@agent-device/daemon-contracts/daemon-process';
+ import { recoverAbandonedDaemonRegistration } from '@agent-device/daemon-contracts/daemon-registration-owner';
++import { assertProcessTableNotRefused } from '@agent-device/host-kit/process';
+ import { sleep } from '@agent-device/host-kit/retry';
+ import { AppError } from '@agent-device/kernel/errors';
+ import { DAEMON_TRANSPORT_REASONS } from './daemon-client-transport-reasons.ts';
+@@ -126,6 +127,7 @@ async function ensureOnce(
+       // registered daemon, and a settings pair that cannot produce a usable daemon is not a reason to
+       // end one. The `reuse` and `connectDenied` answers above left it alone already.
+       assertServerModeAnswersClientTransport(settings);
++      assertProcessTableNotRefused();
+       return decision.cause === 'unreachable'
+         ? await replaceUnreachable(settings, info, onStart)
+         : await replaceIncompatible(settings, info, onStart);
+```
+
+**File**: `packages/daemon-client/src/daemon-client-startup.ts` (modified, +4/-0)
+```diff
+@@ -3,8 +3,10 @@ import { AppError, normalizeError, type NormalizedError } from '@agent-device/ke
+ import type { EnvMap, HostEnvironment } from '@agent-device/kernel/source-value';
+ import { inspectProcessLock, type ProcessLockInspection } from '@agent-device/host-kit/file';
+ import {
++  assertProcessTableNotRefused,
+   classifyOwnerLiveness,
+   isProcessAlive,
++  isProcessTableRefused,
+   readProcessIdentityFacts,
+   judgeProcessIdentity,
+ } from '@agent-device/host-kit/process';
+@@ -215,6 +217,7 @@ export async function readReusableLocalDaemon(
+   // it may not retire was refused above. This is the first point a takeover would end the registered
+   // daemon, and a configuration that cannot produce a usable one is not a reason to end it.
+   assertServerModeAnswersClientTransport(settings);
++  assertProcessTableNotRefused();
+   const notice = {
+     stateDir: settings.paths.baseDir,
+     previous: { pid: existing.pid, ...(existing.version ? { version: existing.version } : {}) },
+@@ -575,6 +578,7 @@ async function recoverFailedDaemonLaunch(
+         observed: null,
+         lockTimeoutMs: 0,
+       });
++  if (isProcessTableRefused(error)) throw error;
+   return {
+     cleanup,
+     startError: normalizeError(error).message,
+```
+
+**File**: `packages/daemon-client/src/daemon-client-stop.ts` (modified, +3/-1)
+```diff
+@@ -17,7 +17,7 @@ import {
+   ownerRefusal,
+   type DaemonStopResult,
+ } from '@agent-device/daemon-contracts/daemon-stop';
+-import type { OwnerIdentity } from '@agent-device/host-kit/process';
++import { assertProcessTableNotRefused, type OwnerIdentity } from '@agent-device/host-kit/process';
+ import { shellQuoteIfNeeded } from '@agent-device/kernel/device-shell';
+ import { AppError, type ReasonTable } from '@agent-device/kernel/errors';
+ import { daemonRecordUnreadableError } from './daemon-lifecycle-errors.ts';
+@@ -58,6 +58,8 @@ export async function stopRecordedDaemon(
+     throw daemonCleanRefusedForUnprovenOwner(target.paths, record);
+   }
+   if (record.ownership === 'unreadable') throw daemonRecordUnreadableError(target.paths);
++  // Retirement can remove state on a dead pid alone, so a refusal has to end the stop before it.
++  if (record.identity) assertProcessTableNotRefused();
+   let stopped: DaemonStopResult;
+   try {
+     stopped = await stopDaemon({
+```
+
+**File**: `packages/daemon-contracts/src/daemon-registration-owner.ts` (modified, +10/-2)
+```diff
+@@ -24,6 +24,7 @@ import {
+   readCurrentOwnerIdentity,
+   readProcessIdentityFacts,
+   readProcessStartTime,
++  signalPidsBestEffort,
+   type OwnerIdentity,
+ } from '@agent-device/host-kit/process';
+ import {
+@@ -409,7 +410,6 @@ export function launchDaemonProcess(
+       }),
+       joined: false,
+     };
+-    if (owned) owned.startups.push(startup);
+     void monitored.exited.then(() => {
+       startup.joined = true;
+       // A settled exit leaves the probe nothing to feed; an in-flight CIM query is the one
+@@ -432,8 +432,16 @@ export function launchDaemonProcess(
+         () => {},
+       );
+     } else {
+-      startup.startTime = readProcessStartTime(monitored.pid) ?? undefined;
++      try {
++        startup.startTime = readProcessStartTime(monitored.pid, true) ?? undefined;
++      } catch (error) {
++        // Nobody could prove this child is ready or stop it later. Node has not reaped it since the
++        // spawn above, so its pid still names it. A failed signal must not hide the refusal.
++        signalPidsBestEffort([monitored.pid], 'SIGKILL');
++        throw error;
++      }
+     }
++    if (owned) owned.startups.push(startup);
+     return startup.launch;
+   } finally {
+     fs.closeSync(logFd);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5588** (2026-12-13): chore(gates): guard every release build that checks out the planned commit (@thymikee)
-- **PR #5585** (2026-12-13): docs(web): explain hosted CDP connection checks (@laotoutou)
-- **PR #5584** (2026-12-13): fix(maestro): lock no device for replays whose flow needs none (@thymikee)
-- **PR #5582** (2026-12-13): fix(daemon-client): count remote health checks against the command timeout (@PLASMA-FR)
-- **PR #5581** (closed): feat(android): add experimental Google apksim runtime backend (@okwasniewski)
-- **PR #5579** (2026-12-13): fix(ios-runner): measure the display a simulator HID tap dispatches on (@thymikee)
+- **PR #5942** (2026-12-24): fix(connect): keep booking advice when cleanup is unconfirmed (@thymikee)
+- **PR #5941** (2026-12-24): fix(build): share plugin lookup and report source changes during staging (@thymikee)
+- **PR #5940** (2026-12-24): refactor(daemon): model a launched child's birth as one state (@thymikee)
+- **PR #5938** (2026-12-24): feat(website): count DeviceRouter launch banner clicks in GA4 (@thymikee)
+- **PR #5936** (2026-12-24): fix(webdriver): read the iOS Selected trait from Appium page source (@sohammondal)
+- **PR #5935** (2026-12-24): docs(website): link the DeviceRouter announcement to early access (@thymikee)
 
 ---
 
@@ -2711,52 +2670,32 @@ device lo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): take the Apple runner compile off the build's critical path
+## X. open): report a confirmed app exit after initial snapshot failure
 
 **RULE**:
-When implementing operations in `.github/workflows/publish-mcp-registry.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/command-surface/src/management/app.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `222c0ad8`: release): take the Apple runner compile off the build's critical path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e92761e`: open): report a confirmed app exit after initial snapshot failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-mcp-registry.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/command-surface/src/management/app.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    timeout-minutes: 30
-      # just accepted only after a few minutes (4 to 8 in December 2026). Wait for the version to
-      # appear, bounded.
-          # Every request, sleep and accepted answer fits inside the 20-minute budget.
-          deadline=$((SECONDS + 20 * 60))
-          delay=10
-          while [ "$SECONDS" -lt "$deadline" ]; do
-            remaining=$((deadline - SECONDS))
-            if curl --fail --silent --show-error --max-time "$((remaining < 30 ? remaining : 30))" \
-              "https://registry.npmjs.org/${package}" \
-              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version" &&
-              [ "$SECONDS" -lt "$deadline" ]; then
-            remaining=$((deadline - SECONDS))
-            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
-            delay=$((delay * 2 > 60 ? 60 : delay * 2))
-          echo "::error::${package}@${version} is not listed on npm after 20 minutes."
+  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: see warning); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    timeout-minutes: 20
-      # just accepted only after a few minutes. Wait for the version to appear, bounded.
-          for _ in $(seq 1 40); do
-            if curl --fail --silent --show-error "https://registry.npmjs.org/${package}" \
-              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version"; then
-            sleep 15
-          echo "::error::${package}@${version} is not listed on npm after 10 minutes."
+  'Boot the selected device when needed, then open an app, deep link, or URL in a session. With a known app, start with open: an open with an app, URL, or surface returns the initial interactive snapshot with refs (or initialSnapshotError: then run snapshot); set snapshot false to skip it. An open with no target sets up the device and session and captures nothing. Do not probe with devices or apps first; list them only for an unknown app id, and never guess one. The app or URL inputs select the foreground automation target. Remote daemons refuse file: URLs in open targets and launch URLs with reason REMOTE_HOST_INPUT_DENIED. Local web content is supported over HTTP(S).',
+      "Use --platform android --serial apksim:<instance> to run a trusted APK or installed package on the daemon host with the experimental Android CLI simulator (ANDROID_CLI_APKSIM=1). Remote daemons and leased sessions reject APKSim requests. If another process already runs that package on the instance, a plain open attaches without a restart, and close leaves the app running. Attach before you open a link in it. An app that another agent-device daemon launched returns DEVICE_IN_USE. Launches are headless by defa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `222c0ad8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e92761e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

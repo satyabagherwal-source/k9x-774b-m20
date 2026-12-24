@@ -21622,3 +21622,8 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `7168becd` | Multi-dimensional audit evidence | 2026-12-24T14:28:39.067Z |
 | `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-24T14:42:07.110Z |
 | `learn-github-shoutem-ui` | `https://github.com/shoutem/ui` | `0e7e547b` | Multi-dimensional audit evidence | 2026-12-24T14:42:15.118Z |
+| `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-24T15:00:03.692Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `2fc626a0` | Multi-dimensional audit evidence | 2026-12-24T15:00:12.668Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `4ae6a72a` | Multi-dimensional audit evidence | 2026-12-24T15:00:14.494Z |
+| `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `bcb8b96c` | Multi-dimensional audit evidence | 2026-12-24T15:00:18.953Z |
+| `learn-dom-d-db4e5741` | `project://dnscontrol-dnscontrol` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md` | 2026-12-24T15:01:05.164Z |

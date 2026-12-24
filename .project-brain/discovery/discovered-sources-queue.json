@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T14:42:20.837Z",
+  "updated_at": "2026-12-24T15:01:05.433Z",
   "stats": {
-    "total_discovered": 22484,
-    "approved_pending_harvest": 21387,
+    "total_discovered": 22488,
+    "approved_pending_harvest": 21391,
     "harvested_count": 0,
     "rejected_count": 1097,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21321,
+      "COMMUNITY_AND_EXPERT": 21325,
       "OFFICIAL_DOCUMENTATION": 685,
       "STANDARDS_AND_SPECIFICATIONS": 261,
       "ENGINEERING_BLOGS": 16,
@@ -487001,6 +487001,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shoutem-ui-learnings.md",
         "fileName": "shoutem-ui-learnings.md"
+      }
+    },
+    "SRC-F19DC4E480F7": {
+      "id": "SRC-F19DC4E480F7",
+      "url": "https://github.com/callstack/agent-device/actions/runs/51248000497/job/158300196539",
+      "title": "https://github.com/callstack/agent-device/actions/runs/51248000497/job/158300196539",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:00:24.751Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
+        "fileName": "callstack-agent-device-learnings.md"
+      }
+    },
+    "SRC-6D4EF5717654": {
+      "id": "SRC-6D4EF5717654",
+      "url": "https://github.com/callstack/agent-device/actions/runs/51510072769/job/159189098490",
+      "title": "https://github.com/callstack/agent-device/actions/runs/51510072769/job/159189098490",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:00:24.966Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
+        "fileName": "callstack-agent-device-learnings.md"
+      }
+    },
+    "SRC-E4EF181C9422": {
+      "id": "SRC-E4EF181C9422",
+      "url": "https://github.com/callstack/agent-device/blob/17b98ad60ae49e2bff0d54cece28c95eff73928e/packages/daemon/src/core/session-script-writer.ts",
+      "title": "https://github.com/callstack/agent-device/blob/17b98ad60ae49e2bff0d54cece28c95eff73928e/packages/daemon/src/core/session-script-writer.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:00:25.223Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
+        "fileName": "callstack-agent-device-learnings.md"
+      }
+    },
+    "SRC-5D7218414146": {
+      "id": "SRC-5D7218414146",
+      "url": "https://management.azure.com/next",
+      "title": "https://management.azure.com/next",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-24T15:01:05.433Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
+        "fileName": "dnscontrol-dnscontrol-learnings.md"
       }
     }
   }

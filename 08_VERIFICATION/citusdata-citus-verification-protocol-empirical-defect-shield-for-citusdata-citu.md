@@ -4,22 +4,22 @@
 {
   "source_repository": "citusdata/citus",
   "source_url": "https://github.com/citusdata/citus",
-  "source_version": "6d61d146",
+  "source_version": "bcb8b96c",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-22T23:40:49.861Z",
+  "timestamp": "2026-12-24T15:00:19.373Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-citusdata-citus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [citusdata/citus](https://github.com/citusdata/citus) (Revision: `6d61d146`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-22T23:40:49.861Z`  
+> **Provenance**: Harvested from [citusdata/citus](https://github.com/citusdata/citus) (Revision: `bcb8b96c`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-24T15:00:19.373Z`  
 > **Learning ID**: `learn-github-citusdata-citus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `citusdata/citus` (Commit: `6d61d146`)
+- **Target Repository**: `citusdata/citus` (Commit: `bcb8b96c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T23:40:47.059Z  
+> **Harvest Timestamp**: 2026-12-24T15:00:16.860Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Distributed PostgreSQL as an extension
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 12896 stars
+- **Stars / Engagement**: 12899 stars
 
 ---
 
@@ -2574,80 +2574,301 @@ ColumnarStorageGetReservedRowNumber(Relation rel, bool force)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d61d146` (2026-12-22)
-**Commit Message**: Stabilize row ordering in the alter_table_set_access_method test (#9083)
+### Incident Patch 1: `bcb8b96c` (2026-12-23)
+**Commit Message**: Skip dependency marking for Citus upgrades from 13.1-1 or later (#9074)
 
-<!-- DESCRIPTION: Stabilizes row ordering in the
-alter_table_set_access_method test. -->
+DESCRIPTION: Skips dependency marking for upgrades from Citus 13.1-1 or
+later
 
-The [PostgreSQL 18 check-multi
-failure](https://github.com/citusdata/citus/actions/runs/47818490368/job/146628246173)
-on [#9064](https://github.com/citusdata/citus/pull/9064) showed the same
-four tables and access methods in a different order. Neither query
-specified a row order.
+Relates to #8886. Unlike #9053, this also avoids the full dependency
+scan across release lines.
 
-Add `ORDER BY c.relname` to both catalog queries, before and after
-conversion to `columnar`. The expected rows were already in that order,
-so only the echoed SQL changes in the expected output. This is a
-test-only change.
+`ALTER EXTENSION citus UPDATE` keeps the existing
+installed-versus-available checks. Before running the SQL, the hook
+reads the installed version under PostgreSQL's extension-update lock. If
+it is `13.1-1` or newer, there is no need to scan tables, views and
+`pg_dist_object`. For older or unrecognized sources, marking still
+requires a change from a non-default version to the `default_version` in
+`citus.control`. The migration SQL and both columnar hooks are
+unchanged.
 
-On PostgreSQL 18.7 with two workers, `make check-custom-schedule
-WORKERCOUNT=2 SCHEDULE=repeat_am_schedule` passed all 20 repetitions of
-`alter_table_set_access_method` and all six setup tests. The temporary
-schedule used `minimal_schedule` followed by 20 copies of the test. The
-normalized output matched the expected file byte for byte.
+**Why `13.1-1`?** Both 13.1.0 and 13.1.1 shipped this SQL version and
+already included database propagation (#7240). I compared `v13.1.1` with
+every subsequent release tag through `v15.0.0`, the release branch tips
+and `main`. The [dependency eligibility
+predicate](https://github.com/citusdata/citus/blob/v13.1.1/src/backend/distributed/metadata/dependency.c#L634)
+is identical. The [DDL
+generator](https://github.com/citusdata/citus/blob/v13.1.1/src/backend/distributed/comma
 
-**File**: `src/test/regress/expected/alter_table_set_access_method.out` (modified, +2/-2)
+**File**: `src/backend/distributed/README.md` (modified, +3/-1)
 ```diff
-@@ -465,7 +465,7 @@ SELECT table_name, citus_table_type, distribution_column, shard_count, access_me
-  table_type_citus_local | local            | <none>              |           1 | heap
- (3 rows)
+@@ -2003,7 +2003,9 @@ WHERE
+ (1 row)
+ ```
  
--SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid;
-+SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid ORDER BY c.relname;
-         relname         | amname
- ---------------------------------------------------------------------
-  table_type_citus_local | heap
-@@ -522,7 +522,7 @@ SELECT table_name, citus_table_type, distribution_column, shard_count, access_me
-  table_type_citus_local | local            | <none>              |           1 | columnar
- (3 rows)
+-In rare cases, `pg_dist_object` is updated during Citus version upgrades. If you upgrade Citus from `version X` to `version Y`, and a certain object becomes a supported distributed object in `version Y` but wasn't in `version X`, Citus marks it as such during the `ALTER EXTENSION citus` command. The details can be found in the C function `PostprocessAlterExtensionCitusUpdateStmt()`.
++When `ALTER EXTENSION citus UPDATE` changes the installed version to the `default_version` in `citus.control`, Citus can scan existing objects to populate `pg_dist_object`. Citus skips this scan if the starting SQL version is `13.1-1` or later. Citus 13.1 added database propagation, and no later release has added an object type that needs this scan. Unrecognized starting versions remain eligible for marking.
++
++An explicit `UPDATE TO` an intermediate version still runs its SQL scripts without marking objects. If that step reaches `13.1-1` or later, a subsequent update to the default also skips the scan. These updates do not repair missing `pg_dist_object` entries.
  
--SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid;
-+SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid ORDER BY c.relname;
-         relname         |  amname
- ---------------------------------------------------------------------
-  table_type_citus_local | columnar
+ ### How Are `pg_dist_object` and `pg_depend` Related?
+ 
 ```
 
-**File**: `src/test/regress/sql/alter_table_set_access_method.sql` (modified, +2/-2)
+**File**: `src/backend/distributed/commands/extension.c` (modified, +82/-0)
 ```diff
-@@ -171,15 +171,15 @@ SELECT citus_add_local_table_to_metadata('table_type_citus_local');
- CREATE TABLE table_type_pg_local (a INT);
+@@ -13,6 +13,7 @@
+ #include "access/genam.h"
+ #include "access/xact.h"
+ #include "catalog/dependency.h"
++#include "catalog/objectaddress.h"
+ #include "catalog/pg_depend.h"
+ #include "catalog/pg_extension_d.h"
+ #include "catalog/pg_foreign_data_wrapper.h"
+@@ -48,6 +49,9 @@ static char * ExtractNewExtensionVersion(Node *parseTree);
+ static void AddSchemaFieldIfMissing(CreateExtensionStmt *stmt);
+ static List * FilterDistributedExtensions(List *extensionObjectList);
+ static List * ExtensionNameListToObjectAddressList(List *extensionObjectList);
++static bool IsAtOrAboveObjectMarkingCutoff(const char *version);
++static bool ParseCitusExtensionVersion(const char *version, int *major, int *minor,
++									   int *revision);
+ static void MarkExistingObjectDependenciesDistributedIfSupported(void);
+ static List * GetAllViews(void);
+ static bool ShouldPropagateExtensionCommand(Node *parseTree);
+@@ -486,6 +490,84 @@ PreprocessAlterExtensionUpdateStmt(Node *node, const char *queryString,
+ }
  
- SELECT table_name, citus_table_type, distribution_column, shard_count, access_method FROM public.citus_tables WHERE table_name::text LIKE 'table\_type%' ORDER BY 1;
--SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid;
-+SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid ORDER BY c.relname;
  
- SELECT alter_table_set_access_method('table_type_dist', 'columnar');
- SELECT alter_table_set_access_method('table_type_ref', 'columnar');
- SELECT alter_table_set_access_method('table_type_pg_local', 'columnar');
- SELECT alter_table_set_access_method('table_type_citus_local', 'columnar');
++/*
++ * ShouldMarkObjectsOnCitusUpdate checks whether updating to the available
++ * version could require marking newly supported distributed objects.
++ */
++bool
++ShouldMarkObjectsOnCitusUpdate(AlterExtensionStmt *stmt)
++{
++	/* prevent a concurrent update from changing the source version under us */
++	Relation relation = NULL;
++	ObjectAddress extension = get_object_address(OBJECT_EXTENSION,
++												 (Node *) makeString(stmt->extname),
++												 &relation, ShareUpdateExclusiveLock,
++												 false);
++	const char *installedVersion = get_extension_version(extension.objectId);
++
++	return !IsAtOrAboveObjectMarkingCutoff(installedVersion) &&
++		   !InstalledAndAvailableVersionsSame();
++}
++
++
++/*
++ * IsAtOrAboveObjectMarkingCutoff checks for SQL version 13.1-1 or later.
++ * Database propagation was the last addition. Advance the cutoff when a new
++ * object type needs marking on upgrade. Unknown labels keep the old behavior.
++ */
++static bool
++IsAtOrAboveObjectMarkingCutoff(const char *version)
++{
++	int major = 0;
++	int minor = 0;
++	int revision = 0;
++
++	if (!ParseCitusExtensionVersion(version, &major, &minor, &revision))
++	{
++		return false;
++	}
++
++	if (major != 13)
++	{
++		return major > 13;
++	}
++	if (minor != 1)
++	{
++		return minor > 1;
++	}
++
++	return revision >= 1;
++}
++
++
++/*
++ * ParseCitusExtensionVersion accepts only major.minor-revision with no
++ * leading zeros in any component.
++ */
++static bool
++ParseCitusExtensionVersion(const char *version, int *major, int *minor, int *revision)
++{
++	int *components[] = { major, minor, revision };
++	const char separators[] = { '.', '-', '\0' };
++
++	for (int i = 0; i < lengthof(components); i++)
++	{
++		char *end = NULL;
++		unsigned long component = strtoul(version, &end, 10);
++		if (*version < '0' || *version > '9' || component > INT_MAX ||
++			(*version == '0' && end != version + 1) || *end != separators[i])
++		{
++			return false;
++		}
++
++		*components[i] = (int) component;
++		version = end + 1;
++	}
++
++	return true;
++}
++
++
+ /*
+  * PostprocessAlterExtensionCitusUpdateStmt is called after ALTER EXTENSION
+  * citus UPDATE command is executed by standard utility hook.
+```
+
+**File**: `src/backend/distributed/commands/utility_hook.c` (modified, +7/-16)
+```diff
+@@ -857,21 +857,17 @@ citus_ProcessUtilityInternal(PlannedStmt *pstmt,
+ 	{
+ 		IncrementUtilityHookCountersIfNecessary(parsetree);
  
- SELECT table_name, citus_table_type, distribution_column, shard_count, access_method FROM public.citus_tables WHERE table_name::text LIKE 'table\_type%' ORDER BY 1;
--SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid;
-+SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid ORDER BY c.relname;
+-		/*
+-		 * Check if we are running ALTER EXTENSION citus UPDATE (TO "<version>") command and
+-		 * the available version is different than the current version of Citus. In this case,
+-		 * ALTER EXTENSION citus UPDATE command can actually update Citus to a new version.
+-		 */
+ 		bool isCreateAlterExtensionUpdateCitusStmt =
+ 			IsCreateAlterExtensionUpdateCitusStmt(parsetree);
+ 		bool isAlterExtensionUpdateCitusStmt = isCreateAlterExtensionUpdateCitusStmt &&
+ 											   IsA(parsetree, AlterExtensionStmt);
  
- -- test when the parent of a partition has foreign key to a reference table
- create table test_pk(n int primary key);
+-		bool citusCanBeUpdatedToAvailableVersion = false;
++		bool shouldProcessAlterExtensionStmt = false;
+ 
+ 		if (isAlterExtensionUpdateCitusStmt)
+ 		{
+-			citusCanBeUpdatedToAvailableVersion = !InstalledAndAvailableVersionsSame();
++			shouldProcessAlterExtensionStmt = ShouldMarkObjectsOnCitusUpdate(
++				castNode(AlterExtensionStmt, parsetree));
+ 
+ 			/*
+ 			 * Check whether need to install/drop citus_columnar when upgrade/downgrade citus
+@@ -890,16 +886,11 @@ citus_ProcessUtilityInternal(PlannedStmt *pstmt,
+ 			 * citus_columnar
+ 			 */
+ 			PostprocessAlterExtensionCitusStmtForCitusColumnar(parsetree);
+-		}
+ 
+-		/*
+-		 * if we are running ALTER EXTENSION citus UPDATE (to "<version>") command, we may need
+-		 * to mark existing objects as distributed depending on the "version" parameter if
+-		 * specified in "ALTER EXTENSION citus UPDATE" command
+-		 */
+-		if (isAlterExtensionUpdateCitusStmt && citusCanBeUpdatedToAvailableVersion)
+-		{
+-			PostprocessAlterExtensionCitusUpdateStmt(parsetree);
++			if (shouldProcessAlterExtensionStmt)
++			{
++				PostprocessAlterExtensionCitusUpdateStmt(parsetree);
++			}
+ 		}
+ 
+ 		PostStandardProcessUtility(parsetree);
+```
+
+**File**: `src/include/distributed/commands.h` (modified, +1/-0)
+```diff
+@@ -306,6 +306,7 @@ extern List * PreprocessAlterExtensionUpdateStmt(Node *stmt,
+ 												 const char *queryString,
+ 												 ProcessUtilityContext
+ 												 processUtilityContext);
++extern bool ShouldMarkObjectsOnCitusUpdate(AlterExtensionStmt *stmt);
+ extern void PostprocessAlterExtensionCitusUpdateStmt(Node *node);
+ extern List * PreprocessAlterExtensionContentsStmt(Node *node,
+ 												   const char *queryString,
+```
+
+**File**: `src/test/regress/expected/multi_extension.out` (modified, +35/-0)
+```diff
+@@ -1673,6 +1673,41 @@ SELECT * FROM multi_extension.print_extension_changes();
+ ---------------------------------------------------------------------
+ (0 rows)
+ 
++-- Only a direct update from before 13.1 to the available version marks this local view.
++BEGIN;
++SET LOCAL citus.enable_metadata_sync TO off;
++CREATE VIEW multi_extension.marking_probe AS SELECT 1 AS n;
++SET LOCAL citus.enable_metadata_sync TO on;
++PREPARE check_upgrade_mark AS
++  SELECT installed_version = default_version AS at_default,
++         EXISTS (SELECT FROM pg_dist_object WHERE (classid, objid, objsubid) =
++                 ('pg_class'::regclass, 'multi_extension.marking_probe'::regclass, 0)) AS marked
++  FROM pg_available_extensions WHERE name = 'citus';
++SAVEPOINT from_13_0;
++ALTER EXTENSION citus UPDATE;
++EXECUTE check_upgrade_mark;
++ at_default | marked
++---------------------------------------------------------------------
++ t          | t
++(1 row)
++
++ROLLBACK TO from_13_0;
++ALTER EXTENSION citus UPDATE TO '13.1-1';
++EXECUTE check_upgrade_mark;
++ at_default | marked
++---------------------------------------------------------------------
++ f          | f
++(1 row)
++
++ALTER EXTENSION citus UPDATE;
++EXECUTE check_upgrade_mark;
++ at_default | marked
++---------------------------------------------------------------------
++ t          | f
++(1 row)
++
++DEALLOCATE check_upgrade_mark;
++ROLLBACK;
+ -- Test downgrade to 13.0-1 from 13.1-1
+ ALTER EXTENSION citus UPDATE TO '13.1-1';
+ ALTER EXTENSION citus UPDATE TO '13.0-1';
+```
+
+**File**: `src/test/regress/sql/multi_extension.sql` (modified, +21/-0)
+```diff
+@@ -728,6 +728,27 @@ SELECT * FROM multi_extension.print_extension_changes();
+ ALTER EXTENSION citus UPDATE TO '13.0-1';
+ SELECT * FROM multi_extension.print_extension_changes();
+ 
++-- Only a direct update from before 13.1 to the available version marks this local view.
++BEGIN;
++SET LOCAL citus.enable_metadata_sync TO off;
++CREATE VIEW multi_extension.marking_probe AS SELECT 1 AS n;
++SET LOCAL citus.enable_metadata_sync TO on;
++PREPARE check_upgrade_mark AS
++  SELECT installed_version = default_version AS at_default,
++         EXISTS (SELECT FROM pg_dist_object WHERE (classid, objid, objsubid) =
++                 ('pg_class'::regclass, 'multi_extension.marking_probe'::regclass, 0)) AS marked
++  FROM pg_available_extensions WHERE name = 'citus';
++SAVEPOINT from_13_0;
++ALTER EXTENSION citus UPDATE;
++EXECUTE check_upgrade_mark;
++ROLLBACK TO from_13_0;
++ALTER EXTENSION citus UPDATE TO '13.1-1';
++EXECUTE check_upgrade_mark;
++ALTER EXTENSION citus UPDATE;
++EXECUTE check_upgrade_mark;
++DEALLOCATE check_upgrade_mark;
++ROLLBACK;
++
+ -- Test downgrade to 13.0-1 from 13.1-1
+ ALTER EXTENSION citus UPDATE TO '13.1-1';
+ ALTER EXTENSION citus UPDATE TO '13.0-1';
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #9084** (2026-12-22): [release-13.2] Normalize unstable view dependency warnings in regress tests (@kuzeyardic)
 - **PR #9083** (2026-12-22): Stabilize row ordering in the alter_table_set_access_method test (@kuzeyardic)
 - **PR #9079** (2026-12-14): Automated security dependency sync from Dependabot alerts (@cituspackagingapp[bot])
+- **PR #9074** (2026-12-23): Skip dependency marking for Citus upgrades from 13.1-1 or later (@kuzeyardic)
 - **PR #9073** (2026-12-11): Skip the Citus backend startup in logical decoding callbacks (@alperkocatas)
 - **PR #9072** (closed): Test: verify draft PR access (do not merge) (@waldemort-auto[bot])
-- **PR #9061** (2026-12-04): Propagate Citus 14.4 SQL version transitions to release-15.0 (@ihalatci)
 
 ---
 
@@ -2667,33 +2888,33 @@ normalized output matched the expected file byte for byte.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stabilize row ordering in the alter_table_set_access_method test
+## X. Skip dependency marking for Citus upgrades from 13.1-1 or later
 
 **RULE**:
-When implementing operations in `src/test/regress/expected/alter_table_set_access_method.out`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/backend/distributed/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d61d146`: Stabilize row ordering in the alter_table_set_access_method test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bcb8b96c`: Skip dependency marking for Citus upgrades from 13.1-1 or later. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/test/regress/expected/alter_table_set_access_method.out`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backend/distributed/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid ORDER BY c.relname;
-SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid ORDER BY c.relname;
+When `ALTER EXTENSION citus UPDATE` changes the installed version to the `default_version` in `citus.control`, Citus can scan existing objects to populate `pg_dist_object`. Citus skips this scan if the starting SQL version is `13.1-1` or later. Citus 13.1 added database propagation, and no later release has added an object type that needs this scan. Unrecognized starting versions remain eligible for marking.
+
+An explicit `UPDATE TO` an intermediate version still runs its SQL scripts without marking objects. If that step reaches `13.1-1` or later, a subsequent update to the default also skips the scan. These updates do not repair missing `pg_dist_object` entries.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid;
-SELECT c.relname, a.amname FROM pg_class c, pg_am a where c.relname SIMILAR TO 'table_type\D*' AND c.relnamespace = 'alter_table_set_access_method'::regnamespace AND c.relam = a.oid;
+In rare cases, `pg_dist_object` is updated during Citus version upgrades. If you upgrade Citus from `version X` to `version Y`, and a certain object becomes a supported distributed object in `version Y` but wasn't in `version X`, Citus marks it as such during the `ALTER EXTENSION citus` command. The details can be found in the C function `PostprocessAlterExtensionCitusUpdateStmt()`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d61d146` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bcb8b96c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
