@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T10:14:32.208Z",
+  "last_updated": "2026-12-24T10:39:30.067Z",
   "directives": [
     {
       "id": "CD-001",
@@ -95576,14 +95576,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-6S5S",
+      "id": "CD-H8DL",
       "directive_title": "npm-check-updates && yarn upgrade",
-      "source_repo": "aws-aws-cdk-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-6S5S-npm-check-updates-yarn-upgrade.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-02",
+      "source_repo": "aws/aws-cdk",
+      "source_commit": "d4a56f7f",
+      "staged_file": "11_INBOX/candidate-directives/CD-H8DL-npm-check-updates-yarn-upgrade.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
       "domain_letter": "H"
     },
     {
@@ -186038,6 +186038,99 @@
       "source_repo": "provablehq-snarkos",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-577746-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-J76D",
+      "directive_title": "Remove leftover debugging from stm32u3 bank swap example",
+      "source_repo": "embassy-rs-embassy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J76D-remove-leftover-debugging-from-stm32u3-bank-swap-example.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-JAJ6",
+      "directive_title": "Inline requires: Call inlined functions with the correct `this`",
+      "source_repo": "react-metro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JAJ6-inline-requires-call-inlined-functions-with-the-correct-this.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-HAEC",
+      "directive_title": "faint text, small buttons and the phone header",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "356bdbb7",
+      "staged_file": "11_INBOX/candidate-directives/CD-HAEC-faint-text-small-buttons-and-the-phone-header.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-24",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-08CDA3",
+      "directive_title": "Remove leftover debugging from stm32u3 bank swap example",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "embassy-rs-embassy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-08CDA3-remove-leftover-debugging-from-stm32u3-b.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-6CC602",
+      "directive_title": "Chat Template Delimiter Space Prepend Tokenization Drift (BUG-LLAMA2-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-meta-llama-llama-2-7b-chat-hf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6CC602-chat-template-delimiter-space-prepend-to.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-J8AO",
+      "directive_title": "Enforce Explicit Boundary Isolation in Chat Prompt Tokenization",
+      "source_repo": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J8AO-enforce-explicit-boundary-isolation-in-chat-prompt-tokenization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-J8AP",
+      "directive_title": "Guard Float16 KV-Cache Dynamic Range and Scaling Underflow",
+      "source_repo": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J8AP-guard-float16-kv-cache-dynamic-range-and-scaling-underflow.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-J8AQ",
+      "directive_title": "Causal Multi-Turn Token Cache Synchronization Invariant",
+      "source_repo": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J8AQ-causal-multi-turn-token-cache-synchronization-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-24",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-448D3C",
+      "directive_title": "Inline requires: Call inlined functions with the correct `this`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "react-metro",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-448D3C-inline-requires-call-inlined-functions-w.md",
       "staged_date": "2026-12-24"
     }
   ]

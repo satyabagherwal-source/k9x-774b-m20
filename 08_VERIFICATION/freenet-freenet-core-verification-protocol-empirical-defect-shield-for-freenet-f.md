@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "b27de1cf",
+  "source_version": "356bdbb7",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-24T02:38:48.952Z",
+  "timestamp": "2026-12-24T10:37:56.580Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `b27de1cf`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-24T02:38:48.952Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `356bdbb7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-24T10:37:56.580Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `b27de1cf`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `356bdbb7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T02:38:46.744Z  
+> **Harvest Timestamp**: 2026-12-24T10:37:54.194Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1749,11 +1749,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6928** (2026-12-24): **fix(dashboard): say when the node stops answering**
-  *Symptoms*: ## Problem  If the node stops while its dashboard is open, the page keeps showing the last good state ("Up 23s", "Connected to 55 peers") and never says so. A user whose node has crashed sees it as still running. The refresh code only logged a failed refresh to the browser console. A node that hung without replying also stopped the page refreshing for good, because a refresh had no time limit.  ## Approach  - After three failed refreshes in a row, a banner says the page cannot reach the Freenet node, when the node last answered, and that the numbers are from then. One or two failures do not trigger it. The tab title and icon change too, so a background tab shows it. - When the node answers, the banner clears and the page updates by itself. - The banner is a live alert region whose text changes once per outage, so it is not announced again on every retry. - A refresh gives up if no reply starts within 10 seconds or the download takes over 60 seconds. A slow link still works. - A refresh counts as answered only if it is a 2xx reply containing `<main>`, so a proxy's error page is not swapped in as the dashboard. - Dashboard pages are sent with `no-store`. Otherwise going Back could show an old cached copy and give the wrong "last answered" time. `contract_html_is_served_no_store_and_assets_are_not` used `/` as its example of a page without `no-store`, so that assertion changed.  ## Testing  - New `dashboard-connection.spec.ts`: 11 tests in Chromium, Firefox and WebKit covering a
+- **Issue #6936** (2026-12-24): **fix: limit chunked client requests by bytes**
+  *Symptoms*: ## Problem Reassembly of chunked client requests was limited by stream and chunk count, not by bytes, so the memory a node sets aside for unfinished requests had no declared size.  ## Solution A new module, `client_events/chunk_reassembly.rs`, wraps the stdlib reassembly buffer and adds byte limits:  | Scope | Limit | |---|---| | Connection | 100 MiB | | Hosted user, all connections | half the node limit, between 64 and 200 MiB | | Node | 1/8 of memory, between 100 MiB and 2 GiB |  - Unfinished requests expire after 60 s, checked on each chunk and on the ping tick. - When a limit is reached or a request expires, the client gets one error and the rest of that request's chunks are ignored. It can retry. - The node limit is recorded among the declared memory budgets. - The largest request the stdlib clients send in chunks (64 MiB) still fits. A host with 800 MiB of memory or less cannot take two of those at once.  ## Testing - `unfinished_chunked_requests_on_one_connection_are_limited_by_bytes` fails without the fix and passes with it. - `unfinished_chunked_requests_are_dropped_on_expiry_and_on_close` fails if the ping-tick expiry is removed. - Clippy passes for the workspace with all features. A full `cargo test -p freenet` had one failure, the transport timing test `test_cwnd_values_through_slowdown_phases`, which this change does not touch; it passed 5 of 5 times alone at the same commit.  ## Fixes Part of #4561.  [AI-assisted - Claude] 
 
-- **Issue #6926** (2026-12-23): **fix(hosting): stop shedding contracts for code when it cannot help**
-  *Symptoms*: ## Problem  Since #6920, a node whose contract code fills its disk budget sheds a batch of unsubscribed contracts on every tick that refuses a write. It never checked that this could work. When the code belongs to subscribed contracts, or to no contract at all (orphaned blobs, #5281), the node lost every eligible copy and still refused writes.  ## Solution  - **Room check.** Contracts are shed for their code only if shedding every eligible one would make room for the smallest write refused since the last recompute. The sizes come from the blobs on disk, read in the existing off-thread disk walk and only while code fills the budget. - **Progress check.** Shedding pauses after three batches in a row whose code was not deleted, which happens when an index row still refers to it. It resumes when some of that code is deleted, starts afresh when the pressure ends, and otherwise tries one batch a day. One stuck blob does not stop it. - The doc comment on `reclaim_compile_cache_before_budget_shrink` read as if a refused write skipped the debounce condition. It does not, and the comment now says so.  Known limits: code shed but not yet deleted counts as staying, so a tight node can skip a tick and log that shedding would not make room. Three undeletable blobs in a row slow a small node to one batch a day.  ## Network effect  Only nodes that are refusing writes with code filling the disk change behaviour. Those that shedding cannot help keep their unsubscribed copies. This changes the 
+- **Issue #6935** (2026-12-24): **fix(dashboard): faint text, small buttons and the phone header**
+  *Symptoms*: ## Problem Measured against WCAG 2.2 AA, several dashboard texts were below 4.5 to 1, because they faded an already muted colour or used the browser's default link blue. Copy buttons were as small as 16x17 px. The "this peer" label on a peer page was cut off. On a phone the header took three rows and dropped the "Peer ID" and "Pub key" labels.  ## Solution - Hint text, links, the Apps and permissions page and the standalone permission prompt use colours that reach 4.5 to 1 in both themes. The new link colour applies to every page that uses `style.css`. - Copy buttons and the telemetry dismiss button are at least 24x24 px. - The ring labels on a peer page stay inside the drawing and no longer overlap. - The phone header takes two rows, with Peer ID and Pub key labelled. Some secondary items are hidden at narrow widths. From about 600 to 768 px the header is now two rows instead of one.  Known limit: in Chromium at 320 to 321 px the header takes three rows while the node is not responding. Nothing is cut off.  ## Testing - `dashboard-readability.spec.ts` checks contrast in both themes, button size, the header and the ring label. Ten of its 11 cases failed in Chromium before the change. - `mini_ring_labels_fit_and_never_overlap` checks a 96x96 grid of positions and fails with the old offset restored. - `cargo test -p freenet --lib` (11,933 passed), clippy and fmt pass. The Playwright harness passed in Chromium, Firefox and WebKit.  ## Fixes No issue; found in a review of the das
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1770,553 +1770,1175 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b27de1cf` (2026-12-24)
-**Commit Message**: fix(dashboard): say when the node stops answering (#6928)
+### Incident Patch 1: `21429823` (2026-12-24)
+**Commit Message**: fix(dashboard): faint text, small buttons and the phone header (#6935)
 
-**File**: `crates/core/src/server/client_api.rs` (modified, +8/-10)
+**File**: `crates/core/src/server/client_api/permission_prompts/assets/apps_permissions.html` (modified, +4/-2)
 ```diff
-@@ -4767,22 +4767,20 @@ mod tests {
+@@ -11,7 +11,8 @@
+         --card: #1a2028;
+         --accent: #60a5fa;
+         --border: #2d3748;
+-        --muted: #6b7280;
++        --muted: #9ca3af;
++        --error: #f87171;
+       }
+       @media (prefers-color-scheme: light) {
+         :root {
+@@ -21,6 +22,7 @@
+           --accent: #2563eb;
+           --border: #d1d5db;
+           --muted: #6b7280;
++          --error: #dc2626;
          }
- 
-         // Routes outside the contract subtree keep their own cache policy. The
--        // node's homepage is HTML, so it is the case that catches the layer
--        // being widened to the whole router; the node's own pages are out of
--        // scope (#4289). The notification worker is deliberately cacheable.
-+        // notification worker is deliberately cacheable. The homepage used to be
-+        // the case that caught the layer being widened to the whole router. It
-+        // now sends `no-store` itself (`dashboard_html_response`), as the node's
-+        // other pages do, so widening the layer would no longer change them;
-+        // `no_store_html`'s own test pins that it wraps only its routes.
-         // (Whether the 404 fallback is wrapped depends on merge order here, so
-         // `no_store_html`'s own test pins that.)
-         let resp = get("/freenet-notify-sw.js".to_string(), None).await;
-         assert_eq!(resp.status(), StatusCode::OK);
-         assert_eq!(cache_control(&resp).as_deref(), Some("max-age=3600"));
--        for (uri, status) in [("/", StatusCode::OK), ("/v1/version", StatusCode::OK)] {
-+        for (uri, expected) in [("/", Some("no-store")), ("/v1/version", None)] {
-             let resp = get(uri.to_string(), None).await;
--            assert_eq!(resp.status(), status, "{uri}");
--            assert_ne!(
--                cache_control(&resp).as_deref(),
--                Some("no-store"),
--                "{uri} is outside the contract subtree and must not get its no-store"
--            );
-+            assert_eq!(resp.status(), StatusCode::OK, "{uri}");
-+            assert_eq!(cache_control(&resp).as_deref(), expected, "{uri}");
-         }
- 
-         node.abort();
+       }
+       * {
+@@ -104,7 +106,7 @@
+         padding: 12px 0;
+       }
+       .error {
+-        color: #ef4444;
++        color: var(--error);
+         font-size: 14px;
+         padding: 8px 0;
+       }
 ```
 
-**File**: `crates/core/src/server/connection_monitor.test.mjs` (added, +92/-0)
+**File**: `crates/core/src/server/client_api/permission_prompts/assets/permission_prompt.html` (modified, +5/-4)
 ```diff
-@@ -0,0 +1,92 @@
-+// Executable behavioural test for the dashboard's "has the node stopped
-+// answering?" rule in `home_page/assets/dashboard.js`.
-+//
-+// The factory between the `connection-monitor:BEGIN`/`:END` markers is extracted
-+// verbatim and driven with a fake clock. What the page then DOES about it (the
-+// banner, the tab title and icon) needs a browser and is covered by
-+// `tests/playwright/tests/dashboard-connection.spec.ts`.
-+//
-+// Run via `npm test` in crates/core/src/server (wired into the lint-assets CI
-+// job). No dependencies beyond Node's stdlib. Exits non-zero on any mismatch.
-+
-+import { readFileSync } from 'node:fs';
-+import { fileURLToPath } from 'node:url';
-+import { dirname, join } from 'node:path';
-+import assert from 'node:assert/strict';
-+
-+const here = dirname(fileURLToPath(import.meta.url));
-+const src = readFileSync(join(here, 'home_page/assets/dashboard.js'), 'utf8');
-+const region = src.match(
-+  /\/\* connection-monitor:BEGIN \*\/([\s\S]*?)\/\* connection-monitor:END \*\//,
-+);
-+assert.ok(region, 'dashboard.js must keep the connection-monitor markers');
-+const createConnectionMonitor = new Function(
-+  `${region[1]}\nreturn createConnectionMonitor;`,
-+)();
-+
-+function makeWorld() {
-+  const world = { now: 1000, events: [] };
-+  world.monitor = createConnectionMonitor({
-+    now: () => world.now,
-+    onLost: (since) => world.events.push(`lost since ${since}`),
-+    onRecovered: () => world.events.push('recovered'),
-+  });
-+  return world;
-+}
-+
-+// Two failures in a row are not enough, and an answer starts the count again.
-+{
-+  const w = makeWorld();
-+  for (let i = 0; i < 5; i++) {
-+    w.monitor.failed();
-+    w.monitor.failed();
-+    w.monitor.answered();
-+  }
-+  assert.deepEqual(w.events, [], 'short interruptions are never reported');
-+}
-+
-+// The third failure reports the loss, once, dated from the last answer.
-+{
-+  const w = makeWorld();
-+  w.now = 6000;
-+  w.monitor.answered();
-+  for (let i = 0; i < 10; i++) {
-+    w.now += 5000;
-+    w.monitor.failed();
-+    assert.equal(w.events.length, i < 2 ? 0 : 1, `after failure ${i + 1}`);
-+  }
-+  assert.deepEqual(w.events, ['lost since 6000']);
-+
-+  // Recovery is reported once, and a second outage is reported afresh.
-+  w.now = 90000;
-+  w.monitor.answered();
-+  w.now = 95000;
-+  w.monitor.answered();
-+  assert.deepEqual(w.events.slice(1), ['recovered']);
-+  for (let i = 0; i < 3; i++) w.monitor.failed();
-+  assert.deepEqual(w.events.slice(2), ['lost since 95000']);
-+}
-+
-+// With no refresh answered yet, the page load itself was the last answer.
-+{
-+  const w = makeWorld();
-+  w.now = 50000;
-+  for (let i = 0; i < 3; i++) w.monitor.failed();
-+  assert.deepEqual(w.events, ['lost since 1000']);
-+}
-+
-+// A suspicion is "being confirmed" only between the first failure and the
-+// verdict: the scheduler polls faster during it, so it must not last.
-+{
-+  const w = makeWorld();
-+  const seen = [w.monitor.isConfirming()];
-+  for (let i = 0; i < 4; i++) {
-+    w.monitor.failed();
-+    seen.push(w.monitor.isConfirming());
-+  }
-+  w.monitor.answered();
-+  seen.push(w.monitor.isConfirming());
-+  assert.deepEqual(seen, [false, true, true, false, false, false]);
-+}
-+
-+console.log('createConnectionMonitor: all checks passed');
+@@ -5,11 +5,11 @@
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Freenet - Permission Request</title>
+ <style>
+-  :root {{ --bg: #0f1419; --fg: #e6e8eb; --card: #1a2028; --accent: #3b82f6;
+-          --border: #2d3748; --warn: #f59e0b; --muted: #6b7280; }}
++  :root {{ --bg: #0f1419; --fg: #e6e8eb; --card: #1a2028; --accent: #2563eb;
++          --border: #2d3748; --warn: #f59e0b; --muted: #9ca3af; }}
+   @media (prefers-color-scheme: light) {{
+     :root {{ --bg: #f5f5f5; --fg: #1a1a1a; --card: #fff; --accent: #2563eb;
+-            --border: #d1d5db; --warn: #d97706; --muted: #9ca3af; }}
++            --border: #d1d5db; --warn: #d97706; --muted: #6b7280; }}
+   }}
+   * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+   body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+@@ -29,7 +29,8 @@
+           background: var(--card); color: var(--fg); font-size: 14px; cursor: pointer;
+           transition: all 0.15s; flex: 1; min-width: 100px; font-weight: 500; }}
+   .btn.primary {{ background: var(--accent); color: white; border-color: var(--accent); }}
+-  .btn:hover {{ opacity: 0.85; transform: translateY(-1px); }}
++  .btn:hover {{ border-color: var(--fg); transform: translateY(-1px); }}
++  .btn.primary:hover {{ background: #1d4ed8; border-color: #1d4ed8; }}
+   .btn:disabled {{ opacity: 0.5; cursor: not-allowed; transform: none; }}
+   .delegate-line {{ font-size: 12px; color: var(--muted); margin-top: 8px;
+                     font-family: monospace; }}
 ```
 
-**File**: `crates/core/src/server/dashboard_refresh.test.mjs` (modified, +24/-1)
+**File**: `crates/core/src/server/home_page/assets/home.html` (modified, +5/-5)
 ```diff
-@@ -151,12 +151,13 @@ function makeFakeRefresh() {
- function makeWorld({ hidden }) {
-   const timers = makeFakeTimers();
-   const fake = makeFakeRefresh();
--  const vis = { hidden };
-+  const vis = { hidden, confirming: false };
-   const scheduler = createRefreshScheduler({
-     setTimeout: timers.setTimeout,
-     clearTimeout: timers.clearTimeout,
-     refresh: fake.refresh,
-     isHidden: () => vis.hidden,
-+    isConfirmingOutage: () => vis.confirming,
-   });
-   return { timers, fake, vis, scheduler };
+@@ -14,13 +14,13 @@
+         <div class="header-left">
+             <img src="/dashboard-assets/freenet-logo.svg" alt="Freenet" class="logo">
+             <span class="header-title">Freenet</span>
+-            <span class="header-scope">Local Peer</span>
++            <span class="header-scope header-scope-home">Local Peer</span>
+             <span class="badge" id="version-badge" data-version="{version}">v{version}</span>
+             <a class="update-badge" id="update-badge" href="https://github.com/freenet/freenet-core/releases/latest" target="_blank" rel="noopener noreferrer" hidden>Update available</a>
+-            <span class="pub-key-label">Peer ID</span>
+-            <code class="pub-key" id="peer-id" title="Click to copy">{peer_id}</code>{peer_copy_btn}
+-            <span class="pub-key-label">Pub key</span>
+-            <code class="pub-key" id="pub-key" title="Click to copy">{pub_key}</code>{pub_copy_btn}
++        </div>
++        <div class="header-ids">
++            <div class="header-id"><span class="pub-key-label">Peer ID</span><code class="pub-key" id="peer-id" title="Click to copy">{peer_id}</code>{peer_copy_btn}</div>
++            <div class="header-id"><span class="pub-key-label">Pub key</span><code class="pub-key" id="pub-key" title="Click to copy">{pub_key}</code>{pub_copy_btn}</div>
+         </div>
+         <div class="header-right">
+             <span class="uptime">Up {uptime}</span>
+```
+
+**File**: `crates/core/src/server/home_page/assets/peer.css` (modified, +3/-0)
+```diff
+@@ -222,6 +222,9 @@ details.diag .info-grid {
+   flex: 0 0 auto;
+   width: 170px;
+   height: auto;
++  /* A browser that rounds glyph widths up draws "this peer" a few pixels past
++   * the drawing's edge; the gap beside it has the room. */
++  overflow: visible;
  }
-@@ -320,6 +321,28 @@ const HIDDEN_MS = 60000;
-   );
+ .mini-ring text {
+   font: 15px var(--font-mono);
+```
+
+**File**: `crates/core/src/server/home_page/assets/style.css` (modified, +56/-6)
+```diff
+@@ -154,6 +154,11 @@ body {
+   color: var(--text-primary);
+   line-height: 1.5;
  }
- 
-+// --- 5. A hidden tab whose last refresh failed retries at the visible cadence
-+//        until the outage is confirmed or over, then backs off again. --------
-+{
-+  const { timers, fake, vis, scheduler } = makeWorld({ hidden: true });
-+  scheduler.scheduleRefresh();
-+  await timers.advance(HIDDEN_MS);
-+  vis.confirming = true; // that refresh failed
-+  await fake.settleAll();
-+  check(
-+    timers.delays.at(-1) === VISIBLE_MS,
-+    `confirming: hidden tab retries at ${VISIBLE_MS}ms, got ${timers.delays.at(-1)}`,
-+  );
-+  await timers.advance(VISIBLE_MS);
-+  check(fake.started === 2, 'confirming: the quick retry ran');
-+  vis.confirming = false;
-+  await fake.settleAll();
-+  check(
-+    timers.delays.at(-1) === HIDDEN_MS,
-+    `confirming: hidden cadence resumes, got ${timers.delays.at(-1)}`,
-+  );
++/* Every link without a colour of its own: the browser's default blue is under
++ * 4.5:1 on both grounds. */
++a {
++  color: var(--accent-primary);
 +}
-+
- if (failures > 0) {
-   console.error(`\ncreateRefreshScheduler: ${failures} check(s) FAILED`);
-   process.exit(1);
-```
-
-**File**: `crates/core/src/server/home_page.rs` (modified, +19/-1)
-```diff
-@@ -104,6 +104,11 @@ pub(super) const RABBIT_SVG_PATH: &str = concat!(
- /// Wrap a dashboard HTML page with anti-framing and MIME-sniffing headers so
- /// the local/hosted status UI (including the secret import modal) cannot be
- /// embedded in a cross-origin iframe.
-+///
-+/// `no-store` because the page shows the node's state at one moment, and
-+/// `dashboard.js` takes loading it as proof that the node answered just now.
-+/// Without it, Back shows an old copy from the browser's cache and dates it to
-+/// the moment of going back.
- fn dashboard_html_response(body: String) -> impl IntoResponse {
-     (
-         [
-@@ -119,6 +124,10 @@ fn dashboard_html_response(body: String) -> impl IntoResponse {
-                 axum::http::header::X_CONTENT_TYPE_OPTIONS,
-                 axum::http::HeaderValue::from_static("nosniff"),
-             ),
-+            (
-+                axum::http::header::CACHE_CONTROL,
-+                axum::http::HeaderValue::from_static("no-store"),
-+            ),
-         ],
-         Html(body),
-     )
-@@ -6422,7 +6431,8 @@ mod tests {
-     #[tokio::test]
-     async fn dashboard_html_routes_set_anti_framing_headers() {
-         use axum::http::header::{
--            CONTENT_SECURITY_POLICY, CONTENT_TYPE, X_CONTENT_TYPE_OPTIONS, X_FRAME_OPTIONS,
-+            CACHE_CONTROL, CONTENT_SECURITY_POLICY, CONTENT_TYPE, X_CONTENT_TYPE_OPTIONS,
-+            X_FRAME_OPTIONS,
-         };
- 
-         let responses = [
-@@ -6466,6 +6476,14 @@ mod tests {
-                 Some("nosniff"),
-                 "{route} must set X-Content-Type-Options: nosniff"
-             );
-+            assert_eq!(
-+                resp.headers()
-+                    .get(CACHE_CONTROL)
-+                    .and_then(|v| v.to_str().ok()),
-+                Some("no-store"),
-+                "{route} must not be cached: dashboard.js takes a page load as \
-+                 proof that the node answered"
-+            );
-             let ct = resp
-                 .headers()
-                 .get(CONTENT_TYPE)
-```
-
-**File**: `crates/core/src/server/home_page/assets/dashboard.js` (modified, +170/-9)
-```diff
-@@ -1022,7 +1022,11 @@ function runImport() {
-      can never silently no-op against an already-spent timer id;
-    - hidden tabs poll at HIDDEN_REFRESH_MS, visible tabs at
-      VISIBLE_REFRESH_MS (#3353), and becoming visible refreshes immediately
--     unless a refresh is already running (then it just reschedules). */
-+     unless a refresh is already running (then it just reschedules);
-+   - a hidden tab whose last refresh failed retries at VISIBLE_REFRESH_MS
-+     until the outage is confirmed or over, so that its title and icon change
-+     sooner (browsers may still slow the timers of a long-hidden tab).
-+     createConnectionMonitor limits this to two quick retries per outage. */
- /* refresh-scheduler:BEGIN */
- function createRefreshScheduler(deps) {
-   var VISIBLE_REFRESH_MS = 5000;
-@@ -1037,7 +1041,9 @@ function createRefreshScheduler(deps) {
-   var refreshQueued = false;
- 
-   function currentRefreshInterval() {
--    return deps.isHidden() ? HIDDEN_REFRESH_MS : VISIBLE_REFRESH_MS;
-+    return deps.isHidden() && !deps.isConfirmingOutage()
-+      ? HIDDEN_REFRESH_MS
-+      : VISIBLE_REFRESH_MS;
+ header {
+   display: flex;
+   justify-content: space-between;
+@@ -169,6 +174,20 @@ header {
+   align-items: center;
+   gap: 0.5rem;
+ }
++/* Peer ID and public key. Beside the name on a wide screen, a second row of
++ * their own on a phone; each label stays with its value in both. */
++.header-ids {
++  display: flex;
++  align-items: center;
++  gap: 0.5rem;
++  min-width: 0;
++  margin: 0 auto 0 0.5rem;
++}
++.header-id {
++  display: flex;
++  align-items: center;
++  min-width: 0;
++}
+ .header-right {
+   display: flex;
+   align-items: center;
+@@ -207,6 +226,7 @@ header {
+   text-transform: uppercase;
+   font-family: var(--font-sans);
+   margin-right: 0.3rem;
++  white-space: nowrap;
+ }
+ .pub-key {
+   font-family: var(--font-mono);
+@@ -225,7 +245,11 @@ header {
+ .pub-key:hover {
+   color: var(--accent-light);
+ }
++/* All three copy buttons are at least 24x24 px, the WCAG 2.2 minimum target. */
+ .copy-btn {
++  flex: none;
++  min-width: 24px;
++  min-height: 24px;
+   font-family: var(--font-sans);
+   font-size: 0.7rem;
+   color: var(--text-secondary);
+@@ -372,8 +396,9 @@ main {
+   color: var(--text-secondary);
+   margin-top: 0.5rem;
+ }
++/* Quiet by colour, never by opacity: fading the muted colour takes it under
++ * 4.5:1. */
+ .external-addr.muted {
+-  opacity: 0.6;
+   font-style: italic;
+ }
+ .nat-stat {
+@@ -749,7 +774,7 @@ code {
+   margin-bottom: 0.25rem;
+ }
+ .muted-hint {
+-  opacity: 0.6;
++  color: var(--text-muted);
+   font-style: italic;
+ }
+ /* ── Ring stats metric row ── */
+@@ -1220,11 +1245,12 @@ p:last-child {
+   .header-right {
+     margin-left: auto;
    }
- 
-   function refreshDashboard() {
-@@ -1117,6 +1123,101 @@ function createRefreshScheduler(deps) {
+-  .pub-key-label {
+-    display: none;
++  .header-ids {
++    order: 1;
++    flex: 0 0 100%;
++    margin: 0;
+   }
+   .pub-key {
+-    max-width: 10ch;
+     font-size: 0.65rem;
+   }
+   .copy-btn {
+@@ -1313,6 +1339,22 @@ p:last-child {
+     padding: 0.4rem 0;
+   }
  }
- /* refresh-scheduler:END */
- 
-+/* Decides when the node counts as not answering. Self-contained, with its
-+   dependencies injected, so connection_monitor.test.mjs can extract and drive
-+   it under Node.
-+
-+   One failed refresh means little (a busy node, a laptop waking up, a quick
-+   restart), so the loss is reported on the third in a row. In a visible tab
-+   that is about 15 seconds after a crash and 45 after a hang, or sooner if the
-+   reader keeps switching to the tab, which refreshes it each time. onLost gets the time of the last
-+   answer. It and onRecovered each run once per outage, which is what keeps a
-+   screen reader from hearing the banner again on every retry. */
-+/* connection-monitor:BEGIN */
-+function createConnectionMonitor(deps) {
-+  var FAILURES_BEFORE_LOST = 3;
-+  var failures = 0;
-+  /* The page itself came from the node, so loading it was an answer. */
-+  var lastAnswerAt = deps.now();
-+
-+  return {
-+    failed: function () {
-+      failures += 1;
-+      if (failures === FAILURES_BEFORE_LOST) deps.onLost(lastAnswerAt);
-+    },
-+    answered: function () {
-+      var wasLost = failures >= FAILURES_BEFORE_LOST;
-+      failures = 0;
-+      lastAnswerAt = deps.now();
-+      if (wasLost) deps.onRecovered();
-+    },
-+    isConfirming: function () {
-+      return failures > 0 && failures < FAILURES_BEFORE_LOST;
-+    },
-+  };
-+}
-+/* connection-monitor:END */
-+
-+/* A white cross on a red disc: told apart from the status rabbit by shape, not
-+   only by colour. */
-+var LOST_ICON =
-+  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>" +
-+  "<circle cx='16' cy='16' r='16' fill='%23c62828'/>" +
-+  "<path d='M10 10L22 22M22 10L10 22' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>";
-+
-+/* The "cannot reach the node" banner. Built here rather than in the HTML
-+   templates because every dashboard page (home, routing, peer, contract and
-+   their not-found pages) refreshes itself with this script. It goes in at load,
-+   empty: a screen reader announces text that arrives in a live region it
-+   already knows. So it is never `hidden`, which would remove it from the
-+   accessibility tree; style.css collapses it while it is empty. */
-+function createConnectionBanner() {
-+  var banner = document.createElement('div');
-+  banner.id = 'connection-banner';
-+  banner.className = 'connection-banner';
-+  banner.setAttribute('role', 'alert');
-+  var header = document.querySelector('header');
-+  if (header) header.insertAdjacentElement('afterend', banner);
-+  return banner;
-+}
-+
-+function setTabIcon(href) {
-+  var icon = document.querySelector('link[rel="icon"]');
-+  if (!icon) {
-+    icon = document.createElement('link');
-+    icon.rel = 'icon';
-+    document.head.appendChild(icon);
++/* What a phone's first header row has no room for: the "Local Peer" tag, and,
++ * while an update is on offer, the uptime and (on the narrowest) the logo. With
++ * all of them the row needs about 540 px, and without the uptime 350 px. */
++@media (max-width: 600px) {
++  .header-scope-home {
++    display: none;
 +  }
-+  icon.setAttribute('href', href);
++  header:has(.update-badge:not([hidden])) .uptime {
++    display: none;
++  }
 +}
-+
-+function showNodeLost(banner, lastAnswerAt) {
-+  /* With the date: the page may sit open for days. */
-+  var since = new Date(lastAnswerAt).toLocaleString([], {
-+    month: 'short',
-+    day: 'numeric',
-+    hour: 'numeric',
-+    minute: '2-digit',
-+  });
-+  banner.textContent =
-+    'This page cannot reach the Freenet node. The node last answered ' +
-+    since +
-+    ', and the numbers below are from then. This page will update by itself when the node answers again.';
-+  document.title = '\u26A0 Node not responding';
-+  setTabIcon(LOST_ICON);
-+  /* "Up 23s" sits above the banner, so "the numbers below" does not cover it. */
-+  var uptime = document.querySelector('.uptime');
-+  if (uptime) uptime.textContent = 'Not responding';
++@media (max-width: 360px) {
++  header:has(.update-badge:not([hidden])) .logo {
++    display: none;
++  }
 +}
-+
-+/* The title, icon and uptime come back with the refresh that ended the outage.
-+   Only the home page declares an icon, so elsewhere put back a blank one:
-+   browsers disagree on whether removing th
-```
-
-**File**: `crates/core/src/server/home_page/assets/style.css` (modified, +21/-0)
-```diff
-@@ -452,6 +452,27 @@ main {
-   font-weight: 500;
-   text-align: center;
+ @media (max-width: 400px) {
+   .header-title {
+     font-size: 0.9rem;
+@@ -1380,6 +1422,8 @@ p:last-child {
  }
-+/* "This page cannot reach the Freenet node", from dashboard.js. It sticks to the
-+ * top because the numbers it warns about are further down, and its background
-+ * is opaque because they scroll underneath it. */
-+.connection-banner {
-+  position: sticky;
-+  top: 0;
-+  z-index: 2;
-+  background: color-mix(in srgb, var(--fn-danger) 15%, var(--fn-canvas));
-+  border-bottom: 2px solid
-+    color-mix(in srgb, var(--fn-danger) 50%, var(--fn-canvas));
-+  color: var(--fn-danger);
-+  padding: 0.6rem 1.5rem;
-+  font-size: 0.9rem;
-+  font-weight: 500;
-+  text-align: center;
-+}
-+/* Not `display: none`: see createConnectionBanner in dashboard.js. */
-+.connection-banner:empty {
-+  padding: 0;
-+  border: 0;
-+}
- .attempts {
+ 
+ .copy-btn-inline {
++  min-width: 24px;
++  min-height: 24px;
+   font-family: var(--font-mono);
+   font-size: 0.65rem;
    color: var(--text-muted);
-   font-size: 0.8rem;
+@@ -1426,10 +1470,14 @@ table.sortable thead th.sort-desc::after {
+ }
+ /* ── Copy-to-clipboard contract button ── */
+ .copy-key {
++  min-width: 24px;
++  min-height: 24px;
+   background: none;
+   border: none;
+   padding: 0 0.25rem;
+-  margin-left: 0.35rem;
++  /* The negative margins let the button use the row's padding, so rows do not
++   * grow with it. */
++  margin: -0.25rem 0 -0.25rem 0.35rem;
+   cursor: copy;
+   font: inherit;
+   font-size: 0.85em;
+@@ -2174,6 +2222,8 @@ table.sortable thead th.sort-desc::after {
+   margin: 0;
+ }
+ .telemetry-dismiss-btn {
++  min-width: 24px;
++  min-height: 24px;
+   background: transparent;
+   border: none;
+   color: var(--text-secondary);
 ```
 
-**File**: `crates/core/src/server/package.json` (modified, +1/-1)
+**File**: `crates/core/src/server/home_page/peer_detail.rs` (modified, +53/-0)
 ```diff
-@@ -11,7 +11,7 @@
-     "lint:prettier": "prettier --check \"**/assets/**/*.{js,css,html}\"",
-     "lint:eslint": "eslint \"**/assets/**/*.js\"",
-     "format": "prettier --write \"**/assets/**/*.{js,css,html}\"",
--    "test": "node base58_encode.test.mjs && node dashboard_refresh.test.mjs && node dashboard_tabs.test.mjs && node bandwidth_control.test.mjs && node shell_bridge_notifications.test.mjs && node shell_bridge_geolocation.test.mjs && node shell_bridge_reload.test.mjs && node shell_bridge_permission_ws.test.mjs && node shell_bridge_perm_label.test.mjs && node connecting_recovery.test.mjs && node notify_sw.test.mjs && node update_check.test.mjs && node table_filter.test.mjs && node theme_preference.test.mjs && node shell_bridge_clean_urls.test.mjs && node hosted_bar.test.mjs && node domains_page.test.mjs && node identity_handoff.test.mjs && node hosted_busy_page.test.mjs"
-+    "test": "node base58_encode.test.mjs && node dashboard_refresh.test.mjs && node connection_monitor.test.mjs && node dashboard_tabs.test.mjs && node bandwidth_control.test.mjs && node shell_bridge_notifications.test.mjs && node shell_bridge_geolocation.test.mjs && node shell_bridge_reload.test.mjs && node shell_bridge_permission_ws.test.mjs && node shell_bridge_perm_label.test.mjs && node connecting_recovery.test.mjs && node notify_sw.test.mjs && node update_check.test.mjs && node table_filter.test.mjs && node theme_preference.test.mjs && node shell_bridge_clean_urls.test.mjs && node hosted_bar.test.mjs && node domains_page.test.mjs && node identity_handoff.test.mjs && node hosted_busy_page.test.mjs"
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
-```
-
-**File**: `crates/core/tests/playwright/tests/dashboard-connection.spec.ts` (added, +313/-0)
-```diff
-@@ -0,0 +1,313 @@
-+import { test, expect, type Page, type Route } from "@playwright/test";
+@@ -1643,6 +1643,8 @@ fn mini_ring(own: Option<f64>, peer: Option<f64>) -> String {
+         let close = (own_at.1 - peer_at.1).abs() < 16.0 && (own_at.0 >= cx) == (peer_at.0 >= cx);
+         let own_dy = if close && own_at.1 <= peer_at.1 {
+             -5.0
++        } else if close {
++            16.0
+         } else {
+             4.0
+         };
+@@ -2051,6 +2053,57 @@ mod tests {
+         assert!(!fallback.contains("no specific record in"));
+     }
+ 
++    /// Every pair of positions on a 1/96 grid: both labels lie inside the
++    /// drawing and never on top of each other. Widths are nominal (0.6 em per
++    /// character); a browser that rounds glyph widths up draws slightly wider,
++    /// which `dashboard-readability.spec.ts` covers.
++    #[test]
++    fn mini_ring_labels_fit_and_never_overlap() {
++        const STEPS: u32 = 96;
++        // (left, right, top, bottom) of each label in viewBox units.
++        let boxes = |svg: &str| -> Vec<(f64, f64, f64, f64)> {
++            svg.split("<text ")
++                .skip(1)
++                .map(|t| {
++                    let attr = |name: &str| {
++                        let rest = t.split_once(&format!(r#"{name}=""#)).unwrap().1;
++                        rest.split_once('"').unwrap().0
++                    };
++                    let x: f64 = attr("x").parse().unwrap();
++                    let y: f64 = attr("y").parse().unwrap();
++                    let text = t.split_once('>').unwrap().1.split_once('<').unwrap().0;
++                    let width = 9.0 * text.len() as f64;
++                    let left = match attr("text-anchor") {
++                        "start" => x,
++                        "end" => x - width,
++                        other => panic!("unexpected anchor {other}"),
++                    };
++                    (left, left + width, y - 11.0, y + 4.0)
++                })
++                .collect()
++        };
++        let at = |i: u32| f64::from(i) / f64::from(STEPS);
++        for peer in 0..STEPS {
++            assert_eq!(boxes(&mini_ring(None, Some(at(peer)))).len(), 1);
++            for own in 0..STEPS {
++                let labels = boxes(&mini_ring(Some(at(own)), Some(at(peer))));
++                let pair = format!("you at {}, peer at {}", at(own), at(peer));
++                assert_eq!(labels.len(), 2, "{pair}");
++                for (left, right, top, bottom) in &labels {
++                    assert!(
++                        *left >= 0.0 && *right <= 240.0 && *top >= 0.0 && *bottom <= 100.0,
++                        "label outside the drawing: {pair}"
++                    );
++                }
++                let (a, b) = (labels[0], labels[1]);
++                assert!(
++                    a.1 <= b.0 || b.1 <= a.0 || a.3 <= b.2 || b.3 <= a.2,
++                    "labels overlap: {pair}"
++                );
++            }
++        }
++    }
 +
-+// What the dashboard says when the node stops answering while the page is open.
+     /// A peer with a key but no ring location: routing predicts nothing, and
+     /// the page says why rather than "too few replies".
+     #[test]
+```
+
+**File**: `crates/core/tests/playwright/tests/dashboard-readability.spec.ts` (added, +356/-0)
+```diff
+@@ -0,0 +1,356 @@
++import { readFileSync } from "node:fs";
++import { join } from "node:path";
++import { test, expect, type Page } from "@playwright/test";
++
++// Text contrast, button size, the phone header and the peer page's ring label
++// on the local dashboard and the permission pages.
 +//
-+// It used to say nothing: `fetchAndSwapDashboard` (dashboard.js) wrote a failed
-+// refresh to the console and left the last good state up, so a crashed node
-+// still read "Connected to 55 peers". These run in a browser because the
-+// behaviour is all browser: fetch failures, the tab title and icon, a sticky
-+// banner, and how often a live region changes. The counting rule on its own is
-+// tested in `src/server/connection_monitor.test.mjs`.
++// Why Playwright. Contrast is a property of the painted result: a colour that
++// is fine on its own fell to 3.82:1 because its element set `opacity: 0.6`. A
++// button's size comes from its font, and whether a label is cut off depends on
++// how the engine rounds glyph widths. None of that is visible to a Rust
++// assertion on the markup.
 +//
-+// The node under test is shared by every spec, so it is not stopped. Instead the
-+// page's refresh request is refused, left hanging, or answered by a stand-in
-+// for a proxy whose node is down. The page clock is driven by hand so that the
-+// five-second refreshes do not cost real time.
++// The limits are WCAG 2.2 AA: 4.5:1 for normal text, 24x24 px for targets.
 +
 +const shellUrl = process.env.FREENET_SHELL_URL;
 +const origin = shellUrl ? new URL(shellUrl).origin : undefined;
 +
 +test.skip(
 +  !shellUrl,
-+  "FREENET_SHELL_URL is not set — run via `cargo test --test playwright_shell`",
++  "FREENET_SHELL_URL is not set; run via `cargo test --test playwright_shell`",
 +);
 +
-+type Reply = "answer" | "refuse" | "hang" | "bad gateway" | "login page";
++const THEMES = ["light", "dark"] as const;
 +
-+/// Open `path`, then take over its refresh requests. `replies` is consumed one
-+/// refresh at a time; when it runs out, `link.then` applies.
-+async function openWithLink(page: Page, path = "/", time?: Date) {
-+  const link = { attempts: 0, replies: [] as Reply[], then: "answer" as Reply };
-+  await page.clock.install({ time });
-+  await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
-+  await page.route(
-+    (url) => url.origin === origin && url.pathname === path,
-+    async (route) => {
-+      const reply = link.replies.shift() ?? link.then;
-+      link.attempts++;
-+      if (reply === "refuse") return route.abort("connectionrefused");
-+      if (reply === "hang") return;
-+      if (reply === "bad gateway") {
-+        return route.fulfill({
-+          status: 502,
-+          contentType: "text/html",
-+          body: "<title>502 Bad Gateway</title><main>Bad Gateway</main>",
-+        });
-+      }
-+      if (reply === "login page") {
-+        return route.fulfill({
-+          status: 200,
-+          contentType: "text/html",
-+          body: "<title>Sign in</title><p>Sign in</p>",
-+        });
-+      }
-+      return route.continue();
-+    },
++type Reading = { what: string; ratio: number };
++
++/// Contrast of every visible text element under `root`, as painted: each
++/// ancestor's background and opacity is composited in order. Disabled controls
++/// are left out, as WCAG 1.4.3 does.
++async function contrastReadings(page: Page, root: string): Promise<Reading[]> {
++  return page.evaluate((rootSel) => {
++    type Rgb = [number, number, number];
++    const canvas = document.createElement("canvas");
++    canvas.width = canvas.height = 1;
++    const cx = canvas.getContext("2d", { willReadFrequently: true })!;
++    // Through a canvas, so `color-mix()` results parse in every engine.
++    const parse = (css: string): [Rgb, number] => {
++      cx.clearRect(0, 0, 1, 1);
++      cx.fillStyle = css;
++      cx.fillRect(0, 0, 1, 1);
++      const [r, g, b, a] = cx.getImageData(0, 0, 1, 1).data;
++      return [[r, g, b], a / 255];
++    };
++    const mix = (a: Rgb, b: Rgb, t: number) =>
++      a.map((v, i) => v * (1 - t) + b[i] * t) as Rgb;
++    const luminance = (c: Rgb) => {
++      const [r, g, b] = c.map((v) => {
++        const s = v / 255;
++        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
++      });
++      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
++    };
++    const ratio = (el: Element) => {
++      const chain: Element[] = [];
++      for (let n: Element | null = el; n; n = n.parentElement) chain.unshift(n);
++      const paint = (i: number, backdrop: Rgb, withText: boolean): Rgb => {
++        if (i === chain.length) {
++          if (!withText) return backdrop;
++          const style = getComputedStyle(el);
++          const svg = el.namespaceURI === "http://www.w3.org/2000/svg";
++          const [text, alpha] = parse(svg ? style.fill : style.color);
++          return mix(backdrop, text, alpha);
++        }
++        const style = getComputedStyle(chain[i]);
++        const [bg, alpha] = parse(style.backgroundColor);
++        const inner = paint(i + 1, mix(backdrop, bg, alpha), withText);
++        return mix(backdrop, inner, Number(style.opacity));
++      };
++      const a = luminance(paint(0, [255, 255, 255], true));
++      const b = luminance(paint(0, [255, 255, 255], false));
++      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
++    };
++    return [...document.querySelectorAll(`${rootSel}, ${rootSel} *`)]
++      .filter(
++        (el) =>
++          !el.matches("script, style, option, :disabled, :disabled *") &&
++          el.getClientRects().length > 0 &&
++          [...el.childNodes].some(
++            (n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim(),
++          ),
++      )
++      .map((el) => ({
++        what: `<${el.tagName.toLowerCase()} class="${el.getAttribute("class") ?? ""}"> ${el.textContent!.trim().slice(0, 50)}`,
++        ratio: ratio(el),
++      }));
++  }, root);
++}
++
++async function expectReadable(page: Page, root: string, atLeast: number) {
++  const readings = await contrastReadings(page, root);
++  expect(
++    readings.length,
++    `too little text found under ${root}: this check has stopped covering it`,
++  ).toBeGreaterThanOrEqual(atLeast);
++  expect(
++    readings
++      .filter((r) => r.ratio < 4.5)
++      .map((r) => `${r.ratio.toFixed(2)}:1 ${r.what}`),
++    `text under 4.5:1 in ${root}`,
++  ).toEqual([]);
++}
++
++/// Visible buttons under 24x24 px.
++async function smallButtons(page: Page): Promise<string[]> {
++  return page.evaluate(() =>
++    [...document.querySelectorAll("button")]
++      .map((b) => ({ b, r: b.getBoundingClientRect() }))
++      .filter(({ r }) => r.width > 0 && (r.width < 23.99 || r.height < 23.99))
++      .map(({ b, r }) => `${r.width}x${r.height} ${b.className}`),
 +  );
-+  // Every text the banner has ever shown, however briefly. A screen reader
-+  // announces a live region when it changes, so this is also what it hears.
++}
++
++/// The harness node has no peers and no public address, so it never renders
++/// these hints or a filled contract table. The markup is modelled on what
++/// `cards.rs` and `peer_detail.rs` emit. The update badge is shown too.
++async function addDiagnostics(page: Page) {
 +  await page.evaluate(() => {
-+    const w = window as unknown as { bannerLog: string[] };
-+    w.bannerLog = [];
-+    const banner = document.getElementById("connection-banner");
-+    if (!banner) return;
-+    new MutationObserver(() => {
-+      w.bannerLog.push(banner.textContent ?? "");
-+    }).observe(banner, {
-+      attributes: true,
-+      childList: true,
-+      characterData: true,
-+      subtree: true,
-+    });
-+  });
-+  return link;
++    document.getEl
+```
+
+---
+
+### Incident Patch 2: `ccbb51bc` (2026-12-24)
+**Commit Message**: fix: limit chunked client requests by bytes (#6936)
+
+**File**: `.claude/rules/code-style.md` (modified, +3/-1)
+```diff
+@@ -358,7 +358,9 @@ Request state that lives only in the HTTP handlers under
+ `crates/core/src/server/client_api/` (the native app grant requests in
+ `app_grants.rs`, and the delegate permission prompts in
+ `contract/user_input.rs` they mirror) and `crates/core/src/server/custom_domains/`
+-(its DNS caches and certificate budget, which only HTTP requests drive) may read
++(its DNS caches and certificate budget, which only HTTP requests drive), and the
++WebSocket connection state in `crates/core/src/client_events/websocket.rs` and
++`chunk_reassembly.rs`, may read
+ `tokio::time::Instant` directly instead of `TimeSource`. The simulation harness does not drive these routes,
+ and tokio's clock is what their tests pause and advance
+ (`#[tokio::test(start_paused = true)]`, `tokio::time::advance`), so they stay
+```
+
+**File**: `crates/core/src/client_events.rs` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ //! Clients events related logic and type definitions. For example, receival of client events from applications throught the HTTP API.
+ 
+ // pub(crate) mod admin_endpoints; // TODO: Add axum dependencies
++#[cfg(feature = "websocket")]
++pub(crate) mod chunk_reassembly;
+ pub(crate) mod client_put_admission;
+ pub(crate) mod combinator;
+ pub(crate) mod error;
+```
+
+**File**: `crates/core/src/client_events/chunk_reassembly.rs` (added, +588/-0)
+```diff
+@@ -0,0 +1,588 @@
++//! Reassembly of chunked client requests, bounded by bytes.
++//!
++//! A client sends a request over 512 KiB as a series of
++//! `ClientRequest::StreamChunk` messages. The stdlib [`ReassemblyBuffer`] puts
++//! them back together and limits the number of streams and chunks.
++//! [`BoundedReassembly`] wraps it and adds:
++//!
++//! * a byte limit per connection, per hosted user (over all their connections)
++//!   and per node, all charged before a chunk is stored;
++//! * expiry that does not depend on the client sending anything: the connection
++//!   loop calls [`BoundedReassembly::expire`] on every ping tick.
++//!
++//! Chunks are transport framing and do not count as operations for the per-user
++//! rate limit (`user_op_rate_limit`), so these limits are what bounds them.
++//!
++//! # When a limit is reached
++//!
++//! The chunk is refused and the stream it belongs to is dropped, since it can no
++//! longer complete. The client gets one error; the rest of that stream's chunks
++//! are ignored. The same happens to a stream that takes longer than
++//! [`STREAM_TTL`]. Requests small enough to need no chunking are unaffected.
++//!
++//! Nothing a client sends renews a stream, so held bytes always come free, but a
++//! client may start another upload as soon as they do. One user is therefore
++//! limited to half of the node's budget (or one largest upload, where half is
++//! less than that), which leaves the rest to others.
++//!
++//! Expiry runs when a chunk arrives and on every ping tick. While the connection
++//! loop is busy sending a response it runs late; the bytes stay charged until
++//! then, so the limits hold regardless.
++//!
++//! # What is not counted
++//!
++//! Only bytes waiting for the rest of their stream. A single WebSocket message
++//! being received or decoded, and the copy made when a stream completes, are
++//! bounded by [`WEBSOCKET_MAX_MESSAGE_SIZE`] per connection as for any request.
++
++use std::collections::{HashMap, VecDeque};
++use std::sync::Arc;
++use std::time::Duration;
++
++use bytes::Bytes;
++use freenet_stdlib::client_api::streaming::{
++    CHUNK_SIZE, MAX_CONCURRENT_STREAMS, MAX_TOTAL_CHUNKS, ReassemblyBuffer, StreamError,
++};
++use parking_lot::Mutex;
++// Connection state of the client API, which the simulation does not drive; its
++// tests pause and advance tokio's clock.
++use tokio::time::Instant;
++
++use super::WEBSOCKET_MAX_MESSAGE_SIZE;
++use crate::wasm_runtime::UserId;
++
++/// Bytes of unfinished chunked requests one connection may hold: as much as the
++/// largest request accepted in a single message, so chunking cannot carry a
++/// larger request than that either. The stdlib clients refuse to send more than
++/// 64 MiB in chunks and send one request's chunks before the next one's.
++const PER_CONNECTION_BYTES: usize = WEBSOCKET_MAX_MESSAGE_SIZE;
++
++/// The largest request the stdlib clients send in chunks: 64 MiB.
++const LARGEST_UPLOAD_BYTES: usize = MAX_TOTAL_CHUNKS as usize * CHUNK_SIZE;
++
++/// Most bytes of unfinished chunked requests one hosted user may hold over all
++/// their connections, however large the node's budget: room for the largest
++/// upload from several tabs at once.
++const PER_USER_MAX_BYTES: usize = 2 * PER_CONNECTION_BYTES;
++
++/// Share of the node's memory limit that unfinished chunked requests of all
++/// connections together may use, as a divisor: one eighth, the share hosted
++/// contracts get by default (`DEFAULT_RESIDENT_OVERHEAD_MEM_SHARE`).
++const NODE_MEMORY_DIVISOR: usize = 8;
++
++/// Most the node-wide budget grows to on a large host: 2 GiB, or 32 of the
++/// largest uploads in progress at once.
++const CHUNK_REASSEMBLY_MAX_BYTES: usize = 32 * LARGEST_UPLOAD_BYTES;
++
++/// How long a stream may take to complete, counted from its first chunk. Equal
++/// to the stdlib buffer's own (private) limit, which it applies only when a
++/// chunk arrives. If the stdlib drops a stream a moment before this module
++/// does, its bytes stay charged until the next [`BoundedReassembly::expire`].
++/// A largest upload therefore needs about 9 Mbit/s, as it did before.
++pub(super) const STREAM_TTL: Duration = Duration::from_secs(60);
++
++/// Bytes held per node and per hosted user. One per node, shared by all its
++/// client connections; not process-global, so nodes sharing a process do not
++/// share limits.
++#[derive(Clone)]
++pub(super) struct ReassemblyBudget(Arc<Inner>);
++
++struct Inner {
++    node_limit: usize,
++    user_limit: usize,
++    held: Mutex<Held>,
 +}
 +
-+type Link = Awaited<ReturnType<typeof openWithLink>>;
-+
-+const bannerLog = (page: Page) =>
-+  page.evaluate(() => (window as unknown as { bannerLog: string[] }).bannerLog);
-+
-+/// Let page time run until `n` refreshes in total have been sent.
-+async function untilAttempts(page: Page, link: Link, n: number) {
-+  await expect
-+    .poll(
-+      async () => {
-+        await page.clock.runFor(1000);
-+        return link.attempts;
-+      },
-+      { intervals: [50] },
-+    )
-+    .toBeGreaterThanOrEqual(n);
++/// One lock for both totals, not a `DashMap` of users, because a charge has to
++/// check and change the two together. It is held for a few additions.
++#[derive(Default)]
++struct Held {
++    node: usize,
++    /// Only users holding at least one byte have an entry, so `node_limit`
++    /// bounds the map too.
++    users: HashMap<UserId, usize>,
 +}
 +
-+/// Let page time run until the banner shows.
-+async function untilBanner(page: Page) {
-+  await expect
-+    .poll(
-+      async () => {
-+        await page.clock.runFor(1000);
-+        return page.locator("#connection-banner").isVisible();
-+      },
-+      { intervals: [50] },
-+    )
-+    .toBe(true);
++impl ReassemblyBudget {
++    /// The budget for a node on this host.
++    pub(super) fn for_host() -> Self {
++        let node_limit =
++            
+```
+
+**File**: `crates/core/src/client_events/websocket.rs` (modified, +158/-23)
+```diff
+@@ -444,6 +444,7 @@ use crate::{
+     },
+ };
+ 
++use super::chunk_reassembly::{BoundedReassembly, ReassemblyBudget};
+ use super::{ClientError, ClientEventsProxy, ClientId, ConnectionScope, HostResult, OpenRequest};
+ use crate::client_events::user_op_rate_limit::UserOpRateLimiter;
+ use crate::contract::delegate_capabilities::is_extension_origin;
+@@ -771,8 +772,10 @@ fn is_client_disconnect_error(error: &anyhow::Error) -> bool {
+     false
+ }
+ 
++/// What every client connection shares: the queue to the node, and the node's
++/// budget for unfinished chunked requests.
+ #[derive(Clone)]
+-struct WebSocketRequest(mpsc::Sender<ClientConnection>);
++struct WebSocketRequest(mpsc::Sender<ClientConnection>, ReassemblyBudget);
+ 
+ impl std::ops::Deref for WebSocketRequest {
+     type Target = mpsc::Sender<ClientConnection>;
+@@ -841,7 +844,7 @@ impl WebSocketProxy {
+     ) -> (Self, Router) {
+         let (proxy_request_sender, proxy_server_request) = mpsc::channel(PARALLELISM);
+ 
+-        let ws_request = WebSocketRequest(proxy_request_sender);
++        let ws_request = WebSocketRequest(proxy_request_sender, ReassemblyBudget::for_host());
+ 
+         // Each version route gets its own Extension<ApiVersion> via a nested router,
+         // eliminating the need for per-version wrapper functions.
+@@ -2082,12 +2085,14 @@ async fn websocket_interface(
+     // task alone (no lock) and polled event-driven from the select! below.
+     let mut listeners = SubscriptionListeners::default();
+ 
+-    // ReassemblyBuffer evicts incomplete streams after STREAM_TTL (60s) via
+-    // evict_stale(), called on every receive_chunk(). Concurrent streams are
+-    // capped at MAX_CONCURRENT_STREAMS (8).
++    // Bounded in bytes and in time; the ping tick below expires what the client
++    // leaves unfinished.
+     let mut conn_state = ConnectionState {
+         encoding_protoc,
+-        reassembly: freenet_stdlib::client_api::streaming::ReassemblyBuffer::new(),
++        reassembly: BoundedReassembly::new(
++            request_sender.1.clone(),
++            user_context.as_ref().map(|ctx| *ctx.user_id()),
++        ),
+         next_stream_id: 0,
+         blocked_node_queries_logged: false,
+     };
+@@ -2402,6 +2407,8 @@ async fn websocket_interface(
+             // answering them (#5922). Checked here rather than in a timer
+             // branch of its own, which would add wake-ups (#5795).
+             _ = ping_interval.tick() => {
++                // Here because an idle client sends no chunk that would do it.
++                conn_state.reassembly.expire();
+                 if client_ignored_pings(&mut client_stream, unanswered_ping) {
+                     tracing::info!(
+                         %client_id,
+@@ -2833,7 +2840,7 @@ impl futures::Stream for SubscriptionListener {
+ 
+ struct ConnectionState {
+     encoding_protoc: EncodingProtocol,
+-    reassembly: freenet_stdlib::client_api::streaming::ReassemblyBuffer,
++    reassembly: BoundedReassembly,
+     next_stream_id: u32,
+     blocked_node_queries_logged: bool,
+ }
+@@ -2875,7 +2882,7 @@ fn extract_stream_content(
+ ///   proxy allowlist (P4), not here.
+ ///
+ /// Everything else — `Authenticate`, `Disconnect`, `Close`, `StreamChunk`
+-/// (control / reassembly, already bounded per-connection by the stdlib) — does
++/// (control / reassembly, bounded in bytes by `chunk_reassembly`) — does
+ /// not count, so a client can always authenticate and disconnect even while
+ /// throttled.
+ /// Stamp a hosted user's durable last-activity marker (#4561, P5 of #4381,
+@@ -3022,13 +3029,9 @@ async fn process_client_request(
+     // (>512 KiB), and the server always reassembles them. Both directions
+     // (client→server and server→client) chunk transparently above the threshold.
+     //
+-    // TODO(#4561): StreamChunk reassembly runs BEFORE the per-user op rate limit
+-    // below, and StreamChunk is intentionally NOT counted as an op (it's
+-    // transport framing, not a request). Reassembly is bounded per connection by
+-    // the stdlib (MAX_CONCURRENT_STREAMS = 8, STREAM_TTL eviction) but there is
+-    // no per-chunk BYTE cap, so a hosted user could stream many large chunks to
+-    // pressure memory without ever completing a rate-limited request. Bounding
+-    // chunk bytes per user is follow-up hardening, tracked under #4561 P5.
++    // Chunks are transport framing, not operations, so they are not counted by
++    // the per-user op rate limit below. `chunk_reassembly` limits the bytes
++    // they may hold per connection, per hosted user and per node.
+     let req = if let ClientRequest::StreamChunk {
+         stream_id,
+         index,
+@@ -4755,7 +4758,10 @@ mod tests {
+ 
+         let app = Router::new()
+             .route("/ws", get(ws_handler))
+-            .layer(Extension(WebSocketRequest(req_tx)));
++            .layer(Extension(WebSocketRequest(
++                req_tx,
++                ReassemblyBudget::for_host(),
++            )));
+         let listener = tokio::net::TcpListener::bind(("
+```
+
+**File**: `crates/core/src/contract/executor.rs` (modified, +26/-0)
+```diff
+@@ -3286,6 +3286,32 @@ mod tests {
+                 "OUTBOUND_PAYLOAD_FALLBACK_TOTAL_RAM_BYTES",
+                 "RAM fallback for outbound_payload_budget_for",
+             ),
++            // Chunked client requests still arriving. Transfer memory like the
++            // outbound budget above: normally near zero, and dropped when a
++            // request has taken `STREAM_TTL`. Not a cache, but its limit is
++            // checked beside the summed budgets in
++            // `declared_caches_plus_hosting_budget_leave_room_for_the_runtime`.
++            (
++                "chunk_reassembly_budget_for",
++                "node-wide bound on unfinished chunked client requests; transfer \
++                 memory, not a cache (see comment)",
++            ),
++            (
++                "CHUNK_REASSEMBLY_MAX_BYTES",
++                "clamp inside chunk_reassembly_budget_for",
++            ),
++            (
++                "PER_CONNECTION_BYTES",
++                "floor of, and one connection's limit within, chunk_reassembly_budget_for",
++            ),
++            (
++                "PER_USER_MAX_BYTES",
++                "one hosted user's limit within chunk_reassembly_budget_for",
++            ),
++            (
++                "LARGEST_UPLOAD_BYTES",
++                "floor of one hosted user's limit within chunk_reassembly_budget_for",
++            ),
+             // Functions.
+             ("disk_budget_for", "DISK, not resident memory"),
+             (
+```
+
+**File**: `crates/core/src/ring/hosting/cache.rs` (modified, +14/-0)
+```diff
+@@ -2778,6 +2778,20 @@ mod tests {
+                     "{label} with {pool_size} workers: caches {caches} + hosting {hosting} \
+                      + QUIC transport {transport} must stay within 75% of {limit}"
+                 );
++                // Short-lived, so outside the 75%, but a node full of client
++                // uploads must still have room to run.
++                #[cfg(feature = "websocket")]
++                {
++                    let uploads =
++                        crate::client_events::chunk_reassembly::chunk_reassembly_budget_for(
++                            limit as usize,
++                        ) as u64;
++                    assert!(
++                        caches + hosting + transport + uploads <= limit / 8 * 7,
++                        "{label} with {pool_size} workers: unfinished chunked requests \
++                         ({uploads}) must leave an eighth of {limit} free"
++                    );
++                }
+             }
+         }
+     }
+```
+
+---
+
+### Incident Patch 3: `0d112382` (2026-12-24)
+**Commit Message**: feat(service): add OpenRC support for non-systemd Linux (#6933)
+
+**File**: `.claude/rules/deployment.md` (modified, +5/-4)
+```diff
+@@ -34,12 +34,13 @@ WHY: systemd counts unknown exit codes as failures. After N rapid restarts
+ 
+ The other supervisors carry the same exit-code contract in shell and must be
+ updated with the unit: the runit `finish` script
+-(crates/core/src/bin/commands/service/runit.rs), the macOS launchd wrapper
+-(service/macos.rs), and nix/freenet-node.sh.
++(crates/core/src/bin/commands/service/runit.rs), the OpenRC supervisor script
++(service/openrc.rs), the macOS launchd wrapper (service/macos.rs), and
++nix/freenet-node.sh.
+ 
+ One deliberate difference: on exit 47 the systemd unit and the other wrappers
+-never run `freenet update`, but the runit `finish` script (at its give-up cap)
+-and install.sh's hand-run loop (at once) run it once before giving up, with
++never run `freenet update`, but the runit `finish` script and the OpenRC
++supervisor script (at their give-up cap) and install.sh's hand-run loop (at once) run it once before giving up, with
+ FREENET_POST_STOP_EXIT_CODE set but empty, because a release can cause a 47
+ itself (#6842). See `auto_update::EXIT_CODE_PORT_IN_USE`.
+ ```
+```
+
+**File**: `.github/workflows/install-e2e-linux.yml` (modified, +34/-7)
+```diff
+@@ -5,7 +5,7 @@ name: Install E2E (Linux without systemd)
+ # container, driven by scripts/install-e2e-linux.sh (read its header for what
+ # each run checks). It installs real releases, runs the supervisor the
+ # installer points to, crashes the node to exercise the update path, holds the
+-# client API port to check the exit 47 handling (runit backs off without
++# client API port to check the exit 47 handling (the services back off without
+ # updating; the hand-run loop checks for a release once, then stops), and
+ # uninstalls (#5125).
+ #
+@@ -16,15 +16,13 @@ name: Install E2E (Linux without systemd)
+ # PRs that change the installer or the Linux service code. Not a required
+ # check (a path-filtered required check never reports on other PRs, #5451).
+ #
+-# The Void job installs the runit service with a freenet binary built from
+-# this checkout, so a PR that changes the service code tests its own code.
++# The Void and Alpine jobs install the runit and OpenRC services with a freenet
++# binary built from this checkout, so a PR that changes the service code tests
++# its own code. Alpine has no glibc and gets a static musl build.
+ #
+ # One job does need systemd, the runner's own: service-disable-systemd-e2e runs
+ # `freenet service disable --system` against a system service. It is here to
+ # share the built binary and the path filter.
+-#
+-# When OpenRC service support lands (#5125 phase 2), the Alpine job should run
+-# the service instead of the hand-run loop.
+ 
+ on:
+   schedule:
+@@ -52,6 +50,7 @@ on:
+       - "crates/core/src/bin/commands/service.rs"
+       - "crates/core/src/bin/commands/service/disable_marker.rs"
+       - "crates/core/src/bin/commands/service/linux.rs"
++      - "crates/core/src/bin/commands/service/openrc.rs"
+       - "crates/core/src/bin/commands/service/purge.rs"
+       - "crates/core/src/bin/commands/service/runit.rs"
+       - "crates/core/src/bin/commands/uninstall.rs"
+@@ -105,6 +104,34 @@ jobs:
+           FREENET_E2E_BINARY: ${{ runner.temp }}/freenet-bin/freenet
+         run: scripts/install-e2e-linux.sh void
+ 
++  openrc-install-e2e:
++    name: install.sh on alpine (OpenRC)
++    runs-on: ubuntu-latest
++    timeout-minutes: 60
++    env:
++      # As in cross-compile.yml.
++      CFLAGS_x86_64_unknown_linux_musl: -march=x86-64 -mtune=generic
++      CXXFLAGS_x86_64_unknown_linux_musl: -march=x86-64 -mtune=generic
++    steps:
++      - uses: actions/checkout@v7
++      - uses: dtolnay/rust-toolchain@stable
++        with:
++          targets: x86_64-unknown-linux-musl
++      - uses: Swatinem/rust-cache@v2
++        with:
++          save-if: ${{ github.ref == 'refs/heads/main' }}
++      - name: Install musl toolchain
++        run: sudo apt-get update && sudo apt-get install -y musl-tools musl-dev
++      - name: Build a static freenet bin
++        run: cargo build --locked --target x86_64-unknown-linux-musl -p freenet --bin freenet
++      - name: Run install.sh end to end
++        env:
++          GITHUB_TOKEN: ${{ github.token }}
++          FREENET_E2E_NEW_VERSION: ${{ inputs.new_version }}
++          FREENET_E2E_OLD_VERSION: ${{ inputs.old_version }}
++          FREENET_E2E_BINARY: target/x86_64-unknown-linux-musl/debug/freenet
++        run: scripts/install-e2e-linux.sh alpine
++
+   service-disable-systemd-e2e:
+     name: service disable --system (systemd)
+     needs: build-freenet
+@@ -132,7 +159,7 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        distro: [alpine, devuan]
++        distro: [devuan]
+     steps:
+       - uses: actions/checkout@v7
+       - name: Run install.sh end to end
+```
+
+**File**: `crates/core/src/bin/commands/auto_update.rs` (modified, +3/-2)
+```diff
+@@ -98,8 +98,9 @@ pub const EXIT_CODE_UPDATE_TASK_ENDED: i32 = 46;
+ ///   `pkill` / `kill_stale_freenet_processes` or `freenet update` on 47; they
+ ///   back off with a message pointing at the conflicting non-Freenet program.
+ /// - The Nix and Docker wrappers skip `freenet update` and exit 47.
+-/// - The runit `finish` script (service/runit.rs) and install.sh's hand-run
+-///   loop are the exception: before they give up on 47 (runit at its
++/// - The runit `finish` script (service/runit.rs), the OpenRC supervisor
++///   script (service/openrc.rs) and install.sh's hand-run loop are the
++///   exception: before they give up on 47 (runit and OpenRC at their
+ ///   failure cap, the loop at once) they run `freenet update` once with
+ ///   `FREENET_POST_STOP_EXIT_CODE` set but empty, and restart only if it
+ ///   installed a release. A release
+```
+
+**File**: `crates/core/src/bin/commands/report.rs` (modified, +3/-3)
+```diff
+@@ -797,11 +797,11 @@ fn sanitize_report(report: &mut DiagnosticReport, homes: &[String], logins: &[St
+ }
+ 
+ /// The login names this process runs under, from the environment
+-/// (`USER`, `USERNAME`, `LOGNAME`, and `SUDO_USER` for a report run under
+-/// sudo). The profile folder can differ from the login (`bob.CORP`, a
++/// (`USER`, `USERNAME`, `LOGNAME`, and `SUDO_USER` or `DOAS_USER` for a report
++/// run under sudo or doas). The profile folder can differ from the login (`bob.CORP`, a
+ /// Microsoft account's `bobsm`), so the home alone does not name the user.
+ fn login_names() -> Vec<String> {
+-    ["USER", "USERNAME", "LOGNAME", "SUDO_USER"]
++    ["USER", "USERNAME", "LOGNAME", "SUDO_USER", "DOAS_USER"]
+         .iter()
+         .filter_map(|var| std::env::var(var).ok())
+         .filter(|name| !name.is_empty())
+```
+
+**File**: `crates/core/src/bin/commands/service.rs` (modified, +5/-1)
+```diff
+@@ -2,7 +2,8 @@
+ //!
+ //! Supports:
+ //! - Linux: systemd user service (default) or system-wide service (--system),
+-//!   or a runit service where runit, not systemd, runs the host (#5125)
++//!   or a runit or OpenRC service where one of those, not systemd, runs the
++//!   host (#5125)
+ //! - macOS: launchd user agent
+ //!
+ //! # Module layout
+@@ -18,6 +19,7 @@
+ //! - `purge` – data purge, doctor, process-reaping
+ //! - `linux` – Linux/systemd service management
+ //! - `runit` – Linux/runit service management (Void Linux and others)
++//! - `openrc` – Linux/OpenRC service management (Alpine, Gentoo and others)
+ //! - `macos` – macOS/launchd service management
+ //! - `windows` – Windows registry/task service management
+ 
+@@ -27,6 +29,8 @@ mod launch_at_login;
+ mod linux;
+ mod log_utils;
+ mod macos;
++#[cfg(target_os = "linux")]
++mod openrc;
+ mod purge;
+ #[cfg(target_os = "linux")]
+ mod runit;
+```
+
+**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +194/-32)
+```diff
+@@ -1007,30 +1007,32 @@ pub(super) fn home_dir_for_user(username: &str) -> std::path::PathBuf {
+ }
+ 
+ /// Resolve whether to use system or user mode.
+-/// If `--system` is passed, use system mode. An installed runit service is
+-/// always system-wide (#5125). Otherwise auto-detect based on which service
++/// If `--system` is passed, use system mode. An installed runit or OpenRC
++/// service is always system-wide (#5125). Otherwise auto-detect based on which service
+ /// file exists, defaulting to user mode.
+ #[cfg(target_os = "linux")]
+ pub(crate) fn use_system_mode(system_flag: bool) -> bool {
+     system_mode_from(
+         system_flag,
+-        runit_host().is_some_and(|layout| layout.installed()),
++        runit_host().is_some_and(|layout| layout.installed())
++            || openrc_host().is_some_and(|layout| layout.installed()),
+         has_system_service(),
+         has_user_service(),
+     )
+ }
+ 
+-/// [`use_system_mode`]'s decision. Only an installed runit service counts: a
+-/// runit host without one (a node run by hand) keeps the per-user cleanup.
++/// [`use_system_mode`]'s decision. Only an installed runit or OpenRC service
++/// counts: such a host without one (a node run by hand) keeps the per-user
++/// cleanup.
+ #[cfg(target_os = "linux")]
+ fn system_mode_from(
+     system_flag: bool,
+-    runit_service: bool,
++    non_systemd_service: bool,
+     has_system_unit: bool,
+     has_user_unit: bool,
+ ) -> bool {
+     // Auto-detect: if only system service exists, use system mode
+-    system_flag || runit_service || (has_system_unit && !has_user_unit)
++    system_flag || non_systemd_service || (has_system_unit && !has_user_unit)
+ }
+ 
+ /// Run a systemctl command, using --user or not based on system mode.
+@@ -1093,12 +1095,22 @@ fn runit_host() -> Option<super::runit::RunitLayout> {
+     super::runit::host_layout(Path::new("/"))
+ }
+ 
++/// The OpenRC layout when OpenRC, not systemd or runit, runs this host (#5125).
++#[cfg(target_os = "linux")]
++fn openrc_host() -> Option<super::openrc::OpenrcLayout> {
++    super::openrc::host_layout(Path::new("/"))
 +}
 +
-+const iconHref = (page: Page) =>
-+  page.evaluate(
-+    () => document.querySelector('link[rel="icon"]')?.getAttribute("href"),
-+  );
+ #[cfg(target_os = "linux")]
+ pub(super) fn install_service(system: bool, no_linger: bool) -> Result<()> {
+     if let Some(layout) = runit_host() {
+         // runit has only system-wide services, so `--system` is implied.
+         return super::runit::install(&layout);
+     }
++    if let Some(layout) = openrc_host() {
++        // Freenet supports only system-wide OpenRC services.
++        return super::openrc::install(&layout);
++    }
+     if system {
+         // A system service runs at boot independent of any login session, so
+         // lingering does not apply to it; `no_linger` is ignored here.
+@@ -1360,22 +1372,29 @@ pub(super) fn system_service_start_command(exe_path: &Path) -> String {
+     system_service_command(exe_path, "start")
+ }
+ 
++/// The user who ran this command: under sudo or doas, `USER` is root.
++#[cfg(target_os = "linux")]
++fn invoking_username(var: impl Fn(&str) -> Option<String>) -> Option<String> {
++    sudo_or_doas_user(&var).or_else(|| ["USER", "LOGNAME"].into_iter().find_map(&var))
++}
 +
-+test.describe("dashboard when the node stops answering", () => {
-+  test("says so, once, in the page and in the tab, and recovers by itself", async ({
-+    page,
-+  }) => {
-+    const link = await openWithLink(page);
-+    const banner = page.locator("#connection-banner");
-+    // Takes no space, but is already a live region a screen reader can know.
-+    await expect(banner).toBeHidden();
-+    await expect(page.getByRole("alert").and(banner)).toHaveCount(1);
-+    const title = await page.title();
-+    const icon = await iconHref(page);
-+    await expect(page.locator(".uptime")).toHaveText(/^Up /);
++#[cfg(target_os = "linux")]
++fn sudo_or_doas_user(var: impl Fn(&str) -> Option<String>) -> Option<String> {
++    ["SUDO_USER", "DOAS_USER"].into_iter().find_map(var)
++}
 +
-+    link.then = "refuse";
-+    await untilBanner(page);
-+    expect(link.attempts).toBe(3);
+ /// The non-root account a system-wide service runs as, resolved for
+-/// `freenet service install --system`: `SUDO_USER` (the user who ran sudo),
+-/// else `USER` / `LOGNAME`. Returns `(username, uid, gid, home_dir)` and fails
+-/// closed if the account does not exist or is UID 0. Shared by the systemd unit
+-/// and the runit service (#5125) so both run the node as the same account.
++/// `freenet service install --system`: `SUDO_USER` or `DOAS_USER` (the user who
++/// ran sudo or doas, Alpine's usual one), else `USER` / `LOGNAME`. Returns
++/// `(username, uid, gid, home_dir)` and fails closed if the account does not
++/// exist or is UID 0. Shared by the systemd unit and the runit and OpenRC
++/// services (#5125) so all run the node as the same account.
+ #[cfg(target_os = "linux")]
+ pub(super) fn resolve_system_service_account() -> Result<(String, u32, u32, std::path::PathBuf)> {
+-    // Get the user to run the service as.
+-    // When running with sudo, SUDO_USER has the original (non-root) user.
+-    let username = std::env::var("SUDO_USER")
+-        .or_else(|_| std::env::var("USER"))
+-        .or_else(|_| std::env::var("LOGNAME"))
+-        .context(
+-            "Could not determine username. Set the USER environment variable \
+-             or run with sudo (which sets SUDO_USER).",
+-        )?;
++    let username = invoking_username(|name| std::env::var(name).ok()).context(
++        "Could not determine username. Set the USER environment variable \
++         or run with sudo or doas (which set SUDO_USER or DOAS_USER).",
++    )?;
+ 
+     validate_service_username(&username)?;
+ 
+@@ -2094,6 +2113,9 @@ fn stop_and_remove_service(system: bool) -> Result<bool> {
+     if let
+```
+
+**File**: `crates/core/src/bin/freenet.rs` (modified, +2/-2)
+```diff
+@@ -78,8 +78,8 @@ enum Command {
+     /// ask for an update, and something else has to apply it. That something is
+     /// a supervisor which catches exit code 42, runs `freenet update`, and
+     /// restarts the node. `freenet service install` sets one up: a systemd unit
+-    /// on Linux (a runit service where runit runs the host), a launchd wrapper
+-    /// on macOS, the tray wrapper on Windows.
++    /// on Linux (a runit or OpenRC service where one of those runs the host), a
++    /// launchd wrapper on macOS, the tray wrapper on Windows.
+     ///
+     /// A bare `freenet network` run has no supervisor, so it spots an update,
+     /// exits, and is never restarted, leaving it on its current version. To keep
+```
+
+**File**: `scripts/install-e2e-linux.sh` (modified, +197/-15)
+```diff
+@@ -12,37 +12,39 @@
+ #   - the installer prints no raw errors (systemctl failures, `os error`,
+ #     `Caused by:`) and explains the missing systemd for the detected init;
+ #   - the node runs under the supervisor the installer points to: the runit
+-#     service on Void, the printed hand-run loop on Alpine (OpenRC) and Devuan
+-#     (sysvinit);
++#     service on Void, the OpenRC service on Alpine, the printed hand-run loop
++#     on Devuan (sysvinit);
+ #   - the update path: a manual `freenet update`, and a crashed node that the
+ #     supervisor updates to the LATEST release and restarts;
+-#   - exit 47 (a non-Freenet program holds the client API port): the runit
+-#     service backs off without updating (below its give-up cap, where it
++#   - exit 47 (a non-Freenet program holds the client API port): the runit or
++#     OpenRC service backs off without updating (below its give-up cap, where it
+ #     checks once for a release; the run does not reach the cap); the
+ #     hand-run loop checks once for a newer release (#6889) and, with the
+ #     latest already installed, stops;
+-#   - on Void, `sudo freenet service disable --system` keeps the node off and
++#   - on Void and Alpine, `sudo freenet service disable --system` keeps the node off and
+ #     `enable` brings it back: the marker is in the service account's config
+ #     directory and belongs to it, not to root;
+ #   - uninstalling with the command the installer prints.
+ #
+ # Inside the container runit is a runsvdir scanning /var/service (not runit as
+-# PID 1), OpenRC is marked by /run/openrc, Devuan by its /etc/inittab. That is
++# PID 1), OpenRC is marked by /run/openrc and driven by its real rc-service and
++# supervise-daemon, Devuan by its /etc/inittab. That is
+ # what install.sh and `freenet service install` detect on a booted host.
+ #
+ # Environment:
+ #   FREENET_E2E_NEW_VERSION, FREENET_E2E_OLD_VERSION  versions without `v`;
+ #       default: the latest release and the one before (GitHub API).
+ #   FREENET_E2E_INSTALL_SH  installer to test (default: scripts/install.sh).
+ #   FREENET_E2E_BINARY      a freenet binary built from this checkout. On Void
+-#       it replaces the installed latest release before the runit service is
+-#       installed, so the service code under test writes the service. Needed
+-#       until a release carries runit support (#6865 shipped after v0.2.179).
++#       and Alpine it replaces the installed latest release before the service
++#       is installed, so the service code under test writes the service. Needed
++#       until a release carries runit (#6865 shipped after v0.2.179) or OpenRC
++#       support. Alpine has no glibc, so it needs a static musl build.
+ #   FREENET_E2E_KEEP=1      keep the container for debugging.
+ #   GITHUB_TOKEN            optional, for the release API.
+ #
+ # Known gaps are reported as `::warning::` lines and do not fail the run:
+-#   - `freenet update` does not restart a runit node (it only knows systemd
++#   - `freenet update` does not restart a runit or OpenRC node (it only knows systemd
+ #     and launchd), so the old version keeps running until a restart.
+ set -euo pipefail
+ 
+@@ -160,7 +162,11 @@ host_main() {
+     }
+     trap cleanup EXIT
+     echo "Testing install.sh on $distro ($image): old=$FREENET_E2E_OLD_VERSION new=$FREENET_E2E_NEW_VERSION"
+-    docker run -d --name "$name" -v "$work:/e2e:ro" "$image" sleep infinity >/dev/null
++    # supervise-daemon detaches, and stopping it waits until PID 1 has reaped
++    # it, which `sleep` never does; --init runs an init that does.
++    run_flags=()
++    if [ "$distro" = alpine ]; then run_flags=(--init); fi
++    docker run -d "${run_flags[@]}" --name "$name" -v "$work:/e2e:ro" "$image" sleep infinity >/dev/null
+     docker exec "$name" sh -c "$PREPARE" prepare "$distro" "$E2E_USER"
+     if [ "$distro" = void ]; then
+         # runit's process supervisor, as stage 2 of runit-init starts it.
+@@ -278,7 +284,7 @@ diag() {
+         echo "pid $p exe: $(as_user readlink "/proc/$p/exe" 2>&1)"
+     done
+     echo "binary version: $(binary_version) (expected new: $FREENET_E2E_NEW_VERSION)"
+-    tail -n 30 /var/log/freenet/current 2>/dev/null || true
++    tail -n 30 /var/log/freenet/current /var/log/freenet/supervisor.log 2>/dev/null || true
+     echo "---"
+ }
+ 
+@@ -505,6 +511,183 @@ test_runit() {
+     done
+ }
+ 
++# True if the installed binary has OpenRC service support (#5125).
++supports_openrc() { grep -qaF 'Freenet OpenRC service installed' "$BIN"; }
 +
-+    // Found by role: the banner has to be exposed as an alert, not only styled.
-+    await expect(
-+      page.getByRole("alert").filter({ hasText: "cannot reach" }),
-+    ).toHaveText(
-+      /^This page cannot reach the Freenet node\. The node last answered .*\d.*, and the numbers below are from then
++# `freenet service <action>` when the installed binary knows OpenRC, else
++# OpenRC's own rc-service, so older releases can still be driven by the service.
++openrc_svc() {
++    if supports_openrc; then
++        as_user sudo "$BIN" service "$1"
++    else
++        echo "(freenet $(binary_version) predates OpenRC support; running: rc-service freenet $1)"
++        rc-service freenet "$1"
++    fi
++}
++
++# Re-install the old release over the running service and restart it.
++openrc_downgrade() {
++    out
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6928** (2026-12-24): fix(dashboard): say when the node stops answering (@sanity)
-- **PR #6926** (2026-12-23): fix(hosting): stop shedding contracts for code when it cannot help (@sanity)
-- **PR #6925** (2026-12-23): fix: show moved Delta sites when Delta was already used here (@sanity)
-- **PR #6924** (2026-12-23): fix: limit the session actor result cache by bytes (@sanity)
-- **PR #6923** (2026-12-23): fix: show moved River rooms when River was already opened here (@sanity)
-- **PR #6922** (2026-12-23): fix: publish a contract that a delegate PUTs (@sanity)
+- **PR #6936** (2026-12-24): fix: limit chunked client requests by bytes (@sanity)
+- **PR #6935** (2026-12-24): fix(dashboard): faint text, small buttons and the phone header (@sanity)
+- **PR #6934** (2026-12-24): feat(dashboard): put a short summary first on Diagnostics (@sanity)
+- **PR #6933** (2026-12-24): feat(service): add OpenRC support for non-systemd Linux (@sanity)
+- **PR #6932** (2026-12-24): fix(dashboard): correct labels that were not true (@sanity)
+- **PR #6931** (2026-12-24): feat(dashboard): name the apps and show known apps by name (@sanity)
 
 ---
 
@@ -2336,47 +2958,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dashboard): say when the node stops answering
+## X. dashboard): faint text, small buttons and the phone header
 
 **RULE**:
-When implementing operations in `crates/core/src/server/client_api.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/server/client_api/permission_prompts/assets/apps_permissions.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b27de1cf`: dashboard): say when the node stops answering. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21429823`: dashboard): faint text, small buttons and the phone header. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/server/client_api.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/server/client_api/permission_prompts/assets/apps_permissions.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // notification worker is deliberately cacheable. The homepage used to be
-        // the case that caught the layer being widened to the whole router. It
-        // now sends `no-store` itself (`dashboard_html_response`), as the node's
-        // other pages do, so widening the layer would no longer change them;
-        // `no_store_html`'s own test pins that it wraps only its routes.
-        for (uri, expected) in [("/", Some("no-store")), ("/v1/version", None)] {
-            assert_eq!(resp.status(), StatusCode::OK, "{uri}");
-            assert_eq!(cache_control(&resp).as_deref(), expected, "{uri}");
+        --muted: #9ca3af;
+        --error: #f87171;
+          --error: #dc2626;
+        color: var(--error);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // node's homepage is HTML, so it is the case that catches the layer
-        // being widened to the whole router; the node's own pages are out of
-        // scope (#4289). The notification worker is deliberately cacheable.
-        for (uri, status) in [("/", StatusCode::OK), ("/v1/version", StatusCode::OK)] {
-            assert_eq!(resp.status(), status, "{uri}");
-            assert_ne!(
-                cache_control(&resp).as_deref(),
-                Some("no-store"),
-                "{uri} is outside the contract subtree and must not get its no-store"
-            );
+        --muted: #6b7280;
+        color: #ef4444;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b27de1cf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21429823` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

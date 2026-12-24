@@ -4,22 +4,22 @@
 {
   "source_repository": "react/metro",
   "source_url": "https://github.com/react/metro",
-  "source_version": "2505e40c",
+  "source_version": "ee3b9190",
   "license": "MIT",
-  "timestamp": "2026-12-20T15:34:19.669Z",
+  "timestamp": "2026-12-24T10:37:51.007Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-metro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `2505e40c`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T15:34:19.669Z`  
+> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `ee3b9190`).  
+> **License**: MIT | **Timestamp**: `2026-12-24T10:37:51.007Z`  
 > **Learning ID**: `learn-github-react-metro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react/metro` (Commit: `2505e40c`)
+- **Target Repository**: `react/metro` (Commit: `ee3b9190`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T15:34:16.625Z  
+> **Harvest Timestamp**: 2026-12-24T10:37:48.749Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🚇 The JavaScript bundler for React Native
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5664 stars
+- **Stars / Engagement**: 5666 stars
 
 ---
 
@@ -1535,288 +1535,595 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94ba2e25` (2026-12-18)
-**Commit Message**: Mark `key` required in `mockedDependencyTree` in `Graph-test.js`
+### Incident Patch 1: `2abd17d5` (2026-12-23)
+**Commit Message**: Inline requires: Call inlined functions with the correct `this` (#2473)
 
-Summary:
-Every entry added to `mockedDependencyTree` in `Graph-test.js` sets `data.key: string` (via `Actions.addInferredDependency` or explicit literals), so typing `data` as `Readonly<{...DependencyDataInput, key: string}>` removes the `$FlowFixMe[incompatible-type]` on `key: dep.data.key` with zero runtime changes.
+Inline requires replace each use of `f` in `const {f} = require('x')` with `require('x').f`. When that use is a call, it becomes a method call, so `f` runs with `this` set to the exports of `x`. It should be `undefined`, as it is without inline requires and as the spec requires for an imported binding.
 
-Root cause: typing `mockedDependencyTree` entries as `Partial<TransformResultDependency['data']>` made `dep.data.key` optional (`string | void`), causing `experimental.no_reposition=true` to move the error from `key: dep.data.key` up onto the unannotated `mockImplementation` callback.
+This affects CommonJS requires, whether destructured or assigned from a property, and named imports under `experimentalImportSupport`. ESM lowered by Babel is already correct, because Babel emits `(0, _x.f)()` for this reason.
 
-Differential Revision: D139843196
+This does the same as Babel: `f()` is now inlined as `(0, require('x').f)()`. Optional calls and tagged templates are covered too. `new f()` is unchanged, as are methods called on a whole module (`x.f()`).
 
-Pull Request resolved: https://github.com/react/metro/pull/2467
+Note that a function that relied on receiving its module's exports as `this`, eg `exports.a = function () { return this.b(); }` called through a destructured require, will no longer get them. That code already breaks with inline requires off.
 
-Signed-off-by: Sam Zhou <[REDACTED_EMAIL]>
+## Size and performance
 
-**File**: `packages/metro/src/DeltaBundler/__tests__/Graph-test.js` (modified, +1/-2)
+AI-driven, with Hermes V1. Mattermost's bytecode:
+ - Babel CommonJS, React Native's default: 213 calls change, +8-16 b
+
+**File**: `packages/metro-transform-plugins/src/__tests__/__snapshots__/inline-requires-plugin-test.js.snap` (modified, +12/-12)
 ```diff
-@@ -70,7 +70,7 @@ let mockedDependencyTree: Map<
-     Readonly<{
-       name: string,
-       path: string,
--      data: DependencyDataInput,
-+      data: Readonly<{...DependencyDataInput, key: string}>,
-     }>,
-   >,
- > = new Map();
-@@ -435,7 +435,6 @@ beforeEach(async () => {
-             asyncType: null,
-             isESMImport: false,
-             locs: [],
--            // $FlowFixMe[incompatible-type]
-             key: dep.data.key,
-             ...dep.data,
-           },
+@@ -181,11 +181,11 @@ function g() {
+       ↓ ↓ ↓ ↓ ↓ ↓
+ 
+ function f() {
+-  return require(\\"foo\\").a() + require(\\"foo\\").b();
++  return (0, require(\\"foo\\").a)() + (0, require(\\"foo\\").b)();
+ }
+ function g() {
+-  if (require(\\"foo\\").b()) {
+-    require(\\"foo\\").a();
++  if ((0, require(\\"foo\\").b)()) {
++    (0, require(\\"foo\\").a)();
+   }
+ }
+ "
+@@ -200,9 +200,9 @@ de();
+ 
+       ↓ ↓ ↓ ↓ ↓ ↓
+ 
+-require(\\"foo\\").a();
++(0, require(\\"foo\\").a)();
+ require(\\"foo\\").b.x();
+-require(\\"foo\\")[\\"d-e\\"]();
++(0, require(\\"foo\\")[\\"d-e\\"])();
+ "
+ `;
+ 
+@@ -246,7 +246,7 @@ var D = {
+ 
+ var D = {
+   b: function (c) {
+-    c ? require(\\"./a\\").a(c.toString()) : require(\\"./a\\").a(\\"No c!\\");
++    c ? (0, require(\\"./a\\").a)(c.toString()) : (0, require(\\"./a\\").a)(\\"No c!\\");
+   }
+ };
+ "
+@@ -260,7 +260,7 @@ a();
+ 
+       ↓ ↓ ↓ ↓ ↓ ↓
+ 
+-require(require.resolve(\\"Foo\\")).bar();
++(0, require(require.resolve(\\"Foo\\")).bar)();
+ "
+ `;
+ 
+@@ -495,11 +495,11 @@ function g() {
+ 
+ var _foo;
+ function f() {
+-  return (_foo || (_foo = require(\\"foo\\"))).a() + _foo.b();
++  return (0, (_foo || (_foo = require(\\"foo\\"))).a)() + (0, _foo.b)();
+ }
+ function g() {
+-  if ((_foo || (_foo = require(\\"foo\\"))).b()) {
+-    (_foo || (_foo = require(\\"foo\\"))).a();
++  if ((0, (_foo || (_foo = require(\\"foo\\"))).b)()) {
++    (0, (_foo || (_foo = require(\\"foo\\"))).a)();
+   }
+ }
+ "
+@@ -515,9 +515,9 @@ de();
+       ↓ ↓ ↓ ↓ ↓ ↓
+ 
+ var _foo;
+-(_foo || (_foo = require(\\"foo\\"))).a();
++(0, (_foo || (_foo = require(\\"foo\\"))).a)();
+ _foo.b.x();
+-_foo[\\"d-e\\"]();
++(0, _foo[\\"d-e\\"])();
+ "
+ `;
+ 
 ```
 
----
-
-### Incident Patch 2: `f028cf35` (2026-12-18)
-**Commit Message**: metro-file-map: Fix slow processing of large batches of file changes (#2453)
-
-**File**: `packages/metro-file-map/src/__tests__/index-test.js` (modified, +27/-0)
+**File**: `packages/metro-transform-plugins/src/__tests__/inline-requires-plugin-test.js` (modified, +114/-0)
 ```diff
-@@ -2166,6 +2166,33 @@ describe('FileMap', () => {
-       expect(countFileChanges(changes)).toBe(1);
-     });
+@@ -460,6 +460,120 @@ describe('inline-requires', () => {
+     },
+   );
  
-+    test.each([
-+      ['deleted', ['delete', 'touch', 'delete'], false],
-+      ['present', ['touch', 'delete', 'touch'], true],
-+    ])(
-+      'a file is %s after a batch of %j',
-+      async (_, events, expectedExists) => {
-+        const {fileMap, fileSystem} = await buildNewFileMap({watch: true});
-+        try {
-+          const e = mockEmitters[p('/project/fruits')];
-+          const changed = waitForItToChange(fileMap);
-+          for (const event of events) {
-+            e.emitFileEvent(
-+              event === 'touch'
-+                ? {event, relativePath: 'Banana.js', metadata: MOCK_CHANGE_FILE}
-+                : {event: 'delete', relativePath: 'Banana.js'},
-+            );
-+          }
-+          await changed;
-+          expect(fileSystem.exists(p('/project/fruits/Banana.js'))).toBe(
-+            expectedExists,
++  describe('`this` of inlined calls', () => {
++    const transformWith = (
++      source: string,
++      {
++        esm = false,
++        ...pluginOptions
++      }: Readonly<{...PluginOptions, esm?: boolean}>,
++    ): string =>
++      nullthrows(
++        babel.transformSync(source, {
++          babelrc: false,
++          compact: true,
++          configFile: false,
++          plugins: [
++            ...(esm
++              ? [
++                  [
++                    importExportPlugin,
++                    {
++                      importAll: '_$$_IMPORT_ALL',
++                      importDefault: '_$$_IMPORT_DEFAULT',
++                      resolve: false,
++                    },
++                  ],
++                ]
++              : []),
++            [
++              inlineRequiresPlugin,
++              {
++                inlineableCalls: ['_$$_IMPORT_DEFAULT', '_$$_IMPORT_ALL'],
++                ...pluginOptions,
++              },
++            ],
++          ],
++        })?.code,
++      );
++
++    const DECLARATIONS = [
++      ['a named import', 'import {f} from "x";', true],
++      ['a destructured require', 'const {f} = require("x");', false],
++      ['a property of a require', 'const f = require("x").f;', false],
++    ];
++
++    describe.each(DECLARATIONS)('with %s', (_, declaration, esm) => {
++      test.each([
++        ['f(1);', '(0,require("x").f)(1);'],
++        ['f?.(1);', '(0,require("x").f)?.(1);'],
++        ['f`t`;', '(0,require("x").f)`t`;'],
++        ['f().g();', '(0,require("x").f)().g();'],
++      ])('inlines the callee of `%s` without a receiver', (use, expected) => {
++        expect(transformWith(declaration + use, {esm})).toBe(expected);
++      });
++
++      test.each([
++        ['new f();', 'new(require("x").f)();'],
++        ['g(f);', 'g(require("x").f);'],
++        ['f.g();', 'require("x").f.g();'],
++        ['f?.g();', 'require("x").f?.g();'],
++        ['g`${f}`;', 'g`${require("x").f}`;'],
++      ])('inlines `%s` as a plain member expression', (use, expected) => {
++        expect(transformWith(declaration + use, {esm})).toBe(expected);
++      });
++
++      test.each([[false], [true]])(
++        'calls with an undefined `this` (memoizeCalls=%s)',
++        memoizeCalls => {
++          const code = transformWith(
++            declaration +
++              'out.push(f(), f(), f?.(), f`t`); (() => out.push(f()))();',
++            {esm, memoizeCalls},
 +          );
-+        } finally {
-+          await fileMap.end();
++          const out: Array<unknown> = [];
++          vm.runInNewContext(
++            'const require = () => ({f() { "use strict"; return this; }});' +
++              code,
++            {out},
++          );
++          expect(out).toEqual(Array(5).fill(undefined));
++        },
++      );
++    });
++
++    test('wraps each form of a memoized, destructured require', () => {
++      expect(
++        transformWith('const {f} = require("x"); f(); f(); c && f();', {
++          memoizeCalls: true,
++        }),
++      ).toBe(
++        'var _x;(0,(_x||(_x=require("x"))).f)();(0,_x.f)();' +
++          'c&&(0,(_x||(_x=require("x"))).f)();',
++      );
++    });
++
++    test('does not wrap a callee that has no receiver', () => {
++      const source =
++        'const m = require("m"); const d = _$$_IMPORT_DEFAULT("d"); m(); d();';
++      expect(transformWith(source, {})).toBe(
++        'require("m")();_$$_IMPORT_DEFAULT("d")();',
++      );
++      // The memo variable holds the function itself, not the module.
++      expect(
++        transformWith('const f = require("x").f; f(); f();', {
++          memoizeCalls: true,
++        }),
++      ).toBe('var f;(f||(f=require("x").f))();f();');
++    });
++
++    test('keeps the receiver of a method called on a module', () => {
++      expect(transformWith('const m = require("m"); m.f();', {})).toBe(
++        'require("m").f();',
++      );
++    });
++  });
++
+   test.each([
+     [
+       'a static field',
+```
+
+**File**: `packages/metro-transform-plugins/src/inline-requires-plugin.js` (modified, +34/-5)
+```diff
+@@ -66,6 +66,9 @@ export type State = {
+  * With `memoizeCalls`, destructured properties share one memoized module.
+  * Destructuring with defaults, rest elements, nesting or computed keys is not
+  * inlined.
++ *
++ * A property that is called is inlined as `(0, require('foo').bar)()`, so that
++ * `bar` isn't called as a method of the module.
+  */
+ export default ({types: t, traverse}: Babel): PluginObj<State> => ({
+   name: 'inline-requires',
+@@ -94,6 +97,19 @@ export default ({types: t, traverse}: Babel): PluginObj<State> => ({
+         }
+         const program: Program = programNode;
+ 
++        function replaceReference(
++          referencePath: NodePath<>,
++          replacement: Expression,
++        ): void {
++          // `a()` calls `a` with an undefined `this`, but `require('m').a()`
++          // calls it with the exports of `m`.
++          referencePath.replaceWith(
++            t.isMemberExpression(replacement) && isCalleeOrTag(referencePath)
++              ? t.sequenceExpression([t.numericLiteral(0), replacement])
++              : replacement,
++          );
 +        }
-+      },
-+    );
 +
-     test.each([['ENOENT'], ['EACCES']])(
-       'treats a changed file that fails to read with %s as missing',
-       async code => {
-```
-
-**File**: `packages/metro-file-map/src/index.js` (modified, +15/-14)
-```diff
-@@ -1041,6 +1041,8 @@ export default class FileMap extends EventEmitter {
-       events: Array<InternalEnqueuedEvent>,
-       firstEventTimestamp: number,
-       firstEnqueuedTimestamp: number,
-+      // The last of `events` for each path.
-+      latestEvents: Map<string, InternalEnqueuedEvent>,
-     } = null;
- 
-     const emitChange = () => {
-@@ -1146,26 +1148,25 @@ export default class FileMap extends EventEmitter {
-           events: [],
-           firstEnqueuedTimestamp: performance.timeOrigin + performance.now(),
-           firstEventTimestamp: onChangeStartTime,
-+          latestEvents: new Map(),
-         };
--        nextEmit.events.push(event);
-+        const {events, latestEvents} = nextEmit;
-+        events.push(event);
-+        latestEvents.set(event.relativeFilePath, event);
-       };
- 
-       this.#changeQueue = this.#changeQueue
-         .then(async () => {
--          // If we get duplicate events for the same file, ignore them.
-+          // Ignore an event that repeats the last one for the same file. An
-+          // earlier match may have been undone since, e.g. by a deletion.
-+          const latestEvent = nextEmit?.latestEvents.get(relativeFilePath);
-           if (
--            nextEmit != null &&
--            nextEmit.events.find(
--              event =>
--                event.type === change.event &&
--                event.relativeFilePath === relativeFilePath &&
--                ((!event.metadata && !change.metadata) ||
--                  (event.metadata &&
--                    change.metadata &&
--                    event.metadata[H.MTIME] != null &&
--                    change.metadata.modifiedTime != null &&
--                    event.metadata[H.MTIME] === change.metadata.modifiedTime)),
--            )
-+            latestEvent != null &&
-+            latestEvent.type === change.event &&
-+            (latestEvent.type === 'delete' ||
-+              (latestEvent.metadata[H.MTIME] != null &&
-+                latestEvent.metadata[H.MTIME] ===
-+                  change.metadata?.modifiedTime))
-           ) {
-             return null;
+         // Inlines `const {a, b: c} = require('m')` by replacing each reference
+         // to `a` or `c` with `require('m').a` or `require('m').b`. When calls
+         // are memoized, all properties share one memoized module, so each
+@@ -192,7 +208,7 @@ export default ({types: t, traverse}: Babel): PluginObj<State> => ({
+           for (const {key, referencePath} of references) {
+             referencePath.scope.rename(requireFnName);
+             if (memoVarName == null) {
+-              referencePath.replaceWith(getMember(getRequireExpr(), key));
++              replaceReference(referencePath, getMember(getRequireExpr(), key));
+               continue;
+             }
+             referencePath.scope.rename(memoVarName);
+@@ -208,13 +224,14 @@ export default ({types: t, traverse}: Babel): PluginObj<State> => ({
+             // Reuse the memoized module directly once this scope has
+             // assigned it, as for identifier aliases below.
+             if (!isDirectlyEnclosedByBlock(t, referencePath)) {
+-              referencePath.replaceWith(getMember(memoOrCall, key));
++              replaceReference(referencePath, getMember(memoOrCall, key));
+             } else if (scopesWithInlinedRequire.has(referencePath.scope)) {
+-              referencePath.replaceWith(
++              replaceReference(
++                referencePath,
+                 getMember(t.identifier(memoVarName), key),
+               );
+             } else {
+-              referencePath.replaceWith(getMember(memoOrCall, key));
++              replaceReference(referencePath, getMember(memoOrCall, key));
+               scopesWithInlinedRequire.add(referencePath.scope);
+             }
            }
-```
-
----
-
-### Incident Patch 3: `e8f7abe7` (2026-12-18)
-**Commit Message**: Fix stale default and namespace imports after a require cycle (#2456)
-
-**File**: `packages/metro-runtime/src/polyfills/__tests__/require-test.js` (modified, +73/-0)
-```diff
-@@ -847,6 +847,79 @@ describe('require', () => {
+@@ -344,7 +361,7 @@ export default ({types: t, traverse}: Babel): PluginObj<State> => ({
+                   const refExpr = t.cloneDeep(init);
+                   // $FlowFixMe[prop-missing]
+                   refExpr.METRO_INLINE_REQUIRES_INIT_LOC = initLoc;
+-                  referencePath.replaceWith(refExpr);
++                  replaceReference(referencePath, refExpr);
+                 }
+               }
  
-       expect(moduleSystem.__r(0)).toEqual({foo: 'foo', bar: 'foo-cyclic'});
-     });
-+
-+    test.each([[true], [false]])(
-+      'does not cache default and namespace imports until the module has loaded (dev: %s)',
-+      dev => {
-+        createModuleSystem(moduleSystem, dev, '');
-+        const seen = [];
-+
-+        createModule(
-+          moduleSystem,
-+          0,
-+          'foo.js',
-+          (global, require, importDefault, importAll, module) => {
-+            const readFoo = require(1);
-+            module.exports = 'foo';
-+            readFoo();
-+          },
-+        );
-+
-+        createModule(
-+          moduleSystem,
-+          1,
-+          'bar.js',
-+          (global, require, importDefault, importAll, module) => {
-+            module.exports = () => {
-+              seen.push([importDefault(0), importAll(0).default]);
-+            };
-+            module.exports();
-+          },
-+        );
-+
-+        moduleSystem.__r(0);
-+
-+        const {importDefault, importAll} = moduleSystem.__r;
-+        expect(seen).toEqual([
-+          [{}, {}],
-+          ['foo', 'foo'],
-+        ]);
-+        expect(importDefault(0)).toBe('foo');
-+        expect(importAll(0).default).toBe('foo');
-+        expect(importAll(0)).toBe(importAll(0));
-+      },
-+    );
-+
-+    test.each([[true], [false]])(
-+      'does not cache a missing default export of an ES6 module (dev: %s)',
-+      dev => {
-+        createModuleSystem(moduleSystem, dev, '');
-+
-+        createModule(
-+          moduleSystem,
-+          0,
-+          'foo.js',
-+          (global, require, importDefault, importAll, module, exports) => {
-+            exports.__esModule = true;
-+            require(1);
-+            exports.default = 'foo';
-+          },
-+        );
-+
-+        createModule(
-+          moduleSystem,
-+          1,
-+          'bar.js',
-+          (global, require, importDefault) => {
-+            expect(importDefault(0)).toBe(undefined);
-+          },
-+        );
-+
-+        expect.assertions(2);
-+        moduleSystem.__r(0);
-+        expect(moduleSystem.__r.importDefault(0)).toBe('foo');
-+      },
-+    );
-   });
- 
-   describe('ES6 module support with Babel interoperability', () => {
-```
-
-**File**: `packages/metro-runtime/src/polyfills/require.js` (modified, +20/-3)
-```diff
-@@ -247,6 +247,17 @@ function shouldPrintRequireCycle(modules: ReadonlyArray<?string>): boolean {
-   return modules.every(module => !isIgnored(module));
+@@ -749,6 +766,18 @@ function compareTreePositions(
+   return a.length - b.length;
  }
  
-+// True while the module's factory is running, when its exports may be incomplete
-+// and must not be cached. In production, `factory` is cleared once it has run.
-+function isLoading(id: number, module: ModuleDefinition): boolean {
-+  if (__DEV__) {
-+    return initializingModuleIds.includes(id);
-+  }
-+  // Loose equality (`!= null`) is slower in Hermes.
-+  // eslint-disable-next-line lint/strictly-null
-+  return module.factory !== undefined && module.isInitialized;
++// Whether a member expression at `path` is called with its object as `this`.
++// `new` is excluded, because it ignores the object.
++function isCalleeOrTag(path: NodePath<>): boolean {
++  const {key, parent} = path;
++  return (
++    ((parent.type === 'CallExpression' ||
++      parent.type === 'OptionalCallExpression') &&
++      key === 'callee') ||
++    (parent.type === 'TaggedTemplateExpression' && key === 'tag')
++  );
 +}
 +
- function metroImportDefault(
-   moduleId: ModuleID | VerboseModuleNameForDev,
- ): any | Exports {
-@@ -275,7 +286,10 @@ function metroImportDefault(
-   const initializedModule: ModuleDefinition = modules.get(
-     moduleIdReallyIsNumber,
-   );
--  return (initializedModule.importedDefault = importedDefault);
-+  if (!isLoading(moduleIdReallyIsNumber, initializedModule)) {
-+    initializedModule.importedDefault = importedDefault;
-+  }
-+  return importedDefault;
- }
- metroRequire.importDefault = metroImportDefault;
+ // Whether an expression such as `require('m').a` can replace the reference at
+ // `referencePath`. It can't in an `export {a}` specifier or a type annotation,
+ // for instance. This runs Babel's own check for `replaceWith`, before anything
+```
+
+**File**: `packages/metro/src/integration_tests/__tests__/inline-requires-this-test.js` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++/**
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ *
++ * @format
++ * @oncall react_native
++ */
++
++'use strict';
++
++const Metro = require('../../..');
++const execBundle = require('../execBundle');
++
++jest.setTimeout(30 * 1000);
++
++test.each([[true], [false]])(
++  'calls inlined functions with an undefined `this` (dev=%s)',
++  async dev => {
++    const baseConfig = await Metro.loadConfig({
++      config: require.resolve('../metro.config.js'),
++    });
++    const config = {
++      ...baseConfig,
++      transformer: {
++        ...baseConfig.transformer,
++        getTransformOptions: async () => ({
++          transform: {experimentalImportSupport: true, inlineRequires: true},
++        }),
++      },
++    };
++
++    const result = await Metro.runBuild(config, {
++      entry: 'inline-requires-this/index.js',
++      dev,
++      minify: !dev,
++    });
++
++    expect(execBundle(result.code)).toEqual({commonJS: true, esm: true});
++  },
++);
+```
+
+**File**: `packages/metro/src/integration_tests/basic_bundle/inline-requires-this/getThis.js` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++/**
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ *
++ * @format
++ * @flow
++ * @oncall react_native
++ */
++
++// $FlowFixMe[missing-this-annot] Returns whatever `this` the caller passes.
++export function getThis(): unknown {
++  // $FlowFixMe[object-this-reference]
++  return this;
++}
+```
+
+**File**: `packages/metro/src/integration_tests/basic_bundle/inline-requires-this/index.js` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++/**
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ *
++ * @format
++ * @flow
++ * @oncall react_native
++ */
++
++import {getThis} from './getThis';
++
++const {getThis: getThisCommonJS} = require('./getThis');
++
++module.exports = {
++  commonJS: getThisCommonJS() == null,
++  esm: getThis() == null,
++};
+```
+
+---
+
+### Incident Patch 2: `a0bbbf29` (2026-12-23)
+**Commit Message**: metro-babel-transformer: Fix the cache key for `.babelrc` and `only`/`ignore` (#2517)
+
+`getCacheKey` read the Babel config with `loadPartialConfigSync` but no
+`filename`. Babel only looks for `.babelrc` files and `package.json#babel`
+relative to a file, so those configs were never part of the key, and
+editing them kept serving cached transforms. Babel also needs a filename
+to match `only` and `ignore` patterns, so a `babel.config.js` with
+`ignore: [/node_modules/]` made `getCacheKey` throw "Configuration
+contains string/RegExp pattern, but no filename was passed to Babel",
+which stops Metro from starting.
+
+Pass a file in the project root as the filename.
+
+Signed-off-by: Yuvraj Tiwary <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/metro-babel-transformer/src/__tests__/transform-test.js` (modified, +51/-1)
+```diff
+@@ -10,7 +10,9 @@
  
-@@ -320,7 +334,10 @@ function metroImportAll(
-   const initializedModule: ModuleDefinition = modules.get(
-     moduleIdReallyIsNumber,
-   );
--  return (initializedModule.importedAll = importedAll);
-+  if (!isLoading(moduleIdReallyIsNumber, initializedModule)) {
-+    initializedModule.importedAll = importedAll;
-+  }
-+  return importedAll;
- }
- metroRequire.importAll = metroImportAll;
+ 'use strict';
  
-@@ -507,7 +524,7 @@ function loadModuleImplementation(
+-const {transform} = require('../index.js');
++const {getCacheKey, transform} = require('../index.js');
++const fs = require('node:fs');
++const os = require('node:os');
+ const path = require('node:path');
+ 
+ const PROJECT_ROOT = path.sep === '/' ? '/my/project' : 'C:\\my\\project';
+@@ -151,3 +153,51 @@ test.each([
+     expect(callerValue).toBe(expected);
+   },
+ );
++
++describe('getCacheKey', () => {
++  let projectRoot;
++
++  beforeEach(() => {
++    projectRoot = fs.mkdtempSync(
++      path.join(os.tmpdir(), 'metro-babel-transformer-'),
++    );
++    fs.writeFileSync(path.join(projectRoot, 'package.json'), '{}');
++  });
++
++  afterEach(() => {
++    fs.rmSync(projectRoot, {recursive: true, force: true});
++  });
++
++  test.each(['.babelrc', 'babel.config.json'])(
++    'changes when %s in the project root changes',
++    configFile => {
++      const configPath = path.join(projectRoot, configFile);
++      fs.writeFileSync(configPath, '{"plugins": []}');
++      const before = getCacheKey({projectRoot});
++      fs.writeFileSync(configPath, '{"plugins": [], "comments": false}');
++      const after = getCacheKey({projectRoot});
++
++      expect(before).not.toBe('');
++      expect(after).not.toBe(before);
++    },
++  );
++
++  test('changes when the "babel" key of package.json changes', () => {
++    const packagePath = path.join(projectRoot, 'package.json');
++    fs.writeFileSync(packagePath, '{"babel": {"plugins": []}}');
++    const before = getCacheKey({projectRoot});
++    fs.writeFileSync(packagePath, '{"babel": {"comments": false}}');
++
++    expect(before).not.toBe('');
++    expect(getCacheKey({projectRoot})).not.toBe(before);
++  });
++
++  test('accepts a config with "ignore" patterns', () => {
++    fs.writeFileSync(
++      path.join(projectRoot, 'babel.config.json'),
++      '{"ignore": ["./vendor"]}',
++    );
++
++    expect(getCacheKey({projectRoot})).not.toBe('');
++  });
++});
+```
+
+**File**: `packages/metro-babel-transformer/src/index.js` (modified, +6/-0)
+```diff
+@@ -18,6 +18,7 @@ import {
+   transformFromAstSync,
+ } from '@babel/core';
+ import {getCacheKey as getFileCacheKey} from 'metro-cache-key';
++import path from 'node:path';
+ import nullthrows from 'nullthrows';
+ 
+ type BabelTransformOptions = NonNullable<
+@@ -185,6 +186,11 @@ function getCacheKey(options?: BabelTransformerCacheKeyOptions): string {
+   const partialConfig = loadPartialConfigSync({
+     cwd: options.projectRoot,
+     root: options.projectRoot,
++    // Babel looks for `.babelrc` and `package.json#babel` files from the file
++    // it compiles, and matches `only` and `ignore` against it. Without a
++    // filename it skips the former and throws on the latter. The file doesn't
++    // need to exist.
++    filename: path.join(options.projectRoot ?? process.cwd(), 'index.js'),
+     babelrc: options.enableBabelRCLookup ?? true,
+   });
+ 
+```
+
+---
+
+### Incident Patch 3: `227adb8d` (2026-12-23)
+**Commit Message**: Fix import() with an inlined dependency map in non-lazy bundles (#2514)
+
+**File**: `packages/metro-runtime/src/polyfills/require.js` (modified, +2/-1)
+```diff
+@@ -531,7 +531,8 @@ function loadModuleImplementation(
+       metroImportAll,
+       moduleObject,
+       moduleObject.exports,
+-      dependencyMap,
++      // Omitted when inlined, but `import()` still reads `paths` from it.
++      dependencyMap ?? EMPTY,
+     );
  
      // avoid removing factory in DEV mode as it breaks HMR
-     if (!__DEV__) {
--      // $FlowFixMe[incompatible-type]: This is only sound because we never access `factory` again
-+      // $FlowFixMe[incompatible-type]: This is only sound because we never call `factory` again
-       module.factory = undefined;
-       module.dependencyMap = undefined;
-     }
+```
+
+**File**: `packages/metro/src/integration_tests/__tests__/import-export-test.js` (modified, +40/-0)
+```diff
+@@ -12,6 +12,7 @@
+ 
+ const Metro = require('../../..');
+ const execBundle = require('../execBundle');
++const MetroConfig = require('metro-config');
+ 
+ jest.setTimeout(30 * 1000);
+ 
+@@ -58,3 +59,42 @@ test('builds a simple bundle', async () => {
+   await expect(object.asyncImportCJS).resolves.toMatchSnapshot();
+   await expect(object.asyncImportESM).resolves.toMatchSnapshot();
+ });
++
++test.each([
++  ['development', true],
++  ['production', false],
++])(
++  'runs async imports in a %s bundle with an inlined dependency map',
++  async (_name, dev) => {
++    const baseConfig = await Metro.loadConfig({
++      config: require.resolve('../metro.config.js'),
++    });
++    const config = MetroConfig.mergeConfig(baseConfig, {
++      serializer: {unstable_inlineDependencyMap: true},
++      transformer: {unstable_dependencyMapReservedName: '_$$_DEPMAP'},
++    });
++
++    const result = await Metro.runBuild(config, {
++      entry: 'import-export/index.js',
++      dev,
++      minify: !dev,
++    });
++
++    expect(result.code).not.toMatch(/_\$\$_DEPMAP\s*\[/);
++    const object = execBundle(result.code);
++    await expect(object.asyncImportCJS).resolves.toMatchObject({
++      foo: 'export-5: FOO',
++    });
++    await expect(object.asyncImportESM).resolves.toMatchObject({
++      default: 'export-6: DEFAULT',
++      foo: 'export-6: FOO',
++    });
++    expect(object.asyncImportMaybeSyncCJS).toMatchObject({
++      foo: 'export-7: FOO',
++    });
++    expect(object.asyncImportMaybeSyncESM).toMatchObject({
++      default: 'export-8: DEFAULT',
++      foo: 'export-8: FOO',
++    });
++  },
++);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2482** (2026-12-20): Annotate _initSegment return type and Graph-test transform receiver for experimental.object_this (@SamChou19815)
-- **PR #2472** (2026-12-19): Prepare Metro tests for typed method statics (@SamChou19815)
-- **PR #2467** (2026-12-18): Mark `key` required in `mockedDependencyTree` in `Graph-test.js` (@SamChou19815)
-- **PR #2466** (2026-12-19): Bump Flow tooling to 0.348.0 (@SamChou19815)
-- **PR #2462** (2026-12-18): Upgrade OSS projects to Flow 0.348.0 (@SamChou19815)
-- **PR #2461** (2026-12-17): Split a combined default and named type import (@SamChou19815)
+- **PR #2531** (2026-12-23): Upgrade Flow in fbsource (@SamChou19815)
+- **PR #2525** (2026-12-23): Annotate tuple literal in TreeFS-test (@SamChou19815)
+- **PR #2523** (2026-12-23): Extract plain-bundle serialization from Server (@vzaidman)
+- **PR #2522** (2026-12-23): Share serializer options across bundle entry points (@vzaidman)
+- **PR #2521** (2026-12-23): metro-symbolicate: Keep the last --attribution record without a newline (@TarunT27)
+- **PR #2520** (2026-12-23): HttpStore: Report connections lost mid-response as network errors (@TarunT27)
 
 ---
 
@@ -1836,32 +2143,53 @@ Signed-off-by: Sam Zhou <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Mark `key` required in `mockedDependencyTree` in `Graph-test.js`
+## X. Inline requires: Call inlined functions with the correct `this`
 
 **RULE**:
-When implementing operations in `packages/metro/src/DeltaBundler/__tests__/Graph-test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/metro-transform-plugins/src/__tests__/__snapshots__/inline-requires-plugin-test.js.snap`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94ba2e25`: Mark `key` required in `mockedDependencyTree` in `Graph-test.js`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2abd17d5`: Inline requires: Call inlined functions with the correct `this`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro/src/DeltaBundler/__tests__/Graph-test.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro-transform-plugins/src/__tests__/__snapshots__/inline-requires-plugin-test.js.snap`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-      data: Readonly<{...DependencyDataInput, key: string}>,
+  return (0, require(\\"foo\\").a)() + (0, require(\\"foo\\").b)();
+  if ((0, require(\\"foo\\").b)()) {
+    (0, require(\\"foo\\").a)();
+(0, require(\\"foo\\").a)();
+(0, require(\\"foo\\")[\\"d-e\\"])();
+    c ? (0, require(\\"./a\\").a)(c.toString()) : (0, require(\\"./a\\").a)(\\"No c!\\");
+(0, require(require.resolve(\\"Foo\\")).bar)();
+  return (0, (_foo || (_foo = require(\\"foo\\"))).a)() + (0, _foo.b)();
+  if ((0, (_foo || (_foo = require(\\"foo\\"))).b)()) {
+    (0, (_foo || (_foo = require(\\"foo\\"))).a)();
+(0, (_foo || (_foo = require(\\"foo\\"))).a)();
+(0, _foo[\\"d-e\\"])();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-      data: DependencyDataInput,
-            // $FlowFixMe[incompatible-type]
+  return require(\\"foo\\").a() + require(\\"foo\\").b();
+  if (require(\\"foo\\").b()) {
+    require(\\"foo\\").a();
+require(\\"foo\\").a();
+require(\\"foo\\")[\\"d-e\\"]();
+    c ? require(\\"./a\\").a(c.toString()) : require(\\"./a\\").a(\\"No c!\\");
+require(require.resolve(\\"Foo\\")).bar();
+  return (_foo || (_foo = require(\\"foo\\"))).a() + _foo.b();
+  if ((_foo || (_foo = require(\\"foo\\"))).b()) {
+    (_foo || (_foo = require(\\"foo\\"))).a();
+(_foo || (_foo = require(\\"foo\\"))).a();
+_foo[\\"d-e\\"]();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94ba2e25` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2abd17d5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

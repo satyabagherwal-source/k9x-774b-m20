@@ -21581,3 +21581,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-24T10:10:51.930Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `1432af00` | Multi-dimensional audit evidence | 2026-12-24T10:11:04.234Z |
 | `learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-24T10:14:21.497Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `9e857a97` | Multi-dimensional audit evidence | 2026-12-24T10:37:45.658Z |
+| `learn-github-react-metro` | `https://github.com/react/metro` | `ee3b9190` | Multi-dimensional audit evidence | 2026-12-24T10:37:50.615Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `d4a56f7f` | Multi-dimensional audit evidence | 2026-12-24T10:37:53.581Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `356bdbb7` | Multi-dimensional audit evidence | 2026-12-24T10:37:56.180Z |
+| `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-24T10:39:20.530Z |

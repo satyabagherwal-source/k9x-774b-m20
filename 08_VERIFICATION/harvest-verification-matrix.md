@@ -21548,3 +21548,8 @@
 | `CYCLE-20261224-IGSY` | `2026-12-24T10:10:51.922Z` | `stabilityai/stable-diffusion-3-medium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md` | Yes (`3ee30f1d...`) |
 | `CYCLE-20261224-IQAR` | `2026-12-24T10:11:04.227Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`048657bb...`) |
 | `CYCLE-20261224-MYI9` | `2026-12-24T10:14:21.489Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15738, Rule 15739` | Yes (`91bc6e90...`) |
+| `CYCLE-20261224-H1YS` | `2026-12-24T10:37:45.652Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15740` | Yes (`90c2e2bd...`) |
+| `CYCLE-20261224-H5SG` | `2026-12-24T10:37:50.608Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15741` | Yes (`34b07ea9...`) |
+| `CYCLE-20261224-H82V` | `2026-12-24T10:37:53.575Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2631` | Yes (`04e1c31a...`) |
+| `CYCLE-20261224-HA31` | `2026-12-24T10:37:56.173Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15742` | Yes (`2845e48f...`) |
+| `CYCLE-20261224-J363` | `2026-12-24T10:39:20.523Z` | `meta-llama/Llama-2-7b-chat-hf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15743, Rule 15744, Rule 15745` | Yes (`8d99efb7...`) |

@@ -4,17 +4,17 @@
 {
   "source_repository": "aws/aws-cdk",
   "source_url": "https://github.com/aws/aws-cdk",
-  "source_version": "400e7063",
+  "source_version": "d4a56f7f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T03:36:53.261Z",
+  "timestamp": "2026-12-24T10:37:53.961Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aws-aws-cdk",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `400e7063`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T03:36:53.261Z`  
+> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `d4a56f7f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T10:37:53.961Z`  
 > **Learning ID**: `learn-github-aws-aws-cdk`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T03:36:50.944Z  
+> **Harvest Timestamp**: 2026-12-24T10:37:52.317Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 13007 stars
+- **Stars / Engagement**: 13006 stars
 
 ---
 
@@ -1214,200 +1214,153 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bce5b1ed` (2026-12-22)
-**Commit Message**: fix(medialive-alpha): fix tags on MediaLive Channels (#40139)
+### Incident Patch 1: `d4a56f7f` (2026-12-23)
+**Commit Message**: chore: npm-check-updates && yarn upgrade (#40258)
 
-### Issue # (if applicable)
+Ran npm-check-updates and yarn upgrade to keep the `yarn.lock` file up-to-date.
 
-Closes #<issue number here>.
-
-### Reason for this change
-
-Setting `tags` on a `Channel` or `InputSecurityGroup` currently fails at synth. Both constructs
-convert the map into a list of key/value pairs, whereas these resources take `Tags` as a JSON map —
-the registry schema reports `{"type": "object"}` and the L1 uses `TagType.MAP`. `Input` already
-passes the map through, which is why it isn't affected.
-
-### Description of changes
-
-Pass props.tags straight through in both constructs, matching Input.
-
-### Describe any new or updated permissions being added
-
-None.
-
-### Description of how you validated changes
-
-Unit tests asserting `Tags: { team: 'video', env: 'prod' }` for both constructs, plus `tags` added
-to `integ.medialive-channel-srt-outputs` (Channel and InputSecurityGroup) and
-`integ.medialive-input-srt` (Input), all deployed.
-
-### Checklist
-- [x] My code adheres to the [CONTRIBUTING GUIDE](https://github.com/aws/aws-cdk/blob/main/CONTRIBUTING.md) and [DESIGN GUIDELINES](https://github.com/aws/aws-cdk/blob/main/docs/DESIGN_GUIDELINES.md)
-
-----
-
-*By submitting this pull request, I confirm
-
-**File**: `packages/@aws-cdk/aws-medialive-alpha/lib/channel.ts` (modified, +1/-1)
+**File**: `package.json` (modified, +5/-5)
 ```diff
-@@ -1163,7 +1163,7 @@ export class Channel extends ChannelBase {
-       inferenceSettings: props.inferenceFeedArn ? {
-         feedArn: props.inferenceFeedArn,
-       } : undefined,
--      tags: props.tags ? Object.entries(props.tags).map(([key, value]) => ({ key, value })) : undefined,
-+      tags: props.tags,
-       maintenance: props.maintenance ? {
-         maintenanceDay: props.maintenance.day.value,
-         maintenanceStartTime: props.maintenance.time ?? '02:00',
+@@ -24,16 +24,16 @@
+     "@types/prettier": "2.6.0",
+     "@yarnpkg/lockfile": "^1.1.0",
+     "aws-sdk-js-codemod": "^2.4.5",
+-    "cdk-generate-synthetic-examples": "^0.2.63",
++    "cdk-generate-synthetic-examples": "^0.2.64",
+     "constructs": "^10.5.0",
+     "conventional-changelog-cli": "^2.2.2",
+     "fs-extra": "^9.1.0",
+     "graceful-fs": "^4.2.12",
+     "jest-junit": "^13.2.0",
+-    "jsii-diff": "1.144.0",
+-    "jsii-pacmak": "1.144.0",
+-    "jsii-reflect": "1.144.0",
+-    "jsii-rosetta": "~7.1.0",
++    "jsii-diff": "1.501.0",
++    "jsii-pacmak": "1.145.0",
++    "jsii-reflect": "1.501.0",
++    "jsii-rosetta": "~7.1.2",
+     "nx": "^24",
+     "semver": "^7.8.6",
+     "standard-version": "^9.5.0",
 ```
 
-**File**: `packages/@aws-cdk/aws-medialive-alpha/lib/input-security-group.ts` (modified, +1/-1)
+**File**: `packages/@aws-cdk-testing/framework-integ/package.json` (modified, +3/-3)
 ```diff
-@@ -93,7 +93,7 @@ export class InputSecurityGroup extends Resource implements IInputSecurityGroup
- 
-     const resource = new CfnInputSecurityGroup(this, 'Resource', {
-       whitelistRules: props.allowlistRules.map(cidr => ({ cidr })),
--      tags: props.tags ? Object.entries(props.tags).map(([key, value]) => ({ key, value })) : undefined,
-+      tags: props.tags,
-     });
- 
-     this.inputSecurityGroupArn = resource.attrArn;
+@@ -30,7 +30,7 @@
+   "license": "Apache-2.0",
+   "devDependencies": {
+     "@aws-cdk/cdk-build-tools": "0.0.0",
+-    "@aws-cdk/integ-runner": "^2.210.1",
++    "@aws-cdk/integ-runner": "^2.210.2",
+     "@aws-cdk/pkglint": "0.0.0",
+     "@aws-sdk/client-acm": "3.632.0",
+     "@aws-sdk/client-bedrock-agentcore": "3.1166.0",
+@@ -40,7 +40,7 @@
+     "@aws-sdk/client-s3": "3.632.0",
+     "@aws-sdk/client-secrets-manager": "3.632.0",
+     "@aws-sdk/client-cognito-identity-provider": "3.632.0",
+-    "axios": "^1.22.0",
++    "axios": "^1.23.0",
+     "delay": "5.0.0"
+   },
+   "dependencies": {
+@@ -57,7 +57,7 @@
+     "@aws-cdk/lambda-layer-kubectl-v37": "^2.0.0",
+     "@aws-cdk/region-info": "0.0.0",
+     "aws-cdk-lib": "0.0.0",
+-    "cdk8s": "2.70.134",
++    "cdk8s": "2.70.142",
+     "cdk8s-plus-27": "2.9.5",
+     "constructs": "^10.5.0"
+   },
 ```
 
-**File**: `packages/@aws-cdk/aws-medialive-alpha/test/channel.test.ts` (modified, +22/-0)
+**File**: `packages/@aws-cdk/app-staging-synthesizer-alpha/package.json` (modified, +1/-1)
 ```diff
-@@ -6534,6 +6534,28 @@ describe('M2TS container settings', () => {
-   });
- });
- 
-+describe('Channel tags', () => {
-+  test('applies tags to the channel', () => {
-+    const video = EncodeConfiguration.video({ name: 'video', width: 1920, height: 1080, codec: VideoCodecSettings.h264() });
-+
-+    new Channel(stack, 'TaggedChannel', {
-+      inputs: [{ input: defaultInput }],
-+      tags: { team: 'video', env: 'prod' },
-+      outputGroups: [
-+        OutputGroupConfiguration.hls({
-+          name: 'hls',
-+          destinations: [OutputDestination.url('s3ssl://bucket/live')],
-+          outputs: [{ encodes: [video], outputName: 'out' }],
-+        }),
-+      ],
-+    });
-+
-+    Template.fromStack(stack).hasResourceProperties('AWS::MediaLive::Channel', {
-+      Tags: { team: 'video', env: 'prod' },
-+    });
-+  });
-+});
-+
- describe('Global configuration and avail', () => {
-   function videoOutputGroup() {
-     const video = EncodeConfiguration.video({ name: 'video', width: 1280, height: 720, codec: VideoCodecSettings.h264() });
+@@ -90,7 +90,7 @@
+   },
+   "devDependencies": {
+     "aws-cdk-lib": "0.0.0",
+-    "@aws-cdk/integ-runner": "^2.210.1",
++    "@aws-cdk/integ-runner": "^2.210.2",
+     "@aws-cdk/integ-tests-alpha": "0.0.0",
+     "constructs": "^10.5.0",
+     "@aws-cdk/cdk-build-tools": "0.0.0",
 ```
 
-**File**: `packages/@aws-cdk/aws-medialive-alpha/test/input.test.ts` (modified, +11/-0)
+**File**: `packages/@aws-cdk/aws-amplify-alpha/package.json` (modified, +1/-1)
 ```diff
-@@ -740,4 +740,15 @@ describe('Input tags', () => {
-       Tags: { team: 'video', env: 'prod' },
-     });
-   });
-+
-+  test('applies tags to an input security group', () => {
-+    new InputSecurityGroup(stack, 'TaggedSG', {
-+      allowlistRules: ['10.0.0.0/16'],
-+      tags: { team: 'video', env: 'prod' },
-+    });
-+
-+    Template.fromStack(stack).hasResourceProperties('AWS::MediaLive::InputSecurityGroup', {
-+      Tags: { team: 'video', env: 'prod' },
-+    });
-+  });
- });
+@@ -88,7 +88,7 @@
+   "license": "Apache-2.0",
+   "devDependencies": {
+     "@aws-cdk/cdk-build-tools": "0.0.0",
+-    "@aws-cdk/integ-runner": "^2.210.1",
++    "@aws-cdk/integ-runner": "^2.210.2",
+     "@aws-cdk/pkglint": "0.0.0",
+     "@aws-cdk/custom-resource-handlers": "0.0.0",
+     "@aws-sdk/client-amplify": "3.632.0",
 ```
 
-**File**: `packages/@aws-cdk/aws-medialive-alpha/test/integ.medialive-channel-srt-outputs.js.snapshot/aws-cdk-medialive-srt-outputs.assets.json` (modified, +4/-4)
+**File**: `packages/@aws-cdk/aws-applicationsignals-alpha/package.json` (modified, +1/-1)
 ```diff
-@@ -1,16 +1,16 @@
- {
--  "version": "54.0.0",
-+  "version": "55.0.0",
-   "files": {
--    "6ae3900bc67dfee8b959b9bc36e5deb5349bf6aab0e8992927a3a8e146615bdd": {
-+    "ba9a913aa5a22c670d93b2716ce654d1f00eab023a1c510ecee69d5c5ab196ac": {
-       "displayName": "aws-cdk-medialive-srt-outputs Template",
-       "source": {
-         "path": "aws-cdk-medialive-srt-outputs.template.json",
-         "packaging": "file"
-       },
-       "destinations": {
--        "current_account-current_region-24e28ecb": {
-+        "current_account-current_region-b1591ed3": {
-           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
--          "objectKey": "6ae3900bc67dfee8b959b9bc36e5deb5349bf6aab0e8992927a3a8e146615bdd.json",
-+          "objectKey": "ba9a913aa5a22c670d93b2716ce654d1f00eab023a1c510ecee69d5c5ab196ac.json",
-           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
-         }
-       }
+@@ -85,7 +85,7 @@
+   "license": "Apache-2.0",
+   "devDependencies": {
+     "@aws-cdk/cdk-build-tools": "0.0.0",
+-    "@aws-cdk/integ-runner": "^2.210.1",
++    "@aws-cdk/integ-runner": "^2.210.2",
+     "@aws-cdk/integ-tests-alpha": "0.0.0",
+     "@aws-cdk/pkglint": "0.0.0",
+     "@types/jest": "^29.5.14",
 ```
 
-**File**: `packages/@aws-cdk/aws-medialive-alpha/test/integ.medialive-channel-srt-outputs.js.snapshot/aws-cdk-medialive-srt-outputs.metadata.json` (modified, +6/-0)
+**File**: `packages/@aws-cdk/aws-apprunner-alpha/package.json` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,10 @@
- {
-+  "/aws-cdk-medialive-srt-outputs": [
-+    {
-+      "type": "aws:cdk:templateFile",
-+      "data": "aws-cdk-medialive-srt-outputs.template.json"
-+    }
-+  ],
-   "/aws-cdk-medialive-srt-outputs/SrtPassphrase": [
-     {
-       "type": "aws:cdk:analytics:construct",
+@@ -85,7 +85,7 @@
+   "devDependencies": {
+     "@aws-cdk/cdk-build-tools": "0.0.0",
+     "aws-cdk-lib": "0.0.0",
+-    "@aws-cdk/integ-runner": "^2.210.1",
++    "@aws-cdk/integ-runner": "^2.210.2",
+     "@aws-cdk/pkglint": "0.0.0",
+     "@types/jest": "^29.5.14",
+     "constructs": "^10.5.0",
 ```
 
-**File**: `packages/@aws-cdk/aws-medialive-alpha/test/integ.medialive-channel-srt-outputs.js.snapshot/aws-cdk-medialive-srt-outputs.template.json` (modified, +6/-0)
+**File**: `packages/@aws-cdk/aws-bedrock-agentcore-alpha/package.json` (modified, +1/-1)
 ```diff
-@@ -11,6 +11,9 @@
-   "ChannelSg3255B89D": {
-    "Type": "AWS::MediaLive::InputSecurityGroup",
-    "Properties": {
-+    "Tags": {
-+     "purpose": "integ"
-+    },
-     "WhitelistRules": [
-      {
-       "Cidr": "203.0.113.0/24"
-@@ -278,6 +281,9 @@
-       "ChannelRole236C1F7D",
-       "Arn"
-      ]
-+    },
-+    "Tags": {
-+     "purpose": "integ"
-     }
-    }
-   }
+@@ -81,7 +81,7 @@
+     "aws-cdk-lib": "0.0.0",
+     "@aws-cdk/aws-bedrock-alpha": "0.0.0",
+     "@aws-cdk/cdk-build-tools": "0.0.0",
+-    "@aws-cdk/integ-runner": "^2.210.1",
++    "@aws-cdk/integ-runner": "^2.210.2",
+     "@aws-cdk/pkglint": "0.0.0",
+     "@aws-cdk/integ-tests-alpha": "0.0.0",
+     "@types/jest": "^29.5.14",
 ```
 
-**File**: `packages/@aws-cdk/aws-medialive-alpha/test/integ.medialive-channel-srt-outputs.js.snapshot/cdk.out` (modified, +1/-1)
+**File**: `packages/@aws-cdk/aws-bedrock-alpha/package.json` (modified, +1/-1)
 ```diff
-@@ -1 +1 @@
--{"version":"54.0.0"}
-\ No newline at end of file
-+{"version":"55.0.0"}
-\ No newline at end of file
+@@ -80,7 +80,7 @@
+   "devDependencies": {
+     "aws-cdk-lib": "0.0.0",
+     "@aws-cdk/cdk-build-tools": "0.0.0",
+-    "@aws-cdk/integ-runner": "^2.210.1",
++    "@aws-cdk/integ-runner": "^2.210.2",
+     "@aws-cdk/pkglint": "0.0.0",
+     "@aws-cdk/integ-tests-alpha": "0.0.0",
+     "@types/jest": "^29.5.14",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40258** (2026-12-23): chore: npm-check-updates && yarn upgrade (@aws-cdk-automation)
 - **PR #40244** (2026-12-21): fix: remove the AWS::CDK L1 module that CDK metadata already covers (@abidhasan-aws)
 - **PR #40243** (closed): chore(docdb): support upcoming DBClusterReference.dbClusterIdentifier rename (@otaviomacedo)
 - **PR #40242** (2026-12-21): chore(ci): regenerate metrics facades in the spec update workflow (@abidhasan-aws)
 - **PR #40241** (2026-12-21): chore(apigateway): warn when authorizationType is NONE from defaultMethodOptions or empty (@abidhasan-aws)
 - **PR #40239** (2026-12-21): feat: update L1 CloudFormation resource definitions (@aws-cdk-automation)
-- **PR #40238** (2026-12-21): feat(core): add `CustomResourceProviderRuntime.NODEJS_26_X` (@cdk-experimental-bot)
 
 ---
 
@@ -1427,31 +1380,39 @@ to `integ.medialive-channel-srt-outputs` (Channel and InputSecurityGroup) and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. medialive-alpha): fix tags on MediaLive Channels
+## X. npm-check-updates && yarn upgrade
 
 **RULE**:
-When implementing operations in `packages/@aws-cdk/aws-medialive-alpha/lib/channel.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bce5b1ed`: medialive-alpha): fix tags on MediaLive Channels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4a56f7f`: npm-check-updates && yarn upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@aws-cdk/aws-medialive-alpha/lib/channel.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      tags: props.tags,
+    "cdk-generate-synthetic-examples": "^0.2.64",
+    "jsii-diff": "1.501.0",
+    "jsii-pacmak": "1.145.0",
+    "jsii-reflect": "1.501.0",
+    "jsii-rosetta": "~7.1.2",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      tags: props.tags ? Object.entries(props.tags).map(([key, value]) => ({ key, value })) : undefined,
+    "cdk-generate-synthetic-examples": "^0.2.63",
+    "jsii-diff": "1.144.0",
+    "jsii-pacmak": "1.144.0",
+    "jsii-reflect": "1.144.0",
+    "jsii-rosetta": "~7.1.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bce5b1ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4a56f7f` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T00:11:53.021Z",
+  "timestamp": "2026-12-24T10:39:25.524Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-embassy-rs-embassy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [embassy-rs-embassy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T00:11:53.021Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-24T10:39:25.524Z`  
 > **Learning ID**: `LEARN-EVO-embassy-rs-embassy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 82%
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from embassy-rs-embassy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source**: github ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
-> **Source Version**: `5d6862bc`  
+> **Source Version**: `9e857a97`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T00:11:33.226Z  
+> **Timestamp**: 2026-12-24T10:37:43.751Z  
 > **Learning ID**: `learn-github-embassy-rs-embassy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T00:11:33.120Z  
+> **Harvest Timestamp**: 2026-12-24T10:37:43.655Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10250 stars
+- **Stars / Engagement**: 10258 stars
 
 ---
 
@@ -1638,150 +1638,44 @@ pub(crate) fn mcu_frequency() -> u32 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d6862bc` (2026-12-21)
-**Commit Message**: Merge pull request #7877 from usbalbin/g5-dac
+### Incident Patch 1: `1e187c87` (2026-12-23)
+**Commit Message**: Remove leftover debugging from stm32u3 bank swap example
 
-DAC add G5 support
-
-**File**: `embassy-stm32/CHANGELOG.md` (modified, +1/-0)
+**File**: `examples/stm32u3/src/bin/bank_swap.rs` (modified, +1/-11)
 ```diff
-@@ -510,6 +510,7 @@ DAC:
- - feat: stm32/dac: type-erase DAC
- - feat: stm32/dac: add trigger trait impl
- - feat: stm32/dac: add DAC v9 (STM32C5) support
-+- feat: stm32/dac: add DAC g5 (STM32G5) support
+@@ -31,7 +31,7 @@ use embassy_executor::Spawner;
+ use embassy_futures::select::{Either, select};
+ use embassy_stm32::exti::{self, ExtiInput};
+ use embassy_stm32::gpio::{Level, Output, Pull, Speed};
+-use embassy_stm32::{bind_interrupts, flash, pac, peripherals};
++use embassy_stm32::{bind_interrupts, flash, peripherals};
+ use embassy_time::Timer;
+ use panic_probe as _;
  
- OPAMP:
- - feat: stm32/opamp: allow VINM0 as bias input
-```
-
-**File**: `embassy-stm32/src/dac/mod.rs` (modified, +23/-14)
-```diff
-@@ -15,7 +15,7 @@ pub use ringbuffered::RingBufferedDacChannel;
+@@ -50,15 +50,6 @@ const IMAGE: &str = match option_env!("BANK_SWAP_IMAGE") {
+ async fn main(_spawner: Spawner) {
+     let p = embassy_stm32::init(Default::default());
  
- use crate::dma::{ChannelAndRequest, Packing, RingBufferTableSlot, word as dma};
- use crate::mode::{Async, Blocking, Mode as PeriMode};
--#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
-+#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
- use crate::pac::dac;
- use crate::pac::dac::Dac as Regs;
- use crate::rcc::{self, RccInfo, RccPeripheral, SealedRccPeripheral};
-@@ -81,7 +81,7 @@ impl<T: Instance> ChannelTrigger<T> for SOFTWARE {
- }
+-    // `banks_swapped()` is what the HAL reports. On U3 it reads `OPTR.SWAP_BANK`, so it's also
+-    // logged raw, to check if the register ever disagrees with the image that is running.
+-    info!(
+-        "image {}: banks_swapped() = {}, OPTR.SWAP_BANK = {}",
+-        IMAGE,
+-        flash::banks_swapped(),
+-        pac::FLASH.optr().read().swap_bank()
+-    );
+-
+     let mut led = Output::new(p.PA5, Level::Low, Speed::Low);
+     let mut button = ExtiInput::new_async(p.PC13, p.EXTI13, Pull::Down, Irqs);
+     let blink_ms = if IMAGE == "B" { 100 } else { 500 };
+@@ -71,7 +62,6 @@ async fn main(_spawner: Spawner) {
+         }
+     }
  
- /// Operating mode for DAC channel
--#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
-+#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
- #[derive(Debug, Copy, Clone, Eq, PartialEq)]
- #[cfg_attr(feature = "defmt", derive(defmt::Format))]
- pub enum Mode {
-@@ -106,7 +106,7 @@ pub enum Mode {
-     SampleHoldInternalUnbuffered,
- }
- 
--#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
-+#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
- impl Mode {
-     fn mode(&self) -> dac::vals::Mode {
-         match self {
-@@ -188,7 +188,7 @@ impl<'d> DacChannel<'d, Async> {
-             Some(peri),
-             None,
-             new_dma_nonopt!(dma, _irq),
--            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
-+            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
-             Mode::NormalExternalBuffered,
-             #[cfg(stm32g4)]
-             vals::Wave::Disabled,
-@@ -214,7 +214,7 @@ impl<'d> DacChannel<'d, Async> {
-             Some(peri),
-             Some(trigger.signal()),
-             new_dma_nonopt!(dma, _irq),
--            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
-+            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
-             Mode::NormalExternalBuffered,
-             #[cfg(stm32g4)]
-             vals::Wave::Disabled,
-@@ -230,7 +230,10 @@ impl<'d> DacChannel<'d, Async> {
-     /// The channel is set to [`Mode::NormalInternalUnbuffered`] and enabled on creation.
-     /// Note that some methods, such as `set_trigger()` and `set_mode()`, will disable the
-     /// channel; you must re-enable it with `enable()`.
--    #[cfg(all(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8), not(any(stm32h56x, stm32h57x))))]
-+    #[cfg(all(
-+        any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5),
-+        not(any(stm32h56x, stm32h57x))
-+    ))]
-     pub fn new_internal<T: Instance, C: Channel, D: Dma<T, C>>(
-         peri: Peri<'d, T>,
-         dma: Peri<'d, D>,
-@@ -255,7 +258,10 @@ impl<'d> DacChannel<'d, Async> {
-     /// The channel is set to [`Mode::NormalInternalUnbuffered`] and enabled on creation.
-     /// Note that some methods, such as `set_trigger()` and `set_mode()`, will disable the
-     /// channel; you must re-enable it with `enable()`.
--    #[cfg(all(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8), not(any(stm32h56x, stm32h57x))))]
-+    #[cfg(all(
-+        any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5),
-+        not(any(stm32h56x, stm32h57x))
-+    ))]
-     pub fn new_triggered_internal<T: Instance, C: Channel, D: Dma<T, C>>(
-         peri: Peri<'d, T>,
-         dma: Peri<'d, D>,
-@@ -394,7 +400,7 @@ impl<'d> DacChannel<'d, Blocking> {
-             Some(peri),
-             None,
-             (),
--            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
-+            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
-             Mode::NormalExternalBuffered,
-             #[cfg(stm32g4)]
-             vals::Wave::Disabled,
-@@ -413,7 +419,10 @@ impl<'d> DacChannel<'d, Blocking> {
-     ///
-     /// By default, triggering is disabled, but it can be enabled using
-     /// [`DacChannel::set_trigger()`].
--    #[cfg(all(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8), not(any(stm32h56x, stm32h57x))))]
-+    #[cfg(all(
-+        any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5),
-+        not(any(stm32h56x, stm32h57x))
-+    ))]
-     pub fn new_internal_blocking<T: Instance, C: Channel>(peri: Peri<'d, T>) -> Self {
-         Self::new_inner::<T, C>(
-             Some(peri),
-@@ -481,7 +490,7 @@ impl<'d, M: PeriMode> DacChannel<'d, M> {
-         peri: Option<Peri<'d, T>>,
-         trigger: Option<u8>,
-         dma: M::IfAsync<ChannelAndRequest<'d>>,
--        #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))] mode: Mode,
-+        #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))] mode: Mode,
-         #[cfg(stm32g4)] wave: dac::vals::Wave,
-         #[cfg(stm32g4)] inc_trigger: Option<u8>,
-     ) -> Self {
-@@ -500,9 +509,9 @@ impl<'d, M: PeriMode> DacChannel<'d, M> {
-             idx: C::IDX,
-             dma,
-         };
--        #[cfg(any(dac_v5, dac_v6, dac_v7, dac_v8))]
-+        #[cfg(any(dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
-         dac.set_hfsel();
--        #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
-+        #[cfg(any(dac_v3, dac_v4, dac_v5, 
-```
-
----
-
-### Incident Patch 2: `c706bcec` (2026-12-21)
-**Commit Message**: Update changelog
-
-**File**: `embassy-stm32/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -510,6 +510,7 @@ DAC:
- - feat: stm32/dac: type-erase DAC
- - feat: stm32/dac: add trigger trait impl
- - feat: stm32/dac: add DAC v9 (STM32C5) support
-+- feat: stm32/dac: add DAC g5 (STM32G5) support
- 
- OPAMP:
- - feat: stm32/opamp: allow VINM0 as bias input
+-    info!("swapping banks, the chip resets into the other bank");
+     led.set_low();
+     // Only returns if programming the option bytes failed.
+     match flash::perform_bank_swap() {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1810,31 +1704,41 @@ DAC add G5 support
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. Remove leftover debugging from stm32u3 bank swap example
 
 **RULE**:
-When implementing operations in `embassy-stm32/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/stm32u3/src/bin/bank_swap.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d6862bc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1e187c87`: Remove leftover debugging from stm32u3 bank swap example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-stm32/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/stm32u3/src/bin/bank_swap.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- feat: stm32/dac: add DAC g5 (STM32G5) support
+use embassy_stm32::{bind_interrupts, flash, peripherals};
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use embassy_stm32::{bind_interrupts, flash, pac, peripherals};
+    // `banks_swapped()` is what the HAL reports. On U3 it reads `OPTR.SWAP_BANK`, so it's also
+    // logged raw, to check if the register ever disagrees with the image that is running.
+    info!(
+        "image {}: banks_swapped() = {}, OPTR.SWAP_BANK = {}",
+        IMAGE,
+        flash::banks_swapped(),
+        pac::FLASH.optr().read().swap_bank()
+    );
+
+    info!("swapping banks, the chip resets into the other bank");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d6862bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1e187c87` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

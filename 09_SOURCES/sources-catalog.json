@@ -965,8 +965,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
     "sourceVersion": "hf-meta-llama-llama-2-7b-chat-hf",
     "license": "Open-Source",
-    "contentHash": "ddb7bb1136b44d9f45f544523b1e46d0502baeeeb93f2fc7b7a8fa7bb96b5fe6",
-    "lastHarvestedAt": "2026-12-19T12:51:23.648Z",
+    "contentHash": "8d99efb715c70e438a4c31e9aae2d9b005dd692fd7d3c93b1c842f83e3cc23de",
+    "lastHarvestedAt": "2026-12-24T10:39:20.530Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf"
   },
   "hf-meta-llama-llama-2-7b": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "b27de1cf",
+    "sourceVersion": "356bdbb7",
     "license": "NOASSERTION",
-    "contentHash": "c61a94b451cc148db02ffe27bdf98a91ad2308a48d48a0d1feba8f4abf83c2c9",
-    "lastHarvestedAt": "2026-12-24T02:38:48.577Z",
+    "contentHash": "2845e48f78bd93be34e52ded613d2242a9cddfaaeada756aa8ef335cff0fe78d",
+    "lastHarvestedAt": "2026-12-24T10:37:56.180Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "400e7063",
+    "sourceVersion": "d4a56f7f",
     "license": "Apache-2.0",
-    "contentHash": "e010d4f90ba1a8f6a1001299da977ac86cb7d166969c9a567f1204cbbffdd51a",
-    "lastHarvestedAt": "2026-12-23T03:36:52.885Z",
+    "contentHash": "04e1c31a422f559f455409e2547eb9bec6002272c71c5189be18e11c39df3ecb",
+    "lastHarvestedAt": "2026-12-24T10:37:53.581Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "5d6862bc",
+    "sourceVersion": "9e857a97",
     "license": "Apache-2.0",
-    "contentHash": "860fc929d22d471bb4d701118e8a3af6bc6ab62a8b4bd597e8b5a702a476b12b",
-    "lastHarvestedAt": "2026-12-22T00:11:34.537Z",
+    "contentHash": "90c2e2bd08ddae91fce867ff3654b09ddd08ea06a6c26826fb04a8dabd59ff87",
+    "lastHarvestedAt": "2026-12-24T10:37:45.658Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
@@ -5493,10 +5493,10 @@
     "repository": "react/metro",
     "platform": "github",
     "sourceUrl": "https://github.com/react/metro",
-    "sourceVersion": "2505e40c",
+    "sourceVersion": "ee3b9190",
     "license": "MIT",
-    "contentHash": "1a543ebd4687c33206aef95939ae41c15cd9686a8ad5a796b701a69632b8911b",
-    "lastHarvestedAt": "2026-12-20T15:34:19.171Z",
+    "contentHash": "34b07ea905e4c8f003ff6fe146cfab750d6b9c49c5f690f401ad4c0955494d1d",
+    "lastHarvestedAt": "2026-12-24T10:37:50.615Z",
     "learningId": "learn-github-react-metro"
   },
   "checkmarx-kics": {
