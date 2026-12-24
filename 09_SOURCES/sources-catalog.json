@@ -795,8 +795,8 @@
     "sourceUrl": "https://huggingface.co/amazon/chronos-2",
     "sourceVersion": "hf-amazon-chronos-2",
     "license": "Open-Source",
-    "contentHash": "018781705014723dd0e00b68d3a16b7aa5796944968463ab24584c28ff77145a",
-    "lastHarvestedAt": "2026-12-19T06:58:06.504Z",
+    "contentHash": "c162d874ee36202be8e328be1357efb88cb98cb6653691f61bedc6955e1f9557",
+    "lastHarvestedAt": "2026-12-24T05:03:36.142Z",
     "learningId": "learn-huggingface-amazon-chronos-2"
   },
   "hf-compvis-stable-diffusion-v1-4": {

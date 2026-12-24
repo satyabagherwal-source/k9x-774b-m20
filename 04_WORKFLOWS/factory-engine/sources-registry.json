@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-24T04:04:41.923Z",
+    "lastChecked": "2026-12-24T05:03:47.119Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-24T04:04:41.923Z"
+    "lastVerified": "2026-12-24T05:03:47.119Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T04:46:01.685Z",
-    "lastVerified": "2026-12-24T04:46:01.685Z",
+    "lastChecked": "2026-12-24T05:03:47.128Z",
+    "lastVerified": "2026-12-24T05:03:47.128Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1726,9 +1726,9 @@
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2026-12-23T22:05:23.730Z",
+    "lastChecked": "2026-12-24T05:03:42.235Z",
     "revisionIdentifier": "569617c8",
-    "lastVerified": "2026-12-23T22:05:23.730Z"
+    "lastVerified": "2026-12-24T05:03:42.235Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -3359,5 +3359,50 @@
     "lastChecked": "2026-12-24T04:45:48.169Z",
     "revisionIdentifier": "bb96a741",
     "lastVerified": "2026-12-24T04:45:48.169Z"
+  },
+  "vi-websocat": {
+    "name": "websocat",
+    "officialUrl": "https://github.com/vi/websocat",
+    "lastChecked": "2026-12-24T05:03:32.126Z",
+    "revisionIdentifier": "c8d91850",
+    "lastVerified": "2026-12-24T05:03:32.126Z"
+  },
+  "hf-amazon-chronos-2": {
+    "name": "amazon/chronos-2",
+    "officialUrl": "https://huggingface.co/amazon/chronos-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-24T05:03:34.855Z",
+    "lastVerified": "2026-12-24T05:03:34.855Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-amazon-chronos-2",
+    "contentHash": "c162d874ee36202be8e328be1357efb88cb98cb6653691f61bedc6955e1f9557",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-image-picker-react-native-image-picker": {
+    "name": "react-native-image-picker",
+    "officialUrl": "https://github.com/react-native-image-picker/react-native-image-picker",
+    "lastChecked": "2026-12-24T05:03:37.491Z",
+    "revisionIdentifier": "61c0cd41",
+    "lastVerified": "2026-12-24T05:03:37.491Z"
+  },
+  "go-chassis-go-chassis": {
+    "name": "go-chassis",
+    "officialUrl": "https://github.com/go-chassis/go-chassis",
+    "lastChecked": "2026-12-24T05:03:39.932Z",
+    "revisionIdentifier": "6bcf5150",
+    "lastVerified": "2026-12-24T05:03:39.932Z"
+  },
+  "neural-maze-ava-whatsapp-agent-course": {
+    "name": "ava-whatsapp-agent-course",
+    "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
+    "lastChecked": "2026-12-24T05:03:44.643Z",
+    "revisionIdentifier": "338fd687",
+    "lastVerified": "2026-12-24T05:03:44.643Z"
   }
 }

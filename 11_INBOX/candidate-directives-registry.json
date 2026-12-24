@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-24T04:46:05.729Z",
+  "last_updated": "2026-12-24T05:03:53.180Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,14 +17601,14 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-RLG5",
+      "id": "CD-JOT8",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RLG5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JOT8-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-23",
+      "date_staged": "2026-12-24",
       "domain_letter": "D"
     },
     {
@@ -179397,14 +179397,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-9HMP",
+      "id": "CD-JMJ8",
       "directive_title": "daemon): reconcile watcher after saved scan rules change",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9HMP-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JMJ8-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-23",
+      "date_staged": "2026-12-24",
       "domain_letter": "G"
     },
     {
@@ -185449,6 +185449,24 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-78C487-draft-nuc-257-interactive-session-redo.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-6856E3",
+      "directive_title": "daemon): reconcile watcher after saved scan rules change",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6856E3-daemon-reconcile-watcher-after-saved-sca.md",
+      "staged_date": "2026-12-24"
+    },
+    {
+      "id": "CD-REV-7313B8",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7313B8-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-24"
     }
   ]

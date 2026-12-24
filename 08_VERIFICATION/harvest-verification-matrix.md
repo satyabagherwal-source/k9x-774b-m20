@@ -21503,3 +21503,4 @@
 | `CYCLE-20261224-W8P6` | `2026-12-24T04:45:39.210Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`73179823...`) |
 | `CYCLE-20261224-WI1V` | `2026-12-24T04:45:51.331Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15716` | Yes (`b64f6bdd...`) |
 | `CYCLE-20261224-WMR0` | `2026-12-24T04:45:57.420Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15717` | Yes (`733ca3a4...`) |
+| `CYCLE-20261224-JBNR` | `2026-12-24T05:03:36.135Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`c162d874...`) |

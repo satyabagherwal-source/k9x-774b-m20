@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T04:46:06.058Z",
+  "last_updated": "2026-12-24T05:03:53.651Z",
   "total_records": 4720,
   "domains": {
     "A": {
@@ -13823,8 +13823,8 @@
       "title": "Research & Knowledge Intelligence: amazon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-chronos-2-research-knowledge-intelligence-amazon-chronos-2-core-invari.md",
       "repository": "amazon/chronos-2",
-      "content_hash": "4c7b75eb2aa1687cd37f6a2d198c112c0bce7904035424f891fd4c57ee5d7d39",
-      "created_at": "2026-12-19T06:58:06.992Z"
+      "content_hash": "b4f663c06a010786fa606357ba745ced08f43d8b49a5b98f011facd41c115eaf",
+      "created_at": "2026-12-24T05:03:36.719Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-learnings-core-invariants",
@@ -13883,8 +13883,8 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-chronos-2-learnings-research-knowledge-intelligence-hf-amazon-chronos-.md",
       "repository": "hf-amazon-chronos-2-learnings",
-      "content_hash": "c7b7f0c530aa9aeae42195c0202cad712edbb6a80b9a406fda5eb77d0767a99d",
-      "created_at": "2026-12-19T06:58:31.852Z"
+      "content_hash": "f6dd19c6b9888c64ff33e19b3f0eaf5131a7ae1d3933faec1100ff1060c4ece7",
+      "created_at": "2026-12-24T05:03:48.048Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-learnings": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-learnings",
@@ -17511,8 +17511,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "e694f5b0cfa476e630d223b41a830fe0d45a8f90be19e87d835188b4ba5e2343",
-      "created_at": "2026-12-23T20:18:09.836Z"
+      "content_hash": "8d16e66e2cbb8e2692f25ed2dffb02a05e1b8df349270a3bfd300baa00f6df3f",
+      "created_at": "2026-12-24T05:03:53.651Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -35850,8 +35850,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "f124ff7846d50ddf74e1c35d8014153c64741265ac05418be3bdee73c5fa94ef",
-      "created_at": "2026-12-23T20:32:04.712Z"
+      "content_hash": "2d50a558dbc4aa74a384b09e068f6350b1df461ce0f132bacf3bdae29191485c",
+      "created_at": "2026-12-24T05:03:50.702Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
