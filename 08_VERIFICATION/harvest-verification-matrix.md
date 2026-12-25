@@ -21765,3 +21765,6 @@
 | `CYCLE-20261225-YZ2T` | `2026-12-25T05:03:26.741Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`00adac32...`) |
 | `CYCLE-20261225-Z1SL` | `2026-12-25T05:03:30.261Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15864` | Yes (`5e00e228...`) |
 | `CYCLE-20261225-ZAGJ` | `2026-12-25T05:03:41.491Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15865` | Yes (`e3339876...`) |
+| `CYCLE-20261225-G52S` | `2026-12-25T05:16:47.668Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md` | Yes (`a1ec5a45...`) |
+| `CYCLE-20261225-G98F` | `2026-12-25T05:16:53.055Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15866` | Yes (`d18d504b...`) |
+| `CYCLE-20261225-GFVB` | `2026-12-25T05:17:01.655Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md` | Yes (`7495bef3...`) |

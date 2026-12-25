@@ -1655,8 +1655,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
     "license": "Open-Source",
-    "contentHash": "7cc3d119c8833ef0ce2cba234bf37ab36b81a4f18f915a2f824a9e448bae2985",
-    "lastHarvestedAt": "2026-12-20T06:36:08.551Z",
+    "contentHash": "a1ec5a45bcae8f0bf2924c8a24bd7ec0a6f9dabd1a15fdf08ee175a3a0f4a74e",
+    "lastHarvestedAt": "2026-12-25T05:16:47.674Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf"
   },
   "hf-nvidia-qwen3.8-flash-next-fp4-local": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "98f6254e",
+    "sourceVersion": "09a844b6",
     "license": "Apache-2.0",
-    "contentHash": "b08da3f2c5663073c92b05820f263e0d360258e33eee2c7cc5c6a3a7e355a891",
-    "lastHarvestedAt": "2026-12-23T15:10:16.065Z",
+    "contentHash": "7495bef3c06d36ee26f41c85bb38faf26a232c53d7b0741b53daf85cbe9c7805",
+    "lastHarvestedAt": "2026-12-25T05:17:01.662Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "b6c4bcdb",
+    "sourceVersion": "c835d5c0",
     "license": "Apache-2.0",
-    "contentHash": "8fa670c3469396bca8241266cf7a2a21ebee6ad3f306741c2a8aefa109663667",
-    "lastHarvestedAt": "2026-12-22T19:59:40.811Z",
+    "contentHash": "d18d504b9cd1b815c308092dd567f0a8c16c1bcf1d71af2a8301b0ec699d8aeb",
+    "lastHarvestedAt": "2026-12-25T05:16:53.061Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {

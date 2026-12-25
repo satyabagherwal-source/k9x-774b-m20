@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T05:03:41.502Z",
-  "total_cycles_completed": 20430,
-  "total_learnings_persisted": 20430,
-  "total_rules_promoted": 17161,
+  "last_updated": "2026-12-25T05:17:01.824Z",
+  "total_cycles_completed": 20433,
+  "total_learnings_persisted": 20433,
+  "total_rules_promoted": 17162,
   "history": [
-    {
-      "timestamp": "2026-12-24T11:20:02.380Z",
-      "repository": "encoredev/encore",
-      "learningId": "learn-github-encoredev-encore",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T11:20:05.064Z",
-      "repository": "RustCrypto/hashes",
-      "learningId": "learn-github-rustcrypto-hashes",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T11:20:07.502Z",
-      "repository": "sfu-db/connector-x",
-      "learningId": "learn-github-sfu-db-connector-x",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T11:22:57.564Z",
       "repository": "tencent/Hy4.1-flash",
@@ -1403,6 +1382,27 @@
       "repository": "alibaba/zvec",
       "learningId": "learn-github-alibaba-zvec",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T05:16:47.680Z",
+      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T05:16:53.068Z",
+      "repository": "meta/folly",
+      "learningId": "learn-github-meta-folly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T05:17:01.824Z",
+      "repository": "langchain4j/langchain4j",
+      "learningId": "learn-github-langchain4j-langchain4j",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

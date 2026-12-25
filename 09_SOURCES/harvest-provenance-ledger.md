@@ -21798,3 +21798,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-25T05:03:26.746Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `d636e11e` | Multi-dimensional audit evidence | 2026-12-25T05:03:30.266Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `f18a6538` | Multi-dimensional audit evidence | 2026-12-25T05:03:41.495Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-25T05:16:47.674Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `c835d5c0` | Multi-dimensional audit evidence | 2026-12-25T05:16:53.061Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `09a844b6` | Multi-dimensional audit evidence | 2026-12-25T05:17:01.662Z |

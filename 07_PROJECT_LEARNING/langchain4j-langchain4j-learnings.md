@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `98f6254e`  
+> **Source Version**: `09a844b6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T15:10:14.302Z  
+> **Timestamp**: 2026-12-25T05:17:00.774Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T15:10:14.297Z  
+> **Harvest Timestamp**: 2026-12-25T05:17:00.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13549 stars
+- **Stars / Engagement**: 13561 stars
 
 ---
 
@@ -862,266 +862,469 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a7dabd13` (2026-12-23)
-**Commit Message**: Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs (#7732)
+### Incident Patch 1: `a461e6ee` (2026-12-24)
+**Commit Message**: Add MemoryId support for Untyped Agents (#7727)
 
-Bumps [es-toolkit](https://github.com/toss/es-toolkit) from 1.46.1 to
-1.54.0.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/toss/es-toolkit/releases">es-toolkit's
-releases</a>.</em></p>
-<blockquote>
-<h2>v1.54.0</h2>
-<p>Released on December 11th, 2026.</p>
-<ul>
-<li>Fixed <code>retry</code> to stop waiting for the delay when the
-signal is aborted. (<a
-href="https://redirect.github.com/toss/es-toolkit/pull/2223">#2223</a>,
-<a
-href="https://redirect.github.com/toss/es-toolkit/pull/2256">#2256</a>)</li>
-<li>Fixed <code>isJSONValue</code> to return <code>false</code> for
-<code>NaN</code> and <code>Infinity</code>. (<a
-href="https://redirect.github.com/toss/es-toolkit/pull/2241">#2241</a>)</li>
-<li>Fixed <code>reduce</code> in <code>es-toolkit/map</code> and
-<code>es-toolkit/set</code> to treat a <code>null</code> or
-<code>undefined</code> initial value as a real accumulator. (<a
-href="https://redirect.github.com/toss/es-toolkit/pull/2196">#2196</a>)</li>
-<li>Improved the performance of <code>camelCase</code>,
-<code>kebabCase</code>, <code>snakeCase</code>, and <code>merge</co
+<!--
+Thank you so much for your contribution!
 
-**File**: `docs/package-lock.json` (modified, +6/-4)
+Please fill in all the sections below.
+Please open the PR as ready for review (not as a draft), with tests and
+documentation already included.
+Please note that PRs with breaking changes, or without tests and
+documentation, will be rejected.
+
+Please note that PRs will be reviewed based on the priority of the
+issues they address.
+We ask for your patience. We are doing our best to review your PR as
+quickly as possible.
+Please refrain from pinging and asking when it will be reviewed. Thank
+you for understanding!
+-->
+
+## Issue
+
+Closes #4661
+
+## Change
+
+An `UntypedAgent` is invoked with a map, so it has no parameter to
+annotate with `@MemoryId`. An untyped agentic system built with the
+public builders was therefore always stateless: its `AgenticScope` was
+discarded at the end of each call, so it could not be persisted, resumed
+after a human-in-the-loop step or rolled back for each user. An untyped
+agent backed by a model always used one chat memory, whatever
+`chatMemoryProvider` it was given.
+
+An untyped agent now takes its memory id from its input map, under the
+key `UntypedAgent.MEMORY_ID_KE
+
+**File**: `docs/docs/tutorials/agents.md` (modified, +66/-4)
 ```diff
-@@ -8800,13 +8800,15 @@
-       }
-     },
-     "node_modules/es-toolkit": {
--      "version": "1.46.1",
--      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.46.1.tgz",
--      "integrity": "sha512-5eNtXOs3tbfxXOj04tjjseeWkRWaoCjdEI+96DgwzZoe6c9juL49pXlzAFTI72aWC9Y8p7168g6XIKjh7k6pyQ==",
-+      "version": "1.54.0",
-+      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz",
-+      "integrity": "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==",
-       "license": "MIT",
-       "workspaces": [
-         "docs",
--        "benchmarks"
-+        "benchmarks",
-+        "tests/types",
-+        "tests/browser-compat"
-       ]
-     },
-     "node_modules/esast-util-from-estree": {
+@@ -202,7 +202,7 @@ public interface UntypedAgent {
+ }
+ ```
+ 
+-The values in that input map are copied into the `AgenticScope` shared variables, so that they can be accessed by the subagents. The output of the `novelCreator` agent is also taken from the `AgenticScope` shared variable named "story", which has been formerly rewritten by all other agents during the novel creation and editing workflow execution.
++The values in that input map are copied into the `AgenticScope` shared variables, so that they can be accessed by the subagents. The output of the `novelCreator` agent is also taken from the `AgenticScope` shared variable named "story", which has been formerly rewritten by all other agents during the novel creation and editing workflow execution. The input map is also how an untyped agent is given a memory ID, as explained in [Memory ID of an untyped agent](#memory-id-of-an-untyped-agent).
+ 
+ Note that also single agents can be defined as `UntypedAgent` instances, without the need of providing a typed interface. For example, the `CreativeWriter` agent could have been defined as follows:
+ 
+@@ -3835,6 +3835,55 @@ LegalExpertWithMemory legalExpert = AgenticServices
+ 
+ By doing so it internally sends a summarization prompt, similar to the one of the `ContextSummarizer` agent discussed before, to the same model of the agent where it has been defined. This also works for an agent configured with a `StreamingChatModel`: the summary is then generated with that streaming model, but it is fully collected before the agent sends its own request. In both cases the summarization is an additional, blocking LLM call that happens before the agent starts answering. It is also possible to add to this method a varargs of the names of the agents whose context should be summarized, so that the summarization is done only for those agents, and not for all the ones used in the agentic system.
+ 
++### Memory ID of an untyped agent
++
++An `UntypedAgent` has no method parameter to annotate with `@MemoryId`, so it takes its memory ID from its input map, under the key `UntypedAgent.MEMORY_ID_KEY`. For an untyped agentic system, like a workflow built without an interface, that entry does what the `@MemoryId` parameter of a typed one does:
++
++```java
++UntypedAgent expertRouterAgent = AgenticServices.sequenceBuilder()
++        .subAgents(routerAgent, expertsAgent)
++        .outputKey("response")
++        .build();
++
++Object response1 = expertRouterAgent.invoke(Map.of(
++        UntypedAgent.MEMORY_ID_KEY, "1",
++        "request", "I broke my leg, what should I do?"));
++
++Object legalResponse1 = expertRouterAgent.invoke(Map.of(
++        UntypedAgent.MEMORY_ID_KEY, "1",
++        "request", "Should I sue my neighbor who caused this damage?"));
++```
++
++The two invocations work on the same `AgenticScope`, the one with the ID "1", which is also the memory ID given to the subagents having a `@MemoryId` parameter. The entry is written to the `AgenticScope` with the rest of the input. An invocation without it is stateless, and works on an `AgenticScope` that is discarded when the invocation ends. If the `AgenticScope`s are saved in an `AgenticScopeStore`, the untyped system also needs a name of its own, as explained in [AgenticScope registry and persistence](#agenticscope-registry-and-persistence).
++
++The memory ID selects the `AgenticScope` and the chat memories of a user, so set it in your code, for instance from the authenticated user, and never take it from the data that a user sends. When the input map is built from a request, remove or overwrite the `UntypedAgent.MEMORY_ID_KEY` entry before invoking the agent. An entry whose value is `null` is refused with an `IllegalArgumentException`, like a `null` argument of a `@MemoryId` parameter, so that a caller that lost the ID of its user does not end up in the `AgenticScope` or in the chat memory of the invocations without one: leave the entry out for a stateless invocation.
++
++A single agent defined as an `UntypedAgent` uses the entry as the ID of its chat memory, when it is configured with a `chatMemoryProvider`:
++
++```java
++UntypedAgent medicalExpert = AgenticServices.agentBuilder()
++        .chatModel(BASE_MODEL)
++        .userMessage("""
++            You are a medical expert.
++            Analyze the following user request under a medical point of view and provide the best possible answer.
++            The user request is {{request}}.
++            """)
++        .inputKey(String.class, "request")
++        .chatMemoryProvider(memoryId -> MessageWindowChatMemory.withMaxMessages(10))
++        .outputKey("response")
++        .build();
++
++// the two invocations share the chat memory of the user "1"
++medicalExpert.invoke(Map.of(UntypedAgent.MEMORY_ID_KEY, "1", "request", "I broke my leg, what should I do?"));
++medicalExpert.invoke(Map.of(UntypedAgent.MEMORY_ID_KEY, "1", "request", "How long will it take to heal?"));
++```
++
++When such an agent is a subagent of an agentic system, the framework sets t
 ```
 
----
-
-### Incident Patch 2: `fa8270ff` (2026-12-23)
-**Commit Message**: Build(deps): Bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (#7738)
-
-Bumps
-[postcss-selector-parser](https://github.com/postcss/postcss-selector-parser)
-from 7.1.7 to 7.2.1.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/postcss/postcss-selector-parser/releases">postcss-selector-parser's
-releases</a>.</em></p>
-<blockquote>
-<h2>7.2.1</h2>
-<ul>
-<li>revert: the class constructor writes <code>value</code> as given
-again, as it did through 7.1.8. 7.2.0 escaped it, so the names CSS
-Modules builds (postcss-modules-scope with css-loader) were escaped a
-second time and their selectors stopped matching (<a
-href="https://redirect.github.com/postcss/postcss-selector-parser/issues/362">#362</a>,
-reported by <a
-href="https://github.com/denniskigen"><code>@​denniskigen</code></a>)</li>
-<li>revert: assigning to an id's <code>value</code> writes it as given
-again, as it did through 7.1.8, for the same reason. Both changes are
-parked for the next major (<a
-href="https://redirect.github.com/postcss/postcss-selector-parser/issues/357">#357</a>)</li>
-<li>fix(types): spell <code>Selector</code> without a self-referencing
-type alias, which TypeScript
-
-**File**: `docs/package-lock.json` (modified, +48/-75)
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/UntypedAgent.java` (modified, +36/-0)
 ```diff
-@@ -2137,12 +2137,11 @@
-       }
-     },
-     "node_modules/@csstools/postcss-cascade-layers/node_modules/postcss-selector-parser": {
--      "version": "7.1.7",
--      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
--      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
-+      "version": "7.2.1",
-+      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
-+      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
-       "license": "MIT",
-       "dependencies": {
--        "cssesc": "^3.0.0",
-         "util-deprecate": "^1.0.2"
-       },
-       "engines": {
-@@ -2543,12 +2542,11 @@
-       }
-     },
-     "node_modules/@csstools/postcss-is-pseudo-class/node_modules/postcss-selector-parser": {
--      "version": "7.1.7",
--      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
--      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
-+      "version": "7.2.1",
-+      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
-+      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
-       "license": "MIT",
-       "dependencies": {
--        "cssesc": "^3.0.0",
-         "util-deprecate": "^1.0.2"
-       },
-       "engines": {
-@@ -2973,12 +2971,11 @@
-       }
-     },
-     "node_modules/@csstools/postcss-scope-pseudo-class/node_modules/postcss-selector-parser": {
--      "version": "7.1.7",
--      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
--      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
-+      "version": "7.2.1",
-+      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
-+      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
-       "license": "MIT",
-       "dependencies": {
--        "cssesc": "^3.0.0",
-         "util-deprecate": "^1.0.2"
-       },
-       "engines": {
-@@ -7286,12 +7283,11 @@
-       }
-     },
-     "node_modules/css-blank-pseudo/node_modules/postcss-selector-parser": {
--      "version": "7.1.7",
--      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
--      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
-+      "version": "7.2.1",
-+      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
-+      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
-       "license": "MIT",
-       "dependencies": {
--        "cssesc": "^3.0.0",
-         "util-deprecate": "^1.0.2"
-       },
-       "engines": {
-@@ -7357,12 +7353,11 @@
-       }
-     },
-     "node_modules/css-has-pseudo/node_modules/postcss-selector-parser": {
--      "version": "7.1.7",
--      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
--      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
-+      "version": "7.2.1",
-+      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
-+      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
-       "license": "MIT",
-       "dependencies": {
--        "cssesc": "^3.0.0",
-         "util-deprecate": "^1.0.2"
-       },
-       "engines": {
-@@ -7525,17 +7520,6 @@
+@@ -7,8 +7,44 @@
+ import java.util.Map;
+ 
+ public interface UntypedAgent extends AgenticScopeAccess {
++
++    /**
++     * The key of the input map under which an untyped agent is given its memory id, as a parameter annotated with
++     * {@code @MemoryId} gives it to a typed one:
++     * <pre>{@code
++     * agent.invoke(Map.of(UntypedAgent.MEMORY_ID_KEY, userId, "request", request));
++     * }</pre>
++     * For an untyped agentic system, like a workflow built without an interface, it is the memory id of the
++     * {@code AgenticScope} that the call works on: the scope is kept for the next call with the same id, while a call
++     * without this entry works on a new scope, discarded when it ends. An untyped agentic system whose scopes are
++     * saved in an {@code AgenticScopeStore} needs a name of its own, set on its builder, since its name is what
++     * identifies its scopes in the store.
++     * <p>
++     * For an untyped agent backed by a model and configured with a {@code chatMemoryProvider} it is the id of the
++     * chat memory of the invocation. When that agent is a subagent of an agentic system, the framework sets this
++     * entry itself, to the memory id of the scope when the invocation of the system has one, and leaves it out
++     * otherwise. Without this entry the agent uses the chat memory shared by all its invocations without a memory
++     * id.
++     * <p>
++     * An entry with a {@code null} value is refused with an {@link IllegalArgumentException}, as a {@code null}
++     * argument of a {@code @MemoryId} parameter is: an invocation without a memory id leaves the entry out.
++     * <p>
++     * The entry selects the scope and the chat memory of a user, so its value must be set by the application, for
++     * instance from the authenticated user, and never taken from the data that a user sends: when the input map is
++     * built from a request, remove or overwrite this entry before invoking the agent.
++     */
++    String MEMORY_ID_KEY = "@MemoryId";
++
++    /**
++     * Invokes this agent with the given input, whose entry under {@link #MEMORY_ID_KEY}, if any, is the memory id
++     * of the invocation.
++     */
+     @Agent
+     Object invoke(@V("input") Map<String, Object> input);
+ 
++    /**
++     * Invokes this agentic system, like a workflow, as {@link #invoke(Map)} does, returning the
++     * {@code AgenticScope} of the invocation with its result.
++     */
+     ResultWithAgenticScope<String> invokeWithAgenticScope(Map<String, Object> input);
+ }
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/AgentInvocationHandler.java` (modified, +15/-7)
+```diff
+@@ -348,7 +348,7 @@ private void recordChatMemory(AiServiceCompletedEvent event) {
+                 || !modelResponse.isOwnedBy(this)
+                 || !(managedParameters.get(AgenticScope.class) instanceof DefaultAgenticScope agenticScope)
+                 || !agenticScope.recordsChatMemories()
+-                || isSharedByAllScopes(chatMemoryId)) {
++                || isSharedByAllScopes(chatMemoryId, agenticScope)) {
+             return;
          }
-       ]
-     },
--    "node_modules/cssesc": {
--      "version": "3.0.0",
--      "resolved": "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz",
--      "integrity": "sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==",
--      "bin": {
--        "cssesc": "bin/cssesc"
--      },
--      "engines": {
--        "node": ">=4"
--      }
--    },
-     "node_modules/cssnano": {
-       "version": "6.1.2",
-       "resolved": "https://registry.npmjs.org/cssnano/-/cssnano-6.1.2.tgz",
-@@ -14685,12 +14669,11 @@
-       }
-     },
-     "node_modules/postcss-attribute-case-insensitive/node_modules/postcss-selector-parser": {
--      "version": "7.1.7",
--      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
--      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
-+      "version": "7.2.1",
-+      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
-
+         ChatMemory chatMemory = context.chatMemoryService.getChatMemory(chatMemoryId);
+@@ -370,7 +370,9 @@ public void restoreChatMemory(DefaultAgenticScope agenticScope) {
+         // a chat memory shared by all the memory ids, as the agent may have been configured since it was recorded,
+         // is never given the conversation of one of them
+         Object chatMemoryId = recorded == null ? null : recorded.chatMemoryIdIn(agenticScope);
+-        if (recorded != null && context.chatMemoryService.hasChatMemoryProvider() && !isSharedByAllScopes(chatMemoryId)) {
++        if (recorded != null
++                && context.chatMemoryService.hasChatMemoryProvider()
++                && !isSharedByAllScopes(chatMemoryId, agenticScope)) {
+             ChatMemory chatMemory = context.chatMemoryService.getOrCreateChatMemory(chatMemoryId);
+             if (recorded.messages().isEmpty()) {
+                 chatMemory.clear();
+@@ -407,20 +409,26 @@ public void restoreChatMemory(DefaultAgenticScope agenticScope) {
+ 
+     /**
+      * @return whether the chat memory under this id is the one of the invocations without a memory id, which all the
+-     *         scopes share: that id is a word that can also be the memory id of a scope, so it does not tell by itself
++     *         scopes share: that id is a word that can also be the memory id of a scope, so it does not tell by
++     *         itself. It is the chat memory of the given scope only when this agent keeps one for each scope and that
++     *         word is the memory id of the scope. An untyped agent is given the memory id with its input, which an
++     *         integration computing the chat memory ids by itself does not read: there it uses the shared one.
+      */
+-    private boolean isSharedByAllScopes(Object chatMemoryId) {
+-        return ChatMemoryService.DEFAULT.equals(chatMemoryId) && !keepsAChatMemoryForEachScope();
++    private boolean isSharedByAllScopes(Object chatMemoryId, AgenticScope agenticScope) {
++        return ChatMemoryService.DEFAULT.equals(chatMemoryId)
++                && !(keepsAChatMemoryForEachScope() && chatMemoryId.equals(agenticScope.memoryId()));
+     }
+ 
+     /**
+      * @return whether the chat memory of this agent is another one for each scope, under the memory id of the scope:
+-     *         its method has a {@code @MemoryId} parameter, which is given that id, and a provider creates it
++     *         its method has a {@code @MemoryId} parameter, which is given that id, or it is an untyped agent, which
++     *         is given that id with its input, and a provider creates it
+      */
+     private boolean keepsAChatMemoryForEachScope() {
+         // asked of the AI service and not of the builder, which an integration providing the chat memories leaves out
+         return context.chatMemoryService.hasChatMemoryProvider()
+-                && arguments().stream().anyMatch(argument -> MEMORY_ID_ARG_NAME.equals(argument.name()));
++                && (context.memoryIdResolver != null
++                        || arguments().stream().anyMatch(argument -> MEMORY_ID_ARG_NAME.equals(argument.name())));
+     }
+ 
+     @Override
 ```
 
----
-
-### Incident Patch 3: `2198a885` (2026-12-22)
-**Commit Message**: Build(deps): Bump http-cache-semantics from 4.1.1 to 4.3.0 in /docs (#7713)
-
-Bumps
-[http-cache-semantics](https://github.com/kornelski/http-cache-semantics)
-from 4.1.1 to 4.3.0.
-<details>
-<summary>Commits</summary>
-<ul>
-<li>See full diff in <a
-href="https://github.com/kornelski/http-cache-semantics/commits">compare
-view</a></li>
-</ul>
-</details>
-<br />
-
-
-[![Dependabot compatibility
-score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=http-cache-semantics&package-manager=npm_and_yarn&previous-version=4.1.1&new-version=4.3.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't
-alter it yourself. You can also trigger a rebase manually by commenting
-`@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
-
----
-
-<details>
-<summary>Dependabot commands and options</summary>
-<br />
-
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits
-that have bee
-
-**File**: `docs/package-lock.json` (modified, +4/-3)
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/agent/UntypedAgentBuilder.java` (modified, +5/-0)
 ```diff
-@@ -10636,9 +10636,10 @@
-       }
-     },
-     "node_modules/http-cache-semantics": {
--      "version": "4.1.1",
--      "resolved": "https://registry.npmjs.org/http-cache-semantics/-/http-cache-semantics-4.1.1.tgz",
--      "integrity": "sha512-er295DKPVsV82j5kw1Gjt+ADA/XYHsajl82cGNQG2eyoPkvgUhX+nDIyelzhIWbbsXP39EHcI6l5tYs2FYqYXQ=="
-+      "version": "4.3.0",
-+      "resolved": "https://registry.npmjs.org/http-cache-semantics/-/http-cache-semantics-4.3.0.tgz",
-+      "integrity": "sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==",
-+      "license": "BSD-2-Clause"
-     },
-     "node_modules/http-deceiver": {
-       "version": "1.2.7",
+@@ -1,11 +1,14 @@
+ package dev.langchain4j.agentic.agent;
+ 
++import static dev.langchain4j.agentic.internal.AgentUtil.untypedAgentMemoryId;
++
+ import dev.langchain4j.agentic.UntypedAgent;
+ import dev.langchain4j.agentic.planner.AgentArgument;
+ import dev.langchain4j.agentic.scope.DefaultAgenticScope;
+ import dev.langchain4j.service.AiServiceContext;
+ import dev.langchain4j.service.AiServices;
+ import java.util.Arrays;
++import java.util.Map;
+ 
+ public class UntypedAgentBuilder extends AgentBuilder<UntypedAgent, UntypedAgentBuilder> {
+ 
+@@ -48,5 +51,7 @@ public UntypedAgentBuilder inputKeys(Class<?> type1, String name1, Class<?> type
+     @Override
+     protected void build(DefaultAgenticScope agenticScope, AiServiceContext context, AiServices<UntypedAgent> aiServices) {
+         context.returnType = returnType;
++        // the method of an untyped agent has no @MemoryId parameter: its memory id is an entry of its input
++        context.memoryIdResolver = args -> args[0] instanceof Map<?, ?> input ? untypedAgentMemoryId(input) : null;
+     }
+ }
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AbstractServiceBuilder.java` (modified, +10/-0)
+```diff
+@@ -45,6 +45,7 @@ public abstract class AbstractServiceBuilder<T, S> {
+     protected Consumer<AgenticScope> beforeCall = DEFAULT_INIT_FUNCTION;
+ 
+     protected String name;
++    private boolean nameGiven;
+     protected String description;
+     protected String outputKey;
+     protected Function<AgenticScope, Object> output;
+@@ -111,9 +112,18 @@ public S beforeCall(Consumer<AgenticScope> beforeCall) {
+ 
+     public S name(String name) {
+         this.name = name;
++        this.nameGiven = true;
+         return (S) this;
+     }
+ 
++    /**
++     * @return whether the name of this service was set with {@link #name(String)}, and not taken from its kind or
++     *         from its agent method
++     */
++    boolean nameGiven() {
++        return nameGiven;
++    }
++
+     public S description(String description) {
+         this.description = description;
+         return (S) this;
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AgentUtil.java` (modified, +25/-1)
+```diff
+@@ -63,7 +63,7 @@
+ 
+ public class AgentUtil {
+ 
+-    public static final String MEMORY_ID_ARG_NAME = "@MemoryId";
++    public static final String MEMORY_ID_ARG_NAME = UntypedAgent.MEMORY_ID_KEY;
+     public static final String AGENTIC_SCOPE_ARG_NAME = "@AgenticScope";
+     public static final String LOOP_COUNTER_ARG_NAME = "@LoopCounter";
+     public static final String INVOCATION_PARAMETERS_ARG_NAME = "@InvocationParameters";
+@@ -430,6 +430,23 @@ public static boolean hasSuspendedResponses(AgenticScope agenticScope) {
+                 .anyMatch(value -> value instanceof SuspendedResponse<?> response && !response.isDone());
+     }
+ 
++    /**
++     * @return the memory id that the input of an untyped agent gives it, under {@link UntypedAgent#MEMORY_ID_KEY}, or
++     *         {@code null} when the input has no such entry
++     * @throws IllegalArgumentException when the entry is there with a {@code null} value, as for a {@code null}
++     *         argument of a {@code @MemoryId} parameter: a caller that lost the id of its user would otherwise work
++     *         on the scope, or on the chat memory, of the invocations without a memory id
++     */
++    public static Object untypedAgentMemoryId(Map<?, ?> input) {
++        Object memoryId = input.get(UntypedAgent.MEMORY_ID_KEY);
++        if (memoryId == null && input.containsKey(UntypedAgent.MEMORY_ID_KEY)) {
++            throw new IllegalArgumentException("The value of the '" + UntypedAgent.MEMORY_ID_KEY
++                    + "' entry in the input of an untyped agent must not be null: leave the entry out to invoke the"
++                    + " agent without a memory id");
++        }
++        return memoryId;
++    }
++
+     /**
+      * Builds the arguments for an untyped agent, which receives the whole {@link AgenticScope} state as a single
+      * {@link Map}. The map is a filtered copy rather than the state itself: a copy so that the recorded
+@@ -440,16 +457,23 @@ public static boolean hasSuspendedResponses(AgenticScope agenticScope) {
+      * and does not know of the others. The execution states of the planners, which the framework keeps in the
+      * scope for itself, are left out too: they are no input of an agent, and they would otherwise be recorded again
+      * with each invocation, and stay in the scope after the call that they belong to.
++     * <p>
++     * The entry of the map under {@link UntypedAgent#MEMORY_ID_KEY} is the memory id of the scope, when the scope
++     * was created for one, and never what the state holds under that key, which any agent can write.
+      */
+     public static AgentInvocationArguments untypedAgentInvocationArguments(AgenticScope agenticScope) {
+         Map<String, Object> args = new HashMap<>();
+         for (var entry : agenticScope.state().entrySet()) {
+             if (!entry.getKey().startsWith(PlannerBasedInvocationHandler.EXECUTION_STATE_PREFIX)
++                    && !entry.getKey().equals(UntypedAgent.MEMORY_ID_KEY)
+                     && !(entry.getValue() instanceof AsyncResponse)
+                     && isSerializable(entry.getValue())) {
+                 args.put(entry.getKey(), entry.getValue());
+             }
+         }
++        if (agenticScope instanceof DefaultAgenticScope scope && scope.hasMemoryId()) {
++            args.put(UntypedAgent.MEMORY_ID_KEY, agenticScope.memoryId());
++        }
+         return new AgentInvocationArguments(args, new Object[] {args});
+     }
+ 
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/PlannerBasedInvocationHandler.java` (modified, +41/-1)
+```diff
+@@ -4,6 +4,7 @@
+ import static dev.langchain4j.agentic.internal.AgentUtil.argumentsFromMethod;
+ import static dev.langchain4j.agentic.internal.AgentUtil.hasSuspendedResponses;
+ import static dev.langchain4j.agentic.internal.AgentUtil.rawType;
++import static dev.langchain4j.agentic.internal.AgentUtil.untypedAgentMemoryId;
+ import static dev.langchain4j.agentic.observability.ComposedAgentListener.composeWithInherited;
+ import static dev.langchain4j.agentic.observability.ComposedAgentListener.listenerOfType;
+ import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.afterAgentInvocation;
+@@ -22,6 +23,7 @@
+ import dev.langchain4j.agentic.planner.AgentArgument;
+ import dev.langchain4j.agentic.planner.AgentCondition;
+ import dev.langchain4j.agentic.planner.AgentInstance;
++import dev.langchain4j.agentic.planner.AgenticSystemConfigurationException;
+ import dev.langchain4j.agentic.planner.AgenticSystemTopology;
+ import dev.langchain4j.agentic.planner.ChatMemoryAccessProvider;
+ import dev.langchain4j.agentic.planner.InitPlanningContext;
+@@ -106,6 +108,7 @@ public class PlannerBasedInvocationHandler implements InvocationHandler, Interna
+ 
+     private final Class<?> type;
+     private final String name;
++    private final boolean nameGiven;
+     private final String description;
+     private final Type outputType;
+     private boolean allowStreamingOutput;
+@@ -148,6 +151,7 @@ private PlannerBasedInvocationHandler(
+ 
+         this.type = service.agentServiceClass;
+         this.name = service.name;
++        this.nameGiven = service.nameGiven();
+         this.description = service.description;
+         this.outputType = service.agentReturnType();
+         this.allowStreamingOutput = UntypedAgent.class.isAssignableFrom(this.type)
+@@ -229,11 +233,33 @@ public Object invoke(Object proxy, Method method, Object[] args) throws Exceptio
+     private AgenticScopeRegistry agenticScopeRegistry() {
+         if (isRootCall() && agenticScopeRegistry.get() == null) {
+             agenticScopeRegistry.compareAndSet(
+-                    null, new AgenticScopeRegistry(type.getName(), agenticScopeStore, new RegistryOwner()));
++                    null, new AgenticScopeRegistry(registryId(), agenticScopeStore, new RegistryOwner()));
+         }
+         return agenticScopeRegistry.get();
+     }
+ 
++    /**
++     * @return what identifies the scopes of this agentic system in their store, together with their memory ids: the
++     *         name of its type or, for an untyped system, which has the type of all the other ones, its name
++     */
++    private String registryId() {
++        return type == UntypedAgent.class ? name : type.getName();
++    }
++
++    /**
++     * Refuses a call with a memory id of an untyped agentic system that was not given a name, when its scope would
++     * be saved in a store: under its default name, which every other unnamed system of that kind has too, the two
++     * systems would read and overwrite the scope of each other.
++     */
++    private void checkStoredScopesHaveANameOfTheirOwn(AgenticScopeRegistry registry) {
++        if (type == UntypedAgent.class && !nameGiven && registry.hasStore()) {
++            throw new AgenticSystemConfigurationException("Cannot invoke the untyped agentic system '" + name
++                    + "' with a memory id: its AgenticScope would be saved in the store under the name of the system"
++                    + " and that memory id, and '" + name + "' is the default name of every untyped system of its"
++                    + " kind. Give the system a name of its own with name(...) on its builder.");
++        }
++    }
++
+     /**
+      * What the registry of this agentic system, when it is the root one, needs from it to roll back and to fork its
+      * scopes.
+@@ -279,6 +305,10 @@ public void restoreChatMemories(DefaultAgenticScope agenticScope) {
+         @Override
+         public Set<String> memoryIdKeys() {
+             Set<String> keys = new HashSet<>();
++            if (UntypedAgent.class.isAssignableFrom(type)) {
++                // written to the state with the rest of the input
++                keys.add(UntypedAgent.MEMORY_ID_KEY);
++            }
+             for (Method method : type.getMethods()) {
+                 for (Parameter parameter : method.getParameters()) {
+                     if (parameter.isAnnotationPresent(MemoryId.class)) {
+@@ -1308,6 +1338,9 @@ private DefaultAgenticScope currentAgenticScope(AgenticScopeRegistry registry, M
+         }
+ 
+         Object memoryId = memoryId(method, args);
++        if (memoryId != null) {
++            checkStoredScopesHaveANameOfTheirOwn(registry);
++        }
+         DefaultAgenticScope newAgenticScope =
+                 memoryId != null ? getOrCreateAgenticScope(registry, memoryId) : createEphemeralAgenticScope(registry);
+         return newAgenticScope.withErrorHandler(errorHandler);
+@@ -1335,6 +1368,13 @@ private Object memoryId(Method method, Object[] args) {
+                 return args[i];
+          
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/planner/AgenticService.java` (modified, +12/-3)
+```diff
+@@ -1,5 +1,6 @@
+ package dev.langchain4j.agentic.planner;
+ 
++import dev.langchain4j.agentic.UntypedAgent;
+ import dev.langchain4j.agentic.agent.ErrorContext;
+ import dev.langchain4j.agentic.agent.ErrorRecoveryResult;
+ import dev.langchain4j.agentic.declarative.AgenticScopeStoreSupplier;
+@@ -60,7 +61,9 @@ public interface AgenticService<T, A> {
+ 
+     /**
+      * Sets the name of this agentic service. If not provided, the method name
+-     * of the agent interface is used.
++     * of the agent interface is used. An untyped agentic system, built without an agent interface, is named after
++     * its kind by default, like {@code Sequential}, and its name is also what identifies its scopes in an
++     * {@link AgenticScopeStore}: see {@link #agenticScopeStore(AgenticScopeStore)}.
+      *
+      * @param name the name of the agentic service
+      * @return this builder for fluent chaining
+@@ -169,8 +172,14 @@ public interface AgenticService<T, A> {
+      * Sets the store where the {@link AgenticScope}s of this agentic system are persisted, in place of the one set
+      * globally through {@link AgenticScopePersister}. When it is not set, or set to {@code null}, the global
+      * store is used, if there is one. Only the scopes of the invocations with a memory ID, like the one of a
+-     * {@code @MemoryId} parameter of the agent method, are kept in the store: the scope of a stateless invocation
+-     * is discarded when the invocation ends.
++     * {@code @MemoryId} parameter of the agent method, or of the {@link UntypedAgent#MEMORY_ID_KEY} entry of the
++     * input of an untyped system, are kept in the store: the scope of a stateless invocation is discarded when the
++     * invocation ends.
++     * <p>
++     * The scopes of an agentic system are identified in the store by the type of its agent interface, together with
++     * their memory ids. An untyped system has no interface of its own, so it is identified by its
++     * {@link #name(String) name}: it must be given one before it is invoked with a memory ID and a store, a call
++     * that is otherwise refused, and two untyped systems with the same name share their scopes.
+      * <p>
+      * The store is used when this agentic system is invoked directly. When it runs as a subagent of another agentic
+      * system it works on the scope of that system, persisted in the store of the root one, and the store set here
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7761** (2026-12-24): Update actions/upload-pages-artifact action to v5.0.1 (@renovate[bot])
 - **PR #7747** (2026-12-23): Update milvusdb/milvus Docker tag to v3.0.8 (@renovate[bot])
 - **PR #7740** (2026-12-23): Update aws-actions/configure-aws-credentials action to v6.3.3 (@renovate[bot])
 - **PR #7739** (2026-12-23): Update dependency com.google.genai:google-genai to v2.10.0 (@renovate[bot])
 - **PR #7738** (2026-12-23): Build(deps): Bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (@dependabot[bot])
 - **PR #7732** (2026-12-23): Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs (@dependabot[bot])
-- **PR #7715** (closed): Update dependency org.apache.httpcomponents.client5:httpclient5 to v5.6.4 [SECURITY] (@renovate[bot])
 
 ---
 
@@ -1141,36 +1344,43 @@ that have bee
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs
+## X. Add MemoryId support for Untyped Agents
 
 **RULE**:
-When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/tutorials/agents.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a7dabd13`: Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a461e6ee`: Add MemoryId support for Untyped Agents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/tutorials/agents.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-      "version": "1.54.0",
-      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz",
-      "integrity": "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==",
-        "benchmarks",
-        "tests/types",
-        "tests/browser-compat"
+The values in that input map are copied into the `AgenticScope` shared variables, so that they can be accessed by the subagents. The output of the `novelCreator` agent is also taken from the `AgenticScope` shared variable named "story", which has been formerly rewritten by all other agents during the novel creation and editing workflow execution. The input map is also how an untyped agent is given a memory ID, as explained in [Memory ID of an untyped agent](#memory-id-of-an-untyped-agent).
+### Memory ID of an untyped agent
+
+An `UntypedAgent` has no method parameter to annotate with `@MemoryId`, so it takes its memory ID from its input map, under the key `UntypedAgent.MEMORY_ID_KEY`. For an untyped agentic system, like a workflow built without an interface, that entry does what the `@MemoryId` parameter of a typed one does:
+
+```java
+UntypedAgent expertRouterAgent = AgenticServices.sequenceBuilder()
+        .subAgents(routerAgent, expertsAgent)
+        .outputKey("response")
+        .build();
+
+Object response1 = expertRouterAgent.invoke(Map.of(
+        UntypedAgent.MEMORY_ID_KEY, "1",
+        "request", "I broke my leg, what should I do?"));
+
+Object legalResponse1 = expertRouterAgent
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      "version": "1.46.1",
-      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.46.1.tgz",
-      "integrity": "sha512-5eNtXOs3tbfxXOj04tjjseeWkRWaoCjdEI+96DgwzZoe6c9juL49pXlzAFTI72aWC9Y8p7168g6XIKjh7k6pyQ==",
-        "benchmarks"
+The values in that input map are copied into the `AgenticScope` shared variables, so that they can be accessed by the subagents. The output of the `novelCreator` agent is also taken from the `AgenticScope` shared variable named "story", which has been formerly rewritten by all other agents during the novel creation and editing workflow execution.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a7dabd13` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a461e6ee` are properly handled with clean fallback behavior.

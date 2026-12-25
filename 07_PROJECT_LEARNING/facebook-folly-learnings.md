@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `b6c4bcdb`  
+> **Source Version**: `c835d5c0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T19:59:38.580Z  
+> **Timestamp**: 2026-12-25T05:16:51.221Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T19:59:38.572Z  
+> **Harvest Timestamp**: 2026-12-25T05:16:51.215Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30592 stars
+- **Stars / Engagement**: 30593 stars
 
 ---
 
@@ -2383,13 +2383,257 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e579e58` (2026-12-22)
-**Commit Message**: Remove timer races from immediate EventBase tests
+### Incident Patch 1: `0e60f03e` (2026-12-24)
+**Commit Message**: fix: Make atomic_fetch_{set,reset,flip} asm build under -masm=intel
 
 Summary:
-`ReadImmediate` and `WriteImmediate` used short timers to create a second readiness event and unregister the handler. A delayed event loop could fail the timing assertions or dispatch only one read.
+On x86-64, `folly::atomic_fetch_set`, `atomic_fetch_reset` and `atomic_fetch_flip` use `lock bts`/`btr`/`btc` inline asm in `synchronization/AtomicUtil-inl.h`. The template is AT&T-only (`btsq %[bit], (%[ptr])`), so any target built with `-masm=intel` that uses these functions, directly or through `DistributedMutex`, `PackedSyncPtr` or `MicroSpinLock` and friends, fails to compile. About 660 fbcode BUCK files pass `-masm=intel`.
 
-In `ReadImmediate`, poll once with the socket drained before writing the second payload. Check that the persistent handler remains registered and receives no extra callback during that poll. In `WriteImmediate`, let a one-shot peer read free write buffer space when data arrives. Unregister each persistent handler on its second callback and check the event masks and byte counts without a wall-clock deadline.
+The templates now use `{AT&T|Intel}` asm dialect alternatives. The AT&T text is unchanged. The Intel form names the operand size (`word`/`dword`/`qword ptr`). Clang prints memory operands under Intel syntax without a size, which is ambiguous when the bit index is an immediate. GCC already prints a size, and GNU as accepts the repeated, matching one.
+
+New `atomic_util_intel_asm_test` builds `AtomicUtilTest.cpp` with `-masm=intel` on x86-64.
+
+Reviewed By: yfeldblum
+
+Differential Revision: D140815704
+
+fbshipit-source-id: 0efb3e9675f787e3920fea585230d51a120d8887
+
+**File**: `folly/synchronization/AtomicUtil-inl.h` (modified, +14/-2)
+```diff
+@@ -274,16 +274,25 @@ inline bool atomic_fetch_flip_native(
+ enum class atomic_fetch_bit_op_native_instr_mnem { bts, btr, btc };
+ enum class atomic_fetch_bit_op_native_instr_suff { w, l, q };
+ 
++#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_w "word"
++#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_l "dword"
++#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_q "qword"
++
++// The asm templates use {AT&T|Intel} dialect alternatives so they stay correct
++// under -masm=intel. The Intel forms spell out the operand size because clang
++// prints memory operands without one, which is ambiguous with an immediate bit.
+ #define FOLLY_DETAIL_ATOMIC_BIT_OP_ONE(mnem, suff)                            \
+   if constexpr (                                                              \
+       Instr == mnem_t::mnem && sizeof(Int) == 1 << (int(suff_t::suff) + 1)) { \
+     if (order == ::std::memory_order_relaxed) {                               \
+-      asm("lock " #mnem #suff " %[bit], %[ptr]"                               \
++      asm("lock {" #mnem #suff " %[bit], %[ptr]|" #mnem                       \
++          " " FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_##suff " ptr %[ptr], %[bit]}"    \
+           : "=@ccc"(out), [ptr] "+m"(*ptr)                                    \
+           : [bit] "ri"(bit));                                                 \
+     } else {                                                                  \
+       asm volatile(                                                           \
+-          "lock " #mnem #suff " %[bit], (%[ptr])"                             \
++          "lock {" #mnem #suff " %[bit], (%[ptr])|" #mnem                     \
++          " " FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_##suff " ptr [%[ptr]], %[bit]}"  \
+           : "=@ccc"(out)                                                      \
+           : [bit] "ri"(bit), [ptr] "r"(ptr)                                   \
+           : "memory");                                                        \
+@@ -325,6 +334,9 @@ static constexpr auto& atomic_fetch_bit_op_native_btc =
+         atomic_fetch_bit_op_native_instr_mnem::btc>;
+ 
+ #undef FOLLY_DETAIL_ATOMIC_BIT_OP_ONE
++#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_w
++#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_l
++#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_q
+ 
+ template <typename Integer, typename Op, typename Fb>
+ FOLLY_ERASE bool atomic_fetch_bit_op_native_(
+```
+
+**File**: `folly/synchronization/test/BUCK` (modified, +22/-0)
+```diff
+@@ -65,6 +65,28 @@ fb_dirsync_cpp_unittest(
+     ],
+ )
+ 
++fb_dirsync_cpp_unittest(
++    name = "atomic_util_intel_asm_test",
++    srcs = ["AtomicUtilTest.cpp"],
++    compiler_flags = select({
++        "DEFAULT": [],
++        "ovr_config//cpu:x86_64": select({
++            "DEFAULT": ["-masm=intel"],
++            "ovr_config//compiler:cl": [],
++        }),
++    }),
++    supports_static_listing = False,
++    deps = [
++        "//folly:benchmark",
++        "//folly:portability",
++        "//folly:utility",
++        "//folly/portability:gtest",
++        "//folly/synchronization:atomic_ref",
++        "//folly/synchronization:atomic_util",
++        "//folly/synchronization:relaxed_atomic",
++    ],
++)
++
+ fb_dirsync_cpp_library(
+     name = "barrier",
+     headers = ["Barrier.h"],
+```
+
+---
+
+### Incident Patch 2: `9d3aedff` (2026-12-24)
+**Commit Message**: fix: Make hardware_timestamp_measurement_{start,stop} assemble under -masm=intel
+
+Summary:
+On x86-64 GCC/Clang, `folly::hardware_timestamp_measurement_start()` and `hardware_timestamp_measurement_stop()` combine `edx:eax` inside the inline asm with `shl $32, %%rdx` and `or %%rdx, %[ret]`. That text is AT&T-only. In a TU built with `-masm=intel`, the compiler hands the asm to the assembler as Intel syntax: `%[ret]` prints as a bare `rax` and `$32` does not parse, so any caller fails to compile with `error: unknown token in expression`.
+
+About 660 fbcode BUCK files pass `-masm=intel` (fbgemm, some Velox targets). D139852755 moves Velox's `ClockTimer` and `SelectivityTimer` to these functions, and `velox/common/memory/tests:velox_concurrent_allocation_benchmark`, which is built with `-masm=intel`, stopped compiling.
+
+The asm now contains only instructions with no operands (`lfence; rdtsc; lfence` and `rdtscp; lfence`), which read the same in both dialects. The two halves come out through `"=a"`/`"=d"` outputs and are combined in C++. The compiler emits the same `shl`/`or`, and the explicit `rdx` and `cc` clobbers go away because `rdx` is now an output and the flags are no longer touch
+
+**File**: `folly/chrono/Hardware.h` (modified, +16/-16)
+```diff
+@@ -90,20 +90,20 @@ inline std::uint64_t hardware_timestamp_measurement_start() noexcept {
+   _ReadWriteBarrier();
+   return ret;
+ #elif defined(__GNUC__) && FOLLY_X64
+-  uint64_t ret = 0;
++  // No operands in the asm text, so it assembles as both AT&T and Intel
++  // syntax (-masm=intel). The instruction zeroes the upper halves of rax and
++  // rdx, so both outputs are full 64-bit values.
++  std::uint64_t lo;
++  std::uint64_t hi;
+   asm volatile inline(
+       "lfence\n"
+       "rdtsc\n" // loads 64-bit tsc into edx:eax
+-      "shl $32, %%rdx\n" // prep rdx for combine into rax
+-      "or %%rdx, %[ret]\n" // combine rdx into rax
+       "lfence\n"
+-      : [ret] "=a"(ret) // bind ret to rax for output
++      : "=a"(lo), "=d"(hi)
+       : // no inputs
+-      : "rdx", // rdtsc loads into edx:eax
+-        "cc", // shl clobbers condition-code
+-        "memory" // memory clobber asks gcc/clang not to reorder
++      : "memory" // memory clobber asks gcc/clang not to reorder
+   );
+-  return ret;
++  return (hi << 32) | lo;
+ #else
+   // use steady_clock::now() as an approximation for the timestamp counter on
+   // non-x64 systems
+@@ -123,20 +123,20 @@ inline std::uint64_t hardware_timestamp_measurement_stop() noexcept {
+   _ReadWriteBarrier();
+   return ret;
+ #elif defined(__GNUC__) && FOLLY_X64
+-  uint64_t ret = 0;
++  // No operands in the asm text, so it assembles as both AT&T and Intel
++  // syntax (-masm=intel). The instruction zeroes the upper halves of rax and
++  // rdx, so both outputs are full 64-bit values.
++  std::uint64_t lo;
++  std::uint64_t hi;
+   asm volatile inline(
+       "rdtscp\n" // loads 64-bit tsc into edx:eax, clobbers ecx
+-      "shl $32, %%rdx\n" // prep rdx for combine into rax
+-      "or %%rdx, %[ret]\n" // combine rdx into rax
+       "lfence\n"
+-      : [ret] "=a"(ret) // bind ret to rax for output
++      : "=a"(lo), "=d"(hi)
+       : // no inputs
+-      : "rdx", // rdtscp loads into edx:eax
+-        "rcx", // rdtscp clobbers rcx
+-        "cc", // shl clobbers condition-code
++      : "rcx", // rdtscp clobbers rcx
+         "memory" // memory clobber asks gcc/clang not to reorder
+   );
+-  return ret;
++  return (hi << 32) | lo;
+ #else
+   // use steady_clock::now() as an approximation for the timestamp counter on
+   // non-x64 systems
+```
+
+**File**: `folly/chrono/test/BUCK` (modified, +27/-0)
+```diff
+@@ -22,3 +22,30 @@ fb_dirsync_cpp_unittest(
+         "//folly/portability:gtest",
+     ],
+ )
++
++fb_dirsync_cpp_unittest(
++    name = "hardware_test",
++    srcs = ["HardwareTest.cpp"],
++    headers = [],
++    deps = [
++        "//folly/chrono:hardware",
++        "//folly/portability:gtest",
++    ],
++)
++
++fb_dirsync_cpp_unittest(
++    name = "hardware_intel_asm_test",
++    srcs = ["HardwareTest.cpp"],
++    headers = [],
++    compiler_flags = select({
++        "DEFAULT": [],
++        "ovr_config//cpu:x86_64": select({
++            "DEFAULT": ["-masm=intel"],
++            "ovr_config//compiler:cl": [],
++        }),
++    }),
++    deps = [
++        "//folly/chrono:hardware",
++        "//folly/portability:gtest",
++    ],
++)
+```
+
+**File**: `folly/chrono/test/HardwareTest.cpp` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++/*
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include <folly/chrono/Hardware.h>
++
++#include <folly/portability/GTest.h>
++
++TEST(HardwareTest, MeasurementIsOrdered) {
++  auto const start = folly::hardware_timestamp_measurement_start();
++  auto const stop = folly::hardware_timestamp_measurement_stop();
++  EXPECT_LE(start, stop);
++}
++
++#if FOLLY_X64
++// On x86-64 the measurement functions and hardware_timestamp() all read the
++// TSC, so their values interleave. A wrong high half breaks the ordering.
++TEST(HardwareTest, MeasurementMatchesHardwareTimestamp) {
++  auto const before = folly::hardware_timestamp();
++  auto const start = folly::hardware_timestamp_measurement_start();
++  auto const stop = folly::hardware_timestamp_measurement_stop();
++  auto const after = folly::hardware_timestamp();
++  EXPECT_LE(before, start);
++  EXPECT_LE(start, stop);
++  EXPECT_LE(stop, after);
++}
++#endif
+```
+
+---
+
+### Incident Patch 3: `52859f46` (2026-12-24)
+**Commit Message**: Remove timer races from EventBase WritePartial
+
+Summary:
+Drain the initially full socket through a peer read handler and stop persistent write notifications after five partial writes. Check the event masks and byte counts without assuming writes are dispatched within a wall-clock window. The reader limits itself to the initial payload even when the stream delivers it over multiple callbacks.
 
 [🤖 Metamate]
 
@@ -2397,441 +2641,153 @@ ___
 
 landed-with-radar-review
 
-Differential Revision: D140476333
+Differential Revision: D141001489
 
-fbshipit-source-id: d850648dbbcdfef4bee351b98e63f4a435c6ddcc
+fbshipit-source-id: 466916ab17bf72609ec6f9463f47d48ad71f487f
 
-**File**: `folly/io/async/test/EventBaseTestLib.h` (modified, +58/-72)
+**File**: `folly/io/async/test/EventBaseTestLib.h` (modified, +59/-55)
 ```diff
-@@ -384,49 +384,47 @@ TYPED_TEST_P(EventBaseTest, ReadImmediate) {
-   folly::EventBase& eb = *evbPtr;
-   SocketPair sp;
+@@ -835,72 +835,76 @@ TYPED_TEST_P(EventBaseTest, ReadPartial) {
+   ASSERT_EQ(handler.log[3].bytesWritten, 0);
+ }
  
--  // Write some data to the socket so the other end will
--  // be immediately readable
--  size_t dataLength = 1234;
--  writeToFD(sp[1], dataLength);
+-namespace {
+-class PartialWriteHandler : public TestHandler {
+- public:
+-  PartialWriteHandler(EventBase* eventBase, int fd, size_t writeLength)
+-      : TestHandler(eventBase, fd), fd_(fd), writeLength_(writeLength) {}
 -
--  // Register for read events
--  TestHandler handler(&eb, sp[0]);
--  handler.registerHandler(EventHandler::READ | EventHandler::PERSIST);
-+  static constexpr std::array<size_t, 2> kReadSizes{1234, 2345};
-+  writeToFD(sp[1], kReadSizes.front());
+-  void handlerReady(uint16_t events) noexcept override {
+-    assert(events == EventHandler::WRITE);
+-    ssize_t bytesWritten = writeToFD(fd_, writeLength_);
+-    log.emplace_back(events, 0, bytesWritten);
+-  }
+-
+- private:
+-  int fd_;
+-  size_t writeLength_;
+-};
+-} // namespace
+-
+ /**
+- * Test writing without completely filling up the write buffer when the fd
+- * becomes writable.  When PERSIST is used, make sure the handler gets
+- * notified again the next time around the loop.
++ * Test that a persistent write handler receives repeated notifications after
++ * the peer frees space, even when each write leaves the socket writable.
+  */
+ TYPED_TEST_P(EventBaseTest, WritePartial) {
+-  auto evbPtr = this->makeEventBase();
+-  folly::EventBase& eb = *evbPtr;
+-  SocketPair sp;
++  constexpr size_t writeLength = 100;
++  constexpr size_t writeCount = 5;
  
--  // Register a timeout to perform another write
--  ScheduledEvent events[] = {
--      {10, EventHandler::WRITE, 2345, 0},
--      {0, 0, 0, 0},
--  };
--  TimePoint start;
--  scheduleEvents(&eb, sp[1], events);
-+  class ImmediateReader : public TestHandler {
+-  // Fill up the write buffer before starting
+-  size_t initialBytesWritten = writeUntilFull(sp[0]);
++  class Writer : public TestHandler {
 +   public:
-+    ImmediateReader(EventBase* evb, int readFd)
-+        : TestHandler(evb, readFd), evb_(evb) {}
++    Writer(EventBase* eventBase, int fd)
++        : TestHandler(eventBase, fd), fd_(fd) {}
  
--  // Schedule a timeout to unregister the handler
--  eb.tryRunAfterDelay(std::bind(&TestHandler::unregisterHandler, &handler), 20);
+-  // Register for write events
+-  size_t writeLength = 100;
+-  PartialWriteHandler handler(&eb, sp[0], writeLength);
+-  handler.registerHandler(EventHandler::WRITE | EventHandler::PERSIST);
 +    void handlerReady(uint16_t events) noexcept override {
-+      TestHandler::handlerReady(events);
-+      if (log.size() == 1) {
-+        evb_->terminateLoopSoon();
-+      } else {
++      assert(events == EventHandler::WRITE);
++      log.emplace_back(events, 0, writeToFD(fd_, writeLength));
++      if (log.size() == writeCount) {
 +        unregisterHandler();
 +      }
 +    }
  
--  // Loop
--  eb.loop();
--  TimePoint end;
-+   private:
-+    EventBase* evb_;
-+  };
- 
--  ASSERT_EQ(handler.log.size(), 2);
-+  ImmediateReader handler(&eb, sp[0]);
-+  ASSERT_TRUE(
-+      handler.registerHandler(EventHandler::READ | EventHandler::PERSIST));
-+  ASSERT_TRUE(eb.loop());
-+  ASSERT_EQ(handler.log.size(), 1);
- 
--  // There should have been 1 event for immediate readability
--  ASSERT_EQ(handler.log[0].events, EventHandler::READ);
--  T_CHECK_TIMEOUT(
--      start, handler.log[0].timestamp, std::chrono::milliseconds(0));
--  ASSERT_EQ(handler.log[0].bytesRead, dataLength);
--  ASSERT_EQ(handler.log[0].bytesWritten, 0);
-+  // Poll the drained socket before the second write can mask a stale callback.
-+  ASSERT_TRUE(eb.loopOnce(EVLOOP_NONBLOCK));
-+  ASSERT_EQ(handler.log.size(), 1);
-+  ASSERT_TRUE(handler.isHandlerRegistered());
- 
--  // There should be another event after the timeout wrote more data
--  ASSERT_EQ(handler.log[1].events, EventHandler::READ);
--  T_CHECK_TIMEOUT(
--      start,
--      handler.log[1].timestamp,
--      std::chrono::milliseconds(events[0].milliseconds));
--  ASSERT_EQ(handler.log[1].bytesRead, events[0].length);
--  ASSERT_EQ(handler.log[1].bytesWritten, 0);
-+  writeToFD(sp[1], kReadSizes.back());
-+  ASSERT_TRUE(eb.loop());
- 
--  T_CHECK_TIMEOUT(start, end, std::chrono::milliseconds(20));
-+  ASSERT_EQ(handler.log.size(), kReadSizes.size());
-+  for (size_t n = 0; n < kReadSizes.size(); ++n) {
-+    EXPECT_EQ(handler.log[n].events, EventHandler::READ);
-+    EXPECT_EQ(handler.log[n].bytesRead, kReadSizes[n]);
-+    EXPECT_EQ(handler.log[n].bytesWritten, 0);
-+  }
- }
- 
- /**
-@@ -537,47 +535,35 @@ TYPED_TEST_P(EventBaseTest, WriteImmediate) {
-   folly::EventBase& eb = *evbPtr;
-   SocketPair sp;
- 
--  // Register for write events
--  TestHandler handler(&eb, sp[0]);
--  handler.registerHandler(EventHandler::WRITE | EventHandler::PERSIST);
-+  class ImmediateWriter : public TestHandler {
-+   public:
-+    using TestHandler::TestHandler;
- 
--  // Register a timeout to perform a read
+-  // Register a timeout to read, so that more data can be written
 -  ScheduledEvent events[] = {
 -      {10, EventHandler::READ, 0, 0},
 -      {0, 0, 0, 0},
-+    void handlerReady(uint16_t events) noexcept override {
-+      TestHandler::handlerReady(events);
-+      if (log.size() == 2) {
-+        unregisterHandler();
-+      }
-+    }
++   private:
++    int fd_;
    };
 -  TimePoint start;
 -  scheduleEvents(&eb, sp[1], events);
  
 -  // Schedule a timeout to unregister the handler
--  int64_t unregisterTimeout = 40;
--  eb.tryRunAfterDelay(
--      std::bind(&TestHandler::unregisterHandler, &handler), unregisterTimeout);
-+  TestHandler reader(&eb, sp[1]);
-+  ASSERT_TRUE(reader.registerHandler(EventHandler::READ));
+-  eb.tryRunAfterDelay(std::bind(&TestHandler::unregisterHandler, &handler), 30);
++  class Reader : public EventHandler {
++   public:
++    Reader(EventBase* eventBase, int fd, size_t remaining)
++        : EventHandler(eventBase, NetworkSocket::fromFd(fd)),
++          fd_(fd),
++          remaining_(remaining) {}
  
 -  // Loop
 -  eb.loop();
 -  TimePoint end;
--
--  ASSERT_EQ(handler.log.size(), 2);
-+  ImmediateWriter writer(&eb, sp[0]);
++    void handlerReady(uint16_t events) noexcept override {
++      CHECK_EQ(events, EventHandler::READ);
++      const auto bytesRead = readFromFD(fd_, remaining_);
++      CHECK_GT(bytesRead, 0);
++      remaining_ -= static_cast<size_t>(bytesRead);
++      if (remaining_ == 0) {
++        unregisterHandler();
++      }
++    }
+ 
+-  // Depending on how big the socket buffer is, there will be multiple writes
+-  // Only check the first 5
+-  int numChecked = 5;
+-  ASSERT_GE(handler.log.size(), numChecked);
+-  ASSERT_EQ(events[0].result, initialBytesWritten);
++    size_t remaining() const { return remaining_; }
+ 
+-  // The first 3 invocations should read writeLength bytes each
+-  for (int n = 0; n < numChecked; ++n) {
+-    ASSERT_EQ(handler.log[n].events, EventHandler::WRITE);
+-    T_CHECK_TIMEOUT(
+-        start,
+-        handler.log[n].timestamp,
+-        std::chrono::milliseconds(events[0].milliseconds));
+-    ASSERT_EQ(handler.log[n].bytesRead, 0);
+-    ASSERT_EQ(handler.log[n].bytesWritten, writeLength);
++   private:
++    int fd_;
++    size_t remaining_;
++  };
++
++  auto evbPtr = this->makeEventBase();
++  folly::EventBase& eb = *evbPtr;
++  SocketPair sp;
++
++  const size_t initialBytesWritten = writeUntilFull(sp[0]);
++  ASSERT_GT(initialBytesWritten, 0);
++
++  Writer writer(&eb, sp[0]);
 +  ASSERT_TRUE(
 +      writer.registerHandler(EventHandler::WRITE | EventHandler::PERSIST));
++  Reader reader(&eb, sp[1], initialBytesWritten);
++  ASSERT_TRUE(
++      reader.registerHandler(EventHandler::READ | EventHandler::PERSIST));
 +  ASSERT_TRUE(eb.loop());
- 
--  // Since the socket buffer was initially empty,
--  // there should have been 1 event for immediate writability
--  ASSERT_EQ(handler.log[0].events, EventHandler::WRITE);
--  T_CHECK_TIMEOUT(
--      start, handler.log[0].timestamp, std::chrono::milliseconds(0));
--  ASSERT_EQ(handler.log[0].bytesRead, 0);
--  ASSERT_GT(handler.log[0].bytesWritten, 0);
--
--  // There should be another event after the timeout wrote more data
--  ASSERT_EQ(handler.log[1].events, EventHandler::WRITE);
--  T_CHECK_TIMEOUT(
--      start,
--      handler.log[1].timestamp,
--      std::chrono::milliseconds(events[0].milliseconds));
--  ASSERT_EQ(handler.log[1].bytesRead, 0);
--  ASSERT_GT(handler.log[1].bytesWritten, 0);
--
--  T_CHECK_TIMEOUT(start, end, std::chrono::milliseconds(unregisterTimeout));
-+  ASSERT_EQ(writer.log.size(), 2);
-+  for (const auto& record : writer.log
-```
-
----
-
-### Incident Patch 2: `2301ce07` (2026-12-22)
-**Commit Message**: Fix ConstexprIndestructible const-T storage and compiler portability
-
-Summary:
-Address GCC, Clang, and MSVC portability issues in `folly::ConstexprIndestructible<T>` and its tests:
-- Store non-const `std::remove_const_t<T>` inside a minimal aggregate `Holder<Storage, IsConst>` that omits `mutable` when `std::is_const_v<T>`. Previously, `mutable` storage holding `const U value` caused GCC 11 to reject `ConstexprIndestructible<const ClassType>`, GCC 14 to reject polymorphic and member-assigning `const` types, and blocked constant-expression reads of static read-only holders.
-- Qualify the C++20/C++26 shutdown and constant-destruction notes and document the GCC 11/12, Clang < 18, and MSVC `cl` C++20 `[dcl.constexpr]` constraints.
-- Update `IndestructibleTest.cpp` to compute `ConstexprInitList`'s sum before member initialization (GCC 11/12), gate `constexpr_mutex` on STL `constexpr std::mutex()` support (MSVC 14.39 requires `_ENABLE_CONSTEXPR_MUTEX_CONSTRUCTOR`), gate `constexpr_non_constexpr_dtor_mutable` on native MSVC `cl` and Clang < 18 while adding `constexpr_mutable` (using `MultiArgLiteral`) so mutation remains covered on all compilers, gate GCC 11/12 mutable-local `static_asser
-
-**File**: `folly/Indestructible.h` (modified, +74/-42)
-```diff
-@@ -209,12 +209,12 @@ class Indestructible final {
-  *  Why a separate class from `Indestructible<T>`:
-  *  - `const` propagation: `const Indestructible<T>` exposes `T const&` (used
-  *    widely for `static const Indestructible<T>`). Because `constexpr` makes
-- *    the wrapper itself `const`, `ConstexprIndestructible<T>` must mark its
-- *    storage `mutable` to hand out non-const `T&` (such as `std::mutex&` or a
-- *    mutable polymorphic interface). Making `Indestructible<T>`'s storage
-- *    `mutable` would silently drop `const` from existing `static const
-- *    Indestructible<T>` callers; keeping it non-`mutable` would prevent
-- *    `static constexpr` instances from returning non-const `T&`.
-+ *    the wrapper itself `const`, `ConstexprIndestructible<T>` marks its
-+ *    storage `mutable` for non-const `T` so callers can obtain non-const `T&`
-+ *    (such as `std::mutex&` or a mutable polymorphic interface). Making
-+ *    `Indestructible<T>`'s storage `mutable` would silently drop `const` from
-+ *    existing `static const Indestructible<T>` callers; keeping it non-mutable
-+ *    would prevent `static constexpr` instances from returning non-const `T&`.
-  *  - Trivial destructibility and GCC `__cxa_atexit`: `Indestructible<T>` stores
-  *    raw bytes (`aligned_storage_for_t<T>`), so it is trivially destructible
-  *    for every `T` and emits no `__cxa_atexit` on dynamic statics on any
-@@ -235,68 +235,91 @@ class Indestructible final {
-  *    declaration so the compiler proves destruction is a side-effect-free
-  *    constant expression. Declaring a non-`constexpr` static of a non-trivially
-  *    destructible `T` can emit a no-op `__cxa_atexit` on GCC.
-+ *  - For non-const `T`, older GCC (11/12) rejects constant-expression reads of
-+ *    `mutable` subobjects (including constructors that read their own members);
-+ *    prefer `ConstexprIndestructible<const T>` for read-only values, which uses
-+ *    non-`mutable` storage and supports constant-expression reads as well as
-+ *    read-only data placement.
-+ *  - In C++20, portable code requires `T`'s destructor to be `constexpr`
-+ *    (trivial or `constexpr`, including defaulted `virtual` destructors): MSVC
-+ *    (`cl`) and Clang < 18 enforce C++20 [dcl.constexpr] for union subobjects;
-+ *    GCC 11+ and Clang 18+ also allow non-`constexpr` destructors.
-  *
-  *  Techniques:
-  *  - `constexpr` static declaration mandates C++20 constant initialization
-  *    ([basic.start.static]) and constant destruction ([expr.const]): init runs
-  *    statically before any dynamic initialization, with no runtime guard or
-  *    teardown hook.
-- *  - `Storage` is a `union` holding `char dummy` alongside `T value` with an
-- *    empty `constexpr ~Storage() noexcept {}` (defaulted when `T` is trivially
-- *    destructible). Under [basic.types.general], a `union` is a literal type as
-+ *  - `Storage` is a `union` holding `char dummy` alongside
-+ *    `std::remove_const_t<T> value` with a defaulted destructor when `T` is
-+ *    trivially destructible and an empty `constexpr ~Storage() noexcept {}`
-+ *    otherwise. Under [basic.types.general], a `union` is a literal type as
-  *    long as at least one member (`dummy`) is a literal type, so `T` may have a
-- *    non-trivial, `virtual`, or non-`constexpr` destructor.
-- *    Because `~Storage()` never invokes `~T()`, `T`'s vptr is never overwritten
-- *    and older-GCC `constexpr` virtual-destructor synthesis bugs are avoided.
-- *  - Holding `storage_` as `mutable` inside the `constexpr` (`const`) wrapper
-- *    legally exposes a non-const `T&` ([basic.type.qualifier]) without
-- *    `const_cast` (and yields `const U&` when `T` is `const U`).
-+ *    non-trivial or `virtual` destructor, and a non-`constexpr` one where the
-+ *    compiler allows it (see Constraints). Because `~Storage()` never invokes
-+ *    `~T()`, `T`'s vptr is never overwritten and older-GCC `constexpr` virtual
-+ *    destructor synthesis bugs are avoided.
-+ *  - For non-const `T`, holding `storage` as `mutable` inside the `constexpr`
-+ *    (`const`) wrapper legally exposes non-const `T&` ([basic.type.qualifier])
-+ *    without `const_cast`. For `const U`, `storage` is non-`mutable` and holds
-+ *    non-const `U value` internally so `U`'s constructor can initialize
-+ *    members and vptrs in constant expressions on GCC while `get()` yields
-+ *    `const U*`.
-  *
-  *  Immortality guarantee:
-  *  - Under [basic.life], a union member's lifetime ends only when its
-  *    destructor is invoked or its storage is released/reused. Because
-- *    `~Storage()` never destroys `value` and static storage endures until
-- *    process exit, `value` remains alive across all static destructors (and
-- *    constant initialization already orders the wrapper after all dynamically
-- *    initialized statics in reverse teardown order under [basic.start.term]).
-+ *    `~Storage()` never invokes `~T()` and static storage endures until
-+ *    process termination, `value`'s own li
-```
-
-**File**: `folly/test/IndestructibleTest.cpp` (modified, +73/-11)
-```diff
-@@ -170,11 +170,13 @@ namespace {
- struct PolymorphicBase {
-   virtual ~PolymorphicBase() = default;
-   virtual int get() = 0;
-+  virtual int getConst() const = 0;
- };
- 
- struct PolymorphicDerived final : PolymorphicBase {
-   constexpr PolymorphicDerived() noexcept = default;
-   int get() override { return 7; }
-+  int getConst() const override { return 17; }
- };
- 
- struct NonConstexprAbortDtor {
-@@ -209,26 +211,36 @@ struct ImmobileLiteral {
- };
- 
- struct ConstexprInitList {
--  int sum = 0;
--  constexpr explicit ConstexprInitList(std::initializer_list<int> il) noexcept {
-+  int sum;
-+  static constexpr int sumOf(
-+      std::initializer_list<int> il, int init = 0) noexcept {
-+    int total = init;
-     for (int v : il) {
--      sum += v;
--    }
--  }
--  constexpr ConstexprInitList(
--      std::initializer_list<int> il, int extra) noexcept {
--    sum = extra;
--    for (int v : il) {
--      sum += v;
-+      total += v;
-     }
-+    return total;
-   }
-+  constexpr explicit ConstexprInitList(std::initializer_list<int> il) noexcept
-+      : sum(sumOf(il)) {}
-+  constexpr ConstexprInitList(std::initializer_list<int> il, int extra) noexcept
-+      : sum(sumOf(il, extra)) {}
-   ConstexprInitList(const ConstexprInitList&) = delete;
-   ConstexprInitList& operator=(const ConstexprInitList&) = delete;
-   ConstexprInitList(ConstexprInitList&&) = delete;
-   ConstexprInitList& operator=(ConstexprInitList&&) = delete;
-   constexpr ~ConstexprInitList() {}
- };
- 
-+struct ConstexprAssignsInCtor {
-+  int value = 0;
-+  constexpr explicit ConstexprAssignsInCtor(int v) noexcept { value = v; }
-+  ConstexprAssignsInCtor(const ConstexprAssignsInCtor&) = delete;
-+  ConstexprAssignsInCtor& operator=(const ConstexprAssignsInCtor&) = delete;
-+  ConstexprAssignsInCtor(ConstexprAssignsInCtor&&) = delete;
-+  ConstexprAssignsInCtor& operator=(ConstexprAssignsInCtor&&) = delete;
-+  constexpr ~ConstexprAssignsInCtor() {}
-+};
 +
- struct HijackedAddressOf {
-   int value;
-   constexpr explicit HijackedAddressOf(int v) noexcept : value(v) {}
-@@ -290,6 +302,11 @@ static_assert( //
-     std::is_convertible_v<
-         int,
-         ConstexprIndestructible<ConstexprImplicitFromInt>>);
-+static_assert( //
-+    std::is_trivially_destructible_v<ConstexprIndestructible<const int>>);
-+static_assert( //
-+    !std::is_trivially_destructible_v<
-+        ConstexprIndestructible<const PolymorphicDerived>>);
- static_assert( //
-     !std::is_nothrow_constructible_v<
-         ConstexprIndestructible<std::string>,
-@@ -308,6 +325,7 @@ static_assert(std::is_same_v<decltype(kConstexprInt.get()), int*>);
- constexpr ConstexprIndestructible<const int> kConstexprConstInt{99};
- static_assert(std::is_same_v<decltype(*kConstexprConstInt), const int&>);
- static_assert(std::is_same_v<decltype(kConstexprConstInt.get()), const int*>);
-+static_assert(*kConstexprConstInt == 99);
- 
- constexpr ConstexprIndestructible<HijackedAddressOf> kHijacked{11};
- constexpr ConstexprIndestructible<MultiArgLiteral> kMultiArg{3, 4};
-@@ -318,7 +336,30 @@ constexpr ConstexprIndestructible<ConstexprImplicitFromInt> kImplicitFromInt =
- constexpr ConstexprIndestructible<ImmobileLiteral> kFactoryBuilt{
-     folly::factory_constructor, []() constexpr { return ImmobileLiteral(77); }};
- 
--// Constexpr accessors work within the lifetime of a constexpr local.
-+// Read-only holders use non-mutable storage and support constant-expression
-+// reads as well as polymorphic and member-assigning class types across GCC and
-+// Clang.
-+constexpr ConstexprIndestructible<const HijackedAddressOf> kConstHijacked{11};
-+constexpr ConstexprIndestructible<const MultiArgLiteral> kConstMultiArg{3, 4};
-+constexpr ConstexprIndestructible<const ConstexprInitList> kConstInitList{
-+    {1, 2}, 10};
-+constexpr ConstexprIndestructible<const ImmobileLiteral> kConstFactoryBuilt{
-+    folly::factory_constructor, []() constexpr { return ImmobileLiteral(77); }};
-+constexpr ConstexprIndestructible<const ConstexprAssignsInCtor> kConstAssigned{
-+    23};
-+constexpr ConstexprIndestructible<const PolymorphicDerived> kConstPoly{};
-+
-+static_assert(kConstHijacked->value == 11);
-+static_assert(kConstMultiArg->a + kConstMultiArg->b == 7);
-+static_assert(kConstInitList->sum == 13);
-+static_assert(kConstFactoryBuilt->value == 77);
-+static_assert(kConstAssigned->value == 23);
-+
-+// Constexpr accessors work within the lifetime of a constexpr local. GCC 11/12
-+// rejects reads of mutable subobjects during constant evaluation even on
-+// non-const locals; runtime coverage below exercises those instances on all
-+// compilers.
-+#if !defined(__GNUC__) || defined(__clang__) || __GNUC__ >= 13
- static_assert([] {
-   ConstexprIndestructible<int> local{42};
-   return *local;
-@@ -341,6 +382,7 @@ static_assert([] {
-       []() constexpr { return ImmobileLiteral(77); }};
-   return local->value;
- }() == 77);
-+#endif
- 
- } // namespace
- 
-@@ -380,23 +422,43 @@ TEST_F(IndestructibleTest, constexpr_polymorphic_virtual_dtor) {
-   EXPECT_EQ(&*instance, instance.get());
- }
- 
-
-```
-
----
-
-### Incident Patch 3: `c36193ff` (2026-12-22)
-**Commit Message**: Fix `SerialQueueRunner` hang when `run()` is cancelled while idle
-
-Summary:
-When `run()` has no work, it waits with a cancellation callback that calls `cancel()`. `cancel()` locked `mut_` and then called `done()`, which locks the same `std::mutex` again on the same thread. That is undefined behavior; in practice `run()` hangs, along with the thread that requested cancellation.
-
-Now `cancel()` marks the runner done and wakes `run()` under its one lock, as `done()` does.
-
-___
-
-landed-with-radar-review
-
-Differential Revision: D140449816
-
-fbshipit-source-id: 790a245612541c48de0a4394a1bfdf445c1aee99
-
-**File**: `folly/coro/SerialQueueRunner.cpp` (modified, +4/-1)
-```diff
-@@ -72,7 +72,10 @@ Task<> SerialQueueRunner::run() {
- void SerialQueueRunner::cancel() {
-   std::unique_lock lock{mut_};
-   if (!done_) {
--    done();
-+    done_ = true;
-+    if (baton_) {
-+      baton_->post();
-+    }
++  EXPECT_EQ(reader.remaining(), 0);
++  ASSERT_EQ(writer.log.size(), writeCount);
++  for (const auto& record : writer.log) {
++    EXPECT_EQ(record.events, EventHandler::WRITE);
++    EXPECT_EQ(record.bytesRead, 0);
++    EXPECT_EQ(record.bytesWritten, writeLength);
    }
  }
  
-```
-
-**File**: `folly/coro/test/SerialQueueRunnerTest.cpp` (modified, +14/-0)
-```diff
-@@ -63,4 +63,18 @@ CO_TEST_F(QueueRunnerTest, example) {
-   EXPECT_EQ(expected, nums);
- }
- 
-+// Cancelling `run()` while it waits for work must end it, as `done()` would.
-+CO_TEST_F(QueueRunnerTest, cancelWhileIdle) {
-+  folly::coro::AsyncScope scope;
-+  folly::coro::SerialQueueRunner queue;
-+  folly::CancellationSource cancelSource;
-+  scope.add(co_withExecutor(
-+      co_await folly::coro::co_current_executor,
-+      folly::coro::co_withCancellation(cancelSource.getToken(), queue.run())));
-+  // Let `run()` start waiting for work
-+  co_await folly::coro::co_reschedule_on_current_executor;
-+  cancelSource.requestCancellation();
-+  co_await scope.joinAsync();
-+}
-+
- #endif
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2792** (closed): Rename metadata structs and drop SizeAndChunkShiftAndPackedBegin (@suyashmahar)
 - **PR #2782** (closed): Signal-based hazard pointers behind FOLLY_HAZPTR_USE_POP_SIGNALS (@akanksha-akkihal)
 - **PR #2780** (closed): Elide the inner Task frame in co_invoke (#2780) (@DenisYaroshevskiy)
+- **PR #2776** (closed): Don't stop reading sysfs cache topology at the first offline CPU (@adiroy28852)
 - **PR #2767** (closed): Add rseq-backed getcpu support to CacheLocality and AccessSpreader (@mapleFU)
 - **PR #2763** (closed): fix(map-util): format enum keys as underlying value on fmt 9 too (@sinhaparth5)
-- **PR #2759** (closed): Pack capacityScale in PackedSizeAndChunkShift to avoid cold chunks_[0] loads in clearImpl (@suyashmahar)
-- **PR #2757** (closed): Fix Subprocess.cpp build with clang and glibc >= 2.40 fortify (@adiroy28852)
 
 ---
 
@@ -2851,91 +2807,42 @@ fbshipit-source-id: 790a245612541c48de0a4394a1bfdf445c1aee99
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove timer races from immediate EventBase tests
+## X. Make atomic_fetch_{set,reset,flip} asm build under -masm=intel
 
 **RULE**:
-When implementing operations in `folly/io/async/test/EventBaseTestLib.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/synchronization/AtomicUtil-inl.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e579e58`: Remove timer races from immediate EventBase tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e60f03e`: Make atomic_fetch_{set,reset,flip} asm build under -masm=intel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/io/async/test/EventBaseTestLib.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/synchronization/AtomicUtil-inl.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  static constexpr std::array<size_t, 2> kReadSizes{1234, 2345};
-  writeToFD(sp[1], kReadSizes.front());
-  class ImmediateReader : public TestHandler {
-   public:
-    ImmediateReader(EventBase* evb, int readFd)
-        : TestHandler(evb, readFd), evb_(evb) {}
-    void handlerReady(uint16_t events) noexcept override {
-      TestHandler::handlerReady(events);
-      if (log.size() == 1) {
-        evb_->terminateLoopSoon();
-      } else {
-        unregisterHandler();
-      }
-    }
-   private:
-    EventBase* evb_;
-  };
-  ImmediateReader handler(&eb, sp[0]);
-  ASSERT_TRUE(
-      handler.registerHandler(EventHandler::READ | EventHandler::PERSIST));
-  ASSERT_TRUE(eb.loop());
-  ASSERT_EQ(handler.log.size(), 1);
-  // Poll the drained socket before the second write can mask a stale callback.
-  ASSERT_TRUE(eb.loopOnce(EVLOOP_NONBLOCK));
-  ASSERT_EQ(handler.log.size(), 1);
-  ASSERT_TRUE(handler.isHandlerRegistered());
-  writeToFD(sp[1], kReadSizes.back());
-  ASSERT_TRUE(eb.loop());
-  ASSERT_EQ(handler.log.size(), kReadSizes.size());
-  for (size_t n = 0; n < kReadSizes.size(); ++n) {
-    EXPECT_EQ(handler.log[n].events, EventHandler::READ);
-    EXPECT_EQ(handler.log[n].bytesRead, kReadSizes[n]);
+#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_w "word"
+#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_l "dword"
+#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_q "qword"
+
+// The asm templates use {AT&T|Intel} dialect alternatives so they stay correct
+// under -masm=intel. The Intel forms spell out the operand size because clang
+// prints memory operands without one, which is ambiguous with an immediate bit.
+      asm("lock {" #mnem #suff " %[bit], %[ptr]|" #mnem                       \
+          " " FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_##suff " ptr %[ptr], %[bit]}"    \
+          "lock {" #mnem #suff " %[bit], (%[ptr])|" #mnem                     \
+          " " FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_##suff " ptr [%[ptr]], %[bit]}"  \
+#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_w
+#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_l
+#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_q
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  // Write some data to the socket so the other end will
-  // be immediately readable
-  size_t dataLength = 1234;
-  writeToFD(sp[1], dataLength);
-
-  // Register for read events
-  TestHandler handler(&eb, sp[0]);
-  handler.registerHandler(EventHandler::READ | EventHandler::PERSIST);
-  // Register a timeout to perform another write
-  ScheduledEvent events[] = {
-      {10, EventHandler::WRITE, 2345, 0},
-      {0, 0, 0, 0},
-  };
-  TimePoint start;
-  scheduleEvents(&eb, sp[1], events);
-  // Schedule a timeout to unregister the handler
-  eb.tryRunAfterDelay(std::bind(&TestHandler::unregisterHandler, &handler), 20);
-  // Loop
-  eb.loop();
-  TimePoint end;
-  ASSERT_EQ(handler.log.size(), 2);
-  // There should have been 1 event for immediate readability
-  ASSERT_EQ(handler.log[0].events, EventHandler::READ);
-  T_CHECK_TIMEOUT(
-      start, handler.log[0].timestamp, std::chrono::milliseconds(0));
-  ASSERT_EQ(handler.log[0].bytesRead, dataLength);
-  ASSERT_EQ(handler.log[0].bytesWritten, 0);
-  // There should be another event after the timeout wrote more data
-  ASSERT_EQ(handler.log[1].events, EventHandler::READ);
-  T_CHECK_TIMEOUT(
-      start,
-      handler.log[1].timestamp,
-      std::chro
+      asm("lock " #mnem #suff " %[bit], %[ptr]"                               \
+          "lock " #mnem #suff " %[bit], (%[ptr])"                             \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e579e58` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e60f03e` are properly handled with clean fallback behavior.

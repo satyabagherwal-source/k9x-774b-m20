@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T05:03:41.505Z",
+  "last_updated": "2026-12-25T05:17:01.828Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2616,14 +2616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-      "content_hash": "7cc3d119c8833ef0ce2cba234bf37ab36b81a4f18f915a2f824a9e448bae2985",
-      "verified_at": "2026-12-20T06:36:08.573Z",
+      "content_hash": "a1ec5a45bcae8f0bf2924c8a24bd7ec0a6f9dabd1a15fdf08ee175a3a0f4a74e",
+      "verified_at": "2026-12-25T05:16:47.683Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T06:36:08.573Z"
+      "last_updated": "2026-12-25T05:16:47.683Z"
     },
     "nvidia/Qwen3.8-Flash-Next-FP4-Local": {
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "b08da3f2c5663073c92b05820f263e0d360258e33eee2c7cc5c6a3a7e355a891",
-      "verified_at": "2026-12-23T15:10:16.074Z",
+      "content_hash": "7495bef3c06d36ee26f41c85bb38faf26a232c53d7b0741b53daf85cbe9c7805",
+      "verified_at": "2026-12-25T05:17:01.827Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T15:10:16.074Z"
+      "last_updated": "2026-12-25T05:17:01.827Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "8fa670c3469396bca8241266cf7a2a21ebee6ad3f306741c2a8aefa109663667",
-      "verified_at": "2026-12-22T19:59:40.824Z",
+      "content_hash": "d18d504b9cd1b815c308092dd567f0a8c16c1bcf1d71af2a8301b0ec699d8aeb",
+      "verified_at": "2026-12-25T05:16:53.071Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T19:59:40.824Z"
+      "last_updated": "2026-12-25T05:16:53.071Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",
