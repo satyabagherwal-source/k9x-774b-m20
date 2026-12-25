@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `b6bc1c31`  
+> **Source Version**: `17cbe624`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T22:28:07.204Z  
+> **Timestamp**: 2026-12-25T07:46:28.207Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:28:07.197Z  
+> **Harvest Timestamp**: 2026-12-25T07:46:28.001Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 18056 stars
+- **Stars / Engagement**: 18316 stars
 
 ---
 
@@ -1940,773 +1940,498 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f5ccb589` (2026-12-21)
-**Commit Message**: fix(obligations): link error paths whose message is a template literal (#2806)
+### Incident Patch 1: `a0b55424` (2026-12-24)
+**Commit Message**: Merge pull request #2910 from brixtonpham/fix/go-require-block-closing-paren-and-dedup
 
-* test(obligations): pin evidence links for template-literal error messages (#2803)
+fix(go): close inline require() closing paren and deduplicate go.mod requirements
 
-* fix(obligations): link error paths whose message is a template literal (#2803)
-
-Read a template literal as its fixed parts and link a failure that starts with the first, ends with the last and holds the others in order. A template links only with 3 or more fixed characters at one end, and loses to any other error path of the registry that could have written the same failure.
-
-* fix(obligations): read template whitespace as the ledger does and refuse `/` in `${}`
-
-The ledger collapses each whitespace run of a statement to one space, so a template written over two lines never fit its own message. The message is now squashed the same way before it is matched. A brace inside a comment or regex in `${}` closed the hole early; an expression holding `/` is no longer read.
-
-* fix(obligations): match template whitespace loosely instead of squashing the message
-
-Squashing the recorded message broke an empty `${}` (`bad  end`), left a template without `${}` as an exact literal, and let a collapsed rival miss its own failure. A s
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `src/lang/go.rs` (modified, +27/-4)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -49,6 +49,7 @@ fn module_name(path: &str) -> Option<String> {
  
- ## Unreleased
- 
-+- `obligations --evidence` links an error path whose message is a template literal to a failing case whose message starts with its first fixed part, ends with its last and holds the others in order. It used to leave every such path uncovered with "the message is a template literal: bind a case". A template with no fixed text of three characters at either end, or one that another error path of the registry could have written, still stays uncovered (#2803).
- - `gate` checks a port translated by hand and proven with `app replay` (#2804). On a folder with no `rust-anything.json` whose repository has recorded cases in `rust/app-cases` and the port's crate at `rust/` (gate on `rust/` or on the repository), it runs fmt, clippy, cargo test, unsafe, lockfile, `ported` (stubs anywhere in `src/`) and `tests`, then `app replay` of every recorded case against the port's build, and `obligations --check` when the repository keeps obligations under `rust/` (open items fail the gate). The build comes from the new `gate --build <command>` (MCP: `build`), else from the last full `app replay --build` that passed, which `app replay` now saves in `rust/.rust-anything/app-replay-build.json`; with neither the check fails and names `--build`. A repository with app cases and no crate at `rust/` is told to use `app replay`, not `bridge`.
- - `js-compat`: the regex engine (`jsre`) supports the `u` flag: `\p{...}` and `\P{...}` (General_Category, Script, Script_Extensions and the binary properties, Unicode 17 as in Node 24), `\u{...}`, surrogate pairs read as one character, Unicode case folding with `i`, V8's `u`-mode syntax errors, and `lastIndex`, `split`, `replace` and `matchAll` stepping over a whole pair. Only the `v` flag is still refused (#2788).
- - `js-compat`: a failing scan with a lazy or bounded loop before a literal, such as `/\{[^}]*?scale:/` on text without `scale:`, no longer tries every start: the engine skips to the literal every match needs, and a loop gives back only to where the next unit is. The issue's four patterns went from 14,106, 567, 188 and 189 ms to under 1 ms each (#2790).
-```
-
-**File**: `DECISIONS.md` (modified, +2/-1)
-```diff
-@@ -142,7 +142,7 @@ Choices made so far, with reasons. Each one can be revisited.
- | O18 | A link is made only when the rule can show that the case reached the obligation; in doubt the entry is `uncovered`, with the case and the reason in its note. What competes for a case is judged broadly, what links is judged strictly, and two obligations that share a name are never told apart. | The dangerous direction is a false "covered", since `lift` will be let through on it. An `uncovered` too many costs one binding. |
- | O19 | A CLI case is read, and only then credits a command, a flag or a variable it sets, when all four hold: it records exit code 0; it has no help or version spelling (`--help`, `-h`, `--version`, `-V`), even a declared one; every option before `--` is a declared spelling for its command; and, when commands are declared, its first argument is a declared command or alias, followed by a declared subcommand when it has any. One function decides (`read_case`), refusal first. Positionals are never linked, and a token that follows an option is not counted as a flag. A case is not read either when an option is written after a plain word while the command declares a positional that takes the rest of the line (`nargs=argparse.REMAINDER`, `"..."`, or a `nargs` that is not read), or after an option declared that way: the parser hands those tokens to the positional or the option, not to the flag. In Python, a case that names a command does not credit an option declared outside every command when the command belongs to another file or declares the same spelling itself: argparse, click and typer hand an option written after the command to the subcommand. | Three fixes that listed forms were each beaten by the next form (`-h`, then a declared `--version`, then `-fh` and argparse's `--hel`), and cases argparse rejected with exit 2 passed their arguments without running anything. The exit code is to a CLI what 2xx is to a route (O20). Counting such cases and documenting it was rejected: a port that ignores a flag would pass. |
- | O20 | A route is linked by a request answered 2xx that fits it strictly (method, case, trailing slash, segment by segment) and fits no other route broadly (case and trailing slash ignored; relative, wildcard and unreadable routes count as competitors). A route with a parameter is not linked while a route site is unread. `env:PORT` is linked by the HTTP cases when the `http` configuration gives the port neither as `http.port` nor as `{port}` in `run`. | A 404 proves no route, express ignores case and the trailing slash by default, and a route the ledger did not read may be the one that answered. |
--| O21 | An error path is linked when a recorded error's message equals the single plain literal thrown and, where the case records a type, the type equals the thrown one. Never because some error was recorded, never between two throws of the same type and text, never for a literal with an escape. | The recorded error can come from a callee; equality on type and text is the least that points at one `throw`. |
-+| O21 | An error path is linked when a recorded error's message equals the single plain literal thrown and, where the case records a type, the type equals the thrown one. Never because some error was recorded, never between two throws of the same type and text, never for a literal with an escape. A template literal (`` `Config ${file}: unknown key` ``) is read as its fixed text: the message starts with the first part, ends with the last and holds the others in order. The ledger keeps the statement with each run of whitespace made one space, so a space of a template's fixed text matches one whitespace character or more of the message (a line break of the source, two spaces around an empty `${}`), and a plain literal of another path competes the same loose way; an expression in `${}` that holds a `/` (a comment, a regex or a division) is not read. It links only when its first or last part has at least three characters other than spaces (a template with less fixed text never links, but still competes for the failures it could write), and a template with `${}` does not link while any other error path of the registry, of any owner, could have written the same failure (without `${}` it is a literal, and only its owner's paths compete). | The recorded error can come from a callee; equality on type and text is the least that points at one `throw`. |
- | O22 | An export is linked through its bridge manifest and the unit's `cases.jsonl`: a function by its calls, a method only when the recorded results align with the calls, a constructor never on its own, and what the bridge keeps in the original never. A case without a result is not a call. | The manifest is what says which file a recorded case belongs to; a kept export has no Rust side for `diff` to compare. |
- | O23 | `rust/obligations-bindings.toml` (`[[bind]]` with `obligation`, `cases`, `reason`) states what no rule can show and gives `declared`
-```
-
-**File**: `src/obligations/evidence/unit.rs` (modified, +247/-27)
-```diff
-@@ -9,13 +9,17 @@
- //! built with a simple literal as its only argument" (`throw new T('msg')`, `throw T('msg')`,
- //! `raise T("msg")`), and the recorded failure must carry exactly that message (equality, never
- //! inclusion), with the same type when the case notes it (`{"name","message"}` or
--//! `"Type: message"`). A computed message, a template, an escape, a second argument or a
--//! truncated statement cannot be read: the path stays without a case. There is no "the owner's
-+//! `"Type: message"`). A template literal is read as its fixed text: the failure must start with
-+//! the first part, end with the last and hold the others in order, and any other error path of the
-+//! registry that could have written the same failure keeps it from linking. A computed message, an
-+//! escape, a second argument or a truncated statement cannot be read: the path stays without a
-+//! case. There is no "the owner's
- //! only path" rule: a path without a readable message is never bound alone.
- 
- use std::cell::RefCell;
- use std::collections::{BTreeMap, BTreeSet};
- 
-+use regex::Regex;
- use serde_json::{Value, json};
- 
- use crate::bridge::Manifest;
-@@ -29,17 +33,46 @@ use super::{Verdict, cite, file_of};
- /// Maximum length, in characters, of the statement quoted in a candidate.
- const CANDIDATE_STATEMENT: usize = 80;
- 
-+/// Fewest characters other than spaces in a template's longest fixed part: `${a}: ${b}` would
-+/// match any message that holds a colon. A template links only when its first or last part has
-+/// as many: `${name} is not ${kind}` fits Node's own `cb is not a function`.
-+const TEMPLATE_FIXED: usize = 3;
-+
-+/// The characters of a fixed part other than spaces.
-+fn fixed_chars(part: &str) -> usize {
-+    part.chars().filter(|c| !c.is_whitespace()).count()
-+}
-+
- /// What is read from a statement that throws.
- #[derive(Clone, Debug, PartialEq, Eq)]
- pub(super) enum Thrown {
-     /// An error of this type, built with this literal as its only argument.
-     Simple { ty: String, message: String },
-+    /// An error of this type, built with a template literal as its only argument: the fixed text
-+    /// before, between and after its `${}`, one part for a template without `${}`.
-+    Template { ty: String, parts: Vec<String> },
-     /// A form the rule does not read, with the reason.
-     Unreadable(&'static str),
- }
- 
--/// Reads `throw new T('msg')`, `throw T('msg')` or `raise T("msg")`, a final `;` allowed.
--/// Everything else is unreadable: an escape, a template, an f-string, an unclosed quote, a
-+/// The messages a template can write: its first part starts the message, its last ends it and the
-+/// others come in order between, each `${}` standing for any text. The ledger keeps a statement
-+/// with each run of whitespace made one space, so a space of a part stands for one whitespace
-+/// character or more: a line break of the source, or two spaces around an empty `${}`. `None` only
-+/// past the regex size limit.
-+fn pattern(parts: &[String]) -> Option<Regex> {
-+    let part = |p: &String| {
-+        p.split(' ')
-+            .map(regex::escape)
-+            .collect::<Vec<_>>()
-+            .join(r"\s+")
-+    };
-+    let body = parts.iter().map(part).collect::<Vec<_>>().join("(?s:.*)");
-+    Regex::new(&format!("^(?:{body})$")).ok()
-+}
-+
-+/// Reads `throw new T('msg')`, `throw T('msg')`, `raise T("msg")` or a template literal in their
-+/// place, a final `;` allowed. Everything else is unreadable: an escape, an f-string, an unclosed quote, a
- /// concatenation, another argument (Python would make `str(e)` of a tuple), a `from`.
- pub(super) fn thrown(statement: &str) -> Thrown {
-     let s = statement.trim();
-@@ -67,7 +100,7 @@ pub(super) fn thrown(statement: &str) -> Thrown {
-     let args = args.trim_start();
-     let quote = match args.chars().next() {
-         Some(q @ ('\'' | '"')) => q,
--        Some('`') => return Thrown::Unreadable("a template literal"),
-+        Some('`') => return template(ty, &args[1..]),
-         _ => return Thrown::Unreadable("a message that is not a plain string literal"),
-     };
-     if args.starts_with(&quote.to_string().repeat(3)) {
-@@ -84,9 +117,7 @@ pub(super) fn thrown(statement: &str) -> Thrown {
-     if message.is_empty() {
-         return Thrown::Unreadable("an empty message");
-     }
--    let tail = body[close + 1..].trim();
--    let tail = tail.strip_suffix(';').map_or(tail, str::trim_end);
--    if tail != ")" {
-+    if !closes_call(&body[close + 1..]) {
-         return Thrown::Unreadable("more than a single message literal in the call");
-     }
-     Thrown::Simple {
-@@ -95,6 +126,74 @@ pub(super) fn thrown(statement: &str) -> Thrown {
-     }
- }
- 
-+/// Is `tail`, what follows the message, only the call's `)` and a final `;`?
-+fn closes_call(tail: &str) -> bool {
-+    let tail = tail.trim();
-+    tail.strip_suffix(';').map_or(tail, str::trim_end) == ")"
-+}
-+
-+/// Reads the template literal whose text starts `body`, after its opening backtick. An expression
-+/// in 
-```
-
-**File**: `tests/obligations_evidence.rs` (modified, +413/-10)
-```diff
-@@ -558,9 +558,10 @@ fn a_lone_error_path_without_a_literal_is_never_linked_by_a_failure_of_its_owner
-     assert!(note.contains("bind a case"), "{note}");
- }
- 
--/// A function `load` whose only raise reads its message from elsewhere, with a case that fails.
-+/// A template with enough fixed text is linked by its anchored pattern; a concatenation is not
-+/// read at all.
- #[test]
--fn a_statement_whose_message_is_not_a_plain_literal_is_not_linked() {
-+fn a_template_with_enough_fixed_text_is_linked_and_a_concatenation_is_not_read() {
-     let root = repo("errors", "unit-error-unreadable");
-     put(
-         &root,
-@@ -588,17 +589,419 @@ fn a_statement_whose_message_is_not_a_plain_literal_is_not_linked() {
-         ],
-     );
-     let (ledger, ev) = read(&root);
--    let mut checked = 0;
--    for o in ledger
-+    let template = id_with(&ledger, "bad ${n}");
-+    assert_matched(&ev, &template, "error-message", &["unit:rust/load-port:1"]);
-+    let concatenation = id_with(&ledger, "'too' + 'big'");
-+    let note = assert_uncovered(&ev, &concatenation).note.clone().unwrap();
-+    assert!(note.contains("bind a case"), "{note}");
-+}
-+
-+#[test]
-+fn a_template_whose_fixed_parts_bracket_the_recorded_message_links_the_path() {
-+    let root = repo("errors", "template-issue");
-+    put(
-+        &root,
-+        "src/msg.ts",
-+        "export function load(file: string, badKey: string): number {\n\
-+         \x20 throw new Error(`Config ${file}: unknown key ${JSON.stringify(badKey)}. Use ignoreRules and ignorePaths.`)\n\
-+         }\n",
-+    );
-+    unit_crate(
-+        &root,
-+        "msg-port",
-+        "src/msg.ts",
-+        vec![export_fn("load", "src/msg.ts", 1)],
-+        vec![],
-+        vec![],
-+        &[
-+            r#"{"fn":"load","args":["[CWD]/.unslop-anything/config.json","ignoreRule"],"error":"Config [CWD]/.unslop-anything/config.json: unknown key \"ignoreRule\". Use ignoreRules and ignorePaths."}"#,
-+        ],
-+    );
-+    let (ledger, ev) = read(&root);
-+    let id = id_with(&ledger, "src/msg.ts#load:throw");
-+    assert_matched(&ev, &id, "error-message", &["unit:rust/msg-port:1"]);
-+}
-+
-+#[test]
-+fn a_template_is_anchored_so_extra_text_around_the_message_does_not_link_the_path() {
-+    let root = repo("errors", "template-anchored");
-+    put(
-+        &root,
-+        "src/msg.ts",
-+        "export function load(file: string, badKey: string): number {\n\
-+         \x20 throw new Error(`Config ${file}: unknown key ${JSON.stringify(badKey)}. Use ignoreRules and ignorePaths.`)\n\
-+         }\n",
-+    );
-+    unit_crate(
-+        &root,
-+        "msg-port",
-+        "src/msg.ts",
-+        vec![export_fn("load", "src/msg.ts", 1)],
-+        vec![],
-+        vec![],
-+        &[
-+            r#"{"fn":"load","args":["[CWD]/.unslop-anything/config.json","ignoreRule"],"error":"before Config [CWD]/.unslop-anything/config.json: unknown key \"ignoreRule\". Use ignoreRules and ignorePaths. after"}"#,
-+        ],
-+    );
-+    let (ledger, ev) = read(&root);
-+    let id = id_with(&ledger, "src/msg.ts#load:throw");
-+    assert_note(&ev, &id, "matches this template");
-+}
-+
-+#[test]
-+fn a_template_whose_type_the_failure_does_not_carry_is_not_linked() {
-+    let root = repo("errors", "template-type");
-+    put(
-+        &root,
-+        "src/code.ts",
-+        "export function code(n: number): number {\n\
-+         \x20 throw new RangeError(`bad code ${n} for input`)\n\
-+         }\n",
-+    );
-+    unit_crate(
-+        &root,
-+        "code-port",
-+        "src/code.ts",
-+        vec![export_fn("code", "src/code.ts", 1)],
-+        vec![],
-+        vec![],
-+        &[
-+            r#"{"fn":"code","args":[-1],"error":{"name":"TypeError","message":"bad code -1 for input"}}"#,
-+        ],
-+    );
-+    let (ledger, ev) = read(&root);
-+    let id = id_with(&ledger, "src/code.ts#code:throw");
-+    assert_note(&ev, &id, "and this type (`RangeError`)");
-+}
-+
-+#[test]
-+fn a_template_with_too_little_fixed_text_is_not_linked() {
-+    let root = repo("errors", "template-thin");
-+    put(
-+        &root,
-+        "src/pair.ts",
-+        "export function pair(a: number, b: number): number {\n\
-+         \x20 throw new Error(`${a}: ${b}`)\n\
-+         }\n",
-+    );
-+    unit_crate(
-+        &root,
-+        "pair-port",
-+        "src/pair.ts",
-+        vec![export_fn("pair", "src/pair.ts", 1)],
-+        vec![],
-+        vec![],
-+        &[r#"{"fn":"pair","args":[1,2],"error":"1: 2"}"#],
-+    );
-+    let (ledger, ev) = read(&root);
-+    let id = id_with(&ledger, "src/pair.ts#pair:throw");
-+    assert_note(&ev, &id, "too little fixed text");
-+}
-+
-+/// The ledger keeps the statement with its whitespace collapsed, while the message keeps the
-+/// template's line break.
-+#[test]
-+fn a_template_written_over_two_lines_links_the_message_with_its_line_break() {
-+    let root = repo("errors", "template-newline");
-+    put(
-+        &root,
-+        "src/lines.ts",
-+        "export function lines(n: number): number {\n\
-+         \x20 throw new Error
-```
-
----
-
-### Incident Patch 2: `62821f3a` (2026-12-22)
-**Commit Message**: fix(c): read declarators in parentheses (#2843)
-
-* fix(c): read declarators in parentheses
-
-A function returning a function pointer, or named in parentheses, was exported under its whole declarator and the crate did not compile. A parameter written int (*p) lost its pointer. Fixes #2842
-
-* fix(c): refuse an unnamed function-type parameter
-
-* Read an attributed name in parentheses as a name, not a function type
-
-* Skip only the attributes that cannot change a parameter's type
-
-* fix(c): match attribute names, not their spelling
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -5,6 +5,7 @@
- - `analyze` no longer counts a top-level `return` in a CommonJS file (`.cjs`, or `.js` outside a `"type": "module"` package) as a parse error. It is still one in `.mjs` and ES module files.
- - Python: a number compared with a character's code point (`ord(c) < 32`, or `ucs < 32` after `ucs = ord(c)`) gives `record`, `held-out` and `fuzz` the characters around it instead of texts of that length. Before this, wcwidth's `wcwidth` recorded no case returning `-1` (a control character), so no port was compared there (#2768).
- - Python: `bridge` and `analyze` follow a call into another module of the project (`from ._constants import resolve_terminal`, `from . import _constants`, `from pkg._constants import ...`): a function that reaches the environment or other state that way stays in Python and names the chain (#2772).
-+- C: a declarator in parentheses is read as what it declares. `int (*pick(int which))(int)` stays in C with "returns a function pointer", `int (*row(int a))[3]` is listed as kept, and `int (f)(int a)` is bridged as `f`; the first and last used to give a crate that does not compile. A parameter written `int (*p)` or `const char (*s)` crosses as the pointer it is, not as an `int` or a `char` (#2842).
- - `analyze --sarif` exports sampled risks as repository-relative SARIF 2.1.0 migration advisories for code scanning, without source snippets or recorded values (#2783).
- - C: a function with an old-style (K&R) parameter list, `int f(a, b) int a; char b; { ... }`, stays in C with the reason. Its parameters used to be dropped, so the port took none while C callers still passed them (#2844).
- - `obligations --evidence` links an error path whose message is a template literal to a failing case whose message starts with its first fixed part, ends with its last and holds the others in order. It used to leave every such path uncovered with "the message is a template literal: bind a case". A template with no fixed text of three characters at either end, or one that another error path of the registry could have written, still stays uncovered (#2803).
-```
-
-**File**: `docs/types.md` (modified, +2/-1)
-```diff
-@@ -220,7 +220,8 @@ Pointers depend on the parameter next to them:
- - A struct passed by value whose fields are all scalars becomes a `#[repr(C)]` struct in the port.
- 
- Any other pointer, array or function pointer parameter is refused ("ownership must be designed"),
--and so are any other returned pointer ("who frees it must be designed") and variadic functions.
-+and so are any other returned pointer ("who frees it must be designed"), a returned function
-+pointer or pointer to an array, and variadic functions.
- 
- ## Java
- 
-```
-
-**File**: `src/lang/c.rs` (modified, +175/-37)
-```diff
-@@ -442,20 +442,62 @@ fn declared(node: Node, base: &str, source: &str) -> (String, Option<String>) {
-                 name = Some(text(n, source).to_string());
-                 current = None;
+ fn requirements(go_mod: &str) -> Vec<String> {
+     let mut out = Vec::new();
++    let mut seen = HashSet::new();
+     let mut in_block = false;
+     for raw in super::without_bom(go_mod).lines() {
+         let (code, comment) = raw
+@@ -70,11 +71,14 @@ fn requirements(go_mod: &str) -> Vec<String> {
+                 let trimmed = rest.trim();
+                 (!trimmed.is_empty()).then_some(trimmed)
              }
--            "array_declarator" => {
-+            "array_declarator" | "abstract_array_declarator" => {
-                 ty.push_str("[]");
-                 current = n.child_by_field_name("declarator");
-             }
-             "function_declarator" => {
-                 ty.push_str("(fn)");
-                 current = n.child_by_field_name("declarator");
-             }
--            _ => current = n.child_by_field_name("declarator"),
-+            // `int (*)(int)` and `int (int)`.
-+            "abstract_function_declarator" => {
-+                current = n.child_by_field_name("declarator");
-+                if current.is_some() || !names_one_word(n, source) {
-+                    ty.push_str("(fn)");
-+                }
+-        } else if in_block && line == ")" {
+-            in_block = false;
+-            continue;
+         } else if in_block {
+-            Some(line)
++            if let Some((before, _)) = line.split_once(')') {
++                in_block = false;
++                let trimmed = before.trim();
++                (!trimmed.is_empty()).then_some(trimmed)
++            } else {
++                Some(line)
 +            }
-+            // `int (*p)` is `int *p`.
-+            _ => current = inner_declarator(n),
+         } else if let Some(after) = line.strip_prefix("require")
+             && after.starts_with(char::is_whitespace)
+         {
+@@ -95,6 +99,7 @@ fn requirements(go_mod: &str) -> Vec<String> {
+             && !is_indirect
+             && let Some(name) = spec.split_whitespace().next()
+             && let Some(name) = module_name(name).filter(|n| !n.is_empty())
++            && seen.insert(name.clone())
+         {
+             out.push(name);
          }
+@@ -6002,4 +6007,22 @@ func Total(o Order) int { return o.Qty + len(o.Note) }"#,
+             ("Note".into(), "string".into(), "-".into())
+         );
      }
-     (ty, name)
- }
- 
-+/// Whether an abstract function declarator is `(n)`: one bare name. `int (n)` declares an `n`, and
-+/// the grammar cannot tell it from a function that takes an `n`.
-+fn names_one_word(decl: Node, source: &str) -> bool {
-+    let params: Vec<Node> = decl
-+        .child_by_field_name("parameters")
-+        .map(named_children)
-+        .unwrap_or_default()
-+        .into_iter()
-+        .filter(|p| p.kind() != "comment")
-+        .collect();
-+    let [only] = params.as_slice() else {
-+        return false;
-+    };
-+    let mut parts = named_children(*only);
-+    // `(__attribute__((unused)) n)` and `(n [[maybe_unused]])` still name one word.
-+    parts.retain(|p| {
-+        !matches!(p.kind(), "attribute_specifier" | "attribute_declaration")
-+            || !keeps_type(text(*p, source))
-+    });
-+    parts.len() == 1 && parts[0].kind() == "type_identifier"
-+}
 +
-+/// Whether no attribute in `__attribute__((unused))` or `[[gnu::unused]]` can change the type it
-+/// is on. One that is not known here may (`vector_size`, `mode`).
-+fn keeps_type(attributes: &str) -> bool {
-+    let mut names = attributes
-+        .split(|c: char| !(c.is_alphanumeric() || c == '_'))
-+        .map(|name| name.trim_matches('_'))
-+        .filter(|name| !matches!(*name, "" | "attribute" | "gnu" | "clang"))
-+        .peekable();
-+    names.peek().is_some()
-+        && names.all(|name| matches!(name, "unused" | "maybe_unused" | "deprecated"))
-+}
++    #[test]
++    fn requirements_close_inline_paren_and_deduplicate() {
++        let go_mod = "\
++module example.com/app
 +
- /// The text of a declaration's type specifiers and qualifiers (`const unsigned long`).
- fn base_type(node: Node, source: &str) -> String {
-     let mut parts = Vec::new();
-@@ -1576,6 +1618,19 @@ fn first_non_comment(node: Node<'_>) -> Option<Node<'_>> {
-         .find(|child| child.kind() != "comment")
- }
- 
-+/// The declarator inside `decl`. The grammar names it by a field, except in parentheses
-+/// (`(*p)`, `(__cdecl f)`: the last child) and before an attribute (`f [[deprecated]]`: the first).
-+fn inner_declarator(decl: Node<'_>) -> Option<Node<'_>> {
-+    match decl.kind() {
-+        "parenthesized_declarator" | "abstract_parenthesized_declarator" => {
-+            let children = named_children(decl);
-+            children.into_iter().rfind(|c| c.kind() != "comment")
-+        }
-+        "attributed_declarator" => first_non_comment(decl),
-+        _ => decl.child_by_field_name("declarator"),
++require (
++    golang.org/x/sync v0.8.0
++    github.com/pkg/errors v0.9.1)
++
++replace github.com/pkg/errors => ../errors
++require golang.org/x/sync v0.8.0
++";
++        assert_eq!(
++            requirements(go_mod),
++            vec!["golang.org/x/sync", "github.com/pkg/errors"]
++        );
 +    }
-+}
-+
- /// The bound name and, for a function, the declarator that owns its parameters.
- fn binding(mut decl: Node<'_>) -> Option<(Node<'_>, Option<Node<'_>>)> {
-     let mut function = None;
-@@ -1586,11 +1641,7 @@ fn binding(mut decl: Node<'_>) -> Option<(Node<'_>, Option<Node<'_>>)> {
-             "pointer_declarator" | "array_declarator" => function = None,
-             _ => {}
-         }
--        decl = if decl.kind() == "parenthesized_declarator" {
--            first_non_comment(decl)?
--        } else {
--            decl.child_by_field_name("declarator")?
--        };
-+        decl = inner_declarator(decl)?;
-     }
  }
- 
-@@ -1790,6 +1841,24 @@ fn collect_function_definitions<'t>(
- const CONDITIONAL: &str =
-     "defined inside an `#if`/`#ifdef` block: it may not be compiled into the recorded library";
- 
-+/// The return type of the function `function` declares inside `declarator`, whose wrappers say
-+/// what it returns, and why a pointer to a function or an array cannot cross.
-+fn returned(declarator: Node, function: Node, base: &str) -> (String, Option<String>) {
-+    let mut ret = base.to_string();
-+    let mut blocker = None;
-+    let mut current = Some(declarator);
-+    while let Some(n) = current.filter(|n| n.id() != function.id()) {
-+        match n.kind() {
-+            "pointer_declarator" => ret.push('*'),
-+            "function_declarator" => blocker = Some("returns a function pointer".to_string()),
-+            "array_declarator" => blocker = Some("returns a pointer to an array".to_string()),
-+            _ => {}
-+ 
 ```
 
 ---
 
-### Incident Patch 3: `57ffa097` (2026-12-22)
-**Commit Message**: fix(python): keep functions taking module Enum or class instances in Python (#2860)
+### Incident Patch 2: `a7fc8e92` (2026-12-24)
+**Commit Message**: Merge pull request #2916 from xfurqan0/fix/array-copy-dest-argument
 
-* fix(python): keep functions taking module Enum or class instances in Python
+fix(effects): mark the destination of an array copy as changed, not the source
 
-* fix(python): exempt dataclass parameters and handle shadowed intermediate aliases
-
----------
-
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `src/lang/python.rs` (modified, +97/-17)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -3081,19 +3081,29 @@ pub fn exports_in(
-     let (loggers, definition_reads) = definition_effects(root, source);
-     let mut functions = Vec::new();
-     let mut classes = Vec::new();
--    let class_names: Vec<String> = named_children(root)
--        .into_iter()
--        .filter_map(|item| {
--            let (_, definition) = unwrap_decorated(item, source);
--            (definition.kind() == "class_definition")
--                .then(|| {
--                    definition
--                        .child_by_field_name("name")
--                        .map(|n| text(n, source).to_string())
--                })
--                .flatten()
--        })
--        .collect();
-+    let mut class_names = Vec::new();
-+    let mut opaque_class_names = Vec::new();
-+    for item in named_children(root) {
-+        let (decorators, definition) = unwrap_decorated(item, source);
-+        if definition.kind() != "class_definition" {
-+            continue;
+@@ -6,6 +6,7 @@
+ - `gate` no longer fails its `clippy` check on a unit whose exports all take no arguments, in the languages whose crate has the JSON dispatcher (Go, Java, Kotlin, PHP, C#, PowerShell and Swift). The generated `src/lib.rs` had an unused `args` (#2921).
+ - Windows: `app record`, `app replay`, `record --from-tests`, `fuzz --generator` and `profile` (also inside `go`) start a `.cmd` or `.bat` tool named without its extension, such as `npm`, `npx`, `tsc` or `gradle`. `record <crate> --from-tests -- npx jest` used to stop with "program not found".
+ - C#: `analyze`, `bridge` and the other commands that read a project's exports no longer copy the list of all its type names for every file, so their time no longer grows with files times types on large projects. The output is unchanged.
++- C#, Java and Kotlin: the array a library copy writes to is the one marked as changed. `Array.Copy(src, dst, n)` marked `src`, so the generated port took the source by `&mut` and not the destination; `System.arraycopy`, `Array.ConstrainedCopy` and `Buffer.BlockCopy` marked nothing.
+ 
+ ## 6.4.0 (2026-12-23)
+ 
+```
+
+**File**: `src/lang/csharp.rs` (modified, +13/-0)
+```diff
+@@ -2353,6 +2353,19 @@ mod tests {
+         assert!(exports("M.cs", src)[0].mutates.is_empty(), "{src}");
+     }
+ 
++    #[test]
++    fn an_array_copy_changes_the_destination_parameter() {
++        for call in [
++            "Array.Copy(src, dst, src.Length)",
++            "Array.Copy(src, 0, dst, 0, src.Length)",
++        ] {
++            let src = format!(
++                "using System; public static class M {{ public static int Run(int[] src, int[] dst) {{ {call}; return dst.Length; }} }}"
++            );
++            assert_eq!(exports("M.cs", &src)[0].mutates, ["dst"], "{src}");
 +        }
-+        let Some(name) = definition.child_by_field_name("name") else {
-+            continue;
-+        };
-+        let name = text(name, source).to_string();
-+        let dataclass = decorators.iter().any(|decorator| {
-+            let base = decorator.split('(').next().unwrap_or(decorator).trim();
-+            base == "dataclass" || base.ends_with(".dataclass")
-+        });
-+        let typed_dict = definition
-+            .child_by_field_name("superclasses")
-+            .is_some_and(|bases| text(bases, source).contains("TypedDict"));
-+        if !dataclass && !typed_dict {
-+            opaque_class_names.push(name.clone());
-+        }
-+        class_names.push(name);
 +    }
-     let overloads = overload_stubs(root, source, &primary_bindings(&aliases));
-     for item in named_children(root) {
-         let (decorators, definition) = unwrap_decorated(item, source);
-@@ -3144,13 +3154,29 @@ pub fn exports_in(
-                 }
-                 // The wire mapping can erase tuple members or introduce the dialect
-                 // name `string`. Inspect only type positions in the original annotation.
-+                let type_params = type_parameter_names(definition, source);
-+                if f.blocker.is_none()
-+                    && !opaque_class_names.is_empty()
-+                    && let Some(class) = named_parameter_class(
-+                        definition,
-+                        source,
-+                        &opaque_class_names,
++
+     #[test]
+     fn same_file_using_aliases_map_like_their_targets() {
+         let src = "global using Row = System.Collections.Generic.List<int>;\n\
+```
+
+**File**: `src/lang/effects.rs` (modified, +265/-17)
+```diff
+@@ -2165,40 +2165,57 @@ impl JdkHelpers {
+     }
+ }
+ 
+-/// Grouping, Java array casts and Kotlin non-null assertions retain the
+-/// caller's object. A clone, an index or another expression need not.
++/// Grouping, Java and C# array casts and Kotlin and C# non-null assertions retain
++/// the caller's object. A clone, an index or another expression need not.
+ fn jvm_mutation_target(lang: Lang, args: &str) -> Option<&str> {
+     let mut arg = args.trim_start();
+     let mut depth = 0;
+     while let Some(tail) = arg.strip_prefix('(') {
+         arg = tail.trim_start();
+-        if lang == Lang::Java
++        if matches!(lang, Lang::Java | Lang::Csharp)
+             && !arg.starts_with('(')
+             && let Some((ty, value)) = arg.split_once(')')
+-            && ty.trim_end().ends_with(']')
+-            && ty
+-                .chars()
+-                .all(|c| is_ident(c) || c.is_whitespace() || matches!(c, '.' | '[' | ']'))
+-            && (value.trim_start().starts_with(is_ident) || value.trim_start().starts_with('('))
++            && (ty.trim_end().ends_with(']')
++                || lang == Lang::Csharp && matches!(ty.trim_end(), "Array" | "System.Array"))
++            && ty.chars().all(|c| {
++                is_ident(c)
++                    || c.is_whitespace()
++                    || matches!(c, '.' | '[' | ']' | '<' | '>' | ',' | '?')
++            })
++            && value
++                .trim_start()
++                .starts_with(|c| is_ident(c) || matches!(c, '(' | '@'))
+         {
+             arg = value.trim_start();
+             continue;
+         }
+         depth += 1;
+     }
++    // C# `@to` is the name `to`.
++    if lang == Lang::Csharp {
++        arg = arg.strip_prefix('@').unwrap_or(arg);
++    }
+     let mut tail = arg.trim_start_matches(is_ident);
+     let name = &arg[..arg.len() - tail.len()];
+     loop {
+         tail = tail.trim_start();
+-        if lang == Lang::Kotlin
+-            && let Some(rest) = tail.strip_prefix("!!")
++        let not_null = if lang == Lang::Csharp { "!" } else { "!!" };
++        if lang != Lang::Java
++            && let Some(rest) = tail.strip_prefix(not_null)
+         {
+             tail = rest;
++        } else if lang == Lang::Csharp
++            && let Some(ty) = tail.strip_prefix("as ")
++        {
++            // `xs as int[]` is a cast too.
++            tail = ty.trim_start_matches(|c| is_ident(c) || matches!(c, ' ' | '.' | '[' | ']'));
+         } else if depth > 0 {
+             tail = tail.strip_prefix(')')?;
+             depth -= 1;
+         } else {
+-            return (!name.is_empty() && tail.starts_with([',', ')'])).then_some(name);
++            let ends =
++                tail.starts_with([',', ')']) || lang == Lang::Csharp && tail.starts_with("??");
++            return (!name.is_empty() && ends).then_some(name);
+         }
+     }
+ }
+@@ -2424,7 +2441,6 @@ fn mutation(
+         (Lang::Csharp, "Array.Sort("),
+         (Lang::Csharp, "Array.Reverse("),
+         (Lang::Csharp, "Array.Fill("),
+-        (Lang::Csharp, "Array.Copy("),
+     ];
+     // Go exports already have a syntax tree and the package's declarations.
+     // A second match here by name would undo their shadow and alias checks.
+@@ -2490,7 +2506,38 @@ fn mutation(
+             }
+         }
+     }
+-    None
++    copy_destination(lang, params, code)
++}
++
++/// The array parameter a library copy writes to. The copy reads its first argument and changes
++/// the destination: the third one, or the second in the short `Array.Copy(from, to, length)`.
++fn copy_destination(lang: Lang, params: &[&str], code: &str) -> Option<String> {
++    let copies: &[&str] = match lang {
++        Lang::Csharp => &["Array.Copy(", "Array.ConstrainedCopy(", "Buffer.BlockCopy("],
++        Lang::Java | Lang::Kotlin => &["System.arraycopy("],
++        _ => return None,
++    };
++    copies.iter().find_map(|f| {
++        let name = call_name(f);
++        find_all(lang, code, f).find_map(|at| {
++            let args = call_args(&call_text(code, at)[name.len()..])?.strip_suffix(')')?;
++            let args = top_level_args(lang, args);
++            // C# may name it: `destinationArray: to`, or `dst: to` for `Buffer.BlockCopy`.
++            let named = args.iter().find_map(|arg| {
++                let (label, value) = arg.split_once(':')?;
++                matches!(
++                    label.trim().trim_start_matches('@'),
++                    "destinationArray" | "dst"
++                )
++                .then_some(value)
++            });
++            let at = if args.len() == 3 { 1 } else { 2 };
++            let to = format!("{})", named.or_else(|| args.get(at).copied())?);
++            let to = jvm_mutation_target(lang, &to)?;
++            let p = params.iter().find(|p| **p == to)?;
++            Some(format!("mutates its argument `{p}` in place ({name})"))
++        })
++    })
+ }
+ 
+ /// Whether `record` keeps what a call of a top-level function did besides returning (the
+@@ -2707,15 +2754,70 @@ fn returns_text(lang: Lang,
+```
+
+---
+
+### Incident Patch 3: `8d692521` (2026-12-24)
+**Commit Message**: Merge pull request #2915 from XiaoBinGan/fix/python-class-opaque-class-params
+
+fix(python): keep class methods and constructors taking an opaque class in Python
+
+**File**: `src/lang/python.rs` (modified, +132/-17)
+```diff
+@@ -696,6 +696,22 @@ fn enclosing_function(node: Node) -> Option<Node> {
+     std::iter::successors(node.parent(), |n| n.parent()).find(|n| n.kind() == "function_definition")
+ }
+ 
++/// Whether a class decorator names `dataclasses.dataclass` (through an import alias too).
++fn is_dataclass_decorator(
++    decorator: &str,
++    imports: &HashMap<String, String>,
++    all_imports: &HashMap<String, String>,
++) -> bool {
++    let base = decorator.split('(').next().unwrap_or(decorator).trim();
++    let first = base.split('.').next().unwrap_or(base);
++    // A conditional import before the class can rebind the decorator; the binding is then not
++    // certainly `dataclass`.
++    if all_imports.get(first) != imports.get(first) {
++        return false;
++    }
++    resolve_alias(base, imports).rsplit('.').next() == Some("dataclass")
++}
++
+ /// `callee` with its first segment replaced by what that name was imported as.
+ fn resolve_alias(callee: &str, aliases: &HashMap<String, String>) -> String {
+     let (first, rest) = callee.split_once('.').map_or((callee, ""), |(f, r)| (f, r));
+@@ -3096,10 +3112,18 @@ pub fn exports_in(
+             continue;
+         };
+         let name = text(name, source).to_string();
+-        let dataclass = decorators.iter().any(|decorator| {
+-            let base = decorator.split('(').next().unwrap_or(decorator).trim();
+-            base == "dataclass" || base.ends_with(".dataclass")
++        // Resolve decorator names through the imports in effect at the class definition:
++        // a later re-import of the same name does not change an earlier class.
++        let imported_aliases = import_aliases(root, source, &|node| {
++            node.parent().is_some_and(|parent| parent.id() == root.id())
++                && node.start_byte() < definition.start_byte()
++        });
++        let all_imports = import_aliases(root, source, &|node| {
++            at_module_level(node, root) && node.start_byte() < definition.start_byte()
+         });
++        let dataclass = decorators
++            .iter()
++            .any(|decorator| is_dataclass_decorator(decorator, &imported_aliases, &all_imports));
+         let typed_dict = definition
+             .child_by_field_name("superclasses")
+             .is_some_and(|bases| text(bases, source).contains("TypedDict"));
+@@ -3166,7 +3190,9 @@ pub fn exports_in(
+                         source,
+                         &opaque_class_names,
+                         &type_aliases,
 +                        &type_aliases,
-+                        &type_params,
-+                    )
-+                {
-+                    f.blocker = Some(format!(
-+                        "takes an instance of `{class}`, which would cross as plain data, not as the class"
-+                    ));
-+                }
-                 if f.blocker.is_none()
-                     && !class_names.is_empty()
-                     && let Some(hint) = definition.child_by_field_name("return_type")
-                     && let Some(class) = named_class(
-                         text(hint, source),
-                         &class_names,
--                        &without_type_parameter_aliases(definition, source, &type_aliases),
-+                        &type_aliases,
-+                        &type_params,
+                         &type_params,
++                        false,
                      )
                  {
                      f.blocker = Some(format!(
-@@ -5472,11 +5498,49 @@ fn public_attribute_writes(body: Node, source: &str, method: &str, out: &mut Vec
-     visit(body, source, method, out);
- }
- 
--/// The first class of this unit that a return hint names, if any.
--fn named_class(hint: &str, classes: &[String], aliases: &[super::TypeAlias]) -> Option<String> {
-+fn mask_type_parameters(hint: &str, type_params: &BTreeSet<String>) -> String {
-+    if type_params.is_empty() {
-+        return hint.to_string();
-+    }
-+    let mut out = String::with_capacity(hint.len());
-+    let mut copied = 0;
-+    let mut words = hint.char_indices().peekable();
-+    while let Some((start, ch)) = words.next() {
-+        if !(ch.is_alphabetic() || ch == '_') {
+@@ -3180,6 +3206,7 @@ pub fn exports_in(
+                         text(hint, source),
+                         &class_names,
+                         &type_aliases,
++                        &type_aliases,
+                         &type_params,
+                     )
+                 {
+@@ -3200,6 +3227,7 @@ pub fn exports_in(
+                     &type_aliases,
+                     &aliases,
+                     &definition_reads,
++                    &opaque_class_names,
+                 ) else {
+                     continue;
+                 };
+@@ -3462,8 +3490,21 @@ pub fn dataclass_types(source: &str) -> Vec<crate::ts::exports::LocalType> {
+     let mut out = Vec::new();
+     for item in named_children(tree.root_node()) {
+         let (decorators, definition) = unwrap_decorated(item, source);
+-        if definition.kind() != "class_definition"
+-            || !decorators.iter().any(|d| d.contains("dataclass"))
++        if definition.kind() != "class_definition" {
 +            continue;
 +        }
-+        let mut end = start + ch.len_utf8();
-+        while let Some(&(at, next)) = words.peek() {
-+            if !(next.is_alphanumeric() || next == '_') {
-+                break;
-+            }
-+            words.next();
-+            end = at + next.len_utf8();
-+        }
-+        let dotted = hint[..start].ends_with('.') || hint[end..].starts_with('.');
-+        if !dotted && type_params.contains(&hint[start..end]) {
-+            out.push_str(&hint[copied..start]);
-+            out.push('\0');
-+            copied = end;
-+        }
-+    }
-+    out.push_str(&hint[copied..]);
-+    out
-+}
-+
-+/// The first class of this unit that a type hint names, if any.
-+fn named_class(
-+    hint: &str,
-+    classes: &[String],
-+    aliases: &[super::TypeAlias],
-+    type_params: &BTreeSet<String>,
-+) -> Option<String> {
-     // Hide Literal values and Annotated metadata, but retain quoted forward references.
-     let protect = |hint: &
-```
-
-**File**: `tests/audit2_python.rs` (modified, +125/-1)
-```diff
-@@ -89,10 +89,64 @@ fn a_factory_that_returns_the_units_class_stays_in_python() {
-     );
- }
- 
-+#[test]
-+fn a_function_that_takes_the_units_enum_stays_in_python() {
-+    let functions = functions(
-+        "from enum import Enum\n\nclass Color(Enum):\n    RED = 'red'\n\ndef label(color: Color) -> str:\n    return color.value\n",
-+    );
-+    let label = functions
-+        .iter()
-+        .find(|f| f.name == "label")
-+        .expect("label is exported");
-+    assert_eq!(
-+        label.blocker.as_deref(),
-+        Some("takes an instance of `Color`, which would cross as plain data, not as the class")
-+    );
-+}
-+
-+#[test]
-+fn a_function_that_takes_the_units_plain_class_stays_in_python() {
-+    let functions = functions(
-+        "class User:\n    def __init__(self, name: str):\n        self.name = name\n\ndef label(user: User) -> str:\n    return user.name\n",
-+    );
-+    let label = functions
-+        .iter()
-+        .find(|f| f.name == "label")
-+        .expect("label is exported");
-+    assert_eq!(
-+        label.blocker.as_deref(),
-+        Some("takes an instance of `User`, which would cross as plain data, not as the class")
-+    );
-+}
-+
-+#[test]
-+fn a_function_that_takes_the_units_dataclass_can_cross() {
-+    let functions = functions(
-+        "from dataclasses import dataclass\n\n@dataclass\nclass User:\n    name: str\n\ndef label(user: User) -> str:\n    return user.name\n",
-+    );
-+    let label = functions
-+        .iter()
-+        .find(|f| f.name == "label")
-+        .expect("label is exported");
-+    assert_eq!(label.blocker, None);
-+}
-+
-+#[test]
-+fn json_serializable_parameter_types_still_cross() {
-+    let functions = functions(
-+        "def summarize(count: int, name: str, items: list[int], labels: dict[str, str]) -> str:\n    return name\n",
-+    );
-+    let summarize = functions
-+        .iter()
-+        .find(|f| f.name == "summarize")
-+        .expect("summarize is exported");
-+    assert_eq!(summarize.blocker, None);
-+}
-+
- #[test]
- fn a_literal_string_hint_is_not_a_class_instance() {
-     let functions = functions(
--        "from typing import Literal\n\nclass User:\n    def __init__(self, name: str):\n        self._name = name\n\ndef label() -> Literal[\"User\"]:\n    return \"User\"\n",
-+        "from typing import Literal\n\nclass User:\n    def __init__(self, name: str):\n        self._name = name\n\ndef label(tag: Literal[\"User\"]) -> Literal[\"User\"]:\n    return tag\n",
-     );
-     let label = functions
-         .iter()
-@@ -101,6 +155,76 @@ fn a_literal_string_hint_is_not_a_class_instance() {
-     assert_eq!(label.blocker, None);
- }
- 
-+#[test]
-+fn type_parameter_shadowing_module_class_is_not_blocked() {
-+    let functions = functions(
-+        "class User:\n    def __init__(self, name: str):\n        self._name = name\n\ndef identity[User](value: User) -> User:\n    return value\n",
-+    );
-+    let identity = functions
-+        .iter()
-+        .find(|f| f.name == "identity")
-+        .expect("identity is exported");
-+    assert_eq!(identity.blocker, None);
-+}
-+
-+#[test]
-+fn alias_to_module_class_still_blocks_when_type_parameter_shares_name() {
-+    let functions = functions(
-+        "class User:\n    def __init__(self, name: str):\n        self._name = name\n\ntype UserAlias = User\n\ndef consume[User](value: UserAlias) -> int:\n    return 1\n\ndef create[User]() -> UserAlias:\n    return User('a')\n",
-+    );
-+    let consume = functions
-+        .iter()
-+        .find(|f| f.name == "consume")
-+        .expect("consume is exported");
-+    assert_eq!(
-+        consume.blocker.as_deref(),
-+        Some("takes an instance of `User`, which would cross as plain data, not as the class")
-+    );
-+    let create = functions
-+        .iter()
-+        .find(|f| f.name == "create")
-+        .expect("create is exported");
-+    assert_eq!(
-+        create.blocker.as_deref(),
-+        Some("returns an instance of `User`, which would cross as plain data, not as the class")
-+    );
-+}
-+
-+#[test]
-+fn a_type_parameter_does_not_shadow_inside_a_module_alias() {
-+    let functions = functions(
-+        "class User:\n    pass\n\ntype A = User\ntype B = A\n\ndef label[A](value: B) -> str:\n    return str(value)\n",
-+    );
-+    let label = functions
-+        .iter()
-+        .find(|f| f.name == "label")
-+        .expect("label is exported");
-+    assert_eq!(
-+        label.blocker.as_deref(),
-+        Some("takes an instance of `User`, which would cross as plain data, not as the class")
-+    );
-+}
-+
-+#[test]
-+fn a_returned_dataclass_stays_and_a_typed_dict_argument_crosses() {
-+    let functions = functions(
-+        "from dataclasses import dataclass\nfrom typing import TypedDict\n\n@dataclass\nclass User:\n    name: str\n\nclass Row(TypedDict):\n    name: str\n\ndef make(name: str) -> User:\n    return User(name)\n\ndef label(row: Row) -> str:\n    return row['name']\n",
-+    );
-+    let blocker = |name: &str| {
-+        functions
++        // Resolve decorator names through the imports in effect at the class definition.
++        let imports = import_aliases(tree.root_node(), source, &|node| {
++            node.parent()
++                .is_some_and(|parent| parent.id() == tree.root_node().id())
++                && node.start_byte() < definition.start_byte()
++        });
++        let all_imports = import_aliases(tree.root_node(), source, &|node| {
++            at_module_level(node, tree.root_node()) && node.start_byte() < definition.start_byte()
++        });
++        if !decorators
 +            .iter()
-+            .find(|f| f.name == name
-```
-
-**File**: `tests/unobserved_effects.rs` (modified, +30/-0)
-```diff
-@@ -66,6 +66,36 @@ fn assert_split(lang: Lang, file: &str, source: &str, pure: &str, kept: &[(&str,
-     }
++            .any(|decorator| is_dataclass_decorator(decorator, &imports, &all_imports))
+         {
+             continue;
+         }
+@@ -5499,6 +5540,7 @@ fn parameters(
+     (params, blocker)
  }
  
++#[allow(clippy::too_many_arguments)]
+ fn class(
+     path: &str,
+     node: Node,
+@@ -5507,10 +5549,12 @@ fn class(
+     file_aliases: &[super::TypeAlias],
+     module_aliases: &ImportedBindings,
+     definition_reads: &HashMap<usize, String>,
++    opaque_classes: &[String],
+ ) -> Option<ExportedClass> {
+     let visible_aliases = without_type_parameter_aliases(node, source, file_aliases);
+     let visible_aliases = class_aliases(node, source, &visible_aliases);
+     let name = text(node.child_by_field_name("name")?, source).to_st
+```
+
+**File**: `tests/audit2_python.rs` (modified, +168/-0)
+```diff
+@@ -345,3 +345,171 @@ fn generic_factories_preserve_type_arguments_before_dialect_mapping() {
+     );
+     assert_eq!(exported[1].blocker, None);
+ }
++
 +#[test]
-+fn python_keeps_module_class_parameters_and_bridges_json_parameters() {
-+    let (exports, kept) = bridge_one(
-+        Lang::Python,
-+        "values.py",
-+        "from enum import Enum\n\n\
-+         class Color(Enum):\n    RED = 'red'\n\n\
-+         class User:\n    pass\n\n\
-+         def enum_label(color: Color) -> str:\n    return color.value\n\n\
-+         def class_label(user: User) -> str:\n    return str(user)\n\n\
-+         def json_values(count: int, name: str, items: list[int], labels: dict[str, str]) -> str:\n    return name\n",
++fn a_method_that_takes_the_units_plain_class_keeps_it_in_python() {
++    let classes = classes(
++        "class Point:\n    def __init__(self, x: int):\n        self._x = x\n\nclass Line:\n    def touches(self, point: Point) -> bool:\n        return True\n",
 +    );
-+    let functions: Vec<_> = exports
-+        .into_iter()
-+        .filter(|export| !export.starts_with("class "))
-+        .collect();
-+    assert_eq!(functions, ["json_values"], "kept {kept:?}");
-+    for (name, class) in [("enum_label", "Color"), ("class_label", "User")] {
-+        assert!(
-+            kept.iter().any(|reason| {
-+                reason.starts_with(&format!("{name}: "))
-+                    && reason.contains(&format!(
-+                        "takes an instance of `{class}`, which would cross as plain data, not as the class"
-+                    ))
-+            }),
-+            "{name}: {kept:?}"
-+        );
-+    }
++    let line = classes
++        .iter()
++        .find(|c| c.name == "Line")
++        .expect("Line is exported");
++    let reason = rust_anything::bridge::class_reason(line, &[], false)
++        .expect("a plain class argument cannot cross as data");
++    assert!(
++        reason.contains("`touches`: takes an instance of `Point`"),
++        "reason was {reason:?}"
++    );
 +}
 +
- #[test]
- fn typescript_bridges_mutators_and_printers_and_keeps_what_it_cannot_see() {
-     // `record` keeps the arguments after the call and what a call printed to standard output
++#[test]
++fn a_constructor_that_takes_the_units_plain_class_keeps_it_in_python() {
++    let classes = classes(
++        "class Point:\n    def __init__(self, x: int):\n        self._x = x\n\nclass Line:\n    def __init__(self, start: Point):\n        self._start = start\n",
++    );
++    let line = classes
++        .iter()
++        .find(|c| c.name == "Line")
++        .expect("Line is exported");
++    let reason = rust_anything::bridge::class_reason(line, &[], false)
++        .expect("a plain class argument cannot cross as data");
++    assert!(
++        reason.contains("constructor takes an instance of `Point`"),
++        "reason was {reason:?}"
++    );
++}
++
++#[test]
++fn a_method_that_takes_the_units_dataclass_can_cross() {
++    let classes = classes(
++        "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n\nclass Line:\n    def touches(self, point: Point) -> bool:\n        return True\n",
++    );
++    let line = classes
++        .iter()
++        .find(|c| c.name == "Line")
++        .expect("Line is exported");
++    assert_eq!(rust_anything::bridge::class_reason(line, &[], false), None);
++}
++
++#[test]
++fn an_annotated_receiver_is_not_an_opaque_parameter() {
++    let classes = classes(
++        "class Counter:\n    def __init__(self: \"Counter\") -> None:\n        self._n = 0\n\n    def value(self: \"Counter\") -> int:\n        return self._n\n",
++    );
++    let counter = classes.first().expect("the class is exported");
++    assert_eq!(counter.blocker, None, "{:?}", counter.blocker);
++    let method = counter
++        .methods
++        .iter()
++        .find(|m| m.name == "value")
++        .expect("the method is exported");
++    assert_eq!(method.blocker, None, "{:?}", method.blocker);
++}
++
++#[test]
++fn a_class_type_parameter_named_like_a_plain_class_is_masked() {
++    let classes = classes(
++        "class User:\n    pass\n\nclass Box[User]:\n    def __init__(self, value: User):\n        self._value = value\n\n    def accept(self, value: User) -> int:\n        return 1\n",
++    );
++    let box_ = classes
++        .iter()
++        .find(|c| c.name == "Box")
++        .expect("the class is exported");
++    assert_eq!(box_.blocker, None, "{:?}", box_.blocker);
++    let method = box_
++        .methods
++        .iter()
++        .find(|m| m.name == "accept")
++        .expect("the method is exported");
++    assert_eq!(method.blocker, None, "{:?}", method.blocker);
++}
++
++#[test]
++fn a_class_bound_name_does_not_break_alias_target_resolution() {
++    let classes = classes(
++        "from typing import TypeAlias\n\nclass Point:\n    pass\n\nA: TypeAlias = Point\nB: TypeAlias = A\n\nclass Line:\n    def A(self) -> int:\n        return 1\n\n    def touch(self, p: B) -> bool:\n        return True\n",
++    );
++    let line = classes
++        .iter()
++        .find(|c| c.name == "Line")
++        .expect("the class is exported");
++    let reason = rust_anything::bridge::class_reason(line, &[], false)
++        .expect("a plain class argument cannot cross as data");
++    assert!(
++        reason.contains("`touch`: takes an instance of `Point`"),
++        "reason was {reason:?}"
++    );
++}
++
++#[test]
++fn an_aliased_dataclass_decorator_is_not_an_opaque_class() {
++    let classes = classes(
++        "from dataclasses import dataclass as my_dataclass\n\n@my_dataclass\nclass Point:\n    x: int\n\nclass Mover:\n    def move(self, p: Point) -> bool:\n        return True\n",
++    );
++    let mover = classes
++        .iter()
++        .find(|c| c.name == "Mover")
++        .expect("the class is exported");
++    assert_eq!(mover.blocker, None, "{:?}", mover.blocker);
++    let method = mover
++        .methods
++        .iter()
++        .find(|m| m.name == "move")
++        .expect("the method is exported");
++    assert_eq!(method.blocker, None, "{:?}", method.blocker);
++}
++
++#[test]
++fn a_later_import_alias_does_not_change_an_earlier_dataclass() {
++    let classes = classes(
++        "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n\nfrom functools import cache as dataclass\n\nclass Line:\n    def touches(self, point: Point) -> bool:\n        return True\n",
++    );
++    let line = classes
++ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2881** (closed): fix(php): treat iterable as a plain type so iterable functions can bridge (@XiaoBinGan)
-- **PR #2860** (2026-12-22): fix(python): keep functions taking module Enum or class instances in Python (@leninworld)
-- **PR #2859** (2026-12-22): fix(gate): exempt from the runtime check the values an included file holds that the original's source spells out (@Jackzigen)
-- **PR #2856** (2026-12-22): Keep a C function with hidden visibility in C, and do not record a failed lookup (@bhesaniaaarish)
-- **PR #2855** (2026-12-22): Bridge a Go function whose name is not ASCII, and keep such a C function in C (@bhesaniaaarish)
-- **PR #2854** (2026-12-22): Keep a function whose parameters become one Rust name in the original (@bhesaniaaarish)
+- **PR #2942** (2026-12-24): fix(windows): start `.cmd` tools such as `npx` when named without the extension (@eyverop)
+- **PR #2939** (2026-12-24): release: publish musl Linux binaries and use them on musl hosts (@leninworld)
+- **PR #2935** (2026-12-24): Fix gate literals counting recording provenance line numbers as recorded values (@ducnt3)
+- **PR #2933** (2026-12-24): fix(c): treat a struct field naming a tagged enum as a scalar field (@XiaoBinGan)
+- **PR #2932** (2026-12-24): fix(obligations): read a front-door state saved with a UTF-8 BOM (@XiaoBinGan)
+- **PR #2928** (2026-12-24): fix(gate): allow hand-ported apps to include repository files (@iorl566)
 
 ---
 
@@ -2726,28 +2451,57 @@ Co-authored-by: Kam <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. obligations): link error paths whose message is a template literal
+## X. Empirical Invariant Guard in go.rs
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/lang/go.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f5ccb589`: obligations): link error paths whose message is a template literal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a0b55424`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/lang/go.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `obligations --evidence` links an error path whose message is a template literal to a failing case whose message starts with its first fixed part, ends with its last and holds the others in order. It used to leave every such path uncovered with "the message is a template literal: bind a case". A template with no fixed text of three characters at either end, or one that another error path of the registry could have written, still stays uncovered (#2803).
+    let mut seen = HashSet::new();
+            if let Some((before, _)) = line.split_once(')') {
+                in_block = false;
+                let trimmed = before.trim();
+                (!trimmed.is_empty()).then_some(trimmed)
+            } else {
+                Some(line)
+            }
+            && seen.insert(name.clone())
+
+    #[test]
+    fn requirements_close_inline_paren_and_deduplicate() {
+        let go_mod = "\
+module example.com/app
+
+require (
+    golang.org/x/sync v0.8.0
+    github.com/pkg/errors v0.9.1)
+
+replace github.com/pkg/errors => ../errors
+require golang.org/x/sync v0.8.0
+";
+        assert_eq!(
+            requirements(go_mod),
+            vec!["golang.org/x/sync", "github.com/pkg/errors"]
+        );
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        } else if in_block && line == ")" {
+            in_block = false;
+            continue;
+            Some(line)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f5ccb589` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a0b55424` are properly handled with clean fallback behavior.

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T07:30:53.604Z",
-  "total_cycles_completed": 20453,
-  "total_learnings_persisted": 20453,
-  "total_rules_promoted": 17174,
+  "last_updated": "2026-12-25T07:46:43.402Z",
+  "total_cycles_completed": 20455,
+  "total_learnings_persisted": 20455,
+  "total_rules_promoted": 17176,
   "history": [
-    {
-      "timestamp": "2026-12-24T14:14:21.195Z",
-      "repository": "arangodb/arangodb",
-      "learningId": "learn-github-arangodb-arangodb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T14:14:25.737Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T14:28:24.107Z",
       "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T07:30:53.604Z",
       "repository": "TableProApp/TablePro",
       "learningId": "learn-github-tableproapp-tablepro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T07:46:30.464Z",
+      "repository": "erkamyaman/rust-anything",
+      "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T07:46:43.402Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T07:14:22.291Z",
+  "updated_at": "2026-12-25T07:46:50.559Z",
   "stats": {
-    "total_discovered": 22685,
-    "approved_pending_harvest": 21571,
+    "total_discovered": 22686,
+    "approved_pending_harvest": 21572,
     "harvested_count": 0,
     "rejected_count": 1114,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21516,
+      "COMMUNITY_AND_EXPERT": 21517,
       "OFFICIAL_DOCUMENTATION": 689,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -491304,6 +491304,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
         "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-C5F2C6C39C63": {
+      "id": "SRC-C5F2C6C39C63",
+      "url": "https://github.com/pgvector/pgvector",
+      "title": "https://github.com/pgvector/pgvector",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T07:46:50.559Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
+        "fileName": "ontos-ai-knowhere-learnings.md"
       }
     }
   }

@@ -21789,3 +21789,5 @@
 | `CYCLE-20261225-N1HQ` | `2026-12-25T07:14:08.078Z` | `MelnixDev/seo-crawl-audit` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md` | Yes (`ab0d938c...`) |
 | `CYCLE-20261225-N8RS` | `2026-12-25T07:14:17.512Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15876` | Yes (`1fc3f36f...`) |
 | `CYCLE-20261225-8LCM` | `2026-12-25T07:30:53.590Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15877` | Yes (`32e19a9e...`) |
+| `CYCLE-20261225-SO8H` | `2026-12-25T07:46:30.449Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15878` | Yes (`fa1ded4c...`) |
+| `CYCLE-20261225-SY7V` | `2026-12-25T07:46:43.387Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15879` | Yes (`9603bcd4...`) |

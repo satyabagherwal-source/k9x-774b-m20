@@ -21822,3 +21822,5 @@ Every entry in this ledger must capture:
 | `learn-github-melnixdev-seo-crawl-audit` | `https://github.com/MelnixDev/seo-crawl-audit` | `16f6cc85` | Multi-dimensional audit evidence | 2026-12-25T07:14:08.082Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `5b9f21de` | Multi-dimensional audit evidence | 2026-12-25T07:14:17.517Z |
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `7fe45f34` | Multi-dimensional audit evidence | 2026-12-25T07:30:53.597Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `17cbe624` | Multi-dimensional audit evidence | 2026-12-25T07:46:30.455Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `8c9889aa` | Multi-dimensional audit evidence | 2026-12-25T07:46:43.394Z |

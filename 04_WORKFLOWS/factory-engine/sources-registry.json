@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T06:49:15.860Z",
+    "lastChecked": "2026-12-25T07:46:38.829Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T06:49:15.860Z"
+    "lastVerified": "2026-12-25T07:46:38.829Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T07:30:57.508Z",
-    "lastVerified": "2026-12-25T07:30:57.508Z",
+    "lastChecked": "2026-12-25T07:46:47.754Z",
+    "lastVerified": "2026-12-25T07:46:47.754Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -627,9 +627,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-25T00:50:38.478Z",
+    "lastChecked": "2026-12-25T07:46:34.120Z",
     "revisionIdentifier": "c95311cb",
-    "lastVerified": "2026-12-25T00:50:38.478Z"
+    "lastVerified": "2026-12-25T07:46:34.120Z"
   },
   "topoteretes-cognee": {
     "name": "topoteretes/cognee",
@@ -2325,14 +2325,14 @@
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-23T23:57:57.266Z",
-    "lastVerified": "2026-12-23T23:57:57.266Z",
+    "lastChecked": "2026-12-25T07:46:41.073Z",
+    "lastVerified": "2026-12-25T07:46:41.073Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "6a3474c9b47c78d2db652b880f279473b50a8ebca984e38970c14fa10be27c29",
+    "contentHash": "9603bcd422ab2854b25576c082b6732d02cad2b0f15f8700caf527728559ffda",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2933,9 +2933,9 @@
   "kumahq-kuma": {
     "name": "kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
-    "lastChecked": "2026-12-24T02:38:40.326Z",
+    "lastChecked": "2026-12-25T07:46:31.671Z",
     "revisionIdentifier": "2af6f363",
-    "lastVerified": "2026-12-24T02:38:40.326Z"
+    "lastVerified": "2026-12-25T07:46:31.671Z"
   },
   "tensorchord-pgvecto.rs": {
     "name": "pgvecto.rs",
@@ -8617,5 +8617,36 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "erkamyaman-rust-anything": {
+    "name": "erkamyaman/rust-anything",
+    "officialUrl": "https://github.com/erkamyaman/rust-anything",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T07:46:28.001Z",
+    "lastVerified": "2026-12-25T07:46:28.001Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "fa1ded4ce2c721865e6b8fdf1de88141cfd7e2d6183445baf2c7a64e9989c5fc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "code-forge-io-seo-tools": {
+    "name": "seo-tools",
+    "officialUrl": "https://github.com/code-forge-io/seo-tools",
+    "lastChecked": "2026-12-25T07:46:26.352Z",
+    "revisionIdentifier": "e1e672b3",
+    "lastVerified": "2026-12-25T07:46:26.352Z"
+  },
+  "twostraws-controlroom": {
+    "name": "ControlRoom",
+    "officialUrl": "https://github.com/twostraws/ControlRoom",
+    "lastChecked": "2026-12-25T07:46:28.832Z",
+    "revisionIdentifier": "9f063621",
+    "lastVerified": "2026-12-25T07:46:28.832Z"
   }
 }

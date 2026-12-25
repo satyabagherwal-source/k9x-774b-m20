@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "5fbf8f24",
+    "sourceVersion": "8c9889aa",
     "license": "Apache-2.0",
-    "contentHash": "6a3474c9b47c78d2db652b880f279473b50a8ebca984e38970c14fa10be27c29",
-    "lastHarvestedAt": "2026-12-23T23:57:59.601Z",
+    "contentHash": "9603bcd422ab2854b25576c082b6732d02cad2b0f15f8700caf527728559ffda",
+    "lastHarvestedAt": "2026-12-25T07:46:43.394Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "b6bc1c31",
+    "sourceVersion": "17cbe624",
     "license": "MIT",
-    "contentHash": "7bb1b2c3311ff3ac13040fd4e140fa55c3c55b402874240c3621359c5407f314",
-    "lastHarvestedAt": "2026-12-22T22:28:09.433Z",
+    "contentHash": "fa1ded4ce2c721865e6b8fdf1de88141cfd7e2d6183445baf2c7a64e9989c5fc",
+    "lastHarvestedAt": "2026-12-25T07:46:30.455Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

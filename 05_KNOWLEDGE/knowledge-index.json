@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T07:31:03.485Z",
+  "last_updated": "2026-12-25T07:46:55.326Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40797,
+  "total_items": 40803,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "737806864c032ba121cc245961f672398a787f31bb318d97e2271a5efb1676db",
+      "content_hash": "a18400cad6bc4ad347cb52be8c2a7f0a9968bd7b2de3fd94d2ec7be0b9f158a5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T07:31:01.230Z"
+      "persisted_at": "2026-12-25T07:46:54.968Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb95646ee8a0d61df8da8d22ded4d735126a66c9027ce605bb8ad0b09b6605ce",
+      "content_hash": "71145d22140483b77e6a882561e3db811e6dc12ea5cc2376ed1e2a923758c9b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:31:01.505Z"
+      "persisted_at": "2026-12-25T07:46:55.326Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -223949,8 +223949,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "5fbf8f24",
-      "content_hash": "6a3474c9b47c78d2db652b880f279473b50a8ebca984e38970c14fa10be27c29",
+      "source_version": "8c9889aa",
+      "content_hash": "9603bcd422ab2854b25576c082b6732d02cad2b0f15f8700caf527728559ffda",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -224088,6 +224088,11 @@
           "number": 15690,
           "title": "Empirical Invariant Guard in transcriber.py",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15879,
+          "title": "Empirical Invariant Guard in test_billing_contract.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224095,7 +224100,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T23:57:59.038Z",
+      "verified_at": "2026-12-25T07:46:42.828Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224149,10 +224154,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "5fbf8f24",
-      "content_hash": "2553bc9c6d6eaa7c27463c6f5d88303bc443f955c977971a76b6d5c5ce64d8d1",
+      "source_version": "8c9889aa",
+      "content_hash": "8bbf7b223659bf6010c1496a4b3afe2c32ea12c4cbf07d2d3cb46dd64664c398",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T23:58:01.049Z"
+      "persisted_at": "2026-12-25T07:46:44.811Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -224186,9 +224191,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff3f06b5136506268f7c16318f2b01c781336d83944992bb857fc99eeb688eb0",
+      "content_hash": "3f2617015e36df5efebf350253cf358b60589b4d08ec3ddd1015d9565b7ae99f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T23:58:12.324Z"
+      "persisted_at": "2026-12-25T07:46:52.097Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -275274,9 +275279,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f000e1471818bf82b5d981ef946fa905e1f974c83ad4a9c45d8b049f3aefe8d",
+      "content_hash": "c1130393738fffaacdd166880ac8c53c47f8e79bf690c55f9e2fa61da0a9e9fb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T07:31:00.916Z"
+      "persisted_at": "2026-12-25T07:46:54.545Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -317620,8 +317625,8 @@
       "slug": "erkamyaman-rust-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/rust-anything",
-      "source_version": "b6bc1c31",
-      "content_hash": "7bb1b2c3311ff3ac13040fd4e140fa55c3c55b402874240c3621359c5407f314",
+      "source_version": "17cbe624",
+      "content_hash": "fa1ded4ce2c721865e6b8fdf1de88141cfd7e2d6183445baf2c7a64e9989c5fc",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "promoted_rules": [
@@ -317744,6 +317749,11 @@
           "number": 15517,
           "title": "link error paths whose message is a template literal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15878,
+          "title": "Empirical Invariant Guard in go.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -317751,7 +317761,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T22:28:08.913Z",
+      "verified_at": "2026-12-25T07:46:29.955Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317805,10 +317815,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-rust-anything-verification-protocol-empirical-defect-shield-for-erkam.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/rust-anything",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "b6bc1c31",
-      "content_hash": "16012617dcf7e8bb8d0c8ab9c4dc627bdd33d13a230c02de22a8f3fa011f0202",
+      "source_version": "17cbe624",
+      "content_hash": "b784126365b15b47aa077863565455940386aa7daa0bcbdbb26d161d1e978329",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T22:28:10.866Z"
+      "persisted_at": "2026-12-25T07:46:31.996Z"
     },
     "rule-9273": {
       "learning_id": "rule-9273",
@@ -317856,9 +317866,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-rust-anything-learnings",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "6819c41280f6d91e2b3fc251dd26c66c4adba36e606c3149efdff1312d9fa985",
+      "content_hash": "efa847e41797838e73079ba562786b224cc0eae6ad4b2411193b14bffa43e8cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T22:28:28.096Z"
+      "persisted_at": "2026-12-25T07:46:49.699Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-",
@@ -343941,10 +343951,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-erkamyaman-rust-anything-research-knowledge-intelligence-erkamyaman-rust-anythin.md",
       "title": "Research & Knowledge Intelligence: erkamyaman/rust-anything Core Invariants",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "b6bc1c31",
-      "content_hash": "bc9f6e01e87afce069c4141c776e95d968639739236784a24237470e19dd467d",
+      "source_version": "17cbe624",
+      "content_hash": "cd48685336bedfd36aa990f6894b671aa704ac69b9a5737a9ad2b849f8b6603d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T22:28:10.452Z"
+      "persisted_at": "2026-12-25T07:46:31.476Z"
     },
     "rule-9854": {
       "learning_id": "rule-9854",
@@ -343992,9 +344002,9 @@
       "title": "Research & Knowledge Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "f05a74f45e5e99acb87c549a9451dbfc278ec2c517c9e1cefb4716ac9b788f50",
+      "content_hash": "19bbae3dc9cece09942f6a22149d3513529705665f98192fc307cfe3b90f5178",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T22:28:27.685Z"
+      "persisted_at": "2026-12-25T07:46:49.285Z"
     },
     "rule-9855": {
       "learning_id": "rule-9855",
@@ -572721,13 +572731,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8QQ4-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T6GO-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "96acef124476662ecb247d6614407d8dbe6b4e1297ddbe4e2a4bb35535f9ec90",
+      "content_hash": "7460547eca865707d6571c0c718f37298e6355a9aee9006f1c905a54b254b361",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T07:31:00.557Z"
+      "persisted_at": "2026-12-25T07:46:54.073Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -574422,6 +574432,82 @@
       "content_hash": "e0c8b6bd85f7dd742c463b98b698445777aec46f47b468573e666bb1b9647606",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T07:30:58.439Z"
+    },
+    "rule-15878": {
+      "learning_id": "rule-15878",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15878,
+      "title": "Empirical Invariant Guard in go.rs",
+      "source_url": "https://github.com/erkamyaman/rust-anything",
+      "source_version": "17cbe624",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T07:46:29.955Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-go-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-go-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T2EA-empirical-invariant-guard-in-go-rs.md",
+      "title": "Empirical Invariant Guard in go.rs",
+      "repository": "erkamyaman-rust-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "193b8fc27c1d06fc2a9a056544b3a81cadcb9631137bd5000966669ed6aaf2ee",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-25T07:46:48.804Z"
+    },
+    "rule-15879": {
+      "learning_id": "rule-15879",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15879,
+      "title": "Empirical Invariant Guard in test_billing_contract.py",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "8c9889aa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T07:46:42.828Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-test_billing_contract-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-test_billing_contract-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T49D-empirical-invariant-guard-in-test_billing_contract-py.md",
+      "title": "Empirical Invariant Guard in test_billing_contract.py",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ad2277040aacd21229009db3ad03b68706738a0ca5ef88a78f9d1306e1b6f78",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-25T07:46:51.218Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-ontos-ai-knowhere-deployment-operations-intelligence-ontos-ai-knowhere-core-inva.md",
+      "title": "Deployment & Operations Intelligence: Ontos-AI/knowhere Core Invariants",
+      "repository": "Ontos-AI/knowhere",
+      "source_version": "8c9889aa",
+      "content_hash": "86e3625a01aab8be3a217cd29cec5fcdac43a153befd97ce44b2170853f3f8bf",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-25T07:46:44.402Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-ontos-ai-knowhere-learnings-deployment-operations-intelligence-ontos-ai-knowhere.md",
+      "title": "Deployment & Operations Intelligence: ontos-ai-knowhere-learnings Core Invariants",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "551909d88703614891e04295cf21eed8cf8e130053951fb4c7f3f0b114e3a4cf",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-25T07:46:51.680Z"
     }
   },
   "ai-builder-brain": {
