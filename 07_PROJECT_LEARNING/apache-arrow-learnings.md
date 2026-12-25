@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `ece7b3bc`  
+> **Source Version**: `d636e11e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T19:43:09.545Z  
+> **Timestamp**: 2026-12-25T05:03:28.610Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T19:43:09.536Z  
+> **Harvest Timestamp**: 2026-12-25T05:03:28.605Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17469 stars
+- **Stars / Engagement**: 17474 stars
 
 ---
 
@@ -1392,14 +1392,14 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56335** (2026-12-21): **GH-56334: [RELEASE] Increase timeout for Release Publish job**
-  *Symptoms*: ### Rationale for this change  The current timeout is too tight and it fails.  ### What changes are included in this PR?  Increase the timeout.  ### Are these changes tested?  No  ### Are there any user-facing changes?  No  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [ ] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: Closes #56334 
+- **Issue #56346** (2026-12-23): **[C++][Gandiva] Fix failing tests on arm64**
+  *Symptoms*: ### Describe the bug, including details regarding any error messages, version, and platform.  The round(float64, int32) tests added in https://github.com/apache/arrow/pull/55506 fail on ubuntu-arm64. JIT compilation fails with:  JIT session error: Symbols not found: [ __trunctfdf2, __floatsitf ] When the scale is outside the 0–19 lookup table, get_scale_multiplier falls back to power_float64_float64, which calls powl on long double. On aarch64 Linux, long double is a 128-bit IEEE quad type with no hardware support. LLVM therefore emits calls to soft-float helpers (__floatsitf, __trunctfdf2). Those normally come from libgcc.a with hidden visibility, so the JIT's process symbol lookup can't find them. Because the whole function is compiled whatever the input scales are, every round(float64, int32) expression fails to compile on that platform.  ### Component(s)  C++, Gandiva
 
-- **Issue #56334** (2026-12-21): **[Release] The release publish CI job times out**
-  *Symptoms*: ### Describe the enhancement requested  I had to retry several times the release publish as it timed out. It currently is too tight and given sometimes assets take a little to download/upload 5 minutes is too short. See: https://github.com/apache/arrow/actions/runs/50761446573/job/156670923829  ### Component(s)  Release
+- **Issue #56343** (2026-12-24): **MINOR: [R] Run a newer version of cmake**
+  *Symptoms*: ### Rationale for this change Checking if this catches the build failure on CRAN  ### What changes are included in this PR?  New CI  ### Are these changes tested?  They are tests  ### Are there any user-facing changes?  No  ### Was AI used for this PR?  **PR code and description written by:**  - [x] Human - [x] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed
   **Post-Mortem & Fix Analysis**:
-  > @kou I've had to manually publish 27.0.0 as the CI job was timing out as shown above: ```bash $ export RELEASE_CANDIDATE_TAG_NAME=apache-arrow-27.0.0-rc0 $ export RELEASE_TITLE="Apache Arrow 27.0.0" $ export GITHUB_REF_NAME=apache-arrow-27.0.0 $ mkdir release_candidate_artifacts $ gh release download ${RELEASE_CANDIDATE_TAG_NAME} --dir release_candidate_artifacts --repo apache/arrow $ gh release create ${GITHUB_REF_NAME} --notes "TODO" --repo apache/arrow --title "${RELEASE_TITLE}" --verify-tag release_candidate_artifacts/* ```
-  > It makes sense. Let's increase the timeout.
+  > @github-actions crossbow submit test-r-macos-as-cran
+  > Revision: f3a82e823119570bcb8c2936c5f3a9d92712e8ab  Submitted crossbow builds: [ursacomputing/crossbow @ actions-ca49b72505](https://github.com/ursacomputing/crossbow/branches/all?query=actions-ca49b72505)  |Task|Status| |----|------| |test-r-macos-as-cran|[![GitHub Actions](https://github.com/ursacomputing/crossbow/actions/workflows/crossbow.yml/badge.svg?branch=actions-ca49b72505-github-test-r-macos-as-cran)](https://github.com/ursacomputing/crossbow/actions/runs/51002680916/job/157459323011)|
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1416,24 +1416,93 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d48c3a50` (2026-12-21)
-**Commit Message**: GH-56334: [RELEASE] Increase timeout for Release Publish job (#56335)
+### Incident Patch 1: `a006c590` (2026-12-23)
+**Commit Message**: GH-56346: [C++][Gandiva] Fix failing tests on arm64 (#56308)
 
 ### Rationale for this change
 
-The current timeout is too tight and it fails.
+The `round(float64, int32)` tests added in #55506 fail on ubuntu-arm64.
+JIT compilation fails with:
+
+    JIT session error: Symbols not found: [ __trunctfdf2, __floatsitf ]
+
+When the scale is outside the 0–19 lookup table, `get_scale_multiplier`
+falls back to `power_float64_float64`, which calls `powl` on `long
+double`. On aarch64 Linux, `long double` is a 128-bit IEEE quad type
+with no hardware support. LLVM therefore emits calls to soft-float
+helpers (`__floatsitf`, `__trunctfdf2`). Those normally come from
+`libgcc.a` with hidden visibility, so the JIT's process symbol lookup
+can't find them. Because the whole function is compiled whatever the
+input scales are, every `round(float64, int32)` expression fails to
+compile on that platform.
+
+The result is cast back to `double` anyway, so `long double` adds no
+precision here.
 
 ### What changes are included in this PR?
 
-Increase the timeout.
+- `get_scale_multiplier` now calls `pow(10.0, scale)` on `double`
+instead of going through `power_float64_float64` (`powl`).
+- Updated a test comment that referred to `powl`.
+
+Other functions that use `long double` (`power`, `cbr
+
+**File**: `cpp/src/gandiva/precompiled/extended_math_ops.cc` (modified, +5/-1)
+```diff
+@@ -440,7 +440,11 @@ gdv_float64 get_scale_multiplier(gdv_int32 scale) {
+   if (scale >= 0 && scale < 20) {
+     return values[scale];
+   }
+-  return power_float64_float64(10.0, scale);
++  // Use double pow rather than power_float64_float64 (powl): on aarch64 Linux,
++  // long double is a software-emulated 128-bit type whose conversion helpers
++  // (e.g. __floatsitf, __trunctfdf2) live in libgcc.a and cannot be resolved by
++  // the JIT. The result is a double either way, so long double gains nothing here.
++  return pow(10.0, static_cast<gdv_float64>(scale));
+ }
+ 
+ // returns the binary representation of a given integer (e.g. 928 -> 1110100000)
+```
+
+**File**: `cpp/src/gandiva/tests/projector_test.cc` (modified, +1/-1)
+```diff
+@@ -4118,7 +4118,7 @@ namespace {
+ 
+ // Compiles round(float64, int32) through the Gandiva JIT and evaluates it on the
+ // inputs. Unlike the native tests in extended_math_ops_test.cc, this compiles the whole
+-// round_float64_int32, including the powl(10, scale) fallback in get_scale_multiplier,
++// round_float64_int32, including the pow(10, scale) fallback in get_scale_multiplier,
+ // which LLVM lowers to exp10. That is what the Darwin triple fix in engine.cc covers.
+ // The decimal128 round tests in decimal_test.cc use integer arithmetic instead and
+ // never reach exp10.
+```
+
+---
+
+### Incident Patch 2: `d636e11e` (2026-12-25)
+**Commit Message**: GH-56126: [C++][Parquet] Batch DELTA_BYTE_ARRAY writes and speed up common prefix matching (#56128)
+
+### Rationale for this change
+
+The `DELTA_BYTE_ARRAY` encoder compares prefixes byte by byte and
+processes Arrow array values one at a time. The current main branch also
+skips updating `unencoded_byte_array_data_bytes` when a value is
+entirely represented by the common prefix.
+
+### What changes are included in this PR?
+
+- Use SIMD for common prefix matching when available.
+- Batch up to 256 non-null values across validity runs and count the
+full length of each value.
 
 ### Are these changes tested?
 
-No
+Yes.
 
 ### Are there any user-facing changes?
 
-No
+Yes. Newly written files report the correct unencoded byte count for
+values with empty suffixes.
 
 ### Was AI used for this PR?
 
@@ -1444,7 +1513,7 @@ please disclose below whether and how AI was used in this PR.
 **PR code and description written by:**
 
 - [x] Human
-- [ ] AI
+- [x] AI
 
 **Reviewed before submission by:**
 
@@ -1452,35 +1521,281 @@ please disclose below whether and how AI was used in this PR.
 - [ ] AI
 - [ ] Not reviewed
 
-* GitHub Issue: Closes #56334
+* GitHub Issue: Closes #56126
 
-**File**: `.github/workflows/release.yml` (modified, +1/-1)
+---------
+
+Co-authored-by: Copilot Autofix powered by AI <[R
+
+**File**: `cpp/src/arrow/array/array_binary.cc` (modified, +0/-6)
 ```diff
-@@ -33,7 +33,7 @@ jobs:
-   publish:
-     name: Publish
-     runs-on: ubuntu-latest
--    timeout-minutes: 5
-+    timeout-minutes: 10
-     steps:
-       - name: Get Tag Name of Latest Release Candidate
-         run: |
+@@ -24,7 +24,6 @@
+ #include "arrow/array/validate.h"
+ #include "arrow/type.h"
+ #include "arrow/type_traits.h"
+-#include "arrow/util/binary_view_util.h"
+ #include "arrow/util/checked_cast.h"
+ #include "arrow/util/logging.h"
+ 
+@@ -105,11 +104,6 @@ BinaryViewArray::BinaryViewArray(std::shared_ptr<DataType> type, int64_t length,
+       ArrayData::Make(std::move(type), length, std::move(buffers), null_count, offset));
+ }
+ 
+-std::string_view BinaryViewArray::GetView(int64_t i) const {
+-  const std::shared_ptr<Buffer>* data_buffers = data_->buffers.data() + 2;
+-  return util::FromBinaryView(raw_values_[i], data_buffers);
+-}
+-
+ StringViewArray::StringViewArray(std::shared_ptr<ArrayData> data) {
+   ARROW_CHECK_EQ(data->type->id(), Type::STRING_VIEW);
+   SetData(std::move(data));
+```
+
+**File**: `cpp/src/arrow/array/array_binary.h` (modified, +6/-1)
+```diff
+@@ -32,6 +32,7 @@
+ #include "arrow/buffer.h"
+ #include "arrow/stl_iterator.h"
+ #include "arrow/type.h"
++#include "arrow/util/binary_view_util.h"
+ #include "arrow/util/checked_cast.h"
+ #include "arrow/util/macros.h"
+ #include "arrow/util/visibility.h"
+@@ -227,7 +228,11 @@ class ARROW_EXPORT BinaryViewArray : public FlatArray {
+                   int64_t null_count = kUnknownNullCount, int64_t offset = 0);
+ 
+   // For API compatibility with BinaryArray etc.
+-  std::string_view GetView(int64_t i) const;
++  std::string_view GetView(int64_t i) const {
++    const std::shared_ptr<Buffer>* data_buffers = data_->buffers.data() + 2;
++    return util::FromBinaryView(raw_values_[i], data_buffers);
++  }
++
+   std::string GetString(int64_t i) const { return std::string{GetView(i)}; }
+ 
+   const auto& values() const { return data_->buffers[1]; }
+```
+
+**File**: `cpp/src/parquet/encoder.cc` (modified, +157/-117)
+```diff
+@@ -18,6 +18,7 @@
+ #include "parquet/encoding.h"
+ 
+ #include <algorithm>
++#include <array>
+ #include <bit>
+ #include <cstdint>
+ #include <cstdlib>
+@@ -29,6 +30,10 @@
+ #include <utility>
+ #include <vector>
+ 
++#if defined(ARROW_HAVE_NEON) || defined(ARROW_HAVE_SSE4_2)
++#  include <xsimd/xsimd.hpp>
++#endif
++
+ #include "arrow/array.h"
+ #include "arrow/stl_allocator.h"
+ #include "arrow/type_traits.h"
+@@ -1209,8 +1214,10 @@ void DeltaBitPackEncoder<DType>::FlushBlock() {
+ 
+   // Calculate the frame of reference for this miniblock. This value will be subtracted
+   // from all deltas to guarantee all deltas are positive for encoding.
+-  const T min_delta =
+-      *std::min_element(deltas_.begin(), deltas_.begin() + values_current_block_);
++  T min_delta = std::numeric_limits<T>::max();
++  for (uint32_t i = 0; i < values_current_block_; ++i) {
++    min_delta = std::min(min_delta, deltas_[i]);
++  }
+   bit_writer_.PutZigZagVlqInt(min_delta);
+ 
+   // Call to GetNextBytePtr reserves mini_blocks_per_block_ bytes of space to write
+@@ -1226,8 +1233,10 @@ void DeltaBitPackEncoder<DType>::FlushBlock() {
+         std::min(values_per_mini_block_, values_current_block_);
+ 
+     const uint32_t start = i * values_per_mini_block_;
+-    const T max_delta = *std::max_element(
+-        deltas_.begin() + start, deltas_.begin() + start + values_current_mini_block);
++    T max_delta = std::numeric_limits<T>::lowest();
++    for (uint32_t j = 0; j < values_current_mini_block; ++j) {
++      max_delta = std::max(max_delta, deltas_[start + j]);
++    }
+ 
+     // The minimum number of bits required to write any of values in deltas_ vector.
+     // See overflow comment above.
+@@ -1444,6 +1453,30 @@ std::shared_ptr<Buffer> DeltaLengthByteArrayEncoder::FlushValues() {
+ // ----------------------------------------------------------------------
+ // DELTA_BYTE_ARRAY encoder
+ 
++ARROW_FORCE_INLINE uint32_t CommonPrefixLength(std::string_view left,
++                                               std::string_view right) {
++  const size_t limit = std::min(left.size(), right.size());
++  size_t i = 0;
++#if defined(ARROW_HAVE_NEON) || defined(ARROW_HAVE_SSE4_2)
++  using Batch = xsimd::batch<char>;
++  if (limit >= Batch::size && left.front() != right.front()) {
++    return 0;
++  }
++  for (; limit - i >= Batch::size; i += Batch::size) {
++    const auto a = Batch::load_unaligned(left.data() + i);
++    const auto b = Batch::load_unaligned(right.data() + i);
++    const auto different = (a != b).mask();
++    if (different != 0) {
++      return static_cast<uint32_t>(i + std::countr_zero(different));
++    }
++  }
++#endif
++  while (i < limit && left[i] == right[i]) {
++    ++i;
++  }
++  return static_cast<uint32_t>(i);
++}
++
+ /// Delta Byte Array encoding also known as incremental encoding or front compression:
+ /// for each element in a sequence of strings, store the prefix length of the previous
+ /// entry plus the suffix.
+@@ -1454,8 +1487,6 @@ std::shared_ptr<Buffer> DeltaLengthByteArrayEncoder::FlushValues() {
+ 
+ template <typename DType>
+ class DeltaByteArrayEncoder : public EncoderImpl, virtual public TypedEncoder<DType> {
+-  static constexpr std::string_view kEmpty = "";
+-
+  public:
+   using T = typename DType::c_type;
+ 
+@@ -1464,10 +1495,7 @@ class DeltaByteArrayEncoder : public EncoderImpl, virtual public TypedEncoder<DT
+       : EncoderImpl(descr, Encoding::DELTA_BYTE_ARRAY, pool),
+         sink_(pool),
+         prefix_length_encoder_(/*descr=*/nullptr, pool),
+-        suffix_encoder_(descr, pool),
+-        last_value_(""),
+-        empty_(static_cast<uint32_t>(kEmpty.size()),
+-               reinterpret_cast<const uint8_t*>(kEmpty.data())) {}
++        suffix_encoder_(descr, pool) {}
+ 
+   std::shared_ptr<Buffer> FlushValues() override;
+ 
+@@ -1502,139 +1530,151 @@ class DeltaByteArrayEncoder : public EncoderImpl, virtual public TypedEncoder<DT
+   }
+ 
+  protected:
+-  template <typename VisitorType>
+-  void PutInternal(const T* src, int num_values, const VisitorType visitor) {
+-    if (num_values == 0) {
+-      return;
+-    }
++  static constexpr int kBatchSize = 256;
+ 
+-    std::string_view last_value_view = last_value_;
+-    constexpr int kBatchSize = 256;
++  struct Batch {
+     std::array<int32_t, kBatchSize> prefix_lengths;
+     std::array<ByteArray, kBatchSize> suffixes;
++  };
+ 
+-    for (int i = 0; i < num_values; i += kBatchSize) {
+-      const int batch_size = std::min(kBatchSize, num_values - i);
+-
+-      for (int j = 0; j < batch_size; ++j) {
+-        const int idx = i + j;
+-        const auto view = visitor[idx];
+-        const auto len = static_cast<const uint32_t>(view.length());
+-
+-        uint32_t common_prefix_length = 0;
+-        const uint32_t maximum_common_prefix_length =
+-            std::min(len, static_cast<uint32_t>(last_value_view.length()));
+-        while (common_prefix_length < maximum_common_prefix_length) {
+-          if (last_value_view[common_prefix_length] != view[common_prefix_length]) {
+-            break;
+-          }
+-          
+```
+
+**File**: `cpp/src/parquet/encoding_test.cc` (modified, +21/-12)
+```diff
+@@ -2717,16 +2717,20 @@ TYPED_TEST(TestDeltaByteArrayEncodingDirectPut, DirectPut) {
+ 
+ TEST(DeltaByteArrayEncodingAdHoc, ArrowDirectPut) {
+   auto CheckEncode = [](const std::shared_ptr<::arrow::Array>& values,
+-                        const std::shared_ptr<Buffer>& encoded) {
+-    auto encoder = MakeTypedEncoder<ByteArrayType>(Encoding::DELTA_BYTE_ARRAY);
+-    ASSERT_NO_THROW(encoder->Put(*values));
+-    auto buf = encoder->FlushValues();
+-    ASSERT_TRUE(encoded->Equals(*buf));
++                        const std::shared_ptr<Buffer>& encoded, int64_t expected_bytes) {
++    const auto descr = ExampleDescr<ByteArrayType>();
++    auto encoder =
++        MakeTypedEncoder<ByteArrayType>(Encoding::DELTA_BYTE_ARRAY, false, descr.get());
++    // Check prefix reuse across Put calls, even when the second slice starts with a null.
++    encoder->Put(*values->Slice(0, 1));
++    encoder->Put(*values->Slice(1));
++    EXPECT_EQ(encoder->ReportUnencodedDataBytes(), expected_bytes);
++    ASSERT_TRUE(encoder->FlushValues()->Equals(*encoded));
+   };
+ 
+   auto CheckDecode = [](std::shared_ptr<Buffer> buf,
+                         std::shared_ptr<::arrow::Array> values) {
+-    int num_values = static_cast<int>(values->length());
++    int num_values = static_cast<int>(values->length() - values->null_count());
+     auto decoder = MakeTypedDecoder<ByteArrayType>(Encoding::DELTA_BYTE_ARRAY);
+     decoder->SetData(num_values, buf->data(), static_cast<int>(buf->size()));
+ 
+@@ -2739,7 +2743,7 @@ TEST(DeltaByteArrayEncodingAdHoc, ArrowDirectPut) {
+ 
+     std::shared_ptr<::arrow::Array> result;
+     ASSERT_OK(acc.builder->Finish(&result));
+-    ASSERT_EQ(num_values, result->length());
++    ASSERT_EQ(values->length(), result->length());
+     ASSERT_OK(result->ValidateFull());
+ 
+     ::arrow::AssertArraysEqual(*values, *result);
+@@ -2754,12 +2758,17 @@ TEST(DeltaByteArrayEncodingAdHoc, ArrowDirectPut) {
+                                                 std::make_shared<Buffer>(suffix_data)})
+                        .ValueOrDie();
+ 
+-    auto types = binary_like_types_for_dense_decoding();
++    const auto& prefixes = checked_cast<const ::arrow::Int32Array&>(*prefix_lengths);
++    auto expected_bytes = static_cast<int64_t>(suffix_data.size());
++    for (int64_t i = 0; i < prefixes.length(); ++i) {
++      expected_bytes += prefixes.Value(i);
++    }
+ 
+-    for (const auto& type : types) {
++    for (const auto& type : binary_like_types_for_dense_decoding()) {
+       ARROW_SCOPED_TRACE("type = ", *type);
+-      auto values_array = ::arrow::ArrayFromJSON(::arrow::utf8(), values);
+-      CheckEncode(values_array, encoded);
++      auto values_array = ::arrow::ArrayFromJSON(type, values);
++      ASSERT_OK(values_array->ValidateFull());
++      CheckEncode(values_array, encoded, expected_bytes);
+       CheckDecode(encoded, values_array);
+     }
+   };
+@@ -2774,7 +2783,7 @@ TEST(DeltaByteArrayEncodingAdHoc, ArrowDirectPut) {
+   }
+ 
+   {
+-    auto values = R"(["axis", "axis", "axis", "axis"])";
++    auto values = R"(["axis", null, "axis", "axis", "axis"])";
+     auto prefix_lengths = ::arrow::ArrayFromJSON(::arrow::int32(), R"([0, 4, 4, 4])");
+     auto suffix_lengths = ::arrow::ArrayFromJSON(::arrow::int32(), R"([4, 0, 0, 0])");
+ 
 ```
 
 ---
 
-### Incident Patch 2: `ece7b3bc` (2026-12-22)
-**Commit Message**: GH-56047: [C++][Parquet] Batch index decoding for dictionary-encoded fixed-length byte arrays (#56048)
+### Incident Patch 3: `634c5502` (2026-12-23)
+**Commit Message**: GH-56224: [C++][Parquet] Decode dictionary indices directly into the Arrow builder (#56227)
 
 ### Rationale for this change
 
-The fixed-length byte array decoder calls `Get` for every dictionary
-index. Both output paths can read indices in batches.
+Decode dictionary indices directly into the reserved space of
+`BinaryDictionary32Builder` and pass the validity bitmap and its offset
+directly to `UnsafeAdvance`.
 
 ### What changes are included in this PR?
 
-Decode up to 128 indices at a time and copy the dictionary values
-directly into the packed buffer or the builder's current valid run.
+Refactor `DictDecoderImpl::DecodeIndicesSpaced`.
 
 ### Are these changes tested?
 
@@ -1507,181 +1822,155 @@ please disclose below whether and how AI was used in this PR.
 - [ ] AI
 - [ ] Not reviewed
 
-* GitHub Issue: Closes #56047
+* GitHub Issue: Closes #56224
 
-**File**: `cpp/src/parquet/decoder.cc` (modified, +38/-28)
+**File**: `cpp/src/arrow/array/builder_dict.h` (modified, +5/-0)
 ```diff
-@@ -1037,6 +1037,28 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
+@@ -46,6 +46,8 @@ namespace arrow {
+ 
+ namespace internal {
+ 
++class Dictionary32BuilderAccess;
++
+ template <typename T, typename Enable = void>
+ struct DictionaryValue {
+   using type = typename T::c_type;
+@@ -765,6 +767,9 @@ class Dictionary32Builder : public internal::DictionaryBuilderBase<Int32Builder,
+     this->null_count_ += this->indices_builder_.null_count() - null_count_before;
+     return Status::OK();
+   }
++
++ private:
++  friend class internal::Dictionary32BuilderAccess;
+ };
+ 
+ // ----------------------------------------------------------------------
+```
+
+**File**: `cpp/src/parquet/decoder.cc` (modified, +37/-46)
+```diff
+@@ -43,7 +43,6 @@
+ #include "arrow/util/bit_stream_utils_internal.h"
+ #include "arrow/util/bit_util.h"
+ #include "arrow/util/bitmap_ops.h"
+-#include "arrow/util/bitmap_visit.h"
+ #include "arrow/util/byte_stream_split_internal.h"
+ #include "arrow/util/checked_cast.h"
+ #include "arrow/util/int_util_overflow.h"
+@@ -70,10 +69,33 @@ using arrow::VisitNullBitmapInline;
+ using arrow::internal::AddWithOverflow;
+ using arrow::internal::BitBlockCounter;
+ using arrow::internal::checked_cast;
++using arrow::internal::Dictionary32BuilderAccess;
+ using arrow::internal::VisitBitRuns;
+ using arrow::util::SafeLoad;
+ using arrow::util::SafeLoadAs;
+ 
++namespace arrow::internal {
++
++class Dictionary32BuilderAccess {
++ public:
++  // Only advance the builder after the callback has filled all reserved slots.
++  template <typename WriteIndices>
++  static Status AppendIndices(BinaryDictionary32Builder* builder, int64_t length,
++                              const uint8_t* bitmap, int64_t bitmap_offset,
++                              WriteIndices&& write_indices) {
++    auto& indices = builder->indices_builder_;
++    ARROW_RETURN_NOT_OK(indices.Reserve(length));
++    builder->capacity_ = indices.capacity();
++    write_indices(indices.GetMutableValue(indices.length()));
++    indices.UnsafeAdvance(length, bitmap, bitmap_offset);
++    builder->length_ = indices.length();
++    builder->null_count_ = indices.null_count();
++    return Status::OK();
++  }
++};
++
++}  // namespace arrow::internal
++
+ namespace parquet {
+ namespace {
+ 
+@@ -911,8 +933,7 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
+         dictionary_(AllocateBuffer(pool, 0)),
+         dictionary_length_(0),
+         byte_array_data_(AllocateBuffer(pool, 0)),
+-        byte_array_offsets_(AllocateBuffer(pool, 0)),
+-        indices_scratch_space_(AllocateBuffer(pool, 0)) {}
++        byte_array_offsets_(AllocateBuffer(pool, 0)) {}
+ 
+   // Perform type-specific initialization
+   void SetDict(TypedDecoder<Type>* dictionary) override;
+@@ -973,54 +994,28 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
+       PARQUET_THROW_NOT_OK(builder->AppendNulls(num_values));
+       return 0;
+     }
+-    if (num_values > 0) {
+-      // TODO(wesm): Refactor to batch reads for improved memory use. It is not
+-      // trivial because the null_count is relative to the entire bitmap
+-      PARQUET_THROW_NOT_OK(indices_scratch_space_->TypedResize<int32_t>(
+-          num_values, /*shrink_to_fit=*/false));
+-    }
+-
+-    auto indices_buffer = indices_scratch_space_->mutable_data_as<int32_t>();
+-
+-    if (num_values != idx_decoder_.GetBatchSpaced(num_values, null_count, valid_bits,
+-                                                  valid_bits_offset, indices_buffer)) {
+-      ParquetException::EofException();
+-    }
+ 
+     auto binary_builder = checked_cast<::arrow::BinaryDictionary32Builder*>(builder);
+-    if (null_count == 0) {
+-      PARQUET_THROW_NOT_OK(binary_builder->AppendIndices(indices_buffer, num_values));
+-    } else {
+-      // AppendIndices takes a byte validity mask, not a bitmap.
+-      std::vector<uint8_t> valid_bytes(num_values);
+-      auto* out = valid_bytes.data();
+-      auto unpack_bit = [&](bool valid) { *out++ = static_cast<uint8_t>(valid); };
+-      ::arrow::internal::VisitBitsUnrolled(valid_bits, valid_bits_offset, num_values,
+-                                           unpack_bit);
+-      PARQUET_THROW_NOT_OK(
+-          binary_builder->AppendIndices(indices_buffer, num_values, valid_bytes.data()));
+-    }
++    PARQUET_THROW_NOT_OK(Dictionary32BuilderAccess::AppendIndices(
++        binary_builder, num_values, null_count == 0 ? nullptr : valid_bits,
++        valid_bits_offset, [&](int32_t* indices) {
++          const int decoded = idx_decoder_.GetBatchSpaced(
++              num_values, null_count, valid_bits, valid_bits_offset, indices);
++          if (decoded != num_values) {
++            ParquetException::EofException();
++          }
++        }));
+     this->num_values_ -= num_values - null_count;
+     return num_values - null_count;
    }
  
-  protected:
-+  [[nodiscard]] bool DecodeFixedLenByteArrays(uint8_t* buffer, int num_values)
-+    requires std::same_as<Type, FLBAType>
-+  {
-+    const auto* dict_values = dictionary_->data_as<FLBA>();
-+    const auto width = static_cast<size_t>(this->type_length_);
-+    constexpr int kBatchSize = 128;
-+    int32_t indices[kBatchSize];
-+    for (int offset = 0; offset < num_values;) {
-+      const int count = std::min(kBatchSize, num_values - offset);
-+      if (ARROW_PREDICT_FALSE(idx_decoder_.GetBatch(indices, count) != count)) {
-+        return false;
-+      }
-+      for (int i = 0; i < count; ++i) {
-+        PARQUET_THROW_NOT_OK(IndexInBounds(indices[i]));
-+        std::memcpy(buffer, dict_values[indices[i]].ptr, width);
-+        buffer += width;
-+      }
-+      offset += count;
-+    }
-+    return true;
-+  }
-+
-   Status IndexInBounds(int32_t index) const {
-     if (ARROW_PREDICT_TRUE(0 <= index && index < dictionary_length_)) {
-       return Status::OK();
-@@ -1201,24 +1223,20 @@ inline int DictDecoderImpl<FLBAType>::DecodeArrow(
- 
-   PARQUET_THROW_NOT_OK(builder->Reserve(num_values));
- 
--  const auto* dict_values = dictionary_->data_as<FLBA>();
--  PARQUET_THROW_NOT_OK(
--      VisitBitRuns(valid_bits, valid_bits_offset, num_values,
--                   [&](int64_t position, int64_t run_length, bool is_valid) {
--                     if (is_valid) {
--                       for (int64_t i = 0; i < run_length; ++i) {
--                         int32_t index;
--                         if (ARROW_PREDICT_FALSE(!idx_decoder_.Get(&index))) {
--                           return Status::Invalid("Dict decoding failed");
--                         }
--                         RETURN_NOT_OK(IndexInBounds(index));
--                         builder->UnsafeAppend(dict_values[index].ptr);
--                       }
--                       return Status::OK();
--                     } else {
--                       return UnsafeAppendNullRun(*builder, run_length);
--                     }
--                   }));
-+  PARQUET_THROW_NOT_OK(VisitBitRuns(
-+      valid_bits, valid_bits_offset, num_values,
-+      [&](int64_t position, int64_t run_length, bool is_valid) {
-+        if (is_valid) {
-+          if (!DecodeFixedLenByteArrays(builder->GetMutableValue(builder->length()),
-+                                        static_cast<int>(run_length))) {
-+            return Status::Invalid("Dict decoding failed");
-+          }
-+          builder->UnsafeAdvance(run_length);
-+          return Status::OK();
-+        } else {
-+          return UnsafeAppendNullRun(*builder, run_length);
-+        }
-+      }));
- 
-   return num_values - null_count;
- }
-@@ -1446,16 +1464,8 @@ class DictFLBADecoder : public DictDecoderImpl<FLBAType>, public FLBADecoder {
-   // contiguously into the caller's buffer. Mirrors DecodeArrow without nulls.
-   int Decode(uint8_t* buffer, int max_values) override {
-     max_values = std::min(max_values, this->num_values_);
--    const auto* dict_values = this->dictionary_->data_as<FLBA>();
--    const int64_t type_length = this->type_length_;
--    for (int i = 0; i < max_values; ++i) {
--      int32_t index;
--      if (ARROW_PREDICT_FALSE(!this->idx_decoder_.Get(&index))) {
--        throw ParquetException("Dict decoding failed");
--      }
--      PARQUET_THROW_NOT_OK(this->IndexInBounds(index));
--      memcpy(buffer + i * type_length, dict_values[index].ptr,
--             static_cast<size_t>(type_length));
-+    if (!DecodeFixedLenByteArrays(buffer, max_values)) {
-+      throw ParquetException("Dict decoding failed");
+   int DecodeIndices(int num_values, ::arrow::ArrayBuilder* builder) override {
+     num_values = std::min(num_values, this->num_values_);
+-    if (num_values > 0) {
+-      // TODO(wesm): Refactor to batch reads for improved memory use. This is
+-      // relatively simple here because we don't have to do any bookkeeping of
+-      // nulls
+-      PARQUET_THROW_NOT_OK(indices_scratch_space_->TypedResize<int32_t>(
+-          num_values, /*shrink_to_fit=*/false));
+-    }
+-    auto indices_buffer = indices_scratch_space_->mutable_data_as<int32_t>();
+-    if (num_values != idx_decoder_.GetBatch(indices_buffer, num_values)) {
+-      ParquetException::EofException();
++    if (num_values == 0) {
++      return 0;
      }
-     this->num_values_ -= max_values;
-     return max_values;
-```
-
-**File**: `cpp/src/parquet/encoding_benchmark.cc` (modified, +36/-0)
-```diff
-@@ -1494,6 +1494,42 @@ static void BM_DictDecodingByteArray(benchmark::State& state) {
- 
- BENCHMARK(BM_DictDecodingByteArray)->Apply(ByteArrayCustomArguments);
- 
-+static void BM_DictDecodingFLBAArray(benchmark::State& state) {
-+  constexpr int kDictSize = 128;
-+  constexpr int kBatchSize = 4096;
-+  const int type_length = static_cast<int>(state.range(0));
-+  auto node =
-+      PrimitiveNode::Make("flba", Repetition::REQUIRED, Type::FIXED_LEN_BYTE_ARRAY,
-+                          ConvertedType::NONE, type_length);
-+  ColumnDescriptor descr(node, 0, 0);
-+
-+  ::arrow::random::RandomArrayGenerator rng(/*seed=*/42);
-+  auto dict = ::arrow::internal::checked_pointer_cast<::arrow::FixedSizeBinaryArray>(
-+      rng.FixedSizeBinary(kDictSize, type_length));
-+  auto encoder =
-+      MakeTypedEncoder<FLBAType>(Encoding::PLAIN, /*use_dictionary=*/true, &descr);
-+  auto* dict_encoder = dynamic_cast<DictEncoder<FLBAType>*>(encoder.get());
-+  dict_encoder->PutDictionary(*dict);
-+  dict_encoder->PutIndices(*rng.Int32(kBatchSize, 0, kDictSize - 1));
-+  auto indices = encoder->FlushValues();
-+
-+  auto plain_decoder = MakeTypedDecoder<FLBAType>(Encoding::PLAIN, &descr);
-+  plain_decoder->SetData(kDictSize, dict->raw_values(), kDictSize * type_length);
-+  auto decoder = MakeDictDecoder<FLBAType>(&descr);
-+  decoder->SetDict(plain_decoder.get());
-+  auto* flba_decoder = dynamic_cast<FLBADecoder*>(decoder.get());
-+  std::vector<uint8_t> decoded(kBatchSize * type_length);
-+  for (auto _ : state) {
-+    decoder->SetData(kBatchSize, indices->data(), static_cast<int>(indices->size()));
-+    flba_decoder->Decode(decoded.data(), kBatchSize);
-+    ::benchmark::DoNotOptimize(decoded);
-+  }
-+  state.SetItemsProcessed(state.iterations() * kBatchSize);
-+  state.SetBytesProcessed(state.iterations() * kBatchSize * type_length);
-+}
-+
-+BENCHMARK(BM_DictDecodingFLBAArray)->ArgName("type-length")->Arg(8)->Arg(16);
-+
- // ----------------------------------------------------------------------
- // Shared benchmarks for decoding using arrow builders
- 
-```
-
----
-
-### Incident Patch 3: `41726a53` (2026-12-22)
-**Commit Message**: MINOR: [Docs][Python] Replace removed use_nullable_dtypes with dtype_backend in pandas.rst (#56328)
-
-`docs/source/python/pandas.rst` tells users to pass
-`use_nullable_dtypes=True` to `pd.read_parquet`. pandas has removed that
-keyword, so the example now raises `TypeError`. The current equivalent
-is `dtype_backend="numpy_nullable"`.
-
-**File**: `docs/source/python/pandas.rst` (modified, +2/-2)
-```diff
-@@ -445,11 +445,11 @@ dictionary becomes:
- 
- 
- When using the pandas API for reading Parquet files (``pd.read_parquet(..)``),
--this can also be achieved by passing ``use_nullable_dtypes``:
-+this can also be achieved by passing ``dtype_backend="numpy_nullable"``:
- 
- .. code-block:: python
- 
--   >>> df = pd.read_parquet(path, use_nullable_dtypes=True)  # doctest: +SKIP
-+   >>> df = pd.read_parquet(path, dtype_backend="numpy_nullable")  # doctest: +SKIP
- 
- 
- Memory Usage and Zero Copy
+-    auto binary_builder = checked_cast<::arrow::BinaryDictionary32Builder*>(builder);
+-    PARQUET_THROW_NOT_OK(binary_builder->AppendIndices(indices_buffer, num_va
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56343** (2026-12-24): MINOR: [R] Run a newer version of cmake (@jonkeane)
 - **PR #56335** (2026-12-21): GH-56334: [RELEASE] Increase timeout for Release Publish job (@raulcd)
 - **PR #56328** (2026-12-22): MINOR: [Docs][Python] Replace removed use_nullable_dtypes with dtype_backend in pandas.rst (@asemshelby-ops)
 - **PR #56315** (2026-12-20): GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md (@thisisnic)
 - **PR #56311** (2026-12-19): GH-14795: [CI][Dev] Check PR titles for a component and a colon (@tadeja)
-- **PR #56288** (2026-12-18): GH-56287: [C++] Test for header exposition of Boost, Abseil, simdjson (@pitrou)
-- **PR #56266** (2026-12-18): GH-55798: [CI] Remove deprecated SPARK version argument from integration_spark.sh (@ansh0014)
+- **PR #56308** (2026-12-23): GH-56346: [C++][Gandiva] Fix failing tests on arm64 (@lriggs)
 
 ---
 
@@ -1701,28 +1990,32 @@ is `dtype_backend="numpy_nullable"`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-56334: [RELEASE] Increase timeout for Release Publish job
+## X. GH-56346: [C++][Gandiva] Fix failing tests on arm64
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cpp/src/gandiva/precompiled/extended_math_ops.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d48c3a50`: GH-56334: [RELEASE] Increase timeout for Release Publish job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a006c590`: GH-56346: [C++][Gandiva] Fix failing tests on arm64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/gandiva/precompiled/extended_math_ops.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    timeout-minutes: 10
+  // Use double pow rather than power_float64_float64 (powl): on aarch64 Linux,
+  // long double is a software-emulated 128-bit type whose conversion helpers
+  // (e.g. __floatsitf, __trunctfdf2) live in libgcc.a and cannot be resolved by
+  // the JIT. The result is a double either way, so long double gains nothing here.
+  return pow(10.0, static_cast<gdv_float64>(scale));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    timeout-minutes: 5
+  return power_float64_float64(10.0, scale);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d48c3a50` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a006c590` are properly handled with clean fallback behavior.

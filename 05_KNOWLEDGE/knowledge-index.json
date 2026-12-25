@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T04:43:06.067Z",
+  "last_updated": "2026-12-25T05:03:50.417Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40759,
+  "total_items": 40765,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217768,8 +217768,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "e134b7a9",
-      "content_hash": "451fe0522f4b6231db9fadcfb5640bd751cc93c28ea291f1719f4a51f282595a",
+      "source_version": "f18a6538",
+      "content_hash": "e3339876b54fca3696f69e2e27dfbe987e61a642f3ac190ee8a4ac298c6a838f",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -217897,6 +217897,11 @@
           "number": 15636,
           "title": "align pre-commit secret scanning with CI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15865,
+          "title": "allow reinserting a primary key after delete_by_filter",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217904,7 +217909,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T14:58:16.743Z",
+      "verified_at": "2026-12-25T05:03:40.999Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217958,10 +217963,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "e134b7a9",
-      "content_hash": "464e7b1a31065ed2858dd1f180e8d0de3fbdab7f299b815c46da429c3eea74eb",
+      "source_version": "f18a6538",
+      "content_hash": "c1ae6004a0872a57a7cfd08700aa8a351209350406b1c7b7f9ceddb0d026c60c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T14:58:18.617Z"
+      "persisted_at": "2026-12-25T05:03:42.635Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -218031,9 +218036,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alibaba-zvec-learnings",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "00716d4ad5056c252c1dfc5f5a2524c6bb1984273c5839cb95163e8346d402e0",
+      "content_hash": "7d469ee476e902d5952a50a77dfcf1c37d2b233ca6f3e04c64e043a245d20f0d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T05:12:45.247Z"
+      "persisted_at": "2026-12-25T05:03:50.417Z"
     },
     "learn-huggingface-google-electra-base-discriminator": {
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
@@ -248416,8 +248421,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "ece7b3bc",
-      "content_hash": "70bfd0ce9af61c0ebe51f0d63f38ba7fe1276ac0f22713025fbf033f6198676b",
+      "source_version": "d636e11e",
+      "content_hash": "5e00e228c5a598866b998645270421b4c1f13aad4b186d6138941116b338f375",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -248550,6 +248555,11 @@
           "number": 15494,
           "title": "[RELEASE] Increase timeout for Release Publish job",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15864,
+          "title": "[C++][Gandiva] Fix failing tests on arm64",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248557,7 +248567,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T19:43:11.444Z",
+      "verified_at": "2026-12-25T05:03:29.829Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248599,10 +248609,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "76a9290f",
-      "content_hash": "849866cf31e7f4826332c68e9de70867064b09ef88c9b6d32bdc78014a3dbde0",
+      "source_version": "d636e11e",
+      "content_hash": "43efea24b568d08428593922ca4d0ab6f00765c9e4e9512a8bc3b78797f5f976",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:02:19.695Z"
+      "persisted_at": "2026-12-25T05:03:31.093Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -248611,10 +248621,10 @@
       "relative_path": "08_VERIFICATION/apache-arrow-verification-protocol-empirical-defect-shield-for-apache-arrow.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/arrow",
       "repository": "apache/arrow",
-      "source_version": "ece7b3bc",
-      "content_hash": "eab6db997e08a9a5f2a474f35e6fbda8906f62df168f22a8a7b65577a38cdf29",
+      "source_version": "d636e11e",
+      "content_hash": "e86c362136a761319ce3a0f32438295342565e62dbb03c58a89db2478281545c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T19:43:13.526Z"
+      "persisted_at": "2026-12-25T05:03:31.524Z"
     },
     "learn-github-greptimeteam-greptimedb": {
       "learning_id": "learn-github-greptimeteam-greptimedb",
@@ -248879,9 +248889,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "e98f38e0c5d00f1503d70e2ddb02620f598a15dc166e9c8c165426c646cb797b",
+      "content_hash": "b77faddd22f73806f8023b1ca4978ea7da182da5309e5a29a51aaeaa697d4669",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:02:38.147Z"
+      "persisted_at": "2026-12-25T05:03:47.526Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -248891,9 +248901,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-arrow-learnings",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "80a129cea2a061abe93fd80ae5d7aecb121542b16b06d6fe52e1699856187b97",
+      "content_hash": "6812ce4c9dbcbc81aab8b33d46933bd709ca048fc384d14e6daad360a51508e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T19:43:32.601Z"
+      "persisted_at": "2026-12-25T05:03:47.965Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-core-",
@@ -260798,7 +260808,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "d8820baa3d3e8820c66e06081bd126c0a93697e5aabab0520204b0e758ef8340",
+      "content_hash": "00adac329a97abf9501ec5a39d7443ac4c557debca8553ba6dd930817e9bd86e",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "promoted_rules": [
@@ -260823,7 +260833,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T06:22:11.933Z",
+      "verified_at": "2026-12-25T05:03:26.276Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260840,9 +260850,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "39707cc8aa8639102ad9dd50b5791c08b1d8559c94a8982c2dd83f9115ff2631",
+      "content_hash": "72587a58c6f1061260c6b468e2c948f1964063d0f347eba4f31b994d4fb71900",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T06:22:12.698Z"
+      "persisted_at": "2026-12-25T05:03:27.156Z"
     },
     "learn-github-kuddev-pebrel": {
       "learning_id": "learn-github-kuddev-pebrel",
@@ -261025,9 +261035,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb0f53730783e587ac0ff577bc7c972fc1c275f2bf99e39879d8b6eb8c727dbd",
+      "content_hash": "8970b9d192113e9f05dccf0a2504eec18daa997c6798942fb1e9f0204b355562",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T06:22:32.726Z"
+      "persisted_at": "2026-12-25T05:03:48.791Z"
     },
     "learn-github-zeronsh-zeron": {
       "learning_id": "learn-github-zeronsh-zeron",
@@ -282922,10 +282932,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "e134b7a9",
-      "content_hash": "5664349a7d76d921861e18a96ef3cbb8e4d0e23115bcbbc7039b3788ba5c039c",
+      "source_version": "f18a6538",
+      "content_hash": "0444e99bb3492bba90b8eac359bd51e680c33f92bd3f0ac54e78877ffe00c087",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T14:58:18.131Z"
+      "persisted_at": "2026-12-25T05:03:42.268Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -334710,9 +334720,9 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "c65402bb72d831dfc48810218e4bbf81a196be49eab5b39379faef1c788a5f6f",
+      "content_hash": "f771425785c892c51b4d69d3c3c0d9639b7e20883624dc8b27f6aa7b73eaac7a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T05:12:44.946Z"
+      "persisted_at": "2026-12-25T05:03:50.141Z"
     },
     "rule-9637": {
       "learning_id": "rule-9637",
@@ -573863,6 +573873,82 @@
       "content_hash": "15981dee0d6b9b38a7d6ee97366fa1c8444923b6bf3969f0bf890dd3b38dc43a",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T04:43:00.895Z"
+    },
+    "rule-15864": {
+      "learning_id": "rule-15864",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15864,
+      "title": "[C++][Gandiva] Fix failing tests on arm64",
+      "source_url": "https://github.com/apache/arrow",
+      "source_version": "d636e11e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T05:03:29.829Z"
+    },
+    "candidate_directive-c-gandiva-fix-failing-tests-on-arm64": {
+      "item_id": "candidate_directive-c-gandiva-fix-failing-tests-on-arm64",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z23U-c-gandiva-fix-failing-tests-on-arm64.md",
+      "title": "[C++][Gandiva] Fix failing tests on arm64",
+      "repository": "apache/arrow",
+      "source_version": "d636e11e",
+      "content_hash": "b9b7b169c4b665063295f34db29d20bb809fcda1ad46051ad2e7e3dd430e945c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T05:03:30.668Z"
+    },
+    "rule-15865": {
+      "learning_id": "rule-15865",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15865,
+      "title": "allow reinserting a primary key after delete_by_filter",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "f18a6538",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T05:03:40.999Z"
+    },
+    "candidate_directive-allow-reinserting-a-primary-key-after-delete_by_filter": {
+      "item_id": "candidate_directive-allow-reinserting-a-primary-key-after-delete_by_filter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZAR3-allow-reinserting-a-primary-key-after-delete_by_filter.md",
+      "title": "allow reinserting a primary key after delete_by_filter",
+      "repository": "alibaba/zvec",
+      "source_version": "f18a6538",
+      "content_hash": "a87f5c536290e7652a0206b98c1730689e36a9db039f71eda415e346e3d08be2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T05:03:41.872Z"
+    },
+    "candidate_directive-gh-56346-c-gandiva-fix-failing-tests-on-arm64": {
+      "item_id": "candidate_directive-gh-56346-c-gandiva-fix-failing-tests-on-arm64",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZETO-gh-56346-c-gandiva-fix-failing-tests-on-arm64.md",
+      "title": "GH-56346: [C++][Gandiva] Fix failing tests on arm64",
+      "repository": "apache-arrow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fc20c9271ea9e7a6b48e6ee259c61654d20c464608012af9a9ae6d3725160d05",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T05:03:47.151Z"
+    },
+    "candidate_directive-db-allow-reinserting-a-primary-key-after-delete_by_filter": {
+      "item_id": "candidate_directive-db-allow-reinserting-a-primary-key-after-delete_by_filter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZGT4-db-allow-reinserting-a-primary-key-after-delete_by_filter.md",
+      "title": "db): allow reinserting a primary key after delete_by_filter",
+      "repository": "alibaba-zvec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "31269595366ebf2e42fad9353169106da845c8b16063e43c42b17cec5d5b3194",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T05:03:49.721Z"
     }
   },
   "ai-builder-brain": {

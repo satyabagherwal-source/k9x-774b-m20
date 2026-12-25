@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T04:42:50.880Z",
+  "last_updated": "2026-12-25T05:03:41.505Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2436,14 +2436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "d8820baa3d3e8820c66e06081bd126c0a93697e5aabab0520204b0e758ef8340",
-      "verified_at": "2026-12-20T06:22:12.337Z",
+      "content_hash": "00adac329a97abf9501ec5a39d7443ac4c557debca8553ba6dd930817e9bd86e",
+      "verified_at": "2026-12-25T05:03:26.754Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T06:22:12.337Z"
+      "last_updated": "2026-12-25T05:03:26.754Z"
     },
     "roseyco-management-seo-resources": {
       "status": "VERIFIED_LEARNING",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "451fe0522f4b6231db9fadcfb5640bd751cc93c28ea291f1719f4a51f282595a",
-      "verified_at": "2026-12-23T14:58:17.326Z",
+      "content_hash": "e3339876b54fca3696f69e2e27dfbe987e61a642f3ac190ee8a4ac298c6a838f",
+      "verified_at": "2026-12-25T05:03:41.504Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T14:58:17.326Z"
+      "last_updated": "2026-12-25T05:03:41.504Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "70bfd0ce9af61c0ebe51f0d63f38ba7fe1276ac0f22713025fbf033f6198676b",
-      "verified_at": "2026-12-22T19:43:12.050Z",
+      "content_hash": "5e00e228c5a598866b998645270421b4c1f13aad4b186d6138941116b338f375",
+      "verified_at": "2026-12-25T05:03:30.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T19:43:12.050Z"
+      "last_updated": "2026-12-25T05:03:30.275Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",

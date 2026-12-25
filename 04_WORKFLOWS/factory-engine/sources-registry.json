@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T04:42:59.822Z",
-    "lastVerified": "2026-12-25T04:42:59.822Z",
+    "lastChecked": "2026-12-25T05:03:45.444Z",
+    "lastVerified": "2026-12-25T05:03:45.444Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -121,9 +121,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-25T04:00:54.345Z",
+    "lastChecked": "2026-12-25T05:03:37.998Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-25T04:00:54.345Z"
+    "lastVerified": "2026-12-25T05:03:37.998Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1502,11 +1502,21 @@
     "lastVerified": "2026-12-25T03:47:09.064Z"
   },
   "alibaba-zvec": {
-    "name": "zvec",
+    "name": "alibaba/zvec",
     "officialUrl": "https://github.com/alibaba/zvec",
-    "lastChecked": "2026-12-23T21:00:16.003Z",
-    "revisionIdentifier": "e134b7a9",
-    "lastVerified": "2026-12-23T21:00:16.003Z"
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-25T05:03:39.805Z",
+    "lastVerified": "2026-12-25T05:03:39.805Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "e3339876b54fca3696f69e2e27dfbe987e61a642f3ac190ee8a4ac298c6a838f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "falkordb-falkordb": {
     "name": "FalkorDB/FalkorDB",
@@ -1870,9 +1880,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-24T22:13:19.643Z",
+    "lastChecked": "2026-12-25T05:03:33.258Z",
     "revisionIdentifier": "71dd0c84",
-    "lastVerified": "2026-12-24T22:13:19.643Z"
+    "lastVerified": "2026-12-25T05:03:33.258Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -2282,12 +2292,12 @@
     "lastVerified": "2026-12-23T23:57:44.742Z"
   },
   "permify-permify": {
-    "name": "Permify/permify",
+    "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-23T23:57:51.711Z",
-    "lastVerified": "2026-12-23T23:57:51.711Z",
+    "lastChecked": "2026-12-25T05:03:30.749Z",
+    "lastVerified": "2026-12-25T05:03:30.749Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-permify-permify",
@@ -2296,7 +2306,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b2615316"
   },
   "ontos-ai-knowhere": {
     "name": "Ontos-AI/knowhere",
@@ -8172,5 +8183,46 @@
     "lastChecked": "2026-12-25T04:42:50.057Z",
     "revisionIdentifier": "3a99044b",
     "lastVerified": "2026-12-25T04:42:50.057Z"
+  },
+  "apache-arrow": {
+    "name": "apache/arrow",
+    "officialUrl": "https://github.com/apache/arrow",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-25T05:03:28.605Z",
+    "lastVerified": "2026-12-25T05:03:28.605Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-arrow",
+    "contentHash": "5e00e228c5a598866b998645270421b4c1f13aad4b186d6138941116b338f375",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-black-forest-labs-flux-3-image-klein-comfy": {
+    "name": "black-forest-labs/flux-3-image-klein-comfy",
+    "officialUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T05:03:25.676Z",
+    "lastVerified": "2026-12-25T05:03:25.676Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+    "contentHash": "00adac329a97abf9501ec5a39d7443ac4c557debca8553ba6dd930817e9bd86e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mochidiffusion-mochidiffusion": {
+    "name": "MochiDiffusion",
+    "officialUrl": "https://github.com/MochiDiffusion/MochiDiffusion",
+    "lastChecked": "2026-12-25T05:03:28.208Z",
+    "revisionIdentifier": "e9e0d755",
+    "lastVerified": "2026-12-25T05:03:28.208Z"
   }
 }

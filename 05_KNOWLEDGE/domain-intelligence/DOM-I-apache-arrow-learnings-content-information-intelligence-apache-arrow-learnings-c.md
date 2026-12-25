@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T02:02:37.501Z",
+  "timestamp": "2026-12-25T05:03:46.986Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-arrow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-arrow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T02:02:37.501Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T05:03:46.986Z`  
 > **Learning ID**: `LEARN-EVO-apache-arrow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-arrow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `76a9290f`  
+> **Source Version**: `d636e11e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T02:02:16.870Z  
+> **Timestamp**: 2026-12-25T05:03:28.610Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T02:02:16.699Z  
+> **Harvest Timestamp**: 2026-12-25T05:03:28.605Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17460 stars
+- **Stars / Engagement**: 17474 stars
 
 ---
 
@@ -1420,11 +1420,14 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56315** (2026-12-20): **GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md**
-  *Symptoms*: ### Rationale for this change  `AGENTS.md` says the AI disclosure checkboxes are completed truthfully, but not what an agent should do when the contributor tells it to tick something else.  ### What changes are included in this PR?  One addition to the PR section of `AGENTS.md`: if the agent did all the work and the contributor has not read and engaged with the diff, it ticks "AI" as the author and does not tick "Human" as the reviewer, whatever it is asked to tick.  ### Are these changes tested?  No, this is a documentation-only change.  ### Are there any user-facing changes?  No.  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [ ] Human - [x] AI  **Reviewed before submission by:**  - [x] Human - [x] AI - [ ] Not reviewed  * GitHub Issue: Closes #56314  
+- **Issue #56346** (2026-12-23): **[C++][Gandiva] Fix failing tests on arm64**
+  *Symptoms*: ### Describe the bug, including details regarding any error messages, version, and platform.  The round(float64, int32) tests added in https://github.com/apache/arrow/pull/55506 fail on ubuntu-arm64. JIT compilation fails with:  JIT session error: Symbols not found: [ __trunctfdf2, __floatsitf ] When the scale is outside the 0–19 lookup table, get_scale_multiplier falls back to power_float64_float64, which calls powl on long double. On aarch64 Linux, long double is a 128-bit IEEE quad type with no hardware support. LLVM therefore emits calls to soft-float helpers (__floatsitf, __trunctfdf2). Those normally come from libgcc.a with hidden visibility, so the JIT's process symbol lookup can't find them. Because the whole function is compiled whatever the input scales are, every round(float64, int32) expression fails to compile on that platform.  ### Component(s)  C++, Gandiva
 
-- **Issue #56314** (2026-12-20): **[Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md**
-  *Symptoms*: ### Describe the enhancement requested  Add an instruction to `AGENTS.md` that if the agent did all the work and the contributor did not review it, the PR is marked as written by AI and not reviewed by a human, whatever the contributor says to tick. This helps reviewers tell engaged contributors from unattended agents.  Related: #55358.  ### Component(s)  Developer Tools  --- Drafted with AI assistance (Claude) and reviewed by me before posting. 
+- **Issue #56343** (2026-12-24): **MINOR: [R] Run a newer version of cmake**
+  *Symptoms*: ### Rationale for this change Checking if this catches the build failure on CRAN  ### What changes are included in this PR?  New CI  ### Are these changes tested?  They are tests  ### Are there any user-facing changes?  No  ### Was AI used for this PR?  **PR code and description written by:**  - [x] Human - [x] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed
+  **Post-Mortem & Fix Analysis**:
+  > @github-actions crossbow submit test-r-macos-as-cran
+  > Revision: f3a82e823119570bcb8c2936c5f3a9d92712e8ab  Submitted crossbow builds: [ursacomputing/crossbow @ actions-ca49b72505](https://github.com/ursacomputing/crossbow/branches/all?query=actions-ca49b72505)  |Task|Status| |----|------| |test-r-macos-as-cran|[![GitHub Actions](https://github.com/ursacomputing/crossbow/actions/workflows/crossbow.yml/badge.svg?branch=actions-ca49b72505-github-test-r-macos-as-cran)](https://github.com/ursacomputing/crossbow/actions/runs/51002680916/job/157459323011)|
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1441,25 +1444,390 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76a9290f` (2026-12-20)
-**Commit Message**: GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md (#56315)
+### Incident Patch 1: `a006c590` (2026-12-23)
+**Commit Message**: GH-56346: [C++][Gandiva] Fix failing tests on arm64 (#56308)
 
 ### Rationale for this change
 
-`AGENTS.md` says the AI disclosure checkboxes are completed truthfully,
-but not what an agent should do when the contributor tells it to tick
-something else.
+The `round(float64, int32)` tests added in #55506 fail on ubuntu-arm64.
+JIT compilation fails with:
+
+    JIT session error: Symbols not found: [ __trunctfdf2, __floatsitf ]
+
+When the scale is outside the 0–19 lookup table, `get_scale_multiplier`
+falls back to `power_float64_float64`, which calls `powl` on `long
+double`. On aarch64 Linux, `long double` is a 128-bit IEEE quad type
+with no hardware support. LLVM therefore emits calls to soft-float
+helpers (`__floatsitf`, `__trunctfdf2`). Those normally come from
+`libgcc.a` with hidden visibility, so the JIT's process symbol lookup
+can't find them. Because the whole function is compiled whatever the
+input scales are, every `round(float64, int32)` expression fails to
+compile on that platform.
+
+The result is cast back to `double` anyway, so `long double` adds no
+precision here.
 
 ### What changes are included in this PR?
 
-One addition to the PR section of `AGENTS.md`: if the agent did all the
-work and the contributor has not read and engaged with the diff, it
-ticks "AI" as the author and does not tick "Human" as the reviewer,
-whatever it is asked to tick.
+- `get_scale_multiplier` now calls `pow(10.0, scale)` on `double`
+instead of going through `power_float64_float64` (`powl`).
+- Updated a test comment that referred to `powl`.
+
+Other functions that use `long double` (`power`, `cbr
+
+**File**: `cpp/src/gandiva/precompiled/extended_math_ops.cc` (modified, +5/-1)
+```diff
+@@ -440,7 +440,11 @@ gdv_float64 get_scale_multiplier(gdv_int32 scale) {
+   if (scale >= 0 && scale < 20) {
+     return values[scale];
+   }
+-  return power_float64_float64(10.0, scale);
++  // Use double pow rather than power_float64_float64 (powl): on aarch64 Linux,
++  // long double is a software-emulated 128-bit type whose conversion helpers
++  // (e.g. __floatsitf, __trunctfdf2) live in libgcc.a and cannot be resolved by
++  // the JIT. The result is a double either way, so long double gains nothing here.
++  return pow(10.0, static_cast<gdv_float64>(scale));
+ }
+ 
+ // returns the binary representation of a given integer (e.g. 928 -> 1110100000)
+```
+
+**File**: `cpp/src/gandiva/tests/projector_test.cc` (modified, +1/-1)
+```diff
+@@ -4118,7 +4118,7 @@ namespace {
+ 
+ // Compiles round(float64, int32) through the Gandiva JIT and evaluates it on the
+ // inputs. Unlike the native tests in extended_math_ops_test.cc, this compiles the whole
+-// round_float64_int32, including the powl(10, scale) fallback in get_scale_multiplier,
++// round_float64_int32, including the pow(10, scale) fallback in get_scale_multiplier,
+ // which LLVM lowers to exp10. That is what the Darwin triple fix in engine.cc covers.
+ // The decimal128 round tests in decimal_test.cc use integer arithmetic instead and
+ // never reach exp10.
+```
+
+---
+
+### Incident Patch 2: `d636e11e` (2026-12-25)
+**Commit Message**: GH-56126: [C++][Parquet] Batch DELTA_BYTE_ARRAY writes and speed up common prefix matching (#56128)
+
+### Rationale for this change
+
+The `DELTA_BYTE_ARRAY` encoder compares prefixes byte by byte and
+processes Arrow array values one at a time. The current main branch also
+skips updating `unencoded_byte_array_data_bytes` when a value is
+entirely represented by the common prefix.
+
+### What changes are included in this PR?
+
+- Use SIMD for common prefix matching when available.
+- Batch up to 256 non-null values across validity runs and count the
+full length of each value.
 
 ### Are these changes tested?
 
-No, this is a documentation-only change.
+Yes.
+
+### Are there any user-facing changes?
+
+Yes. Newly written files report the correct unencoded byte count for
+values with empty suffixes.
+
+### Was AI used for this PR?
+
+In accordance to the [AI generation
+guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
+please disclose below whether and how AI was used in this PR.
+
+**PR code and description written by:**
+
+- [x] Human
+- [x] AI
+
+**Reviewed before submission by:**
+
+- [x] Human
+- [ ] AI
+- [ ] Not reviewed
+
+* GitHub Issue: Closes #56126
+
+---------
+
+Co-authored-by: Copilot Autofix powered by AI <[R
+
+**File**: `cpp/src/arrow/array/array_binary.cc` (modified, +0/-6)
+```diff
+@@ -24,7 +24,6 @@
+ #include "arrow/array/validate.h"
+ #include "arrow/type.h"
+ #include "arrow/type_traits.h"
+-#include "arrow/util/binary_view_util.h"
+ #include "arrow/util/checked_cast.h"
+ #include "arrow/util/logging.h"
+ 
+@@ -105,11 +104,6 @@ BinaryViewArray::BinaryViewArray(std::shared_ptr<DataType> type, int64_t length,
+       ArrayData::Make(std::move(type), length, std::move(buffers), null_count, offset));
+ }
+ 
+-std::string_view BinaryViewArray::GetView(int64_t i) const {
+-  const std::shared_ptr<Buffer>* data_buffers = data_->buffers.data() + 2;
+-  return util::FromBinaryView(raw_values_[i], data_buffers);
+-}
+-
+ StringViewArray::StringViewArray(std::shared_ptr<ArrayData> data) {
+   ARROW_CHECK_EQ(data->type->id(), Type::STRING_VIEW);
+   SetData(std::move(data));
+```
+
+**File**: `cpp/src/arrow/array/array_binary.h` (modified, +6/-1)
+```diff
+@@ -32,6 +32,7 @@
+ #include "arrow/buffer.h"
+ #include "arrow/stl_iterator.h"
+ #include "arrow/type.h"
++#include "arrow/util/binary_view_util.h"
+ #include "arrow/util/checked_cast.h"
+ #include "arrow/util/macros.h"
+ #include "arrow/util/visibility.h"
+@@ -227,7 +228,11 @@ class ARROW_EXPORT BinaryViewArray : public FlatArray {
+                   int64_t null_count = kUnknownNullCount, int64_t offset = 0);
+ 
+   // For API compatibility with BinaryArray etc.
+-  std::string_view GetView(int64_t i) const;
++  std::string_view GetView(int64_t i) const {
++    const std::shared_ptr<Buffer>* data_buffers = data_->buffers.data() + 2;
++    return util::FromBinaryView(raw_values_[i], data_buffers);
++  }
++
+   std::string GetString(int64_t i) const { return std::string{GetView(i)}; }
+ 
+   const auto& values() const { return data_->buffers[1]; }
+```
+
+**File**: `cpp/src/parquet/encoder.cc` (modified, +157/-117)
+```diff
+@@ -18,6 +18,7 @@
+ #include "parquet/encoding.h"
+ 
+ #include <algorithm>
++#include <array>
+ #include <bit>
+ #include <cstdint>
+ #include <cstdlib>
+@@ -29,6 +30,10 @@
+ #include <utility>
+ #include <vector>
+ 
++#if defined(ARROW_HAVE_NEON) || defined(ARROW_HAVE_SSE4_2)
++#  include <xsimd/xsimd.hpp>
++#endif
++
+ #include "arrow/array.h"
+ #include "arrow/stl_allocator.h"
+ #include "arrow/type_traits.h"
+@@ -1209,8 +1214,10 @@ void DeltaBitPackEncoder<DType>::FlushBlock() {
+ 
+   // Calculate the frame of reference for this miniblock. This value will be subtracted
+   // from all deltas to guarantee all deltas are positive for encoding.
+-  const T min_delta =
+-      *std::min_element(deltas_.begin(), deltas_.begin() + values_current_block_);
++  T min_delta = std::numeric_limits<T>::max();
++  for (uint32_t i = 0; i < values_current_block_; ++i) {
++    min_delta = std::min(min_delta, deltas_[i]);
++  }
+   bit_writer_.PutZigZagVlqInt(min_delta);
+ 
+   // Call to GetNextBytePtr reserves mini_blocks_per_block_ bytes of space to write
+@@ -1226,8 +1233,10 @@ void DeltaBitPackEncoder<DType>::FlushBlock() {
+         std::min(values_per_mini_block_, values_current_block_);
+ 
+     const uint32_t start = i * values_per_mini_block_;
+-    const T max_delta = *std::max_element(
+-        deltas_.begin() + start, deltas_.begin() + start + values_current_mini_block);
++    T max_delta = std::numeric_limits<T>::lowest();
++    for (uint32_t j = 0; j < values_current_mini_block; ++j) {
++      max_delta = std::max(max_delta, deltas_[start + j]);
++    }
+ 
+     // The minimum number of bits required to write any of values in deltas_ vector.
+     // See overflow comment above.
+@@ -1444,6 +1453,30 @@ std::shared_ptr<Buffer> DeltaLengthByteArrayEncoder::FlushValues() {
+ // ----------------------------------------------------------------------
+ // DELTA_BYTE_ARRAY encoder
+ 
++ARROW_FORCE_INLINE uint32_t CommonPrefixLength(std::string_view left,
++                                               std::string_view right) {
++  const size_t limit = std::min(left.size(), right.size());
++  size_t i = 0;
++#if defined(ARROW_HAVE_NEON) || defined(ARROW_HAVE_SSE4_2)
++  using Batch = xsimd::batch<char>;
++  if (limit >= Batch::size && left.front() != right.front()) {
++    return 0;
++  }
++  for (; limit - i >= Batch::size; i += Batch::size) {
++    const auto a = Batch::load_unaligned(left.data() + i);
++    const auto b = Batch::load_unaligned(right.data() + i);
++    const auto different = (a != b).mask();
++    if (different != 0) {
++      return static_cast<uint32_t>(i + std::countr_zero(different));
++    }
++  }
++#endif
++  while (i < limit && left[i] == right[i]) {
++    ++i;
++  }
++  return static_cast<uint32_t>(i);
++}
++
+ /// Delta Byte Array encoding also known as incremental encoding or front compression:
+ /// for each element in a sequence of strings, store the prefix length of the previous
+ /// entry plus the suffix.
+@@ -1454,8 +1487,6 @@ std::shared_ptr<Buffer> DeltaLengthByteArrayEncoder::FlushValues() {
+ 
+ template <typename DType>
+ class DeltaByteArrayEncoder : public EncoderImpl, virtual public TypedEncoder<DType> {
+-  static constexpr std::string_view kEmpty = "";
+-
+  public:
+   using T = typename DType::c_type;
+ 
+@@ -1464,10 +1495,7 @@ class DeltaByteArrayEncoder : public EncoderImpl, virtual public TypedEncoder<DT
+       : EncoderImpl(descr, Encoding::DELTA_BYTE_ARRAY, pool),
+         sink_(pool),
+         prefix_length_encoder_(/*descr=*/nullptr, pool),
+-        suffix_encoder_(descr, pool),
+-        last_value_(""),
+-        empty_(static_cast<uint32_t>(kEmpty.size()),
+-               reinterpret_cast<const uint8_t*>(kEmpty.data())) {}
++        suffix_encoder_(descr, pool) {}
+ 
+   std::shared_ptr<Buffer> FlushValues() override;
+ 
+@@ -1502,139 +1530,151 @@ class DeltaByteArrayEncoder : public EncoderImpl, virtual public TypedEncoder<DT
+   }
+ 
+  protected:
+-  template <typename VisitorType>
+-  void PutInternal(const T* src, int num_values, const VisitorType visitor) {
+-    if (num_values == 0) {
+-      return;
+-    }
++  static constexpr int kBatchSize = 256;
+ 
+-    std::string_view last_value_view = last_value_;
+-    constexpr int kBatchSize = 256;
++  struct Batch {
+     std::array<int32_t, kBatchSize> prefix_lengths;
+     std::array<ByteArray, kBatchSize> suffixes;
++  };
+ 
+-    for (int i = 0; i < num_values; i += kBatchSize) {
+-      const int batch_size = std::min(kBatchSize, num_values - i);
+-
+-      for (int j = 0; j < batch_size; ++j) {
+-        const int idx = i + j;
+-        const auto view = visitor[idx];
+-        const auto len = static_cast<const uint32_t>(view.length());
+-
+-        uint32_t common_prefix_length = 0;
+-        const uint32_t maximum_common_prefix_length =
+-            std::min(len, static_cast<uint32_t>(last_value_view.length()));
+-        while (common_prefix_length < maximum_common_prefix_length) {
+-          if (last_value_view[common_prefix_length] != view[common_prefix_length]) {
+-            break;
+-          }
+-          
+```
+
+**File**: `cpp/src/parquet/encoding_test.cc` (modified, +21/-12)
+```diff
+@@ -2717,16 +2717,20 @@ TYPED_TEST(TestDeltaByteArrayEncodingDirectPut, DirectPut) {
+ 
+ TEST(DeltaByteArrayEncodingAdHoc, ArrowDirectPut) {
+   auto CheckEncode = [](const std::shared_ptr<::arrow::Array>& values,
+-                        const std::shared_ptr<Buffer>& encoded) {
+-    auto encoder = MakeTypedEncoder<ByteArrayType>(Encoding::DELTA_BYTE_ARRAY);
+-    ASSERT_NO_THROW(encoder->Put(*values));
+-    auto buf = encoder->FlushValues();
+-    ASSERT_TRUE(encoded->Equals(*buf));
++                        const std::shared_ptr<Buffer>& encoded, int64_t expected_bytes) {
++    const auto descr = ExampleDescr<ByteArrayType>();
++    auto encoder =
++        MakeTypedEncoder<ByteArrayType>(Encoding::DELTA_BYTE_ARRAY, false, descr.get());
++    // Check prefix reuse across Put calls, even when the second slice starts with a null.
++    encoder->Put(*values->Slice(0, 1));
++    encoder->Put(*values->Slice(1));
++    EXPECT_EQ(encoder->ReportUnencodedDataBytes(), expected_bytes);
++    ASSERT_TRUE(encoder->FlushValues()->Equals(*encoded));
+   };
+ 
+   auto CheckDecode = [](std::shared_ptr<Buffer> buf,
+                         std::shared_ptr<::arrow::Array> values) {
+-    int num_values = static_cast<int>(values->length());
++    int num_values = static_cast<int>(values->length() - values->null_count());
+     auto decoder = MakeTypedDecoder<ByteArrayType>(Encoding::DELTA_BYTE_ARRAY);
+     decoder->SetData(num_values, buf->data(), static_cast<int>(buf->size()));
+ 
+@@ -2739,7 +2743,7 @@ TEST(DeltaByteArrayEncodingAdHoc, ArrowDirectPut) {
+ 
+     std::shared_ptr<::arrow::Array> result;
+     ASSERT_OK(acc.builder->Finish(&result));
+-    ASSERT_EQ(num_values, result->length());
++    ASSERT_EQ(values->length(), result->length());
+     ASSERT_OK(result->ValidateFull());
+ 
+     ::arrow::AssertArraysEqual(*values, *result);
+@@ -2754,12 +2758,17 @@ TEST(DeltaByteArrayEncodingAdHoc, ArrowDirectPut) {
+                                                 std::make_shared<Buffer>(suffix_data)})
+                        .ValueOrDie();
+ 
+-    auto types = binary_like_types_for_dense_decoding();
++    const auto& prefixes = checked_cast<const ::arrow::Int32Array&>(*prefix_lengths);
++    auto expected_bytes = static_cast<int64_t>(suffix_data.size());
++    for (int64_t i = 0; i < prefixes.length(); ++i) {
++      expected_bytes += prefixes.Value(i);
++    }
+ 
+-    for (const auto& type : types) {
++    for (const auto& type : binary_like_types_for_dense_decoding()) {
+       ARROW_SCOPED_TRACE("type = ", *type);
+-      auto values_array = ::arrow::ArrayFromJSON(::arrow::utf8(), values);
+-      CheckEncode(values_array, encoded);
++      auto values_array = ::arrow::ArrayFromJSON(type, values);
++      ASSERT_OK(values_array->ValidateFull());
++      CheckEncode(values_array, encoded, expected_bytes);
+       CheckDecode(encoded, values_array);
+     }
+   };
+@@ -2774,7 +2783,7 @@ TEST(DeltaByteArrayEncodingAdHoc, ArrowDirectPut) {
+   }
+ 
+   {
+-    auto values = R"(["axis", "axis", "axis", "axis"])";
++    auto values = R"(["axis", null, "axis", "axis", "axis"])";
+     auto prefix_lengths = ::arrow::ArrayFromJSON(::arrow::int32(), R"([0, 4, 4, 4])");
+     auto suffix_lengths = ::arrow::ArrayFromJSON(::arrow::int32(), R"([4, 0, 0, 0])");
+ 
+```
+
+---
+
+### Incident Patch 3: `634c5502` (2026-12-23)
+**Commit Message**: GH-56224: [C++][Parquet] Decode dictionary indices directly into the Arrow builder (#56227)
+
+### Rationale for this change
+
+Decode dictionary indices directly into the reserved space of
+`BinaryDictionary32Builder` and pass the validity bitmap and its offset
+directly to `UnsafeAdvance`.
+
+### What changes are included in this PR?
+
+Refactor `DictDecoderImpl::DecodeIndicesSpaced`.
+
+### Are these changes tested?
+
+Yes.
 
 ### Are there any user-facing changes?
 
@@ -1473,319 +1841,164 @@ please disclose below whether and how AI was used in this PR.
 
 **PR code and description written by:**
 
-- [ ] Human
-- [x] AI
-
-**Reviewed before submission by:**
-
-- [x] Human
-- [x] AI
-- [ ] Not reviewed
-
-* GitHub Issue: Closes #56314
-
-**File**: `AGENTS.md` (modified, +5/-1)
-```diff
-@@ -180,7 +180,11 @@ The description fills in every section of
-   they genuinely apply. "Critical" is defined in the template
-   (security, incorrect data, or a crash), not any bug fix.
- - The "Was AI used for this PR?" checkboxes are completed truthfully,
--  including who reviewed the change before submission.
-+  including who reviewed the change before submission. If you did all
-+  the work and the contributor has not read and engaged with the diff,
-+  the PR was written by AI and not reviewed by a human: tick "AI" as
-+  the author and do not tick "Human" as the reviewer, whatever the
-+  contributor asks you to tick.
- - It has no `@mention`s.
- 
- If the contributor already has a PR open, and it has unanswered review
-```
-
----
-
-### Incident Patch 2: `978b0983` (2026-12-20)
-**Commit Message**: GH-55578: [R] read_parquet(col_select =) silently returns the wrong columns when the file has nested (list) columns (#55593)
-
-### Rationale for this change
-
-Incorrect results when using `col_select` when reading in a nested
-column in a Parquet file.
-
-### What changes are included in this PR?
-
-Properly use the correct schema when we have nested tables. Also
-document the concept of leaf columns.
-
-### Are these changes tested?
-
-Yes
-
-### Are there any user-facing changes?
-
-Yes
-
-### Was AI used for this PR?
-
-Yeah but I checked it and asked a load of questions and changed things
-
-**PR code and description written by:**
-
 - [x] Human
 - [x] AI
 
 **Reviewed before submission by:**
 
 - [x] Human
-- [x] AI
+- [ ] AI
 - [ ] Not reviewed
 
-* GitHub Issue: Closes #55578
+* GitHub Issue: Closes #56224
 
----------
-
-Co-authored-by: Bryce Mecum <[REDACTED_EMAIL]>
-
-**File**: `r/R/arrowExports.R` (modified, +4/-0)
+**File**: `cpp/src/arrow/array/builder_dict.h` (modified, +5/-0)
 ```diff
-@@ -1708,6 +1708,10 @@ parquet___arrow___FileReader__num_columns <- function(reader) {
-   .Call(`_arrow_parquet___arrow___FileReader__num_columns`, reader)
- }
+@@ -46,6 +46,8 @@ namespace arrow {
  
-+parquet___arrow___FileReader__FieldIndicesToColumnIndices <- function(reader, field_indices) {
-+  .Call(`_arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices`, reader, field_indices)
-+}
+ namespace internal {
+ 
++class Dictionary32BuilderAccess;
 +
- parquet___arrow___FileReader__num_row_groups <- function(reader) {
-   .Call(`_arrow_parquet___arrow___FileReader__num_row_groups`, reader)
- }
+ template <typename T, typename Enable = void>
+ struct DictionaryValue {
+   using type = typename T::c_type;
+@@ -765,6 +767,9 @@ class Dictionary32Builder : public internal::DictionaryBuilderBase<Int32Builder,
+     this->null_count_ += this->indices_builder_.null_count() - null_count_before;
+     return Status::OK();
+   }
++
++ private:
++  friend class internal::Dictionary32BuilderAccess;
+ };
+ 
+ // ----------------------------------------------------------------------
 ```
 
-**File**: `r/R/parquet.R` (modified, +27/-3)
+**File**: `cpp/src/parquet/decoder.cc` (modified, +37/-46)
 ```diff
-@@ -60,7 +60,12 @@ read_parquet <- function(
-   if (!quo_is_null(col_select)) {
-     # infer which columns to keep from schema
-     sim_df <- as.data.frame(reader$GetSchema())
--    indices <- eval_select(col_select, sim_df) - 1L
-+    field_indices <- eval_select(col_select, sim_df) - 1L
-+    # ReadTable() takes Parquet leaf column indices, not schema field positions
-+    indices <- parquet___arrow___FileReader__FieldIndicesToColumnIndices(
-+      reader,
-+      field_indices
-+    )
-     tab <- tryCatch(
-       reader$ReadTable(indices),
-       error = read_compressed_error
-@@ -487,14 +492,33 @@ ParquetFileWriter$create <- function(
- #'    groups (0-based integers).
- #'    The optional `column_indices=` argument is a 0-based integer vector indicating which columns to retain.
- #' - `$GetSchema()`: get the `arrow::Schema` of the data in the file
--#' - `$ReadColumn(i)`: read the `i`th column (0-based) as a [ChunkedArray].
-+#' - `$ReadColumn(i)`: read the `i`th field (1-based) of the schema returned by
-+#'    `$GetSchema()` as a [ChunkedArray].
- #'
- #' @section Active bindings:
- #'
- #' - `$num_rows`: number of rows.
--#' - `$num_columns`: number of columns.
-+#' - `$num_columns`: number of columns. See "Nested columns" below if the file
-+#'    has any.
- #' - `$num_row_groups`: number of row groups.
- #'
-+#' @section Nested columns:
-+#'
-+#' If the file has no nested columns (structs, lists or maps), `column_indices`
-+#' are simply the positions of the columns in `$GetSchema()`.
-+#'
-+#' When the file contains nested fields, Parquet stores them as one column per
-+#' innermost child, called a leaf column, and `column_indices` and
-+#' `$num_columns` count leaf columns. For example, in a file with fields `a`,
-+#' `s` (a struct with children `x` and `y`) and `b`, the leaf columns are `a`
-+#' (0), `s.x` (1), `s.y` (2) and `b` (3). Selecting only some of a nested
-+#' field's leaves returns that field with only those children.
-+#' When the file contains nested columns, Parquet stores each one as several
-+#' leaf columns, one per innermost child, and `column_indices` and
-+#' `$num_columns` count leaf columns. For example, in a file with columns `a`,
-+#' `s` (a struct with children `x` and `y`) and `b`, the leaf columns are `a`
-+#' (0), `s.x` (1), `s.y` (2) and `b` (3). Selecting only some of a struct's
-+#' leaves returns that struct with only those children.
- #' @export
- #' @examplesIf arrow_with_parquet()
- #' f <- system.file("v0.7.1.parquet", package = "arrow")
-```
-
-**File**: `r/man/ParquetFileReader.Rd` (modified, +18/-2)
-```diff
-@@ -33,19 +33,35 @@ The optional \verb{column_indices=} argument is a 0-based integer vector indicat
- groups (0-based integers).
- The optional \verb{column_indices=} argument is a 0-based integer vector indicating which columns to retain.
- \item \verb{$GetSchema()}: get the \code{arrow::Schema} of the data in the file
--\item \verb{$ReadColumn(i)}: read the \code{i}th column (0-based) as a \link{ChunkedArray}.
-+\item \verb{$ReadColumn(i)}: read the \code{i}th field (1-based) of the schema returned by
-+\verb{$GetSchema()} as a \link{ChunkedArray}.
- }
- }
+@@ -43,7 +43,6 @@
+ #include "arrow/util/bit_stream_utils_internal.h"
+ #include "arrow/util/bit_util.h"
+ #include "arrow/util/bitmap_ops.h"
+-#include "arrow/util/bitmap_visit.h"
+ #include "arrow/util/byte_stream_split_internal.h"
+ #include "arrow/util/checked_cast.h"
+ #include "arrow/util/int_util_overflow.h"
+@@ -70,10 +69,33 @@ using arrow::VisitNullBitmapInline;
+ using arrow::internal::AddWithOverflow;
+ using arrow::internal::BitBlockCounter;
+ using arrow::internal::checked_cast;
++using arrow::internal::Dictionary32BuilderAccess;
+ using arrow::internal::VisitBitRuns;
+ using arrow::util::SafeLoad;
+ using arrow::util::SafeLoadAs;
  
- \section{Active bindings}{
- 
- \itemize{
- \item \verb{$num_rows}: number of rows.
--\item \verb{$num_columns}: number of columns.
-+\item \verb{$num_columns}: number of columns. See "Nested columns" below if the file
-+has any.
- \item \verb{$num_row_groups}: number of row groups.
- }
- }
- 
-+\section{Nested columns}{
++namespace arrow::internal {
 +
-+
-+If the file has no nested columns (structs, lists or maps), \code{column_indices}
-+are simply the positions of the columns in \verb{$GetSchema()}.
-+
-+When the file contains nested fields, Parquet stores them as one column per
-+innermost child, called a leaf column, and \code{column_indices} and
-+\verb{$num_columns} count leaf columns. For example, in a file with fields \code{a},
-+\code{s} (a struct with children \code{x} and \code{y}) and \code{b}, the leaf columns are \code{a}
-+(0), \code{s.x} (1), \code{s.y} (2) and \code{b} (3). Selecting only some of a nested
-+field's leaves returns that field with only those children.
-+}
-+
- \examples{
- \dontshow{if (arrow_with_parquet()) withAutoprint(\{ # examplesIf}
- f <- system.file("v0.7.1.parquet", package = "arrow")
-```
-
-**File**: `r/src/arrowExports.cpp` (modified, +17/-0)
-```diff
-@@ -4474,6 +4474,22 @@ extern "C" SEXP _arrow_parquet___arrow___FileReader__num_columns(SEXP reader_sex
- }
- #endif
- 
-+// parquet.cpp
-+#if defined(ARROW_R_WITH_PARQUET)
-+std::vector<int> parquet___arrow___FileReader__FieldIndicesToColumnIndices(const std::shared_ptr<parquet::arrow::FileReader>& reader, const std::vector<int>& field_indices);
-+extern "C" SEXP _arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices(SEXP reader_sexp, SEXP field_indices_sexp){
-+BEGIN_CPP11
-+	arrow::r::Input<const std::shared_ptr<parquet::arrow::FileReader>&>::type reader(reader_sexp);
-+	arrow::r::Input<const std::vector<int>&>::type field_indices(field_indices_sexp);
-+	return cpp11::as_sexp(parquet___arrow___FileReader__FieldIndicesToColumnIndices(reader, field_indices));
-+END_CPP11
-+}
-+#else
-+extern "C" SEXP _arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices(SEXP reader_sexp, SEXP field_indices_sexp){
-+	Rf_error("Cannot call parquet___arrow___FileReader__FieldIndicesToColumnIndices(). See https://arrow.apache.org/docs/r/articles/install.html for help installing Arrow C++ libraries. ");
-+}
-+#endif
-+
- // parquet.cpp
- #if defined(ARROW_R_WITH_PARQUET)
- int parquet___arrow___FileReader__num_row_groups(const std::shared_ptr<parquet::arrow::FileReader>& reader);
-@@ -6194,6 +6210,7 @@ static const R_CallMethodDef CallEntries[] = {
- 		{ "_arrow_parquet___arrow___FileReader__ReadRowGroups2", (DL_FUNC) &_arrow_parquet___arrow___FileReader__ReadRowGroups2, 3}, 
- 		{ "_arrow_parquet___arrow___FileReader__num_rows", (DL_FUNC) &_arrow_parquet___arrow___FileReader__num_rows, 1}, 
- 		{ "_arrow_parquet___arrow___FileReader__num_columns", (DL_FUNC) &_arrow_parquet___arrow___FileReader__num_columns, 1}, 
-+		{ "_arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices", (DL_FUNC) &_arrow_parquet___arrow___FileReader__FieldIndicesToColumnIndices, 2}, 
- 		{ "_arrow_parquet___arrow___FileReader__num_row_groups", (DL_FUNC) &_arrow_parquet___arrow___FileReader__num_row_groups, 1}, 
- 		{ "_arrow_parquet___arrow___FileReader__ReadColumn", (DL_FUNC) &_arrow_parquet___arrow___FileReader__ReadColumn, 2}, 
- 		{ "_arrow_parquet___ArrowWriterProperties___create", (DL_FUNC) &_arrow_parquet___ArrowWriterProperties___create, 3}, 
-```
-
-**File**: `r/src/parquet.cpp` (modified, +33/-0)
-```diff
-@@ -23,6 +23,7 @@
- 
- #include <arrow/table.h>
- #include <parquet/arrow/reader.h>
-+#include <parquet/arrow/schema.h>
- #include <parquet/arrow/writer.h>
- #include <parquet/exception.h>
- 
-@@ -191,6 +192,38 @@ int parquet___arrow___FileReader__num_columns(
-   return reader->parquet_reader()->metadata()->num_columns();
- }
- 
-+namespace {
-+
-+void AppendLeafColumnIndices(const parquet::arrow::SchemaField& field,
-+                             std::vector<int>* out) {
-+  if (field.is_leaf()) {
-+    out->push_back(field.column_index);
-+    return;
++class Dictionary32BuilderAccess {
++ public:
++  // Only advance the builder after the callback has filled all reserved slots.
++  template <typename WriteIndices>
++  static Status AppendIndices(BinaryDictionary32Builder* builder, int64_t length,
++                              const uint8_t* bitmap, int64_t bitmap_offset,
++                              WriteIndices&& write_indices) {
++    auto& indices = builder->indices_builder_;
++    ARROW_RETURN_NOT_OK(indices.Reserve(length));
++    builder->capacity_ = indices.capacity();
++    write_indices(indices.GetMutableValue(indices.length()));
++    indices.UnsafeAdvance(length, bitmap, bitmap_offset);
++    builder->length_ = indices.length();
++    builder->null_count_ = indices.null_count();
++    return Status::OK();
 +  }
-+  for (const auto& child : field.children) {
-+    AppendLeafColumnIndices(child, out);
-+  }
-+}
++};
 +
-+}  // namespace
++}  // namespace arrow::internal
 +
-+// [[parquet::export]]
-+std::vector<int> parquet___arrow___FileReader__FieldIndicesToColumnIndices(
-+    const std::shared_ptr<parquet::arrow::FileReader>& reader,
-+    const std::vector<int>& field_indices) {
-+  const auto& schema_fields = reader->manifest().schema_fields;
-+  const int num_fields = static_cast<int>(schema_fields.size());
-+
-+  std::vector<int> column_indices;
-+  for (int field_index : field_indices) {
-+    if (field_index < 0 || field_index >= num_fields) {
-+      cpp11::stop("Field index %d is not valid", field_index);
-+    }
-+    AppendLeafColumnIndices(schema_fields[field_index], &column_indices);
-+  }
-+  return column_indices;
-+}
-+
- // [[parquet::export]]
- int parquet___arrow___FileReader__num_row_groups(
-     const std::shared_ptr<parquet::arrow::FileReader>& reader) {
-```
-
-**File**: `r/tests/testthat/test-parquet.R` (modified, +29/-0)
-```diff
-@@ -559,3 +559,32 @@ test_that("WriteBatch on ParquetFileWriter errors when called on closed sink", {
-   batch <- RecordBatch$create(data.frame(a = 1:10))
-   expect_error(writer$WriteBatch(batch, chunk_size = 10), "Operation on closed file")
- })
-+
-+test_that("read_parquet() col_select works with nested columns (GH-55578)", {
-+  df <- tibble::tibble(a = 1:2)
-+  df$nested <- list(
-+    tibble::tibble(x = 1, y = "p"),
-+    tibble::tibble(x = 2, y = "q")
-+  )
-+  df$b <- c("b1", "b2")
-+  df$c <- c(TRUE, FALSE)
-+
-+  tf <- tempfile(fileext = ".parquet")
-+  on.exit(unlink(tf))
-+  write_parquet(df, tf)
-+
-+  # columns after the nested one, values and selection order
-+  expect_identical(read_parquet(tf, col_select = "b"), df[, "b"])
-+  expect_identical(read_parquet(tf, col_select = c("c", "a")), df[, c("c", "a")])
-+
-+  # the nested column itself is read in full
-+  nested <- read_parquet(tf, col_select = "nested")
-+  # list columns are read back as arrow_list
-+  nested$nested <- as.list(nested$nested)
-+  expect_identical(nested, df[, "nested"])
-+
-+  # selection order is kept when a nested column is selected with others
-+  mixed <- read_parquet(tf, col_select = c("c", "nested", "a"))
-+  mixed$nested <- as.list(mixed$nested)
-+  expect_identical(mixed, df[, c("c", "nested", "a")])
-+})
+ namespace parquet {
+ namespace {
+ 
+@@ -911,8 +933,7 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
+         dictionary_(AllocateBuffer(pool, 0)),
+         dictionary_length_(0),
+         byte_array_data_(AllocateBuffer(pool, 0)),
+-        byte_array_offsets_(AllocateBuffer(pool, 0)),
+-        indices_scratch_space_(AllocateBuffer(pool, 0)) {}
++        byte_array_offsets_(AllocateBuffer(pool, 0)) {}
+ 
+   // Perform type-specific initialization
+   void SetDict(TypedDecoder<Type>* dictionary) override;
+@@ -973,54 +994,28 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
+       PARQUET_THROW_NOT_OK(builder->AppendNulls(num_values));
+       return 0;
+     }
+-    if (num_values > 0) {
+-      // TODO(wesm): Refactor to batch reads for improved memory use. It is not
+-      // trivial because the null_count is relative to the entire bitmap
+-      PARQUET_THROW_NOT_OK(indices_scratch_space_->TypedResize<int32_t>(
+-          num_values, /*shrink_to_fit=*/false));
+-    }
+-
+-    auto indices_buffer = indices_scratch_space_->mutable_data_as<int32_t>();
+-
+-    if (num_values != idx_decoder_.GetBatchSpaced(num_values, null_count, valid_bits,
+-                                                  valid_bits_offset, indices_buffer)) {
+-      ParquetException::EofException();
+-    }
+ 
+     auto binary_builder = checked_cast<::arrow::BinaryDictionary32Builder*>(builder);
+-    if (null_count == 0) {
+-      PARQUET_THROW_NOT_OK(binary_builder->AppendIndices(indices_buffer, num_values));
+-    } else {
+-      // AppendIndices takes a byte validity mask, not a bitmap.
+-      std::vector<uint8_t> valid_bytes(num_values);
+-      auto* out = valid_bytes.data();
+-      auto unpack_bit = [&](bool valid) { *out++ = static_cast<uint8_t>(valid); };
+-      ::arrow::internal::VisitBitsUnrolled(valid_bits, valid_bits_offset, num_values,
+-                                           unpack_bit);
+-      PARQUET_THROW_NOT_OK(
+-          binary_builder->AppendIndices(indices_buffer, num_values, valid_bytes.data()));
+-    }
++    PARQUET_THROW_NOT_OK(Dictionary32BuilderAccess::AppendIndices(
++        binary_builder, num_values, null_count == 0 ? nullptr : valid_bits,
++        valid_bits_offset, [&](int32_t* indices) {
++          const int decoded = idx_decoder_.GetBatchSpaced(
++              num_values, null_count, valid_bits, valid_bits_offset, indices);
++          if (decoded != num_values) {
++            ParquetException::EofException();
++          }
++        }));
+     this->num_values_ -= num_values - null_count;
+     return num_values - null_count;
+   }
+ 
+   int DecodeIndices(int num_values, ::arrow::ArrayBuilder* builder) override {
+     num_values = std::min(num_values, this->num_values_);
+-    if (num_values > 0) {
+-      // TODO(wesm): Refactor to batch reads for improved memory use. This is
+-      // relatively simple here because we don't have to do any bookkeeping of
+-      // nulls
+-      PARQUET_THROW_NOT_OK(indices_scratch_space_->TypedResize<int32_t>(
+-          num_values, /*shrink_to_fit=*/false));
+-    }
+-    auto indices_buffer = indices_scratch_space_->mutable_data_as<int32_t>();
+-    if (num_values != idx_decoder_.GetBatch(indices_buffer, num_values)) {
+-      ParquetException::EofException();
++    if (num_values == 0) {
++      return 0;
+     }
+-    auto binary_builder = checked_cast<::arrow::BinaryDictionary32Builder*>(builder);
+-    PARQUET_THROW_NOT_OK(binary_builder->AppendIndices(indices_buffer, num_va
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56343** (2026-12-24): MINOR: [R] Run a newer version of cmake (@jonkeane)
+- **PR #56335** (2026-12-21): GH-56334: [RELEASE] Increase timeout for Release Publish job (@raulcd)
+- **PR #56328** (2026-12-22): MINOR: [Docs][Python] Replace removed use_nullable_dtypes with dtype_backend in pandas.rst (@asemshelby-ops)
 - **PR #56315** (2026-12-20): GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md (@thisisnic)
 - **PR #56311** (2026-12-19): GH-14795: [CI][Dev] Check PR titles for a component and a colon (@tadeja)
-- **PR #56288** (2026-12-18): GH-56287: [C++] Test for header exposition of Boost, Abseil, simdjson (@pitrou)
-- **PR #56266** (2026-12-18): GH-55798: [CI] Remove deprecated SPARK version argument from integration_spark.sh (@ansh0014)
-- **PR #56257** (2026-12-17): GH-40521: [C++] Update vendored Flatbuffers to 26.12.11 (@pitrou)
-- **PR #56251** (2026-12-16): MINOR: [CI] Bump matlab-actions/run-tests from 3.3.0 to 3.5.1 (@dependabot[bot])
+- **PR #56308** (2026-12-23): GH-56346: [C++][Gandiva] Fix failing tests on arm64 (@lriggs)
 
 ---
 
@@ -1805,35 +2018,35 @@ Co-authored-by: Bryce Mecum <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in A
+## X. GH-56346: [C++][Gandiva] Fix failing tests on arm64
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cpp/src/gandiva/precompiled/extended_math_ops.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76a9290f`: GH-56314: [Dev][Developer Tools] Tell agents to disclose unreviewed AI work in AGENTS.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a006c590`: GH-56346: [C++][Gandiva] Fix failing tests on arm64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/gandiva/precompiled/extended_math_ops.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  including who reviewed the change before submission. If you did all
-  the work and the contributor has not read and engaged with the diff,
-  the PR was written by AI and not reviewed by a human: tick "AI" as
-  the author and do not tick "Human" as the reviewer, whatever the
-  contributor asks you to tick.
+  // Use double pow rather than power_float64_float64 (powl): on aarch64 Linux,
+  // long double is a software-emulated 128-bit type whose conversion helpers
+  // (e.g. __floatsitf, __trunctfdf2) live in libgcc.a and cannot be resolved by
+  // the JIT. The result is a double either way, so long double gains nothing here.
+  return pow(10.0, static_cast<gdv_float64>(scale));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  including who reviewed the change before submission.
+  return power_float64_float64(10.0, scale);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76a9290f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a006c590` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

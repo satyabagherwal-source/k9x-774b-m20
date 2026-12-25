@@ -4,24 +4,24 @@
 {
   "source_repository": "alibaba/zvec",
   "source_url": "https://github.com/alibaba/zvec",
-  "source_version": "e134b7a9",
+  "source_version": "f18a6538",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T14:58:17.729Z",
+  "timestamp": "2026-12-25T05:03:41.871Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alibaba-zvec",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `e134b7a9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T14:58:17.729Z`  
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `f18a6538`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T05:03:41.871Z`  
 > **Learning ID**: `learn-github-alibaba-zvec`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba/zvec:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T14:58:15.164Z  
+> **Harvest Timestamp**: 2026-12-25T05:03:39.805Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16367 stars
+- **Stars / Engagement**: 16370 stars
 
 ---
 
@@ -1091,11 +1091,11 @@ inline const std::string MULTI_CHUNK_CLUSTER_MAX_ITERATIONS =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #988** (2026-12-25): **[Bug] delete_by_filter leaves a deleted primary key unavailable for reinsertion**
+  *Symptoms*: ## English  After `delete_by_filter` removes the only matching document, `fetch` returns no document and the count is zero. Reinserting the same primary key should succeed and restore the count to one. Instead, `insert` returns `ALREADY_EXISTS` and the count stays zero. This breaks delete-and-reload jobs that reuse stable IDs.  As a control, replacing the filter deletion with `assert c.delete("p").ok()` lets the same insert succeed. The filter case also reproduced after `optimize()` and after closing and reopening the collection.  ## 中文  用 `delete_by_filter` 删除唯一一条匹配记录后，`fetch` 已查不到该主键，计数也为 0。预期同一主键可重新插入，计数恢复为 1。实际 `insert` 返回 `ALREADY_EXISTS`，计数仍为 0，影响使用固定 ID 的删除后重导流程。  将脚本中的过滤删除换成 `assert c.delete("p").ok()`，相同插入即可成功。过滤删除后再执行 `optimize()` 或关闭并重开，也能复现。  ## Reproduction / 复现步骤  In a Python 3.10 environment, install the release with `python -m pip install zvec==0.9.0 numpy==2.2.6`. Save the script as `repro.py` and run `python repro.py`. 安装上述版本后运行脚本即可复现，每次运行使用新的临时集合。  ```python from pathlib import Path from tempfile import TemporaryDirectory  import zvec as z  z.init() with TemporaryDirectory() as tmp:     schema = z.CollectionSchema(         "catalog",         fields=[z.FieldSchema("rank", z.DataType.INT32)],         vectors=[z.VectorSchema("v", z.DataType.VECTOR_FP32, dimension=2)],     )     c = z.create_and_open(str(Path(tmp) / "db"), schema)     try:         doc = z.Doc(id="p", fields={"rank": 1}, vectors={"v": [1.0, 0.0]})         assert c.insert(doc).ok()         c.dele
+
 - **Issue #984** (2026-12-14): **[Bug] Repeated multi-segment scalar Top 10 queries can abort in Arrow plan completion on macOS arm64**
   *Symptoms*: Repeated unfiltered scalar Top 10 queries can terminate a read-only C++ client on macOS arm64. I reproduced the same crash on upstream main at `e3e5140d` and on two revisions of #980. The client issues one query at a time and never writes during the run.  ### Reproduction  1. Build in CMake Release mode. On the affected machine I used an Apple M3 Pro, macOS 27.2.1, Apple Clang 21 and the bundled Arrow 21. Set `GlobalConfig::ConfigData::query_thread_count` to 4. 2. Create a collection with a non-nullable 32-dimensional FP32 Flat/L2 field, a non-nullable INT32 field `serial`, two range-indexed fields (INT64 and a 1 KiB string) and an FTS string field. Set `schema.set_max_doc_count_per_segment(1024)`. Insert eight batches of 1,024 documents, using `std::to_string(i)` as the primary key and `i` as `serial` for rows 0–8191. After each batch create and release a collection iterator to seal the segment. Call `optimize(OptimizeOptions{1})`, then close the collection. The benchmark verified eight nonempty persisted segments with 1,024 rows each. 3. In a fresh process open the fixture read-only with mmap and run the loop below. Repeat the process because the failure is intermittent. No vector, text search or predicate is required in the query.  ```cpp auto opened = Collection::Open(path, CollectionOptions{true, true}); if (!opened) throw std::runtime_error(opened.error().c_str()); auto collection = *opened; for (int i = 0; i < 304; ++i) {   SearchQuery q;   q.topk_ = 10;   q.output_fie
-
-- **Issue #983** (2026-12-11): **[Bug] optimize() can return another document’s vector after merging segments with trailing NULL vectors**
-  *Symptoms*: After `optimize()` merges two segments, a primary-key fetch can return a vector belonging to a different document. The following reproduces with the public C++ `Collection` API, using inserts only. The schema has no full-text index.  ### Reproduction  1. Create a writable collection with a nullable 4-dimensional `VECTOR_FP32` field named `vec` and a Flat/L2 index. 2. Insert primary key `"0"` with `vec = [1,0,0,0]`, then `"1"` with `vec` omitted. For an omitted vector, skip `Doc::set` for that field. 3. Call `collection->create_iterator()` and let the iterator go out of scope. This seals the first segment. 4. Insert `"2"` with `vec = [3,0,0,0]`, then `"3"` with `vec` omitted. 5. Fetch `"2"` using `collection->fetch({"2"}, std::nullopt, true)`. Its vector is `[3,0,0,0]`. 6. Call `collection->optimize(OptimizeOptions{1})`. It succeeds. Fetch primary keys `"0"`, `"1"` and `"2"` individually with vectors enabled.  | Primary key | Expected after optimize | Observed after optimize | | --- | --- | --- | | `"0"` | `[1,0,0,0]` | `[1,0,0,0]` | | `"1"` | Document with `vec` absent | Document with `[3,0,0,0]`, the vector inserted for `"2"` | | `"2"` | Document with `[3,0,0,0]` | Fetch reports success and the map contains `"2"`, but its document pointer is null |  Reproduced on macOS arm64 in a Debug build based on `132086d6` (#980). This reproduction reads by primary key and does not use the FTS projection described in #982. Related nullable-vector reports include #691 and #791. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1112,224 +1112,156 @@ inline const std::string MULTI_CHUNK_CLUSTER_MAX_ITERATIONS =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e134b7a9` (2026-12-23)
-**Commit Message**: fix: align pre-commit secret scanning with CI (#1033)
+### Incident Patch 1: `f18a6538` (2026-12-25)
+**Commit Message**: fix(db): allow reinserting a primary key after delete_by_filter (#1041)
 
-**File**: `.gitleaks.toml` (added, +14/-0)
+Co-authored-by: starryzac <[REDACTED_EMAIL]>
+
+**File**: `src/db/index/segment/segment.cc` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,14 @@
-+# Keep these rules in sync with the inline config in .github/workflows/gitleaks.yml.
-+[extend]
-+useDefault = true
-+
-+[[rules]]
-+id = "aliyun-access-key-secret"
-+description = "Alibaba Cloud AccessKey Secret in an assignment"
-+regex = '''(?i)\b(?:alibaba_cloud_access_key_secret|aliyun_access_key_secret|access[_-]?key[_-]?secret)["']?[ \t]*[:=][ \t]*["']?([a-z0-9]{30})\b'''
-+secretGroup = 1
-+
-+[[rules]]
-+id = "bailian-api-key"
-+description = "Bailian workspace, subscription, or legacy-style API key"
-+regex = '''\bsk-(?:(?:ws|sp)-[A-Za-z0-9._-]{16,}|[A-Za-z0-9]{20,})'''
+@@ -1214,7 +1214,9 @@ Status SegmentImpl::insert(Doc &doc) {
+   uint64_t existing_id;
+   auto s = id_map_->get(doc.pk_ref(), &existing_id);
+   CHECK_RETURN_STATUS(s);
+-  if (existing_id != INVALID_DOC_ID) {
++  // Deleting by filter leaves the primary key mapped to a deleted document.
++  if (existing_id != INVALID_DOC_ID &&
++      !delete_store_->is_deleted(existing_id)) {
+     return Status::AlreadyExists("doc with id '", doc.pk_ref(),
+                                  "' already exists");
+   }
 ```
 
-**File**: `.pre-commit-config.yaml` (modified, +1/-0)
+**File**: `tests/db/collection_test.cc` (modified, +20/-0)
 ```diff
-@@ -33,6 +33,7 @@ repos:
-       - id: gitleaks
-         name: Detect hardcoded secrets (gitleaks)
-         description: Scans staged files for secrets using gitleaks rules
-+        args: [--config=.gitleaks.toml, --ignore-gitleaks-allow]
+@@ -2165,6 +2165,26 @@ TEST_F(CollectionTest, Feature_Delete_Repeated) {
+   func(100);
+ }
  
- 
-   - repo: https://github.com/compilerla/conventional-pre-commit
++TEST_F(CollectionTest, DeleteByFilterAllowsReinsertingDeletedKey) {
++  ASSERT_NO_FATAL_FAILURE(create(make_schema()));
++  std::vector<Doc> initial{make_doc("target", 1), make_doc("other", 2)};
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(initial), 2));
++  auto status = collection_->delete_by_filter("value = 1");
++  ASSERT_TRUE(status.ok()) << status.message();
++
++  std::vector<Doc> batch{make_doc("target", 3), make_doc("other", 4)};
++  auto result = collection_->insert(batch);
++  ASSERT_TRUE(result.has_value()) << result.error().message();
++  ASSERT_EQ(result->size(), 2u);
++  EXPECT_TRUE((*result)[0].ok()) << (*result)[0].message();
++  EXPECT_EQ((*result)[1].code(), StatusCode::ALREADY_EXISTS);
++
++  ASSERT_NO_FATAL_FAILURE(reopen());
++  EXPECT_EQ(collection_->stats().value().doc_count, 2u);
++  ASSERT_NO_FATAL_FAILURE(expect_value("target", 3));
++  ASSERT_NO_FATAL_FAILURE(expect_value("other", 2));
++}
++
+ TEST_F(CollectionTest, Feature_DeleteByFilter_General) {
+   auto func = [&](bool enable_mmap, int doc_count) {
+     auto schema = TestHelper::CreateNormalSchema();
 ```
 
 ---
 
-### Incident Patch 2: `a7d22f28` (2026-12-23)
-**Commit Message**: fix(fts): avoid allocating hash buckets when opening read-only segments (#1003)
+### Incident Patch 2: `b3e028f7` (2026-12-25)
+**Commit Message**: fix(db): reject overlapping optimize calls on the same collection (#1026)
 
-**File**: `src/db/common/rocksdb_context.cc` (modified, +15/-8)
+**File**: `python/zvec/model/collection.py` (modified, +2/-0)
 ```diff
-@@ -52,7 +52,7 @@ Status RocksdbContext::create(Args args) {
-   }
+@@ -242,6 +242,8 @@ def optimize(self, option: OptimizeOption = OptimizeOption()) -> None:
+                 Defaults to ``OptimizeOption()``.
  
-   create_opts_.create_if_missing = true;
--  prepare_options(std::move(args.merge_op));
-+  prepare_options(std::move(args.merge_op), /*read_only=*/false);
- 
-   rocksdb::DB *db;
-   rocksdb::Status s = rocksdb::DB::Open(create_opts_, args.db_path, &db);
-@@ -158,7 +158,7 @@ Status RocksdbContext::open(Args args, bool read_only) {
-   }
- 
-   create_opts_.create_if_missing = false;
--  prepare_options(std::move(args.merge_op));
-+  prepare_options(std::move(args.merge_op), read_only);
- 
-   rocksdb::Status s;
-   std::vector<std::string> existing_cf_names{};
-@@ -273,7 +273,7 @@ Status RocksdbContext::validate_and_set_db_path(const std::string &db_path,
- 
- 
- void RocksdbContext::prepare_options(
--    std::shared_ptr<rocksdb::MergeOperator> merge_op) {
-+    std::shared_ptr<rocksdb::MergeOperator> merge_op, bool read_only) {
-   // Increase parallelism with default thread count (typically 16)
-   create_opts_.IncreaseParallelism();
- 
-@@ -329,11 +329,18 @@ void RocksdbContext::prepare_options(
-   // Hash skip list memtable for prefix-based lookups
-   if (enable_hash_skiplist_) {
-     create_opts_.prefix_extractor.reset(rocksdb::NewCappedPrefixTransform(8));
--    create_opts_.memtable_factory.reset(rocksdb::NewHashSkipListRepFactory(
--        1000000,  // bucket_count
--        4,        // skiplist_height
--        4         // skiplist_branching_factor
--        ));
-+    if (read_only) {
-+      // RocksDB creates a memtable even on read-only opens. Avoid allocating
-+      // a million hash buckets per column family while keeping prefix lookups.
-+      create_opts_.memtable_factory =
-+          std::make_shared<rocksdb::SkipListFactory>();
-+    } else {
-+      create_opts_.memtable_factory.reset(rocksdb::NewHashSkipListRepFactory(
-+          1000000,  // bucket_count
-+          4,        // skiplist_height
-+          4         // skiplist_branching_factor
-+          ));
-+    }
-     create_opts_.allow_concurrent_memtable_write = false;
-     read_opts_.total_order_seek = true;
-   }
+         Raises:
++            RuntimeError: Another optimize on this collection is waiting,
++                running or cleaning up. The overlapping call fails immediately.
+             InterruptedError: A cancellation request was accepted and cleanup
+                 has finished. The collection can be queried or optimized again.
+         """
 ```
 
-**File**: `src/db/common/rocksdb_context.h` (modified, +2/-1)
+**File**: `src/db/collection.cc` (modified, +11/-0)
 ```diff
-@@ -141,7 +141,8 @@ struct RocksdbContext {
-   Status validate_and_set_db_path(const std::string &db_path,
-                                   bool should_exist);
+@@ -376,6 +376,9 @@ class CollectionImpl : public Collection {
+   // acquire maintenance_mtx_ after any of the others.
+   mutable std::shared_mutex maintenance_mtx_;
  
--  void prepare_options(std::shared_ptr<rocksdb::MergeOperator> merge_op);
-+  void prepare_options(std::shared_ptr<rocksdb::MergeOperator> merge_op,
-+                       bool read_only);
++  // Includes time waiting for maintenance and unwinding after cancellation.
++  std::atomic<bool> optimize_in_progress_{false};
++
+   // Only the optimize holding maintenance_mtx_ can arm this flag (false).
+   // The cancelling thread and the publishing thread both disarm it (true).
+   static_assert(std::atomic<bool>::is_always_lock_free);
+@@ -1019,6 +1022,14 @@ std::vector<SegmentTask::Ptr> CollectionImpl::build_drop_scalar_index_task(
+ Status CollectionImpl::optimize(const OptimizeOptions &options) {
+   CHECK_COLLECTION_READONLY_RETURN_STATUS;
  
-   Status flush_unlocked();
- 
-```
-
-**File**: `tests/db/fts_query_test.cc` (modified, +42/-0)
-```diff
-@@ -121,6 +121,48 @@ TEST_F(FtsQueryTest, BasicFtsQuery) {
-   ASSERT_LE(results.size(), 3u);
- }
- 
-+TEST_F(FtsQueryTest, ReadOnlyReopenPreservesPhraseMatches) {
-+  auto schema = CreateFtsSchema();
-+  schema->get_field("title")->set_index_params(FtsIndexParams{});
-+  CollectionOptions options;
-+  auto created = Collection::CreateAndOpen(kTestPath, *schema, options);
-+  ASSERT_TRUE(created.has_value()) << created.error().message();
-+  auto col = std::move(created.value());
-+  std::vector<Doc> docs{MakeDoc(0, "hello world", "world hello"),
-+                        MakeDoc(1, "world hello", "hello world"),
-+                        MakeDoc(2, "hello world", "hello world")};
-+  auto inserted = col->insert(docs);
-+  ASSERT_TRUE(inserted.has_value()) << inserted.error().message();
-+  ASSERT_EQ(inserted->size(), docs.size());
-+  for (const auto &status : inserted.value()) {
-+    ASSERT_TRUE(status.ok()) << status.message();
++  // Reject duplicates before queuing behind DDL or another maintenance call.
++  if (optimize_in_progress_.exchange(true, std::memory_order_relaxed)) {
++    return Status::FailedPrecondition(
++        "optimize is already in progress on this collection");
 +  }
-+  ASSERT_TRUE(col->flush().ok());
-+  auto deleted = col->delete_({"pk_2"});
-+  ASSERT_TRUE(deleted.has_value()) << deleted.error().message();
-+  ASSERT_EQ(deleted->size(), 1u);
-+  ASSERT_TRUE(deleted->front().ok());
-+  ASSERT_TRUE(col->close().ok());
++  AILEGO_DEFER(
++      [&]() { optimize_in_progress_.store(false, std::memory_order_relaxed); });
 +
-+  options.read_only_ = true;
-+  auto reopened = Collection::Open(kTestPath, options);
-+  ASSERT_TRUE(reopened.has_value()) << reopened.error().message();
-+  auto check_phrase = [&](const std::string &field, const std::string &pk) {
-+    SearchQuery query;
-+    query.target_.field_name_ = field;
-+    query.topk_ = 10;
-+    FtsClause clause;
-+    clause.query_string_ = R"("hello world")";
-+    query.target_.clause_ = clause;
-+    auto hits = reopened.value()->query(query);
-+    ASSERT_TRUE(hits.has_value()) << hits.error().message();
-+    ASSERT_EQ(hits->size(), 1u);
-+    EXPECT_EQ(hits->front()->pk(), pk);
-+  };
-+  check_phrase("title", "pk_0");
-+  check_phrase("content", "pk_1");
-+}
-+
- TEST_F(FtsQueryTest, NGramTokenizerEndToEnd) {
-   auto schema = CreateNGramFtsSchema();
-   CollectionOptions options;
+   // Serialize against other maintenance operations for the whole optimize.
+   std::lock_guard maintenance_lock(maintenance_mtx_);
+ 
 ```
 
-**File**: `tests/db/index/common/rocksdb_context_test.cc` (modified, +32/-0)
+**File**: `src/include/zvec/c_api.h` (modified, +3/-1)
 ```diff
-@@ -19,6 +19,8 @@
- #include <string>
- #include <vector>
- #include <gtest/gtest.h>
-+#include <rocksdb/memtablerep.h>
-+#include <rocksdb/slice_transform.h>
- #include <zvec/ailego/logger/logger.h>
- #include "db/common/constants.h"
- #include "db/index/common/id_map.h"
-@@ -167,6 +169,36 @@ TEST_F(RocksdbContextTest, CreateKeepsHandleOrder) {
-   }
- }
+@@ -3617,7 +3617,9 @@ ZVEC_EXPORT zvec_error_code_t ZVEC_CALL zvec_collection_drop_index(
+ /**
+  * @brief Optimize collection (rebuild indexes, merge segments, etc.)
+  * @param collection Collection handle
+- * @return ZVEC_OK on success, ZVEC_ERROR_CANCELLED after an accepted
++ * @return ZVEC_OK on success, ZVEC_ERROR_FAILED_PRECONDITION immediately if
++ *         another optimize on this handle is waiting, running or cleaning up,
++ *         ZVEC_ERROR_CANCELLED after an accepted
+  *         cancellation has finished cleaning up, or another error code.
+  */
+ ZVEC_EXPORT zvec_error_code_t ZVEC_CALL
+```
+
+**File**: `src/include/zvec/db/collection.h` (modified, +3/-0)
+```diff
+@@ -79,6 +79,9 @@ class ZVEC_API Collection {
  
-+TEST_F(RocksdbContextTest, HashSkipListOnlyForWritableOpens) {
-+  RocksdbContext ctx;
-+  RocksdbContext::Args args;
-+  args.db_path = path("hash_skiplist");
-+  args.column_names = {"text"};
-+  args.enable_hash_skiplist = true;
-+  ASSERT_TRUE(ctx.create(args).ok());
-+  ASSERT_TRUE(ctx.close().ok());
-+
-+  // FTS discovers all column families on reopen, including the default one.
-+  args.column_names.clear();
-+  for (bool read_only : {false, true, false}) {
-+    SCOPED_TRACE(read_only);
-+    ASSERT_TRUE(ctx.open(args, read_only).ok());
-+    ASSERT_EQ(ctx.cf_handles_.size(), 2u);
-+    EXPECT_TRUE(ctx.read_opts_.total_order_seek);
-+    for (auto *cf : ctx.cf_handles_) {
-+      SCOPED_TRACE(cf->GetName());
-+      const auto opts = ctx.db_->GetOptions(cf);
-+      EXPECT_STREQ(opts.memtable_factory->Name(),
-+                   read_only ? rocksdb::SkipListFactory::kClassName()
-+                             : "HashSkipListRepFactory");
-+      ASSERT_NE(opts.prefix_extractor, nullptr);
-+      EXPECT_EQ(opts.prefix_extractor->Transform("123456789").ToString(),
-+                "12345678");
-+    }
-+    ASSERT_TRUE(ctx.close().ok());
-+  }
-+}
-+
- TEST_F(RocksdbContextTest, CreateFailureLeavesNoOpenHandles) {
-   // The second "a" fails inside family creation, after "a" and "b" exist.
-   RocksdbContext ctx;
+   virtual Status drop_index(const std::string &column_name) = 0;
+ 
++  // An overlapping optimize on this collection immediately returns
++  // FAILED_PRECONDITION, even while the first call waits for maintenance
++  // or cleans up after cancellation.
+   virtual Status optimize(const OptimizeOptions &options = OptimizeOptions{
+                               0}) = 0;
+ 
+```
+
+**File**: `tests/db/collection_test.cc` (modified, +5/-0)
+```diff
+@@ -3513,6 +3513,11 @@ TEST_F(CollectionTest, Feature_Optimize_Cancel) {
+                 std::future_status::ready)
+           << "optimize finished without staging an index";
+     }
++    // A duplicate must return before we cancel the original build. It must
++    // neither queue a replacement build nor disarm cancellation.
++    auto duplicate = collection_->optimize();
++    ASSERT_EQ(duplicate.code(), StatusCode::FAILED_PRECONDITION);
++    EXPECT_NE(duplicate.message().find("already in progress"), std::string::npos);
+     ASSERT_NO_FATAL_FAILURE(check_search());
+     if (merge) {
+       ASSERT_NO_FATAL_FAILURE(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1041** (2026-12-25): fix(db): allow reinserting a primary key after delete_by_filter (@starryzac)
 - **PR #1033** (2026-12-23): fix: align pre-commit secret scanning with CI (@feihongxu0824)
 - **PR #1032** (2026-12-23): ci: scan pull request commits for secrets (@feihongxu0824)
+- **PR #1026** (2026-12-25): fix(db): reject overlapping optimize calls on the same collection (@JalinWang)
 - **PR #1025** (2026-12-22): ci: run code quality checks on Ubuntu ARM64 (@egolearner)
-- **PR #1023** (2026-12-22): ci: enforce read-only PR caches, balance limits, and run nightly three-wave warmup (@egolearner)
-- **PR #1022** (2026-12-22): test(core): stabilize Flat streamer OOM checks during eviction (@iaojnh)
-- **PR #1021** (closed): fix(db): handle allocation failures during segment switches and nested index builds (@iaojnh)
+- **PR #1024** (2026-12-24): ci: prefer code owners other than the PR author (@egolearner)
 
 ---
 
@@ -1349,44 +1281,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. align pre-commit secret scanning with CI
+## X. db): allow reinserting a primary key after delete_by_filter
 
 **RULE**:
-When implementing operations in `.gitleaks.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/db/index/segment/segment.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e134b7a9`: align pre-commit secret scanning with CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f18a6538`: db): allow reinserting a primary key after delete_by_filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitleaks.toml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/segment/segment.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# Keep these rules in sync with the inline config in .github/workflows/gitleaks.yml.
-[extend]
-useDefault = true
-
-[[rules]]
-id = "aliyun-access-key-secret"
-description = "Alibaba Cloud AccessKey Secret in an assignment"
-regex = '''(?i)\b(?:alibaba_cloud_access_key_secret|aliyun_access_key_secret|access[_-]?key[_-]?secret)["']?[ \t]*[:=][ \t]*["']?([a-z0-9]{30})\b'''
-secretGroup = 1
-
-[[rules]]
-id = "bailian-api-key"
-description = "Bailian workspace, subscription, or legacy-style API key"
-regex = '''\bsk-(?:(?:ws|sp)-[A-Za-z0-9._-]{16,}|[A-Za-z0-9]{20,})'''
+  // Deleting by filter leaves the primary key mapped to a deleted document.
+  if (existing_id != INVALID_DOC_ID &&
+      !delete_store_->is_deleted(existing_id)) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  if (existing_id != INVALID_DOC_ID) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e134b7a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f18a6538` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
