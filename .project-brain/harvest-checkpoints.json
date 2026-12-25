@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T22:57:12.576Z",
+  "last_updated": "2026-12-25T23:20:40.354Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2931,14 +2931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crawlcove-robots-txt-tester",
-      "content_hash": "0ab1f2cfcad632fcd5c264693b72eba347dbbc027544a0e14b17ef0fb59f9882",
-      "verified_at": "2026-12-02T20:57:22.613Z",
+      "content_hash": "340cf9cdf5a928b5e3a32f4c60f419465c017b6e7efabf96a88a94d87803172b",
+      "verified_at": "2026-12-25T23:20:33.356Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T20:57:22.613Z"
+      "last_updated": "2026-12-25T23:20:33.356Z"
     },
     "CrawlCove/hreflang-checker": {
       "repository": "CrawlCove/hreflang-checker",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "8f1db37637501e497bf66c3f619d3fb495753d1800a8a680e7984e9ffb05c973",
-      "verified_at": "2026-12-24T00:24:54.302Z",
+      "content_hash": "16b33f44e5612e5859bd79158178eac9b0c50a8e3eb059302ef6b0adee9c0679",
+      "verified_at": "2026-12-25T23:20:31.795Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T00:24:54.302Z"
+      "last_updated": "2026-12-25T23:20:31.795Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "26de0df1fbfa52b3b2d6a94ecf8a95f0ca667c03c9f409dbf5b356a4654cb649",
-      "verified_at": "2026-12-23T04:35:51.917Z",
+      "content_hash": "cc0699d86405543d713be9ade5cdf6b64e32b639033a212579889d1a1c9cfd1d",
+      "verified_at": "2026-12-25T23:20:40.354Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T04:35:51.917Z"
+      "last_updated": "2026-12-25T23:20:40.354Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",

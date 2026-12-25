@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T23:09:02.866Z",
+  "last_updated": "2026-12-25T23:20:51.183Z",
   "directives": [
     {
       "id": "CD-001",
@@ -22273,14 +22273,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-76GG",
+      "id": "CD-68Z2",
       "directive_title": "go.mod: bump 5 modules",
       "source_repo": "tailscale-tailscale-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-76GG-go-mod-bump-5-modules.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-68Z2-go-mod-bump-5-modules.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-17",
+      "date_staged": "2026-12-25",
       "domain_letter": "G"
     },
     {
@@ -191345,6 +191345,55 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4794E6-index-skip-password-protected-pdfs-and-u.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-64MH",
+      "directive_title": "build(deps): bump indoc and tracing-subscriber",
+      "source_repo": "ratatui-ratatui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-64MH-build-deps-bump-indoc-and-tracing-subscriber.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-66U1",
+      "directive_title": "1.0.4: read addresses with quotes, brackets or slips, and localhost over http",
+      "source_repo": "crawlcove-crawlcove-robots-txt-tester-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-66U1-1-0-4-read-addresses-with-quotes-brackets-or-slips-and-localhost-over-http.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-6514E3",
+      "directive_title": "build(deps): bump indoc and tracing-subscriber",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ratatui-ratatui",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6514E3-build-deps-bump-indoc-and-tracing-subscr.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-774154",
+      "directive_title": "1.0.4: read addresses with quotes, brackets or slips, and localhost over http",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crawlcove-crawlcove-robots-txt-tester",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-774154-1-0-4-read-addresses-with-quotes-bracket.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-7E35AF",
+      "directive_title": "go.mod: bump 5 modules",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7E35AF-go-mod-bump-5-modules.md",
       "staged_date": "2026-12-25"
     }
   ]

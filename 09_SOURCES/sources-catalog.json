@@ -1863,10 +1863,10 @@
     "repository": "CrawlCove/robots-txt-tester",
     "platform": "github",
     "sourceUrl": "https://github.com/CrawlCove/crawlcove-robots-txt-tester",
-    "sourceVersion": "01567811",
+    "sourceVersion": "90885563",
     "license": "MIT",
-    "contentHash": "0ab1f2cfcad632fcd5c264693b72eba347dbbc027544a0e14b17ef0fb59f9882",
-    "lastHarvestedAt": "2026-12-02T20:57:22.604Z",
+    "contentHash": "340cf9cdf5a928b5e3a32f4c60f419465c017b6e7efabf96a88a94d87803172b",
+    "lastHarvestedAt": "2026-12-25T23:20:33.190Z",
     "learningId": "learn-github-crawlcove-robots-txt-tester"
   },
   "crawlcove-crawlcove-hreflang-checker": {
@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "ad88481b",
+    "sourceVersion": "6b524c0c",
     "license": "MIT",
-    "contentHash": "8f1db37637501e497bf66c3f619d3fb495753d1800a8a680e7984e9ffb05c973",
-    "lastHarvestedAt": "2026-12-24T00:24:54.289Z",
+    "contentHash": "16b33f44e5612e5859bd79158178eac9b0c50a8e3eb059302ef6b0adee9c0679",
+    "lastHarvestedAt": "2026-12-25T23:20:31.787Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "71dd0c84",
+    "sourceVersion": "b3c6c817",
     "license": "BSD-3-Clause",
-    "contentHash": "26de0df1fbfa52b3b2d6a94ecf8a95f0ca667c03c9f409dbf5b356a4654cb649",
-    "lastHarvestedAt": "2026-12-23T04:35:51.908Z",
+    "contentHash": "cc0699d86405543d713be9ade5cdf6b64e32b639033a212579889d1a1c9cfd1d",
+    "lastHarvestedAt": "2026-12-25T23:20:40.346Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {

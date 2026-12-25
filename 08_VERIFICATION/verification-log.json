@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-0IMF",
-    "timestamp": "2026-12-23T17:09:08.295Z",
-    "repository": "appwrite/appwrite",
-    "learningId": "learn-github-appwrite-appwrite",
-    "contentHash": "9ba1ecb5600927cf6ae40e4b71caa7b399257360247ea9063351cdab52a19ac1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-0PPM",
-    "timestamp": "2026-12-23T17:09:17.482Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "0e77d4c891d3ebc326601c7999bb52a777e31b0b57bf2837fa21f54690c7b5c1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-N5UT",
-    "timestamp": "2026-12-23T17:26:44.837Z",
-    "repository": "BAAI/bge-small-en-v1.5",
-    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
-    "contentHash": "e532a46dd7facb1fcb9e2508b0790329075529366b3a50cd6ae88c672a0881fa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-NAYY",
     "timestamp": "2026-12-23T17:26:51.466Z",
     "repository": "laurent22/joplin",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "bb24f881b5b54436ac87f5bc210808d29267d8da21798891e00ac97a9fe146b0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-5U06",
+    "timestamp": "2026-12-25T23:20:31.782Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "16b33f44e5612e5859bd79158178eac9b0c50a8e3eb059302ef6b0adee9c0679",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-5V34",
+    "timestamp": "2026-12-25T23:20:33.184Z",
+    "repository": "CrawlCove/robots-txt-tester",
+    "learningId": "learn-github-crawlcove-robots-txt-tester",
+    "contentHash": "340cf9cdf5a928b5e3a32f4c60f419465c017b6e7efabf96a88a94d87803172b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-60LX",
+    "timestamp": "2026-12-25T23:20:40.341Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "cc0699d86405543d713be9ade5cdf6b64e32b639033a212579889d1a1c9cfd1d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

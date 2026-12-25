@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T23:09:03.234Z",
+  "last_updated": "2026-12-25T23:20:51.518Z",
   "total_records": 4808,
   "domains": {
     "A": {
@@ -10695,8 +10695,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "48649e598d8761df4e7c01fa753c214be454afca5c65d148624aa9b2937e74fe",
-      "created_at": "2026-12-22T21:38:37.308Z"
+      "content_hash": "ad29ab7c3507f56cfa9f516bf9b184072d5a5ac83cab6c0854460e3f51921215",
+      "created_at": "2026-12-25T23:20:41.086Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -15722,8 +15722,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "54f23fea56e649aa4f1b9eeafa112719bb5877a9642beb23e1f5c3995fe79b72",
-      "created_at": "2026-12-22T21:38:48.930Z"
+      "content_hash": "2461deff2d2c2367eb9f66833d7ed93fbed9440905a9d4a50907d27df6348581",
+      "created_at": "2026-12-25T23:20:51.518Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -26040,8 +26040,8 @@
       "title": "Search & Distribution Intelligence: CrawlCove/robots-txt-tester Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-robots-txt-tester-search-distribution-intelligence-crawlcove.md",
       "repository": "CrawlCove/robots-txt-tester",
-      "content_hash": "51c0b1bf7a049c6004d0a17c3b2150aae15edd450d09d63e0bd8ca6f710f394b",
-      "created_at": "2026-12-02T20:57:23.138Z"
+      "content_hash": "c9ce6dee2f549ca8e3dfee5711feed7e559c2d7f1b2918add2edac366dc1fd8b",
+      "created_at": "2026-12-25T23:20:34.176Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlcove-crawlcove-robots-txt-tester-learnings": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlcove-crawlcove-robots-txt-tester-learnings",
@@ -26049,8 +26049,8 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-robots-txt-tester-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-robots-txt-tester-learnings-search-distribution-intelligence.md",
       "repository": "crawlcove-crawlcove-robots-txt-tester-learnings",
-      "content_hash": "a3a5402941407e4bc96540d50b4ea415b550d166b5e81782cbe912f9ab0b8add",
-      "created_at": "2026-12-02T20:57:38.067Z"
+      "content_hash": "56114ce7b4490ce7439dfe7f1605ccd9bc858d42babe8718f49ecfa74787ae64",
+      "created_at": "2026-12-25T23:20:48.796Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baidu-ernie-5-5-flash-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baidu-ernie-5-5-flash-base-core-invariants",
@@ -27792,8 +27792,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "fb786c992fa546fb4c8c6e67750015c1b34d2ed3865ceb8719e90ac5e6d9d478",
-      "created_at": "2026-12-24T00:24:55.095Z"
+      "content_hash": "98179ac252b32a2cfe74fec5e4344eef9dbee27e74b4bffa2e6ea24c4fad4f4e",
+      "created_at": "2026-12-25T23:20:32.635Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -27801,8 +27801,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "bc34b7b24d65c8ac30a77ab151c5f3690cf4adcd41f6f0bd487982829ef2e42d",
-      "created_at": "2026-12-24T00:25:11.647Z"
+      "content_hash": "ba1073ffcff4e2c9a131d96f5ce553de2dedcfb744462338ac927fd75ef6a040",
+      "created_at": "2026-12-25T23:20:45.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",

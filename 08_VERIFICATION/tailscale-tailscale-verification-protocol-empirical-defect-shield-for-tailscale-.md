@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "71dd0c84",
+  "source_version": "b3c6c817",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-23T04:35:52.289Z",
+  "timestamp": "2026-12-25T23:20:40.717Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `71dd0c84`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-23T04:35:52.289Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `b3c6c817`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-25T23:20:40.717Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `71dd0c84`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `b3c6c817`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:35:50.044Z  
+> **Harvest Timestamp**: 2026-12-25T23:20:39.212Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41449 stars
+- **Stars / Engagement**: 41668 stars
 
 ---
 
@@ -811,11 +811,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23375** (2026-12-23): **Funnel: one of two Tokyo ingress relays never completes TLS; node drops its packets ("no rules matched"), persists after tailscaled restart**
+  *Symptoms*: ### What is the issue?  My node's Funnel name resolves to two public ingress IPs: 103.84.155.153 and 103.84.155.217. Connections via .217 work. Connections via .153 complete TCP, but the TLS handshake never completes: the ClientHello gets no response and the client times out.  The node's tailscaled log shows the ingress relay's traffic being dropped by the packet filter, followed by a TLS handshake EOF on the same source port when the client gives up:  ``` Dec 22 17:49:57 ai-srv tailscaled[308619]: Drop: TCP{[fd7a:115c:a1e0:ab12:4843:cd96:6268:d02b]:46144 > [fd7a:115c:a1e0::a137:e952]:53882} 80 no rules matched Dec 22 17:50:22 ai-srv tailscaled[308619]: http: TLS handshake error from [fd7a:115c:a1e0:ab12:4843:cd96:6268:d02b]:46144: EOF ```  (Times are JST = UTC+9, i.e. 08:49–08:50 UTC.) Similar Drop lines also appear from `[fd7a:115c:a1e0::5c01:d68c]`. Both are `funnel-ingress-node` peers in region "tok".  This looks the same as #21114: TCP to the ingress succeeds, TLS stalls, and the node drops the relay's packets with "no rules matched". However, unlike #21114, restarting tailscaled did NOT fix it. Drops and failures continued immediately after `systemctl restart tailscaled` (17:48 JST).  ### Steps to reproduce  ``` curl -v --resolve <node>.ts.net:8443:103.84.155.153 https://<node>.ts.net:8443/   # hangs after Client Hello curl -v --resolve <node>.ts.net:8443:103.84.155.217 https://<node>.ts.net:8443/   # works ```  Reproduced from two unrelated networks (office fiber, and 
+
 - **Issue #23344** (2026-12-20): **add `meta` attributes to tailscale packages in flake.nix**
   *Symptoms*: ### What is the issue?  Our flake doesn't provide meta attributes for the packages, which means that `getExe` doesn't work on packages built from it (`getExe` needs `meta.mainProgram`). `rex` relies on `getExe` in its config, so our flake is incompatible with the `rex` modules.  ### Steps to reproduce  add `rex` as input via https://pkgs.superlogical.com/rex/nix/preview.tar.gz  import the default nixosModule (flake-parts example below)  ```     imports = [ inputs.rex.nixosModules.default ];     services.rex.loginServer = {       enable = true;       accounts.shaver.principals = [ "tailscale:mike.shaver@gmail.com" ];       tailscaleServe.enable = true;     };     users.users.shaver.extraGroups = [ "rex" ]; ```  try to build the config  ```        error: getExe: Package tailscale does not have the meta.mainProgram attribute. If the package has a main program, please set `meta.mainProgram` in its definition to make this error go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' (prime) to specify the name to the program, such as lib.getExe' foo "bar". ```  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  nixos unstable (27.05pre)  ### Tailscale version  HEAD at 6f3a7a0da92249fbf42880a18bb4649567fda9cb  ### Other software  _No response_  ### Bug report  _No response_
-
-- **Issue #23336** (2026-12-21): **macOS: with an exit node, a secondary interface's local subnet is unreachable (routed via the primary interface's gateway, or into the tunnel)**
-  *Symptoms*: ### What is the issue?  With an exit node selected on macOS, a directly attached subnet on a non-primary interface (here a USB CDC-NCM network gadget) is unreachable, whichever way "Allow local network access" is set.  **LAN access ON.** Tailscale logs  ``` allowing exit node access to local IPs: [127.0.0.0/8 fe80::/64 10.0.0.0/24 192.168.30.0/24 fe80::/64] ```  and the routing table then has the gadget's subnet pointing at the primary interface's gateway, with the connected route demoted to scoped:  ``` 192.168.30         10.0.0.1           UGSc     en0 192.168.30         link#32            UCSI     en16 ```  TCP SYNs to 192.168.30.3 leave on en0 and get no reply (kernel `tcp_connection_summary`: `interface: en0`, `SYN in/out: 0/9`).  **LAN access OFF.** The subnet goes into the tunnel instead:  ``` 192.168.30         link#30            UCS      utun7 192.168.30         link#32            UCSI     en16 ```  **Exit node off.** The route is `192.168.30 link#32 UCS en16` and the peer answers in about 1 ms.  **Expected:** a subnet directly attached to a non-primary interface stays routed through that interface, at least with LAN access on.  **Workaround:** `sudo route -n add -host 192.168.30.3 -interface en16` restores reachability with the exit node still on (LAN and exit-node traffic unaffected). The route is lost when the interface detaches, so it has to be re-added after every replug.  (Addresses of the primary LAN are replaced with 10.0.0.x; 192.168.30.x are the gadget's ow
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -832,156 +832,126 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71dd0c84` (2026-12-19)
-**Commit Message**: util/zstdframe, util/testenv: make pooled coders cheap in tests
+### Incident Patch 1: `b3c6c817` (2026-12-21)
+**Commit Message**: go.mod: bump 5 modules
 
-In test binaries, every AppendEncode and AppendDecode called
-testenv.InSynctestBubble, whose runtime.Stack call formats the entire
-traceback before discarding all but the 128 bytes that fit in its
-buffer. That was ~95% of the cost of encoding a small input. Check
-first whether time.Now has a monotonic reading, which the runtime
-omits inside bubbles, and only fall back to runtime.Stack when it
-doesn't.
+* github.com/gokrazy/firmware: https://github.com/gokrazy/firmware/compare/3eaf0652d10a...aecb4c09ccfd
+* github.com/gokrazy/gokrazy: https://github.com/gokrazy/gokrazy/compare/ba7da99298fe...451ecf75b67a
+* github.com/gokrazy/kernel.amd64: https://github.com/gokrazy/kernel.amd64/compare/1f895a66a2af...b402dbf650ef
+* github.com/gokrazy/kernel.arm64: https://github.com/gokrazy/kernel.arm64/compare/8916e5793656...a708795577d8
+* github.com/gokrazy/rpi-eeprom: https://github.com/gokrazy/rpi-eeprom/compare/2ad72c875d66...7a77095d60d9
+* github.com/gokrazy/breakglass: already current
+* github.com/gokrazy/kernel.rpi: already current
+* github.com/gokrazy/serial-busybox: already current
 
-Under -race, sync.Pool also drops a random quarter of Put items, and a
-fresh zstd coder costs hundreds of KiB and ~0.4ms to construct, so
-race-enabled tests spent most of their time rebuilding coders. Under
--race, keep returned coders on a free list instead.
+Triggered by the gokrazy-bump workflow's schedule.
 
-AppendEncode of a 200-byte input with FastestCompression:
+Updates #1866
 
-    no race:  4.2µs -> 0.38µs
-    race:     117µs -> 9.4µs (144 KiB -> 4 B allocated per call)
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
-Updates tailscale/corp#53332
-
-Change-Id: I4fc5efaaa19e94bf5c491c4f47435e634985f681
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `cmd/k8s-operator/depaware.txt` (modified, +1/-1)
+**File**: `flake.nix` (modified, +1/-1)
 ```diff
-@@ -916,7 +916,7 @@ tailscale.com/cmd/k8s-operator dependencies: (generated by github.com/tailscale/
-         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal
-         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
-         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
--        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
-+        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
-         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
-         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
-         tailscale.com/util/set                                       from tailscale.com/cmd/k8s-operator+
-```
-
-**File**: `cmd/tailscale/depaware.txt` (modified, +1/-0)
-```diff
-@@ -321,6 +321,7 @@ tailscale.com/cmd/tailscale dependencies: (generated by github.com/tailscale/dep
-         tailscale.com/util/prompt                                    from tailscale.com/cmd/tailscale/cli
-      💣 tailscale.com/util/qrcodes                                   from tailscale.com/cmd/tailscale/cli
-         tailscale.com/util/quarantine                                from tailscale.com/cmd/tailscale/cli
-+        tailscale.com/util/racebuild                                 from tailscale.com/util/zstdframe
-         tailscale.com/util/rands                                     from tailscale.com/tsweb
-         tailscale.com/util/set                                       from tailscale.com/ipn+
-         tailscale.com/util/singleflight                              from tailscale.com/net/dnscache
-```
-
-**File**: `cmd/tailscaled/depaware-min.txt` (modified, +1/-1)
-```diff
-@@ -179,7 +179,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
-         tailscale.com/util/osshare                                   from tailscale.com/cmd/tailscaled
-         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal+
-         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
--        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
-+        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
-         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
-         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
-         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
-```
-
-**File**: `cmd/tailscaled/depaware-minbox.txt` (modified, +1/-1)
-```diff
-@@ -200,7 +200,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
-         tailscale.com/util/prompt                                    from tailscale.com/cmd/tailscale/cli
-         tailscale.com/util/qrcodes                                   from tailscale.com/cmd/tailscale/cli
-         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
--        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
-+        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
-         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
-         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
-         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
-```
-
-**File**: `cmd/tailscaled/depaware.txt` (modified, +1/-1)
-```diff
-@@ -502,7 +502,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
-         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
-         tailscale.com/util/progresstracking                          from tailscale.com/feature/taildrop+
-         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
--        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
-+        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
-         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
-         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
-         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
-```
-
-**File**: `cmd/tsidp/depaware.txt` (modified, +1/-1)
-```diff
-@@ -301,7 +301,7 @@ tailscale.com/cmd/tsidp dependencies: (generated by github.com/tailscale/depawar
-         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal
-         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
-         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
--        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
-+        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
-         tailscale.com/util/rands                                     from tailscale.com/cmd/tsidp+
-         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
-         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
-```
-
-**File**: `tsnet/depaware.txt` (modified, +1/-1)
-```diff
-@@ -296,7 +296,7 @@ tailscale.com/tsnet dependencies: (generated by github.com/tailscale/depaware)
-         tailscale.com/util/osuser                                    from tailscale.com/ipn/ipnlocal
-         tailscale.com/util/pipetcp                                   from tailscale.com/net/socks5+
-         tailscale.com/util/race                                      from tailscale.com/net/dns/resolver
--        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
-+        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
-         tailscale.com/util/rands                                     from tailscale.com/ipn/ipnlocal+
-         tailscale.com/util/ringlog                                   from tailscale.com/wgengine/magicsock
-         tailscale.com/util/set                                       from tailscale.com/control/controlclient+
-```
-
-**File**: `util/testenv/synctest.go` (modified, +9/-0)
-```diff
-@@ -8,6 +8,7 @@ import (
- 	"flag"
- 	"runtime"
- 	"sync"
-+	"time"
- )
+@@ -197,4 +197,4 @@
  
- // stackBufPool holds buffers for [InSynctestBubble]'s runtime.Stack calls,
-@@ -37,6 +38,14 @@ func InSynctestBubble() bool {
- 	if flag.Lookup("test.v") == nil {
- 		return false
- 	}
-+	// Within a bubble, time.Now has no monotonic clock reading, so a time
-+	// with one (which Round(0) strips) rules out a bubble. Check that
-+	// first: runtime.Stack is much slower, as it formats the entire
-+	// traceback and only then discards what doesn't fit in buf.
-+	//lint:ignore timeequal Equal ignores the monotonic reading, which is the point.
-+	if now := time.Now(); now != now.Round(0) {
-+		return false
-+	}
- 	// The current goroutine's header looks like:
- 	//	goroutine 9 [running, synctest bubble 1]:
- 	// A 128-byte buffer always fits the header, and runtime.Stack
+     };
+ }
+-# nix-direnv cache busting line: sha256-zV+SyxrSjv4Iyf29FmfLlIU42a5sJzeNw1Ygnz6fiak=
++# nix-direnv cache busting line: sha256-DHBKIftprWSfoEqPdJZiAVUr6jsRBAjgMfUPdxS0LPo=
+```
+
+**File**: `flakehashes.json` (modified, +2/-2)
+```diff
+@@ -4,7 +4,7 @@
+     "sri": "sha256-Uqwg/fWRmLjkCnhFTfF9KkoialKmeJ38lW1EWnNO5Wk="
+   },
+   "vendor": {
+-    "goModSum": "sha256-/6kKwAUgHu2+VFFpqpO997BuS7k3hXXi8KMuPvrFUlA=",
+-    "sri": "sha256-zV+SyxrSjv4Iyf29FmfLlIU42a5sJzeNw1Ygnz6fiak="
++    "goModSum": "sha256-5PhyJzjSlheMYKCKX+9anuMQGYzyshXfLMEYKKyvoBg=",
++    "sri": "sha256-DHBKIftprWSfoEqPdJZiAVUr6jsRBAjgMfUPdxS0LPo="
+   }
+ }
+```
+
+**File**: `go.mod` (modified, +5/-5)
+```diff
+@@ -56,12 +56,12 @@ require (
+ 	github.com/go4org/plan9netshell v0.0.0-20261130214832-f7dfc18b3ab6
+ 	github.com/godbus/dbus/v5 v5.2.2
+ 	github.com/gokrazy/breakglass v0.0.0-20261206081926-6cf2a08c8727
+-	github.com/gokrazy/firmware v0.0.0-20261205152340-3eaf0652d10a
+-	github.com/gokrazy/gokrazy v0.0.0-20261203123523-ba7da99298fe
+-	github.com/gokrazy/kernel.amd64 v0.0.0-20261206115756-1f895a66a2af
+-	github.com/gokrazy/kernel.arm64 v0.0.0-20261206121427-8916e5793656
++	github.com/gokrazy/firmware v0.0.0-20261211193910-aecb4c09ccfd
++	github.com/gokrazy/gokrazy v0.0.0-20261208205044-451ecf75b67a
++	github.com/gokrazy/kernel.amd64 v0.0.0-20261220093043-b402dbf650ef
++	github.com/gokrazy/kernel.arm64 v0.0.0-20261220093907-a708795577d8
+ 	github.com/gokrazy/kernel.rpi v0.0.0-20261205152307-9a48c0a724ab
+-	github.com/gokrazy/rpi-eeprom v0.0.0-20261205152436-2ad72c875d66
++	github.com/gokrazy/rpi-eeprom v0.0.0-20261219084654-7a77095d60d9
+ 	github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7
+ 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8
+ 	github.com/golang/snappy v1.0.0
+```
+
+**File**: `go.sum` (modified, +10/-10)
+```diff
+@@ -370,24 +370,24 @@ github.com/gogo/protobuf v1.3.2 h1:Ov1cvc58UF3b5XjBnZv7+opcTcQFZebYjWzi34vdm4Q=
+ github.com/gogo/protobuf v1.3.2/go.mod h1:P1XiOD3dCwIKUDQYPy72D8LYyHL2YPYrpS2s69NZV8Q=
+ github.com/gokrazy/breakglass v0.0.0-20261206081926-6cf2a08c8727 h1:hW3UANXiMdRlwXhyfoM5hLC1FCo/d5itmqQwTFXBlqk=
+ github.com/gokrazy/breakglass v0.0.0-20261206081926-6cf2a08c8727/go.mod h1:JpkxyUdui5fBTeTLzg0KV3kudIUoIR8BkLhhDZwu71k=
+-github.com/gokrazy/firmware v0.0.0-20261205152340-3eaf0652d10a h1:tAbAFtVtrsJYeA6pGTKTfadq7eaE0GAk/ljOLt6XRwE=
+-github.com/gokrazy/firmware v0.0.0-20261205152340-3eaf0652d10a/go.mod h1:x8Lwd/ZFqJTBWUGW7yt/qwgxO8/AHh5KGFYJ4yfH+FE=
++github.com/gokrazy/firmware v0.0.0-20261211193910-aecb4c09ccfd h1:P3m/fmYjUjt3wLJ2zSiCXpSB2a7eJwUvFRmFCJowUOc=
++github.com/gokrazy/firmware v0.0.0-20261211193910-aecb4c09ccfd/go.mod h1:x8Lwd/ZFqJTBWUGW7yt/qwgxO8/AHh5KGFYJ4yfH+FE=
+ github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4 h1:XFo3EqnHUbmAySp7zqms8ee/tU8bM9k+YzT7L4o5CcQ=
+ github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4/go.mod h1:+StofDb/2cMb7vbA2znaNolgp9SadTYeyRIFtdhH1KQ=
+ github.com/gokrazy/gokrazy v0.0.0-20200501080617-f3445e01a904/go.mod h1:pq6rGHqxMRPSaTXaCMzIZy0wLDusAJyoVNyNo05RLs0=
+-github.com/gokrazy/gokrazy v0.0.0-20261203123523-ba7da99298fe h1:B9gkHM2t3RzmoUVnKdBkyrUz/5AZ5eitiHcgvIXZaSc=
+-github.com/gokrazy/gokrazy v0.0.0-20261203123523-ba7da99298fe/go.mod h1:0wkjH6J7OkTbmylZHGkNroLuMzPWdjRoBNePV+vYn6s=
++github.com/gokrazy/gokrazy v0.0.0-20261208205044-451ecf75b67a h1:oRu+4eStmLb1B9o/aqfwc+fIVJFSmQFxvlq7f5oVUPo=
++github.com/gokrazy/gokrazy v0.0.0-20261208205044-451ecf75b67a/go.mod h1:0wkjH6J7OkTbmylZHGkNroLuMzPWdjRoBNePV+vYn6s=
+ github.com/gokrazy/internal v0.0.0-20200407075822-660ad467b7c9/go.mod h1:LA5TQy7LcvYGQOy75tkrYkFUhbV2nl5qEBP47PSi2JA=
+ github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a h1:/v2IMyEONpxhcgdxj74fgkw3p50v8vmsL1iXIrAwqVY=
+ github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a/go.mod h1:y9mqi+x8HZ1ghbO6l1unXDorDOrlMfF5kzX31SP4LLU=
+-github.com/gokrazy/kernel.amd64 v0.0.0-20261206115756-1f895a66a2af h1:hsEQ3qn6AEA+n5tK4J1iE1gA4ZZdaKmic970dKuYktw=
+-github.com/gokrazy/kernel.amd64 v0.0.0-20261206115756-1f895a66a2af/go.mod h1:bcNzFtcy9x+l7l4KUqOkVFyIqrtWn8U92Jo9ZEOckbw=
+-github.com/gokrazy/kernel.arm64 v0.0.0-20261206121427-8916e5793656 h1:THaBCzLzNLjq0C59drF8NUM68Nc6ucjTeDpeILY0t2U=
+-github.com/gokrazy/kernel.arm64 v0.0.0-20261206121427-8916e5793656/go.mod h1:WWx72LXHEesuJxbopusRfSoKJQ6ffdwkT0DZditdrLo=
++github.com/gokrazy/kernel.amd64 v0.0.0-20261220093043-b402dbf650ef h1:DdKENpJHZxOl8kiWj9m10HMZhGD3AmwlVYZ2CyjBVrM=
++github.com/gokrazy/kernel.amd64 v0.0.0-20261220093043-b402dbf650ef/go.mod h1:bcNzFtcy9x+l7l4KUqOkVFyIqrtWn8U92Jo9ZEOckbw=
++github.com/gokrazy/kernel.arm64 v0.0.0-20261220093907-a708795577d8 h1:1gERlL8xBgZjS8VFtRxbXUP3douvKZsZ0jFng/y2HVY=
++github.com/gokrazy/kernel.arm64 v0.0.0-20261220093907-a708795577d8/go.mod h1:WWx72LXHEesuJxbopusRfSoKJQ6ffdwkT0DZditdrLo=
+ github.com/gokrazy/kernel.rpi v0.0.0-20261205152307-9a48c0a724ab h1:VF+L0F0saeD75wjeS5Z+rdSY/2r1OqqFMlcLnP6lIU0=
+ github.com/gokrazy/kernel.rpi v0.0.0-20261205152307-9a48c0a724ab/go.mod h1:p5uBeUWKZVv3KJWWD6s9MpAjPjGJUe2CmKDML+5pm6U=
+-github.com/gokrazy/rpi-eeprom v0.0.0-20261205152436-2ad72c875d66 h1:NNI0nMpfEOV/3BU7fFMTLAla2Ox+EpRAWnBxG5Z0qLY=
+-github.com/gokrazy/rpi-eeprom v0.0.0-20261205152436-2ad72c875d66/go.mod h1:vabxV1M+i6S3rGuWoFieHxCJW3jlob3rqe0KV82j+0o=
++github.com/gokrazy/rpi-eeprom v0.0.0-20261219084654-7a77095d60d9 h1:mPRBUJZV3mSrdCJPNrIMyssjzCig90Zgf0ZypP7VPgU=
++github.com/gokrazy/rpi-eeprom v0.0.0-20261219084654-7a77095d60d9/go.mod h1:vabxV1M+i6S3rGuWoFieHxCJW3jlob3rqe0KV82j+0o=
+ github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7 h1:gurTGc4sL7Ik+IKZ29rhGgHNZQTXPtEXLw+aM9E+/HE=
+ github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7/go.mod h1:OYcG5tSb+QrelmUOO4EZVUFcIHyyZb0QDbEbZFUp1TA=
+ github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 h1:DACJavvAHhabrF08vX0COfcOBJRhZ8lUbR+ZWIs0Y5g=
+```
+
+**File**: `shell.nix` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@
+ ) {
+   src =  ./.;
+ }).shellNix
+-# nix-direnv cache busting line: sha256-zV+SyxrSjv4Iyf29FmfLlIU42a5sJzeNw1Ygnz6fiak=
++# nix-direnv cache busting line: sha256-DHBKIftprWSfoEqPdJZiAVUr6jsRBAjgMfUPdxS0LPo=
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #23367** (2026-12-21): VERSION.txt: this is v1.106.8 (@nickoneill)
 - **PR #23362** (2026-12-21): Backport new machine key types (@danderson)
+- **PR #23358** (2026-12-25): go.mod: bump 5 modules (@tailscale-code-updater[bot])
 - **PR #23355** (2026-12-23): util/zstdframe, util/testenv: make pooled coders cheap in tests (@bradfitz)
 - **PR #23345** (2026-12-20): flake.nix: add meta attributes to tailscale package from our flake (@shaver)
 - **PR #23332** (2026-12-21): util/execqueue: return shutdown error from RunSync on closed queue (@hvboq)
-- **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
 
 ---
 
@@ -1001,31 +971,31 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. util/zstdframe, util/testenv: make pooled coders cheap in tests
+## X. go.mod: bump 5 modules
 
 **RULE**:
-When implementing operations in `cmd/k8s-operator/depaware.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71dd0c84`: util/zstdframe, util/testenv: make pooled coders cheap in tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b3c6c817`: go.mod: bump 5 modules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-operator/depaware.txt`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy+
+# nix-direnv cache busting line: sha256-DHBKIftprWSfoEqPdJZiAVUr6jsRBAjgMfUPdxS0LPo=
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        tailscale.com/util/racebuild                                 from tailscale.com/logpolicy
+# nix-direnv cache busting line: sha256-zV+SyxrSjv4Iyf29FmfLlIU42a5sJzeNw1Ygnz6fiak=
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71dd0c84` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b3c6c817` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

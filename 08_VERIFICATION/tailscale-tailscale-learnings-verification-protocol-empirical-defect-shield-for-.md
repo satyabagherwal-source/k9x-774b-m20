@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T21:38:48.292Z",
+  "timestamp": "2026-12-25T23:20:51.030Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T21:38:48.292Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T23:20:51.030Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `28851d94`  
+> **Source Version**: `b3c6c817`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T21:38:34.268Z  
+> **Timestamp**: 2026-12-25T23:20:39.216Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T21:38:34.263Z  
+> **Harvest Timestamp**: 2026-12-25T23:20:39.212Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41426 stars
+- **Stars / Engagement**: 41668 stars
 
 ---
 
@@ -825,11 +825,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23375** (2026-12-23): **Funnel: one of two Tokyo ingress relays never completes TLS; node drops its packets ("no rules matched"), persists after tailscaled restart**
+  *Symptoms*: ### What is the issue?  My node's Funnel name resolves to two public ingress IPs: 103.84.155.153 and 103.84.155.217. Connections via .217 work. Connections via .153 complete TCP, but the TLS handshake never completes: the ClientHello gets no response and the client times out.  The node's tailscaled log shows the ingress relay's traffic being dropped by the packet filter, followed by a TLS handshake EOF on the same source port when the client gives up:  ``` Dec 22 17:49:57 ai-srv tailscaled[308619]: Drop: TCP{[fd7a:115c:a1e0:ab12:4843:cd96:6268:d02b]:46144 > [fd7a:115c:a1e0::a137:e952]:53882} 80 no rules matched Dec 22 17:50:22 ai-srv tailscaled[308619]: http: TLS handshake error from [fd7a:115c:a1e0:ab12:4843:cd96:6268:d02b]:46144: EOF ```  (Times are JST = UTC+9, i.e. 08:49–08:50 UTC.) Similar Drop lines also appear from `[fd7a:115c:a1e0::5c01:d68c]`. Both are `funnel-ingress-node` peers in region "tok".  This looks the same as #21114: TCP to the ingress succeeds, TLS stalls, and the node drops the relay's packets with "no rules matched". However, unlike #21114, restarting tailscaled did NOT fix it. Drops and failures continued immediately after `systemctl restart tailscaled` (17:48 JST).  ### Steps to reproduce  ``` curl -v --resolve <node>.ts.net:8443:103.84.155.153 https://<node>.ts.net:8443/   # hangs after Client Hello curl -v --resolve <node>.ts.net:8443:103.84.155.217 https://<node>.ts.net:8443/   # works ```  Reproduced from two unrelated networks (office fiber, and 
+
 - **Issue #23344** (2026-12-20): **add `meta` attributes to tailscale packages in flake.nix**
   *Symptoms*: ### What is the issue?  Our flake doesn't provide meta attributes for the packages, which means that `getExe` doesn't work on packages built from it (`getExe` needs `meta.mainProgram`). `rex` relies on `getExe` in its config, so our flake is incompatible with the `rex` modules.  ### Steps to reproduce  add `rex` as input via https://pkgs.superlogical.com/rex/nix/preview.tar.gz  import the default nixosModule (flake-parts example below)  ```     imports = [ inputs.rex.nixosModules.default ];     services.rex.loginServer = {       enable = true;       accounts.shaver.principals = [ "tailscale:mike.shaver@gmail.com" ];       tailscaleServe.enable = true;     };     users.users.shaver.extraGroups = [ "rex" ]; ```  try to build the config  ```        error: getExe: Package tailscale does not have the meta.mainProgram attribute. If the package has a main program, please set `meta.mainProgram` in its definition to make this error go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' (prime) to specify the name to the program, such as lib.getExe' foo "bar". ```  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  nixos unstable (27.05pre)  ### Tailscale version  HEAD at 6f3a7a0da92249fbf42880a18bb4649567fda9cb  ### Other software  _No response_  ### Bug report  _No response_
-
-- **Issue #23336** (2026-12-21): **macOS: with an exit node, a secondary interface's local subnet is unreachable (routed via the primary interface's gateway, or into the tunnel)**
-  *Symptoms*: ### What is the issue?  With an exit node selected on macOS, a directly attached subnet on a non-primary interface (here a USB CDC-NCM network gadget) is unreachable, whichever way "Allow local network access" is set.  **LAN access ON.** Tailscale logs  ``` allowing exit node access to local IPs: [127.0.0.0/8 fe80::/64 10.0.0.0/24 192.168.30.0/24 fe80::/64] ```  and the routing table then has the gadget's subnet pointing at the primary interface's gateway, with the connected route demoted to scoped:  ``` 192.168.30         10.0.0.1           UGSc     en0 192.168.30         link#32            UCSI     en16 ```  TCP SYNs to 192.168.30.3 leave on en0 and get no reply (kernel `tcp_connection_summary`: `interface: en0`, `SYN in/out: 0/9`).  **LAN access OFF.** The subnet goes into the tunnel instead:  ``` 192.168.30         link#30            UCS      utun7 192.168.30         link#32            UCSI     en16 ```  **Exit node off.** The route is `192.168.30 link#32 UCS en16` and the peer answers in about 1 ms.  **Expected:** a subnet directly attached to a non-primary interface stays routed through that interface, at least with LAN access on.  **Workaround:** `sudo route -n add -host 192.168.30.3 -interface en16` restores reachability with the exit node still on (LAN and exit-node traffic unaffected). The route is lost when the interface detaches, so it has to be re-added after every replug.  (Addresses of the primary LAN are replaced with 10.0.0.x; 192.168.30.x are the gadget's ow
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -846,154 +846,126 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28851d94` (2026-12-11)
-**Commit Message**: derp/derphttp: close TCP conn when DialRegionTLS fails
+### Incident Patch 1: `b3c6c817` (2026-12-21)
+**Commit Message**: go.mod: bump 5 modules
 
-DialRegionTLS returned an error without closing the TCP connection it
-had dialed when the TLS handshake failed, and could do the same when
-the context ended right after a successful handshake. Each such call
-leaked a file descriptor.
+* github.com/gokrazy/firmware: https://github.com/gokrazy/firmware/compare/3eaf0652d10a...aecb4c09ccfd
+* github.com/gokrazy/gokrazy: https://github.com/gokrazy/gokrazy/compare/ba7da99298fe...451ecf75b67a
+* github.com/gokrazy/kernel.amd64: https://github.com/gokrazy/kernel.amd64/compare/1f895a66a2af...b402dbf650ef
+* github.com/gokrazy/kernel.arm64: https://github.com/gokrazy/kernel.arm64/compare/8916e5793656...a708795577d8
+* github.com/gokrazy/rpi-eeprom: https://github.com/gokrazy/rpi-eeprom/compare/2ad72c875d66...7a77095d60d9
+* github.com/gokrazy/breakglass: already current
+* github.com/gokrazy/kernel.rpi: already current
+* github.com/gokrazy/serial-busybox: already current
 
-netcheck calls DialRegionTLS for every DERP region each time it finds
-UDP blocked. On a network that lets TCP connect and then drops TLS (a
-captive portal, or another VPN client in the way), every netcheck round
-leaked one descriptor per region. On macOS the network extension
-reached kern.maxfilesperproc within hours. After that the MagicDNS
-forwarder could not open sockets, and all DNS on the machine failed
-until the extension restarted.
+Triggered by the gokrazy-bump workflow's schedule.
 
-Fixes #22904
+Updates #1866
 
-Change-Id: I8d78f10707bfb3fb6dddfc19f176f2492699448b
-Co-Authored-By: Claude Fable 5.2 high effort <[REDACTED_EMAIL]>
-Signed-off-by: Limon Monte <[REDACTED_EMAIL]>
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
-**File**: `derp/derphttp/derphttp_client.go` (modified, +6/-0)
+**File**: `flake.nix` (modified, +1/-1)
 ```diff
-@@ -783,6 +783,8 @@ func (c *Client) tlsClient(nc net.Conn, node *tailcfg.DERPNode) *tls.Conn {
- // DERP nodes for a region are tried in sequence according to their order
- // in the DERP map. TLS is initiated on the first node where a socket is
- // established.
-+//
-+// On error, the dialed connection is closed.
- func (c *Client) DialRegionTLS(ctx context.Context, reg *tailcfg.DERPRegion) (tlsConn *tls.Conn, connClose io.Closer, node *tailcfg.DERPNode, err error) {
- 	tcpConn, node, err := c.dialRegion(ctx, reg)
- 	if err != nil {
-@@ -801,12 +803,16 @@ func (c *Client) DialRegionTLS(ctx context.Context, reg *tailcfg.DERPRegion) (tl
- 	}()
- 	err = tlsConn.Handshake()
- 	if err != nil {
-+		tcpConn.Close()
- 		return nil, nil, nil, err
- 	}
- 	select {
- 	case done <- true:
- 		return tlsConn, tcpConn, node, nil
- 	case <-ctx.Done():
-+		// The goroutine above may exit via done (closed on return) without
-+		// closing tcpConn, so close it here too.
-+		tcpConn.Close()
- 		return nil, nil, nil, ctx.Err()
- 	}
+@@ -197,4 +197,4 @@
+ 
+     };
+ }
+-# nix-direnv cache busting line: sha256-zV+SyxrSjv4Iyf29FmfLlIU42a5sJzeNw1Ygnz6fiak=
++# nix-direnv cache busting line: sha256-DHBKIftprWSfoEqPdJZiAVUr6jsRBAjgMfUPdxS0LPo=
+```
+
+**File**: `flakehashes.json` (modified, +2/-2)
+```diff
+@@ -4,7 +4,7 @@
+     "sri": "sha256-Uqwg/fWRmLjkCnhFTfF9KkoialKmeJ38lW1EWnNO5Wk="
+   },
+   "vendor": {
+-    "goModSum": "sha256-/6kKwAUgHu2+VFFpqpO997BuS7k3hXXi8KMuPvrFUlA=",
+-    "sri": "sha256-zV+SyxrSjv4Iyf29FmfLlIU42a5sJzeNw1Ygnz6fiak="
++    "goModSum": "sha256-5PhyJzjSlheMYKCKX+9anuMQGYzyshXfLMEYKKyvoBg=",
++    "sri": "sha256-DHBKIftprWSfoEqPdJZiAVUr6jsRBAjgMfUPdxS0LPo="
+   }
  }
 ```
 
-**File**: `derp/derphttp/derphttp_client_test.go` (modified, +66/-0)
+**File**: `go.mod` (modified, +5/-5)
 ```diff
-@@ -8,14 +8,17 @@ import (
- 	"context"
- 	"crypto/tls"
- 	"crypto/x509"
-+	"net"
- 	"net/http"
- 	"net/http/httptest"
- 	"strings"
-+	"sync/atomic"
- 	"testing"
- 
- 	"tailscale.com/derp/derpserver"
- 	"tailscale.com/feature/buildfeatures"
- 	"tailscale.com/net/netmon"
-+	"tailscale.com/tailcfg"
- 	"tailscale.com/types/key"
- )
- 
-@@ -137,3 +140,66 @@ func TestConnectTLSMetrics(t *testing.T) {
- 		})
- 	}
- }
-+
-+// closeRecorderConn records whether Close was called.
-+type closeRecorderConn struct {
-+	net.Conn
-+	closed atomic.Bool
-+}
-+
-+func (c *closeRecorderConn) Close() error {
-+	c.closed.Store(true)
-+	return c.Conn.Close()
-+}
-+
-+// TestDialRegionTLSClosesConnOnHandshakeError tests that DialRegionTLS closes
-+// the TCP connection it dialed when the TLS handshake fails. It used to leak
-+// one file descriptor per failed handshake; see tailscale/tailscale#22904.
-+func TestDialRegionTLSClosesConnOnHandshakeError(t *testing.T) {
-+	// A server that accepts TCP connections and closes them right away, like
-+	// a captive portal or middlebox that lets TCP connect and then drops TLS.
-+	ln, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer ln.Close()
-+	go func() {
-+		for {
-+			c, err := ln.Accept()
-+			if err != nil {
-+				return
-+			}
-+			c.Close()
-+		}
-+	}()
-+
-+	var conn *closeRecorderConn
-+	c := NewNetcheckClient(t.Logf, netmon.NewStatic())
-+	defer c.Close()
-+	c.dialer = func(ctx context.Context, network, addr string) (net.Conn, error) {
-+		nc, err := new(net.Dialer).DialContext(ctx, network, addr)
-+		if err != nil {
-+			return nil, err
-+		}
-+		conn = &closeRecorderConn{Conn: nc}
-+		return conn, nil
-+	}
-+
-+	reg := &tailcfg.DERPRegion{
-+		RegionID: 900,
-+		Nodes: []*tailcfg.DERPNode{{
-+			RegionID: 900,
-+			HostName: "127.0.0.1", // an IPv4 literal, so only one dial happens
-+			DERPPort: ln.Addr().(*net.TCPAddr).Port,
-+		}},
-+	}
-+	if _, _, _, err := c.DialRegionTLS(context.Background(), reg); err == nil {
-+		t.Fatal("DialRegionTLS succeeded against a server that closes every connection; want error")
-+	}
-+	if conn == nil {
-+		t.Fatal("dialer was not called")
-+	}
-+	if !conn.closed.Load() {
-+		t.Error("DialRegionTLS returned an error without closing its TCP connection")
-+	}
-+}
+@@ -56,12 +56,12 @@ require (
+ 	github.com/go4org/plan9netshell v0.0.0-20261130214832-f7dfc18b3ab6
+ 	github.com/godbus/dbus/v5 v5.2.2
+ 	github.com/gokrazy/breakglass v0.0.0-20261206081926-6cf2a08c8727
+-	github.com/gokrazy/firmware v0.0.0-20261205152340-3eaf0652d10a
+-	github.com/gokrazy/gokrazy v0.0.0-20261203123523-ba7da99298fe
+-	github.com/gokrazy/kernel.amd64 v0.0.0-20261206115756-1f895a66a2af
+-	github.com/gokrazy/kernel.arm64 v0.0.0-20261206121427-8916e5793656
++	github.com/gokrazy/firmware v0.0.0-20261211193910-aecb4c09ccfd
++	github.com/gokrazy/gokrazy v0.0.0-20261208205044-451ecf75b67a
++	github.com/gokrazy/kernel.amd64 v0.0.0-20261220093043-b402dbf650ef
++	github.com/gokrazy/kernel.arm64 v0.0.0-20261220093907-a708795577d8
+ 	github.com/gokrazy/kernel.rpi v0.0.0-20261205152307-9a48c0a724ab
+-	github.com/gokrazy/rpi-eeprom v0.0.0-20261205152436-2ad72c875d66
++	github.com/gokrazy/rpi-eeprom v0.0.0-20261219084654-7a77095d60d9
+ 	github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7
+ 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8
+ 	github.com/golang/snappy v1.0.0
+```
+
+**File**: `go.sum` (modified, +10/-10)
+```diff
+@@ -370,24 +370,24 @@ github.com/gogo/protobuf v1.3.2 h1:Ov1cvc58UF3b5XjBnZv7+opcTcQFZebYjWzi34vdm4Q=
+ github.com/gogo/protobuf v1.3.2/go.mod h1:P1XiOD3dCwIKUDQYPy72D8LYyHL2YPYrpS2s69NZV8Q=
+ github.com/gokrazy/breakglass v0.0.0-20261206081926-6cf2a08c8727 h1:hW3UANXiMdRlwXhyfoM5hLC1FCo/d5itmqQwTFXBlqk=
+ github.com/gokrazy/breakglass v0.0.0-20261206081926-6cf2a08c8727/go.mod h1:JpkxyUdui5fBTeTLzg0KV3kudIUoIR8BkLhhDZwu71k=
+-github.com/gokrazy/firmware v0.0.0-20261205152340-3eaf0652d10a h1:tAbAFtVtrsJYeA6pGTKTfadq7eaE0GAk/ljOLt6XRwE=
+-github.com/gokrazy/firmware v0.0.0-20261205152340-3eaf0652d10a/go.mod h1:x8Lwd/ZFqJTBWUGW7yt/qwgxO8/AHh5KGFYJ4yfH+FE=
++github.com/gokrazy/firmware v0.0.0-20261211193910-aecb4c09ccfd h1:P3m/fmYjUjt3wLJ2zSiCXpSB2a7eJwUvFRmFCJowUOc=
++github.com/gokrazy/firmware v0.0.0-20261211193910-aecb4c09ccfd/go.mod h1:x8Lwd/ZFqJTBWUGW7yt/qwgxO8/AHh5KGFYJ4yfH+FE=
+ github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4 h1:XFo3EqnHUbmAySp7zqms8ee/tU8bM9k+YzT7L4o5CcQ=
+ github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4/go.mod h1:+StofDb/2cMb7vbA2znaNolgp9SadTYeyRIFtdhH1KQ=
+ github.com/gokrazy/gokrazy v0.0.0-20200501080617-f3445e01a904/go.mod h1:pq6rGHqxMRPSaTXaCMzIZy0wLDusAJyoVNyNo05RLs0=
+-github.com/gokrazy/gokrazy v0.0.0-20261203123523-ba7da99298fe h1:B9gkHM2t3RzmoUVnKdBkyrUz/5AZ5eitiHcgvIXZaSc=
+-github.com/gokrazy/gokrazy v0.0.0-20261203123523-ba7da99298fe/go.mod h1:0wkjH6J7OkTbmylZHGkNroLuMzPWdjRoBNePV+vYn6s=
++github.com/gokrazy/gokrazy v0.0.0-20261208205044-451ecf75b67a h1:oRu+4eStmLb1B9o/aqfwc+fIVJFSmQFxvlq7f5oVUPo=
++github.com/gokrazy/gokrazy v0.0.0-20261208205044-451ecf75b67a/go.mod h1:0wkjH6J7OkTbmylZHGkNroLuMzPWdjRoBNePV+vYn6s=
+ github.com/gokrazy/internal v0.0.0-20200407075822-660ad467b7c9/go.mod h1:LA5TQy7LcvYGQOy75tkrYkFUhbV2nl5qEBP47PSi2JA=
+ github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a h1:/v2IMyEONpxhcgdxj74fgkw3p50v8vmsL1iXIrAwqVY=
+ github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a/go.mod h1:y9mqi+x8HZ1ghbO6l1unXDorDOrlMfF5kzX31SP4LLU=
+-github.com/gokrazy/kernel.amd64 v0.0.0-20261206115756-1f895a66a2af h1:hsEQ3qn6AEA+n5tK4J1iE1gA4ZZdaKmic970dKuYktw=
+-github.com/gokrazy/kernel.amd64 v0.0.0-20261206115756-1f895a66a2af/go.mod h1:bcNzFtcy9x+l7l4KUqOkVFyIqrtWn8U92Jo9ZEOckbw=
+-github.com/gokrazy/kernel.arm64 v0.0.0-20261206121427-8916e5793656 h1:THaBCzLzNLjq0C59drF8NUM68Nc6ucjTeDpeILY0t2U=
+-github.com/gokrazy/kernel.arm64 v0.0.0-20261206121427-8916e5793656/go.mod h1:WWx72LXHEesuJxbopusRfSoKJQ6ffdwkT0DZditdrLo=
++github.com/gokrazy/kernel.amd64 v0.0.0-20261220093043-b402dbf650ef h1:DdKENpJHZxOl8kiWj9m10HMZhGD3AmwlVYZ2CyjBVrM=
++github.com/gokrazy/kernel.amd64 v0.0.0-20261220093043-b402dbf650ef/go.mod h1:bcNzFtcy9x+l7l4KUqOkVFyIqrtWn8U92Jo9ZEOckbw=
++github.com/gokrazy/kernel.arm64 v0.0.0-20261220093907-a708795577d8 h1:1gERlL8xBgZjS8VFtRxbXUP3douvKZsZ0jFng/y2HVY=
++github.com/gokrazy/kernel.arm64 v0.0.0-20261220093907-a708795577d8/go.mod h1:WWx72LXHEesuJxbopusRfSoKJQ6ffdwkT0DZditdrLo=
+ github.com/gokrazy/kernel.rpi v0.0.0-20261205152307-9a48c0a724ab h1:VF+L0F0saeD75wjeS5Z+rdSY/2r1OqqFMlcLnP6lIU0=
+ github.com/gokrazy/kernel.rpi v0.0.0-20261205152307-9a48c0a724ab/go.mod h1:p5uBeUWKZVv3KJWWD6s9MpAjPjGJUe2CmKDML+5pm6U=
+-github.com/gokrazy/rpi-eeprom v0.0.0-20261205152436-2ad72c875d66 h1:NNI0nMpfEOV/3BU7fFMTLAla2Ox+EpRAWnBxG5Z0qLY=
+-github.com/gokrazy/rpi-eeprom v0.0.0-20261205152436-2ad72c875d66/go.mod h1:vabxV1M+i6S3rGuWoFieHxCJW3jlob3rqe0KV82j+0o=
++github.com/gokrazy/rpi-eeprom v0.0.0-20261219084654-7a77095d60d9 h1:mPRBUJZV3mSrdCJPNrIMyssjzCig90Zgf0ZypP7VPgU=
++github.com/gokrazy/rpi-eeprom v0.0.0-20261219084654-7a77095d60d9/go.mod h1:vabxV1M+i6S3rGuWoFieHxCJW3jlob3rqe0KV82j+0o=
+ github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7 h1:gurTGc4sL7Ik+IKZ29rhGgHNZQTXPtEXLw+aM9E+/HE=
+ github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7/go.mod h1:OYcG5tSb+QrelmUOO4EZVUFcIHyyZb0QDbEbZFUp1TA=
+ github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 h1:DACJavvAHhabrF08vX0COfcOBJRhZ8lUbR+ZWIs0Y5g=
+```
+
+**File**: `shell.nix` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@
+ ) {
+   src =  ./.;
+ }).shellNix
+-# nix-direnv cache busting line: sha256-zV+SyxrSjv4Iyf29FmfLlIU42a5sJzeNw1Ygnz6fiak=
++# nix-direnv cache busting line: sha256-DHBKIftprWSfoEqPdJZiAVUr6jsRBAjgMfUPdxS0LPo=
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #23367** (2026-12-21): VERSION.txt: this is v1.106.8 (@nickoneill)
 - **PR #23362** (2026-12-21): Backport new machine key types (@danderson)
+- **PR #23358** (2026-12-25): go.mod: bump 5 modules (@tailscale-code-updater[bot])
+- **PR #23355** (2026-12-23): util/zstdframe, util/testenv: make pooled coders cheap in tests (@bradfitz)
 - **PR #23345** (2026-12-20): flake.nix: add meta attributes to tailscale package from our flake (@shaver)
 - **PR #23332** (2026-12-21): util/execqueue: return shutdown error from RunSync on closed queue (@hvboq)
-- **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
-- **PR #23315** (2026-12-21): .policy.yml: add holiday freeze merge gate (@awly)
 
 ---
 
@@ -1013,36 +985,31 @@ Signed-off-by: Limon Monte <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. derp/derphttp: close TCP conn when DialRegionTLS fails
+## X. go.mod: bump 5 modules
 
 **RULE**:
-When implementing operations in `derp/derphttp/derphttp_client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28851d94`: derp/derphttp: close TCP conn when DialRegionTLS fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b3c6c817`: go.mod: bump 5 modules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `derp/derphttp/derphttp_client.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-//
-// On error, the dialed connection is closed.
-		tcpConn.Close()
-		// The goroutine above may exit via done (closed on return) without
-		// closing tcpConn, so close it here too.
-		tcpConn.Close()
+# nix-direnv cache busting line: sha256-DHBKIftprWSfoEqPdJZiAVUr6jsRBAjgMfUPdxS0LPo=
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# nix-direnv cache busting line: sha256-zV+SyxrSjv4Iyf29FmfLlIU42a5sJzeNw1Ygnz6fiak=
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28851d94` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b3c6c817` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

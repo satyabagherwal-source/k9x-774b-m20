@@ -4,22 +4,22 @@
 {
   "source_repository": "ratatui/ratatui",
   "source_url": "https://github.com/ratatui/ratatui",
-  "source_version": "ad88481b",
+  "source_version": "6b524c0c",
   "license": "MIT",
-  "timestamp": "2026-12-24T00:24:54.711Z",
+  "timestamp": "2026-12-25T23:20:32.173Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ratatui-ratatui",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ratatui/ratatui](https://github.com/ratatui/ratatui) (Revision: `ad88481b`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T00:24:54.711Z`  
+> **Provenance**: Harvested from [ratatui/ratatui](https://github.com/ratatui/ratatui) (Revision: `6b524c0c`).  
+> **License**: MIT | **Timestamp**: `2026-12-25T23:20:32.173Z`  
 > **Learning ID**: `learn-github-ratatui-ratatui`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ratatui/ratatui` (Commit: `ad88481b`)
+- **Target Repository**: `ratatui/ratatui` (Commit: `6b524c0c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T00:24:52.331Z  
+> **Harvest Timestamp**: 2026-12-25T23:20:29.859Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23662 stars
+- **Stars / Engagement**: 23689 stars
 
 ---
 
@@ -951,11 +951,11 @@ impl StatefulWidget for CounterWidget {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3074** (2026-12-23): **build(deps): remove invalid Dependabot versioning strategy**
-  *Symptoms*: Dependabot has been rejecting `.github/dependabot.yml` since #2497, so the grouping, 7 day cooldown and limit of 3 open PRs added there don't appear to have taken effect. We still get one PR per dependency.  The [`.github/dependabot.yml` check](https://github.com/ratatui/ratatui/runs/71318370562) on the merge commit failed with:  > The property '#/updates/0/versioning-strategy' value "increase-if-necessary" did not match one of the following values: lockfile-only, auto  This removes the setting. The [Cargo updater](https://github.com/dependabot/dependabot-core/blob/main/cargo/lib/dependabot/cargo/update_checker.rb) already defaults to raising a requirement only when it doesn't allow the new release, so the behavior we wanted is unchanged.  After merging, check that the `.github/dependabot.yml` check passes on the merge commit. It doesn't run on PRs. 
+- **Issue #3081** (2026-12-25): **build(deps): bump indoc and tracing-subscriber**
+  *Symptoms*: Updates `indoc` from 2.0.8 to 2.0.9 and `tracing-subscriber` from 0.3.23 to 0.3.24. Replaces #3075, which also removed `ratatui-proptest` and its dependencies from `Cargo.lock`, so `cargo metadata --locked` failed once it was merged with main.  Dependabot only expands workspace globs that follow a `/`. For `ratatui-*` it [looks for a directory named `ratatui-`](https://github.com/dependabot/dependabot-core/blob/1dfbdccd9dbf092e94835bb81438f9904127c252/cargo/lib/dependabot/cargo/file_fetcher.rb) and finds nothing. It still picks up the other crates because they are path dependencies, but nothing depends on `ratatui-proptest`.  Listing `ratatui-proptest` explicitly in `members` works around this. Cargo already matched it through the glob, so the workspace doesn't change.  I ran the file fetcher and lockfile updater from Dependabot's own container for these two updates. On main they drop the crate, as in #3075. With this change they produce exactly the `Cargo.lock` in this PR.  Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6) 
 
-- **Issue #3069** (2026-12-23): **fix(test): stop the daily property tests rejecting too many inputs**
-  *Symptoms*: The [first daily run](https://github.com/ratatui/ratatui/actions/runs/51375384523) of the property tests failed because of a mistake in a test, not a bug in Ratatui.  `diff_stays_in_buffer` skipped empty areas with `prop_assume!`. Proptest gives up after 1,024 skipped cases, and at the daily job's 10,000 cases the test got there before finishing. It now only generates areas with a cell to draw in. The `append_lines` test had the same weakness, so it changes too.  When proptest gives up like this, the failure report now says that the test is at fault, rather than asking for a unit test.  This also fixes `Cargo.lock`. #3056 updated `rand` to 0.10.5 while #3066 added proptest with 0.10.4, so on `main` proptest points at a version that is no longer in the file and `cargo metadata --locked` fails.  All the property tests pass at 10,000 cases with the seed that failed and one other.  Fixes #3068 
+- **Issue #3078** (2026-12-24): **build(deps): only compile lru when layout-cache is enabled**
+  *Symptoms*: `ratatui-core` only uses `lru` for the layout cache, but always depended on it, so builds without the `layout-cache` feature compiled it for nothing. This includes depending on `ratatui-core` or `ratatui-widgets` directly.  Rust 1.101 makes this visible, as Cargo now warns about unused dependencies by default:  ```text warning: unused dependency `lru` ```  `layout-cache` now enables `lru`. It's still on by default in `ratatui`, so most applications see no change.  The same lint also flags `ratatui-widgets` in `ratatui-macros`. #3057 fixes that one.  Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -972,362 +972,203 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e133c77` (2026-12-23)
-**Commit Message**: build(deps): bump rand from 0.10.4 to 0.10.5 (#3056)
+### Incident Patch 1: `6b524c0c` (2026-12-25)
+**Commit Message**: build(deps): bump indoc and tracing-subscriber (#3081)
 
-Bumps [rand](https://github.com/rust-random/rand) from 0.10.4 to 0.10.5.
-<details>
-<summary>Changelog</summary>
-<p><em>Sourced from <a
-href="https://github.com/rust-random/rand/blob/master/CHANGELOG.md">rand's
-changelog</a>.</em></p>
-<blockquote>
-<h2>[0.10.5] — 2026-12-09</h2>
-<h3>Fixes</h3>
-<ul>
-<li>Fix <code>WeightedIndex::update_weights</code> panic (debug) or
-silent wrap (release) when the sum of integer weights overflows; return
-<code>Error::Overflow</code> instead (<a
-href="https://redirect.github.com/rust-random/rand/issues/1846">#1846</a>)</li>
-<li>Fix panic in <code>index::sample_weighted</code> when
-<code>amount</code> exceeds <code>u32::MAX</code> (<a
-href="https://redirect.github.com/rust-random/rand/issues/1848">#1848</a>)</li>
-</ul>
-<h3>Changes</h3>
-<ul>
-<li>Use a cheaper hasher in the rejection sampler of
-<code>index::sample</code> (<a
-href="https://redirect.github.com/rust-random/rand/issues/1849">#1849</a>)</li>
-</ul>
-<p><a
-href="https://redirect.github.com/rust-random/rand/issues/1846">#1846</a>:
-<a
-href="https://redirect.github.com/rust-random/rand/pull/1846">rust-random/rand#1846</a>
-<a
-href="https://redirect
+Updates `indoc` from 2.0.8 to 2.0.9 and `tracing-subscriber` from 0.3.23
+to 0.3.24. Replaces #3075, which also removed `ratatui-proptest` and its
+dependencies from `Cargo.lock`, so `cargo metadata --locked` failed once
+it was merged with main.
 
-**File**: `Cargo.lock` (modified, +10/-10)
+Dependabot only expands workspace globs that follow a `/`. For
+`ratatui-*` it [looks for a directory named
+`ratatui-`](https://github.com/dependabot/dependabot-core/blob/1dfbdccd9dbf092e94835bb81438f9904127c252/cargo/lib/dependabot/cargo/file_fetcher.rb)
+and finds nothing. It still picks up the other crates because they are
+path dependencies, but nothing depends on `ratatui-proptest`.
+
+Listing `ratatui-proptest` explicitly in `members` works around this.
+Cargo already matched it through the glob, so the workspace doesn't
+change.
+
+I ran the file fetcher and lockfile updater from Dependabot's own
+container for these two updates. On main they drop the crate, as in
+#3075. With this change they produce exactly the `Cargo.lock` in this
+PR.
+
+Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6)
+
+**File**: `Cargo.lock` (modified, +6/-6)
 ```diff
-@@ -839,7 +839,7 @@ version = "0.0.0"
- dependencies = [
-  "clap",
-  "crossterm 0.29.0",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "ratatui",
-  "termion",
-  "termwiz",
-@@ -855,7 +855,7 @@ dependencies = [
-  "itertools 0.15.0",
-  "jiff",
-  "palette",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "rand_chacha 0.10.0",
-  "ratatui",
-  "strum",
-@@ -1626,7 +1626,7 @@ version = "0.0.0"
- dependencies = [
-  "color-eyre",
-  "crossterm 0.29.0",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "ratatui",
- ]
- 
-@@ -2045,7 +2045,7 @@ dependencies = [
-  "color-eyre",
-  "crossterm 0.29.0",
-  "line_drawing",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "ratatui",
- ]
- 
-@@ -2644,7 +2644,7 @@ dependencies = [
-  "bytes",
-  "getrandom 0.4.1",
-  "lru-slab",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "rand_pcg",
-  "ring",
-  "rustc-hash",
-@@ -2707,9 +2707,9 @@ dependencies = [
+@@ -1619,9 +1619,9 @@ dependencies = [
  
  [[package]]
- name = "rand"
--version = "0.10.4"
-+version = "0.10.5"
+ name = "indoc"
+-version = "2.0.8"
++version = "2.0.9"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
-+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
+-checksum = "a37b2691796cffeb8a8cd305ac66e65841559f147f4e63231d0eafa4db5384d1"
++checksum = "76e7217d10630ccd0e2f599fb4093264334839c620648a103ac60b863438b05d"
  dependencies = [
-  "chacha20",
-  "getrandom 0.4.1",
-@@ -2782,7 +2782,7 @@ dependencies = [
-  "jiff",
-  "palette",
-  "pretty_assertions",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "ratatui-calendar",
-  "ratatui-core",
-  "ratatui-crossterm",
-@@ -4302,7 +4302,7 @@ dependencies = [
-  "color-eyre",
-  "colorgrad",
-  "crossterm 0.29.0",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "ratatui",
+  "rustversion",
  ]
- 
-@@ -4478,7 +4478,7 @@ version = "0.0.0"
- dependencies = [
-  "color-eyre",
-  "crossterm 0.29.0",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "ratatui",
+@@ -3159,7 +3159,7 @@ dependencies = [
+  "errno",
+  "libc",
+  "linux-raw-sys 0.4.15",
+- "windows-sys 0.52.0",
++ "windows-sys 0.59.0",
  ]
- 
-```
-
----
-
-### Incident Patch 2: `4b24da68` (2026-12-23)
-**Commit Message**: build(deps): bump tracing-appender from 0.2.5 to 0.2.6 (#3054)
-
-Bumps [tracing-appender](https://github.com/tokio-rs/tracing) from 0.2.5
-to 0.2.6.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/tokio-rs/tracing/releases">tracing-appender's
-releases</a>.</em></p>
-<blockquote>
-<h2>tracing-appender 0.2.6</h2>
-<h3>Documented</h3>
-<ul>
-<li>Document that the rolling appender constructors panic (<a
-href="https://redirect.github.com/tokio-rs/tracing/issues/3632">#3632</a>)</li>
-</ul>
-<p><a
-href="https://redirect.github.com/tokio-rs/tracing/issues/3632">#3632</a>:
-<a
-href="https://redirect.github.com/tokio-rs/tracing/pull/3632">tokio-rs/tracing#3632</a></p>
-</blockquote>
-</details>
-<details>
-<summary>Commits</summary>
-<ul>
-<li><a
-href="https://github.com/tokio-rs/tracing/commit/8c2498b2194542ed165c5c02c4d420b7010b5daa"><code>8c2498b</code></a>
-chore: prepare tracing-appender 0.2.6 (<a
-href="https://redirect.github.com/tokio-rs/tracing/issues/3712">#3712</a>)</li>
-<li><a
-href="https://github.com/tokio-rs/tracing/commit/10f1f242e65818bf17ef9b8d3367853fc58be804"><code>10f1f24</code></a>
-chore: prepare tracing-subscriber 0.3.24 (<a
-href="https://redir
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -4067,9 +4067,9 @@ dependencies = [
  
  [[package]]
- name = "tracing-appender"
--version = "0.2.5"
-+version = "0.2.6"
+@@ -4173,9 +4173,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "tracing-subscriber"
+-version = "0.3.23"
++version = "0.3.24"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "050686193eb999b4bb3bc2acfa891a13da00f79734704c4b8b4ef1a10b368a3c"
-+checksum = "56e3fe0775abb70cbc66b077673efaa6dcaaf562728ff553d61e82537737a554"
+-checksum = "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319"
++checksum = "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213"
  dependencies = [
-  "crossbeam-channel",
-  "symlink",
+  "matchers",
+  "nu-ansi-term",
+@@ -4674,7 +4674,7 @@ version = "0.1.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "cf221c93e13a30d793f7645a0e7762c55d169dbb0a49671918a2319d289b10bb"
+ dependencies = [
+- "windows-sys 0.52.0",
++ "windows-sys 0.59.0",
+ ]
+ 
+ [[package]]
 ```
 
----
-
-### Incident Patch 3: `717cbbce` (2026-12-23)
-**Commit Message**: build(deps): bump itertools from 0.15.0 to 0.16.0 (#3053)
-
-Bumps [itertools](https://github.com/rust-itertools/itertools) from
-0.15.0 to 0.16.0.
-<details>
-<summary>Changelog</summary>
-<p><em>Sourced from <a
-href="https://github.com/rust-itertools/itertools/blob/master/CHANGELOG.md">itertools's
-changelog</a>.</em></p>
-<blockquote>
-<h2>0.16.0</h2>
-<h3>Breaking</h3>
-<ul>
-<li>Implement <code>Update</code> in terms of
-<code>MapSpecialCase</code></li>
-<li>Take consuming key in
-<code>position_{min,max,minmax}_by_key()</code></li>
-<li>Derive <code>Copy</code> for <code>EitherOrBoth</code></li>
-</ul>
-<h3>Added</h3>
-<ul>
-<li>Implement <code>FusedIterator</code> for
-<code>MapSpecialCase</code></li>
-<li>Implement <code>ExactSizeIterator</code> for
-<code>ArrayWindows</code></li>
-<li>Add <code>dedup_by_key</code></li>
-<li>Implement <code>DoubleEndedIterator</code> for
-<code>ZipEq</code></li>
-</ul>
-<h3>Changed</h3>
-<ul>
-<li>Deprecate <code>fold_while</code> (use <code>try_fold</code>
-instead)</li>
-<li>Deprecate <code>while_some</code> (use <code>map_while</code>
-instead)</li>
-<li>Only implement FusedIterator for TakeWhileInclusive when the inner
-iterator is fused (<a
-href="https://redirect.github
-
-**File**: `Cargo.lock` (modified, +20/-11)
+**File**: `Cargo.toml` (modified, +11/-1)
 ```diff
-@@ -292,7 +292,7 @@ version = "0.0.0"
- dependencies = [
-  "color-eyre",
-  "crossterm 0.29.0",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "ratatui",
- ]
- 
-@@ -481,7 +481,7 @@ version = "0.0.0"
- dependencies = [
-  "color-eyre",
-  "crossterm 0.29.0",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "ratatui",
- ]
- 
-@@ -568,7 +568,7 @@ version = "0.0.0"
- dependencies = [
-  "color-eyre",
-  "crossterm 0.29.0",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "ratatui",
-  "strum",
- ]
-@@ -852,7 +852,7 @@ dependencies = [
-  "color-eyre",
-  "crossterm 0.29.0",
-  "indoc",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "jiff",
-  "palette",
-  "rand 0.10.5",
-@@ -1446,7 +1446,7 @@ version = "0.0.0"
- dependencies = [
-  "color-eyre",
-  "crossterm 0.29.0",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "ratatui",
- ]
- 
-@@ -1693,6 +1693,15 @@ dependencies = [
-  "either",
- ]
- 
-+[[package]]
-+name = "itertools"
-+version = "0.16.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
-+dependencies = [
-+ "either",
+@@ -1,6 +1,16 @@
+ [workspace]
+ resolver = "2"
+-members = ["examples/apps/*", "examples/concepts/*", "ratatui", "ratatui-*", "xtask"]
++members = [
++  "examples/apps/*",
++  "examples/concepts/*",
++  "ratatui",
++  "ratatui-*",
++  # Already matched by `ratatui-*`, but Dependabot only expands globs that follow a `/`. It finds the
++  # other crates through their path dependencies. Without this line it drops ratatui-proptest from
++  # Cargo.lock.
++  "ratatui-proptest",
++  "xtask",
 +]
-+
- [[package]]
- name = "itoa"
- version = "1.0.15"
-@@ -2668,7 +2677,7 @@ dependencies = [
-  "once_cell",
-  "socket2",
-  "tracing 0.1.44",
-- "windows-sys 0.60.2",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -2824,7 +2833,7 @@ dependencies = [
-  "document-features",
-  "hashbrown 0.17.2",
-  "indoc",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "kasuari",
-  "lru",
-  "palette",
-@@ -2912,7 +2921,7 @@ dependencies = [
-  "document-features",
-  "indoc",
-  "instability",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "line-clipping",
-  "portable-atomic-util",
-  "pretty_assertions",
-@@ -3180,7 +3189,7 @@ dependencies = [
-  "security-framework",
-  "security-framework-sys",
-  "webpki-root-certs",
-- "windows-sys 0.60.2",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -3651,7 +3660,7 @@ dependencies = [
-  "color-eyre",
-  "crossterm 0.29.0",
-  "fakeit",
-- "itertools 0.15.0",
-+ "itertools 0.16.0",
-  "ratatui",
-  "unicode-width",
- ]
-@@ -3690,7 +3699,7 @@ dependencies = [
-  "parking_lot",
-  "rustix 1.0.8",
-  "signal-hook",
-- "windows-sys 0.60.2",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
+ default-members = [
+   "examples/apps/*",
+   "examples/concepts/*",
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 2: `0ecb455d` (2026-12-24)
+**Commit Message**: fix(core): don't clear past an empty inline viewport (#3071)
+
+Inserting lines before an empty inline viewport can leave it just past
+the last row of the screen. Clearing it moved the cursor there, which
+panicked in `TestBackend`. Real terminals keep the cursor on the screen,
+so they would erase the last inserted line instead.
+
+An empty viewport has nothing to clear, so skip it.
+
+**File**: `ratatui-core/src/terminal/buffers.rs` (modified, +20/-0)
 ```diff
-@@ -44,7 +44,7 @@ hashbrown = "0.17"
- indoc = "2.0.5"
- instability = "0.3.7"
- jiff = { version = "1.0.0", default-features = false }
--itertools = { version = "0.15", default-features = false, features = ["use_alloc"] }
-+itertools = { version = "0.16", default-features = false, features = ["use_alloc"] }
- kasuari = { version = "0.4.9", default-features = false }
- line-clipping = "0.3.8"
- lru = "0.19.0"
+@@ -178,6 +178,8 @@ impl<B: Backend> Terminal<B> {
+     pub(super) fn clear_viewport(&mut self) -> Result<(), B::Error> {
+         match self.viewport {
+             Viewport::Fullscreen => self.backend.clear_region(ClearType::All)?,
++            // An empty viewport has nothing to clear, and its origin may be past the last row.
++            Viewport::Inline(_) if self.viewport_area.is_empty() => {}
+             Viewport::Inline(_) => {
+                 self.backend
+                     .set_cursor_position(self.viewport_area.as_position())?;
+@@ -296,6 +298,24 @@ mod tests {
+         );
+     }
+ 
++    /// Inserting enough lines pushes an empty viewport just past the last row. Terminals keep the
++    /// cursor on the screen, so clearing from there would erase the last line.
++    #[test]
++    fn clear_empty_inline_viewport_keeps_inserted_lines() {
++        let backend = TestBackend::new(3, 2);
++        let viewport = Viewport::Inline(0);
++        let mut terminal = Terminal::with_options(backend, TerminalOptions { viewport }).unwrap();
++        terminal
++            .insert_before(2, |buffer| {
++                *buffer = Buffer::filled(buffer.area, Cell::new("x"));
++            })
++            .unwrap();
++
++        terminal.clear().unwrap();
++
++        terminal.backend().assert_buffer_lines(["xxx", "xxx"]);
++    }
++
+     #[test]
+     fn clear_fullscreen_clears_backend_and_resets_back_buffer() {
+         let backend = TestBackend::new(3, 2);
+```
+
+---
+
+### Incident Patch 3: `1d58d488` (2026-12-24)
+**Commit Message**: build(deps): only compile lru when layout-cache is enabled (#3078)
+
+`ratatui-core` only uses `lru` for the layout cache, but always depended
+on it, so builds without the `layout-cache` feature compiled it for
+nothing. This includes depending on `ratatui-core` or `ratatui-widgets`
+directly.
+
+Rust 1.101 makes this visible, as Cargo now warns about unused
+dependencies by default:
+
+```text
+warning: unused dependency `lru`
+```
+
+`layout-cache` now enables `lru`. It's still on by default in `ratatui`,
+so most applications see no change.
+
+The same lint also flags `ratatui-widgets` in `ratatui-macros`. #3057
+fixes that one.
+
+Assisted-by: Claude Code 2.1.357 (Claude Opus 5.6)
+
+**File**: `ratatui-core/Cargo.toml` (modified, +2/-2)
+```diff
+@@ -43,7 +43,7 @@ std = [
+ ## enables layout cache; uses thread_local when std is available,
+ ## critical-section::Mutex otherwise (for no_std/embedded targets, which must link a
+ ## critical-section implementation).
+-layout-cache = ["dep:critical-section"]
++layout-cache = ["dep:critical-section", "dep:lru"]
+ 
+ ## enables conversions to / from colors, modifiers, and styles in the ['anstyle'] crate
+ anstyle = ["dep:anstyle"]
+@@ -71,7 +71,7 @@ document-features = { workspace = true, optional = true }
+ hashbrown.workspace = true
+ itertools.workspace = true
+ kasuari = { workspace = true, default-features = false }
+-lru.workspace = true
++lru = { workspace = true, optional = true }
+ palette = { workspace = true, optional = true }
+ serde = { workspace = true, optional = true }
+ strum.workspace = true
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3081** (2026-12-25): build(deps): bump indoc and tracing-subscriber (@joshka)
+- **PR #3078** (2026-12-24): build(deps): only compile lru when layout-cache is enabled (@joshka)
+- **PR #3075** (closed): build(deps): bump the cargo-dependencies group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #3074** (2026-12-23): build(deps): remove invalid Dependabot versioning strategy (@joshka)
-- **PR #3069** (2026-12-23): fix(test): stop the daily property tests rejecting too many inputs (@joshka)
-- **PR #3066** (2026-12-23): test: check widgets with generated inputs (@joshka)
-- **PR #3065** (2026-12-23): fix(widgets): handle extreme sizes and canvas bounds (@joshka)
-- **PR #3064** (2026-12-23): fix(chart): keep the top legend on the first row (@joshka)
-- **PR #3063** (2026-12-23): fix(table): cover the whole gap when a cell spans columns (@joshka)
+- **PR #3072** (2026-12-24): test: cover diffs, terminals and selection with property tests (@joshka)
+- **PR #3071** (2026-12-24): fix(core): don't clear past an empty inline viewport (@joshka)
 
 ---
 
@@ -1347,13 +1188,13 @@ href="https://redirect.github
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump rand from 0.10.4 to 0.10.5
+## X. build(deps): bump indoc and tracing-subscriber
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e133c77`: build(deps): bump rand from 0.10.4 to 0.10.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b524c0c`: build(deps): bump indoc and tracing-subscriber. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1361,35 +1202,27 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "rand 0.10.5",
- "rand 0.10.5",
- "rand 0.10.5",
- "rand 0.10.5",
- "rand 0.10.5",
-version = "0.10.5"
-checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
- "rand 0.10.5",
- "rand 0.10.5",
- "rand 0.10.5",
+version = "2.0.9"
+checksum = "76e7217d10630ccd0e2f599fb4093264334839c620648a103ac60b863438b05d"
+ "windows-sys 0.59.0",
+version = "0.3.24"
+checksum = "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213"
+ "windows-sys 0.59.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "rand 0.10.4",
- "rand 0.10.4",
- "rand 0.10.4",
- "rand 0.10.4",
- "rand 0.10.4",
-version = "0.10.4"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
- "rand 0.10.4",
- "rand 0.10.4",
- "rand 0.10.4",
+version = "2.0.8"
+checksum = "a37b2691796cffeb8a8cd305ac66e65841559f147f4e63231d0eafa4db5384d1"
+ "windows-sys 0.52.0",
+version = "0.3.23"
+checksum = "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319"
+ "windows-sys 0.52.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e133c77` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b524c0c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

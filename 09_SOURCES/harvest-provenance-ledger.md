@@ -21929,3 +21929,6 @@ Every entry in this ledger must capture:
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `e361c0fc` | Multi-dimensional audit evidence | 2026-12-25T22:45:04.994Z |
 | `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `f224fcc3` | Multi-dimensional audit evidence | 2026-12-25T22:45:13.074Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `76c9b50f` | Multi-dimensional audit evidence | 2026-12-25T22:57:12.568Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `6b524c0c` | Multi-dimensional audit evidence | 2026-12-25T23:20:31.787Z |
+| `learn-github-crawlcove-robots-txt-tester` | `https://github.com/CrawlCove/crawlcove-robots-txt-tester` | `90885563` | Multi-dimensional audit evidence | 2026-12-25T23:20:33.190Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `b3c6c817` | Multi-dimensional audit evidence | 2026-12-25T23:20:40.346Z |
