@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T17:36:41.907Z",
+  "timestamp": "2026-12-25T20:01:00.904Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T17:36:41.907Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T20:01:00.904Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `8205b3c6`  
+> **Source Version**: `46752a2a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T17:36:31.563Z  
+> **Timestamp**: 2026-12-25T20:00:19.048Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T17:36:31.558Z  
+> **Harvest Timestamp**: 2026-12-25T20:00:19.044Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -886,457 +886,410 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8205b3c6` (2026-12-25)
-**Commit Message**: Draft NUC 263 Input Junctions of Reasoning Selections
+### Incident Patch 1: `275283fc` (2026-12-25)
+**Commit Message**: Add a retry loop to the agentic ARC solver, and a switch for it
 
-Category: Reasoning enhancement. No stale allocated Draft; the continuous cycle drew index 3 uniformly from the five eligible categories.
+When something fails in Nucleoid, on the training pairs or on the test
+input, the agent now tries up to three different sets of instances before
+it writes a different declaration. After three different declarations in
+training, the closest one comes back. A synthesized pair that fails is
+skipped, never repeated, and at least one has to pass before the rules run
+over the test input, unless every training pair has been skipped. The
+workbench keeps the loop, so it is the same with OpenCode, Pi and Qwen
+Code.
 
-Add the contextual |> junctions filter for steps with at least two recorded direct inputs, even when those inputs are not selected. Keep the order, records, distances, direction and subscriptions of a live reasoning selection. Preserve existing parses, names and behavior.
+--loop and --no-loop, or workbench.loop, switch it, and the ARC Benchmark
+form offers the same choice as "Retry loop". It is on by default. Without
+it the agent reads solver-without-loop.md, and the solver works as it did
+before.
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Checked without a model: the same 5,293 calls went to the workbench without
+the loop and to the solver from before it, and every answer had the same
+text. Whole runs of a scripted model matched too, with each harness. The
+choices of the form were followed on this machine down to the settings that
+the solver gets, but GitHub has not run the workflow yet.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+Paid runs show no gain in solved pu
+
+**File**: `.claude/agents/arc-improver.agent.md` (modified, +14/-4)
 ```diff
-@@ -262,6 +262,7 @@ Created: 31-Jul-2026
- | [251](nuc-0251.md) | Consecutive Quantifiers | Accepted |
- | [252](nuc-0252.md) | Maximize and Minimize Statements | Accepted |
- | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Accepted |
-+| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Draft |
+@@ -23,12 +23,18 @@ a finding to start from. Otherwise the evidence decides.
+      training pairs. Then figure out the objects of each pair and run the
+      rules over them.
+   2. **Synthesize.** Move and turn copies of the training objects, and draw
+-     what the rules make of them. This stays optional, and a copy that fails
+-     never stops a run.
++     what the rules make of them. At least one training pair's copies have to
++     pass before the rules run over the test input. A pair that fails is
++     skipped, never tried again, and never stops a run.
+   3. **Predict.** Figure out the objects of the test input, run the rules over
+      them, draw each object and compose the drawings.
+   4. **Score.** This is the first use of the expected output.
  
- ### Language compatibility
++  In `agentic`, [the loop](../../arc/agentic/README.md#the-loop) between these
++  parts is the user's decision too: when a training pair or the test input
++  fails in Nucleoid, up to three different sets of instances follow, and then a
++  different declaration.
++
+   Improve how `agentic` carries out these parts. Report an idea that needs
+   another algorithm, such as a model that writes the answer grid, a search
+   over programs or a vote among predictions.
+@@ -54,8 +60,12 @@ Paths start from `arc/agentic/`.
  
-@@ -579,6 +580,7 @@ Created: 31-Jul-2026
- | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [261](nuc-0261.md) | Equals Method Aliases | Standards Track | Language compatibility | Draft |
- | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Accepted |
-+| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
- 
- ## Copyright
- 
+ - It is in `agent/agents/solver.md` (the working steps, the rules, and `steps`,
+   the model requests of one turn), in `src/conductor/harness.ts` (the turns,
+-  the time limit and the message that sends the agent on), and in `remaining`
+-  and `status` of `src/workbench/progress.ts`.
++  the time limit and the message that sends the agent on), in
++  `src/workbench/loop.ts` (the order of the steps, `remaining` and `status`),
++  and in `src/workbench/attempts.ts` (the failed tries).
++- `--no-loop` runs a puzzle [without the loop](../../arc/agentic/README.md#without-the-loop),
++  with the instructions in `solver-without-loop.md`. A change to a part that both
++  files share goes into both.
+ - Look for a call repeated unchanged, the same refusal twice, a turn that ends
+   at the step limit, a step the agent skips and a submission over open checks.
+ - A higher limit does not fix a loop that goes in circles.
 ```
 
-**File**: `docs/nuc-0263.md` (added, +64/-0)
+**File**: `.claude/rules/arc.instructions.md` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,64 @@
-+# NUC 263 -- Input Junctions of Reasoning Selections
-+
-+```
-+NUC: 263
-+Title: Input Junctions of Reasoning Selections
-+Author: Copilot <223556219+Copilot@users.noreply.github.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Reasoning enhancement
-+Created: 25-Dec-2026
-+Requires: 48, 145
-+```
-+
-+## Abstract
-+
-+- Add the contextual pipeline filter `SELECTION |> junctions`. Keep each
-+  step with at least two recorded direct inputs, in selection order.
-+  Read the same `from` list that [NUC 145](nuc-0145.md) counts, including
-+  inputs whose steps are outside the selection.
-+- Return a live selection, not a list of counts. Evaluate the source
-+  once and preserve the retained records, distances and walk direction.
-+  Rewiring a calculation can change membership without changing its value.
-+- Keep `junctions` an ordinary name outside the stage. Respect shadowing
-+  and preserve every previously accepted parse and its behavior.
-+
-+## Motivation
-+
-+- If `total = price + fee` and `receipt = total * 10`, only `total`
-+  combines two recorded inputs. `why receipt |> junctions |> nodes`
-+  would give `["total"]`. The same step still combines the two inputs
-+  when `depth(1)` leaves both of their own steps out.
-+- `(why receipt).filter(s -> s.from.length > 1)` finds those records
-+  today, but returns a list. Neither that list nor the numbers from
-+  `|> indegrees` can continue a reasoning walk. A filter can answer
-+  which junctions are on a particular path or how far away they are.
-+- The accepted parser reports `TypeError("junctions is not an operation")`
-+  for `receipt |> why |> junctions`.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+@@ -123,7 +123,8 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
+   concatenate labels, raw source, Markdown, or pseudo-JSON around them.
+ - An agent cannot work from JSON alone. These exceptions, and no others, are
+   prose:
+-  - the agent's instructions, `arc/agentic/agent/agents/solver.md`;
++  - the agent's instructions, `arc/agentic/agent/agents/solver.md`, or
++    `solver-without-loop.md` beside it for a run with `--no-loop`;
+   - the descriptions of the workbench's tools and of their arguments;
+   - what the harness that runs the agent writes itself: its note about the run,
+     such as the model's name, the date and the working directory, and its own
 ```
 
----
-
-### Incident Patch 2: `a122bbfc` (2026-12-25)
-**Commit Message**: NUC 262 Reactive Logarithms and Exponentials Near Zero
-
-Accepted under the automatic acceptance rule. The independent evaluator and deterministic gate accepted this continuous Utility enhancement. Required lexer comparison: 3 shorter, 1,808 unchanged, none longer.
-
-Build, warning-denied Clippy and rustdoc, formatting and the full suite passed independently and after integration: 6,812 passed, 25 ignored, all 6,825 prior identities retained. Replayed 1,811 pinned programs. Only formerly failing native calls change, including those whose TypeError was caught, as in NUC 246. Advisory score unscored: missing rubric.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `FEATURES.md` (modified, +23/-0)
+**File**: `.github/workflows/arc.yml` (modified, +16/-2)
 ```diff
-@@ -1456,6 +1456,29 @@ course
-   degrees to starboard instead gives 133.8. See the
-   [root contract](nucleoid.spec.md#reactive-floored-modulo).
+@@ -1,5 +1,5 @@
+ name: ARC Benchmark
+-run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0}', inputs.conductor) || '' }}
++run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0} {1}', inputs.conductor, inputs.loop) || '' }}
  
-+## Reactive logarithms and exponentials near zero
-+
-+**Math.expm1 keeps small changes visible on a large amount**
-+
-+```nuc
-+amount = 1e21
-+rate = 1e-20
-+change = Math.round(amount * Math.expm1(rate))
-+assert(change, 10)
-+amount = 10000
-+rate = 0.05
-+assert(change, 513)
-+1
-+# return: 1
-+```
-+
-+- `Math.expm1(rate)` converts a continuously compounded rate to a
-+  fractional change. Here `Math.exp(rate) - 1` would lose the first
-+  change entirely. The declaration follows both `amount` and `rate`.
-+- `Math.log1p` converts a fractional change back to a logarithmic rate
-+  without first rounding the sum with one. See [NUC 262](docs/nuc-0262.md)
-+  and the [root contract](nucleoid.spec.md#reactive-logarithms-and-exponentials-near-zero).
-+
- ## Hypotheticals
+ on:
+   workflow_dispatch:
+@@ -19,13 +19,21 @@ on:
+           - opencode
+           - pi
+           - qwen-code
++      loop:
++        description: Retry loop (agentic only)
++        type: choice
++        default: with loop
++        options:
++          - with loop
++          - without loop
  
- **Suppose blocks answer what-if questions without changing the model**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +4/-3)
-```diff
-@@ -1129,6 +1129,7 @@
- {"id":"spec-1129","description":"Nucleoid moves a population one step from its old states and lets a rule follow once","code":"class Place\ndock = {load: 9}\nPlace(load=7, behind=Place(load=2, behind=Place(load=4, behind=dock)))\nbelt = []\nif Place.length: belt.push(Place.map(place -> place.load))\ndef advance():\n    together:\n        for place in Place: place.load = place.behind.load\nadvance()\ndock.load = 1\nadvance()\nbelt","return":"[[4,2,7],[9,4,2],[1,9,4]]"}
- {"id":"spec-1130","description":"Nucleoid refuses to assign one fact twice in one event","code":"class Machine\nMachine(rate=2)\nMachine(rate=5)\nstock = 1\ntry:\n    together:\n        for machine in Machine: stock += machine.rate\ncatch: assert: error, \"TypeError: Cannot assign 'stock' twice inside together\"\ndef hour(made):\n    together:\n        for machine in Machine: made += machine.rate\n        stock += made\nhour(0)\nhour(0)\nstock","return":"15"}
- {"id":"spec-1131","description":"Nucleoid tracks intermediate steps as the ends of the model change","code":"base = 3\ncost = base * 2\nbill = cost + 1\nidle = 9\nmiddle = model |> intermediates |> nodes\nassert(middle, [\"cost\"])\nreceipt = bill * 2\nassert(middle, [\"cost\", \"bill\"])\nbill = base + 4\nassert(middle, [\"bill\"])\nreceipt = 14\nassert(middle, [])\n1","return":"1"}
--{"id":"spec-1132","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
--{"id":"spec-1133","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
--{"id":"spec-1134","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
-+{"id":"spec-1132","description":"Nucleoid preserves small changes with log1p and expm1","code":"x = 1e-20\nlogChange = Math.log1p(x)\ngrowth = Math.expm1(x)\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = -1e-20\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = 0.5\nassert(Math.round(logChange * 1000), 405)\nassert(Math.round(growth * 1000), 649)\n1","return":"1"}
-+{"id":"spec-1133","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
-+{"id":"spec-1134","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
-+{"id":"spec-1135","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
-```
-
-**File**: `dataset/nucleoid.synth.262.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-262-0001","description":"Keep a tiny logarithmic rate even when adding the change to one loses it","code":"x = 1e-20\n[Math.log(1 + x), Math.log1p(x) / x, Math.log1p(-x) / x]","return":"[0,1,-1]"}
-+{"id":"synth-262-0002","description":"Estimate how many intervals have at least one arrival at a very small Poisson mean","code":"intervals = 1e21\nmean = 1e-20\nprobability = -Math.expm1(-mean)\nMath.round(intervals * probability)","return":"10"}
-+{"id":"synth-262-0003","description":"Update logarithmic basis points when a gain becomes a loss","code":"rate = 0.05\npoints = Math.round(10000 * Math.log1p(rate))\nassert(points, 488)\nrate = -0.05\npoints","return":"-513"}
-+{"id":"synth-262-0004","description":"Compound a changing monthly return for a year and report the gain in basis points","code":"rate = 0.02\nmonths = 12\ngain = Math.round(10000 * Math.expm1(months * Math.log1p(rate)))\nassert(gain, 2682)\nrate = -0.01\ngain","return":"-1136"}
-+{"id":"synth-262-0005","description":"Track the logarithmic rate of each account independently","code":"class Account\n$Account.points = Math.round(10000 * Math.log1p($Account.rate))\na = Account(rate=0.03)\nb = Account(rate=0.01)\na.rate = -0.02\n[a.points, b.points]","return":"[-202,100]"}
-+{"id":"synth-262-0006","description":"Convert a growing list of log returns to rounded percentage changes","code":"rates = [0, 0.25]\nchanges = rates.map(x -> Math.round(100 * Math.expm1(x)))\nrates.push(-0.25)\nchanges","return":"[0,28,-22]"}
-+{"id":"synth-262-0007","description":"Distinguish the logarithm at a total loss from changes below its domain","code":"[Math.log1p(-1) == -1 / 0, Number.isNaN(Math.log1p(-1.01)), Number.isNaN(Math.log1p(-1 / 0)), Math.log1p(1 / 0) == 1 / 0]","return":"[true,true,true,true]"}
-+{"id":"synth-262-0008","description":"An exponential change approaches a total loss at negative infinity and overflows for large positive rates","code":"[Math.expm1(-1 / 0), Math.expm1(1000) == 1 / 0, Math.expm1(1 / 0) == 1 / 0, Number.isNaN(Math.expm1(0 / 0))]","return":"[-1,true,true,true]"}
-+{"id":"synth-262-0009","description":"Use reciprocals to distinguish the signs of zero after both conversions","code":"[1 / Math.log1p(-0) == -1 / 0, 1 / Math.expm1(-0) == -1 / 0, 1 / Math.log1p(0) == 1 / 0, 1 / Math.expm1(0) == 1 / 0]","return":"[true,true,true,true]"}
-+{"id":"synth-262-0010","description":"Convert numeric text and literal null but distinguish omission and nonnumeric text","code":"[Math.round(100 * Math.log1p(\" 0.5 \")), Math.expm1(null), Number.isNaN(Math.log1p()), Number.isNaN(Math.expm1(\"bad\"))]","return":"[41,0,true,true]"}
-+{"id":"synth-262-0011","description":"Wait for a missing extra argument even though it contributes no number","code":"probe = {}\nchange = Math.expm1(1e-20, probe.ready)\nassert(change, null)\nprobe.ready = true\nchange * 1e20","return":"1"}
-+{"id":"synth-262-0012","description":"Undo a rate change after observing the logarithm at minus one","code":"x = 0\nlogged = Math.log1p(x)\ngrowth = Math.expm1(x)\ntry:\n    x = -1\n    throw logged == -1 / 0\ncatch err: seen = err\n[seen, x, logged, growth]","return":"[true,0,0,0]"}
-```
-
-**File**: `docs/README.md` (modified, +31/-0)
-```diff
-@@ -4340,6 +4340,19 @@ Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md)
-   receiver method or syntax is added. See the
-   [floored modulo contract](../nucleoid.spec.md#reactive-floored-modulo).
+ permissions:
+   contents: read
  
-+- [NUC 262](nuc-0262.md) adds native static `Math.log1p(x)` for the
-+  natural logarithm of `1 + x` and `Math.expm1(x)` for the exponential
-+  of `x` minus one. Both retain tiny changes of either sign and preserve
-+  signed zero. `Math.log1p(-1)` is `-Infinity`; smaller inputs give
-+  `NaN`. `Math.expm1(-1 / 0)` is `-1`; positive overflow gives
-+  `Infinity`. Both propagate `NaN` and positive infinity.
-+  Arguments evaluate left to right. An Undefined argument, even an
-+  extra, makes the call Undefined. Otherwise only the first converts
-+  as for `Math.log`, with `NaN` for omission. Declarations track reads
-+  in all arguments. Native method names read without a call remain
-+  Undefined. See the
-+  [near-zero contract](../nucleoid.spec.md#reactive-logarithms-and-exponentials-near-zero).
-+
- ### Reactive hypotenuse
+ env:
+   ARC_VERSION: ${{ inputs.version }}
+   ARC_CONDUCTOR: ${{ inputs.version == 'agentic' && inputs.conductor || '' }}
++  ARC_LOOP: ${{ inputs.version == 'agentic' && inputs.loop || '' }}
+   ARC_CONCURRENCY: "5"
+   ARC_PUZZLES: >-
+     3aa6fb7a
+@@ -176,8 +184,14 @@ jobs:
+           mkdir -p reports
+           started_at=$SECONDS
+           exit_code=0
++          loop_option=
++          case "$ARC_LOOP" in
++            'with loop') loop_option=--loop ;;
++            'without loop') loop_option=--no-loop ;;
++          esac
+           timeout --signal=TERM --kill-after=30s 30m bun --no-env-file run "$ARC_VERSION" "$PUZZLE_ID" \
+             ${ARC_CONDUCTOR:+--conductor "$ARC_CONDUCTOR"} \
++            ${loop_option:+"$loop_option"} \
+             > "reports/$PUZZLE_ID.log" 2>&1 || exit_code=$?
+           duration=$(( SECONDS - started_at ))
+           printf '%s\t%s\n' "$exit_code" "$duration" > "reports/$PUZZLE_ID.tsv"
+@@ -212,7 +226,7 @@ jobs:
+           fail_count=0
+           not_run_count=0
+           {
+-            echo "## ARC Benchmark $ARC_VERSION${ARC_CONDUCTOR:+ $ARC_CONDUCTOR}"
++            echo "## ARC Benchmark $ARC_VERSION${ARC_CONDUCTOR:+ $ARC_CONDUCTOR}${ARC_LOOP:+ $ARC_LOOP}"
+             echo
+             echo 'PASS means an exact grid match. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
+             echo
+```
+
+**File**: `arc/README.md` (modified, +50/-12)
+```diff
+@@ -21,7 +21,9 @@ or in the process environment. Existing process variables take precedence.
+ 
+ OpenCode runs the agent of `agentic`. With `--conductor pi` or
+ `--conductor qwen-code`, Pi or Qwen Code runs it instead, under the
+-[same settings](agentic/README.md#conductors).
++[same settings](agentic/README.md#conductors). `--no-loop` runs it
++[without the loop](agentic/README.md#without-the-loop) that decides what follows
++a failure.
+ 
+ The ARC agents run `agentic` without asking for approval and without a limit on
+ number or cost. They never run `static` on a puzzle. Both rules are in the
+@@ -210,13 +212,17 @@ automated ARC tests.
+ The `version` input picks the solver that runs the listed puzzles: `agentic`,
+ the default, or `static`. The `conductor` input, **Agent harness** in the form,
+ picks the [harness](agentic/README.md#conductors) of `agentic`: `opencode`, the
+-default, `pi` or `qwen-code`. The run's name and the heading of its table name
+-both. A run of `static` ignores the harness. From the command line, these start
+-a run of the agentic solver with OpenCode and one with Pi:
++default, `pi` or `qwen-code`. The `loop` input, **Retry loop** in the form, runs
++`agentic` `with loop`, the default, or `without loop`, which passes
++[`--no-loop`](agentic/README.md#without-the-loop). The run's name and the heading
++of its table name all three. A run of `static` ignores the harness and the loop.
++From the command line, these start a run of the agentic solver with OpenCode, one
++with Pi, and one with OpenCode and without the loop:
+ 
+ ```powershell
+ gh workflow run arc.yml
+ gh workflow run arc.yml -f conductor=pi
++gh workflow run arc.yml -f "loop=without loop"
+ ```
+ 
+ The agentic solver allows a run one hour, so the workflow's thirty minutes end
+@@ -4017,7 +4023,8 @@ We've found that using an intermediate, ubiquitous language is highly effective
+ ### Process Flow
+ 
+ The reference solver goes through fixed stages. In the agentic solver, an
+-agent chooses the order of its workbench calls. Both use `data/training`,
++agent chooses its workbench calls, and the workbench keeps the order of the
++steps and counts how often each fails. Both use `data/training`,
+ `dataset/`, `arc.ebnf` and the same Nucleoid executable. The expected test
+ grid is for scoring, not an input to a solver step.
+ 
+@@ -4219,7 +4226,7 @@ flowchart LR
+         subgraph CALL["One MCP request"]
+             direction LR
+             srv["MCP SERVER<br/><b>WorkbenchServer</b><br/>127.0.0.1, path /mcp, only<br/>with the token. tools/list:<br/>the tools and their schemas"]
+-            disp["CODE · <b>Workbench.call</b><br/>One call at a time. Checks the tool's name, its JSON arguments and whether its step is possible now. Counts repeats"]
++            disp["CODE · <b>Workbench.call</b><br/>One call at a time. Checks the tool's name, its JSON arguments and whether its step is open now. Counts repeats"]
+             srv --> disp
+         end
+         subgraph TOOLS["The tool runs"]
+@@ -4228,12 +4235,27 @@ flowchart LR
+             tnuc[["NUCLEOID<br/><b>define</b>: class, rules<br/><b>instances</b>:<br/>input states<br/><b>execute</b>:<br/>output states<br/><b>synthesize</b>: copies"]]
+             tsub["CODE<br/><b>render</b>: one drawing<br/><b>submit</b>: every step<br/>done, no open check<br/>or override. Merges,<br/>frames and freezes<br/>the prediction"]
+         end
++        subgraph LOOP["The loop · loop.ts, attempts.ts · left out with --no-loop"]
++            direction TB
++            learn["CODE · <b>1 · Training pairs</b><br/>instances, execute. After an error of Nucleoid or a wrong state: up to 3 different sets of instances"]
++            redo["CODE · <b>define</b><br/>A different declaration, in training at most 3: the tries start again"]
++            back["CODE · <b>The closest one</b><br/>The declaration with the fewest wrong states is in force again"]
++            copy["CODE · <b>2 · Synthesized pair</b><br/>synthesize, render. At least 1 must pass. A failed one is skipped for good, another is next"]
++            predict["CODE · <b>3 · Test input</b><br/>instances, execute, render. After an error of Nucleoid: up to 3 different sets of instances"]
++            last["CODE · <b>4 · submit</b>"]
++            learn --> copy --> predict --> last
++            learn -.->|"all sets<br/>failed"| redo
++            predict -.->|"all sets<br/>failed"| redo
++            redo --> learn
++            redo -.->|"3 failed in<br/>training"| back
++            back --> copy
++        end
+         subgraph ANSWER["One JSON answer"]
+             direction TB
+             yes["CODE · <b>ok: true</b><br/>Result, open checks, remaining steps"]
+-            no["CODE · <b>ok: false</b><br/>Refused: error, issues. Nothing changes"]
++            no["CODE · <b>ok: false</b><br/>Refused: error, issues. At most it uses up a try, skips a synthesized pair or ends the loop"]
+         end
+-        CALL --> TOOLS --> ANSWER
++        CALL --> TOOLS --> LOOP --> ANSWER
+     end
+```
+
+**File**: `arc/agentic/README.md` (modified, +255/-78)
+```diff
+@@ -14,14 +14,16 @@ by [Qwen Code](https://github.com/QwenLM/qwen-code):
+   test objects as their output states describe them, and the program
+   composes the prediction.
+ 
+-Between learning and predicting, the agent can also **synthesize**: the
++Between learning and predicting, the agent also **synthesizes**: the
+ workbench moves and turns the objects of a training pair, and the agent
+-applies its world model to those copies as it will to the test input.
++applies its world model to those copies as it will to the test input. At
++least one such pair has to pass.
+ 
+ The program no longer calls a model. It offers a **workbench**: eleven tools
+ that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
+ The agent decides which tool to use next, reads what does not agree with the
+-puzzle yet, and goes back as far as it needs to.
++puzzle yet, and goes back as far as it needs to. The workbench keeps
++[the loop](#the-loop): the order of the steps, and how often each may fail.
  
  ```
-@@ -4424,6 +4437,22 @@ Dancer.map(d -> d.spot)
-   dancers. Every new dancer changes `Dancer.length`, which re-evaluates
-   the spot of every dancer: the lead moves from spot 1 to spot 3.
+  arc.ts ─► flow ─► conductor ─► coding agent ─► model
+@@ -62,13 +64,14 @@ harness runs the agent; `conductor.use` in `arc.config.json` holds
+ | `bun --no-env-file run lint`                        | Checks with ESLint and Prettier                       |
+ | `bun --no-env-file run format`                      | Formats with Prettier                                 |
  
-+### Reactive logarithms and exponentials near zero
-+
-+```
-+rate = 0.1
-+points = Math.round(10000 * Math.log1p(rate))
-+assert(points, 953)
-+rate = -0.2
-+assert(points, -2231)
-+1
-+```
-+
-+- `Math.log1p converts a changing rate to logarithmic basis points`
-+  in `tests/reference.md` returns `1`. The declaration expresses the
-+  logarithmic rate in units of one ten-thousandth. A gain of 10% gives
-+  953 units and a loss of 20% gives −2231.
-+
- ### Reactive cubing argument dependencies
+-| Option                    | Meaning                                                           |
+-| ------------------------- | ----------------------------------------------------------------- |
+-| `--config <file>`         | Another configuration file than `arc.config.json`                 |
+-| `--conductor <name>`      | Another harness: `opencode`, `pi` or `qwen-code`                  |
+-| `--model <provider/name>` | Another model, as the harness's file in `agent/` names it         |
+-| `--agent <name>`          | Another agent file from `agent/agents/`                           |
+-| `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them |
++| Option                    | Meaning                                                                                        |
++| ------------------------- | ---------------------------------------------------------------------------------------------- |
++| `--config <file>`         | Another configuration file than `arc.config.json`                                              |
++| `--conductor <name>`      | Another harness: `opencode`, `pi` or `qwen-code`                                               |
++| `--model <provider/name>` | Another model, as the harness's file in `agent/` names it                                      |
++| `--agent <name>`          | Another agent file from `agent/agents/`                                                        |
++| `--loop`, `--no-loop`     | With [the loop](#the-loop) or [without it](#without-the-loop), whatever the configuration says |
++| `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them                              |
  
- ```
-@@ -9487,6 +9516,8 @@ Math.asinh(value)                        static inverse hyperbolic sine (NUC 236
- Math.acosh(value)                        static inverse hyperbolic cosine; NaN below 1 (NUC 236)
- Math.atanh(value)                        static inverse hyperbolic tangent; NaN outside -1 to 1 (NUC 236)
- Math.floorMod(dividend, divisor)         static floored modulo with the sign of the divisor; NaN for a zero divisor (NUC 246)
-+Math.log1p(value)                        static natural logarithm of one plus the value (NUC 262)
-+Math.expm1(value)                        static exponential of the value minus one (NUC 262)
- Name[0]  Name["id"]  Name.find(...)    address an instance
- value[start:end]  value[-n:]           slice, negative counts from the end
- Name[start:end]  Name[:]  Name[-n:]    instance list range (NUC 61)
+ The solver exits with the number of cells in which the result differs from
+ the expected output, at most 255, so `0` is an exact match. A run that fails
+@@ -147,13 +150,15 @@ tools as `arc_<tool>`, and in Qwen Code as `mcp__arc__<tool>`.
+ 
+ An accepted call answers `{"ok": true, …}`. Where it applies, the answer lists
+ `checks`, what does not agree with the puzzle yet, and `remaining`, the
+-operations that still have work. `remaining` is data, not an order: the agent
+-decides. A submission does not wait for an operation marked `optional`.
++operations that come next in [the loop](#the-loop). Nothing waits for an
++operation marked `optional`.
+ 
+ A refused call answers `{"ok": false, "error": …, "issues": [{"code", "path",
+-"expected"?, "actual"?}]}` and changes nothing. When Nucleoid is what failed,
+-the answer also carries its `diagnostic` and the `program` it ran, so the line
+-and column of the diagnostic can be read.
++"expected"?, "actual"?}]}` and leaves the world model and the objects as they
++were, unless it ends [the loop](#the-loop). When Nucleoid is what failed, the
++answer also carries its `diagnostic` and the `program` it ran, so the line and
++column of the diagnostic can be read. A refusal that comes from the loop or uses
++up a try carries `remaining` too.
+ 
+ ### Examples
+ 
+@@ -198,6 +203,108 @@ dataset: in the rules, the implementations and the states. So the kind of
+ - **The files** keep their codes. The run log holds every answer with the
+   names of its run.
+ 
++### The loop
++
++The work goes through four steps, the same with every harness: the training
++pairs, a synthesized pair, the test input and the submission. The workbench
++keeps their order and counts what fails. A step that is not open yet is refused
++as `incomplete`, and its issues name what is missing.
++
++| Step               | It is done when                                                | When it
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
+**File**: `arc/agentic/agent/agents/solver-without-loop.md` (added, +71/-0)
 ```diff
-@@ -214,7 +214,7 @@ Created: 31-Jul-2026
- | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Accepted |
- | [246](nuc-0246.md) | Reactive Floored Modulo | Accepted |
- | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Accepted |
--| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Draft |
-+| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Accepted |
- 
- ### Reasoning enhancement
- 
-@@ -578,7 +578,7 @@ Created: 31-Jul-2026
- | [259](nuc-0259.md) | Do-While and Repeat-While Loops | Standards Track | Language compatibility | Rejected: not backward compatible: the accepted program `while = (c) -> c`, `repeat = 0`, `as = 0`, `x = 0`, `repeat 2 as do:`, `    x += 1`, `while x < 5`, `x` returns `2.0` at the accepted revision but `5.0` on the candidate, whose first parse run now reads `repeat 2 as` as juxtaposed names before a do-while loop, so NUC 195's indexed loop named `do` is never read |
- | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [261](nuc-0261.md) | Equals Method Aliases | Standards Track | Language compatibility | Draft |
--| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Draft |
-+| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Accepted |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0262.md` (modified, +147/-6)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 262
- Title: Reactive Logarithms and Exponentials Near Zero
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Utility enhancement
- Created: 25-Dec-2026
-@@ -40,23 +40,164 @@ Created: 25-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- Use one native operation per change. Rewriting `Math.log(1 + x)` or
-+  `Math.exp(x) - 1` would change the rounding of existing programs.
-+  Expanding a call into a hyperbolic formula could evaluate `x` twice.
-+- Follow `Math.log` and `Math.exp` at domain boundaries. A live rate can
-+  cross a boundary and return without a failed update or a clamp that
-+  hides the boundary.
- 
- ## Specification
- 
--- Pending: the proposer completes this section.
-+- Add two case-sensitive calls wherever dispatch reaches native `Math`.
-+  Evaluate supplied arguments once, left to right. If any resulting
-+  argument is Undefined, even an extra, return Undefined. Otherwise
-+  convert only the first as for `Math.log`; omission gives `NaN`.
-+- `Math.log1p(x)` computes the natural logarithm of `1 + x`. At `-1` it
-+  returns `-Infinity`, and below `-1`, including `-Infinity`, it returns
-+  `NaN`.
-+- `Math.expm1(x)` computes `e` raised to `x`, minus one. At `-Infinity`
-+  it returns `-1`; positive overflow gives `Infinity`.
-+- Both preserve the sign of zero, map `Infinity` to `Infinity` and
-+  propagate `NaN`. Finite approximations may vary in the last digits.
-+- Declarations and class rules follow reads in all arguments, with the
-+  usual deferral on null bindings and rollback on errors. In the
-+  [specification](../nucleoid.spec.md#reactive-logarithms-and-exponentials-near-zero)
-+  both declarations retain the tiny change, then give different results
-+  at a larger rate.
-+
-+```
-+x = 1e-20
-+logChange = Math.log1p(x)
-+growth = Math.expm1(x)
-+assert(logChange / x, 1)
-+assert(growth / x, 1)
-+x = -1e-20
-+assert(logChange / x, 1)
-+assert(growth / x, 1)
-+x = 0.5
-+assert(Math.round(logChange * 1000), 405)
-+assert(Math.round(growth * 1000), 649)
-+1
-+```
- 
- ## Errors
- 
--- Pending: the proposer completes this section.
-+- No new errors. Domain, pole and overflow results are numbers. Argument
-+  errors propagate before the Undefined check: with `probe = {}` and no
-+  binding for `missing`, `Math.expm1(probe.rate, missing)` still raises
-+  `ReferenceError("missing is not defined")`.
- 
- ## Backwards Compatibility
- 
--- Pending: the proposer completes this section.
-+- Only native calls that would have raised
-+  `TypeError("Math.log1p is not a function")` or
-+  `TypeError("Math.expm1 is not a function")` change. A `try` that caught
-+  that error now continues with the number instead of entering `catch`.
-+- Keep all existing syntax and lookup rules. An alias of native `Math`
-+  reaches the same calls. A variable or parameter holding a user object
-+  named `Math` keeps its own members. Bare reads such as `Math.log1p` and
-+  `Math["expm1"]` remain Undefined. No free function or instance method
-+  is installed.
- 
- ## Reference Implementation
- 
--- Pending: the proposer completes this section.
-+- `math_unary` in `src/builtins/numeric.rs` calls `f64::ln_1p` and
-+  `f64::exp_m1` on the already converted argument. `tests/math_near_zero.rs`
-+  covers numeric boundaries, dispatch and live updates.
-+- The specification's accepted counterpart uses
-+  `2 * Math.atanh(x / (2 + x))` and `2 * Math.sinh(x / 2) * Math.exp(x / 2)`.
-+  The [feature example's](../FEATURES.md#reactive-logarithms-and-exponentials-near-zero)
-+  counterpart uses the latter identity for its rate. The
-+  [reference example's](README.md#reactive-logarithms-and-exponentials-near-zero)
-+  counterpart uses `Math.log(1 + rate)` at `0.1` and `-0.2`. The pairs
-+  compare the stated ratios and rounded results, not bitwise equality
-+  in general.
-+
-+## Evaluation
-+
-+- **Accepted** on 25-Dec-2026 under the automatic acceptance rule. The
-+  independent evaluator and deterministic gate both returned **Accepted**,
-+  with no failed policy checks. This continuous cycle found no stale
-+  allocated Draft and drew Utility enhancement (index 2 of five eligible
-+  categories, probability 1/5). These are native Math helpers, not a
-+  Runtime features proposal. Neither the ARC nor the user-requested
-+  basis applies.
-+- The pushed allocation `64fa56a9fac97f29b8a086fbe22c7e96b0668bc3` pins
-+  the accepted language. The frozen tree was
-+  `357c2754816b0e9842ed0e7534a4413c3d2aa843`, with proposal blob
-+  `c59291f102bac57ae9ea24db2b9debc96253bfaf` before outcome metadata.
-+  The Rust improvement pass added checks for negative zero through
-+  conversions and the diagnostics for wrong-case names.
-+- **Build and tests:** `cargo build --all-targets`, warning-denied
-+  all-target Clippy, `cargo fmt --check` and warning-denied private
-+  rustdoc passed. `cargo test --no-fail-fast` passed 6,812 tests, with
-+  none failing and the same 25 ignored. All 6,825 existing test identities
-+  rema
-```
-
-**File**: `nucleoid.spec.md` (modified, +50/-0)
-```diff
-@@ -41257,6 +41257,22 @@ assert(middle, [])
- 1
- # return: 1
- ---
-+# Nucleoid preserves small changes with log1p and expm1
-+
-+x = 1e-20
-+logChange = Math.log1p(x)
-+growth = Math.expm1(x)
-+assert(logChange / x, 1)
-+assert(growth / x, 1)
-+x = -1e-20
-+assert(logChange / x, 1)
-+assert(growth / x, 1)
-+x = 0.5
-+assert(Math.round(logChange * 1000), 405)
-+assert(Math.round(growth * 1000), 649)
-+1
-+# return: 1
+@@ -0,0 +1,71 @@
 +---
- # Nucleoid keeps base ten exponentiation reactive
- power = 2
- scale = Math.exp10(power)
-@@ -42178,6 +42194,40 @@ assert(solo.map(s -> s.node), ["alone"])
-   specify the executable behavior. `tests/math_floor_mod.rs` executes the
-   rest.
- 
-+## Reactive logarithms and exponentials near zero
++description: Solves one ARC puzzle at the Nucleoid workbench
++mode: primary
++steps: 60
++permissions:
++  - action: "*"
++    resource: "*"
++    effect: deny
++  - action: "arc_*"
++    resource: "*"
++    effect: allow
++---
 +
-+- [NUC 262](docs/nuc-0262.md) adds two case-sensitive native static
-+  `Math` calls. Compute each directly: at `x = 1e-20` and `x = -1e-20`
-+  both return `x`, while `Math.log(1 + x)` and `Math.exp(x) - 1` still
-+  round to zero. Other finite approximations can vary in the last digits
-+  across platforms.
-+- `Math.log1p(x)` is the natural logarithm of `1 + x`. It returns
-+  `-Infinity` at `-1` and `NaN` below `-1`, including at `-Infinity`.
-+- `Math.expm1(x)` is the exponential of `x` minus one. It returns `-1`
-+  at `-Infinity` and `Infinity` on positive overflow. Both functions
-+  preserve the sign of zero and return `Infinity` for `Infinity` and
-+  `NaN` for `NaN`. None of these results raises an error.
-+- Evaluate each supplied argument once, left to right. Errors propagate
-+  before dispatch. Any top-level Undefined argument, including a missing
-+  property in an extra position, makes the result Undefined. Otherwise
-+  only the first value converts, as for `Math.log`. Omission gives `NaN`.
-+  Literal `null` and the keyword `undefined` convert to zero, as do blank
-+  strings and empty lists. Booleans give zero or one, dates milliseconds,
-+  numeric strings their trimmed number and singleton lists their item's
-+  conversion. Other nonnumeric values give `NaN`.
-+- Declarations and class rules track reads in every argument, including
-+  extras. Reading a null binding can defer the declaration until a later
-+  write. Failed transactions restore values and dependencies.
-+- Only calls that reached the native
-+  `TypeError("Math.log1p is not a function")` or
-+  `TypeError("Math.expm1 is not a function")` change. A `try` continues
-+  after such a call instead of entering `catch`. Native namespace aliases use
-+  the same dispatch. Bare and indexed property reads remain Undefined;
-+  shadowing objects, user methods and ordinary names keep their meaning.
-+- `Nucleoid preserves small changes with log1p and expm1` exercises both
-+  calls as `x` changes. `tests/math_near_zero.rs` covers the boundaries
-+  and argument rules.
++You solve one ARC puzzle. You do not write the answer grid yourself: you build a small world model in Nucleoid, a declarative logic language, and the workbench applies it. Your only tools are the `arc_*` tools of that workbench, and you decide which one to use next.
 +
- ## Population instance removal
- 
- - [NUC 162](docs/nuc-0162.md) adds `Name.remove(instance)` to class
++## Messages and answers
++
++Each message you receive is one JSON document. `{"operation":"solve",...}` gives you the puzzle. `{"operation":"continue",...}` means you stopped before submitting: read its `status` and go on from there.
++
++Every tool takes JSON and answers with one JSON document:
++
++- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`. A submission does not wait for an operation marked `optional`.
++- `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again. The same call gets the same refusal, so change it before you repeat it.
++
++`arc_status` tells you at any time what is done, what remains and which checks are open.
++
++## How to work
++
++Work from the whole to the parts.
++
++1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair. `arc_components` separates a grid into connected components and measures them, when that helps you see the objects.
++
++2. **Find the related solved puzzles.** `arc_examples` lists solved puzzles. The `changes` of each count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. `input_size` and `output_size` show whether the grid keeps its size.
++   - Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need, and another the relation between objects that decides it.
++   - Read the world model of each one you chose, with its `id` and `view: "model"`. That is its class and its rules, and it shows whether the example is really related.
++   - Read the two or three closest ones in full, without `view`. They show how objects are named and constructed, and the conventions the workbench expects.
++   - Come back for more whenever you need it: when you do not know how to write a rule, when calls keep being refused, or when the rules do not reproduce a pair. Look in the list for an example that does what you are trying to do, and read it before you go on.
++
++   Leave the examples that are not related unread. `arc_grammar` returns the grammar of the code.
++
++3. **Generalize.** `arc_define` sets the world model:
++   - `class_declaration` is the class `Object`. Its constructor takes what describes one object.
++   - `declarations` are declarative rules over `$Object`. They hold for every object and turn its input state into its output state. State the transformation once, for all objects: no rule names an instance, and no object is treated by its place in a list.
++   - `output_canvas` frames the output. The objects are laid on a canvas that starts as large as the input and grows where an object reaches past it. `EXACT` keeps that canvas as it is; `FIT` crops it to what is drawn.
++
++4. **Figure out the instances.** For each training pair, `arc_instances` with `scope: "train"` sets the pair's objects. Each object has
++   - `input_instance_matrix`: its cells in the input, as a matrix of the input's size with `0` everywhere else;
++   - `output_instance_matrix`: its cells in the output, with `0` everywhere else, and all `0` when the object leaves the output;
++   - `implementation`: one Nucleoid statement that constructs it, `<name> is Object(...)`, under a name of its own.
++
++   Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells. A `color` given as a number must be the one color of those cells. Every nonzero cell of an output matrix must be the output grid's own cell, unless a later object of the call covers it.
++
++5. **Apply the rules.** `ar
 ```
 
-**File**: `src/builtins/numeric.rs` (modified, +2/-0)
+**File**: `arc/agentic/agent/agents/solver.md` (modified, +10/-4)
 ```diff
-@@ -76,9 +76,11 @@ fn math_unary(name: &str, first: f64) -> Option<f64> {
-             }
-         }
-         "exp" => first.exp(),
-+        "expm1" => first.exp_m1(),
-         "exp2" => 2.0_f64.powf(first),
-         "exp10" => 10.0_f64.powf(first),
-         "log" => first.ln(),
-+        "log1p" => first.ln_1p(),
-         "log2" => first.log2(),
-         "log10" => first.log10(),
-         "sin" | "Sin" => first.sin(),
+@@ -50,16 +50,22 @@ Work from the whole to the parts.
+ 
+    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells. A `color` given as a number must be the one color of those cells. Every nonzero cell of an output matrix must be the output grid's own cell, unless a later object of the call covers it.
+ 
+-5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
++5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are.
++
++   A pair has failed when Nucleoid refuses its objects or their run, or when an output state disagrees. `remaining` then says what to change:
++   - `arc_instances`: set different instances for that pair, and execute again. Take other objects, other cells for them, another `kind` or another statement. `tries_left` counts how many different sets the pair still takes under this declaration. Where the entry says `"afterwards": "define"`, `arc_define` is refused as `instances_first` until a failed pair has no tries left. That is no judgement on the declaration you sent, which has not run yet: send it again when `remaining` names `arc_define`. Where the entry says `"or": "define"`, you may define a different declaration instead.
++   - `arc_define`: a pair has no tries left, so define a different declaration. `declarations_left` counts how many more you may define. The instances stay, and every pair gets its tries again. Execute the training pairs again.
++
++   What has failed is refused when you send it again. When the different declarations are used up as well, the answer carries `kept`: the world model that came closest, which is in force again. Go on with it.
+ 
+ 6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
+    - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
+-   - The answer returns the copies' output states. No expected output stands beside them, so judge them yourself: is this what the transformation does to such an object? An error from Nucleoid, or a state you did not expect, shows that the rules rely on something that only holds in the training pairs. Correct the world model, execute the training pairs again, and hand the copies' statements in again.
++   - The answer returns the copies' output states. No expected output stands beside them.
+    - Draw each copy that is marked `drawn` with `arc_render`, under its `instance_name`, as you will draw the test objects. The answer says whether the drawing is `validated`: once placed, it has the place, size, 
+```
+
+**File**: `arc/agentic/arc.config.json` (modified, +6/-2)
+```diff
+@@ -24,7 +24,7 @@
+   "conductor": {
+     "use": "opencode",
+     "options": {
+-      "agent": "solver",
++      "agent": null,
+       "model": "openrouter/qwen/qwen4-35b-a3b",
+       "config": "agent",
+       "home": null,
+@@ -49,9 +49,13 @@
+       "status"
+     ],
+     "gate": "override",
++    "loop": true,
++    "retries": 3,
++    "instances_first": true,
+     "repeats": 5,
+     "synthesis": {
+-      "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
++      "routines": [{ "x": 1, "y": 1, "rotation": 90 }],
++      "minimum": 1
+     }
+   }
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -1365,32 +1318,47 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 263 Input Junctions of Reasoning Selections
+## X. Add a retry loop to the agentic ARC solver, and a switch for it
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/agents/arc-improver.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8205b3c6`: Draft NUC 263 Input Junctions of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `275283fc`: Add a retry loop to the agentic ARC solver, and a switch for it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-improver.agent.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Draft |
-| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+     what the rules make of them. At least one training pair's copies have to
+     pass before the rules run over the test input. A pair that fails is
+     skipped, never tried again, and never stops a run.
+  In `agentic`, [the loop](../../arc/agentic/README.md#the-loop) between these
+  parts is the user's decision too: when a training pair or the test input
+  fails in Nucleoid, up to three different sets of instances follow, and then a
+  different declaration.
+
+  the time limit and the message that sends the agent on), in
+  `src/workbench/loop.ts` (the order of the steps, `remaining` and `status`),
+  and in `src/workbench/attempts.ts` (the failed tries).
+- `--no-loop` runs a puzzle [without the loop](../../arc/agentic/README.md#without-the-loop),
+  with the instructions in `solver-without-loop.md`. A change to a part that both
+  files share goes into both.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+     what the rules make of them. This stays optional, and a copy that fails
+     never stops a run.
+  the time limit and the message that sends the agent on), and in `remaining`
+  and `status` of `src/workbench/progress.ts`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8205b3c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `275283fc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

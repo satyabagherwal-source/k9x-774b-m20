@@ -21903,3 +21903,7 @@ Every entry in this ledger must capture:
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `69c3c698` | Multi-dimensional audit evidence | 2026-12-25T19:47:51.805Z |
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `4693b760` | Multi-dimensional audit evidence | 2026-12-25T19:47:55.000Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8497fa1d` | Multi-dimensional audit evidence | 2026-12-25T19:47:56.664Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `2653c61e` | Multi-dimensional audit evidence | 2026-12-25T20:00:06.500Z |
+| `learn-github-touchlab-xcode-kotlin` | `https://github.com/touchlab/xcode-kotlin` | `0a30967a` | Multi-dimensional audit evidence | 2026-12-25T20:00:11.550Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `46752a2a` | Multi-dimensional audit evidence | 2026-12-25T20:00:20.761Z |
+| `learn-dom-k-27d8cca3` | `project://cachix-devenv` | `2653c61e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md` | 2026-12-25T20:00:51.730Z |

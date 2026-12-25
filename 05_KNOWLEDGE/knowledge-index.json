@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T19:48:15.919Z",
-  "total_verified_learnings": 9412,
+  "last_updated": "2026-12-25T20:01:02.274Z",
+  "total_verified_learnings": 9413,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41009,
+  "total_items": 41022,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239492,8 +239492,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "38859499",
-      "content_hash": "38363a6a95dbe77ad946eb0af9d745c366b39017fb6af6490bd0fcc964b70fef",
+      "source_version": "46752a2a",
+      "content_hash": "36487af6452cb894d655f0ff7a9a4f8a9bb024c7e2bac84af2af6171890ba5c9",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240461,6 +240461,11 @@
           "number": 15949,
           "title": "Draft NUC 264 Undoable Compiled Program Batches",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15956,
+          "title": "Add a retry loop to the agentic ARC solver, and a switch for it",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240468,7 +240473,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T18:49:19.098Z",
+      "verified_at": "2026-12-25T20:00:20.268Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240522,10 +240527,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "38859499",
-      "content_hash": "4b64f03c2c0126f2ddf0383f007afe70a8e556bacff1058c0b6181dcc1e45b3b",
+      "source_version": "46752a2a",
+      "content_hash": "15aaacd944cc0cdd7cff57e9dd8dc49a477a8ec0f70e50ac6ddc64871d1dd235",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T18:49:21.048Z"
+      "persisted_at": "2026-12-25T20:00:22.242Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242205,9 +242210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8fad80ea0b62df80ea06128ba85c961fb87f43370ff0a44f206550017ac64bb",
+      "content_hash": "83530e45c208f83b74c407e487e32063fc9908f2bcfdb1842020e087e0cb8ca1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T17:36:43.233Z"
+      "persisted_at": "2026-12-25T20:01:02.274Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242786,10 +242791,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "38859499",
-      "content_hash": "e6329522c613a5f86255b99c30bc02247fd73d58b27ca64016f2749680886706",
+      "source_version": "46752a2a",
+      "content_hash": "ec874a10ba3eeb0485712792d7d74b04eb23dfdaa9436e1ed1d82e26455ed193",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T18:49:20.347Z"
+      "persisted_at": "2026-12-25T20:00:21.539Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242811,9 +242816,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecfea58c2e05506a2904ab1bdb767c18b3ca126b10f5cd1217bac74e1afbb820",
+      "content_hash": "986cee0e9a96daae533ec0425b1e5d96b763e5f6415342ed6d7e9a76ca70295a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T17:36:42.513Z"
+      "persisted_at": "2026-12-25T20:01:01.464Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -257151,8 +257156,8 @@
       "slug": "cachix-devenv",
       "platform": "github",
       "source_url": "https://github.com/cachix/devenv",
-      "source_version": "16e9fae1",
-      "content_hash": "7f5475b1df1a22752a1dc65674beb3143b1288dddd5136eba705cb4fc849cb57",
+      "source_version": "2653c61e",
+      "content_hash": "da41c074ccc7d16f22352a27934660645ce6b380e41ed61801742b2062e7dca9",
       "dossier_path": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "promoted_rules": [
@@ -257245,6 +257250,11 @@
           "number": 15259,
           "title": "Guarded TOCTOU Environment Configuration Ingestion & Secret-Preserving Hashing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15954,
+          "title": "test(processes): distinguish cold starts from attachment in the port regression",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257252,7 +257262,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T11:40:25.465Z",
+      "verified_at": "2026-12-25T20:00:06.026Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257306,10 +257316,10 @@
       "relative_path": "08_VERIFICATION/cachix-devenv-verification-protocol-empirical-defect-shield-for-cachix-devenv.md",
       "title": "Verification Protocol: Empirical Defect Shield for cachix/devenv",
       "repository": "cachix/devenv",
-      "source_version": "16e9fae1",
-      "content_hash": "8f32d16701fbbc7512b891ddf3225a93a4fa1d17adda982c24be7bd301c7787d",
+      "source_version": "2653c61e",
+      "content_hash": "703fc6984033b688485db6f58e7ef290ff801e89c19726f5f00b99c415a35cdf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T11:40:28.293Z"
+      "persisted_at": "2026-12-25T20:00:07.828Z"
     },
     "learn-github-necolas-react-native-web": {
       "learning_id": "learn-github-necolas-react-native-web",
@@ -257672,9 +257682,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cachix-devenv-learnings",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ca18649c5a213faf5634ea84acac619e076e3570dc16aecf5ad176ca5f10d9c",
+      "content_hash": "b0d17ce25bbf2292ff6d06d2934ba4cc3acd1895162511c2d7cbf47214ed5885",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T11:41:16.845Z"
+      "persisted_at": "2026-12-25T20:00:54.625Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar",
@@ -375603,10 +375613,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "38859499",
-      "content_hash": "c6874310fee4c9c1343c8cf0660d88efed88f16dc69496aea1255954db34d7fb",
+      "source_version": "46752a2a",
+      "content_hash": "e3160880c1da69721da1bad5ebe6553fd2bc5c7988cae3a194ad3db37d0f6ee6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T18:49:20.707Z"
+      "persisted_at": "2026-12-25T20:00:21.907Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -545977,9 +545987,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8a08b9ed12f73aa8cec5b78114f2a5ecb4e64c44d5d025041f8b8fd7e2915ff",
+      "content_hash": "45799a3af36b96ec8457da09d749d3b397c8fe33fdbe322e089929654e10326a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T17:36:42.896Z"
+      "persisted_at": "2026-12-25T20:01:01.913Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -577546,6 +577556,189 @@
       "content_hash": "667fab6f959213d28815b272848e30f8c169d24a0e3da4ab38294254a18304dd",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T19:48:15.176Z"
+    },
+    "rule-15954": {
+      "learning_id": "rule-15954",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15954,
+      "title": "test(processes): distinguish cold starts from attachment in the port regression",
+      "source_url": "https://github.com/cachix/devenv",
+      "source_version": "2653c61e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T20:00:06.026Z"
+    },
+    "candidate_directive-test-processes-distinguish-cold-starts-from-attachment-in-the-port-regression": {
+      "item_id": "candidate_directive-test-processes-distinguish-cold-starts-from-attachment-in-the-port-regression",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-13NT-test-processes-distinguish-cold-starts-from-attachment-in-the-port-regression.md",
+      "title": "test(processes): distinguish cold starts from attachment in the port regression",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "247ce91dc92d4d748c57d7a6a1892387d734da409ff42fe134c8707d09101172",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T20:00:53.706Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-cachix-devenv-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-cachix-devenv-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-cachix-devenv-quality-verification-intelligence-cachix-devenv-core-invariants.md",
+      "title": "Quality & Verification Intelligence: cachix/devenv Core Invariants",
+      "repository": "cachix/devenv",
+      "source_version": "2653c61e",
+      "content_hash": "f301b2607304f3c389d4df824532d4007ba3ee80ea3334e6369d124a4d9fe876",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T20:00:07.337Z"
+    },
+    "learn-github-touchlab-xcode-kotlin": {
+      "learning_id": "learn-github-touchlab-xcode-kotlin",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "touchlab/xcode-kotlin",
+      "repository": "touchlab/xcode-kotlin",
+      "slug": "touchlab-xcode-kotlin",
+      "platform": "github",
+      "source_url": "https://github.com/touchlab/xcode-kotlin",
+      "source_version": "0a30967a",
+      "content_hash": "0b464dde2b4303fb82e2d5796dc05b6cbbf7abb5b467e03e8074ee4dc9ccbeb8",
+      "dossier_path": "07_PROJECT_LEARNING/touchlab-xcode-kotlin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/touchlab-xcode-kotlin-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15955,
+          "title": "Kotlin objects shown as raw pointers in Xcode 27",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-25T20:00:11.077Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15955": {
+      "learning_id": "rule-15955",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15955,
+      "title": "Kotlin objects shown as raw pointers in Xcode 27",
+      "source_url": "https://github.com/touchlab/xcode-kotlin",
+      "source_version": "0a30967a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T20:00:11.077Z"
+    },
+    "candidate_directive-kotlin-objects-shown-as-raw-pointers-in-xcode-27": {
+      "item_id": "candidate_directive-kotlin-objects-shown-as-raw-pointers-in-xcode-27",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-15Q1-kotlin-objects-shown-as-raw-pointers-in-xcode-27.md",
+      "title": "Kotlin objects shown as raw pointers in Xcode 27",
+      "repository": "touchlab-xcode-kotlin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1bccf0a63b6871d0c17daa4c730c20f87f18b445c5959ce2e68c242b15b09b12",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T20:00:56.377Z"
+    },
+    "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-touchlab-xcode-kotlin-architecture-intelligence-touchlab-xcode-kotlin-core-invar.md",
+      "title": "Architecture Intelligence: touchlab/xcode-kotlin Core Invariants",
+      "repository": "touchlab/xcode-kotlin",
+      "source_version": "0a30967a",
+      "content_hash": "4648b2af57587bf6c002402ae0ead033135433941b80b92622116db3cae43f97",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T20:00:12.329Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-xcode-kotlin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-xcode-kotlin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/touchlab-xcode-kotlin-verification-protocol-empirical-defect-shield-for-touchlab.md",
+      "title": "Verification Protocol: Empirical Defect Shield for touchlab/xcode-kotlin",
+      "repository": "touchlab/xcode-kotlin",
+      "source_version": "0a30967a",
+      "content_hash": "ecce6e7891610b0d28919e48cacbed02824447b74d2f95961633e57bea3db4ba",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T20:00:12.658Z"
+    },
+    "rule-15956": {
+      "learning_id": "rule-15956",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15956,
+      "title": "Add a retry loop to the agentic ARC solver, and a switch for it",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "46752a2a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T20:00:20.268Z"
+    },
+    "candidate_directive-add-a-retry-loop-to-the-agentic-arc-solver-and-a-switch-for-it": {
+      "item_id": "candidate_directive-add-a-retry-loop-to-the-agentic-arc-solver-and-a-switch-for-it",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-19C7-add-a-retry-loop-to-the-agentic-arc-solver-and-a-switch-for-it.md",
+      "title": "Add a retry loop to the agentic ARC solver, and a switch for it",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "600924c1dc2696fcdfa46c0891b792385823731f6b56c3de3cce797629fc4c57",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T20:01:01.063Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-cachix-devenv-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-cachix-devenv-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-cachix-devenv-learnings-quality-verification-intelligence-cachix-devenv-learning.md",
+      "title": "Quality & Verification Intelligence: cachix-devenv-learnings Core Invariants",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8c3568cb35e3dae00c4e8bad87e2efe3e5f90c1534e7ad5ce3e1f457f3306c63",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T20:00:54.132Z"
+    },
+    "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-touchlab-xcode-kotlin-learnings-architecture-intelligence-touchlab-xcode-kotlin-.md",
+      "title": "Architecture Intelligence: touchlab-xcode-kotlin-learnings Core Invariants",
+      "repository": "touchlab-xcode-kotlin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8814111fa1028d16317e6d71e9c0c5180276ad71ccce22196c21a749d6ed1e86",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T20:00:56.785Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-xcode-kotlin-learning": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-xcode-kotlin-learning",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/touchlab-xcode-kotlin-learnings-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for touchlab-xcode-kotlin-learnings",
+      "repository": "touchlab-xcode-kotlin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "76373ee449684f9c9aaa90fa7c4c164e3da398094b64b330369c15ae78940773",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T20:00:57.211Z"
     }
   },
   "ai-builder-brain": {

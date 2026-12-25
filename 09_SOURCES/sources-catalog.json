@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "38859499",
+    "sourceVersion": "46752a2a",
     "license": "Apache-2.0",
-    "contentHash": "38363a6a95dbe77ad946eb0af9d745c366b39017fb6af6490bd0fcc964b70fef",
-    "lastHarvestedAt": "2026-12-25T18:49:19.581Z",
+    "contentHash": "36487af6452cb894d655f0ff7a9a4f8a9bb024c7e2bac84af2af6171890ba5c9",
+    "lastHarvestedAt": "2026-12-25T20:00:20.761Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2783,10 +2783,10 @@
     "repository": "cachix/devenv",
     "platform": "github",
     "sourceUrl": "https://github.com/cachix/devenv",
-    "sourceVersion": "16e9fae1",
+    "sourceVersion": "2653c61e",
     "license": "Apache-2.0",
-    "contentHash": "7f5475b1df1a22752a1dc65674beb3143b1288dddd5136eba705cb4fc849cb57",
-    "lastHarvestedAt": "2026-12-21T11:40:25.962Z",
+    "contentHash": "da41c074ccc7d16f22352a27934660645ce6b380e41ed61801742b2062e7dca9",
+    "lastHarvestedAt": "2026-12-25T20:00:06.500Z",
     "learningId": "learn-github-cachix-devenv"
   },
   "pubkey-rxdb": {
@@ -8383,10 +8383,10 @@
     "repository": "touchlab/xcode-kotlin",
     "platform": "github",
     "sourceUrl": "https://github.com/touchlab/xcode-kotlin",
-    "sourceVersion": "8e9834df",
+    "sourceVersion": "0a30967a",
     "license": "Apache-2.0",
-    "contentHash": "98cef32dc031a5b576f483ce3235b584953e068498e4cce0c6b517ebd88aeb39",
-    "lastHarvestedAt": "2026-11-12T12:45:29.816Z",
+    "contentHash": "0b464dde2b4303fb82e2d5796dc05b6cbbf7abb5b467e03e8074ee4dc9ccbeb8",
+    "lastHarvestedAt": "2026-12-25T20:00:11.550Z",
     "learningId": "learn-github-touchlab-xcode-kotlin"
   },
   "jeffli1993-seo-audit-skill": {

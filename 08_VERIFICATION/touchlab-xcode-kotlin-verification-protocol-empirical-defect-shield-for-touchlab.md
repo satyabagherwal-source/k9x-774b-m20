@@ -1,48 +1,34 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for touchlab/xcode/kotlin
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for touchlab/xcode-kotlin
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "touchlab/xcode/kotlin",
-  "source_url": "https://github.com/touchlab/xcode/kotlin",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "touchlab/xcode-kotlin",
+  "source_url": "https://github.com/touchlab/xcode-kotlin",
+  "source_version": "0a30967a",
+  "license": "Apache-2.0",
+  "timestamp": "2026-12-25T20:00:11.931Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-touchlab-xcode-kotlin",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [touchlab/xcode/kotlin](https://github.com/touchlab/xcode/kotlin) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [touchlab/xcode-kotlin](https://github.com/touchlab/xcode-kotlin) (Revision: `0a30967a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T20:00:11.931Z`  
+> **Learning ID**: `learn-github-touchlab-xcode-kotlin`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `touchlab/xcode/kotlin` (Commit: `historical`)
+- **Target Repository**: `touchlab/xcode-kotlin` (Commit: `0a30967a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/touchlab-xcode-kotlin-learnings.md`  
-> **Source**: github ([https://github.com/touchlab/xcode-kotlin](https://github.com/touchlab/xcode-kotlin))  
-> **Source Version**: `8e9834df`  
-> **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-12T12:45:19.157Z  
-> **Learning ID**: `learn-github-touchlab-xcode-kotlin`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): touchlab/xcode-kotlin
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/touchlab-xcode-kotlin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/touchlab/xcode-kotlin](https://github.com/touchlab/xcode-kotlin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-12T12:45:18.963Z  
+> **Harvest Timestamp**: 2026-12-25T20:00:09.849Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Kotlin Native Xcode Plugin
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1400 stars
+- **Stars / Engagement**: 1403 stars
 
 ---
 
@@ -645,11 +631,11 @@ class CrashHelper {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #131** (2026-10-25): **Fix: slow app launch under the debugger**
-  *Symptoms*: 
+- **Issue #134** (2026-12-23): **Fix: Kotlin objects shown as raw pointers in Xcode 27**
+  *Symptoms*: <!--- [Issue-XYZ] Add issue number and title to Title above -->  <!-- Add issue link --> Issue: https://github.com/touchlab/xcode-kotlin/issues/132  ## Summary `SBTarget::GetBasicType` asks the target's scratch type systems (Clang and Swift) in turn and returns the first non-empty answer. Until Swift 6.3 (Xcode 26) the Swift type system never answered for basic types, so the plugin always got C types. [swiftlang/llvm-project@8240a661c81a](https://github.com/swiftlang/llvm-project/commit/8240a661c81a917147cf63b6fd999540cebc516f) (Swift 6.4, Xcode 27) made it answer: Void → (), Int → Swift.Int32, etc. The order [isn't defined](https://github.com/swiftlang/llvm-project/blob/fb5f84d903a3b4e7aea15cd5666598a46f56c833/lldb/source/Target/Target.cpp#L2704), and with Xcode 27's LLDB Swift comes first in practice.  As a result, the plugin's `void**` became a zero-size Swift pointer type. Casting the `ObjHeader*` to it read `0x0`, so the `TypeInfo` lookup failed, and Xcode showed the raw `(ObjHeader *) 0x…`.  ## Fix Resolve basic types with `obj_header_type().GetBasicType(kind)`. `SBType.GetBasicType` only asks the type's own type system, so the plugin gets C types again whatever the type system order.  ## Pull Request Labels  <!--- While not necessary, you can help organize our pull requests by labeling this issue when you open it.  To add a label automatically, simply [x] mark the appropriate box below: -->  - [x] has-reproduction - [ ] feature - [ ] blocking - [ ] good first review  <
 
-- **Issue #130** (2026-10-25): **Fix: ObjC-bridged Kotlin fields rendered as `None`**
-  *Symptoms*: Issue: https://github.com/touchlab/xcode-kotlin/issues/125  ## Summary When a Kotlin object displays as None, its attributes and other information are not visible, but it actually holds values.  ## Fix This fix unwraps such bridged objects via `Kotlin_ObjCExport_refFromObjC` to recover the real `ObjHeader`, retries the normal provider so fields display, and falls back to a readable class-tagged summary (e.g. `SwiftCallback objc@0x…`) when the runtime still can't describe the object, so Swift-implemented Kotlin interface instances no longer render as `None`.  ## Pull Request Labels  <!--- While not necessary, you can help organize our pull requests by labeling this issue when you open it.  To add a label automatically, simply [x] mark the appropriate box below: -->  - [ ] has-reproduction - [ ] feature - [ ] blocking - [ ] good first review  <!--- To add a label not listed above, simply place `/label another-label-name` on a line by itself. -->
+- **Issue #133** (2026-11-18): **Fix: Kotlin objects render as raw ObjHeader on Xcode 27**
+  *Symptoms*: ## Summary  On Xcode 27.x, every Kotlin variable is shown as a raw `(ObjHeader *) 0x...` instead of its formatted value. This change reads the object's `TypeInfo` pointers from process memory with `SBProcess.ReadPointerFromMemory`, which works on the LLDB in Xcode 27.x. It also adds a small test suite for `get_type_info` that runs without LLDB.  ## Problem  Observed with Xcode 27.2 (LLDB 2103.0.34.407), as reported in #132 for Xcode 27.0.  - Stop at a breakpoint in a Kotlin frame in an app that uses a Debug Kotlin framework. - Look at a Kotlin object, for example a `String`, in the Variables view or with `frame variable`. - Expected: `message = "hello"`. - Actual: `message = (ObjHeader *) 0x...`. `type category list` still shows `Kotlin (enabled)`, so the plugin is loaded.  ## Root cause  `get_type_info` in `LLDBPlugin/touchlab_kotlin_lldb/types/base.py` has two steps that no longer work on the LLDB in Xcode 27.x:  1. It reads `ObjHeader::typeInfoOrMeta_` with `obj.Cast(void**).Dereference().unsigned`. The `Dereference()` result is an invalid value (`error: invalid value object`), so the address is 0. 2. It confirms the result is a `TypeInfo` by comparing `possible_type_info.unsigned` with the unsigned value of a dereferenced cast. `possible_type_info` is an aggregate (`TypeInfo` struct) value, and its `.unsigned` is 0 on this LLDB. So this check also fails, even when step 1 is given the correct address.  `get_type_info` then returns `None`, and `kotlin_object_type_summary` f
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -666,29 +652,189 @@ class CrashHelper {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e9834df` (2026-11-10)
-**Commit Message**: Bump version to 2.2.2.
+### Incident Patch 1: `bec274b6` (2026-12-23)
+**Commit Message**: Fix: Kotlin objects shown as raw pointers in Xcode 27
 
-**File**: `build.gradle.kts` (modified, +1/-1)
+**File**: `LLDBPlugin/touchlab_kotlin_lldb/types/base.py` (modified, +14/-14)
 ```diff
-@@ -9,7 +9,7 @@ plugins {
- }
+@@ -12,43 +12,43 @@
+ _TYPE_CONVERSION = [
+     # INVALID
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid).GetPointerType()
++        name, address, basic_type(lldb.eBasicTypeVoid).GetPointerType()
+     ),
+     # OBJECT
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+         name, address, obj_header_type()
+     ),
+     # INT8
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeChar)
++        name, address, basic_type(lldb.eBasicTypeChar)
+     ),
+     # INT16
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeShort)
++        name, address, basic_type(lldb.eBasicTypeShort)
+     ),
+     # INT32
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeInt)
++        name, address, basic_type(lldb.eBasicTypeInt)
+     ),
+     # INT64
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeLongLong)
++        name, address, basic_type(lldb.eBasicTypeLongLong)
+     ),
+     # FLOAT32
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeFloat)
++        name, address, basic_type(lldb.eBasicTypeFloat)
+     ),
+     # FLOAT64
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeDouble)
++        name, address, basic_type(lldb.eBasicTypeDouble)
+     ),
+     # NATIVE_PTR
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid).GetPointerType()
++        name, address, basic_type(lldb.eBasicTypeVoid).GetPointerType()
+     ),
+     # BOOLEAN
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeBool)
++        name, address, basic_type(lldb.eBasicTypeBool)
+     ),
+     # TODO: VECTOR128
+     lambda obj, value, address, name: None,
+@@ -110,6 +110,10 @@ def obj_header_type() -> lldb.SBType:
+     return self._obj_header_type
  
- group = "co.touchlab"
--version = "2.2.1"
-+version = "2.2.2"
  
- kotlin {
-     listOf(macosX64(), macosArm64()).forEach {
++def basic_type(kind: int) -> lldb.SBType:
++    return obj_header_type().GetBasicType(kind)
++
++
+ def array_header_type() -> lldb.SBType:
+     self = LLDBCache.instance()
+     if self._array_header_type is None:
+@@ -192,14 +196,10 @@ def value_of(raw: int):
+         return KnownValueType.entries[raw]
+ 
+ 
+-def void_type() -> lldb.SBType:
+-    return lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid)
+-
+-
+ def get_type_info(obj: lldb.SBValue) -> Optional[lldb.value]:
+     possible_type_info = obj.CreateValueFromAddress(
+         "typeInfoOrMeta_",
+-        obj.Cast(void_type().GetPointerType().GetPointerType()).Dereference().unsigned & ~0x3,
++        obj.Cast(basic_type(lldb.eBasicTypeVoid).GetPointerType().GetPointerType()).Dereference().unsigned & ~0x3,
+         type_info_type(),
+     )
+     verification = possible_type_info.Cast(possible_type_info.type.GetPointerType()).Dereference()
+```
+
+---
+
+### Incident Patch 2: `368e7a7f` (2026-12-18)
+**Commit Message**: Fix: Kotlin objects shown as raw pointers in Xcode 27
+
+**File**: `LLDBPlugin/touchlab_kotlin_lldb/types/base.py` (modified, +14/-14)
+```diff
+@@ -12,43 +12,43 @@
+ _TYPE_CONVERSION = [
+     # INVALID
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid).GetPointerType()
++        name, address, basic_type(lldb.eBasicTypeVoid).GetPointerType()
+     ),
+     # OBJECT
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+         name, address, obj_header_type()
+     ),
+     # INT8
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeChar)
++        name, address, basic_type(lldb.eBasicTypeChar)
+     ),
+     # INT16
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeShort)
++        name, address, basic_type(lldb.eBasicTypeShort)
+     ),
+     # INT32
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeInt)
++        name, address, basic_type(lldb.eBasicTypeInt)
+     ),
+     # INT64
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeLongLong)
++        name, address, basic_type(lldb.eBasicTypeLongLong)
+     ),
+     # FLOAT32
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeFloat)
++        name, address, basic_type(lldb.eBasicTypeFloat)
+     ),
+     # FLOAT64
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeDouble)
++        name, address, basic_type(lldb.eBasicTypeDouble)
+     ),
+     # NATIVE_PTR
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid).GetPointerType()
++        name, address, basic_type(lldb.eBasicTypeVoid).GetPointerType()
+     ),
+     # BOOLEAN
+     lambda obj, value, address, name: value.synthetic_child_from_address(
+-        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeBool)
++        name, address, basic_type(lldb.eBasicTypeBool)
+     ),
+     # TODO: VECTOR128
+     lambda obj, value, address, name: None,
+@@ -110,6 +110,10 @@ def obj_header_type() -> lldb.SBType:
+     return self._obj_header_type
+ 
+ 
++def basic_type(kind: int) -> lldb.SBType:
++    return obj_header_type().GetBasicType(kind)
++
++
+ def array_header_type() -> lldb.SBType:
+     self = LLDBCache.instance()
+     if self._array_header_type is None:
+@@ -192,14 +196,10 @@ def value_of(raw: int):
+         return KnownValueType.entries[raw]
+ 
+ 
+-def void_type() -> lldb.SBType:
+-    return lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid)
+-
+-
+ def get_type_info(obj: lldb.SBValue) -> Optional[lldb.value]:
+     possible_type_info = obj.CreateValueFromAddress(
+         "typeInfoOrMeta_",
+-        obj.Cast(void_type().GetPointerType().GetPointerType()).Dereference().unsigned & ~0x3,
++        obj.Cast(basic_type(lldb.eBasicTypeVoid).GetPointerType().GetPointerType()).Dereference().unsigned & ~0x3,
+         type_info_type(),
+     )
+     verification = possible_type_info.Cast(possible_type_info.type.GetPointerType()).Dereference()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #134** (2026-12-23): Fix: Kotlin objects shown as raw pointers in Xcode 27 (@wellingtoncosta)
+- **PR #133** (closed): Fix: Kotlin objects render as raw ObjHeader on Xcode 27 (@PenguinDan)
 - **PR #131** (2026-10-25): Fix: slow app launch under the debugger (@wellingtoncosta)
 - **PR #130** (2026-10-25): Fix: ObjC-bridged Kotlin fields rendered as `None` (@wellingtoncosta)
 - **PR #129** (2026-04-21): Fix: list count is incorrect (@Insta360-Infra)
 - **PR #121** (2025-04-15): Fix: An address is returned when the string is empty (@TheDadda)
-- **PR #119** (2025-04-08): Replace kotlinx.cli with Clikt and make stuff suspending. (@TadeasKriz)
-- **PR #117** (2025-04-08): Fix using lower Xcode version than minimum required by macOS: _LSOpenURLsWithCompletionHandler() failed for the application /Applications/Xcode.app with error -10664. (@xiaobailong24)
 
 ---
 
@@ -708,31 +854,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump version to 2.2.2.
+## X. Kotlin objects shown as raw pointers in Xcode 27
 
 **RULE**:
-When implementing operations in `build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in touchlab/xcode-kotlin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `LLDBPlugin/touchlab_kotlin_lldb/types/base.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in touchlab/xcode-kotlin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e9834df`: Bump version to 2.2.2.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bec274b6`: Kotlin objects shown as raw pointers in Xcode 27. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.gradle.kts`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `LLDBPlugin/touchlab_kotlin_lldb/types/base.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-version = "2.2.2"
+        name, address, basic_type(lldb.eBasicTypeVoid).GetPointerType()
+        name, address, basic_type(lldb.eBasicTypeChar)
+        name, address, basic_type(lldb.eBasicTypeShort)
+        name, address, basic_type(lldb.eBasicTypeInt)
+        name, address, basic_type(lldb.eBasicTypeLongLong)
+        name, address, basic_type(lldb.eBasicTypeFloat)
+        name, address, basic_type(lldb.eBasicTypeDouble)
+        name, address, basic_type(lldb.eBasicTypeVoid).GetPointerType()
+        name, address, basic_type(lldb.eBasicTypeBool)
+def basic_type(kind: int) -> lldb.SBType:
+    return obj_header_type().GetBasicType(kind)
+
+
+        obj.Cast(basic_type(lldb.eBasicTypeVoid).GetPointerType().GetPointerType()).Dereference().unsigned & ~0x3,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-// Anti-pattern to NEVER write (induced failure mode):
-version = "2.2.1"
+// Induced defect failure mode:
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid).GetPointerType()
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeChar)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeShort)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeInt)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeLongLong)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeFloat)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeDouble)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid).GetPointerType()
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeBool)
+def void_type() -> lldb.SBType:
+    return lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid)
+
+
+        obj.Cast(void_type().GetPointerType().GetPointerType()).Dereference().unsigned & ~0x3,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e9834df` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bec274b6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

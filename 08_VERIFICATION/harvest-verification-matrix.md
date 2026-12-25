@@ -21870,3 +21870,7 @@
 | `CYCLE-20261225-KCC9` | `2026-12-25T19:47:51.801Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15951` | Yes (`f104d175...`) |
 | `CYCLE-20261225-KESY` | `2026-12-25T19:47:54.995Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15952` | Yes (`5e0f78d4...`) |
 | `CYCLE-20261225-KG37` | `2026-12-25T19:47:56.659Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15953` | Yes (`a4deec05...`) |
+| `CYCLE-20261225-038F` | `2026-12-25T20:00:06.495Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15954` | Yes (`da41c074...`) |
+| `CYCLE-20261225-074P` | `2026-12-25T20:00:11.545Z` | `touchlab/xcode-kotlin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15955` | Yes (`0b464dde...`) |
+| `CYCLE-20261225-0E8L` | `2026-12-25T20:00:20.757Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15956` | Yes (`36487af6...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T20:00:51.730Z` | `cachix-devenv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-27D8CCA3` [Domain K] | Yes (`983da3eb...`) |

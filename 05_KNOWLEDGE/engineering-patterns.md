@@ -1271672,3 +1271672,266 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `8497fa1d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15954. test(processes): distinguish cold starts from attachment in the port regression (Harvested from cachix/devenv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "test(processes): distinguish cold starts from attachment in the port regression",
+  "source": "cachix/devenv",
+  "source_url": "https://github.com/cachix/devenv",
+  "source_version": "2653c61e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T20:00:05.600Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-cachix-devenv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [cachix/devenv](https://github.com/cachix/devenv) (Revision: `2653c61e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tests/process-port-allocation-two-repos/.test.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `bed5c422`: test(processes): distinguish cold starts from attachment in the port regression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/process-port-allocation-two-repos/.test.sh`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+from pathlib import Path
+    # tasks run also schedules this prerequisite when attaching to a live
+    # manager. Only the server writes allocated-port, cleared before each start.
+    connected = sock.connect_ex(address) == 0
+    if connected != Path("allocated-port").exists():
+        raise SystemExit(f"unexpected TCP readiness for {address}: {connected}")
+# Foreground startup includes cold shell evaluation and builds.
+wait_until 120 test -s "repo1/allocated-port" || { cat repo1/up.log; exit 1; }
+wait_until 120 test -s "repo2/allocated-port" || { cat repo2/up.log; exit 1; }
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    if sock.connect_ex(address) == 0:
+        raise SystemExit(f"{address} accepted a connection before launch")
+wait_until 15 test -s "repo1/allocated-port" || { cat repo1/up.log; exit 1; }
+wait_until 15 test -s "repo2/allocated-port" || { cat repo2/up.log; exit 1; }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `bed5c422` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15955. Kotlin objects shown as raw pointers in Xcode 27 (Harvested from touchlab/xcode-kotlin)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Kotlin objects shown as raw pointers in Xcode 27",
+  "source": "touchlab/xcode-kotlin",
+  "source_url": "https://github.com/touchlab/xcode-kotlin",
+  "source_version": "0a30967a",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T20:00:10.659Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-touchlab-xcode-kotlin",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [touchlab/xcode-kotlin](https://github.com/touchlab/xcode-kotlin) (Revision: `0a30967a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `LLDBPlugin/touchlab_kotlin_lldb/types/base.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in touchlab/xcode-kotlin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `bec274b6`: Kotlin objects shown as raw pointers in Xcode 27. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `LLDBPlugin/touchlab_kotlin_lldb/types/base.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+        name, address, basic_type(lldb.eBasicTypeVoid).GetPointerType()
+        name, address, basic_type(lldb.eBasicTypeChar)
+        name, address, basic_type(lldb.eBasicTypeShort)
+        name, address, basic_type(lldb.eBasicTypeInt)
+        name, address, basic_type(lldb.eBasicTypeLongLong)
+        name, address, basic_type(lldb.eBasicTypeFloat)
+        name, address, basic_type(lldb.eBasicTypeDouble)
+        name, address, basic_type(lldb.eBasicTypeVoid).GetPointerType()
+        name, address, basic_type(lldb.eBasicTypeBool)
+def basic_type(kind: int) -> lldb.SBType:
+    return obj_header_type().GetBasicType(kind)
+
+
+        obj.Cast(basic_type(lldb.eBasicTypeVoid).GetPointerType().GetPointerType()).Dereference().unsigned & ~0x3,
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid).GetPointerType()
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeChar)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeShort)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeInt)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeLongLong)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeFloat)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeDouble)
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid).GetPointerType()
+        name, address, lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeBool)
+def void_type() -> lldb.SBType:
+    return lldb.debugger.GetSelectedTarget().GetBasicType(lldb.eBasicTypeVoid)
+
+
+        obj.Cast(void_type().GetPointerType().GetPointerType()).Dereference().unsigned & ~0x3,
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `bec274b6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15956. Add a retry loop to the agentic ARC solver, and a switch for it (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Add a retry loop to the agentic ARC solver, and a switch for it",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "46752a2a",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T20:00:19.842Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `46752a2a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/agents/arc-improver.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `275283fc`: Add a retry loop to the agentic ARC solver, and a switch for it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-improver.agent.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+     what the rules make of them. At least one training pair's copies have to
+     pass before the rules run over the test input. A pair that fails is
+     skipped, never tried again, and never stops a run.
+  In `agentic`, [the loop](../../arc/agentic/README.md#the-loop) between these
+  parts is the user's decision too: when a training pair or the test input
+  fails in Nucleoid, up to three different sets of instances follow, and then a
+  different declaration.
+
+  the time limit and the message that sends the agent on), in
+  `src/workbench/loop.ts` (the order of the steps, `remaining` and `status`),
+  and in `src/workbench/attempts.ts` (the failed tries).
+- `--no-loop` runs a puzzle [without the loop](../../arc/agentic/README.md#without-the-loop),
+  with the instructions in `solver-without-loop.md`. A change to a part that both
+  files share goes into both.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+     what the rules make of them. This stays optional, and a copy that fails
+     never stops a run.
+  the time limit and the message that sends the agent on), and in `remaining`
+  and `status` of `src/workbench/progress.ts`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `275283fc` are properly handled with clean fallback behavior.

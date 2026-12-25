@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T19:48:15.549Z",
-  "total_records": 4795,
+  "last_updated": "2026-12-25T20:01:01.464Z",
+  "total_records": 4800,
   "domains": {
     "A": {
       "total": 61,
@@ -1935,7 +1935,7 @@
       ]
     },
     "G": {
-      "total": 708,
+      "total": 710,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2644,7 +2644,9 @@
         "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
         "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnin",
         "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-core-invariants",
-        "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-mobilenativefoundation-store-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-core-invariants",
+        "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-learnings-core-invariants"
       ]
     },
     "H": {
@@ -4364,7 +4366,7 @@
       ]
     },
     "K": {
-      "total": 401,
+      "total": 404,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4766,7 +4768,10 @@
         "DOM-K-621DB276",
         "DOM-K-05066771",
         "domain_intelligence-quality-verification-intelligence-nsh07-tomato-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-nsh07-tomato-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-nsh07-tomato-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-cachix-devenv-core-invariants",
+        "DOM-K-27D8CCA3",
+        "domain_intelligence-quality-verification-intelligence-cachix-devenv-learnings-core-invariants"
       ]
     },
     "L": {
@@ -18558,8 +18563,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "e6329522c613a5f86255b99c30bc02247fd73d58b27ca64016f2749680886706",
-      "created_at": "2026-12-25T18:49:20.347Z"
+      "content_hash": "ec874a10ba3eeb0485712792d7d74b04eb23dfdaa9436e1ed1d82e26455ed193",
+      "created_at": "2026-12-25T20:00:21.539Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18618,8 +18623,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "ecfea58c2e05506a2904ab1bdb767c18b3ca126b10f5cd1217bac74e1afbb820",
-      "created_at": "2026-12-25T17:36:42.513Z"
+      "content_hash": "986cee0e9a96daae533ec0425b1e5d96b763e5f6415342ed6d7e9a76ca70295a",
+      "created_at": "2026-12-25T20:01:01.464Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -87257,6 +87262,84 @@
       "repository": "komako-workshop-stringers-learnings",
       "content_hash": "741bf32e21a0b07295df43baeb25de007ef58e1aca03a9010c047b0bc60e24af",
       "created_at": "2026-12-25T19:09:34.655Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-cachix-devenv-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-cachix-devenv-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: cachix/devenv Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-cachix-devenv-quality-verification-intelligence-cachix-devenv-core-invariants.md",
+      "repository": "cachix/devenv",
+      "content_hash": "f301b2607304f3c389d4df824532d4007ba3ee80ea3334e6369d124a4d9fe876",
+      "created_at": "2026-12-25T20:00:07.337Z"
+    },
+    "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: touchlab/xcode-kotlin Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-touchlab-xcode-kotlin-architecture-intelligence-touchlab-xcode-kotlin-core-invar.md",
+      "repository": "touchlab/xcode-kotlin",
+      "content_hash": "4648b2af57587bf6c002402ae0ead033135433941b80b92622116db3cae43f97",
+      "created_at": "2026-12-25T20:00:12.329Z"
+    },
+    "DOM-K-27D8CCA3": {
+      "record_id": "DOM-K-27D8CCA3",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test(processes): distinguish cold starts from attachment in the port regression",
+      "content": "When implementing operations in `tests/process-port-allocation-two-repos/.test.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "983da3eb0655d7bd560b847a396ad8af3bd9bf5c4d04cd72da4fc17142d9644f",
+      "summary": "Prevents defects observed in production commit `bed5c422`: test(processes): distinguish cold starts from attachment in the port regression.  -> When implementing operations in `tests/process-port-allocation-two-repos/.test.sh`, engineers MUST enforce rigorous boundary validation, saf",
+      "provenance": {
+        "source_uri": "project://cachix-devenv/cachix-devenv-learnings.md",
+        "source_version": "2653c61e",
+        "observed_at": "2026-12-25T20:00:04.775Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (cachix-devenv)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of cachix-devenv"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T20:00:51.661Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-cachix-devenv-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-cachix-devenv-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: cachix-devenv-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-cachix-devenv-learnings-quality-verification-intelligence-cachix-devenv-learning.md",
+      "repository": "cachix-devenv-learnings",
+      "content_hash": "8c3568cb35e3dae00c4e8bad87e2efe3e5f90c1534e7ad5ce3e1f457f3306c63",
+      "created_at": "2026-12-25T20:00:54.132Z"
+    },
+    "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: touchlab-xcode-kotlin-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-touchlab-xcode-kotlin-learnings-architecture-intelligence-touchlab-xcode-kotlin-.md",
+      "repository": "touchlab-xcode-kotlin-learnings",
+      "content_hash": "8814111fa1028d16317e6d71e9c0c5180276ad71ccce22196c21a749d6ed1e86",
+      "created_at": "2026-12-25T20:00:56.785Z"
     }
   }
 }

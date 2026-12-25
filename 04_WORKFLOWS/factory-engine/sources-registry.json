@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T19:48:00.773Z",
-    "lastVerified": "2026-12-25T19:48:00.773Z",
+    "lastChecked": "2026-12-25T20:00:25.154Z",
+    "lastVerified": "2026-12-25T20:00:25.154Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -291,14 +291,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T18:49:17.808Z",
-    "lastVerified": "2026-12-25T18:49:17.808Z",
+    "lastChecked": "2026-12-25T20:00:19.044Z",
+    "lastVerified": "2026-12-25T20:00:19.044Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "38363a6a95dbe77ad946eb0af9d745c366b39017fb6af6490bd0fcc964b70fef",
+    "contentHash": "36487af6452cb894d655f0ff7a9a4f8a9bb024c7e2bac84af2af6171890ba5c9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -884,8 +884,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T09:04:34.080Z",
-    "lastVerified": "2026-12-25T09:04:34.080Z",
+    "lastChecked": "2026-12-25T20:00:09.515Z",
+    "lastVerified": "2026-12-25T20:00:09.515Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -1362,11 +1362,21 @@
     "lastVerified": "2026-12-25T04:15:48.711Z"
   },
   "cachix-devenv": {
-    "name": "devenv",
+    "name": "cachix/devenv",
     "officialUrl": "https://github.com/cachix/devenv",
-    "lastChecked": "2026-12-23T20:31:39.186Z",
-    "revisionIdentifier": "16e9fae1",
-    "lastVerified": "2026-12-23T20:31:39.186Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T20:00:04.599Z",
+    "lastVerified": "2026-12-25T20:00:04.599Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-cachix-devenv",
+    "contentHash": "da41c074ccc7d16f22352a27934660645ce6b380e41ed61801742b2062e7dca9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-prism-ml-ternary-bonsai-2-27b-gguf": {
     "name": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -4154,9 +4164,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-24T07:31:11.399Z",
+    "lastChecked": "2026-12-25T20:00:12.001Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-24T07:31:11.399Z"
+    "lastVerified": "2026-12-25T20:00:12.001Z"
   },
   "mtkennerly-ludusavi": {
     "name": "mtkennerly/ludusavi",
@@ -4730,12 +4740,12 @@
     "lastVerified": "2026-12-24T11:19:54.781Z"
   },
   "encoredev-encore": {
-    "name": "encoredev/encore",
+    "name": "encore",
     "officialUrl": "https://github.com/encoredev/encore",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T11:20:00.516Z",
-    "lastVerified": "2026-12-24T11:20:00.516Z",
+    "lastChecked": "2026-12-25T20:00:07.013Z",
+    "lastVerified": "2026-12-25T20:00:07.013Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-encoredev-encore",
@@ -4744,7 +4754,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "60eb09d2"
   },
   "sfu-db-connector-x": {
     "name": "sfu-db/connector-x",
@@ -9509,5 +9520,29 @@
     "lastChecked": "2026-12-25T19:47:40.748Z",
     "revisionIdentifier": "2fb03e84",
     "lastVerified": "2026-12-25T19:47:40.748Z"
+  },
+  "kaimodev-trivium": {
+    "name": "trivium",
+    "officialUrl": "https://github.com/KaiMOdev/trivium",
+    "lastChecked": "2026-12-25T20:00:01.798Z",
+    "revisionIdentifier": "6f50e34a69",
+    "lastVerified": "2026-12-25T20:00:01.798Z"
+  },
+  "touchlab-xcode-kotlin": {
+    "name": "touchlab/xcode-kotlin",
+    "officialUrl": "https://github.com/touchlab/xcode-kotlin",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-25T20:00:09.849Z",
+    "lastVerified": "2026-12-25T20:00:09.849Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-touchlab-xcode-kotlin",
+    "contentHash": "0b464dde2b4303fb82e2d5796dc05b6cbbf7abb5b467e03e8074ee4dc9ccbeb8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

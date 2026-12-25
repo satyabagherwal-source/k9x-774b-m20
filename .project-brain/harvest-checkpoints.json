@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T19:47:56.674Z",
+  "last_updated": "2026-12-25T20:00:20.771Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "38363a6a95dbe77ad946eb0af9d745c366b39017fb6af6490bd0fcc964b70fef",
-      "verified_at": "2026-12-25T18:49:19.589Z",
+      "content_hash": "36487af6452cb894d655f0ff7a9a4f8a9bb024c7e2bac84af2af6171890ba5c9",
+      "verified_at": "2026-12-25T20:00:20.770Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T18:49:19.589Z"
+      "last_updated": "2026-12-25T20:00:20.770Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "7f5475b1df1a22752a1dc65674beb3143b1288dddd5136eba705cb4fc849cb57",
-      "verified_at": "2026-12-21T11:40:25.974Z",
+      "content_hash": "da41c074ccc7d16f22352a27934660645ce6b380e41ed61801742b2062e7dca9",
+      "verified_at": "2026-12-25T20:00:06.508Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T11:40:25.974Z"
+      "last_updated": "2026-12-25T20:00:06.508Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",
@@ -12621,14 +12621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-touchlab-xcode-kotlin",
-      "content_hash": "98cef32dc031a5b576f483ce3235b584953e068498e4cce0c6b517ebd88aeb39",
-      "verified_at": "2026-11-12T12:45:29.827Z",
+      "content_hash": "0b464dde2b4303fb82e2d5796dc05b6cbbf7abb5b467e03e8074ee4dc9ccbeb8",
+      "verified_at": "2026-12-25T20:00:11.558Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-12T12:45:29.827Z"
+      "last_updated": "2026-12-25T20:00:11.558Z"
     },
     "JeffLi1993/seo-audit-skill": {
       "repository": "JeffLi1993/seo-audit-skill",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T19:48:16.255Z",
+  "last_updated": "2026-12-25T20:01:02.604Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-25T19:33:44.378Z",
@@ -378,7 +378,7 @@
       "staged_for_review": 1
     },
     "cachix-devenv-learnings.md": {
-      "processed_at": "2026-12-21T11:41:12.686Z",
+      "processed_at": "2026-12-25T20:00:51.731Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-25T17:36:40.530Z",
+      "processed_at": "2026-12-25T20:00:57.676Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1118,7 +1118,7 @@
       "staged_for_review": 1
     },
     "touchlab-xcode-kotlin-learnings.md": {
-      "processed_at": "2026-11-12T12:50:51.297Z",
+      "processed_at": "2026-12-25T20:00:55.116Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5338,7 +5338,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13755,
-  "total_canonical_promoted": 1214,
-  "total_staged_for_review": 10151
+  "total_dossiers_evaluated": 13758,
+  "total_canonical_promoted": 1215,
+  "total_staged_for_review": 10153
 }

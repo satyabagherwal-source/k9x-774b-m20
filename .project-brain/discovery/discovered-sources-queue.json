@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T19:48:14.695Z",
+  "updated_at": "2026-12-25T20:01:00.501Z",
   "stats": {
-    "total_discovered": 22799,
-    "approved_pending_harvest": 21683,
+    "total_discovered": 22804,
+    "approved_pending_harvest": 21688,
     "harvested_count": 0,
     "rejected_count": 1116,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21626,
+      "COMMUNITY_AND_EXPERT": 21631,
       "OFFICIAL_DOCUMENTATION": 690,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -493798,6 +493798,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-0442073D1AEF": {
+      "id": "SRC-0442073D1AEF",
+      "url": "https://github.com/cachix/devenv/issues/3343",
+      "title": "https://github.com/cachix/devenv/issues/3343",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:00:52.817Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-79F77662BC55": {
+      "id": "SRC-79F77662BC55",
+      "url": "https://github.com/touchlab/xcode-kotlin/issues/132",
+      "title": "https://github.com/touchlab/xcode-kotlin/issues/132",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:00:55.402Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/touchlab-xcode-kotlin-learnings.md",
+        "fileName": "touchlab-xcode-kotlin-learnings.md"
+      }
+    },
+    "SRC-08818955EE28": {
+      "id": "SRC-08818955EE28",
+      "url": "https://github.com/swiftlang/llvm-project/commit/8240a661c81a917147cf63b6fd999540cebc516f",
+      "title": "https://github.com/swiftlang/llvm-project/commit/8240a661c81a917147cf63b6fd999540cebc516f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:00:55.655Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/touchlab-xcode-kotlin-learnings.md",
+        "fileName": "touchlab-xcode-kotlin-learnings.md"
+      }
+    },
+    "SRC-50C0876B5CEC": {
+      "id": "SRC-50C0876B5CEC",
+      "url": "https://github.com/swiftlang/llvm-project/blob/fb5f84d903a3b4e7aea15cd5666598a46f56c833/lldb/source/Target/Target.cpp",
+      "title": "https://github.com/swiftlang/llvm-project/blob/fb5f84d903a3b4e7aea15cd5666598a46f56c833/lldb/source/Target/Target.cpp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:00:55.860Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/touchlab-xcode-kotlin-learnings.md",
+        "fileName": "touchlab-xcode-kotlin-learnings.md"
+      }
+    },
+    "SRC-1922D9D520F9": {
+      "id": "SRC-1922D9D520F9",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "title": "https://github.com/QwenLM/qwen-code",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:01:00.501Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
+        "fileName": "nucleoidai-nucleoid-learnings.md"
       }
     }
   }
