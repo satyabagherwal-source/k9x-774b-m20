@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source**: github ([https://github.com/fission/fission](https://github.com/fission/fission))  
-> **Source Version**: `419b1858`  
+> **Source Version**: `319dac53`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T22:05:27.018Z  
+> **Timestamp**: 2026-12-25T03:16:12.853Z  
 > **Learning ID**: `learn-github-fission-fission`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T22:05:27.011Z  
+> **Harvest Timestamp**: 2026-12-25T03:16:12.848Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast and Simple Serverless Functions for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8957 stars
+- **Stars / Engagement**: 8956 stars
 
 ---
 
@@ -65,6 +65,9 @@ const (
 	// Package conditions
 	PackageConditionBuildSucceeded = "BuildSucceeded"
 	PackageConditionReady          = "Ready"
+	// PackageConditionReferencesUpdating is present while the builder manager
+	// propagates a deployment to Functions. It survives interrupted rollouts.
+	PackageConditionReferencesUpdating = "ReferencesUpdating"
 	// PackageConditionOCIPublished reports the RFC-0012 producer outcome:
 	// True = the build was published as a digest-pinned OCI image; False
 	// with reason OCIPublishDegraded = the push failed and the build fell
@@ -218,12 +221,7 @@ const (
 	MessageQueueTriggerReasonSubscribed      = "Subscribed"
 	MessageQueueTriggerReasonSubscribeFailed = "SubscribeFailed"
 	// MessageQueueTriggerReasonNotOwned: the head that held this trigger's
-	// subscription tore it down because a spec change moved the trigger to a
-	// different MQ type/kind — whether another head picks it up depends on that
-	// head being deployed.
-	MessageQueueTriggerReasonNotOwned = "NotOwned"
-
-	
+	// subscription 
 ```
 
 ### Core Architecture Module: `pkg/apis/core/v1/const.go`
@@ -239,7 +237,7 @@ import (
 )
 
 var (
-	MinimumKubernetesVersion = [3]int{1, 32, 0}
+	MinimumKubernetesVersion = [3]int{1, 34, 0}
 )
 
 const (
@@ -933,26 +931,14 @@ func InternalAuthSecretName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56ac4104` (2026-12-22)
-**Commit Message**: Builder: validate commands, cancel interrupted builds and retain diagnostics (#3783)
+### Incident Patch 1: `87d527d2` (2026-12-24)
+**Commit Message**: Require Kubernetes 1.34 and update the three integration profiles (#3814)
 
-* builder: return failed build logs without replaying HTTP 500 responses
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* builder: drain both streams, stop canceled builds and bound stored logs
-
-Stream output to pod logs through a single writer. Retain the latest 128 KiB for the HTTP reply and Package status, including responses from older builders.
+* platform: require Kubernetes 1.34 and select integration coverage by feature
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-* builder: restrict command selection and scope cleanup to one build
-
-Keep the standard commands and both build.sh forms. Require explicit approval for other wrappers. Filter signing variables and stage each source under a bounded, unique name.
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* cli: verify local builder wrapper approval against the image ID
+* ci: explicitly select and verify OCI delivery for each integration profile
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
@@ -960,507 +946,455 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-**File**: `docs/builder-commands.md` (added, +38/-0)
+**File**: `.github/workflows/benchmark.yaml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,38 @@
-+# Builder command policy
-+
-+The builder manager checks the effective command before it fetches source.
-+A nonempty Package `spec.buildcmd` takes precedence over Environment `spec.builder.command`.
-+The builder checks each HTTP request independently.
-+Use the exact spelling in the first column.
-+
-+| Command | Execution in an updated builder |
-+| --- | --- |
-+| Empty or `/build` | `/build` |
-+| `build` or `/usr/local/bin/build` | `/usr/local/bin/build` |
-+| `./build.sh` | The executable script in the source directory |
-+| `sh build.sh` | `/bin/sh ./build.sh` in the source directory |
-+| Approved absolute path | The configured wrapper without arguments |
-+
-+## Upgrade
-+
-+Check existing Package and Environment commands before you update the manager.
-+Move custom build steps and arguments into an executable wrapper in the builder image.
-+Use a clean absolute path without whitespace or shell operators, for example `/opt/acme/build`.
-+Set `FISSION_BUILDER_COMMAND` in the builder image and `spec.builder.command` in the Environment to that path.
-+Omit the Package override or set it to the same path.
-+For local builds, use the same image and pass the exact path to `--buildcmd`.
-+The CLI checks the wrapper against the image configuration and starts the image by ID.
-+Setting the variable on the host does not approve a wrapper.
-+
-+Update the builder binary in each environment image.
-+The new manager restricts requests it sends to older images.
-+Older images still apply their original command rules to direct requests and use their original executable search path.
-+
-+## Trust boundary
-+
-+Restrict write access to Environments and builder images.
-+Only use shared builders for trusted source.
-+Scripts and package managers can run source code with the permissions of the builder.
-+The builder removes Fission signing keys from the child environment.
-+This does not isolate the child from other files, processes or network services.
-+Use prebuilt deployment packages for untrusted source.
+@@ -70,7 +70,7 @@ env:
+   KIND_VERSION: v0.33.0
+   KIND_CLUSTER_NAME: kind
+   SKAFFOLD_VERSION: v2.26.0
+-  BENCH_K8S: v1.34.8
++  BENCH_K8S: v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d
+ 
+ permissions:
+   contents: read
 ```
 
-**File**: `docs/rfc/specs/buildlog-head.cfg` (added, +7/-0)
+**File**: `.github/workflows/push_pr.yaml` (modified, +61/-40)
 ```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    LimitSender = TRUE
-+    LimitStatus = TRUE
-+    KeepTail = FALSE
-+INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
+@@ -44,13 +44,32 @@ concurrency:
+ jobs:
+   # Job to run change detection
+   integration-test:
++    name: integration-test (${{ matrix.kindversion }}, ${{ matrix.os }})
+     runs-on: ${{ matrix.os }}
+     if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-ci') }}
+     strategy:
+       fail-fast: false
+       matrix:
+-        kindversion: ["v1.32.11", "v1.34.8", "v1.36.1"]
+-        os: [ubuntu-24.04]
++        include:
++          - kindversion: v1.34.11
++            os: ubuntu-24.04
++            digest: sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d
++            tenancy: dynamic
++            coverage: true
++            gateway: true
++            registry: true
++          - kindversion: v1.36.4
++            os: ubuntu-24.04
++            digest: sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed
++            tenancy: static
++            legacy: true
++            telemetry: true
++          - kindversion: v1.37.0
++            os: ubuntu-24.04
++            digest: sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
++            tenancy: cluster
++            registry: true
++            imageVolume: true
+     steps:
+       - name: Harden Runner
+         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+@@ -64,7 +83,7 @@ jobs:
+       # parallel, holding each twice on disk at peak (docker store + the kind
+       # node's containerd extract); on an unlucky runner that overflows the
+       # default free space and the load dies with "no space left" (hit twice
+-      # on the v1.36 leg). Drop the large preinstalled toolchains we never
++      # on the image-volume leg). Drop the large preinstalled toolchains we never
+       # use — frees ~25GB in a few seconds.
+       - name: Free runner disk space
+         run: |
+@@ -86,7 +105,7 @@ jobs:
+       - name: Kind Cluster
+         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+         with:
+-          node_image: kindest/node:${{ matrix.kindversion }}
++          node_image: kindest/node:${{ matrix.kindversion }}@${{ matrix.digest }}
+           version: ${{ env.KIND_VERSION }}
+           cluster_name: ${{ env.KIND_CLUSTER_NAME }}
+           config: kind.yaml
+@@ -150,7 +169,7 @@ jobs:
+           # (via goreleaser) but ignored by go subcommands that don't know the
+           # flag (e.g. `go mod tidy`). Never set in release.yaml, so published
+           # images are never instrumented.
+-          GOFLAGS: ${{ matrix.kindversion == 'v1.32.11' && '-cover -coverpkg=github.com/fission/fission/...' || '' }}
++          GOFLAGS: ${{ matrix.coverage && '-cover -coverpkg=github.com/fission/fission/...' || '' }}
+         run: |
+           kubectl create ns fission
+           make create-crds
+@@ -163,23 +182,16 @@ jobs:
+           # and leave it empty.
+           docker exec kind-control-plane sh -c \
+             'mkdir -p /fission-coverage && chown 10001:10001 /fission-coverage && chmod 0700 /fission-coverage'
+-          # Multi-namespace tenancy: each leg exercises one of the three postures
+-          # by composing a skaffold profile onto kind-ci, so every mode stays
+-          # covered.
+-          #   v1.32.11 → dynamic  (restart-free FissionTenant onboarding; the
+-          #              serial TestDynamicTenantLifecycle onboards a fresh ns).
+-          #   v1.36.1  → cluster  (trusted-cluster watch-all; the controller
+-          #              auto-onboards every namespace; the serial
+-          #              TestClusterTenantAutoOnboard runs a function in a fresh,
+-          #              never-declared namespace and asserts fetcher RBAC stays
+-          #              per-namespace).
+-          #   v1.34.8  → static   (the all-legacy leg; RFC-0002/0013/0012 pinned
+-          #              off below, so the static namespacing path is covered too).
+-          PROFILE=kind-ci
+-          case "${{ matrix.kindversion }}" in
+-            v1.32.11) PROFILE=kind-ci,dynamic-tenancy ;;
+-            v1.36.1)  PROFILE=kind-ci,cluster-tenancy ;;
++          # Keep all three tenancy modes covered when node versions change.
++          case "${{ matrix.tenancy }}" in
++            dynamic) PROFILE=kind-ci,dynamic-tenancy ;;
++            cluster) PROFILE=kind-ci,cluster-tenancy ;;
++            static) PROFILE=kind-ci ;;
++            *) exit 1 ;;
+           esac
++          if [ "${{ matrix.imageVolume }}" != "true" ]; then
++            PROFILE="$PROFILE,oci-fetcher"
++          fi
+           SKAFFOLD_PROFILE="$PROFILE" make skaffold-deploy
+ 
+       # The 6-way-parallel integration suite resolves short in-cluster names
+@@ -211,20 +223,29 @@ jobs:
+           # loop above only waits for deployments that exist.
+           kubectl -n fission rollout status deploy/mcp --timeout=3m
+ 
+-      # Pin the v1.34 leg back to the legacy data plane (RFC-0002 gates off):
++      # Pin the static leg back to the legacy data plane (RFC-0002 gates off):
+       # kind-ci deploys w
 ```
 
-**File**: `docs/rfc/specs/buildlog-legacy.cfg` (added, +7/-0)
+**File**: `.github/workflows/release.yaml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    LimitSender = TRUE
-+    LimitStatus = FALSE
-+    KeepTail = TRUE
-+INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
+@@ -7,7 +7,7 @@ on:
+ 
+ env:
+   KIND_VERSION: v0.33.0
+-  KIND_NODE_IMAGE_TAG: v1.32.11
++  KIND_NODE_IMAGE_TAG: v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d
+   KIND_CLUSTER_NAME: kind
+   COSIGN_VERSION: v3.1.7
+ 
 ```
 
-**File**: `docs/rfc/specs/buildlog-sender.cfg` (added, +7/-0)
+**File**: `.github/workflows/upgrade_test.yaml` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    LimitSender = FALSE
-+    LimitStatus = TRUE
-+    KeepTail = TRUE
-+INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
+@@ -68,7 +68,7 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        kindversion: ["v1.32.11"]
++        kindversion: ["v1.34.11"]
+         os: [ubuntu-24.04]
+         # RFC-0028 phase 5. "latest" is the N-1 -> N path RELEASES.md supports;
+         # "skip-level" is N-2 -> N, which the support window does NOT promise but
+@@ -99,7 +99,7 @@ jobs:
+       - name: Setup Kind Cluster
+         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+         with:
+-          node_image: kindest/node:${{ matrix.kindversion }}
++          node_image: kindest/node:${{ matrix.kindversion }}@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d
+           version: ${{ env.KIND_VERSION }}
+           cluster_name: ${{ env.KIND_CLUSTER_NAME }}
+ 
 ```
 
-**File**: `docs/rfc/specs/buildlog.cfg` (added, +7/-0)
+**File**: `CLAUDE.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    LimitSender = TRUE
-+    LimitStatus = TRUE
-+    KeepTail = TRUE
-+INVARIANT SmallReply FitsStatus Diagnostic ShortIntact
+@@ -19,10 +19,10 @@ Build / lint / test (run from repo root):
+   See "Dependency management".
+ - `make license` — add the SPDX header (`SPDX-FileCopyrightText` + `SPDX-License-Identifier: Apache-2.0`) to any in-scope source file (`.go`/`.sh`/`.py`/`Dockerfile*`) missing one.
+   `make license-check` is the CI gate (runs in `lint.yaml`); run it before pushing.
+-- `make test-run` — runs `hack/runtests.sh`: pulls `setup-envtest` Kubebuilder assets for k8s 1.32.x, then `go test -race -coverprofile=coverage.txt ./...`.
++- `make test-run` — runs `hack/runtests.sh`: pulls `setup-envtest` Kubebuilder assets for k8s 1.34.x, then `go test -race -coverprofile=coverage.txt ./...`.
+   Requires `KUBEBUILDER_ASSETS` (the script sets it).
+ - `make check` — full local gate: `test-run` + `build-fission-cli` + `clean`.
+-- Run a single Go test: `go test -race -run TestName ./pkg/router/...` (set `KUBEBUILDER_ASSETS=$(go tool setup-envtest -p path use 1.32.x)` first if the package needs envtest).
++- Run a single Go test: `go test -race -run TestName ./pkg/router/...` (set `KUBEBUILDER_ASSETS=$(go tool setup-envtest -p path use 1.34.x)` first if the package needs envtest).
+ 
+ Code generation (run after editing `pkg/apis/core/v1/types.go`):
+ - `make codegen` — regenerates clientset/listers/informers under `pkg/generated/` (via `hack/update-codegen.sh`) and deepcopy via controller-gen.
 ```
 
-**File**: `docs/rfc/specs/buildlog.checks` (added, +3/-0)
+**File**: `RELEASES.md` (modified, +8/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+buildlog-sender:SmallReply
-+buildlog-legacy:FitsStatus
-+buildlog-head:Diagnostic
-```
-
-**File**: `docs/rfc/specs/buildlog.md` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+# Build log retention
+@@ -3,6 +3,14 @@
+ This document states how Fission is released, which release lines receive fixes, what gates a release, and how features are deprecated.
+ It is the policy users can plan upgrades around; the engineering contract behind it (zero-downtime upgrade guarantees, version-skew and rollback rules) is specified in RFC-0028 and lands incrementally behind the upgrade CI gate.
+ 
++## Kubernetes compatibility
 +
-+`buildlog` models a builder reply and a Package status update with a budget of three symbols.
-+A legacy builder sends all output.
-+The manager can append one symbol before it saves the status.
-+The model checks both size limits and preservation of short logs and the last builder diagnostic.
-+The diagnostic guarantee assumes that the extra message fits alongside the diagnostic and truncation notice.
-+The model excludes JSON encoding and the size of other Package fields.
++The next minor release requires Kubernetes 1.34.0 or later.
++Upgrade older clusters before installing the new chart.
++This change does not affect existing Fission patch branches.
++Kubernetes 1.34 has reached [upstream end of life](https://kubernetes.io/releases/1.34/).
++Use an upstream-maintained version for production.
 +
-+The implementation retains up to 128 KiB including a notice when earlier output is omitted.
-+`TestBuildLogTail` checks UTF-8 boundaries and the full pod stream.
-+`TestPackageStatusBoundsLegacyBuildLog` exercises the status write with an oversized reply.
-+
-+- `buildlog-sender.cfg` sends an oversized response and violates `SmallReply`.
-+- `buildlog-legacy.cfg` stores an oversized legacy reply and violates `FitsStatus`.
-+- `buildlog-head.cfg` loses the final diagnostic and violates `Diagnostic`.
+ ## Cadence
+ 
+ - A **minor release** (`1.N.0`) ships every quarter.
 ```
 
-**File**: `docs/rfc/specs/buildlog.tla` (added, +37/-0)
+**File**: `charts/fission-all/Chart.yaml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,37 @@
-+-------------------------- MODULE buildlog --------------------------
-+(* Each element represents a byte. ! is a final diagnostic, # the
-+   truncation notice. A legacy builder can return an unlimited log.
-+   The manager can append another message after receiving the reply. *)
-+EXTENDS Naturals, Sequences
-+CONSTANTS LimitSender, LimitStatus, KeepTail
-+VARIABLES phase, legacy, stream, reply, stored
-+vars == <<phase, legacy, stream, reply, stored>>
-+Budget == 3
-+Limit(s) ==
-+    IF Len(s) <= Budget THEN s
-+    ELSE IF KeepTail THEN <<"#">> \o SubSeq(s, Len(s) - Budget + 2, Len(s))
-+         ELSE SubSeq(s, 1, Budget - 1) \o <<"#">>
-+Init ==
-+    /\ legacy \in BOOLEAN /\ phase = "write"
-+    /\ stream = <<>> /\ reply = <<>> /\ stored = <<>>
-+Write ==
-+    /\ phase = "write" /\ Len(stream) < 5
-+    /\ stream' = Append(stream, "x")
-+    /\ UNCHANGED <<phase, legacy, reply, stored>>
-+Send ==
-+    /\ phase = "write" /\ phase' = "receive"
-+    /\ stream' = Append(stream, "!")
-+    /\ reply' = IF legacy \/ ~LimitSender THEN stream' ELSE Limit(stream')
-+    /\ UNCHANGED <<legacy, stored>>
-+Commit ==
-+    /\ phase = "receive" /\ phase' = "done"
-+    /\ \E extra \in {<<>>, <<"m">>} :
-+          /\ stored' = IF LimitStatus THEN Limit(reply \o extra) ELSE reply \o extra
-+          /\ stream' = stream \o extra
-+    /\ UNCHANGED <<legacy, reply>>
-+Next == Write \/ Send \/ Commit
-+SmallReply == legacy \/ Len(reply) <= Budget
-+FitsStatus == Len(stored) <= Budget
-+Diagnostic == phase = "done" => \E i \in 1..Len(stored) : stored[i] = "!"
-+ShortIntact == (phase = "done" /\ Len(stream) <= Budget) => stored = stream
-+=====================================================================
+@@ -3,7 +3,7 @@ name: fission-all
+ version: 1.28.0
+ appVersion: v1.28.0
+ description: Fission is a fast serverless framework for Kubernetes.
+-kubeVersion: ">=1.32.0-0"
++kubeVersion: ">=1.34.0-0"
+ home: https://fission.io/
+ icon: https://fission.io/images/fission-logo-white.svg
+ sources:
+```
+
+**File**: `charts/fission-all/templates/tenant-controller/admission-policy.yaml` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@
+ # only ever reach Fission's own pods, never an arbitrary SA.
+ #
+ # It is a cluster-wide ValidatingAdmissionPolicy (GA in k8s 1.30; the chart's floor
+-# is 1.32) keyed on the binding's roleRef, so it applies to the binding SHAPE, not
++# is 1.34) keyed on the binding's roleRef, so it applies to the binding SHAPE, not
+ # a particular caller — the controller is the only principal that can create these
+ # bindings anyway, but the invariant holds even if another principal ever gains
+ # `bind`. It is inert for every other RoleBinding (the matchCondition filters them
 ```
 
 ---
 
-### Incident Patch 2: `4cb1a557` (2026-12-22)
-**Commit Message**: Router: isolate live and pinned address lookups and trace rollback probes (#3776)
-
-* router: use the same Function identity for address lookup and publication
+### Incident Patch 2: `5fb1db71` (2026-12-24)
+**Commit Message**: buildermgr: reject superseded attempts and resume package reference updates (#3805)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-* integration: bound each rollback probe and report HTTP progress
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* specs: check address cache ownership across version and UID changes
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* poolmgr: retire stale warm pods across executor rollouts
-
-An earlier ReplicaSet can already be at zero when the runtime changes. Include its survivors only when the retiring runtime differs from the live Environment and Deployment. Keep teardown scoped to the original ReplicaSet.
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* router: preserve streaming deadlines during cold starts
-
-Keep the stream watchdog and caller in control of address resolution. A classic function deadline can otherwise abort every specialization. Cover cancellation, policy changes and retries with fake time and a bounded TLA+ model.
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* router: identify resync corrections and isolate global drift checks
-
-Run the two te
-
-**File**: `.github/workflows/tlc.yaml` (modified, +4/-0)
+**File**: `cmd/builder/main.go` (modified, +5/-4)
 ```diff
-@@ -9,6 +9,8 @@ on:
-       - 'pkg/executor/funcreconciler/**'
-       - 'pkg/executor/executortype/poolmgr/**'
-       - 'pkg/versioning/aliascontroller*.go'
-+      - 'pkg/router/functionServiceMap.go'
-+      - 'pkg/router/resolver_executor.go'
-       - 'pkg/router/async.go'
-       - 'pkg/router/asyncinvoke/deliverer*.go'
-       - 'pkg/statestore/**'
-@@ -23,6 +25,8 @@ on:
-       - 'pkg/executor/funcreconciler/**'
-       - 'pkg/executor/executortype/poolmgr/**'
-       - 'pkg/versioning/aliascontroller*.go'
-+      - 'pkg/router/functionServiceMap.go'
-+      - 'pkg/router/resolver_executor.go'
-       - 'pkg/router/async.go'
-       - 'pkg/router/asyncinvoke/deliverer*.go'
-       - 'pkg/statestore/**'
-```
-
-**File**: `docs/rfc/specs/README.md` (modified, +31/-0)
-```diff
-@@ -22,6 +22,8 @@ The specs are the design source of truth for these protocols: change the protoco
- | `poolselector.tla` | Immutable selectors for plain and per-image pools | Pool manager |
- | `asyncpin.tla` | Async delivery during a version route miss | Router |
- | `imageadoption.tla` | Idle image Deployments after executor restart | RFC-0012 pool manager |
-+| `addressowner.tla` | Router address publication and concurrent resolution across Function changes | RFC-0002, RFC-0025 |
-+| `streamstart.tla` | Cold start deadlines for streaming requests | Router |
+@@ -18,12 +18,9 @@ import (
+ // Usage: builder <shared volume path>
+ func main() {
  
- ## RFC-0024 async dispatcher
+-	mgr := &errgroup.Group{}
+-	defer func() { _ = mgr.Wait() }()
+-
+ 	logger := loggerfactory.GetLogger()
  
-@@ -243,3 +245,32 @@ See `TestImageDeploymentAdoption`, `TestImagePoolDeleteRetry` and `TestPoolDeplo
- - `imageadoption-attached.cfg` ignores the first request and violates `KeepAttached`.
- - `imageadoption-blind.cfg` deletes after replacement or ownership change and violates `KeepForeign`.
- - `imageadoption-drop.cfg` abandons cleanup after one failure and violates `ReclaimIdle`.
-+
-+## Router address ownership
-+
-+`addressowner` models one namespace and name with two UIDs, two generations and a pinned version.
-+A handler can hold generation one while a fresh read selects generation two.
-+A pinned caller can arrive while the live lookup is in progress.
-+A delayed invalidation can follow a replacement.
-+The address must be stored under the identity actually sent to the executor.
-+A replacement cannot reuse the previous address or lose its entry to the previous owner.
-+A pinned follower must find its own result after successful publication.
-+The model assumes successful RPCs and excludes cache expiry, pool admission and network errors.
-+`TestAddressOwnerReplacement`, `TestAddressOwnerPinnedFlight` and `TestAddressOwnerRefresh` cover these cases in Go.
-+
-+- `addressowner-reuse.cfg` omits UID and violates `NoReuse`.
-+- `addressowner-evict.cfg` lets a late invalidation erase the replacement and violates `PreserveNew`.
-+- `addressowner-join.cfg` combines live and pinned lookups and violates `PinnedResult`.
-+- `addressowner-stale.cfg` refreshes after selecting the cache key and violates `PublishedUnderTarget`.
-+
-+## Streaming cold starts
-+
-+`streamstart` models a three-tick cold start and a two-tick classic function timeout.
-+Canceling specialization discards its progress, so a second attempt with the same deadline also fails.
-+A streaming request can wait for the pod while the stream watchdog and caller still bound the wait.
-+Idle expiry, maximum duration and disconnect each occur at tick one in separate scenarios.
-+The model stops at address resolution and assumes the executor can finish within its own specialization limit.
-+
-+- `streamstart-splittimeout.cfg` applies the classic timeout to both streaming attempts and violates `StreamProgress`.
-+- `streamstart-honorparent.cfg` ignores stream cancellation and violates `ParentBound`.
-+- `streamstart-boundclassic.cfg` drops the classic deadline and violates `ClassicBound`.
+-	ctx := signals.SetupSignalHandler()
++	mgr, ctx := errgroup.WithContext(signals.SetupSignalHandler())
+ 	profile.ProfileIfEnabled(ctx, logger, mgr)
+ 
+ 	shareVolume := os.Args[1]
+@@ -38,4 +35,8 @@ func main() {
+ 		}
+ 	}
+ 	app.Run(ctx, logger, mgr, shareVolume)
++	if err := mgr.Wait(); err != nil {
++		logger.Error(err, "builder worker failed")
++		os.Exit(1)
++	}
+ }
 ```
 
-**File**: `docs/rfc/specs/addressowner-evict.cfg` (added, +7/-0)
+**File**: `crds/v1/fission.io_functions.yaml` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,7 @@
+@@ -990,9 +990,9 @@ spec:
+                     pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                     type: string
+                   namespace:
++                    description: Namespace defaults to the namespace of the referring
++                      function or package.
+                     type: string
+-                required:
+-                - namespace
+                 type: object
+               functionTimeout:
+                 description: |-
+```
+
+**File**: `crds/v1/fission.io_functionversions.yaml` (modified, +2/-2)
+```diff
+@@ -1049,9 +1049,9 @@ spec:
+                         pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                         type: string
+                       namespace:
++                        description: Namespace defaults to the namespace of the referring
++                          function or package.
+                         type: string
+-                    required:
+-                    - namespace
+                     type: object
+                   functionTimeout:
+                     description: |-
+```
+
+**File**: `crds/v1/fission.io_packages.yaml` (modified, +14/-2)
+```diff
+@@ -189,9 +189,9 @@ spec:
+                     pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                     type: string
+                   namespace:
++                    description: Namespace defaults to the namespace of the referring
++                      function or package.
+                     type: string
+-                required:
+-                - namespace
+                 type: object
+               source:
+                 description: |-
+@@ -329,6 +329,11 @@ spec:
+           status:
+             description: Status indicates the build status of package.
+             properties:
++              buildAttemptID:
++                description: |-
++                  BuildAttemptID identifies the manager attempt that owns a running
++                  build. A restart replaces it even when the inputs are identical.
++                type: string
+               buildlog:
+                 description: BuildLog stores build log during the compilation.
+                 type: string
+@@ -436,6 +441,13 @@ spec:
+                 format: date-time
+                 nullable: true
+                 type: string
++              pendingReferenceVersion:
++                description: |-
++                  PendingReferenceVersion is the Package resource version selected
++                  for Functions while ReferencesUpdating is true. Status writes
++                  advance resourceVersion without changing the deployment. Retries
++                  reuse this target within the condition's observed generation.
++                type: string
+             type: object
+         required:
+         - metadata
+```
+
+**File**: `docs/rfc/specs/build.md` (added, +75/-0)
+```diff
+@@ -0,0 +1,75 @@
++# Package build recovery
++
++## Build files
++
++`buildfiles` checks the names used by the fetcher and builder for Package names up to 253 bytes.
++The manager keeps at most 63 bytes and appends a hyphen and a 36-byte UUID.
++The temporary sibling models older fetcher images.
++`Fits` checks both the temporary file and the deployment name at the old and new length boundaries.
++`TestBuildAttemptAPI` exercises the API server with a 253-byte Package name.
++A second attempt can stage files before, during or after cleanup.
++`Preserved` checks that cleanup leaves those files in place.
++`Rejected` checks that invalid requests leave the first attempt intact.
++`Clean` checks that successful cleanup removes both source and temporary files.
++The model assumes distinct generated UUIDs and successful file operations.
++It permits a retry after either removal and makes no guarantee that a client will retry.
++`TestBuilder/CleanHandler` checks the HTTP query and `TestDeletePackageFiles` checks the filesystem operations.
++
++## Prebuilt deployment recovery
++
++`prebuilt` models a failed source package that receives a prebuilt deployment through Git or the CLI.
++The CLI can also change the environment in the same request.
++The package must become ready without a build, unless a later source revision supersedes the deployment.
++The model treats a guarded status write as atomic.
++It excludes propagation to individual Functions and storage failures.
++
++## Interrupted package rollback
++
++`pkgrollback` checks two Functions, a deployment change, an optional rollback and at most one controller crash.
++The rollback has the original content and a new resource version.
++A status write can change the resource version without changing content.
++The controller records the target before it updates either Function.
++It clears the pending state and records the content hash in one status write.
++The model checks that partial updates remain recoverable and retries avoid duplicate rollouts.
++With weak fairness for controller work, TLC also checks that reconciliation eventually settles.
++The model assumes one active reconciler, the current Package CRD and eventual API availability.
++It excludes opted-out Functions, concurrent edits to the Functions and source builds.
++
++## Package build results
++
++`buildresult` follows one build from completion to its final Package write.
++Success writes the archive and then the status.
++Failure writes only the status.
++A source or deployment edit, replacement UID, new build request or resumed attempt can occur before either read or commit.
++A resumed attempt has the same Package UID, inputs and running status.
++The manager compares the attempt ID and generation before each write.
++A deployment edit changes generation even when the source hash stays the same.
++With an older CRD that drops this field, any change to the running Package resource version requires a fresh reconciliation.
++A successful archive write supplies the version for the final status update.
++A resource version conflict forces a fresh read.
++`CurrentBuild` checks each write separately.
++`ChangedInputRetried` and `NoSpuriousRetry` check the choice to requeue.
++The model assumes one concurrent change and excludes function updates and external storage.
++It does not prove that the next build succeeds.
++
++## Expected failures
++
++- `buildfiles-length.cfg` retains the entire Package name and violates `Fits`.
++- `buildfiles-query.cfg` accepts ambiguous cleanup requests and violates `Rejected`.
++- `buildfiles-temp.cfg` leaves the fetcher's temporary file and violates `Clean`.
++- `buildfiles-reuse.cfg` reuses the source name on a second attempt and violates `Preserved`.
++- `prebuilt-recover.cfg` keeps the old failure after a deployment switch and violates `Fetchable`.
++- `prebuilt-respectinput.cfg` rebuilds an explicit deployment after an environment edit and violates `NoBuild`.
++- `prebuilt-checkrevision.cfg` clears a later source build and violates `Current`.
++- `prebuilt-setready.cfg` leaves the readiness condition false and violates `Ready`.
++- `pkgrollback-intent.cfg` updates a Function without first recording the pending rollout and violates `Recoverable`.
++- `pkgrollback-resume.cfg` skips interrupted work when the rollback restores the old hash and violates `Converged`.
++- `pkgrollback-checkstart.cfg` starts a superseded rollout and violates `Current`.
++- `pkgrollback-checkfinish.cfg` commits a superseded revision and violates `Current`.
++- `pkgrollback-stabletarget.cfg` rolls a Function again after a status-only write and violates `Stable`.
++- `buildresult-input.cfg` accepts a changed source and violates `CurrentBuild`.
++- `buildresult-generation.cfg` accepts a changed deployment and violates `CurrentBuild`.
++- `buildresult-attempt.cfg` accepts a result from a previous running attempt and violates `CurrentBuild`.
++- `buildresult-owner.cfg` accepts a replacement or a new build request and violates `CurrentBuild`.
++- `buildresult-conflict
+```
+
+**File**: `docs/rfc/specs/buildfiles-length.cfg` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    CacheUID = FALSE
-+    FlightVersion = TRUE
-+    RefreshFirst = TRUE
-+INVARIANT PreserveNew
++    BoundPrefix = FALSE
++    ExactQuery = TRUE
++    RemoveTemp = TRUE
++    FreshAttempt = TRUE
++INVARIANT Fits
 ```
 
-**File**: `docs/rfc/specs/addressowner-join.cfg` (added, +7/-0)
+**File**: `docs/rfc/specs/buildfiles-query.cfg` (added, +8/-0)
 ```diff
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,8 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    CacheUID = TRUE
-+    FlightVersion = FALSE
-+    RefreshFirst = TRUE
-+INVARIANT PinnedResult
++    BoundPrefix = TRUE
++    ExactQuery = FALSE
++    RemoveTemp = TRUE
++    FreshAttempt = TRUE
++INVARIANT Rejected
 ```
 
-**File**: `docs/rfc/specs/addressowner-reuse.cfg` (added, +7/-0)
+**File**: `docs/rfc/specs/buildfiles-reuse.cfg` (added, +8/-0)
 ```diff
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,8 @@
 +INIT Init
 +NEXT Next
 +CONSTANTS
-+    CacheUID = FALSE
-+    FlightVersion = TRUE
-+    RefreshFirst = TRUE
-+INVARIANT NoReuse
-```
-
-**File**: `docs/rfc/specs/addressowner-stale.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    CacheUID = TRUE
-+    FlightVersion = TRUE
-+    RefreshFirst = FALSE
-+INVARIANT PublishedUnderTarget
-```
-
-**File**: `docs/rfc/specs/addressowner.cfg` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    CacheUID = TRUE
-+    FlightVersion = TRUE
-+    RefreshFirst = TRUE
-+INVARIANT NoReuse PinnedResult PreserveNew PublishedUnderTarget
-```
-
-**File**: `docs/rfc/specs/addressowner.tla` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+------------------------- MODULE addressowner -------------------------
-+(* One namespace/name. B replaces A at generation 1. A pinned projection
-+   of A can have the same UID and generation as its live counterpart.
-+   Each request resolves successfully unless it follows another request.
-+   Keep addresses distinct to observe incorrect reuse even if DNS collides. *)
-+CONSTANTS CacheUID, FlightVersion, RefreshFirst
-+VARIABLES phase, cache, flight, waiting, answer
-+vars == <<phase, cache, flight, waiting, answer>>
-+Live == <<"A", 1, "live">>
-+Pin == <<"A", 1, "pinned">>
-+New == <<"B", 1, "live">>
-+Update == <<"A", 2, "live">>
-+Targets == {Live, Pin, New, Update}
-+Key(t) == <<IF CacheUID THEN t[1] ELSE "same", t[2], t[3]>>
-+Lock(t) == <<t[1], t[2], IF FlightVersion THEN t[3] ELSE "same">>
-+(* The handler captured generation 1 before the manager observed generation 2. *)
-+Snapshot(t) == IF t = Update THEN Live ELSE t
-+Selected(t) == IF RefreshFirst THEN t ELSE Snapshot(t)
-+Empty == [k \in {Key(t) : t \in Targets} |-> <<"none", 0, "none">>]
-+Init ==
-+    /\ phase = "start" /\ cache = Empty /\ flight = Live
-+    /\ waiting = FALSE /\ answer = <<"none", 0, "none">>
-+Start ==
-+    /\ phase = "start" /\ phase' = "running"
-+    /\ flight' \in Targets
-+    /\ UNCHANGED <<cache, waiting, answer>>
-+Join ==
-+    /\ phase = "running" /\ phase' = "joined"
-+    /\ waiting' = (Lock(Selected(flight)) = Lock(Pin))
-+    /\ UNCHANGED <<cache, flight, answer>>
-+Publish ==
-+    /\ phase \in {"running","joined"} /\ phase' = "published"
-+    /\ LET key == Key(Selected(flight))
-+       IN cache' = [cache EXCEPT ![key] = flight]
-+    /\ UNCHANGED <<flight, waiting, answer>>
-+Read ==
-+    /\ phase = "published" /\ phase' = "read"
-+    /\ answer' = IF waiting THEN cache[Key(Pin)] ELSE cache[Key(New)]
-+    /\ UNCHANGED <<cache, flight, waiting>>
-+Invalidate ==
-+    /\ phase = "published" /\ phase' = "removed"
-+    /\ cache' = [cache EXCEPT ![Key(Live)] = <<"none", 0, "none">>]
-+    /\ UNCHANGED <<flight, waiting, answer>>
-+Next == Start \/ Join \/ Publish \/ Read \/ Invalidate
-+        \/ (phase \in {"read","removed"} /\ UNCHANGED vars)
-+NoReuse == phase = "read" /\ ~waiting => answer \in {<<"none", 0, "none">>,New}
-+PinnedResult == phase = "read" /\ waiting => answer = Pin
-+PreserveNew == phase = "removed" /\ flight = New => cache[Key(New)] = New
-+PublishedUnderTarget == phase = "published" => cache[Key(flight)] = flight
-+=======================================================================
-```
-
----
-
-### Incident Patch 3: `2e0e293c` (2026-12-23)
-**Commit Message**: cli: isolate local rebuilds and select plugins in executable search order (#3798)
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `docs/rfc/specs/localreload-bindings.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "bindings"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload-cancel.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "cancel"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload-early.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "early"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload-keep.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "keep"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload-lostCleanup.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "lostCleanup"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload-reuse.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "reuse"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANT Fault = "none"
-+INVARIANT Isolated
-+INVARIANT NoOrphans
-+INVARIANT Recoverable
-+INVARIANT ExitOwnership
-+INVARIANT BindingLifetime
-+INVARIANT NoAbandonedCreate
-```
-
-**File**: `docs/rfc/specs/localreload.checks` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+localreload-reuse:Isolated
-+localreload-lostCleanup:NoOrphans
-+localreload-early:Recoverable
-+localreload-keep:ExitOwnership
-+localreload-cancel:NoAbandonedCreate
-+localreload-bindings:BindingLifetime
++    BoundPrefix = TRUE
++    ExactQuery = TRUE
++    RemoveTemp = TRUE
++    FreshAttempt = FALSE
++INVARIANT Preserved
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3804** (2026-12-23): MQ triggers: recover subscriptions, scaler resources and delivery progress (@sanketsudake)
-- **PR #3803** (2026-12-23): MCP: reconcile tool ownership when aliases or tenants change (@sanketsudake)
-- **PR #3802** (2026-12-23): Bundle: report startup failures and track executor releases (@sanketsudake)
-- **PR #3801** (2026-12-23): Timer: cancel obsolete schedules and preserve queued webhook deliveries (@sanketsudake)
-- **PR #3800** (2026-12-23): E2E: wait for the webhook to bind before allocating sibling service ports (@sanketsudake)
-- **PR #3799** (2026-12-23): CLI: validate archive inputs and guard package updates against concurrent edits (@sanketsudake)
+- **PR #3820** (2026-12-24): Use context-aware Kafka sends and update workload and benchmark dependencies (@sanketsudake)
+- **PR #3819** (closed): chore(deps): bump the go-dependencies group across 1 directory with 17 updates (@dependabot[bot])
+- **PR #3818** (2026-12-24): Update OpenTelemetry to 1.48 and protect OTLP transport and URL queries (@sanketsudake)
+- **PR #3817** (closed): chore(deps): bump the go-dependencies group across 1 directory with 33 updates (@dependabot[bot])
+- **PR #3816** (2026-12-24): Update Kubernetes clients to v0.37.4, Gateway API to v1.7.1 and KEDA to v2.21.2 (@sanketsudake)
+- **PR #3815** (2026-12-25): chore(deps): bump the github-actions group across 1 directory with 12 updates (@dependabot[bot])
 
 ---
 
@@ -1480,51 +1414,28 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Builder: validate commands, cancel interrupted builds and retain diagnostics
+## X. Require Kubernetes 1.34 and update the three integration profiles
 
 **RULE**:
-When implementing operations in `docs/builder-commands.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/benchmark.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56ac4104`: Builder: validate commands, cancel interrupted builds and retain diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `87d527d2`: Require Kubernetes 1.34 and update the three integration profiles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/builder-commands.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmark.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Builder command policy
-
-The builder manager checks the effective command before it fetches source.
-A nonempty Package `spec.buildcmd` takes precedence over Environment `spec.builder.command`.
-The builder checks each HTTP request independently.
-Use the exact spelling in the first column.
-
-| Command | Execution in an updated builder |
-| --- | --- |
-| Empty or `/build` | `/build` |
-| `build` or `/usr/local/bin/build` | `/usr/local/bin/build` |
-| `./build.sh` | The executable script in the source directory |
-| `sh build.sh` | `/bin/sh ./build.sh` in the source directory |
-| Approved absolute path | The configured wrapper without arguments |
-
-## Upgrade
-
-Check existing Package and Environment commands before you update the manager.
-Move custom build steps and arguments into an executable wrapper in the builder image.
-Use a clean absolute path without whitespace or shell operators, for example `/opt/acme/build`.
-Set `FISSION_BUILDER_COMMAND` in the builder image and `spec.builder.command` in the Environment to that path.
-Omit the Package override or set it to the same path.
-For local builds, use the same image and pass the exact path to `--buildcmd`.
-The CLI checks the wrapper against 
+  BENCH_K8S: v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  BENCH_K8S: v1.34.8
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56ac4104` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `87d527d2` are properly handled with clean fallback behavior.

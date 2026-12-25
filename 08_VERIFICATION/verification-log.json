@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-10LO",
-    "timestamp": "2026-12-23T04:05:42.348Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "dff5008d449c9ec041328d143c62c0e7d121c0b7089d68683230691890733e6e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-KLBZ",
-    "timestamp": "2026-12-23T04:20:55.679Z",
-    "repository": "jithin-sabu/purge-app",
-    "learningId": "learn-github-jithin-sabu-purge-app",
-    "contentHash": "59b17ff3832b0b39114ea1a83b293585436efe6a8d18924fbb2aec470b38e8c1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-KTDV",
-    "timestamp": "2026-12-23T04:21:06.115Z",
-    "repository": "ClickHouse/ClickHouse",
-    "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "7f60c7d9fdb2d9c8667571fd2b44ba20d2986fa4d73aa7683178a84263ed688b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-LX39",
-    "timestamp": "2026-12-23T04:21:57.573Z",
-    "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
-    "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
-    "contentHash": "b5a54d8f2dc668cc4e43d126aaeaf470c96859f7c8fb6a50a9fd9f7ab9116006",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-3ITX",
     "timestamp": "2026-12-23T04:35:38.901Z",
     "repository": "facebook/sam-3d-body-dinov3",
@@ -7490,6 +7430,66 @@
     "repository": "meshtastic/Meshtastic-Android",
     "learningId": "learn-github-meshtastic-meshtastic-android",
     "contentHash": "1e77cad5f0a57f9f4d35d206762d15f33e03bb6ba1fed49d18b16403574fba28",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-4VVB",
+    "timestamp": "2026-12-25T03:16:04.055Z",
+    "repository": "fishaudio/drama-3",
+    "learningId": "learn-huggingface-fishaudio-drama-3",
+    "contentHash": "a3389f9e4f1bc5dea3b783d2f1c6e1c5c4053fac5e6026e3a1bc273b020283cc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-4YRB",
+    "timestamp": "2026-12-25T03:16:07.799Z",
+    "repository": "oxc-project/oxc",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "337235412fe93ac06a9a5c5ef120a36a7b99f577f38a62d96af2028c0fe47412",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-51ZQ",
+    "timestamp": "2026-12-25T03:16:11.990Z",
+    "repository": "thaw-app/Thaw",
+    "learningId": "learn-github-thaw-app-thaw",
+    "contentHash": "6a8c4f2bdc7adaace235f2a7ca7b5d0835c431e7d281c6c99c52ca9bdae6d753",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-541K",
+    "timestamp": "2026-12-25T03:16:14.648Z",
+    "repository": "fission/fission",
+    "learningId": "learn-github-fission-fission",
+    "contentHash": "7d3f1b74d7a3f792ac281303cde5c19cc7c468d5c0ed676a280606489e180345",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

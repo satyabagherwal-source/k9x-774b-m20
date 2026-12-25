@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T03:04:36.577Z",
+  "last_updated": "2026-12-25T03:16:22.970Z",
   "total_records": 4759,
   "domains": {
     "A": {
@@ -21670,8 +21670,8 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-research-knowledge-intelligence-fishaudio-drama-3-core-inva.md",
       "repository": "fishaudio/drama-3",
-      "content_hash": "babf1b631ba6a40bef82106b038d1ab5c82f6eabb9b8a0e761618cc1e038521a",
-      "created_at": "2026-12-20T04:30:50.424Z"
+      "content_hash": "ba55fcb376dab51a5fbb96ebb3e6c976781071aff615cd4fbb8aa2b0a3beb9f4",
+      "created_at": "2026-12-25T03:16:04.466Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants",
@@ -21730,8 +21730,8 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-learnings-research-knowledge-intelligence-hf-fishaudio-dram.md",
       "repository": "hf-fishaudio-drama-3-learnings",
-      "content_hash": "2b7b098731bcbfc312a7f09ce81a8536d9ca87b760d4d64673f8c1653c932e5c",
-      "created_at": "2026-12-20T04:31:01.713Z"
+      "content_hash": "f975afc0021ab4f21f03607bb20197ba52e98418dc509c843161894d82d2f123",
+      "created_at": "2026-12-25T03:16:21.590Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants",
@@ -23323,8 +23323,8 @@
       "title": "Quality & Verification Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-thaw-app-thaw-quality-verification-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "823464e1a8de8da7a775f65223f0761e09c90cdfb78ddee6280ea4c7f7eaed1e",
-      "created_at": "2026-11-30T00:28:18.020Z"
+      "content_hash": "05b3bd703f695f57c95198d321d8eb8a6d08fdfaa5f0b92018c898d3a67f6947",
+      "created_at": "2026-12-25T03:16:12.772Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-core-invariants",
@@ -23401,8 +23401,8 @@
       "title": "Quality & Verification Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-thaw-app-thaw-learnings-quality-verification-intelligence-thaw-app-thaw-learning.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "593e809a2a8b944f7262120414f6044b13c37f4db803776053ba17f2d07c1703",
-      "created_at": "2026-11-30T00:28:28.418Z"
+      "content_hash": "129f193f059285d9760bd541c3dccc2bcb7af6ee44b4b9f5bce04509a93d7f36",
+      "created_at": "2026-12-25T03:16:22.970Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in": {
       "record_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in",
@@ -26440,8 +26440,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "3ef3e4a08f5bd0708016b63e6fd8b711cbf42ef9021ff83429ddc4c1ceb9fab0",
-      "created_at": "2026-12-22T17:46:06.396Z"
+      "content_hash": "827058a3b56c323c2de0c51f19e48cfa88ab45a0f58216a19ddc722d8090369e",
+      "created_at": "2026-12-25T03:16:08.641Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -26449,8 +26449,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "f264cf0846649bda3a8e4146f98df5c1e0af8de1bf7012f00b48b05df104dabc",
-      "created_at": "2026-12-22T17:51:32.284Z"
+      "content_hash": "389fd98f8ee4eaf8bb7c9a0850d9d4f94f8f136522f8278c3f22e894c48a4e23",
+      "created_at": "2026-12-25T03:16:20.445Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",
@@ -83965,8 +83965,8 @@
       "title": "Architecture Intelligence: fission/fission Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-architecture-intelligence-fission-fission-core-invariants.md",
       "repository": "fission/fission",
-      "content_hash": "2a95ee0eae9aecfd4dc9b5b4b7ed4fcd9390fc4ed725ff2d25c5bd7f50ff20ec",
-      "created_at": "2026-12-22T15:40:57.307Z"
+      "content_hash": "4b73784d71d8275ee3331ae35dec2e697d57d5e8e60158e85acf730011ab6d5a",
+      "created_at": "2026-12-25T03:16:15.468Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",

@@ -1455,8 +1455,8 @@
     "sourceUrl": "https://huggingface.co/fishaudio/drama-3",
     "sourceVersion": "hf-fishaudio-drama-3",
     "license": "Open-Source",
-    "contentHash": "93ff0b750cc1121462f3500c7fa3f122df8950166ef48f8afdfd88b6f55977de",
-    "lastHarvestedAt": "2026-12-20T04:30:49.940Z",
+    "contentHash": "a3389f9e4f1bc5dea3b783d2f1c6e1c5c4053fac5e6026e3a1bc273b020283cc",
+    "lastHarvestedAt": "2026-12-25T03:16:04.060Z",
     "learningId": "learn-huggingface-fishaudio-drama-3"
   },
   "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8": {
@@ -2273,10 +2273,10 @@
     "repository": "fission/fission",
     "platform": "github",
     "sourceUrl": "https://github.com/fission/fission",
-    "sourceVersion": "419b1858",
+    "sourceVersion": "319dac53",
     "license": "Apache-2.0",
-    "contentHash": "d055b395304ecdde3851a39ccb8d28e3bba543d117125bcc56c2bb570d2bc97b",
-    "lastHarvestedAt": "2026-12-23T22:05:28.207Z",
+    "contentHash": "7d3f1b74d7a3f792ac281303cde5c19cc7c468d5c0ed676a280606489e180345",
+    "lastHarvestedAt": "2026-12-25T03:16:14.653Z",
     "learningId": "learn-github-fission-fission"
   },
   "smallstep-cli": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "38bae289",
+    "sourceVersion": "6b53903c",
     "license": "MIT",
-    "contentHash": "daa8d119c6497915a33ad3734bd9a10d3c59fff7d0df57c87929cbbb25c01e57",
-    "lastHarvestedAt": "2026-12-22T17:46:05.381Z",
+    "contentHash": "337235412fe93ac06a9a5c5ef120a36a7b99f577f38a62d96af2028c0fe47412",
+    "lastHarvestedAt": "2026-12-25T03:16:07.804Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
@@ -7833,10 +7833,10 @@
     "repository": "thaw-app/Thaw",
     "platform": "github",
     "sourceUrl": "https://github.com/thaw-app/Thaw",
-    "sourceVersion": "3833004d",
+    "sourceVersion": "b36142bf",
     "license": "GPL-3.0",
-    "contentHash": "f7b377417aa93b166df216b6328a1d08f5867ecb8c164a7fba658d752959923c",
-    "lastHarvestedAt": "2026-12-21T07:16:22.535Z",
+    "contentHash": "6a8c4f2bdc7adaace235f2a7ca7b5d0835c431e7d281c6c99c52ca9bdae6d753",
+    "lastHarvestedAt": "2026-12-25T03:16:11.996Z",
     "learningId": "learn-github-thaw-app-thaw"
   },
   "rtk-ai-rtk": {

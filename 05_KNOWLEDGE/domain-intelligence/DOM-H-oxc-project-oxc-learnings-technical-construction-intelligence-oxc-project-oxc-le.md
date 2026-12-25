@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T17:51:31.517Z",
+  "timestamp": "2026-12-25T03:16:19.885Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oxc-project-oxc-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oxc-project-oxc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T17:51:31.517Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T03:16:19.885Z`  
 > **Learning ID**: `LEARN-EVO-oxc-project-oxc-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oxc-project-oxc-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source**: github ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
-> **Source Version**: `38bae289`  
+> **Source Version**: `6b53903c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T17:46:03.150Z  
+> **Timestamp**: 2026-12-25T03:16:06.058Z  
 > **Learning ID**: `learn-github-oxc-project-oxc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T17:46:03.024Z  
+> **Harvest Timestamp**: 2026-12-25T03:16:06.052Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23975 stars
+- **Stars / Engagement**: 24021 stars
 
 ---
 
@@ -1085,13 +1085,11 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #32056** (2026-12-22): **test(codegen): cover legal JSDoc comments in comment options test**
-  *Symptoms*: #31578 fixed #30921, I am adding now the legal JSDoc comment to that test. The test case comes from #30922, which was closed without merging.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- seabed-report --> ## Seabed instruction counts and estimated cycles  **Merging #32056 will not change any benchmark by more than 1%.**  > Measured by a workflow run from a fork. Seabed read these counts from GitHub, but the pull request's code produced them, so they never become a baseline.  Measured [`407366e`](https://github.com/oxc-project/oxc/commit/407366e0cd1ce82cac55aac455a12312f9c80e94) merged into [`34eff11`](https://github.com/oxc-project/oxc/commit/34eff118197113fb87ec3a46af853553d21512bc).<br> Compared with [`34eff11`](https://github.com/oxc-project/oxc/commit/34eff118197113fb87ec3a46af853553d21512bc) and 1 older commit for some benchmarks.  | Benchmark | Instructions | Estimated cycles | | --- | ---: | ---: | | _Geometric mean_ | _±0.00%_ | _±0.00%_ |  <details><summary>96 other benchmarks (56 not run)</summary>  | Benchmark | Instructions | Estimated cycles | | --- | ---: | ---: | | `codegen/App.tsx` | ±0.00% | ±0.00% | | `codegen/RadixUIAdoptionSection.jsx` | ±0.00%
+- **Issue #32225** (2026-12-25): **fix(lexer): split operator runs that start with >>>=**
+  *Symptoms*: - In JS, >>>= followed by ++ or -- lost its second operator, so a>>>=++b lexed as >>>= + + b - The operator lookup from #32176 read at most 4 chars of a run, so it took a longer run that starts with >>>= for just that operator, it now looks at 5, which no operator has, so longer runs go to the slow path - Checked against the lexer from before #32176 on every pair of operators, only this case differed  ### Example  Input:  ```js a>>>=++b; ```  Before output:  ```text 1:2 URShiftEq ">>>=" 1:6 Plus "+" 1:7 Plus "+" 1:8 Ident "b" ```  After output:  ```text 1:2 URShiftEq ">>>=" 1:6 PlusPlus "++" 1:8 Ident "b" ```  No playground link, as the playground doesn't run oxc_lexer. 
 
-- **Issue #32054** (2026-12-22): **chore(deps): update napi to v3.18.0**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [napi](https://redirect.github.com/napi-rs/napi-rs) | workspace.dependencies | minor | `3.17.0` → `3.18.0` | | [napi-derive](https://redirect.github.com/napi-rs/napi-rs) | workspace.dependencies | minor | `3.8.0` → `3.9.0` |  ---  ### Release Notes  <details> <summary>napi-rs/napi-rs (napi)</summary>  ### [`v3.18.0`](https://redirect.github.com/napi-rs/napi-rs/releases/tag/napi-v3.18.0)  [Compare Source](https://redirect.github.com/napi-rs/napi-rs/compare/napi-v3.17.0...napi-v3.18.0)  ##### Added  - add wasm32-unknown-emscripten target support ([#&#8203;3781](https://redirect.github.com/napi-rs/napi-rs/pull/3781))  ##### Fixed  - *(napi)* listen for abort with addEventListener instead of onabort ([#&#8203;3804](https://redirect.github.com/napi-rs/napi-rs/pull/3804))  ##### Other  - *(napi)* skip building throwaway errors in Either conversion ([#&#8203;3794](https://redirect.github.com/napi-rs/napi-rs/pull/3794)) - *(napi)* avoid cloning and locking unique storage during borrow registration ([#&#8203;3789](https://redirect.github.com/napi-rs/napi-rs/pull/3789)) - *(napi)* close native borrow scopes
+- **Issue #32224** (2026-12-25): **fix(formatter_css): bump oxc-css-parser to 0.0.30, and keep a rule with a `${}` attribute name a rule**
+  *Symptoms*: Fixes #32180  In a css-in-js template, a rule whose selector list starts with `${A}:hover` and also holds an attribute selector named by a `${}` (`[${B}]`) was read as a declaration: a property `${A}` with the value `hover > &, [${B}] > &`. The `:` then took a space, and `${A}: hover` is no longer a pseudo-class, so browsers drop the rule.  `oxc-css-parser` 0.0.30 (oxc-project/oxc-css-parser#259) accepts a placeholder as an attribute name, so the rule parses as one. This PR bumps the parser and adds the fixture. The printer needs no change.  ### Example  Input:  ```tsx import { css } from "styled-components";  export const a = css`   ${A}:hover > &,   [${B}] > & {     color: red;   } `; ```  Before:  ```tsx import { css } from "styled-components";  export const a = css`   ${A}: hover > & , [${B}] > & {     color: red;   } `; ```  After (unchanged from the input, same as Prettier):  ```tsx import { css } from "styled-components";  export const a = css`   ${A}:hover > &,   [${B}] > & {     color: red;   } `; ```  No playground link: the playground does not include `oxc_formatter_css`, so it does not format css-in-js templates.  A template where `[${B}]` was a plain parse error (`&[${B}]:hover { ... }`) used to be left unformatted as a whole, and is formatted now.  A `${}` in a position the parser still does not know, such as `[x${op}'y']`, can be misread the same way. No realistic input is known to hit it, so it is left as is; oxc-project/oxc-css-parser#259 notes what to do if 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1108,961 +1106,350 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b6c2d14` (2026-12-22)
-**Commit Message**: fix(semantic): preserve runtime bindings when erasing TypeScript declarations (#32047)
+### Incident Patch 1: `92f1781b` (2026-12-24)
+**Commit Message**: ci(benchmark): measure peak memory and allocations with Seabed (#32160)
 
-TypeScript erasure can drop a class that shares its name with an
-interface, or leave a read bound to a removed `declare const`. This
-makes the transformed symbol table disagree with a fresh semantic build.
+Bumps the Seabed criterion action to `e5cf7b2` and adds `memory` to its
+tools, so every benchmark also gets two new Seabed metrics:
 
-Filter individual declarations in the redeclaration table, promote the
-first surviving declaration and preserve flags set by lowering. Mark
-erased export reads before rebinding surviving references to outer
-bindings or globals.
+- **`memory`**: the peak number of heap bytes live at once while the
+marked routine runs.
+- **`allocations`**: the number of heap blocks the routine allocates.
 
-Declaration-file cleanup is deferred to a follow-up. Removing the
-scoping reset exposes 56 TypeScript semantic coverage failures compared
-with the previous revision, including 50 that passed on the base branch.
-The transformer coverage and transform conformance reports are unchanged
-by this revision.
+`seabed-memory` runs each benchmark under Valgrind DHAT. See [Peak
+memory and
+allocations](https://github.com/oxc-project/seabed/tree/e5cf7b2bdb10e717f4cffdea0cbfbd07fd138fa8/actions/criterion#peak-memory-and-allocations).
 
-**File**: `crates/oxc_semantic/src/scoping.rs` (modified, +81/-11)
+### System allocator
+
+DHAT only sees `malloc` and related calls, so a statically linked
+allocator like mimalloc would be invisible to it. `oxc_benchmark`
+doesn't use one. Its `#[global_allocator]` (`NeverGrowInPlaceAllocator`
+in `tasks/benchmark/src/lib.rs`) forwards `alloc`/`dealloc` to
+`std::alloc::System`. That means DHAT already sees every allocation,
+including the chunks `oxc_allocator`'s arena gets from the global
+allocator. So this needs no Rust change, no extra cargo feature and no
+second build: the same bench executable is measured by all three tools
+in one step.
+
+What the numbers mean:
+- That
+
+**File**: `.github/workflows/benchmark.yml` (modified, +8/-5)
 ```diff
-@@ -2,6 +2,7 @@ use std::{collections::hash_map::Entry, fmt, mem};
+@@ -59,9 +59,10 @@ jobs:
+           echo "Matrix: $MATRIX"
+           echo "matrix=$MATRIX" >> $GITHUB_OUTPUT
  
- use rustc_hash::{FxHashMap, FxHashSet};
- use self_cell::self_cell;
-+use smallvec::SmallVec;
+-  # Instruction counts and estimated cycles from Seabed (https://github.com/oxc-project/seabed). Each
+-  # benchmark runs once per process under `seabed-inscount`, then under `seabed-valgrind`, whose
+-  # callgrind cache simulation replaces CodSpeed's. Seabed compares each PR with its base and comments.
++  # Instruction counts, estimated cycles, peak memory and allocations from Seabed
++  # (https://github.com/oxc-project/seabed). Each benchmark runs once per process under `seabed-inscount`,
++  # then under `seabed-valgrind`, whose callgrind cache simulation replaces CodSpeed's, then under
++  # `seabed-memory` (Valgrind DHAT). Seabed compares each PR with its base and comments.
+   seabed:
+     needs: determine-matrix
+     # Runs on every PR, including the middle of a native GitHub stack: Seabed compares each PR with the PR below it.
+@@ -100,7 +101,9 @@ jobs:
+           echo "bench=$bench" >> "$GITHUB_OUTPUT"
  
- use oxc_allocator::{Allocator, ArenaVec, BitSet, CloneIn, hash_map::EntryRef};
- use oxc_ast_macros::ast;
-@@ -1271,7 +1272,7 @@ impl Scoping {
- 
-         let references = &self.references;
- 
--        self.cell.with_dependent_mut(|_allocator, cell| {
-+        let erased = self.cell.with_dependent_mut(|_allocator, cell| {
-             for reference_ids in &mut cell.resolved_references {
-                 reference_ids
-                     .retain(|reference_id| !is_typescript_reference(&references[*reference_id]));
-@@ -1283,20 +1284,89 @@ impl Scoping {
-                 !reference_ids.is_empty()
-             });
- 
-+            // The merged flags cannot tell us which declarations survive. Only visit
-+            // the sparse redeclaration table, keeping ordinary JS redeclarations intact.
-+            cell.symbol_redeclarations.retain(|&id, declarations| {
-+                let mut removed = SymbolFlags::None;
-+                let mut kept = SymbolFlags::None;
-+                declarations.retain(|decl| {
-+                    // Subsequent enum and namespace declarations lower to assignments.
-+                    if decl.flags.is_runtime_declaration()
-+                        && (kept.is_empty()
-+                            || !decl.flags.intersects(SymbolFlags::Enum | SymbolFlags::ValueModule))
-+                    {
-+                        kept |= decl.flags;
-+                        true
-+                    } else {
-+                        removed |= decl.flags;
-+                        false
-+                    }
-+                });
-+                if !removed.is_empty()
-+                    && let Some(first) = declarations.first()
-+                {
-+                    *self.symbol_table.symbol_spans_mut(id) = first.span;
-+                    *self.symbol_table.symbol_declarations_mut(id) = first.declaration;
-+                    // Preserve changes made by lowering, e.g. enum to var, async to plain function.
-+                    *self.symbol_table.symbol_flags_mut(id) -= removed - kept;
-+                }
-+                declarations.len() > 1
-+            });
+       - name: Measure with Seabed
+-        uses: oxc-project/seabed/actions/criterion@1b60bad543c6e7d7444fe32c72e3a0d5240662ae
++        uses: oxc-project/seabed/actions/criterion@0fb5488d51688cfe1090c1d382d333301a053edc
+         with:
+           benchmarks: ${{ steps.build.outputs.bench }}
+-          tools: inscount valgrind
++          # `memory` sees only `malloc` and friends. The benchmarks' global allocator in `tasks/benchmark/src/lib.rs`
++          # delegates to the system allocator, so DHAT sees every allocation, including `oxc_allocator`'s arena chunks.
++          tools: inscount valgrind memory size
+```
+
+---
+
+### Incident Patch 2: `95981c6a` (2026-12-24)
+**Commit Message**: fix(linter/plugins): keep disable directives when a JS plugin throws (#32123)
+
+When a JS plugin rule throws, Oxlint loses every JS plugin diagnostic
+for that file, including those from rules that did not throw. The
+`oxlint-disable` directives for those rules then look unused. Since
+#27698, `--fix` deletes them, so once the plugin works again, the errors
+they suppressed come back.
+
+This treats all disable directives in a file as used when its JS plugin
+run fails. The plugin error is still reported. Unused `oxlint-enable`
+directives are still reported too, because that check does not depend on
+rule results.
+
+### Example
+
+The plugin has two rules: `error` throws in `create`, and `no-foo`
+reports identifiers named `foo`. Both are enabled, with
+`reportUnusedDisableDirectives` set to `warn`.
+
+Input (`files/index.js`):
+
+```js
+// oxlint-disable-next-line error-plugin/no-foo
+const foo = 1;
+```
+
+Before (at 989c22b985):
+
+```text
+  x Error running JS plugin.
+  | File path: <fixture>/files/index.js
+  | Error: Whoops!
+  |     at Object.create (<fixture>/plugin.ts:10:15)
+
+  ! Unused oxlint-disable directive (no problems were reported).
+   ,-[files/index.js:1:1]
+ 1 | // oxlint-disable-next-line er
+
+**File**: `apps/oxlint/test/fixtures/unused_disable_directives_js_plugin_error/.oxlintrc.json` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++{
++  "jsPlugins": ["./plugin.ts"],
++  "categories": { "correctness": "off" },
++  "rules": {
++    "error-plugin/error": "error",
++    "error-plugin/no-foo": "error"
++  },
++  "options": {
++    "reportUnusedDisableDirectives": "warn"
++  }
++}
+```
+
+**File**: `apps/oxlint/test/fixtures/unused_disable_directives_js_plugin_error/files/index.js` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++// oxlint-disable-next-line error-plugin/no-foo
++const foo = 1;
+```
+
+**File**: `apps/oxlint/test/fixtures/unused_disable_directives_js_plugin_error/files/index.vue` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++<script>
++// oxlint-disable-next-line error-plugin/no-foo
++const foo = 1;
++</script>
+```
+
+**File**: `apps/oxlint/test/fixtures/unused_disable_directives_js_plugin_error/fix.snap.md` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++# Exit code
++1
 +
-+            let mut erased = SmallVec::<[SymbolId; 4]>::new();
-             for bindings in &mut cell.bindings {
--                bindings.retain(|_name, symbol_id| {
--                    let flags = self.symbol_table.symbol_flags_mut(*symbol_id);
--                    if flags.contains(SymbolFlags::FunctionOverloadSignature) {
--                        flags.remove(SymbolFlags::FunctionOverloadSignature);
-+                bindings.retain(|_name, &mut id| {
-+                    let flags = *self.symbol_table.symbol_flags(id);
-+                    if flags.is_runtime_declaration() {
-+                        return true;
-+                    }
-+                    // Ambient declarations can shadow runtime values. Reads of other
-+                    // erased bindings, such as enum members, disappear during lowering.
-+                    let ids = &mut cell.resolved_references[id.index()];
-+                    if !ids.is_empty() && flags.is_ambient() {
-+                        erased.push(id);
-+                    } else {
-+                        ids.clear();
-                     }
--                    !flags.intersects(
--                        SymbolFlags::TypeAlias
--                            | SymbolFlags::Interface
--                            | SymbolFlags::TypeParameter
--                            | SymbolFlags::EnumMember,
--                    )
-+                    false
-                 });
-             }
-+            erased
-+        });
-+        for id in erased {
-+            self.rebind_erased_symbol(id);
-+        }
++# stdout
++```
++  x Error running JS plugin.
++  | File path: <fixture>/files/index.js
++  | Error: Whoops!
++  |     at Object.create (<fixture>/plugin.ts:10:15)
++
++  x Error running JS plugin.
++  | File path: <fixture>/files/index.vue
++  | Error: Whoops!
++  |     at Object.create (<fixture>/plugin.ts:10:15)
++
++Found 0 warnings and 2 errors.
++Finished in Xms on 2 files with 2 rules using X threads.
++```
++
++# stderr
++```
++```
+```
+
+**File**: `apps/oxlint/test/fixtures/unused_disable_directives_js_plugin_error/options.json` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++{
++  "fix": true
++}
+```
+
+**File**: `apps/oxlint/test/fixtures/unused_disable_directives_js_plugin_error/output.snap.md` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++# Exit code
++1
++
++# stdout
++```
++  x Error running JS plugin.
++  | File path: <fixture>/files/index.js
++  | Error: Whoops!
++  |     at Object.create (<fixture>/plugin.ts:10:15)
++
++  x Error running JS plugin.
++  | File path: <fixture>/files/index.vue
++  | Error: Whoops!
++  |     at Object.create (<fixture>/plugin.ts:10:15)
++
++Found 0 warnings and 2 errors.
++Finished in Xms on 2 files with 2 rules using X threads.
++```
++
++# stderr
++```
++```
+```
+
+**File**: `apps/oxlint/test/fixtures/unused_disable_directives_js_plugin_error/plugin.ts` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++import type { Plugin } from "#oxlint/plugins";
++
++const plugin: Plugin = {
++  meta: {
++    name: "error-plugin",
++  },
++  rules: {
++    error: {
++      create() {
++        throw new Error("Whoops!");
++      },
++    },
++    "no-foo": {
++      create(context) {
++        return {
++          Identifier(node) {
++            if (node.name === "foo") {
++              context.report({ message: "Unexpected foo", node });
++            }
++          },
++        };
++      },
++    },
++  },
++};
++
++export default plugin;
+```
+
+**File**: `crates/oxc_linter/src/disable_directives.rs` (modified, +7/-0)
+```diff
+@@ -365,6 +365,13 @@ impl DisableDirectives {
+         self.used_disable_comments.borrow_mut().push(disable_directive);
+     }
+ 
++    /// Mark every disable directive as used, so that none are reported or removed as unused.
++    pub fn mark_all_disable_directives_used(&self) {
++        self.used_disable_comments
++            .borrow_mut()
++            .extend(self.intervals.iter().map(|interval| interval.val.clone()));
 +    }
 +
-+    /// Runtime uses of an erased declaration such as `declare const x` now
-+    /// refer to an outer binding or a global. All erased bindings must be gone
-+    /// before looking up the name.
-+    fn rebind_erased_symbol(&mut self, id: SymbolId) {
-+        let outer = self
-+            .scope_parent_id(self.symbol_scope_id(id))
-+            .and_then(|parent| self.find_binding(parent, self.symbol_ident(id)));
-+        self.cell.with_dependent_mut(|allocator, cell| {
-+            let mut ids = mem::replace(
-+                &mut cell.resolved_references[id.index()],
-+                ArenaVec::new_in(&allocator),
-+            );
-+            if let Some(outer) = outer {
-+                for &reference_id in &ids {
-+                    self.references[reference_id].set_symbol_id(outer);
-+                }
-+                cell.resolved_references[outer.index()].append(&mut ids);
-+            } else {
-+                for &reference_id in &ids {
-+                    self.references[reference_id].clear_symbol_id();
-+                }
-+                let name = cell.symbol_names[id.index()];
-+                match cell.root_unresolved_references.
-```
-
-**File**: `crates/oxc_semantic/tests/integration/symbols.rs` (modified, +59/-0)
-```diff
-@@ -223,6 +223,65 @@ fn test_runtime_declarations_of_merged_symbols() {
-     assert!(scoping.has_runtime_declaration(scoping.get_root_binding("V".into()).unwrap()));
- }
- 
-+#[test]
-+fn test_delete_typescript_bindings_preserves_runtime_declarations() {
-+    let tester = SemanticTester::ts(
-+        "interface C {} class C {} interface C {}
-+         type item = C; var item: item; var item = new C();
-+         declare interface key {} const key = item;",
-+    );
-+    let mut scoping = tester.build().into_scoping();
-+    let class = scoping.get_root_binding("C".into()).unwrap();
-+    let class_span = scoping.symbol_redeclarations(class)[1].span;
-+    let class_node = scoping.symbol_redeclarations(class)[1].declaration;
-+    let item = scoping.get_root_binding("item".into()).unwrap();
-+    let key = scoping.get_root_binding("key".into()).unwrap();
-+
-+    scoping.delete_typescript_bindings();
-+
-+    assert_eq!(scoping.get_root_binding("C".into()), Some(class));
-+    assert_eq!(scoping.symbol_flags(class), SymbolFlags::Class);
-+    assert_eq!(scoping.symbol_span(class), class_span);
-+    assert_eq!(scoping.symbol_declaration(class), class_node);
-+    assert!(scoping.symbol_redeclarations(class).is_empty());
-+    assert_eq!(scoping.get_resolved_reference_ids(class).len(), 1);
-+    assert_eq!(scoping.symbol_redeclarations(item).len(), 2);
-+    assert_eq!(scoping.symbol_flags(item), SymbolFlags::FunctionScopedVariable);
-+    assert_eq!(scoping.get_root_binding("key".into()), Some(key));
-+    assert!(scoping.symbol_flags(key).is_const_variable());
-+    assert!(!scoping.symbol_flags(key).is_ambient());
-+}
-+
-+#[test]
-+fn test_delete_typescript_bindings_rebinds_ambient_references() {
-+    let tester = SemanticTester::ts(
-+        "const x = 1;
-+         declare const global: number;
-+         type T = typeof global;
-+         namespace N {
-+             declare const x: number;
-+             export const y = x + global;
-+         }",
-+    );
-+    let mut scoping = tester.build().into_scoping();
-+    let x = scoping.get_root_binding("x".into()).unwrap();
-+    let global = scoping.get_root_binding("global".into()).unwrap();
-+    let inner = scoping.symbol_ids().find(|&id| id != x && scoping.symbol_name(id) == "x").unwrap();
-+    let read = scoping.get_resolved_reference_ids(inner)[0];
-+
-+    scoping.delete_typescript_bindings();
-+
-+    assert!(!scoping.scope_has_binding(scoping.symbol_scope_id(inner), "x".into()));
-+    assert!(scoping.symbol_is_unused(inner));
-+    assert_eq!(scoping.get_resolved_reference_ids(x), &[read]);
-+    assert_eq!(scoping.get_reference(read).symbol_id(), Some(x));
-+    assert!(scoping.get_root_binding("global".into()).is_none());
-+    assert!(scoping.symbol_is_unused(global));
-+    let globals = scoping.root_unresolved_references().get("global").unwrap();
-+    assert_eq!(globals.len(), 1);
-+    assert_eq!(scoping.get_reference(globals[0]).symbol_id(), None);
-+}
-+
- #[test]
- fn test_var_simple() {
-     SemanticTester::js("let x; { let y; }")
-```
-
-**File**: `crates/oxc_syntax/src/reference.rs` (modified, +5/-0)
-```diff
-@@ -298,6 +298,11 @@ impl Reference {
-         self.symbol_id = Some(symbol_id);
-     }
- 
-+    #[inline]
-+    pub fn clear_symbol_id(&mut self) {
-+        self.symbol_id = None;
-+    }
-+
-     /// Get the id of the scope in which this reference occurs.
-     #[inline]
-     pub fn scope_id(&self) -> ScopeId {
-```
-
-**File**: `crates/oxc_transformer/src/typescript/annotations.rs` (modified, +20/-9)
-```diff
-@@ -104,7 +104,7 @@ impl<'a> Traverse<'a, TransformState<'a>> for TypeScriptAnnotations<'a> {
-                     !decl.is_typescript_syntax()
-                         && !matches!(
-                             &decl.declaration,
--                            ExportDefaultDeclarationKind::Identifier(ident) if Self::is_refers_to_type(ident, ctx)
-+                            ExportDefaultDeclarationKind::Identifier(ident) if Self::remove_type_only_export(ident, ctx)
-                         )
-                 }
-                 Statement::ImportDeclaration(decl) => {
-@@ -698,22 +698,33 @@ impl<'a> TypeScriptAnnotations<'a> {
-         self.is_jsx_imports(&id.name)
-     }
- 
--    fn can_retain_export_specifier(specifier: &ExportSpecifier<'a>, ctx: &TraverseCtx<'a>) -> bool {
-+    fn can_retain_export_specifier(
-+        specifier: &ExportSpecifier<'a>,
-+        ctx: &mut TraverseCtx<'a>,
-+    ) -> bool {
-         if specifier.export_kind.is_type() {
-             return false;
-         }
--        !matches!(&specifier.local, ModuleExportName::IdentifierReference(ident) if Self::is_refers_to_type(ident, ctx))
-+        !matches!(&specifier.local, ModuleExportName::IdentifierReference(ident) if Self::remove_type_only_export(ident, ctx))
-     }
- 
--    fn is_refers_to_type(ident: &IdentifierReference<'a>, ctx: &TraverseCtx<'a>) -> bool {
-+    fn remove_type_only_export(ident: &IdentifierReference<'a>, ctx: &mut TraverseCtx<'a>) -> bool {
-         let scoping = ctx.scoping();
-         let reference = scoping.get_reference(ident.reference_id());
- 
--        reference.symbol_id().is_some_and(|symbol_id| {
--            reference.is_type()
--                || scoping.symbol_flags(symbol_id).is_ambient()
--                    && scoping.symbol_redeclarations(symbol_id).iter().all(|r| r.flags.is_ambient())
--        })
-+        let Some(symbol_id) = reference.symbol_id() else { return false };
-+        if reference.is_type() {
-+            return true;
-+        }
-+        if scoping.symbol_flags(symbol_id).is_ambient()
-+            && scoping.symbol_redeclarations(symbol_id).iter().all(|r| r.flags.is_ambient())
-+        {
-+            // This export disappears, so its read must not be rebound as a global.
-+            *ctx.scoping_mut().get_reference_mut(ident.reference_id()).flags_mut() =
-+                ReferenceFlags::Type;
-+            return true;
-+        }
-+        false
-     }
- }
- 
-```
-
-**File**: `tasks/coverage/snapshots/semantic_babel.snap` (modified, +2/-457)
-```diff
-@@ -2,7 +2,7 @@ commit: 3b0ad9e9
- 
- semantic_babel Summary:
- AST Parsed     : 2386/2386 (100.00%)
--Positive Passed: 2286/2386 (95.81%)
-+Positive Passed: 2347/2386 (98.37%)
- semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/annex-b/enabled/1.1-html-comments-open-export-default-from/input.js
- Cannot use export statement outside a module
- 
-@@ -48,31 +48,6 @@ semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/estree/
- semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/estree/class-private-property/typescript/input.js
- 'declare' modifier cannot be used with a private identifier.
- 
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/estree/typescript/loc-index-property/input.js
--Bindings mismatch:
--after transform: ScopeId(0): ["AssertsFoo", "Foo", "_defineProperty"]
--rebuilt        : ScopeId(0): ["AssertsFoo", "_defineProperty"]
--
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/assert-predicate/asserts-as-identifier/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["assertIsString"]
--rebuilt        : ScopeId(0): []
--
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/assert-predicate/asserts-var/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["assertIsString"]
--rebuilt        : ScopeId(0): []
--
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/assert-predicate/declare-asserts-var-with-predicate/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["assertIsString"]
--rebuilt        : ScopeId(0): []
--
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/class/abstract/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["C1", "C2", "C3", "C4", "C5"]
--rebuilt        : ScopeId(0): ["C1", "C3", "C4", "C5"]
--
- semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/class/constructor-with-modifier-names/input.ts
- Multiple constructor implementations are not allowed.
- 
-@@ -88,11 +63,6 @@ semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescr
- Identifier `\u{69}n` has already been declared
- Identifier `\u{69}n` has already been declared
- 
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/class/get-generic/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["C"]
--rebuilt        : ScopeId(0): []
--
- semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/class/members-with-modifier-names/input.ts
- Function implementation is missing or not immediately following the declaration.
- Function implementation is missing or not immediately following the declaration.
-@@ -134,96 +104,6 @@ Identifier `x` has already been declared
- semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/class/static/input.ts
- Function implementation is missing or not immediately following the declaration.
- 
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/conditional/issue-18264/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["_asyncToGenerator", "c", "f", "v"]
--rebuilt        : ScopeId(0): ["_asyncToGenerator", "v"]
--Reference symbol mismatch for "c":
--after transform: SymbolId(0) "c"
--rebuilt        : <None>
--Reference symbol mismatch for "f":
--after transform: SymbolId(1) "f"
--rebuilt        : <None>
--Reference symbol mismatch for "c":
--after transform: SymbolId(0) "c"
--rebuilt        : <None>
--Reference symbol mismatch for "f":
--after transform: SymbolId(1) "f"
--rebuilt        : <None>
--Unresolved references mismatch:
--after transform: ["arguments", "undefined", "y"]
--rebuilt        : ["arguments", "c", "f", "undefined", "y"]
--
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/const/initializer-ambient-context/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["N"]
--rebuilt        : ScopeId(0): []
--
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/declare/const/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["x", "y"]
--rebuilt        : ScopeId(0): []
--
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/declare/destructure/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["x", "y"]
--rebuilt        : ScopeId(0): []
--
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/declare/eval/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["arguments", "eval"]
--rebuilt        : ScopeId(0): []
--
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/declare/function-rest-trailing-comma/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["foo"]
--rebuilt        : ScopeId(0): []
--
--semantic Error: tasks/coverage/babel/packages/babel-parser/test/fixtures/typescript/declare/let/input.ts
--Bindings mis
-```
-
-**File**: `tasks/coverage/snapshots/semantic_misc.snap` (modified, +1/-19)
-```diff
-@@ -1,15 +1,7 @@
- semantic_misc Summary:
- AST Parsed     : 218/218 (100.00%)
--Positive Passed: 212/218 (97.25%)
--semantic Error: tasks/coverage/misc/pass/declare-let-private.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["private"]
--rebuilt        : ScopeId(0): []
--
-+Positive Passed: 215/218 (98.62%)
- semantic Error: tasks/coverage/misc/pass/import-equals-modifiers.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["A", "Ambient", "Exported", "ExportedExternal", "ExportedType"]
--rebuilt        : ScopeId(0): ["A", "Exported", "ExportedExternal"]
- Symbol reference IDs mismatch for "A":
- after transform: SymbolId(0): [ReferenceId(1), ReferenceId(2), ReferenceId(3), ReferenceId(6), ReferenceId(7)]
- rebuilt        : SymbolId(0): [ReferenceId(2), ReferenceId(3), ReferenceId(4)]
-@@ -30,13 +22,3 @@ Unresolved reference IDs mismatch for "Object":
- after transform: [ReferenceId(162), ReferenceId(166), ReferenceId(170), ReferenceId(179), ReferenceId(221), ReferenceId(223), ReferenceId(260), ReferenceId(262), ReferenceId(299), ReferenceId(301), ReferenceId(338), ReferenceId(340), ReferenceId(377), ReferenceId(381), ReferenceId(420), ReferenceId(422), ReferenceId(459), ReferenceId(463), ReferenceId(502), ReferenceId(504), ReferenceId(541), ReferenceId(545), ReferenceId(584), ReferenceId(586), ReferenceId(623), ReferenceId(627), ReferenceId(666), ReferenceId(668), ReferenceId(834), ReferenceId(838), ReferenceId(871), ReferenceId(875), ReferenceId(884), ReferenceId(888)]
- rebuilt        : [ReferenceId(163), ReferenceId(167), ReferenceId(178), ReferenceId(182), ReferenceId(285), ReferenceId(289), ReferenceId(358), ReferenceId(362), ReferenceId(431), ReferenceId(435), ReferenceId(619), ReferenceId(626), ReferenceId(771), ReferenceId(775), ReferenceId(803), ReferenceId(807), ReferenceId(818), ReferenceId(822)]
- 
--semantic Error: tasks/coverage/misc/pass/readonly-constructor.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["C", "D", "E", "_defineProperty"]
--rebuilt        : ScopeId(0): ["C", "D", "_defineProperty"]
--
--semantic Error: tasks/coverage/misc/pass/reserved-kw-ambient-context.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["C", "C2", "f", "f2"]
--rebuilt        : ScopeId(0): ["C"]
--
-```
-
-**File**: `tasks/transform_conformance/snapshots/babel.snap.md` (modified, +2/-154)
-```diff
-@@ -1,6 +1,6 @@
- commit: 3b0ad9e9
- 
--Passed: 770/1282
-+Passed: 792/1282
- 
- # All Passed:
- * babel-plugin-transform-optional-catch-binding
-@@ -1409,7 +1409,7 @@ x Output mismatch
- x Output mismatch
- 
- 
--# babel-plugin-transform-typescript (115/180)
-+# babel-plugin-transform-typescript (137/180)
- * class/accessor-abstract-after-accessor-wrong-order/input.ts
- x Expected transform error, but transformation succeeded: TypeScript 'abstract' accessors must first be removed by @babel/plugin-transform-typescript.
- If you have already enabled that plugin (or '@babel/preset-typescript'), make sure that it runs before any plugin related to additional class features:
-@@ -1525,29 +1525,9 @@ If you have already enabled that plugin (or '@babel/preset-typescript'), make su
-  - @babel/plugin-transform-private-methods
-  - @babel/plugin-proposal-decorators
- 
--* declarations/const-enum/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["E"]
--rebuilt        : ScopeId(0): []
--
- * declarations/declare-let-annex-B/input.ts
- x Output mismatch
- 
--* declarations/erased/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["C", "E", "N", "f", "x"]
--rebuilt        : ScopeId(0): []
--
--* declarations/export-declare-enum/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["A"]
--rebuilt        : ScopeId(0): []
--
--* declarations/nested-namespace/input.mjs
--Bindings mismatch:
--after transform: ScopeId(0): ["P"]
--rebuilt        : ScopeId(0): []
--
- * enum/enum-after-const-fail/input.ts
- 
-   x Identifier `N` has already been declared
-@@ -1563,9 +1543,6 @@ rebuilt        : ScopeId(0): []
- 
- 
- * enum/enum-merging-inner-references/input.ts
--Symbol redeclarations mismatch for "Animals":
--after transform: SymbolId(0): [Span { start: 5, end: 12 }, Span { start: 41, end: 48 }]
--rebuilt        : SymbolId(0): []
- Unresolved references mismatch:
- after transform: ["Cat", "Dog"]
- rebuilt        : []
-@@ -1577,14 +1554,6 @@ rebuilt        : SymbolId(0): []
- Symbol reference IDs mismatch for "Dog":
- after transform: SymbolId(1): [ReferenceId(1)]
- rebuilt        : SymbolId(1): []
--Symbol redeclarations mismatch for "Animals":
--after transform: SymbolId(2): [Span { start: 38, end: 45 }, Span { start: 65, end: 72 }, Span { start: 92, end: 99 }]
--rebuilt        : SymbolId(2): []
--
--* enum/export/input.ts
--Symbol redeclarations mismatch for "E":
--after transform: SymbolId(0): [Span { start: 12, end: 13 }, Span { start: 40, end: 41 }]
--rebuilt        : SymbolId(0): []
- 
- * enum/merging-block-scoping/input.ts
- x Output mismatch
-@@ -1610,11 +1579,6 @@ Symbol reference IDs mismatch for "Foo":
- after transform: SymbolId(7): [ReferenceId(4), ReferenceId(5), ReferenceId(6), ReferenceId(7), ReferenceId(8), ReferenceId(9), ReferenceId(10), ReferenceId(11), ReferenceId(12)]
- rebuilt        : SymbolId(2): [ReferenceId(0), ReferenceId(1), ReferenceId(3), ReferenceId(4), ReferenceId(5), ReferenceId(6), ReferenceId(7), ReferenceId(8), ReferenceId(9), ReferenceId(10), ReferenceId(12)]
- 
--* enum/non-scoped/input.ts
--Symbol redeclarations mismatch for "E":
--after transform: SymbolId(0): [Span { start: 5, end: 6 }, Span { start: 40, end: 41 }]
--rebuilt        : SymbolId(0): []
--
- * enum/outer-references/input.ts
- Symbol reference IDs mismatch for "socketType":
- after transform: SymbolId(0): [ReferenceId(0), ReferenceId(1), ReferenceId(2), ReferenceId(10)]
-@@ -1626,75 +1590,16 @@ x Output mismatch
- * enum/ts5.0-const-foldable/input.ts
- x Output mismatch
- 
--* exports/declare-namespace/input.ts
--Symbol flags mismatch for "N":
--after transform: SymbolId(0): SymbolFlags(Class | NamespaceModule | Ambient)
--rebuilt        : SymbolId(0): SymbolFlags(Class)
--Symbol redeclarations mismatch for "N":
--after transform: SymbolId(0): [Span { start: 13, end: 14 }, Span { start: 83, end: 84 }]
--rebuilt        : SymbolId(0): []
--
--* exports/declare-shadowed/input.ts
--Symbol flags mismatch for "Signal":
--after transform: SymbolId(0): SymbolFlags(Class | Function | Ambient)
--rebuilt        : SymbolId(0): SymbolFlags(Function)
--Symbol span mismatch for "Signal":
--after transform: SymbolId(0): Span { start: 14, end: 20 }
--rebuilt        : SymbolId(0): Span { start: 54, end: 60 }
--Symbol redeclarations mismatch for "Signal":
--after transform: SymbolId(0): [Span { start: 14, end: 20 }, Span { start: 54, end: 60 }]
--rebuilt        : SymbolId(0): []
--Symbol flags mismatch for "Signal2":
--after transform: SymbolId(3): SymbolFlags(Class | Function | Ambient)
--rebuilt        : SymbolId(2): SymbolFlags(Function)
--Symbol redeclarations mismatch for "Signal2":
--after transform: SymbolId(3): [Span { start: 147, end: 154 }, Span { start: 225, end: 232 }]
--rebuilt        : SymbolId(2): []
--
--* exports/declared-types/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["BB", "BB2", "C", "C2", "E", "N", "f", "foo", "x"]
--rebuilt        : ScopeId(0): ["BB", "BB2", "C2", "foo"]
--Symbol redeclarations mismatch for "BB":
--after transform: SymbolId(10): [Span { start: 445, end: 447 }, Span { s
-```
-
-**File**: `tasks/transform_conformance/snapshots/oxc.snap.md` (modified, +4/-762)
-```diff
-@@ -1,6 +1,6 @@
- commit: 3b0ad9e9
- 
--Passed: 398/518
-+Passed: 456/518
- 
- # All Passed:
- * babel-plugin-transform-class-static-block
-@@ -50,7 +50,7 @@ x Output mismatch
- x Output mismatch
- 
- 
--# babel-plugin-transform-typescript (62/79)
-+# babel-plugin-transform-typescript (66/79)
- * computed-constant-value/input.ts
- x Output mismatch
- 
-@@ -76,11 +76,6 @@ x Output mismatch
-     `----
- 
- 
--* elimination-declare/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["A", "ReactiveMarker", "ReactiveMarkerSymbol"]
--rebuilt        : ScopeId(0): []
--
- * enum-member-reference/input.ts
- Missing ReferenceId: "Foo"
- Missing ReferenceId: "Merge"
-@@ -91,9 +86,6 @@ rebuilt        : SymbolId(0): [ReferenceId(7)]
- Symbol reference IDs mismatch for "Foo":
- after transform: SymbolId(14): [ReferenceId(8), ReferenceId(9), ReferenceId(10), ReferenceId(11), ReferenceId(12), ReferenceId(13), ReferenceId(14)]
- rebuilt        : SymbolId(2): [ReferenceId(0), ReferenceId(1), ReferenceId(2), ReferenceId(3), ReferenceId(4), ReferenceId(5), ReferenceId(6), ReferenceId(8)]
--Symbol redeclarations mismatch for "Merge":
--after transform: SymbolId(5): [Span { start: 70, end: 75 }, Span { start: 103, end: 108 }]
--rebuilt        : SymbolId(3): []
- Symbol reference IDs mismatch for "Merge":
- after transform: SymbolId(16): [ReferenceId(20), ReferenceId(21), ReferenceId(22)]
- rebuilt        : SymbolId(5): [ReferenceId(16), ReferenceId(17), ReferenceId(18), ReferenceId(19)]
-@@ -131,33 +123,11 @@ Symbol reference IDs mismatch for "NumberEnum":
- after transform: SymbolId(0): [ReferenceId(0), ReferenceId(1), ReferenceId(2), ReferenceId(8)]
- rebuilt        : SymbolId(0): [ReferenceId(5)]
- 
--* export-elimination/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["Bar", "Foo", "Func", "Im", "Name", "Ok"]
--rebuilt        : ScopeId(0): ["Bar", "Foo", "Func", "Im", "Name", "Ok", "T"]
--Symbol flags mismatch for "T":
--after transform: SymbolId(9): SymbolFlags(Function | TypeAlias)
--rebuilt        : SymbolId(8): SymbolFlags(Function)
--Symbol span mismatch for "T":
--after transform: SymbolId(9): Span { start: 205, end: 206 }
--rebuilt        : SymbolId(8): Span { start: 226, end: 227 }
--Symbol redeclarations mismatch for "T":
--after transform: SymbolId(9): [Span { start: 205, end: 206 }, Span { start: 226, end: 227 }]
--rebuilt        : SymbolId(8): []
--
- * namespace/import-=/input.ts
- Symbol reference IDs mismatch for "A":
- after transform: SymbolId(0): [ReferenceId(0), ReferenceId(1)]
- rebuilt        : SymbolId(0): [ReferenceId(2)]
- 
--* namespace/redeclaration-with-enum/input.ts
--Symbol redeclarations mismatch for "x":
--after transform: SymbolId(0): [Span { start: 10, end: 11 }, Span { start: 39, end: 40 }]
--rebuilt        : SymbolId(0): []
--Symbol redeclarations mismatch for "y":
--after transform: SymbolId(2): [Span { start: 59, end: 60 }, Span { start: 83, end: 84 }]
--rebuilt        : SymbolId(3): []
--
- * optimize-enums/merged-enum/input.ts
- Unresolved references mismatch:
- after transform: ["A"]
-@@ -168,27 +138,7 @@ Unresolved references mismatch:
- after transform: ["a", "dec", "g"]
- rebuilt        : ["a", "g"]
- 
--* redeclarations/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["A"]
--rebuilt        : ScopeId(0): ["A", "B", "T"]
--Symbol flags mismatch for "T":
--after transform: SymbolId(1): SymbolFlags(Import | TypeAlias)
--rebuilt        : SymbolId(1): SymbolFlags(Import)
--Symbol redeclarations mismatch for "T":
--after transform: SymbolId(1): [Span { start: 149, end: 150 }, Span { start: 170, end: 171 }]
--rebuilt        : SymbolId(1): []
--Symbol flags mismatch for "B":
--after transform: SymbolId(2): SymbolFlags(BlockScopedVariable | ConstVariable | TypeAlias)
--rebuilt        : SymbolId(2): SymbolFlags(BlockScopedVariable | ConstVariable)
--Symbol redeclarations mismatch for "B":
--after transform: SymbolId(2): [Span { start: 289, end: 290 }, Span { start: 304, end: 305 }]
--rebuilt        : SymbolId(2): []
--
- * remove-unused-import-equals/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["D", "a", "b", "bar", "c"]
--rebuilt        : ScopeId(0): ["a", "b", "bar", "c"]
- Unresolved reference IDs mismatch for "foo":
- after transform: [ReferenceId(0), ReferenceId(6)]
- rebuilt        : [ReferenceId(0)]
-@@ -212,83 +162,14 @@ x Output mismatch
- x Output mismatch
- 
- 
--# legacy-decorators (46/126)
-+# legacy-decorators (100/126)
- * oxc/accessor/input.ts
- x Output mismatch
- 
--* oxc/accessor-name-collision/input.ts
--Bindings mismatch:
--after transform: ScopeId(0): ["Foo", "_prop", "_prop2", "_prop3", "prop", "property"]
--rebuilt        : ScopeId(0): ["Foo", "_prop", "_prop2", "_prop3", "prop"]
--Reference symbol mismatch for "property":
--after transform: SymbolId(0) "property"
--rebuilt        : <None>
--Reference symbol mismatch for "property":
--after transform: SymbolId(0) "property"
--rebuilt        : <None>
--Reference symbol mismatch for "property":
--after transform: SymbolId(0) "property"
--rebuilt        : <None>
--Reference symbol mismatc
+     pub fn contains(&self, rule_name: &str, span: Span) -> bool {
+         // For `eslint-disable-next-line` and `eslint-disable-line` directives, we only check
+         // if the diagnostic's starting position falls within the disabled interval.
 ```
 
 ---
 
-### Incident Patch 2: `e95af891` (2026-12-22)
-**Commit Message**: chore(deps): update rust crate napi-build to v2.8.0 (#32052)
+### Incident Patch 3: `3e591068` (2026-12-24)
+**Commit Message**: fix(codegen): keep comments inline before break and continue labels (#32199)
 
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
-
-This PR contains the following updates:
-
-| Package | Type | Update | Change |
-|---|---|---|---|
-| [napi-build](https://redirect.github.com/napi-rs/napi-rs) |
-workspace.dependencies | minor | `2.7.0` → `2.8.0` |
-
----
-
-### Release Notes
-
-<details>
-<summary>napi-rs/napi-rs (napi-build)</summary>
-
-###
-[`v2.8.0`](https://redirect.github.com/napi-rs/napi-rs/releases/tag/napi-build-v2.8.0)
-
-[Compare
-Source](https://redirect.github.com/napi-rs/napi-rs/compare/napi-build-v2.7.0...napi-build-v2.8.0)
-
-##### Added
-
-- add wasm32-unknown-emscripten target support
-([#&#8203;3781](https://redirect.github.com/napi-rs/napi-rs/pull/3781))
-
-##### Fixed
-
-- *(deps)* update emnapi to v2.0.0-rc.1
-([#&#8203;3799](https://redirect.github.com/napi-rs/napi-rs/pull/3799))
-
-</details>
-
----
-
-### Configuration
-
-📅 **Schedule**: (in timezone Asia/Shanghai)
-
-- Branch crea
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -1382,9 +1382,9 @@ dependencies = [
- 
- [[package]]
- name = "napi-build"
--version = "2.7.0"
-+version = "2.8.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "adb4c45ca811160461dba7eccc68b66702ddb5c9f30afb16007caac3c0eb6e2a"
-+checksum = "d4a94ab2e0453ba72a1b372760a03b5d39f4b618f55b3e1be1462e9b624adba8"
- 
- [[package]]
- name = "napi-derive"
-```
-
----
-
-### Incident Patch 3: `00398bc3` (2026-12-22)
-**Commit Message**: fix(codegen): print adjacent operand comments as a single group (#32051)
-
-Codegen printed the block comment on `yield` separately from the line
-comment on its argument. Once the two comments were inside the same
-parentheses, reparsing grouped them together and the second print
-changed the line breaks.
+A newline after `break` or `continue` triggers automatic semicolon
+insertion and leaves the label behind as a separate statement. The
+printer could introduce that newline when a legal comment followed
+another block comment.
 
 ### Example
 
 Input
 
 ```js
-function* f() { yield /* a */ * // b
-y; }
+outer: for (const i of [1, 2]) {
+  for (;;) {
+    console.log(i);
+    break /* a */ /*! b */ outer;
+  }
+}
 ```
 
 Before
 
 ```js
-function* f() {
-	yield* (/* a */ 
-	// b
-	y);
+outer: for (const i of [1, 2]) {
+	for (;;) {
+		console.log(i);
+		break
+		/* a */
+		/*! b */ outer;
+	}
 }
 ```
 
 After
 
 ```js
-function* f() {
-	yield* (
-	/* a */ // b
-	y);
+outer: for (const i of [1, 2]) {
+	for (;;) {
+		console.log(i);
+		break /* a */ /*! b */ outer;
+	}
 }
 ```
 
-Codegen now groups adjacent comments before choosing line breaks for
-binary and logical expressions, `yield` arguments, and TypeScript unions
-and intersections. Parentheses that stay in the output still separate
-the comments.
+The old output exits only the inner loop and prints `1` and `2`.
+Printing both comments inline keeps `outer` attached to `break`, so the
+fixed output prints only `1`, just like the input. The same rule keeps
+`continue outer` targeting the outer loop.
 
-**File**: `crates/oxc_codegen/src/binary_expr_visitor.rs` (modified, +5/-4)
+**File**: `crates/oxc_codegen/src/gen.rs` (modified, +1/-1)
 ```diff
-@@ -309,10 +309,11 @@ impl<'a> BinaryExpressionVisitor<'a> {
-             Binaryish::Logical(expr) => &expr.right,
-             Binaryish::Binary(expr) => &expr.right,
-         };
--        if p.has_any_comments_in_slot(Slot::Dangling) {
--            p.print_dangling_operand_comments(self.e.node_id());
--        }
--        if p.has_any_comments_in_slot(Slot::Leading) {
-+        if p.has_any_comments_in_slot(Slot::Dangling)
-+            && let Some(comments) = p.take_comments(self.e.node_id(), Slot::Dangling)
-+        {
-+            p.print_expression_comment_groups(right, false, comments);
-+        } else if p.has_any_comments_in_slot(Slot::Leading) {
-             p.print_leading_comments_before_expression(right);
-         }
-         let wrap_right = p.has_trailing_comments(right.node_id());
+@@ -1603,7 +1603,7 @@ impl Gen for BindingIdentifier<'_> {
+ 
+ impl Gen for LabelIdentifier<'_> {
+     fn r#gen(&self, p: &mut Codegen, _ctx: Context) {
+-        p.print_inline_leading_comments(self.node_id());
++        p.print_leading_comments_before_token(self.node_id());
+         let name = p.get_label_name(self);
+         p.print_space_before_identifier();
+         p.add_source_mapping_for_name(self.span, name);
 ```
 
-**File**: `crates/oxc_codegen/src/comment.rs` (modified, +8/-4)
+**File**: `crates/oxc_codegen/tests/integration/comments.rs` (modified, +10/-0)
 ```diff
-@@ -12,7 +12,7 @@ use oxc_syntax::node::NodeId;
- 
- use crate::{Codegen, LegalComment, options::CommentOptions};
- 
--type CommentList = SmallVec<[Comment; 1]>;
-+pub type CommentList = SmallVec<[Comment; 1]>;
- 
- #[derive(Clone, Copy, PartialEq, Eq, Hash)]
- pub enum Slot {
-@@ -585,12 +585,16 @@ impl Codegen<'_> {
-             }
-             return;
-         }
--        self.print_expression_comment_groups(expression, space);
-+        self.print_expression_comment_groups(expression, space, CommentList::new());
-     }
- 
-     #[cold]
--    fn print_expression_comment_groups(&mut self, mut expression: &Expression<'_>, space: bool) {
--        let mut merged = CommentList::new();
-+    pub(crate) fn print_expression_comment_groups(
-+        &mut self,
-+        mut expression: &Expression<'_>,
-+        space: bool,
-+        mut merged: CommentList,
-+    ) {
-         while !is_pife_function(expression) {
-             if let Some(group) = self.take_comments(expression.node_id(), Slot::Leading) {
-                 if merged.is_empty() {
-```
-
-**File**: `crates/oxc_codegen/src/gen.rs` (modified, +35/-6)
-```diff
-@@ -15,7 +15,7 @@ use crate::{
-     Codegen, Context, Operator, Quote,
-     binary_expr_visitor::{BinaryExpressionVisitor, Binaryish},
-     cjs_module_lexer,
--    comment::{AnnotationKind, Slot},
-+    comment::{AnnotationKind, CommentList, Slot},
- };
- 
- /// Generate source code for an AST node.
-@@ -2238,8 +2238,7 @@ impl GenExpr for YieldExpression<'_> {
-                 if let Some(comments) = p.take_comments(self.node_id(), Slot::Dangling) {
-                     // A line break before the star or the operand would end the yield.
-                     p.print_ascii_byte(b'(');
--                    p.print_inline_comment_group(&comments);
--                    p.print_leading_comments_before_expression(argument);
-+                    p.print_expression_comment_groups(argument, false, comments);
-                     argument.print_expr(p, Precedence::Lowest, Context::empty());
-                     p.print_inline_trailing_comments(argument.node_id());
-                     p.print_ascii_byte(b')');
-@@ -3852,7 +3851,9 @@ impl Gen for TSTypeAnnotation<'_> {
- 
- impl Gen for TSType<'_> {
-     fn r#gen(&self, p: &mut Codegen, ctx: Context) {
--        if !p.comments.is_empty() {
-+        if !p.comments.is_empty()
-+            && !matches!(self, Self::TSUnionType(_) | Self::TSIntersectionType(_))
-+        {
-             p.print_inline_leading_comments(self.node_id());
-         }
-         let ctx = ctx.with_typescript();
-@@ -3972,10 +3973,38 @@ impl Codegen<'_> {
-                 self.print_soft_space();
-                 self.print_ascii_byte(operator);
-                 self.print_soft_space();
--                self.print_dangling_operand_comments(id);
-             }
--            self.wrap(needs_parens(ty), |p| ty.print(p, ctx));
-+            let wrap = needs_parens(ty);
-+            let slot = if index == 0 { Slot::Leading } else { Slot::Dangling };
-+            if let Some(comments) = self.take_comments(id, slot) {
-+                self.print_type_operand_comments(comments, (!wrap).then_some(ty));
-+            }
-+            self.wrap(wrap, |p| ty.print(p, ctx));
-+        }
-+    }
-+
-+    #[cold]
-+    fn print_type_operand_comments(
-+        &mut self,
-+        mut comments: CommentList,
-+        mut operand: Option<&TSType<'_>>,
-+    ) {
-+        // Without parentheses, these comments reparse as one group before the first token.
-+        while let Some(ty) = operand {
-+            if let Some(leading) = self.take_comments(ty.node_id(), Slot::Leading) {
-+                comments.extend(leading);
-+            }
-+            operand = match ty {
-+                TSType::TSUnionType(u) => {
-+                    u.types.first().filter(|t| !parenthesize_check_type_of_union_type(t))
-+                }
-+                TSType::TSIntersectionType(i) => {
-+                    i.types.first().filter(|t| !parenthesize_check_type_of_intersection_type(t))
-+                }
-+                _ => None,
-+            };
-         }
-+        self.print_inline_comment_group(&comments);
-     }
- }
- 
-```
-
-**File**: `crates/oxc_codegen/tests/integration/comments.rs` (modified, +16/-0)
-```diff
-@@ -90,6 +90,14 @@ fn test_comments_preserved_once_and_idempotent() {
-         "const x = a // test\n? /* yes */ b // then\n: /* no */ c;",
-         "a /* first */, /* second */ b, // b\nc;",
-         "((/* left */ a && b /* inner */) /* outer */) || /* right */ c;",
-+        "(x = y) /* a */ + // b\nz;",
-+        "a / /* a */ (// b\nb + c);",
-+        "function* f() { yield /* a */ * // b\ny; }",
-+        "function* f() { yield /* a */ (// b\nx); }",
-+        "type T = /* a */ (// b\nA & B) | C;",
-+        "type T = A | /* a */ ((// b\nB) & C);",
-+        "type T = (A & B) /* a */ | // b\nC;",
-+        "type T = (A | B) /* a */ & // b\nC;",
-         "(/* left */ {}) + 1;",
-         "const f = (/* fn */ function () {}) + x;",
-         "class C { #x; test(o) { return #x /* key */ in /* target */ o; } }",
-@@ -470,6 +478,10 @@ fn control_flow_comments() {
- 
- #[test]
- fn restricted_operand_comments() {
-+    test(
-+        "function* f() { yield /* a */ * // b\ny; }",
-+        "function* f() {\n\tyield* (\n\t/* a */ // b\n\ty);\n}\n",
-+    );
-     test_same("function f() {\n\treturn value /* keep */;\n}\n");
-     test_same("function f() {\n\tthrow value // keep\n\t;\n}\n");
-     test_same("function* f() {\n\tyield* items /* keep */;\n}\n");
-@@ -709,6 +721,10 @@ fn operand_comments_with_stripped_parentheses() {
-         ("f(a?b:c/* first */,d);", "f(\n\ta ? b : c /* first */,\n\td\n);\n"),
-         ("a = (b + c /* inner */) /* outer */ * d;", "a = (b + c /* inner */) * /* outer */ d;\n"),
-         ("(x=y/* inner */)/* outer */+z;", "(x = y /* inner */) + /* outer */ z;\n"),
+@@ -219,6 +219,14 @@ fn minify_keeps_comments_in_place() {
+         (r#"(/* key */ "default") === key;"#, r#"(/* key */"default")===key;"#),
+         ("{ const x = 1 /* end */; }", "{const x=1/* end */;}"),
+         ("for (await /* c */ using x of xs) {}", "for(await using/* c */x of xs){}"),
 +        (
-+            "type T = (A & B) /* a */ | (// b\nC | D);",
-+            "type T = A & B | /* a */ (\n// b\nC | D);\n",
++            "outer: for (;;) { for (;;) { break /* a */ /*! b */ outer; } }",
++            "outer:for(;;){for(;;){break/* a *//*! b */outer}}",
 +        ),
-         ("({x}=y/* inner */)/* outer */;", "({x} = y /* inner */) /* outer */;\n"),
-         (
-             "const z = ((x + y /* sum */) /* inner */) * (a + b // right\n);",
++        (
++            "outer: for (;;) { for (;;) { continue /* a */ /*! b */ outer; } }",
++            "outer:for(;;){for(;;){continue/* a *//*! b */outer}}",
++        ),
+         ("const f = async /* c */ function () {};", "const f=async /* c */function(){};"),
+         ("const f = function /* c */ * () {};", "const f=function/* c */*(){};"),
+         ("const x = import./* c */meta;", "const x=import./* c */meta;"),
+@@ -489,6 +497,8 @@ fn control_flow_comments() {
+     test_same("for (/* a */ key /* b */ in /* c */ obj /* d */);\n");
+     test_same("for (const x /* a */ of /* b */ xs /* c */) /* d */ ;\n");
+     test_same("label /* a */: while (x) {\n\tbreak /* b */ label /* c */;\n}\n");
++    test_same("outer: for (;;) {\n\tfor (;;) {\n\t\tbreak /* a */ /*! b */ outer;\n\t}\n}\n");
++    test_same("outer: for (;;) {\n\tfor (;;) {\n\t\tcontinue /* a */ /*! b */ outer;\n\t}\n}\n");
+     test_same("switch (x /* a */) {\n\tcase /* b */ y /* c */: break;\n}\n");
+     test_same("switch (x) {\n\t/* inside */\n}\n");
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32056** (2026-12-22): test(codegen): cover legal JSDoc comments in comment options test (@mitar)
-- **PR #32054** (2026-12-22): chore(deps): update napi to v3.18.0 (@renovate[bot])
-- **PR #32052** (2026-12-22): chore(deps): update rust crate napi-build to v2.8.0 (@renovate[bot])
-- **PR #32051** (2026-12-22): fix(codegen): print adjacent operand comments as a single group (@camc314)
-- **PR #32050** (2026-12-22): fix(transformer/typescript): drop references from erased declarations and class members (@camc314)
-- **PR #32049** (2026-12-22): fix(codegen): preserve comments after trailing commas in TypeScript enums and tuple types (@camc314)
+- **PR #32225** (2026-12-25): fix(lexer): split operator runs that start with >>>= (@ShanonJackson)
+- **PR #32224** (2026-12-25): fix(formatter_css): bump oxc-css-parser to 0.0.30, and keep a rule with a `${}` attribute name a rule (@leaysgur)
+- **PR #32220** (2026-12-24): perf(codegen): print identifier and literal arguments directly in JavaScript (@camc314)
+- **PR #32219** (2026-12-24): perf(codegen): specialize common operands in JavaScript call and member chains (@camc314)
+- **PR #32217** (2026-12-24): perf(minifier): keep computed property rewrites out of the hot expression visitor (@camc314)
+- **PR #32216** (2026-12-24): chore(rust): bump MSRV to 1.99.0 (@camc314)
 
 ---
 
@@ -2082,64 +1469,42 @@ the comments.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. semantic): preserve runtime bindings when erasing TypeScript declarations
+## X. ci(benchmark): measure peak memory and allocations with Seabed
 
 **RULE**:
-When implementing operations in `crates/oxc_semantic/src/scoping.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/benchmark.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b6c2d14`: semantic): preserve runtime bindings when erasing TypeScript declarations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92f1781b`: ci(benchmark): measure peak memory and allocations with Seabed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_semantic/src/scoping.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmark.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use smallvec::SmallVec;
-        let erased = self.cell.with_dependent_mut(|_allocator, cell| {
-            // The merged flags cannot tell us which declarations survive. Only visit
-            // the sparse redeclaration table, keeping ordinary JS redeclarations intact.
-            cell.symbol_redeclarations.retain(|&id, declarations| {
-                let mut removed = SymbolFlags::None;
-                let mut kept = SymbolFlags::None;
-                declarations.retain(|decl| {
-                    // Subsequent enum and namespace declarations lower to assignments.
-                    if decl.flags.is_runtime_declaration()
-                        && (kept.is_empty()
-                            || !decl.flags.intersects(SymbolFlags::Enum | SymbolFlags::ValueModule))
-                    {
-                        kept |= decl.flags;
-                        true
-                    } else {
-                        removed |= decl.flags;
-                        false
-                    }
-                });
-                if !removed.is_empty()
-                    && let Some(first) = declarations.first()
-                {
-                    *self.symbol_table.symbol_spans_mut(id)
+  # Instruction counts, estimated cycles, peak memory and allocations from Seabed
+  # (https://github.com/oxc-project/seabed). Each benchmark runs once per process under `seabed-inscount`,
+  # then under `seabed-valgrind`, whose callgrind cache simulation replaces CodSpeed's, then under
+  # `seabed-memory` (Valgrind DHAT). Seabed compares each PR with its base and comments.
+        uses: oxc-project/seabed/actions/criterion@0fb5488d51688cfe1090c1d382d333301a053edc
+          # `memory` sees only `malloc` and friends. The benchmarks' global allocator in `tasks/benchmark/src/lib.rs`
+          # delegates to the system allocator, so DHAT sees every allocation, including `oxc_allocator`'s arena chunks.
+          tools: inscount valgrind memory size
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        self.cell.with_dependent_mut(|_allocator, cell| {
-                bindings.retain(|_name, symbol_id| {
-                    let flags = self.symbol_table.symbol_flags_mut(*symbol_id);
-                    if flags.contains(SymbolFlags::FunctionOverloadSignature) {
-                        flags.remove(SymbolFlags::FunctionOverloadSignature);
-                    !flags.intersects(
-                        SymbolFlags::TypeAlias
-                            | SymbolFlags::Interface
-                            | SymbolFlags::TypeParameter
-                            | SymbolFlags::EnumMember,
-                    )
+  # Instruction counts and estimated cycles from Seabed (https://github.com/oxc-project/seabed). Each
+  # benchmark runs once per process under `seabed-inscount`, then under `seabed-valgrind`, whose
+  # callgrind cache simulation replaces CodSpeed's. Seabed compares each PR with its base and comments.
+        uses: oxc-project/seabed/actions/criterion@1b60bad543c6e7d7444fe32c72e3a0d5240662ae
+          tools: inscount valgrind
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b6c2d14` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92f1781b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

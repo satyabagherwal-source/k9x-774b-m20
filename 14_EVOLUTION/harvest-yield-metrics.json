@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T03:04:24.110Z",
-  "total_cycles_completed": 20407,
-  "total_learnings_persisted": 20407,
-  "total_rules_promoted": 17147,
+  "last_updated": "2026-12-25T03:16:14.659Z",
+  "total_cycles_completed": 20411,
+  "total_learnings_persisted": 20411,
+  "total_rules_promoted": 17150,
   "history": [
-    {
-      "timestamp": "2026-12-24T08:35:21.826Z",
-      "repository": "openyurtio/openyurt",
-      "learningId": "learn-github-openyurtio-openyurt",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T08:35:25.416Z",
-      "repository": "ZSeven-W/op-studio",
-      "learningId": "learn-github-zseven-w-op-studio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T08:35:26.405Z",
-      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T08:55:37.985Z",
-      "repository": "zai-org/GLM-5.2",
-      "learningId": "learn-huggingface-zai-org-glm-5-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T08:55:46.296Z",
       "repository": "czy0729/Bangumi",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-25T03:04:24.110Z",
       "repository": "meshtastic/Meshtastic-Android",
       "learningId": "learn-github-meshtastic-meshtastic-android",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T03:16:04.067Z",
+      "repository": "fishaudio/drama-3",
+      "learningId": "learn-huggingface-fishaudio-drama-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T03:16:07.810Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T03:16:12.002Z",
+      "repository": "thaw-app/Thaw",
+      "learningId": "learn-github-thaw-app-thaw",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T03:16:14.659Z",
+      "repository": "fission/fission",
+      "learningId": "learn-github-fission-fission",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

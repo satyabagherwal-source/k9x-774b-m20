@@ -21774,3 +21774,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-25T03:04:16.521Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `1d7f6a4f` | Multi-dimensional audit evidence | 2026-12-25T03:04:20.067Z |
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `9f0e7fac` | Multi-dimensional audit evidence | 2026-12-25T03:04:24.101Z |
+| `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-25T03:16:04.060Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `6b53903c` | Multi-dimensional audit evidence | 2026-12-25T03:16:07.804Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `b36142bf` | Multi-dimensional audit evidence | 2026-12-25T03:16:11.996Z |
+| `learn-github-fission-fission` | `https://github.com/fission/fission` | `319dac53` | Multi-dimensional audit evidence | 2026-12-25T03:16:14.653Z |

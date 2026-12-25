@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T03:04:35.978Z",
+  "last_updated": "2026-12-25T03:16:22.544Z",
   "directives": [
     {
       "id": "CD-001",
@@ -188468,6 +188468,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
       "domain_letter": "B"
+    },
+    {
+      "id": "CD-587L",
+      "directive_title": "ci(benchmark): measure peak memory and allocations with Seabed",
+      "source_repo": "oxc-project-oxc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-587L-ci-benchmark-measure-peak-memory-and-allocations-with-seabed.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-5A4W",
+      "directive_title": "correct layout, overflow and thaw bar handling under native hiding",
+      "source_repo": "thaw-app-thaw-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5A4W-correct-layout-overflow-and-thaw-bar-handling-under-native-hiding.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-54CK",
+      "directive_title": "Require Kubernetes 1.34 and update the three integration profiles",
+      "source_repo": "fission/fission",
+      "source_commit": "319dac53",
+      "staged_file": "11_INBOX/candidate-directives/CD-54CK-require-kubernetes-1-34-and-update-the-three-integration-profiles.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-B01B00",
+      "directive_title": "ci(benchmark): measure peak memory and allocations with Seabed",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oxc-project-oxc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B01B00-ci-benchmark-measure-peak-memory-and-all.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-D96B2B",
+      "directive_title": "correct layout, overflow and thaw bar handling under native hiding",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "thaw-app-thaw",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D96B2B-correct-layout-overflow-and-thaw-bar-han.md",
+      "staged_date": "2026-12-25"
     }
   ]
 }

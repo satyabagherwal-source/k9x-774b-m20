@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T03:04:24.116Z",
+  "last_updated": "2026-12-25T03:16:14.665Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2257,14 +2257,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fishaudio-drama-3",
-      "content_hash": "93ff0b750cc1121462f3500c7fa3f122df8950166ef48f8afdfd88b6f55977de",
-      "verified_at": "2026-12-20T04:30:49.961Z",
+      "content_hash": "a3389f9e4f1bc5dea3b783d2f1c6e1c5c4053fac5e6026e3a1bc273b020283cc",
+      "verified_at": "2026-12-25T03:16:04.070Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T04:30:49.961Z"
+      "last_updated": "2026-12-25T03:16:04.070Z"
     },
     "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8": {
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
@@ -3546,14 +3546,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fission-fission",
-      "content_hash": "d055b395304ecdde3851a39ccb8d28e3bba543d117125bcc56c2bb570d2bc97b",
-      "verified_at": "2026-12-23T22:05:28.371Z",
+      "content_hash": "7d3f1b74d7a3f792ac281303cde5c19cc7c468d5c0ed676a280606489e180345",
+      "verified_at": "2026-12-25T03:16:14.664Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T22:05:28.371Z"
+      "last_updated": "2026-12-25T03:16:14.664Z"
     },
     "smallstep/cli": {
       "repository": "smallstep/cli",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "daa8d119c6497915a33ad3734bd9a10d3c59fff7d0df57c87929cbbb25c01e57",
-      "verified_at": "2026-12-22T17:46:05.395Z",
+      "content_hash": "337235412fe93ac06a9a5c5ef120a36a7b99f577f38a62d96af2028c0fe47412",
+      "verified_at": "2026-12-25T03:16:07.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T17:46:05.395Z"
+      "last_updated": "2026-12-25T03:16:07.812Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",
@@ -11781,14 +11781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-thaw-app-thaw",
-      "content_hash": "f7b377417aa93b166df216b6328a1d08f5867ecb8c164a7fba658d752959923c",
-      "verified_at": "2026-12-21T07:16:22.649Z",
+      "content_hash": "6a8c4f2bdc7adaace235f2a7ca7b5d0835c431e7d281c6c99c52ca9bdae6d753",
+      "verified_at": "2026-12-25T03:16:12.004Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T07:16:22.649Z"
+      "last_updated": "2026-12-25T03:16:12.004Z"
     },
     "rtk-ai/rtk": {
       "repository": "rtk-ai/rtk",

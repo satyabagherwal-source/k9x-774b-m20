@@ -21741,3 +21741,7 @@
 | `CYCLE-20261225-PPXE` | `2026-12-25T03:04:16.514Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md` | Yes (`db6de748...`) |
 | `CYCLE-20261225-PSNV` | `2026-12-25T03:04:20.059Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15851` | Yes (`10914994...`) |
 | `CYCLE-20261225-PVRX` | `2026-12-25T03:04:24.093Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15852` | Yes (`1e77cad5...`) |
+| `CYCLE-20261225-4VVB` | `2026-12-25T03:16:04.055Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`a3389f9e...`) |
+| `CYCLE-20261225-4YRB` | `2026-12-25T03:16:07.799Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15853` | Yes (`33723541...`) |
+| `CYCLE-20261225-51ZQ` | `2026-12-25T03:16:11.990Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15854` | Yes (`6a8c4f2b...`) |
+| `CYCLE-20261225-541K` | `2026-12-25T03:16:14.648Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15855` | Yes (`7d3f1b74...`) |
