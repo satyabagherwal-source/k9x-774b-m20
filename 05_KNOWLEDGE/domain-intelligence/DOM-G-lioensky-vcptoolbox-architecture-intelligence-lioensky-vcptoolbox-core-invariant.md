@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "70ac9cfc",
+  "source_version": "fb832cc5",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T20:21:15.733Z",
+  "timestamp": "2026-12-25T11:16:36.968Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `70ac9cfc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T20:21:15.733Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `fb832cc5`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-25T11:16:36.968Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:21:13.436Z  
+> **Harvest Timestamp**: 2026-12-25T11:16:34.167Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2487 stars
+- **Stars / Engagement**: 2491 stars
 
 ---
 
@@ -1799,11 +1799,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #730** (2026-12-14): **fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判**
-  *Symptoms*: ## 问题描述  当多台 VCPChat 分布式节点注册同名工具后，保持 WebSocket 连接并重新加载 ShadowDistributedRouter 模块，可能出现设备明明在线，却无法通过 #设备别名 调用插件的情况。  例如两台设备 A、B 同时注册 PowerShellExecutor，路由模块重新初始化后，实例池只剩下 B，指定 A 调用时仍然会在错误提示的在线设备列表中看到 A。  ## 根因  - WebSocketServer 的连接快照中 tools 保存的是工具名称数组，而旧恢复逻辑按完整 manifest 对象解析。 - PluginManager 主表按工具名存储，无法单独恢复多台设备上的全部同名实例。 - 历史设备注册记录可能被重新加入在线列表，造成断线设备仍显示在线。  ## 修复方案  1. 兼容工具名称数组与 manifest 对象数组，分离设备能力声明和可执行实例。 2. 按 WebSocket 服务对象及连接身份保存已接受的 manifest，支持同一进程内路由模块重新加载后恢复多设备实例。 3. 以实时连接快照判断在线状态，连接身份变化或注销时清理旧实例。 4. 显式指定设备时，拒绝歧义、缺失实例和未声明的工具，避免错误回落到本地或另一台设备。 5. 保留上游 5b5bc1a6 新增的 resolveConnectedAlias 逻辑。  ## 修改范围  仅修改 Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js（+180 / -30）。  不修改 Plugin.js、WebSocketServer.js、客户端、通信协议或设备配置，不引入额外依赖及 Monkey Patch。  缓存仅在进程内有效。首次加载缺少完整实例时仍需节点重新注册，不使用其他设备的 manifest 冒充目标实例。  ## 验证结果  - [x] 原版隔离测试复现热重载后丢失同名实例及离线状态误判。 - [x] 双节点同名工具注册及模块重新加载后独立实例恢复。 - [x] 断线清理、重连身份隔离、空快照及别名歧义测试。 - [x] 本地与远端同名插件冲突测试。 - [x] 本地真实双机定向调用、默认路由及 ProjectForge 工作区查询验证。 - [x] 基于 upstream/main 32664366 的 node --check 及 node --test tests/shadowDistributedRouterPlugin.test.js 通过。 - [x] Git Patch ID 与本地已验收补丁一致，上游新增代码完整保留。  新增隔离测试为临时验证用例，未包含在本次单文件提交中。  请 @lioensky 审核，感谢。
+- **Issue #786** (2026-12-25): **fix(AgentAssistant): 委托中途结束时，报告保留最近一轮的输出**
+  *Symptoms*: ## 变更内容  异步委托在被委托的 Agent 自行收尾之前结束时，最终报告只有结束原因，例如“委托任务执行超时。”。Agent 在前面各轮已经写出的成果不会交回，发起方只能重新委托。  现在，以下情况的报告会在结束原因之后附上中断前最近一轮的输出，并注明任务没有完成：  - 执行超时 - 达到最大轮数 - 请求出错 - 上下文超限 - 委托被取消  实现上沿用已有的 `previousReport`（此前仅用于最后一轮只有结束标记的情况），新增 `buildInterruptedReport` 统一拼接。  ## 对现有功能的影响  - 任务状态（`Failed`、`Cancelled`）和结束原因的文字不变，只在后面追加内容；异步结果和归档文档使用同一份报告。 - 还没有任何输出时，报告与原来相同。 - Agent 主动完成、放弃或停止时，报告不变。  ## 验证  - 新增测试通过本地模拟接口实际运行委托，覆盖轮数用完、超时、请求出错、取消，以及首轮即出错且没有输出的情况；修改前失败，修改后通过。上下文超限使用同一处拼接，没有单独的测试。 - `AgentAssistant` 和委托预算的相关测试全部通过。 
 
-- **Issue #729** (2026-12-14): **插件商店：防止从商店降级覆盖；显示「已废弃 / 被替代 / 需配置后启用」**
-  *Symptoms*:  关联 #673 的第 3、4、5、7 条。配合 VCPDistributedServer 的索引字段使用；索引里没有这些字段时，行为和现在完全一样。  **改动**  1. **防降级**（`routes/admin/pluginStore.js`）：安装时，要装的版本比本机已装版本旧（例如商店 SciCalculator 1.1.1 < 内置 1.1.4），默认拒绝并说明原因，安装任务以 error 结束、本机文件不动。传 `allowDowngrade: true` 才执行（旧目录照常备份到 `Plugin/.backup/`）。同版本重装不受影响。读取本机版本时也会看 `plugin-manifest.json.block`。 2. **列表标记**：商店版本低于本机时，条目带 `downgrade: true`。界面显示"商店版本较旧"，点"重装"时弹出降级确认，确认后才带 `allowDowngrade`。 3. **生命周期字段**：registry 条目和 GitHub 源的 manifest 里，`deprecated`（只认布尔 true）、`deprecatedReason`、`replacedBy`（只接受安全的插件名）、`disabledByDefault`、`updatedAt` 会原样透传。卡片显示"已废弃，改用 X"（悬停显示原因）、"需配置后启用"。  **已验证**： - 真实启动服务，连真实的官方 registry：SciCalculator 被标为 `downgrade`，KeenableSearch（同版本）没有被标记； - 直接调用 install 接口：不带 `allowDowngrade` → 拒绝、本机仍是 1.1.4；带上 → 安装成功；同版本重装 → 成功； - `vue-tsc --noEmit`、eslint（改动的两个文件）、`vite build` 都通过；`lint:typography` 改动前后都是 114 条，全是已有问题，没有新增；`tests/routeFilePathSecurity.test.js` 9/9 通过。  
+- **Issue #785** (2026-12-25): **docs(plugin): add Inf four-state manifest contract SSOT & positive prompt style guide**
+  *Symptoms*: ## Summary  衔接已合入主线的 **Inf 同源四态工具契约引擎（`#782`、`#783`）**，为 `VCPToolBox` 官方文档体系补齐完整的 **《Inf 同源四态工具契约与正向风尚指南》** 专题文档及各核心插件开发手册的交叉索引。  ---  ## What Changed  1. **新增核心专题规范 [`docs/INF_MANIFEST_CONTRACT_SSOT.md`](docs/INF_MANIFEST_CONTRACT_SSOT.md)**    - **第一性原理与四态投影架构（M0 / M1 / M2 / M3）**：完整阐述 `plugin-manifest.json` 作为唯一真值源（SSOT），经零 I/O 纯函数编译器 `modules/manifestContractCompiler.js` 确定性投影为 `{{InfCatalog}}` 全域速查目录、`{{Inf<PluginName>}}` / `{{InfAllTools}}` 紧凑 TypeScript 函数签名、`ToolQuery(mode:"inf"|"list"|"full")` 批量渐进自举（及 `AgentAssistant.inject_tools` 紧凑注入）与多端同源结构化 Schema 的运行机制，并附精确源码文件与行号坐标。    - **Manifest 结构化契约完整规范（确定性归代码）**：详述顶层 `shortDescription / infDescription / invocation`、四类命令级 `invocation` 路由契约（标准 `command`、自定义 `routeKey` 如 `action`、无子命令直调 `injectCommand: false` 与 Shell 类 `command` 业务参数保护、编号串行批处理 `numberedBatch` 与 `tutorialOnly`）以及标准 JSON Schema `parameters` 的必填优先稳定排序与五种历史方言兼容规则。    - **正向纯白提示词风尚（高维心法归风尚）**：给出「传统负向禁令围堵式 vs Inf 正向零禁令式风尚」对照表、反应式占位符安全边界、角色系统提示词「M1 常驻本能核 + M0 全域路标 + M2 按需拉取」黄金混搭 KV Cache 范式，以及 Tier 1~3 真实编译样张与新插件十项自检清单。  2. **既有插件规范与全景导航无缝衔接**    - `docs/PLUGIN_ECOSYSTEM.md`：在 `§3.1 顶层字段`、`§3.5 capabilities` 增补新契约字段说明，并新增 `§12 Inf 同源四态工具契约与正向风尚` 章节；    - `docs/VCP同步异步插件开发手册.md`：新增 `§2.1.1 结构化契约（Inf 四态投影）与正向风尚推荐写法`，指导新插件开发者一步到位接入同源 Schema；    - `docs/DOCUMENTATION_INDEX.md`、`docs/TECHNICAL_LITE.md`、`AGENTS.md`：同步登记 `INF_MANIFEST_CONTRACT_SSOT.md` 与 `modules/manifestContractCompiler.js` 导航入口。 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1820,279 +1820,402 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70ac9cfc` (2026-12-14)
-**Commit Message**: Merge pull request #730 from Tallyclone/fix/shadow-router-instance-recovery
+### Incident Patch 1: `63672986` (2026-12-24)
+**Commit Message**: fix(Flowlock): 最后一轮只有结束标记时保留此前的工作内容
 
-fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判
-
-**File**: `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js` (modified, +180/-30)
+**File**: `Plugin/AgentAssistant/AgentAssistant.js` (modified, +13/-3)
 ```diff
-@@ -84,13 +84,19 @@ function extractIpsFromPayload(ipData) {
-     return ips;
+@@ -981,6 +981,14 @@ async function processToolCall(args) {
+     }
  }
  
-+// Keep accepted manifests across module reloads, scoped to the live WSS object.
-+const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
-+const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
++/**
++ * 结束报告的正文。最后一轮只写了结束标记时，附上此前最近一轮的输出，避免已完成的工作丢失。
++ */
++function buildFinalReport(report, previousReport, fallback) {
++    if (report) return report;
++    return previousReport ? `${fallback}\n\n最后一轮只有结束标记，此前一轮的输出：\n${previousReport}` : fallback;
++}
 +
- class ShadowDistributedRouter {
-     constructor(options = {}) {
-         this.aliasesPath = options.aliasesPath || path.join(__dirname, 'device-aliases.json');
-         this.pluginManager = null;
-         this.webSocketServer = null;
+ /**
+  * Executes a delegated task asynchronously by running a bounded conversation loop
+  */
+@@ -1038,6 +1046,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+         const contextTokenLimit = delegationLimit();
  
-         this.toolInstances = new Map();
-+        this.serverToolNames = new Map();
-+        this.connectionKeys = new Map();
-         this.serverInfoRegistry = new Map();
-         this.devices = [];
-         this._aliasesMtimeMs = 0;
-@@ -214,9 +220,95 @@ class ShadowDistributedRouter {
-         }
-     }
+         let state = activeDelegations.get(delegationId);
++        let previousReport = ''; // 最近一轮有正文的回复，供只写了结束标记的一轮补充报告
+         const delegationModelState = {
+             activeModel: agentConfig.id,
+             remainingFallbacks: Array.isArray(agentConfig.fallbackModels) ? [...agentConfig.fallbackModels] : []
+@@ -1127,7 +1136,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+             // 终止控制优先级由解析器统一保证：Complete > Fail > Stop。
+             if (flowlock.action === 'complete') {
+                 completionStatus = 'Succeed';
+-                finalReport = flowlock.report || cleanedAssistantResponse;
++                finalReport = buildFinalReport(flowlock.report, previousReport, 'Agent 宣告任务完成，未附说明。');
+                 state.flowlockActive = false;
+                 state.status = 'completed';
+                 state.completionStatus = completionStatus;
+@@ -1137,7 +1146,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+                 break;
+             } else if (flowlock.action === 'fail') {
+                 completionStatus = 'Failed';
+-                finalReport = `【Agent主动放弃任务】\n${flowlock.report || cleanedAssistantResponse}`;
++                finalReport = `【Agent主动放弃任务】\n${buildFinalReport(flowlock.report, previousReport, 'Agent 宣告放弃任务，未附原因。')}`;
+                 state.flowlockActive = false;
+                 state.status = 'failed';
+                 state.completionStatus = completionStatus;
+@@ -1147,7 +1156,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+                 break;
+             } else if (flowlock.action === 'stop') {
+                 completionStatus = 'Stopped';
+-                finalReport = `【Agent主动停止心流锁】\n${flowlock.report || 'Agent 已主动退出自主心跳模式，任务未宣告完成或失败。'}`;
++                finalReport = `【Agent主动停止心流锁】\n${buildFinalReport(flowlock.report, previousReport, 'Agent 已主动退出自主心跳模式，任务未宣告完成或失败。')}`;
+                 state.flowlockActive = false;
+                 state.status = 'stopped';
+                 state.completionStatus = completionStatus;
+@@ -1174,6 +1183,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+                 break;
+             }
  
-+    _connectionCache() {
-+        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
-+        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
-+        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
-+        return connectionCaches.get(wss);
-+    }
++            if (flowlock.report) previousReport = flowlock.report;
+             messagesForVCP.push({ role: 'assistant', content: cleanedAssistantResponse });
+ 
+             const requestedDelaySeconds = flowlock.nextHeartbeatSeconds || DEFAULT_HEARTBEAT_DELAY_SECONDS;
+```
+
+**File**: `tests/agentAssistantDelegation.test.js` (modified, +12/-0)
+```diff
+@@ -105,3 +105,15 @@ test('a give-up marker written before the tool result does not end the delegatio
+     assert.equal(ctx.callbacks[0].status, 'Succeed');
+     assert.match(ctx.callbacks[0].message, /资料已整理/);
+ });
 +
-+    _connectionKey(entry) {
-+        if (!entry?.serverId || !entry.clientId) return null;
-+        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
-+    }
-+
-+    _normalizeToolNames(tools) {
-+        const names = new Set();
-+        for (const item of Array.isArray(tools) ? tools : []) {
-+            const name = typeof item === 'string' ? item : item?.name;
-+            if (typeof name === 'string' && name.trim()) names.add(name.trim());
-+        }
-+        return names;
-+    }
-+
-+    _dropConnection(serverId) {
-+        this._connectionCache()?.delete(serverId);
-+        this.connectionKeys.delete(serverId);
-+        this.serverToolNames.delete(serverId);
-+        this.serverInfoRegistry.delete(serverId);
-+        for (const [name, pool] of this.toolInstances) {
-+            pool.delete(serverId);
-+            if (!pool.size) this.toolInstances.delete(name);
-+        }
-+    }
-+
-     _syncFromWebSocketServer(persist = true) {
-         this._reloadAliasesIfChanged();
-         const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
-+        if (typeof wss?.getDistributedServerSnapshot === 'function') {
-+            let rows;
-+            try { rows = wss.getDistributedServerSnapshot(); }
-+            catch { return; }
-+            if (!Array.isArray(rows)) return;
-+            const live = new Map();
-+            for (const entry of rows) {
-+                if (!entry?.serverId || entry.connected !== true) continue;
-+                live.set(entry.serverId, entry);
-+            }
-+            const cache = this._connectionCache();
-+            const known = new Set([
-+                ...this.serverInfoRegistry.keys(),
-+                ...this.connectionKeys.keys(),
-+                ...cache.keys()
-+            ]);
-+            for (const sid of known) {
-+                if (!live.has(sid)) this._dropConnection(sid);
-+            }
-+            for (const [sid, entry] of live) {
-+                const key = this._connectionKey(entry);
-+                const previous = this.connectionKeys.get(sid);
-+                const saved = cache.get(sid);
-+                if ((previous && previous !== key) || (saved && saved.key !== key)) {
-+                    this._dropConnection(sid);
-+                }
-+                if (key) this.connectionKeys.set(sid, key);
-+                const serverName = String(entry.serverName || '').trim() || null;
-+                const ips = extractIpsFromPayload(entry);
-+                this._upsertServerInfo(sid, {serverName, ips, persist});
-+                const names = this._normalizeToolNames(entry.tools);
-+                this.serverToolNames.set(sid, names);
-+                const accepted = cache.get(sid);
-+                if (key && accepted?.key === key) {
-+                    const restore = [];
-+                    for (const [name, manifest] of accepted.manifests) {
-+                        if (names.has(name)) restore.push(manifest);
-+                    }
-+                    this._ingestServerToolManifests(sid, restore, serverName);
-+                }
-+            }
-+            if (this.pluginManager?.plugins instanceof Map) {
-+                for (const manifest of this.pluginManager.plugins.values()) {
-+                    if (!manifest?.isDistributed || !manifest.serverId || !manifest.name) continue;
-+                    const sid = manifest.serverId;
-+                    if (!live.has(sid)) continue;
-+                    if (!this.serverToolNames.get(sid)?.has(manifest.name)) continue;
-+                    if (!manifest.pluginType || !manifest.entryPoint) continue;
-+                    if (cache.has(sid) && !cache.get(sid).manifests.has(manifest.name)) continue;
-+                    this._ingestServerToolManifests(sid, [manifest], live.get(sid).serverName);
-+  
++for (const [marker, status] of [['Complete', 'Succeed'], ['Fail', 'Failed'], ['Stop', 'Stopped']]) {
++    test(`a last round containing only the ${marker} marker keeps the earlier work in the report`, async t => {
++        const replies = ['[[Flowlock::Start]]\n对比了三份资料，结论是甲方案更稳妥。', `[[Flowlock::${marker}]]`];
++        const ctx = setup(t, { reply: round => replies[round] });
++        await ctx.submit();
++        await ctx.finished();
++        assert.equal(ctx.callbacks[0].status, status);
++        assert.match(ctx.callbacks[0].message, /甲方案更稳妥/);
++        assert.doesNotMatch(ctx.callbacks[0].message, /\[\[Flowlock::/);
++    });
++}
 ```
 
 ---
 
-### Incident Patch 2: `f15bfe1b` (2026-12-14)
-**Commit Message**: fix(distributed): restore per-connection tool instances across router reloads
+### Incident Patch 2: `fb832cc5` (2026-12-25)
+**Commit Message**: Merge pull request #786 from CI-IISATO/fix/delegation-keep-progress
 
-**File**: `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js` (modified, +180/-30)
+fix(AgentAssistant): 委托中途结束时，报告保留最近一轮的输出
+
+**File**: `Plugin/AgentAssistant/AgentAssistant.js` (modified, +16/-5)
 ```diff
-@@ -84,13 +84,19 @@ function extractIpsFromPayload(ipData) {
-     return ips;
+@@ -1004,6 +1004,13 @@ function buildFinalReport(report, previousReport, fallback) {
+     return previousReport ? `${fallback}\n\n最后一轮只有结束标记，此前一轮的输出：\n${previousReport}` : fallback;
  }
  
-+// Keep accepted manifests across module reloads, scoped to the live WSS object.
-+const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
-+const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
++/**
++ * 委托没等 Agent 自己收尾就结束时的报告（超时、轮数用完、请求出错、上下文超限、被取消）：附上中断前最近一轮的输出。
++ */
++function buildInterruptedReport(reason, previousReport) {
++    return previousReport ? `${reason}\n\n任务没有完成，中断前最近一轮的输出：\n${previousReport}` : reason;
++}
 +
- class ShadowDistributedRouter {
-     constructor(options = {}) {
-         this.aliasesPath = options.aliasesPath || path.join(__dirname, 'device-aliases.json');
-         this.pluginManager = null;
-         this.webSocketServer = null;
+ /**
+  * Executes a delegated task asynchronously by running a bounded conversation loop
+  */
+@@ -1013,6 +1020,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
  
-         this.toolInstances = new Map();
-+        this.serverToolNames = new Map();
-+        this.connectionKeys = new Map();
-         this.serverInfoRegistry = new Map();
-         this.devices = [];
-         this._aliasesMtimeMs = 0;
-@@ -214,9 +220,95 @@ class ShadowDistributedRouter {
+     let lockAcquired = false;
+     let finalReport = null;
++    let previousReport = ''; // 最近一轮有正文的回复：只写了结束标记，或中途结束时，用来补充报告
+     let completionStatus = 'Failed';
+     let taskPromptForSystem = String(taskPromptText ?? (
+         typeof taskPromptContent === 'string'
+@@ -1061,7 +1069,6 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+         const contextTokenLimit = delegationLimit();
+ 
+         let state = activeDelegations.get(delegationId);
+-        let previousReport = ''; // 最近一轮有正文的回复，供只写了结束标记的一轮补充报告
+         const delegationModelState = {
+             activeModel: agentConfig.id,
+             remainingFallbacks: Array.isArray(agentConfig.fallbackModels) ? [...agentConfig.fallbackModels] : []
+@@ -1071,7 +1078,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+             state = assertDelegationNotCancelled(delegationId);
+             if (Date.now() - state.startTime > DELEGATION_TIMEOUT) {
+                 completionStatus = 'Failed';
+-                finalReport = '委托任务执行超时。';
++                finalReport = buildInterruptedReport('委托任务执行超时。', previousReport);
+                 break;
+             }
+ 
+@@ -1083,7 +1090,10 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+ 
+             const budget = fitDelegationWindow(messagesForVCP, contextTokenLimit);
+             if (budget.over) {
+-                finalReport = delegationBudgetReport({ ...budget, stage: 'delegation_window' }, '原始任务和最近一轮无法完整保留，未发送请求。');
++                finalReport = buildInterruptedReport(
++                    delegationBudgetReport({ ...budget, stage: 'delegation_window' }, '原始任务和最近一轮无法完整保留，未发送请求。'),
++                    previousReport
++                );
+                 break;
+             }
+ 
+@@ -1118,7 +1128,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+             }
+             const budgetReport = delegationBudgetReport(responseFromVCP.data?.vcp_context_budget);
+             if (budgetReport) {
+-                finalReport = budgetReport;
++                finalReport = buildInterruptedReport(budgetReport, previousReport);
+                 break;
+             }
+ 
+@@ -1233,7 +1243,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
          }
-     }
  
-+    _connectionCache() {
-+        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
-+        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
-+        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
-+        return connectionCaches.get(wss);
-+    }
+         if (!finalReport && completionStatus === 'Failed') {
+-            finalReport = `达到最大轮数限制 (${DELEGATION_MAX_ROUNDS} 轮)，任务尚未自动上报完成。`;
++            finalReport = buildInterruptedReport(`达到最大轮数限制 (${DELEGATION_MAX_ROUNDS} 轮)，任务尚未自动上报完成。`, previousReport);
+         }
+ 
+     } catch (err) {
+@@ -1257,6 +1267,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+                 console.error(`[AgentAssistant Service] Background delegation task ${delegationId} failed:`, errSummary);
+             }
+         }
++        finalReport = buildInterruptedReport(finalReport, previousReport);
+     } finally {
+         if (lockAcquired) {
+             activeSessionLocks.delete(lockKey);
+```
+
+**File**: `tests/agentAssistantDelegationResilience.test.js` (modified, +57/-0)
+```diff
+@@ -542,3 +542,60 @@ test('end-to-end AgentAssistant delegation: zero write-tool replay on post-tool
+         await upstream.close();
+     }
+ }));
 +
-+    _connectionKey(entry) {
-+        if (!entry?.serverId || !entry.clientId) return null;
-+        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
-+    }
-+
-+    _normalizeToolNames(tools) {
-+        const names = new Set();
-+        for (const item of Array.isArray(tools) ? tools : []) {
-+            const name = typeof item === 'string' ? item : item?.name;
-+            if (typeof name === 'string' && name.trim()) names.add(name.trim());
++test('委托中途结束时，报告附上最近一轮的输出', async () => withPreservedAgentAssistantState(async createdIds => {
++    let round = 0;
++    let failAt = 0;
++    const vcp = await startServer((req, res) => {
++        req.resume();
++        req.on('end', () => setTimeout(() => {
++            round += 1;
++            res.setHeader('Content-Type', 'application/json');
++            if (round === failAt) {
++                res.statusCode = 500;
++                return res.end(JSON.stringify({ error: { message: 'upstream down' } }));
++            }
++            res.end(JSON.stringify({ model: 'm', choices: [{ message: {
++                content: `[[Flowlock::Start]][[Flowlock::NextHeartbeat::1]]\n第${round}步成果`
++            } }] }));
++        }, 150));
++    });
++    // 心跳等待最多到超时前 10 秒，所以总时长不足 10 秒时各轮连续执行。
++    const run = async ({ maxRounds = 50, timeout = 9000, failRound = 0, cancel = false }) => {
++        round = 0;
++        failAt = failRound;
++        await fsp.writeFile(AA_CONFIG_PATH, JSON.stringify({
++            delegationMaxRounds: maxRounds, delegationTimeout: timeout,
++            agents: [{ baseName: 'NOVA', chineseName: '诺娃', modelId: 'm' }]
++        }), 'utf8');
++        agentAssistant.initialize({ PORT: vcp.port, Key: 'k', DebugMode: 'false' },
++            { pluginManager: { getPlugin: () => null }, vcpLogFunctions: { pushVcpInfo: () => {} } });
++        const started = await agentAssistant.processToolCall({ agent_name: '诺娃', prompt: '任务', task_delegation: 'true', maid: '甲' });
++        const id = started.content[0].text.match(/aa-delegation-\d+-[a-f0-9]+/)[0];
++        createdIds.push(id);
++        const file = path.join(ASYNC_RESULTS_DIR, `AgentAssistant-${id}.json`);
++        let cancelled = false;
++        for (let i = 0; i < 200 && !fs.existsSync(file); i++) {
++            if (cancel && !cancelled && round >= 2) cancelled = agentAssistant.cancelDelegation(id, '不需要了').success;
++            await new Promise(r => setTimeout(r, 25));
 +        }
-+        return names;
-+    }
-+
-+    _dropConnection(serverId) {
-+        this._connectionCache()?.delete(serverId);
-+        this.connectionKeys.delete(serverId);
-+        this.serverToolNames.delete(serverId);
-+        this.serverInfoRegistry.delete(serverId);
-+        for (const [name, pool] of this.toolInstances) {
-+            pool.delete(serverId);
-+            if (!pool.size) this.toolInstances.delete(name);
++        return JSON.parse(await fsp.readFile(file, 'utf8'));
++    };
++    try {
++        for (const [options, reason, status] of [
++            [{ maxRounds: 2 }, /达到最大轮数限制 \(2 轮\)/, 'Failed'],
++            [{ timeout: 400 }, /委托任务执行超时/, 'Failed'],
++            [{ failRound: 3 }, /upstream down/, 'Failed'],
++            [{ cancel: true }, /委托任务已取消/, 'Cancelled'],
++        ]) {
++            const result = await run(options);
++            assert.equal(result.status, status);
++            assert.match(result.message, reason);
++            assert.match(result.message, /任务没有完成，中断前最近一轮的输出：\n第\d+步成果/);
 +        }
++        const first = await run({ failRound: 1 });
++        assert.doesNotMatch(first.message, /最近一轮/, '还没有输出时只写原因');
++    } finally {
++        await vcp.close();
 +    }
-+
-     _syncFromWebSocketServer(persist = true) {
-         this._reloadAliasesIfChanged();
-         const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
-+        if (typeof wss?.getDistributedServerSnapshot === 'function') {
-+            let rows;
-+            try { rows = wss.getDistributedServerSnapshot(); }
-+            catch { return; }
-+            if (!Array.isArray(rows)) return;
-+            const live = new Map();
-+            for (const entry of rows) {
-+                if (!entry?.serverId || entry.connected !== true) continue;
-+                live.set(entry.serverId, entry);
-+            }
-+            const cache = this._connectionCache();
-+            const known = new Set([
-+                ...this.serverInfoRegistry.keys(),
-+                ...this.connectionKeys.keys(),
-+                ...cache.keys()
-+            ]);
-+            for (const sid of known) {
-+                if (!live.has(sid)) this._dropConnection(sid);
-+            }
-+            for (const [sid, entry] of live) {
-+                const key = this._connectionKey(entry);
-+                const previous = this.connectionKeys.get(sid);
-+                const saved = cache.get(sid);
-+                if ((previous && previous !== key) || (saved && saved.key !== key)) {
-+                    this._dropConnection(sid);
-+                }
-+                if (key) this.connectionKeys.set(sid, key);
-+                const serverName = String(entry.serverName || '').trim() || null;
-+                const ips = extractIpsFromPayload(entry);
-+                this._upsertServerInfo(sid, {serverName, ips, persist});
-+                const names = this._normalizeToolNames(entry.tools);
-+                this.serverToolNames.set(sid, names);
-+                const accepted = cache.get(sid);
-+                if (key && accepted?.key === key) {
-+                    const restore = [];
-+                    for (const [name, manifest] of accepted.manifests) {
-+                        if (names.has(name)) restore.push(manifest);
-+                    }
-+                    this._ingestServerToolManifests(sid, restore, serverName);
-+                }
-+            }
-+            if (this.pluginManager?.plugins instanceof Map) {
-+                for (const manifest of this.pluginManager.plugins.values()) {
-+                    if (!manifest?.isDistributed || !manifest.serverId || !manifest.name) continue;
-+                    const sid = manifest.serverId;
-+                    if (!live.has(sid)) continue;
-+                    if (!this.serverToolNames.get(sid)?.has(manifest.name)) continue;
-+                    if (!manifest.pluginType || !manifest.entryPoint) continue;
-+                    if (cache.has(sid) && !cache.get(sid).manifests.has(manifest.name)) continue;
-+                    this._ingestServerToolManifests(sid, [manifest], live.get(sid).serverName);
-+  
++}));
 ```
 
 ---
 
-### Incident Patch 3: `478f2c58` (2026-12-14)
-**Commit Message**: fix(rag): 避免冷知识库占位符零命中时将组合查询回显入Prompt并在门控空结果时静默跳过
+### Incident Patch 3: `08effbb9` (2026-12-25)
+**Commit Message**: fix(AgentAssistant): 委托中途结束时，报告保留最近一轮的输出
 
-**File**: `Plugin/RAGDiaryPlugin/TDBPlaceholderProcessor.js` (modified, +4/-1)
+**File**: `Plugin/AgentAssistant/AgentAssistant.js` (modified, +16/-5)
 ```diff
-@@ -438,7 +438,7 @@ class TDBPlaceholderProcessor {
-     _format(libraryNames, queryForDisplay, hits) {
-         const scope = libraryNames.join(', ');
-         if (!hits || hits.length === 0) {
--            return `\n[--- TDB 冷知识库检索 (${scope}) ---]\n关于"${queryForDisplay}"，未找到相关知识片段。\n[--- 知识库检索结束 ---]\n`;
-+            return `\n[--- TDB 冷知识库检索 (${scope}) ---]\n没有找到直接相关的知识片段。\n[--- 知识库检索结束 ---]\n`;
+@@ -1004,6 +1004,13 @@ function buildFinalReport(report, previousReport, fallback) {
+     return previousReport ? `${fallback}\n\n最后一轮只有结束标记，此前一轮的输出：\n${previousReport}` : fallback;
+ }
+ 
++/**
++ * 委托没等 Agent 自己收尾就结束时的报告（超时、轮数用完、请求出错、上下文超限、被取消）：附上中断前最近一轮的输出。
++ */
++function buildInterruptedReport(reason, previousReport) {
++    return previousReport ? `${reason}\n\n任务没有完成，中断前最近一轮的输出：\n${previousReport}` : reason;
++}
++
+ /**
+  * Executes a delegated task asynchronously by running a bounded conversation loop
+  */
+@@ -1013,6 +1020,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+ 
+     let lockAcquired = false;
+     let finalReport = null;
++    let previousReport = ''; // 最近一轮有正文的回复：只写了结束标记，或中途结束时，用来补充报告
+     let completionStatus = 'Failed';
+     let taskPromptForSystem = String(taskPromptText ?? (
+         typeof taskPromptContent === 'string'
+@@ -1061,7 +1069,6 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+         const contextTokenLimit = delegationLimit();
+ 
+         let state = activeDelegations.get(delegationId);
+-        let previousReport = ''; // 最近一轮有正文的回复，供只写了结束标记的一轮补充报告
+         const delegationModelState = {
+             activeModel: agentConfig.id,
+             remainingFallbacks: Array.isArray(agentConfig.fallbackModels) ? [...agentConfig.fallbackModels] : []
+@@ -1071,7 +1078,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+             state = assertDelegationNotCancelled(delegationId);
+             if (Date.now() - state.startTime > DELEGATION_TIMEOUT) {
+                 completionStatus = 'Failed';
+-                finalReport = '委托任务执行超时。';
++                finalReport = buildInterruptedReport('委托任务执行超时。', previousReport);
+                 break;
+             }
+ 
+@@ -1083,7 +1090,10 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+ 
+             const budget = fitDelegationWindow(messagesForVCP, contextTokenLimit);
+             if (budget.over) {
+-                finalReport = delegationBudgetReport({ ...budget, stage: 'delegation_window' }, '原始任务和最近一轮无法完整保留，未发送请求。');
++                finalReport = buildInterruptedReport(
++                    delegationBudgetReport({ ...budget, stage: 'delegation_window' }, '原始任务和最近一轮无法完整保留，未发送请求。'),
++                    previousReport
++                );
+                 break;
+             }
+ 
+@@ -1118,7 +1128,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+             }
+             const budgetReport = delegationBudgetReport(responseFromVCP.data?.vcp_context_budget);
+             if (budgetReport) {
+-                finalReport = budgetReport;
++                finalReport = buildInterruptedReport(budgetReport, previousReport);
+                 break;
+             }
+ 
+@@ -1233,7 +1243,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
          }
  
-         let out = `\n[--- TDB 冷知识库检索 ---]\n`;
-@@ -529,6 +529,9 @@ class TDBPlaceholderProcessor {
+         if (!finalReport && completionStatus === 'Failed') {
+-            finalReport = `达到最大轮数限制 (${DELEGATION_MAX_ROUNDS} 轮)，任务尚未自动上报完成。`;
++            finalReport = buildInterruptedReport(`达到最大轮数限制 (${DELEGATION_MAX_ROUNDS} 轮)，任务尚未自动上报完成。`, previousReport);
+         }
  
-             const hits = await this._retrieve(queryVector, queryForDisplay, libraryNames, opts);
-             this._broadcast(libraryNames, queryForDisplay, opts, hits);
-+            if (!hits || hits.length === 0) {
-+                return '';
+     } catch (err) {
+@@ -1257,6 +1267,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+                 console.error(`[AgentAssistant Service] Background delegation task ${delegationId} failed:`, errSummary);
+             }
+         }
++        finalReport = buildInterruptedReport(finalReport, previousReport);
+     } finally {
+         if (lockAcquired) {
+             activeSessionLocks.delete(lockKey);
+```
+
+**File**: `tests/agentAssistantDelegationResilience.test.js` (modified, +57/-0)
+```diff
+@@ -542,3 +542,60 @@ test('end-to-end AgentAssistant delegation: zero write-tool replay on post-tool
+         await upstream.close();
+     }
+ }));
++
++test('委托中途结束时，报告附上最近一轮的输出', async () => withPreservedAgentAssistantState(async createdIds => {
++    let round = 0;
++    let failAt = 0;
++    const vcp = await startServer((req, res) => {
++        req.resume();
++        req.on('end', () => setTimeout(() => {
++            round += 1;
++            res.setHeader('Content-Type', 'application/json');
++            if (round === failAt) {
++                res.statusCode = 500;
++                return res.end(JSON.stringify({ error: { message: 'upstream down' } }));
 +            }
-             return this._format(libraryNames, queryForDisplay, hits);
-         } catch (e) {
-             console.error(`[TDBPlaceholder] 《《${rawName}知识库》》 检索失败:`, e.message);
++            res.end(JSON.stringify({ model: 'm', choices: [{ message: {
++                content: `[[Flowlock::Start]][[Flowlock::NextHeartbeat::1]]\n第${round}步成果`
++            } }] }));
++        }, 150));
++    });
++    // 心跳等待最多到超时前 10 秒，所以总时长不足 10 秒时各轮连续执行。
++    const run = async ({ maxRounds = 50, timeout = 9000, failRound = 0, cancel = false }) => {
++        round = 0;
++        failAt = failRound;
++        await fsp.writeFile(AA_CONFIG_PATH, JSON.stringify({
++            delegationMaxRounds: maxRounds, delegationTimeout: timeout,
++            agents: [{ baseName: 'NOVA', chineseName: '诺娃', modelId: 'm' }]
++        }), 'utf8');
++        agentAssistant.initialize({ PORT: vcp.port, Key: 'k', DebugMode: 'false' },
++            { pluginManager: { getPlugin: () => null }, vcpLogFunctions: { pushVcpInfo: () => {} } });
++        const started = await agentAssistant.processToolCall({ agent_name: '诺娃', prompt: '任务', task_delegation: 'true', maid: '甲' });
++        const id = started.content[0].text.match(/aa-delegation-\d+-[a-f0-9]+/)[0];
++        createdIds.push(id);
++        const file = path.join(ASYNC_RESULTS_DIR, `AgentAssistant-${id}.json`);
++        let cancelled = false;
++        for (let i = 0; i < 200 && !fs.existsSync(file); i++) {
++            if (cancel && !cancelled && round >= 2) cancelled = agentAssistant.cancelDelegation(id, '不需要了').success;
++            await new Promise(r => setTimeout(r, 25));
++        }
++        return JSON.parse(await fsp.readFile(file, 'utf8'));
++    };
++    try {
++        for (const [options, reason, status] of [
++            [{ maxRounds: 2 }, /达到最大轮数限制 \(2 轮\)/, 'Failed'],
++            [{ timeout: 400 }, /委托任务执行超时/, 'Failed'],
++            [{ failRound: 3 }, /upstream down/, 'Failed'],
++            [{ cancel: true }, /委托任务已取消/, 'Cancelled'],
++        ]) {
++            const result = await run(options);
++            assert.equal(result.status, status);
++            assert.match(result.message, reason);
++            assert.match(result.message, /任务没有完成，中断前最近一轮的输出：\n第\d+步成果/);
++        }
++        const first = await run({ failRound: 1 });
++        assert.doesNotMatch(first.message, /最近一轮/, '还没有输出时只写原因');
++    } finally {
++        await vcp.close();
++    }
++}));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #730** (2026-12-14): fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判 (@Tallyclone)
-- **PR #729** (2026-12-14): 插件商店：防止从商店降级覆盖；显示「已废弃 / 被替代 / 需配置后启用」 (@sunusun-me)
-- **PR #727** (2026-12-13): feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时 (@miaotouy)
-- **PR #726** (2026-12-13): Feat/warped atlas replay (@CI-IISATO)
-- **PR #725** (2026-12-13): fix(ImageProcessor): 修复信任库迁移后实时多模态转写缺少上游配置 (@miaotouy)
-- **PR #724** (2026-12-13): feat(plugin): 增加 VCPContextBridge，向外部客户端提供原生上下文预处理 (@miaotouy)
+- **PR #786** (2026-12-25): fix(AgentAssistant): 委托中途结束时，报告保留最近一轮的输出 (@CI-IISATO)
+- **PR #785** (2026-12-25): docs(plugin): add Inf four-state manifest contract SSOT & positive prompt style guide (@infinite-vector)
+- **PR #784** (2026-12-25): feat(VMP): 支持可开关思考摘要、实时缓存统计、管理面板视觉升级与完整文档 (@atmyrx)
+- **PR #783** (2026-12-25): fix(contract): 编译 Inf 函数签名按必填优先稳定排序，补齐 AgentSoulV8 契约并清理说明尾缀 (@infinite-vector)
+- **PR #782** (2026-12-25): feat(contract): 引入 Manifest 同源四态契约编译器、Inf 紧凑占位符投影与内置插件 JSON Schema 统一对齐 (@infinite-vector)
+- **PR #781** (2026-12-25): fix(VMP): 修复 vmp/ 模型无法对话，ChatGPT 订阅通道支持图片输入 (@CI-IISATO)
 
 ---
 
@@ -2112,59 +2235,45 @@ fix(distributed): 修复路由模块重载后同名工具实例丢失及离线�
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ShadowDistributedRouter.js
+## X. Flowlock): 最后一轮只有结束标记时保留此前的工作内容
 
 **RULE**:
-When implementing operations in `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/AgentAssistant/AgentAssistant.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70ac9cfc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `63672986`: Flowlock): 最后一轮只有结束标记时保留此前的工作内容. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/AgentAssistant/AgentAssistant.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-// Keep accepted manifests across module reloads, scoped to the live WSS object.
-const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
-const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
+/**
+ * 结束报告的正文。最后一轮只写了结束标记时，附上此前最近一轮的输出，避免已完成的工作丢失。
+ */
+function buildFinalReport(report, previousReport, fallback) {
+    if (report) return report;
+    return previousReport ? `${fallback}\n\n最后一轮只有结束标记，此前一轮的输出：\n${previousReport}` : fallback;
+}
 
-        this.serverToolNames = new Map();
-        this.connectionKeys = new Map();
-    _connectionCache() {
-        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
-        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
-        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
-        return connectionCaches.get(wss);
-    }
-
-    _connectionKey(entry) {
-        if (!entry?.serverId || !entry.clientId) return null;
-        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
-    }
-
-    _normalizeToolNames(tools) {
-        const names = new Set();
-        for (const item of Array.isArray(tools) ? tools : []) {
-            const name = typeof item === 'string' ? item : item?.name;
-            if (typeof name === 'string' && name.trim()) names.add(name.trim());
-        }
-        return names;
-    }
-
-    _dropConnection(serverId) {
-        this._connectionCache()?.delete(se
+        let previousReport = ''; // 最近一轮有正文的回复，供只写了结束标记的一轮补充报告
+                finalReport = buildFinalReport(flowlock.report, previousReport, 'Agent 宣告任务完成，未附说明。');
+                finalReport = `【Agent主动放弃任务】\n${buildFinalReport(flowlock.report, previousReport, 'Agent 宣告放弃任务，未附原因。')}`;
+                finalReport = `【Agent主动停止心流锁】\n${buildFinalReport(flowlock.report, previousReport, 'Agent 已主动退出自主心跳模式，任务未宣告完成或失败。')}`;
+            if (flowlock.report) previousReport = flowlock.report;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                finalReport = flowlock.report || cleanedAssistantResponse;
+                finalReport = `【Agent主动放弃任务】\n${flowlock.report || cleanedAssistantResponse}`;
+                finalReport = `【Agent主动停止心流锁】\n${flowlock.report || 'Agent 已主动退出自主心跳模式，任务未宣告完成或失败。'}`;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70ac9cfc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `63672986` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

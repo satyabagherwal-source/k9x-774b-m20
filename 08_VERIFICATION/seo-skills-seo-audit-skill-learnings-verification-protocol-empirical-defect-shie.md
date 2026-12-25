@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T21:43:41.244Z",
+  "timestamp": "2026-12-25T11:17:25.762Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-seo-skills-seo-audit-skill-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [seo-skills-seo-audit-skill-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T21:43:41.244Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T11:17:25.762Z`  
 > **Learning ID**: `LEARN-EVO-seo-skills-seo-audit-skill-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md`  
 > **Source**: github ([https://github.com/seo-skills/seo-audit-skill](https://github.com/seo-skills/seo-audit-skill))  
-> **Source Version**: `e313e429`  
+> **Source Version**: `8d6d93e8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T21:43:24.080Z  
+> **Timestamp**: 2026-12-25T11:16:23.066Z  
 > **Learning ID**: `learn-github-seo-skills-seo-audit-skill`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/seo-skills/seo-audit-skill](https://github.com/seo-skills/seo-audit-skill))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T21:43:23.967Z  
+> **Harvest Timestamp**: 2026-12-25T11:16:23.060Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A comprehensive SEO audit command-line tool with 332 audit rules across 20 categories. Analyze any website for SEO best practices, Core Web Vitals, security headers, structured data, accessibility, and more.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1242 stars
+- **Stars / Engagement**: 1294 stars
 
 ---
 
@@ -937,8 +937,10 @@ export function getWordFrequency(words: string[]): Map<string, number> {
 - **Issue #20** (2026-12-09): **[CHORE] drop unused scripts and stale comments**
   *Symptoms*: 
 
-- **Issue #17** (2026-12-05): **Word count / readability ignore non-Latin text: Cyrillic pages reported as 'extremely thin' (18 words)**
-  *Symptoms*: **Version:** @seomator/seo-audit 8.0.1  **Problem** `tokenize()` in `src/rules/content/utils/text-extractor.ts` strips everything matched by `/[^\w\s]/g`. In JavaScript `\w` is ASCII-only, so every Cyrillic letter is removed and Russian words disappear entirely. Accented Latin letters (á, é, ñ, ü) are removed too, so Spanish/French/German words get split in two.  **Effect on a real site** Russian pages with 400-500 words of body text are reported by `content-word-count` as "Extremely thin content: 18 words" (only the Latin tokens like "AI", "CRM", "SEO" survive). The same tokenizer feeds `content-thin-vs-site`, reading level and keyword density, so those are wrong for any non-English page.  **Suggested fix** Use Unicode-aware classes:  ```js function tokenize(text) {   return text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean); } ```  (and the same `\p{L}` approach anywhere else `\w` is used to detect words).  **Repro** `seomator audit https://bookedlocalai.com/ru/services --format llm` -> `content-word-count` fails with 18 words; the page has ~400 Russian words.  Thanks for the tool!
+- **Issue #18** (2026-12-20): **chore: remove unused research artifacts and stale source comments**
+  *Symptoms*: Removes research files that nothing uses, and tidies the comments and names that referred to them. No behaviour or score changes.  ## What changes  - **Deleted:** the two JSON files in `reports/` and the three scripts that produced them (`scripts/extract-hints.mjs`, `scripts/map-hints.mjs`, `scripts/hints-mapping.mjs`). No npm script, test or published file referenced them; `files: ["dist"]` never shipped them. - **Comments:** 59 comment blocks in 53 rule files that only listed research page paths are removed. Each rule's own explanation is kept. - **Display names:** seven rules get reworded names. Ids are unchanged, so `[rules.override]`, `fail_ci` lists and comparisons keep working.    | Rule id | New name |   |---|---|   | `core-canonical-external` | Canonical on Another Host |   | `core-canonical-multiple` | Canonical Declared More Than Once |   | `crawl-canonical-loop` | Circular Canonical Chain |   | `crawl-hreflang-disallowed-target` | Hreflang Points at a Robots-Blocked Page |   | `i18n-hreflang-incoming-invalid` | Hreflang to This Page Uses Invalid Codes |   | `i18n-hreflang-x-default` | Language Alternate Same as x-default |   | `js-description-modified` | Meta Description Changed After Rendering |  - **Docs:** `docs/SEO-AUDIT-RULES.md` uses the new names; `AGENTS.md` drops the research workflow (the add-a-rule checklist stays); three lines in `DESIGN.md` are reworded; `CHANGELOG.md` has the entries under Unreleased.  ## Checks  - `npm run typecheck`, `npm run build
+  **Post-Mortem & Fix Analysis**:
+  > Superseded: the same changes are already on main through #20 (unused file removals and comment cleanup), 6e7fd3f (the seven rule names) and 539c089 (the design doc wording). Closing.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -955,394 +957,140 @@ export function getWordFrequency(words: string[]): Map<string, number> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3b17ab00` (2026-12-09)
-**Commit Message**: fix(desktop): load a blank page before setting the render window's viewport
-
-A new hidden window has no renderer until its first navigation, and
-enabling device emulation on it crashed the main process the moment a
-desktop audit with Core Web Vitals rendered its first page. The window
-now loads about:blank first, then sets the 1280x720 viewport, which
-holds through the navigation to the audited page.
+### Incident Patch 1: `8d6d93e8` (2026-12-20)
+**Commit Message**: chore(release): 8.1.1
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +6/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
  ## [Unreleased]
  
-+### Fixed
++## [8.1.1] - 2026-12-20
 +
-+- **Desktop audits with Core Web Vitals on no longer close the app.** The
-+  window that renders a page set its viewport before it had loaded anything;
-+  it now loads a blank page first.
-+
- ## [8.1.0] - 2026-12-08
+ ### Changed
  
- ### Added
+ - **`-m, --max-pages` on `audit` and `crawl` accepts 1 to 10,000**, the same
 ```
 
-**File**: `electron/main/electron-fetcher.ts` (modified, +15/-10)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -49,18 +49,23 @@ export async function fetchPageWithBrowserWindow(
-       backgroundThrottling: false,
-     },
-   });
--  // The layout Playwright renders: 1280x720 at a pixel ratio of 1, whatever
--  // the display, so axe and the image-size probe see the same boxes
--  win.webContents.enableDeviceEmulation({
--    screenPosition: 'desktop',
--    screenSize: { width: 1280, height: 720 },
--    viewPosition: { x: 0, y: 0 },
--    viewSize: { width: 1280, height: 720 },
--    deviceScaleFactor: 1,
--    scale: 1,
--  });
+@@ -100,7 +100,7 @@ A global npm install is updated in place. Installed another way (npx, pnpm, yarn
  
-   try {
-+    // A new window has no renderer until its first navigation, and setting
-+    // emulation on a window with no renderer crashes Electron 40's main
-+    // process. A blank page gives it one before the viewport is set.
-+    await win.loadURL('about:blank');
-+    // The layout Playwright renders: 1280x720 at a pixel ratio of 1, whatever
-+    // the display, so axe and the image-size probe see the same boxes
-+    win.webContents.enableDeviceEmulation({
-+      screenPosition: 'desktop',
-+      screenSize: { width: 1280, height: 720 },
-+      viewPosition: { x: 0, y: 0 },
-+      viewSize: { width: 1280, height: 720 },
-+      deviceScaleFactor: 1,
-+      scale: 1,
-+    });
-+
-     const startTime = performance.now();
+ ### Update check and privacy
  
-     // Navigate to the URL
-```
-
----
-
-### Incident Patch 2: `6e7fd3f7` (2026-12-10)
-**Commit Message**: fix(rules): reword seven rule names
-
-core-canonical-external, core-canonical-multiple, crawl-canonical-loop,
-crawl-hreflang-disallowed-target, i18n-hreflang-incoming-invalid,
-i18n-hreflang-x-default and js-description-modified get new display
-names, and the rules reference follows. Rule IDs, checks and scoring are
-unchanged. The 8.1.0 section is dated today and lists the desktop fix.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +8/-7)
-```diff
-@@ -7,13 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+-Once a day, in the background, the CLI asks `https://downloads.seomator.com/latest.json` whether a newer version exists, and prints one line on the terminal when one does. The request carries the CLI version, the operating system and how SEOmator was installed (`seomator-cli/8.1.0 (darwin; installed)`), plus the IP address every request reveals. Nothing about your audits is sent. It never runs in CI, and a command never waits for it.
++Once a day, in the background, the CLI asks `https://downloads.seomator.com/latest.json` whether a newer version exists, and prints one line on the terminal when one does. The request carries the CLI version, the operating system and how SEOmator was installed (`seomator-cli/8.1.1 (darwin; installed)`), plus the IP address every request reveals. Nothing about your audits is sent. It never runs in CI, and a command never waits for it.
  
- ## [Unreleased]
- 
--### Fixed
--
--- **Desktop audits with Core Web Vitals on no longer close the app.** The
--  window that renders a page set its viewport before it had loaded anything;
--  it now loads a blank page first.
--
--## [8.1.0] - 2026-12-08
-+## [8.1.0] - 2026-12-10
- 
- ### Added
- 
-@@ -50,6 +44,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
-+- **Desktop audits with Core Web Vitals on no longer close the app.** The
-+  window that renders a page set its viewport before it had loaded anything;
-+  it now loads a blank page first.
- - **The Mac app's window controls are round again** on macOS 26 and later.
-   The app no longer moves them to a fixed position, which assumed the smaller
-   controls of earlier macOS and drew them out of round. The mounted disk image
-@@ -76,6 +73,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   446px, so nothing scrolls. The desktop app, which cannot run mobile parity or
-   simulated interaction, says so in one line instead of two disabled options.
-   The same form serves the desktop app and the `seomator serve` dashboard.
-+- **Seven rule names are reworded**, for example `crawl-canonical-loop` is now
-+  "Circular Canonical Chain" and `core-canonical-multiple` "Canonical Declared
-+  More Than Once". Rule IDs, checks and scoring are unchanged, so configs and
-+  CI gates keep working; only the names shown in reports differ.
- - **The crawler's User-Agent** now links to the npm page:
-   `SEOmatorBot/3.0 (+https://www.npmjs.com/package/@seomator/seo-audit)`.
-   A firewall rule matching the old GitHub URL needs updating.
-```
-
-**File**: `docs/SEO-AUDIT-RULES.md` (modified, +7/-7)
-```diff
-@@ -118,9 +118,9 @@ Essential SEO checks for meta tags, canonical URLs, H1 headings, and indexing di
- | `core-canonical-to-noindex` | Canonical and Noindex Conflict | 7 | warn | Warns when a noindex page has a canonical pointing to a different URL |
- | `core-canonical-outside-head` | Canonical Outside Head | 8 | fail | Detects `<link rel="canonical">` elements placed outside the `<head>` |
- | `core-canonical-attributes` | Canonical Attributes | 7 | warn/fail | Checks canonical elements carry only `rel` and `href` attributes |
--| `core-canonical-multiple` | Multiple Canonical Tags | 6 | warn/fail | Detects multiple canonical elements in the HTML and whether they agree |
-+| `core-canonical-multiple` | Canonical Declared More Than Once | 6 | warn/fail | Detects multiple canonical elements in the HTML and whether they agree |
- | `core-robots-directive-mismatch` | Robots Directive Mismatch | 5 | warn/fail | Checks robots directives in meta tags and the X-Robots-Tag header are consistent |
--| `core-canonical-external` | Canonical Points To External URL | 1 | pass only | Reports when the canonical URL points to a different host (insight; legitimate for syndication) |
-+| `core-canonical-external` | Canonical on Another Host | 1 | pass only | Reports when the canonical URL points to a different host (insight; legitimate for syndication) |
- | `core-unavailable-after` | Unavailable-After Date | 10 (advisory) | warn/fail | Checks robots `unavailable_after` dates: a past date removes the page from search results |
- | `core-obsolete-robots-directives` | Obsolete Robots Directives | 2 (advisory) | warn | Flags robots directives no search engine reads any more (`noodp`, `noydir`) |
- | `core-canonical-fragment` | Canonical Without Fragment | 5 (advisory) | warn | Checks that the canonical URL has no `#fragment`, which search engines ignore |
-@@ -704,10 +704,10 @@ The cross-page rules (`crawl-sitemap-orphan-urls`, `crawl-pagination-isolated`,
- | `crawl-canonical-to-noindex` | Canonical Points To Noindex URL | 8 | fail | Canonical target is itself noindex (requires --crawl) |
- | `crawl-canonical-to-disallowed` | Canonical Points To Disallowed URL | 8 | fail | Canonical target is disallowed by robots.txt (requires --crawl) |
- | `crawl-canonical-chain` | Canonical Chain | 6 | warn | Canonical target is itself canonicalized elsewhere (requires --crawl) |
--| `crawl-canonical-loop` | Canonical Loop | 8 | fail | Canonical targets form a loop with no final destination (requires --crawl) |
-+| `crawl-canonical-loop` | Circular Canonical Chain | 8 | fail | Canonical targets form a loop with no final destination (requires --crawl) |
- | `crawl-hreflang-to-noindex` | Hreflang To Noindex URLs | 8 | fail | Outgoing hreflang annotations point to noindex URLs (requires --crawl) |
- | `crawl-hreflang-to-disallowed` | Hreflang To Disallowed URLs | 7 | fail | Outgoing hreflang annotations point to robots.txt-disallowed URLs (requires --crawl) |
--| `crawl-hreflang-disallowed-target` | Disallowed URL Has Incoming Hreflang | 7 | fail | Other pages point hreflang at this robots.txt-disallowed page (requires --crawl) |
-+| `crawl-hreflang-disallowed-target` | Hreflang Points at a Robots-Blocked Page | 7 | fail | Other pages point hreflang at this robots.txt-disallowed page (requires --crawl) |
- | `crawl-hreflang-incoming-conflict` | Conflicting Incoming Hreflang Annotations | 7 | fail | Other crawled pages annotate this URL with different hreflang codes (requires --crawl) |
- | `crawl-hreflang-reciprocity` | Hreflang Reciprocity | 6 | warn | Crawled hreflang targets do not annotate this page in return (requires --crawl) |
- | `crawl-isolated-url` | Isolated URL | 8 | fail | URL reachable only via canonicals, redirects, the sitemap, noindex,follow paths, or other isolated URLs (requires --crawl) |
-@@ -1025,7 +1025,7 @@ Compares the served HTML with the DOM after JavaScript runs, and checks the rend
- | `js-canonical-mismatch` | Canonical Mismatch (Raw vs Rendered) | 10 | fail | Canonical differs between HTML source and rendered DOM (requires render; not measured without --cwv) |
- | `js-noindex-mismatch` | Noindex/Nofollow Mismatch (Raw vs Rendered) | 10 | fail | Noindex or nofollow in `<meta name="robots">` differs between source and rendered DOM (requires render; not measured without --cwv) |
- | `js-title-modified` | Title Modified by JavaScript | 8 | warn | JavaScript modifies title after initial load (requires render; not measured without --cwv) |
--| `js-description-modified` | Meta Description Modified by JavaScript | 7 | warn | JavaScript modifies description after initial load (requires render; not measured without --cwv) |
-+| `js-description-modified` | Meta Description Changed After Rendering | 7 | warn | JavaScript modifies description after initial load (requires render; not measured without --cwv) |
- | `js-h1-modified` | H1 Modified by JavaScript | 7 | warn | JavaScript modifies H1 after initial load (requires render; not measured without --cwv)
-```
-
-**File**: `src/rules/core/canonical-external.ts` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ import { defineRule, pass } from '../define-rule.js';
- 
- export const canonicalExternalRule = defineRule({
-   id: 'core-canonical-external',
--  name: 'Canonical Points To External URL',
-+  name: 'Canonical on Another Host',
-   description:
-     'Reports when the canonical URL points to a different host (legitimate for syndication, worth verifying)',
-   category: 'core',
-```
-
-**File**: `src/rules/core/canonical-multiple.ts` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ function normalizeUrl(url: string): string {
- 
- export const canonicalMultipleRule = defineRule({
-   id: 'core-canonical-multiple',
--  name: 'Multiple Canonical Tags',
-+  name: 'Canonical Declared More Than Once',
-   description: 'Checks for multiple <link rel="canonical"> elements in the HTML and whether they agree',
-   category: 'core',
-   weight: 6,
-```
-
-**File**: `src/rules/crawl/canonical-loop.ts` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ import { walkCanonical } from './site-page-utils.js';
- 
- export const canonicalLoopRule = defineRule({
-   id: 'crawl-canonical-loop',
--  name: 'Canonical Loop',
-+  name: 'Circular Canonical Chain',
-   description: 'Checks that following canonical targets does not loop back to a visited URL',
-   category: 'crawl',
-   weight: 8,
-```
-
-**File**: `src/rules/crawl/hreflang-disallowed-target.ts` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ import { getOwnPageInfo } from './site-page-utils.js';
- 
- export const hreflangDisallowedTargetRule = defineRule({
-   id: 'crawl-hreflang-disallowed-target',
--  name: 'Disallowed URL Has Incoming Hreflang',
-+  name: 'Hreflang Points at a Robots-Blocked Page',
-   description: 'Checks that no other page points hreflang annotations at this robots.txt-disallowed page',
-   category: 'crawl',
-   weight: 7,
-```
-
-**File**: `src/rules/i18n/hreflang-incoming-invalid.ts` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ import { isHreflangCode } from './language-tag.js';
- 
- export const hreflangIncomingInvalidRule = defineRule({
-   id: 'i18n-hreflang-incoming-invalid',
--  name: 'Invalid Incoming Hreflang Annotations',
-+  name: 'Hreflang to This Page Uses Invalid Codes',
-   description:
-     'Checks that hreflang annotations from other crawled pages targeting this URL use valid language/region codes',
-   category: 'i18n',
-```
-
-**File**: `src/rules/i18n/hreflang-x-default.ts` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ import { defineRule, pass } from '../define-rule.js';
- 
- export const hreflangXDefaultRule = defineRule({
-   id: 'i18n-hreflang-x-default',
--  name: 'Hreflang Annotation Also X-Default',
-+  name: 'Language Alternate Same as x-default',
-   description:
-     'Reports when an hreflang language annotation targets the same URL as x-default',
-   category: 'i18n',
-```
-
----
-
-### Incident Patch 3: `ef3bf3bf` (2026-12-11)
-**Commit Message**: fix(mobile): read an image's width attribute as its size, and count each image once
-
-Without a render, mobile-horizontal-scroll took width="1200" on an
-<img> for an image drawn 1,200 px wide unless an inline style said
-otherwise. Next.js <Image> writes the file's width and height and a
-srcset, and the stylesheet keeps the image inside the screen, so on a
-3,900-page Next.js crawl the rule failed 575 pages and warned on 3,267
-while a 390 px render of six templates showed no page wider than the
-screen. A width and height on an image reserve its space while it loads
-(web.dev, "Optimize Cumulative Layout Shift").
-
-An image with a srcset or sizes is now read as a responsive image and
-not flagged. Wide images and iframes were also counted twice, once among
-all [width] elements and again by their own checks, so two images
-reached the fail line; the generic check now leaves them to their own.
-A wide image with no srcset, sizes or inline max-width is still flagged,
-and a render, when one runs, still measures the page's real width.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +8/-0)
-```diff
-@@ -38,6 +38,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   after the crawl had finished. The text is unchanged. A report written with
-   `-o` goes to a temporary file first and is renamed into place, so a run that
-   fails part way leaves no cut-off report.
-+- **`mobile-horizontal-scroll` no longer fails pages for images that only
-+  state their size.** Without a browser render, an image with a `srcset` or
-+  `sizes` is read as a responsive image: its `width` attribute is the file's
-+  size, which reserves its space while it loads, and the stylesheet sets how
-+  wide it is drawn. Next.js `<Image>` writes both, so every such page was
-+  flagged. Each wide image or iframe was also counted twice, so two images
-+  failed a page; each is now counted once. A render, when one runs, still
-+  measures the page's real width.
- 
- ## [8.1.0] - 2026-12-10
+ Turn it off with either:
  
 ```
 
-**File**: `src/rules/mobile/horizontal-scroll.ts` (modified, +10/-4)
+**File**: `SKILL.md` (modified, +1/-1)
 ```diff
-@@ -60,8 +60,9 @@ export const horizontalScrollRule = defineRule({
-       }
-     });
+@@ -5,7 +5,7 @@ license: MIT
+ compatibility: Requires Node.js 20.18.1+ and npm. Chrome/Chromium optional for Core Web Vitals and JS rendering.
+ metadata:
+   author: seomator
+-  version: "8.1.0"
++  version: "8.1.1"
+ allowed-tools: Bash(seomator:*)
+ ---
  
--    // Check width attributes on elements
--    $('[width]').each((_, el) => {
-+    // Check width attributes on elements. Images and iframes have checks of
-+    // their own below; counting them here as well put each one in twice.
-+    $('[width]').not('img, iframe').each((_, el) => {
-       const $el = $(el);
-       const width = $el.attr('width');
- 
-@@ -87,11 +88,16 @@ export const horizontalScrollRule = defineRule({
-       const style = $el.attr('style') || '';
-       const width = $el.attr('width');
- 
--      // Check if image has responsive constraint
-+      // Check if image has responsive constraint. An image with a srcset or
-+      // sizes is a responsive image: its width attribute is the file's size,
-+      // given so the page can reserve the space (web.dev, "Optimize
-+      // Cumulative Layout Shift"), and its drawn width comes from the
-+      // stylesheet, which this rule cannot read.
-       const hasMaxWidth = style.includes('max-width');
-       const hasWidth100 = style.includes('width: 100%') || style.includes('width:100%');
-+      const isResponsiveImage = $el.attr('srcset') !== undefined || $el.attr('sizes') !== undefined;
- 
--      if (!hasMaxWidth && !hasWidth100) {
-+      if (!hasMaxWidth && !hasWidth100 && !isResponsiveImage) {
-         // Check if image has fixed large width
-         if (width && !width.includes('%')) {
-           const numWidth = parseInt(width, 10);
 ```
 
-**File**: `src/rules/mobile/mobile.regression-1.test.ts` (added, +66/-0)
+**File**: `claude.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,66 @@
-+// Regression: mobile-horizontal-scroll failed pages whose images only state their size
-+// Found on a 3,900-page Next.js site crawl, 2026-12-10
-+//
-+// Next.js <Image> writes the image's intrinsic width="1200" height="800" and a
-+// srcset, and the site's CSS keeps the image inside the screen. Read from the
-+// HTML alone, the rule took each such image for one wider than a phone, and
-+// counted it twice: once among all [width] elements and again among images.
-+// Two images reached the "3 critical issues" fail line, so 575 pages failed
-+// and 3,267 warned, while a 390 px render of six templates showed no page
-+// wider than the screen. A width and height on an image are how a page
-+// reserves its space before it loads (web.dev, "Optimize Cumulative Layout
-+// Shift"), not a request to draw it at that width.
-+import { describe, it, expect } from 'vitest';
-+import { createTestContext } from '../test-context.js';
-+import { horizontalScrollRule } from './horizontal-scroll.js';
-+
-+function page(body: string): string {
-+  return `<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>${body}</body></html>`;
-+}
-+
-+async function run(body: string) {
-+  return horizontalScrollRule.run(createTestContext(page(body)));
-+}
-+
-+const NEXT_IMAGE = (name: string) =>
-+  `<img alt="${name}" width="1200" height="800" decoding="async" style="color:transparent" ` +
-+  `srcset="/_next/image?url=%2F${name}.png&w=1200&q=75 1x, /_next/image?url=%2F${name}.png&w=3840&q=75 2x" ` +
-+  `src="/_next/image?url=%2F${name}.png&w=3840&q=75">`;
-+
-+describe('mobile-horizontal-scroll reads an image width as its size, not its drawn width', () => {
-+  it('passes a page of Next.js images that carry a srcset', async () => {
-+    const result = await run(NEXT_IMAGE('hero') + NEXT_IMAGE('feature') + NEXT_IMAGE('logo-wall'));
-+    expect(result.status).toBe('pass');
-+  });
-+
-+  it('passes an image whose srcset and sizes let the browser pick its width', async () => {
-+    const result = await run(
-+      '<img src="a.jpg" width="1600" height="900" srcset="a-640.jpg 640w, a-1600.jpg 1600w" sizes="100vw" alt="a">'
-+    );
-+    expect(result.status).toBe('pass');
-+  });
-+
-+  it('still flags a wide image with no srcset or sizes, once', async () => {
-+    const result = await run('<img src="big.jpg" width="1200">');
-+    expect(result.status).toBe('warn');
-+    expect(result.details?.totalIssues).toBe(1);
-+  });
-+
-+  it('counts a wide iframe once', async () => {
-+    const result = await run('<iframe src="https://www.youtube.com/embed/x" width="800" height="450"></iframe>');
-+    expect(result.status).toBe('warn');
-+    expect(result.details?.totalIssues).toBe(1);
-+  });
-+
-+  it('does not fail two wide images without srcset that it used to count four times', async () => {
-+    const result = await run('<img src="a.jpg" width="1200"><img src="b.jpg" width="1200">');
-+    expect(result.status).toBe('warn');
-+    expect(result.details?.totalIssues).toBe(2);
-+  });
-+
-+  it('still flags other elements with a wide width attribute', async () => {
-+    const result = await run('<table width="900"><tr><td>wide</td></tr></table>');
-+    expect(result.status).toBe('warn');
-+    expect((result.details?.issues as Array<{ cause: string }>)[0].cause).toBe('width="900"');
-+  });
-+});
+@@ -40,7 +40,7 @@ The `package.json` serves **both** the npm CLI package and the Electron desktop
+    and `seomator skill install` reports `skill-not-published` for the new version.
+    Setup, rollback and the leaked-key runbook: `docs/RELEASING.md`
+ 
+-Published as `@seomator/seo-audit` on npm. Current version: **8.1.0**.
++Published as `@seomator/seo-audit` on npm. Current version: **8.1.1**.
+ 
+ ### better-sqlite3 Native Module ABI
+ 
+```
+
+**File**: `docs/WEB-DASHBOARD.md` (modified, +2/-2)
+```diff
+@@ -11,7 +11,7 @@ This page has two parts: four tasks, then the [Reference](#reference) for every
+ 
+ ## Prerequisites
+ 
+-- SEOmator 8.1.0 on Node.js 20.18.1 or later: `npm install -g @seomator/seo-audit`.
++- SEOmator 8.1.1 on Node.js 20.18.1 or later: `npm install -g @seomator/seo-audit`.
+   In a source checkout, run `node dist/cli.js serve` instead of `seomator serve`.
+ - Stored audits to look at. `seomator audit <url>` stores each audit by default
+   (`--no-save` skips it), and the dashboard can run audits itself.
+@@ -138,7 +138,7 @@ machine.
+    ```json
+    [{"id":2,"auditId":"2026-10-15-be6048","domain":"example.com","projectName":null,
+      "startUrl":"https://example.com/","overallScore":87,"pagesAudited":1, ...
+-     "status":"completed","source":"cli","engineVersion":"8.1.0"}]
++     "status":"completed","source":"cli","engineVersion":"8.1.1"}]
+    ```
+ 
+ 4. Start an audit and keep its run id:
+```
+
+**File**: `docs/ai-agent-integration.md` (modified, +1/-1)
+```diff
+@@ -57,7 +57,7 @@ seomator --version
+ ```
+ 
+ ```
+-8.1.0
++8.1.1
+ ```
+ 
+ ```bash
+```
+
+**File**: `docs/configuration.md` (modified, +1/-1)
+```diff
+@@ -730,7 +730,7 @@ Write a `seomator.toml` for your project from one of the four presets.
+ 
+ #### Prerequisites
+ 
+-- SEOmator installed: `seomator --version` prints `8.1.0`.
++- SEOmator installed: `seomator --version` prints `8.1.1`.
+ - A terminal open in your project's directory.
+ 
+ #### Steps
+```
+
+**File**: `docs/quickstart.md` (modified, +2/-2)
+```diff
+@@ -39,7 +39,7 @@ seomator --version
+ ```
+ 
+ ```
+-8.1.0
++8.1.1
+ ```
+ 
+ Then check your setup:
+@@ -88,7 +88,7 @@ audit takes five to ten seconds. You will see output like this (trimmed):
+  ███████║███████╗╚██████╔╝██║ ╚═╝ ██║██║  ██║   ██║   ╚██████╔╝██║  ██║
+  ╚══════╝╚══════╝ ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝
+ 
+-  v8.1.0  •  https://seomator.com
++  v8.1.1  •  https://seomator.com
+ ──────────────────────────────────────────────────
+ Config: (none, using defaults)
+ Auditing: example.com
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #20** (2026-12-09): [CHORE] drop unused scripts and stale comments (@oguz3)
+- **PR #18** (closed): chore: remove unused research artifacts and stale source comments (@aeelbeyoglu)
 - **PR #16** (2026-11-19): fix: resolve dashboard and fix queue QA findings (@aeelbeyoglu)
 - **PR #15** (2026-11-18): v8.0.0 Audits you can gate CI and agents on: polite crawls, real broken-link checks, internal link strength and your own checks, in the new SEOmator look (@aeelbeyoglu)
 - **PR #13** (2026-09-04): chore(release): 4.0.0 (@aeelbeyoglu)
 - **PR #12** (2026-09-04): docs: document the dashboard in CLAUDE.md, correct where ui/ lives (@aeelbeyoglu)
-- **PR #11** (2026-09-04): Release 2: the visual pass, and six defects it uncovered (@aeelbeyoglu)
 
 ---
 
@@ -1362,13 +1110,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): load a blank page before setting the render window's viewport
+## X. release): 8.1.1
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in seo-skills/seo-audit-skill. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3b17ab00`: desktop): load a blank page before setting the render window's viewport. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d6d93e8`: release): 8.1.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1376,11 +1124,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-### Fixed
-
-- **Desktop audits with Core Web Vitals on no longer close the app.** The
-  window that renders a page set its viewport before it had loaded anything;
-  it now loads a blank page first.
+## [8.1.1] - 2026-12-20
 
 ```
 
@@ -1391,7 +1135,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3b17ab00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d6d93e8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

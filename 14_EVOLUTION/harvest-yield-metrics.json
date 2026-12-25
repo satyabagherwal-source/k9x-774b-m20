@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T10:54:57.184Z",
-  "total_cycles_completed": 20474,
-  "total_learnings_persisted": 20474,
-  "total_rules_promoted": 17214,
+  "last_updated": "2026-12-25T11:16:36.426Z",
+  "total_cycles_completed": 20479,
+  "total_learnings_persisted": 20479,
+  "total_rules_promoted": 17216,
   "history": [
-    {
-      "timestamp": "2026-12-24T16:10:49.302Z",
-      "repository": "openai-community/gpt2",
-      "learningId": "learn-huggingface-openai-community-gpt2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T16:10:52.216Z",
-      "repository": "Xudong-Huang/may",
-      "learningId": "learn-github-xudong-huang-may",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T16:10:57.966Z",
-      "repository": "open-ani/animeko",
-      "learningId": "learn-github-open-ani-animeko",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T16:11:06.653Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T16:26:23.248Z",
-      "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T16:26:40.829Z",
       "repository": "ydb-platform/ydb",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-25T10:54:57.184Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T11:16:15.709Z",
+      "repository": "neuphonic/neutts-mini-1",
+      "learningId": "learn-huggingface-neuphonic-neutts-mini-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T11:16:24.467Z",
+      "repository": "seo-skills/seo-audit-skill",
+      "learningId": "learn-github-seo-skills-seo-audit-skill",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T11:16:28.156Z",
+      "repository": "GitLiveApp/firebase-kotlin-sdk",
+      "learningId": "learn-github-gitliveapp-firebase-kotlin-sdk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T11:16:31.599Z",
+      "repository": "RustCrypto/hashes",
+      "learningId": "learn-github-rustcrypto-hashes",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T11:16:36.426Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

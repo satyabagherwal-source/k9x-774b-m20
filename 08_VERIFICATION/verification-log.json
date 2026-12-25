@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-Z67J",
-    "timestamp": "2026-12-23T10:36:10.927Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "c8e757433bba0d1e49dd7fe2c389ce4d3381866d1d3418dc69060f0b6b64c7cc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-PTLG",
-    "timestamp": "2026-12-23T10:56:54.292Z",
-    "repository": "maxwell-model/Maxwell-V1-Flash",
-    "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-    "contentHash": "b68773c4a970cb5d125d703e69ecc5048df372c3fb5a77c2fcc93ba6e9acdbae",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-PV4T",
-    "timestamp": "2026-12-23T10:56:56.285Z",
-    "repository": "o2sh/onefetch",
-    "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "4498b6df57592c374075913eff96597e36620ec291a9dce4c18aca3602215972",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-PZIP",
-    "timestamp": "2026-12-23T10:57:01.969Z",
-    "repository": "storybookjs/storybook",
-    "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "5d81fe1a6105568156148ab4fe04e940639d692e1d86e391a474184b37ca51c5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-DVY3",
-    "timestamp": "2026-12-23T11:15:37.083Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "9699c5691f0ba61eb187876fd74ea929689c59478be852bf0ec6997af5b1d681",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-DZYC",
     "timestamp": "2026-12-23T11:15:42.276Z",
     "repository": "open-policy-agent/opa",
@@ -7490,6 +7415,81 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "c98b6426f12c1869f05d0beac6ae012e16039e80527c63c4bb07b83eb388bece",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-AF2M",
+    "timestamp": "2026-12-25T11:16:15.694Z",
+    "repository": "neuphonic/neutts-mini-1",
+    "learningId": "learn-huggingface-neuphonic-neutts-mini-1",
+    "contentHash": "c9a287e2b5c7ffb18768c2719cf0c739ee7dde3014790a3068848eb916e661f9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-ALP6",
+    "timestamp": "2026-12-25T11:16:24.282Z",
+    "repository": "seo-skills/seo-audit-skill",
+    "learningId": "learn-github-seo-skills-seo-audit-skill",
+    "contentHash": "4e491c4851446cc9b5fb7314eeed688d139f77a84a40db7db3f0dd384be0b631",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-AOOD",
+    "timestamp": "2026-12-25T11:16:28.141Z",
+    "repository": "GitLiveApp/firebase-kotlin-sdk",
+    "learningId": "learn-github-gitliveapp-firebase-kotlin-sdk",
+    "contentHash": "a349838f977c1122b67227e7b0ff08e5db18bf076a8076369b2c2b389bff6e12",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-ARC0",
+    "timestamp": "2026-12-25T11:16:31.584Z",
+    "repository": "RustCrypto/hashes",
+    "learningId": "learn-github-rustcrypto-hashes",
+    "contentHash": "edc7d5068ac290fd93770ad508c722211f2853d3d43fed2993917d2555f7e26f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-AV24",
+    "timestamp": "2026-12-25T11:16:36.412Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "c52dae93ee67c7faddd5bd4936a6258accb36c15a60d7f1314a16adb1b781011",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

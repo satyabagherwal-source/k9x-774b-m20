@@ -21818,3 +21818,9 @@
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T10:30:36.793Z` | `freenet-freenet-core` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8BD82FC5` [Domain D] | Yes (`18b703f0...`) |
 | `CYCLE-20261225-IP9H` | `2026-12-25T10:54:42.533Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15915` | Yes (`2e554f51...`) |
 | `CYCLE-20261225-J0K1` | `2026-12-25T10:54:57.169Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15916` | Yes (`c98b6426...`) |
+| `CYCLE-20261225-AF2M` | `2026-12-25T11:16:15.694Z` | `neuphonic/neutts-mini-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-neuphonic-neutts-mini-1-learnings.md` | Yes (`c9a287e2...`) |
+| `CYCLE-20261225-ALP6` | `2026-12-25T11:16:24.282Z` | `seo-skills/seo-audit-skill` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md` | Yes (`4e491c48...`) |
+| `CYCLE-20261225-AOOD` | `2026-12-25T11:16:28.141Z` | `GitLiveApp/firebase-kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15917` | Yes (`a349838f...`) |
+| `CYCLE-20261225-ARC0` | `2026-12-25T11:16:31.584Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`edc7d506...`) |
+| `CYCLE-20261225-AV24` | `2026-12-25T11:16:36.412Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15918` | Yes (`c52dae93...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T11:17:21.450Z` | `hf-neuphonic-neutts-mini-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-74A027B7` [Domain D] | Yes (`566a43f2...`) |

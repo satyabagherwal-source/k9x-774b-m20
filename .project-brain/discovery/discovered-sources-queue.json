@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T10:30:38.312Z",
+  "updated_at": "2026-12-25T11:17:28.414Z",
   "stats": {
-    "total_discovered": 22696,
-    "approved_pending_harvest": 21582,
+    "total_discovered": 22700,
+    "approved_pending_harvest": 21586,
     "harvested_count": 0,
     "rejected_count": 1114,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21527,
+      "COMMUNITY_AND_EXPERT": 21531,
       "OFFICIAL_DOCUMENTATION": 689,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -491546,6 +491546,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
         "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-51E38EB615E7": {
+      "id": "SRC-51E38EB615E7",
+      "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+      "title": "https://huggingface.co/neuphonic/neutts-mini-1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T11:17:21.609Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-neuphonic-neutts-mini-1-learnings.md",
+        "fileName": "hf-neuphonic-neutts-mini-1-learnings.md"
+      }
+    },
+    "SRC-DA0020136ED7": {
+      "id": "SRC-DA0020136ED7",
+      "url": "https://downloads.seomator.com/latest.json%60",
+      "title": "https://downloads.seomator.com/latest.json%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T11:17:23.334Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
+        "fileName": "seo-skills-seo-audit-skill-learnings.md"
+      }
+    },
+    "SRC-64868515D532": {
+      "id": "SRC-64868515D532",
+      "url": "https://seomator.com/",
+      "title": "https://seomator.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T11:17:23.870Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
+        "fileName": "seo-skills-seo-audit-skill-learnings.md"
+      }
+    },
+    "SRC-62C27D9A4A5C": {
+      "id": "SRC-62C27D9A4A5C",
+      "url": "https://claude.ai/code/session_01Kfhzm5ED3yLusvRv5ZGhWx",
+      "title": "https://claude.ai/code/session_01Kfhzm5ED3yLusvRv5ZGhWx",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T11:17:28.414Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md",
+        "fileName": "gitliveapp-firebase-kotlin-sdk-learnings.md"
       }
     }
   }

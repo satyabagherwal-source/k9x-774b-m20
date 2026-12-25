@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "ad613e66",
+    "sourceVersion": "fb832cc5",
     "license": "NOASSERTION",
-    "contentHash": "32661ab94756848bd6f4614e0f7459424cc4cbc708449cc83ddf746073a646eb",
-    "lastHarvestedAt": "2026-12-24T01:54:26.746Z",
+    "contentHash": "c52dae93ee67c7faddd5bd4936a6258accb36c15a60d7f1314a16adb1b781011",
+    "lastHarvestedAt": "2026-12-25T11:16:36.418Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "94cb454a",
+    "sourceVersion": "05a57b27",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "fcbdd45eedd060b588618f79e47ef5cbad24db3d94cda51f1dc6bf5de5ac19fc",
-    "lastHarvestedAt": "2026-12-25T02:47:42.654Z",
+    "contentHash": "edc7d5068ac290fd93770ad508c722211f2853d3d43fed2993917d2555f7e26f",
+    "lastHarvestedAt": "2026-12-25T11:16:31.591Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -8143,10 +8143,10 @@
     "repository": "GitLiveApp/firebase-kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
-    "sourceVersion": "decc09bb",
+    "sourceVersion": "08ffcf26",
     "license": "Apache-2.0",
-    "contentHash": "ad0116fef3f652531a62a76067e741b59e50a1b253c65594787c182687aa948e",
-    "lastHarvestedAt": "2026-12-11T06:07:13.127Z",
+    "contentHash": "a349838f977c1122b67227e7b0ff08e5db18bf076a8076369b2c2b389bff6e12",
+    "lastHarvestedAt": "2026-12-25T11:16:28.147Z",
     "learningId": "learn-github-gitliveapp-firebase-kotlin-sdk"
   },
   "igorescodro-alkaa": {
@@ -12623,10 +12623,10 @@
     "repository": "seo-skills/seo-audit-skill",
     "platform": "github",
     "sourceUrl": "https://github.com/seo-skills/seo-audit-skill",
-    "sourceVersion": "e313e429",
+    "sourceVersion": "8d6d93e8",
     "license": "MIT",
-    "contentHash": "9ff63eac79181a686733537523da0abeb640ff7f2e1e3a353553daea111835ac",
-    "lastHarvestedAt": "2026-12-12T21:43:25.057Z",
+    "contentHash": "4e491c4851446cc9b5fb7314eeed688d139f77a84a40db7db3f0dd384be0b631",
+    "lastHarvestedAt": "2026-12-25T11:16:24.289Z",
     "learningId": "learn-github-seo-skills-seo-audit-skill"
   },
   "hf-autotrust-autotrust-decider-pro-vision-27b": {
@@ -15528,5 +15528,15 @@
     "contentHash": "f2e74d3c19cf42333f3d12e2bc0988ba3e2f9ad42d0113cf67b92cab495ed539",
     "lastHarvestedAt": "2026-12-25T10:29:03.628Z",
     "learningId": "learn-github-flyhero-antumi"
+  },
+  "hf-neuphonic-neutts-mini-1": {
+    "repository": "neuphonic/neutts-mini-1",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/neuphonic/neutts-mini-1",
+    "sourceVersion": "hf-neuphonic-neutts-mini-1",
+    "license": "Open-Source",
+    "contentHash": "c9a287e2b5c7ffb18768c2719cf0c739ee7dde3014790a3068848eb916e661f9",
+    "lastHarvestedAt": "2026-12-25T11:16:15.700Z",
+    "learningId": "learn-huggingface-neuphonic-neutts-mini-1"
   }
 }

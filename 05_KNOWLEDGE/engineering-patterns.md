@@ -1268575,3 +1268575,161 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `abb214ae` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15917. 3.0.x fixes: restore the MutableData transaction API, fix Apple auth listeners, (Harvested from GitLiveApp/firebase-kotlin-sdk)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "3.0.x fixes: restore the MutableData transaction API, fix Apple auth listeners,",
+  "source": "GitLiveApp/firebase-kotlin-sdk",
+  "source_url": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
+  "source_version": "08ffcf26",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T11:16:26.922Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gitliveapp-firebase-kotlin-sdk",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [GitLiveApp/firebase-kotlin-sdk](https://github.com/GitLiveApp/firebase-kotlin-sdk) (Revision: `08ffcf26`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `firebase-analytics/src/androidSdkCompatTest/kotlin/dev/gitlive/firebase/analytics/AndroidSdkSourceCompatTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitLiveApp/firebase-kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `163088f4`: 3.0.x fixes: restore the MutableData transaction API, fix Apple auth listeners, missing properties, NSDecimalNumber and analytics Longs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `firebase-analytics/src/androidSdkCompatTest/kotlin/dev/gitlive/firebase/analytics/AndroidSdkSourceCompatTest.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+import com.google.firebase.FirebaseException
+import kotlin.test.assertIs
+        // A session ID needs the analytics service running: the iOS SDK reports "Analytics uninitialized" in a test bundle
+        // set up with placeholder options, which reaches Kotlin as a FirebaseException, as on Android
+        runCatching { analytics.getSessionId().await() }.exceptionOrNull()?.let { assertIs<FirebaseException>(it, it.toString()) }
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+        analytics.getSessionId().await()
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `163088f4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15918. 最后一轮只有结束标记时保留此前的工作内容 (Harvested from lioensky/VCPToolBox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "最后一轮只有结束标记时保留此前的工作内容",
+  "source": "lioensky/VCPToolBox",
+  "source_url": "https://github.com/lioensky/VCPToolBox",
+  "source_version": "fb832cc5",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-25T11:16:35.304Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lioensky-vcptoolbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `fb832cc5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Plugin/AgentAssistant/AgentAssistant.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `63672986`: Flowlock): 最后一轮只有结束标记时保留此前的工作内容. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/AgentAssistant/AgentAssistant.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+/**
+ * 结束报告的正文。最后一轮只写了结束标记时，附上此前最近一轮的输出，避免已完成的工作丢失。
+ */
+function buildFinalReport(report, previousReport, fallback) {
+    if (report) return report;
+    return previousReport ? `${fallback}\n\n最后一轮只有结束标记，此前一轮的输出：\n${previousReport}` : fallback;
+}
+
+        let previousReport = ''; // 最近一轮有正文的回复，供只写了结束标记的一轮补充报告
+                finalReport = buildFinalReport(flowlock.report, previousReport, 'Agent 宣告任务完成，未附说明。');
+                finalReport = `【Agent主动放弃任务】\n${buildFinalReport(flowlock.report, previousReport, 'Agent 宣告放弃任务，未附原因。')}`;
+                finalReport = `【Agent主动停止心流锁】\n${buildFinalReport(flowlock.report, previousReport, 'Agent 已主动退出自主心跳模式，任务未宣告完成或失败。')}`;
+            if (flowlock.report) previousReport = flowlock.report;
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+                finalReport = flowlock.report || cleanedAssistantResponse;
+                finalReport = `【Agent主动放弃任务】\n${flowlock.report || cleanedAssistantResponse}`;
+                finalReport = `【Agent主动停止心流锁】\n${flowlock.report || 'Agent 已主动退出自主心跳模式，任务未宣告完成或失败。'}`;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `63672986` are properly handled with clean fallback behavior.

@@ -25045,5 +25045,17 @@
     "qualityScore": 1118,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-25T10:24:27.510Z"
+  },
+  {
+    "name": "neuphonic/neutts-mini-1",
+    "fullName": "neuphonic/neutts-mini-1",
+    "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: neuphonic/neutts-mini-1 (240 likes, 3506 downloads)",
+    "likes": 240,
+    "downloads": 3506,
+    "qualityScore": 4400,
+    "discoveredAt": "2026-12-25T11:13:59.797Z"
   }
 ]

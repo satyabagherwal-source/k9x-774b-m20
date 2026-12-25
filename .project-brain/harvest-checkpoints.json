@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T10:54:57.189Z",
+  "last_updated": "2026-12-25T11:16:36.431Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "32661ab94756848bd6f4614e0f7459424cc4cbc708449cc83ddf746073a646eb",
-      "verified_at": "2026-12-24T01:54:26.758Z",
+      "content_hash": "c52dae93ee67c7faddd5bd4936a6258accb36c15a60d7f1314a16adb1b781011",
+      "verified_at": "2026-12-25T11:16:36.430Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T01:54:26.758Z"
+      "last_updated": "2026-12-25T11:16:36.430Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "fcbdd45eedd060b588618f79e47ef5cbad24db3d94cda51f1dc6bf5de5ac19fc",
-      "verified_at": "2026-12-25T02:47:42.789Z",
+      "content_hash": "edc7d5068ac290fd93770ad508c722211f2853d3d43fed2993917d2555f7e26f",
+      "verified_at": "2026-12-25T11:16:31.603Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T02:47:42.789Z"
+      "last_updated": "2026-12-25T11:16:31.603Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -12246,14 +12246,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitliveapp-firebase-kotlin-sdk",
-      "content_hash": "ad0116fef3f652531a62a76067e741b59e50a1b253c65594787c182687aa948e",
-      "verified_at": "2026-12-11T06:07:13.136Z",
+      "content_hash": "a349838f977c1122b67227e7b0ff08e5db18bf076a8076369b2c2b389bff6e12",
+      "verified_at": "2026-12-25T11:16:28.160Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T06:07:13.136Z"
+      "last_updated": "2026-12-25T11:16:28.160Z"
     },
     "igorescodro/alkaa": {
       "repository": "igorescodro/alkaa",
@@ -19041,14 +19041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seo-skills-seo-audit-skill",
-      "content_hash": "9ff63eac79181a686733537523da0abeb640ff7f2e1e3a353553daea111835ac",
-      "verified_at": "2026-12-12T21:43:25.182Z",
+      "content_hash": "4e491c4851446cc9b5fb7314eeed688d139f77a84a40db7db3f0dd384be0b631",
+      "verified_at": "2026-12-25T11:16:24.472Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T21:43:25.182Z"
+      "last_updated": "2026-12-25T11:16:24.472Z"
     },
     "chocoford/ExcalidrawZ": {
       "repository": "chocoford/ExcalidrawZ",
@@ -23504,6 +23504,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-25T10:29:03.640Z"
+    },
+    "neuphonic/neutts-mini-1": {
+      "repository": "neuphonic/neutts-mini-1",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-neuphonic-neutts-mini-1",
+      "content_hash": "c9a287e2b5c7ffb18768c2719cf0c739ee7dde3014790a3068848eb916e661f9",
+      "verified_at": "2026-12-25T11:16:15.713Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-25T11:16:15.713Z"
     }
   },
   "repos": {

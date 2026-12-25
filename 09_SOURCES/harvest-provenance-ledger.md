@@ -21851,3 +21851,9 @@ Every entry in this ledger must capture:
 | `learn-dom-d-8bd82fc5` | `project://freenet-freenet-core` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md` | 2026-12-25T10:30:36.793Z |
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `9220800c` | Multi-dimensional audit evidence | 2026-12-25T10:54:42.540Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `509666eb` | Multi-dimensional audit evidence | 2026-12-25T10:54:57.176Z |
+| `learn-huggingface-neuphonic-neutts-mini-1` | `https://huggingface.co/neuphonic/neutts-mini-1` | `hf-neuphon` | Multi-dimensional audit evidence | 2026-12-25T11:16:15.700Z |
+| `learn-github-seo-skills-seo-audit-skill` | `https://github.com/seo-skills/seo-audit-skill` | `8d6d93e8` | Multi-dimensional audit evidence | 2026-12-25T11:16:24.289Z |
+| `learn-github-gitliveapp-firebase-kotlin-sdk` | `https://github.com/GitLiveApp/firebase-kotlin-sdk` | `08ffcf26` | Multi-dimensional audit evidence | 2026-12-25T11:16:28.147Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `05a57b27` | Multi-dimensional audit evidence | 2026-12-25T11:16:31.591Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `fb832cc5` | Multi-dimensional audit evidence | 2026-12-25T11:16:36.418Z |
+| `learn-dom-d-74a027b7` | `project://hf-neuphonic-neutts-mini-1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-neuphonic-neutts-mini-1-learnings.md` | 2026-12-25T11:17:21.450Z |

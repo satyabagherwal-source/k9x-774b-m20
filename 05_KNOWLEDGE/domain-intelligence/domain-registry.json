@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T10:55:10.543Z",
-  "total_records": 4779,
+  "last_updated": "2026-12-25T11:17:29.631Z",
+  "total_records": 4782,
   "domains": {
     "A": {
       "total": 61,
@@ -146,7 +146,7 @@
       ]
     },
     "D": {
-      "total": 1534,
+      "total": 1537,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1681,7 +1681,10 @@
         "DOM-D-0FC863A1",
         "DOM-D-3A574945",
         "DOM-D-4F933CC0",
-        "DOM-D-8BD82FC5"
+        "DOM-D-8BD82FC5",
+        "domain_intelligence-research-knowledge-intelligence-neuphonic-neutts-mini-1-core-invariants",
+        "DOM-D-74A027B7",
+        "domain_intelligence-research-knowledge-intelligence-hf-neuphonic-neutts-mini-1-learnings-core-invari"
       ]
     },
     "E": {
@@ -24087,8 +24090,8 @@
       "title": "Quality & Verification Intelligence: seo-skills/seo-audit-skill Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-seo-skills-seo-audit-skill-quality-verification-intelligence-seo-skills-seo-audi.md",
       "repository": "seo-skills/seo-audit-skill",
-      "content_hash": "90f0da09146e84eb4dbc108ef98b79bd9a71ee3a9d82d489e5c3ff12a8526d5a",
-      "created_at": "2026-11-19T22:27:38.838Z"
+      "content_hash": "2ccc79a4cf7184ac88606397ffc93af04772384e07c9507c964afa7b9cf2263a",
+      "created_at": "2026-12-25T11:16:25.482Z"
     },
     "DOM-K-8A108F40": {
       "record_id": "DOM-K-8A108F40",
@@ -24130,8 +24133,8 @@
       "title": "Quality & Verification Intelligence: seo-skills-seo-audit-skill-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-seo-skills-seo-audit-skill-learnings-quality-verification-intelligence-seo-skill.md",
       "repository": "seo-skills-seo-audit-skill-learnings",
-      "content_hash": "9723aa6a5f6b462ad6e9249198be6bb45fd10a3ce094071dc923b89b3af0ccd8",
-      "created_at": "2026-11-19T22:28:14.743Z"
+      "content_hash": "9f2cd3f63429c0dffb8f9b4f961037a6307838cfe49c78f1001e35eb3fcb561b",
+      "created_at": "2026-12-25T11:17:26.521Z"
     },
     "domain_intelligence-content-information-intelligence-siteline-swiftui-introspect-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-siteline-swiftui-introspect-core-invariants",
@@ -34343,8 +34346,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "f3d116ae6390e00ecdb46eb78ba36a0a24119e1487a4705de1572f82dbf2f654",
-      "created_at": "2026-12-25T02:47:43.835Z"
+      "content_hash": "2bc75e3f87782dbc5525984d9c0c1ab291385f751407349360c65d23a81d5725",
+      "created_at": "2026-12-25T11:16:32.122Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -36762,8 +36765,8 @@
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "b85ad6d5ace45eb8a691adbdef144a6a696736c60284aeae4d11cd2118c826f7",
-      "created_at": "2026-12-14T20:21:16.135Z"
+      "content_hash": "33718c123be85ef5d4057360a8aa5d183d40d5c6300b5e5285b31c54ccaac7e5",
+      "created_at": "2026-12-25T11:16:37.434Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -67551,8 +67554,8 @@
       "title": "Quality & Verification Intelligence: GitLiveApp/firebase-kotlin-sdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-gitliveapp-firebase-kotlin-sdk-quality-verification-intelligence-gitliveapp-fire.md",
       "repository": "GitLiveApp/firebase-kotlin-sdk",
-      "content_hash": "dbdb84117ed20fab616ae85afd66341d6ce2aa2684738582f94100b0cc368812",
-      "created_at": "2026-12-11T06:07:13.721Z"
+      "content_hash": "e98e74f23302cccd370499d131417573834cbd7fe93593f1d4d0da9f417554ab",
+      "created_at": "2026-12-25T11:16:29.229Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-learnings-core-invariants",
@@ -67569,8 +67572,8 @@
       "title": "Quality & Verification Intelligence: gitliveapp-firebase-kotlin-sdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-gitliveapp-firebase-kotlin-sdk-learnings-quality-verification-intelligence-gitli.md",
       "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
-      "content_hash": "a1ac10f777ac1b03b168de90db0a9141ae100f5e7f2601c99c95d6c63f5e81fc",
-      "created_at": "2026-12-11T06:07:21.621Z"
+      "content_hash": "e8845d61b11ff98d335402bacfdfb65bb6f53e5ad881d29a62c7fd1ed19fb8e0",
+      "created_at": "2026-12-25T11:17:29.631Z"
     },
     "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-core-invariants",
@@ -86901,6 +86904,66 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-25T10:30:36.697Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-neuphonic-neutts-mini-1-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-neuphonic-neutts-mini-1-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: neuphonic/neutts-mini-1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-neuphonic-neutts-mini-1-research-knowledge-intelligence-neuphonic-neutts-mini.md",
+      "repository": "neuphonic/neutts-mini-1",
+      "content_hash": "5f4ad06cee9b6a824c8474cd7a901afee8fdce81dd71fcfc5b735167a1da0d0e",
+      "created_at": "2026-12-25T11:16:16.277Z"
+    },
+    "DOM-D-74A027B7": {
+      "record_id": "DOM-D-74A027B7",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): neuphonic/neutts-mini-1",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-neuphonic-neutts-mini-1-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/neuphonic/neutts-mini-1](https://huggingface.co/neuphonic/neutts-mini-1))  \n> **Source Version**: `hf-neuphonic`  \n> **License**: Open-Source  \n> **Sy",
+      "content_hash": "566a43f2edf6499e18b2c069aa78c3eeb689562c18074da2b3828edc91c94d29",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-neuphonic-neutts-mini-1-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-neuphonic-neutts-mini-1-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "provenance": {
+        "source_uri": "project://hf-neuphonic-neutts-mini-1/hf-neuphonic-neutts-mini-1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T11:16:41.111Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-neuphonic-neutts-mini-1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-neuphonic-neutts-mini-1"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T11:17:21.368Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-neuphonic-neutts-mini-1-learnings-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-neuphonic-neutts-mini-1-learnings-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-neuphonic-neutts-mini-1-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-neuphonic-neutts-mini-1-learnings-research-knowledge-intelligence-hf-neuphoni.md",
+      "repository": "hf-neuphonic-neutts-mini-1-learnings",
+      "content_hash": "e8b1fd08611d3d11c224ff68decf8d153dd3cf9c4766dcf130507f771ddfdba0",
+      "created_at": "2026-12-25T11:17:22.365Z"
     }
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md`  
 > **Source**: github ([https://github.com/GitLiveApp/firebase-kotlin-sdk](https://github.com/GitLiveApp/firebase-kotlin-sdk))  
-> **Source Version**: `decc09bb`  
+> **Source Version**: `08ffcf26`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T06:07:11.587Z  
+> **Timestamp**: 2026-12-25T11:16:25.699Z  
 > **Learning ID**: `learn-github-gitliveapp-firebase-kotlin-sdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitLiveApp/firebase-kotlin-sdk](https://github.com/GitLiveApp/firebase-kotlin-sdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T06:07:11.582Z  
+> **Harvest Timestamp**: 2026-12-25T11:16:25.690Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Firebase Kotlin Multiplatform SDK
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1736 stars
+- **Stars / Engagement**: 1752 stars
 
 ---
 
@@ -909,11 +909,14 @@ public actual class FirebaseAnalytics private constructor(internal actual val na
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #834** (2026-12-12): **Desktop Installation fails to launch JVM for Firebase.initialize**
+  *Symptoms*: my code works in the IDE but fails in the installation 				val context = Application()   // must be non-null 				val firebaseApp = Firebase.initialize( 						context = context, 						options = options 				)  in the installed exe, this fails on the context. I added try/catch code to try Application() and null as the context. the debug trace shows this 2026-06-28 at 09:08:39.273477900  OWJ_Locker starts App() 2026-06-28 at 09:08:40.861083600  OWJ_Locker main onApplicationStart before 2026-06-28 at 09:08:41.011296700  OWJ_Locker main onApplicationStart after 2026-06-28 at 09:08:41.020287800  OWJ_Locker starts - initialization completed 2026-06-28 at 09:08:41.052422300  Firebase init - Step 1: Starting 2026-06-28 at 09:08:41.059725400  Firebase init - Step 2: Platform initialized 2026-06-28 at 09:08:41.065322300  Firebase init - Step 3: Options created: owjpwd-554f1 2026-06-28 at 09:08:41.071462600  Firebase init - Step 4: Calling Firebase.initialize... 2026-06-28 at 09:08:41.078349800  Firebase init - Step 5: - starting with Application() 2026-06-28 at 09:08:47.129975100   owjLoginButton Sign in with the kmauthclicked start 2026-06-28 at 09:08:47.140974400   owjLoginButton start signin loginClicked  clicked end 2026-06-28 at 09:08:47.153493600  start signin loginClicked 2026-06-28 at 09:08:52.393439400  owjLoginButton result: Success(KMAuthUser()) 2026-06-28 at 09:08:52.407440700  owjLoginButton result Exception during sign in: **FirebaseApp with name [DEFAULT] doesn't exist.** 
+  **Post-Mortem & Fix Analysis**:
+  > Your instinct that packaging is stripping something is very likely right, and there are two concrete things to check — plus one reason your own instrumentation isn't showing you the error.  **First, this isn't code in this library.** On JVM, `Firebase.initialize` is a one-line delegation into `firebase-java-sdk`:  ```kotlin // firebase-app/src/androidMain/.../firebase.kt — the JVM target compiles these Android sources public actual fun Firebase.initialize(context: Any?, options: FirebaseOptions): FirebaseApp =     FirebaseApp(com.google.firebase.FirebaseApp.initializeApp(context as Context, options.toAndroid())) ```  So `FirebaseApp with name [DEFAULT] doesn't exist` later is just the downstream symptom: `initializeApp` never completed, so no default app was ever registered. Your log agrees — there's a "Step 5" and no step after it.  **Why your try/catch shows nothing.** This is the thing I'd fix first, because right now you're flying blind. A missing class in a stripped runtime surfac
+  > The "FirebaseApp with name [DEFAULT] doesn't exist" error is a downstream symptom: `Firebase.initialize` failed inside `firebase-java-sdk` in the packaged build, and `catch (e: Exception)` hides the cause because a missing class surfaces as an `Error`. Catch `Throwable` and print the cause chain to see the real failure. With Compose Desktop's jlink/jpackage runtime the usual culprit is missing JDK modules: try `nativeDistributions { includeAllModules = true }`, then narrow it down (e.g. `java.naming`, `java.sql`, `java.management`, `jdk.crypto.ec`, `jdk.unsupported`). If you build a fat jar, merge the `META-INF/services` files. Please reopen with the stack trace if this doesn't resolve it on 3.0.0.  --- _Generated by [Claude Code](https://claude.ai/code)_
+
 - **Issue #833** (2026-09-21): **Crash associated with FirebaseOptions**
   *Symptoms*: version: 2.4.0 platform: iOS  Hi, the app crashes when I try to access the “options” field (Firebase.app.**options**).  ``` Fatal Exception: NSInvalidArgumentException 0  CoreFoundation                 0x11523c __exceptionPreprocess 1  libobjc.A.dylib                0x31224 objc_exception_throw 2  CoreFoundation                 0x1861d4 -[NSObject(NSObject) __retain_OA] 3  CoreFoundation                 0x6352c ___forwarding___ 4  CoreFoundation                 0x6de60 _CF_forwarding_prep_0 5  xxx        0x3881a48 kfun:dev.gitlive.firebase.FirebaseApp#<get-options>(){}dev.gitlive.firebase.FirebaseOptions + 32 (firebase.kt:32) ```  I suppose the cause of this issue is the removal of the field trackingID from FirebaseCore in version 12.0.0: https://github.com/firebase/firebase-ios-sdk/releases/tag/12.0.0 https://github.com/firebase/firebase-ios-sdk/blob/main/FirebaseCore/CHANGELOG.md#firebase-1200  AI _Why Are There No Compilation Errors?_  _Objective-C (and therefore Kotlin/Native interop) does not verify selector existence at compile time. A call like [FIROptions trackingID] uses dynamic message dispatch, so the compiler has no way of knowing whether the method actually exists until it is invoked at runtime. As a result: ✅ Compilation — succeeds without any errors ✅ Application startup — works fine as long as that code path is not executed ❌ Runtime — the app crashes only when setUserId is called, because that's when [FIROptions trackingID] sends a message to a non-existent s
-
-- **Issue #826** (2026-09-21): **TypeError: setUserProperty is not a function on Kotlin/JS target Description**
-  *Symptoms*: ## Description When running `firebase-analytics` on the Kotlin/JS target, calling the common API function `FirebaseAnalytics.setUserProperty(name, value)` throws a runtime `TypeError: setUserProperty is not a function`.  ## Underlying Cause In the `jsMain` actual wrapper for `FirebaseAnalytics`, the library defines an external binding mapping directly to an export named `setUserProperty` in the `"firebase/analytics"` NPM module:  ```kotlin // dev.gitlive.firebase.analytics.externals.analytics.kt @file:JsModule("firebase/analytics") @file:JsNonModule package dev.gitlive.firebase.analytics.externals  public external fun setUserProperty(app: FirebaseAnalytics, name: String, value: String) ```  However, the official Firebase JS SDK (v9/v10 modular API) **does not export a function named `setUserProperty`** (singular) under `"firebase/analytics"`. Instead, the official JS SDK only exports **`setUserProperties`** (plural) which takes an analytics instance and a properties object:  ```javascript import { setUserProperties } from "firebase/analytics"; setUserProperties(analytics, { favorite_food: "apples" }); ```  Because of this, the imported JS function resolves to `undefined` at runtime, causing any invocation of `setUserProperty(...)` in Kotlin/JS common code to crash.  ## Environment Details *   **Library Group/Artifact**: `dev.gitlive:firebase-analytics` / `dev.gitlive:firebase-analytics-js` *   **Library Version**: `2.4.0` *   **Kotlin Compiler Version**: `2.3.21` (Kotlin/JS) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -930,563 +933,482 @@ public actual class FirebaseAnalytics private constructor(internal actual val na
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `decc09bb` (2026-12-08)
-**Commit Message**: Add the Kotlin Multiplatform port of the Notes sample and run it on every platform (#974)
+### Incident Patch 1: `163088f4` (2026-12-23)
+**Commit Message**: 3.0.x fixes: restore the MutableData transaction API, fix Apple auth listeners (#978), missing properties (#971), NSDecimalNumber and analytics Longs (#979)
 
-samples/notes-kmp is samples/notes-android ported as its KMP comments describe: the Firebase code moves into a shared module with Android, JVM, JS, Wasm and iOS targets over the published 3.0.0 artifacts, and the Android app depends on it. The flow the app performs is a common test with per-platform initialisation, plus an on-device test that drives the activity. The Sample Notes KMP workflow runs it on a Gradle managed Android emulator, an iOS simulator, headless Chrome for JS and Wasm, and the JVM, against the repository's Firebase emulators, on pull requests that touch the sample and by hand.
+* Read NSDecimalNumber as a number and send analytics numbers as CFNumbers on Apple
 
-**File**: `.github/actions/sample_emulators/action.yml` (added, +35/-0)
+Ports two 2.x fixes to the 3.0 code:
+
+- NSDecimalNumber (#917): the iOS SDK can return a number the server sent
+  with many digits as an NSDecimalNumber, which Kotlin/Native does not map to a
+  Kotlin number, so decoding it failed. The format's Apple platformLeaf and the
+  dev.gitlive decoders now read one from its decimal text, as a Long when
+  whole and a Double otherwise.
+- Long analytics parameters (#911): a Kotlin number reaches FIRAnalytics as
+  Kotlin/Native's own NSNumber subclass, and a Long parameter passed that way
+  is dropped. The parameter dictionary is now written through CoreFoundation,
+  so its numbers are CFNumbers and its booleans kCFBooleanTrue/False, nested
+  items included.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01Kfhzm5ED3yLusvRv5ZGhWx
+
+* Restore the MutableData transaction API, lock the Apple auth listeners, and fail on missing properties
+
+- Restore DatabaseRef
+
+**File**: `firebase-analytics/src/androidSdkCompatTest/kotlin/dev/gitlive/firebase/analytics/AndroidSdkSourceCompatTest.kt` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,35 @@
-+name: 'Sample emulators'
-+description: 'Sets up the JDK, Node and Gradle, and starts the Firebase emulators the Notes sample talks to'
-+
-+runs:
-+  using: "composite"
-+  steps:
-+    - name: Set up JDK
-+      uses: actions/setup-java@v6
-+      with:
-+        distribution: 'temurin'
-+        java-version: '21'
-+    - name: Set up Node.js
-+      uses: actions/setup-node@v6
-+      with:
-+        node-version: '24'
-+    - name: Gradle cache
-+      uses: gradle/actions/setup-gradle@v4
-+    - name: Firebase emulator cache
-+      uses: actions/cache@v5
-+      with:
-+        path: ~/.cache/firebase/emulators
-+        key: firebase-emulators-${{ runner.os }}-${{ hashFiles('test/firebase.json') }}
-+        restore-keys: |
-+          firebase-emulators-${{ runner.os }}-
-+    - name: Install Firebase tools
-+      shell: bash
-+      run: npm install -g firebase-tools wait-on
-+    - name: Install the test functions
-+      shell: bash
-+      run: npm install --prefix test/functions
-+    - name: Start the Firebase emulators
-+      shell: bash
-+      run: |
-+        firebase emulators:start --config=./test/firebase.json --project fir-kotlin-sdk --only auth,firestore,storage,functions > emulators.log 2>&1 &
-+        wait-on -t 180000 tcp:127.0.0.1:9099 tcp:127.0.0.1:8080 tcp:127.0.0.1:9199 tcp:127.0.0.1:5001
+@@ -15,6 +15,7 @@ import com.google.firebase.analytics.analytics
+ import com.google.firebase.analytics.logEvent
+ import com.google.firebase.analytics.setConsent
+ import com.google.firebase.FirebaseApp
++import com.google.firebase.FirebaseException
+ import com.google.firebase.initialize
+ import dev.gitlive.firebase.UnsupportedOnJs
+ import dev.gitlive.firebase.apps
+@@ -23,6 +24,7 @@ import kotlin.test.BeforeTest
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertFalse
++import kotlin.test.assertIs
+ import kotlin.test.assertNull
+ import kotlin.test.assertTrue
+ 
+@@ -92,7 +94,9 @@ class AndroidSdkSourceCompatTest {
+             analyticsStorage = FirebaseAnalytics.ConsentStatus.GRANTED
+             adPersonalization = FirebaseAnalytics.ConsentStatus.DENIED
+         }
+-        analytics.getSessionId().await()
++        // A session ID needs the analytics service running: the iOS SDK reports "Analytics uninitialized" in a test bundle
++        // set up with placeholder options, which reaches Kotlin as a FirebaseException, as on Android
++        runCatching { analytics.getSessionId().await() }.exceptionOrNull()?.let { assertIs<FirebaseException>(it, it.toString()) }
+         analytics.resetAnalyticsData()
+     }
+ 
 ```
 
-**File**: `.github/workflows/sample_notes_kmp.yml` (added, +113/-0)
+**File**: `firebase-analytics/src/appleMain/kotlin/dev/gitlive/firebase/analytics/internal/Native.apple.kt` (modified, +95/-1)
 ```diff
-@@ -0,0 +1,113 @@
-+# Runs the ported Firebase Notes sample (samples/notes-kmp) against the Firebase emulators on every platform the shared
-+# module targets: the Android app and shared flow on a Gradle managed emulator, the shared flow on an iOS simulator, in
-+# headless Chrome for JS and Wasm, and on the JVM. It runs on pull requests that touch the sample, and by hand.
-+name: Sample Notes KMP
-+
-+on:
-+  workflow_dispatch:
-+  pull_request:
-+    paths:
-+      - 'samples/notes-kmp/**'
-+      - '.github/workflows/sample_notes_kmp.yml'
-+      - '.github/actions/sample_emulators/**'
-+
-+concurrency:
-+  group: sample-notes-kmp-${{ github.head_ref || github.ref }}
-+  cancel-in-progress: true
-+
-+jobs:
-+  android:
-+    name: Android emulator
-+    runs-on: ubuntu-latest
-+    steps:
-+      - uses: actions/checkout@v7
-+      - name: Enable KVM group perms
-+        run: |
-+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-+          sudo udevadm control --reload-rules
-+          sudo udevadm trigger --name-match=kvm
-+      - uses: ./.github/actions/sample_emulators
-+      - name: Accept Android SDK licenses
-+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-+      - name: Run the shared flow and the app on the emulator
-+        working-directory: samples/notes-kmp
-+        run: >
-+          ./gradlew :shared:gradleManagedDeviceDebugAndroidTest :app:gradleManagedDeviceDebugAndroidTest
-+          --continue --no-parallel --max-workers=1
-+          -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
-+          -Pandroid.experimental.testOptions.managedDevices.emulator.showKernelLogging=true
-+      - uses: actions/upload-artifact@v4
-+        if: always()
-+        with:
-+          name: android-reports
-+          path: |
-+            samples/notes-kmp/**/build/reports/androidTests/
-+            samples/notes-kmp/**/build/outputs/androidTest-results/
-+          if-no-files-found: ignore
-+
-+  ios:
-+    name: iOS simulator
-+    runs-on: macos-latest
-+    steps:
-+      - uses: actions/checkout@v7
-+      - uses: maxim-lobanov/setup-xcode@v1
-+        with:
-+          xcode-version: '26.4.1'
-+      - name: Boot an iOS simulator
-+        run: |
-+          set -euo pipefail
-+          udid=$(xcrun simctl list devices available -j | python3 -c "
-+          import json, sys
-+          devices = json.load(sys.stdin)['devices']
-+          for runtime, entries in devices.items():
-+              if 'iOS' in runtime and entries:
-+                  print(entries[0]['udid']); break
-+          else:
-+              sys.exit('No available iOS simulator')
-+          ")
-+          xcrun simctl boot "$udid"
-+          xcrun simctl bootstatus "$udid" -b
-+      - uses: ./.github/actions/sample_emulators
-+      - name: Run the shared flow on the simulator
-+        working-directory: samples/notes-kmp
-+        run: ./gradlew :shared:iosSimulatorArm64Test
-+      - uses: actions/upload-artifact@v4
-+        if: always()
-+        with:
-+          name: ios-reports
-+          path: samples/notes-kmp/shared/build/reports/tests/iosSimulatorArm64Test/
-+          if-no-files-found: ignore
-+
-+  web:
-+    name: Headless Chrome (JS and Wasm)
-+    runs-on: ubuntu-latest
-+    steps:
-+      - uses: actions/checkout@v7
-+      - uses: ./.github/actions/sample_emulators
-+      - name: Run the shared flow in the browser
-+        working-directory: samples/notes-kmp
-+        run: ./gradlew :shared:jsBrowserTest :shared:wasmJsBrowserTest --continue
-+      - uses: actions/upload-artifact@v4
-+        if: always()
-+        with:
-+          name: web-reports
-+          path: |
-+            samples/notes-kmp/shared/build/reports/tests/jsBrowserTest/
-+            samples/notes-kmp/shared/build/reports/tests/wasmJsBrowserTest/
-+          if-no-files-found: ignore
-+
-+  jvm:
-+    name: JVM
-+    runs-on: ubuntu-latest
-+    steps:
-+      - uses: actions/checkout@v7
-+      - uses: ./.github/actions/sample_emulators
-+      - name: Run the shared flow on the JVM
-+        working-directory: samples/notes-kmp
-+        run: ./gradlew :shared:jvmTest
-+      - uses: actions/upload-artifact@v4
-+        if: always()
-+        with:
-+          name: jvm-reports
-+          path: samples/notes-kmp/shared/build/reports/tests/jvmTest/
-+          if-no-files-found: ignore
-```
-
-**File**: `samples/notes-kmp/README.md` (added, +69/-0)
-```diff
-@@ -0,0 +1,69 @@
-+# Firebase Notes: an Android app ready to be ported to Kotlin Multiplatform
-+
-+A small notes app written against the [Firebase Android SDK](https://firebase.google.com/docs/android/setup), the
-+starting point of a demonstration of porting a Firebase Android app to Kotlin Multiplatform with the
-+[Firebase Kotlin SDK](../../README.md). It uses ten Firebase products the way an Android app does, and every line that
-+has to change in the port carries a `// KMP:` comment saying what it becomes. The [migration guide](../../documentation/migrate-from-android.md)
-+explains the rules behind those comments.
-+
-+The app signs in anonymously, keeps the user's notes in Cloud Firestore, uploads each note's text to Cloud Storage,
-+calls a Cloud Function, reads its limits from Remote Config, and reports events, failures, traces, the installation id
-+and the messaging token through Analytics, Crashlytics, Performance Monitoring, Installations and Cloud Messaging.
-+
-+## Running it
-+
-+The app is configured in code (`NotesFirebase`) against the Firebase emulators, so it needs no `google-services.json`.
-+Start the emulators from the repository's `test` directory, whose `firebase.json` declares them and whose `functions`
-+hold the `echo` function the app calls, and run the app on an Android emulator, which reaches them on `10.0.2.2`:
-+
-+```
-+cd ../../test && npm --prefix functions install && npx firebase-tools emulators:start --project fir-kotlin-sdk
-+./gradlew :app:installDebug
-+```
-+
-+Set `NotesFirebase.EMULATOR_HOST` to `null` to use a real project instead; the options then need your own project's values.
-+
-+## How the code is laid out for the port
-+
-+The sources are already split the way the Kotlin Multiplatform project will be:
-+
-+| Directory | Today | After the port |
-+| --- | --- | --- |
-+| `app/src/main/kotlin/dev/gitlive/notes/shared/` | the Firebase code, with no Android UI in it | `shared/src/commonMain/kotlin/dev/gitlive/notes/shared/`, compiled for Android, iOS, JS, Wasm and the JVM |
-+| `app/src/main/kotlin/dev/gitlive/notes/shared/platform/` | the Firebase code only Android can have | `shared/src/androidMain/…/platform/`, with `expect` declarations in `commonMain` where common code calls it |
-+| `app/src/main/kotlin/dev/gitlive/notes/` | `NotesApplication` and `MainActivity` | the Android app, unchanged, depending on `:shared` |
-+
-+The build files carry the same comments: the Firebase BoM and `com.google.firebase:firebase-<module>` dependencies of
-+`app/build.gradle.kts` become `dev.gitlive:firebase-<module>` in the shared module's `commonMain`, and the
-+kotlinx.serialization plugin joins the shared module so the model class can be `@Serializable`.
-+
-+## What changes, by kind
-+
-+Most of the Firebase code moves without edits: `FirebaseApp.getApps(context)` and `initializeApp(context, options)`,
-+`useEmulator`, anonymous and email sign-in, the auth state listener, `collection().document().update(field, value)`,
-+`delete()`, `FieldValue.serverTimestamp()`, `orderBy` and `addSnapshotListener(listener)`, `putBytes`, `getBytes` and
-+`getDownloadUrl`, `getHttpsCallable().call(data)`, `setConfigSettingsAsync`, `fetchAndActivate`, `getLong` and
-+`getString`, `logEvent(name, Bundle)` with the `Event` and `Param` constants, `setUserId` and `setUserProperty`,
-+`log`, `setCustomKey` and `recordException`, `newTrace().start()`/`stop()`, `FirebaseInstallations.getId()`,
-+`isAutoInitEnabled`, `getToken()` and `subscribeToTopic`, and `Task.await()` on all of them. Each kind of change the
-+compiler will ask for appears at least once:
-+
-+| Kind of change | Where | What it becomes |
-+| --- | --- | --- |
-+| The dependency | `app/build.gradle.kts` | `api("dev.gitlive:firebase-<module>")` in the shared module's `commonMain`, so the app still sees the Firebase types it uses; the BoM and `kotlinx-coroutines-play-services` go |
-+| A member deprecated with an error because it maps a class by reflection | `NotesRepository.add`, `save` | `addData`, `setData` from `com.google.firebase.serialization` |
-+| A class-taking read that is not declared, as `java.lang.Class` is JVM-only | `NotesRepository.load`, `listen` | the reified `toObject<Note>()`, `toObjects<Note>()` |
-+| The mapping annotations | `Note` | `@Serializable`, kotlinx.serialization's `@SerialName` and `@Transient`, and `@DocumentId`/`@ServerTimestamp` from `com.google.firebase.serialization` |
-+| A member deprecated with an error because it takes or returns a JVM type | `NotesRepository.createdOn`, `NoteAttachments.upload`, `NotesBackend.echo` | `toKotlinInstant()`, `putStream(RawSource)`, `setTimeout(Duration)` |
-+| An Android resource in the API | `NotesSettings.load` | `setDefaultsAsync(Map)` |
-+| `Task<Void>` named in a signature | `NotesRepository.save` | `Task<Nothing?>`; inferred types, as in `rename`, need nothing |
-+| An Android type in the signature, so the member is not declared | `platform/ActivityScopedNotes.kt` | stays in `androidMain` (its read still b
-```
-
-**File**: `samples/notes-kmp/app/build.gradle.kts` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+// The Android app module. Lines marked "KMP:" change when the app is ported: the Firebase dependencies move to the shared
-+// module's commonMain, as the Firebase Kotlin SDK modules of the same names, and this module depends on `:shared`.
-+plugins {
-+    id("com.android.application")
-+    id("org.jetbrains.kotlin.android")
-+    // The Google Services plugin is not applied: Firebase is configured in code (see NotesFirebase), which keeps the
-+    // sample self-contained. An app that applies it keeps doing so here, on the Android app, after the port.
-+}
-+
-+android {
-+    namespace = "dev.gitlive.notes"
-+    compileSdk = 34
-+
-+    defaultConfig {
-+        applicationId = "dev.gitlive.notes"
-+        minSdk = 23
-+        targetSdk = 34
-+        versionCode = 1
-+        versionName = "1.0"
-+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-+    }
-+    testOptions {
-+        animationsDisabled = true
-+        managedDevices.allDevices.create<com.android.build.api.dsl.ManagedVirtualDevice>("gradleManagedDevice") {
-+            device = "Pixel 2"
-+            apiLevel = 33
-+            systemImageSource = "google-atd"
-+            require64Bit = true
-+        }
-+    }
-+
-+    compileOptions {
-+        sourceCompatibility = JavaVersion.VERSION_17
-+        targetCompatibility = JavaVersion.VERSION_17
-+    }
-+}
-+
-+kotlin {
-+    compilerOptions {
-+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-+    }
-+}
-+
-+dependencies {
-+    implementation(project(":shared"))
-+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
-+    androidTestImplementation("androidx.test:runner:1.6.2")
-+    androidTestImplementation("androidx.test:core:1.6.1")
-+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
-+}
-```
-
-**File**: `samples/notes-kmp/app/src/androidTest/kotlin/dev/gitlive/notes/MainActivityTest.kt` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+package dev.gitlive.notes
-+
-+import android.view.View
-+import android.view.ViewGroup
-+import android.widget.Button
-+import android.widget.EditText
-+import android.widget.TextView
-+import androidx.test.core.app.ActivityScenario
-+import androidx.test.ext.junit.runners.AndroidJUnit4
-+import org.junit.Assert.assertTrue
-+import org.junit.Test
-+import org.junit.runner.RunWith
-+import java.util.concurrent.TimeUnit
-+
+@@ -12,7 +12,30 @@ import com.google.android.gms.tasks.TaskCompletionSource
+ import com.google.firebase.FirebaseApp
+ import com.google.firebase.FirebaseException
+ import com.google.firebase.analytics.FirebaseAnalytics
++import kotlinx.cinterop.DoubleVar
++import kotlinx.cinterop.LongVar
++import kotlinx.cinterop.alloc
++import kotlinx.cinterop.memScoped
++import kotlinx.cinterop.ptr
++import kotlinx.cinterop.reinterpret
++import kotlinx.cinterop.value
++import platform.CoreFoundation.CFArrayAppendValue
++import platform.CoreFoundation.CFDictionarySetValue
++import platform.CoreFoundation.CFNumberCreate
++import platform.CoreFoundation.CFRelease
++import platform.CoreFoundation.CFTypeRef
++import platform.CoreFoundation.kCFAllocatorDefault
++import platform.CoreFoundation.kCFBooleanFalse
++import platform.CoreFoundation.kCFBooleanTrue
++import platform.CoreFoundation.kCFNumberFloat64Type
++import platform.CoreFoundation.kCFNumberSInt64Type
++import platform.Foundation.CFBridgingRetain
++import platform.Foundation.NSArray
+ import platform.Foundation.NSError
++import platform.Foundation.NSMutableArray
++import platform.Foundation.NSMutableDictionary
++import platform.Foundation.NSNull
++import platform.Foundation.arrayWithObject
+ 
+ /** Firebase Analytics over `FIRAnalytics`, whose API is static: there is one client per process. */
+ internal actual class NativeAnalytics(val ios: FIRAnalytics.Companion) {
+@@ -53,4 +76,75 @@ private val instance = NativeAnalytics(FIRAnalytics)
+ 
+ internal actual fun nativeAnalytics(app: FirebaseApp?): NativeAnalytics = instance
+ 
+-private fun Map<String, Any?>.toIos(): Map<Any?, Any?> = entries.associate<_, Any?, Any?> { (key, value) -> key to value }
 +/**
-+ * Launches the app on the device against the Firebase emulators (reached on 10.0.2.2), waits for it to sign in, adds a
-+ * note through the UI and waits for the note to come back through the snapshot listener, then calls the backend.
++ * The parameters as the `NSDictionary` `FIRAnalytics` takes, with Foundation's own numbers and booleans in it.
++ *
++ * A Kotlin number handed to the iOS SDK as it is arrives as Kotlin/Native's own `NSNumber` subclass, and Firebase Analytics
++ * drops a `Long` parameter passed that way (#911). Kotlin/Native turns a Foundation number back into a Kotlin one wherever
++ * Kotlin code holds it, so the dictionary is written through the CoreFoundation API, where a number is a `CFNumber` and a
++ * boolean `kCFBooleanTrue`/`kCFBooleanFalse` that Kotlin never sees; the Kotlin view of the dictionary passes the
++ * Foundation object, as it is, to the SDK. Nested maps and lists (the `items` parameter) are written the same way.
 + */
-+@RunWith(AndroidJUnit4::class)
-+class MainActivityTest {
++@Suppress("UNCHECKED_CAST")
++internal fun Map<String, Any?>.toIos(): Map<Any?, Any?> {
++    val dictionary = NSMutableDictionary()
++    withCFRef(dictionary) { cfDictionary ->
++        forEach { (key, value) -> withCFRef(key) { cfKey -> withCFValue(value) { CFDictionarySetValue(cfDictionary.reinterpret(), cfKey, it) } } }
++    }
++    return kotlinView(dictionary) as Map<Any?, Any?>
++}
++
++private fun List<*>.toIos(): List<*> {
++    val array = NSMutableArray()
++    withCFRef(array) { cfArray -> forEach { element -> withCFValue(element) { CFArrayAppendValue(cfArray.reinterpret(), it) } } }
++    return kotlinView(array) as List<*>
++}
++
++/** The Kotlin collection Kotlin/Native gives for a Foundation [collection] it meets as an `id`: a view of it. */
++private fun kotlinView(collection: Any): Any? = NSArray.arrayWithObject(collection)[0]
++
++/** Runs [block] with the Foundation object behind [value] as a retained CoreFoundation reference. */
++private inline fun <T> withCFRef(value: Any, block: (CFTypeRef) -> T): T {
++    val ref = checkNotNull(CFBridgingRetain(value))
++    try {
++        return block(ref)
++    } finally {
++        CFRelease(ref)
++    }
++}
++
++/** Runs [block] with the CoreFoundation reference to store for a parameter value. */
++private inline fun <T> withCFValue(value: Any?, block: (CFTypeRef?) -> T): T = when (value) {
++    is Boolean -> block(if (value) kCFBooleanTrue else kCFBooleanFalse)
++    is Double, is Float -> withCFNumber((value as Number).toDouble(), block)
++    is Long, is Int, is Short, is Byte -> withCFNumber((value as Number).toLong(), block)
++    is Map<*, *> -> withCFRef(value.entries.associate { (key, element) -> key.toString() to element }.toIos(), block)
++    is List<*> -> withCFRef(value.toIos(), block)
++    else -> withCFRef(value ?: NSNull.`null`(), block)
++}
++
++private inline fun <T> withCFNumber(value: Long, block: (CFTypeRef?) -> T): T {
++    val number = memScoped {
++        val bits = alloc<LongVar>()
++        bits.value = value
++        CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt64Type, bits.ptr)
++    }
++    try {
++        return block(number)
++    } finally {
++        number?.let { CFRelease(it) }
++    }
++}
++
++private inline fun <T> withCFNumber(value: Double, block: (CFTypeRef?) -> T): T {
++    val number = memScoped {
++        val bits = alloc<DoubleVar>()
++        bits.value = value
++        CFNumberCreate(kCFAllocatorDefault, kCFNumberFloat64Type, bits.ptr)
++    }
++    try {
++        return block(number)
++    } finally {
++        number?.let { CFRelease(it) }
++    }
++}
+```
+
+**File**: `firebase-analytics/src/appleTest/kotlin/dev/gitlive/firebase/analytics/internal/ParametersTest.kt` (added, +83/-0)
+```diff
+@@ -0,0 +1,83 @@
++/*
++ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
++ */
++
++package dev.gitlive.firebase.analytics.internal
++
++import kotlinx.cinterop.COpaquePointer
++import kotlinx.cinterop.DoubleVar
++import kotlinx.cinterop.LongVar
++import kotlinx.cinterop.alloc
++import kotlinx.cinterop.memScoped
++import kotlinx.cinterop.ptr
++import kotlinx.cinterop.reinterpret
++import kotlinx.cinterop.value
++import platform.CoreFoundation.CFArrayGetValueAtIndex
++import platform.CoreFoundation.CFBooleanGetTypeID
++import platform.CoreFoundation.CFBooleanGetValue
++import platform.CoreFoundation.CFDictionaryGetValue
++import platform.CoreFoundation.CFGetTypeID
++import platform.CoreFoundation.CFNumberGetTypeID
++import platform.CoreFoundation.CFNumberGetValue
++import platform.CoreFoundation.CFRelease
++import platform.CoreFoundation.kCFNumberFloat64Type
++import platform.CoreFoundation.kCFNumberSInt64Type
++import platform.Foundation.CFBridgingRetain
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNotNull
++
++// Firebase Analytics drops a Long parameter that reaches it as Kotlin/Native's NSNumber subclass (#911), so the
++// parameters are written as CoreFoundation numbers; they are read back here through CoreFoundation, where Kotlin/Native
++// does not turn them into Kotlin values.
++class ParametersTest {
 +
 +    @Test
-+    fun signsInAddsANoteAndCallsTheBackend() {
-+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-+            val status = scenario.awaitText("status") { it.startsWith("Signed in as") || it.startsWith("Start-up failed") }
-+            assertTrue("the app signed in: $status", status.startsWith("Signed in as"))
-+
-+            scenario.onActivity { activity ->
-+                activity.view<EditText>().setText("hello from the Android app")
-+                activity.view<Button> { it.text == "Add note" }.performClick()
-+            }
-+            val added = scenario.awaitText("status") { it.startsWith("Added ") || it.startsWith("Adding failed") }
-+            assertTrue("the note was added with its attachment: $added", added.startsWith("Added ") && "note.txt" in added)
-+            val list = scenario.awaitText("list") { "hello from the Android app" in it }
-+            assertTrue("the listener delivered the note with its server timestamp: $list", "saving…" !in list)
-+
-+            scenario.onActivity { activity -> activity.view<Button> { it.text == "Call backend" }.performClick() }
-+            val backend = scenario.awaitText("status") { it.startsWith("Backend") }
-+            assertTrue("the echo function answered: $backend", backend.startsWith("Backend says: "))
++    fun writesNumbersAndBooleansAsCoreFoundationValues() {
++        val parameters = mapOf(
++            "long" to 5_000_000_000L,
++            "int" to 3,
++            "double" to 1.5,
++            "flag" to true,
++            "text" to "value",
++            "items" to listOf(mapOf("quantity" to 7L)),
++        ).toIos()
++        val dictionary = checkNotNull(CFBridgingRetain(parameters))
++        try {
++            assertEquals(5_000_000_000L, longValue(dictionary.value("long")))
++            assertEquals(3L, longValue(dictionary.value("int")))
++            assertEquals(1.5, doubleValue(dictionary.value("double")))
++            val flag = dictionary.value("flag")
++            assertEquals(CFBooleanGetTypeID(), CFGetTypeID(flag))
++            assertEquals(true, CFBooleanGetValue(flag?.reinterpret()))
++            assertEquals("value", parameters["text"])
++            val item = CFArrayGetValueAtIndex(dictionary.value("items")?.reinterpret(), 0)
++            assertEquals(7L, longValue(item?.value("quantity")))
++        } finally {
++            CFRelease(dictionary)
 +        }
 +    }
 +
-+    /** Polls the activity's status or notes text until [predicate] holds, failing the test if two minutes pass first. */
-+    private fun ActivityScenario<MainActivity>.awaitText(which: String, predicate: (String) -> Boolean): String {
-+        val deadline = System.nanoTime() + TimeUnit.MINUTES.toNanos(2)
-+        var last = ""
-+        while (System.nanoTime() < deadline) {
-+            onActivity { activity ->
-+                // The status is the first TextView after the buttons, the notes list the second.
-+                val texts = activity.views<TextView>().filterNot { it is EditText || it is Button }
-+                last = (if (which == "status") texts[0] else texts[1]).text.toString()
-+            }
-+            if (predicate(last)) return last
-+            Thread.sleep(500)
++    private fun COpaquePointer.value(key: String): COpaquePointer? {
++        val cfKey = checkNotNull(CFBridgingRetain(key))
++        try {
++            return assertNotNull(CFDictionaryGetValue(reinterpret(), cfKey), key)
++        } finally {
++            CFRelease(cfKey)
 +        }
-+        throw AssertionError("the $which text did not change as expected within two minutes, last seen: $last")
 +    }
 +
-+    private inline fun <reified V : View> MainActivity.view(noinline matches: (V) -> Boolean = { true }): V = views<V>().first(matches)
++    private fun longValue(number: COpaquePointer?): Long = memScoped {
++        assertEquals(CFNumberGetTypeID(), CFGetTypeID(number))
++        val value = alloc<LongVar>()
++        CFNumberGetValue(number?.reinterpret(), kCFNumberSInt64Type, value.ptr)
++        value.value
++    }
 +
-+    private inline fun <reified V : View> MainActivity.views(): List<V> = descendants(findViewById(android.R.id.content)).filterIsInstance<V>()
-+
-+    private fun descendants(view: View): List<View> =
-+        listOf(view) + if (view is ViewGroup) (0 until view.childCount).flatMap { descendants(view.getChildAt(it)) } else emptyList()
++    private fun doubleValue(number: COpaquePointer?): Double = memScoped {
++        assertEquals(CFNumberGetTypeID(), CFGetTypeID(number))
++        val value = alloc<DoubleVar>()
++        CFNumberGetValue(number?.reinterpret(), kCFNumberFloat64Type, value.ptr)
++        value.value
++    }
 +}
 ```
 
-**File**: `samples/notes-kmp/app/src/main/AndroidManifest.xml` (added, +39/-0)
+**File**: `firebase-app/src/appleMain/kotlin/com/google/firebase/serialization/Platform.apple.kt` (modified, +13/-1)
 ```diff
-@@ -0,0 +1,39 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-+    xmlns:tools="http://schemas.android.com/tools">
+@@ -14,6 +14,7 @@ import platform.CoreFoundation.kCFBooleanFalse
+ import platform.CoreFoundation.kCFBooleanTrue
+ import platform.Foundation.CFBridgingRetain
+ import platform.Foundation.NSArray
++import platform.Foundation.NSDecimalNumber
+ import platform.Foundation.NSMutableArray
+ import platform.Foundation.NSMutableDictionary
+ import platform.Foundation.NSNull
+@@ -31,7 +32,18 @@ import platform.Foundation.arrayWithObject
+ // through [PlainMap.of] is written to the same way. A Boolean that is the whole plain value, with no collection to hold
+ // it, stays a Kotlin Boolean and reaches the SDK as Kotlin/Native's number.
+ 
+-internal actual fun platformLeaf(value: Any): Any? = if (value is NSNull) null else value
++internal actual fun platformLeaf(value: Any): Any? = when (value) {
++    is NSNull -> null
++    is NSDecimalNumber -> value.toKotlinNumber()
++    else -> value
++}
 +
-+    <uses-permission android:name="android.permission.INTERNET" />
-+
-+    <application
-+        android:name=".NotesApplication"
-+        android:label="@string/app_name"
-+        android:usesCleartextTraffic="true">
-+
-+        <activity
-+            android:name=".MainActivity"
-+            android:exported="true">
-+            <intent-filter>
-+                <action android:name="android.intent.action.MAIN" />
-+                <category android:name="android.intent.category.LAUNCHER" />
-+            </intent-filter>
-+        </activity>
-+
-+        <!-- The google_app_id resource that Analytics needs would also let FirebaseInitProvider initialise the default app
-+             from resources, ahead of NotesFirebase and without the emulator setup; the sample initialises in code instead. -->
-+        <provider
-+            android:name="com.google.firebase.provider.FirebaseInitProvider"
-+            android:authorities="${applicationId}.firebaseinitprovider"
-+            tools:node="remove" />
-+
-+        <!-- Android-only: a FirebaseMessagingService is an android.app.Service. KMP: the service stays declared here and
-+             its class moves to shared/src/androidMain (or stays in the app); see NotesMessagingService. -->
-+        <service
-+            android:name=".shared.platform.NotesMessagingService"
-+            android:exported="false">
-+            <intent-filter>
-+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-+            </intent-filter>
-+        </service>
-+    </application>
-+
-+</manifest>
++/**
++ * An `NSDecimalNumber`, which the iOS SDK can return for a number the server sent with many digits, and which Kotlin/Native
++ * does not map to a Kotlin number as it does a plain `NSNumber`: a [Long] for a whole number, as the Android SDK reads one,
++ * otherwise a [Double]. It is read from its decimal text, as `doubleValue` is not correctly rounded.
++ */
++private fun NSDecimalNumber.toKotlinNumber(): Number = stringValue.let { it.toLongOrNull() ?: it.toDouble() }
+ 
+ internal actual fun toPlatformLeaf(value: Any?): Any? = value
+ 
 ```
 
-**File**: `samples/notes-kmp/app/src/main/kotlin/dev/gitlive/notes/MainActivity.kt` (added, +150/-0)
+**File**: `firebase-app/src/appleTest/kotlin/com/google/firebase/serialization/PlatformValuesTest.kt` (modified, +20/-0)
 ```diff
-@@ -0,0 +1,150 @@
-+// The Android UI; stays in the app module after the port and keeps using the shared classes as it does here.
-+package dev.gitlive.notes
+@@ -6,6 +6,7 @@ package com.google.firebase.serialization
+ 
+ import kotlinx.cinterop.BetaInteropApi
+ import kotlinx.serialization.Serializable
++import platform.Foundation.NSDecimalNumber
+ import platform.Foundation.NSJSONSerialization
+ import platform.Foundation.NSNull
+ import platform.Foundation.NSString
+@@ -57,6 +58,25 @@ class PlatformValuesTest {
+         assertEquals("{\"nested\":{\"flags\":[true,null]},\"on\":true}", json(reused))
+     }
+ 
++    // The iOS SDK can return a number the server sent with many digits as an NSDecimalNumber, which Kotlin/Native does
++    // not map to a Kotlin number.
++    @Test
++    fun readsDecimalNumbersAsNumbers() {
++        val stored = mapOf(
++            "int" to NSDecimalNumber("42"),
++            "long" to NSDecimalNumber("9007199254740993"),
++            "double" to NSDecimalNumber("0.029661016538739204"),
++            "float" to NSDecimalNumber("1.5"),
++        )
++        assertEquals(Numbers(42, 9_007_199_254_740_993, 0.029661016538739204, 1.5f), database.decodeFromPlainValue<Numbers>(stored))
++        assertEquals(Numbers(42, 9_007_199_254_740_993, 0.029661016538739204, 1.5f), firestore.decodeFromPlainValue<Numbers>(stored))
++        assertEquals(0.029661016538739204, database.decodeFromPlainValue<Double>(NSDecimalNumber("0.029661016538739204")))
++        assertEquals(
++            mapOf("int" to 42L, "long" to 9_007_199_254_740_993L, "double" to 0.029661016538739204, "float" to 1.5),
++            database.decodeFromPlainValue<Map<String, Any?>>(stored),
++        )
++    }
 +
-+import android.app.Activity
-+import android.os.Bundle
-+import android.text.InputType
-+import android.util.TypedValue
-+import android.widget.Button
-+import android.widget.EditText
-+import android.widget.LinearLayout
-+import android.widget.ScrollView
-+import android.widget.TextView
-+import dev.gitlive.notes.shared.Note
-+import dev.gitlive.notes.shared.NoteAttachments
-+import dev.gitlive.notes.shared.NotesBackend
-+import dev.gitlive.notes.shared.NotesMessaging
-+import dev.gitlive.notes.shared.NotesRepository
-+import dev.gitlive.notes.shared.NotesSession
-+import dev.gitlive.notes.shared.NotesSettings
-+import dev.gitlive.notes.shared.NotesTelemetry
-+import dev.gitlive.notes.shared.platform.listenWhile
-+import kotlinx.coroutines.CoroutineScope
+     @OptIn(BetaInteropApi::class)
+     private fun json(value: Any?): String {
+         val data = NSJSONSerialization.dataWithJSONObject(value!!, SORTED_KEYS, null)!!
+```
+
+**File**: `firebase-auth/src/appleMain/kotlin/com/google/firebase/auth/FirebaseAuth.apple.kt` (modified, +24/-5)
+```diff
+@@ -47,13 +47,17 @@ import kotlinx.cinterop.value
+ import platform.Foundation.NSDate
+ import platform.Foundation.NSError
+ import platform.Foundation.NSString
++import platform.Foundation.NSRecursiveLock
+ import platform.Foundation.NSURL
+ import platform.Foundation.NSURLComponents
+ import platform.Foundation.NSURLQueryItem
+ import platform.Foundation.timeIntervalSince1970
+ 
+ /** @property ios The underlying Firebase iOS SDK object. */
+ public actual class FirebaseAuth internal constructor(public val ios: FIRAuth) {
++    // The instance is shared, and listeners are added and removed from whatever thread a collector runs on (#978), so
++    // the maps are only touched under this lock. It is recursive because a listener may add or remove listeners.
++    private val listenersLock = NSRecursiveLock()
+     private val authStateListeners = mutableMapOf<AuthStateListener, FIRAuthStateDidChangeListenerHandle>()
+     private val idTokenListeners = mutableMapOf<IdTokenListener, FIRIDTokenDidChangeListenerHandle>()
+ 
+@@ -102,19 +106,23 @@ public actual class FirebaseAuth internal constructor(public val ios: FIRAuth) {
+     public actual fun isSignInWithEmailLink(link: String): Boolean = ios.isSignInWithEmailLink(link)
+ 
+     public actual fun addAuthStateListener(listener: AuthStateListener) {
+-        authStateListeners.getOrPut(listener) { ios.addAuthStateDidChangeListener { _, _ -> listener.onAuthStateChanged(this) } }
++        listenersLock.withLock {
++            authStateListeners.getOrPut(listener) { ios.addAuthStateDidChangeListener { _, _ -> listener.onAuthStateChanged(this) } }
++        }
+     }
+ 
+     public actual fun removeAuthStateListener(listener: AuthStateListener) {
+-        authStateListeners.remove(listener)?.let { ios.removeAuthStateDidChangeListener(it) }
++        listenersLock.withLock { authStateListeners.remove(listener) }?.let { ios.removeAuthStateDidChangeListener(it) }
+     }
+ 
+     public actual fun addIdTokenListener(listener: IdTokenListener) {
+-        idTokenListeners.getOrPut(listener) { ios.addIDTokenDidChangeListener { _, _ -> listener.onIdTokenChanged(this) } }
++        listenersLock.withLock {
++            idTokenListeners.getOrPut(listener) { ios.addIDTokenDidChangeListener { _, _ -> listener.onIdTokenChanged(this) } }
++        }
+     }
+ 
+     public actual fun removeIdTokenListener(listener: IdTokenListener) {
+-        idTokenListeners.remove(listener)?.let { ios.removeIDTokenDidChangeListener(it) }
++        listenersLock.withLock { idTokenListeners.remove(listener) }?.let { ios.removeIDTokenDidChangeListener(it) }
+     }
+ 
+     public actual fun applyActionCode(code: String): Task<Nothing?> = write(this) { ios.applyActionCode(code, it) }
+@@ -194,14 +202,15 @@ public actual class FirebaseAuth internal constructor(public val ios: FIRAuth) {
+     override fun toString(): String = "FirebaseAuth(app=${app.name})"
+ 
+     public actual companion object {
++        private val instancesLock = NSRecursiveLock()
+         private val instances = mutableMapOf<FIRAuth, FirebaseAuth>()
+ 
+         public actual fun getInstance(): FirebaseAuth = wrap(FIRAuth.auth())
+ 
+         public actual fun getInstance(app: FirebaseApp): FirebaseAuth = wrap(FIRAuth.authWithApp(app.ios as objcnames.classes.FIRApp))
+ 
+         /** The instance of the iOS SDK's [auth]. */
+-        internal fun wrap(auth: FIRAuth): FirebaseAuth = instances.getOrPut(auth) { FirebaseAuth(auth) }
++        internal fun wrap(auth: FIRAuth): FirebaseAuth = instancesLock.withLock { instances.getOrPut(auth) { FirebaseAuth(auth) } }
+     }
+ }
+ 
+@@ -505,3 +514,13 @@ private fun queryItems(url: String): Map<String, String> = NSURLComponents(strin
+     ?.mapNotNull { item -> item.value?.let { item.name to it } }
+     ?.toMap()
+     .orEmpty()
++
++/** Runs [block] holding this lock. */
++private inline fun <T> NSRecursiveLock.withLock(block: () -> T): T {
++    lock()
++    try {
++        return block()
++    } finally {
++        unlock()
++    }
++}
+```
+
+**File**: `firebase-auth/src/appleTest/kotlin/dev/gitlive/firebase/auth/AuthStateListenersTest.kt` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
++/*
++ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
++ */
++
++package dev.gitlive.firebase.auth
++
++import dev.gitlive.firebase.Firebase
++import dev.gitlive.firebase.FirebaseOptions
++import dev.gitlive.firebase.initialize
 +import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.SupervisorJob
-+import kotlinx.coroutines.cancel
-+import kotlinx.coroutines.launch
-+import kotlinx.coroutines.tasks.await
-+import java.text.DateFormat
-+import java.util.Date
++import kotlinx.coroutines.async
++import kotlinx.coroutines.awaitAll
++import kotlinx.coroutines.runBlocking
++import kotlinx.coroutines.withTimeoutOrNull
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.time.Duration.Companion.milliseconds
 +
-+class MainActivity : Activity() {
-+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-+    private val session = NotesSession()
-+    private val repository = NotesRepository()
-+    private val attachments = NoteAttachments()
-+    private val backend = NotesBackend()
-+    private val settings = NotesSettings()
-+    private val messaging = NotesMessaging()
-+    private lateinit var telemetry: NotesTelemetry
++// #978: the Apple FirebaseAuth is shared, and collectors add and remove its listeners from several threads at once.
++// Needs no Firebase project, emulator or network.
++class AuthStateListenersTest {
 +
-+    private lateinit var input: EditText
-+    private lateinit var status: TextView
-+    private lateinit var list: TextView
-+    private var started = false
-+    private var listening = false
++    @Test
++    fun collectAuthStateFromSeveralThreads() = runBlocking {
++        val options = FirebaseOptions(
++            applicationId = "1:123456789012:ios:0123456789abcdef012345",
++            apiKey = "A".repeat(39),
++            projectId = "auth-listeners",
++            gcmSenderId = "123456789012",
++        )
++        val auth = Firebase.auth(Firebase.initialize(context = null, options = options, name = "auth-listeners"))
 +
-+    override fun onCreate(savedInstanceState: Bundle?) {
-+        super.onCreate(savedInstanceState)
-+        telemetry = NotesTelemetry(applicationContext)
-+        setContentView(buildLayout())
-+
-+        scope.launch {
-+            try {
-+                val user = telemetry.traced("sign_in") { session.signIn() }
-+                telemetry.identify(user)
-+                listenIfVisible()
-+                settings.load()
-+                input.hint = "A note of up to ${settings.maxNoteLength} characters"
-+                status.text = "Signed in as ${user.uid.take(8)}, installation ${telemetry.installationId().take(8)}, messaging token ${messaging.token().take(8)}"
-+            } catch (e: Exception) {
-+                telemetry.failed("Start-up failed", e)
-+                status.text = "Start-up failed: ${e.message}"
-+            }
++        var failures = 0
++        repeat(200) {
++            // Eight collectors start together and stop 5 ms later
++            failures += List(8) {
++                async(Dispatchers.Default) {
++                    runCatching {
++                        withTimeoutOrNull(5.milliseconds) { auth.authStateChanged.collect {} }
++                        withTimeoutOrNull(5.milliseconds) { auth.idTokenChanged.collect {} }
++                    }
++                }
++            }.awaitAll().count { it.isFailure }
 +        }
-+    }
-+
-+    override fun onStart() {
-+        super.onStart()
-+        started = true
-+        listenIfVisible()
-+    }
-+
-+    override fun onStop() {
-+        started = false
-+        listening = false // the Activity-scoped listener removes itself when the activity stops
-+        super.onStop()
-+    }
-+
-+    /** Listens to the signed-in user's notes while the activity is visible; on a fresh install the user arrives after onStart. */
-+    private fun listenIfVisible() {
-+        if (!started || listening || session.user == null) return
-+        listening = true
-+        repository.listenWhile(this, ::showNotes) { status.text = "Listening failed: ${it.message}" }
-+    }
-+
-+    override fun onDestroy() {
-+        scope.cancel()
-+        super.onDestroy()
-+    }
-+
-+    private fun addNote() {
-+        val limit = settings.maxNoteLength.toInt().takeIf { it > 0 } ?: Int.MAX_VALUE // 0 until the settings have loaded
-+        val text = input.text.toString().trim().take(limit)
-+        if (text.isEmpty()) return
-+        if (session.user == null) { // the note would land under an anonymous placeholder instead of the user's collection
-+            status.text = "Still signing in, try again in a moment"
-+            return
-+        }
-+        input.text.clear()
-+        scope.launch {
-+            try {
-+                val document = repository.add(text).await()
-+                telemetry.noteAdded(text.length)
-+                val url = attachments.uploadText(document.id, "note.txt", text)
-+                repository.rename(document.id, text).await()
-+                status.text = "Added ${document.id} with attachment $url"
-+            } catch (e: Exception) {
-+                telemetry.failed("Adding a note failed", e)
-+                status.text = "Adding failed: ${e.message}"
-+            }
-+        }
-+    }
-+
-+    private fun callBackend() {
-+        scope.launch {
-+            try {
-+                status.text = "Backend says: ${backend.echo(settings.greeting)}"
-+            } catch (e: Exception) {
-+                telemetry.failed("Calling the backend failed", e)
-+                status.text = "Backend call failed: ${e.message}"
-+            }
-+        }
-+    }
-+
-+    private fun showNotes(notes: List<Note>) {
-+        val format = DateFormat.getDateTimeInstance()
-+        list.text = notes.joinToString("\n\n") 
-```
-
-**File**: `samples/notes-kmp/app/src/main/kotlin/dev/gitlive/notes/NotesApplication.kt` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+// The Android app; stays in the app module after the port.
-+package dev.gitlive.notes
-+
-+import android.app.Application
-+import dev.gitlive.notes.shared.NotesFirebase
-+import dev.gitlive.notes.shared.NotesMessaging
-+
-+class NotesApplication : Application() {
-+
-+    override fun onCreate() {
-+        super.onCreate()
-+        // KMP: unchanged; the iOS, JS and wasmJs apps call NotesFirebase.ensureInitialized(Context()) from their entry points.
-+        NotesFirebase.ensureInitialized(this)
-+        NotesMessaging().enable()
++        assertEquals(0, failures)
 +    }
 +}
+```
+
+**File**: `firebase-common-internal/src/androidMain/kotlin/dev/gitlive/firebase/internal/_decoders.kt` (modified, +2/-0)
+```diff
+@@ -41,3 +41,5 @@ private fun FirebaseDecoderImpl.decodeAsMap(isNestedPolymorphic: Boolean): Compo
+         }
+     }
+ }
++
++internal actual fun platformNumber(value: Any?): Any? = value
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #984** (2026-12-25): 3.1: stop shipping the Firestore pipeline stand-ins' internals (#982), link FirebaseAnalyticsCore on Apple (#980) (@nbransby)
+- **PR #979** (2026-12-23): 3.0.x fixes: restore the MutableData transaction API, fix Apple auth listeners (#978), missing properties (#971), NSDecimalNumber and analytics Longs (@nbransby)
 - **PR #977** (2026-12-07): Merge v3.0.0 into master (@nbransby)
 - **PR #976** (2026-12-07): Release 3.0.0 (@nbransby)
 - **PR #975** (2026-12-07): Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS import (@nbransby)
 - **PR #974** (2026-12-08): Add the Kotlin Multiplatform port of the Notes sample and run it on every platform (@nbransby)
-- **PR #970** (2026-11-29): Release 3.0.0-rc1 (@nbransby)
-- **PR #969** (2026-11-29): Check that every available Android SDK member is visible to common code (@nbransby)
 
 ---
 
@@ -1506,62 +1428,32 @@ samples/notes-kmp is samples/notes-android ported as its KMP comments describe: 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add the Kotlin Multiplatform port of the Notes sample and run it on every platfo
+## X. 3.0.x fixes: restore the MutableData transaction API, fix Apple auth listeners, 
 
 **RULE**:
-When implementing operations in `.github/actions/sample_emulators/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitLiveApp/firebase-kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `firebase-analytics/src/androidSdkCompatTest/kotlin/dev/gitlive/firebase/analytics/AndroidSdkSourceCompatTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitLiveApp/firebase-kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `decc09bb`: Add the Kotlin Multiplatform port of the Notes sample and run it on every platform. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `163088f4`: 3.0.x fixes: restore the MutableData transaction API, fix Apple auth listeners, missing properties, NSDecimalNumber and analytics Longs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/sample_emulators/action.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `firebase-analytics/src/androidSdkCompatTest/kotlin/dev/gitlive/firebase/analytics/AndroidSdkSourceCompatTest.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-name: 'Sample emulators'
-description: 'Sets up the JDK, Node and Gradle, and starts the Firebase emulators the Notes sample talks to'
-
-runs:
-  using: "composite"
-  steps:
-    - name: Set up JDK
-      uses: actions/setup-java@v6
-      with:
-        distribution: 'temurin'
-        java-version: '21'
-    - name: Set up Node.js
-      uses: actions/setup-node@v6
-      with:
-        node-version: '24'
-    - name: Gradle cache
-      uses: gradle/actions/setup-gradle@v4
-    - name: Firebase emulator cache
-      uses: actions/cache@v5
-      with:
-        path: ~/.cache/firebase/emulators
-        key: firebase-emulators-${{ runner.os }}-${{ hashFiles('test/firebase.json') }}
-        restore-keys: |
-          firebase-emulators-${{ runner.os }}-
-    - name: Install Firebase tools
-      shell: bash
-      run: npm install -g firebase-tools wait-on
-    - name: Install the test functions
-      shell: bash
-      run: npm install --prefix test/functions
-    - name: Start the Firebase emulators
-      shell: bash
-      run: |
-        firebase emulators:start --config=./test/firebase.json --project fir-kotlin-sdk --only auth,firestore,storage,functions > emulators.log 2>&1 &
-        wait-on -t 180000 
+import com.google.firebase.FirebaseException
+import kotlin.test.assertIs
+        // A session ID needs the analytics service running: the iOS SDK reports "Analytics uninitialized" in a test bundle
+        // set up with placeholder options, which reaches Kotlin as a FirebaseException, as on Android
+        runCatching { analytics.getSessionId().await() }.exceptionOrNull()?.let { assertIs<FirebaseException>(it, it.toString()) }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        analytics.getSessionId().await()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `decc09bb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `163088f4` are properly handled with clean fallback behavior.

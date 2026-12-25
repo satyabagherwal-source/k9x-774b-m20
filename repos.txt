@@ -6222,3 +6222,7 @@ https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF
 https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop
 # [AI-AGENTS] flyhero/antumi (1118 score) - 多Agent工作台，额度看得见、用完不断档、多个Agent相互协作，多任务并行开发。| Multi-agent workbench for Claude Cod
 https://github.com/flyhero/antumi
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-25T11:16:08.421Z] ---
+# [HUGGINGFACE-AI-MODELS] neuphonic/neutts-mini-1 (4400 score) - Verified Hugging Face Model: neuphonic/neutts-mini-1 (240 likes, 3506 downloads)
+https://huggingface.co/neuphonic/neutts-mini-1
