@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "a85179f4",
+    "sourceVersion": "48ca7da7",
     "license": "Apache-2.0",
-    "contentHash": "9caa94a971b2a09768d876a3b60da63652707994649f1e027467a219df48c51c",
-    "lastHarvestedAt": "2026-12-23T18:17:40.048Z",
+    "contentHash": "2e598d6724370558f1a7843a39370c8849b93e63dfc2bd967b288a1bb9afa71f",
+    "lastHarvestedAt": "2026-12-25T16:58:47.207Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "a385a685",
+    "sourceVersion": "3380ff94",
     "license": "Apache-2.0",
-    "contentHash": "a01dae17b546cd979cd4fc0fd53cb183f6d34bc389d46f06f297229442466b38",
-    "lastHarvestedAt": "2026-12-24T07:31:12.592Z",
+    "contentHash": "8261536c7b65dbc40c7e2e52324d8cfea3fe30950a28cdf946cd1a0aa8dad565",
+    "lastHarvestedAt": "2026-12-25T16:58:54.289Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {

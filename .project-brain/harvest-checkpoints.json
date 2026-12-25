@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T16:34:55.446Z",
+  "last_updated": "2026-12-25T16:58:54.467Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3516,14 +3516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-automattic-harper",
-      "content_hash": "9caa94a971b2a09768d876a3b60da63652707994649f1e027467a219df48c51c",
-      "verified_at": "2026-12-23T18:17:40.061Z",
+      "content_hash": "2e598d6724370558f1a7843a39370c8849b93e63dfc2bd967b288a1bb9afa71f",
+      "verified_at": "2026-12-25T16:58:47.219Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T18:17:40.061Z"
+      "last_updated": "2026-12-25T16:58:47.219Z"
     },
     "sudheerj/reactjs-interview-questions": {
       "repository": "sudheerj/reactjs-interview-questions",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "a01dae17b546cd979cd4fc0fd53cb183f6d34bc389d46f06f297229442466b38",
-      "verified_at": "2026-12-24T07:31:12.601Z",
+      "content_hash": "8261536c7b65dbc40c7e2e52324d8cfea3fe30950a28cdf946cd1a0aa8dad565",
+      "verified_at": "2026-12-25T16:58:54.466Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T07:31:12.601Z"
+      "last_updated": "2026-12-25T16:58:54.466Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",

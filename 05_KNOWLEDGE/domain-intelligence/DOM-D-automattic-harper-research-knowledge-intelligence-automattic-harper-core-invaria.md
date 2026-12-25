@@ -4,24 +4,24 @@
 {
   "source_repository": "Automattic/harper",
   "source_url": "https://github.com/Automattic/harper",
-  "source_version": "a85179f4",
+  "source_version": "48ca7da7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T18:17:40.579Z",
+  "timestamp": "2026-12-25T16:58:47.760Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-automattic-harper",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Automattic/harper](https://github.com/Automattic/harper) (Revision: `a85179f4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T18:17:40.579Z`  
+> **Provenance**: Harvested from [Automattic/harper](https://github.com/Automattic/harper) (Revision: `48ca7da7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T16:58:47.760Z`  
 > **Learning ID**: `learn-github-automattic-harper`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Automattic/harper:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T18:17:37.274Z  
+> **Harvest Timestamp**: 2026-12-25T16:58:45.688Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18588 stars
+- **Stars / Engagement**: 18616 stars
 
 ---
 
@@ -1422,13 +1422,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5326** (2026-12-24): **False positive: "This'll" Gets Flagged**
+  *Symptoms*: ## What got flagged? This'll  ## Why is this incorrect? This was such a common one it made me doubt myself, but luckily I'm at least as sane as these two dictionaries. [Wiktionary](https://en.wiktionary.org/wiki/this%27ll) [Dictionary.com](https://www.dictionary.com/browse/thisll?q=this%27ll&_mp_uq=this%27ll)
+
 - **Issue #5296** (2026-12-22): **False positive with `WrongNegative` linter**
   *Symptoms*: <img width="492" height="273" alt="image" src="https://github.com/user-attachments/assets/1705638a-a2aa-4452-b578-9ee488d0318b" />
-
-- **Issue #5261** (2026-12-19): **False positive with `ToTwoToo` lint**
-  *Symptoms*: ## What got flagged?  Once dutch oven is hot enough, add short ribs and increase heat to medium.  ## Why is this incorrect?  Harper suggests: "Use `too` here to mean ‘also’ or an excessive degree."  However, "increase heat too medium" is incorrect and the original sentence should have been accepted. 
-  **Post-Mortem & Fix Analysis**:
-  > Confirmed. Thank you.  <img width="677" height="255" alt="image" src="https://github.com/user-attachments/assets/a786141f-e103-4ae1-b375-294889e7ea89" />
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1445,68 +1443,87 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a85179f4` (2026-12-23)
-**Commit Message**: Skip desktop builds for VS Code publishing workflow changes (#5215)
+### Incident Patch 1: `7e1560bc` (2026-12-24)
+**Commit Message**: fix: appease Clippy for Rust 1.101.0 (#5348)
 
-* Skip desktop builds for VS Code publishing workflow changes
+* fix: appease Clippy for Rust 1.101.0
 
-* Use CI Toolkit 8.4.0
+* fix: one more Clippy lint
 
-**File**: `.buildkite/pipeline.yml` (modified, +2/-0)
+**File**: `harper-core/src/document.rs` (modified, +0/-1)
 ```diff
-@@ -10,6 +10,7 @@ env:
- steps:
-   - label: ":mac: Build, sign, notarize harper-desktop for macOS"
-     key: build-desktop
-+    skip: "$SKIP_DESKTOP"
-     command: .buildkite/commands/build-desktop.sh
-     plugins: [$CI_TOOLKIT_PLUGIN, $NVM_PLUGIN]
-     artifact_paths:
-@@ -24,6 +25,7 @@ steps:
+@@ -327,7 +327,6 @@ impl Document {
+         }
  
-   - label: ":windows: Build and sign harper-desktop for Windows"
-     key: build-desktop-windows
-+    skip: "$SKIP_DESKTOP"
-     agents:
-       queue: windows
-     command: powershell -NoProfile -File .buildkite/commands/build-desktop-windows.ps1
+         self.tokens
+-            .as_slice()
+             .split(|t| !(is_np_member(t) || t.kind.is_whitespace()))
+             .filter_map(|s| {
+                 let s = trim(s);
 ```
 
-**File**: `.buildkite/shared-pipeline-vars` (modified, +14/-1)
+**File**: `harper-core/src/linting/single_be.rs` (modified, +3/-6)
 ```diff
-@@ -4,9 +4,22 @@
- # to set up some variables that will be interpolated in the `.yml` pipeline before uploading it.
+@@ -107,12 +107,9 @@ impl ExprLinter for SingleBe {
+         }
  
- XCODE_VERSION=$(cat .xcode-version)
--CI_TOOLKIT_PLUGIN_VERSION="7.1.1"
-+CI_TOOLKIT_PLUGIN_VERSION="8.4.0"
- NVM_PLUGIN_VERSION="0.6.0"
+         let progressive_like = |tok: &Token| {
+-            be_forms(tok).map_or_else(
+-                || false,
+-                |forms| {
+-                    forms.intersects(VerbFormFlags::PROGRESSIVE | VerbFormFlags::PAST_PARTICIPLE)
+-                },
+-            )
++            be_forms(tok).is_some_and(|forms| {
++                forms.intersects(VerbFormFlags::PROGRESSIVE | VerbFormFlags::PAST_PARTICIPLE)
++            })
+         };
+         if progressive_like(first) || progressive_like(second) {
+             return None;
+```
+
+---
+
+### Incident Patch 2: `4a9676b0` (2026-12-24)
+**Commit Message**: fix: add "this'll" to dictionary (#5335)
+
+**File**: `harper-core/dictionary.dict` (modified, +1/-0)
+```diff
+@@ -49582,6 +49582,7 @@ thirtieth/JN0g
+ thirtieths/N9
+ thirty/~NSgH
+ this/~IDM
++this'll/k
+ thistle/~NgS
+ thistledown/Ng
+ thither/J
+```
+
+**File**: `harper-core/src/linting/spell_check.rs` (modified, +7/-0)
+```diff
+@@ -651,6 +651,13 @@ mod tests {
+         );
+     }
  
- export IMAGE_ID="xcode-$XCODE_VERSION"
- export CI_TOOLKIT_PLUGIN="automattic/a8c-ci-toolkit#$CI_TOOLKIT_PLUGIN_VERSION"
- export NVM_PLUGIN="automattic/nvm#$NVM_PLUGIN_VERSION"
++    #[test]
++    fn issue_5326_allows_this_ll() {
++        assert_no_lints("I think this'll work.", test_linter());
++        assert_no_lints("This'll be fun.", test_linter());
++        assert_no_lints("This’ll be fun.", test_linter());
++    }
 +
-+# Decide on the upload agent. An empty diff or a failed comparison runs the jobs.
-+SKIP_DESKTOP=''
-+case "${BUILDKITE_PULL_REQUEST:-false}" in
-+  ''|*[!0-9]*) ;;
-+  *)
-+    if [ "${BUILDKITE_SOURCE:-}" = webhook ] && [ -z "${BUILDKITE_TAG:-}" ] &&
-+       pr_changed_files --all-match '.github/workflows/vscode_plugin.yml'; then
-+      SKIP_DESKTOP='Only the VS Code publishing workflow changed'
-+    fi
-+    ;;
-+esac
-+export SKIP_DESKTOP
+     #[test]
+     fn flag_prepone_in_non_indian_english() {
+         assert_lint_count("We had to prepone the meeting", test_linter(), 1);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5353** (2026-12-25): feat: out of the woodworks/wood work → out of the woodwork (@hippietrail)
+- **PR #5351** (2026-12-25): feat: in record speed→at record speed (@hippietrail)
+- **PR #5348** (2026-12-24): fix: appease Clippy for Rust 1.101.0 (@hippietrail)
+- **PR #5336** (2026-12-24): feature: ISBN number → ISBN / International Standard Book Number (@hippietrail)
+- **PR #5335** (2026-12-24): fix: add "this'll" to dictionary (@Soham-Rao)
 - **PR #5321** (2026-12-22): Feat/desktop apple mail (@elijah-potter)
-- **PR #5319** (2026-12-22): fix: remove forgotten debug printf from `LookingForwardTo` (@hippietrail)
-- **PR #5316** (2026-12-22): fix(core): don't flag `uni` as a wrong negative (@NINJA981)
-- **PR #5312** (2026-12-21): refactor: move iteration out of `ExprLinter::preceded_by_word()` (@hippietrail)
-- **PR #5275** (2026-12-18): feat: two fold→twofold (@hippietrail)
-- **PR #5272** (2026-12-19): fix(core): stop flagging "to medium" as "too" (@azharpratama)
 
 ---
 
@@ -1520,38 +1537,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Skip desktop builds for VS Code publishing workflow changes
-
-**RULE**:
-When implementing operations in `.buildkite/pipeline.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `a85179f4`: Skip desktop builds for VS Code publishing workflow changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.buildkite/pipeline.yml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-    skip: "$SKIP_DESKTOP"
-    skip: "$SKIP_DESKTOP"
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a85179f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

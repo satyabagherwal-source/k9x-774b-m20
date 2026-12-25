@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T16:34:55.441Z",
-  "total_cycles_completed": 20500,
-  "total_learnings_persisted": 20500,
+  "last_updated": "2026-12-25T16:58:54.462Z",
+  "total_cycles_completed": 20502,
+  "total_learnings_persisted": 20502,
   "total_rules_promoted": 17238,
   "history": [
-    {
-      "timestamp": "2026-12-24T18:16:20.612Z",
-      "repository": "bee-san/Ciphey",
-      "learningId": "learn-github-bee-san-ciphey",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T18:32:17.810Z",
-      "repository": "google/gemma-4-31B-it",
-      "learningId": "learn-huggingface-google-gemma-4-31b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T18:49:23.136Z",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -1403,6 +1389,20 @@
       "repository": "iii-hq/iii",
       "learningId": "learn-github-iii-hq-iii",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T16:58:47.216Z",
+      "repository": "Automattic/harper",
+      "learningId": "learn-github-automattic-harper",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T16:58:54.462Z",
+      "repository": "clastix/kamaji",
+      "learningId": "learn-github-clastix-kamaji",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

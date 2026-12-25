@@ -21848,3 +21848,6 @@
 | `CYCLE-20261225-CMHQ` | `2026-12-25T15:57:54.782Z` | `LLPhant/LLPhant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15936` | Yes (`4ffab0e4...`) |
 | `CYCLE-20261225-DUBG` | `2026-12-25T15:58:51.580Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`078d9954...`) |
 | `CYCLE-20261225-O7YA` | `2026-12-25T16:34:55.426Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15937` | Yes (`958dcbfa...`) |
+| `CYCLE-20261225-IWPP` | `2026-12-25T16:58:47.197Z` | `Automattic/harper` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/automattic-harper-learnings.md` | Yes (`2e598d67...`) |
+| `CYCLE-20261225-J26I` | `2026-12-25T16:58:54.282Z` | `clastix/kamaji` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/clastix-kamaji-learnings.md` | Yes (`8261536c...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T16:59:39.689Z` | `automattic-harper` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FFC8E21A` [Domain D] | Yes (`dd2617fc...`) |

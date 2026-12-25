@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T16:35:00.175Z",
-    "lastVerified": "2026-12-25T16:35:00.175Z",
+    "lastChecked": "2026-12-25T16:58:58.806Z",
+    "lastVerified": "2026-12-25T16:58:58.806Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-25T06:04:55.932Z",
-    "lastVerified": "2026-12-25T06:04:55.932Z",
+    "lastChecked": "2026-12-25T16:58:50.351Z",
+    "lastVerified": "2026-12-25T16:58:50.351Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -131,9 +131,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-25T15:05:15.789Z",
+    "lastChecked": "2026-12-25T16:58:55.509Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-25T15:05:15.789Z"
+    "lastVerified": "2026-12-25T16:58:55.509Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -681,14 +681,14 @@
     "officialUrl": "https://github.com/Automattic/harper",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T18:17:37.274Z",
-    "lastVerified": "2026-12-23T18:17:37.274Z",
+    "lastChecked": "2026-12-25T16:58:45.688Z",
+    "lastVerified": "2026-12-25T16:58:45.688Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-automattic-harper",
-    "contentHash": "9caa94a971b2a09768d876a3b60da63652707994649f1e027467a219df48c51c",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "2e598d6724370558f1a7843a39370c8849b93e63dfc2bd967b288a1bb9afa71f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3580,9 +3580,9 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-24T05:03:44.643Z",
+    "lastChecked": "2026-12-25T16:58:52.714Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-24T05:03:44.643Z"
+    "lastVerified": "2026-12-25T16:58:52.714Z"
   },
   "pemistahl-grex": {
     "name": "grex",
@@ -4117,13 +4117,13 @@
     "officialUrl": "https://github.com/clastix/kamaji",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T07:31:10.462Z",
-    "lastVerified": "2026-12-24T07:31:10.462Z",
+    "lastChecked": "2026-12-25T16:58:53.000Z",
+    "lastVerified": "2026-12-25T16:58:53.000Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "a01dae17b546cd979cd4fc0fd53cb183f6d34bc389d46f06f297229442466b38",
-    "promotedRulesCount": 1,
+    "contentHash": "8261536c7b65dbc40c7e2e52324d8cfea3fe30950a28cdf946cd1a0aa8dad565",
+    "promotedRulesCount": 0,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -9318,5 +9318,19 @@
     "lastChecked": "2026-12-25T16:33:45.159Z",
     "revisionIdentifier": "2209b0fd",
     "lastVerified": "2026-12-25T16:33:45.159Z"
+  },
+  "lokoe-mehdi-scouter": {
+    "name": "scouter",
+    "officialUrl": "https://github.com/lokoe-mehdi/scouter",
+    "lastChecked": "2026-12-25T16:58:42.526Z",
+    "revisionIdentifier": "e8edc3c5",
+    "lastVerified": "2026-12-25T16:58:42.526Z"
+  },
+  "buresdv-cork": {
+    "name": "Cork",
+    "officialUrl": "https://github.com/buresdv/Cork",
+    "lastChecked": "2026-12-25T16:58:45.041Z",
+    "revisionIdentifier": "a67a3e2a",
+    "lastVerified": "2026-12-25T16:58:45.041Z"
   }
 }

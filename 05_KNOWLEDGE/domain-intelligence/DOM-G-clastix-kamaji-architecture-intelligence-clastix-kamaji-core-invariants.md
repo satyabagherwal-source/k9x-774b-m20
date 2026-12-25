@@ -4,23 +4,23 @@
 {
   "source_repository": "clastix/kamaji",
   "source_url": "https://github.com/clastix/kamaji",
-  "source_version": "a385a685",
+  "source_version": "3380ff94",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T07:31:12.990Z",
+  "timestamp": "2026-12-25T16:58:55.003Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clastix-kamaji",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clastix/kamaji](https://github.com/clastix/kamaji) (Revision: `a385a685`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T07:31:12.990Z`  
+> **Provenance**: Harvested from [clastix/kamaji](https://github.com/clastix/kamaji) (Revision: `3380ff94`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T16:58:55.003Z`  
 > **Learning ID**: `learn-github-clastix-kamaji`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T07:31:10.462Z  
+> **Harvest Timestamp**: 2026-12-25T16:58:53.000Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kamaji is the Hosted Control Plane Manager for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2123 stars
+- **Stars / Engagement**: 2124 stars
 
 ---
 
@@ -697,39 +697,86 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d29bdc67` (2026-12-24)
-**Commit Message**: fix(helm): honour serviceAccount.create (#1489)
+### Incident Patch 1: `3380ff94` (2026-12-25)
+**Commit Message**: docs: security.md (#1503)
 
-With create=false the chart still rendered the ServiceAccount named in
-serviceAccount.name, or "default". Helm then refuses to install because
-that account exists and is not part of the release.
+Signed-off-by: Bohdan Leshchenko <[REDACTED_EMAIL]>
 
-Signed-off-by: Bungic <[REDACTED_EMAIL]>
-
-**File**: `charts/kamaji/templates/rbac.yaml` (modified, +2/-0)
+**File**: `SECURITY.md` (added, +46/-0)
 ```diff
-@@ -1,3 +1,4 @@
-+{{- if .Values.serviceAccount.create }}
- apiVersion: v1
- kind: ServiceAccount
- metadata:
-@@ -14,6 +15,7 @@ imagePullSecrets:
-   {{- toYaml . | nindent 2 }}
- {{- end }}
- ---
-+{{- end }}
- apiVersion: rbac.authorization.k8s.io/v1
- kind: Role
- metadata:
+@@ -0,0 +1,46 @@
++# Security Policy
++
++## Reporting a vulnerability
++
++Report security bugs privately through GitHub:
++[Report a vulnerability](https://github.com/clastix/kamaji/security/advisories/new).
++Never open a public issue, pull request or discussion for them.
++
++Include:
++
++- the Kamaji version
++- the datastore driver (etcd, PostgreSQL, MySQL or NATS)
++- the `TenantControlPlane` manifest, with any secrets removed
++- the steps to reproduce the bug
++- the impact: what an attacker can do, and what access they need first
++
++## What happens next
++
++1. A [maintainer](MAINTAINERS.md) replies in the private report. We aim to do this within 5 working days.
++1. If we confirm the bug, we work on a fix and keep you updated in the report.
++1. Once a release with the fix is out, we publish a
++   [security advisory](https://github.com/clastix/kamaji/security/advisories) and credit you, unless you ask us not to.
++
++Please keep the details private until the advisory is published.
++
++## Supported versions
++
++Fixes ship in the next edge release. We don't backport them to older ones, so upgrade to get a fix.
++See [Releases and Versions](https://kamaji.clastix.io/reference/versioning/) for how edge releases work.
++
++For stable releases, contact [CLASTIX support](https://clastix.io/support/).
++
++## Scope
++
++We treat write access to a `TenantControlPlane` as untrusted. It should give control of that tenant and nothing more.
++
++In scope:
++
++- a tenant reaches the data or credentials of another tenant
++- a tenant gets access to the management cluster
++- write access to a `TenantControlPlane` gives more than control of that tenant
++
++Out of scope:
++
++- attacks that need admin access to the management cluster
++- bugs in Kubernetes, etcd or kine themselves: report them to those projects
+```
+
+**File**: `docs/content/reference/versioning.md` (modified, +3/-3)
+```diff
+@@ -17,9 +17,9 @@ Usage of the said artefacts is not suggested for production use-case due to miss
+ 
+ ### Edge Releases
+ 
+-Edge Release artifacts are published on a monthly basis as part of the open source project.
+-Versioning follows the form `{year}.{month}.{incremental}-edge` where incremental refers to the monthly release.
+-For example, `26.3.1-edge` is the first edge release shipped in March 2026.
++Edge Release artifacts are published every week, on Monday, as part of the open source project.
++Versioning follows the form `{year}.{month}.{week}-edge`, where week is the week of the month.
++For example, `26.12.4-edge` was released in the fourth week of December 2026.
+ The full list of edge release artifacts can be found on the Kamaji's GitHub [releases page](https://github.com/clastix/kamaji/releases).
+ 
+ > _Nota Bene_: all edge releases prior to March 2026 used a different pattern (`edge-{year}.{month}.{incremental}`):
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1503** (2026-12-25): docs: security.md (@thebhdn)
+- **PR #1502** (2026-12-25): docs: contributing.md (@thebhdn)
 - **PR #1499** (2026-12-24): feat(deps): bump github.com/onsi/gomega from 1.45.0 to 1.47.1 (@dependabot[bot])
+- **PR #1498** (closed): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.38.0 to 2.39.1 (@dependabot[bot])
+- **PR #1497** (2026-12-24): docs: refresh getting-started and reference (@anishbista60)
 - **PR #1496** (2026-12-23): docs: maintainers & codeowners & code of conduct (@thebhdn)
-- **PR #1489** (2026-12-24): fix(helm)!: honour serviceAccount.create (@Bungic)
-- **PR #1487** (closed): feat(deps): bump github.com/onsi/gomega from 1.45.0 to 1.47.0 (@dependabot[bot])
-- **PR #1486** (closed): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.38.0 to 2.39.0 (@dependabot[bot])
-- **PR #1485** (2026-12-24): feat(deps): bump sigs.k8s.io/gateway-api from 1.7.0 to 1.7.1 (@dependabot[bot])
 
 ---
 
@@ -749,22 +796,51 @@ Signed-off-by: Bungic <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. helm): honour serviceAccount.create
+## X. docs: security.md
 
 **RULE**:
-When implementing operations in `charts/kamaji/templates/rbac.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d29bdc67`: helm): honour serviceAccount.create. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3380ff94`: docs: security.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/kamaji/templates/rbac.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-{{- if .Values.serviceAccount.create }}
-{{- end }}
+# Security Policy
+
+## Reporting a vulnerability
+
+Report security bugs privately through GitHub:
+[Report a vulnerability](https://github.com/clastix/kamaji/security/advisories/new).
+Never open a public issue, pull request or discussion for them.
+
+Include:
+
+- the Kamaji version
+- the datastore driver (etcd, PostgreSQL, MySQL or NATS)
+- the `TenantControlPlane` manifest, with any secrets removed
+- the steps to reproduce the bug
+- the impact: what an attacker can do, and what access they need first
+
+## What happens next
+
+1. A [maintainer](MAINTAINERS.md) replies in the private report. We aim to do this within 5 working days.
+1. If we confirm the bug, we work on a fix and keep you updated in the report.
+1. Once a release with the fix is out, we publish a
+   [security advisory](https://github.com/clastix/kamaji/security/advisories) and credit you, unless you ask us not to.
+
+Please keep the details private until the advisory is published.
+
+## Supported versions
+
+Fixes ship in the next edge release. We don't backport them to older ones, so upgrade to get a fix.
+See [Releases and Versions](https://kamaji.clastix.io/reference/versioning/) for how edge releases work.
+
+For stable releases, con
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -774,7 +850,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d29bdc67` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3380ff94` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

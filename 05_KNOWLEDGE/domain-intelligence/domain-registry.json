@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T16:35:07.771Z",
-  "total_records": 4791,
+  "last_updated": "2026-12-25T16:59:49.016Z",
+  "total_records": 4792,
   "domains": {
     "A": {
       "total": 61,
@@ -148,7 +148,7 @@
       ]
     },
     "D": {
-      "total": 1537,
+      "total": 1538,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1686,7 +1686,8 @@
         "DOM-D-8BD82FC5",
         "domain_intelligence-research-knowledge-intelligence-neuphonic-neutts-mini-1-core-invariants",
         "DOM-D-74A027B7",
-        "domain_intelligence-research-knowledge-intelligence-hf-neuphonic-neutts-mini-1-learnings-core-invari"
+        "domain_intelligence-research-knowledge-intelligence-hf-neuphonic-neutts-mini-1-learnings-core-invari",
+        "DOM-D-FFC8E21A"
       ]
     },
     "E": {
@@ -25713,8 +25714,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "704d828775c7a99622519f9da5688ea007b6a0cd16509a80a833cc8efcede1d8",
-      "created_at": "2026-12-24T07:31:13.375Z"
+      "content_hash": "f137ecf72f469f14ce18b8d7ea097978493c45198f430b1b15d0b882766dd8b6",
+      "created_at": "2026-12-25T16:58:55.467Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -25722,8 +25723,8 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-learnings-architecture-intelligence-clastix-kamaji-learnings-core.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "612f52e1469177a3552b98a9e21c4208c9b6fe8c71567da9491eb03fd4efc013",
-      "created_at": "2026-12-24T07:31:20.147Z"
+      "content_hash": "c26e8b915f10ccb079fc16c9e50e61f05b21d5d8ed00a0c443255600d5b44e7a",
+      "created_at": "2026-12-25T16:59:44.233Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -25962,8 +25963,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "85f69702c489725a2a7139e8d6956922fb4e03836328444c7e3b3a505dda2211",
-      "created_at": "2026-12-25T16:35:07.771Z"
+      "content_hash": "4689103b91e86b6cc7db64d13dda024c9985714ba91b42ed211cb1ac009fce9d",
+      "created_at": "2026-12-25T16:59:49.016Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -33656,8 +33657,8 @@
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "repository": "Automattic/harper",
-      "content_hash": "53c96430d49c412048891da358517863067256315d23528768e654f952a023ef",
-      "created_at": "2026-12-23T18:17:41.101Z"
+      "content_hash": "6f2f8d9898cd1a7bf75ebcbf072d8fed6b8eb0fda137d10d9866b2ce08a68fd1",
+      "created_at": "2026-12-25T16:58:47.761Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -33674,8 +33675,8 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-learnings-research-knowledge-intelligence-automattic-harper-le.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "cbde4c926a437963e2c117042617919bc8b331852171a37a62dbe130f475b481",
-      "created_at": "2026-12-23T18:18:34.709Z"
+      "content_hash": "ee54d86453696f1856f15a80e02be3a5e8391983d9be83423860b3ab3c9cc037",
+      "created_at": "2026-12-25T16:59:41.127Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -87151,6 +87152,48 @@
       "repository": "lapce-lapce-learnings",
       "content_hash": "ad89221c814a47af0c4803e0a6d4d899f3ad5d0e1175eda30d4c5bfd0f9a2d61",
       "created_at": "2026-12-25T15:29:11.521Z"
+    },
+    "DOM-D-FFC8E21A": {
+      "record_id": "DOM-D-FFC8E21A",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Automattic/harper",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  \n> **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  \n> **Source Version**: `48ca7da7`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-s",
+      "content_hash": "dd2617fc1b1be5ed56e6a0e2c5fbe4e5f1f1bda8e72b6b4c6d9da1543ba9cc23",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  \n> **Source**: github ([https://github.com/Automatt -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  \n> **Source**: github ([https://github.com/Automatt",
+      "provenance": {
+        "source_uri": "project://automattic-harper/automattic-harper-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T16:58:59.084Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (automattic-harper)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of automattic-harper"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T16:59:39.596Z"
     }
   }
 }

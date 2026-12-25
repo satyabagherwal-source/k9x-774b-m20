@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T16:35:08.544Z",
+  "last_updated": "2026-12-25T16:59:49.842Z",
   "total_verified_learnings": 9411,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40961,
+  "total_items": 40963,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c441ead3194f21e722eb43b22be38266f0bde840b9e4297b854e8dc9b5a15ba",
+      "content_hash": "6c67556ead90aa3aba8219ab3329e380852663c18a942c33c830e2d6332250b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T16:35:08.187Z"
+      "persisted_at": "2026-12-25T16:59:49.456Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d5d03cabeaf165ffaa030d239bd254ca1329e3f4ddeb9951abc18933ed3fb53",
+      "content_hash": "1b7d7d0c4a01b9a4100cedfc4c4112442d02dc569fec3bacf124dc0e37e2a5a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T16:35:08.544Z"
+      "persisted_at": "2026-12-25T16:59:49.842Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -253285,8 +253285,8 @@
       "slug": "automattic-harper",
       "platform": "github",
       "source_url": "https://github.com/Automattic/harper",
-      "source_version": "a85179f4",
-      "content_hash": "9caa94a971b2a09768d876a3b60da63652707994649f1e027467a219df48c51c",
+      "source_version": "48ca7da7",
+      "content_hash": "2e598d6724370558f1a7843a39370c8849b93e63dfc2bd967b288a1bb9afa71f",
       "dossier_path": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "promoted_rules": [
@@ -253416,7 +253416,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T18:17:39.454Z",
+      "verified_at": "2026-12-25T16:58:46.604Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273859,8 +273859,8 @@
       "slug": "clastix-kamaji",
       "platform": "github",
       "source_url": "https://github.com/clastix/kamaji",
-      "source_version": "a385a685",
-      "content_hash": "a01dae17b546cd979cd4fc0fd53cb183f6d34bc389d46f06f297229442466b38",
+      "source_version": "3380ff94",
+      "content_hash": "8261536c7b65dbc40c7e2e52324d8cfea3fe30950a28cdf946cd1a0aa8dad565",
       "dossier_path": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "promoted_rules": [
@@ -273950,7 +273950,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T07:31:12.121Z",
+      "verified_at": "2026-12-25T16:58:53.728Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273992,10 +273992,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "repository": "clastix/kamaji",
-      "source_version": "a385a685",
-      "content_hash": "704d828775c7a99622519f9da5688ea007b6a0cd16509a80a833cc8efcede1d8",
+      "source_version": "3380ff94",
+      "content_hash": "f137ecf72f469f14ce18b8d7ea097978493c45198f430b1b15d0b882766dd8b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T07:31:13.375Z"
+      "persisted_at": "2026-12-25T16:58:55.467Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji",
@@ -274004,10 +274004,10 @@
       "relative_path": "08_VERIFICATION/clastix-kamaji-verification-protocol-empirical-defect-shield-for-clastix-kamaji.md",
       "title": "Verification Protocol: Empirical Defect Shield for clastix/kamaji",
       "repository": "clastix/kamaji",
-      "source_version": "a385a685",
-      "content_hash": "b739f5e6089d4b15831e933a9bcde331619c939abe23c8b6825459e7960ab597",
+      "source_version": "3380ff94",
+      "content_hash": "e77e10ec87c438607261d4e9e96b1bb3a6846e91dc21e09e16698b63ca525ea2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T07:31:13.718Z"
+      "persisted_at": "2026-12-25T16:58:55.920Z"
     },
     "candidate_directive-datastore-exclusive-etcd-datastore": {
       "item_id": "candidate_directive-datastore-exclusive-etcd-datastore",
@@ -274029,9 +274029,9 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "612f52e1469177a3552b98a9e21c4208c9b6fe8c71567da9491eb03fd4efc013",
+      "content_hash": "c26e8b915f10ccb079fc16c9e50e61f05b21d5d8ed00a0c443255600d5b44e7a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T07:31:20.147Z"
+      "persisted_at": "2026-12-25T16:59:44.233Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings",
@@ -274041,9 +274041,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clastix-kamaji-learnings",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "76b06ada6d64a0718fcb8cd4d9e3b192482313abe4bf0dd76e9494bf22661782",
+      "content_hash": "d8b74e7887c99d657c8d99814d3430091f1b8b26d816fdd6c77f52d84e65da52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T07:31:20.472Z"
+      "persisted_at": "2026-12-25T16:59:44.670Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -275399,9 +275399,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "85f69702c489725a2a7139e8d6956922fb4e03836328444c7e3b3a505dda2211",
+      "content_hash": "4689103b91e86b6cc7db64d13dda024c9985714ba91b42ed211cb1ac009fce9d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T16:35:07.771Z"
+      "persisted_at": "2026-12-25T16:59:49.016Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -314380,10 +314380,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "repository": "Automattic/harper",
-      "source_version": "a85179f4",
-      "content_hash": "53c96430d49c412048891da358517863067256315d23528768e654f952a023ef",
+      "source_version": "48ca7da7",
+      "content_hash": "6f2f8d9898cd1a7bf75ebcbf072d8fed6b8eb0fda137d10d9866b2ce08a68fd1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T18:17:41.101Z"
+      "persisted_at": "2026-12-25T16:58:47.761Z"
     },
     "rule-9203": {
       "learning_id": "rule-9203",
@@ -314443,9 +314443,9 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbde4c926a437963e2c117042617919bc8b331852171a37a62dbe130f475b481",
+      "content_hash": "ee54d86453696f1856f15a80e02be3a5e8391983d9be83423860b3ab3c9cc037",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T18:18:34.709Z"
+      "persisted_at": "2026-12-25T16:59:41.127Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -572967,13 +572967,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OH44-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-K80W-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "98e34fa3e6be1111e0ae941d4d4050988e21be7891f5a7735bf8a1e26e5988e7",
+      "content_hash": "7aba48a82b5f59d1fed924644841645d247e6c522cb7257144683d9197fa4029",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T16:35:07.302Z"
+      "persisted_at": "2026-12-25T16:59:48.513Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -576856,6 +576856,30 @@
       "content_hash": "0c58843d4e520351674c07b572f999365b4faad687a642c2ad115534f516bd43",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T16:35:01.490Z"
+    },
+    "candidate_directive-security-md": {
+      "item_id": "candidate_directive-security-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J2QI-security-md.md",
+      "title": "security.md",
+      "repository": "clastix/kamaji",
+      "source_version": "3380ff94",
+      "content_hash": "fe65fd32fa02e6d02023e17b10c0ca53e33966990980291a95a2547b598f6377",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T16:58:55.004Z"
+    },
+    "candidate_directive-docs-security-md": {
+      "item_id": "candidate_directive-docs-security-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K4C2-docs-security-md.md",
+      "title": "docs: security.md",
+      "repository": "clastix-kamaji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed1aab4a67df42c557c615ceaa7d9f763642b529852b597f48fa4092d94d3cae",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T16:59:43.730Z"
     }
   },
   "ai-builder-brain": {
