@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T06:37:57.466Z",
+  "last_updated": "2026-12-25T06:49:21.348Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-25T04:15:55.362Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-25T06:19:28.405Z",
+      "processed_at": "2026-12-25T06:49:18.921Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1303,7 +1303,7 @@
       "staged_for_review": 1
     },
     "matthart1983-netwatch-learnings.md": {
-      "processed_at": "2026-12-12T18:26:07.712Z",
+      "processed_at": "2026-12-25T06:49:16.093Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2908,7 +2908,7 @@
       "staged_for_review": 0
     },
     "hf-tencent-hy-memory-30b-a3b-learnings.md": {
-      "processed_at": "2026-12-20T08:07:19.475Z",
+      "processed_at": "2026-12-25T06:49:18.074Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5313,7 +5313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13650,
+  "total_dossiers_evaluated": 13653,
   "total_canonical_promoted": 1200,
-  "total_staged_for_review": 10059
+  "total_staged_for_review": 10061
 }

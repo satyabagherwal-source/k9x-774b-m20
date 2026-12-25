@@ -21815,3 +21815,5 @@ Every entry in this ledger must capture:
 | `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `c3e38eb6` | Multi-dimensional audit evidence | 2026-12-25T06:37:41.602Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `7762fae0` | Multi-dimensional audit evidence | 2026-12-25T06:37:45.137Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `9a7121aa` | Multi-dimensional audit evidence | 2026-12-25T06:37:49.522Z |
+| `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-25T06:49:04.545Z |
+| `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `28898702` | Multi-dimensional audit evidence | 2026-12-25T06:49:08.734Z |

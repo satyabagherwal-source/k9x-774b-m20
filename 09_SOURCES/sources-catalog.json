@@ -1745,8 +1745,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
     "sourceVersion": "hf-tencent-hy-memory-30b-a3b",
     "license": "Open-Source",
-    "contentHash": "ec4df89cd3d11785ea160ba1975d9b17d00618398da55ef3d1bdf8867aadcf3d",
-    "lastHarvestedAt": "2026-12-20T08:07:03.729Z",
+    "contentHash": "bd8f51814b1ee3202d0e88d1fbf48af58eff1bf0070ce33e97b73a5d7ca49908",
+    "lastHarvestedAt": "2026-12-25T06:49:04.545Z",
     "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b"
   },
   "addy0-com-free-open-technical-seo-crawler": {
@@ -11913,10 +11913,10 @@
     "repository": "matthart1983/netwatch",
     "platform": "github",
     "sourceUrl": "https://github.com/matthart1983/netwatch",
-    "sourceVersion": "98319b96",
+    "sourceVersion": "28898702",
     "license": "MIT",
-    "contentHash": "ebee75536ce660aec044580e2e2319c18d765f270d6c4354c6971723c325eb18",
-    "lastHarvestedAt": "2026-12-12T18:25:54.734Z",
+    "contentHash": "315121f13a1a28afccc2647af0ad828ca90b453b55593200a5f5b71d0bd9f3c7",
+    "lastHarvestedAt": "2026-12-25T06:49:08.734Z",
     "learningId": "learn-github-matthart1983-netwatch"
   },
   "hf-prunaai-p-h3-image-comfy": {

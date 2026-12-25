@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T06:37:49.532Z",
+  "last_updated": "2026-12-25T06:49:08.746Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2751,14 +2751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
-      "content_hash": "ec4df89cd3d11785ea160ba1975d9b17d00618398da55ef3d1bdf8867aadcf3d",
-      "verified_at": "2026-12-20T08:07:03.864Z",
+      "content_hash": "bd8f51814b1ee3202d0e88d1fbf48af58eff1bf0070ce33e97b73a5d7ca49908",
+      "verified_at": "2026-12-25T06:49:04.553Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T08:07:03.864Z"
+      "last_updated": "2026-12-25T06:49:04.553Z"
     },
     "Addy0-com/free-open-technical-SEO-crawler": {
       "repository": "Addy0-com/free-open-technical-SEO-crawler",
@@ -17931,14 +17931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matthart1983-netwatch",
-      "content_hash": "ebee75536ce660aec044580e2e2319c18d765f270d6c4354c6971723c325eb18",
-      "verified_at": "2026-12-12T18:25:54.745Z",
+      "content_hash": "315121f13a1a28afccc2647af0ad828ca90b453b55593200a5f5b71d0bd9f3c7",
+      "verified_at": "2026-12-25T06:49:08.746Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T18:25:54.745Z"
+      "last_updated": "2026-12-25T06:49:08.746Z"
     },
     "PrunaAI/P-H3-Image-Comfy": {
       "repository": "PrunaAI/P-H3-Image-Comfy",

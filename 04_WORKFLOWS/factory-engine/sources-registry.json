@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T05:47:51.363Z",
+    "lastChecked": "2026-12-25T06:49:15.860Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T05:47:51.363Z"
+    "lastVerified": "2026-12-25T06:49:15.860Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T06:37:53.348Z",
-    "lastVerified": "2026-12-25T06:37:53.348Z",
+    "lastChecked": "2026-12-25T06:49:15.867Z",
+    "lastVerified": "2026-12-25T06:49:15.867Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -328,8 +328,8 @@
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T23:55:03.888Z",
-    "lastVerified": "2026-12-24T23:55:03.888Z",
+    "lastChecked": "2026-12-25T06:49:11.013Z",
+    "lastVerified": "2026-12-25T06:49:11.013Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -2042,9 +2042,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-12-23T22:54:24.438Z",
+    "lastChecked": "2026-12-25T06:49:13.382Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-12-23T22:54:24.438Z"
+    "lastVerified": "2026-12-25T06:49:13.382Z"
   },
   "flox-flox": {
     "name": "flox/flox",
@@ -2722,9 +2722,9 @@
   "taubyte-tau": {
     "name": "tau",
     "officialUrl": "https://github.com/taubyte/tau",
-    "lastChecked": "2026-12-24T01:38:04.484Z",
+    "lastChecked": "2026-12-25T06:49:08.377Z",
     "revisionIdentifier": "59816f6f",
-    "lastVerified": "2026-12-24T01:38:04.484Z"
+    "lastVerified": "2026-12-25T06:49:08.377Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -8482,5 +8482,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "matthart1983-netwatch": {
+    "name": "matthart1983/netwatch",
+    "officialUrl": "https://github.com/matthart1983/netwatch",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T06:49:07.074Z",
+    "lastVerified": "2026-12-25T06:49:07.074Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-matthart1983-netwatch",
+    "contentHash": "315121f13a1a28afccc2647af0ad828ca90b453b55593200a5f5b71d0bd9f3c7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-tencent-hy-memory-30b-a3b": {
+    "name": "tencent/Hy-Memory-30B-A3B",
+    "officialUrl": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T06:49:03.619Z",
+    "lastVerified": "2026-12-25T06:49:03.619Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+    "contentHash": "bd8f51814b1ee3202d0e88d1fbf48af58eff1bf0070ce33e97b73a5d7ca49908",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nalexn-clean-architecture-swiftui": {
+    "name": "clean-architecture-swiftui",
+    "officialUrl": "https://github.com/nalexn/clean-architecture-swiftui",
+    "lastChecked": "2026-12-25T06:49:06.035Z",
+    "revisionIdentifier": "9eca97b8",
+    "lastVerified": "2026-12-25T06:49:06.035Z"
   }
 }

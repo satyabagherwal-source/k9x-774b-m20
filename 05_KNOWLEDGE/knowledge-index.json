@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T06:37:57.202Z",
+  "last_updated": "2026-12-25T06:49:21.026Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40782,
+  "total_items": 40784,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f44d322e653e401f942f409dd2cd9cc85b22c96546253b953672ccd692077d65",
+      "content_hash": "f934c12898ad2d9d2c150133342abe93da4525fe5da0a4ae15bbe1b9c5238fec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T06:19:30.663Z"
+      "persisted_at": "2026-12-25T06:49:20.706Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a5fd82e61c39b5f9761c1a4de63267399e2dd7f0f2673a9527f7652232665eb",
+      "content_hash": "c10dc0ed298a753ac06d0b2ae22088531a4769a38a16ebc78f05afee825cc9ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T06:19:31.091Z"
+      "persisted_at": "2026-12-25T06:49:21.026Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -235505,8 +235505,8 @@
       "slug": "matthart1983-netwatch",
       "platform": "github",
       "source_url": "https://github.com/matthart1983/netwatch",
-      "source_version": "98319b96",
-      "content_hash": "ebee75536ce660aec044580e2e2319c18d765f270d6c4354c6971723c325eb18",
+      "source_version": "28898702",
+      "content_hash": "315121f13a1a28afccc2647af0ad828ca90b453b55593200a5f5b71d0bd9f3c7",
       "dossier_path": "07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
       "promoted_rules": [
@@ -235549,6 +235549,11 @@
           "number": 12513,
           "title": "build(deps): bump the actions group with 3 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15873,
+          "title": "Build the pulse record cleanly on macOS and Windows",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235556,7 +235561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T18:25:54.188Z",
+      "verified_at": "2026-12-25T06:49:08.249Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235598,10 +235603,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "repository": "matthart1983/netwatch",
-      "source_version": "98319b96",
-      "content_hash": "22a767276d544ac264636333b75eee26573065ba80cbd6a76db71ddcd5e6c963",
+      "source_version": "28898702",
+      "content_hash": "54951daa16774bfe7ed628a45f40416145066fdde9247835516b50db465f5af4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T18:25:55.596Z"
+      "persisted_at": "2026-12-25T06:49:09.509Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-autonomous-specialist-persona",
@@ -235610,10 +235615,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/matthart1983-netwatch-agent-contract-matthart1983-netwatch-autonomous-specialist.md",
       "title": "Agent Contract: matthart1983/netwatch Autonomous Specialist Persona",
       "repository": "matthart1983/netwatch",
-      "source_version": "98319b96",
-      "content_hash": "a7efd95903b32b34d040bcd1dc257b32380e68770950f339c89c3c7ca8de8c11",
+      "source_version": "28898702",
+      "content_hash": "b8f277675bfdce760bdf6369a8add8a6d046b637434dfb3a9a07e714129232e3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T18:25:56.056Z"
+      "persisted_at": "2026-12-25T06:49:09.770Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch",
@@ -235622,10 +235627,10 @@
       "relative_path": "08_VERIFICATION/matthart1983-netwatch-verification-protocol-empirical-defect-shield-for-matthart.md",
       "title": "Verification Protocol: Empirical Defect Shield for matthart1983/netwatch",
       "repository": "matthart1983/netwatch",
-      "source_version": "98319b96",
-      "content_hash": "ef433f4cee6ea402422c764a28f8b4b68b0c78799b785da60f4aa1895c551491",
+      "source_version": "28898702",
+      "content_hash": "bca1c6e6d5cda4845603c00544e06cbe0f71f2a1f9d87d8bb7c5f3ebb6eb6d33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T18:25:56.507Z"
+      "persisted_at": "2026-12-25T06:49:10.098Z"
     },
     "learn-github-kgateway-dev-kgateway": {
       "learning_id": "learn-github-kgateway-dev-kgateway",
@@ -236110,9 +236115,9 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "4903ff993394f4381649b3486a74cfddc3019e88036bff6dbb2ad32f302dbbed",
+      "content_hash": "56de6612c77b3b02ff7375c9780212f9e4c02441dc63f96cade5557cbc7c31f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T18:26:10.792Z"
+      "persisted_at": "2026-12-25T06:49:17.138Z"
     },
     "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-matthart1983-netwatch-learnings-autonomous-specialist-persona",
@@ -236122,9 +236127,9 @@
       "title": "Agent Contract: matthart1983-netwatch-learnings Autonomous Specialist Persona",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "dcd3579fc38888d57d3d1f7d4e49c0c2bc2475986d9808e7b60dac0b609975a0",
+      "content_hash": "c403a7d9f6dd69f8936a766b9c337e3001b63ac022b3b0a70421a709b3f2fc54",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T18:26:11.218Z"
+      "persisted_at": "2026-12-25T06:49:17.493Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matthart1983-netwatch-learning",
@@ -236134,9 +236139,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matthart1983-netwatch-learnings",
       "repository": "matthart1983-netwatch-learnings",
       "source_version": "HEAD",
-      "content_hash": "a03fad6d03b3749e23d9ed1c3704d8f9c6b3be03612aa087c90ec2e68efdad1b",
+      "content_hash": "f5b7178ace60ccf998c060d55da32f4dda92b8ec8189deacfda79f51c7a6787f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T18:26:11.577Z"
+      "persisted_at": "2026-12-25T06:49:17.812Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnin",
@@ -262974,7 +262979,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
       "source_version": "hf-tencent-hy-memory-30b-a3b",
-      "content_hash": "ec4df89cd3d11785ea160ba1975d9b17d00618398da55ef3d1bdf8867aadcf3d",
+      "content_hash": "bd8f51814b1ee3202d0e88d1fbf48af58eff1bf0070ce33e97b73a5d7ca49908",
       "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md",
       "promoted_rules": [
@@ -263004,7 +263009,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T08:07:03.246Z",
+      "verified_at": "2026-12-25T06:49:04.154Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263021,9 +263026,9 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
       "repository": "tencent/Hy-Memory-30B-A3B",
       "source_version": "hf-tencent-hy-memory-30b-a3b",
-      "content_hash": "227979991a60c4161f33167751db30e7683619e887c2ec35f18a58cfe146379d",
+      "content_hash": "359fdd0d1d9cbc9fc150d913da4900ff261140529f34b68049682718e77ec9c9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T17:13:41.923Z"
+      "persisted_at": "2026-12-25T06:49:04.935Z"
     },
     "rule-8585": {
       "learning_id": "rule-8585",
@@ -263059,9 +263064,9 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
       "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6a68c2383f97cfd65aa2ad587831e9de2af07f8852f555c6c62a87b883591b6",
+      "content_hash": "f5bfcdbab68b4578fb94812fdc51ab9d1f867229bcc7ae1e4b45a5b97473542b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T17:14:03.512Z"
+      "persisted_at": "2026-12-25T06:49:18.566Z"
     },
     "learn-github-clementtsang-bottom": {
       "learning_id": "learn-github-clementtsang-bottom",
@@ -275254,9 +275259,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6780b9c1e2469c69f1b9b4af7f4618b71f175987346493c68ca40f121694683",
+      "content_hash": "c5e6b4c6b13b2fa570ac414963db0974fbfa2621f532b863d2b24c4a243c6d1b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T06:19:30.218Z"
+      "persisted_at": "2026-12-25T06:49:20.313Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -572696,13 +572701,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ORVG-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-R58N-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed64ccd670b123c907331a024fec663b80e7979e3d314cb9ed6ee777ef309249",
+      "content_hash": "841635738ac48c3616b8f4e445b0f8a614731fbfad2d4a0f20c727c5a349012c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T06:19:29.693Z"
+      "persisted_at": "2026-12-25T06:49:19.944Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -574207,6 +574212,32 @@
       "content_hash": "0762b2ba56eb59d0459abfae5b441d2cb844219316c00dc01fa0e160912b32b7",
       "domain_letter": "H",
       "persisted_at": "2026-12-25T06:37:56.547Z"
+    },
+    "rule-15873": {
+      "learning_id": "rule-15873",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15873,
+      "title": "Build the pulse record cleanly on macOS and Windows",
+      "source_url": "https://github.com/matthart1983/netwatch",
+      "source_version": "28898702",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T06:49:08.249Z"
+    },
+    "candidate_directive-build-the-pulse-record-cleanly-on-macos-and-windows": {
+      "item_id": "candidate_directive-build-the-pulse-record-cleanly-on-macos-and-windows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R2QP-build-the-pulse-record-cleanly-on-macos-and-windows.md",
+      "title": "Build the pulse record cleanly on macOS and Windows",
+      "repository": "matthart1983-netwatch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "231959f91f5b8b33d953a5a63888e3bb3a4ce9c019484ddb272329d860a61e60",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T06:49:16.707Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T06:37:56.898Z",
+  "last_updated": "2026-12-25T06:49:20.313Z",
   "total_records": 4761,
   "domains": {
     "A": {
@@ -16808,8 +16808,8 @@
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "repository": "matthart1983/netwatch",
-      "content_hash": "22a767276d544ac264636333b75eee26573065ba80cbd6a76db71ddcd5e6c963",
-      "created_at": "2026-12-12T18:25:55.596Z"
+      "content_hash": "54951daa16774bfe7ed628a45f40416145066fdde9247835516b50db465f5af4",
+      "created_at": "2026-12-25T06:49:09.509Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -16877,8 +16877,8 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-learnings-architecture-intelligence-matthart1983-netwatch-.md",
       "repository": "matthart1983-netwatch-learnings",
-      "content_hash": "4903ff993394f4381649b3486a74cfddc3019e88036bff6dbb2ad32f302dbbed",
-      "created_at": "2026-12-12T18:26:10.792Z"
+      "content_hash": "56de6612c77b3b02ff7375c9780212f9e4c02441dc63f96cade5557cbc7c31f4",
+      "created_at": "2026-12-25T06:49:17.138Z"
     },
     "DOM-D-4E8F92EB": {
       "record_id": "DOM-D-4E8F92EB",
@@ -22857,8 +22857,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-memory-30b-a3b-research-knowledge-intelligence-tencent-hy-memory-3.md",
       "repository": "tencent/Hy-Memory-30B-A3B",
-      "content_hash": "227979991a60c4161f33167751db30e7683619e887c2ec35f18a58cfe146379d",
-      "created_at": "2026-12-14T17:13:41.923Z"
+      "content_hash": "359fdd0d1d9cbc9fc150d913da4900ff261140529f34b68049682718e77ec9c9",
+      "created_at": "2026-12-25T06:49:04.935Z"
     },
     "DOM-H-8C16206C": {
       "record_id": "DOM-H-8C16206C",
@@ -22914,8 +22914,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-memory-30b-a3b-learnings-research-knowledge-intelligence-hf-tencen.md",
       "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
-      "content_hash": "b6a68c2383f97cfd65aa2ad587831e9de2af07f8852f555c6c62a87b883591b6",
-      "created_at": "2026-12-14T17:14:03.512Z"
+      "content_hash": "f5bfcdbab68b4578fb94812fdc51ab9d1f867229bcc7ae1e4b45a5b97473542b",
+      "created_at": "2026-12-25T06:49:18.566Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-core-invariants",
@@ -25932,8 +25932,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a6780b9c1e2469c69f1b9b4af7f4618b71f175987346493c68ca40f121694683",
-      "created_at": "2026-12-25T06:19:30.218Z"
+      "content_hash": "c5e6b4c6b13b2fa570ac414963db0974fbfa2621f532b863d2b24c4a243c6d1b",
+      "created_at": "2026-12-25T06:49:20.313Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
