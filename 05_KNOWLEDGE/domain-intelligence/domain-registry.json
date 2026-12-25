@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T03:47:21.417Z",
-  "total_records": 4759,
+  "last_updated": "2026-12-25T04:01:48.223Z",
+  "total_records": 4760,
   "domains": {
     "A": {
       "total": 61,
@@ -2635,7 +2635,7 @@
       ]
     },
     "H": {
-      "total": 1297,
+      "total": 1298,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3933,7 +3933,8 @@
         "domain_intelligence-technical-construction-intelligence-wasasquatch-was-node-suite-comfyui-learnings",
         "DOM-H-BFDB9D8C",
         "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria",
+        "DOM-H-EC602C09"
       ]
     },
     "I": {
@@ -12800,8 +12801,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "a3d320d0bdcc52d17e62d44d573fdbd3dc528ca7475c9d90b7a03b7646398803",
-      "created_at": "2026-12-23T20:02:06.440Z"
+      "content_hash": "b068287213871cb658ca7f0781eb024e6dd05447cd1cb9ac174d5e8015c6cf20",
+      "created_at": "2026-12-25T04:00:59.081Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -19311,8 +19312,8 @@
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "repository": "tokio-rs/tokio",
-      "content_hash": "353590dfccf66e8b5ff519975fde4c96bf902c138af850cd8729892ab72c98ba",
-      "created_at": "2026-12-22T18:36:59.378Z"
+      "content_hash": "b79a037538cef18d7c648fb80ded057f1f314fad1ccb3d122461424004c84ecd",
+      "created_at": "2026-12-25T04:00:46.678Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants",
@@ -19338,8 +19339,8 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-learnings-technical-construction-intelligence-tokio-rs-tokio-lear.md",
       "repository": "tokio-rs-tokio-learnings",
-      "content_hash": "3cab3369948c5e6b507814584974dbd91bf67a1af1be65d75a4942987a4280e1",
-      "created_at": "2026-12-22T18:37:12.627Z"
+      "content_hash": "307d1215fffc0665718bddf90360d94ffcf3052d07f7ac391b8a1fc286536aab",
+      "created_at": "2026-12-25T04:01:44.419Z"
     },
     "DOM-D-65E545AD": {
       "record_id": "DOM-D-65E545AD",
@@ -23566,8 +23567,8 @@
       "title": "Research & Knowledge Intelligence: darrylmorley/whatcable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-research-knowledge-intelligence-darrylmorley-whatcable-co.md",
       "repository": "darrylmorley/whatcable",
-      "content_hash": "d8a7e5660cb5869ca110072def91a2d01c5c9567a4c3e491fc7b63d9a1f8d960",
-      "created_at": "2026-12-21T07:59:12.272Z"
+      "content_hash": "3f033d7439e08b0479359b0b7ba66b8d9c0c8a12570421d3ab5b95320feba630",
+      "created_at": "2026-12-25T04:00:51.906Z"
     },
     "domain_intelligence-architecture-intelligence-paradedb-paradedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-paradedb-paradedb-core-invariants",
@@ -23728,8 +23729,8 @@
       "title": "Research & Knowledge Intelligence: darrylmorley-whatcable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-learnings-research-knowledge-intelligence-darrylmorley-wh.md",
       "repository": "darrylmorley-whatcable-learnings",
-      "content_hash": "c850a98707128c61de8ea2e0ef374e9ec5fa04d75ce1f5249eae74684a4365dc",
-      "created_at": "2026-12-21T08:00:48.004Z"
+      "content_hash": "6c3a15855e754350ec416ddeb80342fe8d7ff8979f53938ba772fe6ca98bc2ef",
+      "created_at": "2026-12-25T04:01:48.223Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-core-invariants",
@@ -36273,8 +36274,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-research-knowledge-intelligence-liquidai-lfm2-5-.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-      "content_hash": "fa08ee7cc1551b82241f99d42bac9bcf70aa08b1cc87dada30abf2cf291fe94a",
-      "created_at": "2026-12-20T05:27:33.912Z"
+      "content_hash": "0804e3aa1f21092d6ca3e1a8f81ee122de110c2dce534d0474fe7bd6f78678b2",
+      "created_at": "2026-12-25T04:00:43.419Z"
     },
     "DOM-D-B8ECD4B4": {
       "record_id": "DOM-D-B8ECD4B4",
@@ -36324,8 +36325,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-research-knowledge-intelligence-hf-liq.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
-      "content_hash": "edfcaec6d4f941083b0acbda1209fbfc64a4e1f1a33b91687bb37ddf5c848cb2",
-      "created_at": "2026-12-20T05:27:49.395Z"
+      "content_hash": "1d94ed1e3f19623be8a080c04ee4a3dc4ecbd3f7c9953a156f3f41335de54781",
+      "created_at": "2026-12-25T04:01:45.984Z"
     },
     "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants",
@@ -86419,6 +86420,48 @@
       "repository": "biomejs-biome-learnings",
       "content_hash": "8b812ba4141b80094c3d0de78344ac884f847da8858cadc92c3bca9d540f79c5",
       "created_at": "2026-12-25T03:04:32.875Z"
+    },
+    "DOM-H-EC602C09": {
+      "record_id": "DOM-H-EC602C09",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "stream: cancel timeout when the stream ends",
+      "content": "When implementing operations in `tokio-stream/src/stream_ext/timeout.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "88395c3a8a620e844ff8ccecf247715d7a1369b7315f9221c895f3780d95e8cc",
+      "summary": "Prevents defects observed in production commit `d527a07a`: stream: cancel timeout when the stream ends. Unvalidated execution paths cause ru -> When implementing operations in `tokio-stream/src/stream_ext/timeout.rs`, engineers MUST enforce rigorous boundary validation, safe state tr",
+      "provenance": {
+        "source_uri": "project://tokio-rs-tokio/tokio-rs-tokio-learnings.md",
+        "source_version": "1aa0232a",
+        "observed_at": "2026-12-25T04:00:42.845Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tokio-rs-tokio)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tokio-rs-tokio"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T04:01:40.217Z"
     }
   }
 }

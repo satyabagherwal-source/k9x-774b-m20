@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T03:47:22.286Z",
+  "last_updated": "2026-12-25T04:01:48.694Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40745,
+  "total_items": 40752,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216038,8 +216038,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "89ad4b76",
-      "content_hash": "48489523429a0d0b915f9e475559bd5d82c0b3e191389f26d7623e32a1645b6f",
+      "source_version": "b793d2ae",
+      "content_hash": "3da91a90566355f01968d214a9bd0d3c7c341840b5b785aebc61aa16f88fda43",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -216247,6 +216247,11 @@
           "number": 15668,
           "title": "diagnose missing columns in joins and IF blocks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15861,
+          "title": "translate credential recovery for az, id, ja, ko, th and tr",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216254,7 +216259,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T20:02:04.988Z",
+      "verified_at": "2026-12-25T04:00:57.626Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216296,10 +216301,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "89ad4b76",
-      "content_hash": "a3d320d0bdcc52d17e62d44d573fdbd3dc528ca7475c9d90b7a03b7646398803",
+      "source_version": "b793d2ae",
+      "content_hash": "b068287213871cb658ca7f0781eb024e6dd05447cd1cb9ac174d5e8015c6cf20",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T20:02:06.440Z"
+      "persisted_at": "2026-12-25T04:00:59.081Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -216308,10 +216313,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "89ad4b76",
-      "content_hash": "981958bd82157986ef01e6a8ef075620ff1f2147cd6aa95317ffce298f198462",
+      "source_version": "b793d2ae",
+      "content_hash": "f6f8a01992e67bebcaacf2730cbd480af1393c5d93aeb1b91536f3e9920ee3dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T20:02:06.916Z"
+      "persisted_at": "2026-12-25T04:00:59.514Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -246175,8 +246180,8 @@
       "slug": "tokio-rs-tokio",
       "platform": "github",
       "source_url": "https://github.com/tokio-rs/tokio",
-      "source_version": "5215cd56",
-      "content_hash": "08029676838f9f7d1a29859116b4ec1753f0071fd1a6ca5b0498aa4ba3a33490",
+      "source_version": "1aa0232a",
+      "content_hash": "0681492a838ce56873338ca51a6ab95625b0ad6f421db1b79a14bf41b2a1b425",
       "dossier_path": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "promoted_rules": [
@@ -246279,6 +246284,11 @@
           "number": 15488,
           "title": "document `watch::Receiver::mark_changed` on close",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15859,
+          "title": "cancel timeout when the stream ends",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246286,7 +246296,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:36:57.974Z",
+      "verified_at": "2026-12-25T04:00:44.471Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246328,10 +246338,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "repository": "tokio-rs/tokio",
-      "source_version": "5215cd56",
-      "content_hash": "353590dfccf66e8b5ff519975fde4c96bf902c138af850cd8729892ab72c98ba",
+      "source_version": "1aa0232a",
+      "content_hash": "b79a037538cef18d7c648fb80ded057f1f314fad1ccb3d122461424004c84ecd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:36:59.378Z"
+      "persisted_at": "2026-12-25T04:00:46.678Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio",
@@ -246340,10 +246350,10 @@
       "relative_path": "08_VERIFICATION/tokio-rs-tokio-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio.md",
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs/tokio",
       "repository": "tokio-rs/tokio",
-      "source_version": "5215cd56",
-      "content_hash": "a518a4f0e24b74da913be0b843c74916a040c2f77c5c6aa261d625c04579f089",
+      "source_version": "1aa0232a",
+      "content_hash": "164c79fb8fa8c7c98757ff52423d2336136cf06946237beed96a6f0149eab3cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:36:59.812Z"
+      "persisted_at": "2026-12-25T04:00:47.760Z"
     },
     "learn-github-starrocks-starrocks": {
       "learning_id": "learn-github-starrocks-starrocks",
@@ -246718,9 +246728,9 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cab3369948c5e6b507814584974dbd91bf67a1af1be65d75a4942987a4280e1",
+      "content_hash": "307d1215fffc0665718bddf90360d94ffcf3052d07f7ac391b8a1fc286536aab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:37:12.627Z"
+      "persisted_at": "2026-12-25T04:01:44.419Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings",
@@ -246730,9 +246740,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs-tokio-learnings",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "40730688af7259ee2f10a25bb2d1f70247c8bccf29ce27511d874a14ca3f250e",
+      "content_hash": "d7c15d8c4bcb6c56c16e08f96383441fa514c74a49545b7549fcb741101f2a81",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:37:13.050Z"
+      "persisted_at": "2026-12-25T04:01:44.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant",
@@ -259428,7 +259438,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "7d5f932c45f619545be01ab4ede7bd47bd1623f9626f28a2325413840dd63a25",
+      "content_hash": "4741a7de20228a294ec13dfdb04aa2bfe4e8b64a1c6c5298fd94a1989104265a",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "promoted_rules": [
@@ -259458,7 +259468,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T05:27:32.870Z",
+      "verified_at": "2026-12-25T04:00:42.363Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265868,8 +265878,8 @@
       "slug": "darrylmorley-whatcable",
       "platform": "github",
       "source_url": "https://github.com/darrylmorley/whatcable",
-      "source_version": "9d4ad910",
-      "content_hash": "23f84b2cab2fc230b89aedba7ae316954998b1eb6a19ea58380f6162bd2ff628",
+      "source_version": "997b277c",
+      "content_hash": "7da31bfeded918d891adc082c8d83ef90ec0ddb3a23d80ab0130c96d04073217",
       "dossier_path": "07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
       "promoted_rules": [
@@ -265917,6 +265927,11 @@
           "number": 14674,
           "title": "Mirror from private (324ec11a)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15860,
+          "title": "Mirror from private (072017e0)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265924,7 +265939,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T07:59:11.293Z",
+      "verified_at": "2026-12-25T04:00:50.349Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265940,10 +265955,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-research-knowledge-intelligence-darrylmorley-whatcable-co.md",
       "title": "Research & Knowledge Intelligence: darrylmorley/whatcable Core Invariants",
       "repository": "darrylmorley/whatcable",
-      "source_version": "9d4ad910",
-      "content_hash": "d8a7e5660cb5869ca110072def91a2d01c5c9567a4c3e491fc7b63d9a1f8d960",
+      "source_version": "997b277c",
+      "content_hash": "3f033d7439e08b0479359b0b7ba66b8d9c0c8a12570421d3ab5b95320feba630",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T07:59:12.272Z"
+      "persisted_at": "2026-12-25T04:00:51.906Z"
     },
     "rule-8609": {
       "learning_id": "rule-8609",
@@ -266041,9 +266056,9 @@
       "title": "Research & Knowledge Intelligence: darrylmorley-whatcable-learnings Core Invariants",
       "repository": "darrylmorley-whatcable-learnings",
       "source_version": "HEAD",
-      "content_hash": "c850a98707128c61de8ea2e0ef374e9ec5fa04d75ce1f5249eae74684a4365dc",
+      "content_hash": "6c3a15855e754350ec416ddeb80342fe8d7ff8979f53938ba772fe6ca98bc2ef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T08:00:48.004Z"
+      "persisted_at": "2026-12-25T04:01:48.223Z"
     },
     "learn-github-nasiko-labs-nasiko": {
       "learning_id": "learn-github-nasiko-labs-nasiko",
@@ -323813,9 +323828,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "fa08ee7cc1551b82241f99d42bac9bcf70aa08b1cc87dada30abf2cf291fe94a",
+      "content_hash": "0804e3aa1f21092d6ca3e1a8f81ee122de110c2dce534d0474fe7bd6f78678b2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T05:27:33.912Z"
+      "persisted_at": "2026-12-25T04:00:43.419Z"
     },
     "rule-9406": {
       "learning_id": "rule-9406",
@@ -323889,9 +323904,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "edfcaec6d4f941083b0acbda1209fbfc64a4e1f1a33b91687bb37ddf5c848cb2",
+      "content_hash": "1d94ed1e3f19623be8a080c04ee4a3dc4ecbd3f7c9953a156f3f41335de54781",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T05:27:49.395Z"
+      "persisted_at": "2026-12-25T04:01:45.984Z"
     },
     "rule-9408": {
       "learning_id": "rule-9408",
@@ -323952,10 +323967,10 @@
       "relative_path": "08_VERIFICATION/darrylmorley-whatcable-verification-protocol-empirical-defect-shield-for-darrylm.md",
       "title": "Verification Protocol: Empirical Defect Shield for darrylmorley/whatcable",
       "repository": "darrylmorley/whatcable",
-      "source_version": "02b42083",
-      "content_hash": "3d491e8a0d84f53fdb7c583786a583f582c8832bded8025f2a5e2f723016a8d4",
+      "source_version": "997b277c",
+      "content_hash": "856cc424752d9cc66ee82b51f5c5a22fde0b0b77e73a106e97515db2fa685e17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T21:35:35.825Z"
+      "persisted_at": "2026-12-25T04:00:52.352Z"
     },
     "rule-9410": {
       "learning_id": "rule-9410",
@@ -324055,9 +324070,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for darrylmorley-whatcable-learnings",
       "repository": "darrylmorley-whatcable-learnings",
       "source_version": "HEAD",
-      "content_hash": "a593c55a90a7cf8c9c163b00377bc22d16f3fe76884bc67a21700ea3a0561038",
+      "content_hash": "00d5d0a0ac8c7a7aefd63ddceed26912fc302ad667b76c013fad0aa08035b6f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T21:36:27.981Z"
+      "persisted_at": "2026-12-25T04:01:48.694Z"
     },
     "rule-9413": {
       "learning_id": "rule-9413",
@@ -573660,6 +573675,96 @@
       "content_hash": "1931cc73a48e48b75826fa8f861fcf88989919d3d4cf9b5232c4f4d8bc8486a3",
       "domain_letter": "I",
       "persisted_at": "2026-12-25T03:30:39.667Z"
+    },
+    "rule-15859": {
+      "learning_id": "rule-15859",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15859,
+      "title": "cancel timeout when the stream ends",
+      "source_url": "https://github.com/tokio-rs/tokio",
+      "source_version": "1aa0232a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T04:00:44.471Z"
+    },
+    "candidate_directive-cancel-timeout-when-the-stream-ends": {
+      "item_id": "candidate_directive-cancel-timeout-when-the-stream-ends",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QD0E-cancel-timeout-when-the-stream-ends.md",
+      "title": "cancel timeout when the stream ends",
+      "repository": "tokio-rs/tokio",
+      "source_version": "1aa0232a",
+      "content_hash": "4eaa34d3d033d679f7e6834f8b2f5ae430f46211cca197468c984d6b9e6a5e09",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T04:00:45.664Z"
+    },
+    "rule-15860": {
+      "learning_id": "rule-15860",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15860,
+      "title": "Mirror from private (072017e0)",
+      "source_url": "https://github.com/darrylmorley/whatcable",
+      "source_version": "997b277c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T04:00:50.349Z"
+    },
+    "candidate_directive-mirror-from-private-072017e0": {
+      "item_id": "candidate_directive-mirror-from-private-072017e0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ROVP-mirror-from-private-072017e0.md",
+      "title": "Mirror from private (072017e0)",
+      "repository": "darrylmorley-whatcable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "23ffb65d9684b8b47a2d067fdcc7a6a8bf9b4f498075c54fb82898d3cbfa8233",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-25T04:01:47.702Z"
+    },
+    "rule-15861": {
+      "learning_id": "rule-15861",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15861,
+      "title": "translate credential recovery for az, id, ja, ko, th and tr",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "b793d2ae",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T04:00:57.626Z"
+    },
+    "candidate_directive-translate-credential-recovery-for-az-id-ja-ko-th-and-tr": {
+      "item_id": "candidate_directive-translate-credential-recovery-for-az-id-ja-ko-th-and-tr",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QN0Q-translate-credential-recovery-for-az-id-ja-ko-th-and-tr.md",
+      "title": "translate credential recovery for az, id, ja, ko, th and tr",
+      "repository": "t8y2/dbx",
+      "source_version": "b793d2ae",
+      "content_hash": "5534f124a476262d6c866ab6642ccc9d7ed18e2ee960f13875239e3a9fd61ffa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T04:00:58.635Z"
+    },
+    "candidate_directive-stream-cancel-timeout-when-the-stream-ends": {
+      "item_id": "candidate_directive-stream-cancel-timeout-when-the-stream-ends",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RKSM-stream-cancel-timeout-when-the-stream-ends.md",
+      "title": "stream: cancel timeout when the stream ends",
+      "repository": "tokio-rs-tokio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "723f3c6484aec6af2576257e45fde12044e3df2e81c897239241c781a44c48e8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T04:01:42.408Z"
     }
   },
   "ai-builder-brain": {

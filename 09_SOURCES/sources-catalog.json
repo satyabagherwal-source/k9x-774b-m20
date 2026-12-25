@@ -1525,8 +1525,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b-gguf",
     "license": "Open-Source",
-    "contentHash": "7d5f932c45f619545be01ab4ede7bd47bd1623f9626f28a2325413840dd63a25",
-    "lastHarvestedAt": "2026-12-20T05:27:33.347Z",
+    "contentHash": "4741a7de20228a294ec13dfdb04aa2bfe4e8b64a1c6c5298fd94a1989104265a",
+    "lastHarvestedAt": "2026-12-25T04:00:42.896Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf"
   },
   "amplifthq-openmeld": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "89ad4b76",
+    "sourceVersion": "b793d2ae",
     "license": "Apache-2.0",
-    "contentHash": "48489523429a0d0b915f9e475559bd5d82c0b3e191389f26d7623e32a1645b6f",
-    "lastHarvestedAt": "2026-12-23T20:02:05.473Z",
+    "contentHash": "3da91a90566355f01968d214a9bd0d3c7c341840b5b785aebc61aa16f88fda43",
+    "lastHarvestedAt": "2026-12-25T04:00:58.167Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -7763,10 +7763,10 @@
     "repository": "tokio-rs/tokio",
     "platform": "github",
     "sourceUrl": "https://github.com/tokio-rs/tokio",
-    "sourceVersion": "5215cd56",
+    "sourceVersion": "1aa0232a",
     "license": "MIT",
-    "contentHash": "08029676838f9f7d1a29859116b4ec1753f0071fd1a6ca5b0498aa4ba3a33490",
-    "lastHarvestedAt": "2026-12-22T18:36:58.477Z",
+    "contentHash": "0681492a838ce56873338ca51a6ab95625b0ad6f421db1b79a14bf41b2a1b425",
+    "lastHarvestedAt": "2026-12-25T04:00:45.185Z",
     "learningId": "learn-github-tokio-rs-tokio"
   },
   "simonschubert-linuxcommandlibrary": {
@@ -7893,10 +7893,10 @@
     "repository": "darrylmorley/whatcable",
     "platform": "github",
     "sourceUrl": "https://github.com/darrylmorley/whatcable",
-    "sourceVersion": "9d4ad910",
+    "sourceVersion": "997b277c",
     "license": "NOASSERTION",
-    "contentHash": "23f84b2cab2fc230b89aedba7ae316954998b1eb6a19ea58380f6162bd2ff628",
-    "lastHarvestedAt": "2026-12-21T07:59:11.796Z",
+    "contentHash": "7da31bfeded918d891adc082c8d83ef90ec0ddb3a23d80ab0130c96d04073217",
+    "lastHarvestedAt": "2026-12-25T04:00:50.896Z",
     "learningId": "learn-github-darrylmorley-whatcable"
   },
   "xcodesorg-xcodesapp": {

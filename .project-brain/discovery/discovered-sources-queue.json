@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T03:47:16.563Z",
+  "updated_at": "2026-12-25T04:01:41.653Z",
   "stats": {
-    "total_discovered": 22670,
-    "approved_pending_harvest": 21557,
+    "total_discovered": 22673,
+    "approved_pending_harvest": 21560,
     "harvested_count": 0,
     "rejected_count": 1113,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 21504,
-      "OFFICIAL_DOCUMENTATION": 686,
+      "OFFICIAL_DOCUMENTATION": 689,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 179,
@@ -490981,6 +490981,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
         "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-E25AC61DC6C8": {
+      "id": "SRC-E25AC61DC6C8",
+      "url": "https://docs.rs/futures-util/latest/futures_util/sink/trait.SinkExt.html",
+      "title": "https://docs.rs/futures-util/latest/futures_util/sink/trait.SinkExt.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T04:01:40.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
+        "fileName": "tokio-rs-tokio-learnings.md"
+      }
+    },
+    "SRC-2A19567866C2": {
+      "id": "SRC-2A19567866C2",
+      "url": "https://docs.rs/tokio-util/latest/tokio_util/codec/struct.Framed.html",
+      "title": "https://docs.rs/tokio-util/latest/tokio_util/codec/struct.Framed.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T04:01:41.337Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
+        "fileName": "tokio-rs-tokio-learnings.md"
+      }
+    },
+    "SRC-9DBD0940A54D": {
+      "id": "SRC-9DBD0940A54D",
+      "url": "https://docs.rs/tokio-util/latest/tokio_util/codec/struct.FramedWrite.html",
+      "title": "https://docs.rs/tokio-util/latest/tokio_util/codec/struct.FramedWrite.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T04:01:41.652Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
+        "fileName": "tokio-rs-tokio-learnings.md"
       }
     }
   }

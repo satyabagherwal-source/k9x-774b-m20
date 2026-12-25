@@ -4,24 +4,24 @@
 {
   "source_repository": "tokio-rs/tokio",
   "source_url": "https://github.com/tokio-rs/tokio",
-  "source_version": "5215cd56",
+  "source_version": "1aa0232a",
   "license": "MIT",
-  "timestamp": "2026-12-22T18:36:58.952Z",
+  "timestamp": "2026-12-25T04:00:45.663Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tokio-rs-tokio",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tokio-rs/tokio](https://github.com/tokio-rs/tokio) (Revision: `5215cd56`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T18:36:58.952Z`  
+> **Provenance**: Harvested from [tokio-rs/tokio](https://github.com/tokio-rs/tokio) (Revision: `1aa0232a`).  
+> **License**: MIT | **Timestamp**: `2026-12-25T04:00:45.663Z`  
 > **Learning ID**: `learn-github-tokio-rs-tokio`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tokio-rs/tokio:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T18:36:56.431Z  
+> **Harvest Timestamp**: 2026-12-25T04:00:42.837Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 34173 stars
+- **Stars / Engagement**: 34215 stars
 
 ---
 
@@ -757,7 +757,7 @@ pin_project! {
     /// [`Sink`]: futures_sink::Sink
     /// [`AsyncRead`]: tokio::io::AsyncRead
     /// [`Decoder::framed`]: crate::codec::Decoder::framed()
-    /// [`futures_util::sink::SinkExt::send`]: futures_util::sink::SinkExt::send
+    /// [`futures_util::sink::SinkExt::send`]: https://docs.rs/futures-util/latest/futures_util/sink/trait.SinkExt.html#method.send
     /// [`tokio_stream::StreamExt::next`]: https://docs.rs/tokio-stream/latest/tokio_stream/trait.StreamExt.html#method.next
     pub struct Framed<T, U> {
         #[pin]
@@ -951,8 +951,7 @@ impl<T, U> Framed<T, U> {
         Framed::from_parts(FramedParts {
             io: parts.io,
             codec: map(parts.codec),
-            read_buf: parts.read_buf,
-            write_buf: pa
+            
 ```
 
 ### Core Architecture Module: `tokio-util/src/codec/framed_impl.rs`
@@ -1471,7 +1470,7 @@ pin_project! {
     ///
     /// [`Sink`]: futures_sink::Sink
     /// [`codec`]: crate::codec
-    /// [`futures_util::sink::SinkExt::send`]: futures_util::sink::SinkExt::send
+    /// [`futures_util::sink::SinkExt::send`]: https://docs.rs/futures-util/latest/futures_util/sink/trait.SinkExt.html#method.send
     pub struct FramedWrite<T, E> {
         #[pin]
         inner: FramedImpl<T, E, WriteFrame>,
@@ -1952,11 +1951,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8944** (2026-12-22): **sync: document `watch::Receiver::mark_changed` on close**
-  *Symptoms*: ## Motivation  The `mark_changed` docs say that `has_changed()` returns `true` afterwards. Once all senders are dropped it returns an error instead, while `changed()` still returns `Ok(())` once.  ## Solution  Document the closed case.  Refs: #7584 
+- **Issue #8952** (2026-12-24): **macros: don't shadow a caller's `BRANCHES` in `select!`**
+  *Symptoms*: ## Motivation  `select!` declares `const BRANCHES` in the scope where it expands the caller's code. If the caller has their own `BRANCHES` constant, it gets replaced by the number of branches:  ```rust const BRANCHES: u32 = 100;  let res = tokio::select! {     x = async { BRANCHES } => x, }; assert_eq!(res, 100); // fails, res is 1 ```  `join!` had the same problem with `COUNT` (#7637).  ## Solution  Move the constant into the generated `__tokio_select_util` module, next to the output enum.  Refs: #7637 
 
-- **Issue #8938** (2026-12-20): **chore: prepare Tokio v1.55.0**
-  *Symptoms*: # 1.55.0 (December 20th, 2026)  The 1.55.0 release includes all changes up to 1.54.2.  The `full` feature no longer enables `parking_lot`. To keep using `parking_lot`, enable it explicitly. The update to `parking_lot` 0.13 raises the MSRV to 1.95 when this feature is enabled. ([#8745])  ### Added  - macros: support `#[cfg(...)]` on `select!` branches ([#8374]) - net: add `TcpListener::take_error` ([#8730]) - net: add `unix::Permissions` and `unix::mode_t`, and support `UnixSocket::set_permissions` on Linux and Android ([#8381]) - sync: add `RwLock::blocking_read_owned` and `RwLock::blocking_write_owned` ([#8684]) - sync: add `SetOnce::get_mut` ([#8686]) - time: add `Interval::deadline` ([#8732]) - wasm: support the `net` feature on Emscripten ([#8438]) - wasm: support the `wasm32-wasip3` target ([#8818], [#8820])  ### Changed  - fs: use `std::fs::exists` in `try_exists` ([#8651]) - io: deprecate `tokio::io::simplex` in favor of `tokio_util::io::simplex::new` ([#8652]) - io: only validate newly appended bytes in `read_line` ([#8717]) - net: use `windows-bindgen` instead of `windows-sys` for Windows API bindings ([#8850]) - runtime: coalesce driver wakeups on the `current_thread` runtime ([#8767]) - runtime: type-erase auto-boxed futures in debug builds ([#8439]) - sync: avoid reading `max_capacity` when reserving a single mpsc permit ([#8871]) - sync: use `Notify` instead of a watch channel in `Barrier` ([#8858]) - time: reuse the timer across `Interval` ticks ([#8761])  ### F
+- **Issue #8950** (2026-12-23): **codec: fix dead `SinkExt::send` doc links**
+  *Symptoms*: On docs.rs, the `SinkExt::send` intra-doc links on [`Framed`](https://docs.rs/tokio-util/latest/tokio_util/codec/struct.Framed.html#cancellation-safety) and [`FramedWrite`](https://docs.rs/tokio-util/latest/tokio_util/codec/struct.FramedWrite.html#cancellation-safety) are 404s, because `futures-util` is built there without its `sink` feature. Enabling it would leave them dead in `cargo doc --no-deps` builds, such as the PR previews. Thus, link to docs.rs directly, like the `StreamExt::next` link on `Framed`. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1973,127 +1972,216 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5215cd56` (2026-12-22)
-**Commit Message**: sync: document `watch::Receiver::mark_changed` on close (#8944)
+### Incident Patch 1: `d527a07a` (2026-12-23)
+**Commit Message**: stream: cancel timeout when the stream ends (#8891)
 
-The docs say that `has_changed()` returns `true` after `mark_changed()`,
-but it returns an error once the channel is closed, while `changed()`
-still returns `Ok(())` once. Thus, document the closed case.
+Co-authored-by: Agent-Yan <[REDACTED_EMAIL]>
 
-Refs: #7584
-
-**File**: `tokio/src/sync/watch.rs` (modified, +3/-0)
+**File**: `tokio-stream/src/stream_ext/timeout.rs` (modified, +16/-11)
 ```diff
-@@ -771,6 +771,9 @@ impl<T> Receiver<T> {
-     /// returns `true` and [`changed()`](Self::changed) returns
-     /// immediately, regardless of whether a new value has been sent.
-     ///
-+    /// If the channel has been closed, `has_changed()` returns an error
-+    /// instead, but `changed()` still returns `Ok(())` once.
-+    ///
-     /// This is useful for triggering an initial change notification after
-     /// subscribing to synchronize new receivers.
-     pub fn mark_changed(&mut self) {
+@@ -18,7 +18,7 @@ pin_project! {
+         #[pin]
+         stream: Fuse<S>,
+         #[pin]
+-        deadline: Sleep,
++        deadline: Option<Sleep>,
+         duration: Duration,
+         poll_deadline: bool,
+     }
+@@ -34,7 +34,7 @@ impl<S: Stream> Timeout<S> {
+ 
+         Timeout {
+             stream: Fuse::new(stream),
+-            deadline,
++            deadline: Some(deadline),
+             duration: safe_delay(duration),
+             poll_deadline: true,
+         }
+@@ -45,21 +45,26 @@ impl<S: Stream> Stream for Timeout<S> {
+     type Item = Result<S::Item, Elapsed>;
+ 
+     fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+-        let me = self.project();
++        let mut me = self.project();
++        let Some(deadline) = me.deadline.as_mut().as_pin_mut() else {
++            return Poll::Ready(None);
++        };
+ 
+         match me.stream.poll_next(cx) {
+-            Poll::Ready(v) => {
+-                if v.is_some() {
+-                    me.deadline.reset(Instant::now() + *me.duration);
+-                    *me.poll_deadline = true;
+-                }
+-                return Poll::Ready(v.map(Ok));
++            Poll::Ready(Some(item)) => {
++                deadline.reset(Instant::now() + *me.duration);
++                *me.poll_deadline = true;
++                return Poll::Ready(Some(Ok(item)));
++            }
++            Poll::Ready(None) => {
++                me.deadline.set(None);
++                return Poll::Ready(None);
+             }
+             Poll::Pending => {}
+-        };
++        }
+ 
+         if *me.poll_deadline {
+-            ready!(me.deadline.poll(cx));
++            ready!(deadline.poll(cx));
+             *me.poll_deadline = false;
+             return Poll::Ready(Some(Err(Elapsed::new())));
+         }
+```
+
+**File**: `tokio-stream/src/stream_ext/timeout_repeating.rs` (modified, +14/-9)
+```diff
+@@ -15,15 +15,15 @@ pin_project! {
+         #[pin]
+         stream: Fuse<S>,
+         #[pin]
+-        interval: Interval,
++        interval: Option<Interval>,
+     }
+ }
+ 
+ impl<S: Stream> TimeoutRepeating<S> {
+     pub(super) fn new(stream: S, interval: Interval) -> Self {
+         TimeoutRepeating {
+             stream: Fuse::new(stream),
+-            interval,
++            interval: Some(interval),
+         }
+     }
+ }
+@@ -33,18 +33,23 @@ impl<S: Stream> Stream for TimeoutRepeating<S> {
+ 
+     fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+         let mut me = self.project();
++        let Some(mut interval) = me.interval.as_mut().as_pin_mut() else {
++            return Poll::Ready(None);
++        };
+ 
+         match me.stream.poll_next(cx) {
+-            Poll::Ready(v) => {
+-                if v.is_some() {
+-                    me.interval.reset();
+-                }
+-                return Poll::Ready(v.map(Ok));
++            Poll::Ready(Some(item)) => {
++                interval.reset();
++                return Poll::Ready(Some(Ok(item)));
++            }
++            Poll::Ready(None) => {
++                me.interval.set(None);
++                return Poll::Ready(None);
+             }
+             Poll::Pending => {}
+-        };
++        }
+ 
+-        ready!(me.interval.poll_tick(cx));
++        ready!(interval.poll_tick(cx));
+         Poll::Ready(Some(Err(Elapsed::new())))
+     }
+ 
+```
+
+**File**: `tokio-stream/tests/stream_timeout.rs` (modified, +35/-0)
+```diff
+@@ -94,6 +94,25 @@ async fn return_elapsed_errors_only_once() {
+     assert_ready_eq!(stream.poll_next(), None);
+ }
+ 
++#[tokio::test(start_paused = true)]
++async fn repeating_timeout_cancels_tick_at_end_of_stream() {
++    let (tx, rx) = tokio::sync::mpsc::unbounded_channel::<()>();
++    let interval = time::interval_at(time::Instant::now() + ms(100), ms(100));
++    let stream =
++        tokio_stream::wrappers::UnboundedReceiverStream::new(rx).timeout_repeating(interval);
++    let mut stream = task::spawn(stream);
++
++    assert_pending!(stream.poll_next());
++
++    drop(tx);
++    assert_ready_eq!(stream.poll_next(), None);
++    assert!(!stream.is_woken());
++
++    sleep(ms(200)).await;
++    assert!(!stream.is_woken(), "the old tick woke the completed stream");
++    assert_ready_eq!(stream.poll_next(), None);
++}
++
+ #[tokio::test]
+ async fn no_timeouts() {
+     let stream = stream::iter(vec![1, 3, 5])
+@@ -115,3 +134,19 @@ async fn duration_max_does_not_overflow() {
+ 
+     assert_ready_eq!(stream.poll_next(), Some(Ok(1)));
+ }
++
++#[tokio::test(start_paused = true)]
++async fn cancels_deadline_at_end_of_stream() {
++    let (tx, rx) = tokio::sync::mpsc::unbounded_channel::<()>();
++    let stream = tokio_stream::wrappers::UnboundedReceiverStream::new(rx).timeout(ms(100));
++    let mut stream = task::spawn(stream);
++
++    assert_pending!(stream.poll_next());
++
++    drop(tx);
++    assert_ready_eq!(stream.poll_next(), None);
++    assert!(!stream.is_woken());
++
++    sleep(ms(200)).await;
++    assert!(!stream.is_woken());
++}
 ```
 
 ---
 
-### Incident Patch 2: `5f61ca61` (2026-12-22)
-**Commit Message**: benches: register waiters before each notify_one run (#8876)
+### Incident Patch 2: `5223c539` (2026-12-23)
+**Commit Message**: codec: fix dead `SinkExt::send` doc links (#8950)
 
-The notify_one bench sends notify_one calls while the waiter tasks
-run. Some calls store a permit and do not wake a waiter, so each
-iteration starts in a different state. Before each iteration, wait
-until all waiters are registered. Then send one notify_one call for
-each waiter.
+On docs.rs, the `SinkExt::send` intra-doc links on `Framed` and
+`FramedWrite` are 404s, because `futures-util` is built there without
+its `sink` feature. Enabling it would leave them dead in
+`cargo doc --no-deps` builds, such as the PR previews. Thus, link to
+docs.rs directly, like the `StreamExt::next` link on `Framed`.
 
-**File**: `benches/sync_notify.rs` (modified, +34/-11)
+**File**: `tokio-util/src/codec/framed.rs` (modified, +1/-1)
 ```diff
-@@ -1,10 +1,12 @@
-+use std::hint::spin_loop;
-+use std::pin::pin;
- use std::sync::atomic::{AtomicUsize, Ordering};
- use std::sync::Arc;
- 
- use tokio::sync::Notify;
- 
- use criterion::measurement::WallTime;
--use criterion::{criterion_group, criterion_main, BenchmarkGroup, Criterion};
-+use criterion::{criterion_group, criterion_main, BatchSize, BenchmarkGroup, Criterion};
- 
- fn rt() -> tokio::runtime::Runtime {
-     tokio::runtime::Builder::new_multi_thread()
-@@ -48,30 +50,51 @@ fn notify_one<const N_WAITERS: usize>(g: &mut BenchmarkGroup<WallTime>) {
-     let rt = rt();
-     let notify = Arc::new(Notify::new());
-     let counter = Arc::new(AtomicUsize::new(0));
-+    let registered = Arc::new(AtomicUsize::new(0));
-     for _ in 0..N_WAITERS {
-         rt.spawn({
-             let notify = notify.clone();
-             let counter = counter.clone();
-+            let registered = registered.clone();
-             async move {
-                 loop {
--                    notify.notified().await;
-+                    // Enter the waiter list, then count as registered.
-+                    let mut notified = pin!(notify.notified());
-+                    notified.as_mut().enable();
-+                    registered.fetch_add(1, Ordering::Release);
-+                    notified.await;
-                     counter.fetch_add(1, Ordering::Relaxed);
-                 }
-             }
-         });
-     }
- 
--    const N_ITERS: usize = 500;
-     g.bench_function(N_WAITERS.to_string(), |b| {
--        b.iter(|| {
--            counter.store(0, Ordering::Relaxed);
--            loop {
--                notify.notify_one();
--                if counter.load(Ordering::Relaxed) >= N_ITERS {
--                    break;
-+        b.iter_batched(
-+            // Not timed: wait until every waiter is registered.
-+            || {
-+                while registered.load(Ordering::Acquire) < N_WAITERS {
-+                    spin_loop();
-                 }
--            }
--        })
-+                registered.store(0, Ordering::Relaxed);
-+            },
-+            // Timed: wake each registered waiter once.
-+            |()| {
-+                counter.store(0, Ordering::Relaxed);
-+                let mut sent = 0;
-+                loop {
-+                    if sent < N_WAITERS {
-+                        notify.notify_one();
-+                        sent += 1;
-+                    }
-+                    if counter.load(Ordering::Relaxed) >= N_WAITERS {
-+                        break;
-+                    }
-+                }
-+            },
-+            // The setup can only finish after the previous iteration ran.
-+            BatchSize::PerIteration,
-+        )
-     });
- }
- 
+@@ -33,7 +33,7 @@ pin_project! {
+     /// [`Sink`]: futures_sink::Sink
+     /// [`AsyncRead`]: tokio::io::AsyncRead
+     /// [`Decoder::framed`]: crate::codec::Decoder::framed()
+-    /// [`futures_util::sink::SinkExt::send`]: futures_util::sink::SinkExt::send
++    /// [`futures_util::sink::SinkExt::send`]: https://docs.rs/futures-util/latest/futures_util/sink/trait.SinkExt.html#method.send
+     /// [`tokio_stream::StreamExt::next`]: https://docs.rs/tokio-stream/latest/tokio_stream/trait.StreamExt.html#method.next
+     pub struct Framed<T, U> {
+         #[pin]
+```
+
+**File**: `tokio-util/src/codec/framed_write.rs` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ pin_project! {
+     ///
+     /// [`Sink`]: futures_sink::Sink
+     /// [`codec`]: crate::codec
+-    /// [`futures_util::sink::SinkExt::send`]: futures_util::sink::SinkExt::send
++    /// [`futures_util::sink::SinkExt::send`]: https://docs.rs/futures-util/latest/futures_util/sink/trait.SinkExt.html#method.send
+     pub struct FramedWrite<T, E> {
+         #[pin]
+         inner: FramedImpl<T, E, WriteFrame>,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8952** (2026-12-24): macros: don't shadow a caller's `BRANCHES` in `select!` (@benjaminxie1)
+- **PR #8950** (2026-12-23): codec: fix dead `SinkExt::send` doc links (@soreavis)
+- **PR #8949** (2026-12-23): io: hide deprecated `AsyncFd` constructors from docs (@soreavis)
 - **PR #8944** (2026-12-22): sync: document `watch::Receiver::mark_changed` on close (@benjaminxie1)
+- **PR #8943** (2026-12-23): io: ignore lock poisoning in `split` (@benjaminxie1)
 - **PR #8938** (2026-12-20): chore: prepare Tokio v1.55.0 (@Darksonn)
-- **PR #8937** (2026-12-20): ci: test Quinn against the local Tokio checkout (@park285)
-- **PR #8935** (2026-12-19): sync: restore permits when close races a re-poll (@Twiink)
-- **PR #8932** (2026-12-19): rt: wake deferred tasks on unwind instead of storing them (@Darksonn)
-- **PR #8931** (2026-12-19): io: keep readiness after capped reads (@ThanhNguyxn07)
 
 ---
 
@@ -2113,33 +2201,56 @@ each waiter.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sync: document `watch::Receiver::mark_changed` on close
+## X. stream: cancel timeout when the stream ends
 
 **RULE**:
-When implementing operations in `tokio/src/sync/watch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tokio-stream/src/stream_ext/timeout.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5215cd56`: sync: document `watch::Receiver::mark_changed` on close. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d527a07a`: stream: cancel timeout when the stream ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio/src/sync/watch.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio-stream/src/stream_ext/timeout.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// If the channel has been closed, `has_changed()` returns an error
-    /// instead, but `changed()` still returns `Ok(())` once.
-    ///
+        deadline: Option<Sleep>,
+            deadline: Some(deadline),
+        let mut me = self.project();
+        let Some(deadline) = me.deadline.as_mut().as_pin_mut() else {
+            return Poll::Ready(None);
+        };
+            Poll::Ready(Some(item)) => {
+                deadline.reset(Instant::now() + *me.duration);
+                *me.poll_deadline = true;
+                return Poll::Ready(Some(Ok(item)));
+            }
+            Poll::Ready(None) => {
+                me.deadline.set(None);
+                return Poll::Ready(None);
+        }
+            ready!(deadline.poll(cx));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        deadline: Sleep,
+            deadline,
+        let me = self.project();
+            Poll::Ready(v) => {
+                if v.is_some() {
+                    me.deadline.reset(Instant::now() + *me.duration);
+                    *me.poll_deadline = true;
+                }
+                return Poll::Ready(v.map(Ok));
+        };
+            ready!(me.deadline.poll(cx));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5215cd56` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d527a07a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

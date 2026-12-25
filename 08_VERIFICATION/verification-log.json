@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-OEUM",
-    "timestamp": "2026-12-23T04:51:53.518Z",
-    "repository": "MetrolistGroup/Metrolist",
-    "learningId": "learn-github-metrolistgroup-metrolist",
-    "contentHash": "4c3079b2c1f986307ce36b0a0b77b3b18260e87c59d0ca9ba8c7fe3841cd1678",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-OLOV",
-    "timestamp": "2026-12-23T04:52:02.383Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "4eb669c08428829b8daf10d07140ff9d67252715526cf5e871f9aa03cdf2968e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-8EM1",
-    "timestamp": "2026-12-23T05:07:26.329Z",
-    "repository": "thinkingmachines/Inkling-2-Small",
-    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
-    "contentHash": "c0a19b42c8c85460b6714205b0e3e03071eb6c143ac117f67a0a8faf78e3f162",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-8OFK",
-    "timestamp": "2026-12-23T05:07:39.056Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "33dcf0ec728f7019b0f0ddbb1040d20dd88709ed984958c0163661919bfc8a2a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-8RDQ",
     "timestamp": "2026-12-23T05:07:42.878Z",
     "repository": "Open-Source-Legal/OpenContracts",
@@ -7490,6 +7430,66 @@
     "repository": "astral-sh/ruff",
     "learningId": "learn-github-astral-sh-ruff",
     "contentHash": "db84cf15833bb02b09321133179ad4ff5304f72b8e101477a88d713861758df5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-QAVE",
+    "timestamp": "2026-12-25T04:00:42.890Z",
+    "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
+    "contentHash": "4741a7de20228a294ec13dfdb04aa2bfe4e8b64a1c6c5298fd94a1989104265a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-QCN0",
+    "timestamp": "2026-12-25T04:00:45.180Z",
+    "repository": "tokio-rs/tokio",
+    "learningId": "learn-github-tokio-rs-tokio",
+    "contentHash": "0681492a838ce56873338ca51a6ab95625b0ad6f421db1b79a14bf41b2a1b425",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-QH1M",
+    "timestamp": "2026-12-25T04:00:50.890Z",
+    "repository": "darrylmorley/whatcable",
+    "learningId": "learn-github-darrylmorley-whatcable",
+    "contentHash": "7da31bfeded918d891adc082c8d83ef90ec0ddb3a23d80ab0130c96d04073217",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-QMNL",
+    "timestamp": "2026-12-25T04:00:58.161Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "3da91a90566355f01968d214a9bd0d3c7c341840b5b785aebc61aa16f88fda43",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

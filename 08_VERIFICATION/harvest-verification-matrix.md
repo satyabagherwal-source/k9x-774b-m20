@@ -21751,3 +21751,8 @@
 | `CYCLE-20261225-N9MH` | `2026-12-25T03:30:21.689Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15858` | Yes (`2ca527eb...`) |
 | `CYCLE-20261225-8Q88` | `2026-12-25T03:47:02.984Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`10ff9cb0...`) |
 | `CYCLE-20261225-8SEB` | `2026-12-25T03:47:05.795Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11001` | Yes (`db84cf15...`) |
+| `CYCLE-20261225-QAVE` | `2026-12-25T04:00:42.890Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`4741a7de...`) |
+| `CYCLE-20261225-QCN0` | `2026-12-25T04:00:45.180Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15859` | Yes (`0681492a...`) |
+| `CYCLE-20261225-QH1M` | `2026-12-25T04:00:50.890Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15860` | Yes (`7da31bfe...`) |
+| `CYCLE-20261225-QMNL` | `2026-12-25T04:00:58.161Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15861` | Yes (`3da91a90...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T04:01:40.341Z` | `tokio-rs-tokio` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-EC602C09` [Domain H] | Yes (`88395c3a...`) |

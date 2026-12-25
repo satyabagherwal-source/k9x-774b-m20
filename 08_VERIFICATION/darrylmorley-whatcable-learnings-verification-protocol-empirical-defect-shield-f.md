@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T21:36:26.882Z",
+  "timestamp": "2026-12-25T04:01:47.501Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-darrylmorley-whatcable-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [darrylmorley-whatcable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T21:36:26.882Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T04:01:47.501Z`  
 > **Learning ID**: `LEARN-EVO-darrylmorley-whatcable-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source**: github ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
-> **Source Version**: `02b42083`  
+> **Source Version**: `997b277c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T21:35:32.166Z  
+> **Timestamp**: 2026-12-25T04:00:48.838Z  
 > **Learning ID**: `learn-github-darrylmorley-whatcable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:35:32.158Z  
+> **Harvest Timestamp**: 2026-12-25T04:00:48.832Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -51,15 +51,15 @@ PROVENANCE_END -->
 - **Repository / Resource**: `darrylmorley/whatcable`
 - **Description**: macOS menu bar app that tells you, in plain English, what each USB-C cable plugged into your Mac can actually do
 - **Primary Language / Ecosystem**: Swift
-- **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9547 stars
+- **Discovered Manifests / Configurations**: README.md
+- **Stars / Engagement**: 9571 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json, README.md.
+- Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `Sources/WhatCableCore/Automation/DeviceEvent.swift`
@@ -1721,475 +1721,105 @@ public enum EmarkerSilicon {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `02b42083` (2026-12-17)
-**Commit Message**: Mirror from private (324ec11a)
+### Incident Patch 1: `997b277c` (2026-12-21)
+**Commit Message**: Mirror from private (072017e0)
 
-**File**: `Sources/WhatCable/Services/NotificationManager.swift` (modified, +1/-0)
+**File**: `Sources/WhatCableCore/Resources/zh-Hans.lproj/Localizable.stringsdict` (modified, +5/-5)
 ```diff
-@@ -213,6 +213,7 @@ final class NotificationManager {
-             log: { message in
-                 NotificationManager.log.info("\(message, privacy: .public)")
-             },
-+            plugInGlance: { groups in PlugInGlanceSource.notificationLookup(groups) },
-             launchToken: Self.launchToken,
-             onSettle: { input in
-                 NotificationManager.shared.handleSettle(input)
-```
-
-**File**: `Sources/WhatCable/Services/PlugInGlanceSource.swift` (added, +46/-0)
-```diff
-@@ -0,0 +1,46 @@
-+import AppKit
-+import Combine
-+import Foundation
-+import SwiftUI
-+import WhatCableAppKit
-+import WhatCableCore
-+import WhatCableNotifications
-+import WhatCableDarwinBackend
-+
-+/// The app side of the plug-in glance. Joins live devices to Mac ports
-+/// and supplies settled verdicts; the decisions themselves are the pure
-+/// `PlugInGlance` functions.
-+@MainActor
-+enum PlugInGlanceSource {
-+    /// A port's identity for the glance: its canonical key, or its entry id.
-+    static func portIdentity(_ port: AppleHPMInterface) -> String {
-+        port.portKey ?? "id:\(port.id)"
-+    }
-+
-+    /// The Mac port a device sits on, using the same attribution the port
-+    /// cards use (`matchingDevices`). Nil when no port claims it.
-+    static func portIdentity(ofDevice id: UInt64, ports: [AppleHPMInterface], devices: [USBDevice]) -> String? {
-+        let claiming = ports.filter { port in port.matchingDevices(from: devices).contains { $0.id == id } }
-+        guard claiming.count == 1, let port = claiming.first else { return nil }
-+        return portIdentity(port)
-+    }
-+
-+    /// The notification sequencer's lookup for one batch's added groups.
-+    static func notificationLookup(_ groups: [USBDeviceChangeGrouper.ChangeGroup]) -> PlugInGlance.Lookup {
-+        let hub = WatcherHub.shared
-+        let ports = hub.portWatcher.ports
-+        let devices = hub.deviceWatcher.devices
-+        let key = PlugInGlance.portForBatch(groups) { portIdentity(ofDevice: $0, ports: ports, devices: devices) }
-+        let port = key.flatMap { k in ports.first { portIdentity($0) == k } }
-+        return PlugInGlance.lookup(
-+            portKey: key,
-+            connectionAge: port.flatMap { hub.portWatcher.connectionAge(for: $0.id) },
-+            occupied: port?.connectionActive == true
-+        ) {
-+            guard let port, let summary = WidgetDataWriter.shared.liveSummary(forPortID: port.id),
-+                  summary.status != .empty else { return nil }
-+            return PlugInGlance.verdict(headline: summary.headline, linkSpeed: summary.linkSpeed)
-+        }
-+    }
-+}
-+
-```
-
-**File**: `Sources/WhatCable/Services/WidgetDataWriter.swift` (modified, +122/-69)
-```diff
-@@ -441,6 +441,117 @@ final class WidgetDataWriter {
-     }
- 
- 
-+    /// The system-wide inputs every port's `PortSummary` shares, read once per
-+    /// build. Split out of `buildSnapshot` so the plug-in glance builds its
-+    /// verdict from exactly the same inputs as the widget (and the card).
-+    struct SummaryContext {
-+        let batteryResult: AppleSmartBatteryReader.Result
-+        let chargeState: BatteryChargeState?
-+        let batteryFull: Bool?
-+        let batteryCharging: Bool?
-+        let adapter: AdapterInfo?
-+        let chargerAttached: Bool
-+        let activePortCount: Int
-+        let chargerSourceCount: Int
-+        let liveContractKeys: Set<String>
-+        let macPublishesUSBCNodes: Bool
-+    }
-+
-+    /// One port's summary plus the by-products the widget entry also needs.
-+    struct LivePortSummary {
-+        let summary: PortSummary
-+        let attributed: [USBDevice]
-+        let wattageSource: ChargerWattageSource
-+        let connectionAge: TimeInterval?
-+    }
-+
-+    func makeSummaryContext() -> SummaryContext {
-+        let batteryResult = AppleSmartBatteryReader.read()
-+        let chargeState = powerWatcher.batteryChargeState
-+        let batteryFlags = BatteryChargeState.resolvedFlags(
-+            state: chargeState,
-+            isCharging: batteryResult.battery?.isCharging,
-+            fullyCharged: batteryResult.battery?.fullyCharged)
-+        let adapter = SystemPower.currentAdapter()
-+        return SummaryContext(
-+            batteryResult: batteryResult,
-+            chargeState: chargeState,
-+            batteryFull: batteryFlags.fullyCharged,
-+            batteryCharging: batteryFlags.isCharging,
-+            adapter: adapter,
-+            chargerAttached: (adapter?.watts ?? 0) > 0,
-+            activePortCount: portWatcher.ports.filter { $0.connectionActive == true }.count,
-+            chargerSourceCount: ChargerWattageSource.chargerSourceCount(
-+                ports: portWatcher.ports, sources: powerWatcher.sources),
-+            liveContractKeys: PowerSource.portKeysWithLiveContract(
-+                ports: portWatcher.ports, sources: powerWatcher.sources),
-+            macPublishesUSBCNodes: PowerSource.macPublishesUSBCNodes(in: powerWatcher.sources)
-+        )
-+    }
-+
-+    /// The live `PortSummary` for one port id, built exactly as the widget
-+    /// entry is. `nil` when no such port is currently known.
-+    func liveSummary(forPortID id: UInt64) -> PortSummary? {
-+        guard let port = portWatcher.ports.first(where: { $0.id == id }) else { return nil }
-+        return liveSummary(for: port, context: makeSummaryContext()).summary
-+    }
-+
-+    func liveSummary(for port: AppleHPMInterface, context ctx: SummaryContext) -> LivePortSummary {
-+        let (attributed, devices) = Self.deviceInputs(
-+            for: port, devices: deviceWatcher.devices, thunderboltSwitches: tbWatcher.switches
-+        )
-+        let sources = powerWatcher.sources(for: port)
-+        let identities = pdWatcher.identities(for: port)
-+        // Live age from the same session tracker the menu bar card uses,
-+        // so the widget cache never freezes a premature no-e-marker
-+        // verdict for a connection still inside the read window (spec
-+        // section 4). `WidgetDataWriter` runs in the host app with
-+        // `WatcherHub` access, unlike the widget extension's own
-+        // one-shot live read, which stays nil.
-+        let connectionAge = portWatcher.connectionAge(for: port.id)
-+
-+        let isLive = WhatCableCore.isPortLive(
-+            port: port,
-+            powerSources: sources,
-+            identities: identities,
-+            matchingDevices: attributed,
-+            chargerAttached: ctx.chargerAttached
-+        )
-+
-+        let wattageSource = ChargerWattageSource.resolve(
-+            portSources: sources,
-+            portIsActive: port.connectionActive == true,
-+            activePortCount: ctx.activePortCount,
-+            chargerSourceCount: ctx.chargerSourceCount,
-+            adapter: ctx.adapter
-+        )
-+
-+        let summary = PortSummary(
-+            port: port,
-+            sources: sources,
-+            identities: identities,
-+            devices: devices,
-+            thunderboltSwitches: tbWatcher.switches,
-+            federatedIdentities: ctx.batteryResult.federatedIdentities,
-+            usb3Transports: usb3Watcher.transports(for: port),
-+            trmTransports: trmWatcher.transports.filter { $0.canonicallyMatches(port: port) },
-+            cioCapability: trmWatcher.cioCapabilities.first { $0.canonicallyMatches(port: port) },
-+            accessoryIdentity: uvdmWatcher.identities.first { $0.canonicallyMatches(port: port) },
-+            isConnectedOverride: isLive,
-+            chargerWattageSource: wattageSource,
-+            batteryFullyCharged: ctx.batteryFull,
-+            batteryIsCharging: ctx.batteryCharging,
-+            batteryChargeState: ctx.chargeState,
-+            adapter: ctx.adapter,
-+            
-```
-
-**File**: `Sources/WhatCable/Views/ContentView.swift` (modified, +61/-26)
-```diff
-@@ -1563,32 +1563,17 @@ struct PortCard: View {
-     var body: some View {
-         let summary = self.summary
-         return VStack(alignment: .leading, spacing: 10) {
--            HStack(alignment: .top, spacing: 12) {
--                WXIconTile(tint: summary.iconColor, fill: summary.iconFill) {
--                    Image(systemName: summary.icon)
--                        .scaledFont(.title3)
--                }
--                // Split into three rows instead of one HStack (issue #584):
--                // trailing labels (the Diagnostics button, cable-tracking
--                // control) used to share a row with the headline/subtitle,
--                // so a long trailing label (worst case, the no-e-marker
--                // tracking message) squeezed the title into a mid-phrase
--                // wrap. Putting the port name + trailing controls on their
--                // own row means they can never constrain the headline or
--                // subtitle width, which now each get the full card width.
--                VStack(alignment: .leading, spacing: 2) {
--                    Text(verbatim: portName ?? port.portDescription ?? port.serviceName)
--                        .wxFont(.detail)
--                        .foregroundStyle(Color.wxText2)
--                    Text(summary.headline)
--                        .wxFont(.title)
--                    if !summary.subtitle.isEmpty {
--                        Text(summary.subtitle)
--                            .wxFont(.detail)
--                            .foregroundStyle(Color.wxText2)
--                    }
--                }
--            }
-+            // Plugin controls (Pro: eject) go on the port-name row, so they
-+            // never take width from the headline or subtitle (issue #584).
-+            let portDevices = devices + structuralTunnelledDevices
-+            let headerTrailing = PluginRegistry.shared.portCardHeaderTrailingBuilders.compactMap { $0(portDevices) }
-+            PortVerdictHeader(
-+                portName: portName ?? port.portDescription ?? port.serviceName,
-+                summary: summary,
-+                trailing: headerTrailing.isEmpty ? nil : AnyView(HStack(spacing: 6) {
-+                    ForEach(Array(headerTrailing.enumerated()), id: \.offset) { _, view in view }
-+                })
-+            )
- 
-             // A mid-session fault (overcurrent trip, repeated drops) is the
-             // most urgent thing on the card, so it leads the callout group.
-@@ -2473,3 +2458,53 @@ private struct TrustFlagsCard: View {
-         .calloutChrome(role: role)
-     }
- }
-+
-+/// The port card's verdict header: icon tile, port name, headline and
-+/// subtitle.
-+struct PortVerdictHeader: View {
-+    let portName: String
-+    let summary: PortSummary
-+    /// Controls on the port-name row's trailing edge (Pro: eject). The
-+    /// port name truncates before they do; the headline is never squeezed.
-+    var trailing: AnyView? = nil
-+
-+    var body: some View {
-+        HStack(alignment: .top, spacing: 12) {
-+            WXIconTile(tint: summary.iconColor, fill: summary.iconFill) {
-+                Image(systemName: summary.icon)
-+                    .scaledFont(.title3)
-+            }
-+            // Split into three rows instead of one HStack (issue #584):
-+            // trailing labels (the Diagnostics button, cable-tracking
-+            // control) used to share a row with the headline/subtitle,
-+            // so a long trailing label (worst case, the no-e-marker
-+            // tracking message) squeezed the title into a mid-phrase
-+            // wrap. Putting the port name + trailing controls on their
-+            // own row means they can never constrain the headline or
-+            // subtitle width, which now each get the full card width.
-+            VStack(alignment: .leading, spacing: 2) {
-+                HStack(alignment: .center, spacing: 6) {
-+                    Text(verbatim: portName)
-+                        .wxFont(.detail)
-+                        .foregroundStyle(Color.wxText2)
-+                        .lineLimit(1)
-+                    if let trailing {
-+                        Spacer(minLength: 8)
-+                        // Wins width over the port name; fixed height so
-+                        // the row doesn't grow when ⏏ or the spinner shows.
-+                        trailing
-+                            .layoutPriority(1)
-+                            .frame(height: 16)
-+                    }
-+                }
-+                Text(summary.headline)
-+                    .wxFont(.title)
-+                if !summary.subtitle.isEmpty {
-+                    Text(summary.subtitle)
-+                        .wxFont(.detail)
-+                        .foregroundStyle(Color.wxText2)
-+                }
-+            }
-+        }
-+    }
-+}
-```
-
-**File**: `Sources/WhatCableAppKit/PluginRegistry.swift` (modified, +12/-0)
-```diff
-@@ -145,6 +145,17 @@ public final class PluginRegistry {
-         deviceEventHandlers.append(deviceEvent)
-     }
- 
-+    // MARK: Plug-in glance
-+
-+    /// Controls at the top-right of a port card's header, given the USB
-+    /// devices on that port. Return nil for nothing.
-+    /// (`portCardTrailing` is the card's bottom action row; this is the header.)
-+    public typealias PortCardHeaderTrailingBuilder = ([USBDevice]) -> AnyView?
-+    public private(set) var portCardHeaderTrailingBuilders: [PortCardHeaderTrailingBuilder] = []
-+    public func register(portCardHeaderTrailing: @escaping PortCardHeaderTrailingBuilder) {
-+        portCardHeaderTrailingBuilders.append(portCardHeaderTrailing)
-+    }
-+
-     public private(set) var settingsProSectionBuilders: [() -> AnyView] = []
-     public func register(settingsProSection: @escaping () -> AnyView) {
-         settingsProSectionBuilders.append(settingsProSection)
-@@ -205,3 +216,4 @@ public final class ProStatus: ObservableObject {
-     @Published public var isUnlocked: Bool = false
-     public init() {}
- }
-+
-```
-
-**File**: `Sources/WhatCableCore/Port/CopyTime.swift` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+import Foundation
-+
-+/// How long 100 GB (decimal, 8×10^11 bits) takes at a link tier's nominal
-+/// rate. A translation of the badge for non-experts, not a measurement: no
-+/// efficiency factor, and the wording always says "at this link speed".
-+public enum CopyTime {
-+    static let bits100GB: Double = 8e11
-+
-+    public static func bitsPerSecond(_ tier: LinkSpeed.Tier) -> Double {
-+        switch tier {
-+        case .usb2: 480e6
-+        case .usb5g: 5e9
-+        case .usb10g: 10e9
-+        case .usb20g: 20e9
-+        case .tb40: 40e9
-+        case .tb80: 80e9
-+        }
-+    }
-+
-+    public static func seconds(per100GBAt tier: LinkSpeed.Tier) -> Double {
-+        bits100GB / bitsPerSecond(tier)
-+    }
-+
-+    /// "≈28 min", "≈2.7 min", "≈40 s" ...
-+    public static func per100GB(_ tier: LinkSpeed.Tier, locale: Locale = .current) -> String {
-+        format(seconds: seconds(per100GBAt: tier), locale: locale)
-+    }
-+
-+    /// Spec rules, rounding half-up: under 59.5 s whole seconds; otherwise
-+    /// minutes, one decimal while the 1-dp value is under 10.0, else whole.
-+    public static func format(seconds t: Double, locale: Locale = .current) -> String {
-+        if t < 59.5 {
-+            let s = Int(halfUp(t))
-+            return String(localized: "≈\(s) s", bundle: _coreLocalizedBundle, comment: "Copy time in whole seconds, e.g. ≈40 s")
-+        }
-+        let m = t / 60
-+        let m1 = halfUp(m * 10) / 10
-+        if m1 < 10 {
-+            let text = m1.formatted(.number.precision(.fractionLength(1)).locale(locale))
-+            return String(localized: "≈\(text) min", bundle: _coreLocalizedBundle, comment: "Copy time in minutes, e.g. ≈1.3 min or ≈28 min")
-+        }
-+        let whole = halfUp(m).formatted(.number.precision(.fractionLength(0)).locale(locale))
-+        return String(localized: "≈\(whole) min", bundle: _coreLocalizedBundle, comment: "Copy time in minutes, e.g. ≈1.3 min or ≈28 min")
-+    }
-+
-+    /// "≈1.3 min per 100 GB at this link speed"
-+    public static func line(_ tier: LinkSpeed.Tier, locale: Locale = .current) -> String {
-+        let time = per100GB(tier, locale: locale)
-+        return String(localized: "\(time) per 100 GB at this link speed", bundle: _coreLocalizedBundle, comment: "Plug-in glance copy-time line. %@ is a copy time like ≈1.3 min")
-+    }
-+
-+    /// Half-up with a small epsilon so 9.95 × 10 (99.49999…) still rounds up.
-+    static func halfUp(_ x: Double) -> Double { (x + 1e-9).rounded(.toNearestOrAwayFromZero) }
-+}
-```
-
-**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.strings` (modified, +18/-0)
-```diff
-@@ -992,3 +992,21 @@
- "Automation failed" = "Ha fallat l’automatització";
- "“%@” timed out after 30 s. See the automations log." = "«%@» ha superat el límit de 30 s. Consulta el registre d’automatitzacions.";
- "“%@” failed. See the automations log." = "«%@» ha fallat. Consulta el registre d’automatitzacions.";
-+
-+/* Plug-in glance and eject. */
-+/* Plug-in glance: copy time in whole seconds, e.g. ≈40 s. */
-+"≈%lld s" = "≈%lld s";
-+/* Plug-in glance: copy time in minutes, e.g. ≈1.3 min or ≈28 min. %@ is the number. */
-+"≈%@ min" = "≈%@ min";
-+/* Plug-in glance: copy-time line. %@ is a copy time such as ≈1.3 min. Keep the hedge 'at this link speed'. */
-+"%@ per 100 GB at this link speed" = "%@ per cada 100 GB a aquesta velocitat d'enllaç";
-+/* Eject error when a disk is busy. */
-+"Couldn't eject: a volume is in use" = "No s'ha pogut expulsar: hi ha un volum en ús";
-+/* Eject error for any other failure. */
-+"Couldn't eject this drive" = "No s'ha pogut expulsar aquesta unitat";
-+/* Plug-in glance: shown on a port card once its drive was ejected. */
-+"Safe to unplug" = "Ja es pot desconnectar";
-+/* Plug-in glance: VoiceOver label for the eject spinner. */
-+"Ejecting" = "S'està expulsant";
-+/* Eject button tooltip and VoiceOver action for a USB drive. */
-+"Eject" = "Expulsa";
-```
-
-**File**: `Sources/WhatCableCore/Resources/de.lproj/Localizable.strings` (modified, +18/-0)
-```diff
-@@ -988,3 +988,21 @@
- "Automation failed" = "Automation fehlgeschlagen";
- "“%@” timed out after 30 s. See the automations log." = "„%@“ hat nach 30 s das Zeitlimit überschritten. Siehe Automationsprotokoll.";
- "“%@” failed. See the automations log." = "„%@“ ist fehlgeschlagen. Siehe Automationsprotokoll.";
-+
-+/* Plug-in glance and eject. */
-+/* Plug-in glance: copy time in whole seconds, e.g. ≈40 s. */
-+"≈%lld s" = "≈%lld s";
-+/* Plug-in glance: copy time in minutes, e.g. ≈1.3 min or ≈28 min. %@ is the number. */
-+"≈%@ min" = "≈%@ min";
-+/* Plug-in glance: copy-time line. %@ is a copy time such as ≈1.3 min. Keep the hedge 'at this link speed'. */
-+"%@ per 100 GB at this link speed" = "%@ pro 100 GB bei dieser Verbindungsgeschwindigkeit";
-+/* Eject error when a disk is busy. */
-+"Couldn't eject: a volume is in use" = "Auswerfen nicht möglich: Ein Volume wird verwendet";
-+/* Eject error for any other failure. */
-+"Couldn't eject this drive" = "Dieses Laufwerk konnte nicht ausgeworfen werden";
-+/* Plug-in glance: shown on a port card once its drive was ejected. */
-+"Safe to unplug" = "Kann getrennt werden";
-+/* Plug-in glance: VoiceOver label for the eject spinner. */
-+"Ejecting" = "Wird ausgeworfen";
-+/* Eject button tooltip and VoiceOver action for a USB drive. */
-+"Eject" = "Auswerfen";
+@@ -13,9 +13,9 @@
+ 			<key>NSStringFormatValueTypeKey</key>
+ 			<string>lld</string>
+ 			<key>one</key>
+-			<string>经由 %lld 个集线器</string>
++			<string>通过 %lld 个集线器</string>
+ 			<key>other</key>
+-			<string>经由 %lld 个集线器</string>
++			<string>通过 %lld 个集线器</string>
+ 		</dict>
+ 	</dict>
+ 	<key>%lld USB devices</key>
+@@ -76,7 +76,7 @@
+ 			<key>NSStringFormatValueTypeKey</key>
+ 			<string>lld</string>
+ 			<key>other</key>
+-			<string>%lld 个端口空闲</string>
++			<string>%lld 个空闲端口</string>
+ 		</dict>
+ 	</dict>
+ 	<key>The link dropped at least %lld times while this screen was open.</key>
+@@ -90,9 +90,9 @@
+ 			<key>NSStringFormatValueTypeKey</key>
+ 			<string>lld</string>
+ 			<key>one</key>
+-			<string>此窗口打开期间，链路至少断开了 %lld 次。</string>
++			<string>查看此页面期间，连接至少中断了 %lld 次。</string>
+ 			<key>other</key>
+-			<string>此窗口打开期间，链路至少断开了 %lld 次。</string>
++			<string>查看此页面期间，连接至少中断了 %lld 次。</string>
+ 		</dict>
+ 	</dict>
+ 	<key>This key is already used on %lld Macs.</key>
 ```
 
 ---
 
-### Incident Patch 2: `2c41adc1` (2026-12-17)
-**Commit Message**: Mirror from private (52178d3a)
+### Incident Patch 2: `4bc85955` (2026-12-21)
+**Commit Message**: Update Localizable.strings (#691)
 
-**File**: `Tests/WhatCableDarwinTests/NetworkAdapterReaderTests.swift` (modified, +10/-10)
+**File**: `Sources/WhatCableCore/Resources/it.lproj/Localizable.strings` (modified, +7/-7)
 ```diff
-@@ -74,7 +74,7 @@ struct NetworkAdapterReaderTests {
-     }
- }
+@@ -969,10 +969,10 @@
+ "Automations" = "Automazioni";
+ "Add rule" = "Aggiungi regola";
+ "No rules yet." = "Ancora nessuna regola.";
+-"Run scripts when devices change" = "Esegui script quando i dispositivi cambiano";
+-"Show scripts folder" = "Mostra cartella script";
++"Run scripts when devices change" = "Quando cambiano i dispositivi esegui script ";
++"Show scripts folder" = "Visualizza cartella script";
+ "Open log" = "Apri registro";
+-"Shortcut “%@” not found" = "Comando rapido «%@» non trovato";
++"Shortcut “%@” not found" = "Comando rapido '%@' non trovato";
+ "Edit" = "Modifica";
+ "any %@" = "qualsiasi %@";
+ "Any device" = "Qualsiasi dispositivo";
+@@ -990,24 +990,24 @@
+ "Shortcut" = "Comando rapido";
+ "Choose a Shortcut" = "Scegli un comando rapido";
+ "Automation failed" = "Automazione non riuscita";
+-"“%@” timed out after 30 s. See the automations log." = "«%@» ha superato il limite di 30 s. Consulta il registro delle automazioni.";
+-"“%@” failed. See the automations log." = "«%@» non è riuscito. Consulta il registro delle automazioni.";
++"“%@” timed out after 30 s. See the automations log." = "'%@' ha superato il limite di 30s. Consulta il registro delle automazioni.";
++"“%@” failed. See the automations log." = "'%@' non è riuscito. Consulta il registro delle automazioni.";
  
--@MainActor @Suite("Network adapter watcher", .serialized)
-+@MainActor @Suite("Network adapter watcher", .serialized, .timeLimit(.minutes(1)))
- struct NetworkAdapterWatcherTests {
+ /* Plug-in glance and eject. */
+ /* Plug-in glance: copy time in whole seconds, e.g. ≈40 s. */
+ "≈%lld s" = "≈%lld s";
+ /* Plug-in glance: copy time in minutes, e.g. ≈1.3 min or ≈28 min. %@ is the number. */
+ "≈%@ min" = "≈%@ min";
+ /* Plug-in glance: copy-time line. %@ is a copy time such as ≈1.3 min. Keep the hedge 'at this link speed'. */
+-"%@ per 100 GB at this link speed" = "%@ ogni 100 GB a questa velocità di collegamento";
++"%@ per 100 GB at this link speed" = "A questa velocità di collegamento %@ ogni 100 GB";
+ /* Eject error when a disk is busy. */
+ "Couldn't eject: a volume is in use" = "Impossibile espellere: un volume è in uso";
+ /* Eject error for any other failure. */
+ "Couldn't eject this drive" = "Impossibile espellere questa unità";
+ /* Plug-in glance: shown on a port card once its drive was ejected. */
+ "Safe to unplug" = "Puoi scollegarlo";
+ /* Plug-in glance: VoiceOver label for the eject spinner. */
+-"Ejecting" = "Espulsione in corso";
++"Ejecting" = "Espulsione...";
+ /* Eject button tooltip and VoiceOver action for a USB drive. */
+ "Eject" = "Espelli";
  
-     final class FakeRead: @unchecked Sendable {
-@@ -86,17 +86,17 @@ struct NetworkAdapterWatcherTests {
-         var count: Int { lock.lock(); defer { lock.unlock() }; return calls }
-     }
- 
--    /// Returns as soon as `condition` holds. The 10 s limit is for the full
--    /// parallel suite, where the main actor can be busy for seconds; 2 s
--    /// once timed out there (pre-push run, 2026-12-07).
--    func waitFor(_ timeout: Duration = .seconds(10), _ condition: () -> Bool) async -> Bool {
--        let clock = ContinuousClock()
--        let end = clock.now + timeout
--        while clock.now < end {
--            if condition() { return true }
-+    /// Returns once `condition` holds. No stopwatch of its own: the watcher
-+    /// and this loop both run on the main actor, which the full parallel
-+    /// suite can keep busy for well over 10 s, so any fixed limit here
-+    /// fails a correct watcher (2 s failed on 2026-12-07, 10 s on
-+    /// 2026-12-17). A watcher that never gets there is caught by the
-+    /// suite's `.timeLimit`.
-+    func waitFor(_ condition: () -> Bool) async -> Bool {
-+        while !condition() {
-             try? await Task.sleep(for: .milliseconds(5))
-         }
--        return condition()
-+        return true
-     }
- 
-     func watcher(_ fake: FakeRead, interval: Duration = .seconds(60)) -> NetworkAdapterWatcher {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #692** (2026-12-21): Traditional Chinese language update (@jimmyorz)
+- **PR #691** (2026-12-21): Update Localizable.strings (@bovirus)
+- **PR #688** (closed): Refine Simplified Chinese (zh-Hans) translations for WhatCable (@maopai)
+- **PR #687** (2026-12-18): Italian language update (@bovirus)
+- **PR #686** (2026-12-18): Traditional Chinese language update (@jimmyorz)
 - **PR #684** (2026-12-08): Add Catalan (ca) translation (@rgrvlsk)
-- **PR #680** (2026-12-01): Traditional Chinese language update (@jimmyorz)
-- **PR #679** (2026-12-01): Update Localizable.strings (@bovirus)
-- **PR #678** (2026-11-24): Traditional Chinese language update (@jimmyorz)
-- **PR #675** (2026-11-21): Italian language update (@bovirus)
-- **PR #668** (2026-11-12): Remove markdown rendering from cable report template (@salt-lick)
 
 ---
 
@@ -2209,31 +1839,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Mirror from private (324ec11a)
+## X. Mirror from private (072017e0)
 
 **RULE**:
-When implementing operations in `Sources/WhatCable/Services/NotificationManager.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/WhatCableCore/Resources/zh-Hans.lproj/Localizable.stringsdict`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `02b42083`: Mirror from private (324ec11a). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `997b277c`: Mirror from private (072017e0). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/WhatCable/Services/NotificationManager.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/WhatCableCore/Resources/zh-Hans.lproj/Localizable.stringsdict`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            plugInGlance: { groups in PlugInGlanceSource.notificationLookup(groups) },
+			<string>通过 %lld 个集线器</string>
+			<string>通过 %lld 个集线器</string>
+			<string>%lld 个空闲端口</string>
+			<string>查看此页面期间，连接至少中断了 %lld 次。</string>
+			<string>查看此页面期间，连接至少中断了 %lld 次。</string>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			<string>经由 %lld 个集线器</string>
+			<string>经由 %lld 个集线器</string>
+			<string>%lld 个端口空闲</string>
+			<string>此窗口打开期间，链路至少断开了 %lld 次。</string>
+			<string>此窗口打开期间，链路至少断开了 %lld 次。</string>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `02b42083` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `997b277c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T03:47:05.812Z",
+  "last_updated": "2026-12-25T04:00:58.178Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2361,14 +2361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-      "content_hash": "7d5f932c45f619545be01ab4ede7bd47bd1623f9626f28a2325413840dd63a25",
-      "verified_at": "2026-12-20T05:27:33.369Z",
+      "content_hash": "4741a7de20228a294ec13dfdb04aa2bfe4e8b64a1c6c5298fd94a1989104265a",
+      "verified_at": "2026-12-25T04:00:42.908Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T05:27:33.369Z"
+      "last_updated": "2026-12-25T04:00:42.908Z"
     },
     "amplifthq/openmeld": {
       "repository": "amplifthq/openmeld",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "48489523429a0d0b915f9e475559bd5d82c0b3e191389f26d7623e32a1645b6f",
-      "verified_at": "2026-12-23T20:02:05.485Z",
+      "content_hash": "3da91a90566355f01968d214a9bd0d3c7c341840b5b785aebc61aa16f88fda43",
+      "verified_at": "2026-12-25T04:00:58.177Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T20:02:05.485Z"
+      "last_updated": "2026-12-25T04:00:58.177Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -11691,14 +11691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tokio-rs-tokio",
-      "content_hash": "08029676838f9f7d1a29859116b4ec1753f0071fd1a6ca5b0498aa4ba3a33490",
-      "verified_at": "2026-12-22T18:36:58.488Z",
+      "content_hash": "0681492a838ce56873338ca51a6ab95625b0ad6f421db1b79a14bf41b2a1b425",
+      "verified_at": "2026-12-25T04:00:45.196Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T18:36:58.488Z"
+      "last_updated": "2026-12-25T04:00:45.196Z"
     },
     "SimonSchubert/LinuxCommandLibrary": {
       "repository": "SimonSchubert/LinuxCommandLibrary",
@@ -11871,14 +11871,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-darrylmorley-whatcable",
-      "content_hash": "23f84b2cab2fc230b89aedba7ae316954998b1eb6a19ea58380f6162bd2ff628",
-      "verified_at": "2026-12-21T07:59:11.814Z",
+      "content_hash": "7da31bfeded918d891adc082c8d83ef90ec0ddb3a23d80ab0130c96d04073217",
+      "verified_at": "2026-12-25T04:00:50.907Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T07:59:11.815Z"
+      "last_updated": "2026-12-25T04:00:50.907Z"
     },
     "XcodesOrg/XcodesApp": {
       "repository": "XcodesOrg/XcodesApp",

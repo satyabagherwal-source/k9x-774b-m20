@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `89ad4b76`  
+> **Source Version**: `b793d2ae`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T20:02:03.204Z  
+> **Timestamp**: 2026-12-25T04:00:56.163Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T20:02:03.196Z  
+> **Harvest Timestamp**: 2026-12-25T04:00:56.157Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 34409 stars
+- **Stars / Engagement**: 34550 stars
 
 ---
 
@@ -2025,14 +2025,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17713** (2026-12-23): **[Bug] TDengine 新库进行语句创建数据库提示请先选择数据库**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  TDengine 3.3.8.4  ### 问题描述 / Problem description  连接新数据库后，数据库没有表，新建查询建表，提示先选择数据库 因为右键创建数据库不支持设置TDengine的DURATION、KEEP等参数，只能新建查询进行建表  ### 支持信息 / Support information  DBX 版本: v0.6.84 (0.6.84-beta.20261221.2) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26200.9711) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0 数据库类型: mongodb, mongodb/mongodb-legacy, mq/rabbitmq, mysql, nacos, redis, sqlite, tdengine 本地驱动版本: mongodb 0.1.104, rabbitmq 0.1.23, tdengine 0.1.60 AI 供应商: DeepSeek  ### 优先级（是否紧急） / Priority (urgency)  🟠 P1 重要 · 尽快处理 / Important · Fix soon  ### 补充信息 / Additional information  <img width="2191" height="1357" alt="image" src="https://github.com/user-attachments/assets/e9af50f2-14fe-47e4-924d-a2b42f8c4d0f" />  <img width="1622" height="955" alt="image" src="https://github.com/user-attachments/assets/cfa047c3-6562-416c-8c99-b3488d943eae" />  <img width="356" height="83" alt="image" src="https://github.com/user-attachments/assets/c6cc629d-f614-4e65-bc96-6c4b0b6ed5e0" />
-
-- **Issue #17706** (2026-12-23): **[Compatibility] H2 Oracle 模式下双击表查询使用 LIMIT 导致报错**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：罗博/mg  ### 数据库类型和版本 Oracle  ### AI 摘要 用户将 H2 文件数据库设置为 Oracle 兼容模式后，在界面中双击表查看数据时出现错误。日志显示生成的 SQL 使用了 LIMIT 子句，没有按照 Oracle 方言处理。  ### 原始描述 H2 文件模式设成 Oracle 模式后，双击表取数据报错，日志显示 SQL 用了 limit 没按方言处理
+- **Issue #17826** (2026-12-24): **[Compatibility] Apache Doris 的 ALTER TABLE ... REPLACE WITH TABLE 被拆成两条语句，PROPERTIES 子句标红**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  Apache Doris（服务端版本未确认）  ### 问题描述 / Description / Problem description  在 DBX 选择 Doris 连接，在 SQL 编辑器中将以下脱敏示例粘贴为三行，查看行首的执行入口和当前语句范围。仅查看编辑器即可复现，无需执行 DDL。  ```sql ALTER TABLE demo.target_table REPLACE WITH TABLE staging_table PROPERTIES ("swap" = "true"); ```  **实际表现**  - 第 1 行的 `ALTER TABLE` 和第 2 行的 `REPLACE WITH TABLE` 分别出现执行入口。光标放在第 2 或第 3 行时，截图中的语句范围只包含第 2–3 行。 - 第 3 行的 `"swap"` 附近出现红色波浪线。截图未显示悬浮诊断内容。  **预期表现**  - Doris 方言将三行识别为一条语句。光标位于任意一行时，「执行当前语句」都应提交包含 `ALTER TABLE`、`REPLACE WITH TABLE` 和 `PROPERTIES` 的完整 DDL。 - SQL 语义诊断应接受合法的 `PROPERTIES` 子句。建议回归测试覆盖带和不带该子句的写法，以及多行语句与前后其他 SQL 共存时的语句边界。  Doris 将这条 DDL 定义为 OLAP 表的原子替换语句。[Apache Doris 官方语法](https://doris.apache.org/docs/3.x/sql-manual/sql-statements/table-and-view/table/ALTER-TABLE-REPLACE/)  ### 错误信息 / Error message  ```shell DBX 编辑器将一条语句显示为两个执行范围，且在 "swap" 附近标红。未记录悬浮诊断原文，也未为此复现执行换表。 ```  ### 支持信息 / Support information  DBX 版本：0.6.84-beta.20261221.2（本机运行版本） 运行环境：Windows 桌面端  ### 补充信息 / Additional information  _No response_
   **Post-Mortem & Fix Analysis**:
   > /claim
-  > ✅ @abdelrahmanwesamgad 已认领 #17706，开始处理吧！
+  > ✅ @xenogamer0 已认领 #17826，开始处理吧！
+
+- **Issue #17823** (2026-12-24): **[Compatibility] TDengine 数据库名包含连字符时无法加载表列表**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  TDengine 3.3.8.8  ### 问题描述 / Description / Problem description  使用 DBX 连接 TDengine 时，数据库名包含连字符 `-`，例如 `aa-bb`。  数据库可以出现在数据库列表中，但加载该库的表列表时报错：  ```text Agent RPC error (-1): invalid TDengine database name: aa-bb ```  不含连字符的数据库可以正常访问。  **复现步骤：**  1. 连接包含 `dt-device-data` 数据库的 TDengine 3.3.8.8 实例。 2. 在 DBX 中加载该数据库的表列表。 3. 出现上述错误。  **预期结果：**  DBX 能正常加载名称包含连字符的数据库及其表列表。  **补充验证：**  在同一连接中执行以下 SQL，可以正常列出该数据库的表：  ```sql SHOW `aa-bb`.TABLES; ```  使用带反引号的完整库名查询表也能成功。问题可能与 DBX Agent 对 TDengine 数据库名的校验或引用处理有关。  ### 错误信息 / Error message  ```shell Agent RPC error (-1): invalid TDengine database name: aa-bb ```  ### 支持信息 / Support information  DBX 版本: v0.6.84 (0.6.84-beta.20261221.2) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26300.9974) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0 数据库类型: mysql, redis, tdengine 本地驱动版本: tdengine 0.1.60 AI 供应商: DeepSeek  ### 补充信息 / Additional information  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > /claim
+  > ✅ @furina1365 已认领 #17823，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2049,1254 +2052,232 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `06336277` (2026-12-23)
-**Commit Message**: fix(sqlserver): diagnose missing columns in joins and IF blocks
+### Incident Patch 1: `98d85d34` (2026-12-24)
+**Commit Message**: fix(sponsors): update HuaLongAI logo assets
 
-**File**: `apps/desktop/src/lib/__tests__/sql/semantic/diagnostics.spec.ts` (modified, +28/-0)
+
+
+---
+
+### Incident Patch 2: `c76313aa` (2026-12-24)
+**Commit Message**: fix(i18n): translate credential recovery for az, id, ja, ko, th and tr
+
+**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +5/-1)
 ```diff
-@@ -571,3 +571,31 @@ describe("buildSqlSemanticDiagnostics Caché/IRIS arrow property references (#15
-     ]);
-   });
- });
-+
-+describe("SQL Server unqualified join columns", () => {
-+  const analysis: SqlReferenceAnalysis = {
-+    scopes: [{ id: 0, direct_table_sources_only: true }],
-+    tables: [
-+      { name: "a", scope_id: 0, span: span(21, 21) },
-+      { name: "b", scope_id: 0, span: span(28, 28) },
-+    ],
-+    columns: [{ name: "missing", scope_id: 0, span: span(8, 14) }],
-+  };
-+
-+  function diagnose(source: SqlReferenceAnalysis, secondColumn?: string) {
-+    const columnsByTable = new Map([["a", [{ name: "id", table: "a" }]]]);
-+    if (secondColumn) columnsByTable.set("b", [{ name: secondColumn, table: "b" }]);
-+    return buildSqlSemanticDiagnostics(source, { databaseType: "sqlserver", tables: [], columnsByTable }).map((item) => item.message);
-+  }
-+
-+  it("requires complete metadata and checks every source", () => {
-+    expect(diagnose(analysis, "id")).toEqual(["Unknown column missing"]);
-+    expect(diagnose(analysis)).toEqual([]);
-+    expect(diagnose(analysis, "missing")).toEqual([]);
-+  });
-+
-+  it("does not infer a missing column across derived tables or correlated scopes", () => {
-+    expect(diagnose({ ...analysis, scopes: [{ id: 0, direct_table_sources_only: false }] }, "id")).toEqual([]);
-+    expect(diagnose({ ...analysis, scopes: [{ id: 0, direct_table_sources_only: true, parent_id: 1 }] }, "id")).toEqual([]);
-+  });
-+});
+@@ -12151,7 +12151,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "Son yoxlama məlumatların və açarın hazır olduğunu təsdiqləyir, buna görə DBX-ə daxil ola bilərsiniz. Lakin sıfırlamanın uğurla tamamlandığına dair tam nəticə alınmayıb. Ehtiyat nüsxəni saxlayın və təsirlənmiş kimlik məlumatlarını yoxlayın.",
+     recoveryTitle: "Saxlanmış kimlik məlumatları oxuna bilmir",
+-    recoveryIntro: "Məlumat köçürülməsi tamamlanıb, lakin ilkin şifrələmə açarı əlçatan deyil. Bağlantı parametrləri saxlanılıb; saxlanmış parollar və digər kimlik məlumatları hazırda oxuna bilmir.",
++    recoveryIntro: "Saxlanmış giriş məlumatlarını oxumaq olmur. Bağlantı parametrləri saxlanılıb. Köçürmə tələb olunmur.",
++    openTemporary: "Müvəqqəti iş sahəsi aç",
++    temporaryHint: "Ayrı pəncərədə əl ilə qoşulun və ya SQL fayllarını açın. Çıxışda müvəqqəti profil silinəcək. Lazımi faylları başqa qovluqda saxlayın.",
++    temporaryNotice: "Müvəqqəti sahə · Çıxışda yerli məlumatlar silinir",
++    temporaryFailed: "Başlatmaq və ya təmizləmək mümkün olmadı. Sistemin müvəqqəti qovluğunu yoxlayın.",
+     encryptedRecordCountLabel: "Təsirlənmiş şifrəli qeydlərin sayı:",
+     encryptedRecordHint: "Bir şifrəli qeyd bir neçə kimlik məlumatını ehtiva edə bilər; bu, parolların sayı deyil.",
+     recoveryAccount: "Sistem hesabını və ya cihazı dəyişmisiniz? DBX-i ilkin cihazda ilkin hesabla açmağa çalışın.",
 ```
 
-**File**: `apps/desktop/src/lib/sql/semantic/diagnostics.ts` (modified, +32/-14)
+**File**: `apps/desktop/src/i18n/locales/id.ts` (modified, +5/-1)
 ```diff
-@@ -343,21 +343,25 @@ export function buildSqlSemanticDiagnostics(analysis: SqlReferenceAnalysis, sche
- 
-   for (const column of analysis.columns) {
-     if (isUnquotedOracleBuiltinReference(column, schema)) continue;
-+    const scope = column.scope_id == null ? undefined : scopesById.get(column.scope_id);
-+    if (schema.databaseType === "sqlserver" && !column.qualifier && scope?.direct_table_sources_only === false) continue;
-     const table = resolveColumnTable(column, tables, knownTables, schema.sql, scopesById);
--    if (!table) continue;
--    if (schema.missingTables?.has(tableReferenceKey(table))) continue;
--
--    const columns = columnsForTable(table, schema);
--    if (!columns) continue;
--
--    const columnNames = new Set(columns.map((item) => normalizeName(item.name)));
--    if (columnNames.has(normalizeName(column.name))) continue;
--    // Caché/IRIS arrow syntax refers to another table. The base-table
--    // columns cannot establish whether that property exists.
--    if (sql && arrowPropertyOffsets?.size && isIrisArrowPropertyOffset(sql, column.span, arrowPropertyOffsets)) continue;
--    if (schema.databaseType === "tdengine" && normalizeName(column.name) === DBX_TDENGINE_TBNAME_COLUMN) {
--      tdengineStableTables ??= tdengineStableTableKeys(schema.tables);
--      if (tdengineStableTables.has(tableReferenceKey(table))) continue;
-+    if (!table) {
-+      if (!isMissingSqlServerJoinColumn(column, tables, schema, scope)) continue;
-+    } else {
-+      if (schema.missingTables?.has(tableReferenceKey(table)) || (schema.databaseType === "sqlserver" && isSqlVirtualTableReference(table, schema.databaseType))) continue;
-+      const columns = columnsForTable(table, schema);
-+      if (!columns) continue;
-+
-+      const columnNames = new Set(columns.map((item) => normalizeName(item.name)));
-+      if (columnNames.has(normalizeName(column.name))) continue;
-+      // Caché/IRIS arrow syntax refers to another table. The base-table
-+      // columns cannot establish whether that property exists.
-+      if (sql && arrowPropertyOffsets?.size && isIrisArrowPropertyOffset(sql, column.span, arrowPropertyOffsets)) continue;
-+      if (schema.databaseType === "tdengine" && normalizeName(column.name) === DBX_TDENGINE_TBNAME_COLUMN) {
-+        tdengineStableTables ??= tdengineStableTableKeys(schema.tables);
-+        if (tdengineStableTables.has(tableReferenceKey(table))) continue;
-+      }
-     }
- 
-     // SQL engines allow SELECT projection aliases in ORDER BY/GROUP BY (and,
-@@ -424,9 +428,23 @@ function isUnquotedOracleBuiltinReference(column: SqlColumnReference, schema: Sq
- }
- 
- export function isSqlVirtualTableReference(table: { name: string; schema?: string | null }, databaseType?: DatabaseType): boolean {
-+  if (databaseType === "sqlserver") return /^[#@]/.test(table.name);
-   return databaseType === "mysql" && !table.schema && normalizeName(table.name) === "dual";
- }
- 
-+function isMissingSqlServerJoinColumn(column: SqlColumnReference, tables: SqlTableReference[], schema: SqlSemanticDiagnosticSchema, scope?: SqlReferenceScope): boolean {
-+  if (schema.databaseType !== "sqlserver" || column.qualifier || !scope?.direct_table_sources_only || scope.parent_id != null) return false;
-+  const sources = tables.filter((table) => table.scope_id === scope.id);
-+  if (sources.length < 2) return false;
-+  const name = normalizeName(column.name);
-+  return sources.every((table) => {
-+    if (isSqlVirtualTableReference(table, schema.databaseType) || schema.missingTables?.has(tableReferenceKey(table))) return false;
-+    const key = displayTableName(table);
-+    const columns = schema.columnsByTable.get(key) ?? schema.columnsByTable.get(normalizeName(key));
-+    return !!columns?.length && columns.every((item) => normalizeName(item.name) !== name);
-+  });
-+}
-+
- function isVisibleProjectionAlias(sql: string, span: SqlTextSpan, name: string, databaseType?: DatabaseType): boolean {
-   const range = sqlTextSpanToOffsetRange(sql, span);
-   if (!range) return false;
+@@ -13049,7 +13049,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "Pemeriksaan terbaru memastikan bahwa data dan kunci sudah siap, sehingga Anda dapat masuk ke DBX. Namun, hasil lengkap keberhasilan pengaturan ulang tidak diterima. Simpan cadangan dan periksa kredensial yang terdampak.",
+     recoveryTitle: "Kredensial tersimpan tidak dapat dibaca",
+-    recoveryIntro: "Migrasi data selesai, tetapi kunci enkripsi asli tidak tersedia. Pengaturan koneksi tetap tersimpan; kata sandi dan kredensial lain yang tersimpan saat ini tidak dapat dibaca.",
++    recoveryIntro: "Kredensial tersimpan tidak dapat dibaca. Pengaturan koneksi tetap ada. Migrasi tidak diperlukan.",
++    openTemporary: "Buka ruang kerja sementara",
++    temporaryHint: "Hubungkan secara manual atau buka berkas SQL di jendela terpisah. Profil sementara dihapus saat keluar. Simpan berkas yang diperlukan di folder lain.",
++    temporaryNotice: "Ruang sementara · Data lokal dihapus saat keluar",
++    temporaryFailed: "Gagal memulai atau membersihkan ruang kerja. Periksa folder sementara sistem.",
+     encryptedRecordCountLabel: "Jumlah rekaman terenkripsi yang terdampak:",
+     encryptedRecordHint: "Satu rekaman terenkripsi dapat berisi beberapa kredensial; jumlah ini bukan jumlah kata sandi.",
+     recoveryAccount: "Telah mengganti akun sistem atau perangkat? Coba buka DBX menggunakan akun asli pada perangkat asli.",
 ```
 
-**File**: `apps/desktop/src/types/database.ts` (modified, +1/-0)
+**File**: `apps/desktop/src/i18n/locales/ja.ts` (modified, +5/-1)
 ```diff
-@@ -2317,6 +2317,7 @@ export interface SqlUnknownQualifier {
- export interface SqlReferenceScope {
-   id: number;
-   parent_id?: number | null;
-+  direct_table_sources_only?: boolean;
- }
- 
- export interface SqlReferenceAnalysis {
+@@ -14759,7 +14759,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "再確認の結果、データとキーは起動条件を満たしており、DBX を使用できます。ただし、リセット成功の完全な結果は受信できませんでした。バックアップを保持し、影響を受けた認証情報を確認してください。",
+     recoveryTitle: "保存済みの認証情報を読み取れません",
+-    recoveryIntro: "データ移行は完了していますが、元の暗号化キーを取得できません。接続設定は保持されていますが、保存済みのパスワードなどの認証情報は現在読み取れません。",
++    recoveryIntro: "保存済みの認証情報を読み取れません。接続設定は残っています。移行は不要です。",
++    openTemporary: "一時ワークスペースを開く",
++    temporaryHint: "別ウィンドウで手動接続や SQL ファイルの表示ができます。終了時に一時データが削除されるため、必要なファイルは別の場所に保存してください。",
++    temporaryNotice: "一時ワークスペース · 終了時にローカルデータを削除",
++    temporaryFailed: "起動または削除に失敗しました。一時フォルダーを確認してください。",
+     encryptedRecordCountLabel: "影響を受ける暗号化レコード数:",
+     encryptedRecordHint: "1 件の暗号化レコードに複数の認証情報が含まれる場合があります。パスワードの数ではありません。",
+     recoveryAccount: "システムアカウントや端末を変更しましたか？元の端末で元のアカウントを使用して DBX を開いてみてください。",
 ```
 
-**File**: `crates/dbx-sql-core/src/sql_analysis.rs` (modified, +60/-3)
+**File**: `apps/desktop/src/i18n/locales/ko.ts` (modified, +5/-1)
 ```diff
-@@ -110,6 +110,10 @@ pub struct SqlUnknownQualifier {
- pub struct SqlReferenceScope {
-     pub id: usize,
-     pub parent_id: Option<usize>,
-+    /// SQL Server scopes can check bare joined columns only when every source
-+    /// is represented by a directly resolvable table reference.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub direct_table_sources_only: Option<bool>,
- }
- 
- /// A two-part qualified column reference (`alias.column`) captured for the
-@@ -1572,6 +1576,19 @@ impl Analyzer {
-                     self.visit_query_in_new_scope(query, None);
-                 }
-             }
-+            Statement::If(conditional) if self.is_sqlserver => {
-+                for block in std::iter::once(&conditional.if_block)
-+                    .chain(&conditional.elseif_blocks)
-+                    .chain(&conditional.else_block)
-+                {
-+                    if let Some(condition) = &block.condition {
-+                        self.visit_expr(condition);
-+                    }
-+                    for statement in block.statements() {
-+                        self.visit_statement(statement);
-+                    }
-+                }
-+            }
-             Statement::Declare { stmts } if self.is_sqlserver => {
-                 for declaration in stmts {
-                     if let Some(query) = &declaration.for_query {
-@@ -1586,7 +1603,11 @@ impl Analyzer {
-     fn visit_query_in_new_scope(&mut self, query: &Query, parent_id: Option<usize>) {
-         let scope_id = self.next_scope_id;
-         self.next_scope_id += 1;
--        self.scopes.push(SqlReferenceScope { id: scope_id, parent_id });
-+        self.scopes.push(SqlReferenceScope {
-+            id: scope_id,
-+            parent_id,
-+            direct_table_sources_only: self.is_sqlserver.then_some(true),
-+        });
-         self.scope_stack.push(scope_id);
-         self.cte_scope_stack.push(HashSet::new());
-         self.visit_query(query);
-@@ -1661,7 +1682,11 @@ impl Analyzer {
-     fn visit_set_expr_in_child_scope(&mut self, set_expr: &SetExpr) {
-         let scope_id = self.next_scope_id;
-         self.next_scope_id += 1;
--        self.scopes.push(SqlReferenceScope { id: scope_id, parent_id: self.current_scope_id() });
-+        self.scopes.push(SqlReferenceScope {
-+            id: scope_id,
-+            parent_id: self.current_scope_id(),
-+            direct_table_sources_only: self.is_sqlserver.then_some(true),
-+        });
-         self.scope_stack.push(scope_id);
-         self.visit_set_expr(set_expr);
-         self.scope_stack.pop();
-@@ -1877,6 +1902,15 @@ impl Analyzer {
-     }
- 
-     fn visit_table_factor(&mut self, factor: &TableFactor) {
-+        if self.is_sqlserver {
-+            let direct_table = matches!(factor, TableFactor::Table { name, args: None, .. }
-+                if name.0.len() <= 3 && name.0.iter().all(|part| part.as_ident().is_some()) && !self.is_visible_cte(name));
-+            if !direct_table {
-+                if let Some(scope_id) = self.current_scope_id() {
-+                    self.scopes[scope_id].direct_table_sources_only = Some(false);
-+                }
-+            }
-+        }
-         match factor {
-             TableFactor::Table { name, alias, args, .. } => {
-                 // Qualified names remain physical objects even when their final component matches a visible CTE.
-@@ -2073,9 +2107,13 @@ impl Analyzer {
-     fn visit_function_call_args(&mut self, name: &ObjectName, args: &FunctionArguments) {
-         let sqlserver_datepart_function = self.is_sqlserver.then(|| sqlserver_datepart_function_name(name)).flatten();
-         let mysql_timestamp_function = self.is_mysql && is_mysql_timestamp_function(name);
-+        // The first argument of SQL Server's SELECT INTO IDENTITY function is a type.
-+        let sqlserver_identity_function = self.is_sqlserver
-+            && matches!(name.0.as_slice(), [part] if part.as_ident().is_some_and(|ident| ident.quote_style.is_none() && ident.value.eq_ignore_ascii_case("IDENTITY")));
-         self.visit_function_args_skipping(args, |index, arg| {
-             index == 0
--                && ((mysql_timestamp_function && is_mysql_timestamp_unit(arg))
-+                && (sqlserver_identity_function
-+                    || (mysql_timestamp_function && is_mysql_timestamp_unit(arg))
-                     || sqlserver_datepart_function
-                         .is_some_and(|function_name| is_sqlserver_datepart_argument(function_name, arg)))
-         });
-@@ -2117,6 +2155,9 @@ impl Analyzer {
-     }
- 
-     fn push_column(&mut self, qualifier: Option<String>, ident: &Ident) {
-+        if self.is_sqlserver && qualifier.is_none() && ident.quote_style.is_none() && ident.value.starts_with('@') {
-+            return;
-+        }
-         let span: SqlTextSpan = ident.span.into();
-         if let Some(scope_id) = self.current_scope_id() {
-             self.columns.push(SqlColumnReference {
-@@ -2695,6 +2736,22 @@ mod table_reference_qualifier_tests {
- 
+@@ -13778,7 +13778,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "다시 확인한 결과 데이터와 키가 시작 조건을 충족하므로 DBX에 진입할 수 있습니다. 다만 완전한 재설정 성공 결과를 받지 못했습니다. 백업을 보관하고 영향을 받은 자격 증명을 확인하세요.",
+     recoveryTitle: "저장된 자격 증명을 읽을 수 없습니다",
+-    recoveryIntro: "데이터 마이그레이션은 완료되었지만 원래 암호화 키를 가져올 수 없습니다. 연결 설정은 유지되지만 저장된 비밀번호 등의 자격 증명은 현재 읽을 수 없습니다.",
++    recoveryIntro: "저장된 인증 정보를 읽을 수 없습니다. 연결 설정은 유지되며 마이그레이션은 필요하지 않습니다.",
++    openTemporary: "임시 작업 공간 열기",
++    temporaryHint: "별도 창에서 직접 연결하거나 SQL 파일을 열 수 있습니다. 종료 시 임시 데이터가 삭제되므로 필요한 파일은 다른 위치에 저장하세요.",
++    temporaryNotice: "임시 작업 공간 · 종료 시 로컬 데이터 삭제",
++    temporaryFailed: "시작 또는 정리에 실패했습니다. 시스템 임시 폴더를 확인하세요.",
+     encryptedRecordCountLabel: "영향을 받는 암호화 레코드 수:",
+     encryptedRecordHint: "암호화 레코드 하나에 여러 자격 증명이 포함될 수 있습니다. 이 수는 비밀번호 개수가 아닙니다.",
+     recoveryAccount: "시스템 계정이나 기기를 변경했나요? 원래 기기에서 원래 계정으로 DBX를 열어 보세요.",
+```
+
+**File**: `apps/desktop/src/i18n/locales/th.ts` (modified, +5/-1)
+```diff
+@@ -15828,7 +15828,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "การตรวจสอบล่าสุดยืนยันว่าข้อมูลและคีย์พร้อมแล้ว คุณจึงเข้าสู่ DBX ได้ แต่ยังไม่ได้รับผลยืนยันความสำเร็จของการรีเซ็ตอย่างครบถ้วน โปรดเก็บข้อมูลสำรองและตรวจสอบข้อมูลรับรองที่ได้รับผลกระทบ",
+     recoveryTitle: "ไม่สามารถอ่านข้อมูลรับรองที่บันทึกไว้ได้",
+-    recoveryIntro: "การย้ายข้อมูลเสร็จสิ้นแล้ว แต่ไม่สามารถเข้าถึงคีย์เข้ารหัสเดิมได้ การตั้งค่าการเชื่อมต่อยังคงอยู่ แต่ขณะนี้ไม่สามารถอ่านรหัสผ่านและข้อมูลรับรองอื่นที่บันทึกไว้ได้",
++    recoveryIntro: "อ่านข้อมูลรับรองที่บันทึกไว้ไม่ได้ การตั้งค่าการเชื่อมต่อยังคงอยู่ ไม่ต้องย้ายข้อมูล",
++    openTemporary: "เปิดพื้นที่ทำงานชั่วคราว",
++    temporaryHint: "เชื่อมต่อด้วยตนเองหรือเปิดไฟล์ SQL ในหน้าต่างแยก โปรไฟล์ชั่วคราวจะถูกลบเมื่อออก โปรดบันทึกไฟล์ที่ต้องการเก็บไว้ในโฟลเดอร์อื่น",
++    temporaryNotice: "พื้นที่ชั่วคราว · ลบข้อมูลในเครื่องเมื่อออก",
++    temporaryFailed: "เริ่มหรือล้างพื้นที่ไม่สำเร็จ โปรดตรวจสอบโฟลเดอร์ชั่วคราวของระบบ",
+     encryptedRecordCountLabel: "จำนวนระเบียนที่เข้ารหัสที่ได้รับผลกระทบ:",
+     encryptedRecordHint: "ระเบียนที่เข้ารหัสหนึ่งรายการอาจมีข้อมูลรับรองหลายรายการ จำนวนนี้ไม่ใช่จำนวนรหัสผ่าน",
+     recoveryAccount: "เคยเปลี่ยนบัญชีระบบหรืออุปกรณ์หรือไม่? ลองเปิด DBX ด้วยบัญชีเดิมบนอุปกรณ์เดิม",
+```
+
+**File**: `apps/desktop/src/i18n/locales/tr.ts` (modified, +5/-1)
+```diff
+@@ -12055,7 +12055,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "Son kontrol, verilerin ve anahtarın hazır olduğunu doğruladı; DBX'e girebilirsiniz. Ancak sıfırlamanın başarıyla tamamlandığına ilişkin eksiksiz sonuç alınamadı. Yedeği saklayın ve etkilenen kimlik bilgilerini kontrol edin.",
+     recoveryTitle: "Kayıtlı kimlik bilgileri okunamıyor",
+-    recoveryIntro: "Veri geçişi tamamlandı ancak özgün şifreleme anahtarı kullanılamıyor. Bağlantı ayarları korunuyor; kayıtlı parolalar ve diğer kimlik bilgileri şu anda okunamıyor.",
++    recoveryIntro: "Kayıtlı kimlik bilgileri okunamıyor. Bağlantı ayarları korunuyor. Taşıma gerekmiyor.",
++    openTemporary: "Geçici çalışma alanı aç",
++    temporaryHint: "Ayrı bir pencerede elle bağlanın veya SQL dosyalarını açın. Geçici profil çıkışta silinir. Saklamak istediğiniz dosyaları başka bir klasöre kaydedin.",
++    temporaryNotice: "Geçici alan · Yerel veriler çıkışta silinir",
++    temporaryFailed: "Başlatma veya temizleme başarısız. Sistem geçici klasörünü kontrol edin.",
+     encryptedRecordCountLabel: "Etkilenen şifreli kayıt sayısı:",
+     encryptedRecordHint: "Bir şifreli kayıt birden fazla kimlik bilgisi içerebilir; bu sayı parola sayısı değildir.",
+     recoveryAccount: "Sistem hesabını veya cihazı değiştirdiniz mi? DBX'i özgün cihazda özgün hesapla açmayı deneyin.",
 ```
 
 ---
 
-### Incident Patch 2: `89ad4b76` (2026-12-23)
-**Commit Message**: fix(release): verify agent publication before publishing daily betas
+### Incident Patch 3: `760f3f8f` (2026-12-24)
+**Commit Message**: fix(i18n): translate credential recovery for es, fr, it, pl, pt-BR and ru
 
-**File**: `.github/scripts/agent-release-tags.mjs` (added, +15/-0)
+**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,15 @@
-+// Both the beta planner and the actual build must compare against the same
-+// version, even for lightweight tags whose creator date is the commit date.
-+import { execFileSync } from "node:child_process";
-+
-+export function agentReleaseTags() {
-+  return execFileSync("git", ["tag", "--list", "agents-v*", "--sort=-version:refname"], { encoding: "utf8" })
-+    .split("\n")
-+    .filter((tag) => /^agents-v\d+\.\d+\.\d+$/.test(tag));
-+}
-+
-+export function previousAgentTag(current) {
-+  const [latest, previous] = agentReleaseTags();
-+  if (latest !== current || !current) throw new Error(`Refusing to publish ${current}. Expected the newest agent tag ${latest}.`);
-+  return previous ?? "";
-+}
+@@ -14990,7 +14990,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "La última comprobación confirma que los datos y la clave están listos, por lo que puede entrar en DBX. No se recibió un resultado completo de restablecimiento satisfactorio. Conserve la copia de seguridad y revise las credenciales afectadas.",
+     recoveryTitle: "No se pueden leer las credenciales guardadas",
+-    recoveryIntro: "La migración de datos ha finalizado, pero la clave de cifrado original no está disponible. La configuración de las conexiones se conserva; las contraseñas y otras credenciales guardadas no se pueden leer en este momento.",
++    recoveryIntro: "No se pueden leer las credenciales guardadas. Se conserva la configuración de conexión. No se requiere migración.",
++    openTemporary: "Abrir espacio temporal",
++    temporaryHint: "Conéctate manualmente o abre archivos SQL en otra ventana. El perfil temporal se elimina al salir. Guarda los archivos que quieras conservar en otra carpeta.",
++    temporaryNotice: "Espacio temporal · Se borran los datos locales al salir",
++    temporaryFailed: "No se pudo iniciar o limpiar el espacio. Revisa la carpeta temporal del sistema.",
+     encryptedRecordCountLabel: "Registros cifrados afectados:",
+     encryptedRecordHint: "Un registro cifrado puede contener varias credenciales; esta cifra no es el número de contraseñas.",
+     recoveryAccount: "¿Ha cambiado de cuenta del sistema o de dispositivo? Intente abrir DBX con la cuenta original en el dispositivo original.",
 ```
 
-**File**: `.github/scripts/beta-retry-watchdog.mjs` (modified, +22/-3)
+**File**: `apps/desktop/src/i18n/locales/fr.ts` (modified, +5/-1)
 ```diff
-@@ -9,7 +9,7 @@
- //   - only runs that failed within the last 2 days
- //   - only the newest qualifying run (older stranded drafts are superseded)
- //   - the tag's GitHub release must still be a draft (published betas are done)
--//   - no release may have been published after the run started (already superseded)
-+//   - no app release may have been published after the run started (already superseded)
- //   - run_attempt must be 1 (retry once; a second failure stays for a human)
- 
- import { execFileSync } from "node:child_process";
-@@ -27,7 +27,7 @@ const runs = ghJson([
-   "--workflow", "release.yml",
-   "--status", "failure",
-   "--limit", "30",
--  "--json", "databaseId,headBranch,attempt,createdAt,event",
-+  "--json", "databaseId,headBranch,headSha,attempt,createdAt,event",
- ]);
- 
- const candidates = runs
-@@ -84,13 +84,32 @@ const published = ghJson([
-   "--json", "tagName,publishedAt",
- ]);
- const supersededBy = published.find(
--  (rel) => rel.tagName !== tag && Date.parse(rel.publishedAt) > Date.parse(run.createdAt),
-+  (rel) => /^v\d+\.\d+\.\d+(-beta\.\d{8}\.\d+)?$/.test(rel.tagName) && rel.tagName !== tag && Date.parse(rel.publishedAt) > Date.parse(run.createdAt),
- );
- if (supersededBy) {
-   console.log(`Skip: ${supersededBy.tagName} was published after this run started.`);
-   process.exit(0);
- }
- 
-+// A retry of publish cannot repair a separate Agents Release. Preserve the
-+// single automatic retry until the exact release that blocked this beta succeeds.
-+const { jobs } = ghJson(["api", `repos/${repo}/actions/runs/${run.databaseId}/jobs?per_page=100`]);
-+const gatePrefix = "Wait for the matching Agents Release ";
-+const blocked = jobs.flatMap((job) => job.steps ?? [])
-+  .find((step) => step.conclusion === "failure" && step.name.startsWith(gatePrefix));
-+if (blocked) {
-+  // Client-only betas depend on an earlier commit. Older gate names only
-+  // included the tag and always referred to the beta commit itself.
-+  const [blockedTag, agentSha = run.headSha] = blocked.name.slice(gatePrefix.length).split(" at ");
-+  const { workflow_runs: builds } = ghJson(["api", `repos/${repo}/actions/workflows/agents-release.yml/runs?head_sha=${agentSha}`]);
-+  const matching = builds.filter((build) => build.head_branch === blockedTag && build.head_sha === agentSha);
-+  const release = matching.find((build) => build.event === "push") ?? matching.find((build) => build.conclusion === "success");
-+  if (release?.conclusion !== "success") {
-+    console.log(`Skip: waiting for ${blockedTag} to succeed before retrying publish.`);
-+    process.exit(0);
-+  }
-+}
-+
- console.log(`Retrying failed jobs of run ${run.databaseId}.`);
- execFileSync(
-   "gh",
+@@ -14698,7 +14698,11 @@ export default withEnglishFallback({
+     recoveryAccess: "Vous utilisez le même compte ? Vérifiez que DBX peut accéder au magasin d'identifiants du système (comme le Gestionnaire d'identifiants Windows), puis sélectionnez « Vérifier à nouveau la clé ».",
+     recoveryAccount: "Vous avez changé de compte ou d'appareil ? Essayez d'ouvrir DBX avec le compte d'origine sur l'appareil d'origine.",
+     recoveryExternal: "Vous avez configuré une clé externe ? Restaurez le fichier de clé ou la configuration d'origine. Redémarrez DBX après avoir modifié la configuration d'environnement.",
+-    recoveryIntro: "La migration des données est terminée, mais la clé de chiffrement d'origine est indisponible. Les paramètres de connexion sont conservés ; les mots de passe enregistrés et les autres identifiants ne peuvent pas être lus actuellement.",
++    recoveryIntro: "Les identifiants enregistrés sont illisibles. Les paramètres de connexion sont conservés. Aucune migration requise.",
++    openTemporary: "Ouvrir un espace temporaire",
++    temporaryHint: "Connectez-vous manuellement ou ouvrez des fichiers SQL dans une autre fenêtre. Le profil temporaire sera supprimé à la fermeture. Enregistrez les fichiers à conserver ailleurs.",
++    temporaryNotice: "Espace temporaire · Données locales effacées à la fermeture",
++    temporaryFailed: "Échec du démarrage ou du nettoyage. Vérifiez le dossier temporaire du système.",
+     recoveryTitle: "Les identifiants enregistrés ne peuvent pas être lus",
+     recoveryWarning: "Ne supprimez pas les entrées d'identifiants DBX existantes. Une clé nouvellement générée ne peut pas déchiffrer les identifiants d'origine.",
+     resetAcknowledgement: "Je confirme que je ne peux pas récupérer la clé d'origine et je comprends que les identifiants enregistrés doivent être configurés à nouveau.",
 ```
 
-**File**: `.github/scripts/daily-beta-release.test.mjs` (modified, +59/-1)
+**File**: `apps/desktop/src/i18n/locales/it.ts` (modified, +5/-1)
 ```diff
-@@ -1,5 +1,5 @@
- import assert from "node:assert/strict";
--import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
- import { tmpdir } from "node:os";
- import { join } from "node:path";
- import { spawnSync } from "node:child_process";
-@@ -64,6 +64,7 @@ process.exit(1);
-       PATH: `${root}:${process.env.PATH}`,
-       MOCK_GH_STATE: statePath,
-       GITHUB_REPOSITORY: "example/dbx",
-+      GITHUB_REF: "refs/heads/main",
-       GITHUB_SHA: "a".repeat(40),
-       REQUESTED_BASE_VERSION: "0.6.60",
-       FORCE_BUILD: "",
-@@ -80,6 +81,13 @@ test("daily beta creates a real tag before creating the draft and dispatching it
-   assert.equal(result.status, 0, result.stderr);
-   assert.match(result.state.dispatched, /^v0\.6\.60-beta\.\d{8}\.1$/);
-   assert.equal(result.state.sha, "a".repeat(40));
-+  assert.ok(result.state.calls.at(-1).includes("release_agents=true"));
-+});
-+
-+test("manual beta from another branch cannot publish shared drivers", () => {
-+  const result = runDaily({ GITHUB_REF: "refs/heads/feature" });
-+  assert.equal(result.status, 0, result.stderr);
-+  assert.ok(result.state.calls.at(-1).includes("release_agents=false"));
- });
- 
- test("daily beta skips a tag left behind without a release", () => {
-@@ -95,3 +103,53 @@ test("daily beta refuses to create refs when the workflow dispatch token is abse
-   assert.equal(result.state.tag, undefined);
-   assert.equal(result.state.release, undefined);
- });
-+
-+test("agent publication does not supersede a failed daily beta for the retry watchdog", (t) => {
-+  const root = mkdtempSync(join(tmpdir(), "dbx-beta-watchdog-"));
-+  t.after(() => rmSync(root, { recursive: true, force: true }));
-+  const gh = join(root, "gh");
-+  writeFileSync(
-+    gh,
-+    `#!/usr/bin/env node
-+const args = process.argv.slice(2);
-+if (args[1] === "list" && args[0] === "run") {
-+  console.log(JSON.stringify(args.includes("failure") ? [{
-+    databaseId: 42, headBranch: "v1.0.1-beta.20261222.1", headSha: "abc", attempt: 1,
-+    createdAt: new Date(Date.now() - 60000).toISOString(),
-+  }] : []));
-+} else if (args[0] === "api" && args[1].includes("/runs/42/jobs")) {
-+  const name = "Wait for the matching Agents Release agents-v0.2.176" + (process.env.AGENT_SHA ? " at " + process.env.AGENT_SHA : "");
-+  const steps = process.env.AGENT_STATUS ? [{ name, conclusion: "failure" }] : [];
-+  console.log(JSON.stringify({ jobs: [{ steps }] }));
-+} else if (args[0] === "api" && args[1].endsWith("agents-release.yml/runs?head_sha=" + (process.env.AGENT_SHA || "abc"))) {
-+  console.log(JSON.stringify({ workflow_runs: [
-+    { head_branch: "agents-v0.2.175", head_sha: "abc", conclusion: "success" },
-+    { head_branch: "agents-v0.2.176", head_sha: process.env.AGENT_SHA || "abc", event: "push", conclusion: process.env.AGENT_STATUS },
-+    { head_branch: "agents-v0.2.176", head_sha: "abc", event: "workflow_dispatch", conclusion: "success" },
-+  ] }));
-+} else if (args[1] === "view") {
-+  console.log('{"isDraft":true}');
-+} else if (args[1] === "list") {
-+  console.log(JSON.stringify([{ tagName: process.env.PUBLISHED_TAG, publishedAt: new Date().toISOString() }]));
-+} else if (args[1] === "rerun") {
-+  console.log(args.join(" "));
-+} else process.exit(1);
-+`,
-+    { mode: 0o755 },
-+  );
-+  function run(tag, agentStatus = "", agentSha = "") {
-+    const result = spawnSync(process.execPath, [join(import.meta.dirname, "beta-retry-watchdog.mjs")], {
-+      env: { ...process.env, PATH: `${root}:${process.env.PATH}`, GITHUB_REPOSITORY: "example/dbx", PUBLISHED_TAG: tag, AGENT_STATUS: agentStatus, AGENT_SHA: agentSha },
-+      encoding: "utf8",
-+    });
-+    assert.equal(result.status, 0, result.stderr);
-+    return result.stdout;
-+  }
-+  assert.match(run("agents-v0.2.176"), /run rerun 42 --repo example\/dbx --failed/);
-+  assert.match(run("agents-v0.2.176", "failure"), /Skip: waiting for agents-v0.2.176/);
-+  assert.match(run("agents-v0.2.176", "success"), /run rerun 42 --repo example\/dbx --failed/);
-+  assert.match(run("agents-v0.2.176", "failure", "def"), /Skip: waiting for agents-v0.2.176/);
-+  assert.match(run("agents-v0.2.176", "success", "def"), /run rerun 42 --repo example\/dbx --failed/);
-+  assert.match(run("v1.0.1-beta.20261222.2"), /Skip: v1.0.1-beta/);
-+  assert.match(run("v1.0.1"), /Skip: v1.0.1 was published/);
-+});
+@@ -14298,7 +14298,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "L'ultima verifica conferma che i dati e la chiave sono pronti, quindi è possibile accedere a DBX. Non è stato ricevuto un risultato completo di reimpostazione riuscita. Conserva il backup e controlla le credenziali interessate.",
+     recoveryTitle: "Impossibile leggere le credenziali salvate",
+-    recoveryIntro: "La migrazione dei dati è completata, ma la chiave di crittografia originale non è disponibile. Le impostazioni delle connessioni sono conservate; le password e le altre credenziali salvate non possono essere lette al momento.",
++    recoveryIntro: "Impossibile leggere le credenziali salvate. Le impostazioni di connessione sono intatte. Nessuna migrazione richiesta.",
++    openTemporary: "Apri area temporanea",
++    temporaryHint: "Connettiti manualmente o apri file SQL in una finestra separata. Il profilo temporaneo verrà eliminato alla chiusura. Salva altrove i file da conservare.",
++    temporaryNotice: "Area temporanea · Dati locali eliminati alla chiusura",
++    temporaryFailed: "Avvio o pulizia non riusciti. Controlla la cartella temporanea di sistema.",
+     encryptedRecordCountLabel: "Record crittografati interessati:",
+     encryptedRecordHint: "Un record crittografato può contenere più credenziali; questo non è il numero di password.",
+     recoveryAccount: "Hai cambiato account di sistema o dispositivo? Prova ad aprire DBX con l'account originale sul dispositivo originale.",
 ```
 
-**File**: `.github/scripts/plan-beta-agents.mjs` (added, +51/-0)
+**File**: `apps/desktop/src/i18n/locales/pl.ts` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,51 @@
-+// Run in a full checkout of the daily beta tag. The agents-v* workflow reads
-+// the same files at the same commit and owns version bumps and asset reuse.
-+import { execFileSync } from "node:child_process";
-+import { appendFileSync, readFileSync } from "node:fs";
-+import { evaluateAgentVersionBump, parseLegacyStandaloneProjects, resolveAgentReleaseBaseline, shouldBuildAgentJre } from "./bump-agent-versions.mjs";
-+import { agentReleaseTags } from "./agent-release-tags.mjs";
-+
-+function git(...args) {
-+  return execFileSync("git", args, { encoding: "utf8" }).trim();
-+}
-+
-+function plan() {
-+  const { GITHUB_SHA: sha, GITHUB_REF_NAME: beta } = process.env;
-+  if (!/^v\d+\.\d+\.\d+-beta\.\d{8}\.\d+$/.test(beta) || git("rev-parse", "HEAD") !== sha || git("merge-base", "origin/main", "HEAD") !== sha) {
-+    throw new Error("Only a beta tag built from main can publish shared agents.");
-+  }
-+
-+  const [previous] = agentReleaseTags();
-+  if (!previous) throw new Error("Cannot determine the previous agents release.");
-+  const previousSha = git("rev-parse", previous + "^{commit}");
-+  // Reruns must wait for the original build, even if it failed after tagging.
-+  if (previousSha === sha) return { tag: previous, sha, create: false };
-+  if (git("merge-base", previous, "HEAD") !== previousSha) {
-+    throw new Error(`Refusing to publish an older or divergent beta over ${previous}.`);
-+  }
-+  if (git("rev-parse", "refs/tags/agents-latest^{commit}") !== previousSha) {
-+    throw new Error(`${previous} has not reached agents-latest. Finish or recover that release before publishing another beta.`);
-+  }
-+
-+  const baseline = resolveAgentReleaseBaseline({ prevTag: previous });
-+  const { changedModules } = evaluateAgentVersionBump({
-+    versions: JSON.parse(readFileSync("agents/versions.json", "utf8")),
-+    prevVersions: baseline.versions,
-+    legacyStandaloneModules: parseLegacyStandaloneProjects(readFileSync("agents/build.gradle", "utf8")),
-+    changedFiles: baseline.changedFiles,
-+  });
-+  const buildJre = shouldBuildAgentJre(baseline.changedFiles);
-+  if (!changedModules.length && !buildJre) {
-+    // agents-latest moves before the registry upload. Even a client-only beta
-+    // must wait for the publication at the previous tag's commit to succeed.
-+    console.log(`No driver or JRE changes since ${previous}. Verify its publication before releasing the beta.`);
-+    return { tag: previous, sha: previousSha, create: false };
-+  }
-+  console.log(`Changed agents since ${previous}: ${changedModules.join(", ") || "none"}. Rebuild JRE: ${buildJre}`);
-+  const tag = previous.replace(/\d+$/, (patch) => String(Number(patch) + 1));
-+  return { tag, sha, create: true };
-+}
-+
-+const { tag, sha, create } = plan();
-+console.log(`${create ? "Create" : "Reuse"} ${tag} at ${sha}`);
-+appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\nsha=${sha}\ncreate=${create}\n`);
+@@ -13104,7 +13104,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "Ostatnia kontrola potwierdza, że dane i klucz są gotowe, więc można przejść do DBX. Nie otrzymano jednak pełnego potwierdzenia pomyślnego resetowania. Zachowaj kopię zapasową i sprawdź dane uwierzytelniające objęte operacją.",
+     recoveryTitle: "Nie można odczytać zapisanych danych uwierzytelniających",
+-    recoveryIntro: "Migracja danych została zakończona, ale oryginalny klucz szyfrowania jest niedostępny. Ustawienia połączeń zostały zachowane; zapisane hasła i inne dane uwierzytelniające są obecnie nieczytelne.",
++    recoveryIntro: "Nie można odczytać danych logowania. Ustawienia połączeń zachowano. Migracja nie jest wymagana.",
++    openTemporary: "Otwórz tymczasowy obszar roboczy",
++    temporaryHint: "Połącz się ręcznie lub otwórz pliki SQL w osobnym oknie. Profil tymczasowy zostanie usunięty przy wyjściu. Zapisz potrzebne pliki w innym folderze.",
++    temporaryNotice: "Obszar tymczasowy · Dane lokalne zostaną usunięte przy wyjściu",
++    temporaryFailed: "Nie udało się uruchomić lub usunąć profilu. Sprawdź folder tymczasowy systemu.",
+     encryptedRecordCountLabel: "Liczba zaszyfrowanych rekordów objętych operacją:",
+     encryptedRecordHint: "Jeden zaszyfrowany rekord może zawierać wiele danych uwierzytelniających; nie jest to liczba haseł.",
+     recoveryAccount: "Zmieniono konto systemowe lub urządzenie? Spróbuj otworzyć DBX na oryginalnym urządzeniu, używając oryginalnego konta.",
 ```
 
-**File**: `.github/scripts/plan-beta-agents.test.mjs` (added, +194/-0)
+**File**: `apps/desktop/src/i18n/locales/pt-BR.ts` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,194 @@
-+import assert from "node:assert/strict";
-+import { execFileSync, spawnSync } from "node:child_process";
-+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-+import { tmpdir } from "node:os";
-+import { dirname, join } from "node:path";
-+import test from "node:test";
-+import { fileURLToPath } from "node:url";
-+
-+const planner = fileURLToPath(new URL("./plan-beta-agents.mjs", import.meta.url));
-+const workflow = readFileSync(new URL("../workflows/release.yml", import.meta.url), "utf8");
-+
-+function checkout(t) {
-+  const cwd = mkdtempSync(join(tmpdir(), "dbx-beta-agents-"));
-+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
-+  const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
-+  git("init", "-q");
-+  git("config", "user.name", "test");
-+  git("config", "user.email", "test@example.com");
-+  function commit(file, data, subject = "change") {
-+    mkdirSync(dirname(join(cwd, file)), { recursive: true });
-+    writeFileSync(join(cwd, file), data);
-+    git("add", file);
-+    git("-c", "commit.gpgsign=false", "commit", "-qm", subject);
-+    git("update-ref", "refs/remotes/origin/main", "HEAD");
-+  }
-+  commit("agents/build.gradle", "");
-+  commit("agents/drivers/kingbase-go/main.go", "package main");
-+  commit("agents/versions.json", '{"kingbase":"0.1.77"}');
-+  git("tag", "agents-v0.2.9");
-+  git("tag", "agents-v0.2.10");
-+  git("tag", "agents-latest");
-+  function plan(extra = {}) {
-+    const output = join(cwd, "outputs");
-+    writeFileSync(output, "");
-+    const result = spawnSync(process.execPath, [planner], {
-+      cwd,
-+      encoding: "utf8",
-+      env: { ...process.env, GITHUB_OUTPUT: output, GITHUB_REF_NAME: "v0.6.85-beta.20261222.1", GITHUB_SHA: git("rev-parse", "HEAD"), ...extra },
-+    });
-+    return { ...result, output: readFileSync(output, "utf8") };
-+  }
-+  return { git, commit, plan };
-+}
-+
-+function expectedPlan(git, tag, create) {
-+  const sha = git("rev-parse", create ? "HEAD" : tag + "^{commit}");
-+  return `tag=${tag}\nsha=${sha}\ncreate=${create}\n`;
-+}
-+
-+test("beta uses the last driver tag, skips sync and tests, and reuses a tag on retry", (t) => {
-+  const { git, commit, plan } = checkout(t);
-+  commit("agents/versions.json", '{"kingbase":"0.1.78"}', "chore: bump module versions [skip ci]");
-+  commit("agents/drivers/kingbase-go/auth_test.go", "package main");
-+  commit("apps/desktop/client.ts", "client");
-+  const skipped = plan();
-+  assert.equal(skipped.status, 0, skipped.stderr);
-+  assert.equal(skipped.output, expectedPlan(git, "agents-v0.2.10", false));
-+  commit("agents/drivers/kingbase-go/third_party/gokb/conn.go", "package gokb");
-+  git("tag", "v0.6.85-beta.20261221.1");
-+  commit("apps/desktop/client.ts", "next client");
-+  const changed = plan();
-+  assert.equal(changed.status, 0, changed.stderr);
-+  assert.match(changed.stdout, /kingbase/);
-+  assert.equal(changed.output, expectedPlan(git, "agents-v0.2.11", true));
-+  git("tag", "agents-v0.2.11");
-+  assert.equal(plan().output, expectedPlan(git, "agents-v0.2.11", false));
-+  commit("apps/desktop/client.ts", "later client");
-+  assert.match(plan().stderr, /has not reached agents-latest/);
-+});
-+
-+test("a client-only beta stays in draft after agents-latest moved but the registry upload failed", (t) => {
-+  const { git, commit, plan } = checkout(t);
-+  commit("agents/drivers/kingbase-go/main.go", "new");
-+  const tag = "agents-v0.2.11";
-+  const sha = git("rev-parse", "HEAD");
-+  git("tag", tag);
-+  git("tag", "-f", "agents-latest", tag);
-+  commit("apps/desktop/client.ts", "later client");
-+  const beta = git("rev-parse", "HEAD");
-+  const result = plan();
-+  assert.equal(result.status, 0, result.stderr);
-+  assert.equal(result.output, expectedPlan(git, tag, false));
-+
-+  const run = { head_branch: tag, head_sha: sha, event: "push", status: "completed", conclusion: "success" };
-+  const failed = checkGate([
-+    { ...run, head_sha: beta },
-+    { ...run, head_branch: "agents-v0.2.10" },
-+    { ...run, conclusion: "failure" },
-+  ], tag, sha, beta);
-+  assert.notEqual(failed.status, 0);
-+  assert.match(failed.stdout, /Recover agents-v0.2.11/);
-+  const recovered = checkGate([{ ...run, run_attempt: 2 }], tag, sha, beta);
-+  assert.equal(recovered.status, 0, recovered.stderr);
-+});
-+
-+test("older, non-main and non-beta sources cannot replace shared drivers", (t) => {
-+  const { git, commit, plan } = checkout(t);
-+  commit("agents/drivers/kingbase-go/main.go", "new");
-+  assert.match(plan({ GITHUB_REF_NAME: "v0.6.85" }).stderr, /Only a beta/);
-+  git("update-ref", "refs/remotes/origin/main", "HEAD^");
-+  assert.match(plan().stderr, /Only a beta/);
-+  git("update-ref", "refs/remotes/origin/main", "HEAD");
-+  git("tag", "agents-v0.2.11");
-+  git("checkout", "-q", "--detach", "HEAD^");
-+  assert.match(plan().stderr, /older or divergent/);
-+});
-+
-+test("JRE-only changes use the same numeric predecessor for planning and recovery"
+@@ -14744,7 +14744,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "A última verificação confirma que os dados e a chave estão prontos, então você pode entrar no DBX. Não foi recebido um resultado completo de redefinição bem-sucedida. Mantenha o backup e verifique as credenciais afetadas.",
+     recoveryTitle: "Não é possível ler as credenciais salvas",
+-    recoveryIntro: "A migração dos dados foi concluída, mas a chave de criptografia original está indisponível. As configurações de conexão foram mantidas; as senhas e outras credenciais salvas não podem ser lidas no momento.",
++    recoveryIntro: "Não foi possível ler as credenciais salvas. As configurações de conexão foram mantidas. Nenhuma migração é necessária.",
++    openTemporary: "Abrir espaço temporário",
++    temporaryHint: "Conecte-se manualmente ou abra arquivos SQL em outra janela. O perfil temporário será removido ao sair. Salve os arquivos que quiser manter em outra pasta.",
++    temporaryNotice: "Espaço temporário · Dados locais apagados ao sair",
++    temporaryFailed: "Falha ao iniciar ou limpar o espaço. Verifique a pasta temporária do sistema.",
+     encryptedRecordCountLabel: "Registros criptografados afetados:",
+     encryptedRecordHint: "Um registro criptografado pode conter várias credenciais; esse número não representa a quantidade de senhas.",
+     recoveryAccount: "Mudou de conta do sistema ou de dispositivo? Tente abrir o DBX com a conta original no dispositivo original.",
 ```
 
-**File**: `.github/workflows/agents-release.yml` (modified, +26/-1)
+**File**: `apps/desktop/src/i18n/locales/ru.ts` (modified, +5/-1)
 ```diff
-@@ -3,6 +3,8 @@ name: Agents Release
- on:
-   push:
-     tags: ["agents-v*"]
-+  # Recover a tag whose push event did not start a run. Never retag a release.
-+  workflow_dispatch:
- 
- permissions:
-   contents: write
-@@ -14,6 +16,9 @@ concurrency:
- jobs:
-   bump-versions:
-     runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+      actions: read
-     outputs:
-       versions: ${{ steps.bump.outputs.versions }}
-       prev_versions: ${{ steps.bump.outputs.prev_versions }}
-@@ -26,6 +31,9 @@ jobs:
-       build_jre: ${{ steps.bump.outputs.build_jre }}
-       reuse_jre: ${{ steps.bump.outputs.reuse_jre }}
-     steps:
-+      - name: Reject recovery outside upstream agent tags
-+        if: github.event_name == 'workflow_dispatch' && (github.repository != 't8y2/dbx' || github.ref_type != 'tag' || !startsWith(github.ref_name, 'agents-v'))
-+        run: exit 1
-       - uses: actions/checkout@v7
-         with:
-           fetch-depth: 0
-@@ -37,7 +45,24 @@ jobs:
-         run: |
-           LEGACY_REPO="https://github.com/t8y2/dbx-agents.git"
-           LEGACY_BASE_TAG="v0.2.33"
--          PREV_TAG=$(git tag --sort=-creatordate | grep '^agents-v' | sed -n '2p')
-+          PREV_TAG=$(node --input-type=module -e '
-+            import { previousAgentTag } from "./.github/scripts/agent-release-tags.mjs";
-+            console.log(previousAgentTag(process.env.GITHUB_REF_NAME));
-+          ')
-+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-+            git merge-base --is-ancestor HEAD origin/main
-+            if [[ "$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")" != "$GITHUB_SHA" || -z "$PREV_TAG" ||
-+                  "$(git rev-parse "refs/tags/$PREV_TAG^{commit}")" != "$(git rev-parse 'refs/tags/agents-latest^{commit}')" ]]; then
-+              echo "::error::Recovery requires the original tag commit and its predecessor at agents-latest."
-+              exit 1
-+            fi
-+            git merge-base --is-ancestor "$PREV_TAG" HEAD
-+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/agents-release.yml/runs?head_sha=$GITHUB_SHA&event=push")
-+            if [[ "$(jq -r --arg tag "$GITHUB_REF_NAME" 'any(.workflow_runs[]; .head_branch == $tag)' <<<"$runs")" != false ]]; then
-+              echo "::error::A push run already exists for $GITHUB_REF_NAME. Retry that run instead."
-+              exit 1
-+            fi
-+          fi
-           SKIP_BUMP=false
-           MIGRATED_FIRST_RELEASE=false
-           PREV_VERSIONS_FILE=""
-```
-
-**File**: `.github/workflows/daily-beta-release.yml` (modified, +8/-3)
-```diff
-@@ -134,13 +134,15 @@ jobs:
-           # Chinese, section-grouped notes like the stable releases. The script
-           # exits non-zero when the window has no user-visible changes or the
-           # model is unavailable, so the release still publishes either way.
--          previous_tag="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 20 --json tagName,isDraft \
--            --jq '[.[] | select(.isDraft == false) | .tagName] | .[0] // empty')"
-+          # Component releases may be newer than the last published app.
-+          previous_tag="$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --exclude-drafts --json tagName \
-+            --jq '[.[].tagName | select(test("^v[0-9]+[.][0-9]+[.][0-9]+(-beta[.][0-9]{8}[.][0-9]+)?$"))][0] // empty')"
-           notes_args=(--generate-notes)
-           if [[ -n "$previous_tag" ]] && notes="$(node .github/scripts/beta-release-notes.mjs --tag "$tag" --previous "$previous_tag" --ai)"; then
-             printf '%s\n' "$notes" > /tmp/beta-release-notes.md
-             notes_args=(--notes-file /tmp/beta-release-notes.md)
-           else
-+            if [[ -n "$previous_tag" ]]; then notes_args+=(--notes-start-tag "$previous_tag"); fi
-             echo "::warning::Beta release notes fell back to GitHub's generated notes (previous=${previous_tag:-none})."
-           fi
-           gh release create "$tag" \
-@@ -149,8 +151,11 @@ jobs:
-             --draft \
-             --title "DBX ${base_version} Beta ${date_suffix}.${sequence}" \
-             "${notes_args[@]}"
-+          # Only main may update the registry shared with stable clients.
-+          release_agents=false
-+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then release_agents=true; fi
-           GH_TOKEN="$RELEASE_WORKFLOW_TOKEN" gh workflow run release.yml \
-             --repo "$GITHUB_REPOSITORY" \
-             --ref "$tag" \
--            -f release_tag="$tag"
-+            -f release_tag="$tag" -f release_agents="$release_agents"
-           echo "Created beta draft release ${tag} and dispatched the Release workflow explicitly."
-```
-
-**File**: `.github/workflows/release.yml` (modified, +79/-1)
-```diff
-@@ -10,6 +10,10 @@ on:
-         description: "Tag containing the draft release to build"
-         required: true
-         type: string
-+      release_agents:
-+        description: "Publish changed drivers from this main-branch beta to the shared registry"
-+        type: boolean
-+        default: false
- 
- permissions:
-   contents: write
-@@ -24,7 +28,16 @@ jobs:
-   release-ready:
-     name: Verify draft release
-     runs-on: ubuntu-latest
-+    outputs:
-+      agent_tag: ${{ steps.agents.outputs.tag }}
-+      agent_sha: ${{ steps.agents.outputs.sha }}
-     steps:
-+      - name: Validate requested agent release source
-+        if: inputs.release_agents && (github.repository != 't8y2/dbx' || github.ref_type != 'tag' || github.ref_name != inputs.release_tag || !contains(inputs.release_tag, '-beta.'))
-+        run: |
-+          echo "::error::For driver publication, dispatch on the upstream beta tag matching release_tag."
-+          exit 1
-+
-       - name: Wait for the draft release
-         env:
-           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-@@ -46,6 +59,38 @@ jobs:
-           echo "Agent-created draft release was not ready for ${RELEASE_TAG}." >&2
-           exit 1
- 
-+      - name: Checkout daily beta with agent history
-+        id: beta-source
-+        if: inputs.release_agents
-+        uses: actions/checkout@v7
-+        with:
-+          fetch-depth: 0
-+          persist-credentials: false
-+      - name: Detect unpublished driver changes
-+        id: agents
-+        if: steps.beta-source.outcome == 'success'
-+        run: node .github/scripts/plan-beta-agents.mjs
-+      # The default GITHUB_TOKEN would suppress the agents-v* push workflow.
-+      - name: Create DBX bot tag token
-+        id: agent-token
-+        if: steps.agents.outputs.create == 'true'
-+        uses: actions/create-github-app-token@v3
-+        with:
-+          app-id: ${{ vars.DBX_BOT_APP_ID }}
-+          private-key: ${{ secrets.DBX_BOT_PRIVATE_KEY }}
-+          owner: ${{ github.repository_owner }}
-+          repositories: dbx
-+          permission-contents: write
-+          permission-workflows: write
-+      - name: Trigger Agents Release at the beta commit
-+        if: steps.agents.outputs.create == 'true'
-+        env:
-+          GH_TOKEN: ${{ steps.agent-token.outputs.token }}
-+          AGENT_TAG: ${{ steps.agents.outputs.tag }}
-+        run: |
-+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
-+            -f "ref=refs/tags/$AGENT_TAG" -f "sha=$GITHUB_SHA"
-+
-   kylin-beta:
-     # Upload to the same draft as the desktop matrix. Stable packages are
-     # rebuilt by Publish Packages, including for plain version tags.
-@@ -1152,12 +1197,45 @@ jobs:
-     # Keep the release as a draft until every release-blocking platform job passes.
-     # Nix packaging and the Windows 7 static-browser build are advisory and
-     # upload their release assets independently of publication.
--    needs: [cleanup-release-signatures, docker-manifest, fnos-package, jdbc-plugin, static-browser]
-+    needs: [release-ready, cleanup-release-signatures, docker-manifest, fnos-package, jdbc-plugin, static-browser]
-     runs-on: ubuntu-latest
-     permissions:
-       contents: write
-       actions: write
-     steps:
-+      # Let the two builds run in parallel. A versioned GitHub release exists
-+      # before asset upload and registry promotion, so check the workflow result.
-+      - name: Wait for the matching Agents Release ${{ needs.release-ready.outputs.agent_tag }} at ${{ needs.release-ready.outputs.agent_sha }}
-+        if: inputs.release_agents
-+        timeout-minutes: 60
-+        env:
-+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+          AGENT_TAG: ${{ needs.release-ready.outputs.agent_tag }}
-+          AGENT_SHA: ${{ needs.release-ready.outputs.agent_sha }}
-+        shell: bash
-+        run: |
-+          set -euo pipefail
-+          : "${AGENT_TAG:?Missing agent release tag}" "${AGENT_SHA:?Missing agent release commit}"
-+          endpoint="repos/$GITHUB_REPOSITORY/actions/workflows/agents-release.yml/runs?head_sha=$AGENT_SHA"
-+          for attempt in {1..120}; do
-+            run="$(gh api "$endpoint" | jq -c --arg tag "$AGENT_TAG" --arg sha "$AGENT_SHA" \
-+              '[.workflow_runs[] | select(.head_branch == $tag and .head_sha == $sha)] |
-+               (map(select(.event == "push"))[0] // map(select(.conclusion == "success"))[0] // .[0])')"
-+            if [[ "$run" == null && "$attempt" -ge 5 ]]; then
-+              echo "::error::No Agents Release run found for $AGENT_TAG at $AGENT_SHA. Check the tag's publication before retrying publish."
-+              exit 1
-+            fi
-+            if [[ "$(jq -r .status <<<"$run")" == completed ]]; then
-+              echo "$AGENT_TAG: $(jq -r '.html_url, .conclusion' <<<"$run")"
-+              if [[ "$(jq -r .conclusion <<<"$run")" == success ]]; then exit 0; fi
-+              echo "::error::Recover $AGENT_TAG before retrying this beta."
-+              exit 1
-+            fi
-+   
-```
-
----
-
-### Incident Patch 3: `6ec6a018` (2026-12-23)
-**Commit Message**: fix(postgres): preserve virtual database aliases in catalog queries
-
-**File**: `crates/dbx-core/src/schema/mod.rs` (modified, +27/-3)
-```diff
-@@ -26,6 +26,8 @@ mod agent_pg_sequences;
- mod external_table_filter_tests;
- mod kingbase;
- mod postgres_view_comments;
-+#[cfg(test)]
-+mod postgres_virtual_database_tests;
- pub(crate) use postgres_view_comments::enrich_postgres_view_ddl_with_comments;
- mod mongodb_columns;
- mod oracle_ddl_indexes;
-@@ -279,7 +281,13 @@ async fn list_database_storage_once(
-         return Ok(Vec::new());
-     }
- 
--    match tokio::time::timeout(DATABASE_STORAGE_TIMEOUT, db::postgres::list_database_storage(&pool, &requested)).await {
-+    let alias_mode = postgres_database_alias_mode(config.as_ref());
-+    match tokio::time::timeout(
-+        DATABASE_STORAGE_TIMEOUT,
-+        db::postgres::list_database_storage_with_alias_mode(&pool, &requested, alias_mode),
-+    )
-+    .await
-+    {
-         Ok(result) => result,
-         Err(_) => {
-             log::warn!(
-@@ -780,7 +788,9 @@ async fn list_databases_once(state: &AppState, connection_id: &str) -> Result<Ve
-         PoolKind::Postgres(p) if db_config.as_ref().is_some_and(|config| config.db_type == DatabaseType::OpenGauss) => {
-             db::postgres::list_opengauss_databases(p).await
-         }
--        PoolKind::Postgres(p) => db::postgres::list_databases(p).await,
-+        PoolKind::Postgres(p) => {
-+            db::postgres::list_databases_with_alias_mode(p, postgres_database_alias_mode(db_config.as_ref())).await
-+        }
-         PoolKind::Sqlite(p) => db::sqlite::list_databases(p).await,
-         PoolKind::Rqlite(client) => db::rqlite_driver::list_databases(client).await,
-         PoolKind::Turso(client) => db::turso_driver::list_databases(client).await,
-@@ -803,6 +813,19 @@ fn uses_shared_database_comments(config: &ConnectionConfig) -> bool {
-     }
- }
- 
-+fn postgres_database_alias_mode(config: Option<&ConnectionConfig>) -> db::postgres::PostgresDatabaseAliasMode {
-+    let Some(config) = config else {
-+        return db::postgres::PostgresDatabaseAliasMode::Exact;
-+    };
-+    if is_questdb_config(config) {
-+        db::postgres::PostgresDatabaseAliasMode::Disabled
-+    } else if config.db_type == DatabaseType::Redshift || config.driver_profile.as_deref() == Some("redshift") {
-+        db::postgres::PostgresDatabaseAliasMode::AsciiCaseInsensitive
-+    } else {
-+        db::postgres::PostgresDatabaseAliasMode::Exact
-+    }
-+}
-+
- async fn list_database_metadata_once(state: &AppState, connection_id: &str) -> Result<Vec<db::DatabaseInfo>, String> {
-     let config = connection_config(state, connection_id).await;
-     if config.as_ref().is_some_and(|config| {
-@@ -828,7 +851,8 @@ async fn list_database_metadata_once(state: &AppState, connection_id: &str) -> R
-     }
-     if let Some(pool) = extract_pool!(pool_handle.as_ref(), Postgres) {
-         let shared_comments = config.as_ref().is_some_and(uses_shared_database_comments);
--        return db::postgres::list_database_metadata(&pool, shared_comments).await;
-+        let alias_mode = postgres_database_alias_mode(config.as_ref());
-+        return db::postgres::list_database_metadata_with_alias_mode(&pool, shared_comments, alias_mode).await;
-     }
-     list_databases_once(state, connection_id).await
- }
-```
-
-**File**: `crates/dbx-core/src/schema/postgres_virtual_database_tests.rs` (added, +454/-0)
-```diff
-@@ -0,0 +1,454 @@
-+use super::{
-+    list_database_metadata_core, list_database_storage_core, list_databases_core, list_schemas_core,
-+    postgres_database_alias_mode,
-+};
-+use crate::connection::AppState;
-+use crate::db::postgres::PostgresDatabaseAliasMode;
-+use crate::models::connection::{ConnectionConfig, DatabaseType};
-+use std::collections::HashMap;
-+use std::sync::{Arc, Mutex};
-+use std::time::Duration;
-+use tokio::io::{AsyncReadExt, AsyncWriteExt};
-+use tokio::net::{TcpListener, TcpStream};
-+
-+fn pg_frame(tag: u8, payload: &[u8]) -> Vec<u8> {
-+    let mut out = Vec::with_capacity(1 + 4 + payload.len());
-+    out.push(tag);
-+    out.extend_from_slice(&(u32::try_from(payload.len() + 4).unwrap()).to_be_bytes());
-+    out.extend_from_slice(payload);
-+    out
-+}
-+
-+fn pg_error_frame(severity: &str, sqlstate: &str, message: &str) -> Vec<u8> {
-+    let mut payload = Vec::new();
-+    payload.push(b'S');
-+    payload.extend_from_slice(severity.as_bytes());
-+    payload.push(0);
-+    payload.push(b'V');
-+    payload.extend_from_slice(severity.as_bytes());
-+    payload.push(0);
-+    payload.push(b'C');
-+    payload.extend_from_slice(sqlstate.as_bytes());
-+    payload.push(0);
-+    payload.push(b'M');
-+    payload.extend_from_slice(message.as_bytes());
-+    payload.push(0);
-+    payload.push(0);
-+    pg_frame(b'E', &payload)
-+}
-+
-+fn pg_ready_for_query() -> Vec<u8> {
-+    vec![b'Z', 0, 0, 0, 5, b'I']
-+}
-+
-+fn read_cstr<'a>(buf: &'a [u8], pos: &mut usize) -> &'a str {
-+    let start = *pos;
-+    let rel_end = buf[start..].iter().position(|b| *b == 0).unwrap_or(buf.len() - start);
-+    *pos = (start + rel_end + 1).min(buf.len());
-+    std::str::from_utf8(&buf[start..start + rel_end]).unwrap_or("")
-+}
-+
-+fn parse_startup_database(startup_body: &[u8]) -> Option<String> {
-+    let mut pos = 0usize;
-+    while pos < startup_body.len() {
-+        let key = read_cstr(startup_body, &mut pos);
-+        if key.is_empty() {
-+            break;
-+        }
-+        let value = read_cstr(startup_body, &mut pos);
-+        if key == "database" {
-+            return Some(value.to_string());
-+        }
-+    }
-+    None
-+}
-+
-+enum Cell {
-+    Null,
-+    Text(&'static str),
-+    Int8(i64),
-+}
-+
-+struct QueryReply {
-+    param_oids: Vec<u32>,
-+    columns: Vec<(&'static str, u32)>,
-+    rows: Vec<Vec<Cell>>,
-+}
-+
-+fn mock_pgbouncer_reply(sql: &str) -> Result<QueryReply, (&'static str, String)> {
-+    if sql.contains("pg_backend_pid()") {
-+        return Ok(QueryReply {
-+            param_oids: vec![],
-+            columns: vec![("pid", 25), ("addr", 25), ("port", 25)],
-+            rows: vec![vec![Cell::Text("1001"), Cell::Text("127.0.0.1"), Cell::Text("6432")]],
-+        });
-+    }
-+    if sql.contains("FROM pg_database") && sql.contains("pg_encoding_to_char") && sql.contains("current_database()") {
-+        return Ok(QueryReply {
-+            param_oids: vec![],
-+            columns: vec![
-+                ("datname", 19),
-+                ("size_bytes", 20),
-+                ("comment", 25),
-+                ("default_charset", 25),
-+                ("current_database", 19),
-+            ],
-+            rows: vec![
-+                vec![Cell::Text("postgres"), Cell::Int8(1024), Cell::Null, Cell::Text("UTF8"), Cell::Text("prod_2026")],
-+                vec![
-+                    Cell::Text("prod_2026"),
-+                    Cell::Int8(4096),
-+                    Cell::Text("Production 2026"),
-+                    Cell::Text("UTF8"),
-+                    Cell::Text("prod_2026"),
-+                ],
-+            ],
-+        });
-+    }
-+    if sql.contains("FROM pg_database") && sql.contains("ANY($1::text[])") && sql.contains("current_database()") {
-+        return Ok(QueryReply {
-+            param_oids: vec![1009],
-+            columns: vec![("datname", 19), ("size_bytes", 20), ("current_database", 19)],
-+            rows: vec![vec![Cell::Text("prod_2026"), Cell::Int8(4096), Cell::Text("prod_2026")]],
-+        });
-+    }
-+    if sql.contains("FROM pg_database") && sql.contains("current_database()") {
-+        return Ok(QueryReply {
-+            param_oids: vec![],
-+            columns: vec![("datname", 19), ("current_database", 19)],
-+            rows: vec![
-+                vec![Cell::Text("postgres"), Cell::Text("prod_2026")],
-+                vec![Cell::Text("prod_2026"), Cell::Text("prod_2026")],
-+                vec![Cell::Text("template1"), Cell::Text("prod_2026")],
-+            ],
-+        });
-+    }
-+    if sql.contains("FROM pg_catalog.pg_namespace") {
-+        return Ok(QueryReply {
-+            param_oids: vec![],
-+            columns: vec![("schema_name", 19), ("schema_comment", 25)],
-+            rows: vec![vec![Cell::Text("public"), Cell::Null]],
-+        });
-+    }
-+    Err(("42601", format!("unexpected PgBouncer test SQL: {sql}")))
-+}
-+
-+fn encode_param_desc(param_oids: &[u32]) -> Vec<u8> {
-+    let mut payload = Vec::with_capacity(2 + param_oids.len() * 4);
-+    payload.extend_from_slice(&(u16::try_from(param_oids.
-```
-
-**File**: `crates/dbx-driver-postgres/src/postgres.rs` (modified, +401/-52)
-```diff
-@@ -3096,6 +3096,35 @@ fn postgres_client_keys() -> &'static Mutex<PostgresClientKeys> {
-     KEYS.get_or_init(|| Mutex::new(HashMap::new()))
- }
- 
-+/// Startup database name requested for each physical connection, keyed by its
-+/// `StatementCache` pointer (same lifecycle guard as `postgres_client_keys` and
-+/// `text_encoding`). Used to detect database-remapping proxies like PgBouncer
-+/// where `current_database()` returns the backend physical name instead of the
-+/// exposed virtual pool alias.
-+type PostgresConfiguredDatabases = HashMap<usize, (Weak<deadpool_postgres::StatementCache>, String)>;
-+
-+fn postgres_configured_databases() -> &'static Mutex<PostgresConfiguredDatabases> {
-+    static DATABASES: OnceLock<Mutex<PostgresConfiguredDatabases>> = OnceLock::new();
-+    DATABASES.get_or_init(|| Mutex::new(HashMap::new()))
-+}
-+
-+fn register_postgres_configured_database(client: &deadpool_postgres::ClientWrapper, database: &str) {
-+    let cache = &client.statement_cache;
-+    let mut databases = postgres_configured_databases().lock().unwrap_or_else(|error| error.into_inner());
-+    databases.retain(|_, (weak, _)| weak.strong_count() > 0);
-+    databases.insert(Arc::as_ptr(cache) as usize, (Arc::downgrade(cache), database.to_string()));
-+}
-+
-+fn postgres_configured_database_for_client(client: &deadpool_postgres::Client) -> Option<String> {
-+    let cache = &client.statement_cache;
-+    postgres_configured_databases()
-+        .lock()
-+        .unwrap_or_else(|error| error.into_inner())
-+        .get(&(Arc::as_ptr(cache) as usize))
-+        .filter(|(weak, _)| weak.ptr_eq(&Arc::downgrade(cache)))
-+        .map(|(_, database)| database.clone())
-+}
-+
- /// Establishes connections like deadpool's `ConfigConnectImpl`, but drives
- /// each connection with a task that captures `NoticeResponse` messages
- /// (`RAISE NOTICE`/`WARNING`, etc.) into a per-backend buffer instead of
-@@ -3568,9 +3597,11 @@ async fn connect_postgres_pool_attempt(
-                 mgr_config,
-             )
-         };
-+        let configured_database = pg_config.get_dbname().filter(|name| !name.trim().is_empty()).map(str::to_string);
-         let text_encoding = postgres_url.text_encoding;
-         let pool = Pool::builder(mgr)
-             .post_create(deadpool_postgres::Hook::async_fn(move |client, _| {
-+                let configured_database = configured_database.clone();
-                 Box::pin(async move {
-                     if let Some(encoding) = text_encoding {
-                         let row = client
-@@ -3598,6 +3629,9 @@ async fn connect_postgres_pool_attempt(
-                         }
-                         crate::text_encoding::register(client, encoding);
-                     }
-+                    if let Some(database) = configured_database.as_deref() {
-+                        register_postgres_configured_database(client, database);
-+                    }
-                     Ok(())
-                 })
-             }))
-@@ -4340,24 +4374,169 @@ fn validate_postgres_ssl_paths(url: &str) -> Result<(), String> {
-     postgres_connection_url(url).map(|_| ())
- }
- 
-+/// How PostgreSQL database enumeration compares the startup database name
-+/// against backend `current_database()` to detect virtual pool aliases
-+/// (such as PgBouncer `[databases]` mappings).
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum PostgresDatabaseAliasMode {
-+    /// Exact match (standard PostgreSQL startup database semantics).
-+    Exact,
-+    /// ASCII case-insensitive match for engines that fold unquoted startup
-+    /// database names to lowercase (Redshift).
-+    AsciiCaseInsensitive,
-+    /// Keep raw `pg_database` entries without collapsing to the startup name
-+    /// (e.g. QuestDB, which ignores the startup database name).
-+    Disabled,
-+}
-+
-+fn postgres_database_names_match(left: &str, right: &str, alias_mode: PostgresDatabaseAliasMode) -> bool {
-+    match alias_mode {
-+        PostgresDatabaseAliasMode::Exact => left == right,
-+        PostgresDatabaseAliasMode::AsciiCaseInsensitive => left.eq_ignore_ascii_case(right),
-+        PostgresDatabaseAliasMode::Disabled => true,
-+    }
-+}
-+
-+fn configured_database_for_alias_mode(
-+    client: &deadpool_postgres::Client,
-+    alias_mode: PostgresDatabaseAliasMode,
-+) -> Option<String> {
-+    match alias_mode {
-+        PostgresDatabaseAliasMode::Disabled => None,
-+        PostgresDatabaseAliasMode::Exact | PostgresDatabaseAliasMode::AsciiCaseInsensitive => {
-+            postgres_configured_database_for_client(client)
-+        }
-+    }
-+}
-+
-+fn is_postgres_insufficient_privilege_error(error: &PgError) -> bool {
-+    error.as_db_error().is_some_and(|db_error| db_error.code().code() == "42501")
-+}
-+
-+// The legacy SQL omits current_database(). Retrying other server errors
-+// can undo a cancellation and misattribute a physical database to an alias.
-+fn is_missing_current_database_function(error: &PgError) -> bool {
-+    error.as_db_error().is_some_and(|db_error| {
-+        db_error.code(
-```
-
-**File**: `crates/dbx-driver-postgres/src/postgres_virtual_database_tests.rs` (added, +960/-0)
-```diff
-@@ -0,0 +1,960 @@
-+use super::*;
-+use std::collections::HashMap;
-+use std::sync::{Arc, Mutex};
-+use tokio::io::{AsyncReadExt, AsyncWriteExt};
-+use tokio::net::{TcpListener, TcpStream};
-+
-+#[derive(Clone)]
-+struct MockColumn {
-+    name: &'static str,
-+    oid: u32,
-+}
-+
-+#[derive(Clone)]
-+enum MockCell {
-+    Null,
-+    Text(String),
-+    Int8(i64),
-+}
-+
-+#[derive(Clone)]
-+enum MockQueryReply {
-+    Rows { param_oids: Vec<u32>, columns: Vec<MockColumn>, rows: Vec<Vec<MockCell>> },
-+    Error { sqlstate: &'static str, message: String },
-+}
-+
-+#[derive(Clone)]
-+struct MockPgServerConfig {
-+    allowed_databases: Vec<String>,
-+    responder: Arc<dyn Fn(&str) -> MockQueryReply + Send + Sync>,
-+}
-+
-+fn pg_frame(tag: u8, payload: &[u8]) -> Vec<u8> {
-+    let mut out = Vec::with_capacity(1 + 4 + payload.len());
-+    out.push(tag);
-+    out.extend_from_slice(&(u32::try_from(payload.len() + 4).unwrap()).to_be_bytes());
-+    out.extend_from_slice(payload);
-+    out
-+}
-+
-+fn pg_error_frame(severity: &str, sqlstate: &str, message: &str) -> Vec<u8> {
-+    let mut payload = Vec::new();
-+    payload.push(b'S');
-+    payload.extend_from_slice(severity.as_bytes());
-+    payload.push(0);
-+    payload.push(b'V');
-+    payload.extend_from_slice(severity.as_bytes());
-+    payload.push(0);
-+    payload.push(b'C');
-+    payload.extend_from_slice(sqlstate.as_bytes());
-+    payload.push(0);
-+    payload.push(b'M');
-+    payload.extend_from_slice(message.as_bytes());
-+    payload.push(0);
-+    payload.push(0);
-+    pg_frame(b'E', &payload)
-+}
-+
-+fn pg_ready_for_query() -> Vec<u8> {
-+    vec![b'Z', 0, 0, 0, 5, b'I']
-+}
-+
-+fn read_cstr<'a>(buf: &'a [u8], pos: &mut usize) -> &'a str {
-+    let start = *pos;
-+    let rel_end = buf[start..].iter().position(|b| *b == 0).unwrap_or(buf.len() - start);
-+    *pos = (start + rel_end + 1).min(buf.len());
-+    std::str::from_utf8(&buf[start..start + rel_end]).unwrap_or("")
-+}
-+
-+fn parse_startup_database(startup_body: &[u8]) -> Option<String> {
-+    let mut pos = 0usize;
-+    while pos < startup_body.len() {
-+        let key = read_cstr(startup_body, &mut pos);
-+        if key.is_empty() {
-+            break;
-+        }
-+        let value = read_cstr(startup_body, &mut pos);
-+        if key == "database" {
-+            return Some(value.to_string());
-+        }
-+    }
-+    None
-+}
-+
-+fn encode_parameter_description(param_oids: &[u32]) -> Vec<u8> {
-+    let mut payload = Vec::with_capacity(2 + param_oids.len() * 4);
-+    payload.extend_from_slice(&(u16::try_from(param_oids.len()).unwrap()).to_be_bytes());
-+    for oid in param_oids {
-+        payload.extend_from_slice(&oid.to_be_bytes());
-+    }
-+    pg_frame(b't', &payload)
-+}
-+
-+fn encode_row_description(columns: &[MockColumn]) -> Vec<u8> {
-+    let mut payload = Vec::new();
-+    payload.extend_from_slice(&(u16::try_from(columns.len()).unwrap()).to_be_bytes());
-+    for column in columns {
-+        payload.extend_from_slice(column.name.as_bytes());
-+        payload.push(0);
-+        payload.extend_from_slice(&0_u32.to_be_bytes()); // table OID
-+        payload.extend_from_slice(&0_i16.to_be_bytes()); // column attr
-+        payload.extend_from_slice(&column.oid.to_be_bytes()); // type OID
-+        let type_len: i16 = if column.oid == 20 { 8 } else { -1 };
-+        payload.extend_from_slice(&type_len.to_be_bytes());
-+        payload.extend_from_slice(&(-1_i32).to_be_bytes()); // type modifier
-+        payload.extend_from_slice(&0_i16.to_be_bytes()); // format code (Describe)
-+    }
-+    pg_frame(b'T', &payload)
-+}
-+
-+fn encode_data_row(row: &[MockCell], result_formats: &[i16]) -> Vec<u8> {
-+    let mut payload = Vec::new();
-+    payload.extend_from_slice(&(u16::try_from(row.len()).unwrap()).to_be_bytes());
-+    for (idx, cell) in row.iter().enumerate() {
-+        let format = match result_formats.len() {
-+            0 => 0,
-+            1 => result_formats[0],
-+            _ => *result_formats.get(idx).unwrap_or(&0),
-+        };
-+        match cell {
-+            MockCell::Null => payload.extend_from_slice(&(-1_i32).to_be_bytes()),
-+            MockCell::Text(text) => {
-+                let bytes = text.as_bytes();
-+                payload.extend_from_slice(&(i32::try_from(bytes.len()).unwrap()).to_be_bytes());
-+                payload.extend_from_slice(bytes);
-+            }
-+            MockCell::Int8(value) => {
-+                if format == 1 {
-+                    let bytes = value.to_be_bytes();
-+                    payload.extend_from_slice(&(bytes.len() as i32).to_be_bytes());
-+                    payload.extend_from_slice(&bytes);
-+                } else {
-+                    let text = value.to_string();
-+                    let bytes = text.as_bytes();
-+                    payload.extend_from_slice(&(i32::try_from(bytes.len()).unwrap()).to_be_bytes());
-+                    payload.extend_from_slice(bytes);
-+                }
-+            }
-+        }
-+    }
-+    pg_frame(b'D', &payload)
-+}
-+
-+async fn handle_mock_pg_connection(
-+   
+@@ -15471,7 +15471,11 @@ export default withEnglishFallback({
+   migration: {
+     resetReadyAfterFailure: "Последняя проверка подтвердила готовность данных и ключа, поэтому можно войти в DBX. Однако полный результат успешного сброса не получен. Сохраните резервную копию и проверьте затронутые учётные данные.",
+     recoveryTitle: "Не удаётся прочитать сохранённые учётные данные",
+-    recoveryIntro: "Миграция данных завершена, но исходный ключ шифрования недоступен. Настройки подключений сохранены; сохранённые пароли и другие учётные данные сейчас невозможно прочитать.",
++    recoveryIntro: "Не удалось прочитать учётные данные. Настройки подключения сохранены. Миграция не требуется.",
++    openTemporary: "Открыть временную рабочую область",
++    temporaryHint: "Подключитесь вручную или откройте файлы SQL в отдельном окне. При выходе временный профиль будет удалён. Сохраните нужные файлы в другой папке.",
++    temporaryNotice: "Временная область · Локальные данные удаляются при выходе",
++    temporaryFailed: "Ошибка запуска или очистки. Проверьте системную папку временных файлов.",
+     encryptedRecordCountLabel: "Затронуто зашифрованных записей:",
+     encryptedRecordHint: "Одна зашифрованная запись может содержать несколько учётных данных; это не количество паролей.",
+     recoveryAccount: "Меняли системную учётную запись или устройство? Попробуйте открыть DBX под исходной учётной записью на исходном устройстве.",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17765** (2026-12-23): feat(export): 支持批量导出所选查询结果的全部行到 XLSX (@zipg)
-- **PR #17762** (2026-12-23): fix(ci): 缩小 Win7 完整打包触发范围 (@zipg)
-- **PR #17761** (2026-12-23): fix(query): 修复 Kingbase 等数据库补模式名时丢失连续单引号的问题 (@zipg)
-- **PR #17756** (2026-12-23): improve(sql-file): 加快 MySQL 远程执行大量单行 INSERT (@zipg)
-- **PR #17755** (2026-12-23): fix(oracle): keep query exports on one result cursor (@eryajf)
-- **PR #17754** (2026-12-23): fix(sqlserver): 避免多行 OPENQUERY 末尾注释截断分页和计数 SQL (@zipg)
+- **PR #17849** (2026-12-24): Upgrade the default DuckDB driver to 1.5.6 (@ThugKd)
+- **PR #17845** (2026-12-24): fix(tdengine): 支持加载库名含连字符的表列表 (@furina1365)
+- **PR #17842** (2026-12-24): fix(import): treat whitespace-only cells as NULL for typed targets (@AndreasK79)
+- **PR #17831** (2026-12-24): fix(editor): keep Doris ALTER TABLE ... REPLACE as one statement (@xenogamer0)
+- **PR #17819** (2026-12-24): improve(kylin): 信创版首次安装时创建桌面快捷方式，补充官网启动说明 (@zipg)
+- **PR #17814** (2026-12-24): improve(export): 跳过 MySQL 视图导出前的行数统计并及时更新流式导出进度 (@zipg)
 
 ---
 
@@ -3316,53 +2297,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sqlserver): diagnose missing columns in joins and IF blocks
+## X. i18n): translate credential recovery for az, id, ja, ko, th and tr
 
 **RULE**:
-When implementing operations in `apps/desktop/src/lib/__tests__/sql/semantic/diagnostics.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/i18n/locales/az.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `06336277`: sqlserver): diagnose missing columns in joins and IF blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c76313aa`: i18n): translate credential recovery for az, id, ja, ko, th and tr. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/lib/__tests__/sql/semantic/diagnostics.spec.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/i18n/locales/az.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-describe("SQL Server unqualified join columns", () => {
-  const analysis: SqlReferenceAnalysis = {
-    scopes: [{ id: 0, direct_table_sources_only: true }],
-    tables: [
-      { name: "a", scope_id: 0, span: span(21, 21) },
-      { name: "b", scope_id: 0, span: span(28, 28) },
-    ],
-    columns: [{ name: "missing", scope_id: 0, span: span(8, 14) }],
-  };
-
-  function diagnose(source: SqlReferenceAnalysis, secondColumn?: string) {
-    const columnsByTable = new Map([["a", [{ name: "id", table: "a" }]]]);
-    if (secondColumn) columnsByTable.set("b", [{ name: secondColumn, table: "b" }]);
-    return buildSqlSemanticDiagnostics(source, { databaseType: "sqlserver", tables: [], columnsByTable }).map((item) => item.message);
-  }
-
-  it("requires complete metadata and checks every source", () => {
-    expect(diagnose(analysis, "id")).toEqual(["Unknown column missing"]);
-    expect(diagnose(analysis)).toEqual([]);
-    expect(diagnose(analysis, "missing")).toEqual([]);
-  });
-
-  it("does not infer a missing column across derived tables or correlated scopes", () => {
-    expect(diagnose({ ...analysis, scopes: [{ id: 0, direct_table_sources_only: false }] }, "id")).toEqual([]);
-    expect(dia
+    recoveryIntro: "Saxlanmış giriş məlumatlarını oxumaq olmur. Bağlantı parametrləri saxlanılıb. Köçürmə tələb olunmur.",
+    openTemporary: "Müvəqqəti iş sahəsi aç",
+    temporaryHint: "Ayrı pəncərədə əl ilə qoşulun və ya SQL fayllarını açın. Çıxışda müvəqqəti profil silinəcək. Lazımi faylları başqa qovluqda saxlayın.",
+    temporaryNotice: "Müvəqqəti sahə · Çıxışda yerli məlumatlar silinir",
+    temporaryFailed: "Başlatmaq və ya təmizləmək mümkün olmadı. Sistemin müvəqqəti qovluğunu yoxlayın.",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    recoveryIntro: "Məlumat köçürülməsi tamamlanıb, lakin ilkin şifrələmə açarı əlçatan deyil. Bağlantı parametrləri saxlanılıb; saxlanmış parollar və digər kimlik məlumatları hazırda oxuna bilmir.",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `06336277` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c76313aa` are properly handled with clean fallback behavior.

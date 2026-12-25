@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-24T21:57:29.271Z",
+  "updated_at": "2026-12-25T04:01:40.335Z",
   "statistics": {
-    "total_nodes": 1214,
-    "total_edges": 425,
+    "total_nodes": 1215,
+    "total_edges": 426,
     "domain_distribution": {
       "D": 576,
       "M": 1,
-      "H": 329,
+      "H": 330,
       "J": 42,
       "K": 108,
       "L": 34,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 411,
+      "CONSTRAINED_BY_ARCHITECTURE": 412,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
@@ -27061,6 +27061,29 @@
       ],
       "created_at": "2026-12-24T21:57:29.271Z",
       "updated_at": "2026-12-24T21:57:29.271Z"
+    },
+    "DOM-H-EC602C09": {
+      "id": "DOM-H-EC602C09",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "stream: cancel timeout when the stream ends",
+      "summary": "Prevents defects observed in production commit `d527a07a`: stream: cancel timeout when the stream ends. Unvalidated execution paths cause ru -> When implementing operations in `tokio-stream/src/stream_ext/timeout.rs`, engineers MUST enforce rigorous boundary validation, safe state tr",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tokio-rs-tokio/tokio-rs-tokio-learnings.md",
+        "source_version": "1aa0232a",
+        "observed_at": "2026-12-25T04:00:42.845Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tokio-rs-tokio)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-25T04:01:40.335Z",
+      "updated_at": "2026-12-25T04:01:40.335Z"
     }
   },
   "edges": [
@@ -31313,6 +31336,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-BFDB9D8C [H] with Domain A",
       "created_at": "2026-12-24T21:57:29.271Z"
+    },
+    {
+      "id": "EDGE-F64BDD096D81",
+      "sourceId": "DOM-H-EC602C09",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-EC602C09 [H] with Domain G",
+      "created_at": "2026-12-25T04:01:40.335Z"
     }
   ]
 }

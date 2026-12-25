@@ -21784,3 +21784,8 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `13d878c7` | Multi-dimensional audit evidence | 2026-12-25T03:30:21.704Z |
 | `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-25T03:47:02.990Z |
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `c43b2afd` | Multi-dimensional audit evidence | 2026-12-25T03:47:05.800Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-25T04:00:42.896Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `1aa0232a` | Multi-dimensional audit evidence | 2026-12-25T04:00:45.185Z |
+| `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `997b277c` | Multi-dimensional audit evidence | 2026-12-25T04:00:50.896Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `b793d2ae` | Multi-dimensional audit evidence | 2026-12-25T04:00:58.167Z |
+| `learn-dom-h-ec602c09` | `project://tokio-rs-tokio` | `1aa0232a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md` | 2026-12-25T04:01:40.341Z |
