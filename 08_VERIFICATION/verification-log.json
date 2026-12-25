@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-BFQ1",
-    "timestamp": "2026-12-23T17:45:37.369Z",
-    "repository": "iii-hq/iii",
-    "learningId": "learn-github-iii-hq-iii",
-    "contentHash": "cf4a6a52757bdb04a5ebd2ee920a99d00d111396ecde385327698d03d1271305",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-BKML",
-    "timestamp": "2026-12-23T17:45:43.725Z",
-    "repository": "expo/expo",
-    "learningId": "learn-github-expo-expo",
-    "contentHash": "2c39b404c968e0b810d115a9205668eaa43d2fc2e26a660519e86171ae8831b4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-BQOY",
-    "timestamp": "2026-12-23T17:45:51.586Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "f0c8674901ad7fde45d947acac689b069a7cdb49f835ee2a5899a0452f9cbcfa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-TVO8",
     "timestamp": "2026-12-23T17:59:57.848Z",
     "repository": "black-forest-labs/FLUX.1-dev",
@@ -7492,6 +7447,51 @@
     "contentHash": "b939acb8afc55403ece2605b232f926d281974be91587ef0a61eddd243d4aea9",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-BMBB",
+    "timestamp": "2026-12-25T23:53:01.367Z",
+    "repository": "michaelbull/kotlin-result",
+    "learningId": "learn-github-michaelbull-kotlin-result",
+    "contentHash": "9ed43a01b2e12671d90b29b31ee41d29eaf5f4a1c2064745816e14a17d4658d2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-BRQ4",
+    "timestamp": "2026-12-25T23:53:08.380Z",
+    "repository": "apple/foundationdb",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "af9679ca825b77dfdce4b2bb28a6f10c0ba434d5dcb86c4bfca8ee7ac1db4596",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-BU0W",
+    "timestamp": "2026-12-25T23:53:11.360Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "315899246b73ebd0b6d507e5a8e9ab2ad65faf1e4d468266ba0f89bfb173939b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

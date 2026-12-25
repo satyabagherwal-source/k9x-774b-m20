@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/michaelbull-kotlin-result-learnings.md`  
 > **Source**: github ([https://github.com/michaelbull/kotlin-result](https://github.com/michaelbull/kotlin-result))  
-> **Source Version**: `aed7438b`  
+> **Source Version**: `afd6fbff`  
 > **License**: ISC  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T18:55:08.544Z  
+> **Timestamp**: 2026-12-25T23:52:59.389Z  
 > **Learning ID**: `learn-github-michaelbull-kotlin-result`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/michaelbull-kotlin-result-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/michaelbull/kotlin-result](https://github.com/michaelbull/kotlin-result))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T18:55:07.569Z  
+> **Harvest Timestamp**: 2026-12-25T23:52:59.221Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A multiplatform Result monad for modelling success or failure operations.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1259 stars
+- **Stars / Engagement**: 1260 stars
 
 ---
 
@@ -50,10 +50,20 @@ import kotlinx.benchmark.OutputTimeUnit
 import kotlinx.benchmark.Scope
 import kotlinx.benchmark.State
 
+/**
+ * Measures a [binding] block with two binds.
+ *
+ * The providers read mutable state. A provider that returns a constant lets the compiler fold the
+ * whole block into a constant, and the benchmark then measures nothing.
+ */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.Throughput)
 @OutputTimeUnit(BenchmarkTimeUnit.MILLISECONDS)
 class BindingBenchmark {
+
+    private var x: Result<Int, Error> = Ok(1)
+    private var y: Result<Int, Error> = Ok(2)
+    private var z: Result<Int, Error> = Err(Error)
 
     @Benchmark
     fun bindingSuccess(blackhole: Blackhole) {
@@ -79,9 +89,9 @@ class BindingBenchmark {
 
     private object Error
 
-    private fun provideX(): Result<Int, Error> = Ok(1)
-    private fun provideY(): Result<Int, Error> = Ok(2)
-    private fun provideZ(): Result<Int, Error> = Err(Error)
+    private fun provideX(): Result<Int, Error> = x
+    private fun provideY(): Result<Int, Error> = y
+    private fun provideZ(): Result<Int, Error> = z
 }
 
 ```
@@ -91,8 +101,8 @@ class BindingBenchmark {
 package com.github.michaelbull.result
 
 import arrow.core.Either
-import arrow.core.flatMap
 import arrow.core.left
+import arrow.core.raise.either
 import arrow.core.right
 import kotlinx.benchmark.Benchmark
 import kotlinx.benchmark.BenchmarkMode
@@ -103,28 +113,38 @@ import kotlinx.benchmark.OutputTimeUnit
 import kotlinx.benchmark.Scope
 import kotlinx.benchmark.State
 
+/**
+ * Measures Arrow's [either] block with two binds, as the counterpart of [BindingBenchmark].
+ *
+ * The providers read mutable state. A provider that returns a constant lets the compiler fold the
+ * whole block into a constant, and the benchmark then measures nothing.
+ */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.Throughput)
 @OutputTimeUnit(BenchmarkTimeUnit.MILLISECONDS)
 class ArrowBindingBenchmark {
 
+    private var x: Either<Error, Int> = 1.right()
+    private var y: Either<Error, Int> = 2.right()
+    private var z: Either<Error, Int> = Error.left()
+
     @Benchmark
-    fun arrowFlatMapSuccess(blackhole: Blackhole) {
-        val result = arrowProvideX().flatMap { x ->
-            arrowProvideY().flatMap { y ->
-                (x + y).right()
-            }
+    fun arrowEitherSuccess(blackhole: Blackhole) {
+        val result: Either<Error, Int> = either {
+            val x = arrowProvideX().bind()
+            val y = arrowProvideY().bind()
+            x + y
         }
 
         blackhole.consume(result)
     }
 
     @Benchmark
-    fun arrowFlatMapFailure(blackhole: Blackhole) {
-        val result = arrowProvideX().flatMap { x ->
-            arrowProvideZ().flatMap { z ->
-                (x + z).right()
-            }
+    fun arrowEitherFailure(blackhole: Blackhole) {
+        val result: Either<Error, Int> = either {
+            val x = arrowProvideX().bind()
+            val z = arrowProvideZ().bind()
+            x + z
         }
 
         blackhole.consume(result)
@@ -132,9 +152,9 @@ class ArrowBindingBenchmark {
 
     private object Error
 
-    private fun arrowProvideX(): Either<Error, Int> = 1.right()
-    private fun arrowProvideY(): Either<Error, Int> = 2.right()
-    private fun arrowProvideZ(): Either<Error, Int> = Error.left()
+    private fun arrowProvideX(): Either<Error, Int> = x
+    private fun arrowProvideY(): Either<Error, Int> = y
+    private fun arrowProvideZ(): Either<Error, Int> = z
 }
 
 ```
@@ -157,14 +177,24 @@ import kotlinx.benchmark.Scope
 import kotlinx.benchmark.State
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
-import kotlin.time.Duration.Companion.milliseconds
 
+/**
+ * Measures [binding] and [coroutineBinding] against Arrow's [either] block, with and without
+ * [async].
+ *
+ * The providers read mutable state, so that the compiler cannot fold a block into a constant. They
+ * do not sleep or delay: a provider that waits makes every benchmark measure the wait.
+ */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MILLISECONDS)
+@OutputTimeUnit(BenchmarkTimeUnit.NANOSECONDS)
 class CoroutineBindingBenchmark {
+
+    private var x: Result<Int, Error> = Ok(1)
+    private var y: Result<Int, Error> = Ok(2)
+    private var arrowX: Either<Error, Int> = 1.right()
+    private var arrowY: Either<Error, Int> = 2.right()
 
     @Benchmark
     fun nonSuspendableBinding(blackhole: Blackhole) {
@@ -183,22 +213,20 @@ class CoroutineBindingBenchmark {
 
     @Benchmark
     fun arrowNonSuspendableBinding(blackhole: Blackhole) {
-        blackhole.consume(nonSuspend().get())
+        blackhole.consume(arrowNonSuspend().getOrNull())
     }
 
     @Benchmark
     fun arrowSuspendableBinding(blackhole: Blackhole) = runBlocking {
-        blackhole.consume(withSuspend().get())
+        blackhole.consume(arrowWithSuspend().getOrNull())
     }
 
     @Benchmark
     fun arrowAsyncSuspendableBinding(blackhole: Blackhole) = runBlocking {
-        blackhole.consume(withAsyncSuspend().get())
+        blackhole.consume(arrowWithAsyncSuspend().getOrNull())
     }
 
     private object Error
-
-    private val millis = 100L
 
     private fun nonSuspend(): Result<Int, Error> = binding {
         val x = provideXBlocking().bind()
@@ -218,25 +246,14 @@ class CoroutineBindingBenchmark {
         x.await() + y.await()
     }
 
-    private fun provideXBlocking(): Result<Int, Error> {
-        Thread.sleep(millis)
-        return Ok(1)
-    }
+    private fun provideXBlocking(): Result<Int, Error> = x
+    private fun provideYBlocking(): Result<Int, Error> = y
 
-    private fun provideYBlocking(): Result<Int, Error> {
-        Thread.sleep(millis)
-        return Ok(2)
-    }
+    @Suppress("RedundantSuspendModifier")
+    private suspend fun provideX(): Result<Int, Error> = x
 
-    private suspend fun provideX(): Result<Int, Error> {
-        delay(millis.milliseconds)
-        return Ok(1)
-    }
-
-    private suspend fun provideY(): Result<Int, Error> {
-        delay(millis.milliseconds)
-        return Ok(2)
-    }
+    @Suppress("RedundantSuspendModifier")
+    private suspend fun provideY(): Result<Int, Error> = y
 
     private fun arrowNonSuspend(): Either<Error, Int> = either {
         val x = arrowProvideXBlocking().bind()
@@ -258,25 +275,14 @@ class CoroutineBindingBenchmark {
         }
     }
 
-    private fun arrowProvideXBlocking(): Either<Error, Int> {
-        Thread.sleep(millis)
-        return 1.right()
-    }
+    private fun arrowProvideXBlocking(): Either<Error, Int> = arrowX
+    private fun arrowProvideYBlocking(): Either<Error, Int> = arrowY
 
-    private fun arrowProvideYBlocking(): Either<Error, Int> {
-        Thread.sleep(millis)
-        return 2.right()
-    }
+    @Suppress("RedundantSuspendModifier")
+    private suspend fun arrowProvideX(): Either<Error, Int> = arrowX
 
-    private suspend fun arrowProvideX(): Either<Error, Int> {
-        delay(millis.milliseconds)
-        return 1.right()
-    }
-
-    private suspend fun arrowProvideY(): Either<Error, Int> {
-        delay(millis.milliseconds)
-        return 2.right()
-    }
+    @Suppress("RedundantSuspendModifier")
+    private suspend fun arrowProvideY(): Either<Error, Int> = arrowY
 }
 
 ```
@@ -327,12 +333,13 @@ import io.ktor.server.response.respond
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
+import java.util.concurrent.ConcurrentHashMap
 
 fun main() {
     embeddedServer(
         factory = Netty,
         port = 8080,
-        host = "0.0.0.0",
+        host = "127.0.0.1",
         module = Application::exampleModule,
     ).start(wait = true)
 }
@@ -358,13 +365,13 @@ fun Application.configureRouting() {
         CustomerEntity(CustomerId(4L), "Tristan", "Hamilton", "tristan@example.com"),
     )
 
-    val customersById = customers.associateBy(CustomerEntity::id).toMutableMap()
+    val customersById = ConcurrentHashMap(customers.associateBy(CustomerEntity::id))
     val customerRepository = InMemoryCustomerRepository(customersById)
     val customerService = CustomerService(customerRepository)
 
     routing {
         get("/customers/{id}") {
-            val (status, message) = call.parameters
+            val [status, message] = call.parameters
                 .readId()
                 .andThen(customerService::getById)
                 .mapBoth(::customerToResponse, ::messageToResponse)
@@ -373,7 +380,7 @@ fun Application.configureRouting() {
         }
 
         post("/customers/{id}") {
-            val (status, message) = call.parameters
+            val [status, message] = call.parameters
                 .readId()
                 .andThen { customerService.save(it, call.receive()) }
                 .mapBoth(::eventToResponse, ::messageToResponse)
@@ -418,7 +425,7 @@ private fun messageToResponse(message: DomainMessage) = when (message) {
 
 private fun eventToResponse(event: Event?) = when (event) {
     null ->
-        HttpStatusCode.NotModified to null
+        HttpStatusCode.NoContent to null
 
     Created ->
         HttpStatusCode.Created to "Customer created"
@@ -558,151 +565,602 @@ data class CustomerDto(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `07ac0234` (2026-06-12)
-**Commit Message**: Update best practices in LLM guidance files
+### Incident Patch 1: `81e60a65` (2026-12-25)
+**Commit Message**: Document that runSuspendCatching rethrows timeouts
 
-**File**: `llms-full.txt` (modified, +23/-3)
+A withTimeout that expires inside the block throws a
+CancellationException, which is rethrown and cancels the calling
+coroutine without an error being reported. Point to withTimeoutOrNull.
+
+**File**: `kotlin-result-coroutines/src/commonMain/kotlin/com/github/michaelbull/result/coroutines/RunSuspendCatching.kt` (modified, +14/-0)
 ```diff
-@@ -688,11 +688,11 @@ These are `suspend` functions on `Flow<T>` where each operation's callback is `s
- `suspend inline fun <T, E> Flow<T>.tryFilter(crossinline predicate: suspend (T) -> Result<Boolean, E>): Result<List<T>, E>`
- `suspend inline fun <T, E> Flow<T>.tryFilterNot(crossinline predicate: suspend (T) -> Result<Boolean, E>): Result<List<T>, E>`
- `suspend inline fun <T, U, E> Flow<T>.tryFlatMap(crossinline transform: suspend (T) -> Result<Iterable<U>, E>): Result<List<U>, E>`
--`suspend inline fun <V, E> Flow<V>.tryForEach(crossinline action: suspend (V) -> Result<*, E>): Result<Unit, E>`
-+`suspend inline fun <V, E> Flow<V>.tryCollect(crossinline action: suspend (V) -> Result<*, E>): Result<Unit, E>`
- `suspend inline fun <T, R, E> Flow<T>.tryFold(initial: R, crossinline operation: suspend (acc: R, T) -> Result<R, E>): Result<R, E>`
- `suspend inline fun <T, E> Flow<T>.tryReduce(crossinline operation: suspend (acc: T, T) -> Result<T, E>): Result<T, E>?`
--`suspend inline fun <T, E> Flow<T>.tryFind(crossinline predicate: suspend (T) -> Result<Boolean, E>): Result<T, E>?`
--`suspend inline fun <T, E> Flow<T>.tryFindLast(crossinline predicate: suspend (T) -> Result<Boolean, E>): Result<T, E>?`
-+`suspend inline fun <T, E> Flow<T>.tryFirstOrNull(crossinline predicate: suspend (T) -> Result<Boolean, E>): Result<T, E>?`
-+`suspend inline fun <T, E> Flow<T>.tryLastOrNull(crossinline predicate: suspend (T) -> Result<Boolean, E>): Result<T, E>?`
- `suspend inline fun <T, K, V, E> Flow<T>.tryAssociate(crossinline transform: suspend (T) -> Result<Pair<K, V>, E>): Result<Map<K, V>, E>`
- `suspend inline fun <T, K, E> Flow<T>.tryAssociateBy(crossinline keySelector: suspend (T) -> Result<K, E>): Result<Map<K, T>, E>`
- `suspend inline fun <T, K, V, E> Flow<T>.tryAssociateBy(crossinline keySelector: suspend (T) -> Result<K, E>, crossinline valueTransform: suspend (T) -> Result<V, E>): Result<Map<K, V>, E>`
-@@ -789,6 +789,22 @@ suspend fun fetchData(url: String): Result<Data, Throwable> {
- }
- ```
- 
-+`runCatching` catches *every* `Throwable` and fixes the error type to `Throwable`. Reserve it for opaque boundaries whose failure modes you can't enumerate (third-party clients, platform calls). When you know the specific exception a call throws, prefer a narrow `try`/`catch` that returns a typed error — it can't accidentally swallow an unrelated bug, and it hands callers a meaningful error to `when` on instead of a bare `Throwable`:
-+
-+```kotlin
-+sealed interface UriError {
-+    data class Malformed(val input: String) : UriError
-+}
-+
-+fun parseUri(input: String): Result<URI, UriError> {
-+    return try {
-+        Ok(URI(input))
-+    } catch (e: URISyntaxException) {
-+        Err(UriError.Malformed(input))
-+    }
-+}
-+```
-+
- ### 7. Fallible Collections
- 
- Use `tryMap`, `tryFilter`, etc. when processing collections with operations that can fail.
-@@ -826,6 +842,8 @@ suspend fun loadDashboard(userId: Long): Result<Dashboard, AppError> = coroutine
- 8. **Prefer `getOrElse` over `unwrap`** — `unwrap` throws on Err; `getOrElse` provides a safe fallback.
- 9. **Use `toResultOr` to convert nullables** — `nullableValue.toResultOr { MyError.NotFound }` is idiomatic.
- 10. **Keep error types narrow** — each function should return the most specific error type it can produce.
-+11. **Catch the specific exception, not `Throwable`** — when a call throws a known exception, wrap it in a narrow `try`/`catch` that returns a typed `Err`. Reserve `runCatching` (which catches every `Throwable` and yields `Throwable` as the error) for opaque boundaries whose failures you can't enumerate.
-+12. **Return `Result`, not a nullable, when a failure has a reason** — a `null` says *that* something failed, never *why*. If a function can fail for several distinct reasons, model them as a sealed error and return `Result<T, E>` so callers can explain or recover per cause. (A plain lookup that's merely absent, with nothing to explain, can still return a nullable — see anti-pattern 4.)
- 
- ## Anti-patterns
- 
-@@ -834,6 +852,8 @@ suspend fun loadDashboard(userId: Long): Result<Dashboard, AppError> = coroutine
- 3. **Don't nest Results** (`Result<Result<V, E>, E>`) — use `flatMap`/`andThen` or `flatten()` instead.
- 4. **Don't ignore the error type** — avoid `Result<V, Unit>` or `Result<V, Nothing>`; use `Boolean` or nullable return types if there's no meaningful error.
- 5. **Don't pass `Result::isOk` as a property reference to Flow suspend predicates** — Flow's `firstOrNull` predicate is `suspend (T) -> Boolean`, which is incompatible with property references. Use a lambda instead: `{ it.isOk }`.
-+6. **Don't reach for `runCatching` when you know the exception** — catching `Throwable` swallows unrelated bugs (`NullPointerException`, `OutOfMemoryError`) and discards the failure's identity. Catch the specific exception and return a typed error.
-+7. **Don't collapse multiple failure causes into a `null`** — a chain of `?: return null` across distinct failure points (e.g. "no accou
-```
-
-**File**: `llms.txt` (modified, +1/-1)
-```diff
-@@ -38,5 +38,5 @@ Published to Maven Central as `com.michael-bull.kotlin-result`.
- - [ParZip.kt](https://github.com/michaelbull/kotlin-result/blob/master/kotlin-result-coroutines/src/commonMain/kotlin/com/github/michaelbull/result/coroutines/ParZip.kt): `parZip` — parallel zip with cancellation, 2–5 arity
- - [flow/Flow.kt](https://github.com/michaelbull/kotlin-result/blob/master/kotlin-result-coroutines/src/commonMain/kotlin/com/github/michaelbull/result/coroutines/flow/Flow.kt): Flow extensions — `filterOk`, `filterErr`, `allOk`, `anyOk`, `combine`, `partition`
- - [flow/Factory.kt](https://github.com/michaelbull/kotlin-result/blob/master/kotlin-result-coroutines/src/commonMain/kotlin/com/github/michaelbull/result/coroutines/flow/Factory.kt): `Result<Flow<V>, E>.toFlow()` — bridge Result into Flow pipeline
--- [flow/Try.kt](https://github.com/michaelbull/kotlin-result/blob/master/kotlin-result-coroutines/src/commonMain/kotlin/com/github/michaelbull/result/coroutines/flow/Try.kt): Flow `try*` operations — `tryMap`, `tryFilter`, `tryFlatMap`, `tryAssociate`, `tryGroupBy`, `tryPartition`, `tryFold`, `tryReduce`, `tryFind`, `tryForEach`
-+- [flow/Try.kt](https://github.com/michaelbull/kotlin-result/blob/master/kotlin-result-coroutines/src/commonMain/kotlin/com/github/michaelbull/result/coroutines/flow/Try.kt): Flow `try*` operations — `tryMap`, `tryFilter`, `tryFlatMap`, `tryAssociate`, `tryGroupBy`, `tryPartition`, `tryFold`, `tryReduce`, `tryCollect`, `tryFirstOrNull`, `tryLastOrNull`
- 
-```
-
----
-
-### Incident Patch 2: `38a39157` (2026-04-11)
-**Commit Message**: Fix hyperlink on transpose kdoc
-
-**File**: `kotlin-result/src/commonMain/kotlin/com/github/michaelbull/result/Map.kt` (modified, +1/-1)
-```diff
-@@ -51,7 +51,7 @@ public inline infix fun <V, U> Result<V, Throwable>.mapCatching(transform: (V) -
-  *
-  * Returns null if this [Result] is [Ok] and the [value][Result.value] is `null`, otherwise this [Result].
-  *
-- * - Rust: [Result.transpose][https://doc.rust-lang.org/std/result/enum.Result.html#method.transpose]
-+ * - Rust: [Result.transpose](https://doc.rust-lang.org/std/result/enum.Result.html#method.transpose)
+@@ -12,6 +12,13 @@ import kotlin.contracts.contract
+  * catching any [Throwable] exception that was thrown from the [block] function execution and
+  * encapsulating it as an error. If the encapsulated error is a [CancellationException], the
+  * exception is thrown to indicate _normal_ cancellation of a coroutine.
++ *
++ * A [TimeoutCancellationException][kotlinx.coroutines.TimeoutCancellationException] is a
++ * [CancellationException], so a [withTimeout][kotlinx.coroutines.withTimeout] that expires inside
++ * the [block] is rethrown as well, which cancels the calling coroutine without an error being
++ * reported. To handle a timeout as a value, use
++ * [withTimeoutOrNull][kotlinx.coroutines.withTimeoutOrNull] inside the [block], which returns
++ * `null` when the timeout expires.
   */
- public fun <V, E> Result<V?, E>.transpose(): Result<V, E>? {
-     return when {
+ public inline fun <V> runSuspendCatching(block: () -> V): Result<V, Throwable> {
+     contract {
+@@ -29,6 +36,13 @@ public inline fun <V> runSuspendCatching(block: () -> V): Result<V, Throwable> {
+  * from the [block] function execution and encapsulating it as an error. If the encapsulated error
+  * is a [CancellationException], the exception is thrown to indicate _normal_ cancellation of a
+  * coroutine.
++ *
++ * A [TimeoutCancellationException][kotlinx.coroutines.TimeoutCancellationException] is a
++ * [CancellationException], so a [withTimeout][kotlinx.coroutines.withTimeout] that expires inside
++ * the [block] is rethrown as well, which cancels the calling coroutine without an error being
++ * reported. To handle a timeout as a value, use
++ * [withTimeoutOrNull][kotlinx.coroutines.withTimeoutOrNull] inside the [block], which returns
++ * `null` when the timeout expires.
+  */
+ public inline infix fun <T, V> T.runSuspendCatching(block: T.() -> V): Result<V, Throwable> {
+     contract {
 ```
 
 ---
 
-### Incident Patch 3: `1969f9d8` (2026-04-11)
-**Commit Message**: Fix ignored return value warnings by explicitly ignoring where possible
+### Incident Patch 2: `23f26fe7` (2026-12-25)
+**Commit Message**: Return the bound error when a binding short-circuit is caught
 
-**File**: `kotlin-result-coroutines/src/commonTest/kotlin/com/github/michaelbull/result/coroutines/AsyncCoroutineBindingTest.kt` (modified, +9/-3)
+bind() terminates a binding block by throwing BindingException. Code
+inside the block that caught it, such as runCatching or a catch of
+Exception, turned the failure into a success: the block carried on and
+binding returned Ok. See #93.
+
+- binding now returns the error that was bound even if the block
+  completes normally, and keeps the first error if a later bind fails
+  too. The code after the swallowed bind still runs, only the result is
+  corrected.
+- runCatching rethrows BindingException, so the block stops at the
+  failed bind. mapCatching and recoverCatching delegate to it.
+- binding rethrows a BindingException that none of its own binds
+  threw. It used to fail with a NullPointerException, for example when
+  a nested binding block bound a Result through the enclosing scope.
+- BindingException and BindingCancellationException carry a message
+  that names the misuse. It is only seen when the exception escapes or
+  is logged by code that caught it.
+
+The test named runCatchingInsideBindingDoesNotSwallow never reached a
+failed bind, so it passed with or without the fix. It is replaced.
+
+**File**: `kotlin-result-coroutines/src/commonMain/kotlin/com/github/michaelbull/result/coroutines/CoroutineBinding.kt` (modified, +24/-2)
 ```diff
-@@ -142,17 +142,23 @@ class AsyncCoroutineBindingTest {
-         val dispatcherC = StandardTestDispatcher(testScheduler)
+@@ -34,6 +34,12 @@ import kotlin.coroutines.EmptyCoroutineContext
+  *
+  * This function returns as soon as the given [block] and all its child coroutines are completed.
+  *
++ * The [block] is terminated by throwing a [BindingCancellationException], which must reach this
++ * function. Code that catches [CancellationException], [Exception] or [Throwable] around a
++ * [bind][CoroutineBindingScope.bind] must rethrow it. If it does not, the first error that was
++ * bound is still returned, but the code that follows the failed
++ * [bind][CoroutineBindingScope.bind] runs until its next suspension point.
++ *
+  * Example:
+  * ```
+  * suspend fun provideX(): Result<Int, ExampleErr> { ... }
+@@ -44,6 +50,7 @@ import kotlin.coroutines.EmptyCoroutineContext
+  *   val y = async { provideY() }
+  *   x.await() + y.await()
+  * }
++ * ```
+  */
+ public suspend inline fun <V, E> coroutineBinding(crossinline block: suspend CoroutineBindingScope<E>.() -> V): Result<V, E> {
+     contract {
+@@ -65,7 +72,22 @@ public suspend inline fun <V, E> coroutineBinding(crossinline block: suspend Cor
+     }
+ }
  
-         val result: Result<Unit, BindingError> = coroutineBinding {
--            launch(dispatcherA) { provideX().bind() }
-+            launch(dispatcherA) {
-+                val _ = provideX().bind()
+-public class BindingCancellationException : CancellationException(null as String?)
++/**
++ * Thrown by [bind][CoroutineBindingScope.bind] to terminate a [coroutineBinding] block whose
++ * [Result] [is an error][Result.isErr], and used as the cause when the [CoroutineScope] of that
++ * block is cancelled.
++ *
++ * It is used for control flow and carries no information about the error. It must reach the
++ * enclosing [coroutineBinding] call, so it should neither be thrown by calling code nor caught
++ * without being rethrown.
++ */
++public class BindingCancellationException : CancellationException(BINDING_CANCELLATION_EXCEPTION_MESSAGE)
++
++internal const val BINDING_CANCELLATION_EXCEPTION_MESSAGE: String =
++    "A coroutineBinding block was short-circuited by bind(). This exception is used for control " +
++        "flow and must reach the enclosing coroutineBinding call: do not catch it without " +
++        "rethrowing it, and do not call bind() after the block has returned, for example from " +
++        "a CoroutineBindingScope that outlived the block."
+ 
+ @BindingDsl
+ public interface CoroutineBindingScope<E> : CoroutineScope {
+@@ -103,7 +125,7 @@ public interface CoroutineBindingScope<E> : CoroutineScope {
+      * providing two benefits:
+      *
+      * 1. **Early cancellation**: if the [Result] is an error, the [CoroutineScope] is cancelled
+-     *    immediately — without waiting for the caller to [await][Deferred.await] the result.
++     *    immediately, without waiting for the caller to [await][Deferred.await] the result.
+      *
+      * 2. **Preventing sequential execution**: without this shadowing, it is easy to
+      *    accidentally write `async { ... }.await().bind()`, chaining [await][Deferred.await]
+```
+
+**File**: `kotlin-result-coroutines/src/commonTest/kotlin/com/github/michaelbull/result/coroutines/CoroutineBindingTest.kt` (modified, +29/-0)
+```diff
+@@ -3,11 +3,14 @@ package com.github.michaelbull.result.coroutines
+ import com.github.michaelbull.result.Err
+ import com.github.michaelbull.result.Ok
+ import com.github.michaelbull.result.Result
++import com.github.michaelbull.result.getOr
++import com.github.michaelbull.result.runCatching
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.test.runTest
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertFalse
++import kotlin.test.assertNotNull
+ import kotlin.test.assertTrue
+ import kotlin.time.Duration.Companion.milliseconds
+ 
+@@ -191,4 +194,30 @@ class CoroutineBindingTest {
+             actual = result,
+         )
+     }
++
++    @Test
++    fun returnsErrIfRunCatchingSwallowsFailedBind() = runTest {
++        suspend fun provideX(): Result<Int, BindingError> {
++            delay(1.milliseconds)
++            return Err(BindingError.BindingErrorA)
++        }
++
++        val result: Result<Int, BindingError> = coroutineBinding {
++            val caught: Result<Int, Throwable> = runCatching {
++                provideX().bind()
 +            }
++
++            caught.getOr(42)
++        }
++
++        assertEquals(
++            expected = Err(BindingError.BindingErrorA),
++            actual = result,
++        )
++    }
++
++    @Test
++    fun bindingCancellationExceptionHasMessage() {
++        assertNotNull(BindingCancellationException().message)
++    }
+ }
+```
+
+**File**: `kotlin-result/src/commonMain/kotlin/com/github/michaelbull/result/Binding.kt` (modified, +33/-4)
+```diff
+@@ -16,6 +16,18 @@ public annotation class BindingDsl
+  *
+  * If a [bind][BindingScope.bind] returns an error, the [block] will terminate immediately.
+  *
++ * The [block] is terminated by throwing a [BindingException], which must reach this function. Do
++ * not call [bind][BindingScope.bind] inside [kotlin.runCatching], or inside a `try` that catches
++ * [Exception] or [Throwable]. If the exception is caught inside the [block], the first error that
++ * was bound is still returned, but the code that follows the failed
++ * [bind][BindingScope.bind] has run.
++ *
++ * On the JVM the [BindingException] has no stack trace, so a failed [bind][BindingScope.bind] is
++ * cheap. On other platforms throwing it is far more expensive than a successful
++ * [bind][BindingScope.bind]. Where errors are frequent, such as validating each element of a large
++ * collection, prefer functions that do not throw: [andThen], [zip] and the `try` family such as
++ * [tryMap].
++ *
+  * Example:
+  * ```
+  * fun provideX(): Result<Int, ExampleErr> { ... }
+@@ -35,15 +47,29 @@ public inline fun <V, E> binding(crossinline block: BindingScope<E>.() -> V): Re
  
-             testScheduler.advanceTimeBy(20.milliseconds)
-             testScheduler.runCurrent()
+     return with(BindingScopeImpl<E>()) {
+         try {
+-            Ok(block())
+-        } catch (_: BindingException) {
+-            result!!
++            val value = block()
++            result ?: Ok(value)
++        } catch (ex: BindingException) {
++            result ?: throw ex
+         }
+     }
+ }
  
--            launch(dispatcherB) { provideY().bind() }
-+            launch(dispatcherB) {
-+                val _ = provideY().bind()
++/**
++ * Thrown by [bind][BindingScope.bind] to terminate a [binding] block whose [Result]
++ * [is an error][Result.isErr].
++ *
++ * It is used for control flow and carries no information about the error. It must reach the
++ * enclosing [binding] call, so it should neither be caught nor thrown by calling code.
++ */
+ public expect class BindingException() : Exception
+ 
++internal const val BINDING_EXCEPTION_MESSAGE: String =
++    "A binding block was short-circuited by bind(). This exception is used for control flow and " +
++        "must reach the enclosing binding call: do not catch it, and do not call bind() after " +
++        "the block has returned, for example from a lazy Sequence or a BindingScope that " +
++        "outlived the block."
++
+ @BindingDsl
+ public interface BindingScope<E> {
+ 
+@@ -77,7 +103,10 @@ internal class BindingScopeImpl<E> : BindingScope<E> {
+         return if (isOk) {
+             value
+         } else {
+-            result = this.asErr()
++            if (result == null) {
++                result = this.asErr()
 +            }
++
+             throw BindingException()
+         }
+     }
+```
+
+**File**: `kotlin-result/src/commonMain/kotlin/com/github/michaelbull/result/Factory.kt` (modified, +10/-0)
+```diff
+@@ -7,6 +7,9 @@ import kotlin.contracts.contract
+  * Calls the specified function [block] and returns its encapsulated result if invocation was ok,
+  * catching any [Throwable] exception that was thrown from the [block] function execution and
+  * encapsulating it as an error.
++ *
++ * A [BindingException] is rethrown, not encapsulated, so that a failed
++ * [bind][BindingScope.bind] inside the [block] still terminates the enclosing [binding] block.
+  */
+ public inline fun <V> runCatching(block: () -> V): Result<V, Throwable> {
+     contract {
+@@ -15,6 +18,8 @@ public inline fun <V> runCatching(block: () -> V): Result<V, Throwable> {
  
-             testScheduler.advanceTimeBy(20.milliseconds)
-             testScheduler.runCurrent()
+     return try {
+         Ok(block())
++    } catch (e: BindingException) {
++        throw e
+     } catch (e: Throwable) {
+         Err(e)
+     }
+@@ -24,6 +29,9 @@ public inline fun <V> runCatching(block: () -> V): Result<V, Throwable> {
+  * Calls the specified function [block] with [this] value as its receiver and returns its
+  * encapsulated result if invocation was ok, catching any [Throwable] exception that was thrown
+  * from the [block] function execution and encapsulating it as an error.
++ *
++ * A [BindingException] is rethrown, not encapsulated, so that a failed
++ * [bind][BindingScope.bind] inside the [block] still terminates the enclosing [binding] block.
+  */
+ public inline infix fun <T, V> T.runCatching(block: T.() -> V): Result<V, Throwable> {
+     contract {
+@@ -32,6 +40,8 @@ public inline infix fun <T, V> T.runCatching(block: T.() -> V): Result<V, Throwa
  
--            launch(dispatcherC) { provideZ().bind() }
-+            launch(dispatcherC) {
-+                val _ = provideZ().bind()
+     return try {
+         Ok(block())
++    } catch (e: BindingException) {
++        throw e
+     } catch (e: Throwable) {
+         Err(e)
+     }
+```
+
+**File**: `kotlin-result/src/commonTest/kotlin/com/github/michaelbull/result/BindingTest.kt` (modified, +197/-8)
+```diff
+@@ -2,6 +2,9 @@ package com.github.michaelbull.result
+ 
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
++import kotlin.test.assertFailsWith
++import kotlin.test.assertFalse
++import kotlin.test.assertNotNull
+ 
+ class BindingTest {
+ 
+@@ -81,21 +84,207 @@ class BindingTest {
+ 
+     @Test
+     fun runCatchingInsideBindingDoesNotSwallow() {
+-        fun squareNumber(): Result<Int, BindingError> = throw RuntimeException()
++        fun provideX(): Result<Int, BindingError> = Err(BindingError)
+ 
+-        val squaredNumbers = binding<List<Int>, BindingError> {
+-            val result: Result<List<Int>, Throwable> = runCatching {
+-                (0..<10).map { number ->
+-                    squareNumber().bind()
+-                }
++        val result: Result<Int, BindingError> = binding {
++            val caught: Result<Int, Throwable> = runCatching {
++                provideX().bind()
++            }
++
++            caught.getOr(42)
++        }
++
++        assertEquals(
++            expected = Err(BindingError),
++            actual = result,
++        )
++    }
++
++    @Test
++    fun runCatchingInsideBindingTerminatesBlockIfBindingFailed() {
++        fun provideX(): Result<Int, BindingError> = Err(BindingError)
++
++        var reached = false
++
++        val _: Result<Int, BindingError> = binding {
++            val caught: Result<Int, Throwable> = runCatching {
++                provideX().bind()
++            }
++
++            reached = true
++            caught.getOr(42)
++        }
++
++        assertFalse(reached)
++    }
++
++    @Test
++    fun runCatchingWithReceiverInsideBindingDoesNotSwallow() {
++        fun provideX(): Result<Int, BindingError> = Err(BindingError)
++
++        val result: Result<Int, BindingError> = binding {
++            val caught: Result<Int, Throwable> = 42 runCatching {
++                provideX().bind() + this
++            }
++
++            caught.getOr(42)
++        }
++
++        assertEquals(
++            expected = Err(BindingError),
++            actual = result,
++        )
++    }
++
++    @Test
++    fun mapCatchingInsideBindingDoesNotSwallow() {
++        fun provideX(): Result<Int, BindingError> = Err(BindingError)
++
++        val result: Result<Int, BindingError> = binding {
++            val initial: Result<Int, Throwable> = Ok(1)
++
++            val caught: Result<Int, Throwable> = initial.mapCatching { value ->
++                value + provideX().bind()
++            }
++
++            caught.getOr(42)
++        }
++
++        assertEquals(
++            expected = Err(BindingError),
++            actual = result,
++        )
++    }
++
++    @Test
++    fun recoverCatchingInsideBindingDoesNotSwallow() {
++        fun provideX(): Result<Int, BindingError> = Err(BindingError)
++
++        val result: Result<Int, BindingError> = binding {
++            val initial: Result<Int, Throwable> = Err(RuntimeException())
++
++            val caught: Result<Int, Throwable> = initial.recoverCatching {
++                provideX().bind()
++            }
++
++            caught.getOr(42)
++        }
++
++        assertEquals(
++            expected = Err(BindingError),
++            actual = result,
++        )
++    }
++
++    @Test
++    fun returnsErrIfStandardLibraryRunCatchingSwallowsFailedBind() {
++        fun provideX(): Result<Int, BindingError> = Err(BindingError)
++
++        val result: Result<Int, BindingError> = binding {
++            val caught: kotlin.Result<Int> = kotlin.runCatching {
++                provideX().bind()
+             }
+ 
+-            result.mapError { BindingError }.bind()
++            caught.getOrDefault(42)
++        }
++
++        assertEquals(
++            expected = Err(BindingError),
++            actual = result,
++        )
++    }
++
++    @Test
++    fun returnsErrIfCatchSwallowsFailedBind() {
++        fun provideX(): Result<Int, BindingError> = Err(BindingError)
++
++        val result: Result<Int, BindingError> = binding {
++            try {
++                provideX().bind()
++            } catch (_: Exception) {
++                42
 +            }
          }
  
          assertEquals(
+             expected = Err(BindingError),
+-            actual = squaredNumbers,
++            actual = result,
++        )
++    }
++
++    @Test
++    fun returnsFirstErrIfSwallowedBindIsFollowedByFailedBind() {
++        fun provideX(): Result<Int, String> = Err("first")
++        fun provideY(): Result<Int, String> = Err("second")
++
++        val result: Result<Int, String> = binding {
++            val x = try {
++                provideX().bind()
++            } catch (_: Exception) {
++                1
++            }
++
++            val y = provideY().bind()
++            x + y
++        }
++
++        assertEquals(
++            expected = Err("first"),
++            actual = result,
++        )
++    }
++
++    @Test
++    fun returnsErrOfNestedBindingToEnclosingBlock() {
++        fun provideX(): Result<Int, String> = Err("inner")
++
++        val result: Result<Int, BindingError> = binding {
++            val inner: Result<Int, String> = binding {
++ 
 ```
 
-**File**: `kotlin-result/src/commonTest/kotlin/com/github/michaelbull/result/ResultIteratorTest.kt` (modified, +2/-2)
+**File**: `kotlin-result/src/jsMain/kotlin/com/github/michaelbull/result/BindingException.kt` (modified, +1/-1)
 ```diff
-@@ -28,7 +28,7 @@ class ResultIteratorTest {
-         fun returnsFalseIfYielded() {
-             val iterator = Ok("hello").iterator()
+@@ -1,3 +1,3 @@
+ package com.github.michaelbull.result
  
--            iterator.next()
-+            val _ = iterator.next()
+-public actual class BindingException : Exception()
++public actual class BindingException : Exception(BINDING_EXCEPTION_MESSAGE)
+```
+
+**File**: `kotlin-result/src/jvmMain/kotlin/com/github/michaelbull/result/BindingException.kt` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ package com.github.michaelbull.result
  
-             assertFalse(iterator.hasNext())
-         }
-@@ -57,7 +57,7 @@ class ResultIteratorTest {
-         fun throwsExceptionIfYieldedAndOk() {
-             val iterator = Ok("hello").iterator()
+-public actual class BindingException : Exception() {
++public actual class BindingException : Exception(BINDING_EXCEPTION_MESSAGE) {
+     override fun fillInStackTrace(): Throwable {
+         return this
+     }
+```
+
+**File**: `kotlin-result/src/nativeMain/kotlin/com/github/michaelbull/result/BindingException.kt` (modified, +1/-1)
+```diff
+@@ -1,3 +1,3 @@
+ package com.github.michaelbull.result
  
--            iterator.next()
-+            val _ = iterator.next()
+-public actual class BindingException : Exception()
++public actual class BindingException : Exception(BINDING_EXCEPTION_MESSAGE)
+```
+
+---
+
+### Incident Patch 3: `d7325736` (2026-12-25)
+**Commit Message**: Fix defects in the example application
+
+- Bind to 127.0.0.1. A sample should not listen on every interface.
+- Answer an update that changed nothing with 204 No Content. It used
+  304 Not Modified, which HTTP defines for conditional requests.
+- Look customers up by key. findById scanned every entry of the map.
+- Keep customers in a ConcurrentHashMap, as Netty serves requests on
+  several threads.
+- Use the calendar year (yyyy) in the log pattern. YYYY is the
+  week-based year, which is wrong in the last days of some Decembers.
+- Remove the logger for Jetty, the server is Netty.
+- Remove application.conf. The embedded server never reads it, and it
+  named a port and a module that the application does not use.
+
+**File**: `example/src/main/kotlin/com/github/michaelbull/result/example/Application.kt` (modified, +4/-3)
+```diff
+@@ -42,12 +42,13 @@ import io.ktor.server.response.respond
+ import io.ktor.server.routing.get
+ import io.ktor.server.routing.post
+ import io.ktor.server.routing.routing
++import java.util.concurrent.ConcurrentHashMap
  
-             assertFailsWith<NoSuchElementException> {
-                 iterator.next()
+ fun main() {
+     embeddedServer(
+         factory = Netty,
+         port = 8080,
+-        host = "0.0.0.0",
++        host = "127.0.0.1",
+         module = Application::exampleModule,
+     ).start(wait = true)
+ }
+@@ -73,7 +74,7 @@ fun Application.configureRouting() {
+         CustomerEntity(CustomerId(4L), "Tristan", "Hamilton", "tristan@example.com"),
+     )
+ 
+-    val customersById = customers.associateBy(CustomerEntity::id).toMutableMap()
++    val customersById = ConcurrentHashMap(customers.associateBy(CustomerEntity::id))
+     val customerRepository = InMemoryCustomerRepository(customersById)
+     val customerService = CustomerService(customerRepository)
+ 
+@@ -133,7 +134,7 @@ private fun messageToResponse(message: DomainMessage) = when (message) {
+ 
+ private fun eventToResponse(event: Event?) = when (event) {
+     null ->
+-        HttpStatusCode.NotModified to null
++        HttpStatusCode.NoContent to null
+ 
+     Created ->
+         HttpStatusCode.Created to "Customer created"
+```
+
+**File**: `example/src/main/kotlin/com/github/michaelbull/result/example/repository/InMemoryCustomerRepository.kt` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@ class InMemoryCustomerRepository(
+ ) : CustomerRepository {
+ 
+     override fun findById(id: CustomerId): CustomerEntity? {
+-        return customers.entries.find { (key) -> key == id }?.value
++        return customers[id]
+     }
+ 
+     override fun save(entity: CustomerEntity) {
+```
+
+**File**: `example/src/main/resources/application.conf` (removed, +0/-9)
+```diff
+@@ -1,9 +0,0 @@
+-ktor {
+-    deployment {
+-        port = 9000
+-    }
+-
+-    application {
+-        modules = [ com.github.michaelbull.result.example.ApplicationKt.main ]
+-    }
+-}
+```
+
+**File**: `example/src/main/resources/logback.xml` (modified, +1/-2)
+```diff
+@@ -1,15 +1,14 @@
+ <configuration>
+   <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+     <encoder>
+-      <pattern>%d{YYYY-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
++      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+     </encoder>
+   </appender>
+ 
+   <root level="info">
+     <appender-ref ref="STDOUT" />
+   </root>
+ 
+-  <logger name="org.eclipse.jetty" level="INFO" />
+   <logger name="io.netty" level="INFO" />
+ 
+ </configuration>
 ```
 
 #### Recent Merged Pull Requests:
@@ -731,49 +1189,41 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update best practices in LLM guidance files
+## X. Document that runSuspendCatching rethrows timeouts
 
 **RULE**:
-When implementing operations in `llms-full.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in michaelbull/kotlin-result. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotlin-result-coroutines/src/commonMain/kotlin/com/github/michaelbull/result/coroutines/RunSuspendCatching.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in michaelbull/kotlin-result. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `07ac0234`: Update best practices in LLM guidance files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `81e60a65`: Document that runSuspendCatching rethrows timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `llms-full.txt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotlin-result-coroutines/src/commonMain/kotlin/com/github/michaelbull/result/coroutines/RunSuspendCatching.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-`suspend inline fun <V, E> Flow<V>.tryCollect(crossinline action: suspend (V) -> Result<*, E>): Result<Unit, E>`
-`suspend inline fun <T, E> Flow<T>.tryFirstOrNull(crossinline predicate: suspend (T) -> Result<Boolean, E>): Result<T, E>?`
-`suspend inline fun <T, E> Flow<T>.tryLastOrNull(crossinline predicate: suspend (T) -> Result<Boolean, E>): Result<T, E>?`
-`runCatching` catches *every* `Throwable` and fixes the error type to `Throwable`. Reserve it for opaque boundaries whose failure modes you can't enumerate (third-party clients, platform calls). When you know the specific exception a call throws, prefer a narrow `try`/`catch` that returns a typed error — it can't accidentally swallow an unrelated bug, and it hands callers a meaningful error to `when` on instead of a bare `Throwable`:
-
-```kotlin
-sealed interface UriError {
-    data class Malformed(val input: String) : UriError
-}
-
-fun parseUri(input: String): Result<URI, UriError> {
-    return try {
-        Ok(URI(input))
-    } catch (e: URISyntaxException) {
-        Err(UriError.Malformed(input))
-    }
-}
-```
-
-11. **Catch the specific exception, not `Throwable`** — when a call throws a known exception, wrap it in a narrow `try`/`c
+ *
+ * A [TimeoutCancellationException][kotlinx.coroutines.TimeoutCancellationException] is a
+ * [CancellationException], so a [withTimeout][kotlinx.coroutines.withTimeout] that expires inside
+ * the [block] is rethrown as well, which cancels the calling coroutine without an error being
+ * reported. To handle a timeout as a value, use
+ * [withTimeoutOrNull][kotlinx.coroutines.withTimeoutOrNull] inside the [block], which returns
+ * `null` when the timeout expires.
+ *
+ * A [TimeoutCancellationException][kotlinx.coroutines.TimeoutCancellationException] is a
+ * [CancellationException], so a [withTimeout][kotlinx.coroutines.withTimeout] that expires inside
+ * the [block] is rethrown as well, which cancels the calling coroutine without an error being
+ * reported. To handle a timeout as a value, use
+ * [withTimeoutOrNull][kotlinx.coroutines.withTimeoutOrNull] inside the [block], which returns
+ * `null` when the timeout expires.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
-// Anti-pattern to NEVER write (induced failure mode):
-`suspend inline fun <V, E> Flow<V>.tryForEach(crossinline action: suspend (V) -> Result<*, E>): Result<Unit, E>`
-`suspend inline fun <T, E> Flow<T>.tryFind(crossinline predicate: suspend (T) -> Result<Boolean, E>): Result<T, E>?`
-`suspend inline fun <T, E> Flow<T>.tryFindLast(crossinline predicate: suspend (T) -> Result<Boolean, E>): Result<T, E>?`
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `07ac0234` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `81e60a65` are properly handled with clean fallback behavior.

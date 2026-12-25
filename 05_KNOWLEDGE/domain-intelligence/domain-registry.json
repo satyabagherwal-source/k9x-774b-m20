@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T23:37:39.890Z",
-  "total_records": 4809,
+  "last_updated": "2026-12-25T23:53:22.504Z",
+  "total_records": 4811,
   "domains": {
     "A": {
       "total": 61,
@@ -150,7 +150,7 @@
       ]
     },
     "D": {
-      "total": 1543,
+      "total": 1545,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1694,7 +1694,9 @@
         "domain_intelligence-research-knowledge-intelligence-inclusionai-ling-3-3-flash-core-invariants",
         "DOM-D-75EE8316",
         "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-3-flash-learnings-core-inv",
-        "DOM-D-AA1D7943"
+        "DOM-D-AA1D7943",
+        "domain_intelligence-research-knowledge-intelligence-michaelbull-kotlin-result-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-michaelbull-kotlin-result-learnings-core-invaria"
       ]
     },
     "E": {
@@ -18572,8 +18574,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "319e479dd2584c9546382abe3fc502e9beea4f11286ce40dac935239249c8e66",
-      "created_at": "2026-12-25T22:57:13.340Z"
+      "content_hash": "439d66f58cb3ed10e0c15c42375dba628dd0ef1a929e756066215f4c6a650eeb",
+      "created_at": "2026-12-25T23:53:12.137Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18632,8 +18634,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "cec8b64ec013daaef154b432901594db46bc8f3e14dc39596bdeb2a72014f71b",
-      "created_at": "2026-12-25T22:57:19.348Z"
+      "content_hash": "984bd0662fe207b58870b408b4bbda46b51ef9a3853728597947518a99585303",
+      "created_at": "2026-12-25T23:53:22.504Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -18833,8 +18835,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "e0088f52c7caa88abf1b48f59572234fc621a40497d57ce7796de4c74a39de71",
-      "created_at": "2026-12-24T13:49:01.159Z"
+      "content_hash": "6d30e6641e6ba3a5b9a26cd3efbcae7ec26c10a9ff0cc5df1c0ef1e0ab8b3781",
+      "created_at": "2026-12-25T23:53:09.142Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -18935,8 +18937,8 @@
       "title": "Quality & Verification Intelligence: apple-foundationdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-learnings-quality-verification-intelligence-apple-foundationd.md",
       "repository": "apple-foundationdb-learnings",
-      "content_hash": "6686f2abd55f51895dec519b123f8081c04f2343c65e4abaab24a75e62d29ecd",
-      "created_at": "2026-12-24T13:49:11.874Z"
+      "content_hash": "17094cdfdddb006efd452de4906892bab1c700565052bf267b63e44a1211aefb",
+      "created_at": "2026-12-25T23:53:19.752Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants",
@@ -87529,6 +87531,24 @@
       "confidence": 0.9,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-25T23:37:30.413Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-michaelbull-kotlin-result-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-michaelbull-kotlin-result-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: michaelbull/kotlin-result Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-michaelbull-kotlin-result-research-knowledge-intelligence-michaelbull-kotlin-res.md",
+      "repository": "michaelbull/kotlin-result",
+      "content_hash": "3a6a71050b71b0d95f993a7a7a4b4b6d9872d5850080305b17a5637d5ead9cdb",
+      "created_at": "2026-12-25T23:53:02.168Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-michaelbull-kotlin-result-learnings-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-michaelbull-kotlin-result-learnings-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: michaelbull-kotlin-result-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-michaelbull-kotlin-result-learnings-research-knowledge-intelligence-michaelbull-.md",
+      "repository": "michaelbull-kotlin-result-learnings",
+      "content_hash": "634aa720755d9cd915ae57723359a53b3690f4978972d5fa597552037a8806a1",
+      "created_at": "2026-12-25T23:53:17.647Z"
     }
   }
 }

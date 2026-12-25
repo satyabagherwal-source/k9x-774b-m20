@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T23:36:46.014Z",
-  "total_cycles_completed": 20550,
-  "total_learnings_persisted": 20550,
-  "total_rules_promoted": 17281,
+  "last_updated": "2026-12-25T23:53:11.373Z",
+  "total_cycles_completed": 20553,
+  "total_learnings_persisted": 20553,
+  "total_rules_promoted": 17284,
   "history": [
-    {
-      "timestamp": "2026-12-24T22:33:25.170Z",
-      "repository": "vcaesar/riot",
-      "learningId": "learn-github-vcaesar-riot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T22:49:21.970Z",
-      "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T22:49:24.223Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T22:49:39.108Z",
       "repository": "kividbio/kividb",
@@ -1403,6 +1382,27 @@
       "repository": "1jehuang/jcode",
       "learningId": "learn-github-1jehuang-jcode",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T23:53:01.381Z",
+      "repository": "michaelbull/kotlin-result",
+      "learningId": "learn-github-michaelbull-kotlin-result",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T23:53:08.393Z",
+      "repository": "apple/foundationdb",
+      "learningId": "learn-github-apple-foundationdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T23:53:11.373Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

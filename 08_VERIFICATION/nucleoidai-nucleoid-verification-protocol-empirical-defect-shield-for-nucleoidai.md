@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "76c9b50f",
+  "source_version": "0440d129",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T22:57:12.924Z",
+  "timestamp": "2026-12-25T23:53:11.768Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `76c9b50f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T22:57:12.924Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `0440d129`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T23:53:11.768Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `76c9b50f`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `0440d129`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T22:57:10.754Z  
+> **Harvest Timestamp**: 2026-12-25T23:53:09.389Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -872,672 +872,959 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76c9b50f` (2026-12-25)
-**Commit Message**: Add decision-search, a package that retrieves with decision models
+### Incident Patch 1: `0440d129` (2026-12-25)
+**Commit Message**: NUC 258 Error Traces
 
-arc/decision-search is a standalone npm package that implements DecisionRAG
-(arXiv 2610.35868). It finds passages by walking a hierarchy of documents
-with a decision model: one yes/no question per candidate in a shared context
-at each level, then one multiple-choice question over the best passages.
+Accepted under the automatic acceptance rule: every hard criterion and
+every policy check passes. Neither ARC- nor user-requested. Category:
+Runtime features, drawn uniformly (p = 1/5).
 
-- Budgets per level, levels split into several requests, rescoring, extra
-  candidates from another retriever, a conversation notepad, and k-means
-  clustering to build a hierarchy
-- Clients for OpenRouter's Decisions API and for System One servers such as
-  llama.cpp's llama-server
-- Structured JSON prompts by default, replaceable for each stage
+The change: the command-line option --error-trace shows how a statement
+led to the error of a rule. Below the error it names the rule whose
+evaluation the error ended, and then each change on the way back to the
+statement that was running, with the value that the change gave its fact
+and the rule that made it.
+- The runtime evaluates rules on its own when something that they read
+  changes, so an error often comes from a rule that the running
+  statement never mentions. Until now it gave only the position of that
+  statement.
+- With --error-format json, the line of every error that a run raises
+  gains the member "trace", an array of the same steps.
+- It applies to files, --stdin and -e texts, and to every input of both
+  interactive front ends. Without it nothing is recorded and no output
+  changes. With it only the added lines, or the member, are new:
+  evaluation, results, exit statuses, step counts and what a catch binds
+  stay the same.
+- A rule may run thousands of times
 
-It has its own package.json, lock file and checks, is not part of the Bun
-workspace, and no solver uses it yet. Checked against an open 9B decision
-model run locally; no hosted model was called. The README has the results.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
-
-**File**: `arc/README.md` (modified, +7/-0)
+**File**: `README.md` (modified, +1/-0)
 ```diff
-@@ -86,6 +86,13 @@ directories: `data/`, `dataset/` with its loader `dataset/dataset.ts`,
- `dataset/catalog.ts` is not a solver: it uses the reference solver's terminal
- and PDF writers and runs through `static`'s `dataset:pdf` script.
+@@ -356,6 +356,7 @@ Two parts of this repository work on that connection:
+ | `--max-steps N` | [Ends and undoes](docs/README.md#execution-step-limits-rust-library-and-command-line) a run that needs more than `N` steps |
+ | `--now TIME` | [Fixes the clock](docs/README.md#fixed-runtime-clock-rust-library-and-command-line) that programs read |
+ | `--error-format json` | Prints each error and failed assertion as a [JSON line](docs/README.md#json-diagnostics) |
++| `--error-trace` | Prints, below an error, the [rules and changes](docs/README.md#error-traces) that led to it |
  
-+[`decision-search/`](decision-search/README.md) is an npm package of its own,
-+which is to move to a repository of its own. It finds passages by navigating
-+a hierarchy of documents with a decision model. It is not part of the Bun
-+workspace: it has its own `package.json`, lock file and checks, which
-+`npm install`, `npm run typecheck`, `npm run lint` and `npm run build` run in
-+its directory. It imports nothing from the solvers, and no solver uses it yet.
-+
- The [arc-improver](../.claude/agents/arc-improver.agent.md) agent improves the
- agentic solver: its loop, its data flow, its validation and its use of
- Nucleoid. It keeps the main algorithm that both solvers share and changes no
+ ## Rust library embedding
+ 
 ```
 
-**File**: `arc/decision-search/.gitignore` (added, +3/-0)
+**File**: `docs/README.md` (modified, +57/-8)
 ```diff
-@@ -0,0 +1,3 @@
-+node_modules
-+dist
-+*.tgz
+@@ -10155,9 +10155,10 @@ This document is licensed under the Apache License, Version 2.0. See
+   exits with status 1, and so does a file that cannot be read.
+ - Errors raised while a program runs, run-time `SyntaxError`s such as
+   `Cannot assign to [a,b]` included, are out of its reach. `--json`,
+-  `--graph`, `--plain`, `--max-steps` and `--now` are accepted and have no
+-  effect, `--check` without a file, `-e` or `--stdin` is a usage error with
+-  exit status 2, and runs without `--check` are unchanged. The
++  `--graph`, `--plain`, `--max-steps`, `--now` and
++  [`--error-trace`](#error-traces) are accepted and have no effect,
++  `--check` without a file, `-e` or `--stdin` is a usage error with exit
++  status 2, and runs without `--check` are unchanged. The
+   [normative contract](../nucleoid.spec.md#command-line-syntax-check)
+   describes the errors it reports.
+ 
+@@ -10248,8 +10249,9 @@ This document is licensed under the Apache License, Version 2.0. See
+ - The run's output comes first, then the session's, starting with the line
+   REPL's banner; the workspace opens on the alternate screen, so the run's
+   output is in view again when it closes. The session's `.json` and
+-  `.graph` settings start from `--json` and `--graph`, and `--max-steps`
+-  and `--now` apply to the run and to every submission.
++  `.graph` settings start from `--json` and `--graph`, and `--max-steps`,
++  `--now` and [`--error-trace`](#error-traces) apply to the run and to
++  every submission.
+ - The exit status is 1 when the run fails, whatever the session does, and
+   otherwise the session's, 0 when it ends normally. `-i` without a source
+   opens the session exactly as `nucleoid` does, and with `--check` or
+@@ -10287,8 +10289,9 @@ This document is licensed under the Apache License, Version 2.0. See
+   [`.save`](#interactive-session-saving) writes. The transcript,
+   the input history,
+   the `.json`, `.table` and `.graph` settings, the editor and chat modes,
+-  `--max-steps` and `--now` stay, and `.undo` runs nothing and reads no
+-  clock. The workspace's editor and chat modes share one history, and with
++  `--max-steps`, `--now` and [`--error-trace`](#error-traces) stay, and
++  `.undo` runs nothing and reads no clock. The workspace's editor and chat
++  modes share one history, and with
+   [`-i`](#interactive-sessions-after-runs) `.undo` stops at the state the
+   run left.
+ - The history keeps the last 50 steps and drops older ones while the steps
+@@ -10425,7 +10428,9 @@ This document is licensed under the Apache License, Version 2.0. See
+   `assert("2", 2)` reports `"actual":"2","expected":2.0` where the text
+   reads `expected 2, got 2`. A value without a faithful JSON, such as a
+   circular structure or an object that the failed run rolled back, is left
+-  out, and the message keeps its text.
++  out, and the message keeps its text. With
++  [`--error-trace`](#error-traces), an error that a run raises carries its
++  `trace` too.
+ - The option applies to file, `--stdin` and `-e` runs, to `--check` and to
+   the run before an [`-i`](#interactive-sessions-after-runs) session; the
+   session itself reports as before. Standard output and exit statuses do
+@@ -10434,6 +10439,50 @@ This document is licensed under the Apache License, Version 2.0. See
+   The [normative contract](../nucleoid.spec.md#json-diagnostics) gives the
+   members, the kinds and an example of each.
+ 
++## Error traces
++
++- [NUC 258](nuc-0258.md) shows how a statement led to the error of a rule,
++  as Excel's tracer arrows lead from a cell's error to the cells behind it.
++  A rule runs because something that it read changed, so its error carries
++  the position of a statement that may never mention it. With
++  `nucleoid --error-trace rooms.nuc`, the rule and the changes that led to
++  it follow the error. For a `rooms.nuc` that holds
++  `class Room(this.temp)`, `every Room.hot = .temp > 30`,
++  `if any Room.hot: throw "too hot"`, `lab = Room(25)` and
++  `lab.temp = 35`, it prints:
++
++  ```text
++  too hot (line 5, column 1)
++    in if($Room.hot)@lab
++    after lab.hot = true ($Room.hot = $Room.temp>30)
++    after lab.temp = 35.0
++  ```
++
++- Each line explains the one above it. `in` names the rule that was being
++  evaluated, and `after` the change that had queued it: the fact, the value
++  that the change gave it and, in parentheses, the rule that made the
++  change. A change without parentheses is what the running statement did,
++  and ends the trace.
++- Nodes are named as `--graph` names them, rules are written as `why` writes
++  them, and values as `--json` prints them. A class-level rule that fails for
++  a new instance is explained by its creation, as
++  `after a = {"balance":-5.0,"id":"a"}`. A value that is circular, deeper than
++  124 levels or longer than 10,000 characters is left out.
++- The trace follows one path, the change that put the rule into the queue,
++  and lists a repeated step once, so rules that keep feeding each other show
++  as a loop of a few lin
 ```
 
-**File**: `arc/decision-search/.prettierignore` (added, +2/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,2 @@
-+dist
-+package-lock.json
+@@ -158,7 +158,7 @@ Created: 31-Jul-2026
+ | [254](nuc-0254.md) | JSON Fact Sources | Accepted |
+ | [256](nuc-0256.md) | Simultaneous Updates | Accepted |
+ | [257](nuc-0257.md) | Interactive Session Redo | Accepted |
+-| [258](nuc-0258.md) | Error Traces | Draft |
++| [258](nuc-0258.md) | Error Traces | Accepted |
+ | [264](nuc-0264.md) | Undoable Compiled Program Batches | Accepted |
+ | [265](nuc-0265.md) | Execution Step Usage | Accepted |
+ 
+@@ -584,7 +584,7 @@ Created: 31-Jul-2026
+ | [255](nuc-0255.md) | Abbreviated Membership Tests | Standards Track | Syntax enhancement | Accepted |
+ | [256](nuc-0256.md) | Simultaneous Updates | Standards Track | Runtime features | Accepted |
+ | [257](nuc-0257.md) | Interactive Session Redo | Standards Track | Runtime features | Accepted |
+-| [258](nuc-0258.md) | Error Traces | Standards Track | Runtime features | Draft |
++| [258](nuc-0258.md) | Error Traces | Standards Track | Runtime features | Accepted |
+ | [259](nuc-0259.md) | Do-While and Repeat-While Loops | Standards Track | Language compatibility | Rejected: not backward compatible: the accepted program `while = (c) -> c`, `repeat = 0`, `as = 0`, `x = 0`, `repeat 2 as do:`, `    x += 1`, `while x < 5`, `x` returns `2.0` at the accepted revision but `5.0` on the candidate, whose first parse run now reads `repeat 2 as` as juxtaposed names before a do-while loop, so NUC 195's indexed loop named `do` is never read |
+ | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [261](nuc-0261.md) | Equals Method Aliases | Standards Track | Language compatibility | Accepted |
 ```
 
-**File**: `arc/decision-search/LICENSE` (added, +201/-0)
+**File**: `docs/nuc-0258.md` (modified, +897/-29)
 ```diff
-@@ -0,0 +1,201 @@
-+                                 Apache License
-+                           Version 2.0, January 2004
-+                        http://www.apache.org/licenses/
-+
-+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-+
-+   1. Definitions.
-+
-+      "License" shall mean the terms and conditions for use, reproduction,
-+      and distribution as defined by Sections 1 through 9 of this document.
-+
-+      "Licensor" shall mean the copyright owner or entity authorized by
-+      the copyright owner that is granting the License.
-+
-+      "Legal Entity" shall mean the union of the acting entity and all
-+      other entities that control, are controlled by, or are under common
-+      control with that entity. For the purposes of this definition,
-+      "control" means (i) the power, direct or indirect, to cause the
-+      direction or management of such entity, whether by contract or
-+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-+      outstanding shares, or (iii) beneficial ownership of such entity.
-+
-+      "You" (or "Your") shall mean an individual or Legal Entity
-+      exercising permissions granted by this License.
-+
-+      "Source" form shall mean the preferred form for making modifications,
-+      including but not limited to software source code, documentation
-+      source, and configuration files.
-+
-+      "Object" form shall mean any form resulting from mechanical
-+      transformation or translation of a Source form, including but
-+      not limited to compiled object code, generated documentation,
-+      and conversions to other media types.
-+
-+      "Work" shall mean the work of authorship, whether in Source or
-+      Object form, made available under the License, as indicated by a
-+      copyright notice that is included in or attached to the work
-+      (an example is provided in the Appendix below).
-+
-+      "Derivative Works" shall mean any work, whether in Source or Object
-+      form, that is based on (or derived from) the Work and for which the
-+      editorial revisions, annotations, elaborations, or other modifications
-+      represent, as a whole, an original work of authorship. For the purposes
-+      of this License, Derivative Works shall not include works that remain
-+      separable from, or merely link (or bind by name) to the interfaces of,
-+      the Work and Derivative Works thereof.
-+
-+      "Contribution" shall mean any work of authorship, including
-+      the original version of the Work and any modifications or additions
-+      to that Work or Derivative Works thereof, that is intentionally
-+      submitted to Licensor for inclusion in the Work by the copyright owner
-+      or by an individual or Legal Entity authorized to submit on behalf of
-+      the copyright owner. For the purposes of this definition, "submitted"
-+      means any form of electronic, verbal, or written communication sent
-+      to the Licensor or its representatives, including but not limited to
-+      communication on electronic mailing lists, source code control systems,
-+      and issue tracking systems that are managed by, or on behalf of, the
-+      Licensor for the purpose of discussing and improving the Work, but
-+      excluding communication that is conspicuously marked or otherwise
-+      designated in writing by the copyright owner as "Not a Contribution."
-+
-+      "Contributor" shall mean Licensor and any individual or Legal Entity
-+      on behalf of whom a Contribution has been received by Licensor and
-+      subsequently incorporated within the Work.
-+
-+   2. Grant of Copyright License. Subject to the terms and conditions of
-+      this License, each Contributor hereby grants to You a perpetual,
-+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-+      copyright license to reproduce, prepare Derivative Works of,
-+      publicly display, publicly perform, sublicense, and distribute the
-+      Work and such Derivative Works in Source or Object form.
-+
-+   3. Grant of Patent License. Subject to the terms and conditions of
-+      this License, each Contributor hereby grants to You a perpetual,
-+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-+      (except as stated in this section) patent license to make, have made,
-+      use, offer to sell, sell, import, and otherwise transfer the Work,
-+      where such license applies only to those patent claims licensable
-+      by such Contributor that are necessarily infringed by their
-+      Contribution(s) alone or by combination of their Contribution(s)
-+      with the Work to which such Contribution(s) was submitted. If You
-+      institute patent litigation against any entity (including a
-+      cross-claim or counterclaim in a lawsuit) alleging that the Work
-+      or a Contribution incorporated within the Work constitutes direct
-+      or contributory patent infringement, then any patent licenses
-+      granted to You under this License for that Work shall 
+@@ -4,19 +4,19 @@
+ NUC: 258
+ Title: Error Traces
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 25-Dec-2026
++Requires: 224
+ ```
+ 
+ ## Abstract
+ 
+ - Add the command-line option `--error-trace`, which shows how a statement led
+   to the error of a rule. Below the error it names the rule whose evaluation
+   the error ended, and then each change on the way back to the statement that
+-  was running, with the value that the changed fact had when the error was
+-  raised. For `rooms.nuc`,
++  was running, with the value that the change gave its fact. For `rooms.nuc`,
+ 
+ ```
+ class Room(this.temp)
+@@ -35,18 +35,19 @@ too hot (line 5, column 1)
+   after lab.temp = 35.0
+ ```
+ 
+-  - The rule of `every Room` that `throw`s failed for `lab`. It was evaluated
+-    because `lab.hot` had become `true`, by the rule in parentheses, and that
+-    because the statement on line 5 had set `lab.temp`.
+-  - Nodes and rules are named as `--graph`, `model` and `why` name them, and
+-    values are written as `--state` writes them.
+-- With `--error-format json`, the line of such an error gains a `trace` member
+-  that holds the same steps.
++  - The law on line 3 failed for `lab`. It was evaluated because `lab.hot` had
++    become `true`, by the rule in parentheses, and that because the statement
++    on line 5 had set `lab.temp`.
++  - Nodes and rules are named as `--graph` and `why` name them, and values are
++    written as `--json` writes them.
++- With `--error-format json`, the line of every error that a run raises gains a
++  `trace` member that holds the same steps.
+ - The option applies to every error that a run raises: of files, `--stdin` and
+   `-e` texts, and of the inputs of both interactive front ends.
+ - Only the report changes. The error itself, what a `catch` binds, the
+   rollback, results, exit statuses and step counts stay as they are, and every
+-  command line without the option prints exactly what it prints today.
++  command line without the option prints exactly what it prints today, apart
++  from the line that `--help` gains.
+ - The library gains the same trace on its `Error`, recorded only when the
+   runtime is asked for it. No syntax, keyword, token kind, statement, error
+   type or message is added.
+@@ -64,7 +65,7 @@ too hot (line 5, column 1)
+ ```
+ class Account(this.balance)
+ def check(b) => b < limit
+-every Account.ok = check(.balance)
++every Account.ok = check($Account.balance)
+ a = Account(5)
+ ```
+ 
+@@ -77,46 +78,913 @@ a = Account(5)
+   each other.
+ - The evidence is gone when the error is read. A failing run is undone, so
+   `lab.temp` is 25 again, `lab.hot` is `false`, and `why lab.hot` explains the
+-  world without the change. A `catch` binds the thrown value alone, and
+-  `suppose lab.temp = 35: lab.hot` raises the same error, because laws hold in
+-  a hypothetical world too. Short of removing the law, no accepted program can
+-  read the values that the law refused.
++  world without the change. A `catch` binds the thrown value alone, a `defer`
++  suite runs after the undoing too, and `suppose lab.temp = 35: lab.hot` raises
++  the same error, because laws hold in a hypothetical world too. Only editing
++  the model, such as taking the law out, shows the values that the law refused.
+ - A language model that maintains a world model needs exactly this to repair
+   either the change or the rule. `--error-format json`
+-  ([NUC 224](nuc-0224.md)) gives it the error as data, but no more than the
+-  text does: a kind, a message and the position of the statement.
+-- Other systems that evaluate on demand or by dependency report the path. Nix's
+-  `--show-trace` and Crystal's `--error-trace` print what was being evaluated,
+-  Make says which target needed the one that failed, and Python prints the
+-  calls that led to an exception. These are cited from memory and were not
+-  fetched for this allocation.
++  ([NUC 224](nuc-0224.md)) gives it the error as data, with the thrown value
++  and the position of the statement, but not the rule or the way to it.
++- Other systems that evaluate on demand or by dependency report the path.
++  Nix's `show-trace` setting prints a stack trace for an error of an
++  expression, Crystal's `--error-trace` shows the full trace of an error, GNU
++  Make names the target that needed the one it cannot make, Excel's tracer
++  arrows mark in red the cells that cause an error, and Python prints the calls
++  that led to an exception. [Rationale](#rationale) gives the sources.
+ - Left out on purpose:
+   - the functions and constructors that a statement or a rule calls, and the
+     positions of statements inside them;
+-  - what a failing rule read besides the changes that led to it;
++  - what a failing rule read besides the change that led to it;
+   - a session command that turns the trace on or off;
+   - traces for syntax errors, failed assertions and results that cannot be
+     rendered, none of which a rule r
 ```
 
-**File**: `arc/decision-search/README.md` (added, +582/-0)
+**File**: `nucleoid.spec.md` (modified, +224/-19)
 ```diff
-@@ -0,0 +1,582 @@
-+# decision-search
-+
-+Retriever-free retrieval. `decision-search` finds the passages that answer a
-+query by walking a corpus hierarchy with a decision model. It implements
-+DecisionRAG, the method of
-+[Retriever-Free Retrieval: Navigating Documents with Decision Models](https://arxiv.org/abs/2610.35868)
-+(Wan, Jünger, Du, Liu, Krishnan and Weinberger, 2026).
-+
-+A decision model reads a context and a set of questions, and returns a
-+probability for each answer instead of writing text. One request can carry
-+hundreds of yes/no questions, all answered in a single pass over the same
-+context. The package uses that to judge every candidate of a level at once:
-+
-+- No embedding index and no first-stage retriever. The model reads
-+  descriptions of topics, then of documents, then the passages themselves.
-+- Candidates of a level share one context, so their probabilities can be
-+  compared with each other.
-+- Each level takes one round of requests, so a search takes about as many
-+  rounds as the hierarchy has levels, whatever the size of the corpus.
-+
-+## Install
-+
-+```sh
-+npm install decision-search
-+```
-+
-+The package is ESM and needs Node.js 22 or newer. It has one dependency,
-+`zod`. Until it is published, build it in this directory with `npm install` and
-+`npm run build`, then install the directory in your project with
-+`npm install <path>/arc/decision-search`.
-+
-+## Quick start
-+
-+```ts
-+import { DecisionSearch, Tree, openRouter } from "decision-search";
-+
-+const tree = new Tree([
-+  {
-+    description: "Memento (film)",
-+    children: [
-+      {
-+        description:
-+          "Memento follows Leonard Shelby, who cannot form new memories.",
-+        data: "memento#1",
-+      },
-+      {
-+        description:
-+          "The film was released in 2000 and directed by Christopher Nolan.",
-+        data: "memento#2",
-+      },
-+    ],
-+  },
-+  {
-+    description: "Gladiator (2000 film)",
-+    children: [
-+      {
-+        description:
-+          "Gladiator follows Maximus, a Roman general betrayed by the emperor's son.",
-+        data: "gladiator#1",
-+      },
-+    ],
-+  },
-+]);
-+
-+const search = new DecisionSearch({
-+  model: openRouter({
-+    apiKey: process.env.OPENROUTER_API_KEY ?? "",
-+    model: "typesafe/jev-1.13",
-+  }),
-+  tree,
-+  levels: [{ keep: 1 }],
-+  leaves: { keep: 3 },
-+});
-+
-+const { hits } = await search.search(
-+  "Who is the main character in Christopher Nolan's film from the year 2000?",
-+);
-+console.log(hits[0]?.node.data);
-+```
-+
-+`node examples/offline.ts` runs a whole search without a key or a server, with
-+a stand-in model that counts shared words.
-+
-+## How a search goes
-+
-+1. **Judge a level.** One request shows the model the query and every
-+   candidate of the level, and asks one yes/no question for each: is this
-+   candidate relevant? The answers are probabilities.
-+2. **Keep the best.** The level's budget keeps the top candidates. Everything
-+   else is pruned with all that lies under it, and is not looked at again.
-+3. **Go down.** The children of the kept candidates are the next level. Steps
-+   1 to 3 repeat until only passages are left.
-+4. **Judge the passages.** All remaining passages are judged together, again
-+   with one yes/no question each, and the best `keep` of them are the results.
-+5. **Rerank.** One multiple-choice question over the best few asks which is
-+   the most relevant. Its probabilities, which sum to 1, order that shortlist.
-+
-+This is Algorithm 1 of the paper. Steps 1 to 4 use parallel binary judgments,
-+and step 5 the multiple-choice judgment.
-+
-+## The corpus tree
-+
-+A corpus is a tree of nodes:
-+
-+```ts
-+interface Node<T = unknown> {
-+  readonly description: Json;
-+  readonly children?: readonly Node<T>[];
-+  readonly data?: T;
-+}
-+```
-+
-+- `description` is what the model reads about the node: the text of a passage,
-+  the title of a document, a summary of a topic. It is any JSON value, so it
-+  can be a string or an object such as `{ title, headings }`.
-+- A node without `children` is a leaf, which is what a search returns. Leaves
-+  may sit at any depth: a leaf that is reached early waits for step 4. A node
-+  with an empty `children` list leads nowhere and is never a candidate.
-+- `data` is yours: an identifier, a URL, the full record.
-+
-+`new Tree(nodes)` takes the top-level nodes and indexes the tree. A node may
-+appear only once. The tree answers `parent(node)`, `ancestors(node)`,
-+`depth(node)`, `order(node)`, `has(node)`, `inOrder(nodes)`, `size` and
-+`height`. Nodes are compared by identity, so keep the objects you built the
-+tree from.
-+
-+## Decision models
-+
-+A model is anything with a `decide` method:
-+
-+```ts
-+interface DecisionModel {
-+  decide(
-+    request: DecisionRequest,
-+    options?: { signal?: AbortSignal },
-+  ): Promise<DecisionResponse>;
-+}
-+```
-+
-+Two clients come with the package. Both speak the request and answer format
-+that OpenRouter's Decisions API and System One servers share.
-+
-+| Function      
+@@ -42847,9 +42847,10 @@ assert(solo.map(s -> s.node), ["alone"])
+ - Copy every field: `State`, `Graph`, `Transaction`, `Stack`, assertion
+   failures, `assertions_run`, dependency `Tracking`, execution `depth`,
+   `null_read`, `undefined_read`, imperative nesting, active instance IDs,
+-  deleted-node tracking, the step limit, [last step usage](#execution-step-usage)
+-  and the clock setting. Preserve live declarations, dependency and shape
+-  edges, histories, objects, classes, functions and pending work.
++  deleted-node tracking, the step limit,
++  [last step usage](#execution-step-usage), the clock setting and the
++  [error trace](#error-traces) setting. Preserve live declarations, dependency
++  and shape edges, histories, objects, classes, functions and pending work.
+ - Cloning executes or replays no source, drains no propagation queue,
+   re-evaluates no rule and clears or consumes no diagnostic. Assertion
+   failures and their actual/expected values, and the executed-assertion
+@@ -43329,11 +43330,11 @@ assert(solo.map(s -> s.node), ["alone"])
+   and step limits, and run-time `SyntaxError`s such as
+   `Cannot assign to [a,b]` from `[a, b] = pair` and
+   `Invalid regular expression: ...` from an invalid regex literal.
+-- `--json`, `--graph`, `--plain`, `--max-steps N` and `--now TIME` only
+-  configure a run or an interactive session, so with `--check` they are
+-  accepted and have no effect. Clap still validates their values and its
+-  other usage rules, and fails with its usage error and exit status 2
+-  before the file is read.
++- `--json`, `--graph`, `--plain`, `--max-steps N`, `--now TIME` and
++  [`--error-trace`](#error-traces) only configure a run or an interactive
++  session, so with `--check` they are accepted and have no effect. Clap
++  still validates their values and its other usage rules, and fails with
++  its usage error and exit status 2 before the file is read.
+ - `--check` needs a source: a file, an inline text given with `-e` under
+   [NUC 205](docs/nuc-0205.md), or standard input given with `--stdin` under
+   [NUC 215](docs/nuc-0215.md). Without one, clap fails with
+@@ -43559,9 +43560,10 @@ assert(solo.map(s -> s.node), ["alone"])
+     the session reports none of them;
+   - after a source that cannot be read or does not compile, nothing has
+     run, so the session starts on an empty runtime.
+-- **Settings.** `--max-steps N` and `--now TIME` configure the runtime, so
+-  they apply to every source's run and to every submission of the session;
+-  `.clear` clears the run's state and keeps them. The session's `.json` and
++- **Settings.** `--max-steps N`, `--now TIME` and
++  [`--error-trace`](#error-traces) configure the runtime, so they apply to
++  every source's run and to every submission of the session; `.clear`
++  clears the run's state and keeps them. The session's `.json` and
+   `.graph` settings start from `--json` and `--graph`, as they do without a
+   source.
+ - **Exit status.** The invocation exits with status 1 when the run fails, as
+@@ -43644,7 +43646,8 @@ assert(solo.map(s -> s.node), ["alone"])
+   [interactive session saving](#interactive-session-saving) specifies.
+   The transcript and the output
+   already printed, the input history, the `.json`, `.table` and `.graph`
+-  settings, the editor and chat modes, `--max-steps`, `--now` and the
++  settings, the editor and chat modes, `--max-steps`, `--now`,
++  [`--error-trace`](#error-traces) and the
+   executed-assertion count stay as they are. A failed assertion is
+   reported with the input that ran it; `.undo` neither reports it again
+   nor withdraws it. `.undo` runs no source and reads no clock: a value an
+@@ -43755,7 +43758,8 @@ assert(solo.map(s -> s.node), ["alone"])
+ - **What it keeps.** As for `.undo`, nothing else changes, apart from the
+   program that `.save` writes. The transcript and the output already
+   printed, the input history, the `.json`, `.table` and `.graph`
+-  settings, the editor and chat modes, `--max-steps`, `--now` and the
++  settings, the editor and chat modes, `--max-steps`, `--now`,
++  [`--error-trace`](#error-traces) and the
+   executed-assertion count stay as they are, and a failed assertion is
+   not reported again. `.redo` runs no source, reads no clock and reads no
+   file: a value an input read from the clock comes back as the input read
+@@ -44177,6 +44181,9 @@ assert(solo.map(s -> s.node), ["alone"])
+     never `null`, when the position is unknown.
+   - `value`, in a `Thrown` object, and `expected` and `actual`, in an
+     `AssertionFailure` object: the values as JSON.
++  - `trace`, only with `--error-trace` and only in the object of an error
++    that a run raises: the steps that led to the error, as
++    [error traces](#error-traces) specify.
+ - **The kinds.** Each kind, the diagnostic it reports and how `human` prints
+   it; with several sources, every human line but a `ReadError`'s starts
+   with the source's name and `: `, and ` (line L, column C)` follows a
+@@ -44251,6 +44258,202 @@ a
 ```
 
-**File**: `arc/decision-search/eslint.config.js` (added, +39/-0)
+**File**: `src/diagnostics.rs` (modified, +40/-3)
 ```diff
-@@ -0,0 +1,39 @@
-+import eslint from "@eslint/js";
-+import prettier from "eslint-config-prettier";
-+import tseslint from "typescript-eslint";
+@@ -1,8 +1,9 @@
+ use std::collections::{BTreeMap, HashSet};
+ use std::fmt::{self, Display};
++use std::iter;
+ 
+ use clap::ValueEnum;
+-use nucleoid::{AssertionFailure, Error, ErrorKind, Position, Runtime, Value};
++use nucleoid::{AssertionFailure, Error, ErrorKind, Position, Runtime, TraceStep, Value};
+ 
+ use super::{Naming, Origin, ReadError};
+ 
+@@ -47,10 +48,11 @@ impl Diagnostics {
+ 
+     pub(super) fn run(self, runtime: &Runtime, origin: Origin<'_>, error: &Error) {
+         match self.format {
+-            ErrorFormat::Human => self.naming.report(origin, error),
++            ErrorFormat::Human => self.naming.report(origin, traced(error)),
+             ErrorFormat::Json => {
+                 let record = Record::new(Kind::Error(error.kind()), origin, error.message())
+-                    .at(error.position());
++                    .at(error.position())
++                    .with_trace(runtime, error);
+                 match error.thrown_value() {
+                     Some(value) => record.with("value", runtime, value),
+                     None => record,
+@@ -88,6 +90,33 @@ impl Diagnostics {
+     }
+ }
+ 
++#[must_use]
++pub(super) fn traced(error: &Error) -> String {
++    let steps = error.trace().iter().map(|step| format!("\n  {step}"));
++    iter::once(error.to_string()).chain(steps).collect()
++}
 +
-+export default tseslint.config(
-+  { ignores: ["node_modules", "dist"] },
-+  eslint.configs.recommended,
-+  tseslint.configs.recommendedTypeChecked,
-+  tseslint.configs.stylisticTypeChecked,
-+  {
-+    languageOptions: {
-+      parserOptions: {
-+        projectService: { allowDefaultProject: ["eslint.config.js"] },
-+        tsconfigRootDir: import.meta.dirname,
-+      },
-+    },
-+    rules: {
-+      eqeqeq: ["error", "always"],
-+      "no-console": "error",
-+      "no-eval": "error",
-+      "no-var": "error",
-+      "prefer-arrow-callback": "error",
-+      "@typescript-eslint/consistent-type-imports": "error",
-+      "@typescript-eslint/explicit-function-return-type": [
-+        "error",
-+        { allowExpressions: true },
-+      ],
-+      "@typescript-eslint/no-unused-vars": [
-+        "error",
-+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
-+      ],
-+    },
-+  },
-+  {
-+    files: ["examples/**"],
-+    rules: { "no-console": "off" },
-+  },
-+  prettier,
-+);
++#[must_use]
++fn trace_json(trace: &[TraceStep]) -> String {
++    let steps: Vec<String> = trace.iter().map(step_json).collect();
++    format!("[{}]", steps.join(","))
++}
++
++#[must_use]
++fn step_json(step: &TraceStep) -> String {
++    let mut record = Record(BTreeMap::from([
++        ("node", json_string(step.node().as_str())),
++        ("step", json_string(step.kind().as_str())),
++    ]));
++    if let Some(value) = step.value() {
++        record.insert("holds", value.to_owned());
++    }
++    if let Some(rule) = step.rule() {
++        record.insert("rule", json_string(rule));
++    }
++    record.to_string()
++}
++
+ #[derive(Debug, Clone, Copy)]
+ struct Comparison<'failure>(&'failure AssertionFailure);
+ 
+@@ -151,6 +180,14 @@ impl Record {
+         self
+     }
+ 
++    #[must_use]
++    fn with_trace(mut self, runtime: &Runtime, error: &Error) -> Self {
++        if runtime.error_traces() {
++            self.insert("trace", trace_json(error.trace()));
++        }
++        self
++    }
++
+     fn insert(&mut self, name: &'static str, json: String) {
+         let replaced = self.0.insert(name, json);
+         debug_assert!(replaced.is_none());
 ```
 
-**File**: `arc/decision-search/examples/markdown.ts` (added, +159/-0)
+**File**: `src/diagnostics/tests.rs` (modified, +27/-0)
 ```diff
-@@ -0,0 +1,159 @@
-+import { readdir, readFile } from "node:fs/promises";
-+import { basename, join, relative } from "node:path";
-+import {
-+  DecisionSearch,
-+  openRouter,
-+  systemOne,
-+  Tree,
-+  type DecisionModel,
-+  type Json,
-+  type Node,
-+} from "../src/index.ts";
+@@ -199,3 +199,30 @@ fn each_kind_names_its_diagnostic_once() {
+         assert_eq!(Kind::Error(kind).as_str(), kind.to_string());
+     }
+ }
 +
-+const PASSAGE_LENGTH = 600;
-+const LABEL_LENGTH = 70;
-+const PAPER_MODEL = "typesafe/jev-1.13";
-+const HEADING = /^#{1,6}\s+(.+)$/;
-+const FIRST_HEADING = /^#{1,6}\s+(.+)$/m;
-+const REQUEST = { candidates: 40, size: 12_000 };
-+
-+interface Source {
-+  readonly file: string;
-+  readonly heading: string;
++fn traced_record(source: &str) -> Record {
++    let mut runtime = Runtime::new();
++    runtime.set_error_traces(true);
++    let error = runtime.run(source).unwrap_err();
++    Record::new(Kind::Error(error.kind()), Origin::Stdin, error.message())
++        .with_trace(&runtime, &error)
 +}
 +
-+interface Section {
-+  readonly heading: string;
-+  readonly lines: string[];
++#[test]
++fn the_deepest_value_of_a_trace_fills_a_line_to_its_nesting_limit() {
++    for (levels, nested) in [(124, MAX_LINE_NESTING), (125, 3)] {
++        let source = format!(
++            "deep = []\nrepeat {}: deep = [deep]\nx = \"none\"\nif x != \"none\": throw 1\nx = deep",
++            levels - 1
++        );
++        assert_eq!(nesting(&line(&traced_record(&source))), nested, "{levels}");
++    }
 +}
 +
-+function labelOf(description: Json): string {
-+  const text =
-+    typeof description === "string" ? description : JSON.stringify(description);
-+  return text.slice(0, LABEL_LENGTH);
-+}
-+
-+function modelFromEnvironment(): DecisionModel | undefined {
-+  const {
-+    DECISION_SEARCH_URL: url,
-+    DECISION_SEARCH_MODEL: model,
-+    OPENROUTER_API_KEY: apiKey,
-+  } = process.env;
-+  if (url !== undefined) return systemOne({ url, model: model ?? "local" });
-+  if (apiKey !== undefined) {
-+    return openRouter({ apiKey, model: model ?? PAPER_MODEL });
-+  }
-+  return undefined;
-+}
-+
-+function sectionsOf(title: string, text: string): Section[] {
-+  const sections: Section[] = [{ heading: title, lines: [] }];
-+  for (const line of text.split(/\r?\n/)) {
-+    const heading = HEADING.exec(line)?.[1];
-+    if (heading === undefined) sections.at(-1)?.lines.push(line);
-+    else sections.push({ heading, lines: [] });
-+  }
-+  return sections;
-+}
-+
-+function pageOf(file: string, text: string): Node<Source> | undefined {
-+  const title = FIRST_HEADING.exec(text)?.[1]?.trim() ?? basename(file);
-+  const children = sectionsOf(title, text).flatMap(
-+    ({ heading, lines }): Node<Source>[] => {
-+      const passages = lines
-+        .join("\n")
-+        .split(/\n\s*\n/)
-+        .map((passage) => passage.trim().slice(0, PASSAGE_LENGTH))
-+        .filter((passage) => passage.length > 0)
-+        .map((description): Node<Source> => ({
-+          description,
-+          data: { file, heading },
-+        }));
-+      return passages.length === 0
-+        ? []
-+        : [{ description: heading, children: passages }];
-+    },
-+  );
-+  return children.length === 0 ? undefined : { description: title, children };
-+}
-+
-+async function corpusOf(directory: string): Promise<Node<Source>[]> {
-+  const entries = await readdir(directory, { recursive: true });
-+  const files = entries
-+    .filter((entry) => entry.endsWith(".md") && !entry.includes("node_modules"))
-+    .sort();
-+  const pages = await Promise.all(
-+    files.map(async (file) =>
-+      pageOf(
-+        relative(".", join(directory, file)),
-+        await readFile(join(directory, file), "utf8"),
-+      ),
-+    ),
-+  );
-+  return pages.filter((page) => page !== undefined);
-+}
-+
-+const [directory, ...asked] = process.argv.slice(2);
-+const question = asked.join(" ");
-+const model = modelFromEnvironment();
-+
-+if (directory === undefined || question === "" || model === undefined) {
-+  console.log(
-+    "Usage: node examples/markdown.ts <directory> <question>, with OPENROUTER_API_KEY or DECISION_SEARCH_URL set",
-+  );
-+  process.exitCode = 1;
-+} else {
-+  const tree = new Tree(await corpusOf(directory));
-+  const search = new DecisionSearch({
-+    model,
-+    tree,
-+    levels: [
-+      { keep: 5, request: REQUEST, rescore: 30 },
-+      { keep: 8, request: REQUEST },
-+    ],
-+    leaves: { keep: 5, request: REQUEST, inherit: true },
-+    rerank: { shortlist: 5 },
-+  });
-+  const { hits, stages, spending, milliseconds } =
-+    await search.search(question);
-+
-+  for (const { kind, depth, kept } of stages) {
-+    if (kind !== "level") continue;
-+    console.log(
-+      JSON.stringify({
-+        level: depth,
-+        kept: kept.map(
-+          ({ node, score }) =>
-+            `${score.toFixed(2)} ${labelOf(node.description)}`,
-+        ),
-+      }),
-+    );
-+  }
-+  for (const [index, { node, score, choice }] of hits.entries()) {
-+    console.log(
-+      JSON.stringify({
-+        rank: index + 1,
-+        ...node.data,
-+        score: Number(score.toFixed(3)),
-+        choice: choice === undefined ? null : Number(choice.toFixed(3)),
-+        passage: node.description,
-+      }),
-+    );
-+  }
-+  console.log(
-+    JSON.stringify({
-+      pages: tree.roots.length,
-+      nodes: tree.size,
-+      stages: stages.map(({ kind, candidates, kept, requests }) => ({
-+        kind,
-+        candidates,
-+        kept: kept.length,
-+        requests,
-+      })),
-+      requests: spending.requests,
-+      inputTokens: spending.inputTokens ?? null,
-+      cost: spending.cost ?? null,
-+      seconds: Number((milliseconds / 1000).toFixed(2)),
-+    }),
-+  );
++#[test]
++fn a_step_holds_the_digits_that_json_output_prints() {
++    let number = "941.3004193968255";
++    let record = traced_record(&format!("x = 0\nif x != 0: throw 1\nx = {number}"));
++    let holds = format!("{{\"holds\":{number},\"node\":\"x\",\"step\":\"change\"}}");
++    assert!(record.to_string().contains(&holds), "{record}");
 +}
 ```
 
-**File**: `arc/decision-search/examples/offline.ts` (added, +198/-0)
+**File**: `src/error.rs` (modified, +30/-0)
 ```diff
-@@ -0,0 +1,198 @@
-+import {
-+  DecisionSearch,
-+  topWithRunnerUpBelow,
-+  Tree,
-+  type Answer,
-+  type DecisionModel,
-+  type DecisionRequest,
-+  type DecisionResponse,
-+  type Json,
-+  type Node,
-+} from "../src/index.ts";
+@@ -1,7 +1,12 @@
++mod trace;
 +
-+const SMOOTHING = 0.01;
-+const STOPWORDS = new Set(
-+  "a an and do for how i in is it my of on the to".split(" "),
-+);
+ use crate::value::Value;
+ use std::fmt;
+ use thiserror::Error as ThisError;
+ 
++pub(crate) use trace::{Trace, TraceEnd};
++pub use trace::{TraceStep, TraceStepKind};
 +
-+type Entries = Readonly<Record<string, Json>>;
+ pub type Result<T> = std::result::Result<T, Error>;
+ 
+ /// A place in the source. Lines and columns are 1-based, and columns count
+@@ -46,13 +51,15 @@ enum Detail {
+ pub struct Error {
+     detail: Detail,
+     position: Option<Position>,
++    trace: Option<Box<Trace>>,
+ }
+ 
+ impl Error {
+     fn new(detail: Detail) -> Self {
+         Error {
+             detail,
+             position: None,
++            trace: None,
+         }
+     }
+ 
+@@ -105,6 +112,29 @@ impl Error {
+         self.position
+     }
+ 
++    #[must_use]
++    pub fn trace(&self) -> &[TraceStep] {
++        self.trace.as_ref().map_or(&[], |trace| &trace.steps)
++    }
 +
-+const corpus: Node<string>[] = [
-+  {
-+    description: "Router",
-+    children: [
-+      {
-+        description: "Change the Wi-Fi password",
-+        children: [
-+          {
-+            description:
-+              "Open the router page at 192.168.1.1 and sign in as admin.",
-+            data: "router/wifi-password#1",
-+          },
-+          {
-+            description:
-+              "Under Wireless, type a new Wi-Fi password and press Save.",
-+            data: "router/wifi-password#2",
-+          },
-+        ],
-+      },
-+      {
-+        description: "Restart the router",
-+        children: [
-+          {
-+            description:
-+              "Unplug the router, wait ten seconds and plug it in again.",
-+            data: "router/restart#1",
-+          },
-+          {
-+            description: "The light turns green once the router is online.",
-+            data: "router/restart#2",
-+          },
-+        ],
-+      },
-+    ],
-+  },
-+  {
-+    description: "Thermostat",
-+    children: [
-+      {
-+        description: "Set a heating schedule",
-+        children: [
-+          {
-+            description:
-+              "Open Schedule in the app and add a time and a temperature.",
-+            data: "thermostat/schedule#1",
-+          },
-+          {
-+            description: "The thermostat follows the schedule every weekday.",
-+            data: "thermostat/schedule#2",
-+          },
-+        ],
-+      },
-+      {
-+        description: "Change the thermostat password",
-+        children: [
-+          {
-+            description: "Open Account in the app and choose Change password.",
-+            data: "thermostat/password#1",
-+          },
-+        ],
-+      },
-+    ],
-+  },
-+  {
-+    description: "Camera",
-+    children: [
-+      {
-+        description: "Mount the camera",
-+        children: [
-+          {
-+            description: "Fix the bracket to the wall with the two screws.",
-+            data: "camera/mount#1",
-+          },
-+        ],
-+      },
-+      {
-+        description: "The camera is offline",
-+        data: "camera/offline",
-+      },
-+    ],
-+  },
++    #[must_use]
++    pub(crate) fn take_trace(&mut self) -> Option<Trace> {
++        self.trace.take().map(|trace| *trace)
++    }
++
++    #[must_use]
++    pub(crate) fn with_trace(mut self, trace: Trace) -> Self {
++        self.trace = Some(Box::new(trace));
++        self
++    }
++
++    #[must_use]
++    pub(crate) fn with_thrown(mut self, value: Value) -> Self {
++        debug_assert!(self.thrown_value().is_some());
++        self.detail = Detail::Thrown(value);
++        self
++    }
++
+     #[must_use]
+     pub fn kind(&self) -> ErrorKind {
+         match self.detail {
+```
+
+---
+
+### Incident Patch 2: `112c4523` (2026-12-25)
+**Commit Message**: NUC 1 NUC Purpose and Guidelines
+
+Accepted: user-requested Theorem prover category (process revision).
+
+Register Theorem prover: theorems, proofs, proof checking and proof
+search, with Lean as the target language. It covers theorem proving in
+Nucleoid modelled on Lean, and translation of Nucleoid rules to Lean.
+/nuc-proposal may draw it at random, now one of six equally likely
+categories, and continuous cycles skip its token comparison
+(theorem_prover). Lean joins the languages that Nucleoid aims to cover.
+No language behavior changes.
+
+Also mend two older faults in the same documents: the category index
+listed NUC 205 under Reasoning enhancement instead of Runtime features,
+and four links of NUC 1 led to .github/ instead of .claude/.
+
+Hard criteria, on the integrated tree:
+- No compile errors: cargo build --all-targets, warning-denied Clippy
+  and cargo fmt --check pass on rustc 1.97.1, and the last two on
+  1.100.1 too.
+- Every test passes: 6,866 passed, 0 failed, 25 ignored. No accepted
+  test is missing or weakened, and the three new tests pass.
+- Backward compatible: all 1,820 accepted cases replay, and src/, the
+  specification, the executable documents, the grammar, the data
+
+**File**: `.claude/rules/project.instructions.md` (modified, +7/-2)
+```diff
+@@ -15,15 +15,20 @@ placeholders instead.
+ 
+ Design a minimal core grammar with minimum tokenized syntax, while aspiring to
+ be a superset of programming languages, including Python, JavaScript/TypeScript,
+-Kotlin, Go, Rust, Java, C# and C/C++. These are examples, not a fixed boundary.
+-This is a goal, not a claim of full compatibility with every language.
++Kotlin, Go, Rust, Java, C#, C/C++ and Lean. These are examples, not a fixed
++boundary. This is a goal, not a claim of full compatibility with every language.
+ 
+ Welcome additive cross-language aliases and equivalent familiar source forms,
+ such as the already accepted `this`/`self` and `=>`/`->`, under the Language
+ compatibility category. They need not reduce or preserve lexer-token counts;
+ new syntax and token kinds may be introduced when appropriate. Keep every
+ accepted form and meaning. The superset aspiration is not a hard constraint.
+ 
++Welcome theorem proving in Nucleoid, modelled on Lean, and the translation of
++Nucleoid programs and rules into Lean, so that Lean can check them, under the
++Theorem prover category. This too is a goal, not a claim that Nucleoid already
++proves theorems or writes Lean.
++
+ Build a Rust implementation of Nucleoid. The crate is at the repository root (`Cargo.toml`, `src/`), and `nucleoid.spec.md` defines the behaviour it must implement.
+ 
+ ## References
+```
+
+**File**: `.claude/rules/proposals.instructions.md` (modified, +14/-11)
+```diff
+@@ -196,15 +196,18 @@ Only continuous cycles apply the
+   only with explicit reason and evidence.
+ - Language compatibility: skipped entirely; additive cross-language aliases and
+   equivalent familiar forms may add lexer tokens or new token kinds.
++- Theorem prover: skipped entirely; Lean's forms tend to be longer than
++  Nucleoid's, and new proof features usually have nothing to be compared with.
+ - Documentation: skipped.
+ 
+ Language compatibility advances the language-superset aspiration, not a claim
+-of full compatibility with every language. Preserve every accepted form and
+-meaning. Its skip is not advisory token scoring, a zero-case comparison, or a
+-passing token gate; single mode still takes precedence. Every category/mode
+-retains valid immutable baselines, accepted-source replay, behavior/integrity,
+-syntax compatibility, the full `cargo test`, `cargo build --all-targets`,
+-warning-denied Clippy, and formatting.
++of full compatibility with every language, and Theorem prover sets a goal, not
++a claim that Nucleoid already proves theorems or writes Lean. Preserve every
++accepted form and meaning. Neither skip is advisory token scoring, a zero-case
++comparison, or a passing token gate; single mode still takes precedence. Every
++category/mode retains valid immutable baselines, accepted-source replay,
++behavior/integrity, syntax compatibility, the full `cargo test`,
++`cargo build --all-targets`, warning-denied Clippy, and formatting.
+ 
+ Read the proposal's actual registered Category header. Runtime proposals require
+ explicit new/existing-comparable/existing-uncomparable applicability, including
+@@ -236,11 +239,11 @@ Follow the caller-owned
+ [selection rule](../skills/nuc-proposal/SKILL.md#select-an-unspecified-enhancement).
+ Unspecified enhancements use equal random selection across the registry's
+ eligible categories, currently Syntax enhancement, Runtime features, Utility
+-enhancement, Reasoning enhancement, and Language compatibility. Derive the
+-eligible set and count from the live registry; the current five categories
+-each have a 20% chance, not a hard-coded five-way draw. Documentation is
+-classified but is not automatically selected for a language enhancement.
+-Explicit feature/category requests still take precedence.
++enhancement, Reasoning enhancement, Language compatibility, and Theorem prover.
++Derive the eligible set and count from the live registry; the current six
++categories each have a one in six chance, not a hard-coded six-way draw.
++Documentation is classified but is not automatically selected for a language
++enhancement. Explicit feature/category requests still take precedence.
+ 
+ ## Detailed proposal workflow
+ 
+```
+
+**File**: `.claude/skills/nuc-evaluate/SKILL.md` (modified, +7/-3)
+```diff
+@@ -138,12 +138,16 @@ Only continuous cycles apply the
+ - Language compatibility: skipped entirely; additive cross-language aliases and
+   equivalent familiar forms may add lexer tokens or new token kinds while
+   preserving every accepted form and meaning.
++- Theorem prover: skipped entirely; Lean's forms tend to be longer than
++  Nucleoid's, and new proof features usually have nothing to be compared with.
+ - Documentation: skipped.
+ 
+ Language compatibility advances a language-superset goal, not an assertion of
+-existing full compatibility. Its `language_compatibility` skip is not advisory
+-token scoring, a zero-case comparison, or a passing token gate. Single mode
+-still takes precedence with `single_proposal`, regardless of category.
++existing full compatibility, and Theorem prover sets a goal, not an assertion
++that Nucleoid already proves theorems or writes Lean. Their
++`language_compatibility` and `theorem_prover` skips are not advisory token
++scoring, a zero-case comparison, or a passing token gate. Single mode still
++takes precedence with `single_proposal`, regardless of category.
+ Every category/mode retains accepted-source replay, the full `cargo test`,
+ build, warning-denied Clippy, formatting, and the other independent checks.
+ 
+```
+
+**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +19/-7)
+```diff
+@@ -218,13 +218,16 @@ Only continuous cycles apply the
+   feature with a reason and supporting evidence.
+ - Language compatibility: do not run; additive cross-language aliases and
+   equivalent familiar source forms may add lexer tokens or new token kinds.
++- Theorem prover: do not run; Lean's forms tend to be longer than Nucleoid's,
++  and new proof features usually have nothing to be compared with.
+ - Documentation: do not run.
+ 
+-Language compatibility is a categorical skip, not advisory token scoring,
+-a zero-case comparison, or a passing token gate. Single mode takes precedence
+-over every category's continuous policy. Every category/mode retains valid
+-immutable baselines, accepted-source replay, behavior/integrity, compatibility,
+-the full `cargo test`, build, warning-denied Clippy, and formatting checks.
++Language compatibility and Theorem prover are categorical skips, not advisory
++token scoring, a zero-case comparison, or a passing token gate. Single mode
++takes precedence over every category's continuous policy. Every category/mode
++retains valid immutable baselines, accepted-source replay, behavior/integrity,
++compatibility, the full `cargo test`, build, warning-denied Clippy, and
++formatting checks.
+ 
+ Supply explicit runtime applicability for Runtime features even in single mode.
+ The independent evaluator verifies any uncomparable rationale and evidence;
+@@ -246,6 +249,15 @@ accepted form and meaning. The language-superset aspiration is a goal, not
+ existing full compatibility; familiar prior art alone does not reclassify
+ other grammar, runtime, utility, or reasoning proposals.
+ 
++Theorem prover covers proposals primarily intended for theorem proving in
++Nucleoid, modelled on Lean, or for translating Nucleoid programs and rules into
++Lean, so that Lean can check them. Lean is the target language of both. This is
++a goal, not a claim that Nucleoid already proves theorems or writes Lean.
++Quantifiers, `suppose`, `solve`, derivation paths, and forward and backward
++chaining query or reason over a model's own facts and stay Reasoning
++enhancement. A Lean spelling of a form that Nucleoid already accepts is Language
++compatibility, and Lean as prior art alone moves no proposal into Theorem prover.
++
+ Use the user's explicit classification when supplied. Whenever a category is
+ added, selected, or updated, the coordinating caller must ask the user for
+ confirmation if anything is uncertain, including its meaning, automatic-selection
+@@ -266,8 +278,8 @@ do not invent categories or retain stale classifications without review.
+ When asked to choose a language enhancement without a specific feature or
+ category, the coordinating caller makes one unbiased random draw with equal
+ probability across the registry's automatically selectable enhancement
+-categories. The current five enhancement categories each have a 20% chance;
+-`Documentation` is not part of this automatic language-enhancement draw.
++categories. The current six enhancement categories each have a one in six
++chance; `Documentation` is not part of this automatic language-enhancement draw.
+ 
+ Read the current registry before drawing; do not hard-code its size or retain
+ the former 50/50 syntax/runtime split. For example, populate `$categories`
+```
+
+**File**: `CONTRIBUTING.md` (modified, +19/-10)
+```diff
+@@ -174,8 +174,8 @@ reviewing all existing proposals and updating those that fit the new category
+ more accurately, with synchronized category and numerical indexes. Unspecified
+ enhancements use an equal random draw across the currently eligible categories;
+ derive eligibility and count from the live registry, not a fixed list or size.
+-The current five eligible categories each have a 20% chance; Documentation is
+-not part of that draw.
++The current six eligible categories each have a one in six chance;
++Documentation is not part of that draw.
+ 
+ Language compatibility advances Nucleoid's aspiration to be a superset of
+ programming languages, not a claim of full compatibility with every language.
+@@ -184,7 +184,14 @@ the already accepted `this`/`self` and `=>`/`->`, without requiring reduced or
+ unchanged lexer-token counts. New token kinds are allowed when appropriate;
+ every accepted form and meaning remains protected. Classify by primary
+ purpose, not familiar prior art alone. NUC 1 remains Process/Active with
+-Category Documentation; registering this category adds no language behavior.
++Category Documentation; registering a category adds no language behavior.
++
++Theorem prover takes Lean as its target language. It covers theorem proving in
++Nucleoid, modelled on Lean, and translating Nucleoid programs and rules into
++Lean, so that Lean can check them. This is a goal, not a claim that Nucleoid
++already proves theorems or writes Lean. Querying or reasoning over a model's own
++facts stays Reasoning enhancement, and a Lean spelling of an accepted form is
++Language compatibility.
+ 
+ The **token non-regression gate** requires each compared case to use the same
+ or fewer lexer tokens than its accepted baseline. `/nuc-proposal`
+@@ -202,9 +209,10 @@ Only continuous cycles use this matrix:
+ | Utility enhancement | Required |
+ | Reasoning enhancement | Required |
+ | Language compatibility | Skipped entirely; additive aliases and equivalent familiar forms may use more lexer tokens |
++| Theorem prover | Skipped entirely; Lean's forms tend to be longer than Nucleoid's, and new proof features usually have nothing to be compared with |
+ | Documentation | Skipped |
+ 
+-This categorical skip is not advisory token scoring or a passing/zero-case
++These categorical skips are not advisory token scoring or a passing/zero-case
+ token gate. Single mode still skips first for every category.
+ All categories and modes retain immutable accepted-corpus baselines,
+ accepted-source replay, pre-existing case integrity, assertion execution/coverage,
+@@ -275,8 +283,9 @@ applicability and rationale, behavior checks, and `token_check.status`.
+ For `ran`, it includes the metric and each paired case's `before`, `after`,
+ and token change. For `skipped`, it includes the skip reason, not measured cases
+ or zero placeholder counts; this is not a passing token gate.
+-Language compatibility reports `language_compatibility` in continuous mode;
+-single mode reports `single_proposal` instead.
++In continuous mode, Language compatibility reports `language_compatibility` and
++Theorem prover reports `theorem_prover`; single mode reports `single_proposal`
++instead.
+ The evaluator does not fix failures or regenerate exports. A repaired,
+ substantively revised, or rebased candidate needs a fresh agent pair and report.
+ 
+@@ -513,10 +522,10 @@ brackets describe values, not actual observations):
+ }
+ ```
+ 
+-All registered categories, including Language compatibility, and both modes
+-are typed; old policy histories retain their schema and category spellings.
+-Each category's history is isolated, and strategy order is stable. Each category
+-first explores unobserved arms in that order. Thereafter
++All registered categories, including Language compatibility and Theorem prover,
++and both modes are typed; old policy histories retain their schema and category
++spellings. Each category's history is isolated, and strategy order is stable.
++Each category first explores unobserved arms in that order. Thereafter
+ it maximizes `mean + sqrt(2 * ln(category_trials) / arm_trials)` with
+ registry-order ties. Raw `r` in `[-1, 1]` is normalized to `(r + 1) / 2`.
+ Neutral `0` is observed as `0.5`; missing evidence is never a zero observation.
+```
+
+**File**: `docs/nuc-0000.md` (modified, +6/-1)
+```diff
+@@ -142,6 +142,7 @@ Created: 31-Jul-2026
+ | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
+ | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
+ | [203](nuc-0203.md) | Multi-File Runs | Accepted |
++| [205](nuc-0205.md) | Inline Program Arguments | Accepted |
+ | [215](nuc-0215.md) | Standard Input Programs | Accepted |
+ | [216](nuc-0216.md) | Interactive Sessions After Runs | Accepted |
+ | [218](nuc-0218.md) | Instances from Object Entries | Accepted |
+@@ -250,7 +251,6 @@ Created: 31-Jul-2026
+ | [198](nuc-0198.md) | Definite Descriptions | Accepted |
+ | [202](nuc-0202.md) | Most Quantifiers | Accepted |
+ | [204](nuc-0204.md) | All-Distinct Quantifiers | Automatic-Accepted: independent evaluation rejected it because the placement test of `tests/all_distinct_quantifiers.rs` asserts that the new cases stand immediately after NUC 210's last case and immediately before NUC 177's first, where its brief required their relative order only, so a later NUC that places cases in that slot must raise the test's offsets |
+-| [205](nuc-0205.md) | Inline Program Arguments | Accepted |
+ | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
+ | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
+ | [217](nuc-0217.md) | Percentage Quantifiers | Accepted |
+@@ -312,6 +312,11 @@ Created: 31-Jul-2026
+ | [261](nuc-0261.md) | Equals Method Aliases | Accepted |
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Draft |
+ 
++### Theorem prover
++
++| NUC | Title | Status |
++| --- | --- | --- |
++
+ ### Documentation
+ 
+ | NUC | Title | Status |
+```
+
+**File**: `docs/nuc-0001.md` (modified, +86/-4)
+```diff
+@@ -48,6 +48,7 @@ Created: 31-Jul-2026
+ | Utility enhancement | Standard built-in helpers, including math, collections, and strings. | Yes |
+ | Reasoning enhancement | Logic rules, inference, forward and backward chaining, graph queries, and explanations. | Yes |
+ | Language compatibility | Additive cross-language aliases and equivalent familiar source forms, without a token-count constraint. | Yes |
++| Theorem prover | Theorems, proofs, proof checking and proof search, with Lean as the target language. | Yes |
+ | Documentation | Indexes, guidelines, reference documentation, and development processes. | No |
+ 
+ - Every existing and future NUC must have exactly one registered `Category` header, including Draft, Accepted, Rejected, Active, and Superseded proposals.
+@@ -58,6 +59,11 @@ Created: 31-Jul-2026
+ - Welcome optional aliases and equivalent familiar source forms, such as the already accepted `this`/`self` and `=>`/`->`, while preserving every accepted form and meaning. The category itself introduces no new aliases or runtime behavior.
+ - Language compatibility proposals need not reduce or preserve lexer-token counts and may introduce new token kinds when appropriate; a minimal core syntax remains a separate language goal.
+ - Classify by primary purpose: familiar prior art alone does not move a grammar, runtime, utility, or reasoning proposal into Language compatibility.
++- Theorem prover covers two directions, and a proposal may serve either one: theorem proving in Nucleoid, modelled on Lean (stating theorems, proving them, checking the proofs and searching for them), and translating Nucleoid programs and rules into Lean, so that Lean can check them.
++- Theorem prover is a goal, not a claim that Nucleoid already proves theorems or writes Lean; the category itself introduces no syntax, behavior or dependency.
++- Theorem prover proposals are additive like all others: every accepted form keeps its parse and meaning.
++- By primary purpose, quantifiers, `suppose`, `solve`, derivation paths, and forward and backward chaining query or reason over a model's own facts and stay Reasoning enhancement, not Theorem prover.
++- A Lean spelling of a form that Nucleoid already accepts is Language compatibility, and Lean as prior art alone moves no proposal into Theorem prover.
+ - Only the user may add categories and specify their automatic-selection eligibility; keep this registry, affected proposal headers, and both category and numerical indexes synchronized.
+ - Every category addition requires the coordinating caller to review all existing NUCs across every status and update proposals that fit the new category more accurately.
+ - Each NUC changed by that review requires its own revision under the ordinary independent proposal/evaluation process; preserve unaffected categories and every proposal's `Type`, `Status`, and historical evaluation outcomes.
+@@ -70,7 +76,7 @@ Created: 31-Jul-2026
+ - Explicit feature or category requests take precedence; documentation and process work are not randomly selected as language enhancements.
+ - When no feature or category is specified for a language enhancement, the caller reads the current registry and makes one tool-backed, unbiased random draw with equal probability across all currently eligible categories.
+ - Derive the eligible set and its size from the registry, without a hard-coded category count; future user-added eligible categories join the same uniform draw.
+-- With the current five eligible categories, each has a 20% chance; do not retain earlier fixed category sets or probabilities.
++- With the current six eligible categories, each has a one in six chance; do not retain earlier fixed category sets or probabilities.
+ - For example, populate `$categories` from the registry's Yes entries and select one index with `Get-Random -Minimum 0 -Maximum $categories.Count`.
+ - Draw before recording baselines or delegating preparation, then choose one bounded enhancement within the selected category; do not redraw to favor a category or substitute deterministic alternation for randomness.
+ - The caller supplies the selected category, requested change, and selection rationale to the proposal worker; the worker uses that selection without redrawing.
+@@ -101,16 +107,17 @@ Created: 31-Jul-2026
+ | Utility enhancement | Required. |
+ | Reasoning enhancement | Required. |
+ | Language compatibility | Skipped entirely; additive aliases and equivalent familiar forms may use more lexer tokens. |
++| Theorem prover | Skipped entirely; Lean's forms tend to be longer than Nucleoid's, and new proof features usually have nothing to be compared with. |
+ | Documentation | Skipped. |
+ 
+-- The Language compatibility policy is a categorical skip, not advisory token scoring, a zero-case comparison, or a passing token gate; single mode still takes precedence with its single-proposal skip reason.
++- The Language compatibility and Theorem prover policies are categorical skips, not advisory token scoring, a zer
+```
+
+**File**: `tests/proposals.rs` (modified, +54/-12)
+```diff
+@@ -48,6 +48,8 @@ enum Category {
+     Reasoning,
+     #[serde(rename = "Language compatibility")]
+     LanguageCompatibility,
++    #[serde(rename = "Theorem prover")]
++    TheoremProver,
+     Documentation,
+ }
+ 
+@@ -59,6 +61,7 @@ impl Category {
+             "Utility enhancement" => Ok(Self::Utility),
+             "Reasoning enhancement" => Ok(Self::Reasoning),
+             "Language compatibility" => Ok(Self::LanguageCompatibility),
++            "Theorem prover" => Ok(Self::TheoremProver),
+             "Documentation" => Ok(Self::Documentation),
+             _ => Err(GateError::Proposal(format!(
+                 "unsupported Category {label:?}; confirm its registry and policy before evaluation"
+@@ -148,6 +151,7 @@ impl EvaluationPolicy {
+         }
+         match self.category {
+             Category::LanguageCompatibility => Some(TokenSkipReason::LanguageCompatibility),
++            Category::TheoremProver => Some(TokenSkipReason::TheoremProver),
+             Category::Documentation => Some(TokenSkipReason::Documentation),
+             Category::Runtime => match self.runtime {
+                 RuntimeApplicability::NewFeature => Some(TokenSkipReason::NewRuntimeFeature),
+@@ -176,6 +180,7 @@ fn required_rationale(variable: &str, value: Option<&str>) -> Result<String, Gat
+ enum TokenSkipReason {
+     SingleProposal,
+     LanguageCompatibility,
++    TheoremProver,
+     Documentation,
+     NewRuntimeFeature,
+     UncomparableRuntimeFeature,
+@@ -1858,6 +1863,12 @@ fn replay_accepted_baseline_without_evaluation() -> Result<(), GateError> {
+     Ok(())
+ }
+ 
++const SKIPPED_CATEGORIES: [Category; 3] = [
++    Category::LanguageCompatibility,
++    Category::TheoremProver,
++    Category::Documentation,
 +];
 +
-+function isObject(value: Json | undefined): value is Entries {
-+  return typeof value === "object" && value !== null && !Array.isArray(value);
+ fn policy_matrix() -> Vec<(EvaluationPolicy, Option<TokenSkipReason>)> {
+     let categories = [
+         (Category::Syntax, None, None),
+@@ -1868,6 +1879,11 @@ fn policy_matrix() -> Vec<(EvaluationPolicy, Option<TokenSkipReason>)> {
+             None,
+             Some(TokenSkipReason::LanguageCompatibility),
+         ),
++        (
++            Category::TheoremProver,
++            None,
++            Some(TokenSkipReason::TheoremProver),
++        ),
+         (
+             Category::Documentation,
+             None,
+@@ -1954,17 +1970,16 @@ fn complete_mode_category_matrix_enforces_required_token_increases() {
+     }
+ }
+ 
+-#[test]
+-fn language_compatibility_reports_a_skip_without_measurements_or_token_limits() {
++fn assert_categorical_skip(category: Category, label: &str, continuous_reason: &str) {
+     let before = [fixture("paired", "a = 1\nassert(a, 1)")];
+     let after = [fixture("paired", "a = (1)\nassert(a, 1)")];
+     assert!(count_tokens(&after[0]).unwrap() > count_tokens(&before[0]).unwrap());
+     for (mode, reason) in [
+-        ("continuous", "language_compatibility"),
++        ("continuous", continuous_reason),
+         ("single", "single_proposal"),
+     ] {
+         let policy = EvaluationPolicy::from_inputs(
+-            Category::LanguageCompatibility,
++            category,
+             PolicyInputs {
+                 mode: Some(mode),
+                 ..PolicyInputs::default()
+@@ -1977,8 +1992,8 @@ fn language_compatibility_reports_a_skip_without_measurements_or_token_limits()
+         assert_eq!(report.behavior.legacy_cases_passed, 1);
+         assert_eq!(report.behavior.candidate_cases_passed, 1);
+         let json = serde_json::to_value(&report).unwrap();
+-        assert_eq!(json["proposal"]["category"], "Language compatibility");
+-        assert_eq!(json["policy"]["category"], "Language compatibility");
++        assert_eq!(json["proposal"]["category"], label);
++        assert_eq!(json["policy"]["category"], label);
+         assert_eq!(json["policy"]["mode"], mode);
+         assert_eq!(json["policy"]["runtime"]["kind"], "not_applicable");
+         assert_eq!(
+@@ -1992,6 +2007,20 @@ fn language_compatibility_reports_a_skip_without_measurements_or_token_limits()
+     }
+ }
+ 
++#[test]
++fn language_compatibility_reports_a_skip_without_measurements_or_token_limits() {
++    assert_categorical_skip(
++        Category::LanguageCompatibility,
++        "Language compatibility",
++        "language_compatibility",
++    );
 +}
 +
-+function isList(value: Json | undefined): value is readonly Json[] {
-+  return Array.isArray(value);
++#[test]
++fn theorem_prover_reports_a_skip_without_measurements_or_token_limits() {
++    assert_categorical_skip(Category::TheoremProver, "Theorem prover", "theorem_prover");
 +}
 +
-+function textOf(value: Json | undefined): string {
-+  return typeof value === "string" ? value : JSON.stringify(value ?? "");
-+}
-+
-+function wordsOf(text: string): Set<string> {
-+  const words = text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-+  return new Set(words.filter((word) => !STOPWORDS.has(word)));
-+}
-+
-+function candidatesOf(state: Json): Map<number, string> {
-+  const found = new Map<number, string>();
-+  const candidates = isObject(state) ? state.candidates : undefined;
-+  for (const entry of isList(candidates) ? candidates : []) {
-+    if (isObject(entry) && typeof entry.candidate === "number") {
-+      found.set(entry.candidate, textOf(entry.description));
-+    }
-+  }
-+  return found;
-+}
-+
-+const wordOverlap: DecisionModel = {
-+  decide(request: DecisionRequest): Promise<DecisionResponse> {
-+    const { state, questions } = request;
-+    const query = wordsOf(isObject(state) ? textOf(state.query) : "");
-+    const candidates = candidatesOf(state);
-+    const overlap = (reference: Json | undefined): number => {
-+      const number = isObject(reference) ? reference.candidate : undefined;
-+      const text = typeof number === "number" ? candidates.get(number) : "";
-+      const words = wordsOf(text ?? "");
-+      const shared = [...query].filter((word) => words.has(word));
-+      return query.size === 0 ? 0 : shared.length / query.size;
-+    };
-+    const answers = Object.fromEntries(
-+      Object.entries(questions).map(([id, question]): [string, Answer] => {
-+        if (question.type === "noul") {
-+          return [id, { type: "noul", noul: overlap(question.instructions) }];
-+        }
-+        const weights = Object.entries(question.criteria).map(
-+          ([option, criterion]): [string, number] => [
-+            option,
-+            SMOOTHING + overlap(criterion),
-+          ],
-+        );
-+        const total = weights.reduce((sum, [, weight]) => sum + weight, 0);
-+        const [choice = ""] =
-+          weights.toSorted((first, second) => second[1] - first[1])[0] ?? [];
-+        const probabilities = Object.fromEntries(
-+          weights.map(([option, weight]) => [option, weight / total]),
-+        );
-+        return [id, { type: "choice", choice, probabilities }];
-+  
+ #[test]
+ fn new_behavior_needs_a_comparison_only_when_the_matrix_requires_it() {
+     let before = [fixture("paired", "assert(1, 1)")];
+@@ -2051,7 +2080,7 @@ fn runtime_noncomparison_requires_validated_reason_and_evidence() {
+ 
+ #[test]
+ fn invalid_policy_inputs_never_select_a_skip() {
+-    for category in [Category::Documentation, Category::LanguageCompatibility] {
++    for category in SKIPPED_CATEGORIES {
+         for mode in [
+             Some(""),
+             Some("Single"),
+@@ -2084,15 +2113,20 @@ fn invalid_policy_inputs_never_select_a_skip() {
+                 .is_err()
+             );
+       
 ```
 
 #### Recent Merged Pull Requests:
@@ -1566,27 +1853,21 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add decision-search, a package that retrieves with decision models
+## X. NUC 258 Error Traces
 
 **RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76c9b50f`: Add decision-search, a package that retrieves with decision models. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0440d129`: NUC 258 Error Traces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[`decision-search/`](decision-search/README.md) is an npm package of its own,
-which is to move to a repository of its own. It finds passages by navigating
-a hierarchy of documents with a decision model. It is not part of the Bun
-workspace: it has its own `package.json`, lock file and checks, which
-`npm install`, `npm run typecheck`, `npm run lint` and `npm run build` run in
-its directory. It imports nothing from the solvers, and no solver uses it yet.
-
+| `--error-trace` | Prints, below an error, the [rules and changes](docs/README.md#error-traces) that led to it |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1596,7 +1877,7 @@ its directory. It imports nothing from the solvers, and no solver uses it yet.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76c9b50f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0440d129` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

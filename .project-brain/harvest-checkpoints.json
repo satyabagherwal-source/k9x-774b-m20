@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T23:36:46.019Z",
+  "last_updated": "2026-12-25T23:53:11.377Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "bb24f881b5b54436ac87f5bc210808d29267d8da21798891e00ac97a9fe146b0",
-      "verified_at": "2026-12-25T22:57:12.576Z",
+      "content_hash": "315899246b73ebd0b6d507e5a8e9ab2ad65faf1e4d468266ba0f89bfb173939b",
+      "verified_at": "2026-12-25T23:53:11.376Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T22:57:12.576Z"
+      "last_updated": "2026-12-25T23:53:11.376Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "50cdf5ecef77460ed2c77fea78f7c906d7f4964e1a48452478d5710f49588d9f",
-      "verified_at": "2026-12-24T13:49:00.127Z",
+      "content_hash": "af9679ca825b77dfdce4b2bb28a6f10c0ba434d5dcb86c4bfca8ee7ac1db4596",
+      "verified_at": "2026-12-25T23:53:08.396Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T13:49:00.127Z"
+      "last_updated": "2026-12-25T23:53:08.396Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -13056,14 +13056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-michaelbull-kotlin-result",
-      "content_hash": "75f2ee147c5a14c4445ecda1ad6c05e462f5875132803f55505380d9dcb22a9a",
-      "verified_at": "2026-10-19T18:55:08.780Z",
+      "content_hash": "9ed43a01b2e12671d90b29b31ee41d29eaf5f4a1c2064745816e14a17d4658d2",
+      "verified_at": "2026-12-25T23:53:01.384Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T18:55:08.780Z"
+      "last_updated": "2026-12-25T23:53:01.384Z"
     },
     "mitrovicsinisaa/schemaorg-rs": {
       "repository": "mitrovicsinisaa/schemaorg-rs",

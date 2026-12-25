@@ -21904,3 +21904,6 @@
 | `CYCLE-20261225-NZCT` | `2026-12-25T23:34:38.525Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15973` | Yes (`362710f5...`) |
 | `CYCLE-20261225-QPPT` | `2026-12-25T23:36:46.001Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15974, Rule 15975, Rule 15976` | Yes (`b939acb8...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T23:37:30.506Z` | `crawlcove-crawlcove-sitemap-validator` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-B7C0E684` [Domain J] | Yes (`5f58294e...`) |
+| `CYCLE-20261225-BMBB` | `2026-12-25T23:53:01.367Z` | `michaelbull/kotlin-result` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15977` | Yes (`9ed43a01...`) |
+| `CYCLE-20261225-BRQ4` | `2026-12-25T23:53:08.380Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15978` | Yes (`af9679ca...`) |
+| `CYCLE-20261225-BU0W` | `2026-12-25T23:53:11.360Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15979` | Yes (`31589924...`) |

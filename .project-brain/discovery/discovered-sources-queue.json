@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T23:37:34.603Z",
+  "updated_at": "2026-12-25T23:53:16.812Z",
   "stats": {
-    "total_discovered": 22870,
-    "approved_pending_harvest": 21750,
+    "total_discovered": 22875,
+    "approved_pending_harvest": 21755,
     "harvested_count": 0,
     "rejected_count": 1120,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21695,
+      "COMMUNITY_AND_EXPERT": 21700,
       "OFFICIAL_DOCUMENTATION": 691,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -495332,6 +495332,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-sitemap-validator-learnings.md",
         "fileName": "crawlcove-crawlcove-sitemap-validator-learnings.md"
+      }
+    },
+    "SRC-84DC4C1BA7A3": {
+      "id": "SRC-84DC4C1BA7A3",
+      "url": "https://github.com/michaelbull/kotlin-result",
+      "title": "https://github.com/michaelbull/kotlin-result",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T23:53:16.004Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michaelbull-kotlin-result-learnings.md",
+        "fileName": "michaelbull-kotlin-result-learnings.md"
+      }
+    },
+    "SRC-1F7C21EDFE37": {
+      "id": "SRC-1F7C21EDFE37",
+      "url": "https://github.com/user-attachments/assets/832187d3-0b7d-4b9e-b9d7-8422648cc24f",
+      "title": "https://github.com/user-attachments/assets/832187d3-0b7d-4b9e-b9d7-8422648cc24f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T23:53:16.207Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michaelbull-kotlin-result-learnings.md",
+        "fileName": "michaelbull-kotlin-result-learnings.md"
+      }
+    },
+    "SRC-266F2A004A54": {
+      "id": "SRC-266F2A004A54",
+      "url": "https://kotlinlang.org/docs/unused-return-value-checker.html",
+      "title": "https://kotlinlang.org/docs/unused-return-value-checker.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T23:53:16.416Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michaelbull-kotlin-result-learnings.md",
+        "fileName": "michaelbull-kotlin-result-learnings.md"
+      }
+    },
+    "SRC-9FFF200BD4E3": {
+      "id": "SRC-9FFF200BD4E3",
+      "url": "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0412-unused-return-value-checker.md",
+      "title": "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0412-unused-return-value-checker.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T23:53:16.620Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michaelbull-kotlin-result-learnings.md",
+        "fileName": "michaelbull-kotlin-result-learnings.md"
+      }
+    },
+    "SRC-BDCCA2EA6332": {
+      "id": "SRC-BDCCA2EA6332",
+      "url": "https://github.com/arrow-kt/arrow/pull/3773",
+      "title": "https://github.com/arrow-kt/arrow/pull/3773",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T23:53:16.812Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michaelbull-kotlin-result-learnings.md",
+        "fileName": "michaelbull-kotlin-result-learnings.md"
       }
     }
   }

@@ -21937,3 +21937,6 @@ Every entry in this ledger must capture:
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `ca01fa9e` | Multi-dimensional audit evidence | 2026-12-25T23:34:38.531Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `4d44b6df` | Multi-dimensional audit evidence | 2026-12-25T23:36:46.007Z |
 | `learn-dom-j-b7c0e684` | `project://crawlcove-crawlcove-sitemap-validator` | `53ce629a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crawlcove-crawlcove-sitemap-validator-learnings.md` | 2026-12-25T23:37:30.506Z |
+| `learn-github-michaelbull-kotlin-result` | `https://github.com/michaelbull/kotlin-result` | `afd6fbff` | Multi-dimensional audit evidence | 2026-12-25T23:53:01.373Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `98ec30ab` | Multi-dimensional audit evidence | 2026-12-25T23:53:08.386Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0440d129` | Multi-dimensional audit evidence | 2026-12-25T23:53:11.366Z |
