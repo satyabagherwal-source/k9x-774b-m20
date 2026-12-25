@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T15:29:10.327Z",
-    "lastVerified": "2026-12-25T15:29:10.327Z",
+    "lastChecked": "2026-12-25T15:58:55.914Z",
+    "lastVerified": "2026-12-25T15:58:55.914Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -291,14 +291,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T14:06:50.074Z",
-    "lastVerified": "2026-12-25T14:06:50.074Z",
+    "lastChecked": "2026-12-25T15:58:50.083Z",
+    "lastVerified": "2026-12-25T15:58:50.083Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "49e2ed717315c4aec5de983243f6e64290a37d0a44848ec62e486dd8d6c3a23b",
+    "contentHash": "078d9954f972b1d72089cba5276552fadcaadbc6975fcf01b7b5646a3bf1d4eb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -379,9 +379,9 @@
   "tabbyml-tabby": {
     "name": "tabby",
     "officialUrl": "https://github.com/TabbyML/tabby",
-    "lastChecked": "2026-12-23T17:08:55.793Z",
+    "lastChecked": "2026-12-25T15:57:28.511Z",
     "revisionIdentifier": "21b29048",
-    "lastVerified": "2026-12-23T17:08:55.793Z"
+    "lastVerified": "2026-12-25T15:57:28.511Z"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
     "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -2054,8 +2054,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T05:30:05.795Z",
-    "lastVerified": "2026-12-25T05:30:05.795Z",
+    "lastChecked": "2026-12-25T15:57:38.490Z",
+    "lastVerified": "2026-12-25T15:57:38.490Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -3478,11 +3478,21 @@
     "lastVerified": "2026-12-25T11:16:21.690Z"
   },
   "llphant-llphant": {
-    "name": "LLPhant",
+    "name": "LLPhant/LLPhant",
     "officialUrl": "https://github.com/LLPhant/LLPhant",
-    "lastChecked": "2026-12-24T04:32:33.239Z",
-    "revisionIdentifier": "9f03e7de",
-    "lastVerified": "2026-12-24T04:32:33.239Z"
+    "sourceType": "github",
+    "technology": "PHP",
+    "lastChecked": "2026-12-25T15:57:52.555Z",
+    "lastVerified": "2026-12-25T15:57:52.555Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-llphant-llphant",
+    "contentHash": "4ffab0e429c8d73f7dfcd8a6fcb73a5e670a0e9c102c53d1c70682ffeb16e496",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -3995,9 +4005,9 @@
   "zarf-dev-zarf": {
     "name": "zarf",
     "officialUrl": "https://github.com/zarf-dev/zarf",
-    "lastChecked": "2026-12-24T07:01:33.298Z",
+    "lastChecked": "2026-12-25T15:57:35.999Z",
     "revisionIdentifier": "6b880052",
-    "lastVerified": "2026-12-24T07:01:33.298Z"
+    "lastVerified": "2026-12-25T15:57:35.999Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -9280,5 +9290,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "magnetoid-seo-crawler": {
+    "name": "SEO-Crawler",
+    "officialUrl": "https://github.com/magnetoid/SEO-Crawler",
+    "lastChecked": "2026-12-25T15:57:30.808Z",
+    "revisionIdentifier": "ebce8aa942",
+    "lastVerified": "2026-12-25T15:57:30.808Z"
+  },
+  "bernaferrari-figmatocode": {
+    "name": "FigmaToCode",
+    "officialUrl": "https://github.com/bernaferrari/FigmaToCode",
+    "lastChecked": "2026-12-25T15:57:33.299Z",
+    "revisionIdentifier": "d279a714",
+    "lastVerified": "2026-12-25T15:57:33.299Z"
   }
 }

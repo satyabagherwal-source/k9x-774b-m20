@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T15:29:06.258Z",
-  "total_cycles_completed": 20497,
-  "total_learnings_persisted": 20497,
-  "total_rules_promoted": 17235,
+  "last_updated": "2026-12-25T15:58:51.593Z",
+  "total_cycles_completed": 20499,
+  "total_learnings_persisted": 20499,
+  "total_rules_promoted": 17237,
   "history": [
-    {
-      "timestamp": "2026-12-24T18:16:07.857Z",
-      "repository": "BAAI/bge-base-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T18:16:16.362Z",
-      "repository": "sqldelight/sqldelight",
-      "learningId": "learn-github-sqldelight-sqldelight",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T18:16:18.457Z",
       "repository": "rook/rook",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T15:29:06.258Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T15:57:54.795Z",
+      "repository": "LLPhant/LLPhant",
+      "learningId": "learn-github-llphant-llphant",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T15:58:51.593Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

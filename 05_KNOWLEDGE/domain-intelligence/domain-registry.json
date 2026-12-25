@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T15:29:17.348Z",
+  "last_updated": "2026-12-25T15:59:03.403Z",
   "total_records": 4791,
   "domains": {
     "A": {
@@ -18554,8 +18554,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "50a18863aa5d63b310d2fcf7781796323d59dffd9b32aac1b8a907583083e4db",
-      "created_at": "2026-12-25T14:06:52.642Z"
+      "content_hash": "00551134820d906da555e70b6bec3b6e9ec36039fd95726f86edbe7123784822",
+      "created_at": "2026-12-25T15:58:52.470Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18614,8 +18614,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "4b48ef18f49217d5bbb4439709d9c62fc6ba324c692badd6996de6d2d05f9e38",
-      "created_at": "2026-12-25T12:37:49.515Z"
+      "content_hash": "e5e872f5238a14796e3d7fd58bb31257e9656305abd36647df7373f45f72cbc9",
+      "created_at": "2026-12-25T15:59:00.682Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -24562,8 +24562,8 @@
       "title": "Architecture Intelligence: LLPhant/LLPhant Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-llphant-llphant-architecture-intelligence-llphant-llphant-core-invariants.md",
       "repository": "LLPhant/LLPhant",
-      "content_hash": "da1abbe738b1fb509f165738dc9517981ea52ba8642ab836750ae3a50a5da3d5",
-      "created_at": "2026-11-20T00:06:44.131Z"
+      "content_hash": "090f456cc041631772a01bbc04f42d3414780c84a88d2ae2ebd81fa3c55f11dc",
+      "created_at": "2026-12-25T15:57:55.766Z"
     },
     "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants",
@@ -24571,8 +24571,8 @@
       "title": "Architecture Intelligence: llphant-llphant-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-llphant-llphant-learnings-architecture-intelligence-llphant-llphant-learnings-co.md",
       "repository": "llphant-llphant-learnings",
-      "content_hash": "aa47e13f109c51aac303f12ed123a67784d97b9a826caf7763ca1ac449faddf6",
-      "created_at": "2026-11-15T18:47:50.397Z"
+      "content_hash": "87a683598e5805502a40ae97c9067baa74bcd0e37b06c1f5077867e9bfe78b12",
+      "created_at": "2026-12-25T15:58:57.356Z"
     },
     "domain_intelligence-research-knowledge-intelligence-diffuspace-clover-35b-a3b-preview-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-diffuspace-clover-35b-a3b-preview-core-invariant",
@@ -25962,8 +25962,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "5068583de0df80efcfac5b52e47312ba71381fdc76b9d449bd1436df88bd3dfd",
-      "created_at": "2026-12-25T15:05:20.418Z"
+      "content_hash": "891d6dab8fcea1ce2791c91e63e9d0bfc0b003e8acd2a1caefbb9073d7e3ef20",
+      "created_at": "2026-12-25T15:59:03.403Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "7890617a",
+    "sourceVersion": "64fa56a9",
     "license": "Apache-2.0",
-    "contentHash": "49e2ed717315c4aec5de983243f6e64290a37d0a44848ec62e486dd8d6c3a23b",
-    "lastHarvestedAt": "2026-12-25T14:06:51.933Z",
+    "contentHash": "078d9954f972b1d72089cba5276552fadcaadbc6975fcf01b7b5646a3bf1d4eb",
+    "lastHarvestedAt": "2026-12-25T15:58:51.586Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3533,10 +3533,10 @@
     "repository": "LLPhant/LLPhant",
     "platform": "github",
     "sourceUrl": "https://github.com/LLPhant/LLPhant",
-    "sourceVersion": "9f03e7de",
+    "sourceVersion": "a9f21806",
     "license": "MIT",
-    "contentHash": "fdd7ee4c15a8c0a881e5af29002fcf05d3b843856249c79988eec45b2874c367",
-    "lastHarvestedAt": "2026-11-20T00:06:43.694Z",
+    "contentHash": "4ffab0e429c8d73f7dfcd8a6fcb73a5e670a0e9c102c53d1c70682ffeb16e496",
+    "lastHarvestedAt": "2026-12-25T15:57:54.788Z",
     "learningId": "learn-github-llphant-llphant"
   },
   "ant-design-pro-components": {

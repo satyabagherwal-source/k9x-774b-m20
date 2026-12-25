@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T15:29:17.710Z",
+  "last_updated": "2026-12-25T15:59:04.236Z",
   "total_verified_learnings": 9411,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40955,
+  "total_items": 40958,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ddd517b04f0acf631f1d71db5c102f66e820e61def7fa8bea89359f06d3141e9",
+      "content_hash": "3711cf128d0dc5c45159ab5f9fc74af690a0aa456d0f3211c5f9a2a206819b76",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T15:05:20.863Z"
+      "persisted_at": "2026-12-25T15:59:03.843Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1fad551b6d430ab7920dcc2c887f7cc9a541a9a4a943d8f665ff0a529e78d2b",
+      "content_hash": "87c3b7710c96e568eef7f1f9041a6615f848c04db496f0d41bc839abb65ccc5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T15:05:21.255Z"
+      "persisted_at": "2026-12-25T15:59:04.236Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -239462,8 +239462,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "7890617a",
-      "content_hash": "49e2ed717315c4aec5de983243f6e64290a37d0a44848ec62e486dd8d6c3a23b",
+      "source_version": "64fa56a9",
+      "content_hash": "078d9954f972b1d72089cba5276552fadcaadbc6975fcf01b7b5646a3bf1d4eb",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239704,7 +239704,7 @@
         },
         {
           "number": "EXISTING",
-          "title": "NUC 254 JSON Fact Sources",
+          "title": "NUC 259 Do-While and Repeat-While Loops",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -240428,7 +240428,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T14:06:51.498Z",
+      "verified_at": "2026-12-25T15:58:51.066Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240482,10 +240482,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7890617a",
-      "content_hash": "d7430cadeabd698e4fa9fb7f29b38ff84823993be862196d81b568049d10f00a",
+      "source_version": "64fa56a9",
+      "content_hash": "f7f750ac9413eafefac0511bfcbdc8ec94dd30f7ee4a8b439ca4c89e9c8772eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T14:06:53.223Z"
+      "persisted_at": "2026-12-25T15:58:52.979Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242165,9 +242165,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "44de346dc6b1aecc1eced93e5c0d42ca18fbd5bed6c29ec692f9ec70d36b7f66",
+      "content_hash": "ef3cdbc6170de20a1a449cb7eed03a6b0a731694f19be7f11ddbb5212f327326",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T12:37:50.298Z"
+      "persisted_at": "2026-12-25T15:59:01.119Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242746,10 +242746,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7890617a",
-      "content_hash": "50a18863aa5d63b310d2fcf7781796323d59dffd9b32aac1b8a907583083e4db",
+      "source_version": "64fa56a9",
+      "content_hash": "00551134820d906da555e70b6bec3b6e9ec36039fd95726f86edbe7123784822",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T14:06:52.642Z"
+      "persisted_at": "2026-12-25T15:58:52.470Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242771,9 +242771,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b48ef18f49217d5bbb4439709d9c62fc6ba324c692badd6996de6d2d05f9e38",
+      "content_hash": "e5e872f5238a14796e3d7fd58bb31257e9656305abd36647df7373f45f72cbc9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T12:37:49.515Z"
+      "persisted_at": "2026-12-25T15:59:00.682Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -269636,8 +269636,8 @@
       "slug": "llphant-llphant",
       "platform": "github",
       "source_url": "https://github.com/LLPhant/LLPhant",
-      "source_version": "9f03e7de",
-      "content_hash": "fdd7ee4c15a8c0a881e5af29002fcf05d3b843856249c79988eec45b2874c367",
+      "source_version": "a9f21806",
+      "content_hash": "4ffab0e429c8d73f7dfcd8a6fcb73a5e670a0e9c102c53d1c70682ffeb16e496",
       "dossier_path": "07_PROJECT_LEARNING/llphant-llphant-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/llphant-llphant-learnings.md",
       "promoted_rules": [
@@ -269650,6 +269650,11 @@
           "number": 9472,
           "title": "answer every tool call of a turn when a tool returns nothing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15936,
+          "title": "RedisVectorStoreTest.php",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269657,7 +269662,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-20T00:06:43.448Z",
+      "verified_at": "2026-12-25T15:57:54.204Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269699,10 +269704,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-llphant-llphant-architecture-intelligence-llphant-llphant-core-invariants.md",
       "title": "Architecture Intelligence: LLPhant/LLPhant Core Invariants",
       "repository": "LLPhant/LLPhant",
-      "source_version": "9f03e7de",
-      "content_hash": "da1abbe738b1fb509f165738dc9517981ea52ba8642ab836750ae3a50a5da3d5",
+      "source_version": "a9f21806",
+      "content_hash": "090f456cc041631772a01bbc04f42d3414780c84a88d2ae2ebd81fa3c55f11dc",
       "domain_letter": "G",
-      "persisted_at": "2026-11-20T00:06:44.131Z"
+      "persisted_at": "2026-12-25T15:57:55.766Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant",
@@ -269711,10 +269716,10 @@
       "relative_path": "08_VERIFICATION/llphant-llphant-verification-protocol-empirical-defect-shield-for-llphant-llphan.md",
       "title": "Verification Protocol: Empirical Defect Shield for LLPhant/LLPhant",
       "repository": "LLPhant/LLPhant",
-      "source_version": "9f03e7de",
-      "content_hash": "a07ffe081102a1cfad7a3ca6afdf47536073ca0bce5845316ceebf657a543dcd",
+      "source_version": "a9f21806",
+      "content_hash": "cd3c78cc6f461c070da19063e037e377f50365f689ff42dd10ea19167b1d7c37",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T00:06:44.320Z"
+      "persisted_at": "2026-12-25T15:57:56.208Z"
     },
     "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants",
@@ -269724,9 +269729,9 @@
       "title": "Architecture Intelligence: llphant-llphant-learnings Core Invariants",
       "repository": "llphant-llphant-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa47e13f109c51aac303f12ed123a67784d97b9a826caf7763ca1ac449faddf6",
+      "content_hash": "87a683598e5805502a40ae97c9067baa74bcd0e37b06c1f5077867e9bfe78b12",
       "domain_letter": "G",
-      "persisted_at": "2026-11-15T18:47:50.397Z"
+      "persisted_at": "2026-12-25T15:58:57.356Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant-learnings",
@@ -269736,9 +269741,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for llphant-llphant-learnings",
       "repository": "llphant-llphant-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f2d0a8f5058e143806f9445b007eac07d32746b71fd21317daed66c0be97cac",
+      "content_hash": "32ab8f24f80fc41b440b666948666d03a9e22dec93734aaf660a0b1e1bc596be",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T18:47:50.547Z"
+      "persisted_at": "2026-12-25T15:58:57.794Z"
     },
     "learn-huggingface-diffuspace-clover-35b-a3b-preview": {
       "learning_id": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
@@ -275389,9 +275394,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5068583de0df80efcfac5b52e47312ba71381fdc76b9d449bd1436df88bd3dfd",
+      "content_hash": "891d6dab8fcea1ce2791c91e63e9d0bfc0b003e8acd2a1caefbb9073d7e3ef20",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T15:05:20.418Z"
+      "persisted_at": "2026-12-25T15:59:03.403Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -572957,13 +572962,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-H086-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-E31Z-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d43a92c12b7df3672b73051e33f1428e6f8ddab87a682b90fc9aa8826af5562",
+      "content_hash": "9e444f46617e2e2531970b3ee5d5d8abd01286d6d0317508025af67793dd01e4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T15:05:19.975Z"
+      "persisted_at": "2026-12-25T15:59:02.904Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -576770,6 +576775,44 @@
       "content_hash": "4b1d5b2a7dc79f1fbe02a81afe093e5c71d125158eed85be02517bd14bc08406",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T15:29:17.015Z"
+    },
+    "rule-15936": {
+      "learning_id": "rule-15936",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15936,
+      "title": "RedisVectorStoreTest.php",
+      "source_url": "https://github.com/LLPhant/LLPhant",
+      "source_version": "a9f21806",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T15:57:54.204Z"
+    },
+    "candidate_directive-redisvectorstoretest-php": {
+      "item_id": "candidate_directive-redisvectorstoretest-php",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DYFO-redisvectorstoretest-php.md",
+      "title": "RedisVectorStoreTest.php",
+      "repository": "llphant-llphant-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d0493cf6f972908c18c9e395724aac9cd57c7d2e87eddefe38cfe41c118d76cf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T15:58:56.917Z"
+    },
+    "candidate_directive-nuc-259-do-while-and-repeat-while-loops": {
+      "item_id": "candidate_directive-nuc-259-do-while-and-repeat-while-loops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E0YQ-nuc-259-do-while-and-repeat-while-loops.md",
+      "title": "NUC 259 Do-While and Repeat-While Loops",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "237ed30e41e656444d3c15d369ca6173531fff039a7f59be6ba76866af14308f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T15:59:00.194Z"
     }
   },
   "ai-builder-brain": {

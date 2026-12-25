@@ -21878,3 +21878,5 @@ Every entry in this ledger must capture:
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `17e106ff` | Multi-dimensional audit evidence | 2026-12-25T15:28:51.888Z |
 | `learn-github-maziyarpanahi-openmed` | `https://github.com/maziyarpanahi/openmed` | `47ed5573` | Multi-dimensional audit evidence | 2026-12-25T15:28:56.282Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d5c873ef` | Multi-dimensional audit evidence | 2026-12-25T15:29:06.252Z |
+| `learn-github-llphant-llphant` | `https://github.com/LLPhant/LLPhant` | `a9f21806` | Multi-dimensional audit evidence | 2026-12-25T15:57:54.788Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `64fa56a9` | Multi-dimensional audit evidence | 2026-12-25T15:58:51.586Z |

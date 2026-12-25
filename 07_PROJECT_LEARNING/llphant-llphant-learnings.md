@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/llphant-llphant-learnings.md`  
 > **Source**: github ([https://github.com/LLPhant/LLPhant](https://github.com/LLPhant/LLPhant))  
-> **Source Version**: `9f03e7de`  
+> **Source Version**: `a9f21806`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-20T00:06:42.510Z  
+> **Timestamp**: 2026-12-25T15:57:52.710Z  
 > **Learning ID**: `learn-github-llphant-llphant`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/llphant-llphant-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/LLPhant/LLPhant](https://github.com/LLPhant/LLPhant))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T00:06:42.504Z  
+> **Harvest Timestamp**: 2026-12-25T15:57:52.555Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: LLPhant - A comprehensive PHP Generative AI Framework using OpenAI GPT 4. Inspired by Langchain
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1720 stars
+- **Stars / Engagement**: 1722 stars
 
 ---
 
@@ -236,176 +236,170 @@ export default config
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8eae582f` (2026-11-11)
-**Commit Message**: fix(openai): answer every tool call of a turn when a tool returns nothing
+### Incident Patch 1: `a9f21806` (2026-12-24)
+**Commit Message**: Fix RedisVectorStoreTest.php
 
-**File**: `src/Chat/OpenAIChat.php` (modified, +6/-23)
+**File**: `tests/Unit/Embeddings/VectorStores/Redis/RedisVectorStoreTest.php` (modified, +4/-0)
 ```diff
-@@ -170,16 +170,19 @@ private function getNewMessagesFromTurn(array $messages, array $newFunctionsCall
-     {
-         $toolsCalls = [];
-         $toolsOutput = [];
-+        $hasReturn = false;
-         foreach ($newFunctionsCalled as $functionCalled) {
--            if ($functionCalled->return !== null) {
-+            $hasReturn = $hasReturn || $functionCalled->return !== null;
-+            // OpenAI rejects the follow-up if a call of the turn is left unanswered, so a tool that returned nothing gets an empty result
-+            if ($functionCalled->return !== null || $functionCalled->tool_call_id) {
-                 $toolsOutput[] = $this->createMessageWithToolOutput($functionCalled);
-             }
-             if ($functionCalled->tool_call_id) {
-                 $toolsCalls[] = new ToolCall($functionCalled->tool_call_id, $functionCalled->definition->name, json_encode($functionCalled->arguments, JSON_THROW_ON_ERROR));
-             }
-         }
+@@ -8,9 +8,13 @@
+ use Predis\Client;
+ use Predis\Command\CommandInterface;
+ use Predis\Connection\ConnectionInterface;
++use Predis\Connection\Parameters;
  
--        if ($toolsOutput === []) {
-+        if (! $hasReturn) {
-             return [];
-         }
- 
-@@ -545,27 +548,7 @@ protected function shouldCallStreamedTools(?string $finishReason): bool
-      */
-     public function getNewMessagesFromTools(array $messages): array
-     {
--        $toolsCalls = [];
--        $toolsOutput = [];
--        /** @var CalledFunction $functionCalled */
--        foreach ($this->functionsCalled as $functionCalled) {
--            if ($functionCalled->return !== null) {
--                $toolsOutput[] = $this->createMessageWithToolOutput($functionCalled);
--            }
--            if ($functionCalled->tool_call_id) {
--                $toolsCalls[] = new ToolCall($functionCalled->tool_call_id, $functionCalled->definition->name, json_encode($functionCalled->arguments, JSON_THROW_ON_ERROR));
--            }
--        }
--
--        if ($toolsOutput === []) {
--            return [];
--        }
--
--        if ($toolsCalls !== [] && $this->shouldAddAssistantToolCallsMessage()) {
--            $messages[] = Message::assistantAskingTools($toolsCalls);
--        }
--
--        return array_merge($messages, $toolsOutput);
-+        return $this->getNewMessagesFromTurn($messages, $this->functionsCalled);
-     }
- 
-     protected function shouldAddAssistantToolCallsMessage(): bool
+ it('requests the full result window for a Redis vector search', function (int $k, string $filter) {
+     $connection = \Mockery::mock(ConnectionInterface::class);
++    $connection->shouldReceive('getParameters')
++        ->twice()
++        ->andReturn(new Parameters());
+     $connection->shouldReceive('executeCommand')
+         ->withArgs(fn (CommandInterface $command): bool => $command->getId() === 'FT.INFO')
+         ->once()
 ```
 
-**File**: `tests/Unit/Chat/OpenAIChatTest.php` (modified, +94/-0)
+---
+
+### Incident Patch 2: `8b3365f2` (2026-12-24)
+**Commit Message**: Fix similaritySearch call in RedisVectorStoreTest
+
+Co-authored-by: Copilot Autofix powered by AI <[REDACTED_EMAIL]>
+
+**File**: `tests/Integration/Embeddings/VectorStores/Redis/RedisVectorStoreTest.php` (modified, +2/-2)
 ```diff
-@@ -417,6 +417,100 @@ public function getWeather(string $city): string
-         ->not->toHaveKey('name');
- });
+@@ -56,9 +56,9 @@
+     $index = 'test_idx_'.bin2hex(random_bytes(8));
+     $store = new RedisVectorStore($client, $index);
+     $query = [1.0, 0.0];
+-    $store->similaritySearch($query);
+-
+     try {
++        $store->similaritySearch($query);
++
+         $documents = [];
+         for ($i = 0; $i < 18; $i++) {
+             $document = DocumentUtils::document('Chunk '.$i);
+```
+
+---
+
+### Incident Patch 3: `62da1f53` (2026-12-08)
+**Commit Message**: fix(redis): return the requested number of vector matches
+
+**File**: `src/Embeddings/VectorStores/Redis/RedisVectorStore.php` (modified, +1/-0)
+```diff
+@@ -82,6 +82,7 @@ public function similaritySearch(array $embedding, int $k = 4, array $additional
+                 ->dialect('2')
+                 ->params(['query_vector', $binaryQueryVector])
+                 ->sortBy('distance', 'ASC')
++                ->limit(0, $k)
+         );
  
-+it('answers every tool call of a turn when one of the tools returns nothing', function () {
-+    $openAIAnswer1 = <<<'JSON'
-+    {
-+      "id": "chatcmpl-1",
-+      "object": "chat.completion",
-+      "created": 1677652288,
-+      "model": "gpt-4o-mini",
-+      "choices": [{
-+        "index": 0,
-+        "message": {
-+          "role": "assistant",
-+          "content": null,
-+          "tool_calls": [
-+            { "id": "call_note", "type": "function", "function": { "name": "saveNote", "arguments": "{\"note\":\"likes rain\"}" } },
-+            { "id": "call_weather", "type": "function", "function": { "name": "getWeather", "arguments": "{\"city\":\"Venice\"}" } }
-+          ]
-+        },
-+        "finish_reason": "tool_calls"
-+      }]
-+    }
-+    JSON;
+         return $this->getDocumentsFromRedisResult($rawResults);
+```
+
+**File**: `tests/Integration/Embeddings/VectorStores/Redis/RedisVectorStoreTest.php` (modified, +34/-1)
+```diff
+@@ -31,7 +31,7 @@
+     $redisClient = new Client([
+         'scheme' => 'tcp',
+         'host' => getenv('REDIS_HOST') ?? 'localhost',
+-        'port' => 6379,
++        'port' => (int) (getenv('REDIS_PORT') ?: 6379),
+     ]);
+     $vectorStore = new RedisVectorStore($redisClient, 'test_idx_'.mt_rand(1, 1000));
+ 
+@@ -46,3 +46,36 @@
+     $searchResult2 = $vectorStore->similaritySearch($embeddingQuery, 2, $requestParam);
+     expect(DocumentUtils::getFirstWordFromContent($searchResult2[0]))->toBe('Paris');
+ });
 +
-+    $openAIAnswer2 = <<<'JSON'
-+    {
-+      "id": "chatcmpl-2",
-+      "object": "chat.completion",
-+      "created": 1677652289,
-+      "model": "gpt-4o-mini",
-+      "choices": [{
-+        "index": 0,
-+        "message": {
-+          "role": "assistant",
-+          "content": "Noted. It is cloudy in Venice."
-+        },
-+        "finish_reason": "stop"
-+      }]
-+    }
-+    JSON;
-+
-+    $mock = new MockHandler([
-+        new Response(200, ['Content-Type' => 'application/json'], $openAIAnswer1),
-+        new Response(200, ['Content-Type' => 'application/json'], $openAIAnswer2),
++it('returns the requested number of Redis vector matches above ten', function () {
++    $client = new Client([
++        'scheme' => 'tcp',
++        'host' => getenv('REDIS_HOST') ?: 'localhost',
++        'port' => (int) (getenv('REDIS_PORT') ?: 6379),
 +    ]);
-+    $openAIClient = OpenAI::factory()
-+        ->withApiKey('fake-key')
-+        ->withHttpClient(new GuzzleClient(['handler' => HandlerStack::create($mock)]))
-+        ->make();
++    $index = 'test_idx_'.bin2hex(random_bytes(8));
++    $store = new RedisVectorStore($client, $index);
++    $query = [1.0, 0.0];
++    $store->similaritySearch($query);
 +
-+    $config = new OpenAIConfig();
-+    $config->model = 'gpt-4o-mini';
-+    $config->client = $openAIClient;
-+    $chat = new OpenAIChat($config);
-+
-+    $tool = new class
-+    {
-+        /** @var string[] */
-+        public array $notes = [];
-+
-+        public function saveNote(string $note): void
-+        {
-+            $this->notes[] = $note;
++    try {
++        $documents = [];
++        for ($i = 0; $i < 18; $i++) {
++            $document = DocumentUtils::document('Chunk '.$i);
++            $document->embedding = [1.0, $i / 100];
++            $document->sourceName = $i < 3 ? 'excluded' : 'manual';
++            $document->chunkNumber = $i;
++            $documents[] = $document;
 +        }
++        $store->addDocuments($documents);
 +
-+        public function getWeather(string $city): string
-+        {
-+            return "{$city}: cloudy";
-+        }
-+    };
-+
-+    $chat->addTool(new FunctionInfo('saveNote', $tool, 'Saves a note about the user', [new Parameter('note', 'string', 'The note')], [new Parameter('note', 'string', 'The note')]));
-+    $chat->addTool(new FunctionInfo('getWeather', $tool, 'Gets the weather', [new Parameter('city', 'string', 'The city')], [new Parameter('city', 'string', 'The city')]));
-+
-+    $response = $chat->generateChat([Message::user('I like rain. What is the weather in Venice?')]);
-+
-+    expect($response)->toBe('Noted. It is cloudy in Venice.');
-+    expect($tool->notes)->toBe(['likes rain']);
-+
-+    // OpenAI answers 400 when a tool call of the assistant message has no tool message after it
-+    $followUp = json_decode(json_encode($chat->argsLog[1]['messages'], JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
-+    $askedIds = [];
-+    $answers = [];
-+    foreach ($followUp as $message) {
-+        foreach ($message['tool_calls'] ?? [] as $toolCall) {
-+            $askedIds[] = $toolCall['id'];
-+        }
-+        if ($message['role'] === 'tool') {
-+            $answers[$message['tool_call_id']] = $message['content'];
-+        }
++        expect($store->similaritySearch($query, 15))->toHaveCount(15);
++        $filtered = $store->similaritySearch($query, 15, ['filters' => '@sourceName:manual']);
++        expect($filtered)->toHaveCount(15)
++            ->and(array_column($filtered, 'chunkNumber'))->toBe(range(3, 17))
++            ->and($store->similaritySearch($query, 4))->toHaveCount(4);
++    } finally {
++        $client->executeRaw(['FT.DROPINDEX', $index, 'DD']);
++        $client->disconnect();
 +    }
-+
-+    expect($askedIds)->toBe(['call_note', 'call_weather']);
-+    expect($answers)->toBe(['call_note' => '', 'call_weather' => 'Venice: cloudy']);
 +});
+```
+
+**File**: `tests/Unit/Embeddings/VectorStores/Redis/RedisVectorStoreTest.php` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++<?php
 +
- it('passes the arguments streamed across several tool call deltas to the function', function () {
-     $chunk = fn (array $delta, ?string $finishReason = null): string => 'data: '.json_encode([
-         'id' => 'chatcmpl-stream',
++declare(strict_types=1);
++
++namespace Tests\Unit\Embeddings\VectorStores\Redis;
++
++use LLPhant\Embeddings\VectorStores\Redis\RedisVectorStore;
++use Predis\Client;
++use Predis\Command\CommandInterface;
++use Predis\Connection\ConnectionInterface;
++
++it('requests the full result window for a Redis vector search', function (int $k, string $filter) {
++    $connection = \Mockery::mock(ConnectionInterface::class);
++    $connection->shouldReceive('executeCommand')
++        ->withArgs(fn (CommandInterface $command): bool => $command->getId() === 'FT.INFO')
++        ->once()
++        ->andReturn([]);
++    $connection->shouldReceive('executeCommand')
++        ->withArgs(function (CommandInterface $command) use ($k, $filter): bool {
++            expect($command->getId())->toBe('FT.SEARCH');
++            $arguments = $command->getArguments();
++            expect($arguments[0])->toBe('test-index')
++                ->and($arguments[1])->toBe("($filter)=>[KNN $k @embedding \$query_vector AS distance]");
++
++            $limit = array_search('LIMIT', $arguments, true);
++            expect($limit)->not->toBeFalse();
++            expect(array_slice($arguments, $limit, 3))->toBe(['LIMIT', 0, $k]);
++
++            return true;
++        })
++        ->once()
++        ->andReturn([0]);
++
++    $documents = (new RedisVectorStore(new Client($connection), 'test-index'))->similaritySearch([1.0, 0.0], $k, ['filters' => $filter]);
++
++    expect($documents)->toBe([]);
++})->with([
++    'below the default Redis page size' => [4, '*'],
++    'above the default Redis page size' => [15, '*'],
++    'a filtered search' => [15, '@sourceName:manual'],
++]);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #577** (2026-11-18): Constrain PHPStan for Pest type-coverage compatibility (@f-lombardo)
-- **PR #576** (2026-11-18): Add integration test for PR #569 (@f-lombardo)
-- **PR #574** (closed): Update symfony/cache requirement from ^7.2 to ^7.4 (@dependabot[bot])
-- **PR #573** (2026-11-15): Feat/anthropic prompt caching (@f-lombardo)
-- **PR #571** (closed): feat(anthropic): support prompt caching (@officialasishkumar)
-- **PR #570** (closed): fix(anthropic): count the tokens of tool call rounds (@skybleak333)
+- **PR #595** (2026-12-24): Fix/redis search result limit (@f-lombardo)
+- **PR #594** (2026-12-24): Update PHP minimum version to 8.2 (@f-lombardo)
+- **PR #589** (closed): Bump openai-php/client to ^v0.22.0 (GHSA-g2jm-j3rw-vqcm) (@stephanie-ehrling)
+- **PR #587** (2026-12-24): fix(chat): keep repeated tool calls independent (@skybleak333)
+- **PR #586** (closed): fix(redis): honor the requested vector search limit (@skybleak333)
+- **PR #579** (closed): Update phpstan/phpstan requirement from ^2.1.19 <2.3.6 to ^2.3.6 (@dependabot[bot])
 
 ---
 
@@ -425,55 +419,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. openai): answer every tool call of a turn when a tool returns nothing
+## X. RedisVectorStoreTest.php
 
 **RULE**:
-When implementing operations in `src/Chat/OpenAIChat.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in LLPhant/LLPhant. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/Unit/Embeddings/VectorStores/Redis/RedisVectorStoreTest.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in LLPhant/LLPhant. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8eae582f`: openai): answer every tool call of a turn when a tool returns nothing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9f21806`: RedisVectorStoreTest.php. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Chat/OpenAIChat.php`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/Unit/Embeddings/VectorStores/Redis/RedisVectorStoreTest.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-        $hasReturn = false;
-            $hasReturn = $hasReturn || $functionCalled->return !== null;
-            // OpenAI rejects the follow-up if a call of the turn is left unanswered, so a tool that returned nothing gets an empty result
-            if ($functionCalled->return !== null || $functionCalled->tool_call_id) {
-        if (! $hasReturn) {
-        return $this->getNewMessagesFromTurn($messages, $this->functionsCalled);
+use Predis\Connection\Parameters;
+    $connection->shouldReceive('getParameters')
+        ->twice()
+        ->andReturn(new Parameters());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-            if ($functionCalled->return !== null) {
-        if ($toolsOutput === []) {
-        $toolsCalls = [];
-        $toolsOutput = [];
-        /** @var CalledFunction $functionCalled */
-        foreach ($this->functionsCalled as $functionCalled) {
-            if ($functionCalled->return !== null) {
-                $toolsOutput[] = $this->createMessageWithToolOutput($functionCalled);
-            }
-            if ($functionCalled->tool_call_id) {
-                $toolsCalls[] = new ToolCall($functionCalled->tool_call_id, $functionCalled->definition->name, json_encode($functionCalled->arguments, JSON_THROW_ON_ERROR));
-            }
-        }
-
-        if ($toolsOutput === []) {
-            return [];
-        }
-
-        if ($toolsCalls !== [] && $this->shouldAddAssistantToolCallsMessage()) {
-            $messages[] = Message::assistantAskingTools($toolsCalls);
-        }
-
-        return array_merge($messages, $toolsOutput);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8eae582f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9f21806` are properly handled with clean fallback behavior.

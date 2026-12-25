@@ -21845,3 +21845,5 @@
 | `CYCLE-20261225-B9NW` | `2026-12-25T15:28:51.884Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15933` | Yes (`5f6b6a7a...`) |
 | `CYCLE-20261225-BD1Y` | `2026-12-25T15:28:56.278Z` | `maziyarpanahi/openmed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15934` | Yes (`a86c9ea6...`) |
 | `CYCLE-20261225-BKQV` | `2026-12-25T15:29:06.247Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15935` | Yes (`c999ea61...`) |
+| `CYCLE-20261225-CMHQ` | `2026-12-25T15:57:54.782Z` | `LLPhant/LLPhant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15936` | Yes (`4ffab0e4...`) |
+| `CYCLE-20261225-DUBG` | `2026-12-25T15:58:51.580Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`078d9954...`) |
