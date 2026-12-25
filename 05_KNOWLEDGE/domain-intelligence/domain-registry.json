@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T20:33:31.745Z",
+  "last_updated": "2026-12-25T20:49:38.823Z",
   "total_records": 4802,
   "domains": {
     "A": {
@@ -11004,8 +11004,8 @@
       "title": "Technical Construction Intelligence: bridgecrewio/checkov Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-technical-construction-intelligence-bridgecrewio-checkov-co.md",
       "repository": "bridgecrewio/checkov",
-      "content_hash": "2d35f82171044b76460d10d9dd887adbc9d368257116b65aceed59abbc740c4b",
-      "created_at": "2026-12-24T12:36:13.609Z"
+      "content_hash": "67a4a806874c743afb429414c6a448b041f63ba5fb3352c5ce1d97d73ea5a085",
+      "created_at": "2026-12-25T20:49:25.143Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
@@ -11082,8 +11082,8 @@
       "title": "Technical Construction Intelligence: bridgecrewio-checkov-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-learnings-technical-construction-intelligence-bridgecrewio-.md",
       "repository": "bridgecrewio-checkov-learnings",
-      "content_hash": "a2560a31162dd3e5cd3ec0f30e529a4d3ac8266c92da9ca52599a45115a1c7c8",
-      "created_at": "2026-12-24T12:38:42.190Z"
+      "content_hash": "c32087ec5323f8ed51eb4af24bb9f3bc393c7a3a4bc196a094462bc9157434c6",
+      "created_at": "2026-12-25T20:49:33.945Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari",
@@ -12168,8 +12168,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "3e21cfe62caea38ce3ca89cd5f3ccea65e3526c73c06beb8c7c6c9c1b3f85b43",
-      "created_at": "2026-12-25T02:20:38.944Z"
+      "content_hash": "563a1f02d997eb8ad19e60593d30da7224151d3e0afce9db78245a14154f8b63",
+      "created_at": "2026-12-25T20:49:28.144Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12246,8 +12246,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "1a2b6bd79f0cfa6375bac7192d551940289ecf08578db296d84042262c403378",
-      "created_at": "2026-12-25T10:30:40.679Z"
+      "content_hash": "b236b5787ec4355d8c7480964edab054206a05f71546c9bd81f1e95e2e87a90f",
+      "created_at": "2026-12-25T20:49:36.208Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -85898,8 +85898,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a8792c6ab8a108f785e7a51ae70341d889aaf757b2df988c4efc5ed19814e98b",
-      "created_at": "2026-12-25T19:33:43.684Z"
+      "content_hash": "e77041bae015e4c1f062d3c8616e5ee47b902517e3976bda5614e5a32147bd76",
+      "created_at": "2026-12-25T20:49:38.823Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

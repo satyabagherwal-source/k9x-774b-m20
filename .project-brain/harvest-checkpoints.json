@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T20:33:20.792Z",
+  "last_updated": "2026-12-25T20:49:27.221Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "a3afac3c782c53fd46b317de8ccc389e17eb7649c18f3570d9bce8941cd0056b",
-      "verified_at": "2026-12-25T10:29:03.506Z",
+      "content_hash": "62162a78da29c090b3f924e4c591400ae431b389e0eda723c1f8ce6a188ac8b1",
+      "verified_at": "2026-12-25T20:49:27.220Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T10:29:03.506Z"
+      "last_updated": "2026-12-25T20:49:27.220Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -7791,14 +7791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bridgecrewio-checkov",
-      "content_hash": "f3555f8bc688783b2f4cd7f0ee3da10325d4a5d8ba582023685e8ab1fb778e7a",
-      "verified_at": "2026-12-24T12:36:11.698Z",
+      "content_hash": "2f3e3f54865608398b4de463754dbd7db29679172ef3dcbb9194ffd755757dea",
+      "verified_at": "2026-12-25T20:49:24.168Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T12:36:11.698Z"
+      "last_updated": "2026-12-25T20:49:24.168Z"
     },
     "apache/zookeeper": {
       "repository": "apache/zookeeper",

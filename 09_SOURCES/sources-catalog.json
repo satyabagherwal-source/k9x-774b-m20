@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "139b2394",
+    "sourceVersion": "46f022e2",
     "license": "NOASSERTION",
-    "contentHash": "a3afac3c782c53fd46b317de8ccc389e17eb7649c18f3570d9bce8941cd0056b",
-    "lastHarvestedAt": "2026-12-25T10:29:03.495Z",
+    "contentHash": "62162a78da29c090b3f924e4c591400ae431b389e0eda723c1f8ce6a188ac8b1",
+    "lastHarvestedAt": "2026-12-25T20:49:27.209Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -5113,10 +5113,10 @@
     "repository": "bridgecrewio/checkov",
     "platform": "github",
     "sourceUrl": "https://github.com/bridgecrewio/checkov",
-    "sourceVersion": "7604c6bc",
+    "sourceVersion": "abaf2cee",
     "license": "Apache-2.0",
-    "contentHash": "f3555f8bc688783b2f4cd7f0ee3da10325d4a5d8ba582023685e8ab1fb778e7a",
-    "lastHarvestedAt": "2026-12-24T12:36:11.686Z",
+    "contentHash": "2f3e3f54865608398b4de463754dbd7db29679172ef3dcbb9194ffd755757dea",
+    "lastHarvestedAt": "2026-12-25T20:49:24.157Z",
     "learningId": "learn-github-bridgecrewio-checkov"
   },
   "apache-zookeeper": {

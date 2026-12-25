@@ -21878,3 +21878,5 @@
 | `CYCLE-20261225-N56Z` | `2026-12-25T20:18:02.123Z` | `mimblewimble/grin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15958` | Yes (`300d05e1...`) |
 | `CYCLE-20261225-6O7N` | `2026-12-25T20:33:13.235Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15959` | Yes (`b52d95f4...`) |
 | `CYCLE-20261225-6U11` | `2026-12-25T20:33:20.773Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15960` | Yes (`dea34afd...`) |
+| `CYCLE-20261225-RHDJ` | `2026-12-25T20:49:24.151Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13897` | Yes (`2f3e3f54...`) |
+| `CYCLE-20261225-RJQB` | `2026-12-25T20:49:27.203Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15961` | Yes (`62162a78...`) |

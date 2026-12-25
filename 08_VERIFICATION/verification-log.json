@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-EQRF",
-    "timestamp": "2026-12-23T15:28:13.563Z",
-    "repository": "RadixArk/DaisyRose-27B",
-    "learningId": "learn-huggingface-radixark-daisyrose-27b",
-    "contentHash": "923962775a8317f31f839d3979156e4044100ff7d7a6064abbc3c1da939f57e2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-EY73",
-    "timestamp": "2026-12-23T15:28:23.199Z",
-    "repository": "react-navigation/react-navigation",
-    "learningId": "learn-github-react-navigation-react-navigation",
-    "contentHash": "04c945d414e58ba4c732fec5bd8d7792f85427d1cc0d00fae05442507c387835",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-UZJZ",
     "timestamp": "2026-12-23T15:40:51.455Z",
     "repository": "zai-org/GLM-5.4",
@@ -7490,6 +7460,36 @@
     "repository": "meshery/meshery",
     "learningId": "learn-github-meshery-meshery",
     "contentHash": "dea34afd980864228dc63995b90e4367508ea3f59eb7741296723bdecfc10950",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-RHDJ",
+    "timestamp": "2026-12-25T20:49:24.151Z",
+    "repository": "bridgecrewio/checkov",
+    "learningId": "learn-github-bridgecrewio-checkov",
+    "contentHash": "2f3e3f54865608398b4de463754dbd7db29679172ef3dcbb9194ffd755757dea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-RJQB",
+    "timestamp": "2026-12-25T20:49:27.203Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "62162a78da29c090b3f924e4c591400ae431b389e0eda723c1f8ce6a188ac8b1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

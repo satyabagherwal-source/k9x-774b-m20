@@ -21911,3 +21911,5 @@ Every entry in this ledger must capture:
 | `learn-github-mimblewimble-grin` | `https://github.com/mimblewimble/grin` | `f3cb6f80` | Multi-dimensional audit evidence | 2026-12-25T20:18:02.129Z |
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `be4e7234` | Multi-dimensional audit evidence | 2026-12-25T20:33:13.241Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `3d527731` | Multi-dimensional audit evidence | 2026-12-25T20:33:20.779Z |
+| `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `abaf2cee` | Multi-dimensional audit evidence | 2026-12-25T20:49:24.157Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `46f022e2` | Multi-dimensional audit evidence | 2026-12-25T20:49:27.209Z |
