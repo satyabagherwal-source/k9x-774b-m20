@@ -21928,3 +21928,4 @@ Every entry in this ledger must capture:
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `97817fca` | Multi-dimensional audit evidence | 2026-12-25T22:31:43.747Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `e361c0fc` | Multi-dimensional audit evidence | 2026-12-25T22:45:04.994Z |
 | `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `f224fcc3` | Multi-dimensional audit evidence | 2026-12-25T22:45:13.074Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `76c9b50f` | Multi-dimensional audit evidence | 2026-12-25T22:57:12.568Z |

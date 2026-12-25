@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T22:45:16.949Z",
-    "lastVerified": "2026-12-25T22:45:16.949Z",
+    "lastChecked": "2026-12-25T22:57:16.931Z",
+    "lastVerified": "2026-12-25T22:57:16.931Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -292,12 +292,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T22:06:14.518Z",
-    "lastVerified": "2026-12-25T22:06:14.518Z",
+    "lastChecked": "2026-12-25T22:57:10.754Z",
+    "lastVerified": "2026-12-25T22:57:10.754Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "f8975ae211f28bb30289aa26bcadf22a91ee2df693d631f7b55c47303edb74d9",
+    "contentHash": "bb24f881b5b54436ac87f5bc210808d29267d8da21798891e00ac97a9fe146b0",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1798,8 +1798,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-25T14:06:42.015Z",
-    "lastVerified": "2026-12-25T14:06:42.015Z",
+    "lastChecked": "2026-12-25T22:57:02.525Z",
+    "lastVerified": "2026-12-25T22:57:02.525Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -2337,9 +2337,9 @@
   "zeronsh-zeron": {
     "name": "zeron",
     "officialUrl": "https://github.com/zeronsh/zeron",
-    "lastChecked": "2026-12-23T23:57:39.332Z",
+    "lastChecked": "2026-12-25T22:56:52.531Z",
     "revisionIdentifier": "1b961e63",
-    "lastVerified": "2026-12-23T23:57:39.332Z"
+    "lastVerified": "2026-12-25T22:56:52.531Z"
   },
   "hf-inclusionai-ming-image-0.1-design": {
     "name": "inclusionAI/Ming-Image-0.1-Design",
@@ -4941,9 +4941,9 @@
   "etcd-io-etcd": {
     "name": "etcd",
     "officialUrl": "https://github.com/etcd-io/etcd",
-    "lastChecked": "2026-12-24T12:09:09.059Z",
+    "lastChecked": "2026-12-25T22:57:04.993Z",
     "revisionIdentifier": "f85a0b35",
-    "lastVerified": "2026-12-24T12:09:09.059Z"
+    "lastVerified": "2026-12-25T22:57:04.993Z"
   },
   "tokio-rs-console": {
     "name": "console",
@@ -5535,9 +5535,9 @@
   "checkmarx-kics": {
     "name": "kics",
     "officialUrl": "https://github.com/Checkmarx/kics",
-    "lastChecked": "2026-12-24T15:30:37.104Z",
+    "lastChecked": "2026-12-25T22:56:59.977Z",
     "revisionIdentifier": "535abc54",
-    "lastVerified": "2026-12-24T15:30:37.104Z"
+    "lastVerified": "2026-12-25T22:56:59.977Z"
   },
   "pingcap-talent-plan": {
     "name": "talent-plan",
@@ -9770,5 +9770,19 @@
     "lastChecked": "2026-12-25T22:45:04.609Z",
     "revisionIdentifier": "fb166e0b",
     "lastVerified": "2026-12-25T22:45:04.609Z"
+  },
+  "aliarifsoydas-sitemap-checker": {
+    "name": "sitemap-checker",
+    "officialUrl": "https://github.com/aliarifsoydas/sitemap-checker",
+    "lastChecked": "2026-12-25T22:56:55.006Z",
+    "revisionIdentifier": "8eef8767",
+    "lastVerified": "2026-12-25T22:56:55.006Z"
+  },
+  "android-kotlin-multiplatform-samples": {
+    "name": "kotlin-multiplatform-samples",
+    "officialUrl": "https://github.com/android/kotlin-multiplatform-samples",
+    "lastChecked": "2026-12-25T22:56:57.489Z",
+    "revisionIdentifier": "6c1890ea",
+    "lastVerified": "2026-12-25T22:56:57.489Z"
   }
 }

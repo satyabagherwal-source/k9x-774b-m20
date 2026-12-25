@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T22:45:13.081Z",
-  "total_cycles_completed": 20542,
-  "total_learnings_persisted": 20542,
-  "total_rules_promoted": 17273,
+  "last_updated": "2026-12-25T22:57:12.573Z",
+  "total_cycles_completed": 20543,
+  "total_learnings_persisted": 20543,
+  "total_rules_promoted": 17274,
   "history": [
-    {
-      "timestamp": "2026-12-24T21:56:38.266Z",
-      "repository": "domcyrus/rustnet",
-      "learningId": "learn-github-domcyrus-rustnet",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T21:56:51.273Z",
       "repository": "volcengine/OpenViking",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-25T22:45:13.081Z",
       "repository": "octodns/octodns",
       "learningId": "learn-github-octodns-octodns",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T22:57:12.573Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

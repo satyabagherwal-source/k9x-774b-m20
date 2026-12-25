@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T22:31:48.134Z",
+  "updated_at": "2026-12-25T22:57:18.482Z",
   "stats": {
-    "total_discovered": 22848,
-    "approved_pending_harvest": 21728,
+    "total_discovered": 22849,
+    "approved_pending_harvest": 21729,
     "harvested_count": 0,
     "rejected_count": 1120,
     "category_distribution": {
@@ -15,7 +15,7 @@
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 182,
       "LEGAL_AND_REGULATORY": 6,
-      "RESEARCH_AND_ACADEMIA": 17
+      "RESEARCH_AND_ACADEMIA": 18
     }
   },
   "sources": {
@@ -494848,6 +494848,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
         "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-9E5FEE1E3C60": {
+      "id": "SRC-9E5FEE1E3C60",
+      "url": "https://arxiv.org/abs/2610.35868",
+      "title": "https://arxiv.org/abs/2610.35868",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "RESEARCH_AND_ACADEMIA",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.95,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T22:57:18.482Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
+        "fileName": "nucleoidai-nucleoid-learnings.md"
       }
     }
   }

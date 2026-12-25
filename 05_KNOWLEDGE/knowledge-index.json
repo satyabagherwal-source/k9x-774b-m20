@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T22:45:22.713Z",
+  "last_updated": "2026-12-25T22:57:24.607Z",
   "total_verified_learnings": 9415,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41065,
+  "total_items": 41067,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "778ac0072ecebbd6c4605e25b587961ad392f135919316bd2ff518108adc37a5",
+      "content_hash": "b231649424e3e06cb32b025bae7aa0004e46da2adbf547b8d8663106fc33ad4f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:45:22.443Z"
+      "persisted_at": "2026-12-25T22:57:22.201Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ece696d6004db596456840fa6024ede91fbcf45de857e5b368e27840fb71159",
+      "content_hash": "df2b9260409fa6ba4cce1d3e988c94d09e1e3bb5ae4e7003e0fd527f326ac6c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:45:22.713Z"
+      "persisted_at": "2026-12-25T22:57:22.521Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -239497,8 +239497,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "57f23e48",
-      "content_hash": "f8975ae211f28bb30289aa26bcadf22a91ee2df693d631f7b55c47303edb74d9",
+      "source_version": "76c9b50f",
+      "content_hash": "bb24f881b5b54436ac87f5bc210808d29267d8da21798891e00ac97a9fe146b0",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240476,6 +240476,11 @@
           "number": 15966,
           "title": "Draft NUC 267 Input Frontiers of Reasoning Selections",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15970,
+          "title": "Add decision-search, a package that retrieves with decision models",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240483,7 +240488,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T22:06:16.070Z",
+      "verified_at": "2026-12-25T22:57:12.117Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240537,10 +240542,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "57f23e48",
-      "content_hash": "65025a07c626ada73594bd3edf2fc90adf73d0e7734df19ea06a6bdcffeeeb8e",
+      "source_version": "76c9b50f",
+      "content_hash": "8bd2ea1303ca2d7efb6bb15d02f219416c1555cfd0ff18fe1af9a88a48f759fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:06:17.898Z"
+      "persisted_at": "2026-12-25T22:57:14.059Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242220,9 +242225,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "deadba029b47c9f38f07eec95e3407d632bc0d83c59a9e04aac7b74c3cd575a4",
+      "content_hash": "ae5b12765573be05cffbf8e79eef3c79b490ac10e76520fe7d2d114a3ce1a5c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:06:23.601Z"
+      "persisted_at": "2026-12-25T22:57:20.067Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242801,10 +242806,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "57f23e48",
-      "content_hash": "6dee8e02716c337bf5303f110cbf0ac70fc3feb3f026d05b70325d9936641c6d",
+      "source_version": "76c9b50f",
+      "content_hash": "319e479dd2584c9546382abe3fc502e9beea4f11286ce40dac935239249c8e66",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T22:06:17.296Z"
+      "persisted_at": "2026-12-25T22:57:13.340Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242826,9 +242831,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3c1ecafd3358e2470a0badb69432c60c4c8813bd7ea7a7fe9c46166c5927688",
+      "content_hash": "cec8b64ec013daaef154b432901594db46bc8f3e14dc39596bdeb2a72014f71b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T22:06:23.008Z"
+      "persisted_at": "2026-12-25T22:57:19.348Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -275514,9 +275519,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "03e580b3b4ac207ff554d4e9d1a776dcddb0418c046256f1e23176d9f3472ab4",
+      "content_hash": "d0d14663cb2c91dc211db56eb65c719633357adc3da3bf180b694c085597070f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:45:22.133Z"
+      "persisted_at": "2026-12-25T22:57:21.839Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -375668,10 +375673,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "57f23e48",
-      "content_hash": "f9569df805f22a119a40aa8f37c807314555167543ac0e613701c04b9b7716d2",
+      "source_version": "76c9b50f",
+      "content_hash": "fd168b6179ffa5abf1d214bf73f94f9dbeb713d7c82049dd996635cf0b4e3258",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T22:06:17.621Z"
+      "persisted_at": "2026-12-25T22:57:13.706Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -546047,9 +546052,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "9cdaf3fb6ce4271dc798675a2430138b558d13cd7d79ff7f885012990f3062ef",
+      "content_hash": "6c34c282550e1fad43045d4304388eb1b977042d9e662a0ed0656804dc9e5f44",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T22:06:23.323Z"
+      "persisted_at": "2026-12-25T22:57:19.734Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -546169,13 +546174,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IKTK-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C33A-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "fca0bcf9d2b2b594e791e6171c9cc052590cb7bbdc59eeffb5ce2f6fa6f77d30",
+      "content_hash": "0c021133cad5dfab766d586a9773bd6a14bafa1068f56b7b5063fdbe574ca4e5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T22:06:27.561Z"
+      "persisted_at": "2026-12-25T22:57:23.878Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -546185,9 +546190,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e70e678aa1e2c895fc7b812c0acbb1ae393fb015da4e852fa5de331548df600c",
+      "content_hash": "9aaaf5454c9610a9f1f7e6b0d4a43da5f728ed51f3d4deaa4eff9227ea2e01da",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T22:06:27.921Z"
+      "persisted_at": "2026-12-25T22:57:24.279Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -546197,9 +546202,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "49c9bae9b0334565bcf83418fbc90b4401f40ea0ce2be1476ac0c2db2ecefe6a",
+      "content_hash": "a85d78b2cd764fd576de51cfa2c2eab31eea6f1944d81a2e9a21a6097516aa59",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T22:06:28.236Z"
+      "persisted_at": "2026-12-25T22:57:24.607Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -573102,13 +573107,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WLWI-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C17X-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a42efab8627fd0640837d38cdd4f3c11c58ba61bd496a7bbd97cf587b97bfb3f",
+      "content_hash": "7c7ca11c7d5c75a0ba4f6d6a52f2cc3619ef8f251c18d226b7615f5359094749",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T22:45:21.763Z"
+      "persisted_at": "2026-12-25T22:57:21.454Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -578377,6 +578382,32 @@
       "content_hash": "77e1181459087589539c302d45a318abfcc48562482d5df71003007c5fae83ad",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T22:45:17.967Z"
+    },
+    "rule-15970": {
+      "learning_id": "rule-15970",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15970,
+      "title": "Add decision-search, a package that retrieves with decision models",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "76c9b50f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T22:57:12.117Z"
+    },
+    "candidate_directive-add-decision-search-a-package-that-retrieves-with-decision-models": {
+      "item_id": "candidate_directive-add-decision-search-a-package-that-retrieves-with-decision-models",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BZB0-add-decision-search-a-package-that-retrieves-with-decision-models.md",
+      "title": "Add decision-search, a package that retrieves with decision models",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aba66a4a9fcbe082c122804c771789e2d03e5d3db765893cf552ae13c84f0928",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T22:57:18.975Z"
     }
   },
   "ai-builder-brain": {

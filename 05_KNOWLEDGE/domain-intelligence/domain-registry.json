@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T22:45:22.133Z",
+  "last_updated": "2026-12-25T22:57:24.279Z",
   "total_records": 4808,
   "domains": {
     "A": {
@@ -18571,8 +18571,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "6dee8e02716c337bf5303f110cbf0ac70fc3feb3f026d05b70325d9936641c6d",
-      "created_at": "2026-12-25T22:06:17.296Z"
+      "content_hash": "319e479dd2584c9546382abe3fc502e9beea4f11286ce40dac935239249c8e66",
+      "created_at": "2026-12-25T22:57:13.340Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18631,8 +18631,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "d3c1ecafd3358e2470a0badb69432c60c4c8813bd7ea7a7fe9c46166c5927688",
-      "created_at": "2026-12-25T22:06:23.008Z"
+      "content_hash": "cec8b64ec013daaef154b432901594db46bc8f3e14dc39596bdeb2a72014f71b",
+      "created_at": "2026-12-25T22:57:19.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -25979,8 +25979,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "03e580b3b4ac207ff554d4e9d1a776dcddb0418c046256f1e23176d9f3472ab4",
-      "created_at": "2026-12-25T22:45:22.133Z"
+      "content_hash": "d0d14663cb2c91dc211db56eb65c719633357adc3da3bf180b694c085597070f",
+      "created_at": "2026-12-25T22:57:21.839Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -81215,8 +81215,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "e70e678aa1e2c895fc7b812c0acbb1ae393fb015da4e852fa5de331548df600c",
-      "created_at": "2026-12-25T22:06:27.921Z"
+      "content_hash": "9aaaf5454c9610a9f1f7e6b0d4a43da5f728ed51f3d4deaa4eff9227ea2e01da",
+      "created_at": "2026-12-25T22:57:24.279Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

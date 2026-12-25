@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-0BY1",
-    "timestamp": "2026-12-23T17:08:59.641Z",
-    "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
-    "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-    "contentHash": "53102727514c3b77b179fef8f68bb9fdd94474828ce0388b69e37c4af84efb81",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-0IMF",
     "timestamp": "2026-12-23T17:09:08.295Z",
     "repository": "appwrite/appwrite",
@@ -7490,6 +7475,21 @@
     "repository": "octodns/octodns",
     "learningId": "learn-github-octodns-octodns",
     "contentHash": "1a9ca570a67acfee7219e22dc40bbb45991050b9637ae96361f78ae2b96f17ee",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-BUCZ",
+    "timestamp": "2026-12-25T22:57:12.563Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "bb24f881b5b54436ac87f5bc210808d29267d8da21798891e00ac97a9fe146b0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
