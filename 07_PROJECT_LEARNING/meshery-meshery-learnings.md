@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `b6f8125d`  
+> **Source Version**: `3d527731`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T12:09:12.163Z  
+> **Timestamp**: 2026-12-25T20:33:18.697Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T12:09:12.159Z  
+> **Harvest Timestamp**: 2026-12-25T20:33:18.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12654 stars
+- **Stars / Engagement**: 12676 stars
 
 ---
 
@@ -804,11 +804,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26718** (2026-12-24): **[mesheryctl] Space the parts of the server-not-running errors**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #26711  Fixes #26711  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## What Changed  - `ErrMesheryServerNotRunning` now starts every cause and remedy part after the first with a space. MeshKit joins the parts with "." and no space, so the output used to read `unreachable.Docker or Kubernetes...` and now reads `unreachable. Docker or Kubernetes...`. - `ErrMesheryCheckRunningStatus` no longer ends each part with ". ", which gave doubled periods (`context. .Meshery`). Its parts now follow the same leading-space style. A comment on both functions explains why the spaces are there. - Added `TestServerNotRunningErrorsAreSpaced` in `mesheryctl/pkg/utils/error_test.go`. It checks the exact `errors.GetCause` and `errors.GetRemedy` output of both errors.  ✅ Low: The branch changes error message text for two errors so the parts are spaced correctly, adds a test of the joined output, and adds a comment. I checked the comment against MeshKit v1.0.33, where GetCause and GetRemedy call strings.Join(parts, "."), and it is accurate.  ## Testing  - `go test --short -count=1 ./pkg/utils/` passes. The new `TestServerNotRunningErrorsAreSpaced` checks the cause and remediation text of both errors; it fails on all four assertions without the change. - Ran `mesheryctl system login` with a context pointing at a port where nothing listens, with CLIs built from master and from this c
+- **Issue #26917** (2026-12-25): **fix(server): handle ignored errors in RemoteProvider.GetConnections**
+  *Symptoms*: Fixes #26913  RemoteProvider.GetConnections ignored errors from url.Parse, http.NewRequest and io.ReadAll. These are now returned as MeshKit errors. Non-200 responses are still reported with their status code.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Connection retrieval now reports URL, request-construction, and response-body read errors instead of silently ignoring them.   * Non-successful responses continue to report the HTTP status and response details.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #26716** (2026-12-24): **[mesheryctl] Keep the cause apart in the filter delete error**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #26708  Fixes #26708  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## What Changed  - `ErrDeleteFilter` in `mesheryctl/internal/cli/root/filter/error.go` now adds the underlying error to the first long-description part as `failed to delete filter <name>: <cause>`. It used to pass the cause as a separate part, and because MeshKit joins parts with `.` and no space, users saw text like `failed to delete filter X.Response Status Code 500`. - Added `TestErrDeleteFilterSeparatesCause` to `delete_test.go`. It checks that the long description reads `failed to delete filter RolloutAndIstio: Response Status Code 500`.  ✅ Low: The change is a small edit to how one error message is built. It does what the intent asks: the Sprintf part stays in errors.New, and ": "+err.Error() is added to LongDescription[0]. Its only caller (delete.go:85) always passes a non-nil error, and the new test checks the exact text the issue asks for.  ## Testing  - `go test --short -count=1 ./internal/cli/root/filter/` passes. The new `TestErrDeleteFilterSeparatesCause` checks the description reads "failed to delete filter RolloutAndIstio: <cause>"; it fails without the change. - Ran `mesheryctl filter delete RolloutAndIstio` against a local stub that lists the filter and answers the DELETE with a 500. The error now reads "failed to delete filter RolloutAndIstio: database is locked".  Updates
+- **Issue #26914** (2026-12-25): **fix(server): handle errors in GetConnections request creation and body reading**
+  *Symptoms*: Fixes #26913 ## What Changed  - Added error handling when creating the HTTP request in `GetConnections`. - Added error handling when reading the response body in `GetConnections`, distinguishing between HTTP OK and error status codes. - Added unit tests covering error scenarios for `GetConnections` request creation, body reading, and JSON parsing.  ✅ Low: The change is a well-bounded bug fix that improves error handling and robustness in GetConnections along with thorough test coverage.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"ca229413ee33a6f5f2df97874310c87c5080aa3d","steps":[{"step":"intent","status":"skipped"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live_validation":{"verdict":"go","live":3,"total":3}} -->  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Connection retrieval now reports failures to construct a request instead of silently continuing.   * Response body read failures now return an error for both successful and unsuccessful server responses. Errors for unsuccessful responses include t
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -825,222 +825,795 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6f8125d` (2026-12-24)
-**Commit Message**: Merge pull request #26713 from tanishgodbole/fix/mesheryctl-perf-unmarshal-error-text
+### Incident Patch 1: `29a0adcf` (2026-12-25)
+**Commit Message**: fix(server): return 400 Bad Request for malformed client patternFile
 
-[mesheryctl] Keep the cause apart in the perf unmarshal error
+Return http.StatusBadRequest instead of http.StatusInternalServerError in PatternFileHandler when client-supplied patternFile fails IsDesignInAlpha2Format parsing, while preserving the structured MeshKit JSON error response via writeMeshkitError. Add TestPatternFileHandler_RejectsMalformedPatternFile regression test.
 
-**File**: `mesheryctl/internal/cli/root/perf/error.go` (modified, +7/-3)
+Signed-off-by: zeroCache05 <[REDACTED_EMAIL]>
+
+**File**: `server/handlers/design_engine_handler.go` (modified, +1/-1)
 ```diff
-@@ -73,11 +73,15 @@ func ErrFailMarshal(err error) error {
- }
+@@ -110,7 +110,7 @@ func (h *Handler) PatternFileHandler(
+ 		event := events.NewEvent().ActedUpon(payload.PatternID).FromSystem(*h.SystemID).FromOwner(userID).WithCategory("pattern").WithAction("view").WithDescription("Failed to parse design").WithMetadata(patternErrorEventMetadata(r, payload.PatternID, "", "", err)).Build()
+ 		h.persistAndPublish(provider, token, userID, event)
+ 		h.log.Error(err)
+-		writeMeshkitError(rw, err, http.StatusInternalServerError)
++		writeMeshkitError(rw, err, http.StatusBadRequest)
+ 		return
+ 	}
  
- func ErrFailUnmarshal(err error) error {
--	return errors.New(ErrFailUnmarshalCode, errors.Alert,
-+	e := errors.New(ErrFailUnmarshalCode, errors.Alert,
- 		[]string{"Error unmarshalling response"},
--		[]string{"Failed to unmarshal response body", err.Error()},
-+		[]string{"Failed to unmarshal response body"},
- 		[]string{"The JSON format from the response body is not valid."},
--		[]string{"Ensure a valid JSON is provided for processing.", formatErrorWithReference()})
-+		[]string{"Ensure a valid JSON is provided for processing", formatErrorWithReference()})
-+	// MeshKit joins parts with "." and no space, so the cause goes into the
-+	// first part.
-+	e.LongDescription[0] += ": " + err.Error()
-+	return e
- }
- 
- func ErrNoProfileFound() error {
 ```
 
-**File**: `mesheryctl/internal/cli/root/perf/error_test.go` (modified, +11/-0)
+**File**: `server/handlers/design_engine_handler_test.go` (modified, +62/-0)
 ```diff
-@@ -13,3 +13,14 @@ func TestErrPerformanceProfileResultSeparatesCause(t *testing.T) {
- 
- 	assert.Equal(t, "Unable to display performance Profile: profile not found", errors.GetLDescription(err))
+@@ -1022,3 +1022,65 @@ func TestExtractWaitTimeout(t *testing.T) {
+ 		})
+ 	}
  }
 +
-+func TestErrFailUnmarshalSeparatesCause(t *testing.T) {
-+	prevCmdUsed := cmdUsed
-+	cmdUsed = "profile"
-+	t.Cleanup(func() { cmdUsed = prevCmdUsed })
++// TestPatternFileHandler_RejectsMalformedPatternFile verifies that malformed
++// client-supplied patternFile content returns HTTP 400 with the structured
++// MeshKit error envelope rather than HTTP 500.
++func TestPatternFileHandler_RejectsMalformedPatternFile(t *testing.T) {
++	log, err := logger.New("design-engine-malformed-test", logger.Options{})
++	if err != nil {
++		t.Fatalf("failed to build a logger: %v", err)
++	}
 +
-+	err := ErrFailUnmarshal(fmt.Errorf("invalid character 'o' in literal null (expecting 'u')"))
++	systemID := uuid.Must(uuid.NewV4())
++	h := &Handler{
++		log:      log,
++		SystemID: &systemID,
++	}
 +
-+	assert.Equal(t, "Failed to unmarshal response body: invalid character 'o' in literal null (expecting 'u')", errors.GetLDescription(err))
-+	assert.Equal(t, "Ensure a valid JSON is provided for processing.\nSee https://docs.meshery.io/reference/mesheryctl/perf/profile for usage details\n", errors.GetRemedy(err))
++	body, err := json.Marshal(models.MesheryPatternFileDeployPayload{
++		PatternFile: "invalid: [",
++	})
++	if err != nil {
++		t.Fatalf("failed to encode payload: %v", err)
++	}
++
++	req := httptest.NewRequest(http.MethodPost, "/api/pattern/deploy", bytes.NewReader(body))
++	req = req.WithContext(context.WithValue(req.Context(), models.TokenCtxKey, "test-token"))
++	rw := httptest.NewRecorder()
++
++	h.PatternFileHandler(rw, req, &models.Preference{}, &models.User{ID: uuid.Must(uuid.NewV4())}, nil)
++
++	if rw.Code != http.StatusBadRequest {
++		t.Fatalf("status = %d, want %d; body: %s", rw.Code, http.StatusBadRequest, rw.Body.String())
++	}
++
++	if ct := rw.Header().Get("Content-Type"); !strings.HasPrefix(ct, "application/json") {
++		t.Errorf("Content-Type = %q, want application/json", ct)
++	}
++
++	var resp struct {
++		Error                string   `json:"error"`
++		Code                 string   `json:"code"`
++		Severity             string   `json:"severity"`
++		ProbableCause        []string `json:"probableCause"`
++		SuggestedRemediation []string `json:"suggestedRemediation"`
++		LongDescription      []string `json:"longDescription"`
++	}
++	if err := json.Unmarshal(rw.Body.Bytes(), &resp); err != nil {
++		t.Fatalf("response is not valid JSON: %v; body: %s", err, rw.Body.String())
++	}
++
++	if resp.Code != ErrPatternFileCode {
++		t.Errorf("code = %q, want %q", resp.Code, ErrPatternFileCode)
++	}
++	if resp.Error == "" {
++		t.Errorf("expected non-empty error field; body: %s", rw.Body.String())
++	}
++	if resp.Severity == "" {
++		t.Errorf("expected non-empty severity field; body: %s", rw.Body.String())
++	}
++	if len(resp.ProbableCause) == 0 || len(resp.SuggestedRemediation) == 0 || len(resp.LongDescription) == 0 {
++		t.Errorf("expected MeshKit metadata slices to be populated, got %+v", resp)
++	}
 +}
 ```
 
 ---
 
-### Incident Patch 2: `c5247990` (2026-12-24)
-**Commit Message**: Merge pull request #26718 from tanishgodbole/fix/mesheryctl-server-not-running-error-text
+### Incident Patch 2: `9daadaea` (2026-12-25)
+**Commit Message**: Merge pull request #26690 from Medhansh-741/fix/windows-docker-kubeconfig
 
-[mesheryctl] Space the parts of the server-not-running errors
+[mesheryctl] Mount the user's kubeconfig on Windows with Docker
 
-**File**: `mesheryctl/pkg/utils/error.go` (modified, +10/-4)
+**File**: `docs/content/en/installation/docker/_index.md` (modified, +3/-1)
 ```diff
-@@ -813,12 +813,15 @@ func ErrFlagsInvalid(err error) error {
- 		[]string{"Provide valid flag value and try again."})
- }
+@@ -23,7 +23,7 @@ Start Meshery:
  
-+// MeshKit joins the parts of each list with "." and no space
-+// (errors.GetCause, errors.GetRemedy), so every part after the first starts
-+// with a space. Keep those spaces unless that join changes.
- func ErrMesheryServerNotRunning(platform string) error {
- 	return errors.New(ErrMesheryServerNotRunningCode, errors.Alert,
- 		[]string{"Meshery Server is not running"},
- 		[]string{fmt.Sprintf("Meshery Server is not available on platform: %s", platform)},
--		[]string{"Meshery Server is not running or is unreachable", "Docker or Kubernetes environment is not ready", "Network connectivity issues"},
--		[]string{"Start Meshery Server with `mesheryctl system start`", "Verify system readiness with `mesheryctl system check --preflight`", "Check your network connection and firewall settings"})
-+		[]string{"Meshery Server is not running or is unreachable", " Docker or Kubernetes environment is not ready", " Network connectivity issues"},
-+		[]string{"Start Meshery Server with `mesheryctl system start`", " Verify system readiness with `mesheryctl system check --preflight`", " Check your network connection and firewall settings"})
- }
+ ### Customizing Kubernetes Configuration Location
  
- func ErrHandlePagination(err error) error {
-@@ -1062,14 +1065,17 @@ func ErrDockerComposeLog(err error) error {
- 		[]string{"Please ensure Docker is installed and running, and that the docker-compose file is present in the Meshery folder. If the issue persists, check the Docker and Docker Compose configuration and logs for more details."})
- }
+-By default, Meshery Server looks for Kubernetes configuration in the `$HOME/.kube` directory of the user it runs as, and `mesheryctl` mounts your `$HOME/.kube` there read-only. To use a different location, set the `KUBECONFIG_FOLDER` environment variable and mount the folder into the `meshery` container.
++By default, Meshery Server looks for Kubernetes configuration in the `$HOME/.kube` directory of the user it runs as, and `mesheryctl` mounts your `$HOME/.kube` there read-only. On Windows, it mounts `%USERPROFILE%\.kube`, or `%HOME%\.kube` if `HOME` is set and that folder has a `config` file. To connect a minikube cluster on Windows, follow the [Minikube]({{< ref "installation/kubernetes/minikube/index.md" >}}) guide, including its steps for the Docker driver. Its `mesheryctl connection create --type minikube` command reads `%USERPROFILE%\.kube\config` unless `KUBECONFIG` is set. To use a different location, set the `KUBECONFIG_FOLDER` environment variable and mount the folder into the `meshery` container.
  
-+// MeshKit joins the parts of each list with "." and no space
-+// (errors.GetCause, errors.GetRemedy), so every part after the first starts
-+// with a space. Keep those spaces unless that join changes.
- func ErrMesheryCheckRunningStatus(err error) error {
- 	return errors.New(
- 		ErrMesheryCheckRunningStatusCode,
- 		errors.Alert,
- 		[]string{"Failed to check if Meshery is running"},
- 		[]string{err.Error()},
--		[]string{"You are not on correct context. ", "Meshery is not reachable. ", "There might be some issue with your Docker or Kubernetes environment. "},
--		[]string{"Please ensure Meshery is installed. ", "Validate that you are in the correct context. "})
-+		[]string{"You are not on correct context", " Meshery is not reachable", " There might be some issue with your Docker or Kubernetes environment"},
-+		[]string{"Please ensure Meshery is installed", " Validate that you are in the correct context"})
- }
- func ErrDockerComposeStop(err error) error {
- 	return errors.New(
+ `mesheryctl system start` rewrites the `meshery` service in `~/.meshery/meshery.yaml` each time it starts, so edits to that file do not persist. To use a custom kubeconfig location, run Meshery with Docker Compose directly, using a copy of [`install/docker/docker-compose.yaml`](https://github.com/meshery/meshery/blob/master/install/docker/docker-compose.yaml), and change the `meshery` service:
+ 
+@@ -34,6 +34,8 @@ By default, Meshery Server looks for Kubernetes configuration in the `$HOME/.kub
+     volumes:
+       - /custom/path/to/.kube:/custom/path/to/.kube:ro` >}}
+ 
++On Windows, also remove the `$HOME/.kube` and `$HOME/.minikube` volumes from your copy.
++
+ Then start it with `docker compose up -d`. A custom location is useful when you are:
+ 
+ - Providing a Meshery deployment with a predefined Kubernetes context
 ```
 
-**File**: `mesheryctl/pkg/utils/error_test.go` (modified, +12/-0)
+**File**: `mesheryctl/internal/cli/root/system/start.go` (modified, +1/-0)
 ```diff
-@@ -65,3 +65,15 @@ func TestTokenFileMeshKitErrorsUnwrapAndCode(t *testing.T) {
- 		assert.Contains(t, err.Error(), "0x1f01ff")
- 	})
+@@ -311,6 +311,7 @@ func configureDockerServices(currCtx *config.Context, mesheryImageVersion, callb
+ 	}
+ 
+ 	for name, service := range allowedServices {
++		service.Volumes = utils.HostVolumes(service.Volumes)
+ 		utils.ViperCompose.Set(fmt.Sprintf("services.%s", name), service)
+ 		if err := utils.ViperCompose.WriteConfig(); err != nil {
+ 			return "", "", ErrWriteConfig(err)
+```
+
+**File**: `mesheryctl/internal/cli/root/system/start_volume_test.go` (modified, +57/-0)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"maps"
+ 	"os"
+ 	"path/filepath"
++	"runtime"
+ 	"slices"
+ 	"testing"
+ 
+@@ -101,3 +102,59 @@ volumes:
+ 		})
+ 	}
  }
 +
-+// system login, dashboard and logs show these two errors together when the
-+// server is down. MeshKit joins the parts with "." and no space.
-+func TestServerNotRunningErrorsAreSpaced(t *testing.T) {
-+	notRunning := ErrMesheryServerNotRunning("kubernetes")
-+	assert.Equal(t, "Meshery Server is not running or is unreachable. Docker or Kubernetes environment is not ready. Network connectivity issues", errors.GetCause(notRunning))
-+	assert.Equal(t, "Start Meshery Server with `mesheryctl system start`. Verify system readiness with `mesheryctl system check --preflight`. Check your network connection and firewall settings", errors.GetRemedy(notRunning))
++// TestConfigureDockerServicesMountsKubeconfig verifies that the compose file
++// mesheryctl writes on start mounts the user's .kube folder. Windows normally
++// has no HOME, but some shells there set it, so both are covered.
++func TestConfigureDockerServicesMountsKubeconfig(t *testing.T) {
++	for _, homeSet := range []bool{true, false} {
++		name := "HOME set"
++		if !homeSet {
++			name = "HOME not set"
++		}
++		t.Run(name, func(t *testing.T) {
++			if !homeSet && runtime.GOOS != "windows" {
++				t.Skip("only Windows finds the home folder without HOME")
++			}
++			isolateComposeGlobals(t)
 +
-+	checkStatus := ErrMesheryCheckRunningStatus(notRunning)
-+	assert.Equal(t, "You are not on correct context. Meshery is not reachable. There might be some issue with your Docker or Kubernetes environment", errors.GetCause(checkStatus))
-+	assert.Equal(t, "Please ensure Meshery is installed. Validate that you are in the correct context", errors.GetRemedy(checkStatus))
++			home := t.TempDir()
++			require.NoError(t, os.Mkdir(filepath.Join(home, ".kube"), 0o700))
++			require.NoError(t, os.WriteFile(filepath.Join(home, ".kube", "config"), nil, 0o600))
++			t.Setenv("HOMEDRIVE", "")
++			t.Setenv("HOMEPATH", "")
++			t.Setenv("USERPROFILE", home)
++			t.Setenv("HOME", home)
++			if !homeSet {
++				require.NoError(t, os.Unsetenv("HOME"))
++			}
++
++			composeFile := filepath.Join(t.TempDir(), "meshery.yaml")
++			require.NoError(t, os.WriteFile(composeFile, []byte("services:\n  meshery:\n    image: meshery/meshery:stable-latest\n"), 0o600))
++			utils.ViperCompose.SetConfigFile(composeFile)
++			require.NoError(t, utils.ViperCompose.ReadInConfig())
++
++			_, _, err := configureDockerServices(&config.Context{
++				Endpoint: "http://localhost:9081",
++				Channel:  "stable",
++			}, "latest", "")
++			require.NoError(t, err)
++
++			project, err := utils.LoadProject(context.Background(), composeFile)
++			require.NoError(t, err)
++
++			mounts := map[string]string{}
++			for _, mount := range project.Services["meshery"].Volumes {
++				mounts[mount.Target] = filepath.Clean(mount.Source)
++			}
++			want := map[string]string{
++				"/home/appuser/.kube":           filepath.Join(home, ".kube"),
++				"/home/appuser/.meshery/config": "meshery-config",
++			}
++			if runtime.GOOS != "windows" {
++				want[filepath.Join(home, ".minikube")] = filepath.Join(home, ".minikube")
++			}
++			require.Equal(t, want, mounts)
++		})
++	}
++}
+```
+
+**File**: `mesheryctl/pkg/utils/compose.go` (modified, +43/-0)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"io"
++	"runtime"
+ 	"sort"
+ 	"strings"
+ 	"sync"
+@@ -31,6 +32,7 @@ import (
+ 	"github.com/docker/compose/v2/pkg/compose"
+ 	"github.com/docker/docker/api/types/container"
+ 	"github.com/docker/docker/api/types/filters"
++	"k8s.io/client-go/util/homedir"
+ )
+ 
+ // ComposeClient is a wrapper around the docker compose library
+@@ -65,6 +67,47 @@ func NewComposeClient() (*ComposeClient, error) {
+ 	}, nil
+ }
+ 
++// HostVolumes returns the volumes of a built-in service in a form Docker can
++// mount on this machine. Only Windows needs a change, see windowsVolumes.
++func HostVolumes(volumes []string) []string {
++	if runtime.GOOS != "windows" {
++		return volumes
++	}
++	return windowsVolumes(homedir.HomeDir(), volumes)
++}
++
++// windowsVolumes puts the home folder into volumes that start with $HOME.
++// Windows normally does not set HOME, and compose then mounts an empty folder
++// instead of the user's .kube folder. HostVolumes finds the home folder the way
++// kubectl does. As on other systems, KUBECONFIG is not read.
++//
++// A volume with $HOME on both sides is left out. That is the .minikube mount: it
++// repeats the host path because a minikube kubeconfig holds absolute certificate
++// paths, but a Windows path cannot exist inside a Linux container and Docker
++// refuses to start one with such a mount.
++func windowsVolumes(home string, volumes []string) []string {
++	// Not expected in practice: HomeDir falls back to USERPROFILE, and mesheryctl
++	// exits at startup when that is not set (SetFileLocation). There is no folder
++	// to put in, so the volumes stay as they are.
++	if home == "" {
++		return volumes
++	}
++	// compose reads a single $ as the start of a variable
++	home = strings.ReplaceAll(home, "$", "$$")
++
++	converted := make([]string, 0, len(volumes))
++	for _, volume := range volumes {
++		if path, ok := strings.CutPrefix(volume, "$HOME/"); ok {
++			if strings.Contains(path, ":$HOME/") {
++				continue
++			}
++			volume = home + "/" + path
++		}
++		converted = append(converted, volume)
++	}
++	return converted
++}
++
+ // LoadProject loads a compose project from the given file path
+ func LoadProject(ctx context.Context, composefile string) (*types.Project, error) {
+ 	projectOptions, err := cli.NewProjectOptions(
+```
+
+**File**: `mesheryctl/pkg/utils/compose_test.go` (modified, +83/-0)
+```diff
+@@ -1,6 +1,10 @@
+ package utils
+ 
+ import (
++	"context"
++	"os"
++	"path/filepath"
++	"slices"
+ 	"testing"
+ 
+ 	"github.com/docker/compose/v2/pkg/api"
+@@ -245,3 +249,82 @@ func Test_canonicalContainerName(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func Test_windowsVolumes(t *testing.T) {
++	tests := []struct {
++		name    string
++		home    string
++		volumes []string
++		want    []string
++	}{
++		{
++			name:    "built-in meshery service",
++			home:    `C:\Users\me`,
++			volumes: Services["meshery"].Volumes,
++			want:    []string{`C:\Users\me/.kube:/home/appuser/.kube:ro`, "meshery-config:/home/appuser/.meshery/config"},
++		},
++		{
++			name:    "volumes without HOME are kept",
++			home:    `C:\Users\me`,
++			volumes: []string{"/var/run/docker.sock:/var/run/docker.sock"},
++			want:    []string{"/var/run/docker.sock:/var/run/docker.sock"},
++		},
++		{
++			name: "only a volume with HOME on both sides is left out",
++			home: `C:\Users\me`,
++			volumes: []string{
++				"$HOME/.minikube:$HOME/.minikube:ro",
++				"minikube-data:$HOME/.minikube",
++				"/data/minikube:$HOME/.minikube",
++			},
++			want: []string{"minikube-data:$HOME/.minikube", "/data/minikube:$HOME/.minikube"},
++		},
++		{
++			name:    "unknown home changes nothing",
++			home:    "",
++			volumes: []string{"$HOME/.kube:/home/appuser/.kube:ro"},
++			want:    []string{"$HOME/.kube:/home/appuser/.kube:ro"},
++		},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			before := slices.Clone(tc.volumes)
++			got := windowsVolumes(tc.home, tc.volumes)
++			if diff := cmp.Diff(tc.want, got); diff != "" {
++				t.Errorf("windowsVolumes() mismatch (-want +got):\n%s", diff)
++			}
++			if diff := cmp.Diff(before, tc.volumes); diff != "" {
++				t.Errorf("windowsVolumes() changed its input (-before +after):\n%s", diff)
++			}
++		})
++	}
++}
++
++// The paths must survive compose, which splits a volume at its colons and
++// replaces variables.
++func Test_windowsVolumes_readByCompose(t *testing.T) {
++	for _, home := range []string{`C:\Users\me`, `C:\Users\First Last`, `C:\Users\ca$h`} {
++		t.Run(filepath.Base(home), func(t *testing.T) {
++			volume := windowsVolumes(home, []string{"$HOME/.kube:/home/appuser/.kube:ro"})[0]
++			file := filepath.Join(t.TempDir(), "meshery.yaml")
++			content := "services:\n  meshery:\n    image: meshery\n    volumes:\n      - '" + volume + "'\n"
++			if err := os.WriteFile(file, []byte(content), 0o600); err != nil {
++				t.Fatal(err)
++			}
++
++			project, err := LoadProject(context.Background(), file)
++			if err != nil {
++				t.Fatal(err)
++			}
++			volumes := project.Services["meshery"].Volumes
++			if len(volumes) != 1 {
++				t.Fatalf("got %d volumes, want 1", len(volumes))
++			}
++			got := volumes[0]
++			if got.Type != "bind" || got.Source != home+"/.kube" || got.Target != "/home/appuser/.kube" || !got.ReadOnly {
++				t.Errorf("got %s mount %q -> %q (read-only %t)", got.Type, got.Source, got.Target, got.ReadOnly)
++			}
++		})
++	}
 +}
 ```
 
 ---
 
-### Incident Patch 3: `c7c37d67` (2026-12-24)
-**Commit Message**: Merge pull request #26710 from tanishgodbole/fix/mesheryctl-port-forward-error-text
+### Incident Patch 3: `23191284` (2026-12-25)
+**Commit Message**: Merge pull request #26243 from Medhansh-741/fix/helm-import-incomplete-notice
 
-[mesheryctl] Keep the port-forward error parts apart
+[Server] Warn when a Helm import may be missing disabled resources
 
-**File**: `mesheryctl/internal/cli/root/system/error.go` (modified, +18/-9)
+**File**: `docs/content/en/guides/configuration-management/import-export-designs.md` (modified, +3/-1)
 ```diff
-@@ -283,37 +283,46 @@ func ErrK8SQuery(err error) error {
- 	return errors.New(ErrK8sQueryCode, errors.Alert, []string{"The Kubernetes cluster is not accessible."}, []string{err.Error(), "\nThe Kubernetes cluster is not accessible", " Please confirm that the token is valid", " See https://docs.meshery.io/installation/quick-start for additional instructions"}, []string{"Kubernetes cluster is unavailable and that the token is invalid"}, []string{"Please confirm that your cluster is available and that the token is valid. See https://docs.meshery.io/installation/quick-start for additional instructions"})
- }
+@@ -92,7 +92,9 @@ as well. Deleting shop will take the worker down with it.
+ **I've imported the chart and there's no worker. Will it show up if I open
+ the design again?**
  
-+// The port-forward errors below put the cause in the first description part
-+// and start later parts with a space: MeshKit joins parts with "." and no space.
-+
- func ErrInitPortForward(err error) error {
--	return errors.New(
-+	e := errors.New(
- 		ErrInitPortForwardCode,
- 		errors.Alert,
- 		[]string{"Failed to initialize port-forward"},
--		[]string{err.Error(), "Failed to create new Port Forward instance"},
-+		[]string{"Failed to create new Port Forward instance"},
- 		[]string{"Connection not established"},
- 		[]string{"Ensure you have a strong network connection"})
-+	e.LongDescription[0] += ": " + err.Error()
-+	return e
- }
- 
- func ErrRunPortForward(err error) error {
--	return errors.New(
-+	e := errors.New(
- 		ErrRunPortForwardCode,
- 		errors.Fatal,
- 		[]string{"Failed to run port-forward"},
--		[]string{err.Error(), "Error running port-forward for Meshery"},
--		[]string{"Meshery pod is not in running phase", "mesheryctl can't connect to kubernetes with client-go"},
-+		[]string{"Error running port-forward for Meshery"},
-+		[]string{"Meshery pod is not in running phase", " mesheryctl can't connect to kubernetes with client-go"},
- 		[]string{"Make sure Meshery pod exists and is in running state",
--			"Check if mesheryctl is connected to kubernetes with `mesheryctl system check`"},
-+			" Check if mesheryctl is connected to kubernetes with `mesheryctl system check`"},
- 	)
-+	e.LongDescription[0] += ": " + err.Error()
-+	return e
- }
- 
- func ErrFailedGetEphemeralPort(err error) error {
--	return errors.New(
-+	e := errors.New(
- 		ErrFailedGetEphemeralPortCode,
- 		errors.Fatal,
- 		[]string{"Failed to get a free port"},
--		[]string{err.Error(), "Failed to start port-forwarding"},
-+		[]string{"Failed to start port-forwarding"},
- 		[]string{"Unable to provide a free port to connect to a kubernetes cluster"},
--		[]string{"Ensure your Meshery Server is running,", "Ensure mesheryctl is connected to kubernetes cluster with `mesheryctl system check`"},
-+		[]string{"Ensure your Meshery Server is running", " Ensure mesheryctl is connected to kubernetes cluster with `mesheryctl system check`"},
- 	)
-+	e.LongDescription[0] += ": " + err.Error()
-+	return e
- }
- 
- func ErrCreatingDockerClient(err error) error {
+-No. Look for `metadata.helmDiscoveryIncomplete` in the design.
++No. Did the import end with a warning that some disabled resources
++may be missing? Open the notification to see why. You can also look
++for `metadata.helmDiscoveryIncomplete` in the design.
+ Did you get `true` there? See how far you get with `helm template`
+ and the same settings in the values file. Say you can turn on
+ the worker but as soon as you set `debugging.enabled` to `true`
 ```
 
-**File**: `mesheryctl/internal/cli/root/system/error_test.go` (modified, +18/-0)
+**File**: `server/handlers/design_import.go` (modified, +52/-16)
 ```diff
-@@ -36,3 +36,21 @@ func TestErrorSentencesAreNotSplit(t *testing.T) {
- 	clientErr := ErrCreatingDockerClient(fmt.Errorf("boom"))
- 	assert.Equal(t, "Error occurred while creating Docker client from config file. Cause: boom", errors.GetLDescription(clientErr))
+@@ -14,6 +14,7 @@ import (
+ 	"path"
+ 	"strings"
+ 	"time"
++	"unicode/utf8"
+ 
+ 	"github.com/gofrs/uuid"
+ 	serverutils "github.com/meshery/meshery/server/helpers/utils"
+@@ -198,10 +199,13 @@ const (
+ 
+ // ConvertFileToDesign returns the design file, the type of file that was identified during conversion, and any error
+ func ConvertFileToDesign(fileToImport FileToImport, registry *registry.RegistryManager, logger logger.Handler) (pattern.PatternFile, core.IaCFileTypes, error) {
+-	return convertFileToDesign(context.Background(), fileToImport, registry, logger, helmDiscoverDisabled)
++	design, fileType, _, err := convertFileToDesign(context.Background(), fileToImport, registry, logger, helmDiscoverDisabled)
++	return design, fileType, err
  }
+ 
+-func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registry *registry.RegistryManager, logger logger.Handler, mode helmConversionMode) (pattern.PatternFile, core.IaCFileTypes, error) {
++// convertFileToDesign also returns why the search for a Helm chart's disabled
++// resources was incomplete. That does not fail the conversion.
++func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registry *registry.RegistryManager, logger logger.Handler, mode helmConversionMode) (_ pattern.PatternFile, _ core.IaCFileTypes, incomplete error, _ error) {
+ 
+ 	defer trackTime(logger, time.Now(), "ConvertFileToDesign")
+ 
+@@ -219,7 +223,7 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
+ 
+ 	tempDir, err := os.MkdirTemp("", "temp-import")
+ 	if err != nil {
+-		return emptyDesign, "", fmt.Errorf("failed to create tmp directory %w", err)
++		return emptyDesign, "", nil, fmt.Errorf("failed to create tmp directory %w", err)
+ 	}
+ 	defer func() {
+ 		if err := os.RemoveAll(tempDir); err != nil && logger != nil {
+@@ -233,20 +237,20 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
+ 	trackTime(logger, now, "SanitizeFile")
+ 
+ 	if err != nil {
+-		return emptyDesign, "", err
++		return emptyDesign, "", nil, err
+ 	}
+ 
+ 	now = time.Now()
+ 	identifiedFile, err := files.IdentifyFile(sanitizedFile)
+ 	trackTime(logger, now, "IdentifyFile")
+ 
+ 	if err != nil {
+-		return emptyDesign, "", err
++		return emptyDesign, "", nil, err
+ 	}
+ 
+ 	if identifiedFile.Type == core.MesheryDesign {
+ 		design := identifiedFile.ParsedFile.(pattern.PatternFile)
+-		return design, identifiedFile.Type, nil
++		return design, identifiedFile.Type, nil, nil
+ 	}
+ 
+ 	now = time.Now()
+@@ -262,7 +266,7 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
+ 	trackTime(logger, now, "ConvertFileToManifest")
+ 
+ 	if err != nil {
+-		return emptyDesign, "", err
++		return emptyDesign, "", nil, err
+ 	}
+ 
+ 	now = time.Now()
+@@ -271,29 +275,30 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
+ 
+ 	ch, isChart := identifiedFile.ParsedFile.(*chart.Chart)
+ 	if isChart && ctx.Err() != nil {
+-		return emptyDesign, "", context.Cause(ctx)
++		return emptyDesign, "", nil, context.Cause(ctx)
+ 	}
+ 	empty := errors.Is(err, pCore.ErrEmptyK8sManifest)
+ 	if isChart && mode == helmDefaultsOnly && empty {
+-		return design, identifiedFile.Type, nil
++		return design, identifiedFile.Type, nil, nil
+ 	}
+ 	if isChart && mode == helmDiscoverDisabled && (err == nil || empty) {
+ 		now = time.Now()
+ 		disabled, discoveryErr := disabledHelmComponents(ctx, ch, manifest, registry, design.Components)
+ 		trackTime(logger, now, "FindDisabledHelmResources")
+ 		if err := context.Cause(ctx); err != nil {
+-			return emptyDesign, "", err
++			return emptyDesign, "", nil, err
+ 		}
+ 		if discoveryErr != nil {
+ 			// Keep independent settings when Helm rejects an override. A
+ 			// conflict or an invalid manifest discards all optional resources.
+ 			if empty && len(disabled) == 0 {
+-				return emptyDesign, "", discoveryErr
++				return emptyDesign, "", nil, discoveryErr
+ 			}
+ 			if design.Metadata == nil {
+ 				design.Metadata = &pattern.PatternFile_Metadata{}
+ 			}
+ 			design.Metadata.Set("helmDiscoveryIncomplete", true)
++			incomplete = discoveryErr
+ 			if logger != nil {
+ 				logger.Warn(fmt.Errorf("could not import all disabled resources of the Helm chart: %w", discoveryErr))
+ 			}
+@@ -307,10 +312,10 @@ func convertFileToDesign(ctx context.Context, fileToImport FileToImport, registr
+ 	}
+ 
+ 	if err != nil {
+-		return emptyDesign, "", err
++		return emptyDesign, "", nil, err
+ 	}
+ 
+-	return design, identifiedFile.Type, err
++	return design, identifiedFile.Type, incomplete, err
+ }
+ 
+ func (h *Handler) logErrorGettingUserToken(rw http.ResponseWriter, provider models.Provider, err error, userID core.Uuid, eventBuilder *events.EventBuilder) {
+@@ -429,15 +434,19 @@ func (h *Handler) DesignFileImportHandler(
+ 
+ 	fileToImport := variant.File
+ 
+-	design, sourceFileType, err := convertFileToDesign(r.Context(), fileToImport, h.registryManager, h.log, helmDiscoverDisabled)
++	design, sourceFileType, helmIncomplete, err := convertFileToDesign(r.Co
+```
+
+**File**: `server/handlers/design_import_helm.go` (modified, +18/-4)
+```diff
+@@ -221,7 +221,17 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
+ 		manifest string
+ 		err      error
+ 	}
+-	var rejected error
++	var rejected []error
++	// Many settings can fail for the same reason, which is kept only once.
++	seen := map[string]bool{}
++	reject := func(errs ...error) {
++		for _, err := range errs {
++			if err != nil && !seen[err.Error()] {
++				seen[err.Error()] = true
++				rejected = append(rejected, err)
++			}
++		}
++	}
+ 	var recheckDefaults bool
+ 	found := map[helmResourceID]int{}
+ 	var disabled []string
+@@ -248,7 +258,7 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
+ 	candidates:
+ 		for _, candidate := range batch {
+ 			if candidate.err != nil {
+-				rejected = errHelmSettingRejected
++				reject(candidate.err)
+ 				continue
+ 			}
+ 			if candidate.manifest == "" {
+@@ -278,7 +288,7 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
+ 				}
+ 				wg.Wait()
+ 				if pair[0].err != nil || pair[1].err != nil {
+-					rejected = errHelmSettingRejected
++					reject(pair[0].err, pair[1].err)
+ 					continue
+ 				}
+ 				for i, expected := range [2]map[helmResourceID]string{again, alternate} {
+@@ -339,7 +349,11 @@ func searchHelmResources(ctx context.Context, manifest string, namespaced map[he
+ 			return "", err
+ 		}
+ 	}
+-	return strings.Join(disabled, "\n---\n"), rejected
++	var discoveryErr error
++	if renderErr := errors.Join(rejected...); renderErr != nil {
++		discoveryErr = fmt.Errorf("%w: %w", errHelmSettingRejected, renderErr)
++	}
++	return strings.Join(disabled, "\n---\n"), discoveryErr
+ }
+ 
+ // Kubernetes places a namespaced resource without a namespace in "default".
+```
+
+**File**: `server/handlers/design_import_helm_event_test.go` (added, +211/-0)
+```diff
+@@ -0,0 +1,211 @@
++package handlers
 +
-+// The port-forward errors put the cause after their description, and their
-+// causes and remediations do not run together.
-+func TestPortForwardErrorsKeepPartsApart(t *testing.T) {
-+	cause := fmt.Errorf("pods \"meshery\" not found")
++import (
++	"bytes"
++	"encoding/json"
++	"errors"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++	"unicode/utf8"
 +
-+	initErr := ErrInitPortForward(cause)
-+	assert.Equal(t, `Failed to create new Port Forward instance: pods "meshery" not found`, errors.GetLDescription(initErr))
++	"github.com/gofrs/uuid"
++	"github.com/meshery/meshery/server/models"
++	"github.com/meshery/meshkit/encoding"
++	"github.com/meshery/meshkit/models/events"
++	design "github.com/meshery/schemas/models/v1beta3/design"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
 +
-+	runErr := ErrRunPortForward(cause)
-+	assert.Equal(t, `Error running port-forward for Meshery: pods "meshery" not found`, errors.GetLDescription(runErr))
-+	assert.Equal(t, "Meshery pod is not in running phase. mesheryctl can't connect to kubernetes with client-go", errors.GetCause(runErr))
-+	assert.Equal(t, "Make sure Meshery pod exists and is in running state. Check if mesheryctl is connected to kubernetes with `mesheryctl system check`", errors.GetRemedy(runErr))
++func TestImportHelmChartEvent(t *testing.T) {
++	const imported = "Imported design 'shop' of type 'helm-chart'"
++	const missing = imported + ". Some of the chart's disabled resources may be missing from it."
++	api := deploymentTemplate("api", "api:1")
++	worker := "{{- if .Values.worker.enabled }}\n" + deploymentTemplate("worker", "worker:1") + "{{- end }}\n"
++	unknownKind := "{{- if .Values.worker.enabled }}\n---\napiVersion: example.com/v1\nkind: ShopWorker\nmetadata: {name: worker}\n{{- end }}\n"
++	rejected := "{{- if .Values.debugging.enabled }}{{ required \"set logPath\" .Values.logPath }}{{- end }}\n"
 +
-+	portErr := ErrFailedGetEphemeralPort(cause)
-+	assert.Equal(t, `Failed to start port-forwarding: pods "meshery" not found`, errors.GetLDescription(portErr))
-+	assert.Equal(t, "Ensure your Meshery Server is running. Ensure mesheryctl is connected to kubernetes cluster with `mesheryctl system check`", errors.GetRemedy(portErr))
++	for _, tc := range []struct {
++		name       string
++		templates  string
++		severity   events.EventSeverity
++		message    string
++		reason     string
++		components int
++	}{
++		{"all disabled resources imported", api + worker, events.Success, imported, "", 2},
++		{"disabled kind not registered", api + unknownKind, events.Warning, missing, "ShopWorker", 1},
++		{"Helm rejects one setting", api + worker + rejected, events.Warning, missing, "set logPath", 2},
++		{"every default disabled and one setting rejected", worker + rejected, events.Warning, missing, "set logPath", 1},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			f := newImportFixture(t)
++
++			var body design.MesheryPatternImportRequestBody
++			name := "shop"
++			require.NoError(t, body.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
++				Name: &name, FileName: "shop.tgz", File: packageHelmChart(t, map[string]string{
++					"Chart.yaml":          "apiVersion: v2\nname: shop\nversion: 0.1.0\n",
++					"values.yaml":         "worker:\n  enabled: false\ndebugging:\n  enabled: false\n",
++					"templates/shop.yaml": tc.templates,
++				}),
++			}))
++			saved := postImport(t, f, body)
++			var file design.PatternFile
++			require.NoError(t, encoding.Unmarshal([]byte(saved.PatternFile), &file))
++			assert.Len(t, file.Components, tc.components)
++
++			var event events.Event
++			require.NoError(t, f.db.First(&event).Error)
++			assert.Equal(t, tc.severity, event.Severity)
++			assert.Equal(t, tc.message, event.Description)
++			if tc.reason == "" {
++				assert.NotContains(t, event.Metadata, "helmDiscoveryError")
++			} else {
++				assert.Contains(t, event.Metadata["helmDiscoveryError"], tc.reason)
++			}
++		})
++	}
 +}
++
++func TestReimportIncompleteHelmDesignEvent(t *testing.T) {
++	// Only a chart import searches for disabled resources, so importing the
++	// saved design again does not warn.
++	f := newImportFixture(t)
++	var chartBody design.MesheryPatternImportRequestBody
++	require.NoError(t, chartBody.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
++		FileName: "shop.tgz", File: packageHelmChart(t, map[string]string{
++			"Chart.yaml":          "apiVersion: v2\nname: shop\nversion: 0.1.0\n",
++			"values.yaml":         "debugging:\n  enabled: false\n",
++			"templates/shop.yaml": deploymentTemplate("api", "api:1") + "{{- if .Values.debugging.enabled }}{{ required \"set logPath\" .Values.logPath }}{{- end }}\n",
++		}),
++	}))
++	first := postImport(t, f, chartBody)
++	var firstEvent events.Event
++	require.NoError(t, f.db.First(&firstEvent).Error)
++	require.Equal(t, events.Warning, firstEvent.Severity)
++	assert.Contains(t, firstEvent.Metadata["helmDiscoveryError"], "set logPath")
++
++	var fileBody design.MesheryPatternImportRequestBody
++	require.NoError(t, fileBody.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
++		FileName: "shop.yml", File: []byte(first.PatternFile),
++	}))
++	postImport(t, f, fileBody)
++
++	var stored []events.Event
++	require.NoError(t, f.db.Find(&stored).Error)
++	require.Len(t, stored, 2)
++	var secondEvent events.Event
++	require.NoError(t, f.db.First(&secondEvent, "id <> ?", firstEvent.ID).Error)
++	assert.Equal(t, events.Success, secondEvent.Severity)
++	assert.NotContains(t, secondEvent.Metadata, "helmDiscoveryError")
++}
++
++func TestImportHelmChartEventTruncatesDiscoveryError(t *testing.T) {
++	f := newImportFixture(t)
++	var body design.MesheryPatternImportRequestBody
++	require.NoError(t, body.FromMesheryPatternImportFilePayload(design.MesheryPatternImportFilePayload{
++		FileName: "shop.tgz", File: packageHelmChart(t, map[string]string{
++			"Chart.yaml":  "apiVersion: v2\nname: shop\nversion: 0.1.0\n",
++			"values.yaml": "debugging:\n  enabled: false\n",
++			"templates/shop.yaml": deploymentTemplate("api", "api:1") +
++				`{{- if .Values.debugging.enabled }}{{ required "set logPath ` + strings.Repeat("界", 8192) + `" .Value
+```
+
+**File**: `server/handlers/design_import_helm_test.go` (modified, +41/-3)
+```diff
+@@ -761,7 +761,7 @@ func TestCanceledLegacyHelmRead(t *testing.T) {
+ 	})}
+ 	ctx, cancel := context.WithCancel(t.Context())
+ 	cancel()
+-	_, _, err := convertFileToDesign(ctx, file, nil, nil, helmDefaultsOnly)
++	_, _, _, err := convertFileToDesign(ctx, file, nil, nil, helmDefaultsOnly)
+ 	require.ErrorIs(t, err, context.Canceled)
+ }
+ 
+@@ -777,7 +777,7 @@ func TestLegacyHelmChartWithoutDefaultResources(t *testing.T) {
+ 				"values.yaml":         "worker:\n  enabled: false\n",
+ 				"templates/shop.yaml": template,
+ 			})}
+-			design, _, err := convertFileToDesign(t.Context(), file, rm, nil, helmDefaultsOnly)
++			design, _, _, err := convertFileToDesign(t.Context(), file, rm, nil, helmDefaultsOnly)
+ 			require.NoError(t, err)
+ 			assert.NotEmpty(t, design.SchemaVersion)
+ 			assert.Equal(t, "shop", design.Name)
+@@ -812,7 +812,7 @@ metadata: {name: worker}
+ 	ctx, cancel := context.WithCancel(t.Context())
+ 	cancel()
+ 	for _, mode := range []helmConversionMode{helmDefaultsOnly, helmDiscoverDisabled} {
+-		design, _, err = convertFileToDesign(ctx, file, rm, nil, mode)
++		design, _, _, err = convertFileToDesign(ctx, file, rm, nil, mode)
+ 		require.ErrorIs(t, err, context.Canceled)
+ 		assert.Empty(t, design.Components)
+ 	}
+@@ -842,11 +842,49 @@ func TestHelmIncompleteComparison(t *testing.T) {
+ 			}
+ 			disabled, err := searchHelmResources(t.Context(), api("random"), nil, settings, render)
+ 			assert.ErrorIs(t, err, tc.want)
++			if tc.err != nil {
++				assert.ErrorIs(t, err, tc.err)
++			}
+ 			assert.Empty(t, disabled)
+ 		})
+ 	}
+ }
+ 
++func TestHelmRejectedSettingsPreserveCauses(t *testing.T) {
++	firstErr := fmt.Errorf("missing log path")
++	secondErr := fmt.Errorf("missing credentials")
++	api := deploymentTemplate("api", "api:1")
++	worker := deploymentTemplate("worker", "worker:1")
++	settings := func(yield func(map[string]any) bool) {
++		for _, name := range []string{"logging", "audit", "auth", "worker"} {
++			if !yield(map[string]any{"setting": name}) {
++				return
++			}
++		}
++	}
++	render := func(override map[string]any, _ string) (string, error) {
++		switch override["setting"] {
++		case "logging":
++			return "", firstErr
++		case "audit":
++			return "", fmt.Errorf("missing log path")
++		case "auth":
++			return "", secondErr
++		case "worker":
++			return api + worker, nil
++		default:
++			return api, nil
++		}
++	}
++	disabled, err := searchHelmResources(t.Context(), api, nil, settings, render)
++	require.ErrorIs(t, err, errHelmSettingRejected)
++	assert.ErrorIs(t, err, firstErr)
++	assert.ErrorIs(t, err, secondErr)
++	assert.Equal(t, 1, strings.Count(err.Error(), "missing log path"), "the same cause is reported once")
++	assert.Contains(t, disabled, "name: worker")
++	assert.NotContains(t, disabled, "name: api")
++}
++
+ func TestHelmDefaultChangesDuringSearch(t *testing.T) {
+ 	settings := func(yield func(map[string]any) bool) { yield(map[string]any{"enabled": true}) }
+ 	api := func(stamp string) string {
+```
+
+**File**: `server/handlers/meshery_pattern_handler.go` (modified, +1/-1)
+```diff
+@@ -545,7 +545,7 @@ func (h *Handler) VerifyAndConvertToDesign(
+ 		}
+ 
+ 		// Opening or downloading a legacy chart shouldn't wait for an import's optional renders.
+-		design, sourceType, err := convertFileToDesign(ctx, fileToImport, h.registryManager, h.log, helmDefaultsOnly)
++		design, sourceType, _, err := convertFileToDesign(ctx, fileToImport, h.registryManager, h.log, helmDefaultsOnly)
+ 		if err != nil {
+ 			// ConvertFileToDesign returns a mix of bare and MeshKit-wrapped
+ 			// errors depending on which import-pipeline stage failed. Wrap
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26718** (2026-12-24): [mesheryctl] Space the parts of the server-not-running errors (@tanishgodbole)
-- **PR #26716** (2026-12-24): [mesheryctl] Keep the cause apart in the filter delete error (@tanishgodbole)
-- **PR #26715** (2026-12-24): [mesheryctl] Return a mesheryctl file error when model import cannot find its path (@tanishgodbole)
-- **PR #26713** (2026-12-24): [mesheryctl] Keep the cause apart in the perf unmarshal error (@tanishgodbole)
-- **PR #26710** (2026-12-24): [mesheryctl] Keep the port-forward error parts apart (@tanishgodbole)
-- **PR #26707** (2026-12-24): [mesheryctl] Keep the cause apart in three version errors (@tanishgodbole)
+- **PR #26917** (closed): fix(server): handle ignored errors in RemoteProvider.GetConnections (@abhishek5127-hash)
+- **PR #26914** (2026-12-25): fix(server): handle errors in GetConnections request creation and body reading (@patelshivani2283-lab)
+- **PR #26908** (closed): fix(server): list re-imported kubeconfig contexts in existing states (@KaushalGoud)
+- **PR #26905** (closed): fix(mesheryctl): show N/A for zero timestamps in FormatTime (@KaushalGoud)
+- **PR #26901** (2026-12-25): [Docs] Use shell-safe quotes in DCO sign-off example (@muskan-creates352)
+- **PR #26899** (2026-12-25): fix(mesheryctl): resolve UUID-shaped workspace names (@ksoha)
 
 ---
 
@@ -1060,36 +1633,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in error.go
+## X. server): return 400 Bad Request for malformed client patternFile
 
 **RULE**:
-When implementing operations in `mesheryctl/internal/cli/root/perf/error.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/handlers/design_engine_handler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6f8125d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29a0adcf`: server): return 400 Bad Request for malformed client patternFile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/perf/error.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/design_engine_handler.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	e := errors.New(ErrFailUnmarshalCode, errors.Alert,
-		[]string{"Failed to unmarshal response body"},
-		[]string{"Ensure a valid JSON is provided for processing", formatErrorWithReference()})
-	// MeshKit joins parts with "." and no space, so the cause goes into the
-	// first part.
-	e.LongDescription[0] += ": " + err.Error()
-	return e
+		writeMeshkitError(rw, err, http.StatusBadRequest)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return errors.New(ErrFailUnmarshalCode, errors.Alert,
-		[]string{"Failed to unmarshal response body", err.Error()},
-		[]string{"Ensure a valid JSON is provided for processing.", formatErrorWithReference()})
+		writeMeshkitError(rw, err, http.StatusInternalServerError)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6f8125d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29a0adcf` are properly handled with clean fallback behavior.

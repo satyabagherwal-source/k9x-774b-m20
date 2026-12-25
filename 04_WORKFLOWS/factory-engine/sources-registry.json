@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T20:18:06.018Z",
-    "lastVerified": "2026-12-25T20:18:06.018Z",
+    "lastChecked": "2026-12-25T20:33:25.139Z",
+    "lastVerified": "2026-12-25T20:33:25.139Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -131,9 +131,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-25T19:33:39.463Z",
+    "lastChecked": "2026-12-25T20:33:21.075Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-25T19:33:39.463Z"
+    "lastVerified": "2026-12-25T20:33:21.075Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1052,8 +1052,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T09:55:13.076Z",
-    "lastVerified": "2026-12-25T09:55:13.076Z",
+    "lastChecked": "2026-12-25T20:33:16.260Z",
+    "lastVerified": "2026-12-25T20:33:16.260Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1583,14 +1583,14 @@
     "officialUrl": "https://github.com/FalkorDB/FalkorDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T21:15:45.004Z",
-    "lastVerified": "2026-12-23T21:15:45.004Z",
+    "lastChecked": "2026-12-25T20:33:10.912Z",
+    "lastVerified": "2026-12-25T20:33:10.912Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "c9d09b79162a2173b028b1fad53e40adb8a5dc29b021dccbea4122b0765f7815",
+    "contentHash": "b52d95f4889c08c08a29a3d3b5f2eb59eadd5e1089e68948028a0e905eca8af6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4294,9 +4294,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-24T08:01:07.327Z",
+    "lastChecked": "2026-12-25T20:33:18.380Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-24T08:01:07.327Z"
+    "lastVerified": "2026-12-25T20:33:18.380Z"
   },
   "actix-actix-web": {
     "name": "actix/actix-web",
@@ -4923,14 +4923,14 @@
     "officialUrl": "https://github.com/meshery/meshery",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T12:09:12.159Z",
-    "lastVerified": "2026-12-24T12:09:12.159Z",
+    "lastChecked": "2026-12-25T20:33:18.691Z",
+    "lastVerified": "2026-12-25T20:33:18.691Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meshery-meshery",
-    "contentHash": "c3c80cf60e4756e93316e73545484a16391b12231a266f59427bea94df10fd2d",
+    "contentHash": "dea34afd980864228dc63995b90e4367508ea3f59eb7741296723bdecfc10950",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 22,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9579,5 +9579,19 @@
     "lastChecked": "2026-12-25T20:17:50.043Z",
     "revisionIdentifier": "573bcae6",
     "lastVerified": "2026-12-25T20:17:50.043Z"
+  },
+  "pas7-studio-nextjs-sitemap-hreflang": {
+    "name": "nextjs-sitemap-hreflang",
+    "officialUrl": "https://github.com/pas7-studio/nextjs-sitemap-hreflang",
+    "lastChecked": "2026-12-25T20:33:08.364Z",
+    "revisionIdentifier": "1faa101f3b",
+    "lastVerified": "2026-12-25T20:33:08.364Z"
+  },
+  "dimillian-redditos": {
+    "name": "RedditOS",
+    "officialUrl": "https://github.com/Dimillian/RedditOS",
+    "lastChecked": "2026-12-25T20:33:10.850Z",
+    "revisionIdentifier": "525cd241",
+    "lastVerified": "2026-12-25T20:33:10.850Z"
   }
 }

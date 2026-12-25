@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "8b674073",
+    "sourceVersion": "be4e7234",
     "license": "NOASSERTION",
-    "contentHash": "c9d09b79162a2173b028b1fad53e40adb8a5dc29b021dccbea4122b0765f7815",
-    "lastHarvestedAt": "2026-12-23T21:15:47.385Z",
+    "contentHash": "b52d95f4889c08c08a29a3d3b5f2eb59eadd5e1089e68948028a0e905eca8af6",
+    "lastHarvestedAt": "2026-12-25T20:33:13.241Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "b6f8125d",
+    "sourceVersion": "3d527731",
     "license": "Apache-2.0",
-    "contentHash": "c3c80cf60e4756e93316e73545484a16391b12231a266f59427bea94df10fd2d",
-    "lastHarvestedAt": "2026-12-24T12:09:13.597Z",
+    "contentHash": "dea34afd980864228dc63995b90e4367508ea3f59eb7741296723bdecfc10950",
+    "lastHarvestedAt": "2026-12-25T20:33:20.779Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {

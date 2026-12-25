@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source**: github ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
-> **Source Version**: `8b674073`  
+> **Source Version**: `be4e7234`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T21:15:45.011Z  
+> **Timestamp**: 2026-12-25T20:33:11.075Z  
 > **Learning ID**: `learn-github-falkordb-falkordb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T21:15:45.004Z  
+> **Harvest Timestamp**: 2026-12-25T20:33:10.912Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10594 stars
+- **Stars / Engagement**: 10591 stars
 
 ---
 
@@ -1339,13 +1339,11 @@ for eng, r in R.items():
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4252** (2026-12-14): **[Rust] A 33rd Fulltext field on one label crashes the server, and so does loading a C graph that has one**
-  *Symptoms*: ### What happens  On the Rust engine, one label can hold 32 Fulltext fields. Adding a 33rd crashes the server once that field's index starts populating:  ``` <module> FalkorDB panic: panicked at inverted_index/src/full.rs:57:18: Need to use the wide variant of the Full encoder to support field masks bigger than u32: TryFromIntError(PosOverflow) ```  Seen on main `b0aa2d194` (local macOS build) and on `falkordb/falkordb-server:edge-rs-redis` (`3e66531298bf`).  Loading a C graph hits the same crash. A graph that `edge-c` saved with 33 Fulltext fields on one label (`DUMP` from `edge-c`, `RESTORE` into `edge-rs-redis`) crashes the Rust server. C itself indexes and queries those 33 fields.  ### Repro  ```python import redis r = redis.Redis(port=6379) q = lambda s: r.execute_command("GRAPH.QUERY", "g", s) q("CREATE (:L {%s})" % ", ".join(f"t{i}: 'word{i}'" for i in range(33))) for i in range(33):  # range(32) leaves the server up, and every field answers     q(f"CREATE FULLTEXT INDEX FOR (n:L) ON (n.t{i})") ```  ### Why, by reading RediSearch at the pin `994282d30`  - `RediSearch_CreateField` (`src/redisearch_api.c`) gives Fulltext fields ids up to `SPEC_MAX_FIELD_ID`, but never sets `Index_WideSchema` on the index. - `FT.CREATE` sets that flag when a new index's text field id reaches `SPEC_WIDEFIELD_THRESHOLD` (32). On an existing index it refuses the field instead ("Cannot add more fields. Declare index with wide fields…", `src/spec.c:1435`). - With a field id past 31 and no wide
-  **Post-Mortem & Fix Analysis**:
-  > The report identifies Rust `main` at `b0aa2d194`, which is still the current head. I did not independently reproduce the server exits. I found no duplicate issue or evidence of a Rust fix, so I left `fixed-rust` unset.  A fix should cover both index creation and loading a valid C snapshot, and return an error rather than stopping Redis when a schema is unsupported.
+- **Issue #4485** (2026-12-24): **[Rust] Lint fails on Rust 1.101: three new clippy lints**
+  *Symptoms*: CI's lint job installs the `stable` toolchain, which is now Rust 1.101.0 (released 2026-12-22). Its clippy adds lints that fail `-D warnings` on main: `ifs_as_logical_ops` in `graph/src/graph/graphblas/matrix.rs`, `unnecessary_lazy_evaluations` in `graph/src/runtime/ops/set.rs`, and `new_instead_of_clear` in `graph/src/runtime/pending.rs`. Until they are fixed, every PR's `ci-gate` and the merge queue fail on lint, as the queue runs for #4473 did. 
 
-- **Issue #4194** (2026-12-08): **fix(index): Edge By Index Scan matches undirected patterns in both orientations (#2100)**
-  *Symptoms*: Fixes #2100 on the C engine. The issue was closed after the Rust fix (#3081), but the C engine still reproduced it on master 991824c.  ## Problem An undirected pattern resolved by `Edge By Index Scan` only bound the pattern's left endpoint to the edge's source. Edges stored in the other direction were never produced:  | query (index on `:E(uuid)`) | no index | master + index | |---|---|---| | `MATCH ()-[r:E {uuid:'d1'}]-() RETURN count(r)` | 4 | **2** | | `MATCH (a:P {id:'a'})-[r:E {uuid:'d1'}]-(b:P {id:'b'}) RETURN count(r)` | 2 | **1** | | `MATCH (x:P {id:'a'})-[r:E {uuid:'in1'}]-() RETURN count(r)` (incoming edge) | 1 | **0** |  Neo4j 5.26 returns 2 for the undirected count, with and without an index. Its indexed plan uses `UndirectedRelationshipIndexSeek`, which also returns both orientations.  ## Fix For an undirected edge, each index hit yields up to two records: the forward orientation and the reversed one. - Each orientation is emitted only if it agrees with the endpoints already bound by earlier operators. - A self-loop is emitted once, as a traversal does. - Bound endpoints are constrained in a single query as `(_src_id = x AND _dest_id = y) OR (_src_id = y AND _dest_id = x)`, using the conjuncts for whichever endpoints are bound. This finds edges stored in either direction.  Bound-endpoint predicates are now added each time the query is built, instead of through mutable constants stored in the filter.  ## Tests - New `test16_undirected_edge_index_scan` in `tests/fl
+- **Issue #4468** (2026-12-24): **[Rust] Crash in GRAPH.EFFECT and in UDF result conversion**
+  *Symptoms*: ## Problem  On the Rust engine, two paths can crash the server process instead of returning an error:  - applying a `GRAPH.EFFECT` payload - converting a UDF's return value into a query result  ## Expected  The command fails with an error, and the server keeps running. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1362,751 +1360,680 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b674073` (2026-12-23)
-**Commit Message**: ci: add REVIEW.md, and skip the code pipeline for a PR that changes only agent files (#4191)
+### Incident Patch 1: `ab7d3f59` (2026-12-24)
+**Commit Message**: fix: bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF results (#4471)
 
-* docs: add REVIEW.md, the review rules for every reviewer of a PR
+* fix: bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF results
 
-* ci: skip the code pipeline for a PR that changes only agent files
+MAX_VALUE_NESTING (#3339) bounded the values a query starts from: parsed
+literals and parameters, stored properties, RDB/RESTORE, GRAPH.BULK. A query
+can still build deeper ones, by `reduce` wrapping its accumulator or by a chain
+of clauses each wrapping a value again, and `Value` is dropped, compared and
+replied recursively.
 
-* ci, docs: promote the newest code commit to :edge when a push ends in agent-only commits; REVIEW.md adds checks instead of limiting a review
+- check_nesting: every place a query builds a list or map around values it
+  already holds (list and map literals, map projection, list comprehension,
+  collect, list.insert, list + element, properties() of a node or
+  relationship) refuses one nested past the cap. A
+  child that is not a list or map costs one comparison. One that is is
+  measured one call per level, on a stack grown as it runs low, and one held
+  in several places is measured once.
+- The effects v3 decoder refuses a list nested past the same cap, as the RDB
+  decoder and GRAPH.BULK do. Nothing a primary stores is deeper.
+- A UDF result array longer than JS_HEAP_SIZE could hold is refused before
+  anyt
 
-* ci: rust-pr.yml comments say what an agent-only run changes
+**File**: `graph/src/effects/error.rs` (modified, +9/-0)
+```diff
+@@ -153,6 +153,15 @@ pub enum DecodeError {
+     #[error("unknown SIValue type {0:#x}")]
+     BadValueType(u32),
+ 
++    /// A list nested more than
++    /// [`MAX_VALUE_NESTING`](crate::runtime::value::MAX_VALUE_NESTING) deep:
++    /// deeper than any value a primary will store.
++    #[error(
++        "effects value nests deeper than {}",
++        crate::runtime::value::MAX_VALUE_NESTING
++    )]
++    TooDeep,
++
+     /// A string field that is not valid UTF-8, or is missing its NUL.
+     #[error("malformed string in effects buffer")]
+     BadString,
+```
 
-* docs: REVIEW.md: a late-found Important finding still blocks, security findings may be triggered by an event, fork proofs are updated by hand
+**File**: `graph/src/effects/v3/value.rs` (modified, +62/-32)
+```diff
+@@ -5,7 +5,7 @@ use std::sync::Arc;
+ 
+ use thin_vec::ThinVec;
+ 
+-use crate::runtime::value::{Point, SharedVector, Value};
++use crate::runtime::value::{MAX_VALUE_NESTING, Point, SharedVector, Value};
+ 
+ use crate::graph::graphblas::serialization::si_type;
+ 
+@@ -146,19 +146,18 @@ impl EffectDecode<3> for Value {
+     /// legitimate input to bound a hostile one.
+     ///
+     /// With an explicit stack, depth costs heap instead — one `Frame` per open
+-    /// container — so the decoder itself has no depth limit and needs none.
++    /// container — so the decoder itself recurses nowhere.
+     ///
+-    /// There is deliberately no cap. A depth ceiling here refused values the
+-    /// primary had already built, stored and read back: at 256 a legitimate
+-    /// `CREATE (:Deep {v: reduce(acc = [], x IN range(1, 300) | [acc])})`
+-    /// reached the replica, failed to decode, and started a forced-resync loop
+-    /// that failed again identically. The primary surviving construction *is*
+-    /// the validation — a value it cannot hold never gets encoded, because it
+-    /// takes the process down first.
++    /// The value it hands back still does: `Value` is dropped, compared and
++    /// formatted recursively, and `GRAPH.EFFECT` runs on the main thread, so a
++    /// list nested past [`MAX_VALUE_NESTING`] is refused here as it is by the
++    /// RDB decoder and `GRAPH.BULK`. That refuses nothing a primary sends: the
++    /// primary refuses to build, and so to store, anything deeper.
+     ///
+-    /// `Value` is still recursive and still overflows the stack when dropped
+-    /// deep enough, on either side. That bound belongs where the value is built,
+-    /// not where it is read; see the issue on unbounded nesting.
++    /// The cap is that bound and no tighter. One at 256, before the primary had
++    /// a bound of its own, refused a legitimate
++    /// `CREATE (:Deep {v: reduce(acc = [], x IN range(1, 300) | [acc])})`, and
++    /// the replica looped on forced resyncs that failed again identically.
+     ///
+     /// Width is bounded against the whole stack, not one level. A container's
+     /// children share the remaining bytes with every sibling its ancestors
+@@ -235,6 +234,10 @@ fn read_one(
+             }
+         }
+         si_type::T_ARRAY => {
++            // This list sits inside every frame still open.
++            if stack.len() >= MAX_VALUE_NESTING {
++                return Err(DecodeError::TooDeep);
++            }
+             let n = u64::from(r.u32()?);
+             // Its children and the siblings already owed are disjoint bytes.
+             r.guard_count(n + *owed as u64, MIN_VALUE_BYTES)?;
+@@ -436,27 +439,25 @@ mod tests {
+         }
+     }
+ 
+-    #[test]
+-    fn deep_nesting_decodes_because_the_primary_already_survived_it() {
+-        // No depth ceiling. One at 256 refused a value the primary builds,
+-        // stores and reads back — `reduce(acc = [], x IN range(1, 300) | [acc])`
+-        // — so the replica could not apply it and looped on forced resyncs.
+-        //
+-        // 5,000 levels here rather than 50,000: the decoder handles either, but
+-        // *dropping* the result recurses once per level, and that is a property
+-        // of `Value` on both sides rather than of this codec. The primary dies
+-        // on its own somewhere past 10,000, which is what bounds this in
+-        // practice.
+-        let levels = 5_000_usize;
++    /// `levels` lists, each holding the next, around a NULL.
++    fn nested_lists(levels: usize) -> Vec<u8> {
+         let mut buf = Vec::new();
+         for _ in 0..levels {
+-            buf.bytes(&(si_type::T_ARRAY as u32).to_le_bytes());
+-            buf.bytes(&1_u32.to_le_bytes());
++            buf.u32(si_type::T_ARRAY as u32);
++            buf.u32(1);
+         }
+-        buf.bytes(&(si_type::T_NULL as u32).to_le_bytes());
++        buf.u32(si_type::T_NULL as u32);
++        buf
++    }
+ 
++    #[test]
++    fn nesting_up_to_the_cap_decodes() {
++        // Exactly as deep as the primary will store: a cap any tighter refused
++        // `reduce(acc = [], x IN range(1, 300) | [acc])` at 256, and the replica
++        // looped on forced resyncs.
++        let buf = nested_lists(MAX_VALUE_NESTING);
+         let mut r = Reader::new(&buf);
+-        let v = Value::decode(&mut r).expect("depth is not the decoder's business");
++        let v = Value::decode(&mut r).expect("the primary stores values this deep");
+         assert!(r.is_empty());
+ 
+         let mut depth = 0_usize;
+@@ -466,15 +467,44 @@ mod tests {
+             cur = &items[0];
+             depth += 1;
+         }
+-        assert_eq!(depth, levels);
++        assert_eq!(depth, MAX_VALUE_NESTING);
+         assert_eq!(*cur, Value::Null);
+     }
+ 
++    #[test]
++    fn nesting_past_the_cap_is_refused() {
++        // `GRAPH.EFFECT` takes a client's bytes on the main thread, and the
++        // value it decodes is dropped recursively. One level past the cap is
++        // refused, and so is a payload of hundre
+```
+
+**File**: `graph/src/runtime/eval.rs` (modified, +6/-1)
+```diff
+@@ -67,7 +67,7 @@ use crate::{
+         ordermap::OrderMap,
+         row::{Row, RowView},
+         runtime::Runtime,
+-        value::{CompareValue, Contains, DisjointOrNull, Value, ValueTypeOf},
++        value::{CompareValue, Contains, DisjointOrNull, Value, ValueTypeOf, check_nesting},
+         vector_expr::{ExprColumn, VectorEval},
+     },
+ };
+@@ -515,6 +515,7 @@ impl<'a> ExprEval<'a> {
+                     let value = self.eval_node(&child.child(0), env, agg_group_key)?;
+                     map.insert(key.clone(), value);
+                 }
++                check_nesting(map.values())?;
+                 return Ok(Value::Map(Arc::new(map)));
+             }
+             ExprIR::MapProjection => {
+@@ -841,6 +842,7 @@ impl<'a> ExprEval<'a> {
+                         for _ in 0..node.num_children() {
+                             list.push(res.pop().unwrap());
+                         }
++                        check_nesting(&list)?;
+                         res.push(Value::List(Arc::new(list)));
+                     } else if node.num_children() > 0 {
+                         stack.push((node.clone(), true));
+@@ -1194,6 +1196,7 @@ impl<'a> ExprEval<'a> {
+                         let value = self.eval_node(&child.child(0), env, agg_group_key)?;
+                         map.insert(key.clone(), value);
+                     }
++                    check_nesting(map.values())?;
+                     res.push(Value::Map(Arc::new(map)));
+                 }
+                 ExprIR::MapProjection => {
+@@ -1436,6 +1439,7 @@ impl<'a> ExprEval<'a> {
+         Ok(if count {
+             Value::Int(passed as i64)
+         } else {
++            check_nesting(&acc)?;
+             Value::List(Arc::new(acc))
+         })
+     }
+@@ -2163,6 +2167,7 @@ impl<'a> ExprEval<'a> {
+             }
+         }
+ 
++        check_nesting(result.values())?;
+         Ok(Value::Map(Arc::new(result)))
+     }
+ }
+```
+
+**File**: `graph/src/runtime/functions/aggregation.rs` (modified, +7/-2)
+```diff
+@@ -37,7 +37,7 @@
+ use super::{FnType, Functions, Type};
+ use crate::runtime::{
+     runtime::Runtime,
+-    value::{CompareValue, DisjointOrNull, Value, sort_cmp_f64},
++    value::{CompareValue, DisjointOrNull, Value, check_nesting, sort_cmp_f64},
+ };
+ use std::{cmp::Ordering, sync::Arc};
+ use thin_vec::thin_vec;
+@@ -51,11 +51,15 @@ pub fn register(funcs: &mut Functions) {
+         fn collect(_, args) {
+             let mut iter = args.iter().cloned();
+             match (iter.next(), iter.next()) {
+-                (Some(a), Some(Value::Null)) => Ok(Value::List(Arc::new(thin_vec![a]))),
++                (Some(a), Some(Value::Null)) => {
++                    check_nesting([&a])?;
++                    Ok(Value::List(Arc::new(thin_vec![a])))
++                }
+                 (Some(a), Some(Value::List(mut l))) => {
+                     if a == Value::Null {
+                         return Ok(Value::List(l));
+                     }
++                    check_nesting([&a])?;
+                     Arc::make_mut(&mut l).push(a);
+                     Ok(Value::List(l))
+                 }
+@@ -377,6 +381,7 @@ fn collect_batch(
+         Value::Null => Arc::new(thin_vec![]),
+         _ => unreachable!("collect accumulator must be a List"),
+     };
++    check_nesting(inputs)?;
+     let v = Arc::make_mut(&mut list);
+     v.reserve(inputs.len());
+     for val in inputs {
+```
+
+**File**: `graph/src/runtime/functions/entity.rs` (modified, +13/-3)
+```diff
+@@ -27,7 +27,10 @@
+ use super::{FnType, Functions, Type};
+ use crate::graph::graph::NodeId;
+ use crate::runtime::value::ValueGetType;
+-use crate::runtime::{runtime::Runtime, value::Value};
++use crate::runtime::{
++    runtime::Runtime,
++    value::{Value, check_nesting},
++};
+ use arcstr::ArcStr;
+ use std::sync::Arc;
+ use thin_vec::ThinVec;
+@@ -140,9 +143,16 @@ pub fn register(funcs: &mut Functions) {
+         fn properties(runtime, args) {
+             match args.first() {
+                 Some(Value::Map(map)) => Ok(Value::Map(map.clone())),
+-                Some(&Value::Node(id)) => Ok(Value::Map(Arc::new(runtime.get_node_attrs(id)))),
++                // A map around stored values: one level above the deepest.
++                Some(&Value::Node(id)) => {
++                    let attrs = runtime.get_node_attrs(id);
++                    check_nesting(attrs.values())?;
++                    Ok(Value::Map(Arc::new(attrs)))
++                }
+                 Some(Value::Relationship(rel)) => {
+-                    Ok(Value::Map(Arc::new(runtime.get_relationship_attrs(*rel))))
++                    let attrs = runtime.get_relationship_attrs(*rel);
++                    check_nesting(attrs.values())?;
++                    Ok(Value::Map(Arc::new(attrs)))
+                 }
+                 Some(Value::Null) => Ok(Value::Null),
+ 
+```
+
+**File**: `graph/src/runtime/functions/list.rs` (modified, +4/-1)
+```diff
+@@ -26,7 +26,7 @@
+ use super::{FnType, Functions, Type};
+ use crate::runtime::{
+     runtime::Runtime,
+-    value::{CompareValue, DisjointOrNull, Value},
++    value::{CompareValue, DisjointOrNull, Value, check_nesting},
+ };
+ use ahash::RandomState;
+ use arcstr::ArcStr;
+@@ -349,6 +349,9 @@ pub fn register(funcs: &mut Functions) {
+                     if !allow_dup && vs.iter().any(is_dup) {
+                         return Ok(Value::List(Arc::clone(vs)));
+                     }
++                    // Checked only where a list is built: an index out of
++                    // range or a duplicate returns the list as it was.
++                    check_nesting([&val])?;
+                     let pos = normalized as usize;
+                     let mut result = ThinVec::with_capacity(vs.len() + 1);
+                     result.extend_from_slice(&vs[..pos]);
+```
+
+**File**: `graph/src/runtime/pending.rs` (modified, +13/-39)
+```diff
+@@ -43,12 +43,7 @@ use crate::{
+         constraint::{ConstraintStatus, ConstraintType},
+         graph::{Graph, LabelId, NodeId, NodeOpError, RelationshipId},
+     },
+-    runtime::{
+-        ordermap::OrderMap,
+-        orderset::OrderSet,
+-        runtime::QueryStatistics,
+-        value::{MAX_VALUE_NESTING, Value},
+-    },
++    runtime::{ordermap::OrderMap, orderset::OrderSet, runtime::QueryStatistics, value::Value},
+ };
+ 
+ /// Flatten a node_id → [label_ids] map into parallel (rows, cols) arrays.
+@@ -90,26 +85,19 @@ const fn is_valid_property(
+     }
+ }
+ 
+-/// Checks a list property: elements are primitives or lists, nested at most
+-/// [`MAX_VALUE_NESTING`] deep. `depth` is the nesting of `items` itself (a
+-/// top-level list is depth 1).
++/// Checks a list property: elements are primitives or lists.
+ ///
+-/// Lists can be built arbitrarily deep at runtime (e.g. `reduce(a = 1, i IN
+-/// range(1, n) | [a])`), so this cannot be caught when the query is parsed.
+-/// The bound is what lets every stored value be saved and loaded back: the
+-/// RDB decoder refuses anything deeper. The walk is recursive, but stops at
+-/// the bound, so it cannot itself run too deep.
+-fn validate_list_property(
+-    items: &[Value],
+-    depth: usize,
+-) -> Result<(), String> {
+-    if depth > MAX_VALUE_NESTING {
+-        return Err(format!(
+-            "Property values can only be nested up to {MAX_VALUE_NESTING} levels deep"
+-        ));
+-    }
++/// The walk is recursive, one frame per level. That is safe because no value
++/// nests past [`MAX_VALUE_NESTING`]: the decoders refuse a deeper one, and a
++/// query building a list or map checks it with [`check_nesting`]. The same
++/// bound is what lets every stored value load back, since the RDB decoder
++/// refuses anything deeper.
++///
++/// [`MAX_VALUE_NESTING`]: crate::runtime::value::MAX_VALUE_NESTING
++/// [`check_nesting`]: crate::runtime::value::check_nesting
++fn validate_list_property(items: &[Value]) -> Result<(), String> {
+     items.iter().try_for_each(|v| match v {
+-        Value::List(inner) => validate_list_property(inner, depth + 1),
++        Value::List(inner) => validate_list_property(inner),
+         v if is_valid_property(v, false) => Ok(()),
+         _ => Err(INVALID_PROPERTY_MSG.into()),
+     })
+@@ -118,7 +106,7 @@ fn validate_list_property(
+ /// Checks a property value: a primitive, NULL, or a list of primitives.
+ fn validate_property(value: &Value) -> Result<(), String> {
+     match value {
+-        Value::List(items) => validate_list_property(items, 1),
++        Value::List(items) => validate_list_property(items),
+         v if is_valid_property(v, true) => Ok(()),
+         _ => Err(INVALID_PROPERTY_MSG.into()),
+     }
+@@ -2206,20 +2194,6 @@ mod property_nesting_tests {
+         });
+     }
+ 
+-    #[test]
+-    fn a_property_past_the_cap_is_refused() {
+-        // Every stored value has to load back, and the RDB decoder refuses
+-        // anything deeper than the cap.
+-        on_worker_stack(|| {
+-            let v = nested(MAX_VALUE_NESTING + 1);
+-            let expected = Err(format!(
+-                "Property values can only be nested up to {MAX_VALUE_NESTING} levels deep"
+-            ));
+-            assert_eq!(validate_node_property(&v), expected);
+-            assert_eq!(validate_relationship_property(&v), expected);
+-        });
+-    }
+-
+     #[test]
+     fn non_primitive_elements_keep_their_error() {
+         let v = Value::List(Arc::new(thin_vec![Value::Map(Arc::default())]));
+```
+
+**File**: `graph/src/runtime/value.rs` (modified, +259/-9)
+```diff
+@@ -24,6 +24,7 @@
+ 
+ use arcstr::ArcStr;
+ use json_escape::escape_str;
++use rustc_hash::FxHashMap;
+ use std::{
+     cell::RefCell,
+     cmp::Ordering,
+@@ -65,7 +66,8 @@ use crate::{
+ /// frame (or a few) per level. A value deep enough exhausts the stack of the
+ /// thread that touches it, which is an abort rather than an error. So every
+ /// place a nested value can *enter* the engine refuses one deeper than this,
+-/// and every recursive walk can then rely on the bound.
++/// every place a query *builds* one checks it with [`check_nesting`], and every
++/// recursive walk can then rely on the bound.
+ ///
+ /// On a release build a 2 MiB thread (Rust's default, and what the query pool
+ /// runs on) frees a nested list of about 25,900 levels before its stack runs
+@@ -81,6 +83,111 @@ pub fn value_nesting_error() -> String {
+     format!("Value nesting exceeds the maximum depth of {MAX_VALUE_NESTING}")
+ }
+ 
++/// Refuses a list or map about to be built from `children` when it would nest
++/// past [`MAX_VALUE_NESTING`].
++///
++/// Parsing, storage and the decoders bound the values a query starts from, but
++/// a query also builds values, and some of that building repeats: `reduce`
++/// wraps its accumulator once per element, and each `WITH [a] AS a` clause
++/// wraps `a` once more. Neither is bounded by how deeply the query text nests.
++/// So every place that builds a list or map around values the query already
++/// holds passes them here, and the bound holds for every value that exists.
++///
++/// A child that is not a list or map costs one comparison, so a container of
++/// scalars, nearly every one a query builds, pays nothing more. A list or map
++/// child is measured with [`height_within`].
++///
++/// # Errors
++/// [`value_nesting_error`] when the container would nest more than
++/// [`MAX_VALUE_NESTING`] deep.
++#[inline]
++pub fn check_nesting<'a>(children: impl IntoIterator<Item = &'a Value>) -> Result<(), String> {
++    // A path holds nodes and relationships only, so it is one level and always
++    // fits: only a list or map child can nest too deep.
++    let mut children = children.into_iter();
++    children
++        .find(|child| matches!(child, Value::List(_) | Value::Map(_)))
++        .map_or(Ok(()), |first| check_nested_children(first, &mut children))
++}
++
++/// [`check_nesting`] once a list or map child is found: `first`, then the
++/// children after it.
++fn check_nested_children<'a>(
++    first: &'a Value,
++    rest: &mut dyn Iterator<Item = &'a Value>,
++) -> Result<(), String> {
++    let mut measured = FxHashMap::default();
++    for child in std::iter::once(first).chain(rest) {
++        // The container being built is one level, so a child may be one level
++        // shorter than the bound.
++        if matches!(child, Value::List(_) | Value::Map(_)) {
++            height_within(child, MAX_VALUE_NESTING - 1, &mut measured)?;
++        }
++    }
++    Ok(())
++}
++
++/// How many levels the list, map or path `container` nests, `[]` and `{}`
++/// being one; an error once that is known to exceed `limit`. A path is one
++/// level and is not walked: it holds nodes and relationships only.
++///
++/// One call per level, each on a stack with room for it (see
++/// [`stacker::maybe_grow`]), so at most `limit` calls deep. A list or map held
++/// in more than one place is measured once: `measured` keeps its height by
++/// address. `[acc, acc]` shares `acc` rather than copying it, and walking every
++/// path through such a value would double per level; `[i IN r | big]` holds
++/// `big` once per element. The values measured are borrowed for the whole
++/// check, so no address is freed and reused meanwhile.
++fn height_within(
++    container: &Value,
++    limit: usize,
++    measured: &mut FxHashMap<usize, usize>,
++) -> Result<usize, String> {
++    if limit == 0 {
++        return Err(value_nesting_error());
++    }
++    let address = match container {
++        Value::List(items) if Arc::strong_count(items) > 1 => Some(Arc::as_ptr(items).addr()),
++        Value::Map(map) if Arc::strong_count(map) > 1 => Some(Arc::as_ptr(map).addr()),
++        _ => None,
++    };
++    if let Some(&height) = address.and_then(|address| measured.get(&address)) {
++        return if height <= limit {
++            Ok(height)
++        } else {
++            Err(value_nesting_error())
++        };
++    }
++    let tallest_child = match container {
++        Value::List(items) => tallest(items.iter(), limit - 1, measured)?,
++        Value::Map(map) => tallest(map.values(), limit - 1, measured)?,
++        _ => 0,
++    };
++    if let Some(address) = address {
++        measured.insert(address, tallest_child + 1);
++    }
++    Ok(tallest_child + 1)
++}
++
++/// The height of the tallest list, map or path among `children`, 0 if there is
++/// none; an error once that is known to exceed `limit`.
++fn tallest<'a>(
++    children: impl Iterator<Item = &'a Value>,
++    limit: usize,
++    measured: &mut FxHashMap<usize, usize>,
++) -> Result<usize, String> {
++    let mut talles
+```
+
+---
+
+### Incident Patch 2: `bfccc6ac` (2026-12-24)
+**Commit Message**: fix: clippy clean on Rust 1.101 (#4486)
+
+CI's lint job installs the stable toolchain, now Rust 1.101.0, whose
+clippy adds three lints that fail -D warnings on main. Each fix is the
+form clippy suggests:
+
+- matrix.rs: an if/else returning false becomes `pending && load`
+  (ifs_as_logical_ops); the load still runs only when pending.
+- set.rs: map_or_else with a constant becomes map_or
+  (unnecessary_lazy_evaluations).
+- pending.rs: `lookups = Vec::new()` becomes `lookups.clear()`
+  (new_instead_of_clear); the list is not used again either way.
+
+**File**: `graph/src/graph/graphblas/matrix.rs` (modified, +1/-5)
+```diff
+@@ -1565,11 +1565,7 @@ impl<T> Dup<Self> for Matrix<T> {
+         } else {
+             None
+         };
+-        let dup_pending = if pending {
+-            self.has_pending.load(Ordering::Relaxed)
+-        } else {
+-            false
+-        };
++        let dup_pending = pending && self.has_pending.load(Ordering::Relaxed);
+         Self {
+             m: Arc::new(Handle(unsafe {
+                 let mut m: MaybeUninit<GrB_Matrix> = MaybeUninit::uninit();
+```
+
+**File**: `graph/src/runtime/ops/set.rs` (modified, +1/-1)
+```diff
+@@ -386,7 +386,7 @@ impl Runtime<'_> {
+                         _ => {
+                             return Err(format!(
+                                 "Type mismatch: expected Node but was {}",
+-                                run_expr.as_ref().map_or_else(|| "undefined", Value::name)
++                                run_expr.as_ref().map_or("undefined", Value::name)
+                             ));
+                         }
+                     }
+```
+
+**File**: `graph/src/runtime/pending.rs` (modified, +1/-1)
+```diff
+@@ -207,7 +207,7 @@ where
+                 // One member the index cannot answer for sends the whole set
+                 // to a single scan, so the lookups gathered so far are unused.
+                 use_index = false;
+-                lookups = Vec::new();
++                lookups.clear();
+             }
+         }
+     }
+```
+
+---
+
+### Incident Patch 3: `5829c612` (2026-12-24)
+**Commit Message**: fix(parser): keep a multi-type relationship's types in written order (#4474)
+
+* fix(parser): keep a multi-type relationship's types in written order
+
+parse_relationship_pattern dropped repeated types through a HashSet and
+then collected it into QueryRelationship::types. HashSet's iteration
+order depends on a per-process random seed, so `[r:R1|R1|R2|R2]` became
+`[r:R1|R2]` in one server and `[r:R2|R1]` in another, and GRAPH.EXPLAIN
+printed different plans for the same query.
+
+Use the OrderSet that parse_labels already uses: it drops repeats and
+keeps the first occurrence of each type in place.
+
+Fixes #3884
+
+* fix(parser): check repeated relationship types in linear time
+
+OrderSet::insert scans every type kept so far, so a pattern with many
+distinct types took quadratic time to parse (30,000 types: about 630 ms
+in a release build, against 6 ms before the previous commit). Keep the
+written order in a Vec and check repeats with a HashSet, which brings it
+back to about 6 ms.
 
 ---------
 
 Co-authored-by: Avi Avni <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/codeql.yml` (modified, +11/-0)
+**File**: `graph/src/parser/cypher.rs` (modified, +43/-3)
 ```diff
-@@ -23,6 +23,17 @@ on:
-     branches: [main]
-   pull_request:
-     branches: [main]
-+    # An agent-only pull request (rust-pr.yml's `agent_only`): nothing here reads
-+    # these files. A filter skips only when EVERY changed file matches. Keep the
-+    # list in step with AGENT_PATTERN in rust-pr.yml. CodeQL is not a required
-+    # check; if it ever becomes one, this filter must go.
-+    paths-ignore:
-+      - "**/CLAUDE.md"
-+      - "REVIEW.md"
-+      - "**/AGENTS.md"
-+      - ".claude/**"
-+      - ".github/copilot-instructions.md"
-+      - ".github/instructions/**"
-   schedule:
-     # Weekly, matching the cadence default setup was configured with. Offset
-     # from master's Monday 05:33 scan so the two do not contend for runners.
-```
-
-**File**: `.github/workflows/release-tag.yml` (modified, +1/-1)
-```diff
-@@ -227,7 +227,7 @@ jobs:
-           fi
-           mkdir -p dist
-           if ! gh run download "$RUN" --name falkordb-macos-arm64v8.so --dir dist; then
--            echo "::error::merge-queue run $RUN has no falkordb-macos-arm64v8.so (expired?); dispatch this workflow with rebuild_macos"
-+            echo "::error::merge-queue run $RUN has no falkordb-macos-arm64v8.so (expired, or the commit changed only agent files, so the queue built nothing for it); dispatch this workflow with rebuild_macos"
-             exit 1
-           fi
-           ( cd dist && sha256sum -c falkordb-macos-arm64v8.so.sha256 )
-```
-
-**File**: `.github/workflows/rust-pr.yml` (modified, +63/-19)
-```diff
-@@ -67,6 +67,10 @@ jobs:
-       # from this repository: the release gate runs only for those, since its
-       # VM gets compute write access.
-       same_repo: ${{ steps.fork.outputs.same_repo }}
-+      # 'true' when every changed file is an agent instruction file (the
-+      # pattern in the `check` step): nothing the engine builds or runs changed,
-+      # so the code jobs skip and ci-gate accepts their skips.
-+      agent_only: ${{ steps.check.outputs.agent_only }}
-     steps:
-       - name: Checkout repository
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-@@ -146,8 +150,10 @@ jobs:
-           # takes SIGPIPE, and the pipeline reports 141 — so a real toolchain
-           # change reads as changed=false, non-deterministically, depending on
-           # whether the diff filled the pipe buffer first.
-+          # --no-renames: a file renamed into an agent path (src/a.rs -> CLAUDE.md)
-+          # must list its old path too, or the move would read as agent-only.
-           # shellcheck disable=SC2086
--          git diff --name-only $RANGE > /tmp/changed-files.txt
-+          git diff --name-only --no-renames $RANGE > /tmp/changed-files.txt
-           echo "pattern=${PATTERN}" >> "$GITHUB_OUTPUT"
-           if grep -qE "$PATTERN" /tmp/changed-files.txt; then
-             echo "changed=true" | tee -a "$GITHUB_OUTPUT"
-@@ -159,6 +165,22 @@ jobs:
-           else
-             echo "jepsen=false" | tee -a "$GITHUB_OUTPUT"
-           fi
-+          # Agent instruction files: the files that tell a coding agent or a
-+          # reviewer what to do, and that no build, test or image reads. True
-+          # only for a non-empty list in which every file matches; an empty
-+          # list (nothing resolved) must not read as "only agent files".
-+          # `grep -q -v` succeeds when some file does NOT match. .claude/ is
-+          # included: proof-impact's re-prove reads .claude/skills/proofs, but
-+          # it runs only when a verified function changed, and an agent-only
-+          # pull request changes none.
-+          # Keep in step with paths-ignore in codeql.yml and the pattern in
-+          # rust-push.yml's promote-edge.
-+          AGENT_PATTERN='^((.*/)?CLAUDE\.md|REVIEW\.md|(.*/)?AGENTS\.md|\.claude/.*|\.github/copilot-instructions\.md|\.github/instructions/.*)$'
-+          if [ -s /tmp/changed-files.txt ] && ! grep -qvE "$AGENT_PATTERN" /tmp/changed-files.txt; then
-+            echo "agent_only=true" | tee -a "$GITHUB_OUTPUT"
-+          else
-+            echo "agent_only=false" | tee -a "$GITHUB_OUTPUT"
-+          fi
- 
-       # Infrastructure changes from a fork are refused rather than handled.
-       # Rationale: of the fork PRs this repo has received that target a trunk,
-@@ -305,6 +327,7 @@ jobs:
-     needs: [check-files, docker]
-     if: >-
-       ${{ !cancelled()
-+          && needs.check-files.outputs.agent_only != 'true'
-           && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
-     uses: ./.github/workflows/_ci-pipeline.yml
-     permissions:
-@@ -334,7 +357,7 @@ jobs:
-     needs:
-       - check-files
-       - docker
--    if: ${{ !cancelled() && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
-+    if: ${{ !cancelled() && needs.check-files.outputs.agent_only != 'true' && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-@@ -371,7 +394,7 @@ jobs:
-     needs:
-       - check-files
-       - docker
--    if: ${{ !cancelled() && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
-+    if: ${{ !cancelled() && needs.check-files.outputs.agent_only != 'true' && (needs.docker.result == 'success' || needs.docker.result == 'skipped') }}
-     permissions:
-       contents: read
-     steps:
-@@ -431,11 +454,13 @@ jobs:
- 
-   # The macOS module, falkordb-macos-arm64v8.so: built natively, checked to
-   # stand alone, tested, and uploaded. In the merge queue, so every commit that
--  # lands on a trunk has one, and a release publishes that file instead of
--  # rebuilding it (#3893). A pull request runs it only when
-+  # lands on a trunk has one (except one that changes only agent files, which
-+  # release-tag.yml's rebuild covers), and a release publishes that file instead
-+  # of rebuilding it (#3893). A pull request runs it only when
-   # labelled `ci-macos` (read from the event, so push after adding the label).
-   macos:
--    if: ${{ github.event_name == 'merge_group' || contains(github.event.pull_request.labels.*.name, 'ci-macos') }}
-+    needs: check-files
-+    if: ${{ !cancelled() && needs.check-files.outputs.agent_only != 'true' && (github.event_name == 'merge_group' || contains(github.event.pull_request.labels.*.name, 'ci-macos')) }}
-     uses: ./.github/workflows/_build-macos.yml
-     permissions:
-       contents: read
-@@ -447,7 +472,7 @@ jobs:
-     needs:
-       - check-fil
-```
-
-**File**: `.github/workflows/rust-push.yml` (modified, +46/-2)
-```diff
-@@ -115,24 +115,68 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
-+          # The walk below looks at up to 50 commits and each one's parent.
-+          fetch-depth: 51
-+
-+      # A commit that changes only agent instruction files skipped the merge
-+      # queue's code pipeline (rust-pr.yml's `agent_only`), so it has no
-+      # rc-mg-<sha> images to retag. The queue can merge several entries in one
-+      # push, and a later push cancels an earlier run that is still promoting
-+      # (the concurrency group), so HEAD being agent-only does not mean there is
-+      # nothing to promote: walk back to the newest commit that is not agent-only
-+      # and promote that one. Retagging :edge to the image it already points at
-+      # changes nothing, so this run covers an earlier run that was cancelled.
-+      # Keep the pattern in step with rust-pr.yml's AGENT_PATTERN.
-+      - name: Find the newest code commit to promote
-+        id: target
-+        run: |
-+          set -euo pipefail
-+          AGENT_PATTERN='^((.*/)?CLAUDE\.md|REVIEW\.md|(.*/)?AGENTS\.md|\.claude/.*|\.github/copilot-instructions\.md|\.github/instructions/.*)$'
-+          target=""
-+          # --first-parent: one commit per merged pull request, as the queue squashes them
-+          for commit in $(git rev-list --first-parent --max-count=50 HEAD); do
-+            if git rev-parse --quiet --verify "$commit^1" > /dev/null; then
-+              git diff --name-only --no-renames "$commit^1" "$commit" > /tmp/changed-files.txt
-+            else
-+              # no parent: the first commit of the history, which is not agent-only
-+              echo "(first commit)" > /tmp/changed-files.txt
-+            fi
-+            # an empty list is not "only agent files"; grep -q -v succeeds when some file does not match
-+            if [ ! -s /tmp/changed-files.txt ] || grep -qvE "$AGENT_PATTERN" /tmp/changed-files.txt; then
-+              target="$commit"
-+              break
-+            fi
-+          done
-+          if [ -z "$target" ]; then
-+            echo "::notice::None of the last 50 commits on this push changes more than agent files: there is nothing to promote."
-+          elif [ "$target" != "$GITHUB_SHA" ]; then
-+            echo "::notice::$GITHUB_SHA changes only agent files; promoting the newest code commit, $target."
-+          fi
-+          echo "sha=$target" | tee -a "$GITHUB_OUTPUT"
- 
-       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-+        if: ${{ steps.target.outputs.sha != '' }}
- 
-       - name: Login to GHCR
-+        if: ${{ steps.target.outputs.sha != '' }}
-         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-         with:
-           registry: ghcr.io
-           username: ${{ github.actor }}
-           password: ${{ secrets.GITHUB_TOKEN }}
- 
-       - name: Login to Docker Hub
-+        if: ${{ steps.target.outputs.sha != '' }}
-         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-         with:
-           username: ${{ secrets.DOCKER_USERNAME }}
-           password: ${{ secrets.DOCKER_PASSWORD }}
- 
--      - name: Promote rc-mg-${{ github.sha }}-<server> to the rolling tags
--        run: python3 build/publish_tags.py edge --sha "$GITHUB_SHA" --execute
-+      - name: Promote the newest code commit's rc-mg-<sha>-<server> to the rolling tags
-+        if: ${{ steps.target.outputs.sha != '' }}
-+        env:
-+          TARGET_SHA: ${{ steps.target.outputs.sha }}
-+        run: python3 build/publish_tags.py edge --sha "$TARGET_SHA" --execute
- 
-   flow-test-matrix:
-     runs-on: ubuntu-latest
-```
-
-**File**: `CLAUDE.md` (modified, +8/-0)
-```diff
-@@ -218,6 +218,14 @@ That covers same-repo PRs only: for a PR from a fork the bot reports which
- verified functions changed but neither re-proves them nor applies a patch, so a
- maintainer updates those proofs by hand (or from a same-repo branch).
- 
-+## Reviewing
-+
-+A review of a diff (`/code-review`, or a review subagent before a push) also
-+applies `REVIEW.md`. A PR description includes a short "Local review" note:
-+what the review found, what was fixed, what was declined and why. A correction
-+to a review goes in that note (or in the reply that declines a bot finding),
-+not into `REVIEW.md`.
-+
- ## Code Style
- 
- - Uses `rustfmt` with vertical function parameter layout (`fn_params_layout = "Vertical"`)
-```
-
-**File**: `REVIEW.md` (added, +144/-0)
-```diff
-@@ -0,0 +1,144 @@
-+# REVIEW.md
-+
-+These rules add to your usual review; they do not replace it. Report what you
-+normally would. This file adds FalkorDB checks and says how to rate findings.
-+Build, lint, test and code-style rules stay in `CLAUDE.md`.
-+
-+## Important: blocking findings
-+
-+**Important** means blocking. A security hole, a broken build or CI and a leaked
-+secret are Important, as you already treat them, and so are these five. Name the
-+problem and give the input or event that triggers it: a query, a command, a
-+sequence of them, or a workflow event.
-+
-+1. **Wrong result.** A query returns a wrong answer: a missing or extra row, a
-+   wrong value or count, or null where a value belongs. Row order is part of
-+   the answer only when the query has `ORDER BY`.
-+2. **Stored data lost or changed.** Data does not come back the same after it
-+   is stored: saving and loading an RDB file (`src/serializers`), or a replica
-+   that applies the changes the server sends it (the effects,
-+   `graph/src/effects`), ends with a different graph.
-+3. **Crash or hang.** A query or command a client can send makes the server
-+   panic, crash or stop responding. This counts even for unusual input: one
-+   client's query takes down every graph on the server.
-+4. **Wrong refusal.** The server accepts a request it must refuse (a write
-+   through `GRAPH.RO_QUERY`, a command with invalid arguments), or refuses a
-+   valid one.
-+5. **Other bug on a common query.** Anything else that goes wrong for a query of
-+   a kind users already run, as in the tests and docs, such as memory that is
-+   never freed.
-+
-+## Always check
-+
-+- **Is it needed?** A new wrapper, parameter or `pub` item used once is a
-+  finding (never Important). Ask what breaks without it.
-+- **Does a helper already exist?** If you can see one, name it and its file.
-+  Do not guess a name. GraphBLAS often has an operation for it already.
-+- **A fix needs a regression test that would fail without the fix.** The test
-+  goes in the existing test file for that area, not a new one.
-+- **The same bug elsewhere.** If the PR fixes a bug pattern and you can search
-+  the repo, look for other places with the same pattern.
-+- **A special case added to a long function** (for example in
-+  `graph/src/planner/optimizer/select_scan_node.rs`) should be a general
-+  rule, or come with a refactor issue.
-+- **A pair read from the wrong end**: a tuple such as `(old, new)` whose two
-+  items have the same type, where the code uses the wrong one.
-+- **Performance work** needs benchmark numbers against C, not a claim.
-+- **A difference from the C engine.** If the diff or the PR description shows a
-+  query answers, or fails with an error, differently from C, report it and ask
-+  whether the difference is intended. A difference the PR description already
-+  explains as intended is not a finding. It is Important only when the answer
-+  is also wrong (case 1). If C's behaviour is a known open bug, don't ask for a
-+  fix that copies C.
-+
-+## Not blocking
-+
-+Report these if you see them, but rate them not blocking:
-+
-+- Rare-path hardening that cannot lose data, unless a client can trigger a
-+  crash or hang (case 3).
-+- "Could also handle X", or a rename with no confusion behind it.
-+- A finding in code the PR did not change, unless the PR's change makes it
-+  reachable. Mark it "not in this PR", so it becomes an issue and does not
-+  hold the merge.
-+
-+## Context
-+
-+- CI re-proves the Lean proofs and posts the patch (for a PR from a fork, a
-+  maintainer updates them by hand), so do not ask the author to edit them.
-+- rustfmt and clippy run in CI.
-+- Do not ask for edits to generated files: the GraphBLAS FFI bindings,
-+  `Cargo.lock`, `deps/native-deps.lock`, `build/graphblas/PreJIT/`. A hand edit
-+  to one of them, as opposed to a regeneration by its tool, is a finding:
-+  `CLAUDE.md` forbids it for the PreJIT kernels.
-+
-+## Writing a finding
-+
-+State the failure as input, then wrong result. List Important findings first;
-+mark every other finding not blocking. For a reuse finding, give the existing
-+definition's file.
-+
-+## Re-reviews
-+
-+Do not repeat a finding the author has answered. If the answer is wrong, say so
-+once, in one line, and do not raise it again on later pushes. A new finding on
-+lines that have not changed since your last review is not blocking, unless it is
-+Important and the PR's change causes it.
-+
-+## End every review with a recommendation
-+
-+Finish with one line, `Recommendation: <outcome>. Rule: <the rule that decided
-+it>`, saying whether a person needs to review this PR. Use these outcomes:
-+
-+- **No human review needed.** A maintainer can approve from this summary.
-+- **One human review.**
-+- **Review by someone who knows the area.**
-+
-+"No human review needed" also needs zero open Important findings. The highest rule that
-+applies wins. If unsure, choose one human review.
-+
-+**Raises it** to "Review by someone who knows the area". For source paths, a
-+c
-```
-
-**File**: `build/publish_tags.py` (modified, +4/-2)
-```diff
-@@ -318,8 +318,10 @@ def check_source(step: Retag, runner: Callable = run) -> str:
-         if ":rc-mg-" in step.source:
-             hint = (
-                 ". The merge queue builds these only for commits after the switch to "
--                "server-named tags, and cleanup-rc-images.yml sweeps them after its TTL. A "
--                "commit from after the switch whose images were swept can be rebuilt from "
-+                "server-named tags, cleanup-rc-images.yml sweeps them after its TTL, and a "
-+                "commit that changed only agent files was not built at all. A "
-+                "commit from after the switch whose images were swept, or that was not built, "
-+                "can be rebuilt from "
-                 "source with release-image.yml; a commit from before it has no Valkey image "
-                 "and cannot be published under these tags"
-             )
-```
-
----
-
-### Incident Patch 2: `29fc40de` (2026-12-23)
-**Commit Message**: proofs: add theorems for what mutation testing found unchecked (#4404)
-
-* fix: GRAPH.UDF and GRAPH.DEBUG subcommands ignore ASCII case only
-
-They matched on `to_uppercase()`, whose Unicode mapping turns a dotless i
-(U+0131) into `I`, so `GRAPH.UDF lıst` ran LIST. GRAPH.CONFIG and
-GRAPH.CONSTRAINT already use `to_ascii_uppercase()`.
-
-Also correct the comment on `compare_list`'s inconclusive branch, which two
-maps do reach, and add a unit test for it.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* proofs: pin what mutation testing found unchecked
-
-One-token edits of the model definitions showed facts that no theorem
-checked. Each project's `Pinned.lean` states them. No definition, existing
-theorem or coverage row changes. The binder and redis_layer READMEs record
-three places where the model is looser than the engine.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* proofs: vector memory model follows SharedVector; fix a vacuous theorem
-
-- value_math: `amortized` charges a vector its 64-byte header and floats,
-  undivided, as `Value::amortized_heap_size` does since #4353.
-- parser_grammar: `listComp_no_where` had a premise under which both sides
-  were errors. It now st
-
-**File**: `graph/src/runtime/value.rs` (modified, +22/-5)
-```diff
-@@ -1526,11 +1526,11 @@ impl Value {
+@@ -3104,9 +3104,17 @@ impl<'a> Parser<'a> {
+         let has_details = optional_match_token!(self.lexer, LBrace);
+         let (alias, types, attrs, var_len) = if has_details {
+             let alias = self.parse_alias_or_unnamed();
+-            let mut types = HashSet::new();
++            // Drop a repeated type but keep the written order, so the plan is
++            // the same in every server process. The set only answers whether a
++            // type was seen, so a long list stays linear to parse.
++            let mut types = vec![];
+             if optional_match_token!(self.lexer, Colon) {
+-                types.extend(self.parse_relationship_types()?);
++                let mut seen = HashSet::new();
++                for t in self.parse_relationship_types()? {
++                    if seen.insert(t.clone()) {
++                        types.push(t);
++                    }
++                }
+             }
+             let var_len = if optional_match_token!(self.lexer, Star) {
+                 let start = if let Token::Integer(i) = self.lexer.current()? {
+@@ -3167,7 +3175,7 @@ impl<'a> Parser<'a> {
+                 tree!(ExprIR::Map)
+             };
+             match_token!(self.lexer, RBrace);
+-            (alias, types.into_iter().collect(), attrs, var_len)
++            (alias, types, attrs, var_len)
+         } else {
+             (self.next_unnamed(), vec![], tree!(ExprIR::Map), None)
+         };
+@@ -4400,4 +4408,36 @@ mod tests {
+             assert_eq!(rest.trim_start(), query);
          }
- 
-         // a member compared inconclusively and no other member decided the
--        // order, so the list comparison is inconclusive too. Reachable only
--        // when a member pair shares a variant that `compare_value` has no arm
--        // for — none today, but a guard for any future variant — since every
--        // other inconclusive comparison reports an ordering. Lists of unequal
--        // length keep their old answer: length alone still decides them.
-+        // order, so the list comparison is inconclusive too. Two maps reach
-+        // this: `compare_map` answers `(Equal, Disjoint)` when their values
-+        // have incomparable types, so `[{a: 1}] = [{a: 'x'}]` is false here
-+        // and would be true without this check. Lists of unequal length keep
-+        // their old answer: length alone still decides them.
-         if inconclusive_counter > 0 && first_not_equal == Ordering::Equal && len_a == len_b {
-             return (Ordering::Equal, DisjointOrNull::Disjoint);
-         }
-@@ -2501,6 +2501,23 @@ mod is_never_equal_tests {
-         );
      }
- 
-+    /// Two maps whose values have incomparable types are neither ordered nor
-+    /// equal. A list holding them must say so too, or `[{a: 1}] = [{a: 'x'}]`
-+    /// would be true.
++
++    // Repeated relationship types are dropped in the order they were written,
++    // so every server process plans `[r:R2|R1|R2]` the same way.
 +    #[test]
-+    fn compare_list_of_maps_with_incomparable_values_is_disjoint() {
-+        let int_map = map(vec![("a", Value::Int(1))]);
-+        let str_map = map(vec![("a", Value::String(ArcStr::from("x")))]);
-+        assert_eq!(
-+            list(vec![int_map.clone()]).compare_value(&list(vec![str_map])),
-+            (Ordering::Equal, DisjointOrNull::Disjoint)
-+        );
-+        assert_eq!(
-+            list(vec![int_map.clone()]).compare_value(&list(vec![int_map])),
-+            (Ordering::Equal, DisjointOrNull::None)
-+        );
++    fn relationship_types_keep_written_order() {
++        with_functions();
++        for (query, expected) in [
++            (
++                "MATCH (a)-[r:R2|R1|R2|R3|R1]->(b) RETURN r",
++                vec!["R2", "R1", "R3"],
++            ),
++            ("MATCH (a)-[r:R1|R1|R2|R2]->(b) RETURN r", vec!["R1", "R2"]),
++            ("MATCH (a)-[:Z|:A|Z|M]->(b) RETURN a", vec!["Z", "A", "M"]),
++            (
++                "MATCH (a)-[:F|E|D|C|B|A|F]->(b) RETURN a",
++                vec!["F", "E", "D", "C", "B", "A"],
++            ),
++        ] {
++            let QueryIR::Query { clauses, .. } = Parser::new(query).parse().unwrap() else {
++                panic!("{query:?} did not parse into a query");
++            };
++            let Some(QueryIR::Match { pattern, .. }) = clauses.first() else {
++                panic!("{query:?} does not start with a MATCH");
++            };
++            let types = pattern.relationships()[0]
++                .types
++                .iter()
++                .map(ArcStr::as_str)
++                .collect::<Vec<_>>();
++            assert_eq!(types, expected, "{query:?}");
++        }
 +    }
-+
-     /// Values that compare equal to themselves, so `=` can hold for them.
-     #[test]
-     fn ordinary_values_are_not_never_equal() {
-```
-
-**File**: `proofs/algo_udf/AlgoUdf.lean` (modified, +1/-0)
-```diff
-@@ -39,6 +39,7 @@ import AlgoUdf.UdfRepoOps
- import AlgoUdf.Betweenness
- import AlgoUdf.CostProp
- import AlgoUdf.LagContract
-+import AlgoUdf.Pinned
- 
- /-! ## Rust functions covered without a declaration of their own -/
- 
-```
-
-**File**: `proofs/algo_udf/AlgoUdf/Pinned.lean` (added, +174/-0)
-```diff
-@@ -0,0 +1,174 @@
-+import AlgoUdf.Marshal
-+import AlgoUdf.UdfContext
-+import AlgoUdf.Paths
-+import AlgoUdf.Config
-+import AlgoUdf.UdfNodeView
-+import AlgoUdf.UdfGlobals
-+import AlgoUdf.UdfTraverse
-+import AlgoUdf.UdfRepoOps
-+import AlgoUdf.AlgoBfsReg
-+import AlgoUdf.MsfFlow
-+/-!
-+# What mutation testing found unpinned
-+
-+Temporal values handed to JavaScript, library loading, call errors and time limits, path ranking,
-+algorithm settings, a UDF's view of staged writes, multi-hop traversal and algorithm results.
-+-/
-+namespace AlgoUdf.Pinned
-+open AlgoUdf
-+
-+/-! ### Values handed to JavaScript -/
-+
-+/-- A date becomes a JavaScript `Date` at its seconds times 1000 (milliseconds). -/
-+theorem toLevel_date (conv : Marshal.RV → Marshal.R Marshal.JsV) (ts : Int) :
-+    Marshal.toLevel conv (.date ts) = Marshal.R.ok
-+      (.obj [("__falkor_temporal_type".toList, .str "date")]
-+        (.date (Marshal.mkDate (Marshal.wrapI64 (ts * 1000))))) := rfl
-+
-+/-! ### `UdfRepo::load`, `call_udf_bridge` -/
-+
-+/-- Without `replace`, a library name that is taken is refused. -/
-+theorem load_existing_name_refused (libs : List Repo.Lib) (reg : Repo.Reg) (l : Repo.Lib)
-+    (h : ∃ x ∈ libs, x.name = l.name) :
-+    Repo.load libs reg l false = .error "library already registered" := by
-+  have : libs.any (·.name == l.name) = true := by
-+    obtain ⟨x, hx, e⟩ := h
-+    exact List.any_eq_true.2 ⟨x, hx, by simp [e]⟩
-+  simp [Repo.load, this]
-+
-+/-- A library with a new name and no colliding function loads. -/
-+theorem load_new_name_accepted (libs : List Repo.Lib) (reg : Repo.Reg) (l : Repo.Lib)
-+    (h : ∀ x ∈ libs, x.name ≠ l.name) (hc : Repo.collides libs l = false) (replace : Bool) :
-+    (Repo.load libs reg l replace).toOption.isSome = true := by
-+  have : libs.any (·.name == l.name) = false := by
-+    simpa [List.any_eq_false] using h
-+  simp [Repo.load, this, hc, Except.toOption]
-+
-+/-- The exception's class name is not part of the error a query reports. -/
-+theorem bridge_error_ignores_class {γ ρ : Type} (low : String → String) (c : UdfContext.Cache)
-+    (name : String) (s : UdfClasses.GState γ) (g : γ) (m : String) (n₁ n₂ : Option String) :
-+    UdfContext.bridge (ρ := ρ) low c name s g (.ok ()) (.error (.exception (some m) n₁)) =
-+      UdfContext.bridge low c name s g (.ok ()) (.error (.exception (some m) n₂)) := by
-+  simp [UdfContext.bridge, UdfContext.errMsg]
-+
-+/-- Running out of memory or of stack is reported as out of memory. -/
-+theorem out_of_memory_reported :
-+    UdfContext.mapCallErr "InternalError: out of memory".toList = "out of memory" ∧
-+    UdfContext.mapCallErr "InternalError: stack overflow".toList = "out of memory" := by
-+  decide +kernel
-+
-+/-- A script-validation time limit set within the 10 second cap is used as given. -/
-+theorem validateTimeout_in_range (t : Int) (h : 0 < t) (h' : t ≤ UdfContext.validateCap) :
-+    UdfContext.validateTimeout t = t := by
-+  simp only [UdfContext.validateTimeout, UdfContext.validateCap] at *
-+  split <;> omega
-+
-+/-! ### Ranking found paths -/
-+
-+/-- Paths are ranked by weight, then by cost, then by number of hops. -/
-+theorem path_order (a b : Paths.Found) :
-+    Paths.lt a b = true ↔
-+      a.w < b.w ∨ (a.w = b.w ∧ (a.c < b.c ∨ (a.c = b.c ∧ a.len < b.len))) := by
-+  simp [Paths.lt]
-+
-+/-- `pathCount` 0 keeps every path of minimal weight, 1 keeps the best one, more keeps that
-+many. -/
-+theorem record_by_path_count (res : List Paths.Found) (f : Paths.Found) :
-+    Paths.record res f 0 = Paths.record0 res f ∧ Paths.record res f 1 = Paths.record1 res f ∧
-+    ∀ k, 2 ≤ k → Paths.record res f k = Paths.recordK res f k := by
-+  refine ⟨rfl, rfl, fun k hk => ?_⟩
-+  have h1 : k ≠ 1 := by omega
-+  have h0 : k ≠ 0 := by omega
-+  simp [Paths.record, h1, h0]
-+
-+/-- With `pathCount` 0, a path tying the best weight is kept beside it. -/
-+theorem record0_keeps_tie (best f : Paths.Found) (t : List Paths.Found) (h : f.w = best.w) :
-+    Paths.record0 (best :: t) f = best :: t ++ [f] := by
-+  have h1 : ¬ f.w > best.w := by omega
-+  have h2 : ¬ f.w < best.w := by omega
-+  simp [Paths.record0, h1, h2]
-+
-+/-! ### Algorithm settings -/
-+
-+/-- `pathCount: 0` is accepted (all minimal paths), `samplingSize: 0` and `maxIterations: 0` are
-+refused, and an absent `maxIterations` means 10. -/
-+theorem config_zero_and_defaults :
-+    Config.pathCount [("pathCount", .int 0)] = .ok 0 ∧
-+    Config.samplingSize [("samplingSize", .int 0)] =
-+      .error "samplingSize must be a positive integer" ∧
-+    Config.maxIterations [("maxIterations", .int 0)] =
-+      .error "maxIterations must be a positive integer" ∧
-+    Config.maxIterations [] = .ok 10 := by
-+  refine ⟨rfl, rfl, rfl, rfl⟩
-+
-+/-! ### What a UDF sees -/
-+
-+/-- A staged `SET n.k = null` hides `k` from the UDF and leaves the other properties. -/
-+theorem staged_null_removes (p : UdfNodeView.Pending) (id : Nat) (k : String)
-+    (as : List (String × UdfClasses.JV)) (h : p.added id = some [(k, .null)]) :
-+    UdfNodeView.overlayAttrs p id as = a
-```
-
-**File**: `proofs/algo_udf/README.md` (modified, +1/-0)
-```diff
-@@ -135,6 +135,7 @@ Shared with C, not reported: `maxIterations`, `samplingSize` and `maxLen` wrap a
- | `UdfNodeView.lean` | The runtime vs committed-graph view `create_js_node` reads (`node_differs_from_committed` fast path); property `RuntimeFirstNode` |
- | `UdfContext.lean` | Error messages, timeouts, script validation, context rebuild, the call bridge |
- | `UdfGlobals.lean` | The JS `falkor.register` bodies, globals, log strings |
-+| `Pinned.lean` | Facts mutation testing found no other theorem checked |
- | `-- RUST` comments | The coverage rows: one per Rust function, above the Lean that covers it, with its bucket and theorems |
- 
- All `.lean` files except the root are under `AlgoUdf/`. The project has no Lake dependencies.
-```
-
-**File**: `proofs/binder/FalkorBinder.lean` (modified, +1/-0)
-```diff
-@@ -18,3 +18,4 @@ import FalkorBinder.Types
- import FalkorBinder.Fold
- import FalkorBinder.AggEq
- import FalkorBinder.CallBoundary
-+import FalkorBinder.Pinned
-```
-
-**File**: `proofs/binder/FalkorBinder/Pinned.lean` (added, +169/-0)
-```diff
-@@ -0,0 +1,169 @@
-+import FalkorBinder.Scopes
-+import FalkorBinder.BindExpr
-+import FalkorBinder.BindIR
-+import FalkorBinder.Pattern
-+import FalkorBinder.Projection
-+import FalkorBinder.Types
-+import FalkorBinder.Fold
-+/-!
-+# What mutation testing found unpinned
-+
-+When the binder rejects an expression, which clauses may reuse a name, and what it leaves
-+behind after a projection.
-+-/
-+namespace FalkorBinder.Pinned
-+open FalkorBinder
-+
-+/-! ### `bind_expr_node`: the three rejections -/
-+
-+/-- A property read is rejected exactly when its subject is a path that is not a
-+variable-length relationship. -/
-+theorem prop_rejected_iff (C : Ctx) (st st1 : St) (locals : List Env) (k : Name) (cs : List NE)
-+    (bs : List BE) (h : bindL C st locals cs = .ok (bs, st1)) :
-+    (bindNode C st locals (.prop k cs)).isOk = false ↔
-+      ∃ v, firstVar bs = some v ∧ v.ty = .path ∧ (v.scope, v.id) ∉ C.varlen := by
-+  simp only [bindNode, h]
-+  cases firstVar bs with
-+  | none => simp [Except.isOk, Except.toBool]
-+  | some v =>
-+    simp only [Option.some.injEq, exists_eq_left']
-+    split <;> simp_all [Except.isOk, Except.toBool]
-+
-+/-- A function call is rejected exactly when it is `exists` of a traversal pattern, or a
-+variable argument has an incompatible declared type and the function is not `hasLabels`. -/
-+theorem func_rejected_iff (C : Ctx) (st st1 : St) (locals : List Env) (name : Name)
-+    (tys : List Ty) (cs : List NE) (bs : List BE) (h : bindL C st locals cs = .ok (bs, st1)) :
-+    (bindNode C st locals (.func name tys cs)).isOk = false ↔
-+      (name = "exists" ∧ ∃ vs, BE.pattern vs ∈ bs) ∨
-+      (name ≠ "hasLabels" ∧ ∃ t v, (t, BE.var v) ∈ tys.zip bs ∧ C.compat v.ty t = false) := by
-+  have hp : (bs.any (fun b => match b with | .pattern _ => true | _ => false)) = true
-+      ↔ ∃ vs, BE.pattern vs ∈ bs := by
-+    rw [List.any_eq_true]
-+    constructor
-+    · rintro ⟨b, hb, hm⟩
-+      cases b <;> simp at hm
-+      exact ⟨_, hb⟩
-+    · rintro ⟨vs, hv⟩
-+      exact ⟨_, hv, rfl⟩
-+  have hv : ((tys.zip bs).any fun tb => match tb.2 with
-+        | .var v => !C.compat v.ty tb.1
-+        | _ => false) = true
-+      ↔ ∃ t v, (t, BE.var v) ∈ tys.zip bs ∧ C.compat v.ty t = false := by
-+    rw [List.any_eq_true]
-+    constructor
-+    · rintro ⟨⟨t, b⟩, hb, hm⟩
-+      cases b <;> simp at hm
-+      exact ⟨t, _, hb, hm⟩
-+    · rintro ⟨t, v, hm, hc⟩
-+      exact ⟨_, hm, by simp [hc]⟩
-+  rw [← hp, ← hv]
-+  simp only [bindNode, h]
-+  split
-+  · rename_i h1; simp only [Except.isOk, Except.toBool, true_iff]; exact Or.inl h1
-+  split
-+  · rename_i h2; simp only [Except.isOk, Except.toBool, true_iff]; exact Or.inr h2
-+  · rename_i h1 h2
-+    simp only [Except.isOk, Except.toBool, Bool.true_eq_false, false_iff, not_or]
-+    exact ⟨h1, h2⟩
-+
-+/-! ### `bind_ir`: `LOAD CSV` and `FOREACH` may reuse a name -/
-+
-+/-- `LOAD CSV … AS x` with `x` already in scope keeps that variable. -/
-+theorem loadCsv_reuses (S : Subs) (st st1 : St) (p d : NE) (x : Name) (v : Var)
-+    (he : seqE S.expr st [p, d] = .ok st1) (hx : st1.cur.find? x = some v) :
-+    bindIR S st (.loadCsv p d x) = .ok st1 := by
-+  have ht : ensureType v.ty .any = true := by simp [ensureType]
-+  simp [bindIR, he, defineName, hx, ht]
-+
-+/-- `FOREACH (x IN …)` with `x` already in scope is accepted. -/
-+theorem foreach_reuses (S : Subs) (st st1 : St) (l : NE) (x : Name) (v : Var)
-+    (he : S.expr st l = .ok st1) (hx : st1.cur.find? x = some v) :
-+    (bindIR S st (.foreach l x [])).isOk = true := by
-+  have ht : ensureType v.ty .any = true := by simp [ensureType]
-+  simp [bindIR, he, defineName, hx, ht, bindIR.bindIRs, Except.isOk, Except.toBool]
-+
-+/-! ### `bind_graph` -/
-+
-+/-- A relationship's inline attributes are checked too: a name nothing declares is an error. -/
-+theorem rel_attr_unknown_rejected :
-+    (rustBind [] [.node "a" [], .rel "r" ["nope"], .node "b" []]).isOk = false := by decide
-+
-+/-- A pattern predicate may name a variable of unknown type that already exists, and reads that
-+variable instead of declaring a second one. -/
-+theorem pattern_reuses_name (st : St) (n : Name) (v : Var) (h : st.cur.find? n = some v)
-+    (hv : v.ty = .any) : bindNames st [.named n] = .ok (st, [v]) := by
-+  have ht : ensureType v.ty .any = true := by simp [hv, ensureType]
-+  simp [bindNames, defineAlias, defineName, h, ht]
-+
-+/-! ### Constant folding -/
-+
-+open Fold in
-+/-- A call is folded to a constant only when its arguments have the declared number and types. -/
-+theorem foldCall_checks (f : List FalkorBinder.Fold.Val → Except String FalkorBinder.Fold.Val)
-+    (arity : Nat) (typeOk : List FalkorBinder.Fold.Val → Bool) (cs : List FE)
-+    (v : FalkorBinder.Fold.Val) (h : foldCall (some f) arity typeOk cs = some v) :
-+    ∃ args, collectConstArgs cs = some args ∧ args.length = arity ∧ typeOk args = true ∧
-+      f args = .ok v := by
-+  simp only [foldCall] at h
-+  cases hc : collectConstArgs cs with
-+  | none => rw [hc] at h; simp at h
-+  | some args =>
-+    rw [hc] at h
-+    simp on
-```
-
-**File**: `proofs/binder/README.md` (modified, +2/-0)
-```diff
-@@ -118,6 +118,7 @@ There are no CONDITIONAL rows in this project.
- | `Fold.lean` | Constant folding (`nodeToValue`, `foldCall`), struct-constructor and regex rewrites |
- | `AggEq.lean` | `expr_ir_eq` (`exprIrEq`), structural equality, `replaceAgg` |
- | `CallBoundary.lean` | The `CALL {}` entry projection (namespace `Pr2845`) |
-+| `Pinned.lean` | Facts mutation testing found no other theorem checked |
- | `-- RUST` comments | The coverage rows: one per Rust function, above the Lean that covers it, with its bucket and theorems |
- 
- The project has no Lake dependencies.
-@@ -145,6 +146,7 @@ Every function in `binder.rs` (and `Planner::fresh_var`) is PROVEN. "PROVEN" her
- 
- - Expressions are abstracted to the names they mention. `NE` keeps only the expression variants the binder treats specially (comprehensions, quantifiers, reduce, pattern predicates, property access).
- - `bind_graph` is modelled as `defineName` per name; `Pattern.lean` has the node/relationship order. The sub-binders that `bind_ir` calls are parameters (`Subs`), each proven in its own file.
-+- `bindNames` gives a pattern predicate's names type `any`, so the model accepts `MATCH (a)-[r]->(b) WHERE (r)-->() RETURN a`. The engine declares them as nodes and relationships and rejects it ("The alias 'r' was specified for both a node and a relationship").
- - The reserved-name formatting is a hypothesis (`KeysFresh`).
- - Function contracts are hypotheses: a function marked pure behaves the same at bind time and at run time; a struct constructor is the map function; a compiled regex behaves like the runtime regex.
- - The step from "two variables share an id" to "wrong answer" is shown by the Rust tests, not in Lean.
-```
-
-**File**: `proofs/columnar/Columnar.lean` (modified, +1/-0)
-```diff
-@@ -21,6 +21,7 @@ import Columnar.CoreBridge
- import Columnar.RuntimeReads
- import Columnar.IntLane
- import Columnar.EvalBatch
-+import Columnar.Pinned
- 
- /-
- # Columnar batch layer: every columnar operation = its row-at-a-time definition
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4411** (2026-12-23): perf(optimizer): collect only filters in VLT pass (@gkorland)
-- **PR #4406** (2026-12-23): Vector index: VectorSearchGraph, one Vamana graph's storage (@DvirDukhan)
-- **PR #4404** (2026-12-23): proofs: add theorems for what mutation testing found unchecked (@AviAvni)
-- **PR #4403** (2026-12-22): fix: replicate a write that only registers names (@AviAvni)
-- **PR #4402** (2026-12-23): perf(runtime): labels() reads a committed node's labels straight into the result list (@DvirDukhan)
-- **PR #4388** (2026-12-22): Vector index: a batch read of vectors that borrows from the attribute store, with a staged prefetch (@DvirDukhan)
+- **PR #4491** (2026-12-24): test: the ci-gate tests set AGENT_ONLY, and one covers an agent-only change (@DvirDukhan)
+- **PR #4490** (2026-12-24): refactor(index): remove the unused Redis module bindings (@AviAvni)
+- **PR #4486** (2026-12-24): fix: clippy clean on Rust 1.101 (@DvirDukhan)
+- **PR #4474** (2026-12-24): fix(parser): keep a multi-type relationship's types in written order (@Naveen-chava)
+- **PR #4473** (2026-12-24): test: the flow test files are every tests/flow/test_*.py; no hand-kept lists (@DvirDukhan)
+- **PR #4471** (2026-12-24): fix: bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF results (@DvirDukhan)
 
 ---
 
@@ -2126,31 +2053,29 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: add REVIEW.md, and skip the code pipeline for a PR that changes only agent f
+## X. bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF re
 
 **RULE**:
-When implementing operations in `.github/workflows/codeql.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `graph/src/effects/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b674073`: ci: add REVIEW.md, and skip the code pipeline for a PR that changes only agent files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab7d3f59`: bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/effects/error.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    # An agent-only pull request (rust-pr.yml's `agent_only`): nothing here reads
-    # these files. A filter skips only when EVERY changed file matches. Keep the
-    # list in step with AGENT_PATTERN in rust-pr.yml. CodeQL is not a required
-    # check; if it ever becomes one, this filter must go.
-    paths-ignore:
-      - "**/CLAUDE.md"
-      - "REVIEW.md"
-      - "**/AGENTS.md"
-      - ".claude/**"
-      - ".github/copilot-instructions.md"
-      - ".github/instructions/**"
+    /// A list nested more than
+    /// [`MAX_VALUE_NESTING`](crate::runtime::value::MAX_VALUE_NESTING) deep:
+    /// deeper than any value a primary will store.
+    #[error(
+        "effects value nests deeper than {}",
+        crate::runtime::value::MAX_VALUE_NESTING
+    )]
+    TooDeep,
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2160,4 +2085,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b674073` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab7d3f59` are properly handled with clean fallback behavior.

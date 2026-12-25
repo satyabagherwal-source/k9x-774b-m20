@@ -21909,3 +21909,5 @@ Every entry in this ledger must capture:
 | `learn-dom-k-27d8cca3` | `project://cachix-devenv` | `2653c61e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md` | 2026-12-25T20:00:51.730Z |
 | `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `cb832a5b` | Multi-dimensional audit evidence | 2026-12-25T20:17:51.869Z |
 | `learn-github-mimblewimble-grin` | `https://github.com/mimblewimble/grin` | `f3cb6f80` | Multi-dimensional audit evidence | 2026-12-25T20:18:02.129Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `be4e7234` | Multi-dimensional audit evidence | 2026-12-25T20:33:13.241Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `3d527731` | Multi-dimensional audit evidence | 2026-12-25T20:33:20.779Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T20:18:13.252Z",
+  "last_updated": "2026-12-25T20:33:32.579Z",
   "total_verified_learnings": 9414,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41031,
+  "total_items": 41036,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5caca3268e19a5d37682f7e573440cf8cd2e0d371a9fa470de64cc854ee341a",
+      "content_hash": "a7759995ca0de8be8216b8072fc06268edffb94678fb238f691c5557a28e7809",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T19:33:41.612Z"
+      "persisted_at": "2026-12-25T20:33:32.186Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "479506c4a7bd3c21b98a53d2661638a757a86fdd3eeab2574757f449f7ffbefc",
+      "content_hash": "5da4274b8d2b36e058c23fd9cee99bc03ea0eb443321433d9e2dd29bf55d33ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T19:33:41.897Z"
+      "persisted_at": "2026-12-25T20:33:32.579Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "798e660a9f81aa04778d86a4f44632335d9b43f8204525c73383267c440ab10f",
+      "content_hash": "67bf4e8657e0f9b558875e0cf3ba98e8548a5761d882a9f773f8fdfea6545158",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T12:09:21.081Z"
+      "persisted_at": "2026-12-25T20:33:29.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -252945,8 +252945,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "b6f8125d",
-      "content_hash": "c3c80cf60e4756e93316e73545484a16391b12231a266f59427bea94df10fd2d",
+      "source_version": "3d527731",
+      "content_hash": "dea34afd980864228dc63995b90e4367508ea3f59eb7741296723bdecfc10950",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -253149,6 +253149,11 @@
           "number": 15568,
           "title": "[Helm] Require an adapter account when the Server ServiceAccount changes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15960,
+          "title": "return 400 Bad Request for malformed client patternFile",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253156,7 +253161,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T12:09:13.076Z",
+      "verified_at": "2026-12-25T20:33:20.169Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253210,10 +253215,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "b6f8125d",
-      "content_hash": "fd278be1a4af9bd1ac04c12bb4f84dd12a55dffb7735f2050effbe9d2321ef32",
+      "source_version": "3d527731",
+      "content_hash": "46c354e1d01e1864a60d1b347fe0f1667d6948cf3c44d09f55e3dcd553d603ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T12:09:15.003Z"
+      "persisted_at": "2026-12-25T20:33:22.167Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -258132,8 +258137,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "8b674073",
-      "content_hash": "c9d09b79162a2173b028b1fad53e40adb8a5dc29b021dccbea4122b0765f7815",
+      "source_version": "be4e7234",
+      "content_hash": "b52d95f4889c08c08a29a3d3b5f2eb59eadd5e1089e68948028a0e905eca8af6",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -258266,6 +258271,11 @@
           "number": 15672,
           "title": "add REVIEW.md, and skip the code pipeline for a PR that changes only agent f",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15959,
+          "title": "bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF re",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258273,7 +258283,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T21:15:46.764Z",
+      "verified_at": "2026-12-25T20:33:12.574Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258315,10 +258325,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "8b674073",
-      "content_hash": "6bd6bae5ba530f568e6d909bda3d25e8e89fdb31e12b8dd07b5858131223c3c8",
+      "source_version": "be4e7234",
+      "content_hash": "f56269cfd9dea52a962a4f571abf1d2b5e4a2090be3fcf75af3ee603fc78887a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T21:15:48.412Z"
+      "persisted_at": "2026-12-25T20:33:14.263Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb",
@@ -258327,10 +258337,10 @@
       "relative_path": "08_VERIFICATION/falkordb-falkordb-verification-protocol-empirical-defect-shield-for-falkordb-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for FalkorDB/FalkorDB",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "8b674073",
-      "content_hash": "ef735e17ed74b319d78077820c282d6b20ffb920d4b2fd8de72a5c11c80a59bd",
+      "source_version": "be4e7234",
+      "content_hash": "8bd3299f009dfecbe5983c177fb82113d11e7eef255a6a51253ff67202c685d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T21:15:48.831Z"
+      "persisted_at": "2026-12-25T20:33:14.733Z"
     },
     "learn-github-tencent-tds-kuiklyui": {
       "learning_id": "learn-github-tencent-tds-kuiklyui",
@@ -258481,9 +258491,9 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf600afd09d72497c70557dc80ab54b4532a0ed008d56dacb820cf13f3f14fc7",
+      "content_hash": "b8f1b1f7daa086da4af718bba0af11687271f7a8d1e0f6cd528ccc5097e41698",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T21:16:40.707Z"
+      "persisted_at": "2026-12-25T20:33:26.498Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings",
@@ -258493,9 +258503,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for falkordb-falkordb-learnings",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbc841bc84ae192ecd9a9df9844a8b2c8cf5198ac8ab78431aa0bea842609809",
+      "content_hash": "8d64ec5782a8282269af6c1f9e36ec379758067b790d5c75057fcaf9c561a6bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T21:16:41.159Z"
+      "persisted_at": "2026-12-25T20:33:26.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari",
@@ -275469,9 +275479,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "192b155c773d89973437455dff8b492bed4cfb3329a14c505267e79dc6cbefc9",
+      "content_hash": "eb816ee10de5820b416b74f3241082aac3b722011c91d1496e18d38c88892d01",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T19:33:41.282Z"
+      "persisted_at": "2026-12-25T20:33:31.745Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -297612,10 +297622,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "b6f8125d",
-      "content_hash": "b482df118a8da64446dbeb0f72ef19354494bef9a117d830c683d8ea65db4f36",
+      "source_version": "3d527731",
+      "content_hash": "0fe5c43f11c1daee9c3864c69eed0ded7d518c659445c25f341dd8999e95faf1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T12:09:14.546Z"
+      "persisted_at": "2026-12-25T20:33:21.723Z"
     },
     "rule-8954": {
       "learning_id": "rule-8954",
@@ -297687,9 +297697,9 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "a21ffb343ed90743bf5e19774568a31a7fdf9299aafd0a51ff22962ad0f7deed",
+      "content_hash": "961fbe76472a2273889947c02df5d98353d93cef9b1bb746c4bed813830ae6a1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T12:09:20.740Z"
+      "persisted_at": "2026-12-25T20:33:28.998Z"
     },
     "rule-8955": {
       "learning_id": "rule-8955",
@@ -573047,13 +573057,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-23SG-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7246-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "938619293594bc59500d505b797e4f518623c966e82c499bebbf7f612a74cb66",
+      "content_hash": "52391280d4b57fc2ac912b6f43ed388d960ed7a21267f857ccce2d84af05efb8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T19:33:40.913Z"
+      "persisted_at": "2026-12-25T20:33:31.255Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -577877,6 +577887,70 @@
       "content_hash": "41681fc4d9bd0439207ec68a836ae2298bfacfdcaf8a7e960d70972010fd0e06",
       "domain_letter": "K",
       "persisted_at": "2026-12-25T20:18:11.306Z"
+    },
+    "rule-15959": {
+      "learning_id": "rule-15959",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15959,
+      "title": "bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF re",
+      "source_url": "https://github.com/FalkorDB/FalkorDB",
+      "source_version": "be4e7234",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T20:33:12.574Z"
+    },
+    "candidate_directive-bound-value-nesting-where-a-query-builds-a-value-in-graph-effect-and-in-udf-re": {
+      "item_id": "candidate_directive-bound-value-nesting-where-a-query-builds-a-value-in-graph-effect-and-in-udf-re",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6Y2V-bound-value-nesting-where-a-query-builds-a-value-in-graph-effect-and-in-udf-re.md",
+      "title": "bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF re",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0414bef61526acb4ca91f0c7f5ae19e438d884cd87fd63a27da57abd6f7dee61",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T20:33:26.024Z"
+    },
+    "rule-15960": {
+      "learning_id": "rule-15960",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15960,
+      "title": "return 400 Bad Request for malformed client patternFile",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "3d527731",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T20:33:20.169Z"
+    },
+    "candidate_directive-return-400-bad-request-for-malformed-client-patternfile": {
+      "item_id": "candidate_directive-return-400-bad-request-for-malformed-client-patternfile",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6UEO-return-400-bad-request-for-malformed-client-patternfile.md",
+      "title": "return 400 Bad Request for malformed client patternFile",
+      "repository": "meshery/meshery",
+      "source_version": "3d527731",
+      "content_hash": "d2e6ca0a884d1cde9896f292d2538cf51bdfcbf871b4e146c65929ef9eff34f1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T20:33:21.265Z"
+    },
+    "candidate_directive-server-return-400-bad-request-for-malformed-client-patternfile": {
+      "item_id": "candidate_directive-server-return-400-bad-request-for-malformed-client-patternfile",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6ZZ4-server-return-400-bad-request-for-malformed-client-patternfile.md",
+      "title": "server): return 400 Bad Request for malformed client patternFile",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b454f94ff68ed69a162f2bbc91fea133b336f4d2e12e2475bd0ed8b0e86b91d5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T20:33:28.481Z"
     }
   },
   "ai-builder-brain": {

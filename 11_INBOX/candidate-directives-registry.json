@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T20:18:12.575Z",
+  "last_updated": "2026-12-25T20:33:31.255Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187870,11 +187870,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-23SG",
+      "id": "CD-7246",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-23SG-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7246-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -190875,6 +190875,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5F2B2C-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-6Y2V",
+      "directive_title": "bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF re",
+      "source_repo": "falkordb-falkordb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6Y2V-bound-value-nesting-where-a-query-builds-a-value-in-graph-effect-and-in-udf-re.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6UEO",
+      "directive_title": "return 400 Bad Request for malformed client patternFile",
+      "source_repo": "meshery/meshery",
+      "source_commit": "3d527731",
+      "staged_file": "11_INBOX/candidate-directives/CD-6UEO-return-400-bad-request-for-malformed-client-patternfile.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-9AE308",
+      "directive_title": "bound value nesting where a query builds a value, in GRAPH.EFFECT, and in UDF re",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "falkordb-falkordb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9AE308-bound-value-nesting-where-a-query-builds.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-6ZZ4",
+      "directive_title": "server): return 400 Bad Request for malformed client patternFile",
+      "source_repo": "meshery-meshery-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6ZZ4-server-return-400-bad-request-for-malformed-client-patternfile.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-32A582",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-32A582-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-25"
     }
   ]

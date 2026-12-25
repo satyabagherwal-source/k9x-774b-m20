@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T20:18:12.936Z",
+  "last_updated": "2026-12-25T20:33:31.745Z",
   "total_records": 4802,
   "domains": {
     "A": {
@@ -21626,8 +21626,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "6bd6bae5ba530f568e6d909bda3d25e8e89fdb31e12b8dd07b5858131223c3c8",
-      "created_at": "2026-12-23T21:15:48.412Z"
+      "content_hash": "f56269cfd9dea52a962a4f571abf1d2b5e4a2090be3fcf75af3ee603fc78887a",
+      "created_at": "2026-12-25T20:33:14.263Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -21644,8 +21644,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "bf600afd09d72497c70557dc80ab54b4532a0ed008d56dacb820cf13f3f14fc7",
-      "created_at": "2026-12-23T21:16:40.707Z"
+      "content_hash": "b8f1b1f7daa086da4af718bba0af11687271f7a8d1e0f6cd528ccc5097e41698",
+      "created_at": "2026-12-25T20:33:26.498Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -25973,8 +25973,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "192b155c773d89973437455dff8b492bed4cfb3329a14c505267e79dc6cbefc9",
-      "created_at": "2026-12-25T19:33:41.282Z"
+      "content_hash": "eb816ee10de5820b416b74f3241082aac3b722011c91d1496e18d38c88892d01",
+      "created_at": "2026-12-25T20:33:31.745Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -29744,8 +29744,8 @@
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "b482df118a8da64446dbeb0f72ef19354494bef9a117d830c683d8ea65db4f36",
-      "created_at": "2026-12-24T12:09:14.546Z"
+      "content_hash": "0fe5c43f11c1daee9c3864c69eed0ded7d518c659445c25f341dd8999e95faf1",
+      "created_at": "2026-12-25T20:33:21.723Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -29771,8 +29771,8 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-learnings-architecture-intelligence-meshery-meshery-learnings-co.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "a21ffb343ed90743bf5e19774568a31a7fdf9299aafd0a51ff22962ad0f7deed",
-      "created_at": "2026-12-24T12:09:20.740Z"
+      "content_hash": "961fbe76472a2273889947c02df5d98353d93cef9b1bb746c4bed813830ae6a1",
+      "created_at": "2026-12-25T20:33:28.998Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants",
