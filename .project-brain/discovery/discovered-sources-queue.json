@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T01:53:26.688Z",
+  "updated_at": "2026-12-25T02:06:46.321Z",
   "stats": {
-    "total_discovered": 22636,
-    "approved_pending_harvest": 21525,
+    "total_discovered": 22639,
+    "approved_pending_harvest": 21528,
     "harvested_count": 0,
     "rejected_count": 1111,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21470,
+      "COMMUNITY_AND_EXPERT": 21473,
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -490247,6 +490247,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pamburus-hl-learnings.md",
         "fileName": "pamburus-hl-learnings.md"
+      }
+    },
+    "SRC-EB48CB652064": {
+      "id": "SRC-EB48CB652064",
+      "url": "https://github.com/topoteretes/cognee/actions/runs/51349765158/job/158885375466",
+      "title": "https://github.com/topoteretes/cognee/actions/runs/51349765158/job/158885375466",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T02:06:45.906Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
+        "fileName": "topoteretes-cognee-learnings.md"
+      }
+    },
+    "SRC-D061E41D6EF9": {
+      "id": "SRC-D061E41D6EF9",
+      "url": "https://github.com/topoteretes/cognee/actions/runs/51386263338/job/158768970492",
+      "title": "https://github.com/topoteretes/cognee/actions/runs/51386263338/job/158768970492",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T02:06:46.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
+        "fileName": "topoteretes-cognee-learnings.md"
+      }
+    },
+    "SRC-DDA855D9CB2C": {
+      "id": "SRC-DDA855D9CB2C",
+      "url": "https://github.com/topoteretes/cognee/actions/runs/51424753381",
+      "title": "https://github.com/topoteretes/cognee/actions/runs/51424753381",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T02:06:46.321Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
+        "fileName": "topoteretes-cognee-learnings.md"
       }
     }
   }

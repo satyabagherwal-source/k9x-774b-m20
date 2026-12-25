@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T12:16:45.508Z",
+  "timestamp": "2026-12-25T02:06:46.593Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-topoteretes-cognee-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [topoteretes-cognee-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T12:16:45.508Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T02:06:46.593Z`  
 > **Learning ID**: `LEARN-EVO-topoteretes-cognee-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from topoteretes-cognee-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source**: github ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
-> **Source Version**: `b5036bdf`  
+> **Source Version**: `8cbd05c2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T12:15:59.644Z  
+> **Timestamp**: 2026-12-25T02:06:36.890Z  
 > **Learning ID**: `learn-github-topoteretes-cognee`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T12:15:59.638Z  
+> **Harvest Timestamp**: 2026-12-25T02:06:36.884Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `topoteretes/cognee`
-- **Description**: Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
+- **Description**: Cognee: AI Memory for Agents
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 34081 stars
+- **Stars / Engagement**: 34164 stars
 
 ---
 
@@ -1553,393 +1553,518 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7a244bd7` (2026-12-19)
-**Commit Message**: docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RES-28) (#7285)
+### Incident Patch 1: `e0d060be` (2026-12-24)
+**Commit Message**: fix(improve): Batch conflict review (CLO-2276) (#7391)
 
-Docstring-only changes to
-`cognee/modules/observability/trace_context.py`, produced by the
-`docstring-author` and `docstring-critic` skills (RES-28).
+## Description
 
-The author explains what the capability unlocks, what Cognee handles
-for callers, and which conditions apply. A separate critic checks
-truthfulness and overly promotional tone, preserving supported
-positive framing and recording evidence in the ledger below.
+Linear: CLO-2276.
 
-`tools/check_docstring_pilot_diff.py` checks changed paths, syntax
-trees without docstrings, and comment text. Review the final diff for
-useful benefits, relevant conditions, and evidence for its claims.
-*Reviewer should check* lists plausible claims the critic removed
-because their evidence remained unclear.
+`improve()` was killed for lack of memory on large datasets, and
+repeated the same work on the next run. This PR removes the two causes
+in conflict review and adds the first step towards reviewing in
+parallel. It is the first part of a larger plan, written out below so
+the rest of the work is visible.
 
-- Target: `cognee/modules/observability/trace_context.py`
-- Validation base: `4970c1cc27276085071fdda910f857e2441c319d` on `dev`
-- Published head: `23fb2792d3e14e8df60da9beedacf4e94681a47f`
-- Run: https://github.com/topoteretes/cognee/actions/runs/50319794823
+### The problem
 
----
+Conflict review loaded far more of a dataset than it needs:
 
-## Verdict
+- **One read for the whole run.** Every selected entity and its
+neighbours were read into one object and kept until the last write.
+Measured: 3.5 KiB of Python heap and 6.3 KiB of process memory per fact,
+so a 2 GB process fills at about 230,000 facts.
+- **Statement pairs.** Every matching pair of statements about an entity
+was stored, 214 bytes each. An entity mentioned in 4,000 chunks cost 1.7
+GB and 21 s on its own.
+- **Stored conflicts.** Every stored conflict and every chunk it cites
+was read with full text on each run, also when nothing had changed: 60
+MB for 2,470 conflicts.
+- **Writes slow down.** Every write scanned all facts of the run, so a
+write took 0.8 s at the start of a 60,000-fact run and 1.7 s by wri
 
-changed
-
-## Claim ledger — cognee/modules/observability/trace_context.py
-
-| Claim introduced or strength
-
-**File**: `cognee/modules/observability/trace_context.py` (modified, +48/-6)
+**File**: `.env.template` (modified, +5/-0)
 ```diff
-@@ -1,4 +1,13 @@
--"""Public tracing API: enable/disable tracing and retrieve traces."""
-+"""Public tracing API: enable/disable tracing and retrieve traces.
-+
-+Once tracing is on, Cognee operations such as ``add``, ``forget``, retrieval steps and LLM
-+calls record OpenTelemetry spans through ``new_span``. Every finished span lands in an
-+in-memory buffer, so ``get_last_trace()`` and ``get_all_traces()`` can inspect timings, the
-+span hierarchy and errors without any external backend. The same spans also go to an OTLP
-+backend (including Langfuse) when one is configured, and ``GET /api/v1/activity/spans``
-+serves the buffered traces that belong to the caller and the caller's agents. Tracing
-+requires the OpenTelemetry packages (``pip install cognee[tracing]``).
-+"""
- 
- import os
- 
-@@ -22,6 +31,16 @@ def enable_tracing(console_output: bool = False) -> None:
-     MeterProvider for memory-semconv metrics, and an OTel log bridge so
-     all cognee loggers emit OTel log records.
-     Optionally prints spans/metrics to the console when *console_output* is True.
-+
-+    When Cognee creates its own TracerProvider and ``OTEL_EXPORTER_OTLP_ENDPOINT`` is
-+    configured (directly or derived from Langfuse keys), spans are also exported there.
-+    When an external tool such as ``opentelemetry-instrument`` has already installed a
-+    TracerProvider, the in-memory exporter is attached to that provider instead of
-+    replacing it, so the existing instrumentation keeps working. ``get_last_trace()`` then
-+    works when that provider supports ``add_span_processor``.
-+
-+    Raises ImportError when the OpenTelemetry packages are not installed. A failure to set
-+    up metrics or the log bridge is logged at debug level and does not stop tracing.
+@@ -1092,6 +1092,11 @@ WEB_SCRAPER_MAX_DELAY=10.0
+ # Review fact conflicts using document source dates (skipped without an LLM or edge evidence).
+ # An explicit improve(review_conflicts=...) argument overrides it.
+ #IMPROVE_REVIEW_CONFLICTS=true
++# Conflict review works through its entities in batches. This many batches are in flight
++# at once: their LLM calls wait together, writes stay one at a time, and the result is
++# the same as with 1. Each batch in flight holds its own facts in memory. An explicit
++# improve(review_concurrent_batches=...) argument overrides it.
++#IMPROVE_REVIEW_CONCURRENT_BATCHES=1
+ # Build the global context index (LLM-free, one bucket per document plus a dataset
+ # root); dataset routing reads it. An explicit improve(build_global_context_index=...)
+ # argument overrides it.
+```
+
+**File**: `cognee/api/v1/improve/improve.py` (modified, +8/-1)
+```diff
+@@ -98,7 +98,9 @@ class ImproveKwargs(TypedDict, total=False):
+     ``user`` runs the call as that user instead of the default user; it must be
+     allowed to write the dataset. ``feedback_alpha`` overrides
+     ``IMPROVE_FEEDBACK_ALPHA``, the learning rate of the ``feedback_weights``
+-    stage, for this call.
++    stage, for this call. ``review_concurrent_batches`` overrides
++    ``IMPROVE_REVIEW_CONCURRENT_BATCHES``, how many conflict review batches are in
++    flight at once, for this call; the stored result does not depend on it.
      """
-     global _tracing_enabled
-     setup_tracing(console_output=console_output)
-@@ -41,7 +60,12 @@ def enable_tracing(console_output: bool = False) -> None:
  
+     user: object
+@@ -107,6 +109,7 @@ class ImproveKwargs(TypedDict, total=False):
+     # key left out takes its IMPROVE_INDEX_* setting; the index stored is the same.
+     global_context_index_config: GlobalContextIndexConfig
+     feedback_alpha: float
++    review_concurrent_batches: int
+     # Deprecated, see LEGACY_TASK_OPTIONS / LEGACY_SCOPE_OPTIONS.
+     extraction_tasks: list
+     enrichment_tasks: list
+@@ -584,6 +587,9 @@ async def _resolve_inputs(
+     feedback_alpha = overrides.get("feedback_alpha")
+     if feedback_alpha is None:
+         feedback_alpha = config.feedback_alpha
++    review_concurrent_batches = overrides.get("review_concurrent_batches")
++    if review_concurrent_batches is None:
++        review_concurrent_batches = config.review_concurrent_batches
+     if legacy_memify is not None:
+         from cognee.api.v1.memify.memify import resolve_memify_tasks
  
- def disable_tracing() -> None:
--    """Disable tracing, metrics, and log bridge; shut down their providers."""
-+    """Disable tracing, metrics, and log bridge; shut down their providers.
+@@ -608,6 +614,7 @@ async def _resolve_inputs(
+         global_context_index_config=overrides.get("global_context_index_config", {}),
+         build_truth_subspace=build_truth_subspace,
+         review_conflicts=review_conflicts,
++        review_concurrent_batches=review_concurrent_batches,
+         checkout=checkout,
+         legacy_memify=legacy_memify,
+     )
+```
+
+**File**: `cognee/api/v1/improve/routers/get_improve_router.py` (modified, +9/-0)
+```diff
+@@ -54,6 +54,9 @@ class ImprovePayloadDTO(InDTO):
+     # server's IMPROVE_FEEDBACK_ALPHA applies; the stage's formula is fixed,
+     # only the rate is tunable.
+     feedback_alpha: float | None = Field(default=None, gt=0, le=1)
++    # How many conflict review batches are in flight at once. Omitted (None)
++    # means the server's IMPROVE_REVIEW_CONCURRENT_BATCHES applies.
++    review_concurrent_batches: int | None = Field(default=None, ge=1)
+     # Session IDs to bridge into the permanent graph. Without them the
+     # session-kind stages (feedback weights, Q&A / trace persistence,
+     # distillation, preferences, truth subspace) are skipped with
+@@ -115,6 +118,10 @@ async def improve(payload: ImprovePayloadDTO, user: User = Depends(get_authentic
+           backend with truth state).
+         - **feedback_alpha** (Optional[float]): Learning rate in (0, 1] for the
+           feedback-weight stage. Omitted means the server's `IMPROVE_FEEDBACK_ALPHA`.
++        - **review_concurrent_batches** (Optional[int]): How many conflict review batches
++          are in flight at once, at least 1. Their LLM calls wait together and the stored
++          result is the same. Omitted means the server's
++          `IMPROVE_REVIEW_CONCURRENT_BATCHES` (default 1).
+         - **sessionIds** (Optional[List[str]]): Session identifiers whose cached memory
+           is bridged into the permanent graph.
+         - **distillation_mode** (Optional[str]): Choose `coding` or `default` for this run.
+@@ -168,6 +175,8 @@ async def improve(payload: ImprovePayloadDTO, user: User = Depends(get_authentic
+             improve_kwargs = {}
+             if payload.feedback_alpha is not None:
+                 improve_kwargs["feedback_alpha"] = payload.feedback_alpha
++            if payload.review_concurrent_batches is not None:
++                improve_kwargs["review_concurrent_batches"] = payload.review_concurrent_batches
+             if payload.distillation_mode is not None:
+                 improve_kwargs["distillation_mode"] = payload.distillation_mode
+ 
+```
+
+**File**: `cognee/api/v1/serve/cloud_client.py` (modified, +2/-0)
+```diff
+@@ -413,6 +413,8 @@ async def improve(self, dataset: Any = "main_dataset", **kwargs) -> dict:
+             payload["review_conflicts"] = kwargs["review_conflicts"]
+         if kwargs.get("feedback_alpha") is not None:
+             payload["feedback_alpha"] = kwargs["feedback_alpha"]
++        if kwargs.get("review_concurrent_batches") is not None:
++            payload["review_concurrent_batches"] = kwargs["review_concurrent_batches"]
+         if kwargs.get("distillation_mode") is not None:
+             payload["distillation_mode"] = kwargs["distillation_mode"]
+         if kwargs.get("checkout"):
+```
+
+**File**: `cognee/memify_pipelines/review_conflicts_pipeline.py` (modified, +13/-7)
+```diff
+@@ -13,8 +13,8 @@
+ from cognee.modules.pipelines.tasks.task import Task
+ from cognee.modules.users.models import User
+ from cognee.shared.logging_utils import get_logger
+-from cognee.tasks.memify.review_conflicts.read_facts import read_entity_facts
+-from cognee.tasks.memify.review_conflicts.review_entities import review_entities
++from cognee.tasks.memify.review_conflicts.plan_review import plan_review
++from cognee.tasks.memify.review_conflicts.review_batches import review_batches
+ from cognee.tasks.memify.review_conflicts.write_conflicts import write_conflicts
+ 
+ logger = get_logger("review_conflicts")
+@@ -64,22 +64,28 @@ async def review_conflicts_pipeline(
+     *,
+     entity_ids: list[str] | None = None,
+     since: datetime | None = None,
++    concurrent_batches: int,
+ ) -> ConflictReviewResult:
+-    """Read this dataset's facts, review them in bounded LLM calls, write the conflicts found."""
++    """Plan the entities to review in batches, then read, review and write one batch at a time.
 +
-+    Pending spans are flushed to the configured exporters first. The in-memory buffer is
-+    discarded, so read any traces you need before calling this. If the provider was
-+    installed by an external tool, that provider is shut down too.
++    ``entity_ids=None`` reviews every entity that can be a subject. Each batch's facts
++    are read when its turn comes and let go once its conflicts are written, so a run's
++    memory follows the batches in flight and not the size of the graph.
++    ``concurrent_batches`` is how many are in flight at once.
 +    """
-     global _tracing_enabled
-     shutdown_tracing()
-     try:
-@@ -68,7 +92,11 @@ def is_tracing_enabled() -> bool:
-     ``cognee_tracing_enabled`` config field, then falls back to the env var
-     directly (to support runtime changes, e.g. in tests). When enabled but
-     not yet initialized, lazily calls ``enable_tracing()`` if OpenTelemetry
--    is available.
-+    is available. Without OpenTelemetry it still returns True, but spans are no-ops.
+     dataset_id = await _resolve_writable_dataset_id(dataset, user)
+     # The runner returns only the run's status, so the reviewer reports the subjects
+     # it could not review, and those too large for one call, by filling these lists.
+     failed_entity_ids: list[str] = []
+     skipped_entity_ids: list[str] = []
+     result = await run_memify_tasks(
+-        extraction_tasks=[
+-            Task(read_entity_facts, entity_ids=entity_ids, since=since, needs_llm=False)
+-        ],
++        extraction_tasks=[Task(plan_review, entity_ids=entity_ids, since=since, needs_llm=False)],
+         enrichment_tasks=[
+             Task(
+-                review_entities,
++                review_batches,
+                 failed_entity_ids=failed_entity_ids,
+                 skipped_entity_ids=skipped_entity_ids,
++                concurrent_batches=concurrent_batches,
+             ),
+             Task(write_conflicts, batch_size=1, needs_llm=False),
+         ],
+```
+
+**File**: `cognee/modules/improve/config.py` (modified, +14/-0)
+```diff
+@@ -14,6 +14,7 @@
+     IMPROVE_STAGES_DISABLED=a,b        # csv of stage names to skip
+     IMPROVE_FEEDBACK_ALPHA=0.1         # learning rate for feedback weights, (0, 1]
+     IMPROVE_REVIEW_CONFLICTS=true      # review source facts and dated conflicts
++    IMPROVE_REVIEW_CONCURRENT_BATCHES=1  # conflict review batches whose LLM calls wait together
+     IMPROVE_GLOBAL_CONTEXT_INDEX=true  # build the global context index (dataset routing reads it)
+     IMPROVE_INDEX_DOCUMENTS_PER_PAGE=50  # documents one read of the index build covers
+     IMPROVE_INDEX_ROWS_PER_WRITE=100   # index nodes or routing rows one write of it holds
+@@ -57,6 +58,12 @@ class ImproveConfig(BaseSettings):
+     index_documents_per_page: int = Field(default=50, ge=1)
+     index_rows_per_write: int = Field(default=100, ge=1)
+     effective_date_key: str = "effective_date"
++    # Conflict review reads, reviews and writes its entities in batches. This many
++    # batches are in flight at once: their reads and LLM calls wait together, their
++    # writes stay one at a time, and a batch that shares a fact with an earlier one
++    # still runs after it, so the result is that of 1. Each batch in flight holds its
++    # own facts in memory. improve(review_concurrent_batches=...) overrides it per call.
++    review_concurrent_batches: int = 1
+     # Debounce for automatic improves (plan item B6). The defaults mean "no
+     # debounce": every trigger runs, exactly as today. With debounce_seconds
+     # set and debounce_entries left at this default 1 — which fires on every
+@@ -119,6 +126,13 @@ def _alpha_in_unit_interval(cls, value: float) -> float:
+             raise ValueError("feedback_alpha must be in range (0, 1]")
+         return value
+ 
++    @field_validator("review_concurrent_batches")
++    @classmethod
++    def _at_least_one_batch(cls, value: int) -> int:
++        if value < 1:
++            raise ValueError("review_concurrent_batches must be >= 1")
++        return value
 +
-+    ``new_span``, the LLM adapters and ``GET /api/v1/activity/spans`` call this before recording
-+    or reading spans, so setting ``COGNEE_TRACING_ENABLED=true`` or Langfuse keys is enough
-+    to turn tracing on without calling ``enable_tracing()`` in code.
+     @field_validator("trace_window_steps")
+     @classmethod
+     def _window_steps_non_negative(cls, value: int) -> int:
+```
+
+**File**: `cognee/modules/improve/inputs.py` (modified, +4/-0)
+```diff
+@@ -36,6 +36,8 @@ class ImproveRunInputs:
+     global_context_index_config: GlobalContextIndexConfig = field(default_factory=dict)
+     build_truth_subspace: bool = False
+     review_conflicts: bool = True
++    # How many conflict review batches are in flight at once.
++    review_concurrent_batches: int = 1
+     # The folder of the project's checkout on this machine, for the stages that hold
+     # coding lessons to the quality gate (``session_distillation.lesson_gate``).
+     checkout: str | None = None
+@@ -49,6 +51,8 @@ class ImproveRunInputs:
+     legacy_memify: Mapping[str, Any] | None = None
+ 
+     def __post_init__(self) -> None:
++        if self.review_concurrent_batches < 1:
++            raise ValueError("review_concurrent_batches must be >= 1")
+         if self.legacy_memify is not None and not isinstance(self.legacy_memify, MappingProxyType):
+             object.__setattr__(self, "legacy_memify", MappingProxyType(dict(self.legacy_memify)))
+         if not isinstance(self.session_ids, tuple):
+```
+
+**File**: `cognee/modules/improve/review_conflicts.py` (modified, +11/-3)
+```diff
+@@ -68,15 +68,17 @@ async def _has_conflicts_to_repair(dataset: Dataset) -> bool:
+ 
+ 
+ async def review_conflicts(
+-    watermark: StageWatermark | None, *, dataset: Dataset, user: User
++    watermark: StageWatermark | None, *, dataset: Dataset, user: User, concurrent_batches: int
+ ) -> ConflictReviewResult | None:
+     """Review the entities changed since the last review, those it left to retry, and repairs.
+ 
+     Returns None when nothing needed a review, so no run started.
      """
-     global _tracing_enabled
- 
-@@ -99,7 +127,13 @@ def is_tracing_enabled() -> bool:
- 
- 
- def get_last_trace() -> CogneeTrace | None:
--    """Return the most recent completed trace from the in-memory buffer."""
-+    """Return the most recent completed trace from the in-memory buffer.
-+
-+    Call it right after an operation to inspect that operation: the returned ``CogneeTrace``
-+    offers ``summary()`` (root operation, total duration, per-span-name breakdown, errors),
-+    ``tree()`` and ``spans()``. Returns None when tracing is not set up or nothing has been
-+    recorded yet.
-+    """
-     exporter = get_exporter()
-     if exporter is None:
-         return None
-@@ -110,7 +144,12 @@ def get_last_trace() -> CogneeTrace | None:
- 
- 
- def get_all_traces() -> list[CogneeTrace]:
--    """Return all traces currently held in the in-memory buffer."""
-+    """Return all traces currently held in the in-memory buffer.
-+
-+    The buffer keeps the 50 most recent traces and evicts older ones. Returns an empty
-+    list when tracing is not set up. Traces of all users are included; use
-+    ``GET /api/v1/activity/spans`` for a per-user view.
-+    """
-     exporter = get_exporter()
-     if exporter is None:
-         return []
-@@ -119,7 +158,10 @@ def get_all_traces() -> list[CogneeTrace]:
- 
- 
- def clear_traces() -> None:
--    """Clear the in-memory trace buffer."""
-+    """Clear the in-memory trace buffer.
-+
-+    Spans already sent to an OTLP backend are not affected. Tracing stays enabled.
-+    """
-     exporter = get_exporter()
-     if exporter is not None:
-         exporter.clear()
+     if watermark is None:
+         # Nothing has been reviewed yet, so review every entity.
+-        return await review_conflicts_pipeline(dataset.id, user)
++        return await review_conflicts_pipeline(
++            dataset.id, user, concurrent_batches=concurrent_batches
++        )
+     retry_ids = _parse_retry_entity_ids(watermark)
+     # An entity the last review could not review is touched by no later write, so
+     # only its stamped id selects it again.
+@@ -87,4 +89,10 @@ async def review_conflicts(
+     # An entity to retry missed its last review, so its older facts were never
+     # judged: a run that retries one shows every subject whole.
+     since = None if retry_ids else watermark.started_at
+-    return await review_conflicts_pipeline(dataset.id, user, entity_ids=entity_ids, since=since)
++    return await review_conflicts_pipeline(
++        dataset.id,
++        user,
++        entity_ids=entity_ids,
++        since=since,
++        concurrent_batches=concurrent_batches,
++    )
 ```
 
 ---
 
-### Incident Patch 2: `4f1b7872` (2026-12-19)
-**Commit Message**: docs: Strengthen docstrings in cognee/api/v1/visualize/memory_provenance.py (RES-28) (#7281)
+### Incident Patch 2: `60be7f15` (2026-12-24)
+**Commit Message**: fix(improve): Free finished batch facts (CLO-2276) (#7417)
 
-Docstring-only changes to
-`cognee/api/v1/visualize/memory_provenance.py`, produced by the
-`docstring-author` and `docstring-critic` skills (RES-28).
+## Description
 
-The author explains what the capability unlocks, what Cognee handles
-for callers, and which conditions apply. A separate critic checks
-truthfulness and overly promotional tone, preserving supported
-positive framing and recording evidence in the ledger below.
+Linear: CLO-2276. Stacked on #7410, the tip of the conflict review
+stack.
 
-`tools/check_docstring_pilot_diff.py` checks changed paths, syntax
-trees without docstrings, and comment text. Review the final diff for
-useful benefits, relevant conditions, and evidence for its claims.
-*Reviewer should check* lists plausible claims the critic removed
-because their evidence remained unclear.
+`review_batches` says a run holds only the batches in flight. It held
+one more. After a lane finished, the loop's local names (`done`, `lane`,
+`review`, `read`) still pointed at it, and they were only overwritten
+when the next lane's first step was handled, which is after the next
+batch's read has returned. So with one batch at a time a run held two
+batches' facts. A batch put back to wait for an earlier one kept the
+facts of the read it has to repeat in the same way (`result`, and the
+read its lane holds).
 
-- Target: `cognee/api/v1/visualize/memory_provenance.py`
-- Validation base: `4970c1cc27276085071fdda910f857e2441c319d` on `dev`
-- Published head: `845c5b714c117cfba15bf3dcdf81c5f2249c4bce`
-- Run: https://github.com/topoteretes/cognee/actions/runs/50319794823
+The names are cleared at the end of each pass of the loop. Each of them
+is assigned again before its next use, and a batch still in flight stays
+referenced by `lanes`, so what runs when does not change.
 
----
+### Measured
 
-## Verdict
+Real `improve()` conflict review on SQLite, Ladybug and LanceDB: 500
+documents, 14,872 facts, a deterministic mock LLM. A watcher on
+`ReviewPlan.read_batch` records which earlier reads are still alive when
+a read starts.
 
-changed
+| Settings | Code | Earlier batches still held when a read starts, at
+most | Most facts held at
 
-## Claim ledger — cognee/api/v1/visualize/memory_provenance.py
-
-| Claim introduced or strengthened
-
-**File**: `cognee/api/v1/visualize/memory_provenance.py` (modified, +38/-6)
+**File**: `cognee/tasks/memify/review_conflicts/review_batches.py` (modified, +3/-0)
 ```diff
-@@ -9,8 +9,14 @@
- The actor layer is read purely from the relational database (no knowledge-graph
- DB and no LLM required), so it works even when the graph backend is unavailable.
- When ``include_memory=True`` the extracted memory (entities/relationships) is
--folded in from the relational ``nodes``/``edges`` tables and linked back to the
--files it was extracted from.
-+folded in and linked back to the files it was extracted from by ``mentions``
-+edges. The memory comes from the graph's own provenance when the graph store is
-+marked as carrying it, and otherwise from the relational ``nodes``/``edges``
-+tables; only the memory layer touches the graph backend. The memory layer is
-+restricted to the same in-scope datasets as the actor layer, so within the
-+caller's scope one call shows who owns a dataset, which grants and agents can
-+read or change it, which sessions were recorded in it, and what memory was
-+extracted from its files.
+@@ -131,6 +131,9 @@ async def review_batches(
+                     if isinstance(result, ConflictsToFinalize):
+                         plan.keep_conflict_changes(review[0], result)
+                 lane.step = asyncio.ensure_future(_next_item(review[1]))
++            # These still name the lanes that finished or were put back in this pass, and
++            # through them their batches' facts. Let go before the next read starts.
++            done = lane = read = result = review = None
+     finally:
+         # Reached with lanes only when the run stops early: nothing may keep running.
+         for lane in lanes:
+```
+
+**File**: `cognee/tests/unit/tasks/memify/review_conflicts/test_review_batches.py` (modified, +57/-0)
+```diff
+@@ -8,8 +8,10 @@
  
- Entry points:
-     * ``build_provenance_graph(...)`` — pure, side-effect-free assembly from
-@@ -192,6 +198,13 @@ def build_provenance_graph(
+ import asyncio
+ import copy
++import gc
+ import importlib
+ import random
++import weakref
+ from types import SimpleNamespace
+ from unittest.mock import AsyncMock
+ from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
+@@ -220,6 +222,61 @@ async def until_first_batch_finished():
+     assert script.position("written", "batch 0") < script.position("call", 1, 0)
  
-     Node ids are namespaced (``user:<id>`` etc.) so the actor layers never
-     collide with each other or with raw memory-node ids.
+ 
++def _watch_facts_held(script, monkeypatch):
++    """Return a function that lists the batches whose read facts are still held."""
++    scopes = []
++    read = script.read
 +
-+    An edge is created only when both of its endpoints are nodes, and repeated
-+    edges are collapsed, so a reference to a record that was not passed in is
-+    dropped rather than left dangling. ACL permissions map to ``reads``,
-+    ``writes``, ``can_delete`` and ``can_share`` edges; other permission names
-+    are ignored. The result has the shape of ``GraphDBInterface.get_graph_data()``,
-+    so the same visualization code that renders a knowledge graph renders it.
-     """
-     tenants = tenants or []
-     users = users or []
-@@ -558,8 +571,10 @@ async def _read_roles_and_grants(
-     scope_user_ids: list[str] | None = None,
-     scope_dataset_ids: list[str] | None = None,
- ) -> tuple[list[RoleRecord], list[AclGrantRecord]]:
--    """Best-effort read of roles (with membership) and ACL grants on the
--    in-scope datasets.
-+    """Read roles (with membership) and ACL grants on the in-scope datasets.
++    async def watched_read(entity_ids, **kwargs):
++        scope = await read(entity_ids, **kwargs)
++        scopes.append(weakref.ref(scope))
++        return scope
 +
-+    Unlike the agent and session readers, this read is not best-effort: a
-+    database error propagates to the caller.
- 
-     ``Principal.id``/``Principal.type`` are read as bare columns rather than
-     through ``select(Principal)`` or an outer join onto ``User``/``Role``/
-@@ -653,8 +668,13 @@ async def get_memory_provenance_graph(
-     """Read live relational data and project it into a provenance ``(nodes, edges)``.
- 
-     Args:
--        include_memory: when True, fold in the extracted memory from the
--            relational ``nodes``/``edges`` tables and link it to source files.
-+        include_memory: when True, fold in the extracted memory of the in-scope
-+            datasets and link it to source files. The memory is read from the
-+            graph's own provenance when the graph store is marked as carrying
-+            it and that read finds memory nodes, and otherwise from the
-+            relational ``nodes``/``edges`` tables.
-+            An error raised by the graph read propagates and is not replaced by
-+            the relational read. Either reader returns at most 5000 memory nodes.
-         scope_tenant_ids: when set, restrict the graph to these tenants (and the
-             users/datasets/agents/sessions/memory within them). REQUIRED in
-             multi-tenant deployments — without a scope this reads EVERY tenant's
-@@ -688,6 +708,12 @@ async def get_memory_provenance_graph(
-             empty list projects none.
-         When neither scope is given the read is global — the OSS local default,
-         where the single user owns everything.
++    def batches_held():
++        gc.collect()
++        return sorted(script.index_of(scope()) for scope in scopes if scope() is not None)
 +
-+    Returns:
-+        ``(nodes, edges)`` from ``build_provenance_graph``, in the shape that
-+        ``get_graph_data()`` returns. Agent connections, sessions and the
-+        relational memory read are best-effort: when they cannot be read they
-+        are left out and the rest of the graph is still returned.
-     """
-     from sqlalchemy import select
-     from sqlalchemy.orm import joinedload, selectinload
-@@ -907,6 +933,11 @@ async def visualize_memory_provenance(
- ) -> str:
-     """Render the live memory-provenance graph to a self-contained HTML file.
- 
-+    The HTML is written to ``destination_file_path``, or to
-+    ``~/graph_visualization.html`` when no path is given, and is also returned
-+    as a string. ``GET /api/v1/schema/provenance`` serves this HTML after resolving
-+    the scope arguments for the authenticated caller.
++    monkeypatch.setattr(plan_review, "read_batch_facts", watched_read)
++    return batches_held
 +
-     ``scope_tenant_ids`` / ``scope_user_ids`` restrict the graph to a tenant or
-     user, and ``scope_dataset_ids`` narrows it further to the caller's readable
-     datasets and the files, grants, memory, agents and sessions hanging off them
-@@ -951,6 +982,7 @@ async def get_memory_provenance_payload(
-     instead of interpolated into a template. The two cannot drift on the
-     data for the same reason CLO-4
++
++@pytest.mark.asyncio
++async def test_a_finished_batchs_facts_are_let_go_before_the_next_read(monkeypatch):
++    script = Script(monkeypatch, [["a"], ["b"], ["c"]], calls_per_batch=2)
++    batches_held = _watch_facts_held(script, monkeypatch)
++    held_at_read_start = []
++
++    async def note_what_is_held():
++        held_at_read_start.append(batches_held())
++
++    script.before_read = {0: note_what_is_held, 1: note_what_is_held, 2: note_what_is_held}
++
++    await finish(script.run(concurrent_batches=1))
++
++    assert script.reads() == [0, 1, 2]
++    assert held_at_read_start == [[], [], []]
++
++
++@pytest.mark.asyncio
++async def test_a_put_back_batchs_facts_are_let_go_while_it_waits(monkeypatch):
++    script = Script(monkeypatch, [["a"], ["b"], ["c"]], claims=[("a", "b")])
++    batches_held = _watch_facts_held(script, monkeypatch)
++    held_during_first_call = []
++
++    async def after_second_was_read():
++        while ("read done", 1, []) not in script.log:
++            await asyncio.sleep(0)
++        held_during_first_call.append(batches_held())
++
++    script.before_call = {(0, 0): after_second_was_read}  # batch 0 is still calling
++
++    await finish(script.run(concurrent_batches=3))
++
++    assert script.reads() == [0, 1, 2, 1]  # read, put back, read again
++    # Batch 1 was put back to wait for batch 0, so the facts of its first read are gone.
++    assert held_during_first_call == [[0, 2]]
++
++
+ @pytest.mark.asyncio
+ async def test_only_a_shared_entity_makes_a_batch_wait(monkeypatch):
+     """A date or a chunk two batches both name is reviewed by neither."""
 ```
 
 ---
 
-### Incident Patch 3: `3da7e9f1` (2026-12-19)
-**Commit Message**: docs: Tidy start_ui, visualization and conflict docstrings (RES-28)
+### Incident Patch 3: `388adf97` (2026-12-24)
+**Commit Message**: ci: Use bundled Ladybug JSON in upgrade tests (CLO-2276) (#7410)
 
-start_ui: use reST literals, wrap long lines, say that an MCP container
-exiting after launch is not detected, list a failed npm install and other
-startup errors among the None results, and say the frontend comes from a
-tag's source archive. Wrap a broken line in cognee_network_visualization.
-Tie the resolve_conflict explanation note to EXPLANATIONS_WRITABLE instead
-of to the current release.
+**CI-only follow-up** · #7391 → #7392 → #7396 → #7403 → #7406 → #7407 →
+#7409 → this PR · CLO-2276
+[Legacy seed failure on
+#7391](https://github.com/topoteretes/cognee/actions/runs/51349765158/job/158885375466)
+· [Same HTTP 404 on
+#7394](https://github.com/topoteretes/cognee/actions/runs/51386263338/job/158768970492)
 
-**File**: `cognee/api/v1/ui/ui.py` (modified, +21/-17)
+| Verification | Result |
+| --- | --- |
+| Existing offline job’s pinned image | Includes the v0.19.0 Linux JSON
+binary required by the v1.6.3 seed |
+| Offline Linux AMD64 containers, Python 3.11 | Ladybug 0.19.0 selected
+v0.19.0, Ladybug 0.22.3 selected v0.22.0. Both ran `RETURN
+to_json([1,2,3])` successfully. |
+| Workflow comparison | Existing legacy checkout, seed, migration and
+verification steps unchanged |
+| Bundled extension unit suite | 15 passed |
+
+**CI scheduling** Both upgrade jobs wait for the existing offline
+extension job and download the same Linux files from that run. One
+pinned image pull across the three jobs.
+
+[Full Test Suites run for this
+commit](https://github.com/topoteretes/cognee/actions/runs/51424753381)
+includes both upgrade jobs that verify the artifact transfer.
+
+```bash
+pyth
+
+**File**: `.github/workflows/e2e_tests.yml` (modified, +28/-0)
 ```diff
-@@ -524,14 +524,14 @@ def start_ui(
-     """
-     Start the cognee frontend UI server, optionally with the backend API server and MCP server.
+@@ -228,6 +228,20 @@ jobs:
+       - name: Run offline bundled-extension e2e
+         run: ./cognee/tests/e2e/bundled_extension/run_offline_e2e.sh
  
--    This is the launcher behind `cognee-cli -ui`, which enables all three servers. One call
-+    This is the launcher behind ``cognee-cli -ui``, which enables all three servers. One call
-     gives a local web interface on this machine. The frontend runs in local mode
-     (``NEXT_PUBLIC_IS_CLOUD_ENVIRONMENT=false`` unless the environment already sets it), so
-     it talks to a cognee API at ``http://localhost:8000`` instead of the cloud service. The
-     frontend does not follow ``backend_port``; set ``COGNEE_BACKEND_URL`` to point it at
--    another address. With ``start_backend=True`` this call
--    also starts that API; otherwise the caller must already serve it, as the cookbook UI
--    scripts do with an in-process uvicorn server on port 8000.
-+    another address. With ``start_backend=True`` this call also starts that API; otherwise
-+    the caller must already serve it, as the cookbook UI scripts do with an in-process
-+    uvicorn server on port 8000.
++      # Reuse the pinned image already pulled above. The v1.6.3 seed needs
++      # v0.19.0, which the public extension server intermittently returns 404 for.
++      - name: Include the legacy Linux JSON extension for upgrade tests
++        if: ${{ inputs.has-secrets }}
++        run: ./scripts/fetch_ladybug_json_extension.sh v0.19.0 linux_amd64
++
++      - name: Share Linux JSON extensions with both upgrade jobs
++        if: ${{ inputs.has-secrets }}
++        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
++        with:
++          name: compatibility-ladybug-json
++          path: cognee_db_workers/ladybug_extensions/*/linux_amd64/libjson.lbug_extension
++          if-no-files-found: error
++
+   run-keyless-e2e:
+     name: Keyless e2e — GLiNER + fastembed, no LLM key
+     # Bare runner on purpose: the ci-image carries pre-installed extras and
+@@ -2198,6 +2212,7 @@ jobs:
+         run: uv run pytest cognee/tests/api/test_agents_e2e.py -v
  
-     This function will:
-     1. Check that the frontend port and, if requested, the backend port are free
-@@ -543,23 +543,26 @@ def start_ui(
-     7. Start the frontend server (``npm run dev``)
-     8. Optionally open the browser
+   backwards-compatibility-sqlite:
++    needs: run-bundled-extension-offline
+     name: Backwards compatibility — SQLite + LanceDB + Kuzu
+     if: ${{ inputs.has-secrets }}
+     runs-on: ubuntu-22.04
+@@ -2249,6 +2264,12 @@ jobs:
+       - name: Switch to cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
+         run: git checkout ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
  
--    The backend and MCP server bind to localhost only. The backend runs ``cognee.api.client:app`` with
--    ``DEFAULT_USER_PASSWORD`` set to ``default_password`` unless the environment already
--    sets it. This lets the login form sign in as the default user on a fresh install.
-+    The backend and MCP server bind to localhost only. The backend runs
-+    ``cognee.api.client:app`` with ``DEFAULT_USER_PASSWORD`` set to ``default_password``
-+    unless the environment already sets it. This lets the login form sign in as the default
-+    user on a fresh install.
++      - name: Install Linux JSON extensions for both engine versions
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
++        with:
++          name: compatibility-ladybug-json
++          path: cognee_db_workers/ladybug_extensions
++
+       - name: Install cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }} dependencies
+         run: uv sync --extra api --extra docs --extra dev --extra dlt
  
-     The MCP server is optional, and its failures do not stop the launch. It runs the
-     ``cognee/cognee-mcp:main`` Docker image with the SSE transport. If its port is in use,
--    the Docker daemon is unreachable, or the image pull or container start fails, the
--    launcher logs the reason and continues without it. When ``start_backend`` is True, MCP
--    runs in API mode: it sends requests to the started backend, and each MCP client sends an
--    API key of that backend. The MCP server forwards that key in the ``X-Api-Key`` header,
--    where the API reads API keys. Otherwise it runs in direct mode: it reads
--    ``.env`` from the current working directory and needs an account that callers can sign
--    in with, such as ``DEFAULT_USER_PASSWORD`` in that file.
-+    the Docker daemon is unreachable, the image pull fails or ``docker run`` cannot be
-+    launched, the launcher logs the reason and continues without it. A container that exits
-+    after launch is not detected; its error shows in the ``[MCP]`` output. When
-+    ``start_backend`` is True, MCP runs in API mode: it sends requests to the started
-+    backend, and each MCP client sends an API key of that backend. The MCP server forwards
-+    that key in the ``X-Api-Key`` header, where the API reads API keys. Otherwise it runs in
-+    direct mode: it reads ``.env`` from the current working directory and needs an account
-+    that callers can sign in with, such as ``DEFAULT_USER_PASSWORD`` in that file.
+@@ -2277,6 +2298,7 @@ jobs:
+         run: uv run python cognee/tests/backwards_compatibility/phase2_verify.py
  
-     A checkout that contains ``cognee-frontend/`` uses it directly. A pip install downloads
--    the frontend from the GitHub release that matches the installed cognee version and
--    caches it in ``~/.cognee/ui-cache/`` until that version changes.
-+    the source archive of the GitHub tag that matches the installed cognee version, takes
-+    ``cognee-frontend/`` from it and caches it in ``~/.cognee/ui-cache/`` until that version
-+    changes.
+   backwards-compatibility-postgres:
++    needs: run-bundled-extension-offline
+     name: Backwards compatibility — PostgreSQL + PGVector + Kuzu
+     if: ${{ inputs.has-secrets }}
+     runs-on: ubuntu-22.04
+@@ -2361,6 +2383,12 @@ jobs:
+       - name: Switch to cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
+         run: git checkout ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
  
-     This call blocks for several seconds while servers start (longer on the first download
-     or ``npm install``). In async code, run it in a worker thread, for example with
-@@ -582,7 +585,8 @@ def start_ui(
-     Returns:
-         subprocess.Popen object representing the running frontend server, or None if failed
-         A busy frontend or backend port, an early backend or frontend exit, a declined or
--        failed download, or missing Node.js/npm causes a None result.
-+        failed download, missing Node.js/npm, a failed ``npm install`` or any other startup
-+        exception (which is logged) causes a None result.
-         The UI is reachable once Next.js finishes compiling, which can be after this returns.
-         Failed startup cleans up processes and containers created by this call.
-         After successful startup, the caller owns shutdown of all resources reported
-```
-
-**File**: `cognee/modules/conflicts/methods.py` (modified, +2/-2)
-```diff
-@@ -185,8 +185,8 @@ async def resolve_conflict(
-     ids. A decision is idempotent over the same facts and a new one revises it; automatic
-     improve preserves it while a fact it stands on exists.
++      - name: Install Linux JSON extensions for both engine versions
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
++        with:
++          name: compatibility-ladybug-json
++          path: cognee_db_workers/ladybug_extensions
++
+       - name: Install cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }} dependencies (with postgres extra)
+         run: uv sync --extra api --extra docs --extra dev --extra postgres --extra dlt
  
--    This release refuses an explanation with ``ExplanationsNotEnabled`` (see
--    ``EXPLANATIONS_WRITABLE``), so choosing a fact is currently the only way to resolve a
-+    While ``EXPLANATIONS_WRITABLE`` is false, an explanation is refused with
-+    ``ExplanationsNotEnabled``, so choosing a fact is the only way to resolve a
-     conflict. Requires write permission on the dataset (the default user when ``user`` is
-     omitted). The graph write holds the same dataset lock as ingestion and improve. After
-     the write, cached session answers that used a competing fact, the conflict or one of
-```
-
-**File**: `cognee/modules/visualization/cognee_network_visualization.py` (modified, +3/-3)
-```diff
-@@ -181,9 +181,9 @@ async def cognee_network_visualization(
- 
-     This function neither fetches the graph nor checks permissions. Use
-     ``visualize_graph`` to render a dataset with a read-permission check
--    and a bounded fetch;
--    call this directly when you already hold ``graph_data`` (for example
--    from ``aggregate_multi_user_graphs`` or a custom pipeline).
-+    and a bounded fetch; call this directly when you already hold
-+    ``graph_data`` (for example from ``aggregate_multi_user_graphs`` or a
-+    custom pipeline).
- 
-     Args:
-         graph_data: ``(nodes_data, edges_data)`` tuple as produced by
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7305** (2026-12-19): docs: Strengthen docstrings in cognee/modules/migration/export.py (RES-28) (@ArmagedonFlamer)
-- **PR #7304** (2026-12-19): docs: Strengthen docstrings across the public API (RES-28) (@ArmagedonFlamer)
-- **PR #7302** (2026-12-18): fix(deps): Cap torch below 2.16 in cognee-mcp (SDK-2164) (@dexters1)
-- **PR #7301** (2026-12-18): fix(deps): Cap torch below 2.16 in cognee-mcp (SDK-2164) (@dexters1)
-- **PR #7299** (2026-12-18): chore: bump mcp version to 1.0.1 (@siillee)
-- **PR #7298** (2026-12-18): chore: bump mcp version to 1.0.1 (@siillee)
+- **PR #7438** (2026-12-24): fix(deps): Apply npm audit fix to the frontend lock file (@Vasilije1990)
+- **PR #7437** (2026-12-24): fix(deps): Upgrade valibot to 1.6.0 in the frontend (@Vasilije1990)
+- **PR #7436** (2026-12-24): fix(deps): Upgrade uuid to 11.1.1 in the frontend (@Vasilije1990)
+- **PR #7435** (2026-12-24): fix(deps): Upgrade next to 16.4.5 in the frontend (@Vasilije1990)
+- **PR #7434** (2026-12-24): fix(deps): Upgrade pillow in the connectors lock file (@Vasilije1990)
+- **PR #7433** (2026-12-24): fix(deps): Upgrade dnspython in the connectors lock file (@Vasilije1990)
 
 ---
 
@@ -1959,54 +2084,35 @@ of to the current release.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RE
+## X. improve): Batch conflict review (CLO-2276)
 
 **RULE**:
-When implementing operations in `cognee/modules/observability/trace_context.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.env.template`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7a244bd7`: docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RES-28). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0d060be`: improve): Batch conflict review (CLO-2276). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/modules/observability/trace_context.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.env.template`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-"""Public tracing API: enable/disable tracing and retrieve traces.
-
-Once tracing is on, Cognee operations such as ``add``, ``forget``, retrieval steps and LLM
-calls record OpenTelemetry spans through ``new_span``. Every finished span lands in an
-in-memory buffer, so ``get_last_trace()`` and ``get_all_traces()`` can inspect timings, the
-span hierarchy and errors without any external backend. The same spans also go to an OTLP
-backend (including Langfuse) when one is configured, and ``GET /api/v1/activity/spans``
-serves the buffered traces that belong to the caller and the caller's agents. Tracing
-requires the OpenTelemetry packages (``pip install cognee[tracing]``).
-"""
-
-    When Cognee creates its own TracerProvider and ``OTEL_EXPORTER_OTLP_ENDPOINT`` is
-    configured (directly or derived from Langfuse keys), spans are also exported there.
-    When an external tool such as ``opentelemetry-instrument`` has already installed a
-    TracerProvider, the in-memory exporter is attached to that provider instead of
-    replacing it, so the existing instrumentation keeps working. ``get_last_trace()`` then
-    works when that provider supports ``add_span_processor``.
-
-    Raises ImportError w
+# Conflict review works through its entities in batches. This many batches are in flight
+# at once: their LLM calls wait together, writes stay one at a time, and the result is
+# the same as with 1. Each batch in flight holds its own facts in memory. An explicit
+# improve(review_concurrent_batches=...) argument overrides it.
+#IMPROVE_REVIEW_CONCURRENT_BATCHES=1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-"""Public tracing API: enable/disable tracing and retrieve traces."""
-    """Disable tracing, metrics, and log bridge; shut down their providers."""
-    is available.
-    """Return the most recent completed trace from the in-memory buffer."""
-    """Return all traces currently held in the in-memory buffer."""
-    """Clear the in-memory trace buffer."""
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7a244bd7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0d060be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

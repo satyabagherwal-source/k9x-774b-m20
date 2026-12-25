@@ -21723,3 +21723,6 @@
 | `CYCLE-20261225-HYY2` | `2026-12-25T01:34:16.106Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15840` | Yes (`7347d45b...`) |
 | `CYCLE-20261225-5Q42` | `2026-12-25T01:52:44.402Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md` | Yes (`354cfcf7...`) |
 | `CYCLE-20261225-6H5N` | `2026-12-25T01:53:19.451Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15841` | Yes (`772634e3...`) |
+| `CYCLE-20261225-NAKF` | `2026-12-25T02:06:24.063Z` | `autotrust/AutoTrust-Decider-Pro-35B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md` | Yes (`6bcbe361...`) |
+| `CYCLE-20261225-NG2F` | `2026-12-25T02:06:31.191Z` | `pointfreeco/swift-composable-architecture` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15842` | Yes (`f20aca37...`) |
+| `CYCLE-20261225-NLWH` | `2026-12-25T02:06:38.753Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15843` | Yes (`3df37939...`) |

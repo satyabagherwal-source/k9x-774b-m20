@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T01:53:19.467Z",
-  "total_cycles_completed": 20389,
-  "total_learnings_persisted": 20389,
-  "total_rules_promoted": 17135,
+  "last_updated": "2026-12-25T02:06:38.766Z",
+  "total_cycles_completed": 20392,
+  "total_learnings_persisted": 20392,
+  "total_rules_promoted": 17137,
   "history": [
-    {
-      "timestamp": "2026-12-24T05:57:55.618Z",
-      "repository": "hexgrad/Kokoro-82M",
-      "learningId": "learn-huggingface-hexgrad-kokoro-82m",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T05:57:58.680Z",
-      "repository": "mufeedvh/code2prompt",
-      "learningId": "learn-github-mufeedvh-code2prompt",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T06:18:00.588Z",
-      "repository": "meta-llama/Meta-Llama-3-8B",
-      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T06:18:15.951Z",
       "repository": "MaterializeInc/materialize",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-25T01:53:19.467Z",
       "repository": "pamburus/hl",
       "learningId": "learn-github-pamburus-hl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T02:06:24.076Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-35B",
+      "learningId": "learn-huggingface-autotrust-jev-35b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T02:06:31.204Z",
+      "repository": "pointfreeco/swift-composable-architecture",
+      "learningId": "learn-github-pointfreeco-swift-composable-architecture",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T02:06:38.766Z",
+      "repository": "topoteretes/cognee",
+      "learningId": "learn-github-topoteretes-cognee",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

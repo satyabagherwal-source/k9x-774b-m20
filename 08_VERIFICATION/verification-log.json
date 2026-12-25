@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-2IE9",
-    "timestamp": "2026-12-23T03:10:52.833Z",
-    "repository": "sharkdp/bat",
-    "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "820cb7419db20d36be71a0558f7d791fe7ef81f659182879ab3d18ed1dbbd321",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-2PQA",
-    "timestamp": "2026-12-23T03:11:02.338Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "b8a39da462c1eb07297866698c97428c8ac5beed17f54ad067d2c6e60973adf5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-J3RR",
-    "timestamp": "2026-12-23T03:23:47.031Z",
-    "repository": "LoyalAI/Underdog-Woof",
-    "learningId": "learn-huggingface-conwayresearch-underdog-woof",
-    "contentHash": "2dc4d8b04e56b9679f8f838142723392ddbeca68412d92ddef1f7c17af368bae",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-JAPS",
     "timestamp": "2026-12-23T03:23:56.032Z",
     "repository": "wquguru/cicada",
@@ -7490,6 +7445,51 @@
     "repository": "pamburus/hl",
     "learningId": "learn-github-pamburus-hl",
     "contentHash": "772634e36d815980636e80b4e2ce128d436c3d1c3a757956df90523001f45d01",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-NAKF",
+    "timestamp": "2026-12-25T02:06:24.063Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-35B",
+    "learningId": "learn-huggingface-autotrust-jev-35b",
+    "contentHash": "6bcbe361e4e32c614bd6242ea73e431072b5886ef594812f40104a5bc8598855",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-NG2F",
+    "timestamp": "2026-12-25T02:06:31.191Z",
+    "repository": "pointfreeco/swift-composable-architecture",
+    "learningId": "learn-github-pointfreeco-swift-composable-architecture",
+    "contentHash": "f20aca37081e8a998a0495a74c8ae1c860404b7024996171d1bf08688e4b2fcd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-NLWH",
+    "timestamp": "2026-12-25T02:06:38.753Z",
+    "repository": "topoteretes/cognee",
+    "learningId": "learn-github-topoteretes-cognee",
+    "contentHash": "3df379396b8e2397eff5cbed2baa32841a95e70d2e85171197c005e5043fcf01",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

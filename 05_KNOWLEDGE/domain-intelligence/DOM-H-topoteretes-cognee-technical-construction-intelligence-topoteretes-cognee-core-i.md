@@ -4,24 +4,24 @@
 {
   "source_repository": "topoteretes/cognee",
   "source_url": "https://github.com/topoteretes/cognee",
-  "source_version": "ca35e580",
+  "source_version": "8cbd05c2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T11:15:48.319Z",
+  "timestamp": "2026-12-25T02:06:39.146Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-topoteretes-cognee",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `ca35e580`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T11:15:48.319Z`  
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `8cbd05c2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T02:06:39.146Z`  
 > **Learning ID**: `learn-github-topoteretes-cognee`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from topoteretes/cognee:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T11:15:46.179Z  
+> **Harvest Timestamp**: 2026-12-25T02:06:36.884Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `topoteretes/cognee`
-- **Description**: Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
+- **Description**: Cognee: AI Memory for Agents
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 34149 stars
+- **Stars / Engagement**: 34164 stars
 
 ---
 
@@ -1539,705 +1539,518 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `54ccbd2c` (2026-12-21)
-**Commit Message**: fix(chunking): emit paragraph_end on blank-line boundaries in chunk_by_word (COG-7680) (#7246) (#7250)
+### Incident Patch 1: `e0d060be` (2026-12-24)
+**Commit Message**: fix(improve): Batch conflict review (CLO-2276) (#7391)
 
 ## Description
 
-`chunk_by_word` only emitted `"paragraph_end"` when sentence-ending
-punctuation (`SENTENCE_ENDINGS`) was immediately followed by a line
-break. Paragraphs separated by blank lines without terminal punctuation
-(Markdown headings, list items, code, plain text) had their blank lines
-swallowed into the next `"word"` token, so the paragraph boundary never
-existed.
+Linear: CLO-2276.
 
-This change:
-- Adds `BLANK_LINE_RE` in `cognee/tasks/chunks/chunk_by_word.py` to
-match runs of two or more line breaks (`\n\n`, `\r\n\r\n`, `\r\r`, and
-blank lines containing spaces/tabs) without consuming leading
-indentation on the following line.
-- Tracks `has_paragraph_content` so a blank-line run after
-non-whitespace content emits a single `"paragraph_end"` token (including
-after trailing spaces like `"Para 1 \n\nPara 2"`). It prevents a
-duplicate `"paragraph_end"` after punctuated paragraphs
-(`"Hello.\n\nWorld"`) and a spurious one for leading blank lines
-(`"\n\nPara 1"`). Single-newline behavior is unchanged.
-- Adds regression tests in
-`cognee/tests/unit/processing/chunks/chunk_by_word_test.py` covering
+`improve()` was killed for lack of memory on large datasets, and
+repeated the same work on the next run. This PR removes the two causes
+in conflict review and adds the first step towards reviewing in
+parallel. It is the first part of a larger plan, written out below so
+the rest of the work is visible.
 
-**File**: `cognee/tasks/chunks/chunk_by_word.py` (modified, +20/-2)
+### The problem
+
+Conflict review loaded far more of a dataset than it needs:
+
+- **One read for the whole run.** Every selected entity and its
+neighbours were read into one object and kept until the last write.
+Measured: 3.5 KiB of Python heap and 6.3 KiB of process memory per fact,
+so a 2 GB process fills at about 230,000 facts.
+- **Statement pairs.** Every matching pair of statements about an entity
+was stored, 214 bytes each. An entity mentioned in 4,000 chunks cost 1.7
+GB and 21 s on its own.
+- **Stored conflicts.** Every stored conflict and every chunk it cites
+was read with full text on each run, also when nothing had changed: 60
+MB for 2,470 conflicts.
+- **Writes slow down.** Every write scanned all facts of the run, so a
+write took 0.8 s at the start of a 60,000-fact run and 1.7 s by wri
+
+**File**: `.env.template` (modified, +5/-0)
 ```diff
-@@ -3,6 +3,7 @@
- 
- SENTENCE_ENDINGS = r"[.;!?…。！？]"
- PARAGRAPH_ENDINGS = r"[\n\r]"
-+BLANK_LINE_RE = re.compile(r"(?:\r\n|\r(?!\n)|\n)(?:[ \t]*(?:\r\n|\r(?!\n)|\n))+")
- 
- 
- def is_real_paragraph_end(last_char: str, current_pos: int, text: str) -> bool:
-@@ -45,8 +46,9 @@ def chunk_by_word(data: str) -> Iterator[tuple[str, str]]:
+@@ -1092,6 +1092,11 @@ WEB_SCRAPER_MAX_DELAY=10.0
+ # Review fact conflicts using document source dates (skipped without an LLM or edge evidence).
+ # An explicit improve(review_conflicts=...) argument overrides it.
+ #IMPROVE_REVIEW_CONFLICTS=true
++# Conflict review works through its entities in batches. This many batches are in flight
++# at once: their LLM calls wait together, writes stay one at a time, and the result is
++# the same as with 1. Each batch in flight holds its own facts in memory. An explicit
++# improve(review_concurrent_batches=...) argument overrides it.
++#IMPROVE_REVIEW_CONCURRENT_BATCHES=1
+ # Build the global context index (LLM-free, one bucket per document plus a dataset
+ # root); dataset routing reads it. An explicit improve(build_global_context_index=...)
+ # argument overrides it.
+```
+
+**File**: `cognee/api/v1/improve/improve.py` (modified, +8/-1)
+```diff
+@@ -98,7 +98,9 @@ class ImproveKwargs(TypedDict, total=False):
+     ``user`` runs the call as that user instead of the default user; it must be
+     allowed to write the dataset. ``feedback_alpha`` overrides
+     ``IMPROVE_FEEDBACK_ALPHA``, the learning rate of the ``feedback_weights``
+-    stage, for this call.
++    stage, for this call. ``review_concurrent_batches`` overrides
++    ``IMPROVE_REVIEW_CONCURRENT_BATCHES``, how many conflict review batches are in
++    flight at once, for this call; the stored result does not depend on it.
      """
-     Chunk text into words and sentence endings, preserving whitespace.
  
--    Whitespace is included with the preceding word. Outputs can be joined with "" to
--    recreate the original input.
-+    Whitespace is included with the preceding word. Blank lines (two or more line
-+    breaks) end the current paragraph. Outputs can be joined with "" to recreate the
-+    original input.
+     user: object
+@@ -107,6 +109,7 @@ class ImproveKwargs(TypedDict, total=False):
+     # key left out takes its IMPROVE_INDEX_* setting; the index stored is the same.
+     global_context_index_config: GlobalContextIndexConfig
+     feedback_alpha: float
++    review_concurrent_batches: int
+     # Deprecated, see LEGACY_TASK_OPTIONS / LEGACY_SCOPE_OPTIONS.
+     extraction_tasks: list
+     enrichment_tasks: list
+@@ -584,6 +587,9 @@ async def _resolve_inputs(
+     feedback_alpha = overrides.get("feedback_alpha")
+     if feedback_alpha is None:
+         feedback_alpha = config.feedback_alpha
++    review_concurrent_batches = overrides.get("review_concurrent_batches")
++    if review_concurrent_batches is None:
++        review_concurrent_batches = config.review_concurrent_batches
+     if legacy_memify is not None:
+         from cognee.api.v1.memify.memify import resolve_memify_tasks
  
-     Parameters:
-     -----------
-@@ -55,12 +57,26 @@ def chunk_by_word(data: str) -> Iterator[tuple[str, str]]:
-           endings.
-     """
-     current_chunk = ""
-+    has_paragraph_content = False
-     i = 0
- 
-     while i < len(data):
-         character = data[i]
- 
-+        if character in ("\n", "\r"):
-+            blank_line_match = BLANK_LINE_RE.match(data, i)
-+            if blank_line_match:
-+                current_chunk += blank_line_match.group(0)
-+                i = blank_line_match.end()
-+                if has_paragraph_content:
-+                    yield (current_chunk, "paragraph_end")
-+                    current_chunk = ""
-+                    has_paragraph_content = False
-+                continue
-+
-         current_chunk += character
-+        if not character.isspace():
-+            has_paragraph_content = True
- 
-         if character == " ":
-             yield (current_chunk, "word")
-@@ -78,6 +94,8 @@ def chunk_by_word(data: str) -> Iterator[tuple[str, str]]:
-             is_paragraph_end = next_i < len(data) and re.match(PARAGRAPH_ENDINGS, data[next_i])
-             yield (current_chunk, "paragraph_end" if is_paragraph_end else "sentence_end")
-             current_chunk = ""
-+            if is_paragraph_end:
-+                has_paragraph_content = False
-             i = next_i
-             continue
- 
-```
-
-**File**: `cognee/tests/integration/documents/TextDocument_test.py` (modified, +2/-2)
-```diff
-@@ -16,8 +16,8 @@
- 
- GROUND_TRUTH = {
-     "code.txt": [
--        {"word_count": 252, "len_text": 1376, "cut_type": "paragraph_end"},
--        {"word_count": 56, "len_text": 481, "cut_type": "paragraph_end"},
-+        {"word_count": 256, "len_text": 1341, "cut_type": "sentence_end"},
-+        {"word_count": 59, "len_text": 516, "cut_type": "paragraph_end"},
-     ],
-     "Natural_language_processing.txt": [
-         {"word_count": 128, "len_text": 984, "cut_type": "paragraph_end"},
-```
-
-**File**: `cognee/tests/unit/processing/chunks/chunk_by_paragraph_test.py` (modified, +27/-0)
-```diff
-@@ -1,6 +1,8 @@
- import sys
- from unittest.mock import patch
- 
-+import pytest
-+
- from cognee.tasks.chunks import chunk_by_paragraph
- 
- chunk_by_sentence_module = sys.modules.get("cognee.tasks.chunks.chunk_by_sentence")
-@@ -81,3 +83,28 @@ def test_chunking_whole_text():
- 
- def test_chunking_cut_text():
-     run_chunking_test(INPUT_TEXT["cut_text"], GROUND_TRUTH["cut_text"])
-+
-+
-+@pytest.mark.parametrize(
-+    ("input_text", "expected_chunks"),
-+    [
-+        (
-+            "Para 1\n\nPara 2\n\nPara 3",
-+            ["Para 1\n\n", "Para 2\n\n", "Para 3"],
-+        ),
-+        (
-+            "Para 1 \n\nPara 2\r\n\r\nPara 3",
-+            ["Para 1 \n\n", "Para 2\r\n\r\n", "Para 3"],
-+        ),
-+    ],
-+)
-+def test_chunk_by_paragraph_splits_blank_line_paragraphs(input_text, expected_chunks):
-+    with patch.object(
-+        chunk_by_sentence_module, "get_embedding_engine", side_effect=mock_get_embedding_engine
-+    ):
-+        chunks = list(
-+            chunk_by_paragraph(data=input_text, batch_paragraphs=False, max_chunk_size=12)
-+        )
-+    assert [chunk["text"] for chunk in chunks] == expected_chunks
-+    assert [chunk["cut_type"] for chunk in chunks][:2] == ["paragraph_end", "paragraph_end"]
-+    assert "".join(chunk["text"] for chunk in chunks) == input_text
-```
-
-**File**: `cognee/tests/unit/processing/chunks/chunk_by_word_test.py` (modified, +67/-0)
-```diff
-@@ -36,3 +36,70 @@ def test_chunk_by_word_splits(input_text):
-     space_test = np.array([" " not in chunk[0].strip() for chunk in chunks])
- 
-     assert np.all(space_test), f"These chunks contain spaces within them: {chunks[~space_test]}"
-+
-+
-+def assert_single_paragraph_end(input_text, expected_paragraph_end_token=None):
-+    tokens = list(chunk_by_word(input_text))
-+    paragraph_end_tokens = [token for token, token_type in tokens if token_type == "paragraph_end"]
-+    assert len(paragraph_end_tokens) == 1, f"expected one paragraph_end in {tokens!r}"
-+    if expected_paragraph_end_token is not None:
-+        assert paragraph_end_tokens == [expected_paragraph_end_token], f"tokens: {tokens!r}"
-+    assert "".join(token for token, _ in tokens) == input_text
-+    for token in (token for token, _ in tokens):
-+        assert " " not in token.strip(), f"token {token!r} contains spaces"
-+
-+
-+@pytest.mark.parametrize(
-+    "input_text",
-+    [
-+        "Para 1\n\nPara 2",
-+        "Para 1\n\n\nPara 2",
-+        "Para 1\n\n   Indented",
-+        "Para 1\r\n\r\nPara 2",
-+        "Para 1\r\rPara 2",
-+        "Para 1\n   \nPara 2",
-+        "Para 1\n\t \nPara 2",
-+        "Para 1\r\n  \t\r\nPara 2",
-+        "Para 1   \r\n\r\nPara 2",
-+        "Hello.\n\nWorld",
-+        "Hello.  \n   \n  World",
-+        "Hello!\r\n\r\nWorld",
-+    ],
-+)
-+def test_chunk_by_word_blank_line_paragraph_end(input_text):
-+    assert_single_paragraph_end(input_text)
-+
-+
-+def test_chunk_by_word_blank_line_trailing_space_token_content():
-+    assert_single_paragraph_end("Para 1 \n\nPara 2", expected_paragraph_end_token="\n\n")
-+
-+
-+@pytest.mark.parametrize(
-+    "input_text",
-+    [
-+        "Line 1\nLine 2",
-+        "Line 1\r\nLine 2",
-+    ],
-+)
-+def test_chunk_by_word_single_newline_is_not_paragraph_end(input_text):
-+    tokens = list(chunk_by_word(input_text))
-+    assert all(token_type != "paragraph_end" for _, token_type in tokens), f"tokens: {tokens!r}"
-+    assert "".join(token for token, _ in tokens) == input_text
-+
-+
-+@pytest.mark.parametrize(
-+    "input_text",
-+    [
-+        "\n\nPara 1",
-+        "\r\n\r\nPara 1",
-+        "\n   \n   Para 1",
-+        "\n\n",
-+        "   \n\t   \r\n   ",
-+    ],
-+)
-+def test_chunk_by_word_leading_blank_lines_emit_no_paragraph_end(input_text):
-+    tokens = list(chunk_by_word(input_text))
-+    assert all(token_type != "paragraph_end" for _, token_type in tokens), f"tokens: {tokens!r}"
-+    assert "".join(token for token, _ in tokens) == input_text
-+    for token in (token for token, _ in tokens):
-+        assert " " not in token.strip(), f"token {token!r} contains spaces"
-```
-
----
-
-### Incident Patch 2: `66c8ab0d` (2026-12-21)
-**Commit Message**: fix(embeddings): report embedding timeouts as 504 instead of 422 (COG-7633) (#7072) (#7139)
-
-## Summary
-
-Embedding timeouts were previously caught and wrapped as
-`EmbeddingException` (HTTP 422), making slow-provider timeouts
-indistinguishable from bad endpoint, model, or input configuration
-errors.
-
-This PR retains @chuiwenwei's full implementation from #7077
-(`754d9772fa3987b2be6d03cf9016423f16d3e63d`) adding
-`EmbeddingTimeoutError` (HTTP 504) across `LiteLLMEmbeddingEngine`,
-`OpenAICompatibleEmbeddingEngine`, and `OllamaEmbeddingEngine` (covering
-`asyncio.TimeoutError`, `httpx.TimeoutException`,
-`litellm.exceptions.Timeout`, and `openai.APITimeoutError` while keeping
-`httpx.ConnectError` / configuration errors at 422 and letting
-`asyncio.CancelledError` propagate), and fixes two test regressions
-against current `dev`:
-
-- `_without_retries()` now wraps `engine._embed_request.retry_with(...)`
-instead of `engine.embed_text` (on `dev`, `embed_text()` delegates to
-`_embed_request()` via `embed_in_windows()` and the tenacity `@retry`
-decorator is on `_embed_request`).
-- `test_ollama_timeout_is_reported_as_504()` now mocks
-`engine._get_embeddings` (renamed from `_get_embedding` on `dev`
-
-**File**: `cognee/infrastructure/databases/exceptions/__init__.py` (modified, +1/-0)
-```diff
-@@ -16,6 +16,7 @@
-     EmbeddingCredentialsError,
-     EmbeddingEncodingError,
-     EmbeddingException,
-+    EmbeddingTimeoutError,
-     MissingQueryParameterError,
-     MutuallyExclusiveQueryParametersError,
-     CacheConnectionError,
-```
-
-**File**: `cognee/infrastructure/databases/exceptions/exceptions.py` (modified, +17/-0)
-```diff
-@@ -137,6 +137,23 @@ def __init__(
-         super().__init__(message, name, status_code)
- 
- 
-+class EmbeddingTimeoutError(EmbeddingException):
-+    """The embedding provider did not answer before the request deadline.
-+
-+    This is not a configuration rejection: the settings may be correct and the
-+    request may succeed when retried, but the provider was too slow. Reporting
-+    it as 504 lets a caller distinguish it from a 422 (bad endpoint, model or
-+    input) and back off or raise the deadline instead of changing settings.
-+    """
-+
-+    def __init__(
-+        self,
-+        message: str = "Embedding request timed out.",
-+        name: str = "EmbeddingTimeoutError",
-+    ):
-+        super().__init__(message, name, status.HTTP_504_GATEWAY_TIMEOUT)
-+
-+
- class EmbeddingContextWindowTooSmallError(EmbeddingException):
-     """Raised when over-length embedding input cannot be split any further."""
- 
-```
-
-**File**: `cognee/infrastructure/databases/vector/embeddings/LiteLLMEmbeddingEngine.py` (modified, +2/-1)
-```diff
-@@ -19,6 +19,7 @@
-     EmbeddingContextWindowTooSmallError,
-     EmbeddingEncodingError,
-     EmbeddingException,
-+    EmbeddingTimeoutError,
- )
- from cognee.infrastructure.databases.vector.embeddings.EmbeddingEngine import (
-     EmbeddingEngine,
-@@ -457,7 +458,7 @@ async def _embed_request(self, text: list[str]) -> EmbeddingResult:
-                 "Verify that the endpoint is reachable and correct.",
-                 str(self.endpoint),
-             )
--            raise EmbeddingException(embedding_timeout_message(self.http_timeout)) from e
-+            raise EmbeddingTimeoutError(embedding_timeout_message(self.http_timeout)) from e
- 
-         except httpx.ConnectError as e:
-             logger.error(
-```
-
-**File**: `cognee/infrastructure/databases/vector/embeddings/OllamaEmbeddingEngine.py` (modified, +12/-1)
-```diff
-@@ -13,7 +13,10 @@
-     wait_exponential_jitter,
- )
- 
--from cognee.infrastructure.databases.exceptions import EmbeddingException
-+from cognee.infrastructure.databases.exceptions import (
-+    EmbeddingException,
-+    EmbeddingTimeoutError,
-+)
- from cognee.infrastructure.databases.vector.embeddings.EmbeddingEngine import (
-     EmbeddingEngine,
-     EmbeddingResult,
-@@ -164,6 +167,14 @@ async def _embed_request(self, text: list[str]) -> EmbeddingResult:
-                 vectors=handle_embedding_response(original_texts, embeddings, self.dimensions),
-                 tokens=sum(result.tokens for result in results),
-             )
-+        except asyncio.TimeoutError as error:
-+            logger.error(
-+                "Embedding endpoint timed out. EMBEDDING_ENDPOINT='%s'.",
-+                self.endpoint,
-+            )
-+            raise EmbeddingTimeoutError(
-+                "Embedding request timed out. Check EMBEDDING_ENDPOINT connectivity."
-+            ) from error
-         except Exception as error:
-             # A spend cap is terminal and is neither a context-window nor a
-             # connectivity problem, so it must not fall through to the branches
-```
-
-**File**: `cognee/infrastructure/databases/vector/embeddings/OpenAICompatibleEmbeddingEngine.py` (modified, +5/-2)
-```diff
-@@ -32,6 +32,7 @@
-     EmbeddingCredentialsError,
-     EmbeddingEncodingError,
-     EmbeddingException,
-+    EmbeddingTimeoutError,
- )
- from cognee.infrastructure.databases.vector.embeddings.EmbeddingEngine import (
-     EmbeddingEngine,
-@@ -285,12 +286,14 @@ async def _embed_request(self, text: list[str]) -> EmbeddingResult:
-                         tokens=left_result.tokens + right_result.tokens,
-                     )
- 
--            if isinstance(error, (openai.APITimeoutError, httpx.TimeoutException)):
-+            if isinstance(
-+                error, (asyncio.TimeoutError, openai.APITimeoutError, httpx.TimeoutException)
-+            ):
-                 logger.error(
-                     "Embedding endpoint timed out. EMBEDDING_ENDPOINT='%s'.",
-                     self.endpoint,
-                 )
--                raise EmbeddingException(embedding_timeout_message(self.http_timeout)) from error
-+                raise EmbeddingTimeoutError(embedding_timeout_message(self.http_timeout)) from error
- 
-             if isinstance(error, httpx.ConnectError):
-                 logger.error(
-```
-
-**File**: `cognee/tests/unit/infrastructure/test_embedding_timeout_classification.py` (added, +163/-0)
-```diff
-@@ -0,0 +1,163 @@
-+"""Embedding timeouts must be reported as 504, not as a 422 configuration error.
-+
-+The telemetry report in #7072 counts recall/search failures where a slow provider
-+surfaced as ``EmbeddingException`` (422). A caller cannot tell that apart from a
-+bad endpoint or model, so it changes settings instead of backing off. Each engine
-+now raises the shared ``EmbeddingTimeoutError`` (504); configuration failures keep
-+the existing 422 and cancellation keeps propagating.
-+"""
-+
-+import asyncio
-+from unittest.mock import AsyncMock, MagicMock, patch
-+
-+import httpx
-+import litellm
-+import openai
-+import pytest
-+from tenacity import stop_after_attempt
-+
-+from cognee.infrastructure.databases.exceptions import (
-+    EmbeddingException,
-+    EmbeddingTimeoutError,
-+)
-+from cognee.infrastructure.databases.vector.embeddings.LiteLLMEmbeddingEngine import (
-+    LiteLLMEmbeddingEngine,
-+)
-+from cognee.infrastructure.databases.vector.embeddings.OllamaEmbeddingEngine import (
-+    OllamaEmbeddingEngine,
-+)
-+from cognee.infrastructure.databases.vector.embeddings.OpenAICompatibleEmbeddingEngine import (
-+    OpenAICompatibleEmbeddingEngine,
-+)
-+
-+
-+def _without_retries(engine):
-+    """Collapse the tenacity ladder so one simulated timeout is the whole call."""
-+    engine._embed_request = engine._embed_request.retry_with(stop=stop_after_attempt(1)).__get__(
-+        engine
-+    )
-+    return engine
-+
-+
-+@pytest.mark.asyncio
-+async def test_litellm_timeout_is_reported_as_504(monkeypatch):
-+    monkeypatch.setenv("MOCK_EMBEDDING", "false")
-+
-+    async def _timeout(**_kwargs):
-+        raise asyncio.TimeoutError()
-+
-+    monkeypatch.setattr(litellm, "aembedding", _timeout)
-+    engine = _without_retries(LiteLLMEmbeddingEngine(dimensions=4))
-+
-+    with pytest.raises(EmbeddingTimeoutError) as info:
-+        await engine.embed_text(["hello"])
-+
-+    assert info.value.status_code == 504
-+
-+
-+@pytest.mark.asyncio
-+async def test_litellm_cancellation_still_propagates(monkeypatch):
-+    monkeypatch.setenv("MOCK_EMBEDDING", "false")
-+
-+    async def _cancel(**_kwargs):
-+        raise asyncio.CancelledError()
-+
-+    monkeypatch.setattr(litellm, "aembedding", _cancel)
-+    engine = _without_retries(LiteLLMEmbeddingEngine(dimensions=4))
-+
-+    with pytest.raises(asyncio.CancelledError):
-+        await engine.embed_text(["hello"])
-+
-+
-+@pytest.mark.asyncio
-+async def test_litellm_provider_timeout_is_reported_as_504(monkeypatch):
-+    """litellm raises its own Timeout for a provider-level deadline, not asyncio's."""
-+    monkeypatch.setenv("MOCK_EMBEDDING", "false")
-+
-+    async def _timeout(**_kwargs):
-+        raise litellm.exceptions.Timeout(
-+            message="provider timed out", llm_provider="openai", model="test-model"
-+        )
-+
-+    monkeypatch.setattr(litellm, "aembedding", _timeout)
-+    engine = _without_retries(LiteLLMEmbeddingEngine(dimensions=4))
-+
-+    with pytest.raises(EmbeddingTimeoutError) as info:
-+        await engine.embed_text(["hello"])
-+
-+    assert info.value.status_code == 504
-+
-+
-+@pytest.mark.asyncio
-+async def test_litellm_httpx_read_timeout_is_reported_as_504(monkeypatch):
-+    monkeypatch.setenv("MOCK_EMBEDDING", "false")
-+
-+    async def _timeout(**_kwargs):
-+        raise httpx.ReadTimeout("read timed out")
-+
-+    monkeypatch.setattr(litellm, "aembedding", _timeout)
-+    engine = _without_retries(LiteLLMEmbeddingEngine(dimensions=4))
-+
-+    with pytest.raises(EmbeddingTimeoutError) as info:
-+        await engine.embed_text(["hello"])
-+
-+    assert info.value.status_code == 504
-+
-+
-+@pytest.mark.asyncio
-+async def test_openai_compatible_provider_timeout_is_reported_as_504(monkeypatch):
-+    monkeypatch.setenv("MOCK_EMBEDDING", "false")
-+    engine = _without_retries(
-+        OpenAICompatibleEmbeddingEngine(
-+            model="test-model",
-+            dimensions=4,
-+            endpoint="http://localhost:1",
-+            api_key="test-key",
-+        )
-+    )
-+    engine._client = MagicMock()
-+    engine._client.embeddings.create = AsyncMock(
-+        side_effect=openai.APITimeoutError(request=httpx.Request("POST", "http://localhost:1"))
-+    )
-+
-+    with pytest.raises(EmbeddingTimeoutError) as info:
-+        await engine.embed_text(["hello"])
-+
-+    assert info.value.status_code == 504
-+
-+
-+@pytest.mark.asyncio
-+async def test_openai_compatible_timeout_is_reported_as_504(monkeypatch):
-+    monkeypatch.setenv("MOCK_EMBEDDING", "false")
-+    engine = _without_retries(
-+        OpenAICompatibleEmbeddingEngine(
-+            model="test-model",
-+            dimensions=4,
-+            endpoint="http://localhost:1",
-+            api_key="test-key",
-+        )
-+    )
-+    engine._client = MagicMock()
-+    engine._client.embeddings.create = AsyncMock(side_effect=asyncio.TimeoutError())
-+
-+    with pytest.raises(EmbeddingTimeoutError) as info:
-+        await engine.embed_text(["hello"])
-+
-+    assert info.value.status_code == 504
-+
-+
-+@pytest.mark.asyncio
-+async def test_ollama_timeout_is_r
-```
-
----
-
-### Incident Patch 3: `4a60b5d1` (2026-12-22)
-**Commit Message**: fix(web_scraper): Raise when every provider URL is blocked (SDK-2226)
-
-A Tavily or Keenable batch in which every URL failed the outbound URL
-check returned {}, which a caller cannot tell from a page with no
-content. It now raises the first URL's SSRFProtectionError, before the
-Tavily client is imported or the Keenable HTTP client is created.
-
-A blocked URL in a mixed batch is still skipped with a warning.
-
-The docstrings now list what the check refuses: a scheme other than
-http(s), no host, a host this machine cannot resolve, or a non-public
-address.
-
-Signed-off-by: Igor Ilic <[REDACTED_EMAIL]>
-
-**File**: `cognee/tasks/web_scraper/utils.py` (modified, +17/-15)
-```diff
-@@ -27,13 +27,16 @@ async def _filter_outbound_urls(url_list: list[str]) -> list[str]:
-     """Pre-flight SSRF check for provider-backed fetches; returns the URLs that may be sent.
- 
-     Tavily and Keenable resolve and fetch URLs on their own side, so this does not
--    pin DNS resolution; it drops URLs that are obviously non-public before they are
--    handed to a third party. Like the default crawler, a blocked URL is skipped with
--    a warning instead of failing the whole batch. Duplicate URLs are checked (and
--    returned) once, and lookups run concurrently.
-+    pin DNS resolution; it keeps a URL that fails ``validate_outbound_url`` from
-+    being handed to a third party: a scheme other than http(s), no host, a host
-+    this machine cannot resolve, or a non-public address. A blocked URL in a batch
-+    is skipped with a warning and the rest are returned. Duplicate URLs are checked
-+    (and returned) once, and lookups run concurrently.
- 
-     Raises:
--        SSRFProtectionError: if outbound HTTP requests are disabled altogether.
-+        SSRFProtectionError: if outbound HTTP requests are disabled, or if every
-+            URL is blocked (the first one's error), so a refused request is not
-+            returned to the caller as an empty result.
-     """
-     require_http_requests_allowed()
-     unique_urls = list(dict.fromkeys(url_list))
-@@ -42,13 +45,17 @@ async def _filter_outbound_urls(url_list: list[str]) -> list[str]:
+@@ -608,6 +614,7 @@ async def _resolve_inputs(
+         global_context_index_config=overrides.get("global_context_index_config", {}),
+         build_truth_subspace=build_truth_subspace,
+         review_conflicts=review_conflicts,
++        review_concurrent_batches=review_concurrent_batches,
+         checkout=checkout,
+         legacy_memify=legacy_memify,
      )
- 
-     allowed_urls = []
-+    blocked = []
-     for position, (url, outcome) in enumerate(zip(unique_urls, outcomes), start=1):
-         if isinstance(outcome, SSRFProtectionError):
-             logger.warning("Skipping URL %d of %d: %s", position, len(unique_urls), outcome)
-+            blocked.append(outcome)
-         elif isinstance(outcome, BaseException):
-             raise outcome
-         else:
-             allowed_urls.append(url)
-+    if blocked and not allowed_urls:
-+        raise blocked[0]
-     return allowed_urls
- 
- 
-@@ -163,17 +170,15 @@ async def fetch_with_tavily(
-             URLs that fail SSRF validation are skipped with a warning.
- 
-     Raises:
--        SSRFProtectionError: If outbound HTTP requests are disabled.
-+        SSRFProtectionError: If outbound HTTP requests are disabled, or every URL
-+            fails SSRF validation.
-         ImportError: If tavily-python is not installed.
-         Exception: If the Tavily API request fails.
-     """
-     tavily_config = tavily_config or TavilyConfig()
-     url_list = [urls] if isinstance(urls, str) else urls
- 
-     url_list = await _filter_outbound_urls(url_list)
--    if not url_list:
--        logger.warning("No URLs left to send to Tavily after SSRF validation")
--        return {}
- 
-     try:
-         from tavily import AsyncTavilyClient
-@@ -236,18 +241,15 @@ async def fetch_with_keenable(
-             with a warning.
- 
-     Raises:
--        SSRFProtectionError: If outbound HTTP requests are disabled.
-+        SSRFProtectionError: If outbound HTTP requests are disabled, or every URL
-+            fails SSRF validation (Keenable is not contacted).
-         Exception: If every URL that passed SSRF validation fails to fetch
--            (e.g., invalid API key). A batch in which every URL is blocked by
--            SSRF validation returns ``{}`` without contacting Keenable.
-+            (e.g., invalid API key).
-     """
-     keenable_config = keenable_config or KeenableConfig()
-     url_list = [urls] if isinstance(urls, str) else urls
- 
-     url_list = await _filter_outbound_urls(url_list)
--    if not url_list:
--        logger.warning("No URLs left to send to Keenable after SSRF validation")
--        return {}
- 
-     headers = {}
-     if keenable_config.api_key:
 ```
 
-**File**: `cognee/tests/unit/tasks/web_scraper/test_provider_ssrf_validation.py` (modified, +23/-6)
+**File**: `cognee/api/v1/improve/routers/get_improve_router.py` (modified, +9/-0)
 ```diff
-@@ -1,7 +1,8 @@
- """Provider-backed scraper paths drop non-public URLs before dispatch.
+@@ -54,6 +54,9 @@ class ImprovePayloadDTO(InDTO):
+     # server's IMPROVE_FEEDBACK_ALPHA applies; the stage's formula is fixed,
+     # only the rate is tunable.
+     feedback_alpha: float | None = Field(default=None, gt=0, le=1)
++    # How many conflict review batches are in flight at once. Omitted (None)
++    # means the server's IMPROVE_REVIEW_CONCURRENT_BATCHES applies.
++    review_concurrent_batches: int | None = Field(default=None, ge=1)
+     # Session IDs to bridge into the permanent graph. Without them the
+     # session-kind stages (feedback weights, Q&A / trace persistence,
+     # distillation, preferences, truth subspace) are skipped with
+@@ -115,6 +118,10 @@ async def improve(payload: ImprovePayloadDTO, user: User = Depends(get_authentic
+           backend with truth state).
+         - **feedback_alpha** (Optional[float]): Learning rate in (0, 1] for the
+           feedback-weight stage. Omitted means the server's `IMPROVE_FEEDBACK_ALPHA`.
++        - **review_concurrent_batches** (Optional[int]): How many conflict review batches
++          are in flight at once, at least 1. Their LLM calls wait together and the stored
++          result is the same. Omitted means the server's
++          `IMPROVE_REVIEW_CONCURRENT_BATCHES` (default 1).
+         - **sessionIds** (Optional[List[str]]): Session identifiers whose cached memory
+           is bridged into the permanent graph.
+         - **distillation_mode** (Optional[str]): Choose `coding` or `default` for this run.
+@@ -168,6 +175,8 @@ async def improve(payload: ImprovePayloadDTO, user: User = Depends(get_authentic
+             improve_kwargs = {}
+             if payload.feedback_alpha is not None:
+                 improve_kwargs["feedback_alpha"] = payload.feedback_alpha
++            if payload.review_concurrent_batches is not None:
++                improve_kwargs["review_concurrent_batches"] = payload.review_concurrent_batches
+             if payload.distillation_mode is not None:
+                 improve_kwargs["distillation_mode"] = payload.distillation_mode
  
--Like the default crawler, a blocked URL is skipped with a warning instead of
--failing the whole batch. The tests below use the real validator with IP
-+A blocked URL in a batch is skipped with a warning and the rest are sent. A
-+batch in which every URL is blocked raises, so a refused request is not
-+returned as an empty result. The tests below use the real validator with IP
- literals, which are checked without a DNS lookup, so they run offline.
- """
+```
+
+**File**: `cognee/api/v1/serve/cloud_client.py` (modified, +2/-0)
+```diff
+@@ -413,6 +413,8 @@ async def improve(self, dataset: Any = "main_dataset", **kwargs) -> dict:
+             payload["review_conflicts"] = kwargs["review_conflicts"]
+         if kwargs.get("feedback_alpha") is not None:
+             payload["feedback_alpha"] = kwargs["feedback_alpha"]
++        if kwargs.get("review_concurrent_batches") is not None:
++            payload["review_concurrent_batches"] = kwargs["review_concurrent_batches"]
+         if kwargs.get("distillation_mode") is not None:
+             payload["distillation_mode"] = kwargs["distillation_mode"]
+         if kwargs.get("checkout"):
+```
+
+**File**: `cognee/memify_pipelines/review_conflicts_pipeline.py` (modified, +13/-7)
+```diff
+@@ -13,8 +13,8 @@
+ from cognee.modules.pipelines.tasks.task import Task
+ from cognee.modules.users.models import User
+ from cognee.shared.logging_utils import get_logger
+-from cognee.tasks.memify.review_conflicts.read_facts import read_entity_facts
+-from cognee.tasks.memify.review_conflicts.review_entities import review_entities
++from cognee.tasks.memify.review_conflicts.plan_review import plan_review
++from cognee.tasks.memify.review_conflicts.review_batches import review_batches
+ from cognee.tasks.memify.review_conflicts.write_conflicts import write_conflicts
  
-@@ -78,10 +79,12 @@ async def test_tavily_skips_private_url_and_sends_the_rest(monkeypatch, bad_url)
+ logger = get_logger("review_conflicts")
+@@ -64,22 +64,28 @@ async def review_conflicts_pipeline(
+     *,
+     entity_ids: list[str] | None = None,
+     since: datetime | None = None,
++    concurrent_batches: int,
+ ) -> ConflictReviewResult:
+-    """Read this dataset's facts, review them in bounded LLM calls, write the conflicts found."""
++    """Plan the entities to review in batches, then read, review and write one batch at a time.
++
++    ``entity_ids=None`` reviews every entity that can be a subject. Each batch's facts
++    are read when its turn comes and let go once its conflicts are written, so a run's
++    memory follows the batches in flight and not the size of the graph.
++    ``concurrent_batches`` is how many are in flight at once.
++    """
+     dataset_id = await _resolve_writable_dataset_id(dataset, user)
+     # The runner returns only the run's status, so the reviewer reports the subjects
+     # it could not review, and those too large for one call, by filling these lists.
+     failed_entity_ids: list[str] = []
+     skipped_entity_ids: list[str] = []
+     result = await run_memify_tasks(
+-        extraction_tasks=[
+-            Task(read_entity_facts, entity_ids=entity_ids, since=since, needs_llm=False)
+-        ],
++        extraction_tasks=[Task(plan_review, entity_ids=entity_ids, since=since, needs_llm=False)],
+         enrichment_tasks=[
+             Task(
+-                review_entities,
++                review_batches,
+                 failed_entity_ids=failed_entity_ids,
+                 skipped_entity_ids=skipped_entity_ids,
++                concurrent_batches=concurrent_batches,
+             ),
+             Task(write_conflicts, batch_size=1, needs_llm=False),
+         ],
+```
+
+**File**: `cognee/modules/improve/config.py` (modified, +14/-0)
+```diff
+@@ -14,6 +14,7 @@
+     IMPROVE_STAGES_DISABLED=a,b        # csv of stage names to skip
+     IMPROVE_FEEDBACK_ALPHA=0.1         # learning rate for feedback weights, (0, 1]
+     IMPROVE_REVIEW_CONFLICTS=true      # review source facts and dated conflicts
++    IMPROVE_REVIEW_CONCURRENT_BATCHES=1  # conflict review batches whose LLM calls wait together
+     IMPROVE_GLOBAL_CONTEXT_INDEX=true  # build the global context index (dataset routing reads it)
+     IMPROVE_INDEX_DOCUMENTS_PER_PAGE=50  # documents one read of the index build covers
+     IMPROVE_INDEX_ROWS_PER_WRITE=100   # index nodes or routing rows one write of it holds
+@@ -57,6 +58,12 @@ class ImproveConfig(BaseSettings):
+     index_documents_per_page: int = Field(default=50, ge=1)
+     index_rows_per_write: int = Field(default=100, ge=1)
+     effective_date_key: str = "effective_date"
++    # Conflict review reads, reviews and writes its entities in batches. This many
++    # batches are in flight at once: their reads and LLM calls wait together, their
++    # writes stay one at a time, and a batch that shares a fact with an earlier one
++    # still runs after it, so the result is that of 1. Each batch in flight holds its
++    # own facts in memory. improve(review_concurrent_batches=...) overrides it per call.
++    review_concurrent_batches: int = 1
+     # Debounce for automatic improves (plan item B6). The defaults mean "no
+     # debounce": every trigger runs, exactly as today. With debounce_seconds
+     # set and debounce_entries left at this default 1 — which fires on every
+@@ -119,6 +126,13 @@ def _alpha_in_unit_interval(cls, value: float) -> float:
+             raise ValueError("feedback_alpha must be in range (0, 1]")
+         return value
+ 
++    @field_validator("review_concurrent_batches")
++    @classmethod
++    def _at_least_one_batch(cls, value: int) -> int:
++        if value < 1:
++            raise ValueError("review_concurrent_batches must be >= 1")
++        return value
++
+     @field_validator("trace_window_steps")
+     @classmethod
+     def _window_steps_non_negative(cls, value: int) -> int:
+```
+
+**File**: `cognee/modules/improve/inputs.py` (modified, +4/-0)
+```diff
+@@ -36,6 +36,8 @@ class ImproveRunInputs:
+     global_context_index_config: GlobalContextIndexConfig = field(default_factory=dict)
+     build_truth_subspace: bool = False
+     review_conflicts: bool = True
++    # How many conflict review batches are in flight at once.
++    review_concurrent_batches: int = 1
+     # The folder of the project's checkout on this machine, for the stages that hold
+     # coding lessons to the quality gate (``session_distillation.lesson_gate``).
+     checkout: str | None = None
+@@ -49,6 +51,8 @@ class ImproveRunInputs:
+     legacy_memify: Mapping[str, Any] | None = None
+ 
+     def __post_init__(self) -> None:
++        if self.review_concurrent_batches < 1:
++            raise ValueError("review_concurrent_batches must be >= 1")
+         if self.legacy_memify is not None and not isinstance(self.legacy_memify, MappingProxyType):
+             object.__setattr__(self, "legacy_memify", MappingProxyType(dict(self.legacy_memify)))
+         if not isinstance(self.session_ids, tuple):
+```
+
+**File**: `cognee/modules/improve/review_conflicts.py` (modified, +11/-3)
+```diff
+@@ -68,15 +68,17 @@ async def _has_conflicts_to_repair(dataset: Dataset) -> bool:
  
  
- @pytest.mark.asyncio
--async def test_tavily_all_blocked_returns_empty_without_importing_client(monkeypatch):
-+async def test_tavily_all_blocked_raises_without_importing_client(monkeypatch):
-+    """The error is the first blocked URL's; reaching the import would raise another."""
-     _block_tavily_import(monkeypatch)
+ async def review_conflicts(
+-    watermark: StageWatermark | None, *, dataset: Dataset, user: User
++    watermark: StageWatermark | None, *, dataset: Dataset, user: User, concurrent_batches: int
+ ) -> ConflictReviewResult | None:
+     """Review the entities changed since the last review, those it left to retry, and repairs.
  
--    assert await fetching.fetch_with_tavily(PRIVATE_URLS) == {}
-+    with pytest.raises(SSRFProtectionError, match=r"127\.0\.0\.1"):
-+        await fetching.fetch_with_tavily(PRIVATE_URLS)
+     Returns None when nothing needed a review, so no run started.
+     """
+     if watermark is None:
+         # Nothing has been reviewed yet, so review every entity.
+-        return await review_conflicts_pipeline(dataset.id, user)
++        return await review_conflicts_pipeline(
++            dataset.id, user, concurrent_batches=concurrent_batches
++        )
+     retry_ids = _parse_retry_entity_ids(watermark)
+     # An entity the last review could not review is touched by no later write, so
+     # only its stamped id selects it again.
+@@ -87,4 +89,10 @@ async def review_conflicts(
+     # An entity to retry missed its last review, so its older facts were never
+     # judged: a run that retries one shows every subject whole.
+     since = None if retry_ids else watermark.started_at
+-    return await review_conflicts_pipeline(dataset.id, user, entity_ids=entity_ids, since=since)
++    return await review_conflicts_pipeline(
++        dataset.id,
++        user,
++        entity_ids=entity_ids,
++        since=since,
++        concurrent_batches=concurrent_batches,
++    )
+```
+
+---
+
+### Incident Patch 2: `60be7f15` (2026-12-24)
+**Commit Message**: fix(improve): Free finished batch facts (CLO-2276) (#7417)
+
+## Description
+
+Linear: CLO-2276. Stacked on #7410, the tip of the conflict review
+stack.
+
+`review_batches` says a run holds only the batches in flight. It held
+one more. After a lane finished, the loop's local names (`done`, `lane`,
+`review`, `read`) still pointed at it, and they were only overwritten
+when the next lane's first step was handled, which is after the next
+batch's read has returned. So with one batch at a time a run held two
+batches' facts. A batch put back to wait for an earlier one kept the
+facts of the read it has to repeat in the same way (`result`, and the
+read its lane holds).
+
+The names are cleared at the end of each pass of the loop. Each of them
+is assigned again before its next use, and a batch still in flight stays
+referenced by `lanes`, so what runs when does not change.
+
+### Measured
+
+Real `improve()` conflict review on SQLite, Ladybug and LanceDB: 500
+documents, 14,872 facts, a deterministic mock LLM. A watcher on
+`ReviewPlan.read_batch` records which earlier reads are still alive when
+a read starts.
+
+| Settings | Code | Earlier batches still held when a read starts, at
+most | Most facts held at
+
+**File**: `cognee/tasks/memify/review_conflicts/review_batches.py` (modified, +3/-0)
+```diff
+@@ -131,6 +131,9 @@ async def review_batches(
+                     if isinstance(result, ConflictsToFinalize):
+                         plan.keep_conflict_changes(review[0], result)
+                 lane.step = asyncio.ensure_future(_next_item(review[1]))
++            # These still name the lanes that finished or were put back in this pass, and
++            # through them their batches' facts. Let go before the next read starts.
++            done = lane = read = result = review = None
+     finally:
+         # Reached with lanes only when the run stops early: nothing may keep running.
+         for lane in lanes:
+```
+
+**File**: `cognee/tests/unit/tasks/memify/review_conflicts/test_review_batches.py` (modified, +57/-0)
+```diff
+@@ -8,8 +8,10 @@
+ 
+ import asyncio
+ import copy
++import gc
+ import importlib
+ import random
++import weakref
+ from types import SimpleNamespace
+ from unittest.mock import AsyncMock
+ from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
+@@ -220,6 +222,61 @@ async def until_first_batch_finished():
+     assert script.position("written", "batch 0") < script.position("call", 1, 0)
  
  
- @pytest.mark.asyncio
-@@ -96,11 +99,12 @@ async def test_keenable_skips_private_url_and_fetches_the_rest(monkeypatch, bad_
- 
- 
- @pytest.mark.asyncio
--async def test_keenable_all_blocked_returns_empty_without_creating_client(monkeypatch):
-+async def test_keenable_all_blocked_raises_without_creating_client(monkeypatch):
-     client = Mock()
-     monkeypatch.setattr(fetching.httpx, "AsyncClient", client)
- 
--    assert await fetching.fetch_with_keenable(PRIVATE_URLS) == {}
-+    with pytest.raises(SSRFProtectionError, match=r"127\.0\.0\.1"):
-+        await fetching.fetch_with_keenable(PRIVATE_URLS)
-     client.assert_not_called()
- 
- 
-@@ -116,6 +120,19 @@ async def test_fetch_page_content_skips_private_url_for_keenable(monkeypatch):
-     assert result == {PUBLIC_URL: f"content of {PUBLIC_URL}"}
- 
- 
++def _watch_facts_held(script, monkeypatch):
++    """Return a function that lists the batches whose read facts are still held."""
++    scopes = []
++    read = script.read
++
++    async def watched_read(entity_ids, **kwargs):
++        scope = await read(entity_ids, **kwargs)
++        scopes.append(weakref.ref(scope))
++        return scope
++
++    def batches_held():
++        gc.collect()
++        return sorted(script.index_of(scope()) for scope in scopes if scope() is not None)
++
++    monkeypatch.setattr(plan_review, "read_batch_facts", watched_read)
++    return batches_held
++
++
 +@pytest.mark.asyncio
-+@pytest.mark.parametrize("tool", ["tavily", "keenable"])
-+async def test_fetch_page_content_raises_for_a_single_blocked_url(monkeypatch, tool):
-+    """One refused URL is an error for the caller, not an empty result."""
-+    client = Mock()
-+    monkeypatch.setattr(fetching.httpx, "AsyncClient", client)
-+    _block_tavily_import(monkeypatch)
++async def test_a_finished_batchs_facts_are_let_go_before_the_next_read(monkeypatch):
++    script = Script(monkeypatch, [["a"], ["b"], ["c"]], calls_per_batch=2)
++    batches_held = _watch_facts_held(script, monkeypatch)
++    held_at_read_start = []
 +
-+    with pytest.raises(SSRFProtectionError, match="non-public"):
-+        await fetching.fetch_page_content("http://127.0.0.1/", preferred_tool=tool)
-+    client.assert_not_called()
++    async def note_what_is_held():
++        held_at_read_start.append(batches_held())
++
++    script.before_read = {0: note_what_is_held, 1: note_what_is_held, 2: note_what_is_held}
++
++    await finish(script.run(concurrent_batches=1))
++
++    assert script.reads() == [0, 1, 2]
++    assert held_at_read_start == [[], [], []]
++
++
++@pytest.mark.asyncio
++async def test_a_put_back_batchs_facts_are_let_go_while_it_waits(monkeypatch):
++    script = Script(monkeypatch, [["a"], ["b"], ["c"]], claims=[("a", "b")])
++    batches_held = _watch_facts_held(script, monkeypatch)
++    held_during_first_call = []
++
++    async def after_second_was_read():
++        while ("read done", 1, []) not in script.log:
++            await asyncio.sleep(0)
++        held_during_first_call.append(batches_held())
++
++    script.before_call = {(0, 0): after_second_was_read}  # batch 0 is still calling
++
++    await finish(script.run(concurrent_batches=3))
++
++    assert script.reads() == [0, 1, 2, 1]  # read, put back, read again
++    # Batch 1 was put back to wait for batch 0, so the facts of its first read are gone.
++    assert held_during_first_call == [[0, 2]]
 +
 +
  @pytest.mark.asyncio
- @pytest.mark.parametrize("fetch", [fetching.fetch_with_tavily, fetching.fetch_with_keenable])
- async def test_disabled_http_requests_still_raise(monkeypatch, fetch):
+ async def test_only_a_shared_entity_makes_a_batch_wait(monkeypatch):
+     """A date or a chunk two batches both name is reviewed by neither."""
+```
+
+---
+
+### Incident Patch 3: `388adf97` (2026-12-24)
+**Commit Message**: ci: Use bundled Ladybug JSON in upgrade tests (CLO-2276) (#7410)
+
+**CI-only follow-up** · #7391 → #7392 → #7396 → #7403 → #7406 → #7407 →
+#7409 → this PR · CLO-2276
+[Legacy seed failure on
+#7391](https://github.com/topoteretes/cognee/actions/runs/51349765158/job/158885375466)
+· [Same HTTP 404 on
+#7394](https://github.com/topoteretes/cognee/actions/runs/51386263338/job/158768970492)
+
+| Verification | Result |
+| --- | --- |
+| Existing offline job’s pinned image | Includes the v0.19.0 Linux JSON
+binary required by the v1.6.3 seed |
+| Offline Linux AMD64 containers, Python 3.11 | Ladybug 0.19.0 selected
+v0.19.0, Ladybug 0.22.3 selected v0.22.0. Both ran `RETURN
+to_json([1,2,3])` successfully. |
+| Workflow comparison | Existing legacy checkout, seed, migration and
+verification steps unchanged |
+| Bundled extension unit suite | 15 passed |
+
+**CI scheduling** Both upgrade jobs wait for the existing offline
+extension job and download the same Linux files from that run. One
+pinned image pull across the three jobs.
+
+[Full Test Suites run for this
+commit](https://github.com/topoteretes/cognee/actions/runs/51424753381)
+includes both upgrade jobs that verify the artifact transfer.
+
+```bash
+pyth
+
+**File**: `.github/workflows/e2e_tests.yml` (modified, +28/-0)
+```diff
+@@ -228,6 +228,20 @@ jobs:
+       - name: Run offline bundled-extension e2e
+         run: ./cognee/tests/e2e/bundled_extension/run_offline_e2e.sh
+ 
++      # Reuse the pinned image already pulled above. The v1.6.3 seed needs
++      # v0.19.0, which the public extension server intermittently returns 404 for.
++      - name: Include the legacy Linux JSON extension for upgrade tests
++        if: ${{ inputs.has-secrets }}
++        run: ./scripts/fetch_ladybug_json_extension.sh v0.19.0 linux_amd64
++
++      - name: Share Linux JSON extensions with both upgrade jobs
++        if: ${{ inputs.has-secrets }}
++        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
++        with:
++          name: compatibility-ladybug-json
++          path: cognee_db_workers/ladybug_extensions/*/linux_amd64/libjson.lbug_extension
++          if-no-files-found: error
++
+   run-keyless-e2e:
+     name: Keyless e2e — GLiNER + fastembed, no LLM key
+     # Bare runner on purpose: the ci-image carries pre-installed extras and
+@@ -2198,6 +2212,7 @@ jobs:
+         run: uv run pytest cognee/tests/api/test_agents_e2e.py -v
+ 
+   backwards-compatibility-sqlite:
++    needs: run-bundled-extension-offline
+     name: Backwards compatibility — SQLite + LanceDB + Kuzu
+     if: ${{ inputs.has-secrets }}
+     runs-on: ubuntu-22.04
+@@ -2249,6 +2264,12 @@ jobs:
+       - name: Switch to cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
+         run: git checkout ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
+ 
++      - name: Install Linux JSON extensions for both engine versions
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
++        with:
++          name: compatibility-ladybug-json
++          path: cognee_db_workers/ladybug_extensions
++
+       - name: Install cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }} dependencies
+         run: uv sync --extra api --extra docs --extra dev --extra dlt
+ 
+@@ -2277,6 +2298,7 @@ jobs:
+         run: uv run python cognee/tests/backwards_compatibility/phase2_verify.py
+ 
+   backwards-compatibility-postgres:
++    needs: run-bundled-extension-offline
+     name: Backwards compatibility — PostgreSQL + PGVector + Kuzu
+     if: ${{ inputs.has-secrets }}
+     runs-on: ubuntu-22.04
+@@ -2361,6 +2383,12 @@ jobs:
+       - name: Switch to cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
+         run: git checkout ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }}
+ 
++      - name: Install Linux JSON extensions for both engine versions
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
++        with:
++          name: compatibility-ladybug-json
++          path: cognee_db_workers/ladybug_extensions
++
+       - name: Install cognee ${{ env.COGNEE_COMPATIBILITY_TEST_VERSION }} dependencies (with postgres extra)
+         run: uv sync --extra api --extra docs --extra dev --extra postgres --extra dlt
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7387** (2026-12-23): test(observability): Run CI for PR 6950 (SDK-529) (@lxobr)
-- **PR #7376** (closed): chore(deps): test two-pass SDK upgrades on dev (SDK-2232) (@dexters1)
-- **PR #7375** (2026-12-22): fix(agents): match an agent's write access on listed datasets to its owner's (SDK-2235) (@dexters1)
-- **PR #7374** (2026-12-22): fix: Restore CI compatibility with refreshed dependencies (SDK-2233) (@dexters1)
-- **PR #7373** (2026-12-22): chore(skills): add the Cognee release dependency skill (SDK-2232) (@dexters1)
-- **PR #7372** (2026-12-22): test(embeddings): exercise OpenAI-compatible requests on fresh installs (@dexters1)
+- **PR #7438** (2026-12-24): fix(deps): Apply npm audit fix to the frontend lock file (@Vasilije1990)
+- **PR #7437** (2026-12-24): fix(deps): Upgrade valibot to 1.6.0 in the frontend (@Vasilije1990)
+- **PR #7436** (2026-12-24): fix(deps): Upgrade uuid to 11.1.1 in the frontend (@Vasilije1990)
+- **PR #7435** (2026-12-24): fix(deps): Upgrade next to 16.4.5 in the frontend (@Vasilije1990)
+- **PR #7434** (2026-12-24): fix(deps): Upgrade pillow in the connectors lock file (@Vasilije1990)
+- **PR #7433** (2026-12-24): fix(deps): Upgrade dnspython in the connectors lock file (@Vasilije1990)
 
 ---
 
@@ -2257,51 +2070,35 @@ Signed-off-by: Igor Ilic <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. chunking): emit paragraph_end on blank-line boundaries in chunk_by_word (COG-768
+## X. improve): Batch conflict review (CLO-2276)
 
 **RULE**:
-When implementing operations in `cognee/tasks/chunks/chunk_by_word.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.env.template`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `54ccbd2c`: chunking): emit paragraph_end on blank-line boundaries in chunk_by_word (COG-7680). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0d060be`: improve): Batch conflict review (CLO-2276). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/tasks/chunks/chunk_by_word.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.env.template`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-BLANK_LINE_RE = re.compile(r"(?:\r\n|\r(?!\n)|\n)(?:[ \t]*(?:\r\n|\r(?!\n)|\n))+")
-    Whitespace is included with the preceding word. Blank lines (two or more line
-    breaks) end the current paragraph. Outputs can be joined with "" to recreate the
-    original input.
-    has_paragraph_content = False
-        if character in ("\n", "\r"):
-            blank_line_match = BLANK_LINE_RE.match(data, i)
-            if blank_line_match:
-                current_chunk += blank_line_match.group(0)
-                i = blank_line_match.end()
-                if has_paragraph_content:
-                    yield (current_chunk, "paragraph_end")
-                    current_chunk = ""
-                    has_paragraph_content = False
-                continue
-
-        if not character.isspace():
-            has_paragraph_content = True
-            if is_paragraph_end:
-                has_paragraph_content = False
+# Conflict review works through its entities in batches. This many batches are in flight
+# at once: their LLM calls wait together, writes stay one at a time, and the result is
+# the same as with 1. Each batch in flight holds its own facts in memory. An explicit
+# improve(review_concurrent_batches=...) argument overrides it.
+#IMPROVE_REVIEW_CONCURRENT_BATCHES=1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    Whitespace is included with the preceding word. Outputs can be joined with "" to
-    recreate the original input.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `54ccbd2c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0d060be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

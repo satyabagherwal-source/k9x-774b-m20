@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T01:53:32.521Z",
+  "last_updated": "2026-12-25T02:06:47.460Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40700,
+  "total_items": 40705,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114710,10 +114710,10 @@
       "relative_path": "08_VERIFICATION/topoteretes-cognee-verification-protocol-empirical-defect-shield-for-topoteretes.md",
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes/cognee",
       "repository": "topoteretes/cognee",
-      "source_version": "ca35e580",
-      "content_hash": "3b68680a1c6dfb790793e615e8314a33652b32a68c864c23e6576d59c9cdc672",
+      "source_version": "8cbd05c2",
+      "content_hash": "677c99119b058fae1af1fb09eb7b44261e739d4bdf2624891dd851af1cc9cba4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T11:15:49.037Z"
+      "persisted_at": "2026-12-25T02:06:39.861Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning",
@@ -256331,7 +256331,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-35B",
       "source_version": "hf-autotrust-jev-35b",
-      "content_hash": "11f4f9d7d7da1150760c1bd18ab46c00e65ae9b56e9267c7900b9d384f7bf6fb",
+      "content_hash": "6bcbe361e4e32c614bd6242ea73e431072b5886ef594812f40104a5bc8598855",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md",
       "promoted_rules": [],
@@ -256340,7 +256340,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T03:10:23.311Z",
+      "verified_at": "2026-12-25T02:06:23.656Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256357,9 +256357,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
       "source_version": "hf-autotrust-jev-35b",
-      "content_hash": "8a8eb9a35a3417ae524fa4835ed72bd1b5cd7016a0ed0df925ff89091af027a5",
+      "content_hash": "5831e08eca5f992a7f063072d05432a3ab602cf29df73ac7051709a382b8e4de",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T03:10:24.328Z"
+      "persisted_at": "2026-12-25T02:06:24.452Z"
     },
     "learn-huggingface-conceptcountry-qwen-concept-27b": {
       "learning_id": "learn-huggingface-conceptcountry-qwen-concept-27b",
@@ -256431,9 +256431,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-learnings Core Invariants",
       "repository": "hf-autotrust-jev-35b-learnings",
       "source_version": "HEAD",
-      "content_hash": "11aa75fb57e0fa74db9a262d793ed22180f5d1a40f755e83ea74c4dd3a42b053",
+      "content_hash": "01874575d92dd89ee97c4c9a18531adf3676128ce13bf813e046ff2c64971a93",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T03:10:38.832Z"
+      "persisted_at": "2026-12-25T02:06:43.370Z"
     },
     "learn-github-shifthackz-sdai-kmp": {
       "learning_id": "learn-github-shifthackz-sdai-kmp",
@@ -279584,8 +279584,8 @@
       "slug": "topoteretes-cognee",
       "platform": "github",
       "source_url": "https://github.com/topoteretes/cognee",
-      "source_version": "ca35e580",
-      "content_hash": "ba33eb1f5fda82f5977140e69921b6a6810ab150628405d92f611df74a456b59",
+      "source_version": "8cbd05c2",
+      "content_hash": "3df379396b8e2397eff5cbed2baa32841a95e70d2e85171197c005e5043fcf01",
       "dossier_path": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "promoted_rules": [
@@ -279663,6 +279663,11 @@
           "number": 15606,
           "title": "emit paragraph_end on blank-line boundaries in chunk_by_word (COG-768",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15843,
+          "title": "Batch conflict review (CLO-2276)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279670,7 +279675,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T11:15:47.558Z",
+      "verified_at": "2026-12-25T02:06:38.365Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279749,9 +279754,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes-cognee-learnings",
       "repository": "topoteretes-cognee-learnings",
       "source_version": "HEAD",
-      "content_hash": "8269906d0542f73dbfc40e5343c00a4c9e3f09f53cc414b39b299321476cc253",
+      "content_hash": "5f52aabb399b07095e07b4989d8adcb9a4bafb61b2459e297412673e8c058277",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T12:16:46.607Z"
+      "persisted_at": "2026-12-25T02:06:47.460Z"
     },
     "learn-github-nguyenphutrong-quotio": {
       "learning_id": "learn-github-nguyenphutrong-quotio",
@@ -322444,10 +322449,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "repository": "topoteretes/cognee",
-      "source_version": "ca35e580",
-      "content_hash": "388243cc3a7191bb31ffe6a6d11ad9154e2ad84a78569289e475ffa78bd6cc9f",
+      "source_version": "8cbd05c2",
+      "content_hash": "7da164567d8f1d051f8d89ce614b8293753b65f31628e539a8536f5eb52250d9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T11:15:48.676Z"
+      "persisted_at": "2026-12-25T02:06:39.493Z"
     },
     "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona",
@@ -333374,9 +333379,9 @@
       "title": "Technical Construction Intelligence: topoteretes-cognee-learnings Core Invariants",
       "repository": "topoteretes-cognee-learnings",
       "source_version": "HEAD",
-      "content_hash": "909e6560e163da03498bc5986acbc05d8329696201cf7283565ea01efabfd723",
+      "content_hash": "e83ad9530cf665fdf287c6a94bcff2e1a4b9cdde4872338564ba0d14fb5938cc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T12:16:46.156Z"
+      "persisted_at": "2026-12-25T02:06:47.148Z"
     },
     "rule-9611": {
       "learning_id": "rule-9611",
@@ -529879,14 +529884,19 @@
       "slug": "pointfreeco-swift-composable-architecture",
       "platform": "github",
       "source_url": "https://github.com/pointfreeco/swift-composable-architecture",
-      "source_version": "499fef4d",
-      "content_hash": "9de5adfca9a47f3135ba34dc1d3a775df7f8b8d8c183432551efa13f1cc94833",
+      "source_version": "e8f70e57",
+      "content_hash": "f20aca37081e8a998a0495a74c8ae1c860404b7024996171d1bf08688e4b2fcd",
       "dossier_path": "07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md",
       "promoted_rules": [
         {
           "number": 15231,
           "title": "`AlertState` migration fixes",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15842,
+          "title": "`@Reducer` enum expansion for `#if` blocks with pruned clauses",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -529895,7 +529905,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T05:43:21.405Z",
+      "verified_at": "2026-12-25T02:06:30.803Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -529911,10 +529921,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pointfreeco-swift-composable-architecture-architecture-intelligence-pointfreeco-.md",
       "title": "Architecture Intelligence: pointfreeco/swift-composable-architecture Core Invariants",
       "repository": "pointfreeco/swift-composable-architecture",
-      "source_version": "499fef4d",
-      "content_hash": "cd69b0ce538773cad9a89b7c9c94b10e0c5a1288d82d3c18b7c725681d3b6d9c",
+      "source_version": "e8f70e57",
+      "content_hash": "bff6c1378d8f3098263106eafd8a7aa5ffa8f47634f711ff9c1f7b45b30a9403",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T05:43:22.472Z"
+      "persisted_at": "2026-12-25T02:06:31.923Z"
     },
     "rule-14653": {
       "learning_id": "rule-14653",
@@ -529950,9 +529960,9 @@
       "title": "Architecture Intelligence: pointfreeco-swift-composable-architecture-learnings Core Invariants",
       "repository": "pointfreeco-swift-composable-architecture-learnings",
       "source_version": "HEAD",
-      "content_hash": "45b17373190b88dd947d767f5c1104a16d968e59a09a352bb3a1b8186429c8da",
+      "content_hash": "c595cb02c8d8a563e53c3c6004f598e66bf9872a265b484f5fef5a5b65ad14db",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T05:43:32.972Z"
+      "persisted_at": "2026-12-25T02:06:44.765Z"
     },
     "candidate_directive-meta-srv-stop-acknowledging-skipped-gcs-as-fully-listed": {
       "item_id": "candidate_directive-meta-srv-stop-acknowledging-skipped-gcs-as-fully-listed",
@@ -551430,9 +551440,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pointfreeco-swift-composable-architecture-learnings",
       "repository": "pointfreeco-swift-composable-architecture-learnings",
       "source_version": "HEAD",
-      "content_hash": "150952cb818ea68ad5d2324ee2f9b1097d0029337be0975ea41dfa9cb035d4ec",
+      "content_hash": "4092ee4fe36a0d141c1f15d8abc3b175f3a05f489b2da8c7a4d34233eba3b15d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:43:33.240Z"
+      "persisted_at": "2026-12-25T02:06:45.078Z"
     },
     "candidate_directive-direct-add-direct-channel-ui-in-rune-shell-across-desktop-mobile-and-web": {
       "item_id": "candidate_directive-direct-add-direct-channel-ui-in-rune-shell-across-desktop-mobile-and-web",
@@ -572991,6 +573001,70 @@
       "content_hash": "8646fbe6ff37135d3bb6a10a3c314ca9752953c81606603a0854215d9ba0e1ec",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T01:53:27.321Z"
+    },
+    "rule-15842": {
+      "learning_id": "rule-15842",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15842,
+      "title": "`@Reducer` enum expansion for `#if` blocks with pruned clauses",
+      "source_url": "https://github.com/pointfreeco/swift-composable-architecture",
+      "source_version": "e8f70e57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T02:06:30.803Z"
+    },
+    "candidate_directive-reducer-enum-expansion-for-if-blocks-with-pruned-clauses": {
+      "item_id": "candidate_directive-reducer-enum-expansion-for-if-blocks-with-pruned-clauses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NQ9W-reducer-enum-expansion-for-if-blocks-with-pruned-clauses.md",
+      "title": "`@Reducer` enum expansion for `#if` blocks with pruned clauses",
+      "repository": "pointfreeco-swift-composable-architecture-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b311a739bd2f14213d15dd0ffe1227916b42c1164e0d912ddde057553a9baa4a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T02:06:44.421Z"
+    },
+    "rule-15843": {
+      "learning_id": "rule-15843",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15843,
+      "title": "Batch conflict review (CLO-2276)",
+      "source_url": "https://github.com/topoteretes/cognee",
+      "source_version": "8cbd05c2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T02:06:38.365Z"
+    },
+    "candidate_directive-batch-conflict-review-clo-2276": {
+      "item_id": "candidate_directive-batch-conflict-review-clo-2276",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NM7E-batch-conflict-review-clo-2276.md",
+      "title": "Batch conflict review (CLO-2276)",
+      "repository": "topoteretes/cognee",
+      "source_version": "8cbd05c2",
+      "content_hash": "e1359d6fe6b1bd3642c4975910362914c396fe624f5eae5eaeb941fe5d8e1ba3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T02:06:39.147Z"
+    },
+    "candidate_directive-improve-batch-conflict-review-clo-2276": {
+      "item_id": "candidate_directive-improve-batch-conflict-review-clo-2276",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NS41-improve-batch-conflict-review-clo-2276.md",
+      "title": "improve): Batch conflict review (CLO-2276)",
+      "repository": "topoteretes-cognee-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da697e7ab3d391412903d883641b4d15b9fe35dd56aced198f696f1bc218b7be",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T02:06:46.802Z"
     }
   },
   "ai-builder-brain": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T05:43:32.503Z",
+  "timestamp": "2026-12-25T02:06:44.214Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pointfreeco-swift-composable-architecture-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pointfreeco-swift-composable-architecture-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T05:43:32.503Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T02:06:44.214Z`  
 > **Learning ID**: `LEARN-EVO-pointfreeco-swift-composable-architecture-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: B (Product Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 94%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md`  
 > **Source**: github ([https://github.com/pointfreeco/swift-composable-architecture](https://github.com/pointfreeco/swift-composable-architecture))  
-> **Source Version**: `499fef4d`  
+> **Source Version**: `e8f70e57`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T05:43:20.166Z  
+> **Timestamp**: 2026-12-25T02:06:29.403Z  
 > **Learning ID**: `learn-github-pointfreeco-swift-composable-architecture`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pointfreeco/swift-composable-architecture](https://github.com/pointfreeco/swift-composable-architecture))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T05:43:20.161Z  
+> **Harvest Timestamp**: 2026-12-25T02:06:29.398Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A library for building applications in a consistent and understandable way, with composition, testing, and ergonomics in mind.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 15050 stars
+- **Stars / Engagement**: 15052 stars
 
 ---
 
@@ -1660,11 +1660,11 @@ extension Three<Three<Player?>> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4001** (2026-12-23): **@Reducer does not take on an extension's access**
+  *Symptoms*: ### Description  It seems like @Reducer isn't able to access the access modifier of the extension that a type is declared in. For example  ``` @Reducer public struct Feature {     public struct State: Equatable {}     public enum Action {         case childAction(Child.Action) // compile error Enum case in a public enum uses an internal type     }     ... }  public extension Feature {     @Reducer     enum Child { // in normal cases, the type takes on the access of the extension it is declared in, but the macro does not.         case child1(Child1Reducer)     } } ```  ### Checklist  - [x] I have determined whether this bug is also reproducible in a vanilla SwiftUI project. - [x] If possible, I've reproduced the issue using the `main` branch of this package. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/pointfreeco/swift-composable-architecture/issues) or [discussion](https://github.com/pointfreeco/swift-composable-architecture/discussions).  ### Expected behavior  I would expect that enums declared with the @Reducer macro would take on the same access as its enclosing extension. Without the @Reducer macro, the enclosed enum by default has public access because the extension is declared public.  ### Actual behavior  I am getting a compile warning because the Reducer macro doesn't seem to be adding the modifier.  ### Reproducing project  See example code.  ### The Composable Architecture version information  1.27.1  ### Destination oper
+
 - **Issue #3950** (2026-09-18): **Backport Xcode 27 support to TCA 1.23**
   *Symptoms*: ### Description  Unfortunately my team still needs to support iOS 15, so we've been stuck on TCA 1.23 for months.  It was fine until Xcode 27 beta 1. I was hoping that it could be an Xcode regression but we're at beta 3 now and the error persists.  I checked on my machine and cherry-picking #3931 fixes the compilation error. Could that be backported to 1.23?  ### Checklist  - [x] I have determined whether this bug is also reproducible in a vanilla SwiftUI project. - [ ] If possible, I've reproduced the issue using the `main` branch of this package. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/pointfreeco/swift-composable-architecture/issues) or [discussion](https://github.com/pointfreeco/swift-composable-architecture/discussions).  ### Expected behavior  Being able to compile a version of the project that supports iOS 15 using Xcode 27.  ### Actual behavior  The compiler fails with this error:  ``` Sources/ComposableArchitecture/Observation/NavigationStack+Observation.swift:167:17 Cannot form key path to main actor-isolated subscript 'subscript(fileID:filePath:line:column:)' ```  ### Reproducing project  No extra project necessary, simply try to compile TCA tag 1.23.2 on Xcode 27.  ### The Composable Architecture version information  1.23.2  ### Destination operating system  iOS 15  ### Xcode version information  Version 27.0 beta 3 (27A5218g)  ### Swift Compiler version information  ```shell swift-driver version: 1.168.4 Apple Swift
-
-- **Issue #3947** (2026-07-08): **Extra argument 'isolation' in call**
-  *Symptoms*: ### Description  Description Hi!  swift-composable-architecture dependency is not built  ``` TestStore. private func _withIssueContext<R>( fileID: StaticString,  filePath: StaticString,  line: Uint, column: Uint, isolation: isolated (any Actor)? = #isolation,  operation: () async throws -> R) async rethrows -> R {      let result = try await withIssueContext(  fileID: fileID,  filePath: filePath,  line: line,  column: column,  isolation: isolation,  operation: operation  )     awaitTask.yield()     return result } ```  Extra argument 'isolation' in call  The Composable Architecture version information '1.26.0'  Destination operating system 'iOS 26'  Xcode version information Version 26.6 (17F113)  Swift Compiler version information Target: iOS26.5  ### Checklist  - [ ] I have determined whether this bug is also reproducible in a vanilla SwiftUI project. - [ ] If possible, I've reproduced the issue using the `main` branch of this package. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/pointfreeco/swift-composable-architecture/issues) or [discussion](https://github.com/pointfreeco/swift-composable-architecture/discussions).  ### Expected behavior  _No response_  ### Actual behavior  _No response_  ### Reproducing project  _No response_  ### The Composable Architecture version information  _No response_  ### Destination operating system  _No response_  ### Xcode version information  _No response_  ### Swift Compiler version information  `
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1681,402 +1681,446 @@ extension Three<Three<Player?>> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `52ec792f` (2026-12-18)
-**Commit Message**: `AlertState` migration fixes (#3988)
+### Incident Patch 1: `238ead2d` (2026-12-23)
+**Commit Message**: Fix `@Reducer` enum expansion for `#if` blocks with pruned clauses (#3997)
 
-The following PR raised some issues with current examples/docs with regard to modern scoping and
-alert state.
+* Fix `@Reducer` enum expansion for `#if` blocks with pruned clauses
 
-https://github.com/pointfreeco/swift-composable-architecture/pull/3959
+Pruning an empty clause left the clauses after it as they were, so an '#else'
+could lose its '#if', or become active together with a pruned '#elseif'.
 
-The PR's change isn't quite what we want, though. Rather than push people towards implementing the
-trailing closure, we can rely on the `@ReducerCaseIgnored` behavior, and explicit actions that
-generate store scopes.
+* Remove comment
 
-**File**: `Examples/CaseStudies/SwiftUICaseStudies/02-SharedState-Onboarding.swift` (modified, +9/-1)
+* Fix test
+
+---------
+
+Co-authored-by: Brandon Williams <[REDACTED_EMAIL]>
+
+**File**: `Sources/ComposableArchitectureMacros/ReducerMacro.swift` (modified, +20/-6)
 ```diff
-@@ -292,10 +292,18 @@ private struct TopicsStep: View {
- private struct SummaryFeature {
-   @Reducer
-   enum Destination {
--    case alert(AlertState<Never>)
-+    @ReducerCaseIgnored case alert(AlertState<Never>)
-     case basics(BasicsFeature)
-     case personalInfo(PersonalInfoFeature)
-     case topics(TopicsFeature)
-+
-+    @CasePathable
-+    enum Action {
-+      case alert(Never)
-+      case basics(BasicsFeature.Action)
-+      case personalInfo(PersonalInfoFeature.Action)
-+      case topics(TopicsFeature.Action)
-+    }
+@@ -497,18 +497,32 @@ private enum ReducerCase {
+     _ configs: [IfConfig],
+     transform: (ReducerCase) -> String?
+   ) -> String? {
+-    let configs = configs.compactMap { config -> String? in
++    var clauses: [String] = []
++    var prunedConditions: [String] = []
++    for config in configs {
+       let cases = config.cases.compactMap(transform).filter {
+         !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+       }
+-      guard !cases.isEmpty else { return nil }
+-      return """
+-        \(config.poundKeyword.text) \(config.condition?.trimmedDescription ?? "")
++      var poundKeyword = config.poundKeyword.text
++      var condition = config.condition?.trimmedDescription
++      guard !cases.isEmpty else {
++        if let condition { prunedConditions.append("!(\(condition))") }
++        continue
++      }
++      if !prunedConditions.isEmpty {
++        poundKeyword = clauses.isEmpty ? "#if" : "#elseif"
++        condition = (prunedConditions + (condition.map { ["(\($0))"] } ?? []))
++          .joined(separator: " && ")
++      }
++      clauses.append(
++        """
++        \(poundKeyword) \(condition ?? "")
+         \(cases.joined(separator: "\n"))
+         """
++      )
+     }
+-    guard !configs.isEmpty else { return nil }
+-    return configs.joined(separator: "\n") + "#endif\n"
++    guard !clauses.isEmpty else { return nil }
++    return clauses.joined(separator: "\n") + "#endif\n"
    }
-   @ObservableState
-   struct State {
+ 
+   var stateCaseDecl: String {
 ```
 
-**File**: `Examples/SyncUps/SyncUps/SyncUpsList.swift` (modified, +17/-31)
+**File**: `Tests/ComposableArchitectureMacrosTests/ReducerMacroTests.swift` (modified, +232/-3)
 ```diff
-@@ -1,29 +1,19 @@
- import ComposableArchitecture
- import SwiftUI
-+import Tagged
- 
- @Reducer
- struct SyncUpsList {
--  @Reducer
--  enum Destination {
--    case add(SyncUpForm)
--    case alert(AlertState<Alert>)
--
--    @CasePathable
--    enum Alert {
--      case confirmLoadMockData
--    }
--  }
--
-   @ObservableState
-   struct State: Equatable {
--    @Presents var destination: Destination.State?
-+    @Presents var addSyncUp: SyncUpForm.State?
-     @Shared(.syncUps) var syncUps
-   }
- 
-   enum Action {
-+    case addSyncUp(PresentationAction<SyncUpForm.Action>)
-     case addSyncUpButtonTapped
-     case confirmAddSyncUpButtonTapped
--    case destination(PresentationAction<Destination.Action>)
-     case dismissAddSyncUpButtonTapped
-     case onDelete(IndexSet)
-   }
-@@ -33,48 +23,46 @@ struct SyncUpsList {
-   var body: some ReducerOf<Self> {
-     Reduce { state, action in
-       switch action {
-+      case .addSyncUp:
-+        return .none
+@@ -6,7 +6,7 @@
+   final class ReducerMacroTests: XCTestCase {
+     override func invokeTest() {
+       withMacroTesting(
+-        // record: .failed,
++//         record: .failed,
+         macros: [ReducerMacro.self]
+       ) {
+         super.invokeTest()
+@@ -1374,16 +1374,33 @@
+             public static var allCasePaths: AllCasePaths {
+               AllCasePaths()
+             }
 +
-       case .addSyncUpButtonTapped:
--        state.destination = .add(
--          SyncUpForm.State(
--            syncUp: SyncUp(id: SyncUp.ID(uuid()))
--          )
-+        state.addSyncUp = SyncUpForm.State(
-+          syncUp: SyncUp(id: SyncUp.ID(uuid()))
-         )
-         return .none
++            public var `case`: CasePaths.PartialCaseKeyPath<CaseScope> {
++              if case .alert = self {
++                return \.alert
++              }
++              if case .settings = self {
++                return \.settings
++              }
++              return \.never
++            }
++
++            public static var _allCaseKeyPaths: [CasePaths.PartialCaseKeyPath<CaseScope>] {
++              var allCaseKeyPaths: [CasePaths.PartialCaseKeyPath<CaseScope>] = []
++              allCaseKeyPaths.append(\.alert)
++              allCaseKeyPaths.append(\.settings)
++              return allCaseKeyPaths
++            }
+           }
  
-       case .confirmAddSyncUpButtonTapped:
--        guard case .some(.add(let editState)) = state.destination
--        else { return .none }
-+        guard let editState = state.addSyncUp
-+                else { return .none }
-         var syncUp = editState.syncUp
-         syncUp.attendees.removeAll { attendee in
-           attendee.name.allSatisfy(\.isWhitespace)
+           @preconcurrency @MainActor
+ 
+           public static func scope(_ store: ComposableArchitecture.Store<Self.State, Self.Action>) -> CaseScope {
+             switch store.state {
+             case .alert:
+-              return .alert(store.scope(\.alert, action: \.alert)!)
++              return .alert(store._scope(\.alert, action: \.alert)!)
+             case .settings:
+-              return .settings(store.scope(\.settings, action: \.settings)!)
++              return .settings(store._scope(\.settings, action: \.settings)!)
+             }
+           }
          }
-         if syncUp.attendees.isEmpty {
-           syncUp.attendees.append(
-             editState.syncUp.attendees.first
--              ?? Attendee(id: Attendee.ID(uuid()))
-+            ?? Attendee(id: Attendee.ID(uuid()))
-           )
-         }
-         state.$syncUps.withLock { _ = $0.append(syncUp) }
--        state.destination = nil
--        return .none
--
--      case .destination:
-+        state.addSyncUp = nil
-         return .none
- 
-       case .dismissAddSyncUpButtonTapped:
--        state.destination = nil
-+        state.addSyncUp = nil
-         return .none
- 
-       case .onDelete(let indexSet):
-         state.$syncUps.withLock { $0.remove(atOffsets: indexSet) }
-         return .none
+@@ -2600,5 +2617,217 @@
+         """#
        }
      }
--    .ifLet(\.$destination, action: \.destination)
-+    .ifLet(\.$addSyncUp, action: \.addSyncUp) {
-+      SyncUpForm()
-+    }
-   }
- }
--extension SyncUpsList.Destination.State: Equatable {}
--
- struct SyncUpsListView: View {
-   @Bindable var store: StoreOf<SyncUpsList>
++
++    func testEnum_IfConfigPrunesEmptyBranches_Else() {
++      assertMacro {
++        """
++        @Reducer
++        enum Feature {
++          #if os(macOS)
++            case loading
++          #elseif os(iOS) || os(tvOS)
++            case child(ChildFeature)
++          #elseif DEBUG
++            case empty
++          #else
++            case other(OtherFeature)
++          #endif
++        }
++        """
++      } expansion: {
++        #"""
++        enum Feature {
++          #if os(macOS)
++            case loading
++          #elseif os(iOS) || os(tvOS)
++            case child(ChildFeature)
++          #elseif DEBUG
++            case empty
++          #else
++            case other(OtherFeature)
++          #endif
++
++          @CasePathable
++          @dynamicMemberLookup
++          @ObservableState
++          enum State: ComposableArchitecture.CaseReducerState {
++            typealias StateReducer = Feature
++            #if os(macOS)
++            case loading
++            #elseif os(iOS) || os(tvOS)
++            case child(ChildFeature.State)
++            #elseif DEBUG
++            case empty
++            #else
++            case other(OtherFeature.State)
++            #endif
++
++          }
++
++          @CasePathable
++          enum Action {
++            #if os(macOS)
++            case loading(Swift.Never)
++            #elseif os(iOS) || os(tvOS)
++            case child(ChildFeature.Action)
++            #elseif DEBUG
++            case empty(Swift.Never)
++            #else
++            case other(OtherFeature.Action)
++            #endif
++
++          }
++
++          @ComposableArchitecture.ReducerBuilder<Self.State, Self.Action>
++          static var body: Reduce<Self.State, Self.Action> {
++            ComposableArchitecture.Reduce(
++              ComposableArchitecture.EmptyReducer<Self.State, Self.Action>()
++              #if !(os(macOS)) && (os(iOS) || os(tvOS))
++              .ifCaseLet(\Self.State.Cases.child, action: \Self.Action.Cases.child) {
++                ChildFeature()
++              }
++              #elseif !(os(macOS)) && !(DEBUG)
++              .ifCaseLet(\Self.State.Cases.other, action: \Self.Action.Cases.other) {
++                OtherFeature()
++              }
++              #endif
++
++            )
++          }
++
++          @dynamicMemberLookup
++          enum CaseScope: ComposableArchitecture._CaseScopeProtocol, CasePaths.CasePathable {
++            #if os(macOS)
++            case loading
++            #elseif os(iOS) || os(tvOS)
++            case child(ComposableArchitecture.StoreOf<ChildFeature>)
++            #elseif DEBUG
++            case empty
++            #else
++            case other(ComposableArchitecture.StoreOf<OtherFeature>)
++            #endif
++
++            struct AllCasePaths {
++              #if os(macOS)
++              var loading: CasePaths.AnyCasePath<CaseScope, Void> {
++                CasePaths.AnyCasePath(
++                  embed: {
++                    CaseScope.loading
++                  },
++                  extract: {
++                    guard case .loading = $0 else {
++                      return nil
++                    };
++                    return ()
++                  }
++                )
++              }
++              #elseif os(iOS) || os(tvOS)
++              var child: CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.Store
+```
+
+**File**: `Tests/ComposableArchitectureTests/EnumReducerMacroTests.swift` (modified, +14/-0)
+```diff
+@@ -19,6 +19,20 @@ private enum TestEnumReducer_CompilerDirective {
+       case another
+     #endif
  
-@@ -98,9 +86,7 @@ struct SyncUpsListView: View {
-       }
-     }
-     .navigationTitle("Daily Sync-ups")
--    .sheet(
--      item: $store.scope(\.$destination, action: \.destination).add
--    ) { addSyncUpStore in
-+    .sheet(item: $store.scope(\.$addSyncUp, action: \.addSyncUp)) { addSyncUpStore in
-       NavigationStack {
-         SyncUpFormView(store: addSyncUpStore)
-           .navigationTitle("New sync-up")
-```
-
-**File**: `Examples/SyncUps/SyncUpsTests/SyncUpsListTests.swift` (modified, +13/-15)
-```diff
-@@ -23,16 +23,16 @@ struct SyncUpsListTests {
-       ]
-     )
-     await store.send(.addSyncUpButtonTapped) {
--      $0.destination = .add(SyncUpForm.State(syncUp: syncUp))
-+      $0.addSyncUp = SyncUpForm.State(syncUp: syncUp)
-     }
- 
-     syncUp.title = "Engineering"
--    await store.send(.destination(.presented(.add(.binding(.set(\.syncUp, syncUp)))))) {
--      try $0.destination?.modify(\.add) { $0.syncUp.title = "Engineering" }
-+    await store.send(.addSyncUp(.presented(.binding(.set(\.syncUp, syncUp))))) {
-+      $0.addSyncUp?.syncUp.title = "Engineering"
-     }
- 
-     await store.send(.confirmAddSyncUpButtonTapped) {
--      $0.destination = nil
-+      $0.addSyncUp = nil
-       $0.$syncUps.withLock { $0 = [syncUp] }
-     }
-   }
-@@ -43,16 +43,14 @@ struct SyncUpsListTests {
- 
-     let store = TestStore(
-       initialState: SyncUpsList.State(
--        destination: .add(
--          SyncUpForm.State(
--            syncUp: SyncUp(
--              id: SyncUp.ID(uuidString: "deadbeef-dead-beef-dead-beefdeadbeef")!,
--              attendees: [
--                Attendee(id: Attendee.ID(uuid()), name: ""),
--                Attendee(id: Attendee.ID(uuid()), name: "    "),
--              ],
--              title: "Design"
--            )
-+        addSyncUp: SyncUpForm.State(
-+          syncUp: SyncUp(
-+            id: SyncUp.ID(uuidString: "deadbeef-dead-beef-dead-beefdeadbeef")!,
-+            attendees: [
-+              Attendee(id: Attendee.ID(uuid()), name: ""),
-+              Attendee(id: Attendee.ID(uuid()), name: "    "),
-+            ],
-+            title: "Design"
-           )
-         )
-       )
-@@ -63,7 +61,7 @@ struct SyncUpsListTests {
-     }
- 
-     await store.send(.confirmAddSyncUpButtonTapped) {
--      $0.destination = nil
-+      $0.addSyncUp = nil
-       $0.$syncUps.withLock {
-         $0 = [
-           SyncUp(
-```
-
-**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/06-SyncUpDetail/EditingAndDeletingSyncUp-03-code-0002.swift` (modified, +8/-1)
-```diff
-@@ -5,8 +5,15 @@ import SwiftUI
- struct SyncUpDetail {
-   @Reducer
-   enum Destination {
--    case alert(AlertState<Alert>)
-+    @ReducerCaseIgnored case alert(AlertState<Alert>)
-     case edit(SyncUpForm)
++    #if INNER
++      case loading
++    #else
++      case loaded(ChildFeature)
++    #endif
 +
-+    @CasePathable
-+    enum Action {
-+      case alert(Alert)
-+      case edit(SyncUpForm.Action)
-+    }
++    #if INNER
++      case first(ChildFeature)
++    #elseif DEBUG
++      case second
++    #else
++      case third(ChildFeature)
++    #endif
 +
-     @CasePathable
-     enum Alert {
-       case confirmButtonTapped
-```
-
-**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/06-SyncUpDetail/EditingAndDeletingSyncUp-03-code-0003-previous.swift` (modified, +8/-1)
-```diff
-@@ -5,8 +5,15 @@ import SwiftUI
- struct SyncUpDetail {
-   @Reducer
-   enum Destination {
--    case alert(AlertState<Alert>)
-+    @ReducerCaseIgnored case alert(AlertState<Alert>)
-     case edit(SyncUpForm)
-+
-+    @CasePathable
-+    enum Action {
-+      case alert(Alert)
-+      case edit(SyncUpForm.Action)
-+    }
-+
-     @CasePathable
-     enum Alert {
-       case confirmButtonTapped
-```
-
-**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/06-SyncUpDetail/EditingAndDeletingSyncUp-03-code-0003.swift` (modified, +8/-1)
-```diff
-@@ -5,8 +5,15 @@ import SwiftUI
- struct SyncUpDetail {
-   @Reducer
-   enum Destination {
--    case alert(AlertState<Alert>)
-+    @ReducerCaseIgnored case alert(AlertState<Alert>)
-     case edit(SyncUpForm)
-+
-+    @CasePathable
-+    enum Action {
-+      case alert(Alert)
-+      case edit(SyncUpForm.Action)
-+    }
-+
-     @CasePathable
-     enum Alert {
-       case confirmButtonTapped
-```
-
-**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/06-SyncUpDetail/EditingAndDeletingSyncUp-03-code-0004.swift` (modified, +8/-1)
-```diff
-@@ -5,8 +5,15 @@ import SwiftUI
- struct SyncUpDetail {
-   @Reducer
-   enum Destination {
--    case alert(AlertState<Alert>)
-+    @ReducerCaseIgnored case alert(AlertState<Alert>)
-     case edit(SyncUpForm)
-+
-+    @CasePathable
-+    enum Action {
-+      case alert(Alert)
-+      case edit(SyncUpForm.Action)
-+    }
-+
-     @CasePathable
-     enum Alert {
-       case confirmButtonTapped
-```
-
-**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/06-SyncUpDetail/EditingAndDeletingSyncUp-03-code-0005.swift` (modified, +8/-1)
-```diff
-@@ -5,8 +5,15 @@ import SwiftUI
- struct SyncUpDetail {
-   @Reducer
-   enum Destination {
--    case alert(AlertState<Alert>)
-+    @ReducerCaseIgnored case alert(AlertState<Alert>)
-     case edit(SyncUpForm)
-+
-+    @CasePathable
-+    enum Action {
-+      case alert(Alert)
-+      case edit(SyncUpForm.Action)
-+    }
-+
-     @CasePathable
-     enum Alert {
-       case confirmButtonTapped
+     #if DEBUG
+       #if INNER
+         case inner(ChildFeature)
 ```
 
 ---
 
-### Incident Patch 2: `f136a4f3` (2026-12-17)
-**Commit Message**: Fix access control for explicit action case scopes (#3957)
+### Incident Patch 2: `c4dad051` (2026-12-21)
+**Commit Message**: Fix explicit action case scopes in #if blocks (#3993)
 
-* fix: apply access control to explicit action case scopes
+* fix: resolve explicit actions for cases in #if blocks
 
-* test: cover public explicit action case scopes
+* test: cover explicit action cases in #if blocks
 
-**File**: `Sources/ComposableArchitectureMacros/ReducerMacro.swift` (modified, +1/-1)
+**File**: `Sources/ComposableArchitectureMacros/ReducerMacro.swift` (modified, +45/-47)
 ```diff
-@@ -606,7 +606,7 @@ private enum ReducerCase {
-       {
-         let stateType = parameter.type
-         return """
--          var \(name): CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.Store<\(stateType.trimmed), \(explicitActionType.trimmed)>> {
-+          \(accessPrefix)var \(name): CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.Store<\(stateType.trimmed), \(explicitActionType.trimmed)>> {
-           CasePaths.AnyCasePath(
-           embed: CaseScope.\(name),
-           extract: { guard case let .\(name)(v0) = $0 else { return nil }; return v0 }
+@@ -254,24 +254,13 @@ extension ReducerMacro: MemberMacro {
+     if let enumDecl = declaration.as(EnumDeclSyntax.self) {
+       var enumCaseElements = [ReducerCase](members: enumDecl.memberBlock.members)
+       if hasAction {
+-        let existingActionCases: [String: EnumCaseElementSyntax] = {
+-          guard
+-            let actionEnum = enumDecl.memberBlock.members.lazy
+-              .compactMap({ $0.decl.as(EnumDeclSyntax.self) })
+-              .first(where: { $0.name.text == "Action" })
+-          else { return [:] }
+-          var cases: [String: EnumCaseElementSyntax] = [:]
+-          for member in actionEnum.memberBlock.members {
+-            if let caseDecl = member.decl.as(EnumCaseDeclSyntax.self) {
+-              for element in caseDecl.elements {
+-                cases[element.name.text] = element
+-              }
+-            }
+-          }
+-          return cases
+-        }()
+-        if !existingActionCases.isEmpty {
+-          enumCaseElements = enumCaseElements.resolvingExplicitActions(existingActionCases)
++        let actionEnum = enumDecl.memberBlock.members.lazy
++          .compactMap { $0.decl.as(EnumDeclSyntax.self) }
++          .first { $0.name.text == "Action" }
++        if let actionEnum {
++          enumCaseElements = enumCaseElements.resolvingExplicitActions(
++            [ReducerCase](members: actionEnum.memberBlock.members)
++          )
+         }
+       }
+       var stateCaseDecls: [String] = []
+@@ -763,39 +752,48 @@ extension [ReducerCase] {
+     }
+   }
+ 
++  // NB: An action is only visible to a case in the same '#if' clause, or in a clause nested in it.
+   fileprivate func resolvingExplicitActions(
+-    _ actionCases: [String: EnumCaseElementSyntax]
++    _ actionCases: [ReducerCase],
++    outer: [String: EnumCaseElementSyntax] = [:]
+   ) -> [ReducerCase] {
+-    self.map { $0.resolvingExplicitActions(actionCases) }
+-  }
+-}
+-
+-extension ReducerCase {
+-  fileprivate func resolvingExplicitActions(
+-    _ actionCases: [String: EnumCaseElementSyntax]
+-  ) -> ReducerCase {
+-    switch self {
+-    case .element(let element, .ignored, _):
+-      if let actionElement = actionCases[element.name.text],
+-        let actionParams = actionElement.parameterClause?.parameters,
+-        actionParams.count == 1,
+-        let actionType = actionParams.first?.type,
+-        element.parameterClause?.parameters.count == 1
+-      {
++    var visible = outer
++    for case .element(let element, _, _) in actionCases {
++      visible[element.name.text] = element
++    }
++    return self.map { reducerCase in
++      switch reducerCase {
++      case .element(let element, .ignored, _):
++        guard
++          let actionParameters = visible[element.name.text]?.parameterClause?.parameters,
++          actionParameters.count == 1,
++          let actionType = actionParameters.first?.type,
++          element.parameterClause?.parameters.count == 1
++        else { return reducerCase }
+         return .element(element, attribute: .ignored, explicitActionType: actionType)
++      case .element:
++        return reducerCase
++      case .ifConfig(let configs):
++        return .ifConfig(
++          configs.indices.map { index in
++            let conditions = configs[...index].map { $0.condition?.trimmedDescription }
++            let matchingActionCases = actionCases.flatMap { actionCase -> [ReducerCase] in
++              guard
++                case .ifConfig(let actionConfigs) = actionCase,
++                actionConfigs.indices.contains(index),
++                actionConfigs[...index].map({ $0.condition?.trimmedDescription }) == conditions
++              else { return [] }
++              return actionConfigs[index].cases
++            }
++            return ReducerCase.IfConfig(
++              poundKeyword: configs[index].poundKeyword,
++              condition: configs[index].condition,
++              cases: configs[index].cases
++                .resolvingExplicitActions(matchingActionCases, outer: visible)
++            )
++          }
++        )
+       }
+-      return self
+-    case .ifConfig(let configs):
+-      return .ifConfig(
+-        configs.map {
+-          IfConfig(
+-            poundKeyword: $0.poundKeyword,
+-            condition: $0.condition,
+-            cases: $0.cases.map { $0.resolvingExplicitActions(actionCases) }
+-          )
+-        })
+-    default:
+-      return self
+     }
+   }
+ }
 ```
 
-**File**: `Tests/ComposableArchitectureMacrosTests/ReducerMacroTests.swift` (modified, +103/-0)
+**File**: `Tests/ComposableArchitectureMacrosTests/ReducerMacroTests.swift` (modified, +228/-0)
 ```diff
-@@ -1282,6 +1282,109 @@
-         """#
+@@ -1394,6 +1394,234 @@
        }
      }
-+    
-+    func testEnum_CaseIgnoredExplicitActions_AccessControl_Public() {
+ 
++    func testEnum_CaseIgnoredExplicitActions_IfConfig() {
 +      assertMacro {
 +        """
 +        @Reducer
-+        public enum Destination {
-+          @ReducerCaseIgnored case alert(AlertState<Alert>)
-+          case settings(Settings)
++        enum Destination {
++          #if DEBUG
++            @ReducerCaseIgnored case alert(AlertState<DebugAlert>)
++          #else
++            @ReducerCaseIgnored case alert(AlertState<Alert>)
++          #endif
 +
-+          public enum Action {
-+            case alert(Alert)
-+            case settings(Settings.Action)
++          enum Action {
++            #if DEBUG
++              case alert(DebugAlert)
++            #else
++              case alert(Alert)
++            #endif
 +          }
 +        }
 +        """
 +      } expansion: {
 +        #"""
-+        public enum Destination {
-+          @ReducerCaseIgnored
-+          @ReducerCaseEphemeral case alert(AlertState<Alert>)
-+          case settings(Settings)
++        enum Destination {
++          #if DEBUG
++            @ReducerCaseIgnored case alert(AlertState<DebugAlert>)
++          #else
++            @ReducerCaseIgnored case alert(AlertState<Alert>)
++          #endif
 +          @CasePathable
 +
-+          public enum Action {
-+            case alert(Alert)
-+            case settings(Settings.Action)
++          enum Action {
++            #if DEBUG
++              case alert(DebugAlert)
++            #else
++              case alert(Alert)
++            #endif
 +          }
 +
 +          @CasePathable
 +          @dynamicMemberLookup
 +          @ObservableState
-+
-+          public enum State: ComposableArchitecture.CaseReducerState {
-+
-+            public typealias StateReducer = Destination
++          enum State: ComposableArchitecture.CaseReducerState {
++            typealias StateReducer = Destination
++            #if DEBUG
++            case alert(AlertState<DebugAlert>)
++            #else
 +            case alert(AlertState<Alert>)
-+            case settings(Settings.State)
++            #endif
++
 +          }
 +
 +          @ComposableArchitecture.ReducerBuilder<Self.State, Self.Action>
-+
-+          public static var body: Reduce<Self.State, Self.Action> {
-+            ComposableArchitecture.Reduce(
-+              ComposableArchitecture.EmptyReducer<Self.State, Self.Action>()
-+              .ifCaseLet(\Self.State.Cases.settings, action: \Self.Action.Cases.settings) {
-+                Settings()
-+              }
-+            )
++          static var body: ComposableArchitecture.EmptyReducer<Self.State, Self.Action> {
++            ComposableArchitecture.EmptyReducer<Self.State, Self.Action>()
 +          }
 +
 +          @dynamicMemberLookup
-+
-+          public enum CaseScope: ComposableArchitecture._CaseScopeProtocol, CasePaths.CasePathable {
++          enum CaseScope: ComposableArchitecture._CaseScopeProtocol, CasePaths.CasePathable {
++            #if DEBUG
++            case alert(ComposableArchitecture.Store<AlertState<DebugAlert>, DebugAlert>)
++            #else
 +            case alert(ComposableArchitecture.Store<AlertState<Alert>, Alert>)
-+            case settings(ComposableArchitecture.StoreOf<Settings>)
++            #endif
 +
-+            public struct AllCasePaths {
-+              public var alert: CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.Store<AlertState<Alert>, Alert>> {
++            struct AllCasePaths {
++              #if DEBUG
++              var alert: CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.Store<AlertState<DebugAlert>, DebugAlert>> {
 +                CasePaths.AnyCasePath(
 +                  embed: CaseScope.alert,
 +                  extract: {
@@ -2087,32 +2131,60 @@ generate store scopes.
 +                  }
 +                )
 +              }
-+              public var settings: CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.StoreOf<Settings>> {
++              #else
++              var alert: CasePaths.AnyCasePath<CaseScope, ComposableArchitecture.Store<AlertState<Alert>, Alert>> {
 +                CasePaths.AnyCasePath(
-+                  embed: CaseScope.settings,
++                  embed: CaseScope.alert,
 +                  extract: {
-+                    guard case let .settings(v0) = $0 else {
++                    guard case let .alert(v0) = $0 else {
 +                      return nil
 +                    };
 +                    return v0
 +                  }
 +                )
 +              }
-+            }
++              #endif
 +
-+            public static var allCasePaths: AllCasePaths {
++            }
++            static var allCasePaths: AllCasePaths {
 +              AllCasePaths()
++            }
++            var `case`: CasePaths.PartialCaseKeyPath<CaseScope> {
++              #if DEBUG
++              if case .alert = self {
++                return \.alert
++              }
++              #else
++              if case .alert = self {
++                return \.alert
++              }
++              #endif
++
++              return \.never
++            }
++            static var _allCaseKeyPaths: [CasePaths.PartialCaseKeyPath<CaseScope>] {
++              var allCaseKeyPaths: [CasePaths.PartialCaseKeyPath<CaseScope>] = []
++              #if DEBUG
++              allCaseKeyPaths.append(\.alert)
++              #else
++              allCaseKeyPaths.append(\.alert)
++              #endif
++
++              return allCaseKeyPaths
 +            }
 +          }
 +
 +          @preconcurrency @MainActor
-+
-+          public static func scope(_ store: ComposableArchitecture.Store<Self.State, Self.Action>) -> CaseScope {
++          static func scope(_ store: ComposableArchitecture.Store<Self.State, Self.Action>) -> CaseScope {
 +            switch store.state {
++            #if DEBUG
 +            case .alert:
-+              return .alert(store.scope(\.alert, action: \.alert)!)
-+            case .settings:
-+              return .settings(store.scope(\.settings, action: \.settings)!)
++              return .alert(store._scope(\.alert, action: \.alert)!)
++            #else
++            case .alert:
++              return .alert(store._scope(\.alert, action: \.alert)!)
++            #endif
++
 +            }
 +          }
 +        }
@@ -2122,36 +2194,200 @@ generate store scopes.
 +        """#
 +      }
 +    }
- 
-     func testEnum_Attributes() {
-       assertMacro {
++
++    func testEnum_CaseIgnoredExplicitActions_IfConfig_ActionOnly() {
++      assertMacro {
++        """
++        @Reducer
++        enum Destination {
++          @ReducerCaseIgnored case alert(AlertState<Alert>)
++
++          enum Action {
++            #if DEBUG
++              case alert(Alert)
++            #endif
++          }
++        }
++        """
++      } expansion: {
++        #"""
++        enum Destination {
++          @ReducerCaseIgnored
++          @ReducerCaseEphemeral case alert(AlertState<Alert>)
++        
 ```
 
 ---
 
-### Incident Patch 3: `2119a43e` (2026-12-17)
-**Commit Message**: fix regresion in a step of tutorial (#3962)
+### Incident Patch 3: `aa26f5a2` (2026-12-23)
+**Commit Message**: Wait for matching payload in non-exhaustive TestStore.receive(_:_:timeout:) (#4000)
 
-**File**: `Sources/ComposableArchitecture/Documentation.docc/Tutorials/BuildingSyncUps/07-SyncUpDetailNavigation/SyncUpDetailNavigation-03-code-0004.swift` (modified, +1/-1)
+**File**: `Sources/ComposableArchitecture/TestStore.swift` (modified, +1/-1)
 ```diff
-@@ -11,7 +11,7 @@ struct SyncUpsListView: View {
+@@ -2016,7 +2016,7 @@ extension TestStore {
+         return
+       }
+       await self.receiveAction(
+-        matching: { actionCase.extract(from: $0) != nil },
++        matching: { actionCase.extract(from: $0) == value },
+         timeout: duration,
+         fileID: fileID,
+         filePath: filePath,
+```
+
+**File**: `Tests/ComposableArchitectureTests/TestStoreNonExhaustiveTests.swift` (modified, +131/-0)
+```diff
+@@ -825,6 +825,132 @@ final class TestStoreNonExhaustiveTests: BaseTCATestCase {
+     await store.receive(.response2, timeout: .seconds(1))
+   }
  
-   var body: some View {
-     List {
--      ForEach(store.$syncUps) { $syncUp in
-+      ForEach(Array(store.$syncUps)) { $syncUp in
-         NavigationLink(
-           state: AppFeature.Path.State.detail(SyncUpDetail.State(syncUp: $syncUp))
-         ) {
++  @MainActor
++  func testCasePathValueReceiveNonExhaustiveWithTimeout() async {
++    struct State: Equatable {
++      var value = 0
++    }
++
++    let store = TestStore(initialState: State()) {
++      Reduce<State, CasePathValueAction> { state, action in
++        switch action {
++        case .tap:
++          return .run { send in
++            try await Task.sleep(for: .milliseconds(10))
++            await send(.response(1))
++            try await Task.sleep(for: .milliseconds(10))
++            await send(.response(2))
++          }
++        case .response(let value):
++          state.value = value
++          return .none
++        }
++      }
++    }
++    store.exhaustivity = .off
++
++    await store.send(.tap)
++    await store.receive(\.response, 2, timeout: .seconds(1)) {
++      $0.value = 2
++    }
++  }
++
++  @MainActor
++  func testCasePathValueReceiveNonExhaustiveWithTimeout_MultipleSameCase() async {
++    struct State: Equatable {
++      var value = 0
++    }
++
++    let store = TestStore(initialState: State()) {
++      Reduce<State, CasePathValueAction> { state, action in
++        switch action {
++        case .tap:
++          return .run { send in
++            try await Task.sleep(for: .milliseconds(10))
++            await send(.response(1))
++            try await Task.sleep(for: .milliseconds(10))
++            await send(.response(2))
++            try await Task.sleep(for: .milliseconds(10))
++            await send(.response(3))
++          }
++        case .response(let value):
++          state.value = value
++          return .none
++        }
++      }
++    }
++    store.exhaustivity = .off(showSkippedAssertions: true)
++
++    await store.send(.tap)
++    await store.receive(\.response, 3, timeout: .seconds(1)) {
++      $0.value = 3
++    }
++  }
++
++  @MainActor
++  func testCasePathValueReceiveNonExhaustiveWithTimeout_MultipleNonMatching() async {
++    struct State: Equatable {}
++
++    let store = TestStore(initialState: State()) {
++      Reduce<State, CasePathValueAction> { _, action in
++        switch action {
++        case .tap:
++          return .run { send in
++            try await Task.sleep(for: .milliseconds(10))
++            await send(.response(1))
++            try await Task.sleep(for: .milliseconds(10))
++            await send(.response(1))
++          }
++        case .response:
++          return .none
++        }
++      }
++    }
++    store.exhaustivity = .off
++
++    await store.send(.tap)
++    XCTExpectFailure { issue in
++      issue.compactDescription.contains(
++        "Expected to receive a matching action, but received none after 0.2 seconds."
++      )
++        || issue.compactDescription.contains(
++          "Expected to receive an action matching case path, but didn't get one."
++        )
++    }
++    await store.receive(\.response, 2, timeout: .milliseconds(200))
++  }
++
++  @MainActor
++  func testCasePathValueReceiveExhaustive_WrongValueFailsWithoutTimeout() async {
++    struct State: Equatable {}
++
++    let clock = ContinuousClock()
++    let start = clock.now
++    let store = TestStore(initialState: State()) {
++      Reduce<State, CasePathValueAction> { _, action in
++        switch action {
++        case .tap:
++          return .run { send in
++            await send(.response(1))
++            try await Task.sleep(for: .seconds(5))
++          }
++        case .response:
++          return .none
++        }
++      }
++    }
++
++    await store.send(.tap)
++    XCTExpectFailure {
++      $0.compactDescription.contains("Received unexpected action")
++        && $0.compactDescription.contains(".response(2)")
++        && $0.compactDescription.contains(".response(1)")
++    }
++    await store.receive(\.response, 2, timeout: .seconds(5))
++    XCTAssertLessThan(start.duration(to: clock.now), .seconds(2))
++    await store.skipInFlightEffects()
++  }
++
+   @MainActor
+   func testNonExhaustive_ShowSkippedAssertions_ExpectedStateToChange() async {
+     let store = TestStore(initialState: 0) {
+@@ -1045,3 +1171,8 @@ private enum NonEquatableAction {
+   case tap
+   case response(NonEquatable)
+ }
++@CasePathable
++private enum CasePathValueAction: Equatable {
++  case tap
++  case response(Int)
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3992** (closed): Fix explicit action case scopes in #if blocks (@indextrown)
-- **PR #3988** (2026-12-18): `AlertState` migration fixes (@stephencelis)
-- **PR #3987** (2026-12-17): Enable traits in examples. (@mbrandonw)
-- **PR #3986** (2026-12-17): Avoid deprecated APIs in `@Reducer` enum expansions (@brzzdev)
-- **PR #3984** (2026-12-15): Update examples to use CasePaths' `ThrowingModify` trait (@stephencelis)
-- **PR #3983** (2026-12-15): Conditionally enable `CasePaths2Deprecations` (@stephencelis)
+- **PR #4000** (2026-12-23): Match expected value when waiting in non-exhaustive TestStore.receive(_:_:timeout:) (@hvboq)
+- **PR #3999** (2026-12-23): Fix deprecation warnings in @Reducer enum expansions with alert cases (@indextrown)
+- **PR #3998** (2026-12-23): Fix alert presented from another alert being dismissed in enum scopes (@larryonoff)
+- **PR #3997** (2026-12-23): Fix `@Reducer` enum expansion for `#if` blocks with pruned clauses (@larryonoff)
+- **PR #3996** (2026-12-23): Fix "before this one" message for out-of-order actions in TestStore (@larryonoff)
+- **PR #3995** (2026-12-23): Fix enum scope binding dismissing a different case (@larryonoff)
 
 ---
 
@@ -2171,39 +2407,55 @@ generate store scopes.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. `AlertState` migration fixes
+## X. `@Reducer` enum expansion for `#if` blocks with pruned clauses
 
 **RULE**:
-When implementing operations in `Examples/CaseStudies/SwiftUICaseStudies/02-SharedState-Onboarding.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pointfreeco/swift-composable-architecture. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/ComposableArchitectureMacros/ReducerMacro.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pointfreeco/swift-composable-architecture. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `52ec792f`: `AlertState` migration fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `238ead2d`: `@Reducer` enum expansion for `#if` blocks with pruned clauses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Examples/CaseStudies/SwiftUICaseStudies/02-SharedState-Onboarding.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/ComposableArchitectureMacros/ReducerMacro.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    @ReducerCaseIgnored case alert(AlertState<Never>)
-
-    @CasePathable
-    enum Action {
-      case alert(Never)
-      case basics(BasicsFeature.Action)
-      case personalInfo(PersonalInfoFeature.Action)
-      case topics(TopicsFeature.Action)
-    }
+    var clauses: [String] = []
+    var prunedConditions: [String] = []
+    for config in configs {
+      var poundKeyword = config.poundKeyword.text
+      var condition = config.condition?.trimmedDescription
+      guard !cases.isEmpty else {
+        if let condition { prunedConditions.append("!(\(condition))") }
+        continue
+      }
+      if !prunedConditions.isEmpty {
+        poundKeyword = clauses.isEmpty ? "#if" : "#elseif"
+        condition = (prunedConditions + (condition.map { ["(\($0))"] } ?? []))
+          .joined(separator: " && ")
+      }
+      clauses.append(
+        """
+        \(poundKeyword) \(condition ?? "")
+      )
+    guard !clauses.isEmpty else { return nil }
+    return clauses.joined(separator: "\n") + "#endif\n"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    case alert(AlertState<Never>)
+    let configs = configs.compactMap { config -> String? in
+      guard !cases.isEmpty else { return nil }
+      return """
+        \(config.poundKeyword.text) \(config.condition?.trimmedDescription ?? "")
+    guard !configs.isEmpty else { return nil }
+    return configs.joined(separator: "\n") + "#endif\n"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `52ec792f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `238ead2d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

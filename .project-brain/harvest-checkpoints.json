@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T01:53:19.472Z",
+  "last_updated": "2026-12-25T02:06:38.770Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10266,14 +10266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topoteretes-cognee",
-      "content_hash": "ba33eb1f5fda82f5977140e69921b6a6810ab150628405d92f611df74a456b59",
-      "verified_at": "2026-12-23T11:15:47.945Z",
+      "content_hash": "3df379396b8e2397eff5cbed2baa32841a95e70d2e85171197c005e5043fcf01",
+      "verified_at": "2026-12-25T02:06:38.769Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T11:15:47.945Z"
+      "last_updated": "2026-12-25T02:06:38.769Z"
     },
     "radix-ui/primitives": {
       "repository": "radix-ui/primitives",
@@ -11646,14 +11646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pointfreeco-swift-composable-architecture",
-      "content_hash": "9de5adfca9a47f3135ba34dc1d3a775df7f8b8d8c183432551efa13f1cc94833",
-      "verified_at": "2026-12-21T05:43:21.806Z",
+      "content_hash": "f20aca37081e8a998a0495a74c8ae1c860404b7024996171d1bf08688e4b2fcd",
+      "verified_at": "2026-12-25T02:06:31.207Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:43:21.806Z"
+      "last_updated": "2026-12-25T02:06:31.207Z"
     },
     "pola-rs/polars": {
       "repository": "pola-rs/polars",
@@ -18966,14 +18966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b",
-      "content_hash": "11f4f9d7d7da1150760c1bd18ab46c00e65ae9b56e9267c7900b9d384f7bf6fb",
-      "verified_at": "2026-12-20T03:10:23.810Z",
+      "content_hash": "6bcbe361e4e32c614bd6242ea73e431072b5886ef594812f40104a5bc8598855",
+      "verified_at": "2026-12-25T02:06:24.079Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T03:10:23.810Z"
+      "last_updated": "2026-12-25T02:06:24.079Z"
     },
     "ConceptCountry/qwen-concept-27b": {
       "repository": "ConceptCountry/qwen-concept-27b",

@@ -21756,3 +21756,6 @@ Every entry in this ledger must capture:
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `92550d28` | Multi-dimensional audit evidence | 2026-12-25T01:34:16.113Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-25T01:52:44.411Z |
 | `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `c07da35f` | Multi-dimensional audit evidence | 2026-12-25T01:53:19.458Z |
+| `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-25T02:06:24.070Z |
+| `learn-github-pointfreeco-swift-composable-architecture` | `https://github.com/pointfreeco/swift-composable-architecture` | `e8f70e57` | Multi-dimensional audit evidence | 2026-12-25T02:06:31.198Z |
+| `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `8cbd05c2` | Multi-dimensional audit evidence | 2026-12-25T02:06:38.760Z |

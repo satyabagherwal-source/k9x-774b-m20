@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T01:53:31.767Z",
+  "last_updated": "2026-12-25T02:06:47.148Z",
   "total_records": 4755,
   "domains": {
     "A": {
@@ -21192,8 +21192,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-research-knowledge-intelligence-autotrust-autotrust-decider.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
-      "content_hash": "8a8eb9a35a3417ae524fa4835ed72bd1b5cd7016a0ed0df925ff89091af027a5",
-      "created_at": "2026-12-20T03:10:24.328Z"
+      "content_hash": "5831e08eca5f992a7f063072d05432a3ab602cf29df73ac7051709a382b8e4de",
+      "created_at": "2026-12-25T02:06:24.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conceptcountry-qwen-concept-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conceptcountry-qwen-concept-27b-core-invariants",
@@ -21309,8 +21309,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-learnings-research-knowledge-intelligence-hf-autotrust-jev-.md",
       "repository": "hf-autotrust-jev-35b-learnings",
-      "content_hash": "11aa75fb57e0fa74db9a262d793ed22180f5d1a40f755e83ea74c4dd3a42b053",
-      "created_at": "2026-12-20T03:10:38.832Z"
+      "content_hash": "01874575d92dd89ee97c4c9a18531adf3676128ce13bf813e046ff2c64971a93",
+      "created_at": "2026-12-25T02:06:43.370Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants",
@@ -35981,8 +35981,8 @@
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "repository": "topoteretes/cognee",
-      "content_hash": "388243cc3a7191bb31ffe6a6d11ad9154e2ad84a78569289e475ffa78bd6cc9f",
-      "created_at": "2026-12-23T11:15:48.676Z"
+      "content_hash": "7da164567d8f1d051f8d89ce614b8293753b65f31628e539a8536f5eb52250d9",
+      "created_at": "2026-12-25T02:06:39.493Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants",
@@ -38977,8 +38977,8 @@
       "title": "Technical Construction Intelligence: topoteretes-cognee-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-learnings-technical-construction-intelligence-topoteretes-cog.md",
       "repository": "topoteretes-cognee-learnings",
-      "content_hash": "909e6560e163da03498bc5986acbc05d8329696201cf7283565ea01efabfd723",
-      "created_at": "2026-12-19T12:16:46.156Z"
+      "content_hash": "e83ad9530cf665fdf287c6a94bcff2e1a4b9cdde4872338564ba0d14fb5938cc",
+      "created_at": "2026-12-25T02:06:47.148Z"
     },
     "domain_intelligence-architecture-intelligence-syntax-tree-hast-util-to-html-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-syntax-tree-hast-util-to-html-core-invariants",
@@ -77643,8 +77643,8 @@
       "title": "Architecture Intelligence: pointfreeco/swift-composable-architecture Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pointfreeco-swift-composable-architecture-architecture-intelligence-pointfreeco-.md",
       "repository": "pointfreeco/swift-composable-architecture",
-      "content_hash": "cd69b0ce538773cad9a89b7c9c94b10e0c5a1288d82d3c18b7c725681d3b6d9c",
-      "created_at": "2026-12-21T05:43:22.472Z"
+      "content_hash": "bff6c1378d8f3098263106eafd8a7aa5ffa8f47634f711ff9c1f7b45b30a9403",
+      "created_at": "2026-12-25T02:06:31.923Z"
     },
     "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-learnings-co": {
       "record_id": "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-learnings-co",
@@ -77652,8 +77652,8 @@
       "title": "Architecture Intelligence: pointfreeco-swift-composable-architecture-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pointfreeco-swift-composable-architecture-learnings-architecture-intelligence-po.md",
       "repository": "pointfreeco-swift-composable-architecture-learnings",
-      "content_hash": "45b17373190b88dd947d767f5c1104a16d968e59a09a352bb3a1b8186429c8da",
-      "created_at": "2026-12-21T05:43:32.972Z"
+      "content_hash": "c595cb02c8d8a563e53c3c6004f598e66bf9872a265b484f5fef5a5b65ad14db",
+      "created_at": "2026-12-25T02:06:44.765Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-core-invariants",
