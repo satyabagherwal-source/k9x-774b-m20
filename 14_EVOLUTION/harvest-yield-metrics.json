@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T17:19:16.693Z",
-  "total_cycles_completed": 20505,
-  "total_learnings_persisted": 20505,
-  "total_rules_promoted": 17241,
+  "last_updated": "2026-12-25T17:36:33.588Z",
+  "total_cycles_completed": 20507,
+  "total_learnings_persisted": 20507,
+  "total_rules_promoted": 17243,
   "history": [
-    {
-      "timestamp": "2026-12-24T18:49:38.653Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T19:08:21.859Z",
-      "repository": "Bingsu/adetailer",
-      "learningId": "learn-huggingface-bingsu-adetailer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T19:08:30.603Z",
       "repository": "kubeshark/kubeshark",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T17:19:16.693Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T17:36:31.457Z",
+      "repository": "risingwavelabs/risingwave",
+      "learningId": "learn-github-risingwavelabs-risingwave",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T17:36:33.588Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

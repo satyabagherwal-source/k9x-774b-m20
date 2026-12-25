@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T17:19:31.478Z",
+  "last_updated": "2026-12-25T17:36:44.967Z",
   "total_records": 4792,
   "domains": {
     "A": {
@@ -18555,8 +18555,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "00551134820d906da555e70b6bec3b6e9ec36039fd95726f86edbe7123784822",
-      "created_at": "2026-12-25T15:58:52.470Z"
+      "content_hash": "6cbc367300539709c7345ab2c8b60b488403bbaafbeed8872ada2a6fae7b23cd",
+      "created_at": "2026-12-25T17:36:34.377Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18615,8 +18615,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "e5e872f5238a14796e3d7fd58bb31257e9656305abd36647df7373f45f72cbc9",
-      "created_at": "2026-12-25T15:59:00.682Z"
+      "content_hash": "ecfea58c2e05506a2904ab1bdb767c18b3ca126b10f5cd1217bac74e1afbb820",
+      "created_at": "2026-12-25T17:36:42.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -37002,8 +37002,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-quality-verification-intelligence-risingwavelabs-risin.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "666c96f4e589c5191c15752bc98ac5dd072465592d43119e8e96d81ac92e90b9",
-      "created_at": "2026-12-20T00:41:18.772Z"
+      "content_hash": "323d51a455b6ad5ff5319dcb550c2d80490f79132c1af7caa2b2414c0766d6d0",
+      "created_at": "2026-12-25T17:36:32.365Z"
     },
     "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar",
@@ -37011,8 +37011,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-learnings-quality-verification-intelligence-risingwave.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "815b4eae28c0c71618d614abc9b6b876cae1d6599fd1a978ead6eca6bf75c057",
-      "created_at": "2026-12-18T18:38:01.477Z"
+      "content_hash": "6b54c1a4148ea2fb6a8850cdce30a37a1e5c241edec959218340c74e2ef0895d",
+      "created_at": "2026-12-25T17:36:39.682Z"
     },
     "DOM-H-52039FE3": {
       "record_id": "DOM-H-52039FE3",
@@ -85888,8 +85888,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f7c7982abfc724b348b470900e4d2b4a17435065222abfffea6fcd8a14f9ff06",
-      "created_at": "2026-12-25T14:42:22.284Z"
+      "content_hash": "3a9ac511c0af6e24873002d6ceef59b1be7d1149aefd8da923b7af9fc7d6ac72",
+      "created_at": "2026-12-25T17:36:44.967Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

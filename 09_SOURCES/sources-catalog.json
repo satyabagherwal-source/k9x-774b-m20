@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "64fa56a9",
+    "sourceVersion": "8205b3c6",
     "license": "Apache-2.0",
-    "contentHash": "078d9954f972b1d72089cba5276552fadcaadbc6975fcf01b7b5646a3bf1d4eb",
-    "lastHarvestedAt": "2026-12-25T15:58:51.586Z",
+    "contentHash": "65773ad463099931854388e4d38f2f62b913287cea056a43153390ab9aa64038",
+    "lastHarvestedAt": "2026-12-25T17:36:33.582Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "df693257",
+    "sourceVersion": "1eab1415",
     "license": "Apache-2.0",
-    "contentHash": "6b4555eb5c6b0859061ce73da6df9feb765009c7ec382018fe08bcab5241469a",
-    "lastHarvestedAt": "2026-12-24T05:29:14.141Z",
+    "contentHash": "752eabc264e269a343c7ed3987ca24749ec3733ad426f89333ac2b85c2b44c8e",
+    "lastHarvestedAt": "2026-12-25T17:36:31.451Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {

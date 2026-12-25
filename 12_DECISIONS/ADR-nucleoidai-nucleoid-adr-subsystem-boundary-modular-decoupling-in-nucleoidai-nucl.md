@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "7890617a",
+  "source_version": "8205b3c6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T14:06:52.306Z",
+  "timestamp": "2026-12-25T17:36:33.954Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `7890617a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T14:06:52.306Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `8205b3c6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T17:36:33.954Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T14:06:50.074Z  
+> **Harvest Timestamp**: 2026-12-25T17:36:31.558Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -874,443 +874,457 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7890617a` (2026-12-25)
-**Commit Message**: Record what starting over does in the ARC benchmark
+### Incident Patch 1: `8205b3c6` (2026-12-25)
+**Commit Message**: Draft NUC 263 Input Junctions of Reasoning Selections
 
-The ARC Benchmark ran its 34 puzzles once with each harness within one
-hour, without the guard of 78505e23 and with it. 88 and 91 of 102
-matched, which one run each does not tell apart. With the guard, 11 runs
-started over and 8 of them then matched. One run instead of 7 took more
-than 60 requests, all runs together took 1,649 instead of 1,948, and
-they cost $0.81 instead of $1.17.
+Category: Reasoning enhancement. No stale allocated Draft; the continuous cycle drew index 3 uniformly from the five eligible categories.
 
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+Add the contextual |> junctions filter for steps with at least two recorded direct inputs, even when those inputs are not selected. Keep the order, records, distances, direction and subscriptions of a live reasoning selection. Preserve existing parses, names and behavior.
 
-**File**: `arc/agentic/README.md` (modified, +8/-1)
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -865,7 +865,14 @@ Past offline checks called no model:
-   the others, at most 3 calls in a row brought nothing new. With each harness, a
-   scripted model that repeated a read, a refused call, three calls in turn, two
-   world models in turn or the status started over and was solved exactly, and
--  one that never stopped repeating failed after its three turns.
-+  one that never stopped repeating failed after its three turns. With the
-+  default model, the ARC Benchmark of 2026-12-25 ran its 34 puzzles once with
-+  each harness within one hour, without the limit and with it: 88 and 91 of 102
-+  matched, which one run each does not tell apart. With the limit, 11 runs
-+  started over and 8 of them then matched. Only 1 run instead of 7 took more
-+  than 60 requests, all runs together took 1,649 instead of 1,948, and the
-+  longest 213 seconds instead of 684. `0ca9ddb6` went round in circles in turn
-+  after turn, so starting over does not always help.
- - **OpenCode.** Runs went end to end through the SDK, version 2.4.5,
-   against a scripted stand-in for the model, with every outbound connection
-   refused and recorded. They covered two puzzles solved exactly, refused
+@@ -262,6 +262,7 @@ Created: 31-Jul-2026
+ | [251](nuc-0251.md) | Consecutive Quantifiers | Accepted |
+ | [252](nuc-0252.md) | Maximize and Minimize Statements | Accepted |
+ | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Accepted |
++| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Draft |
+ 
+ ### Language compatibility
+ 
+@@ -579,6 +580,7 @@ Created: 31-Jul-2026
+ | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [261](nuc-0261.md) | Equals Method Aliases | Standards Track | Language compatibility | Draft |
+ | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Accepted |
++| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0263.md` (added, +64/-0)
+```diff
+@@ -0,0 +1,64 @@
++# NUC 263 -- Input Junctions of Reasoning Selections
++
++```
++NUC: 263
++Title: Input Junctions of Reasoning Selections
++Author: Copilot <223556219+Copilot@users.noreply.github.com>
++Status: Draft
++Type: Standards Track
++Category: Reasoning enhancement
++Created: 25-Dec-2026
++Requires: 48, 145
++```
++
++## Abstract
++
++- Add the contextual pipeline filter `SELECTION |> junctions`. Keep each
++  step with at least two recorded direct inputs, in selection order.
++  Read the same `from` list that [NUC 145](nuc-0145.md) counts, including
++  inputs whose steps are outside the selection.
++- Return a live selection, not a list of counts. Evaluate the source
++  once and preserve the retained records, distances and walk direction.
++  Rewiring a calculation can change membership without changing its value.
++- Keep `junctions` an ordinary name outside the stage. Respect shadowing
++  and preserve every previously accepted parse and its behavior.
++
++## Motivation
++
++- If `total = price + fee` and `receipt = total * 10`, only `total`
++  combines two recorded inputs. `why receipt |> junctions |> nodes`
++  would give `["total"]`. The same step still combines the two inputs
++  when `depth(1)` leaves both of their own steps out.
++- `(why receipt).filter(s -> s.from.length > 1)` finds those records
++  today, but returns a list. Neither that list nor the numbers from
++  `|> indegrees` can continue a reasoning walk. A filter can answer
++  which junctions are on a particular path or how far away they are.
++- The accepted parser reports `TypeError("junctions is not an operation")`
++  for `receipt |> why |> junctions`.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 ---
 
-### Incident Patch 2: `78505e23` (2026-12-25)
-**Commit Message**: Start the agentic ARC agent over when it goes round in circles
+### Incident Patch 2: `a122bbfc` (2026-12-25)
+**Commit Message**: NUC 262 Reactive Logarithms and Exponentials Near Zero
 
-The model can get stuck and repeat the same calls until its turns are
-over: a refused call 168 times, or an accepted one, such as reading one
-example 48 times in a row. An instruction did not stop that, so the
-program notices it now.
+Accepted under the automatic acceptance rule. The independent evaluator and deterministic gate accepted this continuous Utility enhancement. Required lexer comparison: 3 shorter, 1,808 unchanged, none longer.
 
-A call brings nothing new when the agent has made the same call before in
-its session and the work stands as it did then. After five such calls in
-a row, workbench.repeats, the turn ends and the next one starts over: the
-harness opens a new session, the workbench is emptied, and the agent gets
-the task again. It counts among the three turns, works the same with
-OpenCode, Pi and Qwen Code, and null turns it off.
+Build, warning-denied Clippy and rustdoc, formatting and the full suite passed independently and after integration: 6,812 passed, 25 ignored, all 6,825 prior identities retained. Replayed 1,811 pinned programs. Only formerly failing native calls change, including those whose TypeError was caught, as in NUC 246. Advisory score unscored: missing rubric.
 
-Checked without a model: the recorded calls of 64 whole runs were played
-through the workbench. The limit ended all 27 runs that had not matched,
-at call 16 in the median, and one of the 37 that had, which had repeated
-itself 55 times. In the other 36, at most three calls in a row brought
-nothing new. Scripted runs that repeated a read, a refusal, several calls
-in turn or the status started over and were solved with each harness, on
-Windows and on Linux. No run with the real model
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-**File**: `.claude/agents/arc-improver.agent.md` (modified, +4/-4)
+**File**: `FEATURES.md` (modified, +23/-0)
 ```diff
-@@ -59,10 +59,10 @@ Paths start from `arc/agentic/`.
- - Look for a call repeated unchanged, the same refusal twice, a turn that ends
-   at the step limit, a step the agent skips and a submission over open checks.
- - A higher limit does not fix a loop that goes in circles.
--- Commit `e246e744` took out a guard against repeated calls, the components
--  handed over with the puzzle and the examples in the system prompt. When runs
--  of today's code call for one of them, build the smallest version, measure it
--  like any other change, and say in the report that it had been taken out.
-+- Commit `e246e744` took out the components handed over with the puzzle and the
-+  examples in the system prompt. When runs of today's code call for one of them,
-+  build the smallest version, measure it like any other change, and say in the
-+  report that it had been taken out.
+@@ -1456,6 +1456,29 @@ course
+   degrees to starboard instead gives 133.8. See the
+   [root contract](nucleoid.spec.md#reactive-floored-modulo).
  
- **Data flow:** what the model reads and writes.
- 
-```
-
-**File**: `arc/README.md` (modified, +15/-10)
-```diff
-@@ -4219,7 +4219,7 @@ flowchart LR
-         subgraph CALL["One MCP request"]
-             direction LR
-             srv["MCP SERVER<br/><b>WorkbenchServer</b><br/>127.0.0.1, path /mcp, only<br/>with the token. tools/list:<br/>the tools and their schemas"]
--            disp["CODE · <b>Workbench.call</b><br/>One call at a time. Checks the tool's name, its JSON arguments and whether its step is possible now"]
-+            disp["CODE · <b>Workbench.call</b><br/>One call at a time. Checks the tool's name, its JSON arguments and whether its step is possible now. Counts repeats"]
-             srv --> disp
-         end
-         subgraph TOOLS["The tool runs"]
-@@ -4242,7 +4242,7 @@ flowchart LR
-         host["CODE<br/><b>HarnessConductor.conduct</b><br/>OpenCode, the default, Pi or Qwen Code in a worker thread, one session. Waits up to 30 s for the tools"]
-         subgraph TURN["One turn, at most 60 requests"]
-             direction TB
--            msg["CODE · <b>Conversation.solve</b><br/>First: operation solve, puzzle_id. Later: operation continue, reason, status"]
-+            msg["CODE · <b>Conversation.solve</b><br/>First, or from scratch: operation solve, puzzle_id. Later: operation continue, reason, status"]
-             ask("MODEL · <b>One request</b><br/>The agent solver calls tools, or stops")
-             tool["MCP CLIENT · <b>The harness</b><br/>arc_&lt;tool&gt; calls, one by one"]
-             msg --> ask
-@@ -4257,12 +4257,12 @@ flowchart LR
-         ok(["Exit status: wrong cells, at<br/>most 255. 0: exact match"])
-         host --> TURN
-         attach ----->|submit| dif
--        TURN -->|"no call,<br/>or submit"| frozen
-+        TURN -->|"no call, submit<br/>or 5 repeats"| frozen
-         frozen -->|no| turns
-         frozen -->|yes| stop
-         stop --> dif
-         dif --> ok
--        turns -->|"no: next<br/>turn"| TURN
-+        turns -->|"no: next turn,<br/>after repeats<br/>from scratch"| TURN
-         turns -->|yes| cfail
-         TURN -.->|"3600 s are over,<br/>harness failed,<br/>internal_error"| cfail
-     end
-@@ -4306,12 +4306,17 @@ flowchart LR
- In the agentic solver, `src/flow.ts` forwards conductor and workbench events to
- `src/reporting/journal.ts`, which writes them through the solver's own
- `src/reporting/run-log.ts`, and turns display events into milestones in
--`src/reporting/terminal/milestones.ts`. The three turns, the 3600 seconds and
--the 60 seconds of a Nucleoid run are settings in `agentic/arc.config.json`,
--and the 60 requests are the `steps` in `agentic/agent/agents/solver.md`.
--
--A harness's turn ends when the agent calls no more tools or when `submit` is
--accepted, whichever comes first. OpenCode reports a request's usage only after
-+`src/reporting/terminal/milestones.ts`. The three turns, the 5 repeats, the 3600
-+seconds and the 60 seconds of a Nucleoid run are settings in
-+`agentic/arc.config.json`, and the 60 requests are the `steps` in
-+`agentic/agent/agents/solver.md`.
++## Reactive logarithms and exponentials near zero
 +
-+A harness's turn ends when the agent calls no more tools, when `submit` is
-+accepted or when 5 calls in a row have brought
-+[nothing new](agentic/README.md#circles), whichever comes first. After such
-+repeats, `src/conductor/harness.ts` closes the harness, empties the workbench and
-+opens the harness again, so that the next turn starts from scratch in a new
-+session. OpenCode reports a request's usage only after
- its calls, so after an accepted `submit`, `src/conductor/harness.ts` waits for
- the usage of the request that submitted, at most five seconds, and the run's
- totals include it. Pi and Qwen Code have reported it by then.
-```
-
-**File**: `arc/agentic/README.md` (modified, +36/-15)
-```diff
-@@ -111,6 +111,7 @@ solver runs: it imports nothing from another solver's directory.
-    **Study**, **Learn** or **Predict**, numbered as they come.
- 5. When the agent stops without a prediction, it gets one more message:
-    `{"operation":"continue","reason":"prediction_not_submitted","status":{…}}`.
-+   When it goes [round in circles](#circles), it starts over instead.
- 6. `submit` freezes the prediction, and the run ends there: the conductor
-    waits no longer for the agent, and a harness ends the agent's turn. Only
-    then does the flow read the expected output, compare, and finish the log
-@@ -456,6 +457,18 @@ What differs from `static`:
- - The agent may hand statements in again and draw again. `static` drops what
-   fails and goes on.
- 
-+### Circles
++**Math.expm1 keeps small changes visible on a large amount**
 +
-+The model can get stuck and repeat its calls until the run ends, whether they
-+are refused or accepted. The workbench notices that: a call brings nothing new
-+when the agent has made the same call before in its session and the work stands
-+as it did then. After `workbench.repeats` such calls in a row, by default five,
-+the turn ends and the next one starts over: the harness opens a new session, the
-+workbench is emptied, and the agent gets the task again. In the old session the
-+model would read its own repetitions and go on with them. A turn that ends this
-+way counts among the `turns`. With `null` as the setting, the agent never starts
-+over.
++```nuc
++amount = 1e21
++rate = 1e-20
++change = Math.round(amount * Math.expm1(rate))
++assert(change, 10)
++amount = 10000
++rate = 0.05
++assert(change, 513)
++1
++# return: 1
++```
 +
- ### What stays with the program
- 
- The agent manages the flow. It does not get to decide the following.
-@@ -534,6 +547,7 @@ Paths start from `arc/agentic/`.
- | `conductor`                    | `opencode`          | Who manages the flow                                               |
- | `workbench.tools`              | all eleven          | The tools the agent is offered; `submit` must be among them        |
- | `workbench.gate`               | `override`          | What open checks mean for a submission                             |
-+| `workbench.repeats`            | `5`                 | After how many [repeated calls](#circles) the agent starts over    |
- | `workbench.synthesis.routines` | one, as in `static` | How each variation moves and turns the objects of a training pair  |
- 
- `reporter`, `nucleoid` and `conductor` each select a registered
-@@ -568,21 +582,22 @@ The harnesses differ in this:
- | Arguments that are not valid JSON | Refused                | Refused                           | [Repaired](#limits) where it can     |
- | Cost in the summary               | What OpenRouter bills  | What OpenRouter bills             | Computed from the prices in its file |
- 
--A turn lasts until the agent calls no more tools or its prediction is frozen,
--whichever comes first. Once `submit` is accepted, the conductor waits until
--the request that called it has reported its usage, at most five seconds, then
--interrupts the session and closes the harness. The interruption cuts off a
--request that is under way, which is at most one, and ends the session for
--good: the next run in that home does not continue it. In OpenCode, a call that
--such a request had already started fails with `Tool execution interrupted`,
--which the run shows as an alert.
-+A turn lasts until the agent calls no more tools, its prediction is frozen or it
-+goes [round in circles](#circles), whichever comes first. Once `submit` is
-+accepted, the conductor waits until the request that called it has reported its
-+usage, at most five seconds, then interrupts the session and closes the harness.
-+The interruption cuts off a request that is under way, which is at most one, and
-+ends the session for good: the next run in that home does not continue it. In
-+OpenCode, a call that such a request had already started fails with
-+`Tool execution interrupted`, which the run shows as an alert.
- 
- **`attach`** starts no agent. It prints where the workbench listens and the
- `Authorization` header a request must carry, and waits until some agent has
- submitted. Any client of the Model Context Protocol can attach: Streamable
- HTTP, JSON answers, no session. Its options are `agent` and `model`, the
- names the header and the log show, and `timeout`. It refuses the harnesses'
- other options, so it needs a configuration of its own instead of `--conductor`.
-+An agent that attaches is not stopped when it goes round in circles.
- 
- ```json
- { "conductor": { "use": "attach", "options": { "timeout": 600 } } }
-@@ -683,7 +698,7 @@ Unlike the fixed pipeline, it reads only the ones it asks for.
- | -------------------------- | ------------------------------- | ------------------------------------------------------------- |
- | `@tool(definition)`        | every tool method               | Offers the method to the agent and checks its arguments       |
- | `@requires(check)`         | every tool but `status`         | States a precondition: `open`, `defined`                      |
--| `@serialized`              | `Workbench.call`                | Runs the calls an agent sends at once 
-```
-
-**File**: `arc/agentic/arc.config.json` (modified, +1/-0)
-```diff
-@@ -49,6 +49,7 @@
-       "status"
-     ],
-     "gate": "override",
-+    "repeats": 5,
-     "synthesis": {
-       "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
-     }
-```
-
-**File**: `arc/agentic/src/conductor/conductor.ts` (modified, +4/-1)
-```diff
-@@ -32,7 +32,7 @@ export type AgentEvent =
-   /** A model request failed and the harness is sending it again. */
-   | { type: "retrying"; attempt: number; error: string }
-   /** The agent stopped without a prediction; another turn follows. */
--  | { type: "unfinished"; turn_number: number };
-+  | { type: "unfinished"; turn_number: number; stuck: boolean };
- 
- /** One puzzle for an agent to solve at a workbench. */
- export interface Mission {
-@@ -43,6 +43,9 @@ export interface Mission {
-   finished(): boolean;
-   /** Settles once the agent has submitted its prediction. */
-   whenFinished(): Promise<void>;
-+  stuck(): boolean;
-+  whenStuck(): Promise<void>;
-+  restart(): Promise<void>;
-   /** The workbench's status document, for an agent that is told to go on. */
-   status(): unknown;
-   observe(event: AgentEvent): void;
-```
-
-**File**: `arc/agentic/src/conductor/harness.ts` (modified, +62/-35)
-```diff
-@@ -82,15 +82,15 @@ class Unfinished extends AgentError {
-     this.prototype.name = "Unfinished";
-   }
- 
--  constructor(turns: number) {
-+  constructor(turns: number, stuck: boolean) {
-     super(
--      `The agent stopped without submitting a prediction after ${turns} ${turns === 1 ? "turn" : "turns"}`,
-+      `The agent ${stuck ? "went round in circles" : "stopped"} without submitting a prediction after ${turns} ${turns === 1 ? "turn" : "turns"}`,
-     );
-   }
- }
- 
- interface Setup {
--  readonly host: HarnessHost;
-+  readonly open: () => HarnessHost;
-   readonly harness: Harness;
-   readonly options: HarnessOptions;
-   readonly mission: Mission;
-@@ -124,24 +124,25 @@ export abstract class HarnessConductor implements Conductor {
-     const workspace: string = await this.workspace();
- 
-     try {
--      const host = new HarnessHost(
--        harness.name,
--        harness.worker,
--        {
--          config,
--          directory: join(workspace, "work"),
--          home,
--          agent: options.agent,
--          model: options.model,
--        },
--        this.environment(mission, home, join(workspace, "tmp")),
--        (event: AgentEvent) => {
--          mission.observe(event);
--        },
--      );
-+      const open = (): HarnessHost =>
-+        new HarnessHost(
-+          harness.name,
-+          harness.worker,
-+          {
-+            config,
-+            directory: join(workspace, "work"),
-+            home,
-+            agent: options.agent,
-+            model: options.model,
-+          },
-+          this.environment(mission, home, join(workspace, "tmp")),
-+          (event: AgentEvent) => {
-+            mission.observe(event);
-+          },
-+        );
-       const deadline: AbortSignal = AbortSignal.timeout(options.timeout * 1000);
-       const conversation = new Conversation({
--        host,
-+        open,
-         harness,
-         options,
-         mission,
-@@ -152,7 +153,7 @@ export abstract class HarnessConductor implements Conductor {
-       try {
-         await conversation.solve();
-       } finally {
--        await host.close();
-+        await conversation.close();
-       }
-     } finally {
-       await rm(workspace, {
-@@ -231,41 +232,63 @@ function throughProxy(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
- 
- class Conversation {
-   private turns = 0;
-+  private started = false;
-+  private host: HarnessHost;
- 
--  constructor(private readonly setup: Setup) {}
-+  constructor(private readonly setup: Setup) {
-+    this.host = setup.open();
-+  }
- 
-   @retry<Conversation>({
-     attempts: (conversation) => conversation.setup.options.turns,
-     when: (error) => error instanceof Unfinished,
--    onRetry: (conversation) => {
--      conversation.setup.mission.observe({
-+    onRetry: async (conversation) => {
-+      const { mission } = conversation.setup;
-+      const stuck: boolean = mission.stuck();
-+      mission.observe({
-         type: "unfinished",
-         turn_number: conversation.turns,
-+        stuck,
-       });
-+      if (stuck) {
-+        await conversation.startOver();
-+      }
-     },
-   })
-   async solve(): Promise<void> {
-     const { mission } = this.setup;
-     this.turns += 1;
-     mission.observe({ type: "turn", turn_number: this.turns });
- 
--    await this.say(
--      this.turns === 1
--        ? { operation: "solve", puzzle_id: mission.puzzle_id }
--        : {
--            operation: "continue",
--            reason: "prediction_not_submitted",
--            status: mission.status(),
--          },
--    );
-+    const message = this.started
-+      ? {
-+          operation: "continue",
-+          reason: "prediction_not_submitted",
-+          status: mission.status(),
-+        }
-+      : { operation: "solve", puzzle_id: mission.puzzle_id };
-+    this.started = true;
-+    await this.say(message);
- 
-     if (!mission.finished()) {
--      throw new Unfinished(this.turns);
-+      throw new Unfinished(this.turns, mission.stuck());
-     }
-   }
- 
-+  async close(): Promise<void> {
-+    await this.host.close();
-+  }
++- `Math.expm1(rate)` converts a continuously compounded rate to a
++  fractional change. Here `Math.exp(rate) - 1` would lose the first
++  change entirely. The declaration follows both `amount` and `rate`.
++- `Math.log1p` converts a fractional change back to a logarithmic rate
++  without first rounding the sum with one. See [NUC 262](docs/nuc-0262.md)
++  and the [root contract](nucleoid.spec.md#reactive-logarithms-and-exponentials-near-zero).
 +
-+  private async startOver(): Promise<void> {
-+    await this.host.close();
-+    await this.setup.mission.restart();
-+    this.host = this.setup.open();
-+    this.started = false;
-+  }
-+
-   private async say(message: object): Promise<void> {
--    const { host, harness, mission, signal } = this.setup;
-+    const { host } = this;
-+    const { harness, mission, signal } = this.setup;
-     if (signal.aborted) {
-       throw this.stopped();
-     }
-@@ -277,8 +300,12 @@ class Conversation {
-       await Promise.race([
-         host.prompt(JSON.stringify(message)),
-         mission.whenFinished(),
-+        mission.whenStuck(),
-       ]);
--      if (mission.finished() && harness.reportsUsage === "after_calls") {
-+      if (
-+        harness.reportsUsage === "after_calls" &&
-+        (mission.finished() || mission.stuck())
-+      ) {
-         await host.whenUsageReported();
-       }
-     } catch (error) {
-```
-
-**File**: `arc/agentic/src/conductor/qwen-code-worker.ts` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ known.generationConfig.extra_body.tools = tools.map(
+ ## Hypotheticals
  
- const project: string = join(directory, ".qwen");
- const systemSettings: string = join(tmpdir(), "qwen-code.json");
--mkdirSync(project);
-+mkdirSync(project, { recursive: true });
- writeFileSync(join(project, ".env"), "");
- writeFileSync(join(project, "output-language.md"), "");
- writeFileSync(systemSettings, JSON.stringify(configuration));
+ **Suppose blocks answer what-if questions without changing the model**
 ```
 
-**File**: `arc/agentic/src/config/schema.ts` (modified, +1/-0)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +4/-3)
 ```diff
-@@ -80,6 +80,7 @@ export const ConfigSchema = z.strictObject({
-        * `off` lets it pass.
-        */
-       gate: z.enum(GATES).default("override"),
-+      repeats: z.int().min(1).nullable().default(5),
-       /** How the `synthesize` tool makes variations of the training pairs. */
-       synthesis: z
-         .strictObject({
+@@ -1129,6 +1129,7 @@
+ {"id":"spec-1129","description":"Nucleoid moves a population one step from its old states and lets a rule follow once","code":"class Place\ndock = {load: 9}\nPlace(load=7, behind=Place(load=2, behind=Place(load=4, behind=dock)))\nbelt = []\nif Place.length: belt.push(Place.map(place -> place.load))\ndef advance():\n    together:\n        for place in Place: place.load = place.behind.load\nadvance()\ndock.load = 1\nadvance()\nbelt","return":"[[4,2,7],[9,4,2],[1,9,4]]"}
+ {"id":"spec-1130","description":"Nucleoid refuses to assign one fact twice in one event","code":"class Machine\nMachine(rate=2)\nMachine(rate=5)\nstock = 1\ntry:\n    together:\n        for machine in Machine: stock += machine.rate\ncatch: assert: error, \"TypeError: Cannot assign 'stock' twice inside together\"\ndef hour(made):\n    together:\n        for machine in Machine: made += machine.rate\n        stock += made\nhour(0)\nhour(0)\nstock","return":"15"}
+ {"id":"spec-1131","description":"Nucleoid tracks intermediate steps as the ends of the model change","code":"base = 3\ncost = base * 2\nbill = cost + 1\nidle = 9\nmiddle = model |> intermediates |> nodes\nassert(middle, [\"cost\"])\nreceipt = bill * 2\nassert(middle, [\"cost\", \"bill\"])\nbill = base + 4\nassert(middle, [\"bill\"])\nreceipt = 14\nassert(middle, [])\n1","return":"1"}
+-{"id":"spec-1132","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
+-{"id":"spec-1133","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
+-{"id":"spec-1134","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
++{"id":"spec-1132","description":"Nucleoid preserves small changes with log1p and expm1","code":"x = 1e-20\nlogChange = Math.log1p(x)\ngrowth = Math.expm1(x)\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = -1e-20\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = 0.5\nassert(Math.round(logChange * 1000), 405)\nassert(Math.round(growth * 1000), 649)\n1","return":"1"}
++{"id":"spec-1133","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
++{"id":"spec-1134","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
++{"id":"spec-1135","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
+```
+
+**File**: `dataset/nucleoid.synth.262.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-262-0001","description":"Keep a tiny logarithmic rate even when adding the change to one loses it","code":"x = 1e-20\n[Math.log(1 + x), Math.log1p(x) / x, Math.log1p(-x) / x]","return":"[0,1,-1]"}
++{"id":"synth-262-0002","description":"Estimate how many intervals have at least one arrival at a very small Poisson mean","code":"intervals = 1e21\nmean = 1e-20\nprobability = -Math.expm1(-mean)\nMath.round(intervals * probability)","return":"10"}
++{"id":"synth-262-0003","description":"Update logarithmic basis points when a gain becomes a loss","code":"rate = 0.05\npoints = Math.round(10000 * Math.log1p(rate))\nassert(points, 488)\nrate = -0.05\npoints","return":"-513"}
++{"id":"synth-262-0004","description":"Compound a changing monthly return for a year and report the gain in basis points","code":"rate = 0.02\nmonths = 12\ngain = Math.round(10000 * Math.expm1(months * Math.log1p(rate)))\nassert(gain, 2682)\nrate = -0.01\ngain","return":"-1136"}
++{"id":"synth-262-0005","description":"Track the logarithmic rate of each account independently","code":"class Account\n$Account.points = Math.round(10000 * Math.log1p($Account.rate))\na = Account(rate=0.03)\nb = Account(rate=0.01)\na.rate = -0.02\n[a.points, b.points]","return":"[-202,100]"}
++{"id":"synth-262-0006","description":"Convert a growing list of log returns to rounded percentage changes","code":"rates = [0, 0.25]\nchanges = rates.map(x -> Math.round(100 * Math.expm1(x)))\nrates.push(-0.25)\nchanges","return":"[0,28,-22]"}
++{"id":"synth-262-0007","description":"Distinguish the logarithm at a total loss from changes below its domain","code":"[Math.log1p(-1) == -1 / 0, Number.isNaN(Math.log1p(-1.01)), Number.isNaN(Math.log1p(-1 / 0)), Math.log1p(1 / 0) == 1 / 0]","return":"[true,true,true,true]"}
++{"id":"synth-262-0008","description":"An exponential change approaches a total loss at negative infinity and overflows for large positive rates","code":"[Math.expm1(-1 / 0), Math.expm1(1000) == 1 / 0, Math.expm1(1 / 0) == 1 / 0, Number.isNaN(Math.expm1(0 / 0))]","return":"[-1,true,true,true]"}
++{"id":"synth-262-0009","description":"Use reciprocals to distinguish the signs of zero after both conversions","code":"[1 / Math.log1p(-0) == -1 / 0, 1 / Math.expm1(-0) == -1 / 0, 1 / Math.log1p(0) == 1 / 0, 1 / Math.expm1(0) == 1 / 0]","return":"[true,true,true,true]"}
++{"id":"synth-262-0010","description":"Convert numeric text and literal null but distinguish omission and nonnumeric text","code":"[Math.round(100 * Math.log1p(\" 0.5 \")), Math.expm1(null), Number.isNaN(Math.log1p()), Number.isNaN(Math.expm1(\"bad\"))]","return":"[41,0,true,true]"}
++{"id":"synth-262-0011","description":"Wait for a missing extra argument even though it contributes no number","code":"probe = {}\nchange = Math.expm1(1e-20, probe.ready)\nassert(change, null)\nprobe.ready = true\nchange * 1e20","return":"1"}
++{"id":"synth-262-0012","description":"Undo a rate change after observing the logarithm at minus one","code":"x = 0\nlogged = Math.log1p(x)\ngrowth = Math.expm1(x)\ntry:\n    x = -1\n    throw logged == -1 / 0\ncatch err: seen = err\n[seen, x, logged, growth]","return":"[true,0,0,0]"}
+```
+
+**File**: `docs/README.md` (modified, +31/-0)
+```diff
+@@ -4340,6 +4340,19 @@ Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md)
+   receiver method or syntax is added. See the
+   [floored modulo contract](../nucleoid.spec.md#reactive-floored-modulo).
+ 
++- [NUC 262](nuc-0262.md) adds native static `Math.log1p(x)` for the
++  natural logarithm of `1 + x` and `Math.expm1(x)` for the exponential
++  of `x` minus one. Both retain tiny changes of either sign and preserve
++  signed zero. `Math.log1p(-1)` is `-Infinity`; smaller inputs give
++  `NaN`. `Math.expm1(-1 / 0)` is `-1`; positive overflow gives
++  `Infinity`. Both propagate `NaN` and positive infinity.
++  Arguments evaluate left to right. An Undefined argument, even an
++  extra, makes the call Undefined. Otherwise only the first converts
++  as for `Math.log`, with `NaN` for omission. Declarations track reads
++  in all arguments. Native method names read without a call remain
++  Undefined. See the
++  [near-zero contract](../nucleoid.spec.md#reactive-logarithms-and-exponentials-near-zero).
++
+ ### Reactive hypotenuse
+ 
+ ```
+@@ -4424,6 +4437,22 @@ Dancer.map(d -> d.spot)
+   dancers. Every new dancer changes `Dancer.length`, which re-evaluates
+   the spot of every dancer: the lead moves from spot 1 to spot 3.
+ 
++### Reactive logarithms and exponentials near zero
++
++```
++rate = 0.1
++points = Math.round(10000 * Math.log1p(rate))
++assert(points, 953)
++rate = -0.2
++assert(points, -2231)
++1
++```
++
++- `Math.log1p converts a changing rate to logarithmic basis points`
++  in `tests/reference.md` returns `1`. The declaration expresses the
++  logarithmic rate in units of one ten-thousandth. A gain of 10% gives
++  953 units and a loss of 20% gives −2231.
++
+ ### Reactive cubing argument dependencies
+ 
+ ```
+@@ -9487,6 +9516,8 @@ Math.asinh(value)                        static inverse hyperbolic sine (NUC 236
+ Math.acosh(value)                        static inverse hyperbolic cosine; NaN below 1 (NUC 236)
+ Math.atanh(value)                        static inverse hyperbolic tangent; NaN outside -1 to 1 (NUC 236)
+ Math.floorMod(dividend, divisor)         static floored modulo with the sign of the divisor; NaN for a zero divisor (NUC 246)
++Math.log1p(value)                        static natural logarithm of one plus the value (NUC 262)
++Math.expm1(value)                        static exponential of the value minus one (NUC 262)
+ Name[0]  Name["id"]  Name.find(...)    address an instance
+ value[start:end]  value[-n:]           slice, negative counts from the end
+ Name[start:end]  Name[:]  Name[-n:]    instance list range (NUC 61)
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -214,7 +214,7 @@ Created: 31-Jul-2026
+ | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Accepted |
+ | [246](nuc-0246.md) | Reactive Floored Modulo | Accepted |
+ | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Accepted |
+-| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Draft |
++| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Accepted |
+ 
+ ### Reasoning enhancement
+ 
+@@ -578,7 +578,7 @@ Created: 31-Jul-2026
+ | [259](nuc-0259.md) | Do-While and Repeat-While Loops | Standards Track | Language compatibility | Rejected: not backward compatible: the accepted program `while = (c) -> c`, `repeat = 0`, `as = 0`, `x = 0`, `repeat 2 as do:`, `    x += 1`, `while x < 5`, `x` returns `2.0` at the accepted revision but `5.0` on the candidate, whose first parse run now reads `repeat 2 as` as juxtaposed names before a do-while loop, so NUC 195's indexed loop named `do` is never read |
+ | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+ | [261](nuc-0261.md) | Equals Method Aliases | Standards Track | Language compatibility | Draft |
+-| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Draft |
++| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0262.md` (modified, +147/-6)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 262
+ Title: Reactive Logarithms and Exponentials Near Zero
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Utility enhancement
+ Created: 25-Dec-2026
+@@ -40,23 +40,164 @@ Created: 25-Dec-2026
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- Use one native operation per change. Rewriting `Math.log(1 + x)` or
++  `Math.exp(x) - 1` would change the rounding of existing programs.
++  Expanding a call into a hyperbolic formula could evaluate `x` twice.
++- Follow `Math.log` and `Math.exp` at domain boundaries. A live rate can
++  cross a boundary and return without a failed update or a clamp that
++  hides the boundary.
+ 
+ ## Specification
+ 
+-- Pending: the proposer completes this section.
++- Add two case-sensitive calls wherever dispatch reaches native `Math`.
++  Evaluate supplied arguments once, left to right. If any resulting
++  argument is Undefined, even an extra, return Undefined. Otherwise
++  convert only the first as for `Math.log`; omission gives `NaN`.
++- `Math.log1p(x)` computes the natural logarithm of `1 + x`. At `-1` it
++  returns `-Infinity`, and below `-1`, including `-Infinity`, it returns
++  `NaN`.
++- `Math.expm1(x)` computes `e` raised to `x`, minus one. At `-Infinity`
++  it returns `-1`; positive overflow gives `Infinity`.
++- Both preserve the sign of zero, map `Infinity` to `Infinity` and
++  propagate `NaN`. Finite approximations may vary in the last digits.
++- Declarations and class rules follow reads in all arguments, with the
++  usual deferral on null bindings and rollback on errors. In the
++  [specification](../nucleoid.spec.md#reactive-logarithms-and-exponentials-near-zero)
++  both declarations retain the tiny change, then give different results
++  at a larger rate.
++
++```
++x = 1e-20
++logChange = Math.log1p(x)
++growth = Math.expm1(x)
++assert(logChange / x, 1)
++assert(growth / x, 1)
++x = -1e-20
++assert(logChange / x, 1)
++assert(growth / x, 1)
++x = 0.5
++assert(Math.round(logChange * 1000), 405)
++assert(Math.round(growth * 1000), 649)
++1
++```
+ 
+ ## Errors
+ 
+-- Pending: the proposer completes this section.
++- No new errors. Domain, pole and overflow results are numbers. Argument
++  errors propagate before the Undefined check: with `probe = {}` and no
++  binding for `missing`, `Math.expm1(probe.rate, missing)` still raises
++  `ReferenceError("missing is not defined")`.
+ 
+ ## Backwards Compatibility
+ 
+-- Pending: the proposer completes this section.
++- Only native calls that would have raised
++  `TypeError("Math.log1p is not a function")` or
++  `TypeError("Math.expm1 is not a function")` change. A `try` that caught
++  that error now continues with the number instead of entering `catch`.
++- Keep all existing syntax and lookup rules. An alias of native `Math`
++  reaches the same calls. A variable or parameter holding a user object
++  named `Math` keeps its own members. Bare reads such as `Math.log1p` and
++  `Math["expm1"]` remain Undefined. No free function or instance method
++  is installed.
+ 
+ ## Reference Implementation
+ 
+-- Pending: the proposer completes this section.
++- `math_unary` in `src/builtins/numeric.rs` calls `f64::ln_1p` and
++  `f64::exp_m1` on the already converted argument. `tests/math_near_zero.rs`
++  covers numeric boundaries, dispatch and live updates.
++- The specification's accepted counterpart uses
++  `2 * Math.atanh(x / (2 + x))` and `2 * Math.sinh(x / 2) * Math.exp(x / 2)`.
++  The [feature example's](../FEATURES.md#reactive-logarithms-and-exponentials-near-zero)
++  counterpart uses the latter identity for its rate. The
++  [reference example's](README.md#reactive-logarithms-and-exponentials-near-zero)
++  counterpart uses `Math.log(1 + rate)` at `0.1` and `-0.2`. The pairs
++  compare the stated ratios and rounded results, not bitwise equality
++  in general.
++
++## Evaluation
++
++- **Accepted** on 25-Dec-2026 under the automatic acceptance rule. The
++  independent evaluator and deterministic gate both returned **Accepted**,
++  with no failed policy checks. This continuous cycle found no stale
++  allocated Draft and drew Utility enhancement (index 2 of five eligible
++  categories, probability 1/5). These are native Math helpers, not a
++  Runtime features proposal. Neither the ARC nor the user-requested
++  basis applies.
++- The pushed allocation `64fa56a9fac97f29b8a086fbe22c7e96b0668bc3` pins
++  the accepted language. The frozen tree was
++  `357c2754816b0e9842ed0e7534a4413c3d2aa843`, with proposal blob
++  `c59291f102bac57ae9ea24db2b9debc96253bfaf` before outcome metadata.
++  The Rust improvement pass added checks for negative zero through
++  conversions and the diagnostics for wrong-case names.
++- **Build and tests:** `cargo build --all-targets`, warning-denied
++  all-target Clippy, `cargo fmt --check` and warning-denied private
++  rustdoc passed. `cargo test --no-fail-fast` passed 6,812 tests, with
++  none failing and the same 25 ignored. All 6,825 existing test identities
++  rema
+```
+
+**File**: `nucleoid.spec.md` (modified, +50/-0)
+```diff
+@@ -41257,6 +41257,22 @@ assert(middle, [])
+ 1
+ # return: 1
+ ---
++# Nucleoid preserves small changes with log1p and expm1
++
++x = 1e-20
++logChange = Math.log1p(x)
++growth = Math.expm1(x)
++assert(logChange / x, 1)
++assert(growth / x, 1)
++x = -1e-20
++assert(logChange / x, 1)
++assert(growth / x, 1)
++x = 0.5
++assert(Math.round(logChange * 1000), 405)
++assert(Math.round(growth * 1000), 649)
++1
++# return: 1
++---
+ # Nucleoid keeps base ten exponentiation reactive
+ power = 2
+ scale = Math.exp10(power)
+@@ -42178,6 +42194,40 @@ assert(solo.map(s -> s.node), ["alone"])
+   specify the executable behavior. `tests/math_floor_mod.rs` executes the
+   rest.
+ 
++## Reactive logarithms and exponentials near zero
++
++- [NUC 262](docs/nuc-0262.md) adds two case-sensitive native static
++  `Math` calls. Compute each directly: at `x = 1e-20` and `x = -1e-20`
++  both return `x`, while `Math.log(1 + x)` and `Math.exp(x) - 1` still
++  round to zero. Other finite approximations can vary in the last digits
++  across platforms.
++- `Math.log1p(x)` is the natural logarithm of `1 + x`. It returns
++  `-Infinity` at `-1` and `NaN` below `-1`, including at `-Infinity`.
++- `Math.expm1(x)` is the exponential of `x` minus one. It returns `-1`
++  at `-Infinity` and `Infinity` on positive overflow. Both functions
++  preserve the sign of zero and return `Infinity` for `Infinity` and
++  `NaN` for `NaN`. None of these results raises an error.
++- Evaluate each supplied argument once, left to right. Errors propagate
++  before dispatch. Any top-level Undefined argument, including a missing
++  property in an extra position, makes the result Undefined. Otherwise
++  only the first value converts, as for `Math.log`. Omission gives `NaN`.
++  Literal `null` and the keyword `undefined` convert to zero, as do blank
++  strings and empty lists. Booleans give zero or one, dates milliseconds,
++  numeric strings their trimmed number and singleton lists their item's
++  conversion. Other nonnumeric values give `NaN`.
++- Declarations and class rules track reads in every argument, including
++  extras. Reading a null binding can defer the declaration until a later
++  write. Failed transactions restore values and dependencies.
++- Only calls that reached the native
++  `TypeError("Math.log1p is not a function")` or
++  `TypeError("Math.expm1 is not a function")` change. A `try` continues
++  after such a call instead of entering `catch`. Native namespace aliases use
++  the same dispatch. Bare and indexed property reads remain Undefined;
++  shadowing objects, user methods and ordinary names keep their meaning.
++- `Nucleoid preserves small changes with log1p and expm1` exercises both
++  calls as `x` changes. `tests/math_near_zero.rs` covers the boundaries
++  and argument rules.
++
+ ## Population instance removal
+ 
+ - [NUC 162](docs/nuc-0162.md) adds `Name.remove(instance)` to class
+```
+
+**File**: `src/builtins/numeric.rs` (modified, +2/-0)
+```diff
+@@ -76,9 +76,11 @@ fn math_unary(name: &str, first: f64) -> Option<f64> {
+             }
+         }
+         "exp" => first.exp(),
++        "expm1" => first.exp_m1(),
+         "exp2" => 2.0_f64.powf(first),
+         "exp10" => 10.0_f64.powf(first),
+         "log" => first.ln(),
++        "log1p" => first.ln_1p(),
+         "log2" => first.log2(),
+         "log10" => first.log10(),
+         "sin" | "Sin" => first.sin(),
 ```
 
 #### Recent Merged Pull Requests:
@@ -1339,38 +1353,32 @@ Windows and on Linux. No run with the real model
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Record what starting over does in the ARC benchmark
+## X. Draft NUC 263 Input Junctions of Reasoning Selections
 
 **RULE**:
-When implementing operations in `arc/agentic/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7890617a`: Record what starting over does in the ARC benchmark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8205b3c6`: Draft NUC 263 Input Junctions of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/agentic/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  one that never stopped repeating failed after its three turns. With the
-  default model, the ARC Benchmark of 2026-12-25 ran its 34 puzzles once with
-  each harness within one hour, without the limit and with it: 88 and 91 of 102
-  matched, which one run each does not tell apart. With the limit, 11 runs
-  started over and 8 of them then matched. Only 1 run instead of 7 took more
-  than 60 requests, all runs together took 1,649 instead of 1,948, and the
-  longest 213 seconds instead of 684. `0ca9ddb6` went round in circles in turn
-  after turn, so starting over does not always help.
+| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Draft |
+| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  one that never stopped repeating failed after its three turns.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7890617a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8205b3c6` are properly handled with clean fallback behavior.
 
 
 ## Consequences

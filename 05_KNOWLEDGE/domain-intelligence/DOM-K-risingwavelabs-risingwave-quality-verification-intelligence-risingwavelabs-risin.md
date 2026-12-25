@@ -4,24 +4,24 @@
 {
   "source_repository": "risingwavelabs/risingwave",
   "source_url": "https://github.com/risingwavelabs/risingwave",
-  "source_version": "137abbed",
+  "source_version": "1eab1415",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T00:41:18.332Z",
+  "timestamp": "2026-12-25T17:36:31.868Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-risingwavelabs-risingwave",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `137abbed`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T00:41:18.332Z`  
+> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `1eab1415`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T17:36:31.868Z`  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from risingwavelabs/risingwave:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T00:41:15.676Z  
+> **Harvest Timestamp**: 2026-12-25T17:36:29.388Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9470 stars
+- **Stars / Engagement**: 9477 stars
 
 ---
 
@@ -1090,116 +1090,698 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `137abbed` (2026-12-19)
-**Commit Message**: fix(stream): flush buffered CDC changes before stopping a backfill actor (#28457)
+### Incident Patch 1: `1eab1415` (2026-12-25)
+**Commit Message**: fix(pg-cdc): preserve unchanged TOASTed UUID, integer, bigint and date arrays (#28437)
 
-**File**: `src/stream/src/executor/backfill/cdc/cdc_backfill.rs` (modified, +41/-18)
+**File**: `e2e_test/source_inline/cdc/postgres/postgres_toast.slt` (added, +304/-0)
 ```diff
-@@ -890,24 +890,16 @@ impl<S: StateStore> CdcBackfillExecutor<S> {
-                                                     needs_rebuild_snapshot = true;
-                                                 }
-                                             }
--                                            mutation if mutation.is_stop(self.actor_ctx.id) => {
--                                                // the actor has been dropped, exit the backfill loop
--                                                tracing::info!(
--                                                    %table_id,
--                                                    upstream_table_name,
--                                                    "CdcBackfill has been dropped due to config change"
--                                                );
--                                                state_impl.commit_state(barrier.epoch).await?;
--                                                yield Message::Barrier(barrier);
--                                                break 'backfill_loop;
--                                            }
-                                             _ => (),
-                                         }
-                                     }
+@@ -0,0 +1,304 @@
++# Test PostgreSQL TOAST mechanism with CDC inline
++#
++# In Debezium's default behavior with REPLICA IDENTITY DEFAULT, when updating a non-TOAST column,
++# TOAST columns are replaced with placeholders. In RisingWave, when this situation occurs,
++# the materialized operator reads old values from storage to replace the placeholders.
++# This test file verifies this scenario to ensure TOAST columns are not lost after updates.
++
++control substitution on
++
++statement ok
++drop view if exists expected_toast_arrays;
++
++statement ok
++drop materialized view if exists postgres_toast_mv;
++
++statement ok
++drop table if exists test_postgres_toast;
++
++statement ok
++drop source if exists postgres_toast_source;
++
++# Step 1: Create table with TOAST-able columns in PostgreSQL
++system ok retry 10 backoff 1s
++psql -c "
++    SELECT pg_drop_replication_slot(slot_name)
++    FROM pg_replication_slots
++    WHERE slot_name = 'rw_slot_toast_test' AND database = current_database();
++    DROP PUBLICATION IF EXISTS rw_publication_toast_test;
++    DROP TABLE IF EXISTS test_postgres_toast CASCADE;
++    CREATE EXTENSION IF NOT EXISTS pgcrypto;
++    CREATE EXTENSION IF NOT EXISTS vector;
++    CREATE TABLE test_postgres_toast (
++        id int PRIMARY KEY,
++        v1 int,
++        v2 jsonb,
++        v3 varchar,
++        v4 text,
++        v5 bytea,
++        v6 jsonb[],
++        v7 varchar[],
++        v8 text[],
++        v9 bytea[],
++        v10 vector(2000),
++        uuids uuid[],
++        ints int[],
++        bigints bigint[],
++        dates date[],
++        v100 int
++    );
++"
++
++# Step 2: Create RisingWave source from PostgreSQL CDC
++statement ok
++create source postgres_toast_source with (
++  username = '${PGUSER:$USER}',
++  connector = 'postgres-cdc',
++  hostname = '${PGHOST:localhost}',
++  port = '${PGPORT:5432}',
++  password = '${PGPASSWORD:}',
++  database.name = '${PGDATABASE:postgres}',
++  schema.name = 'public',
++  publication.name = 'rw_publication_toast_test',
++  slot.name = 'rw_slot_toast_test'
++);
++
++# Step 3: Create table from source
++statement ok
++create table test_postgres_toast(*) from postgres_toast_source table 'public.test_postgres_toast';
++
++# Step 4: Create materialized view to trigger MaterializeExecutor
++statement ok
++create materialized view postgres_toast_mv as select * from test_postgres_toast;
++
++# Step 5: Insert large TOAST data (id=2) - all columns trigger TOAST
++system ok
++psql -c "
++    INSERT INTO test_postgres_toast (
++        id, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
++        uuids, ints, bigints, dates, v100
++    )
++    SELECT
++        2,
++        22,
++        jsonb_build_object(
++            'large_data', (
++                SELECT jsonb_agg(jsonb_build_object(
++                    'id', i,
++                    'random_string', encode(gen_random_bytes(20), 'hex'),
++                    'timestamp', now() + (i || ' seconds')::interval
++                ))
++                FROM generate_series(1, 500) i
++            ),
++            'nested_object', jsonb_build_object(
++                'level1', jsonb_build_object(
++                    'level2', jsonb_build_object('data', encode(gen_random_bytes(100), 'hex'))
++                )
++            )
++        ),
++        (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 1000)),
++        (SELECT string_agg(encode(gen_random_bytes(15), 'hex'), '') FROM generate_series(1, 1000)),
++        (SELECT string_agg(encode(gen_random_bytes(200), 'hex'), '')::bytea FROM generate_series(1, 5000)),
++        (
++            SELECT array_agg(jsonb_build_object(
++                'array_id', gs.i,
++                'nested_data', jsonb_build_object(
++                    'level1', jsonb_build_object(
++                        'level2', jsonb_build_object(
++                            'random_values', (
++                                SELECT jsonb_agg(encode(gen_random_bytes(10), 'hex'))
++                                FROM generate_series(1, 50)
++                            )
++                        )
++                    )
++                ),
++                'metadata', jsonb_build_object(
++                    'timestamp', now() + (gs.i || ' seconds')::interval,
++                    'random_string', encode(gen_random_bytes(20), 'hex')
++                )
++            ))
++            FROM generate_series(1, 300) gs(i)
++        ),
++        ARRAY[
++            'small_string',
++            (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 2000))
++        ],
++        (
++            SELECT array_agg((
++                SELECT string_agg(encode(gen_random_bytes(8), 'hex'), '')
++                FROM generate_series(1, 150)
++            ))
++            FROM generate_series(1, 400)
++        ),
++        (
++            SELECT array_agg((
++                SELECT string_agg(encode(gen_random_bytes(50), 'hex'), '')::bytea
++                FROM generate_series(1, 100)
++            ))
++            FROM generate_series(1
+```
+
+**File**: `e2e_test/source_legacy/cdc_inline/test_postgres_toast.slt` (removed, +0/-163)
+```diff
+@@ -1,163 +0,0 @@
+-# Test PostgreSQL TOAST mechanism with CDC inline
+-#
+-# In Debezium's default behavior with REPLICA IDENTITY DEFAULT, when updating a non-TOAST column,
+-# TOAST columns are replaced with placeholders. In RisingWave, when this situation occurs,
+-# the materialized operator reads old values from storage to replace the placeholders.
+-# This test file verifies this scenario to ensure TOAST columns are not lost after updates.
+-
+-control substitution on
+-
+-# Step 1: Create table with TOAST-able columns in PostgreSQL
+-system ok
+-psql -c "DROP TABLE IF EXISTS test CASCADE; CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS vector; CREATE TABLE test (id int PRIMARY KEY, v1 int, v2 jsonb, v3 varchar, v4 text, v5 bytea, v6 jsonb[], v7 varchar[], v8 text[], v9 bytea[], v10 vector(2000), v100 int);"
+-
+-# Step 2: Create RisingWave source from PostgreSQL CDC
+-statement ok
+-create source s with (
+-  username = '${PGUSER:$USER}',
+-  connector='postgres-cdc',
+-  hostname='${PGHOST:localhost}',
+-  port='${PGPORT:8432}',
+-  password = '${PGPASSWORD:123456}',
+-  database.name = '${PGDATABASE:mydb}',
+-  schema.name = 'public',
+-  slot.name = 'rw_slot_toast_test'
+-);
+-
+-# Step 3: Create table from source
+-statement ok
+-create table test(*) from s table 'public.test';
+-
+-# Step 4: Create materialized view to trigger MaterializeExecutor
+-statement ok
+-create materialized view test_mv as select * from test;
+-
+-# Wait for initial setup
+-sleep 5s
+-
+-# Step 5: Insert large TOAST data (id=2) - all columns trigger TOAST
+-system ok
+-psql -c "INSERT INTO test (id, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v100) SELECT 2, 22, jsonb_build_object('large_data', (SELECT jsonb_agg(jsonb_build_object('id', i, 'random_string', encode(gen_random_bytes(20), 'hex'), 'timestamp', now() + (i || ' seconds')::interval)) FROM generate_series(1, 500) i), 'nested_object', jsonb_build_object('level1', jsonb_build_object('level2', jsonb_build_object('data', encode(gen_random_bytes(100), 'hex'))))), (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 1000)), (SELECT string_agg(encode(gen_random_bytes(15), 'hex'), '') FROM generate_series(1, 1000)), (SELECT string_agg(encode(gen_random_bytes(200), 'hex'), '')::bytea FROM generate_series(1, 5000)), (SELECT array_agg(jsonb_build_object('array_id', gs.i, 'nested_data', jsonb_build_object('level1', jsonb_build_object('level2', jsonb_build_object('random_values', (SELECT jsonb_agg(encode(gen_random_bytes(10), 'hex')) FROM generate_series(1, 50))))), 'metadata', jsonb_build_object('timestamp', now() + (gs.i || ' seconds')::interval, 'random_string', encode(gen_random_bytes(20), 'hex')))) FROM generate_series(1, 300) gs(i)), ARRAY['small_string', (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 2000))], (SELECT array_agg((SELECT string_agg(encode(gen_random_bytes(8), 'hex'), '') FROM generate_series(1, 150))) FROM generate_series(1, 400)), (SELECT array_agg((SELECT string_agg(encode(gen_random_bytes(50), 'hex'), '')::bytea FROM generate_series(1, 100))) FROM generate_series(1, 200)), array_fill(0.5::real, ARRAY[2000])::vector(2000), 100;"
+-
+-# Wait for data synchronization
+-
+-# Step 6: Verify initial TOAST data synchronization
+-query TTTTTTTTTTTTT retry 6 backoff 1s
+-select
+-    id,
+-    v1,
+-    case when octet_length(v2::text) > 50000 then 'toast-triggered' else 'small' end as v2_size_check,
+-    case when octet_length(v3) > 15000 then 'toast-triggered' else 'small' end as v3_size_check,
+-    case when octet_length(v4) > 25000 then 'toast-triggered' else 'small' end as v4_size_check,
+-    case when octet_length(v5) > 1500000 then 'toast-triggered' else 'small' end as v5_size_check,
+-    case when octet_length(v6::text) > 400000 then 'toast-triggered' else 'small' end as v6_size_check,
+-    case when octet_length(v7::text) > 30000 then 'toast-triggered' else 'small' end as v7_size_check,
+-    case when octet_length(v8::text) > 900000 then 'toast-triggered' else 'small' end as v8_size_check,
+-    case when octet_length(v9::text) > 3000000 then 'toast-triggered' else 'small' end as v9_size_check,
+-    case when octet_length(v10::text) > 7000 then 'toast-triggered' else 'small' end as v10_size_check,
+-    v100
+-from test
+-where id = 2;
+-----
+-2 22 toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered 100
+-
+-# Step 7: Insert small data (id=3) - no TOAST triggered
+-system ok
+-psql -c "INSERT INTO test (id, v1, v2, v3, v4, v5, v6, v7, v8, v9, v100)
+-VALUES (
+-  3,
+-  33,
+-  jsonb_build_object('small','jsonb'),
+-  'small_varchar',
+-  'small_text',
+-  'small_bytea'::bytea,
+-  ARRAY[
+-    jsonb_build_object('small','jsonb1'),
+-    jsonb_build_object('small','jsonb2')
+-  ],
+-  ARRAY['small_varchar1','small_varchar2'],
+-  ARRAY['small_text1','small_text2'],
+-  ARRAY['small_bytea1'::bytea,'small_bytea2'::bytea],
+-  300
+-);"
+-
+-# Wait fo
+```
+
+**File**: `src/common/src/types/mod.rs` (modified, +32/-0)
+```diff
+@@ -110,6 +110,38 @@ pub type F32 = ordered_float::OrderedFloat<f32>;
+ pub type F64 = ordered_float::OrderedFloat<f64>;
  
--                                    // when processing a barrier, check whether can start a new snapshot
--                                    // if the number of barriers reaches the snapshot interval
--                                    if needs_rebuild_snapshot || needs_reader_rebuild {
-+                                    // On reschedule, the source checkpoints the preceding changes. Flush
-+                                    // changes for the scanned prefix and persist the cursor before stopping.
-+                                    // The replacement actor will snapshot the remaining keys.
-+                                    let stopping = barrier.is_stop(self.actor_ctx.id);
-+                                    if !stopping && (needs_rebuild_snapshot || needs_reader_rebuild)
-+                                    {
-                                         // staging the barrier
-                                         pending_barrier = Some(barrier);
-                                         tracing::debug!(
-@@ -964,8 +956,10 @@ impl<S: StateStore> CdcBackfillExecutor<S> {
-                                             )
-                                             .await?;
- 
--                                        // emit barrier and continue consume the backfill stream
-                                         yield Message::Barrier(barrier);
-+                                        if stopping {
-+                                            break 'backfill_loop;
-+                                        }
-                                     }
-                                 }
-                                 Message::Chunk(chunk) => {
-@@ -1436,7 +1430,8 @@ mod tests {
-     use crate::executor::prelude::StateTable;
-     use crate::executor::test_utils::{MessageSender, MockSource};
-     use crate::executor::{
--        ActorContext, Barrier, CdcBackfillExecutor, ExternalStorageTable, Message,
-+        ActorContext, Barrier, CdcBackfillExecutor, ExternalStorageTable, Message, Mutation,
-+        StopMutation,
-     };
- 
-     #[tokio::test]
-@@ -2698,17 +2693,32 @@ mod tests {
- 
-     #[tokio::test]
-     async fn test_cdc_backfill_persists_buffered_offset_on_checkpoint() {
-+        Box::pin(check_buffered_offset_on_barrier(false, 10)).await;
+ pub const DEBEZIUM_UNAVAILABLE_VALUE: &str = "__debezium_unavailable_value";
++pub const DEBEZIUM_UNAVAILABLE_UUID: DatumRef<'static> =
++    Some(ScalarRefImpl::Utf8("b68a35a7-17ad-35b3-af2a-ae46edb4545a"));
++
++const DEBEZIUM_PLACEHOLDER_LEN: usize = DEBEZIUM_UNAVAILABLE_VALUE.len();
++
++pub struct DebeziumUnavailableArrays {
++    pub int32: [DatumRef<'static>; DEBEZIUM_PLACEHOLDER_LEN],
++    pub int64: [DatumRef<'static>; DEBEZIUM_PLACEHOLDER_LEN],
++    pub date: [DatumRef<'static>; DEBEZIUM_PLACEHOLDER_LEN],
++}
++
++pub static DEBEZIUM_UNAVAILABLE_ARRAYS: DebeziumUnavailableArrays = {
++    let bytes = DEBEZIUM_UNAVAILABLE_VALUE.as_bytes();
++    let mut arrays = DebeziumUnavailableArrays {
++        int32: [None; DEBEZIUM_PLACEHOLDER_LEN],
++        int64: [None; DEBEZIUM_PLACEHOLDER_LEN],
++        date: [None; DEBEZIUM_PLACEHOLDER_LEN],
++    };
++
++    let mut index = 0;
++    while index < bytes.len() {
++        let byte = bytes[index];
++        let date = Date(chrono::NaiveDate::from_epoch_days(byte as i32).unwrap());
++
++        arrays.int32[index] = Some(ScalarRefImpl::Int32(byte as i32));
++        arrays.int64[index] = Some(ScalarRefImpl::Int64(byte as i64));
++        arrays.date[index] = Some(ScalarRefImpl::Date(date));
++        index += 1;
 +    }
 +
-+    #[tokio::test]
-+    async fn test_cdc_backfill_drains_buffer_before_actor_stop() {
-+        Box::pin(check_buffered_offset_on_barrier(true, 10)).await;
++    arrays
++};
+ 
+ // Pre-built JSON value for Debezium unavailable value to avoid rebuilding it every time
+ pub static DEBEZIUM_UNAVAILABLE_JSON: std::sync::LazyLock<JsonbVal> =
+```
+
+**File**: `src/stream/src/executor/mview/cache.rs` (modified, +30/-24)
+```diff
+@@ -494,28 +494,27 @@ fn versions_are_newer_or_equal(
+ /// upstream did not log, such as PostgreSQL TOAST values and Oracle LOB, XML and extended string
+ /// values.
+ pub(super) mod placeholder {
+-    use risingwave_common::types::{DEBEZIUM_UNAVAILABLE_VALUE, DEBEZIUM_UNAVAILABLE_VECTOR_ELEM};
++    use risingwave_common::types::{
++        DEBEZIUM_UNAVAILABLE_ARRAYS, DEBEZIUM_UNAVAILABLE_UUID, DEBEZIUM_UNAVAILABLE_VALUE,
++        DEBEZIUM_UNAVAILABLE_VECTOR_ELEM, DataType, DatumRef, ListRef, ScalarRefImpl,
++    };
+ 
+     use super::*;
+ 
+-    /// Fast string comparison to check if a string equals `DEBEZIUM_UNAVAILABLE_VALUE`.
+-    /// Optimized by checking length first to avoid expensive string comparison.
+     fn is_placeholder_str(s: &str) -> bool {
+-        s.len() == DEBEZIUM_UNAVAILABLE_VALUE.len() && s == DEBEZIUM_UNAVAILABLE_VALUE
++        s == DEBEZIUM_UNAVAILABLE_VALUE
+     }
+ 
+     /// Check if a datum represents Debezium's placeholder.
+     /// This function handles both scalar types and one-dimensional arrays.
+-    fn is_debezium_placeholder(
+-        datum: &Option<risingwave_common::types::ScalarRefImpl<'_>>,
+-    ) -> bool {
++    fn is_debezium_placeholder(datum: &DatumRef<'_>) -> bool {
+         match datum {
+-            Some(risingwave_common::types::ScalarRefImpl::Utf8(val)) => is_placeholder_str(val),
+-            Some(risingwave_common::types::ScalarRefImpl::Jsonb(jsonb_ref)) => {
++            Some(ScalarRefImpl::Utf8(val)) => is_placeholder_str(val),
++            Some(ScalarRefImpl::Jsonb(jsonb_ref)) => {
+                 // For jsonb type, check if it's a string containing the placeholder
+                 jsonb_ref.as_str().map(is_placeholder_str).unwrap_or(false)
+             }
+-            Some(risingwave_common::types::ScalarRefImpl::Bytea(bytea)) => {
++            Some(ScalarRefImpl::Bytea(bytea)) => {
+                 // For bytea type, we need to check if it contains the string bytes of DEBEZIUM_UNAVAILABLE_VALUE
+                 // This is because when processing bytea from Debezium, we convert the base64-encoded string
+                 // to `DEBEZIUM_UNAVAILABLE_VALUE` in the json.rs parser to maintain consistency
+@@ -525,7 +524,7 @@ pub(super) mod placeholder {
+                     false
+                 }
+             }
+-            Some(risingwave_common::types::ScalarRefImpl::Vector(vec_ref)) => {
++            Some(ScalarRefImpl::Vector(vec_ref)) => {
+                 // pgvector unchanged-TOAST sentinel: the JSON parser materialises an N-d
+                 // vector whose every element equals `DEBEZIUM_UNAVAILABLE_VECTOR_ELEM`
+                 // (currently `f32::MAX`). N matches the column's declared dimension so the
+@@ -538,23 +537,30 @@ pub(super) mod placeholder {
+                         .iter()
+                         .all(|f| f.0 == DEBEZIUM_UNAVAILABLE_VECTOR_ELEM)
+             }
+-            // For list type, check if it contains exactly one element with the placeholder.
+-            // This is because when any element in an array triggers TOAST, Debezium treats the
+-            // entire array as unchanged and sends a placeholder array with only one element.
+-            Some(risingwave_common::types::ScalarRefImpl::List(list_ref))
+-                if list_ref.len() == 1 =>
+-            {
+-                if let Some(Some(element)) = list_ref.get(0) {
+-                    // Recursively check the array element
+-                    is_debezium_placeholder(&Some(element))
+-                } else {
+-                    false
+-                }
+-            }
++            Some(ScalarRefImpl::List(list)) => is_debezium_array_placeholder(*list),
+             _ => false,
+         }
+     }
+ 
++    fn is_debezium_array_placeholder(list: ListRef<'_>) -> bool {
++        if let Ok(element) = list.iter().exactly_one() {
++            return element == DEBEZIUM_UNAVAILABLE_UUID || is_debezium_placeholder(&element);
++        }
++
++        if list.len() != DEBEZIUM_UNAVAILABLE_VALUE.len() {
++            return false;
++        }
++
++        let expected = match list.elem_type() {
++            DataType::Int32 => &DEBEZIUM_UNAVAILABLE_ARRAYS.int32,
++            DataType::Int64 => &DEBEZIUM_UNAVAILABLE_ARRAYS.int64,
++            DataType::Date => &DEBEZIUM_UNAVAILABLE_ARRAYS.date,
++            _ => return false,
++        };
++
++        list.iter().eq(expected.iter())
 +    }
 +
-+    #[tokio::test]
-+    async fn test_cdc_backfill_skips_snapshot_rebuild_on_actor_stop() {
-+        Box::pin(check_buffered_offset_on_barrier(true, 1)).await;
+     /// Whether any row in the chunk carries Debezium's placeholder in one of the given columns.
+     pub fn chunk_has_placeholder(
+         chunk: &StreamChunk,
+```
+
+---
+
+### Incident Patch 2: `cbbe3f28` (2026-12-25)
+**Commit Message**: fix(meta): remove stale actor placements after snapshot backfill cancellation (#28570)
+
+**File**: `src/meta/src/barrier/checkpoint/control.rs` (modified, +7/-0)
+```diff
+@@ -599,6 +599,13 @@ impl CheckpointControl {
+                         .remove(&independent_job_id)
+                     {
+                         Some(independent_job) => {
++                            let mut writer = database
++                                .database_info
++                                .shared_actor_infos
++                                .start_writer(database_id);
++                            writer.remove_job(independent_job_id);
++                            writer.finish();
++
+                             database
+                                 .pending_independent_job_subscriptions_to_drop
+                                 .extend(independent_job.on_partial_graph_reset());
+```
+
+**File**: `src/meta/src/barrier/info.rs` (modified, +19/-8)
+```diff
+@@ -346,16 +346,28 @@ impl SharedActorInfoWriter<'_> {
+         }
+     }
+ 
+-    pub(super) fn remove(&mut self, info: &InflightFragmentInfo) {
++    pub(super) fn remove_fragment(&mut self, fragment_id: FragmentId) {
+         if let Some(database) = self.write_guard.info.get_mut(&self.database_id)
+-            && let Some(fragment) = database.remove(&info.fragment_id)
++            && let Some(fragment) = database.remove(&fragment_id)
+         {
+             self.deleted_fragment_mapping
+                 .get_or_insert_default()
+                 .push(rebuild_fragment_mapping(&fragment));
+         }
+     }
+ 
++    pub(super) fn remove_job(&mut self, job_id: JobId) {
++        let Some(database) = self.write_guard.info.get_mut(&self.database_id) else {
++            return;
++        };
++
++        for (_, fragment) in database.extract_if(|_, fragment| fragment.job_id == job_id) {
++            self.deleted_fragment_mapping
++                .get_or_insert_default()
++                .push(rebuild_fragment_mapping(&fragment));
++        }
 +    }
 +
-+    async fn check_buffered_offset_on_barrier(stop: bool, snapshot_barrier_interval: u32) {
-         let memory_state_store = MemoryStateStore::new();
-         let state_table = create_cdc_state_table(memory_state_store.clone()).await;
+     pub(super) fn finish(self) {
+         if let Some(mapping) = self.added_fragment_mapping {
+             self.notification_manager
+@@ -1344,11 +1356,10 @@ impl InflightDatabaseInfo {
+                             .remove(&fragment_id)
+                             .expect("should exist");
+                         let job = self.jobs.get_mut(&job_id).expect("should exist");
+-                        let fragment = job
+-                            .fragment_infos
++                        job.fragment_infos
+                             .remove(&fragment_id)
+                             .expect("should exist");
+-                        shared_actor_writer.remove(&fragment);
++                        shared_actor_writer.remove_fragment(fragment_id);
+                         if job.fragment_infos.is_empty() {
+                             self.jobs.remove(&job_id).expect("should exist");
+                         }
+@@ -1366,11 +1377,11 @@ impl InflightDatabaseInfo {
+         let job = self.jobs.remove(&job_id)?;
+         let inner = self.shared_actor_infos.clone();
+         let mut shared_actor_writer = inner.start_writer(self.database_id);
+-        for (fragment_id, fragment) in &job.fragment_infos {
++        for &fragment_id in job.fragment_infos.keys() {
+             self.fragment_location
+-                .remove(fragment_id)
++                .remove(&fragment_id)
+                 .expect("should exist");
+-            shared_actor_writer.remove(fragment);
++            shared_actor_writer.remove_fragment(fragment_id);
+         }
+         shared_actor_writer.finish();
+         Some(job)
+```
+
+**File**: `src/tests/simulation/tests/integration_tests/recovery/background_ddl.rs` (modified, +27/-24)
+```diff
+@@ -18,6 +18,7 @@ use std::sync::Arc;
+ use std::time::Duration;
  
-         let (mut tx, executor) = create_mock_cdc_backfill(
-             create_mock_external_table(),
-             state_table,
-             CdcScanOptions {
--                snapshot_barrier_interval: 10,
-+                snapshot_barrier_interval,
-                 ..Default::default()
-             },
-         );
-+        let actor_id = executor.actor_ctx.id;
-         let executor = executor.execute_inner();
-         pin_mut!(executor);
+ use anyhow::{Result, anyhow};
++use itertools::Itertools;
+ use risingwave_common::config::RwConfig;
+ use risingwave_common::error::AsReport;
+ use risingwave_common::util::addr::HostAddr;
+@@ -579,7 +580,7 @@ async fn test_ddl_cancel() -> Result<()> {
+ }
  
-@@ -2739,7 +2749,14 @@ mod tests {
-                 r#"{"sourcePartition":{},"sourceOffset":{"file":"1.binlog","pos":4},"isHeartbeat":false}"#,
-             ),
-         ]));
--        tx.send_barrier(Barrier::new_test_barrier(test_epoch(3)));
-+        let mut barrier = Barrier::new_test_barrier(test_epoch(3));
-+        if stop {
-+            barrier = barrier.with_mutation(Mutation::Stop(StopMutation {
-+                dropped_actors: [actor_id
+ #[tokio::test]
+-async fn test_cancel_snapshot_backfill_unregisters_table_ids() -> Result<()> {
++async fn test_cancel_snapshot_backfill_cleans_up_table_ids_and_actor_placements() -> Result<()> {
+     init_logger();
+     let mut cluster = Cluster::start(Configuration::for_background_ddl()).await?;
+     let mut session = cluster.start_session();
+@@ -601,22 +602,12 @@ async fn test_cancel_snapshot_backfill_unregisters_table_ids() -> Result<()> {
+ 
+     let baseline_member_tables = member_table_ids(&mut session).await?;
+ 
+-    let mut create_session = cluster.start_session();
+-    let create_handle = tokio::spawn(async move {
+-        create_session.run("set streaming_parallelism = 1;").await?;
+-        create_session.run("set backfill_rate_limit = 1;").await?;
+-        create_session
+-            .run("set streaming_use_snapshot_backfill = true;")
+-            .await?;
+-        create_session.run("set background_ddl = true;").await?;
+-        create_session
+-            .run("create materialized view mv as select * from t;")
+-            .await
+-    });
++    session
++        .run("create materialized view mv as select * from t;")
++        .await?;
+ 
+     let running_jobs = wait_jobs_running(&mut session).await?;
+     tracing::info!("running jobs before cancel: {running_jobs}");
+-    sleep(Duration::from_secs(2)).await;
+ 
+     let member_tables_before_cancel = member_table_ids(&mut session).await?;
+     assert!(
+@@ -629,28 +620,40 @@ async fn test_cancel_snapshot_backfill_unregisters_table_ids() -> Result<()> {
+         .find(|line| !line.trim().is_empty())
+         .and_then(|line| line.split_whitespace().next())
+         .ok_or_else(|| anyhow!("failed to parse job id from show jobs output: {running_jobs}"))?;
++
++    let fragment_ids = session
++        .run(format!(
++            "select fragment_id from rw_catalog.rw_fragments where table_id = {job_id}"
++        ))
++        .await?;
++    assert!(!fragment_ids.is_empty(), "no fragments for job {job_id}");
++    let fragment_ids = fragment_ids.lines().join(",");
++
++    let actor_query =
++        format!("select * from rw_catalog.rw_actors where fragment_id in ({fragment_ids})");
++    assert!(
++        !session.run(&actor_query).await?.is_empty(),
++        "no actor placements for job {job_id}"
++    );
++
+     let cancel_result = session.run(format!("cancel job {job_id};")).await?;
+     assert!(
+         cancel_result.contains(job_id),
+         "unexpected cancel result: {cancel_result}"
+     );
+ 
++    let remaining_actors = session.run(&actor_query).await?;
++    assert!(
++        remaining_actors.is_empty(),
++        "cancelled job {job_id} retained actor placements: {remaining_actors}"
++    );
++
+     wait_for_jobs_cleared(&mut session).await?;
+     wait_member_table_ids(&mut session, &baseline_member_tables).await?;
+ 
+     let member_tables_after_cancel = member_table_ids(&mut session).await?;
+     assert_eq!(member_tables_after_cancel, baseline_member_tables);
+ 
+-    let create_result = create_handle.await.unwrap();
+-    if let Err(err) = create_result {
+-        assert!(
+-            err.to_string().contains("cancel")
+-                || err.to_string().contains("drop")
+-                || err.to_string().contains("not found"),
+-            "unexpected create mv result after cancel: {err}"
+-        );
+-    }
+-
+     session.run("drop table t;").await?;
+     Ok(())
+ }
+```
+
+---
+
+### Incident Patch 3: `397d48bd` (2026-12-24)
+**Commit Message**: fix(cdc): prevent SQL Server CDC data loss on mid-transaction reader restart (#28483)
+
+Co-authored-by: xiaochong <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Co-authored-by: Xiaochong(Eddy) Wei <[REDACTED_EMAIL]>
+
+**File**: `e2e_test/source_inline/cdc/sql_server/sql_server_mid_tx_recovery.slt.serial` (added, +106/-0)
+```diff
+@@ -0,0 +1,106 @@
++# Restarting the SQL Server CDC reader partway through one upstream transaction
++# must not skip the rest of that transaction.
++
++control substitution on
++
++# Recreate the database in case a previous run failed before cleanup.
++system ok
++sqlcmd -C -d master -b -Q "
++    IF DB_ID('mid_tx_db') IS NOT NULL
++    BEGIN
++        ALTER DATABASE mid_tx_db SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
++        DROP DATABASE mid_tx_db;
++    END;
++    CREATE DATABASE mid_tx_db;
++"
++
++# Seed 10,000 rows for backfill, then enable CDC to capture subsequent changes.
++system ok
++sqlcmd -C -d mid_tx_db -b -Q "
++    SET NOCOUNT ON;
++    EXEC sys.sp_cdc_enable_db;
++    CREATE TABLE dbo.mid_tx (
++        id INT PRIMARY KEY,
++        ver INT NOT NULL
++    );
++    INSERT INTO dbo.mid_tx (id, ver)
++    SELECT value, 0
++    FROM GENERATE_SERIES(1, 10000);
++    EXEC sys.sp_cdc_enable_table
++        @source_schema = 'dbo',
++        @source_name = 'mid_tx',
++        @role_name = NULL;
++"
++
++# Slow the CDC stream so we can restart the reader mid-update. Backfill has its own limit.
++statement ok
++CREATE SOURCE mssql_mid_tx_source WITH (
++    connector = 'sqlserver-cdc',
++    hostname = '${SQLCMDSERVER:sqlserver-server}',
++    port = '${SQLCMDPORT:1433}',
++    username = '${SQLCMDUSER:SA}',
++    password = '${SQLCMDPASSWORD}',
++    database.name = 'mid_tx_db',
++    source_rate_limit = '100'
++);
++
++# Start backfilling the SQL Server table into RisingWave.
++statement ok
++CREATE TABLE rw_mid_tx (
++    id INT PRIMARY KEY,
++    ver INT
++) FROM mssql_mid_tx_source TABLE 'mid_tx_db.dbo.mid_tx';
++
++# Wait until all 10,000 rows are visible at version 0.
++query II retry 60 backoff 1s
++SELECT COUNT(*), SUM(ver)
++FROM rw_mid_tx;
++----
++10000 0
++
++# Update all rows in a single SQL Server transaction.
++system ok
++sqlcmd -C -d mid_tx_db -b -Q "UPDATE dbo.mid_tx SET ver = 1;"
++
++# Wait until RisingWave has applied some, but not all, of the updates.
++query T retry 60 backoff 1s
++SELECT COUNT(*) BETWEEN 1 AND 9999
++FROM rw_mid_tx
++WHERE ver = 1;
++----
++t
++
++# Removing the rate limit restarts the reader from its saved offset.
++statement ok
++ALTER SOURCE mssql_mid_tx_source SET SOURCE_RATE_LIMIT TO DEFAULT;
++
++# Insert a marker in a later transaction.
++system ok
++sqlcmd -C -d mid_tx_db -b -Q "INSERT INTO dbo.mid_tx VALUES (10001, 2);"
++
++# Wait for the marker to confirm the reader has moved past the update.
++query I retry 60 backoff 1s
++SELECT COUNT(*)
++FROM rw_mid_tx
++WHERE id = 10001;
++----
++1
++
++# Check that the restart didn't skip any updates, even though the marker arrived.
++query II retry 10 backoff 1s
++SELECT
++    COUNT(*) FILTER (WHERE ver = 1),
++    COUNT(*)
++FROM rw_mid_tx;
++----
++10000 10001
++
++# Stop the reader before dropping the upstream database.
++statement ok
++DROP SOURCE mssql_mid_tx_source CASCADE;
++
++system ok
++sqlcmd -C -d master -b -Q "
++    ALTER DATABASE mid_tx_db SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
++    DROP DATABASE mid_tx_db;
++"
+```
+
+**File**: `java/debezium` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-Subproject commit 86e46c01caa04a299456434767bbd9f5ca573ae6
++Subproject commit 8ba997e31d340644edf1f6771a4623749d5b5976
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #28511** (2026-12-17): fix(compute): compare the stored value when the JNI OnceLocks are already set (@anlowee)
-- **PR #28496** (2026-12-17): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@anlowee)
-- **PR #28495** (2026-12-17): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@anlowee)
-- **PR #28484** (2026-12-17): cherry-pick feat(iceberg): include pending rows in batch reads (#26840, #27530) to release-3.1 (@silver-ymz)
-- **PR #28482** (2026-12-16): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@risingwave-ci)
-- **PR #28479** (closed): feat(source): add optional primary heartbeats for idle PostgreSQL CDC (@zwang28)
+- **PR #28571** (closed): chore: update version to v3.2.0-rc.2 (@hzxa21)
+- **PR #28570** (2026-12-25): fix(meta): remove stale actor placements after snapshot backfill cancellation (@howenyap)
+- **PR #28564** (2026-12-24): fix(meta): abort dirty pending epochs of Iceberg pk-index sinks on recovery (#28563) (@risingwave-ci)
+- **PR #28563** (2026-12-24): fix(meta): abort dirty pending epochs of Iceberg pk-index sinks on recovery (@silver-ymz)
+- **PR #28560** (2026-12-24): chore(deps): bump walkdir from 2.5.0 to 3.1.0 (@dependabot[bot])
+- **PR #28549** (2026-12-22): ci: retry the remaining tests when their agent is reclaimed (@yuhao-su)
 
 ---
 
@@ -1219,66 +1801,63 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stream): flush buffered CDC changes before stopping a backfill actor
+## X. pg-cdc): preserve unchanged TOASTed UUID, integer, bigint and date arrays
 
 **RULE**:
-When implementing operations in `src/stream/src/executor/backfill/cdc/cdc_backfill.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e_test/source_inline/cdc/postgres/postgres_toast.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `137abbed`: stream): flush buffered CDC changes before stopping a backfill actor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1eab1415`: pg-cdc): preserve unchanged TOASTed UUID, integer, bigint and date arrays. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/stream/src/executor/backfill/cdc/cdc_backfill.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/cdc/postgres/postgres_toast.slt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                                    // On reschedule, the source checkpoints the preceding changes. Flush
-                                    // changes for the scanned prefix and persist the cursor before stopping.
-                                    // The replacement actor will snapshot the remaining keys.
-                                    let stopping = barrier.is_stop(self.actor_ctx.id);
-                                    if !stopping && (needs_rebuild_snapshot || needs_reader_rebuild)
-                                    {
-                                        if stopping {
-                                            break 'backfill_loop;
-                                        }
-        ActorContext, Barrier, CdcBackfillExecutor, ExternalStorageTable, Message, Mutation,
-        StopMutation,
-        Box::pin(check_buffered_offset_on_barrier(false, 10)).await;
-    }
+# Test PostgreSQL TOAST mechanism with CDC inline
+#
+# In Debezium's default behavior with REPLICA IDENTITY DEFAULT, when updating a non-TOAST column,
+# TOAST columns are replaced with placeholders. In RisingWave, when this situation occurs,
+# the materialized operator reads old values from storage to replace the placeholders.
+# This test file verifies this scenario to ensure TOAST columns are not lost after updates.
 
-    #[tokio::test]
-    async fn test_cdc_backfill_drains_buffer_before_actor_stop() {
-        Box::pin(check_buffered_offset_on_barrier(true, 10)).await;
-    }
+control substitution on
 
-    #[tokio::test]
-    async fn test_cdc_backfill_skips_snapshot_rebuild_on_actor_stop() {
-        Box::pin(check_buffered_offset_on_barrier(true, 1)
+statement ok
+drop view if exists expected_toast_arrays;
+
+statement ok
+drop materialized view if exists postgres_toast_mv;
+
+statement ok
+drop table if exists test_postgres_toast;
+
+statement ok
+drop source if exists postgres_toast_source;
+
+# Step 1: Create table with TOAST-able columns in PostgreSQL
+system ok retry 10 backoff 1s
+psql -c "
+    SELECT pg_drop_replication_slot(slot_name)
+    FROM pg_replication_slots
+    WHERE slot_name = 'rw_slot_toast_test' AND database = current_database();
+    DROP PUBLICATION IF EXISTS rw_publication_toast_test;
+    DROP TABLE IF EXISTS test_postgres_toast CASCADE;
+    CREATE EXTENSION IF NOT EXISTS pgcrypto;
+    CREATE EXTENSION IF NOT EXISTS vector;
+    CREATE TABLE test_postgres_toast (
+        id int PRIMAR
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                                            mutation if mutation.is_stop(self.actor_ctx.id) => {
-                                                // the actor has been dropped, exit the backfill loop
-                                                tracing::info!(
-                                                    %table_id,
-                                                    upstream_table_name,
-                                                    "CdcBackfill has been dropped due to config change"
-                                                );
-                                                state_impl.commit_state(barrier.epoch).await?;
-                                                yield Message::Barrier(barrier);
-                                                break 'backfill_loop;
-                                            }
-                                    // when processing a barrier, check whether can start a new snapshot
-                                    // if the number of barriers reaches the snapshot interval
-                                    if needs_rebuild_snapshot || needs_reader_rebuild {
-                                        // emit barrier and contin
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `137abbed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1eab1415` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

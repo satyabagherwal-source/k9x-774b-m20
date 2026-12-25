@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T17:19:16.698Z",
+  "last_updated": "2026-12-25T17:36:33.592Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "078d9954f972b1d72089cba5276552fadcaadbc6975fcf01b7b5646a3bf1d4eb",
-      "verified_at": "2026-12-25T15:58:51.596Z",
+      "content_hash": "65773ad463099931854388e4d38f2f62b913287cea056a43153390ab9aa64038",
+      "verified_at": "2026-12-25T17:36:33.591Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T15:58:51.596Z"
+      "last_updated": "2026-12-25T17:36:33.591Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "6b4555eb5c6b0859061ce73da6df9feb765009c7ec382018fe08bcab5241469a",
-      "verified_at": "2026-12-24T05:29:14.148Z",
+      "content_hash": "752eabc264e269a343c7ed3987ca24749ec3733ad426f89333ac2b85c2b44c8e",
+      "verified_at": "2026-12-25T17:36:31.460Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T05:29:14.148Z"
+      "last_updated": "2026-12-25T17:36:31.460Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",

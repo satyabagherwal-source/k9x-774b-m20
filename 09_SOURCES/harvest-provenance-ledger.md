@@ -21887,3 +21887,5 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `164ab645` | Multi-dimensional audit evidence | 2026-12-25T17:19:01.943Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `d6003e19` | Multi-dimensional audit evidence | 2026-12-25T17:19:13.939Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `3d863757` | Multi-dimensional audit evidence | 2026-12-25T17:19:16.685Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `1eab1415` | Multi-dimensional audit evidence | 2026-12-25T17:36:31.451Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8205b3c6` | Multi-dimensional audit evidence | 2026-12-25T17:36:33.582Z |

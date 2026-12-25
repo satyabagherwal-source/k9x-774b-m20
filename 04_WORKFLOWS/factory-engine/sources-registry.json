@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T17:19:21.073Z",
-    "lastVerified": "2026-12-25T17:19:21.073Z",
+    "lastChecked": "2026-12-25T17:36:38.043Z",
+    "lastVerified": "2026-12-25T17:36:38.043Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -275,9 +275,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-25T06:37:40.309Z",
+    "lastChecked": "2026-12-25T17:36:22.024Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-25T06:37:40.309Z"
+    "lastVerified": "2026-12-25T17:36:22.024Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -291,14 +291,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T15:58:50.083Z",
-    "lastVerified": "2026-12-25T15:58:50.083Z",
+    "lastChecked": "2026-12-25T17:36:31.558Z",
+    "lastVerified": "2026-12-25T17:36:31.558Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "078d9954f972b1d72089cba5276552fadcaadbc6975fcf01b7b5646a3bf1d4eb",
+    "contentHash": "65773ad463099931854388e4d38f2f62b913287cea056a43153390ab9aa64038",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -821,12 +821,12 @@
     "lastVerified": "2026-12-25T02:33:55.784Z"
   },
   "ducaale-xh": {
-    "name": "ducaale/xh",
+    "name": "xh",
     "officialUrl": "https://github.com/ducaale/xh",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T18:44:37.668Z",
-    "lastVerified": "2026-12-23T18:44:37.668Z",
+    "lastChecked": "2026-12-25T17:36:12.028Z",
+    "lastVerified": "2026-12-25T17:36:12.028Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ducaale-xh",
@@ -835,7 +835,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f852dcfd"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
     "name": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -3714,14 +3715,14 @@
     "officialUrl": "https://github.com/risingwavelabs/risingwave",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T05:29:12.612Z",
-    "lastVerified": "2026-12-24T05:29:12.612Z",
+    "lastChecked": "2026-12-25T17:36:29.388Z",
+    "lastVerified": "2026-12-25T17:36:29.388Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "6b4555eb5c6b0859061ce73da6df9feb765009c7ec382018fe08bcab5241469a",
+    "contentHash": "752eabc264e269a343c7ed3987ca24749ec3733ad426f89333ac2b85c2b44c8e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4235,9 +4236,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-24T08:01:02.542Z",
+    "lastChecked": "2026-12-25T17:36:19.524Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-24T08:01:02.542Z"
+    "lastVerified": "2026-12-25T17:36:19.524Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -9346,5 +9347,19 @@
     "lastChecked": "2026-12-25T17:18:57.853Z",
     "revisionIdentifier": "6157c77e",
     "lastVerified": "2026-12-25T17:18:57.853Z"
+  },
+  "kaiopiola-seocheck": {
+    "name": "SEOCheck",
+    "officialUrl": "https://github.com/kaiopiola/SEOCheck",
+    "lastChecked": "2026-12-25T17:36:14.528Z",
+    "revisionIdentifier": "a1e13f715f",
+    "lastVerified": "2026-12-25T17:36:14.528Z"
+  },
+  "kudoleh-ios-clean-architecture-mvvm": {
+    "name": "iOS-Clean-Architecture-MVVM",
+    "officialUrl": "https://github.com/kudoleh/iOS-Clean-Architecture-MVVM",
+    "lastChecked": "2026-12-25T17:36:17.004Z",
+    "revisionIdentifier": "a68da3e3",
+    "lastVerified": "2026-12-25T17:36:17.004Z"
   }
 }

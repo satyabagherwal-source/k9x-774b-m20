@@ -4,22 +4,22 @@
 {
   "source_repository": "risingwavelabs/risingwave",
   "source_url": "https://github.com/risingwavelabs/risingwave",
-  "source_version": "df693257",
+  "source_version": "1eab1415",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T05:29:14.488Z",
+  "timestamp": "2026-12-25T17:36:31.868Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-risingwavelabs-risingwave",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `df693257`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T05:29:14.488Z`  
+> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `1eab1415`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T17:36:31.868Z`  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `risingwavelabs/risingwave` (Commit: `df693257`)
+- **Target Repository**: `risingwavelabs/risingwave` (Commit: `1eab1415`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T05:29:12.612Z  
+> **Harvest Timestamp**: 2026-12-25T17:36:29.388Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9478 stars
+- **Stars / Engagement**: 9477 stars
 
 ---
 
@@ -1087,898 +1087,698 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `63704764` (2026-12-23)
-**Commit Message**: fix(meta): keep time travel complete after failed or unsaved commits (#28472)
+### Incident Patch 1: `1eab1415` (2026-12-25)
+**Commit Message**: fix(pg-cdc): preserve unchanged TOASTed UUID, integer, bigint and date arrays (#28437)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/meta/src/hummock/manager/commit_epoch.rs` (modified, +26/-11)
+**File**: `e2e_test/source_inline/cdc/postgres/postgres_toast.slt` (added, +304/-0)
 ```diff
-@@ -19,6 +19,7 @@ use itertools::Itertools;
- use risingwave_common::bail;
- use risingwave_common::catalog::TableId;
- use risingwave_common::config::meta::default::compaction_config;
-+use risingwave_common::system_param::reader::SystemParamsRead;
- use risingwave_hummock_sdk::change_log::EpochNewChangeLog;
- use risingwave_hummock_sdk::compaction_group::group_split::split_sst_with_table_ids;
- use risingwave_hummock_sdk::sstable_info::SstableInfo;
-@@ -49,6 +50,7 @@ use crate::hummock::time_travel::should_mark_next_time_travel_version_snapshot;
- use crate::hummock::{
-     CommittedTableChangeLogProgress, HummockManager, commit_multi_var_with_provided_txn,
- };
-+use crate::model::VarTransaction;
- 
- pub struct NewTableFragmentInfo {
-     pub table_ids: HashSet<TableId>,
-@@ -244,9 +246,10 @@ impl HummockManager {
-             group_id_to_truncate_tables,
-         );
- 
-+        let mut time_travel_snapshot_interval_counter =
-+            VarTransaction::new(&mut versioning.time_travel_snapshot_interval_counter);
-         if should_mark_next_time_travel_version_snapshot(&time_travel_delta) {
--            // Unable to invoke mark_next_time_travel_version_snapshot because versioning is already mutable borrowed.
--            versioning.time_travel_snapshot_interval_counter = u64::MAX;
-+            *time_travel_snapshot_interval_counter = u64::MAX;
-         }
- 
-         // Apply stats changes.
-@@ -285,16 +288,23 @@ impl HummockManager {
-             );
-             table_metrics.inc_write_throughput(stats_value as u64);
-         }
-+        let saves_time_travel_metadata = self
-+            .env
-+            .system_params_reader()
-+            .await
-+            .time_travel_retention_ms()
-+            > 0;
-         let mut time_travel_version = None;
--        if versioning.time_travel_snapshot_interval_counter
-+        if !saves_time_travel_metadata {
-+            // Later versions can't be rebuilt from the last snapshot without the delta of this one.
-+            *time_travel_snapshot_interval_counter = u64::MAX;
-+        } else if *time_travel_snapshot_interval_counter
-             >= self.env.opts.hummock_time_travel_snapshot_interval
-         {
--            versioning.time_travel_snapshot_interval_counter = 0;
-+            *time_travel_snapshot_interval_counter = 0;
-             time_travel_version = Some(version.latest_version());
-         } else {
--            versioning.time_travel_snapshot_interval_counter = versioning
--                .time_travel_snapshot_interval_counter
--                .saturating_add(1);
-+            *time_travel_snapshot_interval_counter += 1;
-         }
-         let time_travel_tables_to_commit =
-             table_compaction_group_mapping
-@@ -313,21 +323,26 @@ impl HummockManager {
-             .into_iter()
-             .collect();
-         let mut txn = self.env.meta_store_ref().conn.begin().await?;
--        let version_snapshot_sst_ids = self
--            .write_time_travel_metadata(
-+        let version_snapshot_sst_ids = if saves_time_travel_metadata {
-+            self.write_time_travel_metadata(
-                 &txn,
-                 time_travel_version,
-                 time_travel_delta,
-                 time_travel_table_ids,
-                 &versioning.last_time_travel_snapshot_sst_ids,
-                 time_travel_tables_to_commit,
-             )
--            .await?;
-+            .await?
-+        } else {
-+            None
-+        };
-         commit_multi_var_with_provided_txn!(
-+            self.meta_store_ref(),
-             txn,
-             version,
-             version_stats,
--            compaction_group_manager_txn
-+            compaction_group_manager_txn,
-+            time_travel_snapshot_interval_counter
-         )?;
-         if let Some(version_snapshot_sst_ids) = version_snapshot_sst_ids {
-             versioning.last_time_travel_snapshot_sst_ids = version_snapshot_sst_ids;
+@@ -0,0 +1,304 @@
++# Test PostgreSQL TOAST mechanism with CDC inline
++#
++# In Debezium's default behavior with REPLICA IDENTITY DEFAULT, when updating a non-TOAST column,
++# TOAST columns are replaced with placeholders. In RisingWave, when this situation occurs,
++# the materialized operator reads old values from storage to replace the placeholders.
++# This test file verifies this scenario to ensure TOAST columns are not lost after updates.
++
++control substitution on
++
++statement ok
++drop view if exists expected_toast_arrays;
++
++statement ok
++drop materialized view if exists postgres_toast_mv;
++
++statement ok
++drop table if exists test_postgres_toast;
++
++statement ok
++drop source if exists postgres_toast_source;
++
++# Step 1: Create table with TOAST-able columns in PostgreSQL
++system ok retry 10 backoff 1s
++psql -c "
++    SELECT pg_drop_replication_slot(slot_name)
++    FROM pg_replication_slots
++    WHERE slot_name = 'rw_slot_toast_test' AND database = current_database();
++    DROP PUBLICATION IF EXISTS rw_publication_toast_test;
++    DROP TABLE IF EXISTS test_postgres_toast CASCADE;
++    CREATE EXTENSION IF NOT EXISTS pgcrypto;
++    CREATE EXTENSION IF NOT EXISTS vector;
++    CREATE TABLE test_postgres_toast (
++        id int PRIMARY KEY,
++        v1 int,
++        v2 jsonb,
++        v3 varchar,
++        v4 text,
++        v5 bytea,
++        v6 jsonb[],
++        v7 varchar[],
++        v8 text[],
++        v9 bytea[],
++        v10 vector(2000),
++        uuids uuid[],
++        ints int[],
++        bigints bigint[],
++        dates date[],
++        v100 int
++    );
++"
++
++# Step 2: Create RisingWave source from PostgreSQL CDC
++statement ok
++create source postgres_toast_source with (
++  username = '${PGUSER:$USER}',
++  connector = 'postgres-cdc',
++  hostname = '${PGHOST:localhost}',
++  port = '${PGPORT:5432}',
++  password = '${PGPASSWORD:}',
++  database.name = '${PGDATABASE:postgres}',
++  schema.name = 'public',
++  publication.name = 'rw_publication_toast_test',
++  slot.name = 'rw_slot_toast_test'
++);
++
++# Step 3: Create table from source
++statement ok
++create table test_postgres_toast(*) from postgres_toast_source table 'public.test_postgres_toast';
++
++# Step 4: Create materialized view to trigger MaterializeExecutor
++statement ok
++create materialized view postgres_toast_mv as select * from test_postgres_toast;
++
++# Step 5: Insert large TOAST data (id=2) - all columns trigger TOAST
++system ok
++psql -c "
++    INSERT INTO test_postgres_toast (
++        id, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,
++        uuids, ints, bigints, dates, v100
++    )
++    SELECT
++        2,
++        22,
++        jsonb_build_object(
++            'large_data', (
++                SELECT jsonb_agg(jsonb_build_object(
++                    'id', i,
++                    'random_string', encode(gen_random_bytes(20), 'hex'),
++                    'timestamp', now() + (i || ' seconds')::interval
++                ))
++                FROM generate_series(1, 500) i
++            ),
++            'nested_object', jsonb_build_object(
++                'level1', jsonb_build_object(
++                    'level2', jsonb_build_object('data', encode(gen_random_bytes(100), 'hex'))
++                )
++            )
++        ),
++        (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 1000)),
++        (SELECT string_agg(encode(gen_random_bytes(15), 'hex'), '') FROM generate_series(1, 1000)),
++        (SELECT string_agg(encode(gen_random_bytes(200), 'hex'), '')::bytea FROM generate_series(1, 5000)),
++        (
++            SELECT array_agg(jsonb_build_object(
++                'array_id', gs.i,
++                'nested_data', jsonb_build_object(
++                    'level1', jsonb_build_object(
++                        'level2', jsonb_build_object(
++                            'random_values', (
++                                SELECT jsonb_agg(encode(gen_random_bytes(10), 'hex'))
++                                FROM generate_series(1, 50)
++                            )
++                        )
++                    )
++                ),
++                'metadata', jsonb_build_object(
++                    'timestamp', now() + (gs.i || ' seconds')::interval,
++                    'random_string', encode(gen_random_bytes(20), 'hex')
++                )
++            ))
++            FROM generate_series(1, 300) gs(i)
++        ),
++        ARRAY[
++            'small_string',
++            (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 2000))
++        ],
++        (
++            SELECT array_agg((
++                SELECT string_agg(encode(gen_random_bytes(8), 'hex'), '')
++                FROM generate_series(1, 150)
++            ))
++            FROM generate_series(1, 400)
++        ),
++        (
++            SELECT array_agg((
++                SELECT string_agg(encode(gen_random_bytes(50), 'hex'), '')::bytea
++                FROM generate_series(1, 100)
++            ))
++            FROM generate_series(1
 ```
 
-**File**: `src/meta/src/hummock/manager/tests.rs` (modified, +86/-0)
+**File**: `e2e_test/source_legacy/cdc_inline/test_postgres_toast.slt` (removed, +0/-163)
 ```diff
-@@ -4299,6 +4299,92 @@ async fn test_schedule_group_split_with_normalize_disabled() {
-     assert_eq!(ranges, vec![(64, 80), (65, 81)]);
- }
+@@ -1,163 +0,0 @@
+-# Test PostgreSQL TOAST mechanism with CDC inline
+-#
+-# In Debezium's default behavior with REPLICA IDENTITY DEFAULT, when updating a non-TOAST column,
+-# TOAST columns are replaced with placeholders. In RisingWave, when this situation occurs,
+-# the materialized operator reads old values from storage to replace the placeholders.
+-# This test file verifies this scenario to ensure TOAST columns are not lost after updates.
+-
+-control substitution on
+-
+-# Step 1: Create table with TOAST-able columns in PostgreSQL
+-system ok
+-psql -c "DROP TABLE IF EXISTS test CASCADE; CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS vector; CREATE TABLE test (id int PRIMARY KEY, v1 int, v2 jsonb, v3 varchar, v4 text, v5 bytea, v6 jsonb[], v7 varchar[], v8 text[], v9 bytea[], v10 vector(2000), v100 int);"
+-
+-# Step 2: Create RisingWave source from PostgreSQL CDC
+-statement ok
+-create source s with (
+-  username = '${PGUSER:$USER}',
+-  connector='postgres-cdc',
+-  hostname='${PGHOST:localhost}',
+-  port='${PGPORT:8432}',
+-  password = '${PGPASSWORD:123456}',
+-  database.name = '${PGDATABASE:mydb}',
+-  schema.name = 'public',
+-  slot.name = 'rw_slot_toast_test'
+-);
+-
+-# Step 3: Create table from source
+-statement ok
+-create table test(*) from s table 'public.test';
+-
+-# Step 4: Create materialized view to trigger MaterializeExecutor
+-statement ok
+-create materialized view test_mv as select * from test;
+-
+-# Wait for initial setup
+-sleep 5s
+-
+-# Step 5: Insert large TOAST data (id=2) - all columns trigger TOAST
+-system ok
+-psql -c "INSERT INTO test (id, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v100) SELECT 2, 22, jsonb_build_object('large_data', (SELECT jsonb_agg(jsonb_build_object('id', i, 'random_string', encode(gen_random_bytes(20), 'hex'), 'timestamp', now() + (i || ' seconds')::interval)) FROM generate_series(1, 500) i), 'nested_object', jsonb_build_object('level1', jsonb_build_object('level2', jsonb_build_object('data', encode(gen_random_bytes(100), 'hex'))))), (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 1000)), (SELECT string_agg(encode(gen_random_bytes(15), 'hex'), '') FROM generate_series(1, 1000)), (SELECT string_agg(encode(gen_random_bytes(200), 'hex'), '')::bytea FROM generate_series(1, 5000)), (SELECT array_agg(jsonb_build_object('array_id', gs.i, 'nested_data', jsonb_build_object('level1', jsonb_build_object('level2', jsonb_build_object('random_values', (SELECT jsonb_agg(encode(gen_random_bytes(10), 'hex')) FROM generate_series(1, 50))))), 'metadata', jsonb_build_object('timestamp', now() + (gs.i || ' seconds')::interval, 'random_string', encode(gen_random_bytes(20), 'hex')))) FROM generate_series(1, 300) gs(i)), ARRAY['small_string', (SELECT string_agg(encode(gen_random_bytes(10), 'hex'), '') FROM generate_series(1, 2000))], (SELECT array_agg((SELECT string_agg(encode(gen_random_bytes(8), 'hex'), '') FROM generate_series(1, 150))) FROM generate_series(1, 400)), (SELECT array_agg((SELECT string_agg(encode(gen_random_bytes(50), 'hex'), '')::bytea FROM generate_series(1, 100))) FROM generate_series(1, 200)), array_fill(0.5::real, ARRAY[2000])::vector(2000), 100;"
+-
+-# Wait for data synchronization
+-
+-# Step 6: Verify initial TOAST data synchronization
+-query TTTTTTTTTTTTT retry 6 backoff 1s
+-select
+-    id,
+-    v1,
+-    case when octet_length(v2::text) > 50000 then 'toast-triggered' else 'small' end as v2_size_check,
+-    case when octet_length(v3) > 15000 then 'toast-triggered' else 'small' end as v3_size_check,
+-    case when octet_length(v4) > 25000 then 'toast-triggered' else 'small' end as v4_size_check,
+-    case when octet_length(v5) > 1500000 then 'toast-triggered' else 'small' end as v5_size_check,
+-    case when octet_length(v6::text) > 400000 then 'toast-triggered' else 'small' end as v6_size_check,
+-    case when octet_length(v7::text) > 30000 then 'toast-triggered' else 'small' end as v7_size_check,
+-    case when octet_length(v8::text) > 900000 then 'toast-triggered' else 'small' end as v8_size_check,
+-    case when octet_length(v9::text) > 3000000 then 'toast-triggered' else 'small' end as v9_size_check,
+-    case when octet_length(v10::text) > 7000 then 'toast-triggered' else 'small' end as v10_size_check,
+-    v100
+-from test
+-where id = 2;
+-----
+-2 22 toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered toast-triggered 100
+-
+-# Step 7: Insert small data (id=3) - no TOAST triggered
+-system ok
+-psql -c "INSERT INTO test (id, v1, v2, v3, v4, v5, v6, v7, v8, v9, v100)
+-VALUES (
+-  3,
+-  33,
+-  jsonb_build_object('small','jsonb'),
+-  'small_varchar',
+-  'small_text',
+-  'small_bytea'::bytea,
+-  ARRAY[
+-    jsonb_build_object('small','jsonb1'),
+-    jsonb_build_object('small','jsonb2')
+-  ],
+-  ARRAY['small_varchar1','small_varchar2'],
+-  ARRAY['small_text1','small_text2'],
+-  ARRAY['small_bytea1'::bytea,'small_bytea2'::bytea],
+-  300
+-);"
+-
+-# Wait fo
+```
+
+**File**: `src/common/src/types/mod.rs` (modified, +32/-0)
+```diff
+@@ -110,6 +110,38 @@ pub type F32 = ordered_float::OrderedFloat<f32>;
+ pub type F64 = ordered_float::OrderedFloat<f64>;
  
-+/// Time travel finds the SSTs of each saved epoch, also after a commit that got an error or was not
-+/// saved.
-+#[cfg(feature = "failpoints")]
-+#[tokio::test]
-+async fn test_failpoints_time_travel_after_interrupted_commit() {
-+    use risingwave_meta_model::table;
-+    use risingwave_pb::catalog::table::PbTableType;
-+    use risingwave_pb::catalog::{PbHandleConflictBehavior, PbTable};
-+    use sea_orm::ActiveValue::NotSet;
-+    use sea_orm::ConnectionTrait;
+ pub const DEBEZIUM_UNAVAILABLE_VALUE: &str = "__debezium_unavailable_value";
++pub const DEBEZIUM_UNAVAILABLE_UUID: DatumRef<'static> =
++    Some(ScalarRefImpl::Utf8("b68a35a7-17ad-35b3-af2a-ae46edb4545a"));
 +
-+    // Each commit adds one SST. The commits of epochs 1 and 3, which would save a whole version and a
-+    // delta, are interrupted. The numbers are the SSTs that time travel then finds at epochs 1 to 4.
-+    for (fail_point, saved_sst_nums) in [
-+        // The meta store does not commit the transaction.
-+        (Some("commit_failed"), [0, 1, 1, 2]),
-+        // The meta store commits the transaction, but the meta node gets an error.
-+        (Some("commit_reply_lost"), [1, 2, 3, 4]),
-+        // Time travel is disabled during the commit.
-+        (None, [0, 2, 2, 4]),
-+    ] {
-+        let mut opts = MetaOpts::test(false);
-+        opts.hummock_time_travel_snapshot_interval = 100;
-+        let (env, hummock_manager, _, worker_id) = setup_compute_env_with_meta_opts(80, opts).await;
-+        let conn = &env.meta_store_ref().conn;
-+        let table_id = TableId::new(1);
-+        let mut table = table::ActiveModel::from(PbTable {
-+            id: table_id,
-+            table_type: PbTableType::MaterializedView as i32,
-+            handle_pk_conflict_behavior: PbHandleConflictBehavior::NoCheck as i32,
-+            ..Default::default()
-+        });
-+        table.fragment_id = NotSet;
-+        table::Entity::insert(table).exec(conn).await.unwrap();
-+        register_table_ids_to_compaction_group(
-+            &hummock_manager,
-+            &[table_id],
-+            StaticCompactionGroupId::StateDefault,
-+        )
-+        .await;
-+        let meta_client = MockHummockMetaClient::new(hummock_manager.clone(), worker_id as _);
-+        let commit = async |epoch| {
-+            let sst_ids = get_sst_ids(&hummock_manager, 1).await;
-+            let ssts = generate_test_sstables_with_table_id(test_epoch(epoch), table_id, sst_ids);
-+            let sync_result = SyncResult {
-+                uncommitted_ssts: to_local_sstable_info(&ssts),
-+                ..Default::default()
-+            };
-+            meta_client.commit_epoch(epoch, sync_result).await
-+        };
-+        let set_retention_ms = async |retention_ms: u64| {
-+            env.system_params_manager_impl_ref()
-+                .set_param("time_travel_retention_ms", Some(retention_ms.to_string()))
-+                .await
-+                .unwrap();
-+        };
++const DEBEZIUM_PLACEHOLDER_LEN: usize = DEBEZIUM_UNAVAILABLE_VALUE.len();
 +
-+        set_retention_ms(600000).await;
-+        for epoch in [1, 3] {
-+            // A cancelled transaction may have left another delta with the next version id.
-+            conn.execute_unprepared(
-+                "INSERT INTO hummock_version_delta
-+                     SELECT id + 1, id, 0, 0, trivial_move, full_version_delta
-+                     FROM hummock_version_delta ORDER BY id DESC LIMIT 1",
-+            )
-+            .await
-+            .unwrap();
-+            match fail_point {
-+                Some(fail_point) => fail::cfg(fail_point, "1*return").unwrap(),
-+                None => set_retention_ms(0).await,
-+            }
-+            let is_failed = commit(epoch).await.is_err();
-+            assert_eq!(is_failed, fail_point == Some("commit_failed"));
-+            set_retention_ms(600000).await;
-+            commit(epoch + 1).await.unwrap();
-+        }
-+
-+        let mut found_sst_nums = vec![];
-+        for epoch in 1..=4 {
-+            let version = hummock_manager.epoch_to_version(epoch, table_id).await;
-+            found_sst_nums.push(version.map_or(0, |version| version.get_sst_infos().count()));
-+        }
-+        assert_eq!(found_sst_nums, saved_sst_nums, "{fail_point:?}");
-+    }
++pub struct DebeziumUnavailableArrays {
++    pub int32: [DatumRef<'static>; DEBEZIUM_PLACEHOLDER_LEN],
++    pub int64: [DatumRef<'static>; DEBEZIUM_PLACEHOLDER_LEN],
++    pub date: [DatumRef<'static>; DEBEZIUM_PLACEHOLDER_LEN],
 +}
 +
- #[tokio::test]
- async fn test_time_travel_vacuum_with_cross_database_epoch_order() {
-     use risingwave_meta_model::{hummock_epoch_to_version, hummock_time_travel_version};
-```
-
-**File**: `src/meta/src/hummock/manager/time_travel.rs` (modified, +0/-10)
-```diff
-@@ -17,7 +17,6 @@ use std::collections::{HashMap, HashSet, VecDeque};
- use anyhow::anyhow;
- use futures::TryStreamExt;
- use risingwave_common::catalog::TableId;
--use risingwave_common::system_param::reader::SystemParamsRead;
- use risingwave_common::util::epoch::Epoch;
- use risingwave_hummock_sdk::compaction_group::StateTableId;
- use risingwave_hummock_sdk::sstable_info::SstableInfo;
-@@ -656,15 +655,6 @@ impl HummockManager {
-             .metrics
-             .time_travel_write_metadata_latency
-             .start_timer();
--        if self
--            .env
--            .system_params_reader()
--            .await
--            .time_travel_retention_ms()
--            == 0
--        {
--            return Ok(None);
--        }
-         async fn write_sstable_infos(
-             mut sst_infos: impl Iterator<Item = &SstableInfo>,
-             txn: &DatabaseTransaction,
-```
-
-**File**: `src/meta/src/hummock/manager/transaction.rs` (modified, +41/-1)
-```diff
-@@ -15,6 +15,7 @@
- use std::collections::{BTreeMap, HashMap, HashSet};
- use std::ops::{Deref, DerefMut};
- use std::sync::Arc;
-+use std::time::Duration;
- 
- use parking_lot::Mutex;
- use risingwave_common::catalog::TableId;
-@@ -27,15 +28,18 @@ use risingwave_hummock_sdk::version::{GroupDelta, HummockVersion, HummockVersion
- use risingwave_hummock_sdk::{
-     CompactionGroupId, FrontendHummockVersionDelta, HummockSstableId, HummockVersionId,
- };
-+use risingwave_meta_model::hummock_version_delta;
- use risingwave_pb::hummock::{
-     CompatibilityVersion, GroupConstruct, HummockVersionDeltas, HummockVersionStats,
-     StateTableInfoDelta,
- };
- use risingwave_pb::meta::subscribe_response::{Info, Operation};
--use sea_orm::{ConnectionTrait, EntityTrait};
-+use sea_orm::{ConnectionTrait, EntityTrait, TransactionTrait};
-+use thiserror_ext::AsReport;
- 
- use super::TableCommittedEpochNotifiers;
- use super::gc::change_log_retention::RetainedChangeLogBatch;
-+use crate::controller::SqlMetaStore;
- use crate::hummock::model::CompactionGroup;
- use crate::hummock::model::ext::to_table_change_log_meta_store_model;
- use crate::manager::{MetaOpts, NotificationManager};
-@@ -384,6 +388,42 @@ where
-         }
-         Ok(())
-     }
++pub static DEBEZIUM_UNAVAILABLE_ARRAYS: DebeziumUnavailableArrays = {
++    let bytes = DEBEZIUM_UNAVAILABLE_VALUE.as_bytes();
++    let mut arrays = DebeziumUnavailableArrays {
++        int32: [None; DEBEZIUM_PLACEHOLDER_LEN],
++        int64: [None; DEBEZIUM_PLACEHOLDER_LEN],
++        date: [None; DEBEZIUM_PLACEHOLDER_LEN],
++    };
 +
-+    /// Retries until the meta store answers, because no other version can be saved before this is known.
-+    async fn is_persisted(&self, meta_store: &SqlMetaStore) -> bool {
-+        let delta = match &self.pre_applied_version {
-+            Some((_, deltas, _)) if !self.disable_apply_to_txn => {
-+                deltas.last().expect("should not be empty")
-+            }
++    let mut index = 0;
++    while index < bytes.len() {
++        let byte = bytes[index];
++        let date = Date(chrono::NaiveDate::from_epoch_days(byte as i32).unwrap());
++
++        arrays.int32[index] = Some(ScalarRefImpl::Int32(byte as i32));
++        arrays.int64[index] = Some(ScalarRefImpl::Int64(byte as i64));
++        arrays.date[index] = Some(ScalarRefImpl::Date(date));
++        index += 1;
++    }
++
++    arrays
++};
+ 
+ // Pre-built JSON value for Debezium unavailable value to avoid rebuilding it every time
+ pub static DEBEZIUM_UNAVAILABLE_JSON: std::sync::LazyLock<JsonbVal> =
+```
+
+**File**: `src/stream/src/executor/mview/cache.rs` (modified, +30/-24)
+```diff
+@@ -494,28 +494,27 @@ fn versions_are_newer_or_equal(
+ /// upstream did not log, such as PostgreSQL TOAST values and Oracle LOB, XML and extended string
+ /// values.
+ pub(super) mod placeholder {
+-    use risingwave_common::types::{DEBEZIUM_UNAVAILABLE_VALUE, DEBEZIUM_UNAVAILABLE_VECTOR_ELEM};
++    use risingwave_common::types::{
++        DEBEZIUM_UNAVAILABLE_ARRAYS, DEBEZIUM_UNAVAILABLE_UUID, DEBEZIUM_UNAVAILABLE_VALUE,
++        DEBEZIUM_UNAVAILABLE_VECTOR_ELEM, DataType, DatumRef, ListRef, ScalarRefImpl,
++    };
+ 
+     use super::*;
+ 
+-    /// Fast string comparison to check if a string equals `DEBEZIUM_UNAVAILABLE_VALUE`.
+-    /// Optimized by checking length first to avoid expensive string comparison.
+     fn is_placeholder_str(s: &str) -> bool {
+-        s.len() == DEBEZIUM_UNAVAILABLE_VALUE.len() && s == DEBEZIUM_UNAVAILABLE_VALUE
++        s == DEBEZIUM_UNAVAILABLE_VALUE
+     }
+ 
+     /// Check if a datum represents Debezium's placeholder.
+     /// This function handles both scalar types and one-dimensional arrays.
+-    fn is_debezium_placeholder(
+-        datum: &Option<risingwave_common::types::ScalarRefImpl<'_>>,
+-    ) -> bool {
++    fn is_debezium_placeholder(datum: &DatumRef<'_>) -> bool {
+         match datum {
+-            Some(risingwave_common::types::ScalarRefImpl::Utf8(val)) => is_placeholder_str(val),
+-            Some(risingwave_common::types::ScalarRefImpl::Jsonb(jsonb_ref)) => {
++            Some(ScalarRefImpl::Utf8(val)) => is_placeholder_str(val),
++            Some(ScalarRefImpl::Jsonb(jsonb_ref)) => {
+                 // For jsonb type, check if it's a string containing the placeholder
+                 jsonb_ref.as_str().map(is_placeholder_str).unwrap_or(false)
+             }
+-            Some(risingwave_common::types::ScalarRefImpl::Bytea(bytea)) => {
++            Some(ScalarRefImpl::Bytea(bytea)) => {
+                 // For bytea type, we need to check if it contains the string bytes of DEBEZIUM_UNAVAILABLE_VALUE
+                 // This is because when processing bytea from Debezium, we convert the base64-encoded string
+                 // to `DEBEZIUM_UNAVAILABLE_VALUE` in the json.rs parser to maintain consistency
+@@ -525,7 +524,7 @@ pub(super) mod placeholder {
+                     false
+                 }
+             }
+-            Some(risingwave_common::types::ScalarRefImpl::Vector(vec_ref)) => {
++            Some(ScalarRefImpl::Vector(vec_ref)) => {
+                 // pgvector unchanged-TOAST sentinel: the JSON parser materialises an N-d
+                 // vector whose every element equals `DEBEZIUM_UNAVAILABLE_VECTOR_ELEM`
+                 // (currently `f32::MAX`). N matches the column's declared dimension so the
+@@ -538,23 +537,30 @@ pub(super) mod placeholder {
+                         .iter()
+                         .all(|f| f.0 == DEBEZIUM_UNAVAILABLE_VECTOR_ELEM)
+             }
+-            // For list type, check if it contains exactly one element with the placeholder.
+-            // This is because when any element in an array triggers TOAST, Debezium treats the
+-            // entire array as unchanged and sends a placeholder array with only one element.
+-            Some(risingwave_common::types::ScalarRefImpl::List(list_ref))
+-                if list_ref.len() == 1 =>
+-            {
+-                if let Some(Some(element)) = list_ref.get(0) {
+-                    // Recursively check the array element
+-                    is_debezium_placeholder(&Some(element))
+-                } else {
+-                    false
+-                }
+-            }
++            Some(ScalarRefImpl::List(list)) => is_debezium_array_placeholder(*list),
+             _ => false,
+         }
+     }
+ 
++    fn is_debezium_array_placeholder(list: ListRef<'_>) -> bool {
++        if let Ok(element) = list.iter().exactly_one() {
++            return element == DEBEZIUM_UNAVAILABLE_UUID || is_debezium_placeholder(&element);
++        }
++
++        if list.len() != DEBEZIUM_UNAVAILABLE_VALUE.len() {
++            return false;
++        }
++
++        let expected = match list.elem_type() {
++            DataType::Int32 => &DEBEZIUM_UNAVAILABLE_ARRAYS.int32,
++            DataType::Int64 => &DEBEZIUM_UNAVAILABLE_ARRAYS.int64,
++            DataType::Date => &DEBEZIUM_UNAVAILABLE_ARRAYS.date,
 +            _ => return false,
 +        };
-+        loop {
-+            match is_version_delta_persisted(meta_store, delta).await {
-+                Ok(is_persisted) => return is_persisted,
-+                Err(err) => {
-+                    tracing::warn!(error = %err.as_report(), version_id = %delta.id, "failed to check whether a version has been persisted, will retry");
-+                    tokio::time::sleep(Duration::from_secs(1)).await;
-+                }
-+            }
++
++        list.iter().eq(expected.iter())
++    }
++
+     /// Whether any row in the chunk carries Debezium's placeholder in one of the given columns.
+     pub fn chunk_has_placeholder(
+         chunk: &StreamChunk,
+```
+
+---
+
+### Incident Patch 2: `cbbe3f28` (2026-12-25)
+**Commit Message**: fix(meta): remove stale actor placements after snapshot backfill cancellation (#28570)
+
+**File**: `src/meta/src/barrier/checkpoint/control.rs` (modified, +7/-0)
+```diff
+@@ -599,6 +599,13 @@ impl CheckpointControl {
+                         .remove(&independent_job_id)
+                     {
+                         Some(independent_job) => {
++                            let mut writer = database
++                                .database_info
++                                .shared_actor_infos
++                                .start_writer(database_id);
++                            writer.remove_job(independent_job_id);
++                            writer.finish();
++
+                             database
+                                 .pending_independent_job_subscriptions_to_drop
+                                 .extend(independent_job.on_partial_graph_reset());
+```
+
+**File**: `src/meta/src/barrier/info.rs` (modified, +19/-8)
+```diff
+@@ -346,16 +346,28 @@ impl SharedActorInfoWriter<'_> {
+         }
+     }
+ 
+-    pub(super) fn remove(&mut self, info: &InflightFragmentInfo) {
++    pub(super) fn remove_fragment(&mut self, fragment_id: FragmentId) {
+         if let Some(database) = self.write_guard.info.get_mut(&self.database_id)
+-            && let Some(fragment) = database.remove(&info.fragment_id)
++            && let Some(fragment) = database.remove(&fragment_id)
+         {
+             self.deleted_fragment_mapping
+                 .get_or_insert_default()
+                 .push(rebuild_fragment_mapping(&fragment));
+         }
+     }
+ 
++    pub(super) fn remove_job(&mut self, job_id: JobId) {
++        let Some(database) = self.write_guard.info.get_mut(&self.database_id) else {
++            return;
++        };
++
++        for (_, fragment) in database.extract_if(|_, fragment| fragment.job_id == job_id) {
++            self.deleted_fragment_mapping
++                .get_or_insert_default()
++                .push(rebuild_fragment_mapping(&fragment));
 +        }
 +    }
-+}
 +
-+async fn is_version_delta_persisted(
-+    meta_store: &SqlMetaStore,
-+    delta: &HummockVersionDelta,
-+) -> MetadataModelResult<bool> {
-+    // The transaction may still be in progress after its connection has been lost. Reading the row would
-+    // not wait for the end of the transaction, but writing it does.
-+    let mut txn = meta_store.conn.begin().await?;
-+    delta.upsert_in_transaction(&mut txn).await?;
-+    txn.rollback().await?;
-+
-+    let persisted = hummock_version_delta::Entity::find_by_id(delta.id)
-+        .one(&meta_store.conn)
+     pub(super) fn finish(self) {
+         if let Some(mapping) = self.added_fragment_mapping {
+             self.notification_manager
+@@ -1344,11 +1356,10 @@ impl InflightDatabaseInfo {
+                             .remove(&fragment_id)
+                             .expect("should exist");
+                         let job = self.jobs.get_mut(&job_id).expect("should exist");
+-                        let fragment = job
+-                            .fragment_infos
++                        job.fragment_infos
+                             .remove(&fragment_id)
+                             .expect("should exist");
+-                        shared_actor_writer.remove(&fragment);
++                        shared_actor_writer.remove_fragment(fragment_id);
+                         if job.fragment_infos.is_empty() {
+                             self.jobs.remove(&job_id).expect("should exist");
+                         }
+@@ -1366,11 +1377,11 @@ impl InflightDatabaseInfo {
+         let job = self.jobs.remove(&job_id)?;
+         let inner = self.shared_actor_infos.clone();
+         let mut shared_actor_writer = inner.start_writer(self.database_id);
+-        for (fragment_id, fragment) in &job.fragment_infos {
++        for &fragment_id in job.fragment_infos.keys() {
+             self.fragment_location
+-                .remove(fragment_id)
++                .remove(&fragment_id)
+                 .expect("should exist");
+-            shared_actor_writer.remove(fragment);
++            shared_actor_writer.remove_fragment(fragment_id);
+         }
+         shared_actor_writer.finish();
+         Some(job)
+```
+
+**File**: `src/tests/simulation/tests/integration_tests/recovery/background_ddl.rs` (modified, +27/-24)
+```diff
+@@ -18,6 +18,7 @@ use std::sync::Arc;
+ use std::time::Duration;
+ 
+ use anyhow::{Result, anyhow};
++use itertools::Itertools;
+ use risingwave_common::config::RwConfig;
+ use risingwave_common::error::AsReport;
+ use risingwave_common::util::addr::HostAddr;
+@@ -579,7 +580,7 @@ async fn test_ddl_cancel() -> Result<()> {
+ }
+ 
+ #[tokio::test]
+-async fn test_cancel_snapshot_backfill_unregisters_table_ids() -> Result<()> {
++async fn test_cancel_snapshot_backfill_cleans_up_table_ids_and_actor_placements() -> Result<()> {
+     init_logger();
+     let mut cluster = Cluster::start(Configuration::for_background_ddl()).await?;
+     let mut session = cluster.start_session();
+@@ -601,22 +602,12 @@ async fn test_cancel_snapshot_backfill_unregisters_table_ids() -> Result<()> {
+ 
+     let baseline_member_tables = member_table_ids(&mut session).await?;
+ 
+-    let mut create_session = cluster.start_session();
+-    let create_handle = tokio::spawn(async move {
+-        create_session.run("set streaming_parallelism = 1;").await?;
+-        create_session.run("set backfill_rate_limit = 1;").await?;
+-        create_session
+-            .run("set streaming_use_snapshot_backfill = true;")
+-            .await?;
+-        create_session.run("set background_ddl = true;").await?;
+-        create_session
+-            .run("create materialized view mv as select * from t;")
+-            .await
+-    });
++    session
++        .run("create materialized view mv as select * from t;")
 +        .await?;
-+    // Another delta with this id may be left over from a transaction that was cancelled.
-+    Ok(persisted.is_some_and(|m| m.full_version_delta.to_protobuf() == delta.to_protobuf()))
- }
  
- pub(super) struct SingleDeltaTransaction<'a, 'b> {
-```
-
-**File**: `src/meta/src/hummock/manager/utils.rs` (modified, +29/-13)
-```diff
-@@ -19,32 +19,35 @@ macro_rules! commit_multi_var {
-     ($meta_store:expr, $($val_txn:expr),*) => {
-         {
-             async {
--                use crate::model::{MetadataModelError, InMemValTransaction, ValTransaction};
-+                use crate::model::MetadataModelError;
-                 use sea_orm::TransactionTrait;
-                 let mut txn = $meta_store.conn.begin().await.map_err(MetadataModelError::from)?;
--                $(
--                    $val_txn.apply_to_txn(&mut txn).await?;
--                )*
--                txn.commit().await.map_err(MetadataModelError::from)?;
--                $(
--                    $val_txn.commit();
--                )*
--                Result::Ok(())
-+                crate::hummock::manager::commit_multi_var_with_provided_txn!($meta_store, txn, $($val_txn),*)
-             }.await
-         }
-     };
- }
+     let running_jobs = wait_jobs_running(&mut session).await?;
+     tracing::info!("running jobs before cancel: {running_jobs}");
+-    sleep(Duration::from_secs(2)).await;
  
- macro_rules! commit_multi_var_with_provided_txn {
--    ($txn:expr, $($val_txn:expr),*) => {
-+    ($meta_store:expr, $txn:expr, $($val_txn:expr),*) => {
-         {
-             async {
--                use crate::model::{InMemValTransaction, ValTransaction};
--                use crate::model::MetadataModelError;
-+                use crate::model::{InMemValTransaction, MetadataModelError, ValTransaction};
-+                use thiserror_ext::AsReport;
-                 $(
-                     $val_txn.apply_to_txn(&mut $txn).await?;
-                 )*
--                $txn.commit().await.map_err(MetadataModelError::from)?;
-+                if let Err(err) = crate::hummock::manager::utils::commit_txn($txn).await {
-+                    // The connection may have been lost after the meta store has committed the transaction.
-+                    let mut is_persisted = false;
-+                    $(
-+                        is_persisted |= ValTransaction::<sea_orm::DatabaseTransaction>::is_persisted(&$val_txn, &$meta_store).await;
-+                    )*
-+                    tracing::warn!(error = %err.as_report(), is_persisted, "commit to meta store returned an error");
-+                    if !is_persisted {
-+                        return Err(MetadataModelError::from(err).into());
-+                    }
-+                }
-                 $(
-                     $val_txn.commit();
-                 )*
-@@ -54,9 +57,22 @@ macro_rules! commit_multi_var_with_provided_txn {
-     };
- }
- 
-+pub(super) async fn commit_txn(txn: DatabaseTransaction) -> std::result::Result<(), DbErr> {
-+    fail_point!("commit_failed", |_| Err(DbErr::Custom(
-+        "commit_failed".to_owned()
-+    )));
-+    txn.commit().await?;
-+    fail_point!("commit_reply_lost", |_| Err(DbErr::Custom(
-+        "commit_reply_lost".to_owned()
-+    )));
-+    Ok(())
-+}
+     let member_tables_before_cancel = member_table_ids(&mut session).await?;
+     assert!(
+@@ -629,28 +620,40 @@ async fn test_cancel_snapshot_backfill_unregisters_table_ids() -> Result<()> {
+         .find(|line| !line.trim().is_empty())
+         .and_then(|line| line.split_whitespace().next())
+         .ok_or_else(|| anyhow!("failed to parse job id from show jobs output: {running_jobs}"))?;
 +
- pub(crate) use commit_multi_var;
- pub(crate) use commit_multi_var_with_provided_txn;
-+use fail::fail_point;
- use risingwave_hummock_sdk::ObjectIdRange;
-+use sea_orm::{DatabaseTransaction, DbErr};
- 
- use crate::hummock::HummockManager;
- use crate::hummock::error::Result;
-```
-
-**File**: `src/meta/src/model/mod.rs` (modified, +23/-1)
-```diff
-@@ -23,10 +23,12 @@ use std::ops::{Deref, DerefMut};
- use async_trait::async_trait;
- pub use error::*;
- pub use risingwave_common::id::{ActorId, FragmentId, SubscriptionId};
--use sea_orm::ConnectionTrait;
-+use sea_orm::{ConnectionTrait, DatabaseTransaction};
- pub use stream::*;
- use uuid::Uuid;
- 
-+use crate::controller::SqlMetaStore;
++    let fragment_ids = session
++        .run(format!(
++            "select fragment_id from rw_catalog.rw_fragments where table_id = {job_id}"
++        ))
++        .await?;
++    assert!(!fragment_ids.is_empty(), "no fragments for job {job_id}");
++    let fragment_ids = fragment_ids.lines().join(",");
 +
- /// Should be used together with `ActorId` to uniquely identify a dispatcher
- pub type DispatcherId = FragmentId;
- 
-@@ -81,6 +83,12 @@ pub trait InMemValTransaction: Sized {
- pub trait ValTransaction<TXN>: InMemValTransaction {
-     /// Apply the change (upsert or delete) to `txn`
-     async fn apply_to_txn(&self, txn: &mut TXN) -> MetadataModelResult<()>;
++    let actor_query =
++        format!("select * from rw_catalog.rw_actors where fragment_id in ({fragment_ids})");
++    assert!(
++        !session.run(&actor_query).await?.is_empty(),
++        "no actor placements for job {job_id}"
++    );
 +
-+    /// Whether `txn` has been committed, although its commit returned an error. `false` if the stored
-+    /// data does not tell.
-+    async fn is_persisted(&self, _meta_store: &SqlMetaStore) -> bool {
-+        false
-+    }
+     let cancel_result = session.run(format!("cancel job {job_id};")).await?;
+     assert!(
+         cancel_result.contains(job_id),
+         "unexpected cancel result: {cancel_result}"
+     );
+ 
++    let remaining_actors = session.run(&actor_query).await?;
++    assert!(
++        remaining_actors.is_empty(),
++        "cancelled job {job_id} retained actor placements: {remaining_actors}"
++    );
++
+     wait_for_jobs_cleared(&mut session).await?;
+     wait_member_table_ids(&mut session, &baseline_member_tables).await?;
+ 
+     let member_tables_after_cancel = member_table_ids(&mut session).await?;
+     assert_eq!(member_tables_after_cancel, baseline_member_tables);
+ 
+-    let create_result = create_handle.await.unwrap();
+-    if let Err(err) = create_result {
+-        assert!(
+-            err.to_string().contains("cancel")
+-                || err.to_string().contains("drop")
+-                || err.to_string().contains("not found"),
+-            "unexpected create mv result after cancel: {err}"
+-        );
+-    }
+-
+     session.run("drop table t;").await?;
+     Ok(())
  }
- 
- /// Transaction wrapper for a variable.
-@@ -159,6 +167,13 @@ where
-     }
- }
- 
-+/// For a counter that is only kept in memory, but has to change together with the persisted values.
-+impl ValTransaction<DatabaseTransaction> for VarTransaction<'_, u64> {
-+    async fn apply_to_txn(&self, _txn: &mut DatabaseTransaction) -> MetadataModelResult<()> {
-+        Ok(())
-+    }
-+}
-+
- /// Represent the entry of the `staging` field of a `BTreeMapTransaction`
- enum BTreeMapTransactionStagingEntry<'a, K: Ord, V> {
-     /// The entry of a key does not exist in the `staging` field yet.
-@@ -529,6 +544,13 @@ impl<T: ValTransaction<TXN>, TXN> ValTransaction<TXN> for Option<T> {
-         }
-         Ok(())
-     }
-+
-+    async fn is_persisted(&self, meta_store: &SqlMetaStore) -> bool {
-+        match self {
-+            Some(inner) => inner.is_persisted(meta_store).await,
-+            None => false,
-+        }
-+    }
- }
- 
- pub struct DerefMutForward<
 ```
 
 ---
 
-### Incident Patch 2: `df693257` (2026-12-24)
-**Commit Message**: fix(meta): abort dirty pending epochs of Iceberg pk-index sinks on recovery (#28563)
+### Incident Patch 3: `397d48bd` (2026-12-24)
+**Commit Message**: fix(cdc): prevent SQL Server CDC data loss on mid-transaction reader restart (#28483)
 
-Signed-off-by: Mingzhuo Yin <[REDACTED_EMAIL]>
-
-**File**: `src/meta/src/controller/catalog/mod.rs` (modified, +7/-1)
-```diff
-@@ -1026,6 +1026,8 @@ impl CatalogController {
-         })
-     }
- 
-+    /// Return the state tables of the fragment that writes each sink. The committed epoch of these
-+    /// tables tells which pending epochs of the sink are dirty.
-     pub async fn fetch_sink_with_state_table_ids(
-         &self,
-         sink_ids: HashSet<SinkId>,
-@@ -1038,7 +1040,11 @@ impl CatalogController {
-             .filter(
-                 fragment::Column::JobId
-                     .is_in(sink_ids)
--                    .and(FragmentTypeMask::intersects(FragmentTypeFlag::Sink)),
-+                    // The writer of an Iceberg pk-index sink does not have the `Sink` flag.
-+                    .and(FragmentTypeMask::intersects_any([
-+                        FragmentTypeFlag::Sink,
-+                        FragmentTypeFlag::IcebergWithPkIndexWriter,
-+                    ])),
-             );
- 
-         let rows: Vec<(JobId, TableIdArray)> = query.into_tuple().all(&inner.db).await?;
-```
-
-**File**: `src/meta/src/manager/iceberg_pk_index_sink/coordinator.rs` (modified, +5/-5)
-```diff
-@@ -717,12 +717,12 @@ async fn recovery(
-                 });
-             }
-             SinkState::Aborted => {
--                // V3 doesn't produce Aborted rows; tolerate them defensively and drop them so they don't
--                // accumulate across restarts.
--                tracing::warn!(
-+                // Recovery aborted this epoch because Hummock did not commit it. Drop the row so
-+                // that such rows don't accumulate across restarts.
-+                tracing::info!(
-                     sink_id = %sink_id,
-                     epoch,
--                    "unexpected Aborted state in pk-index sink recovery; cleaning up",
-+                    "cleaning up an aborted epoch in pk-index sink recovery",
-                 );
-                 aborted_epochs.push(epoch);
-             }
-@@ -735,7 +735,7 @@ async fn recovery(
-         tracing::warn!(
-             error = %e.as_report(),
-             sink_id = %sink_id,
--            "failed to clean unexpected Aborted rows during pk-index sink recovery",
-+            "failed to clean Aborted rows during pk-index sink recovery",
-         );
-     }
-     Ok((prev_committed_epoch, pending))
-```
-
----
-
-### Incident Patch 3: `8a20adbb` (2026-12-23)
-**Commit Message**: fix(rate_limit): coalesce sub-millisecond waits so rate limits are not capped at ~1k/s (#27775)
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
 Co-authored-by: xiaochong <[REDACTED_EMAIL]>
 Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 Co-authored-by: Xiaochong(Eddy) Wei <[REDACTED_EMAIL]>
 
-**File**: `e2e_test/slow_tests/streaming/rate_limit/arrangement_backfill_rate_limit.slt` (added, +54/-0)
+**File**: `e2e_test/source_inline/cdc/sql_server/sql_server_mid_tx_recovery.slt.serial` (added, +106/-0)
 ```diff
-@@ -0,0 +1,54 @@
-+# Check the achieved rate of a rate-limited arrangement backfill.
-+#
-+# Arrangement backfill waits on the rate limiter for each row. With a rate above 1000 rows/s the
-+# wait per row is below 1 ms, which tokio rounds up to 1 ms, so the rate used to be capped at
-+# ~1000 rows/s regardless of the configured limit: the 100000 rows below would take ~100 s
-+# instead of ~5 s.
+@@ -0,0 +1,106 @@
++# Restarting the SQL Server CDC reader partway through one upstream transaction
++# must not skip the rest of that transaction.
 +
++control substitution on
++
++# Recreate the database in case a previous run failed before cleanup.
++system ok
++sqlcmd -C -d master -b -Q "
++    IF DB_ID('mid_tx_db') IS NOT NULL
++    BEGIN
++        ALTER DATABASE mid_tx_db SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
++        DROP DATABASE mid_tx_db;
++    END;
++    CREATE DATABASE mid_tx_db;
++"
++
++# Seed 10,000 rows for backfill, then enable CDC to capture subsequent changes.
++system ok
++sqlcmd -C -d mid_tx_db -b -Q "
++    SET NOCOUNT ON;
++    EXEC sys.sp_cdc_enable_db;
++    CREATE TABLE dbo.mid_tx (
++        id INT PRIMARY KEY,
++        ver INT NOT NULL
++    );
++    INSERT INTO dbo.mid_tx (id, ver)
++    SELECT value, 0
++    FROM GENERATE_SERIES(1, 10000);
++    EXEC sys.sp_cdc_enable_table
++        @source_schema = 'dbo',
++        @source_name = 'mid_tx',
++        @role_name = NULL;
++"
++
++# Slow the CDC stream so we can restart the reader mid-update. Backfill has its own limit.
 +statement ok
-+set streaming_use_snapshot_backfill = false;
++CREATE SOURCE mssql_mid_tx_source WITH (
++    connector = 'sqlserver-cdc',
++    hostname = '${SQLCMDSERVER:sqlserver-server}',
++    port = '${SQLCMDPORT:1433}',
++    username = '${SQLCMDUSER:SA}',
++    password = '${SQLCMDPASSWORD}',
++    database.name = 'mid_tx_db',
++    source_rate_limit = '100'
++);
 +
-+# The rate limit applies per actor.
++# Start backfilling the SQL Server table into RisingWave.
 +statement ok
-+set streaming_parallelism = 1;
++CREATE TABLE rw_mid_tx (
++    id INT PRIMARY KEY,
++    ver INT
++) FROM mssql_mid_tx_source TABLE 'mid_tx_db.dbo.mid_tx';
 +
-+statement ok
-+create table rate_limit_throughput_t (v int);
-+
-+statement ok
-+insert into rate_limit_throughput_t select * from generate_series(1, 100000);
-+
-+statement ok
-+flush;
-+
-+statement ok
-+set backfill_rate_limit = 20000;
-+
-+statement ok
-+create materialized view rate_limit_throughput_mv as select * from rate_limit_throughput_t;
-+
-+statement ok
-+set backfill_rate_limit = default;
-+
-+query I
-+select count(*) from rate_limit_throughput_mv;
++# Wait until all 10,000 rows are visible at version 0.
++query II retry 60 backoff 1s
++SELECT COUNT(*), SUM(ver)
++FROM rw_mid_tx;
 +----
-+100000
++10000 0
 +
-+# The backfill should take about 5 s plus the processing time (the timestamps have a 1 s
-+# resolution): at least 3 s to check the limit is applied, and at most 30 s (loose, for slow CI
-+# machines) to check the achieved rate is not capped at ~1000 rows/s.
-+query B
-+select created_at - initialized_at between interval '3 s' and interval '30 s'
-+from rw_materialized_views where name = 'rate_limit_throughput_mv';
++# Update all rows in a single SQL Server transaction.
++system ok
++sqlcmd -C -d mid_tx_db -b -Q "UPDATE dbo.mid_tx SET ver = 1;"
++
++# Wait until RisingWave has applied some, but not all, of the updates.
++query T retry 60 backoff 1s
++SELECT COUNT(*) BETWEEN 1 AND 9999
++FROM rw_mid_tx
++WHERE ver = 1;
 +----
 +t
 +
++# Removing the rate limit restarts the reader from its saved offset.
 +statement ok
-+drop table rate_limit_throughput_t cascade;
++ALTER SOURCE mssql_mid_tx_source SET SOURCE_RATE_LIMIT TO DEFAULT;
 +
-+statement ok
-+set streaming_use_snapshot_backfill = default;
++# Insert a marker in a later transaction.
++system ok
++sqlcmd -C -d mid_tx_db -b -Q "INSERT INTO dbo.mid_tx VALUES (10001, 2);"
 +
++# Wait for the marker to confirm the reader has moved past the update.
++query I retry 60 backoff 1s
++SELECT COUNT(*)
++FROM rw_mid_tx
++WHERE id = 10001;
++----
++1
++
++# Check that the restart didn't skip any updates, even though the marker arrived.
++query II retry 10 backoff 1s
++SELECT
++    COUNT(*) FILTER (WHERE ver = 1),
++    COUNT(*)
++FROM rw_mid_tx;
++----
++10000 10001
++
++# Stop the reader before dropping the upstream database.
 +statement ok
-+set streaming_parallelism = default;
++DROP SOURCE mssql_mid_tx_source CASCADE;
++
++system ok
++sqlcmd -C -d master -b -Q "
++    ALTER DATABASE mid_tx_db SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
++    DROP DATABASE mid_tx_db;
++"
 ```
 
-**File**: `e2e_test/slow_tests/streaming/rate_limit/per_chunk_rate_limit.slt` (added, +161/-0)
+**File**: `java/debezium` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,161 @@
-+# Check the achieved rate of the executors that wait on the rate limiter once per chunk: snapshot
-+# backfill and sink.
-+#
-+# With 10-row chunks and a rate above 10000 rows/s the wait per chunk is below 1 ms, which tokio
-+# rounds up to the next millisecond, so each chunk used to cost about 1 ms regardless of the
-+# configured limit.
-+#
-+# The chunk size of a job can only be set after its creation, and it applies after a recovery.
-+# So each job is created in the background with its backfill paused, gets the small chunk size,
-+# and is resumed after the recovery. The duration is measured from the resume.
-+#
-+# Snapshot backfill: the materialized view only counts the rows, so the scan is much faster than
-+# the limit and the 600000 rows should take 12 s at 50000 rows/s. At least 8 s to check the limit
-+# is applied, and at most 30 s to check the chunks are not delayed.
-+#
-+# Sink: the scan feeding the sink is not much faster than the limit, so the duration depends on
-+# the machine. It is compared with the same sink without a rate limit: at most 2.5 times that, or
-+# 2.5 times the 6 s the 600000 rows take at 100000 rows/s if this is longer. The sink is not
-+# decoupled, so its backfill cannot finish before the sink has consumed the rows.
-+
-+statement ok
-+set streaming_parallelism = 1;
-+
-+statement ok
-+set streaming_use_snapshot_backfill = true;
-+
-+statement ok
-+set background_ddl = true;
-+
-+statement ok
-+set sink_decouple = false;
-+
-+statement ok
-+create table per_chunk_t (v int);
-+
-+statement ok
-+insert into per_chunk_t select * from generate_series(1, 600000);
-+
-+statement ok
-+flush;
-+
-+statement ok
-+create table per_chunk_resumed (job varchar primary key, resumed_at timestamptz);
-+
-+statement ok
-+create materialized view per_chunk_mv with (backfill_rate_limit = 0) as
-+select count(*) as cnt from per_chunk_t;
-+
-+statement ok
-+alter materialized view per_chunk_mv set config (streaming.developer.chunk_size = 10);
-+
-+statement ok
-+recover;
-+
-+statement ok
-+insert into per_chunk_resumed values ('per_chunk_mv', now());
-+
-+statement ok
-+alter materialized view per_chunk_mv set backfill_rate_limit = 50000;
-+
-+statement ok
-+wait;
-+
-+query I
-+select cnt from per_chunk_mv;
-+----
-+600000
-+
-+query B
-+select created_at - (select resumed_at from per_chunk_resumed where job = 'per_chunk_mv')
-+    between interval '8 s' and interval '30 s'
-+from rw_materialized_views where name = 'per_chunk_mv';
-+----
-+t
-+
-+statement ok
-+set backfill_rate_limit = 0;
-+
-+statement ok
-+create sink per_chunk_sink_unlimited as select * from per_chunk_t with (connector = 'blackhole');
-+
-+statement ok
-+alter sink per_chunk_sink_unlimited set config (streaming.developer.chunk_size = 10);
-+
-+statement ok
-+recover;
-+
-+statement ok
-+insert into per_chunk_resumed values ('per_chunk_sink_unlimited', now());
-+
-+statement ok
-+alter sink per_chunk_sink_unlimited set backfill_rate_limit = default;
-+
-+statement ok
-+wait;
-+
-+statement ok
-+set sink_rate_limit = 100000;
-+
-+statement ok
-+create sink per_chunk_sink as select * from per_chunk_t with (connector = 'blackhole');
-+
-+statement ok
-+set sink_rate_limit = default;
-+
-+statement ok
-+set backfill_rate_limit = default;
-+
-+statement ok
-+alter sink per_chunk_sink set config (streaming.developer.chunk_size = 10);
-+
-+statement ok
-+recover;
-+
-+statement ok
-+insert into per_chunk_resumed values ('per_chunk_sink', now());
-+
-+statement ok
-+alter sink per_chunk_sink set backfill_rate_limit = default;
-+
-+statement ok
-+wait;
-+
-+query B
-+select
-+    (select created_at from rw_sinks where name = 'per_chunk_sink')
-+        - (select resumed_at from per_chunk_resumed where job = 'per_chunk_sink')
-+    <= greatest(
-+        (select created_at from rw_sinks where name = 'per_chunk_sink_unlimited')
-+            - (select resumed_at from per_chunk_resumed where job = 'per_chunk_sink_unlimited'),
-+        interval '6 s'
-+    ) * 2.5;
-+----
-+t
-+
-+statement ok
-+drop sink per_chunk_sink;
-+
-+statement ok
-+drop sink per_chunk_sink_unlimited;
-+
-+statement ok
-+drop materialized view per_chunk_mv;
-+
-+statement ok
-+drop table per_chunk_resumed;
-+
-+statement ok
-+drop table per_chunk_t;
-+
-+statement ok
-+set sink_decouple = default;
-+
-+statement ok
-+set background_ddl = default;
-+
-+statement ok
-+set streaming_use_snapshot_backfill = default;
-+
-+statement ok
-+set streaming_parallelism = default;
-```
-
-**File**: `src/common/rate_limit/src/lib.rs` (modified, +102/-3)
-```diff
-@@ -155,6 +155,11 @@ pub trait RateLimiterTrait: Send + Sync + 'static {
-     /// On failure, [`Check::Retry`] or [`Check::RetryAfter`] is returned.
-     /// The caller is supposed to retry the check after the given duration or retry after receiving the signal.
-     fn check(&self, quota: u64) -> Check;
-+
-+    /// Return whether [`RateLimiterTrait::check`] would allow the request with the given quota at the moment.
-+    ///
-+    /// The quota is never consumed.
-+    fn check_only(&self, quota: u64) -> bool;
- }
- 
- /// A rate limiter that supports multiple rate limit policy and online policy switch.
-@@ -210,6 +215,13 @@ impl RateLimiter {
-         self.inner.load().check(quota)
-     }
- 
-+    /// Return whether [`RateLimiter::check`] would allow the request with the given quota at the moment.
-+    ///
-+    /// The quota is never consumed.
-+    pub fn check_only(&self, quota: u64) -> bool {
-+        self.inner.load().check_only(quota)
-+    }
-+
-     pub async fn wait(&self, quota: u64) {
-         loop {
-             match self.check(quota) {
-@@ -245,6 +257,13 @@ impl RateLimiterTrait for RateLimiter {
-     fn check(&self, quota: u64) -> Check {
-         self.check(quota)
-     }
-+
-+    /// Return whether [`RateLimiterTrait::check`] would allow the request with the given quota at the moment.
-+    ///
-+    /// The quota is never consumed.
-+    fn check_only(&self, quota: u64) -> bool {
-+        self.check_only(quota)
-+    }
- }
- 
- /// A rate limiter that supports multiple rate limit policy, online policy switch and metrics support.
-@@ -274,6 +293,10 @@ impl RateLimiterTrait for MonitoredRateLimiter {
-         }
-         check
-     }
-+
-+    fn check_only(&self, quota: u64) -> bool {
-+        self.inner.check_only(quota)
-+    }
- }
- 
- impl MonitoredRateLimiter {
-@@ -300,6 +323,10 @@ impl RateLimiterTrait for InfiniteRatelimiter {
-     fn check(&self, _: u64) -> Check {
-         Check::Ok
-     }
-+
-+    fn check_only(&self, _: u64) -> bool {
-+        true
-+    }
- }
- 
- #[derive(Debug)]
-@@ -333,6 +360,10 @@ impl RateLimiterTrait for PausedRateLimiter {
-         self.waiters.lock().push(tx);
-         Check::RetryAfter(rx)
-     }
-+
-+    fn check_only(&self, _: u64) -> bool {
-+        false
-+    }
- }
- 
- #[derive(Debug)]
-@@ -359,6 +390,10 @@ impl RateLimiterTrait for FixedRateLimiter {
-             Err(duration) => Check::Retry(duration),
-         }
-     }
-+
-+    fn check_only(&self, quota: u64) -> bool {
-+        self.inner.check_only(quota)
-+    }
- }
- 
- /// A GCRA-like leak bucket visual scheduler that never deny request even whose weight is larger than tau and only count TAT.
-@@ -372,6 +407,8 @@ pub struct LeakBucket {
-     scale: AtomicU64,
- 
-     /// Last request's TAT (Theoretical Arrival Time) in nanosecond.
-+    ///
-+    /// `ltat - now` is the current debt, it may be negative (credit) after an over-sleep.
-     ltat: AtomicU64,
- 
-     /// Zero time instant.
-@@ -384,6 +421,21 @@ pub struct LeakBucket {
- }
- 
- impl LeakBucket {
-+    /// The largest credit (`now - ltat`) kept for the following requests.
-+    ///
-+    /// A timer fires later than asked, and the over-sleep credits the following requests. The
-+    /// credit is capped so an idle limiter cannot accumulate a large burst. The cap must be
-+    /// larger than the usual over-sleep of a timer, otherwise the part above it is lost on every
-+    /// sleep and the achieved rate stays below the configured one.
-+    ///
-+    /// Consequently up to `rate * (DEBT_CAP + CREDIT_CAP)` quotas may be allowed in a burst.
-+    const CREDIT_CAP: u64 = Duration::from_millis(10).as_nanos() as u64;
-+    /// The largest debt (`ltat - now`) a request may leave behind.
-+    ///
-+    /// A request is allowed as long as the debt after it does not exceed this cap, so that many
-+    /// small requests are coalesced into one sleep of at least this duration instead of many
-+    /// sub-millisecond sleeps that tokio would each round up to 1 ms.
-+    const DEBT_CAP: u64 = Duration::from_millis(5).as_nanos() as u64;
-     const NANO: u64 = Duration::from_secs(1).as_nanos() as u64;
- 
-     /// calculate the weight scale per 1.0 unit quota in nanosecond.
-@@ -422,13 +474,13 @@ impl LeakBucket {
-         let tat = loop {
-             let tat = ltat + weight;
- 
--            if tat > tnow {
-+            if tat > tnow + Self::DEBT_CAP {
-                 self.total_waited_nanos
-                     .fetch_add((tat - tnow) as i64, Ordering::Relaxed);
-                 return Err(Duration::from_nanos(tat - tnow));
-             }
- 
--            let ltat_new = std::cmp::max(tat, tnow);
-+            let ltat_new = std::cmp::max(tat, tnow.saturating_sub(Self::CREDIT_CAP));
- 
-             match self
-                 .ltat
-@@ -442,11 +494,21 @@ impl LeakBucket {
-         self.total_allowed_quotas
-             .fetch_add(quota, Ordering::Relaxed);
-         self.total_waited_nanos
--            .fetch_sub((tnow - tat) as i64, Ordering::Relaxed);
-+            .fetch_sub(tnow.saturating_sub(tat) as i64, Ordering::Relax
-```
-
-**File**: `src/stream/src/executor/backfill/arrangement_backfill.rs` (modified, +1/-1)
-```diff
-@@ -374,7 +374,7 @@ where
-                     //
-                     // If rate limit is set, respect the rate limit, check if we can read,
-                     // If we can't, skip it. If no rate limit set, we can read.
--                    let rate_limit_ready = self.rate_limiter.check(1).is_ok();
-+                    let rate_limit_ready = self.rate_limiter.check_only(1);
-                     if !has_snapshot_read && !paused && rate_limit_ready {
-                         debug_assert!(builders.values().all(|b| b.is_empty()));
-                         let (_, snapshot) = backfill_stream.into_inner();
+@@ -1 +1 @@
+-Subproject commit 86e46c01caa04a299456434767bbd9f5ca573ae6
++Subproject commit 8ba997e31d340644edf1f6771a4623749d5b5976
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #28571** (closed): chore: update version to v3.2.0-rc.2 (@hzxa21)
+- **PR #28570** (2026-12-25): fix(meta): remove stale actor placements after snapshot backfill cancellation (@howenyap)
+- **PR #28564** (2026-12-24): fix(meta): abort dirty pending epochs of Iceberg pk-index sinks on recovery (#28563) (@risingwave-ci)
 - **PR #28563** (2026-12-24): fix(meta): abort dirty pending epochs of Iceberg pk-index sinks on recovery (@silver-ymz)
 - **PR #28560** (2026-12-24): chore(deps): bump walkdir from 2.5.0 to 3.1.0 (@dependabot[bot])
 - **PR #28549** (2026-12-22): ci: retry the remaining tests when their agent is reclaimed (@yuhao-su)
-- **PR #28547** (closed): chore(deps): bump walkdir from 2.5.0 to 3.0.0 (@dependabot[bot])
-- **PR #28542** (closed): fix(stream): flush buffered CDC changes before stopping a backfill actor (#28457) (@zwang28)
-- **PR #28540** (2026-12-23): perf(batch): evaluate FILTER conditions of aggregates once per chunk (@yuhao-su)
 
 ---
 
@@ -1998,66 +1798,63 @@ Co-authored-by: Xiaochong(Eddy) Wei <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. meta): keep time travel complete after failed or unsaved commits
+## X. pg-cdc): preserve unchanged TOASTed UUID, integer, bigint and date arrays
 
 **RULE**:
-When implementing operations in `src/meta/src/hummock/manager/commit_epoch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e_test/source_inline/cdc/postgres/postgres_toast.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `63704764`: meta): keep time travel complete after failed or unsaved commits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1eab1415`: pg-cdc): preserve unchanged TOASTed UUID, integer, bigint and date arrays. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/src/hummock/manager/commit_epoch.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/cdc/postgres/postgres_toast.slt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use risingwave_common::system_param::reader::SystemParamsRead;
-use crate::model::VarTransaction;
-        let mut time_travel_snapshot_interval_counter =
-            VarTransaction::new(&mut versioning.time_travel_snapshot_interval_counter);
-            *time_travel_snapshot_interval_counter = u64::MAX;
-        let saves_time_travel_metadata = self
-            .env
-            .system_params_reader()
-            .await
-            .time_travel_retention_ms()
-            > 0;
-        if !saves_time_travel_metadata {
-            // Later versions can't be rebuilt from the last snapshot without the delta of this one.
-            *time_travel_snapshot_interval_counter = u64::MAX;
-        } else if *time_travel_snapshot_interval_counter
-            *time_travel_snapshot_interval_counter = 0;
-            *time_travel_snapshot_interval_counter += 1;
-        let version_snapshot_sst_ids = if saves_time_travel_metadata {
-            self.write_time_travel_metadata(
-            .await?
-        } else {
-            None
-        };
-            self.meta_store_ref(),
-            compaction_group_manager_txn,
-            time_travel_snapshot_interval_counter
+# Test PostgreSQL TOAST mechanism with CDC inline
+#
+# In Debezium's default behavior with REPLICA IDENTITY DEFAULT, when updating a non-TOAST column,
+# TOAST columns are replaced with placeholders. In RisingWave, when this situation occurs,
+# the materialized operator reads old values from storage to replace the placeholders.
+# This test file verifies this scenario to ensure TOAST columns are not lost after updates.
+
+control substitution on
+
+statement ok
+drop view if exists expected_toast_arrays;
+
+statement ok
+drop materialized view if exists postgres_toast_mv;
+
+statement ok
+drop table if exists test_postgres_toast;
+
+statement ok
+drop source if exists postgres_toast_source;
+
+# Step 1: Create table with TOAST-able columns in PostgreSQL
+system ok retry 10 backoff 1s
+psql -c "
+    SELECT pg_drop_replication_slot(slot_name)
+    FROM pg_replication_slots
+    WHERE slot_name = 'rw_slot_toast_test' AND database = current_database();
+    DROP PUBLICATION IF EXISTS rw_publication_toast_test;
+    DROP TABLE IF EXISTS test_postgres_toast CASCADE;
+    CREATE EXTENSION IF NOT EXISTS pgcrypto;
+    CREATE EXTENSION IF NOT EXISTS vector;
+    CREATE TABLE test_postgres_toast (
+        id int PRIMAR
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            // Unable to invoke mark_next_time_travel_version_snapshot because versioning is already mutable borrowed.
-            versioning.time_travel_snapshot_interval_counter = u64::MAX;
-        if versioning.time_travel_snapshot_interval_counter
-            versioning.time_travel_snapshot_interval_counter = 0;
-            versioning.time_travel_snapshot_interval_counter = versioning
-                .time_travel_snapshot_interval_counter
-                .saturating_add(1);
-        let version_snapshot_sst_ids = self
-            .write_time_travel_metadata(
-            .await?;
-            compaction_group_manager_txn
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `63704764` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1eab1415` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

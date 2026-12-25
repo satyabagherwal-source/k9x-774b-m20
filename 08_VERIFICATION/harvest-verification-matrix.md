@@ -21854,3 +21854,5 @@
 | `CYCLE-20261225-8Y0H` | `2026-12-25T17:19:01.937Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15938` | Yes (`64c1db90...`) |
 | `CYCLE-20261225-979O` | `2026-12-25T17:19:13.932Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15939` | Yes (`e4cff5f6...`) |
 | `CYCLE-20261225-99DZ` | `2026-12-25T17:19:16.679Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15940` | Yes (`b80d955d...`) |
+| `CYCLE-20261225-VFTI` | `2026-12-25T17:36:31.446Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15941` | Yes (`752eabc2...`) |
+| `CYCLE-20261225-VHGN` | `2026-12-25T17:36:33.575Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15942` | Yes (`65773ad4...`) |
