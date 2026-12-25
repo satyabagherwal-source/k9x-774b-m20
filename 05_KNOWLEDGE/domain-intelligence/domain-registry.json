@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T00:08:01.739Z",
+  "last_updated": "2026-12-25T00:23:36.229Z",
   "total_records": 4754,
   "domains": {
     "A": {
@@ -10569,8 +10569,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "93dcdffd7859a5d039fe9be199f00820a612f963a3d8c0253414f7fc8deffa55",
-      "created_at": "2026-12-24T18:32:34.564Z"
+      "content_hash": "f4cd93bc167447da2b1a5e14566835aa42e8807375cbfaaf5a52d614f301d8c9",
+      "created_at": "2026-12-25T00:23:36.229Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -20702,8 +20702,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-research-knowledge-intelligence-microsoft-frognano.md",
       "repository": "microsoft/FrogNano-4B-2609",
-      "content_hash": "a139fb64d352a32351e1207591b1101137d40066e35fdc6fd467ad0678907d01",
-      "created_at": "2026-12-20T01:36:19.051Z"
+      "content_hash": "a41c67e07c5c33f03a63e4816f5e7c4a6b97c8ba01fdb75d2b753460a5f5170c",
+      "created_at": "2026-12-25T00:23:19.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants",
@@ -20771,8 +20771,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-learnings-research-knowledge-intelligence-hf-micro.md",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
-      "content_hash": "c599474d12cdb55364722a21cb7368b211df807f6d75e7f9186a9930bc4a10d2",
-      "created_at": "2026-12-20T01:36:39.788Z"
+      "content_hash": "8ff80fd2d196773e369ba28eb6d09063320fb9cad61407e3c6dbcdf203ff27f9",
+      "created_at": "2026-12-25T00:23:31.581Z"
     },
     "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants",
@@ -32998,8 +32998,8 @@
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "repository": "CrossPaste/crosspaste-desktop",
-      "content_hash": "02ff3ddd140b52a47d5e0cceb48a33751d9371c3ce2346f587dc060c65232ae1",
-      "created_at": "2026-12-17T17:54:42.613Z"
+      "content_hash": "3c9400848b1430bccee97e9664574deea8a16468f3cef09e8433e8a7e8997062",
+      "created_at": "2026-12-25T00:23:27.239Z"
     },
     "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants",
@@ -33161,8 +33161,8 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-learnings-architecture-intelligence-crosspaste-cro.md",
       "repository": "crosspaste-crosspaste-desktop-learnings",
-      "content_hash": "eaf745093ae7df68c9cb8a96223df4a11d4cd08b9ed3002f4c274a2c5f1db062",
-      "created_at": "2026-12-17T17:54:59.208Z"
+      "content_hash": "23ae16dc8b51901ff49df91634247dacfa25bdd3c944d666bbeb2fbf4680b07b",
+      "created_at": "2026-12-25T00:23:33.605Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants",

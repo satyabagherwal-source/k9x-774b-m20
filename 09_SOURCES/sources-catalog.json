@@ -825,8 +825,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/FrogNano-4B-2609",
     "sourceVersion": "hf-microsoft-frognano-4b-2609",
     "license": "Open-Source",
-    "contentHash": "0034e950f19c4d12a498d7f0450d26725dfd1e66202854a1092d51759bea69f2",
-    "lastHarvestedAt": "2026-12-20T01:36:18.596Z",
+    "contentHash": "d97cbffedeb9cb71e146062216eae0e6b5d8a1e2f505b112e44d6c0497843b0d",
+    "lastHarvestedAt": "2026-12-25T00:23:18.459Z",
     "learningId": "learn-huggingface-microsoft-frognano-4b-2609"
   },
   "hf-hexgrad-kokoro-82m": {
@@ -7603,10 +7603,10 @@
     "repository": "CrossPaste/crosspaste-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/CrossPaste/crosspaste-desktop",
-    "sourceVersion": "82ed0828",
+    "sourceVersion": "482a5e23",
     "license": "AGPL-3.0",
-    "contentHash": "30e68ef0c0c62582a1ba0d9c0e8f6c99b9857cce6a095002250d59cddb80d752",
-    "lastHarvestedAt": "2026-12-21T04:02:48.074Z",
+    "contentHash": "77133128f87f9facf1cbfc1895abe619fda3183a273aab6d42a9e6a787ecd90c",
+    "lastHarvestedAt": "2026-12-25T00:23:26.179Z",
     "learningId": "learn-github-crosspaste-crosspaste-desktop"
   },
   "infiniflow-infinity": {

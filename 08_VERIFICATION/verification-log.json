@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-P8BX",
-    "timestamp": "2026-12-23T02:04:34.029Z",
-    "repository": "iii-hq/iii",
-    "learningId": "learn-github-iii-hq-iii",
-    "contentHash": "8522e499dd968d27daf4d271d2bc04b02a6e637a3c00e73770c33dc4c61c7a8d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-PG8S",
-    "timestamp": "2026-12-23T02:04:44.284Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "a1d01cd08d3e9f8ce83600a18ea9ab3ea4e2e429fe471d9f93915b89c73e7ac1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-8QRT",
     "timestamp": "2026-12-23T02:19:44.393Z",
     "repository": "tencent/Qwen3.8-27B-DSpine-b16",
@@ -7490,6 +7460,36 @@
     "repository": "Mintplex-Labs/anything-llm",
     "learningId": "learn-github-mintplex-labs-anything-llm",
     "contentHash": "0cf242b808c179e08cef77ad25f75c89b9e51d8d6fbfbb4d706b497c9937ec6c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-YPPX",
+    "timestamp": "2026-12-25T00:23:18.453Z",
+    "repository": "microsoft/FrogNano-4B-2609",
+    "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+    "contentHash": "d97cbffedeb9cb71e146062216eae0e6b5d8a1e2f505b112e44d6c0497843b0d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-YVOC",
+    "timestamp": "2026-12-25T00:23:26.172Z",
+    "repository": "CrossPaste/crosspaste-desktop",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "77133128f87f9facf1cbfc1895abe619fda3183a273aab6d42a9e6a787ecd90c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-24T23:55:23.525Z",
+  "updated_at": "2026-12-25T00:23:32.422Z",
   "stats": {
-    "total_discovered": 22625,
-    "approved_pending_harvest": 21515,
+    "total_discovered": 22626,
+    "approved_pending_harvest": 21516,
     "harvested_count": 0,
     "rejected_count": 1110,
     "category_distribution": {
@@ -13,7 +13,7 @@
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
-      "SECURITY_ADVISORIES": 178,
+      "SECURITY_ADVISORIES": 179,
       "LEGAL_AND_REGULATORY": 6,
       "RESEARCH_AND_ACADEMIA": 17
     }
@@ -490012,6 +490012,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
         "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-1020C3D0754F": {
+      "id": "SRC-1020C3D0754F",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31812",
+      "title": "Vulnerability Advisory CVE-2026-31812",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T00:23:32.422Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
+        "fileName": "crosspaste-crosspaste-desktop-learnings.md"
       }
     }
   }

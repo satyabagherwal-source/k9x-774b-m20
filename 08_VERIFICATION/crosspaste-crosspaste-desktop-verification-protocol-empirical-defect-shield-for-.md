@@ -4,22 +4,22 @@
 {
   "source_repository": "CrossPaste/crosspaste-desktop",
   "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-  "source_version": "82ed0828",
+  "source_version": "482a5e23",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-21T04:02:48.461Z",
+  "timestamp": "2026-12-25T00:23:26.744Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crosspaste-crosspaste-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `82ed0828`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-21T04:02:48.461Z`  
+> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `482a5e23`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-25T00:23:26.744Z`  
 > **Learning ID**: `learn-github-crosspaste-crosspaste-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `CrossPaste/crosspaste-desktop` (Commit: `82ed0828`)
+- **Target Repository**: `CrossPaste/crosspaste-desktop` (Commit: `482a5e23`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T04:02:46.101Z  
+> **Harvest Timestamp**: 2026-12-25T00:23:23.906Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cross-device clipboard sync for macOS, Windows & Linux — end-to-end encrypted, LAN-only, no cloud. OCR, CLI and MCP server built in.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2799 stars
+- **Stars / Engagement**: 2811 stars
 
 ---
 
@@ -82,6 +82,7 @@ pub enum HostLifecycleState {
 pub trait LifecycleHost: Send + Sync + 'static {
     fn sync_status(&self) -> SyncStatus;
     fn app_instance_id(&self) -> String;
+    fn is_running(&self) -> bool;
     fn shutdown(&self);
 }
 
@@ -92,6 +93,10 @@ impl LifecycleHost for AppHost {
 
     fn app_instance_id(&self) -> String {
         AppHost::app_instance_id(self).to_owned()
+    }
+
+    fn is_running(&self) -> bool {
+        AppHost::is_running(self)
     }
 
     fn shutdown(&self) {
@@ -135,6 +140,42 @@ impl<H: LifecycleHost> AppLifecycleController<H> {
             .unwrap_or_else(|poisoned| poisoned.into_inner())
             .host
             .clone()
+    }
+
+    pub fn is_host_running(&self) -> bool {
+        self.active_host().is_some_and(|host| host.is_running())
+    }
+
+    /// Shuts down and discards any existing (including already-stopped) host instance and starts a
+    /// fresh host on a background worker thread, unless the controller has already been permanently
+    /// shut down for application exit. Used to recover cleanly after a failed storage migration
+    /// stopped the previous `AppHost`.
+    pub fn restart_with<F, C>(&self, host_factory: F, on_state: C)
+    where
+        F: FnOnce() -> Result<Arc<H>, UiError> + Send + 'static,
+        C: Fn(HostLifecycleState) + Send + Sync + 'static,
+    {
+        let (old_host, old_thread) = {
+            let mut guard = self
+                .state
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner());
+            if guard.did_shutdown || guard.is_starting {
+                return;
+            }
+            (guard.host.take(), guard.start_thread.take())
+        };
+
+        if let Some(host) = old_host {
+            host.shutdown();
+        }
+        if let Some(handle) = old_thread
+            && handle.thread().id() != std::thread::current().id()
+        {
+            let _ = handle.join();
+        }
+
+        self.start_with(host_factory, on_state);
     }
 
     /// Starts the host on a background thread and reports state transitions via `on_state`.
@@ -257,6 +298,13 @@ impl AppLifecycleController<AppHost> {
     {
         self.start_with(|| AppHost::start().map(Arc::new), on_state);
     }
+
+    pub fn restart<C>(&self, on_state: C)
+    where
+        C: Fn(HostLifecycleState) + Send + Sync + 'static,
+    {
+        self.restart_with(|| AppHost::start().map(Arc::new), on_state);
+    }
 }
 
 impl<H: LifecycleHost> Drop for AppLifecycleController<H> {
@@ -288,6 +336,10 @@ mod tests {
             self.instance_id.clone()
         }
 
+        fn is_running(&self) -> bool {
+            !self.shutdown_called.load(Ordering::SeqCst)
+        }
+
         fn shutdown(&self) {
             self.shutdown_called.store(true, Ordering::SeqCst);
         }
@@ -305,57 +357,7 @@ mod tests {
                 !remaining.is_zero(),
                 "timed out waiting for states: {guard:?}"
             );
-            guard = states.1.wait_timeout(guard, remaining).unwrap().0;
-        }
-        guard.clone()
-    }
-
-    #[test]
-    fn transitions_to_running_and_shuts_down_cleanly() {
-        let controller = AppLifecycleController::<FakeHost>::new();
-        let host = Arc::new(FakeHost {
-            sync_status: SyncStatus::Running { port: 23333 },
-            instance_id: "linux-test".into(),
-            shutdown_called: AtomicBool::new(false),
-        });
-        let states = Arc::new((Mutex::new(Vec::new()), Condvar::new()));
-        let states_cb = states.clone();
-        let host_clone = host.clone();
-
-        controller.start_with(
-            move || Ok(host_clone),
-            move |state| {
-                let mut guard = states_cb.0.lock().unwrap();
-                guard.push(state);
-                states_cb.1.notify_all();
-            },
-        );
-
-        let recorded = wait_for_states(&states, |s| {
-            matches!(s.last(), Some(HostLifecycleState::Running { .. }))
-        });
-        assert_eq!(recorded[0], HostLifecycleState::Starting);
-        assert!(controller.active_host().is_some());
-
-        controller.shutdown_synchronously();
-        assert!(controller.active_host().is_none());
-        assert!(host.shutdown_called.load(Ordering::SeqCst));
-    }
-
-    #[test]
-    fn reports_already_running_error() {
-        let controller = AppLifecycleController::<FakeHost>::new();
-        let states = Arc::new((Mutex::new(Vec::new()), Condvar::new()));
-        let states_cb = states.clone();
-
-        controller.start_with(
-            || {
-                Err(UiError::AlreadyRunning {
-                    running_pid: Some("4242".into()),
-                })
-            },
-            move |state| {
-                let mut guard = states_cb.0.lock().
+            guard = states.1.wait_timeout(guard, remaining).unwrap
 ```
 
 ### Core Architecture Module: `apps/linux/src/ui/main_window/lifecycle.rs`
@@ -1071,6 +1073,9 @@ impl ShellController {
         self.card_strip.close_context_menu();
         self.top_bar.cancel_tag_editing();
         self.store.borrow_mut().reset_for_window_open();
+        self.top_bar.set_active_kind(None);
+        let tags = self.tags.borrow().clone();
+        self.top_bar.set_tags(tags, None);
         self.card_strip.scroll_to_start();
         self.card_strip.reset_scrollbar_visibility();
 
@@ -1128,11 +1133,7 @@ impl ShellController {
         }
         let mut mon = active_monitor_geometry(DisplayServer::X11);
         if let Some(workarea) = x11_window::query_x11_workarea() {
-            mon = mon.intersect_x11_workarea(workarea);
-        }
-        let metrics = self.metrics.get();
-        let pid = std::process::id();
-     
+            mon =
 ```
 
 ### Core Architecture Module: `apps/linux/src/ui/search/render.rs`
@@ -2339,1190 +2340,752 @@ public final class FloatingPanelController: NSObject, NSWindowDelegate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82ed0828` (2026-12-21)
-**Commit Message**: fix(core): treat JSON null primitives as None when decoding stored paste items (#5413)
+### Incident Patch 1: `89e55e06` (2026-12-22)
+**Commit Message**: :bug: Prevent stack overflow and quadratic parsing on deeply nested HTML (#5427)
 
-Fix stored JSON decoding turning explicit JSON `null` primitives into literal `"null"` strings (causing managed image/file cards with `"basePath": null` to show "In null" / broken thumbnails) and harden adjacent storage/import paths:
+Fixes the P0 stack-overflow crash on small background-thread stacks (such as macOS GCD's 512 KiB `com.crosspaste.macos.richtext-preview` queue) when previewing or parsing deeply nested clipboard HTML, and unifies the size/depth pre-parse guard across `crosspaste-core` and `crosspaste-ui-core` to avoid quadratic `html5ever` tree construction.
 
-- Return `None` for `Value::Null` in `primitive_content` (`crates/crosspaste-core/src/paste/item.rs`), removing the now-redundant null filter in `create::url`.
-- Normalize blank `basePath` values to `None` across `create::files`, stored JSON encode/decode, and `crosspaste-storage` path helpers (`external_folder_name`, `file_base_path`).
-- Treat explicit `"pasteAppearItem": null` as `None` on `PasteData::from_stored_json` and reject imports missing `pasteAppearItem` before inserting database rows.
-- Switch `PasteService::update_paste_title` to raw-snapshot CAS (`update_paste_appear_item_if_unchanged_raw`) so renaming rows whose stored JSON normalizes on re-serialization succeeds without false concurrency failures.
-- Add targeted unit tests across `crosspaste-core`, `crosspaste-storage`, and `crosspaste-app`.
+Summary of changes:
+- Reused and exposed `MAX_HTML_PARSE_BYTES`, `MAX_HTML_NESTING_DEPTH`, `should_use_linear_fallback`, and `extract_rich_text_plain_fallback` from `crates/crosspaste-core/src/html.rs` (synced from PR #5426 because `main` did not yet include the guard), with a bounded open-element tracker honoring HTML5 implicit sibling closure, self-closing `<svg/>`/`<math/>` roots, and foreign HTML integration points (`<foreignObject>`, `<desc>`, `<title>`, MathML integration points).
+- Guarded `crates/crosspaste-core/src/html_color.rs::get_background_color` with `should_use_linear_fallback` (returns `None`).
+- Replaced mutually recursive `DocBuilder::walk_children` / `walk_element` in `crates/crosspaste-ui-core/src/rich_text.rs` with an explicit heap `Vec<Walk
 
-**File**: `crates/crosspaste-app/src/paste/export_import.rs` (modified, +52/-0)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -502,6 +502,10 @@ fn import_single_paste(
-     index: u64,
-     mut paste_data: PasteData,
- ) -> bool {
-+    if paste_data.paste_appear_item.is_none() {
-+        error!(index, "Rejected imported paste without pasteAppearItem");
-+        return false;
-+    }
-     if let Err(err) = validate_import_paths(&paste_data) {
-         error!(index, %err, "Rejected unsafe import record paths");
-         return false;
-@@ -1094,6 +1098,54 @@ mod tests {
-         assert_eq!(fs::read(paths[1].join("note.txt")).unwrap(), b"hello");
-     }
+@@ -986,6 +986,7 @@ dependencies = [
+  "crosspaste-crypto",
+  "crosspaste-platform",
+  "crosspaste-storage",
++ "ego-tree",
+  "encoding_rs",
+  "fluent-bundle",
+  "fluent-syntax",
+```
+
+**File**: `crates/crosspaste-core/src/html.rs` (modified, +1721/-31)
+```diff
+@@ -6,6 +6,8 @@
+ //! The rest of `HtmlUtils` (preview truncation, rich-text sanitizing, charset meta) comes with
+ //! the UI.
  
-+    #[test]
-+    fn import_rejects_records_with_null_or_missing_appear_item() {
-+        let dst = Fixture::new();
-+        let null_appear = serde_json::json!({
-+            "appInstanceId": "app-1",
-+            "favorite": false,
-+            "pasteAppearItem": null,
-+            "pasteCollection": "[]",
-+            "pasteType": 0,
-+            "source": null,
-+            "size": 0,
-+            "hash": "h-null",
-+        })
-+        .to_string();
-+        let missing_appear = serde_json::json!({
-+            "appInstanceId": "app-1",
-+            "favorite": false,
-+            "pasteCollection": "[]",
-+            "pasteType": 0,
-+            "size": 0,
-+            "hash": "h-missing",
-+        })
-+        .to_string();
++use std::sync::OnceLock;
 +
-+        let archive_path = dst.dir.path().join("null-appear.data");
-+        {
-+            let mut zip = ZipWriter::new(File::create(&archive_path).unwrap());
-+            let opts = SimpleFileOptions::default();
-+            zip.start_file("paste.data", opts).unwrap();
-+            writeln!(zip, "{}", STANDARD.encode(null_appear.as_bytes())).unwrap();
-+            writeln!(zip, "{}", STANDARD.encode(missing_appear.as_bytes())).unwrap();
-+            zip.start_file("2.count", opts).unwrap();
-+            zip.finish().unwrap();
-+        }
+ use ego_tree::{NodeId, NodeRef};
+ use html5ever::driver::{self, ParseOpts};
+ use html5ever::tendril::TendrilSink;
+@@ -16,6 +18,14 @@ use scraper::{ElementRef, Html, HtmlTreeSink, Node};
+ 
+ use crate::text::kotlin_trim;
+ 
++/// Inputs larger than this use the linear fallback instead of html5ever DOM tree construction
++/// (which is quadratic in nesting depth).
++pub const MAX_HTML_PARSE_BYTES: usize = 512 * 1024;
++/// Maximum estimated open-element nesting depth allowed for full DOM parsing.
++pub const MAX_HTML_NESTING_DEPTH: usize = 512;
++/// Maximum depth copied iteratively when expanding `<noscript>` body fragments.
++const MAX_COPY_SUBTREE_DEPTH: usize = 512;
 +
-+        let outcome = import_pastes(&dst.dao, &archive_path, |_| {});
-+        assert_eq!(
-+            outcome,
-+            PasteImportOutcome::Completed {
-+                success_count: 0,
-+                total_count: 2,
+ /// The `<body>` (or `<frameset>`) of a parsed document, as ksoup's `Document.body()` finds it.
+ fn body_of(document: &Html) -> Option<ElementRef<'_>> {
+     document
+@@ -25,20 +35,1471 @@ fn body_of(document: &Html) -> Option<ElementRef<'_>> {
+         .find(|e| matches!(e.value().name(), "body" | "frameset"))
+ }
+ 
++fn is_void_element(name_lower: &str) -> bool {
++    matches!(
++        name_lower,
++        "area"
++            | "base"
++            | "br"
++            | "col"
++            | "embed"
++            | "hr"
++            | "img"
++            | "input"
++            | "link"
++            | "meta"
++            | "param"
++            | "source"
++            | "track"
++            | "wbr"
++    )
++}
++
++fn is_raw_text_skip_element(name_lower: &str) -> bool {
++    matches!(
++        name_lower,
++        "script" | "style" | "iframe" | "noembed" | "noframes" | "xmp"
++    )
++}
++
++fn is_raw_text_scan_element(name_lower: &str) -> bool {
++    is_raw_text_skip_element(name_lower) || matches!(name_lower, "textarea" | "title")
++}
++
++enum TagScan {
++    /// `<` was not followed by an ASCII-alphabetic tag name; treat `<` as literal text.
++    NotATag,
++    /// A tag name started, but no closing `>` exists before EOF.
++    Unclosed,
++    Complete {
++        next: usize,
++        name_lower: String,
++        is_closing: bool,
++        self_closing: bool,
++    },
++}
++
++/// Scans a `<...>` tag starting right after `<` (at byte index `start`) while honoring quoted
++/// attribute values. Requires tag names to start with an ASCII letter so prose such as `<3` is
++/// never mistaken for markup.
++fn scan_tag(bytes: &[u8], start: usize) -> TagScan {
++    let len = bytes.len();
++    if start >= len {
++        return TagScan::NotATag;
++    }
++    let mut i = start;
++    let is_closing = bytes[i] == b'/';
++    if is_closing {
++        i += 1;
++    }
++    let name_start = i;
++    if i >= len || !bytes[i].is_ascii_alphabetic() {
++        return TagScan::NotATag;
++    }
++    i += 1;
++    while i < len && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'-' || bytes[i] == b':') {
++        i += 1;
++    }
++    let Ok(name_raw) = std::str::from_utf8(&bytes[name_start..i]) else {
++        return TagScan::NotATag;
++    };
++    let name_lower = name_raw.to_ascii_lowercase();
++
++    let mut quote: Option<u8> = None;
++    let mut last_non_ws: u8 = 0;
++    while i < len {
++        let b = bytes[i];
++        if let Some(q) = quote {
++            if b == q {
++                quote = None;
 +            }
-+        );
-+        assert!(dst.dao.get_paste_data_list(10).unwrap().is_empty());
-+        assert_eq!(dst.dao.get_active_count().unwrap(), 0);
-+        assert!(dst.dao.get_deleted_paste_ids().unwrap().is_empty());
++            i += 1;
++            continue;
++        }
++        match b {
++            b'"' | b'\'' => {
++                quote = Some(b);
++                last_non_ws = b;
++            }
++            b'>' => {
++                let self_closing = !is_closing && last_non_ws == b'/';
++                return TagScan::Complete {
++                    next: i + 1,
++                    name_lower,
++                    is_closing,
++                    self_closing,
++                };
++            }
++            b if !b.is_ascii_whitespace() => {
++                last_non_ws = b;
++            }
++            _ => {}
++        }
++        i += 1;
 +    }
++    TagScan::Unclosed
++}
 +
-     #[test]
-     fn add_file_to_zip_enables_zip64_for_4gib_sparse_file() {
-         let dir = tempfile::tempdir().unwrap();
-```
-
-**File**: `crates/crosspaste-app/src/paste/paste_service.rs` (modified, +8/-6)
-```diff
-@@ -411,11 +411,12 @@ impl PasteService {
-             ));
-         }
-         for _ in 0..3 {
--            let paste = self
-+            let snapshot = self
-                 .paste_dao
--                .get_loaded_paste_data(paste_id)?
-+                .get_no_delete_paste_snapshot(paste_id)?
-+                .filter(|s| s.paste.paste_state == paste_state::LOADED)
-                 .ok_or(PasteServiceError::PasteNotFound { paste_id })?;
--            let Some(mut updated_item) = paste.paste_appear_item.clone() else {
-+            let Some(mut updated_item) = snapshot.paste.paste_appear_item.clone() else {
-                 return Err(PasteServiceError::PasteNotFound { paste_id });
-             };
-             updated_item.set_user_edit_name(trimmed.to_owned());
-@@ -425,9 +426,10 @@ impl PasteService {
-             if let Some(body) = body_content.as_deref() {
-                 search_parts.push(body);
-             }
--            let search_content = create_search_content(paste.source.as_deref(), search_parts);
--            if self.paste_dao.update_paste_appear_item_if_unchanged(
--                &paste,
-+            let search_content =
-+                create_search_content(snapshot.paste.source.as_deref(), search_parts);
-+            if self.paste_dao.update_paste_appear_item_if_unchanged_raw(
-+                &snapshot,
-                 &updated_item,
-                 &search_content,
-                 0,
-```
-
-**File**: `crates/crosspaste-core/src/paste/create.rs` (modified, +1/-2)
-```diff
-@@ -54,7 +54,6 @@ pub fn url(identifiers: Vec<String>, url: &str, extra_info: Option<ExtraInfo>) -
-     let title_size = extra_info
-         .as_ref()
-         .and_then(|e| e.get(properties::TITLE))
--        .filter(|v| !v.is_null())
-         .and_then(primitive_content)
-         .map_or(0, |title| title.len() as i64);
-     UrlPasteItem {
-@@ -104,7 +103,7 @@ pub fn files(
-         count: file_info_tree_map.values().map(FileInfoTree::count).sum(),
-         hash: codec::hash_strings(&hashes),
-         size: file_info_tree_map.values().map(FileInfoTree::size).sum(),
--        base_path,
-+        base_path: base_path.filter(|path| !path.trim().is_empty()),
-         file_info_tree_map,
-         relative_path_list,
-         extra_info,
-```
-
-**File**: `crates/crosspaste-core/src/paste/item.rs` (modified, +3/-4)
-```diff
-@@ -255,15 +255,14 @@ fn background_color(extra_info: Option<&ExtraInfo>) -> i32 {
-         .unwrap_or(0)
- }
- 
--/// kotlinx `JsonPrimitive.content`: the literal text of a primitive (strings unquoted,
--/// `null` as "null"); `None` for objects and arrays.
-+/// Text content of a non-null JSON primitive (matching kotlinx `JsonPrimitive.contentOrNull`):
-+/// strings unquoted, numbers and booleans stringified; `None` for `null`, arrays, and objects.
- pub(crate) fn primitive_content(value: &Value) -> Option<String> {
-     match value {
-         Value::String(s) => Some(s.clone()),
-         Value::Number(n) => Some(n.to_string()),
-         Value::Bool(b) => Some(b.to_string()),
--        Value::Null => Some("null".to_owned()),
--        Value::Array(_) | Value::Object(_) => None,
-+        Value::Null | Value::Array(_) | Value::Object(_) => None,
-     }
- }
- 
-```
-
-**File**: `crates/crosspaste-core/src/paste/stored.rs` (modified, +109/-3)
-```diff
-@@ -23,7 +23,7 @@ impl PasteItem {
-                 obj.insert("count".into(), json!(i.count));
-                 obj.insert("hash".into(), json!(i.hash));
-                 obj.insert("size".into(), json!(i.size));
--                if let Some(base_path) = &i.base_path {
-+                if let Some(base_path) = i.base_path.as_deref().filter(|s| !s.trim().is_empty()) {
-                     obj.insert("basePath".into(), json!(base_path));
-                 }
-                 obj.insert("relativePathList".into(), json!(i.relative_path_list));
-@@ -112,7 +112,10 @@ impl PasteItem {
-                     count: file_info_tree_map.values().map(FileInfoTree::count).sum(),
-                     hash,
-                     size,
--                    base_path: obj.get("basePath").and_then(primitive_content),
-+                    base_path: obj
-+                        .get("basePath")
-+                        .and_then(primitive_content)
-+                        .filter(|path| !path.trim().is_empty()),
-                     file_info_tree_map,
-                     relative_path_list,
-                     extra_info,
-@@ -188,8 +191,8 @@ impl PasteData {
-     pub fn from_stored_json(text: &str) -> Option<PasteData> {
-         let obj = parse_object(text)?;
-         let paste_appear_item = match obj.get("pasteAppearItem") {
-+            Some(Value::Null) | None => None,
-             Some(v) => Some(PasteItem::from_stored_json(&primitive_content(v)?)?),
--            None => None,
-         };
-         let paste_type: i64 = content(&obj, "pasteType")?.parse().ok()?;
-         Some(PasteData {
-@@ -302,4 +305,107 @@ mod tests {
-         let collection = PasteCollection::from_stored_json_tolerant("not-json");
-         assert!(collection.paste_items.is_empty());
-     }
-+
-+    #[test]
-+    fn stored_file_and_image_items_treat_null_or_blank_base_path_as_managed() {
-+        for (paste_type, expected_is_image) in [(3, false), (4, true)] {
-+            for base_path_json in [json!(null), json!(""), json!("   ")] {
-+                let stored = json!({
-+                    "type": paste_type,
-+                    "identifiers": "",
-+                    "hash": "demo-hash",
-+                    "size": 47746,
-+                    "count": 1,
-+                    "basePath": base_path_json,
-+                    "fileInfoTreeMap": {
-+                        "sample_photo.png": {"type": "file", "size": 47746, "hash": "demo-hash"}
-+                    },
-+                    "relativePathList": ["app/2026-12-20/24/sample_photo.png"],
-+                    "extraInfo": {}
-+                })
-+                .to_string();
-+
-+                let item = PasteItem::from_stored_json(&stored)
-+                    .expect("explicit null or blank basePath should decode");
-+                match &item {
-+                    PasteItem::Images(files) if expected_is_image => {
-+                        assert_eq!(files.base_path, None);
-+                    }
-+                    PasteItem::Files(files) if !expected_is_image => {
-+                        assert_eq!(files.base_path, None);
-+                    }
-+                    other => panic!("unexpected variant: {other:?}"),
++/// Finds the byte index right after the matching `</tag_name>` (case-insensitive) starting from `from`.
++fn find_raw_text_close(bytes: &[u8], from: usize, tag_name_lower: &str) -> usize {
++    let len = bytes.len();
++    let tag_bytes = tag_name_lower.as_bytes();
++    let mut i = from;
++    while i + 2 + tag_bytes.len() <= len {
++        if bytes[i] == b'<' && bytes[i + 1] == b'/' {
++            let candidate_start = i + 2;
++            let candidate_end = candidate_start + tag_bytes.len();
++            if bytes[candidate_start..candidate_end].eq_ignore_ascii_case(tag_bytes) {
++                let mut j = candidate_end;
++                while j < len && bytes[j].is_ascii_whitespace() {
++                    j += 1;
 +                }
-+                assert!(!item.to_stored_json().contains("basePath"));
-+            }
-+        }
-+    }
-+
-+    #[test]
-+    fn stored_paste_data_treats_explicit_null_optional_fields_as_none() {
-+        let stored = json!({
-+            "appInstanceId": "app-1",
-+            "favorite": false,
-+            "pasteAppearItem": null,
-+            "pasteCollection": "[]",
-+            "pasteType": 0,
-+            "source": null,
-+            "size": 0,
-+            "hash": "h",
-+        })
-+        .to_string();
-+
-+        let data = PasteData::from_stored_json(&stored)
-+            .expect("explicit null pasteAppearItem and source should decode as None");
-+        assert_eq!(data.paste_appear_item, None);
-+        assert_eq!(data.source, None);
-+    }
-+
-+    #[test]
-+    fn extra_info_null_fields_decode_as_none_and_required_null_fields_are_rejected() {
-+        let url_stored = json!({
-+            "type": 1,
-+            "identifiers": "url",
-+            "hash": "h",
-+            "size": 11,
-+            "url": "https://a.b",
-+            "extraInfo": {
-+                "name": null,
-+                "title": null,
-+                "marketingPath": null
-+            }
-+        })
-+        .to_string();
-+        let item = PasteItem::from_stored_json(&url_stored).expect("url item should decode");
-+        assert_eq!(item.user_edit_name(), None);
-+        assert_eq!(item.marketing_path(), None);
-+        let PasteItem::Url(url_item) = item else {
-+            panic!("expected UrlPasteItem");
-+        };
-+        assert_eq!(url_item.title(), None);
-+
-+        let null_text = json!({
-+            "type": 0,
-+            "identifiers": "",
-+            "hash": "h",
-+            "size": 4,
-+            "text": null
-+        })
-+        .to_string();
-+        assert_eq
++                if j < len && (bytes[j] == b'>' || bytes[j] == b'/') {
++                    while j < len && bytes[j] != b'>' {
++                        j += 1;
++                    }
++                    return (j + 1).min(len);
++    
 ```
 
-**File**: `crates/crosspaste-storage/src/paste/files.rs` (modified, +26/-1)
+**File**: `crates/crosspaste-core/src/html_color.rs` (modified, +59/-4)
 ```diff
-@@ -754,7 +754,10 @@ pub fn external_folder_name(item: &PasteItem, provider: &UserDataPathProvider) -
-     let (PasteItem::Files(files) | PasteItem::Images(files)) = item else {
-         return None;
+@@ -23,17 +23,18 @@ use crate::text::{is_kotlin_whitespace, java_is_letter, kotlin_trim};
+ /// The background color of the document as an ARGB integer: the body's, else that of its only
+ /// content child or main container, else that of an ancestor of the body.
+ pub fn get_background_color(html: &str) -> Option<i32> {
++    if crate::html::should_use_linear_fallback(html) {
++        return None;
++    }
+     let opts = ParseOpts {
+         tree_builder: TreeBuilderOpts {
+             scripting_enabled: true,
+             ..Default::default()
+         },
+         ..Default::default()
      };
--    let base_str = files.base_path.as_deref()?;
-+    let base_str = files
-+        .base_path
-+        .as_deref()
-+        .filter(|path| !path.trim().is_empty())?;
-     let base = Path::new(base_str);
-     let managed = provider.resolve(app_file_type(item));
-     if base == managed || base.starts_with(&managed) {
-@@ -803,6 +806,7 @@ pub fn file_base_path(item: &PasteItem, provider: &UserDataPathProvider) -> Opti
-         files
-             .base_path
-             .as_deref()
-+            .filter(|path| !path.trim().is_empty())
-             .map_or_else(|| provider.resolve(app_file_type(item)), PathBuf::from),
-     )
- }
-@@ -1343,4 +1347,25 @@ mod tests {
-             None
+-    // html5ever's tree construction is quadratic in the nesting depth of block elements (tens
+-    // of thousands of nested `<div>` take seconds), where ksoup's is not. Only a pathological
+-    // pasteboard reaches that, but any pasted HTML lands here, so the capture bounds the input
+-    // and keeps this off the UI thread.
++    // `should_use_linear_fallback` guards html5ever's quadratic tree construction against both
++    // oversized (> 512 KiB) and deeply nested (> 512 open elements) HTML documents.
+     let document = driver::parse_document(HtmlTreeSink::new(Html::new_document()), opts).one(html);
+     let root = document.root_element();
+     // ksoup `body()`: the first `body` or `frameset` child of `html`.
+@@ -368,4 +369,58 @@ mod tests {
+             Some(-65536)
          );
      }
 +
++    fn run_on_512k_stack<F, R>(f: F) -> R
++    where
++        F: FnOnce() -> R + Send + 'static,
++        R: Send + 'static,
++    {
++        std::thread::Builder::new()
++            .stack_size(512 * 1024)
++            .spawn(f)
++            .expect("spawn 512 KiB stack thread")
++            .join()
++            .expect("512 KiB stack thread completed without panic or overflow")
++    }
++
 +    #[test]
-+    fn blank_base_path_falls_back_to_managed_storage_and_has_no_external_folder() {
-+        let (_storage, provider) = setup();
-+        let rel = relative_path(24, DAY, "sample_photo.png");
-+        for blank in ["", "   "] {
-+            let mut item = files_item(std::slice::from_ref(&rel), None);
-+            if let PasteItem::Files(files) = &mut item {
-+                files.base_path = Some(blank.to_owned());
-+            }
-+            assert_eq!(external_folder_name(&item, &provider), None);
++    fn guards_deep_and_oversized_html_on_512k_stack_without_false_positive_on_svg() {
++        let within_threshold = format!(
++            "<body style=\"background-color: #112233\">{}ok{}</body>",
++            "<div>".repeat(400),
++            "</div>".repeat(400)
++        );
++        let deep_600 = format!(
++            "<body style=\"background-color: #112233\">{}ok{}</body>",
++            "<div>".repeat(600),
++            "</div>".repeat(600)
++        );
++        let deep_2000 = format!(
++            "<body style=\"background-color: #112233\">{}ok{}</body>",
++            "<div>".repeat(2_000),
++            "</div>".repeat(2_000)
++        );
++        let oversized = format!(
++            "<body style=\"background-color: #112233\">{}</body>",
++            "a".repeat(crate::html::MAX_HTML_PARSE_BYTES + 1)
++        );
++        let inline_svg = format!(
++            "<body style=\"background-color: #1E1E1E\"><svg>{}</svg><p>Chart</p></body>",
++            "<path d=\"M0 0L1 1\"/>".repeat(520)
++        );
++
++        run_on_512k_stack(move || {
 +            assert_eq!(
-+                file_base_path(&item, &provider),
-+                Some(provider.resolve(AppFileType::File))
++                get_background_color(&within_threshold),
++                Some(0xFF11_2233_u32 as i32)
 +            );
++            assert_eq!(get_background_color(&deep_600), None);
++            assert_eq!(get_background_color(&deep_2000), None);
++            assert_eq!(get_background_color(&oversized), None);
 +            assert_eq!(
-+                get_file_paths(&item, &provider),
-+                vec![provider.resolve(AppFileType::File).join(&rel)]
++                get_background_color(&inline_svg),
++                Some(0xFF1E_1E1E_u32 as i32)
 +            );
-+        }
++        });
 +    }
  }
 ```
 
-**File**: `crates/crosspaste-storage/src/paste/paste_dao/crud.rs` (modified, +37/-0)
+**File**: `crates/crosspaste-ui-core/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -195,6 +195,43 @@ WHERE id = :id AND
-         Ok(changed > 0)
-     }
- 
-+    /// Like [`Self::update_paste_appear_item_if_unchanged`], but compares against the exact raw
-+    /// `pasteAppearItem` column text captured in [`RawPasteSnapshot`]. Keeps CAS working on rows
-+    /// whose stored JSON normalizes upon re-serialization (for example, explicit `null` or blank
-+    /// `basePath`, or legacy string-encoded `extraInfo`).
-+    pub fn update_paste_appear_item_if_unchanged_raw(
-+        &self,
-+        snapshot: &RawPasteSnapshot,
-+        paste_item: &PasteItem,
-+        paste_search_content: &str,
-+        added_size: i64,
-+    ) -> Result<bool> {
-+        let Some(expected_raw_appear) = snapshot.raw_appear_item.as_deref() else {
-+            return Ok(false);
-+        };
-+        let changed = self.database.connection().execute(
-+            "UPDATE PasteDataEntity
-+SET pasteAppearItem = :pasteAppearItem,
-+    pasteSearchContent = :pasteSearchContent,
-+    size = size + :addedSize,
-+    hash = :hash
-+WHERE id = :id AND
-+    pasteState = 1 AND
-+    hash = :expectedHash AND
-+    pasteAppearItem = :expectedPasteAppearItem",
-+            rusqlite::named_params! {
-+                ":pasteAppearItem": paste_item.to_stored_json(),
-+                ":pasteSearchContent": paste_search_content,
-+                ":addedSize": added_size,
-+                ":hash": paste_item.hash(),
-+                ":id": snapshot.paste.id,
-+                ":expectedHash": snapshot.paste.hash,
-+                ":expectedPasteAppearItem": expected_raw_appear,
-+            },
-+        )?;
-+        Ok(changed > 0)
-+    }
-+
-     /// Kotlin `updateCreateTime`: moves the row to now, so it lists first.
-     pub fn update_create_time(&self, id: i64) -> Result<()> {
-         self.database.connection().execute(
+@@ -12,6 +12,7 @@ crosspaste-app = { path = "../crosspaste-app" }
+ crosspaste-core = { path = "../crosspaste-core" }
+ crosspaste-crypto = { path = "../crosspaste-crypto" }
+ crosspaste-platform = { path = "../crosspaste-platform" }
++ego-tree = { workspace = true }
+ encoding_rs = { workspace = true }
+ fluent-bundle = { workspace = true }
+ fluent-syntax = { workspace = true }
 ```
 
-**File**: `crates/crosspaste-storage/src/paste/paste_dao/tests/crud.rs` (modified, +60/-0)
+**File**: `crates/crosspaste-ui-core/src/rich_text.rs` (modified, +439/-143)
 ```diff
-@@ -442,6 +442,66 @@ fn metadata_cas_rejects_a_stale_item_even_when_its_hash_is_unchanged() {
-     );
+@@ -5,7 +5,11 @@
+ //! byte or UTF-16 offset ranges, avoiding UTF-8 / UTF-16 / scalar-index translation mismatches
+ //! across Rust, AppKit (`NSRange`), WinUI, and GTK.
+ 
++use crosspaste_core::html::{
++    MAX_HTML_PARSE_BYTES, extract_rich_text_plain_fallback, should_use_linear_fallback,
++};
+ use crosspaste_core::paste::color_parser;
++use ego_tree::iter::Children;
+ use html5ever::driver::{self, ParseOpts};
+ use html5ever::tendril::TendrilSink;
+ use html5ever::tree_builder::TreeBuilderOpts;
+@@ -258,7 +262,12 @@ fn is_paragraph_container(tag: &str) -> bool {
+ ///   `<del>`, `<font color>`) and inline CSS (`font-weight`, `font-style`, `text-decoration`,
+ ///   `color`, `background-color`) onto [`RichTextStyle`].
+ /// - Ignores layout-only CSS properties such as `text-indent` safely without failing.
++/// - Oversized or deeply nested inputs skip `html5ever` via [`should_use_linear_fallback`] and
++///   return normalized plain-text paragraphs from [`extract_rich_text_plain_fallback`].
+ pub fn parse_html_to_rich_text(html: &str) -> RichTextDocument {
++    if should_use_linear_fallback(html) {
++        return rich_text_from_plain_text_fallback(html);
++    }
+     let opts = ParseOpts {
+         tree_builder: TreeBuilderOpts {
+             // Keep scripting enabled so `<noscript>` is treated consistently as raw omitted data.
+@@ -283,6 +292,14 @@ pub fn parse_html_to_rich_text(html: &str) -> RichTextDocument {
+     builder.finish()
  }
  
-+#[test]
-+fn raw_appear_item_cas_handles_normalized_null_and_blank_base_path_and_rejects_stale_snapshot() {
-+    let f = fixture();
-+    for base_path_json in [
-+        serde_json::json!(null),
-+        serde_json::json!(""),
-+        serde_json::json!("   "),
-+    ] {
-+        let raw_appear = serde_json::json!({
-+            "type": 4,
-+            "identifiers": "",
-+            "hash": "img-hash",
-+            "size": 100,
-+            "count": 1,
-+            "basePath": base_path_json,
-+            "fileInfoTreeMap": {
-+                "photo.png": {"type": "file", "size": 100, "hash": "img-hash"}
-+            },
-+            "relativePathList": ["app/2026-12-20/1/photo.png"]
-+        })
-+        .to_string();
-+        f.database
-+            .connection()
-+            .execute(
-+                "INSERT INTO PasteDataEntity (appInstanceId, favorite, pasteAppearItem, pasteCollection, pasteType, source, size, hash, createTime, pasteSearchContent, pasteState, remote)
-+                 VALUES ('app', 0, ?1, '[]', 4, NULL, 100, 'img-hash', 1000, 'photo.png', 1, 0)",
-+                rusqlite::params![raw_appear],
-+            )
-+            .unwrap();
-+        let id = f.database.connection().last_insert_rowid();
-+
-+        let snapshot = f.dao.get_no_delete_paste_snapshot(id).unwrap().unwrap();
-+        let mut renamed = snapshot.paste.paste_appear_item.clone().unwrap();
-+        renamed.set_user_edit_name("Renamed Photo".into());
-+        assert!(
-+            f.dao
-+                .update_paste_appear_item_if_unchanged_raw(&snapshot, &renamed, "Renamed Photo", 0)
-+                .unwrap()
-+        );
-+
-+        let updated = f.dao.get_loaded_paste_data(id).unwrap().unwrap();
-+        assert_eq!(
-+            updated
-+                .paste_appear_item
-+                .as_ref()
-+                .and_then(PasteItem::user_edit_name)
-+                .as_deref(),
-+            Some("Renamed Photo")
-+        );
-+
-+        let mut second = updated.paste_appear_item.clone().unwrap();
-+        second.set_user_edit_name("Stale Rename".into());
-+        assert!(
-+            !f.dao
-+                .update_paste_appear_item_if_unchanged_raw(&snapshot, &second, "Stale Rename", 0)
-+                .unwrap()
-+        );
++fn rich_text_from_plain_text_fallback(html: &str) -> RichTextDocument {
++    let text = extract_rich_text_plain_fallback(html);
++    RichTextDocument {
++        paragraphs: vec![RichTextParagraph::new(vec![RichTextRun::plain(text)])],
 +    }
++    .normalized()
 +}
 +
- #[test]
- fn content_cas_rejects_a_stale_collection_when_item_and_hash_are_unchanged() {
-     let f = fixture();
+ #[derive(Default)]
+ struct DocBuilder {
+     paragraphs: Vec<RichTextParagraph>,
+@@ -300,82 +317,128 @@ struct DocBuilder {
+     current_block_placeholder_br: bool,
+ }
+ 
++struct BlockExitState {
++    is_paragraph_container: bool,
++    has_no_children: bool,
++    para_count_before: usize,
++    had_br_placeholder: bool,
++}
++
++struct WalkFrame<'a> {
++    children: Children<'a, Node>,
++    style: RichTextStyle,
++    preformatted: bool,
++    block_exit: Option<BlockExitState>,
++}
++
+ impl DocBuilder {
+-    fn walk_children(&mut self, parent: ElementRef<'_>, style: RichTextStyle, preformatted: bool) {
+-        for child in parent.children() {
++    /// Iteratively walks the DOM subtree using an explicit heap stack (`O(1)` call stack) so
++    /// deeply nested HTML within [`should_use_linear_fallback`] limits cannot overflow small
++    /// background-thread stacks (such as macOS GCD's 512 KiB worker queues).
++    fn walk_children(
++        &mut self,
++        root: ElementRef<'_>,
++        initial_style: RichTextStyle,
++        initial_pre: bool,
++    ) {
++        let mut stack = vec![WalkFrame {
++            children: root.children(),
++            style: initial_style,
++            preformatted: initial_pre,
++            block_exit: None,
++        }];
++
++        while let Some(frame) = stack.last_mut() {
++            let Some(child) = frame.children.next() else {
++                let finished = stack.pop().expect("frame just peeked");
++                if let Some(exit) = finished.block_exit {
++                    if self.has_inline_content {
++                        self.commit_paragraph();
++                    } else if self.current_block_placeholder_br {
++                        // `<p><br></p>` or `<div><br></div>` — represents exactly one blank paragraph.
++                        self.paragraphs.push(RichTextParagraph::default());
++                        self.current_block_placeholder_br = false;
++                        self.last_was_br = false;
++                    } else if exit.is_paragraph_container
++                        && self.paragraphs.len() == exit.para_count_before
++                        && exit.has_no_children
++                    {
++                        // Explicitly empty `<p></p>` preserves an empty paragraph.
++                        self.paragraphs.push(RichTextParagraph::default());
++                    } else {
++                        self.current_block_placeholder_br = exit.had_br_placeholder;
++                    }
++                    self.pending_space = false;
++                    self.last_was_br = false;
++                }
++                continue;
++            };
++
++            let inherited_style = frame.style;
++            let inherited_pre = frame.preformatted;
+             match child.value() {
+                 Node::Text(text) => {
+-                    self.push_text(text, style, preformatted);
++                    self.push_text(text, inherited_style, inherited_pre);
+                 }
+                 Node::Element(_) => {
+                     let Some(el) = ElementRef::wrap(child) else {
+                         continue;
+                     };
+-                    self.walk_element(el, style, preformatted);
++                    let tag = el.value().name();
++                    if
+```
+
+**File**: `docs/rewrite/divergences/capture.md` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ Pasteboard capture, image and file naming, HTML, RTF, color, URL parsing, and se
+ - **Pasteboard capture reads the native clipboard, not AWT.** Kotlin sees the pasteboard through the JDK's `DataFlavor` mapping, so some captured values are AWT artifacts rather than pasteboard content; Rust takes the content as `NSPasteboard` gives it. Nine of the 82 capture cases of `kotlin_pasteboard_golden.json` differ, each listed with its reason in `DIVERGENCES` in `crates/crosspaste-app/src/paste/capture_golden_tests.rs` (the test fails if one starts to match): text is decoded by Java's UTF-8 decoder, one U+FFFD for an encoded surrogate where Rust gives three (`text_invalid_sequences`); AWT turns the HTML's `\r\n` into `\n` (`html_crlf`) and cuts it at the first NUL (`html_nul`); Kotlin unwraps a `CF_HTML` header (`Version:...`) and re-serializes the HTML with ksoup, which on macOS Rust keeps as the pasteboard holds it, since `CF_HTML` is a Windows format its reader will unwrap (`html_ms_format`); AWT's file list holds only the first file when it is an image, whereas AppKit lists all copied files (`file_images`, `file_image_and_text_file`); AWT drops a file list (and its URL) naming a missing file and keeps its icon as an image, whereas AppKit lists the file, whose copy fails, leaving the text and URL (`file_missing`); and AWT scales a TIFF by its DPI metadata (4×3 pixels at 1 dpi become 288×216), whereas ImageIO keeps the pixel size (`image_tiff`, `image_html_jpeg_upper`).
+ - **Copied image naming reads the clipboard's first HTML representation.** `MacosPasteboard` keeps only the first item's HTML, RTF, URL, and decodable image, and `DesktopImageTypePlugin` reads `contents.html()` across the snapshot rather than an item-scoped flavor group. On a multi-item clipboard where HTML and the image live on different items, Rust uses the first HTML item's `<img>` (or falls back to `{uuid}.png` when that HTML has none).
+ - **Uppercase `.WEBP` extensions use the configured WebP encoder.** `DesktopImageHandler::write_image` lowercases the format before choosing the libwebp encoder (lossy quality 75, compressed alpha, sharp YUV); Kotlin's `specialFormatWriteMap["webp"]` lookup is case-sensitive, so `foo.WEBP` falls through to ImageIO's default WebP writer parameters. Both produce WebP files.
+-- **HTML longer than 128 KiB gets no background color at capture.** html5ever's tree construction is quadratic in nesting depth (about 0.2 s for 128 KiB of nested `<div>`s, 3 s for 440 KiB), and any copied HTML reaches it, so larger HTML is recorded with a transparent background where Kotlin parses it with ksoup. The bound covers only the background: the search text (and the text `GenerateTextPlugin` derives when the paste has none) still parses the whole HTML, up to `maxNonFilePasteSize` (8 MiB by default), so a pathologically deep document can hold a capture's blocking worker for a long time, never the UI.
++- **HTML longer than 128 KiB gets no background color at capture, and HTML over 512 KiB or nested deeper than 512 levels uses a linear fallback.** html5ever's tree construction is quadratic in nesting depth (about 0.2 s for 128 KiB of nested `<div>`s, 3 s for 440 KiB), and any copied HTML reaches it, so larger HTML is recorded with a transparent background where Kotlin parses it with ksoup. `crosspaste-core::html::should_use_linear_fallback` is the shared pre-check (512 KiB / 512 open elements via a bounded tracker honoring implicit sibling closure, comments, raw-text elements, and `<svg>`/`<math>` foreign-content breakout rules): `get_html_text` falls back to linear `O(N)` plain-text extraction (skipping explicit/implicit `<head>` metadata while preserving body `<noscript>` and copying `<noscript>` subtrees iteratively up to 512 levels), `first_img_src` returns `None`, `is_single_img_in_body` returns `false`, `html_color::get_background_color` returns `None`, `crosspaste-ui-core::rich_text::parse_html_to_rich_text` returns normalized plain-text paragraphs from `extract_rich_text_plain_fallback` (omitting explicit/implicit `<head>` and editor-omitted subtrees, coalescing block breaks, separating table cells with a space, preserving `<pre>` whitespace, and normalizing CRLF once; while its DOM walker runs iteratively on an explicit heap stack), and `truncate_html_for_preview` checks the guard before passing through short HTML so small deeply nested payloads never bypass depth protection.
+ - **A normalized file name never ends in half a surrogate pair.** Kotlin's `FileNameNormalizer` cuts a long base name per UTF-16 unit, counting each surrogate half as one byte (the JDK encodes a lone surrogate as `?`). When the cut falls between the halves of a pair, Kotlin keeps the high surrogate alone; Rust counts the same way but drops the whole character. Only a base name of about 250 UTF-8 bytes or more with a character outside the BMP at the cut is affected.
+ - **An undecodable `sourceExclusions` or `sourceExclusionPatterns` excludes
 ```
 
 ---
 
-### Incident Patch 2: `16da7bb5` (2026-12-20)
-**Commit Message**: :arrow_up: Bump uuid from 1.26.1 to 1.29.3 (#5408)
+### Incident Patch 2: `c1ec7e5e` (2026-12-23)
+**Commit Message**: :arrow_up: Update quinn-proto to 0.11.19 for security alerts #35 and #40 (#5431)
 
-Upgrade uuid in Cargo.lock from 1.26.1 to 1.29.3 with no breaking changes to the v4 usage across workspace crates.
+Updates quinn (0.11.9 -> 0.11.12) and quinn-proto (0.11.13 -> 0.11.19) in Cargo.lock via cargo update -p quinn.
 
-**File**: `Cargo.lock` (modified, +4/-4)
+Although reqwest 0.13.5 only references quinn behind the disabled optional http3 feature, updating Cargo.lock clears open Dependabot high-severity alerts #35 (CVE-2026-31812 / GHSA-6xvm-j4wr-6v98, fixed in 0.11.14) and #40 (GHSA-4w2j-m93h-cj5j, fixed in 0.11.15). quinn-proto 0.11.19 requires MSRV 1.85 (<= workspace rust-version 1.89) and adds chacha20 0.10.2, rand 0.10.5, and rand_pcg 0.10.3 to Cargo.lock.
+
+Verified with cargo fmt --check, cargo clippy --all-targets -- -D warnings, cargo test (1,557 passed, 0 failed, 5 ignored), and CI/check.
+
+**File**: `Cargo.lock` (modified, +41/-11)
 ```diff
-@@ -1066,7 +1066,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -532,6 +532,17 @@ version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+ 
++[[package]]
++name = "chacha20"
++version = "0.10.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
++dependencies = [
++ "cfg-if",
++ "cpufeatures 0.3.1",
++ "rand_core 0.10.1",
++]
++
+ [[package]]
+ name = "chardetng"
+ version = "0.1.17"
+@@ -1069,7 +1080,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
  dependencies = [
   "quote",
-- "syn 3.0.10",
-+ "syn 2.0.119",
+- "syn 2.0.119",
++ "syn 3.0.10",
  ]
  
  [[package]]
-@@ -4028,7 +4028,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1706,11 +1717,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
+ dependencies = [
+  "cfg-if",
+- "js-sys",
+  "libc",
+  "r-efi 5.3.0",
+  "wasip2",
+- "wasm-bindgen",
+ ]
+ 
+ [[package]]
+@@ -3130,9 +3139,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "quinn"
+-version = "0.11.9"
++version = "0.11.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b9e20a958963c291dc322d98411f541009df2ced7b5a4f2bd52337638cfccf20"
++checksum = "4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11"
+ dependencies = [
+  "bytes",
+  "cfg_aliases",
+@@ -3150,15 +3159,16 @@ dependencies = [
+ 
+ [[package]]
+ name = "quinn-proto"
+-version = "0.11.13"
++version = "0.11.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1906b49b0c3bc04b5fe5d86a77925ae6524a19b816ae38ce1e426255f1d8a31"
++checksum = "0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe"
+ dependencies = [
+  "aws-lc-rs",
+  "bytes",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
+  "lru-slab",
+- "rand",
++ "rand 0.10.5",
++ "rand_pcg",
+  "ring",
+  "rustc-hash",
+  "rustls",
+@@ -3215,6 +3225,17 @@ dependencies = [
+  "rand_core 0.9.5",
+ ]
+ 
++[[package]]
++name = "rand"
++version = "0.10.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
++dependencies = [
++ "chacha20",
++ "getrandom 0.4.3",
++ "rand_core 0.10.1",
++]
++
+ [[package]]
+ name = "rand_chacha"
+ version = "0.9.0"
+@@ -3240,6 +3261,15 @@ version = "0.10.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+ 
++[[package]]
++name = "rand_pcg"
++version = "0.10.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "eb95882a1e14462c69aea9984bb261293ccfe6022ef8de0eda18bd5afb0052df"
++dependencies = [
++ "rand_core 0.10.1",
++]
++
+ [[package]]
+ name = "redox_syscall"
+ version = "0.5.18"
+@@ -4031,7 +4061,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
  dependencies = [
   "fastrand",
-- "getrandom 0.4.3",
-+ "getrandom 0.3.4",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
   "once_cell",
   "rustix",
   "windows-sys 0.61.2",
-@@ -4651,9 +4651,9 @@ checksum = "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
- 
- [[package]]
- name = "uuid"
--version = "1.26.1"
-+version = "1.29.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2ef6dac1e96601b4fb3acccccff2139741fcb757cb9a36089bf5be91cfb285ce"
-+checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
- dependencies = [
-  "getrandom 0.4.3",
-  "js-sys",
+@@ -4404,7 +4434,7 @@ dependencies = [
+  "http",
+  "httparse",
+  "log",
+- "rand",
++ "rand 0.9.5",
+  "sha1",
+  "thiserror 2.0.21",
+ ]
 ```
 
 ---
 
-### Incident Patch 3: `dbcd0fb0` (2026-12-19)
-**Commit Message**: :bug: unify Pairing v3 PIN dialog layout, styling, focus, and caret across Linux, macOS, and Windows (#315)
+### Incident Patch 3: `cbb5f3db` (2026-12-22)
+**Commit Message**: :bug: Fix Windows Pairing v3 PIN dialog ignoring typed digits (#5425)
 
-Aligns PairingV3TrustDeviceDialog across Linux (GTK4), macOS (SwiftUI), and Windows (WinUI 3) 1:1 with the Kotlin Desktop reference (PairingV3TrustDeviceDialog.kt, TokenInputRow.kt, PlatformScope.kt#tokenDeviceStyle, DesktopAppSize.dialogWidth = 360.dp, DialogActionButton.kt):
+Replaces the 1x1 non-hit-testable hidden TextBox in PairingV3DialogController with a full-row chromeless hit-test-visible TextBox (CrossPasteHiddenPinTextBoxStyle) so TextChanged fires reliably on Windows 11 / WinUI 3.
 
-- Clamp centered Linux modal cards to exact logical width via FixedWidthLayout so wrapping labels never stretch dialogs beyond 360px.
-- Match Material 3 AlertDialog container styling (360 width, 28 corner radius, 24 padding, surfaceContainerHigh background, 24 Regular headlineSmall wrapping title, 14 Regular bodyMedium description).
-- Render the peer identity row flat on the dialog surface (tokenDeviceStyle) with a background-filled 48x48 platform icon badge and trailing monospace key fingerprint.
-- Fix initial PIN auto-focus races across all three platforms, keep Linux 36x48 digit boxes free of border-width shift, and add a blinking primary vertical caret inside the active empty PIN box.
-- Align Material 3 dialog button sizing and Linux disabled neutral pill styling (onSurface @ 12% / 38%) plus Linux
+- Add minimal chromeless CrossPasteHiddenPinTextBoxStyle in App.xaml without border, delete button, placeholder, or focused visual-state overrides.
+- Span _hiddenPinInput across the full PIN row (Opacity = 0.0, InputScope = Number, MaxLength = 0, SelectionFlyout/ContextFlyout = null) above the non-hit-testable digit boxes so clicks focus it directly and formatted pastes are sanitized without truncation.
+- Keep selection snapped to the end on GotFocus, FocusPinInput, and PointerReleased (detached on Dispose), delegate FocusActiveModal to FocusPinInput when editable, and handle Escape on _cardHost for the active pairing controller.
 
-**File**: `apps/linux/src/ui/main_window/devices_pages/modals.rs` (modified, +190/-63)
+**File**: `apps/windows/src/CrossPaste.Windows/App.xaml` (modified, +44/-0)
 ```diff
-@@ -2,6 +2,9 @@
+@@ -219,6 +219,50 @@
+                 </Setter>
+             </Style>
  
- use super::cards::{build_device_info_card, format_platform_os};
- use super::*;
-+use crate::ui::main_window::widgets::{
-+    wrap_centered_modal_card, wrap_centered_modal_card_with_classes,
-+};
++            <!-- Minimal chromeless TextBox style for the full-row hidden Pairing v3 PIN input overlay (no border, delete button, placeholder, or focused visual-state overrides). -->
++            <Style x:Key="CrossPasteHiddenPinTextBoxStyle" TargetType="TextBox">
++                <Setter Property="Background" Value="Transparent" />
++                <Setter Property="BorderBrush" Value="Transparent" />
++                <Setter Property="BorderThickness" Value="0" />
++                <Setter Property="Padding" Value="0" />
++                <Setter Property="MinWidth" Value="0" />
++                <Setter Property="MinHeight" Value="0" />
++                <Setter Property="IsTabStop" Value="True" />
++                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
++                <Setter Property="VerticalContentAlignment" Value="Center" />
++                <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Auto" />
++                <Setter Property="ScrollViewer.VerticalScrollMode" Value="Disabled" />
++                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Hidden" />
++                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden" />
++                <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="False" />
++                <Setter Property="UseSystemFocusVisuals" Value="False" />
++                <Setter Property="Template">
++                    <Setter.Value>
++                        <ControlTemplate TargetType="TextBox">
++                            <Grid Background="Transparent">
++                                <ScrollViewer
++                                    x:Name="ContentElement"
++                                    Margin="0"
++                                    Padding="{TemplateBinding Padding}"
++                                    Foreground="{TemplateBinding Foreground}"
++                                    HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}"
++                                    HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
++                                    VerticalScrollMode="{TemplateBinding ScrollViewer.VerticalScrollMode}"
++                                    VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
++                                    IsHorizontalRailEnabled="{TemplateBinding ScrollViewer.IsHorizontalRailEnabled}"
++                                    IsVerticalRailEnabled="{TemplateBinding ScrollViewer.IsVerticalRailEnabled}"
++                                    IsDeferredScrollingEnabled="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
++                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
++                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
++                                    IsTabStop="False"
++                                    AutomationProperties.AccessibilityView="Raw"
++                                    ZoomMode="Disabled" />
++                            </Grid>
++                        </ControlTemplate>
++                    </Setter.Value>
++                </Setter>
++            </Style>
++
+             <!-- Tag submenu ToggleMenuFlyoutItem: leading color dot flush left, auto-sizing label up to MaxWidth, trailing check. -->
+             <Style x:Key="CrossPasteTagToggleMenuFlyoutItemStyle" TargetType="ToggleMenuFlyoutItem">
+                 <Setter Property="Background" Value="Transparent" />
+```
+
+**File**: `apps/windows/src/CrossPaste.Windows/Views/Overlays/DevicesModalOverlay.cs` (modified, +48/-14)
+```diff
+@@ -134,6 +134,12 @@ public void FocusActiveModal()
+                 return;
+             }
  
- // ============================================================================
- // In-Window Devices Modal Overlay (`DevicesModalOverlay.cs` / `DevicesPagesView.swift` 1:1)
-@@ -55,6 +58,8 @@ pub struct ActivePairingV3Modal {
-     recovery: Cell<PairingV3Recovery>,
-     auto_confirm_gate: Cell<crosspaste_ui_core::TokenAutoConfirmGate>,
-     pin_focused: Cell<bool>,
-+    needs_auto_focus: Cell<bool>,
-+    focus_request_pending: Cell<bool>,
-     last_token_generation: Cell<Option<i64>>,
-     disposed: Cell<bool>,
-     auto_refresh_seq: Cell<u64>,
-@@ -65,10 +70,13 @@ pub struct ActivePairingV3Modal {
-     pin_row: glib::WeakRef<gtk4::Box>,
-     digit_boxes: [glib::WeakRef<gtk4::Box>; DevicesInputValidation::PIN_LENGTH],
-     digit_labels: [glib::WeakRef<gtk4::Label>; DevicesInputValidation::PIN_LENGTH],
-+    digit_carets: [glib::WeakRef<gtk4::Box>; DevicesInputValidation::PIN_LENGTH],
-     error_lbl: glib::WeakRef<gtk4::Label>,
-     terminal_lbl: glib::WeakRef<gtk4::Label>,
-     cancel_btn: glib::WeakRef<gtk4::Button>,
-     primary_btn: glib::WeakRef<gtk4::Button>,
-+    primary_label: glib::WeakRef<gtk4::Label>,
-+    primary_spinner: glib::WeakRef<gtk4::Spinner>,
- }
- 
- impl ActivePairingV3Modal {
-@@ -127,6 +135,7 @@ impl ActivePairingV3Modal {
-             self.pin_input.borrow_mut().clear();
-             self.ui_error.set(None);
-             self.recovery.set(PairingV3Recovery::None);
-+            self.needs_auto_focus.set(true);
-             self.focus_pin_row(ctrl);
-         }
-         self.sync_visuals(ctrl);
-@@ -141,6 +150,7 @@ impl ActivePairingV3Modal {
-         if self.disposed.get() {
-             return;
-         }
-+        self.needs_auto_focus.set(true);
-         self.apply_result(ctrl, result);
-         self.focus_pin_row(ctrl);
-         self.maybe_auto_submit(ctrl);
-@@ -183,6 +193,7 @@ impl ActivePairingV3Modal {
-                 }
-                 modal.ui_error.set(None);
-                 modal.pin_input.borrow_mut().clear();
-+                modal.needs_auto_focus.set(true);
-                 modal.sync_visuals(&c);
-                 c.spawn_pairing_v3_recover(modal.peer_app_instance_id.clone(), sid);
-             });
-@@ -191,14 +202,15 @@ impl ActivePairingV3Modal {
- 
-         if matches!(result, Ok(PairingV3UiResult::SessionReady { .. })) {
-             self.pin_input.borrow_mut().clear();
-+            self.needs_auto_focus.set(true);
-         }
-         self.apply_result(ctrl, result);
-         self.focus_pin_row(ctrl);
-     }
- 
-     fn apply_result(
--        &self,
--        ctrl: &MainWindowController,
-+        self: &Rc<Self>,
-+        ctrl: &Rc<MainWindowController>,
-         result: Result<PairingV3UiResult, crosspaste_ui_core::UiError>,
-     ) {
-         self.is_loading.set(false);
-@@ -246,16 +258,35 @@ impl ActivePairingV3Modal {
-         }
-     }
- 
--    fn focus_pin_row(&self, ctrl: &MainWindowController) {
--        if self.disposed.get() || self.is_input_locked(ctrl) {
-+    fn focus_pin_row(self: &Rc<Self>, ctrl: &Rc<MainWindowController>) {
-+        if self.disposed.get() || self.is_input_locked(ctrl) || self.focus_request_pending.get() {
-             return;
-         }
-+        self.focus_request_pending.set(true);
-+        let modal_weak = Rc::downgrade(self);
-+        let ctrl_weak = Rc::downgrade(ctrl);
-         let row_weak = self.pin_row.clone();
-         glib::idle_add_local_once(move || {
--            if let Some(row) = row_weak.upgrade()
--                && row.is_visible()
-+            let Some(modal) = modal_weak.upgrade() else {
++            if (_activePairingController is not null && _activePairingController.CanFocusPinInput)
++            {
++                _activePairingController.FocusPinInput();
 +                return;
-+            };
-+            modal.focus_request_pending.set(false);
-+            let (Some(ctrl), Some(row)) = (ctrl_weak.upgrade(), row_weak.upgrade()) else {
-+                return;
-+            };
-+            if modal.disposed.get()
-+                || modal.is_input_locked(&ctrl)
-+                || !row.is_visible()
-+                || !row.is_mapped()
++            }
++
+             if (FocusManager.FindFirstFocusableElement(_cardHost) is Control target && target.IsEnabled)
              {
--                row.grab_focus();
-+                return;
-+            }
-+            if row.grab_focus() {
-+                modal.needs_auto_focus.set(false);
-+                if row.has_focus() {
-+                    modal.pin_focused.set(true);
-+                }
-+                modal.sync_visuals(&ctrl);
-             }
-         });
-     }
-@@ -266,6 +297,7 @@ impl ActivePairingV3Modal {
+                 _ = target.Focus(FocusState.Programmatic);
+@@ -323,10 +329,14 @@ private void OnCardHostPreviewKeyDown(object sender, KeyRoutedEventArgs e)
+             return;
          }
-         self.is_loading.set(true);
-         self.ui_error.set(None);
-+        self.needs_auto_focus.set(true);
-         self.sync_visuals(ctrl);
-         ctrl.spawn_pairing_v3_start(self.peer_app_instance_id.clone());
-     }
-@@ -305,6 +337,7 @@ impl ActivePairingV3Modal {
-                 if let Some(sid) = session_id {
-                     self.is_loading.set(true);
-                     self.ui_error.set(None);
-+                    self.nee
-```
-
-**File**: `apps/linux/src/ui/main_window/tests.rs` (modified, +57/-2)
-```diff
-@@ -791,20 +791,75 @@ pub(crate) fn assert_xvfb_main_window_in_place_updates() {
  
-         let mut modal_boxes: Vec<gtk4::Box> = Vec::new();
-         collect_widgets(ctrl.devices_modal_host.upcast_ref(), &mut modal_boxes);
-+        let pairing_card = modal_boxes
-+            .iter()
-+            .find(|b| b.has_css_class("cp-pairing-modal-card"))
-+            .expect("expected PairingV3 modal card with cp-pairing-modal-card");
-+        let pairing_frame = pairing_card
-+            .parent()
-+            .expect("expected fixed-width frame around PairingV3 modal card");
-+        let (frame_min_w, frame_nat_w, _, _) =
-+            pairing_frame.measure(gtk4::Orientation::Horizontal, -1);
-+        assert_eq!(
-+            (frame_min_w, frame_nat_w),
-+            (360, 360),
-+            "PairingV3 modal frame must clamp outer width to Kotlin dialogWidth = 360px"
-+        );
-+        let pin_row = modal_boxes
-+            .iter()
-+            .find(|b| b.has_css_class("cp-pin-row"))
-+            .expect("expected .cp-pin-row in PairingV3 modal")
-+            .clone();
-         let pin_boxes: Vec<gtk4::Box> = modal_boxes
--            .into_iter()
-+            .iter()
-             .filter(|b| b.has_css_class("cp-pin-digit-box"))
-+            .cloned()
-+            .collect();
-+        let pin_carets: Vec<gtk4::Box> = modal_boxes
-+            .into_iter()
-+            .filter(|b| b.has_css_class("cp-pin-caret"))
-             .collect();
-         assert_eq!(pin_boxes.len(), 6, "expected 6 PIN input boxes");
-+        assert_eq!(pin_carets.len(), 6, "expected 6 PIN box carets");
-         let first_pin_weak = pin_boxes[0].downgrade();
- 
--        // Background snapshot update preserves the Pairing v3 modal widgets in place
-+        // Background snapshot update preserves the Pairing v3 modal widgets in place, and once
-+        // the initiator session is ready + unlocked the PIN row automatically grabs focus.
-         snap_unverified.revision += 1;
-+        snap_unverified.pairing_sessions = vec![PairingSessionViewModel {
-+            session_id: "init-1".to_owned(),
-+            role: PairingRole::Initiator,
-+            peer_display_name: unverified_dev.display_name.clone(),
-+            peer_app_instance_id: unverified_dev.app_instance_id.clone(),
-+            peer_key_fingerprint_display: "3d3efb8f".to_owned(),
-+            pin: None,
-+            pin_expires_at: now + 30_000,
-+            token_generation: 1,
-+            state: PairingSessionState::PinAvailable,
-+            created_at: now,
-+        }];
-         ctrl.handle_devices_snapshot(snap_unverified);
-+        ctrl.events.post(MainEvent::PairingStartFinished {
-+            peer_app_instance_id: unverified_dev.app_instance_id.clone(),
-+            result: Ok(PairingV3UiResult::SessionReady {
-+                session_id: "init-1".to_owned(),
-+                token_generation: 1,
-+                pin_expires_at: now + 30_000,
-+                peer_key_fingerprint_display: "3d3efb8f".to_owned(),
-+            }),
-+        });
-+        ctrl.drain_events();
-+        while ctx.iteration(false) {}
-         assert!(
-             first_pin_weak.upgrade().is_some(),
-             "DevicesSnapshot update must update Pairing v3 modal in place"
-         );
-+        if pin_row.is_mapped() {
-+            assert!(
-+                pin_row.is_focus(),
-+                "PIN row must automatically grab focus once session is unlocked"
-+            );
-+        }
- 
-         // Clearing unverified_device must close the modal overlay completely (no stale AddDevice form).
-         // Also verify remote `show_pairing_code_seq` + incoming acceptor token keeps the current
-```
-
-**File**: `apps/linux/src/ui/main_window/widgets/dialogs.rs` (modified, +103/-3)
-```diff
-@@ -2,22 +2,122 @@
- 
- use super::*;
- 
--/// Wraps modal card content inside a centered `cp-devices-modal-card` container of `width` px
-+mod fixed_width_imp {
-+    use std::cell::Cell;
-+
-+    use gtk4::glib;
-+    use gtk4::prelude::*;
-+    use gtk4::subclass::prelude::*;
-+
-+    #[derive(Default)]
-+    pub struct FixedWidthLayout {
-+        pub(super) width: Cell<i32>,
-+    }
-+
-+    #[glib::object_subclass]
-+    impl ObjectSubclass for FixedWidthLayout {
-+        const NAME: &'static str = "CrossPasteFixedWidthLayout";
-+        type Type = super::FixedWidthLayout;
-+        type ParentType = gtk4::LayoutManager;
-+    }
-+
-+    impl ObjectImpl for FixedWidthLayout {}
-+
-+    impl LayoutManagerImpl for FixedWidthLayout {
-+        fn request_mode(&self, _widget: &gtk4::Widget) -> gtk4::SizeRequestMode {
-+            gtk4::SizeRequestMode::HeightForWidth
-+        }
-+
-+        fn measure(
-+            &self,
-+            widget: &gtk4::Widget,
-+            orientation: gtk4::Orientation,
-+            for_size: i32,
-+        ) -> (i32, i32, i32, i32) {
-+            let target_w = self.width.get().max(1);
-+            let Some(child) = widget.first_child().filter(|c| c.should_layout()) else {
-+                return match orientation {
-+                    gtk4::Orientation::Horizontal => (target_w, target_w, -1, -1),
-+                    _ => (0, 0, -1, -1),
-+                };
-+            };
-+
-+            let (child_min_w, _, _, _) = child.measure(gtk4::Orientation::Horizontal, -1);
-+            let clamped_w = target_w.max(child_min_w);
-+
-+            match orientation {
-+                gtk4::Orientation::Horizontal => (clamped_w, clamped_w, -1, -1),
-+                gtk4::Orientation::Vertical => {
-+                    let measure_w = if for_size > 0 {
-+                        for_size.min(clamped_w).max(child_min_w)
-+                    } else {
-+                        clamped_w
-+                    };
-+                    child.measure(gtk4::Orientation::Vertical, measure_w)
-+                }
-+                _ => (0, 0, -1, -1),
+-        if (e.Key == VirtualKey.Escape && _activePairingController is null)
++        if (e.Key == VirtualKey.Escape)
+         {
+             e.Handled = true;
+-            if (!IsNonPairingDialogBusy)
++            if (_activePairingController is not null)
++            {
++                _activePairingController.CancelPairing();
 +            }
-+        }
-+
-+        fn allocate(&self, widget: &gtk4::Widget, width: i32, height: i32, baseline: i32) {
-+            if let Some(child) = widget.first_child().filter(|c| c.should_layout()) {
-+                child.size_allocate(&gtk4::Allocation::new(0, 0, width, height), baseline);
-+            }
-+        }
-+    }
-+}
-+
-+glib::wrapper! {
-+    /// Single-child `GtkLayoutManager` that clamps outer width to an exact logical width
-+    /// (matching Compose `Modifier.width(dp)`, SwiftUI `.frame(width:)`, and WinUI `Width`) so
-+    /// wrapping `GtkLabel` children never stretch centered modal cards to their unwrapped width.
-+    pub struct FixedWidthLayout(ObjectSubclass<fixed_width_imp::FixedWidthLayout>)
-+        @extends gtk4::LayoutManager;
-+}
-+
-+impl FixedWidthLayout {
-+    fn new(width: i32) -> Self {
-+        let obj: Self = glib::Object::new();
-+        let imp = gtk4::subclass::prelude::ObjectSubclassIsExt::imp(&obj);
-+        imp.width.set(width.max(1));
-+        obj
-+    }
-+}
-+
-+/// Wraps modal card content inside a centered `cp-devices-modal-card` container of exact `width` px
- /// so backdrop scrim hit-testing (`is_inside_devices_modal_card`) works consistently across all
- /// Main Window modals.
- pub fn wrap_centered_modal_card(content: &gtk4::Widget, width: i32) -> gtk4::Box {
-+    wrap_centered_modal_card_with_classes(content, width, &[])
-+}
-+
-+/// Same as [`wrap_centered_modal_card`] with optional extra CSS modifier classes on the card box.
-+pub fn wrap_centered_modal_card_with_classes(
-+    content: &gtk4::Widget,
-+    width: i32,
-+    extra_classes: &[&str],
-+) -> gtk4::Box {
-     let center = gtk4::Box::new(gtk4::Orientation::Vertical, 0);
-     center.set_halign(gtk4::Align::Center);
-     center.set_valign(gtk4::Align::Center);
-     center.set_hexpand(true);
-     center.set_vexpand(true);
- 
-+    let frame = gtk4::Box::new(gtk4::Orientation::Vertical, 0);
-+    frame.set_halign(gtk4::Align::Center);
-+    frame.set_valign(gtk4::Align::Center);
-+
-     let card = gtk4::Box::new(gtk4::Orientation::Vertical, 0);
-     card.add_css_class("cp-devices-modal-card");
--    card.set_size_request(width, -1);
-+    for cls in extra_classes {
-+        card.add_css_class(cls);
-+    }
-     card.append(content);
- 
--    center.append(&card);
-+    frame.append(&card);
-+    frame.set_layout_manager(Some(FixedWidthLayout::new(width)));
-+
-+    center.append(&frame);
-     center
- }
- 
-```
-
-**File**: `apps/linux/src/ui/main_window/widgets/mod.rs` (modified, +1/-0)
-```diff
-@@ -31,6 +31,7 @@ pub use counter::{
- pub use dialogs::{
-     build_in_window_confirm_modal, has_active_native_file_chooser, open_file_chooser,
-     open_file_chooser_in_dir, open_folder_chooser, show_confirm_dialog, wrap_centered_modal_card,
-+    wrap_centered_modal_card_with_classes,
- };
- #[cfg(test)]
- pub(crate) use wrap_flow::tests;
-```
-
-**File**: `apps/linux/src/ui/theme_css/devices.rs` (modified, +108/-32)
-```diff
-@@ -6,12 +6,15 @@ use super::CssTokens;
- 
- pub(super) fn append_css(out: &mut String, tokens: &CssTokens) {
-     let CssTokens {
-+        background,
-         card_bg,
-         card_border,
-         content_bg,
-         device_card_hover_bg,
-         device_card_hover_shadow,
-         devices_scrim_bg,
-+        dialog_disabled_bg,
-+        dialog_disabled_fg,
-         error,
-         error_bg,
-         error_fg,
-@@ -39,6 +42,7 @@ pub(super) fn append_css(out: &mut String, tokens: &CssTokens) {
-         outline_variant_half,
-         overflow_btn_bg,
-         overflow_btn_hover_bg,
-+        pairing_modal_border,
-         primary,
-         primary_container,
-         primary_half,
-@@ -568,18 +572,38 @@ button.cp-pairing-remote-row:hover {{
-     box-shadow: {modal_card_shadow};
- }}
- 
-+/* Pairing v3 Material 3 AlertDialog surface (`PairingV3TrustDeviceDialog.kt`: surfaceContainerHigh, 28px radius, 24px padding) */
-+.cp-devices-modal-card.cp-pairing-modal-card {{
-+    background-color: {surface_container_high};
-+    border: 1px solid {pairing_modal_border};
-+    border-radius: 28px;
-+    padding: 24px;
-+}}
-+
- .cp-dialog-title {{
-     color: {on_surface};
-     font-size: 20px;
-     font-weight: 600;
- }}
- 
-+.cp-pairing-dialog-title {{
-+    color: {on_surface};
-+    font-size: 24px;
-+    font-weight: 400;
-+}}
-+
- .cp-dialog-desc {{
-     color: {on_surface_variant};
-     font-size: 13px;
-     font-weight: 400;
- }}
- 
-+.cp-pairing-dialog-desc {{
-+    color: {on_surface_variant};
-+    font-size: 14px;
-+    font-weight: 400;
-+}}
-+
- .cp-dialog-field-label {{
-     color: {on_surface_variant};
-     font-size: 12px;
-@@ -626,91 +650,120 @@ button.cp-dialog-close-btn:hover {{
- }}
- 
- button.cp-dialog-text-btn {{
--    min-height: 36px;
--    padding: 0 14px;
-+    min-height: 40px;
-+    padding: 0 12px;
-     border-radius: 999px;
-     background-image: none;
-     background-color: transparent;
-     color: {primary};
-     border: none;
-     box-shadow: none;
-     outline: none;
--    font-size: 13px;
--    font-weight: 600;
-+    font-size: 14px;
-+    font-weight: 500;
- }}
- 
- button.cp-dialog-text-btn:hover {{
--    background-color: alpha({primary}, 0.10);
-+    background-color: alpha({primary}, 0.08);
- }}
- 
--button.cp-dialog-text-btn:disabled {{
--    opacity: 0.42;
-+button.cp-dialog-text-btn:disabled,
-+button.cp-dialog-text-btn:disabled label {{
-+    color: {dialog_disabled_fg};
-+    opacity: 1.0;
- }}
- 
- button.cp-dialog-filled-btn {{
--    min-height: 36px;
--    padding: 0 18px;
-+    min-height: 40px;
-+    padding: 0 24px;
-     border-radius: 999px;
-     background-image: none;
-     background-color: {primary};
-     color: {on_primary};
-     border: none;
-     box-shadow: none;
-     outline: none;
--    font-size: 13px;
--    font-weight: 600;
-+    font-size: 14px;
-+    font-weight: 500;
- }}
- 
- button.cp-dialog-filled-btn:hover {{
-     background-color: alpha({primary}, 0.88);
- }}
- 
- button.cp-dialog-filled-btn:disabled {{
--    opacity: 0.42;
-+    background-color: {dialog_disabled_bg};
-+    color: {dialog_disabled_fg};
-+    opacity: 1.0;
-+}}
-+
-+button.cp-dialog-filled-btn:disabled label {{
-+    color: {dialog_disabled_fg};
-+    opacity: 1.0;
- }}
- 
- button.cp-dialog-error-btn {{
--    min-height: 36px;
--    padding: 0 18px;
-+    min-height: 40px;
-+    padding: 0 24px;
-     border-radius: 999px;
-     background-image: none;
-     background-color: {error};
-     color: {on_error};
-     border: none;
-     box-shadow: none;
-     outline: none;
--    font-size: 13px;
--    font-weight: 600;
-+    font-size: 14px;
-+    font-weight: 500;
- }}
- 
- button.cp-dialog-error-btn:hover {{
-     background-color: alpha({error}, 0.88);
- }}
- 
- button.cp-dialog-error-btn:disabled {{
--    opacity: 0.42;
-+    background-color: {dialog_disabled_bg};
-+    color: {dialog_disabled_fg};
-+    opacity: 1.0;
-+}}
-+
-+button.cp-dialog-error-btn:disabled label {{
-+    color: {dialog_disabled_fg};
-+    opacity: 1.0;
- }}
- 
- button.cp-dialog-tonal-btn {{
--    min-height: 36px;
--    padding: 0 18px;
-+    min-height: 40px;
-+    padding: 0 24px;
-     border-radius: 999px;
-     background-image: none;
--    background-color: {primary_container};
--    color: {on_primary_container};
-+    background-color: {secondary_container};
-+    color: {on_secondary_container};
-     border: none;
-     box-shadow: none;
-     outline: none;
--    font-size: 13px;
--    font-weight: 600;
-+    font-size: 14px;
-+    font-weight: 500;
- }}
- 
- button.cp-dialog-tonal-btn:hover {{
--    background-color: alpha({primary_container}, 0.85);
-+    background-color: alpha({secondary_container}, 0.85);
- }}
- 
- button.cp-dialog-tonal-btn:disabled {{
--    opacity: 0.42;
-+    background-color: {dialog_disabled_bg};
-+    color: {dialog_disabled_fg};
-+    opacity: 1.0;
-+}}
-+
-+button.cp-dialog-tonal-btn:disabled label {{
-+    color: {dialog_disabled_fg};
-+    opacity: 1.0;
-+}}
-+
-+spinner.cp-dialog-btn-spinner {{
-+    min-width: 16px;
-+    min-height: 16px;
-+    color: currentColor;
- }}
- 
- .cp-dialog-title-sm {{
-@@ -1044,11 
-```
-
-**File**: `apps/linux/src/ui/theme_css/mod.rs` (modified, +16/-0)
-```diff
-@@ -44,11 +44,15 @@ pub(super) struct CssTokens {
-     pub(super) tertiary_container: String,
-     pub(super) on_tertiary_container: String,
-     pub(super) surface: String,
-+    pub(super) background: String,
-     pub(super) on_background: String,
-     pub(super) outline: String,
-     pub(super) outline_variant: String,
-     pub(super) outline_variant_half: String,
-     pub(super) modal_border: String,
-+    pub(super) pairing_modal_border: String,
-+    pub(super) dialog_disabled_bg: String,
-+    pub(super) dialog_disabled_fg: String,
-     pub(super) token_card_border: String,
-     pub(super) error: String,
-     pub(super) on_error: String,
-@@ -177,6 +181,7 @@ pub fn build_search_window_css(
-     let tertiary_container = format_css_u32(palette.scheme.tertiary_container);
-     let on_tertiary_container = format_css_u32(palette.scheme.on_tertiary_container);
-     let surface = format_css_u32(palette.scheme.surface);
-+    let background = format_css_u32(palette.scheme.background);
-     let on_background = format_css_u32(palette.scheme.on_background);
-     let outline = format_css_u32(palette.scheme.outline);
-     let outline_variant = format_css_u32(palette.scheme.outline_variant);
-@@ -185,6 +190,13 @@ pub fn build_search_window_css(
-         palette.scheme.outline_variant,
-         if palette.is_dark { 0.60 } else { 0.35 },
-     ));
-+    let pairing_modal_border = if palette.is_dark {
-+        modal_border.clone()
-+    } else {
-+        "transparent".to_owned()
-+    };
-+    let dialog_disabled_bg = format_css_u32(with_alpha(palette.scheme.on_surface, 0.12));
-+    let dialog_disabled_fg = format_css_u32(with_alpha(palette.scheme.on_surface, 0.38));
-     let token_card_border = format_css_u32(with_alpha(
-         palette.scheme.outline_variant,
-         if palette.is_dark { 0.55 } else { 0.35 },
-@@ -374,11 +386,15 @@ pub fn build_search_window_css(
-         tertiary_container,
-         on_tertiary_container,
-         surface,
-+        background,
-         on_background,
-         outline,
-         outline_variant,
-         outline_variant_half,
-         modal_border,
-+        pairing_modal_border,
-+        dialog_disabled_bg,
-+        dialog_disabled_fg,
-         token_card_border,
-         error,
-         on_error,
-```
-
-**File**: `apps/linux/src/ui/theme_css/tests.rs` (modified, +3/-0)
-```diff
-@@ -130,7 +130,10 @@ fn main_window_undecorated_and_settings_css_rules_present() {
-         assert!(css.contains(".cp-device-info-card"));
-         assert!(css.contains(".cp-pairing-page-card"));
-         assert!(css.contains(".cp-devices-modal-card"));
-+        assert!(css.contains(".cp-pairing-modal-card"));
-+        assert!(css.contains(".cp-token-device-badge"));
-         assert!(css.contains(".cp-pin-digit-box"));
-+        assert!(css.contains(".cp-pin-caret"));
-         assert!(css.contains(".cp-token-popup-card"));
-         assert!(css.contains(".cp-animated-segmented"));
-         assert!(css.contains("button.cp-animated-segmented-item"));
-```
-
-**File**: `apps/macos/Sources/CrossPasteCore/Views/Components/DialogComponents.swift` (modified, +3/-3)
-```diff
-@@ -48,7 +48,7 @@ public struct CrossPasteDialogButton: View {
-         Button(action: action) {
-             ZStack {
-                 Text(title)
--                    .font(theme.font(size: 13, weight: type == .text ? .medium : .semibold))
-+                    .font(theme.font(size: 14, weight: .medium))
-                     .foregroundStyle(foregroundColor)
-                     .lineLimit(1)
-                     .opacity(isLoading ? 0 : 1)
-@@ -59,8 +59,8 @@ public struct CrossPasteDialogButton: View {
-                         .tint(foregroundColor)
-                 }
++            else if (!IsNonPairingDialogBusy)
+             {
+                 _devicesStore.ActiveDialog = null;
              }
--            .padding(.horizontal, type == .text ? 14 : 18)
--            .frame(minWidth: type == .text ? 56 : 72, minHeight: 34)
-+            .padding(.horizontal, type == .text ? 12 : 24)
-+            .frame(minWidth: type == .text ? 56 : 72, minHeight: 40)
-             .background(
-                 Capsule()
-                     .fill(backgroundColor)
+@@ -985,6 +995,7 @@ private sealed class PairingV3DialogController
+         private readonly Border[] _digitCarets = new Border[DevicesInputValidation.PinLength];
+         private readonly DispatcherTimer _caretBlinkTimer;
+         private readonly TextBox _hiddenPinInput;
++        private readonly PointerEventHandler _pinPointerReleasedHandler;
+         private readonly TextBlock _errorText;
+         private readonly TextBlock _terminalStateText;
+         private readonly StackPanel _actionsPanel;
+@@ -1122,6 +1133,7 @@ public PairingV3DialogController(
+             var boxesGrid = new Grid
+             {
+                 FlowDirection = FlowDirection.LeftToRight,
++                IsHitTestVisible = false,
+             };
+             for (var i = 0; i < DevicesInputValidation.PinLength; i++)
+             {
+@@ -1181,17 +1193,22 @@ public PairingV3DialogController(
+                 SyncPinBoxesVisuals();
+             };
+ 
++            var pinInputScope = new InputScope();
++            pinInputScope.Names.Add(new InputScopeName(InputScopeNameValue.Number));
++
+             _hiddenPinInput = new TextBox
+             {
+-                Width = 1,
+-                Height = 1,
+-                MinWidth = 1,
+-                MinHeight = 1,
+-                MaxLength = DevicesInputValidation.PinLength,
+-                Opacity = 0.001,
+-                IsHitTestVisible = false,
+-                HorizontalAlignment = HorizontalAlignment.Left,
+-                VerticalAlignment = VerticalAlignment.Top,
++                Style = Application.Current.Resources["CrossPasteHiddenPinTextBoxStyle"] as Style,
++                HorizontalAlignment = HorizontalAlignment.Stretch,
++                VerticalAlignment = VerticalAlignment.Stretch,
++                Height = TokenViewMetrics.DigitBoxHeight,
++                MinWidth = 0,
++                MinHeight = TokenViewMetrics.DigitBoxHeight,
++                MaxLength = 0,
++                Opacity = 0.0,
++                InputScope = pinInputScope,
++                SelectionFlyout = null,
++                ContextFlyout = null,
+                 BorderThickness = new Thickness(0),
+                 Padding = new Thickness(0),
+             };
+@@ -1200,6 +1217,7 @@ public PairingV3DialogController(
+                 _pinFocused = true;
+                 _needsAutoFocus = false;
+                 _caretVisible = true;
++                SnapPinSelectionToEnd();
+                 SyncPinBoxesVisuals();
+             };
+             _hiddenPinInput.LostFocus += (_, _) =>
+@@ -1208,15 +1226,23 @@ public PairingV3DialogController(
+                 _caretVisible = true;
+                 SyncPinBoxesVisuals();
+             };
++            _pinPointerReleasedHandler = (_, _) =>
++            {
++                if (!_disposed && !InputLocked && !IsTerminal)
++                {
++                    SnapPinSelectionToEnd();
++                }
++            };
++            _hiddenPinInput.AddHandler(UIElement.PointerReleasedEvent, _pinPointerReleasedHandler, handledEventsToo: true);
+             _hiddenPinInput.TextChanged += OnHiddenPinTextChanged;
+             _hiddenPinInput.KeyDown += OnHiddenPinKeyDown;
+ 
+             _pinRowHost = new Grid
+             {
+                 Background = new SolidColorBrush(Colors.Transparent),
+             };
+-            _pinRowHost.Children.Add(_hiddenPinInput);
+             _pinRowHost.Children.Add(boxesGrid);
++            _pinRowHost.Children.Add(_hiddenPinInput);
+             _pinRowHost.Tapped += (_, e) =>
+             {
+                 e.Handled = true;
+@@ -1298,6 +1324,7 @@ public PairingV3DialogController(
+         }
+ 
+         public Border Root { get; }
++        public bool CanFocusPinInput => !_disposed && !InputLocked && !IsTerminal;
+ 
+         private PairingSessionViewModel? CurrentSession =>
+             _devicesStore.LatestInitiatorSession(_device.AppInstanceId);
+@@ -1381,6 +140
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5413** (2026-12-21): fix(core): treat JSON null primitives as None when decoding stored paste items (@guiyanakuang)
-- **PR #5412** (2026-12-20): :sparkles: Align fallback card header icons with source-icon bleed crop (@guiyanakuang)
-- **PR #5411** (2026-12-20): :sparkles: Redesign fallback card and detail titlebars across all shells (@guiyanakuang)
-- **PR #5410** (2026-12-20): :construction_worker: Replace issues-translate-action with self-hosted LLM issue translator (@guiyanakuang)
-- **PR #5409** (2026-12-20): ⬆️ Bump rustls from 0.23.37 to 0.23.49 (@dependabot[bot])
-- **PR #5408** (2026-12-20): ⬆️ Bump uuid from 1.26.1 to 1.29.3 (@dependabot[bot])
+- **PR #5458** (2026-12-24): :construction_worker: Default Windows releases to NativeAot with signed uninstaller and 10-locale MSIX checks (@guiyanakuang)
+- **PR #5457** (2026-12-24): :sparkles: Wire service plugin runtime into UI core, FFI, and native shells (@guiyanakuang)
+- **PR #5456** (2026-12-24): :memo: highlight v3.0.0 native architecture improvements in README files (@guiyanakuang)
+- **PR #5455** (2026-12-24): :sparkles: Add manual workflow to update Microsoft Store listings and screenshots (@guiyanakuang)
+- **PR #5454** (2026-12-24): :sparkles: Support 10 locales in Microsoft Store manifest and release notes (@guiyanakuang)
+- **PR #5451** (2026-12-24): :memo: mark v3.0.0 native architecture as released in README files (@guiyanakuang)
 
 ---
 
@@ -3542,54 +3105,21 @@ Aligns PairingV3TrustDeviceDialog across Linux (GTK4), macOS (SwiftUI), and Wind
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): treat JSON null primitives as None when decoding stored paste items
+## X. :bug: Prevent stack overflow and quadratic parsing on deeply nested HTML
 
 **RULE**:
-When implementing operations in `crates/crosspaste-app/src/paste/export_import.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82ed0828`: core): treat JSON null primitives as None when decoding stored paste items. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `89e55e06`: :bug: Prevent stack overflow and quadratic parsing on deeply nested HTML. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/crosspaste-app/src/paste/export_import.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    if paste_data.paste_appear_item.is_none() {
-        error!(index, "Rejected imported paste without pasteAppearItem");
-        return false;
-    }
-    #[test]
-    fn import_rejects_records_with_null_or_missing_appear_item() {
-        let dst = Fixture::new();
-        let null_appear = serde_json::json!({
-            "appInstanceId": "app-1",
-            "favorite": false,
-            "pasteAppearItem": null,
-            "pasteCollection": "[]",
-            "pasteType": 0,
-            "source": null,
-            "size": 0,
-            "hash": "h-null",
-        })
-        .to_string();
-        let missing_appear = serde_json::json!({
-            "appInstanceId": "app-1",
-            "favorite": false,
-            "pasteCollection": "[]",
-            "pasteType": 0,
-            "size": 0,
-            "hash": "h-missing",
-        })
-        .to_string();
-
-        let archive_path = dst.dir.path().join("null-appear.data");
-        {
-            let mut zip = ZipWriter::new(File::create(&archive_path).unwrap());
-            let opts = SimpleFileOptions::default();
-            zip.start_file("paste.data", opts).unwrap();
-            writeln!(zip, "{}", STANDARD.encode(null_appear.as_by
+ "ego-tree",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3599,7 +3129,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82ed0828` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `89e55e06` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

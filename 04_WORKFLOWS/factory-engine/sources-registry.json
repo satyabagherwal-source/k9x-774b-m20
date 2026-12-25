@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T00:07:56.571Z",
-    "lastVerified": "2026-12-25T00:07:56.571Z",
+    "lastChecked": "2026-12-25T00:23:30.674Z",
+    "lastVerified": "2026-12-25T00:23:30.674Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -173,17 +173,17 @@
   "meilisearch-meilisearch": {
     "name": "meilisearch",
     "officialUrl": "https://github.com/meilisearch/meilisearch",
-    "lastChecked": "2026-12-23T16:12:33.945Z",
+    "lastChecked": "2026-12-25T00:23:27.669Z",
     "revisionIdentifier": "0c7f8f47",
-    "lastVerified": "2026-12-23T16:12:33.945Z"
+    "lastVerified": "2026-12-25T00:23:27.669Z"
   },
   "dathere-qsv": {
     "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T23:29:55.702Z",
-    "lastVerified": "2026-12-24T23:29:55.702Z",
+    "lastChecked": "2026-12-25T00:23:29.830Z",
+    "lastVerified": "2026-12-25T00:23:29.830Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -492,9 +492,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-24T17:16:13.283Z",
+    "lastChecked": "2026-12-25T00:23:24.645Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-24T17:16:13.283Z"
+    "lastVerified": "2026-12-25T00:23:24.645Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -906,12 +906,12 @@
     "lastVerified": "2026-12-23T19:02:36.173Z"
   },
   "flux-iac-tofu-controller": {
-    "name": "flux-iac/tofu-controller",
+    "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-23T19:02:43.159Z",
-    "lastVerified": "2026-12-23T19:02:43.159Z",
+    "lastChecked": "2026-12-25T00:23:22.158Z",
+    "lastVerified": "2026-12-25T00:23:22.158Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-flux-iac-tofu-controller",
@@ -920,7 +920,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "35544ff7"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -7333,6 +7334,47 @@
     "contentHash": "1c2ca3734c33cd22cf24599536abd1882b06aaa15f1ba152c0a07ef38aab24d7",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "str4d-rage": {
+    "name": "rage",
+    "officialUrl": "https://github.com/str4d/rage",
+    "lastChecked": "2026-12-25T00:23:14.638Z",
+    "revisionIdentifier": "39ca692d",
+    "lastVerified": "2026-12-25T00:23:14.638Z"
+  },
+  "hf-microsoft-frognano-4b-2609": {
+    "name": "microsoft/FrogNano-4B-2609",
+    "officialUrl": "https://huggingface.co/microsoft/FrogNano-4B-2609",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T00:23:17.207Z",
+    "lastVerified": "2026-12-25T00:23:17.207Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+    "contentHash": "d97cbffedeb9cb71e146062216eae0e6b5d8a1e2f505b112e44d6c0497843b0d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crosspaste-crosspaste-desktop": {
+    "name": "CrossPaste/crosspaste-desktop",
+    "officialUrl": "https://github.com/CrossPaste/crosspaste-desktop",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T00:23:23.906Z",
+    "lastVerified": "2026-12-25T00:23:23.906Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "77133128f87f9facf1cbfc1895abe619fda3183a273aab6d42a9e6a787ecd90c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

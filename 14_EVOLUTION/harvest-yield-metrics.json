@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T00:07:52.401Z",
-  "total_cycles_completed": 20373,
-  "total_learnings_persisted": 20373,
-  "total_rules_promoted": 17126,
+  "last_updated": "2026-12-25T00:23:26.187Z",
+  "total_cycles_completed": 20375,
+  "total_learnings_persisted": 20375,
+  "total_rules_promoted": 17127,
   "history": [
-    {
-      "timestamp": "2026-12-24T04:32:28.482Z",
-      "repository": "Nasiko-Labs/nasiko",
-      "learningId": "learn-github-nasiko-labs-nasiko",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T04:32:39.222Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T04:45:39.222Z",
       "repository": "google-t5/t5-small",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T00:07:52.401Z",
       "repository": "Mintplex-Labs/anything-llm",
       "learningId": "learn-github-mintplex-labs-anything-llm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T00:23:18.467Z",
+      "repository": "microsoft/FrogNano-4B-2609",
+      "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T00:23:26.187Z",
+      "repository": "CrossPaste/crosspaste-desktop",
+      "learningId": "learn-github-crosspaste-crosspaste-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
