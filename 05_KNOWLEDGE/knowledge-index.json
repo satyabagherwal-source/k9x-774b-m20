@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T01:34:28.751Z",
+  "last_updated": "2026-12-25T01:53:32.521Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40697,
+  "total_items": 40700,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4dbd8e331853cff0b340e3e451a262af6384ffd0226fb91bc88d2fbcceef1df4",
+      "content_hash": "ef200111d375cae214efe33317081651c66cbd96b4dc7f91d0d3378a022eec32",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T00:39:19.577Z"
+      "persisted_at": "2026-12-25T01:53:32.174Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf6a95770649282e6415c77265d72a06cbadfc1fb5fb751d64622dac6fb15f19",
+      "content_hash": "f72c337a962da0e51af64f7ce687b2569b3bb8f1cdb0c1fa0c2c1486dafe6202",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T00:39:19.945Z"
+      "persisted_at": "2026-12-25T01:53:32.521Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -256061,7 +256061,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
-      "content_hash": "f0581b03e8622ac12af0ca7c38c626a2d13a657b9d637ab0144ace17c1738758",
+      "content_hash": "354cfcf716f1c4d9264c7d50dc086cd91d0456e090cbb001c5176ba664d7e77b",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "promoted_rules": [],
@@ -256070,7 +256070,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T02:55:59.899Z",
+      "verified_at": "2026-12-25T01:52:43.877Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256083,13 +256083,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "9fb4de55fcd8563bc2b5e3206b48001bf80cb630624c47a32c141dd37f32cbdc",
+      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
+      "content_hash": "38a1298efd746d7504dd1ed269d8674e2ca5b89cbeadd9f58285592820e03255",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T16:33:42.169Z"
+      "persisted_at": "2026-12-25T01:52:44.983Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -256282,9 +256282,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "87fdcfc3483d9dc4c7576abd0b919b483ba487c98b33fbf572090329748e5c14",
+      "content_hash": "12d2c1bfbde6a5598f1c1b3f4f1c157d80ceb29d5e85e60f0772ac1c90ddde44",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T02:56:14.555Z"
+      "persisted_at": "2026-12-25T01:53:29.268Z"
     },
     "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers": {
       "item_id": "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers",
@@ -275119,9 +275119,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ccaad35c1c8fd5c4b1896945c428ec8eb084727107a2020d35823291c95ab9a",
+      "content_hash": "5645f762af49a4dc4d1b8bf446e6381210d8f9c4f7b63500a7cbeada4d7bc3f4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T00:39:19.166Z"
+      "persisted_at": "2026-12-25T01:53:31.767Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -502991,8 +502991,8 @@
       "slug": "pamburus-hl",
       "platform": "github",
       "source_url": "https://github.com/pamburus/hl",
-      "source_version": "628f8ed4",
-      "content_hash": "6f6ecbc545d1c3fb4454557c000e495949c6b32054d9fdf5cf75a5f5998e9e81",
+      "source_version": "c07da35f",
+      "content_hash": "772634e36d815980636e80b4e2ce128d436c3d1c3a757956df90523001f45d01",
       "dossier_path": "07_PROJECT_LEARNING/pamburus-hl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pamburus-hl-learnings.md",
       "promoted_rules": [
@@ -503020,6 +503020,11 @@
           "number": 15461,
           "title": "ci(renovate): let the develop Rust batch open alongside the flake refresh",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15841,
+          "title": "run dependency updates and PR routing in an environment",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -503027,7 +503032,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T16:01:37.903Z",
+      "verified_at": "2026-12-25T01:53:18.882Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -503069,10 +503074,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-architecture-intelligence-pamburus-hl-core-invariants.md",
       "title": "Architecture Intelligence: pamburus/hl Core Invariants",
       "repository": "pamburus/hl",
-      "source_version": "628f8ed4",
-      "content_hash": "801548511e44f781f9d5542cf33cbc6a1fb1e2d9b20e3a268ad5fbb46c1f310d",
+      "source_version": "c07da35f",
+      "content_hash": "e00021392e5b975edcc7aaeee06eea47aafa17144d065c2aac0e4dab6980327a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T16:01:39.541Z"
+      "persisted_at": "2026-12-25T01:53:20.423Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl",
@@ -503081,10 +503086,10 @@
       "relative_path": "08_VERIFICATION/pamburus-hl-verification-protocol-empirical-defect-shield-for-pamburus-hl.md",
       "title": "Verification Protocol: Empirical Defect Shield for pamburus/hl",
       "repository": "pamburus/hl",
-      "source_version": "628f8ed4",
-      "content_hash": "e93563c570c2005e5f079e2f5a7c1f6121bc0605cc4d56648a059ebdee5e2874",
+      "source_version": "c07da35f",
+      "content_hash": "559225795b49bb01602013ea9d25ea9da98e9455307df199eb8d498c99c831ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T16:01:39.983Z"
+      "persisted_at": "2026-12-25T01:53:20.823Z"
     },
     "rule-13931": {
       "learning_id": "rule-13931",
@@ -503146,9 +503151,9 @@
       "title": "Architecture Intelligence: pamburus-hl-learnings Core Invariants",
       "repository": "pamburus-hl-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e8f809989febf00cb0a6a633ee4d01f1a5724f6f7aa4183d38e49c91fc94af3",
+      "content_hash": "29db41b8df5e2a57ef3011f5bf1d4126ee6ba1a3271890738fa48d586c2d85a4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T16:01:59.169Z"
+      "persisted_at": "2026-12-25T01:53:27.790Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl-learnings",
@@ -503158,9 +503163,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pamburus-hl-learnings",
       "repository": "pamburus-hl-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c34f60efc1e1148415a904c11561af970597c9c7603b98f662941f7c82dfd85",
+      "content_hash": "6c3ec9bbf0bb63ff95cf05802867d6215a263482bc21367feeaa437cfb093573",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T16:01:59.582Z"
+      "persisted_at": "2026-12-25T01:53:28.198Z"
     },
     "candidate_directive-core-update-css-what-to-8-1-0-and-refresh-vulnerable-dev-dependencies": {
       "item_id": "candidate_directive-core-update-css-what-to-8-1-0-and-refresh-vulnerable-dev-dependencies",
@@ -572521,13 +572526,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JAN1-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6QAG-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6e2b40f81453cca7e657d2fe069ec52e2ee3a377e4995db820d0446e9785a42",
+      "content_hash": "6d55a189d4087d7ca57f7f1d7274e3308874999f11c4daaae240a8b3d8ab936e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T00:39:18.686Z"
+      "persisted_at": "2026-12-25T01:53:31.289Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -572948,6 +572953,44 @@
       "content_hash": "c39324b9a87d4d0acdde14a4ac01b1a465b1fbc045853f274af4fff39bf755c3",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T01:34:25.138Z"
+    },
+    "rule-15841": {
+      "learning_id": "rule-15841",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15841,
+      "title": "run dependency updates and PR routing in an environment",
+      "source_url": "https://github.com/pamburus/hl",
+      "source_version": "c07da35f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T01:53:18.882Z"
+    },
+    "candidate_directive-run-dependency-updates-and-pr-routing-in-an-environment": {
+      "item_id": "candidate_directive-run-dependency-updates-and-pr-routing-in-an-environment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6HK0-run-dependency-updates-and-pr-routing-in-an-environment.md",
+      "title": "run dependency updates and PR routing in an environment",
+      "repository": "pamburus/hl",
+      "source_version": "c07da35f",
+      "content_hash": "d39fd051317622ab3f7ac52549582e8477db02ba3b62b468f72b2d1f2080c62e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T01:53:19.969Z"
+    },
+    "candidate_directive-ci-run-dependency-updates-and-pr-routing-in-an-environment": {
+      "item_id": "candidate_directive-ci-run-dependency-updates-and-pr-routing-in-an-environment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6N87-ci-run-dependency-updates-and-pr-routing-in-an-environment.md",
+      "title": "ci: run dependency updates and PR routing in an environment",
+      "repository": "pamburus-hl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8646fbe6ff37135d3bb6a10a3c314ca9752953c81606603a0854215d9ba0e1ec",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T01:53:27.321Z"
     }
   },
   "ai-builder-brain": {

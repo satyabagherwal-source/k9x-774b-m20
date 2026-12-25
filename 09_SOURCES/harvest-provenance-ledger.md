@@ -21754,3 +21754,5 @@ Every entry in this ledger must capture:
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `9d15615d` | Multi-dimensional audit evidence | 2026-12-25T01:20:36.258Z |
 | `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-25T01:34:13.212Z |
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `92550d28` | Multi-dimensional audit evidence | 2026-12-25T01:34:16.113Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-25T01:52:44.411Z |
+| `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `c07da35f` | Multi-dimensional audit evidence | 2026-12-25T01:53:19.458Z |

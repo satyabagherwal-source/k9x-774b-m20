@@ -1295,8 +1295,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
     "license": "Open-Source",
-    "contentHash": "f0581b03e8622ac12af0ca7c38c626a2d13a657b9d637ab0144ace17c1738758",
-    "lastHarvestedAt": "2026-12-20T02:56:00.305Z",
+    "contentHash": "354cfcf716f1c4d9264c7d50dc086cd91d0456e090cbb001c5176ba664d7e77b",
+    "lastHarvestedAt": "2026-12-25T01:52:44.411Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized"
   },
   "iliyami-macsai": {
@@ -7473,10 +7473,10 @@
     "repository": "pamburus/hl",
     "platform": "github",
     "sourceUrl": "https://github.com/pamburus/hl",
-    "sourceVersion": "628f8ed4",
+    "sourceVersion": "c07da35f",
     "license": "MIT",
-    "contentHash": "6f6ecbc545d1c3fb4454557c000e495949c6b32054d9fdf5cf75a5f5998e9e81",
-    "lastHarvestedAt": "2026-12-22T16:01:38.510Z",
+    "contentHash": "772634e36d815980636e80b4e2ce128d436c3d1c3a757956df90523001f45d01",
+    "lastHarvestedAt": "2026-12-25T01:53:19.458Z",
     "learningId": "learn-github-pamburus-hl"
   },
   "linkwarden-linkwarden": {

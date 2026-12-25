@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-MZDV",
-    "timestamp": "2026-12-23T02:58:48.355Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "dd4375a1f2c6732331882a7b067fd2cfb979a27ee25293dad92b1b8ea3c72642",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-2GB6",
-    "timestamp": "2026-12-23T03:10:50.130Z",
-    "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-    "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-    "contentHash": "b7820d7e3966d92ae22939e04983b98c7ec4df9439c71c4002d225f1c36aafe9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-2IE9",
     "timestamp": "2026-12-23T03:10:52.833Z",
     "repository": "sharkdp/bat",
@@ -7490,6 +7460,36 @@
     "repository": "agent-of-empires/agent-of-empires",
     "learningId": "learn-github-agent-of-empires-agent-of-empires",
     "contentHash": "7347d45b3fcdf605debcb71a0ce88593b26f0affa7767e4c48900650edbe8bd1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-5Q42",
+    "timestamp": "2026-12-25T01:52:44.402Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+    "contentHash": "354cfcf716f1c4d9264c7d50dc086cd91d0456e090cbb001c5176ba664d7e77b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-6H5N",
+    "timestamp": "2026-12-25T01:53:19.451Z",
+    "repository": "pamburus/hl",
+    "learningId": "learn-github-pamburus-hl",
+    "contentHash": "772634e36d815980636e80b4e2ce128d436c3d1c3a757956df90523001f45d01",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

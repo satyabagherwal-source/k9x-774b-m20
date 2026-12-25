@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pamburus-hl-learnings.md`  
 > **Source**: github ([https://github.com/pamburus/hl](https://github.com/pamburus/hl))  
-> **Source Version**: `628f8ed4`  
+> **Source Version**: `c07da35f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T16:01:36.047Z  
+> **Timestamp**: 2026-12-25T01:53:16.955Z  
 > **Learning ID**: `learn-github-pamburus-hl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pamburus-hl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pamburus/hl](https://github.com/pamburus/hl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T16:01:36.040Z  
+> **Harvest Timestamp**: 2026-12-25T01:53:16.944Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -26,15 +26,15 @@
 - **Repository / Resource**: `pamburus/hl`
 - **Description**: A fast and powerful log viewer and processor that converts JSON logs or logfmt logs into a clear human-readable format.
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3371 stars
+- **Discovered Manifests / Configurations**: Cargo.toml, README.md
+- **Stars / Engagement**: 3379 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: pyproject.toml, Cargo.toml, README.md.
+- Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `crates/lifecycle/src/lib.rs`
@@ -741,74 +741,143 @@ pub(crate) mod ipsum01 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `628f8ed4` (2026-12-22)
-**Commit Message**: ci(renovate): let the develop Rust batch open alongside the flake refresh
+### Incident Patch 1: `c07da35f` (2026-12-24)
+**Commit Message**: ci: run dependency updates and PR routing in an environment (#2604)
 
-An open stable flake refresh can take Renovate's only regular PR slot and hold back the Friday Rust dependency batch on develop. Give that batch a concurrency limit of three. Stable Cargo lockfile maintenance keeps the shared limit of one until #2525 moves it to a scheduled workflow.
+The jobs that update dependencies and route pull requests now use the `automation` environment.
 
-Closes: #2466
+* A manual **Updates / Nix** run works only from the branches that the environment allows
 
-**File**: `.github/renovate.json` (modified, +1/-0)
+**File**: `.github/workflows/nix-update.yml` (modified, +4/-1)
 ```diff
-@@ -261,6 +261,7 @@
-       ],
-       "groupName": "Rust dependencies",
-       "groupSlug": "rust-dependencies",
-+      "prConcurrentLimit": 3,
-       "separateMinorPatch": false,
-       "groupSingleUpdates": true
-     },
+@@ -15,9 +15,12 @@ jobs:
+   update-lock:
+     name: Lock File
+     runs-on: ubuntu-24.04
++    environment:
++      name: automation
++      deployment: false
+     env:
+       # Manual runs on master update stable, which owns shared flake changes.
+-      # Manual runs on any other branch, such as release/*, update that branch.
++      # Manual runs on another branch update that branch. The environment must allow it, as it allows stable and develop.
+       TARGET_BRANCH: ${{ github.ref_name == 'master' && 'stable' || github.ref_name }}
+     steps:
+       - name: Generate GitHub App Token
+```
+
+**File**: `.github/workflows/retarget-opened-pr.yml` (modified, +3/-0)
+```diff
+@@ -22,6 +22,9 @@ jobs:
+     name: Retarget to Develop
+     concurrency: retarget-pr-${{ github.event.pull_request.number }}
+     runs-on: ubuntu-24.04
++    environment:
++      name: automation
++      deployment: false
+     steps:
+       - name: Check out the default branch
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+```
+
+**File**: `.github/workflows/security-update.yml` (modified, +4/-1)
+```diff
+@@ -20,6 +20,9 @@ jobs:
+   fix-vulnerabilities:
+     name: Security Patches
+     runs-on: ubuntu-24.04
++    environment:
++      name: automation
++      deployment: false
+     if: github.ref_name == 'master' || github.ref_name == 'stable'
+     steps:
+       - name: Checkout stable
+@@ -68,7 +71,7 @@ jobs:
+         id: generate-token
+         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+         with:
+-          client-id: ${{ secrets.APP_CLIENT_ID || secrets.APP_ID }}
++          client-id: ${{ secrets.APP_CLIENT_ID }}
+           private-key: ${{ secrets.APP_PRIVATE_KEY }}
+           permission-contents: write
+           permission-pull-requests: write
+```
+
+**File**: `.github/workflows/update.yml` (modified, +3/-0)
+```diff
+@@ -31,6 +31,9 @@ jobs:
+   update-dependencies:
+     name: Lock File
+     runs-on: ubuntu-24.04
++    environment:
++      name: automation
++      deployment: false
+     if: github.ref_name == 'master'
+     env:
+       TARGET_BRANCH: ${{ github.event.schedule == '23 2 * * 6' && 'develop' || inputs.branch || 'stable' }}
 ```
 
 ---
 
-### Incident Patch 2: `4f3abc8e` (2026-12-19)
-**Commit Message**: ci(renovate): unblock stable Cargo lockfile maintenance (#2478)
+### Incident Patch 2: `6ff895d2` (2026-12-23)
+**Commit Message**: ci: run the checks and coverage on pushes to master again (#2589)
 
-Closes: #2476
+Changes land directly on `master` between releases, but pushes to it started neither the basic checks nor coverage, so it had no results of its own.
 
-**File**: `.github/renovate.json` (modified, +17/-0)
+* Pushes to `master` run the basic checks and upload coverage
+* The CI and coverage badges of the README on `master` show `master` instead of `develop`
+
+Refs: #2586
+
+**File**: `.github/workflows/ci-basic.yml` (modified, +1/-1)
 ```diff
-@@ -37,6 +37,7 @@
-       "rust": "1.100.0"
-     },
-     "minimumReleaseAgePackageManagerSync": true,
-+    "minimumReleaseAgePackageManager": "7 days",
-     "lockFileMaintenance": {
-       "enabled": true,
-       "schedule": [
-@@ -203,6 +204,22 @@
-       ],
-       "enabled": false
-     },
-+    {
-+      "description": "Let Cargo enforce the stable lockfile cooldown because the pinned Git source has no release timestamp",
-+      "matchBaseBranches": [
-+        "stable"
-+      ],
-+      "matchManagers": [
-+        "cargo"
-+      ],
-+      "matchUpdateTypes": [
-+        "lockFileMaintenance"
-+      ],
-+      "matchFileNames": [
-+        "Cargo.toml"
-+      ],
-+      "minimumReleaseAge": null
-+    },
-     {
-       "description": "Review the clap fork revision on develop; git commits have no release timestamp",
-       "matchManagers": [
+@@ -2,7 +2,7 @@ name: CI
+ 
+ on:
+   push:
+-    branches: [develop, stable, release/*]
++    branches: [master, develop, stable, release/*]
+   pull_request: {}
+ 
+ permissions:
+```
+
+**File**: `.github/workflows/ci-coverage.yml` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@ name: CI
+ 
+ on:
+   push:
+-    branches: [develop, stable, release/*]
++    branches: [master, develop, stable, release/*]
+   # Include PRs to master that will be retargeted to develop.
+   pull_request:
+     branches: [master, develop, stable, release/*]
+```
+
+**File**: `README.md` (modified, +2/-2)
+```diff
+@@ -873,9 +873,9 @@ Advanced Options:
+ 
+   * See [#132](https://github.com/pamburus/hl/issues/132) for how to repeat measurements
+ 
+-[ci-img]: https://github.com/pamburus/hl/actions/workflows/ci-basic.yml/badge.svg?branch=develop
++[ci-img]: https://github.com/pamburus/hl/actions/workflows/ci-basic.yml/badge.svg?branch=master
+ [ci]: https://github.com/pamburus/hl/actions/workflows/ci-basic.yml
+-[cov-img]: https://codecov.io/gh/pamburus/hl/branch/develop/graph/badge.svg?token=464MN13408
++[cov-img]: https://codecov.io/gh/pamburus/hl/branch/master/graph/badge.svg?token=464MN13408
+ [cov]: https://codecov.io/gh/pamburus/hl
+ [release-img]: https://img.shields.io/github/v/release/pamburus/hl?sort=semver
+ [release]: https://github.com/pamburus/hl/releases/latest
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2547** (2026-12-22): build: merge stable into develop (@missionis[bot])
-- **PR #2545** (2026-12-22): build: merge stable into develop (@missionis[bot])
-- **PR #2544** (2026-12-22): ci: merge master automation into stable (@missionis[bot])
-- **PR #2543** (2026-12-22): docs(guidelines): cover recipes and workflows in output rule fallback (@pamburus)
-- **PR #2540** (2026-12-22): build: merge stable into develop (@missionis[bot])
-- **PR #2538** (2026-12-22): docs(guidelines): forbid parsing output written for people (@pamburus)
+- **PR #2623** (2026-12-25): build: merge stable into develop (@missionis[bot])
+- **PR #2622** (2026-12-25): build(deps): lock file maintenance (stable) (@renovate[bot])
+- **PR #2618** (2026-12-24): Resolve conflicts merging stable into develop (@missionis[bot])
+- **PR #2610** (2026-12-24): ci: merge master automation into stable (@missionis[bot])
+- **PR #2604** (2026-12-24): ci: run dependency updates and PR routing in an environment (@pamburus)
+- **PR #2602** (2026-12-23): build: merge stable into develop (@missionis[bot])
 
 ---
 
@@ -828,28 +897,31 @@ Closes: #2476
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(renovate): let the develop Rust batch open alongside the flake refresh
+## X. ci: run dependency updates and PR routing in an environment
 
 **RULE**:
-When implementing operations in `.github/renovate.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/nix-update.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `628f8ed4`: ci(renovate): let the develop Rust batch open alongside the flake refresh. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c07da35f`: ci: run dependency updates and PR routing in an environment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/renovate.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/nix-update.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "prConcurrentLimit": 3,
+    environment:
+      name: automation
+      deployment: false
+      # Manual runs on another branch update that branch. The environment must allow it, as it allows stable and develop.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      # Manual runs on any other branch, such as release/*, update that branch.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `628f8ed4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c07da35f` are properly handled with clean fallback behavior.

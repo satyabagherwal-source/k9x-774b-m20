@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T01:34:16.119Z",
-  "total_cycles_completed": 20387,
-  "total_learnings_persisted": 20387,
-  "total_rules_promoted": 17134,
+  "last_updated": "2026-12-25T01:53:19.467Z",
+  "total_cycles_completed": 20389,
+  "total_learnings_persisted": 20389,
+  "total_rules_promoted": 17135,
   "history": [
-    {
-      "timestamp": "2026-12-24T05:44:42.411Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T05:44:48.289Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T05:57:55.618Z",
       "repository": "hexgrad/Kokoro-82M",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T01:34:16.119Z",
       "repository": "agent-of-empires/agent-of-empires",
       "learningId": "learn-github-agent-of-empires-agent-of-empires",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T01:52:44.420Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T01:53:19.467Z",
+      "repository": "pamburus/hl",
+      "learningId": "learn-github-pamburus-hl",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

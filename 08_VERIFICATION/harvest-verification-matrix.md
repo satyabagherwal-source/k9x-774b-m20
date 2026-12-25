@@ -21721,3 +21721,5 @@
 | `CYCLE-20261225-0ECB` | `2026-12-25T01:20:36.251Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15839` | Yes (`1d5a3a76...`) |
 | `CYCLE-20261225-HWPH` | `2026-12-25T01:34:13.205Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`48aabcde...`) |
 | `CYCLE-20261225-HYY2` | `2026-12-25T01:34:16.106Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15840` | Yes (`7347d45b...`) |
+| `CYCLE-20261225-5Q42` | `2026-12-25T01:52:44.402Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md` | Yes (`354cfcf7...`) |
+| `CYCLE-20261225-6H5N` | `2026-12-25T01:53:19.451Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15841` | Yes (`772634e3...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T01:34:28.437Z",
+  "last_updated": "2026-12-25T01:53:31.767Z",
   "total_records": 4755,
   "domains": {
     "A": {
@@ -21154,10 +21154,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "9fb4de55fcd8563bc2b5e3206b48001bf80cb630624c47a32c141dd37f32cbdc",
-      "created_at": "2026-12-23T16:33:42.169Z"
+      "content_hash": "38a1298efd746d7504dd1ed269d8674e2ca5b89cbeadd9f58285592820e03255",
+      "created_at": "2026-12-25T01:52:44.983Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -21174,8 +21174,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-learnings-research-knowledge-in.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
-      "content_hash": "87fdcfc3483d9dc4c7576abd0b919b483ba487c98b33fbf572090329748e5c14",
-      "created_at": "2026-12-20T02:56:14.555Z"
+      "content_hash": "12d2c1bfbde6a5598f1c1b3f4f1c157d80ceb29d5e85e60f0772ac1c90ddde44",
+      "created_at": "2026-12-25T01:53:29.268Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
@@ -25926,8 +25926,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8ccaad35c1c8fd5c4b1896945c428ec8eb084727107a2020d35823291c95ab9a",
-      "created_at": "2026-12-25T00:39:19.166Z"
+      "content_hash": "5645f762af49a4dc4d1b8bf446e6381210d8f9c4f7b63500a7cbeada4d7bc3f4",
+      "created_at": "2026-12-25T01:53:31.767Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -72317,8 +72317,8 @@
       "title": "Architecture Intelligence: pamburus/hl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-architecture-intelligence-pamburus-hl-core-invariants.md",
       "repository": "pamburus/hl",
-      "content_hash": "801548511e44f781f9d5542cf33cbc6a1fb1e2d9b20e3a268ad5fbb46c1f310d",
-      "created_at": "2026-12-22T16:01:39.541Z"
+      "content_hash": "e00021392e5b975edcc7aaeee06eea47aafa17144d065c2aac0e4dab6980327a",
+      "created_at": "2026-12-25T01:53:20.423Z"
     },
     "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants",
@@ -72326,8 +72326,8 @@
       "title": "Architecture Intelligence: pamburus-hl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-learnings-architecture-intelligence-pamburus-hl-learnings-core-invar.md",
       "repository": "pamburus-hl-learnings",
-      "content_hash": "8e8f809989febf00cb0a6a633ee4d01f1a5724f6f7aa4183d38e49c91fc94af3",
-      "created_at": "2026-12-22T16:01:59.169Z"
+      "content_hash": "29db41b8df5e2a57ef3011f5bf1d4126ee6ba1a3271890738fa48d586c2d85a4",
+      "created_at": "2026-12-25T01:53:27.790Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants",

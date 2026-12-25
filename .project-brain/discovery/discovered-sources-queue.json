@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T01:20:42.806Z",
+  "updated_at": "2026-12-25T01:53:26.688Z",
   "stats": {
-    "total_discovered": 22627,
-    "approved_pending_harvest": 21516,
+    "total_discovered": 22636,
+    "approved_pending_harvest": 21525,
     "harvested_count": 0,
     "rejected_count": 1111,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21461,
+      "COMMUNITY_AND_EXPERT": 21470,
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -490049,6 +490049,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
         "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-5392C726C4A2": {
+      "id": "SRC-5392C726C4A2",
+      "url": "https://github.com/pamburus/hl/issues/132",
+      "title": "https://github.com/pamburus/hl/issues/132",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T01:53:24.539Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pamburus-hl-learnings.md",
+        "fileName": "pamburus-hl-learnings.md"
+      }
+    },
+    "SRC-B52219654C02": {
+      "id": "SRC-B52219654C02",
+      "url": "https://github.com/pamburus/hl/actions/workflows/ci-basic.yml/badge.svg?branch=develop",
+      "title": "https://github.com/pamburus/hl/actions/workflows/ci-basic.yml/badge.svg?branch=develop",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T01:53:24.818Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pamburus-hl-learnings.md",
+        "fileName": "pamburus-hl-learnings.md"
+      }
+    },
+    "SRC-EEF2E71BE28A": {
+      "id": "SRC-EEF2E71BE28A",
+      "url": "https://github.com/pamburus/hl/actions/workflows/ci-basic.yml/badge.svg?branch=master",
+      "title": "https://github.com/pamburus/hl/actions/workflows/ci-basic.yml/badge.svg?branch=master",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T01:53:25.080Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pamburus-hl-learnings.md",
+        "fileName": "pamburus-hl-learnings.md"
+      }
+    },
+    "SRC-6AC202EEA58B": {
+      "id": "SRC-6AC202EEA58B",
+      "url": "https://github.com/pamburus/hl/actions/workflows/ci-basic.yml",
+      "title": "https://github.com/pamburus/hl/actions/workflows/ci-basic.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T01:53:25.330Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pamburus-hl-learnings.md",
+        "fileName": "pamburus-hl-learnings.md"
+      }
+    },
+    "SRC-6DD5EC92C481": {
+      "id": "SRC-6DD5EC92C481",
+      "url": "https://codecov.io/gh/pamburus/hl/branch/develop/graph/badge.svg?token=464MN13408",
+      "title": "https://codecov.io/gh/pamburus/hl/branch/develop/graph/badge.svg?token=464MN13408",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T01:53:25.602Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pamburus-hl-learnings.md",
+        "fileName": "pamburus-hl-learnings.md"
+      }
+    },
+    "SRC-3919B3C75C88": {
+      "id": "SRC-3919B3C75C88",
+      "url": "https://codecov.io/gh/pamburus/hl/branch/master/graph/badge.svg?token=464MN13408",
+      "title": "https://codecov.io/gh/pamburus/hl/branch/master/graph/badge.svg?token=464MN13408",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T01:53:25.852Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pamburus-hl-learnings.md",
+        "fileName": "pamburus-hl-learnings.md"
+      }
+    },
+    "SRC-CC3B6335462B": {
+      "id": "SRC-CC3B6335462B",
+      "url": "https://codecov.io/gh/pamburus/hl",
+      "title": "https://codecov.io/gh/pamburus/hl",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T01:53:26.106Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pamburus-hl-learnings.md",
+        "fileName": "pamburus-hl-learnings.md"
+      }
+    },
+    "SRC-679DCB2BCD8B": {
+      "id": "SRC-679DCB2BCD8B",
+      "url": "https://img.shields.io/github/v/release/pamburus/hl?sort=semver",
+      "title": "https://img.shields.io/github/v/release/pamburus/hl?sort=semver",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T01:53:26.380Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pamburus-hl-learnings.md",
+        "fileName": "pamburus-hl-learnings.md"
+      }
+    },
+    "SRC-29655F2BFB8B": {
+      "id": "SRC-29655F2BFB8B",
+      "url": "https://github.com/pamburus/hl/releases/latest",
+      "title": "https://github.com/pamburus/hl/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T01:53:26.688Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pamburus-hl-learnings.md",
+        "fileName": "pamburus-hl-learnings.md"
       }
     }
   }
