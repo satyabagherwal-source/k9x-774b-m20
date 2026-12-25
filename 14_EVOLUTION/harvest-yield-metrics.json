@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T00:51:06.988Z",
-  "total_cycles_completed": 20379,
-  "total_learnings_persisted": 20379,
-  "total_rules_promoted": 17129,
+  "last_updated": "2026-12-25T01:06:44.956Z",
+  "total_cycles_completed": 20382,
+  "total_learnings_persisted": 20382,
+  "total_rules_promoted": 17131,
   "history": [
-    {
-      "timestamp": "2026-12-24T05:16:37.664Z",
-      "repository": "Comfy-Org/MiniMax-H3",
-      "learningId": "learn-huggingface-comfy-org-minimax-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T05:16:48.185Z",
-      "repository": "wcandillon/react-native-skia",
-      "learningId": "learn-github-wcandillon-react-native-skia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T05:16:48.228Z",
-      "repository": "argoproj/argo-events",
-      "learningId": "learn-github-argoproj-argo-events",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T05:16:53.444Z",
       "repository": "pixeltable/pixeltable",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-25T00:51:06.988Z",
       "repository": "zenbu-labs/terminal-browser",
       "learningId": "learn-github-zenbu-labs-terminal-browser",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T01:06:29.505Z",
+      "repository": "facebook/sam3",
+      "learningId": "learn-huggingface-facebook-sam3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T01:06:37.071Z",
+      "repository": "msasikanth/twine",
+      "learningId": "learn-github-msasikanth-twine",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T01:06:44.956Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T18:24:52.890Z",
+  "timestamp": "2026-12-25T01:06:53.801Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T18:24:52.890Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T01:06:53.801Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io-milvus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `6f8ad495`  
+> **Source Version**: `6f883e0c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T18:24:38.610Z  
+> **Timestamp**: 2026-12-25T01:06:42.719Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T18:24:38.604Z  
+> **Harvest Timestamp**: 2026-12-25T01:06:42.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46916 stars
+- **Stars / Engagement**: 46949 stars
 
 ---
 
@@ -1290,6 +1290,8 @@ func (stringField *StringFieldAccessor) SetVals(fieldData *schemapb.FieldData) {
 package agg
 
 import (
+	"slices"
+
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
@@ -1500,12 +1502,10 @@ func growSlice[T any](s []T, n, capacity int) []T {
 	if n <= len(s) {
 		return s
 	}
-	if n > cap(s) && capacity > n {
-		out := make([]T, n, capacity)
-		copy(out, s)
-		return out
-	}
-	return append(s, make([]T, n-len(s))...)
+	// Grow reserves additional slots. Only the observed groups become live.
+	s = slices.Grow(s, max(n, capacity)-len(s))
+	clear(s[len(s):n])
+	return s[:n]
 }
 
 ```
@@ -1516,11 +1516,11 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57170** (2026-12-20): **[Bug]: CDC initialization retries without backoff after target failures**
-  *Symptoms*: ### Current Behavior  When a CDC replication target is unreachable or immediately rejects requests with errors such as `Unavailable` or permission denied, the channel replicator repeatedly retries initialization without any delay.  `StartReplication` calls `init()` in a loop and immediately continues when initialization fails. This can cause:  - High CPU usage in CDC initialization goroutines - Repeated warning logs - Excessive connection attempts and `GetReplicateInfo` RPCs - Amplified resource usage when many replication channels fail simultaneously  The stream reconnection path has backoff, but the initial setup path does not.  ### Expected Behavior  CDC initialization failures should be retried with bounded exponential backoff. The retry wait should:  - Be interruptible by the replication context - Increase after consecutive failures - Reset after initialization succeeds - Avoid flooding logs and target RPCs  ### Steps To Reproduce  1. Configure a CDC replication task with an unreachable target cluster or a target that immediately rejects requests. 2. Start the CDC replication task. 3. Observe the CDC process CPU usage, logs, and target connection/RPC requests. 4. Notice that initialization failures are retried continuously without a delay.  ### Additional Context  The initialization loop is in:  `internal/cdc/replication/replicatemanager/channel_replicator.go`  When `r.init()` returns an error, the loop logs the error and immediately executes `continue`. Initialization c
+- **Issue #57472** (2026-12-24): **fix: Wake the WAL balancer when allowRebalance changes**
+  *Symptoms*: issue: #57471  ## Summary  Resuming automatic WAL rebalancing through the management API can leave an idle balancer waiting for its periodic timer or another cluster event. A newly joined StreamingNode can sit idle even when PChannels are eligible to move.  Watch `allowRebalance` and `primaryResourceGroup` through the same nonblocking notification channel. The balance loop reads the effective settings when it wakes, including when deleting a `false` override restores `true`. Both watches are removed on shutdown.  The existing cooldown, recovery lag checks and placement policy still determine whether writers move.  ## Verification  - Added a regression test for updates, override deletion and coalescing notifications across both settings. - Passed `go test -tags dynamic,test -gcflags="all=-N -l" -count=1 ./internal/streamingcoord/server/balancer/...` with isolated embedded etcd. - Passed package-level golangci-lint, gofumpt, gci and `git diff --check`. - In a separate local reproduction with embedded etcd and simulated StreamingNode reports, resuming through the management API triggered a balance round and the writer distribution reached 8/8 from 16/0 without a manual trigger. The test used a one-hour periodic interval and PChannels whose cooldown had elapsed.  Full-cluster end-to-end tests were not run.  Fixes #57471
 
-- **Issue #57126** (2026-12-19): **fix: isolate vector deserialization from local file I/O and size workers by CPU**
-  *Symptoms*: issue: #51245  ## What changed  A streaming Knowhere `Deserialize` can wait on remote reads while occupying a local file worker. With the dedicated pool disabled, the same call can occupy an ASYNC_LOAD worker. This change keeps vector engine work separate from file staging.  - Run synchronous Knowhere calls on MIDDLE for on-demand vector loads, background warmup and reloads. During foreground warmup, use the executor driven by the waiting caller, which may already be a MIDDLE worker. Synchronous transport keeps the caller path. - Keep asynchronous read orchestration on ASYNC_LOAD and blocking local file operations such as directory creation and staging on the local file executor. - Group QueryNode disk writer settings under `queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one worker per effective CPU core. All nine settings are internal (`Export: false`). Both shipped YAML templates omit the group. Explicit YAML overrides and live updates remain supported. - Serialize configuration reads and native updates to prevent delayed callbacks from applying stale snapshots. Reapply the current settings once after registering watchers so changes during startup are picked up. Read numeric settings directly so a delayed cache write for a legacy key cannot reinstall an old limit. Go logs the requested workers from the applied snapshot and C++ reports the effective count. - Apply the mode and buffer size together through `FileWriter::Configure`. Both buffered and direct
+- **Issue #57471** (2026-12-24): **[Bug]: Resuming WAL rebalancing through the management API leaves an idle balancer asleep**
+  *Symptoms*: ## Environment  Reproduced on master at d0dc9f4766 with embedded etcd, the MixCoord management handler and the StreamingCoord WAL balancer. The test simulated StreamingNode registrations and replica reports.  ## Steps to reproduce  1. Set `streaming.walBalancer.triggerInterval` to `1h` to isolate event-driven wakeups. Start with 16 PChannels on one healthy StreamingNode. 2. Send `PUT /management/streaming/balance/status` with `{"status":"suspended"}`. 3. Add a second healthy StreamingNode in the same resource group. Wait for the topology to settle and for the PChannels to be eligible for rebalancing. 4. Send `PUT /management/streaming/balance/status` with `{"status":"active"}`. Leave the cluster idle.  ## Actual behavior  GET reports `active`, but the balancer ran no new round during a 10-second observation window. The writer distribution stayed at 16/0. Explicitly triggering the balancer allowed the same layout to reach 8/8.  The management handler updates `streaming.walBalancer.balancePolicy.allowRebalance`. The idle balance loop can wait until its periodic timer or an unrelated event fires.  ## Expected behavior  When the setting takes effect, the balancer should promptly evaluate the current layout under the existing placement policy. This also applies when deleting a `false` override restores the default value of `true`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1537,1236 +1537,1616 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abd4c4d2` (2026-12-20)
-**Commit Message**: fix: propagate op_ctx cancellation in growing segment load (#57016)
+### Incident Patch 1: `4d5cd0ce` (2026-12-24)
+**Commit Message**: fix: remove per-value virtual calls from STL_SORT string index reads (#57083)
 
-issue: #57006
+issue: #57082
 
-### Background
+#57088 inlined the numeric row writes of the STL_SORT reader and added
+the row -> position scan for wide matches. String queries that do not
+take that scan still make a virtual `Value()` or `Posting()` call for
+every dictionary value they visit, and an out-of-line `SetPosting` or
+`ClearPosting` call with a `SortedStringPostingView::At()` call for
+every posting row they write. This affects both loading modes of #56764.
+With the single cache cell of engine versions up to 6, it covers LIKE,
+regex, prefix, postfix and infix matches, the per-posting paths of `IN`,
+`NOT IN`, `==`, `!=` and range queries, the dictionary searches of every
+string query, `Contain`, `FindFirstN`, and the rebuild of the row ->
+position map for artifacts that do not persist it. With the blocked
+layout of engine version 7, it covers the calls that the blocked reader
+makes on each pinned dictionary block: `MarkPattern` for pattern
+matches, `MarkMembership` for `IN`, `NOT IN` and `!=`, `Bound` and
+`MarkRange` for `==` and range queries that write posting rows,
+`Contain`, and `AppendPkOffsets` for `FindFirstN`.
 
-`C.AsyncSegmentLoad` already creates a `milvus::OpContext` wired to the
-Go request's `folly::CancellationToken` and passes it to
-`SegmentGrowingImpl::Load(trace_ctx, &op_ctx)`. However,
-`SegmentGrowingImpl` ignored `op_ctx` cancellation across StorageV1,
-StorageV2, and StorageV3 (including a hardcoded `nullptr` passed to
-`ReadCellsAsync` and omitted `cancellation_token` in
-`LoadAdmissionController::AcquireAsync`). As a result, when a growing
-load timed out or was canceled, Go's `future.BlockAndLeakyGet()` had to
-wait until all in-flight C++ growing loads finished completely, causing
-multi-second cleanup tails and wasted object-storage reads.
+This PR re
 
-### Changes
-
-- **StorageV2** (`SegmentGrowingImpl.cpp`, `memory_planner.h`,
-`memory_planner.cpp`):
-- Add optional `milvus::OpContext* op_ctx = nullptr` to
-`LoadWithStrategy` and check `CheckCancellation` at entry, per file,
-before each block submission, inside each block worker before
-`MakeReader` and each `ReadNextRowGroup`, and before `channel->push`.
-- Add `CheckCancellation` in `load_column_group_data_internal` at entry,
-per column group, be
-
-**File**: `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp` (modified, +139/-3)
+**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp` (modified, +568/-0)
 ```diff
-@@ -14,16 +14,20 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- #include <atomic>
-+#include <functional>
+@@ -23,13 +23,15 @@
  #include <future>
- #include <memory>
-+#include <unordered_set>
+ #include <initializer_list>
+ #include <limits>
++#include <map>
+ #include <numeric>
+ #include <optional>
+ #include <string_view>
+ #include <utility>
  #include <vector>
  
-+#include <folly/CancellationToken.h>
- #include <gtest/gtest.h>
- #include <arrow/api.h>
- #include <arrow/filesystem/localfs.h>
- #include <arrow/io/memory.h>
- #include <parquet/arrow/writer.h>
+ #include "index/contracts/query/INullReader.h"
++#include "index/contracts/query/IPatternMatchReader.h"
+ #include "index/contracts/query/IPkLookupReader.h"
+ #include "index/contracts/query/IScalarPredicateReader.h"
+ #include "index/Meta.h"
+@@ -1633,6 +1635,572 @@ TEST(SortedIndexArtifactTest, StringValueBoundsAreCheckedWhenConsumed) {
+                        [&] { static_cast<void>(predicate->In(1, &key)); });
+ }
  
-+#include "common/OpContext.h"
- #include "milvus-storage/common/constants.h"
- #include "segcore/memory_planner.h"
- #include "storage/KeyRetriever.h"
-@@ -42,6 +46,7 @@ struct ReadCounts {
-     std::atomic<int> data_reads{0};
-     std::atomic<bool> fail_reads{false};
-     std::atomic<bool> fail_opens{false};
-+    std::function<void()> on_data_read;
++// Offsets of the sections of a packed string payload whose offsets do not
++// wrap.
++struct PackedStringSections {
++    size_t string_offsets{0};
++    size_t string_data{0};
++    size_t posting_offsets{0};
++    size_t posting_data{0};
++    size_t payload_end{0};
++};
++
++uint32_t
++ReadPayloadU32(const std::vector<uint8_t>& payload, size_t offset) {
++    uint32_t value = 0;
++    EXPECT_LE(offset + sizeof(value), payload.size());
++    if (offset + sizeof(value) <= payload.size()) {
++        std::memcpy(&value, payload.data() + offset, sizeof(value));
++    }
++    return value;
++}
++
++void
++WritePayloadU32(std::vector<uint8_t>& payload, size_t offset, uint32_t value) {
++    ASSERT_LE(offset + sizeof(value), payload.size());
++    std::memcpy(payload.data() + offset, &value, sizeof(value));
++}
++
++PackedStringSections
++LocatePackedStrings(const std::vector<uint8_t>& payload) {
++    PackedStringSections sections;
++    const auto unique = ReadPayloadU32(payload, 0);
++    EXPECT_GT(unique, 0);
++    if (unique == 0) {
++        return sections;
++    }
++    sections.string_offsets = sizeof(uint32_t);
++    sections.string_data = sections.string_offsets + unique * sizeof(uint32_t);
++    const auto last_value =
++        sections.string_data +
++        ReadPayloadU32(
++            payload, sections.string_offsets + (unique - 1) * sizeof(uint32_t));
++    sections.posting_offsets =
++        last_value + sizeof(uint32_t) + ReadPayloadU32(payload, last_value);
++    sections.posting_data =
++        sections.posting_offsets + unique * sizeof(uint32_t);
++    sections.payload_end = payload.size() - sizeof(uint64_t);
++    return sections;
++}
++
++// Rows of the damaged string payloads: "apple", "banana" and "cherry" hold
++// one row each, "zebra" holds the rest. A query that matches only one of the
++// first three values writes its posting rows instead of scanning the
++// row -> position map.
++constexpr uint32_t kDamagedPayloadRows = 512;
++
++// One damaged field of the first dictionary entry, "apple". Loading checks
++// only the last entry of each section, so the damage is found when a query
++// reads the entry.
++struct StringPayloadDamage {
++    const char* name;
++    bool damages_value;
++    // The posting offset table also gives the row estimate that chooses
++    // between writing posting rows and scanning the row -> position map.
++    bool damages_posting_offset;
++    void (*apply)(std::vector<uint8_t>&, const PackedStringSections&);
++};
++
++const StringPayloadDamage kStringPayloadDamages[] = {
++    {"value offset past its section",
++     true,
++     false,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload, at.string_offsets, std::numeric_limits<uint32_t>::max());
++     }},
++    {"value length past its section",
++     true,
++     false,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload,
++             at.string_offsets,
++             static_cast<uint32_t>(at.posting_offsets - at.string_data - 2));
++     }},
++    {"value bytes past their section",
++     true,
++     false,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload, at.string_data, std::numeric_limits<uint32_t>::max());
++     }},
++    {"posting offset past the payload",
++     false,
++     true,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload, at.posting_offsets, std::numeric_limits<uint32_t>::max());
++     }},
++    {"posting length past the payload",
++     false,
++     true,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload,
++             at.posting_offsets,
++             static_cast<uint32_t>(at.payload_end - at.posting_data - 2));
++     }},
++    {"posting rows past the payload",
++     false,
++     false,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(payload, at.posting_data, uint32_t{1} << 30);
++     }},
++    {"posting row equal to the row count",
++     false,
++     false,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload, at.posting_data + sizeof(uint32_t), kDamagedPayloadRo
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexReader.cpp` (modified, +300/-220)
+```diff
+@@ -62,22 +62,52 @@ ReadUint64(const uint8_t* data) {
+     return value;
+ }
+ 
+-size_t
++// The checks below run once per visited value or posting row. Their throws
++// are kept out of line, so the checks inline into query loops as plain
++// comparisons.
++
++[[noreturn, gnu::noinline, gnu::cold]] void
++ThrowByteSizeOverflow(std::string_view label) {
++    ThrowInfo(DataFormatBroken, "sorted string {} byte size overflows", label);
++}
++
++[[noreturn, gnu::noinline, gnu::cold]] void
++ThrowTruncated(std::string_view label) {
++    ThrowInfo(DataFormatBroken, "truncated sorted string {}", label);
++}
++
++[[noreturn, gnu::noinline, gnu::cold]] void
++ThrowIndexOutOfRange(std::string_view kind, size_t index) {
++    ThrowInfo(UnexpectedError,
++              "sorted string {} index {} is out of range",
++              kind,
++              index);
++}
++
++inline size_t
+ CheckedBytes(size_t count, size_t width, std::string_view label) {
+     if (width != 0 && count > std::numeric_limits<size_t>::max() / width) {
+-        ThrowInfo(
+-            DataFormatBroken, "sorted string {} byte size overflows", label);
++        ThrowByteSizeOverflow(label);
+     }
+     return count * width;
+ }
+ 
+-void
++inline void
+ RequireBytes(size_t offset,
+              size_t bytes,
+              size_t limit,
+              std::string_view label) {
+     if (offset > limit || bytes > limit - offset) {
+-        ThrowInfo(DataFormatBroken, "truncated sorted string {}", label);
++        ThrowTruncated(label);
++    }
++}
++
++// Checks a caller-provided dictionary index. Query loops derive their indexes
++// from UniqueCount(), so this never fails for them.
++inline void
++RequireIndex(size_t index, size_t count, std::string_view kind) {
++    if (index >= count) {
++        ThrowIndexOutOfRange(kind, index);
+     }
+ }
+ 
+@@ -222,17 +252,13 @@ class HeapStringLayout final : public SortedStringLayout {
+ 
+     std::string_view
+     Value(size_t index) const override {
+-        AssertInfo(index < values_.size(),
+-                   "sorted string value index {} is out of range",
+-                   index);
++        RequireIndex(index, values_.size(), "value");
+         return values_[index];
+     }
+ 
+     SortedStringPostingView
+     Posting(size_t index) const override {
+-        AssertInfo(index < postings_.size(),
+-                   "sorted string posting index {} is out of range",
+-                   index);
++        RequireIndex(index, postings_.size(), "posting");
+         return {reinterpret_cast<const uint8_t*>(postings_[index].data()),
+                 postings_[index].size()};
+     }
+@@ -285,9 +311,7 @@ class PackedStringLayout final : public SortedStringLayout {
+ 
+     std::string_view
+     Value(size_t index) const override {
+-        AssertInfo(index < descriptor_.unique_count,
+-                   "sorted string value index {} is out of range",
+-                   index);
++        RequireIndex(index, descriptor_.unique_count, "value");
+         const auto relative = descriptor_.string_table.Unwrap(
+             index,
+             ReadUint32(data_ + descriptor_.string_offsets +
+@@ -313,9 +337,7 @@ class PackedStringLayout final : public SortedStringLayout {
+ 
+     SortedStringPostingView
+     Posting(size_t index) const override {
+-        AssertInfo(index < descriptor_.unique_count,
+-                   "sorted string posting index {} is out of range",
+-                   index);
++        RequireIndex(index, descriptor_.unique_count, "posting");
+         const auto relative = descriptor_.posting_table.Unwrap(
+             index,
+             ReadUint32(data_ + descriptor_.posting_offsets +
+@@ -381,8 +403,26 @@ class PackedStringLayout final : public SortedStringLayout {
+     PackedDescriptor descriptor_;
  };
  
- class CountedInput : public arrow::io::RandomAccessFile {
-@@ -121,6 +126,9 @@ class CountedInput : public arrow::io::RandomAccessFile {
-             ++counts_->footer_reads;
-         } else {
-             ++counts_->data_reads;
-+            if (counts_->on_data_read) {
-+                counts_->on_data_read();
-+            }
-         }
-         return arrow::Status::OK();
-     }
-@@ -133,16 +141,21 @@ class CountedInput : public arrow::io::RandomAccessFile {
- class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
-  public:
-     CountedFileSystem(std::shared_ptr<arrow::Buffer> data, std::string key)
-+        : CountedFileSystem(std::move(data),
-+                            std::vector<std::string>{std::move(key)}) {
++// Runs `fn` on the concrete layout. Both factory layouts are final, so the
++// Value() and Posting() calls that `fn` makes per visited value are direct
++// calls the compiler can inline, and a query pays one dynamic dispatch instead
++// of one per value. Any other SortedStringLayout runs through its virtual
++// interface.
++template <typename Fn>
++decltype(auto)
++VisitLayout(const SortedStringLayout& layout, Fn&& fn) {
++    if (const auto* packed = dynamic_cast<const PackedStringLayout*>(&layout)) {
++        return fn(*packed);
 +    }
-+    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
-+                      std::vector<std::string> keys)
-         : arrow::fs::SubTreeFileSystem(
-               "", std::make_shared<arrow::fs::LocalFileSystem>()),
-           counts(std::make_shared<ReadCounts>()),
-           data_(std::move(data)),
--          key_(std::move(key)) {
-+          keys_(keys.begin(), keys.end()) {
-     }
-     using arrow::fs::SubTreeFileSystem::OpenInputFile;
-     arrow::Result<std::shared_ptr<arrow::io::RandomAccessFile>>
-     OpenInputFile(const std::string& path) override {
--        if (counts->fail_opens || path != key_) {
-+        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
-             return arrow::Status::IOError("missing file: ", path);
-         }
-         ++counts->opens;
-@@ -156,7 +169,7 @@ class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
++    if (const auto* heap = dynamic_cast<const HeapStringLayout*>(&layout)) {
++        return fn(*heap);
++    }
++    return fn(layout);
++}
++
++template <typename Layout>
+ size_t
+-LowerBound(const SortedStringLayout& layout, std::string_view value) {
++LowerBound(const Layout& layout, std::string_view value) {
+     size_t left = 0;
+     size_t right = layout.UniqueCount();
+     while (left < right) {
+@@ -396,8 +436,9 @@ LowerBound(const SortedStringLayout& layout, std::string_view value) {
+     return left;
+ }
+ 
++template <typename Layout>
+ size_t
+-UpperBound(const SortedStringLayout& layout, std::string_view value) {
++UpperBound(const Layout& layout, std::string_view value) {
+     size_t left = 0;
+     size_t right = l
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexReader.h` (modified, +8/-8)
+```diff
+@@ -16,6 +16,7 @@
+ 
+ #pragma once
+ 
++#include <algorithm>
+ #include <cstddef>
+ #include <cstdint>
+ #include <functional>
+@@ -98,8 +99,14 @@ class SortedStringOffsetTable {
+     Scan(const uint8_t* table, size_t count);
+ 
+     // Returns the true section offset of entry `index` from its stored value.
++    // Defined inline: queries unwrap one offset per value they visit.
+     uint64_t
+-    Unwrap(size_t index, uint32_t stored) const;
++    Unwrap(size_t index, uint32_t stored) const {
++        const auto wraps = static_cast<uint64_t>(
++            std::upper_bound(wraps_.begin(), wraps_.end(), index) -
++            wraps_.begin());
++        return static_cast<uint64_t>(stored) + (wraps << 32);
++    }
+ 
+     size_t
+     WrapCount() const {
+@@ -374,13 +381,6 @@ class SortedStorageView<std::string_view> {
+                 PatternOp op) const;
  
   private:
-     std::shared_ptr<arrow::Buffer> data_;
--    std::string key_;
-+    std::unordered_set<std::string> keys_;
+-    // Rows whose values have unique ordinals [begin, end).
+-    TargetBitmap
+-    SelectValues(size_t count,
+-                 const int32_t* positions,
+-                 size_t begin,
+-                 size_t end) const;
+-
+     std::shared_ptr<const SortedStringLayout> layout_;
  };
  
- const std::string kKey = "footer-reuse.parquet";
-@@ -307,5 +320,128 @@ TEST_F(MemoryPlannerFooterReuseTest, FactoryFailuresKeepContextReusable) {
-     EXPECT_EQ(fs_->counts->handles, 0);
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexReaderTest.cpp` (modified, +444/-0)
+```diff
+@@ -30,6 +30,8 @@
+ #include <fstream>
+ #include <iterator>
+ #include <limits>
++#include <map>
++#include <memory>
+ #include <optional>
+ #include <span>
+ #include <string>
+@@ -823,6 +825,448 @@ TEST(SortedIndexReaderTest, PackedStringSectionOver4GiBReadsWrappedOffsets) {
+     EXPECT_FALSE(std::filesystem::exists(path));
  }
  
-+TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
-+    folly::CancellationSource cancel_source;
-+    cancel_source.requestCancellation();
-+    milvus::OpContext op_ctx(cancel_source.getToken());
-+
-+    const int opens_before = fs_->counts->opens.load();
-+    const int data_reads_before = fs_->counts->data_reads.load();
-+    auto channel = std::make_shared<ArrowReaderChannel>(2);
-+
-+    try {
-+        LoadWithStrategy({kKey},
-+                         channel,
-+                         1024,
-+                         std::make_unique<ParallelDegreeSplitStrategy>(1),
-+                         {{0, 1, 2}},
-+                         fs_,
-+                         nullptr,
-+                         proto::common::LoadPriority::HIGH,
-+                         {prepared_},
-+                         &op_ctx);
-+        FAIL() << "expected ErrorCode::FollyCancel";
-+    } catch (const SegcoreError& e) {
-+        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++// Forwards every call to another layout. String queries cannot resolve it to
++// a layout type the reader knows, so they read it through the virtual
++// interface.
++class ForwardingStringLayout final : public SortedStringLayout {
++ public:
++    explicit ForwardingStringLayout(
++        std::shared_ptr<const SortedStringLayout> inner)
++        : inner_(std::move(inner)) {
 +    }
 +
-+    std::shared_ptr<ArrowDataWrapper> wrapper;
-+    EXPECT_FALSE(channel->pop(wrapper));
-+    EXPECT_EQ(fs_->counts->opens.load(), opens_before);
-+    EXPECT_EQ(fs_->counts->data_reads.load(), data_reads_before);
-+    EXPECT_EQ(fs_->counts->handles.load(), 0);
++    size_t
++    UniqueCount() const override {
++        return inner_->UniqueCount();
++    }
++
++    std::string_view
++    Value(size_t index) const override {
++        return inner_->Value(index);
++    }
++
++    SortedStringPostingView
++    Posting(size_t index) const override {
++        return inner_->Posting(index);
++    }
++
++    int64_t
++    MemoryUsage() const override {
++        return inner_->MemoryUsage();
++    }
++
++    int64_t
++    FileUsage() const override {
++        return inner_->FileUsage();
++    }
++
++ private:
++    std::shared_ptr<const SortedStringLayout> inner_;
++};
++
++// Without the row -> position map every query writes posting rows.
++IIndexReaderBasePtr
++OpenStringReader(std::shared_ptr<const SortedStringLayout> layout,
++                 const TargetBitmap& validity,
++                 bool positions) {
++    SortedIndexStorage<std::string_view>::OpenArgs args;
++    args.state.valid_bitset = std::make_shared<TargetBitmap>(validity.clone());
++    args.state.total_num_rows = validity.size();
++    args.state.value_lookup = positions;
++    if (positions) {
++        auto offsets = std::make_shared<const std::vector<int32_t>>(
++            layout->BuildOffsets(validity.size()));
++        args.state.idx_to_offsets = offsets->data();
++        args.state.idx_to_offsets_size = offsets->size();
++        args.state.idx_to_offsets_owner = std::move(offsets);
++    }
++    args.storage.layout = std::move(layout);
++    return std::make_shared<SortedIndex<std::string_view>>(std::move(args))
++        ->CreateReader(nullptr);
 +}
 +
-+TEST_F(MemoryPlannerFooterReuseTest,
-+       LoadWithStrategyMidLoadCancelStopsRemainingPreparedFiles) {
-+    auto data = MakePackedFile();
-+    ASSERT_TRUE(data.ok()) << data.status();
-+    const std::vector<std::string> keys = {
-+        "file-0.parquet", "file-1.parquet", "file-2.parquet"};
-+    auto multi_fs =
-+        std::make_shared<CountedFileSystem>(data.ValueOrDie(), keys);
-+    PreparedParquetFiles prepared;
-+    prepared.reserve(keys.size());
-+    for (const auto& key : keys) {
-+        auto result = PreparedParquetFile::Open(
-+            multi_fs, key, storage::GetReaderProperties());
-+        ASSERT_TRUE(result.ok()) << result.status();
-+        prepared.push_back(std::move(result).ValueOrDie());
++// String queries run on the concrete layout. Check every query on the packed
++// layout that loading creates, the heap layout that building creates and a
++// layout of another type, with and without the row -> position map.
++TEST(SortedIndexReaderTest, StringQueriesAgreeAcrossLayouts) {
++    constexpr size_t kRows = 256;
++    std::vector<std::string> values;
++    for (size_t row = 0; row < kRows; ++row) {
++        values.push_back(fmt::format("k{:02}", row * 7 % 12 * 3));
 +    }
-+    const int opens_after_prepare = multi_fs->counts->opens.load();
-+    ASSERT_EQ(opens_after_prepare, 3);
++    ScalarTestData<std::string_view> data(values);
++    for (size_t row = 9; row < kRows; row += 10) {
++        data.validity.reset(row);
++    }
++    std::map<std::string, SortedStringPostingList> postings;
++    for (size_t row = 0; row < kRows; ++row) {
++        if (data.validity[row]) {
++            postings[values[row]].push_back(static_cast<uint32_t>(row));
++        }
++    }
++    std::vector<std::string> heap_values;
++    std::vector<SortedStringPostingList> heap_postings;
++    for (const auto& [value, rows] : postings) {
++        heap_values.push_back(value);
++        heap_postings.push_back(rows);
++    }
++    const auto& backend =
++        ScalarReaderBackends().Get<std::string_view>("SortedVarchar");
++    const ScalarTestInput<std::string_view> input(data);
++    const auto persisted = SerializeV3(*backend.Build(input.View()));
++    const auto packed = SortedStringLayout::FromPackedHeap(
++        persisted.entries.at(std::string(sort_format::kIndexData)));
++    const std::pair<const char*, std::shared_ptr<const SortedStringLayout>>
++        layouts[] = {
++            {"packed", packed},
++            {"heap",
++             SortedStringLayout::FromHeap(
++                 std::move(heap_values), std::move(heap_postings), kRows)},
++            {"other", std::make_shared<ForwardingStringLayout>(packed)}};
 +
-+    folly::CancellationSource cancel_source;
-+    multi_fs->counts->on_data_read = [&cancel_source]() {
-+        cancel_source.requestCancellation
++    for (const auto& [name, layout] : layouts) {
++        for (bool positions : {false, true}) {
++            SCOPED_TRACE(::testing::Message()
++                         << name << (positions ? ":positions" : ""));
++            auto reader = OpenStringReader(layout, data.validity, positions);
++            const auto* predicate =
++                dynamic_cast<const IScalarPredicateReader<std::string_view>*>(
++                    reader.get());
++            const auto* pattern =
++                dynamic_cast<const IPatternMatchReader*>(reader.get());
++            const auto* pk =
++                dynamic_cast<const IPkLookupReader<std::string_view>*>(
++                    reader.get());
++            ASSERT_NE(predicate, nullptr);
++            ASSERT_NE(pattern, nullptr);
++            ASSERT_NE(pk, nullptr);
++            const auto expect = [&](const TargetBitmap& actual, auto hit) {
++                ASSERT_
 ```
 
-**File**: `internal/core/src/segcore/SegmentGrowingImpl.cpp` (modified, +92/-8)
+---
+
+### Incident Patch 2: `dfa25c57` (2026-12-24)
+**Commit Message**: fix: rebuild external refresh segments on AwsErrorNoSuchUpload (#57123)
+
+issue: #55455
+
+## Problem
+During external collection refresh (Phase 2), closing a segment's
+`FFIPackedWriter` can fail with S3 `NoSuchUpload` if multipart upload
+completion succeeded on S3 while the acknowledgement was lost before
+retry. `milvus-storage` classifies `NO_SUCH_UPLOAD` as
+`ExtendStatusCode::AwsErrorNoSuchUpload` (`101`, `retryable=true`),
+which `HandleLoonFFIResult` surfaces as `packed.ErrLoonTransient`.
+
+Previously:
+- `FFIPackedWriter.Close` destroyed the native writer on return and
+`balanceFragmentsToSegments` immediately failed the whole refresh job
+without retrying.
+- `ExecuteFunctionsForSegment` leaked the native writer if
+`streamBatches` failed before `Close`.
+
+## Changes
+-
+**[`internal/storagev2/packed/ffi_common.go`](internal/storagev2/packed/ffi_common.go)**,
+**[`ffi_common_testutil.go`](internal/storagev2/packed/ffi_common_testutil.go)**,
+&
+**[`ffi_common_test.go`](internal/storagev2/packed/ffi_common_test.go)**
+- Wrapped `AwsErrorNoSuchUpload` (`code=101`) errors in an unexported
+`noSuchUploadError` preserving `ErrLoonTransient` in the `Unwrap()`
+chain, and exported `packed.IsNoSuchUplo
+
+**File**: `internal/datanode/external/function_executor.go` (modified, +19/-0)
 ```diff
-@@ -10,6 +10,7 @@
- // or implied. See the License for the specific language governing permissions and limitations under the License
+@@ -105,6 +105,9 @@ func ExecuteFunctionsForSegment(
+ 	if err != nil {
+ 		return "", merr.Wrap(err, "open output writer")
+ 	}
++	// Release native writer resources if streaming fails before Close.
++	// Destroy is idempotent and safe when Close also runs defer pw.Destroy().
++	defer writer.Destroy()
+ 	writer.AsNewColumnGroups()
  
- #include <boost/iterator/counting_iterator.hpp>
-+#include <folly/OperationCancelled.h>
- #include <folly/ScopeGuard.h>
- #include "folly/coro/BlockingWait.h"
- #include "folly/coro/WithCancellation.h"
-@@ -2187,6 +2188,7 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
-                                   milvus::OpContext* op_ctx) {
-     milvus::OpContext fallback_ctx;
-     op_ctx = op_ctx ? op_ctx : &fallback_ctx;
-+    CheckCancellation(op_ctx, id_, "SegmentGrowingImpl::LoadFieldData()");
-     switch (infos.storage_version) {
-         case STORAGE_V2:
-             load_column_group_data_internal(infos, op_ctx);
-@@ -2200,6 +2202,8 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
- void
- SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
-                                              milvus::OpContext* op_ctx) {
-+    CheckCancellation(
-+        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
-     AssertInfo(infos.field_infos.find(TimestampFieldID.get()) !=
-                    infos.field_infos.end(),
-                "timestamps field data should be included");
-@@ -2222,8 +2226,14 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+ 	bm25Acc := newBM25Accumulators(schema)
+@@ -335,7 +338,22 @@ func streamBatches(
+ 	clusterID string,
+ ) (int64, error) {
+ 	var totalRows int64
++	writeStarted := false
+ 	for {
++		// Only honor context cancellation before any rows have been written
++		// to the native writer. Once WriteRecordBatch has been called,
++		// milvus-storage's loon_writer_destroy does not call Abort() on
++		// SDK/GCS multipart streams, so skipping Close() mid-upload could
++		// leave un-aborted multipart parts invisible to object GC.
++		// Mid-stream errors from reader.Next(), embedding.RunAll(ctx, ...),
++		// or writeOutputBatch after writeStarted still exit without Close(),
++		// matching pre-existing behavior until milvus-storage adds native
++		// AbortMultipartUpload cleanup on S3CustomOutputStream error/destroy.
++		if !writeStarted {
++			if err := ensureContext(ctx); err != nil {
++				return totalRows, err
++			}
++		}
+ 		rec, err := reader.Next()
+ 		if err == io.EOF {
+ 			break
+@@ -366,6 +384,7 @@ func streamBatches(
+ 			return totalRows, err
+ 		}
+ 
++		writeStarted = true
+ 		if err := writeOutputBatch(batch, outputSchema, outputArrow, writer); err != nil {
+ 			return totalRows, merr.Wrap(err, "write output batch")
+ 		}
+```
+
+**File**: `internal/datanode/external/task_update.go` (modified, +173/-27)
+```diff
+@@ -46,6 +46,7 @@ import (
+ 	"strconv"
+ 	"strings"
+ 	"sync"
++	"sync/atomic"
+ 	"time"
+ 
+ 	"github.com/cockroachdb/errors"
+@@ -63,10 +64,52 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++	"github.com/milvus-io/milvus/pkg/v3/util/retry"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
+ )
+ 
++const (
++	// segmentManifestRetryAttempts bounds total attempts (initial + retries)
++	// when rebuilding a segment after a transient storage failure (e.g.
++	// AwsErrorNoSuchUpload after an ambiguous S3 CompleteMultipartUpload).
++	segmentManifestRetryAttempts uint = 3
++
++	// defaultSegmentManifestRetrySleep is the initial backoff between segment
++	// rebuild retries unless overridden on a task instance in tests.
++	defaultSegmentManifestRetrySleep = 500 * time.Millisecond
++)
++
++type manifestBuildResult struct {
++	segmentID    int64
++	manifestPath string
++}
++
++func isRetryableSegmentManifestErr(ctx context.Context, err error) bool {
++	if err == nil {
++		return false
++	}
++	if ctx != nil && ctx.Err() != nil {
++		return false
++	}
++	if errors.IsAny(err, context.Canceled, context.DeadlineExceeded) {
++		return false
++	}
++	if errors.Is(err, packed.ErrLoonPermanent) {
++		return false
++	}
++	if merr.GetErrorType(err) == merr.InputError {
++		return false
++	}
++	// Only rebuild whole segments when storage explicitly confirms the prior
++	// multipart upload ID is already gone (AwsErrorNoSuchUpload / code 101).
++	// Generic transient errors (e.g. 503 on Parquet or BM25 stats uploads)
++	// are not retried because milvus-storage's SDK/GCS CustomOutputStream does
++	// not abort unfinished multipart uploads on error/destroy, so retrying
++	// could multiply un-aborted uploads invisible to object GC.
++	return packed.IsNoSuchUpload(err)
++}
++
+ func ensureContext(ctx context.Context) error {
+ 	if ctx == nil {
+ 		return nil
+@@ -111,6 +154,9 @@ type RefreshExternalCollectionTask struct {
+ 	// Pre-allocated segment IDs
+ 	preallocatedIDRange *datapb.IDRange // pre-allocated segment ID range (begin, end)
+ 	nextAllocID         int64           // next available segment ID from pre-allocated range
++
++	// Optional per-task retry backoff override (defaults to defaultSegmentManifestRetrySleep).
++	segmentManifestRetrySleep time.Duration
+ }
+ 
+ // NewRefreshExternalCollectionTask creates a new refresh-external-collection task.
+@@ -1332,46 +1378,72 @@ func (t *RefreshExternalCollectionTask) balanceFragmentsToSegments(ctx context.C
+ 	if workers > len(works) {
+ 		workers = len(works)
+ 	}
+-	pool := conc.NewPool[string](workers)
++	pool := conc.NewPool[manifestBuildResult](workers)
+ 	defer pool.Release()
+ 
++	var nextAllocID atomic.Int64
++	nextAllocID.Store(t.nextAllocID)
++	allocEnd := t.preallocatedIDRange.End
++	allocFreshSegmentID := func() (int64, bool) {
++		for {
++			cur := nextAllocID.Load()
++			if cur >= allocEnd {
++				return 0, false
++			}
++			if nextAllocID.CompareAndSwap(cur, cur+1) {
++				return cur, true
++			}
++		}
++	}
++
++	// phase2Ctx cancels unqueued/unstarted segments and retry backoff once any
++	// worker fails terminally, while in-flight attempts keep caller ctx so a
++	// sibling failure never interrupts a healthy writer mid-upload (where
++	// milvus-storage's Destroy does not Abort SDK/GCS multipart streams).
++	phase2Ctx, cancelPhase2 := context.WithCancel(ctx)
++	defer cancelPhase2()
++
+ 	manifestPaths := make([]string, len(works))
+-	futures := make([]*conc.Future[string], len(works))
++	futures := make([]*conc.Future[manifestBuildResult], 0, len(works))
+ 	for i := range works {
+-		i, work := i, works[i]
+-		futures[i] = pool.Submit(func() (string, error) {
+-			// Honor ctx cancellation so workers bail out quickly once the
+-			// caller gives up instead of running createManifestForSegment
+-			// for every still-queued segment.
+-			if err := ctx.Err(); err != nil {
+-				return "", err
+-			}
+-			var manifestPath string
+-			var err error
+-			if t.hasFunctions() {
+-				manifestPath, err = t.createManifestWithFunctions(ctx, work.segmentID, work.fragments)
+-			} else {
+-				manifestPath, err = t.createManifestForSegment(ctx, work.segmentID, work.fragments)
++		if phase2Ctx.Err() != nil {
++			break
++		}
++		work := works[i]
++		futures = append(futures, pool.Submit(func() (manifestBuildResult, error) {
++			// Honor cancellation so workers bail out quickly once the
++			// caller gives up or a sibling segment fails terminally.
++			if err := phase2Ctx.Err(); err != nil {
++				return manifestBuildResult{}, err
+ 			}
++			segID, manifestPath, err := t.createSegmentManifestWithRetry(ctx, phase2Ctx, work.segmentID, work.fragments, allocFreshSegmentID)
+ 			if err != nil {
+-				return "", merr.Wrapf(err, "failed to create manifest for segment %d", work.segmentID)
++				cancelPhase2()
++				return manifestBuildResult{}, err
+ 			}
+-			return manifestPath, nil
+-		})
++			return manifestBuildResult{
+```
+
+**File**: `internal/datanode/external/task_update_test.go` (modified, +1024/-0)
+```diff
+@@ -27,6 +27,7 @@ import (
+ 	"sync"
+ 	"sync/atomic"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/apache/arrow/go/v17/arrow"
+ 	"github.com/apache/arrow/go/v17/arrow/array"
+@@ -47,6 +48,7 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/indexcgopb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
++	"github.com/milvus-io/milvus/pkg/v3/util/conc"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+@@ -5136,3 +5138,1025 @@ func (s *RefreshExternalCollectionTaskSuite) TestOrganizeSegmentsSamplesEverySeg
+ 	s.Require().NoError(err)
+ 	s.Equal(int32(2), sampleCalls.Load(), "segments with missing physical columns must each be sampled individually")
+ }
++
++func (s *RefreshExternalCollectionTaskSuite) TestIsRetryableSegmentManifestErr() {
++	canceledCtx, cancel := context.WithCancel(context.Background())
++	cancel()
++
++	rawNoSuchUploadErr := packed.NewNoSuchUploadErrorForTest("ERROR: AwsErrorNoSuchUpload")
++	s.True(packed.IsNoSuchUpload(rawNoSuchUploadErr))
++	s.ErrorIs(rawNoSuchUploadErr, packed.ErrLoonTransient)
++
++	noSuchUploadErr := merr.Wrap(rawNoSuchUploadErr, "close output writer")
++	service503Err := merr.Wrap(
++		merr.Wrapf(packed.ErrLoonTransient, "FFI operation failed (code=110): ERROR: StorageTransientService 503"),
++		"close output writer",
++	)
++	embeddingRateLimitErr := merr.Wrap(
++		merr.Wrap(merr.WrapErrServiceUnavailable("call service failed, 429"), "text embedding"),
++		"execute functions",
++	)
++	s.False(isRetryableSegmentManifestErr(context.Background(), nil))
++	s.False(isRetryableSegmentManifestErr(canceledCtx, noSuchUploadErr))
++	s.False(isRetryableSegmentManifestErr(context.Background(), context.Canceled))
++	s.False(isRetryableSegmentManifestErr(context.Background(), context.DeadlineExceeded))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(packed.ErrLoonPermanent, "access denied")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(packed.ErrLoonPermanent, "commit manifest")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrParameterInvalidMsg("bad field")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrServiceInternalMsg("internal bug")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), embeddingRateLimitErr))
++	s.False(isRetryableSegmentManifestErr(context.Background(), service503Err))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(packed.ErrLoonTransient, "commit manifest")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(merr.ErrIoTooManyRequests, "throttled")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(merr.ErrIoUnexpectEOF, "read interrupted")))
++	s.True(isRetryableSegmentManifestErr(context.Background(), noSuchUploadErr))
++	s.True(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(rawNoSuchUploadErr, "commit manifest")))
++}
++
++func (s *RefreshExternalCollectionTaskSuite) newFunctionRefreshTask(idBegin, idEnd int64) *RefreshExternalCollectionTask {
++	schema := &schemapb.CollectionSchema{
++		Version:      1,
++		ExternalSpec: `{"format":"parquet"}`,
++		Fields: []*schemapb.FieldSchema{
++			{FieldID: 100, Name: "text", DataType: schemapb.DataType_VarChar, ExternalField: "text_col"},
++			{FieldID: 101, Name: "sparse", DataType: schemapb.DataType_SparseFloatVector, IsFunctionOutput: true},
++		},
++		Functions: []*schemapb.FunctionSchema{
++			{Type: schemapb.FunctionType_BM25, InputFieldIds: []int64{100}, OutputFieldIds: []int64{101}},
++		},
++	}
++	req := &datapb.RefreshExternalCollectionTaskRequest{
++		TaskID:                 100,
++		CollectionID:           s.collectionID,
++		PartitionID:            2000,
++		ExternalSource:         "s3://bucket/data",
++		ExternalSpec:           `{"format":"parquet"}`,
++		Schema:                 schema,
++		StorageConfig:          &indexpb.StorageConfig{RootPath: "files", StorageType: "minio"},
++		PreAllocatedSegmentIds: &datapb.IDRange{Begin: idBegin, End: idEnd},
++		TargetRowsPerSegment:   1000,
++	}
++	task := s.newTask(context.Background(), req)
++	task.parsedSpec = &externalspec.ExternalSpec{Format: "parquet"}
++	task.columns = []string{"text_col"}
++	task.preallocatedIDRange = req.GetPreAllocatedSegmentIds()
++	task.nextAllocID = req.GetPreAllocatedSegmentIds().GetBegin()
++	task.segmentManifestRetrySleep = time.Millisecond
++	return task
++}
++
++func (s *RefreshExternalCollectionTaskSuite) TestBalanceFragmentsToSegments_RetriesFunctionSegmentWithFreshIDOnNoSuchUpload() {
++	const idBegin = int64(3000)
++	task := s.newFunctionRefreshTask(idBegin, idBegin+10)
++	fragments := []packed.Fragment{{FilePath: "s3://bucket/data/a.parquet", StartRow: 0, EndRow: 100, RowCount: 100}}
++
++	// Run through the real ExecuteFunctionsForSegment and streamBatches path,
++	// injecting AwsErrorNoSuchUpload onl
+```
+
+**File**: `internal/storagev2/packed/ffi_common.go` (modified, +36/-11)
+```diff
+@@ -48,6 +48,24 @@ var (
+ // for the StorageV3 manifest retry policy.
+ var ErrLoonCommitRetryable = errors.New("loon transaction commit retryable")
+ 
++var loonErrCodeAwsNoSuchUpload = int32(C.loon_errcode_aws_no_such_upload)
++
++type noSuchUploadError struct {
++	err error
++}
++
++func (e noSuchUploadError) Error() string { return e.err.Error() }
++func (e noSuchUploadError) Unwrap() error { return e.err }
++
++// IsNoSuchUpload reports whether err wraps an AwsErrorNoSuchUpload (code 101)
++// failure where the remote multipart upload ID is already gone (completed,
++// aborted, or expired), so rebuilding under a fresh path cannot multiply
++// unfinished multipart uploads.
++func IsNoSuchUpload(err error) bool {
++	var target noSuchUploadError
++	return errors.As(err, &target)
++}
++
+ // Property keys exported by milvus-storage/ffi_c.h.
+ var (
+ 	PropertyFSAddress             = C.GoString(C.loon_properties_fs_address)
+@@ -464,21 +482,28 @@ func HandleLoonFFIResult(ffiResult C.LoonFFIResult) error {
+ 		if errMsg != nil {
+ 			errStr = C.GoString(errMsg)
+ 		}
+-		// Classify by the err_code the FFI already carries instead of
+-		// flattening every failure to transient: the producer's own
+-		// loon_ffi_is_retryable_errcode decides, so a 404/access-denied/
+-		// corrupt-data failure stops retry loops instead of spinning them.
+-		code := int32(ffiResult.err_code)
+-		if C.loon_ffi_is_retryable_errcode(C.int(code)) != 0 {
+-			return merr.Wrapf(ErrLoonTransient,
+-				"FFI operation failed (code=%d): %s", code, errStr)
+-		}
+-		return merr.Wrapf(ErrLoonPermanent,
+-			"FFI operation failed (code=%d): %s", code, errStr)
++		return classifyLoonFFIError(int32(ffiResult.err_code), errStr)
+ 	}
+ 	return nil
+ }
+ 
++func classifyLoonFFIError(code int32, errStr string) error {
++	// Classify by the err_code the FFI already carries instead of
++	// flattening every failure to transient: the producer's own
++	// loon_ffi_is_retryable_errcode decides, so a 404/access-denied/
++	// corrupt-data failure stops retry loops instead of spinning them.
++	if C.loon_ffi_is_retryable_errcode(C.int(code)) != 0 {
++		err := merr.Wrapf(ErrLoonTransient,
++			"FFI operation failed (code=%d): %s", code, errStr)
++		if code == loonErrCodeAwsNoSuchUpload {
++			return noSuchUploadError{err: err}
++		}
++		return err
++	}
++	return merr.Wrapf(ErrLoonPermanent,
++		"FFI operation failed (code=%d): %s", code, errStr)
++}
++
+ type ManifestJSON = sharedstoragev2.ManifestJSON
+ 
+ func MarshalManifestPath(basePath string, version int64) string {
+```
+
+**File**: `internal/storagev2/packed/ffi_common_test.go` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package packed
++
++import (
++	"testing"
++
++	"github.com/cockroachdb/errors"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++)
++
++func TestClassifyLoonFFIError(t *testing.T) {
++	assert.Equal(t, int32(101), loonErrCodeAwsNoSuchUpload)
++	assert.False(t, IsNoSuchUpload(nil))
++
++	t.Run("code 101 aws no such upload matches both transient and IsNoSuchUpload", func(t *testing.T) {
++		err := classifyLoonFFIError(101, "AwsErrorNoSuchUpload")
++		require.Error(t, err)
++		assert.ErrorIs(t, err, ErrLoonTransient)
++		assert.True(t, IsNoSuchUpload(err))
++		assert.NotErrorIs(t, err, ErrLoonPermanent)
++		assert.True(t, errors.Is(err, ErrLoonTransient))
++		assert.False(t, errors.Is(err, ErrLoonPermanent))
++
++		wrapped := merr.Wrap(err, "close output writer")
++		assert.ErrorIs(t, wrapped, ErrLoonTransient)
++		assert.True(t, IsNoSuchUpload(wrapped))
++		assert.True(t, errors.Is(wrapped, ErrLoonTransient))
++
++		storageWrapped := merr.WrapErrStorage(err, "commit manifest")
++		assert.ErrorIs(t, storageWrapped, ErrLoonTransient)
++		assert.True(t, IsNoSuchUpload(storageWrapped))
++		assert.True(t, errors.Is(storageWrapped, ErrLoonTransient))
++	})
++
++	t.Run("code 110 transient service 503 matches transient without IsNoSuchUpload", func(t *testing.T) {
++		err := classifyLoonFFIError(110, "StorageTransientService: 503")
++		require.Error(t, err)
++		assert.ErrorIs(t, err, ErrLoonTransient)
++		assert.False(t, IsNoSuchUpload(err))
++		assert.NotErrorIs(t, err, ErrLoonPermanent)
++		assert.True(t, errors.Is(err, ErrLoonTransient))
++	})
++
++	t.Run("code 113 async canceled is not retryable under loon_ffi_is_retryable_errcode", func(t *testing.T) {
++		err := classifyLoonFFIError(113, "AsyncCanceled")
++		require.Error(t, err)
++		assert.ErrorIs(t, err, ErrLoonPermanent)
++		assert.NotErrorIs(t, err, ErrLoonTransient)
++		assert.False(t, IsNoSuchUpload(err))
++	})
++
++	t.Run("code 105 access denied maps to permanent", func(t *testing.T) {
++		err := classifyLoonFFIError(105, "AwsErrorAccessDenied")
++		require.Error(t, err)
++		assert.ErrorIs(t, err, ErrLoonPermanent)
++		assert.NotErrorIs(t, err, ErrLoonTransient)
++		assert.False(t, IsNoSuchUpload(err))
++	})
++}
+```
+
+**File**: `internal/storagev2/packed/ffi_common_testutil.go` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//go:build test
++
++package packed
++
++// NewNoSuchUploadErrorForTest constructs a classified AwsErrorNoSuchUpload
++// (code 101) error through classifyLoonFFIError so cross-package tests
++// exercise the real production error chain matching both IsNoSuchUpload and
++// ErrLoonTransient.
++func NewNoSuchUploadErrorForTest(errMsg string) error {
++	return classifyLoonFFIError(loonErrCodeAwsNoSuchUpload, errMsg)
++}
+```
+
+---
+
+### Incident Patch 3: `134176f3` (2026-12-24)
+**Commit Message**: fix: count FieldData nulls once and load older sorted index offset maps (#57315)
+
+issue: #57291
+
+## What this fixes
+
+### FieldData null counts
+
+`get_null_count()` disagreed with the validity bitmap on several fill
+paths:
+
+- The four-argument `FieldDataImpl::FillFieldData(data, valid_data,
+element_count, offset)` copied validity and never counted it.
+- The JSON and GEOMETRY Arrow fills assigned `null_count_ =
+array->null_count()`, so after more than one batch only the last batch's
+nulls were counted.
+- The constructor that takes ready-made data and validity buffers left
+the count at 0.
+
+Nullable scalar fills now count nulls in one place (`AppendValidity`),
+under `tell_mutex_`, so `get_null_count()` equals the unset validity
+bits over the filled rows. Non-nullable FieldData keeps no validity; its
+`get_null_count()` stays the number of nulls in the Arrow arrays it was
+filled from, summed over batches (JSON and GEOMETRY now sum too), which
+is what it reported before for the other types. Two related corrections:
+a nullable fill with `valid_data == nullptr` now writes the appended
+rows as valid (rows appended after an all-null default fill used to keep
+stale null bits in the shared valid
+
+**File**: `docs/design-docs/design_docs/20260209-scalar-index-unified-format.md` (modified, +4/-1)
+```diff
+@@ -424,7 +424,8 @@ Each index packs all O(1) metadata into a **single meta entry**, eliminating mul
+ Meta structure definitions:
+ 
+ ```cpp
+-// ScalarIndexSort:  {"index_length": N, "num_rows": N, "is_nested": bool}
++// ScalarIndexSort:  {"index_length": N, "num_rows": N, "is_nested": bool,
++//                    "idx_to_offsets_exact": true}  // optional
+ // BitmapIndex:      {"bitmap_index_length": N, "bitmap_index_num_rows": N}
+ // StringIndexSort:  {"version": V, "num_rows": N, "is_nested": bool}
+ // Tantivy:          {"file_names": [...], "has_null": bool}
+@@ -433,6 +434,8 @@ Meta structure definitions:
+ // Hybrid:           {"index_type": uint8}
+ ```
+ 
++`idx_to_offsets_exact` states that in `idx_to_offsets` every null row holds -1 and every valid row holds a position in `[0, index_length)`. The numeric builder writes it for maps with at most one value per row or element, and not for ARRAY rows, where a valid empty row holds -1. Older builders did not write it and could break either half, so the loader checks the map of a file without it when the map has a null row. Readers look keys up by name, so older readers ignore it.
++
+ ### 5.4 Inheritance Patterns
+ 
+ **InvertedIndexTantivy** provides `BuildTantivyMeta()` as a virtual hook. Subclasses extend by:
+```
+
+**File**: `internal/core/src/common/FieldData.cpp` (modified, +20/-14)
+```diff
+@@ -105,7 +105,6 @@ FieldData<ArrayValue>::FillFieldData(
      }
-     auto reserved_offset = PreInsert(num_rows);
-     auto pool = ThreadPools::GetMiddleLoadExecutor(op_ctx, infos.load_priority);
-+    const auto cancel_token =
-+        op_ctx ? op_ctx->cancellation_token : folly::CancellationToken{};
-     for (auto& [id, info] : infos.field_infos) {
-         auto field_id = FieldId(id);
-+        CheckCancellation(op_ctx,
-+                          id_,
-+                          field_id.get(),
-+                          "SegmentGrowingImpl::load_field_data_internal()");
  
-         // Skip fields that have been dropped from schema (except system fields)
-         if (!SystemProperty::Instance().IsSystem(field_id) &&
-@@ -2293,13 +2303,20 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
-                                                 insert_files,
-                                                 channel,
-                                                 infos.load_priority,
--                                                std::move(array_type)))
-+                                                std::move(array_type),
-+                                                cancel_token))
-                                .semi();
-+        auto drain_load =
-+            folly::makeGuard([&]() { storage::DrainFuture(load_future); });
+     if (this->nullable_) {
+-        this->null_count_ += array->null_count();
+         return Base::FillFieldData(values.data(),
+                                    array->null_bitmap_data(),
+                                    element_count,
+@@ -191,12 +190,8 @@ FieldDataImpl<Type, is_type_entire_row>::FillFieldData(
+         std::copy_n(source_data, count, target_data);
+     }
  
-         LOG_INFO("segment {} submits load field {} task to thread pool",
-                  this->get_segment_id(),
-                  field_id.get());
-         auto field_data = storage::CollectFieldDataChannel(channel);
-+        CheckCancellation(op_ctx,
-+                          id_,
-+                          field_id.get(),
-+                          "SegmentGrowingImpl::load_field_data_internal()");
-         load_field_data_common(
-             field_id, reserved_offset, field_data, primary_field_id, num_rows);
-         // Build geometry cache for GEOMETRY fields, matching both storage-v2
-@@ -2323,6 +2340,8 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+-    // Note: if 'nullable == true` and valid_data is nullptr
+-    // means null_count == 0, will fill it with 0xFF
+-    if (valid_data != nullptr) {
+-        bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_copy(
+-            valid_data, offset, valid_data_.data(), length_, element_count);
+-    }
++    // A null valid_data means every row is valid.
++    AppendValidity(valid_data, offset, element_count);
+ 
+     length_ += element_count;
+ }
+@@ -233,13 +228,24 @@ void
+ FieldDataImpl<Type, is_type_entire_row>::FillFieldData(
+     const std::shared_ptr<arrow::Array> array) {
+     AssertInfo(array != nullptr, "null arrow array");
+-    auto element_count = array->length();
+-    if (element_count == 0) {
++    if (array->length() == 0) {
+         return;
+     }
+-    if (!(nullable_ && IsVectorDataType(data_type_))) {
++    AppendArrowValues(array);
++    // Nullable data counted its nulls from the validity it stored.
++    // Non-nullable data stores none, so count the nulls of its input once
++    // the rows are in.
++    if (!nullable_) {
++        std::lock_guard lck(tell_mutex_);
+         null_count_ += array->null_count();
+     }
++}
++
++template <typename Type, bool is_type_entire_row>
++void
++FieldDataImpl<Type, is_type_entire_row>::AppendArrowValues(
++    const std::shared_ptr<arrow::Array>& array) {
++    auto element_count = array->length();
+     switch (data_type_) {
+         case DataType::BOOL: {
+             if (!(array->type()->id() == arrow::Type::type::BOOL)) {
+@@ -789,8 +795,9 @@ FieldDataVectorImpl<Type, is_type_entire_row>::FillNullableFieldData(
+     }
+ 
+     std::lock_guard lck(this->tell_mutex_);
++    const auto stored_rows = this->StoredVectorRowsLocked();
+     resize_field_data(this->length_ + total_element_count,
+-                      this->valid_count_ + valid_count);
++                      stored_rows + valid_count);
+ 
+     if (valid_data) {
+         bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_copy(
+@@ -806,17 +813,16 @@ FieldDataVectorImpl<Type, is_type_entire_row>::FillNullableFieldData(
+ 
+     // update logical to physical offset mapping
+     l2p_mapping_.build(this->valid_data_.data(),
+-                       this->valid_count_,
++                       stored_rows,
+                        this->length_,
+                        total_element_count,
+                        valid_count);
+ 
+     if (valid_count > 0) {
+         auto source_data = static_cast<const Type*>(field_data);
+-        auto target_data = this->data_.data() + this->valid_count_ * this->dim_;
++        auto target_data = this->data_.data() + stored_rows * this->dim_;
+         auto count = valid_count * this->dim_;
+         copy_rows(source_data, count, target_data);
+-        this->valid_count_ += valid_count;
+     }
+ 
+     this->null_count_ += total_element_count - valid_count;
+```
+
+**File**: `internal/core/src/common/FieldData.h` (modified, +9/-13)
+```diff
+@@ -333,6 +333,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
+         }
+     };
+ 
++    // Callers hold tell_mutex_.
+     void
+     resize_field_data(int64_t num_rows, int64_t valid_count) {
+         Assert(this->nullable_);
+@@ -341,7 +342,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
+             this->num_rows_ = num_rows;
+             this->valid_data_.resize((num_rows + 7) / 8, 0x00);
+         }
+-        if (valid_count > this->valid_count_) {
++        if (valid_count > this->StoredVectorRowsLocked()) {
+             this->data_.resize(valid_count * this->dim_);
          }
      }
+@@ -379,11 +380,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
  
-+    CheckCancellation(
-+        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
-     FillAbsentFieldsThrough(reserved_offset + num_rows);
-     CompleteGrowingRawRange(reserved_offset,
-                             reserved_offset + num_rows,
-@@ -2571,6 +2590,8 @@ SegmentGrowingImpl::load_field_data_common(
- void
- SegmentGrowingImpl::load_column_group_data_internal(
-     const LoadFieldDataInfo& infos, milvus::OpContext* op_ctx) {
-+    CheckCancellation(
-+        op_ctx, id_, "SegmentGrowingImpl::load_column_group_data_internal()");
-     auto schema = get_schema_snapshot();
-     AssertInfo(!LoadInfoHasTextField(infos, *schema),
-                "TEXT growing segment cannot be loaded from StorageV2 column "
-@@ -2589,6 +2610,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
-     std::unordered_set<FieldId> loaded_function_outputs;
-     for (auto& [id, info] : infos.field_infos) {
-         auto column_group_id = FieldId(id);
-+        CheckCancellation(
-+            op_ctx,
-+            id_,
-+            column_group_id.get(),
-+            "SegmentGrowingImpl::load_column_group_data_internal()");
-         auto insert_files = info.insert_files;
-         storage::SortByPath(insert_files);
-         auto fs = milvus::segcore::GetDefaultArrowFileSystem();
-@@ -2608,6 +2634,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
-         PreparedParquetFiles prepared_files;
-         prepared_files.reserve(insert_files.size());
-         for (const auto& file : insert_files) {
-+            CheckCancellation(
-+                op_ctx,
-+     
+     int64_t
+     DataSize() const override {
+-        auto dim = this->dim_;
+-        if (this->nullable_) {
+-            return sizeof(Type) * this->valid_count_ * dim;
+-        }
+-        return sizeof(Type) * this->length_ * dim;
++        return sizeof(Type) * get_valid_rows() * this->dim_;
+     }
+ 
+     int64_t
+@@ -396,10 +393,8 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
+ 
+     int64_t
+     get_valid_rows() const override {
+-        if (this->nullable_) {
+-            return this->valid_count_;
+-        }
+-        return this->get_num_rows();
++        std::shared_lock lck(this->tell_mutex_);
++        return this->StoredVectorRowsLocked();
+     }
+ };
+ 
+@@ -425,9 +420,10 @@ class FieldDataSparseVectorImpl
+ 
+     int64_t
+     DataSize() const override {
++        std::shared_lock lck(tell_mutex_);
++        const auto count = StoredVectorRowsLocked();
+         int64_t data_size = 0;
+-        size_t count = nullable_ ? valid_count_ : length_;
+-        for (size_t i = 0; i < count; ++i) {
++        for (int64_t i = 0; i < count; ++i) {
+             data_size += data_[i].data_byte_size();
+         }
+         return data_size;
+@@ -437,7 +433,7 @@ class FieldDataSparseVectorImpl
+     DataSize(ssize_t offset) const override {
+         AssertInfo(offset < get_num_rows(),
+                    "field data subscript out of range");
+-        size_t count = nullable_ ? valid_count_ : length_;
++        const auto count = get_valid_rows();
+         AssertInfo(
+             offset < count,
+             "subscript position don't has valid value offset={}, count={}",
 ```
 
-**File**: `internal/core/src/segcore/SegmentGrowingImpl.h` (modified, +3/-1)
+**File**: `internal/core/src/common/FieldDataCopyTest.cpp` (modified, +570/-0)
 ```diff
-@@ -930,6 +930,7 @@ class SegmentGrowingImpl : public SegmentGrowing {
-      * @param enable_async_load Use coroutine windows instead of HIGH-pool reads
-      * @param load_priority Resolved operation priority for async reads and admission
-      * @param load_executor Bound executor for async reads
-+     * @param op_ctx Optional operation context for cooperative cancellation
-      * @note Borrows the segment and arguments until the task completes.
-      * @return Map of field IDs to their corresponding field data vectors
-      */
-@@ -942,7 +943,8 @@ class SegmentGrowingImpl : public SegmentGrowing {
-         int64_t row_limit,
-         bool enable_async_load,
-         proto::common::LoadPriority load_priority,
--        folly::Executor::KeepAlive<> load_executor);
-+        folly::Executor::KeepAlive<> load_executor,
-+        milvus::OpContext* op_ctx = nullptr);
+@@ -16,6 +16,7 @@
+ 
+ #include <arrow/api.h>
+ #include <gtest/gtest.h>
++#include <algorithm>
+ #include <cstring>
+ #include <memory>
+ #include <optional>
+@@ -384,5 +385,574 @@ TEST(FieldDataOwnershipTest, VectorArraysKeepCompactedNullableLayout) {
+     }
+ }
+ 
++// The null count of nullable data must equal the unset validity bits over the
++// filled rows, and the valid-row count the rest, whichever producer filled the
++// rows. Non-nullable data filled from input without nulls passes too; with
++// nulls in its Arrow input it is checked by ExpectArrowNullsCounted.
++void
++ExpectNullCount(const FieldDataBase& field, int64_t nulls) {
++    int64_t unset = 0;
++    for (size_t row = 0; row < field.Length(); ++row) {
++        unset += field.is_valid(row) ? 0 : 1;
++    }
++    EXPECT_EQ(unset, nulls);
++    EXPECT_EQ(field.get_null_count(), nulls);
++    EXPECT_EQ(field.get_valid_rows(),
++              static_cast<int64_t>(field.Length()) - nulls);
++}
++
++// Non-nullable data keeps no validity, so every row reads as valid, while the
++// null count is the total of the nulls its Arrow input carried.
++void
++ExpectArrowNullsCounted(const FieldDataBase& field, int64_t nulls) {
++    ASSERT_FALSE(field.IsNullable());
++    for (size_t row = 0; row < field.Length(); ++row) {
++        EXPECT_TRUE(field.is_valid(row));
++    }
++    EXPECT_EQ(field.get_null_count(), nulls);
++    EXPECT_EQ(field.get_valid_rows(),
++              static_cast<int64_t>(field.Length()) - nulls);
++}
++
++// Pack `valid` LSB first, starting at bit `offset`. The bits before `offset`
++// are unset, so a reader that ignores the offset sees extra nulls.
++std::vector<uint8_t>
++PackValidity(const std::vector<bool>& valid, size_t offset) {
++    std::vector<uint8_t> bits((offset + valid.size() + 7) / 8, 0);
++    for (size_t i = 0; i < valid.size(); ++i) {
++        if (valid[i]) {
++            const auto bit = offset + i;
++            bits[bit / 8] |= static_cast<uint8_t>(1u << (bit % 8));
++        }
++    }
++    return bits;
++}
++
++int64_t
++CountNulls(const std::vector<bool>& valid) {
++    return std::count(valid.begin(), valid.end(), false);
++}
++
++// Fill batches through the four-argument overload: bitmaps that start at bit
++// offsets 0, 3 and 13, rows that start at unaligned field positions, and a
++// batch without a bitmap.
++template <typename T>
++void
++ExpectFourArgumentFillsCountNulls(DataType type, const T& value) {
++    for (int capacity : {0, 64}) {
++        SCOPED_TRACE(::testing::Message() << "type=" << static_cast<int>(type)
++                                          << " capacity=" << capacity);
++        FieldData<T> data(type, true, capacity);
++        // Subclasses hide the inherited overload; production calls it
++        // through the base class too.
++        FieldDataBase& field = data;
++        int64_t nulls = 0;
++        for (size_t offset : {0, 3, 13}) {
++            std::vector<bool> valid(11);
++            for (size_t i = 0; i < valid.size(); ++i) {
++                valid[i] = (i + offset) % 3 != 0;
++            }
++            const auto bits = PackValidity(valid, offset);
++            std::vector<T> values(valid.size(), value);
++            field.FillFieldData(
++                values.data(), bits.data(), valid.size(), offset);
++            nulls += CountNulls(valid);
++        }
++        std::vector<T> values(5, value);
++        field.FillFieldData(values.data(), nullptr, values.size(), 0);
++        ASSERT_EQ(field.Length(), 38);
++        ExpectNullCount(field, nulls);
++    }
++}
++
++TEST(FieldDataNullCountTest, FourArgumentFillCountsNullsAtAnyBitOffset) {
++    ExpectFourArgumentFillsCountNulls<int32_t>(DataType::INT32, 7);
++    ExpectFourArgumentFillsCountNulls<double>(DataType::DOUBLE, 1.5);
++    ExpectFourArgumentFillsCountNulls<std::string>(DataType::VARCHAR, "text");
++    ExpectFourArgumentFillsCountNulls<Array>(DataType::ARRAY, Array());
++}
++
++TEST(FieldDataNullCountTest, NumericArrowBatchesCountEachNullOnce) {
++    for (bool nullable : {false, true}) {
++        for (int capacity : {0, 64}) {
++            SCOPED_TRACE(::testing::Message() << "nullable=" << nullable
++                                              << " capacity=" << capacity);
++            FieldData<int64_t> numbers(DataType::INT64, nullable, capacity);
++            FieldData<bool> flags(DataType::BOOL, nullable, capacity);
++            int64_t nulls = 0;
++            for (int batch = 0; batch < 3; ++batch) {
++                arrow::Int64Builder number_builder;
++                arrow::BooleanBuilder flag_builder;
++                // A leading null that the slice drops.
++                ASSERT_TRUE(number_builder.AppendNull().ok());
++                ASSERT_TRUE(flag_builder.AppendNull().ok());
++                for (int row = 0; row < 9; ++row) {
++                    if (nullable && batch != 1 && row % 4 == batch) {
++                        ASSERT_TRUE(number_builder.AppendNull().ok());
++                        ASSERT_TRUE(flag_builder.AppendNull().ok());
++                        ++
+```
+
+**File**: `internal/core/src/common/FieldDataInterface.h` (modified, +86/-59)
+```diff
+@@ -31,6 +31,7 @@
+ #include "arrow/api.h"
+ #include "arrow/array/array_binary.h"
+ #include "arrow/chunked_array.h"
++#include "bitset/detail/element_wise.h"
+ #include "common/FieldMeta.h"
+ #include "common/Utils.h"
+ #include "common/VectorTrait.h"
+@@ -383,7 +384,17 @@ class FieldDataImpl : public FieldDataBase {
+         valid_data_ = std::move(valid_data);
+         Assert(data_.size() % dim == 0);
+         num_rows_ = data_.size() / dim;
++        AssertInfo(valid_data_.size() >= static_cast<size_t>(num_rows_ + 7) / 8,
++                   "valid_data holds {} bytes, {} rows need {}",
++                   valid_data_.size(),
++                   num_rows_,
++                   (num_rows_ + 7) / 8);
+         length_ = num_rows_;
++        null_count_ =
++            num_rows_ -
++            static_cast<int64_t>(
++                bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_count(
++                    valid_data_.data(), 0, num_rows_));
+     }
  
      void
-     InitializeStructElementOffsets();
-```
-
-**File**: `internal/core/src/segcore/SegmentGrowingStorageV2Test.cpp` (modified, +86/-0)
-```diff
-@@ -46,6 +46,8 @@
- #include "common/Types.h"
- #include "common/Utils.h"
- #include "common/protobuf_utils.h"
-+#include "common/OpContext.h"
-+#include "folly/CancellationToken.h"
- #include "folly/ScopeGuard.h"
- #include "gtest/gtest.h"
- #include "knowhere/comp/index_param.h"
-@@ -606,3 +608,87 @@ TEST_F(TestGrowingStorageV2, TestAllDataTypes) {
-     EXPECT_EQ(std::vector<float>(values.begin(), values.end()),
-               expected_vectors);
- }
-+
-+TEST_F(TestGrowingStorageV2, LoadPreCancelledSkipsStorageV1AndV2) {
-+    auto schema = std::make_shared<Schema>();
-+    auto pk = schema->AddDebugField("pk", DataType::INT64);
-+    auto vec = schema->AddDebugField(
-+        "vec", DataType::VECTOR_FLOAT, 4, knowhere::metric::L2);
-+    schema->set_primary_field_id(pk);
-+
-+    folly::CancellationSource cancel_source;
-+    cancel_source.requestCancellation();
-+    milvus::OpContext op_ctx(cancel_source.getToken());
-+    milvus::tracer::TraceContext trace_ctx;
-+
-+    // StorageV2 via SegmentGrowingImpl::Load with non-existent binlogs:
-+    // cancellation must abort before opening any Parquet file or reserving rows.
-+    {
-+        auto segment = CreateGrowingSegment(schema, empty_index_meta, 101);
-+        milvus::proto::segcore::SegmentLoadInfo load_info;
-+        load_info.set_collectionid(1);
-+        load_info.set_partitionid(2);
-+        load_info.set_segmentid(101);
-+        load_info.set_storageversion(STORAGE_V2);
-+        load_info.set_num_of_rows(10);
-+        auto* field_binlog = load_info.add_binlog_paths();
-+        field_binlog->set_fieldid(0);
-+        auto* binlog = field_binlog->add_binlogs();
-+        binlog->set_entries_num(10);
-+        binlog->set_log_path(path_ + "/nonexistent_v2.parquet");
-+        segment->SetLoadInfo(load_info);
-+
-+        try {
-+            segment->Load(trace_ctx, &op_ctx);
-+            FAIL() << "expected ErrorCode::FollyCancel for StorageV2";
-+        } catch (const SegcoreError& e) {
-+            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
-+        }
-+        EXPECT_EQ(segment->get_row_count(), 0);
-+    }
-+
-+    // StorageV1 via SegmentGrowingImpl::LoadFieldData with non-existent binlogs:
-+    // cancellation must abort before PreInsert or touching remote chunk manager.
-+    {
-+        auto segment_growing =
-+            CreateGrowingSegment(schema, empty_index_meta, 102);
-+        auto* segment =
-+            dynamic_cast<SegmentGrowingImpl*>(segment_growing.get());
-+        ASSERT_NE(segment, nullptr);
-+
-+        LoadFieldDataInfo load_info;
-+        load_info.storage_version = 0;
-+        load_info.field_infos = {
-+            {RowFieldID.get(),
-+             FieldBinlogInfo{RowFieldID.get(),
-+                             10,
-+                             {10},
-+                             {80},
-+                             false,
-+                             "",
-+                             {"/nonexistent_rowid"}}},
-+            {TimestampFieldID.get(),
-+             FieldBinlogInfo{TimestampFieldID.get(),
-+                             10,
-+                             {10},
-+                             {80},
-+                             false,
-+                             "",
-+                             {"/nonexistent_ts"}}},
-+            {pk.get(),
-+             FieldBinlogInfo{
-+                 pk.get(), 10, {10}, {80}, false, "", {"/nonexistent_pk"}}},
-+            {vec.get(),
-+             FieldBinlogInfo{
-+                 vec.get(), 10, {10}, {160}, false, "", {"/nonexistent_vec"}}},
-+        };
-+
-+        try {
-+            segment->LoadFieldData(load_info, &op_ctx);
-+            FAIL() << "expected ErrorCode::FollyCancel for StorageV1";
-+        } catch (const SegcoreError& e) {
-+            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
-+        }
-+        EXPECT_EQ(segment->get_row_count(), 0);
-+    }
-+}
-```
-
-**File**: `internal/core/src/segcore/SegmentGrowingTest.cpp` (modified, +133/-0)
-```diff
-@@ -804,6 +804,139 @@ TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestRejectsMissingDataFile) {
-     std::filesystem::remove_all(base_path);
- }
- 
-+TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestPreCancelled) {
-+    auto schema = std::make_shared<Schema>();
-+    AddStorageV3SystemFields(schema);
-+    auto pk = schema->AddDebugField("pk", DataType::INT64);
-+    schema->set_primary_field_id(pk);
-+
-+    auto base_path = (std::filesystem::path(TestLocalPath) /
-+                      (GetParam() ? "growing_recovery_precancelled_async"
-+                                  : "growing_recovery_precancelled_sync"))
-+                         .string();
-+    std::filesystem::remove_all(base_path);
-+    auto cleanup =
-+        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
-+    milvus::test::V3SegmentTestData test_data(
-+        schema, 1, 2, 1, TestLocalPath, base_path);
-+
-+    milvus::proto::segcore::SegmentLoadInfo load_info;
-+    load_info.set_collectionid(1);
-+    load_info.set_partitionid(2);
-+    load_info.set_segmentid(5);
-+    load_info.set_storageversion(STORAGE_V3);
-+    load_info.set_num_of_rows(test_data.TotalRows());
-+    load_info.set_manifest_path(test_data.ManifestPathJson());
-+    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
-+
-+    auto segment =
-+        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
-+    segment->SetLoadInfo(load_info);
-+
-+    folly::CancellationSource cancel_source;
-+    cancel_source.requestCancellation();
-+    milvus::OpContext op_ctx(cancel_source.getToken());
-+    milvus::tracer::TraceContext trace_ctx;
-+    try {
-+        segment->Load(trace_ctx, &op_ctx);
-+        FAIL() << "expected ErrorCode::FollyCancel";
-+    } catch (const SegcoreError& error) {
-+        EXPECT_EQ(error.get_error_code(), ErrorCode::FollyCancel);
-+    }
-+    EXPECT_EQ(segment->get_row_count(), 0);
-+}
-+
-+TEST_P(GrowingManifestLoadTest,
-+       LoadStorageV3ManifestCancelledWhileWaitingForAdmission) {
-+    auto schema = std::make_shared<Schema>();
-+    AddStorageV3SystemFields(schema);
-+    auto pk = schema->AddDebugField("pk", DataType::INT64);
-+    constexpr int64_t dim = 4;
-+    auto vec = schema->AddDebugField(
-+        "vec", DataType::VECTOR_FLOAT, dim, knowhere::metric::L2);
-+    schema->set_primary_field_id(pk);
-+
-+    auto base_path = (std::filesystem::path(TestLocalPath) /
-+                      (GetParam() ? "growing_recovery_admission_cancel_async"
-+                                  : "growing_recovery_admission_cancel_sync"))
-+                         .string();
-+    std::filesystem::remove_all(base_path);
-+    auto cleanup =
-+        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
-+    milvus::test::V3SegmentTestData test_data(schema,
-+                                              2,
-+                                              3,
-+                                              1,
-+                                              TestLocalPath,
-+                                              base_path,
-+                                              "",
-+                                              /*file_per_batch=*/true);
-+
-+    milvus::proto::segcore::SegmentLoadInfo load_info;
-+    load_info.set_collectionid(1);
-+    load_info.set_partitionid(2);
-+    load_info.set_segmentid(6);
-+    load_info.set_storageversion(STORAGE_V3);
-+    load_info.set_priority(proto::common::LoadPriority::LOW);
-+    load_info.set_num_of_rows(test_data.TotalRows());
-+    load_info.set_manifest_path(test_data.ManifestPathJson());
-+    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
-+
-+    auto segment =
-+        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
-+    segment->SetLoadInfo(load_info);
-+
-+    // Occupy the only admission slot so LoadColumnGroup blocks inside
-+    // ReadCellsAsync (async mode) or admission.AcquireAsync (sync mode).
-+    auto& admission = storage::LoadAdmissionController::GetInstance();
-+    admission.SetCapacitySlots(1);
-+    auto lease = folly::coro::blockingWait(
-+        admission.AcquireAsync({0, 1}, storage::LoadSchedulingPriority::High));
-+
-+    folly::CancellationSource cancel_source;
-+    milvus::OpContext op_ctx(cancel_source.getToken());
-+    milvus::tracer::TraceContext trace_ctx;
-+    auto load = std::async(std::launch::async,
-+                           [&] { segment->Load(trace_ctx, &op_ctx); });
-+    // Declared after load so stack unwinding on any early ASSERT_* failure
-+    // cancels and releases the admission slot before ~std::future waits.
-+    auto cleanup_load = folly::makeGuard([&] {
-+        cancel_source.requestCancellation();
-+        lease.Release();
-+    });
-+
-+    const auto deadline =
-+        std::chrono::steady_clock::now() + std::chrono::seconds(10);
-+    double pending = 0;
-+    do {
-+        admission.UpdateMetrics();
-+        pending = milvus::monitor::internal_load_admission_pending_requests_low
-+                      .Value() +
-+      
-```
-
-**File**: `internal/core/src/segcore/Utils.cpp` (modified, +12/-2)
-```diff
-@@ -1393,18 +1393,28 @@ void
- LoadFieldDatasFromRemote(const std::vector<std::string>& remote_files,
-                          FieldDataChannelPtr channel,
-                          milvus::proto::common::LoadPriority priority,
--                         std::optional<proto::schema::TypeSchema> array_type) {
-+                         std::optional<proto::schema::TypeSchema> array_type,
-+                         folly::CancellationToken cancel_token) {
-     try {
-+        if (cancel_token.isCancellationRequested()) {
-+            ThrowInfo(ErrorCode::FollyCancel,
-+                      "LoadFieldDatasFromRemote cancelled");
-+        }
-         auto rcm = storage::RemoteChunkManagerSingleton::GetInstance()
-                        .GetRemoteChunkManager();
-         auto codec_futures =
-             storage::GetObjectData(rcm.get(),
-                                    remote_files,
-                                    milvus::PriorityForLoad(priority),
-                                    true,
--                                   std::move(array_type));
-+                                   std::move(array_type),
-+                                   cancel_token);
-         storage::ProcessFuturesInOrder(
-             codec_futures, [&](std::unique_ptr<storage::DataCodec> codec) {
-+                if (cancel_token.isCancellationRequested()) {
-+                    ThrowInfo(ErrorCode::FollyCancel,
-+                              "LoadFieldDatasFromRemote cancelled");
-+                }
-                 channel->push(codec->GetFieldData());
-             });
-         channel->close();
-```
-
-**File**: `internal/core/src/segcore/Utils.h` (modified, +4/-1)
-```diff
-@@ -18,6 +18,8 @@
- #include <string>
- #include <vector>
- 
-+#include <folly/CancellationToken.h>
-+
- #include "common/FieldData.h"
- #include "common/QueryResult.h"
- #include "common/type_c.h"
-@@ -181,7 +183,8 @@ LoadFieldDatasFromRemote(
-     const std::vector<std::string>& remote_files,
-     FieldDataChannelPtr channel,
-     milvus::proto::common::LoadPriority priority,
--    std::optional<proto::schema::TypeSchema> array_type = std::nullopt);
-+    std::optional<proto::schema::TypeSchema> array_type = std::nullopt,
-+    folly::CancellationToken cancel_token = {});
- /**
-  * Returns an index pointing to the first element in the range [first, last) such that `value < element` is true
-  * (i.e. that is strictly greater than value), or last if no such element is found.
-```
-
-**File**: `internal/core/src/segcore/UtilsTest.cpp` (modified, +23/-0)
-```diff
-@@ -33,6 +33,7 @@
- #include "gtest/gtest.h"
- #include "knowhere/comp/index_param.h"
- #include "pb/schema.pb.h"
-+#include "storage/Util.h"
- #include "query/Utils.h"
- #include "segcore/AckResponder.h"
- #include "segcore/ConcurrentVector.h"
-@@ -762,3 +763,25 @@ TEST(UtilSegcore, CheckCancellationCancelAfterCheck) {
-     EXPECT_THROW(CheckCancellation(&op_ctx, 123, "TestOperation"),
-                  SegcoreError);
- }
-+
-+TEST(UtilSegcore, LoadFieldDatasFromRemotePreCancelled) {
-+    using namespace milvus;
-+    using namespace milvus::segcore;
-+
-+    folly::CancellationSource source;
-+    source.requestCancellation();
-+    auto channel = std::make_shared<FieldDataChannel>();
-+
-+    LoadFieldDatasFromRemote({"/nonexistent_remote_file"},
-+                             channel,
-+                             proto::common::LoadPriority::HIGH,
-+                             std::nullopt,
-+                             source.getToken());
-+
-+    try {
-+        (void)storage::CollectFieldDataChannel(channel);
-+        FAIL() << "expected ErrorCode::FollyCancel";
-+    } catch (const SegcoreError& e) {
-+        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `4fd29777` (2026-12-19)
-**Commit Message**: fix: isolate vector deserialization from local file I/O and size workers by CPU (#57126)
-
-issue: #51245
-
-## What changed
-
-A streaming Knowhere `Deserialize` can wait on remote reads while
-occupying a local file worker. With the dedicated pool disabled, the
-same call can occupy an ASYNC_LOAD worker. This change keeps vector
-engine work separate from file staging.
-
-- Run synchronous Knowhere calls on MIDDLE for on-demand vector loads,
-background warmup and reloads. During foreground warmup, use the
-executor driven by the waiting caller, which may already be a MIDDLE
-worker. Synchronous transport keeps the caller path.
-- Keep asynchronous read orchestration on ASYNC_LOAD and blocking local
-file operations such as directory creation and staging on the local file
-executor.
-- Group QueryNode disk writer settings under
-`queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one
-worker per effective CPU core. All nine settings are internal (`Export:
-false`). Both shipped YAML templates omit the group. Explicit YAML
-overrides and live updates remain supported.
-- Serialize configuration reads and native updates to prevent delayed
-callbacks from applying stale snapshots. Reapply 
-
-**File**: `configs/milvus.yaml` (modified, +0/-17)
-```diff
-@@ -1470,23 +1470,6 @@ common:
-   # Valid values: [auto, avx512, avx2, avx, sse4_2]
-   # This configuration is only used by querynode and indexnode, it selects CPU instruction set for Searching and Index-building.
-   simdType: auto
--  # This parameter controls the write mode of the local disk, which is used to write temporary data downloaded from remote storage.
--  # Currently, only QueryNode uses 'common.diskWrite*' parameters. Support for other components will be added in the future.
--  # The options include 'direct' and 'buffered'. The default value is 'buffered'.
--  diskWriteMode: buffered
--  # Disk write buffer size in KB, used for both 'direct' and 'buffered' modes, default is 64KB.
--  # Current valid range is [4, 65536]. If the value is not aligned to 4KB, it will be rounded up to the nearest multiple of 4KB.
--  diskWriteBufferSizeKb: 64
--  diskWriteRateLimiter:
--    refillPeriodUs: 100000 # refill period in microseconds if disk rate limiter is enabled, default is 100000us (100ms)
--    avgKBps: 262144 # average kilobytes per second if disk rate limiter is enabled, default is 262144KB/s (256MB/s)
--    maxBurstKBps: 524288 # max burst kilobytes per second if disk rate limiter is enabled, default is 524288KB/s (512MB/s)
--    # amplification ratio for high priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled.
--    # The ratio is the multiplication factor of the configured bandwidth.
--    # For example, if the rate limit is 100KB/s, and the high priority ratio is 2, then the high priority tasks will be limited to 200KB/s.
--    highPriorityRatio: -1
--    middlePriorityRatio: -1 # amplification ratio for middle priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
--    lowPriorityRatio: -1 # amplification ratio for low priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
-   security:
-     authorizationEnabled: false
-     # Whether the metrics port (default 9091) requires root HTTP Basic authentication
-```
-
-**File**: `docs/design-docs/async-load-sequence-ordering.md` (modified, +1/-1)
-```diff
-@@ -81,7 +81,7 @@ outcomes for `urgent`, `high` and `low`.
- ## MIDDLE and LocalFileIOPool executors
- 
- `ThreadPools::GetExecutor(MIDDLE)` and `LocalFileIOPool` (when
--`common.diskWriteNumThreads > 0`) use the same grouped priority/sequence queue
-+`queryNode.segcore.load.localFileIO.threadPoolSizeRatio > 0`) use the same grouped priority/sequence queue
- with independent registries, heaps and `32:8:1` weighted rounds, while
- retaining their existing thread factories, metrics and resize/drain lifecycles.
- Sealed segment field, column-group, index and JSON-stats submissions to
-```
-
-**File**: `docs/design-docs/design_docs/20260811-async-storage-v3-field-data-loading.md` (modified, +39/-11)
-```diff
-@@ -658,7 +658,7 @@ hop after the remote future completes.
- ### Mmap-backed fields
- 
- Mmap finalization creates local files and performs blocking write syscalls.
--`common.diskWriteNumThreads` defaults to Milvus's effective CPU count when unset.
-+`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` defaults to one worker per effective CPU core.
- When the effective value is positive, the translator asks
- `LocalFileIOPool` for a keep-alive token only after the remote read succeeds and
- then schedules the complete finalization task there.
-@@ -678,10 +678,9 @@ file pool limits concurrency only for tasks submitted to it; synchronous callers
- outside the pool have no additional global write-concurrency limit. The existing
- disk write rate limiter and load priority remain in effect.
- 
--If `common.diskWriteNumThreads` is explicitly `0`, no dedicated local-file
-+If `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` is explicitly `0`, no dedicated local-file
- executor exists and mmap finalization falls back to the async load executor.
--Positive overrides are preserved. The shipped YAML leaves this key unset so
--default async loads isolate blocking local writes without a separate override.
-+Positive ratios are multiplied by the effective CPU count and rounded up. The native pool allows more workers than CPU cores and caps the result at 1024 to limit accidental thread creation. Invalid or overflowing values use the default ratio of 1.
- 
- ## Cancellation and Failure Propagation
- 
-@@ -773,11 +772,40 @@ remote record batches are not considered consumed until the final
- | `queryNode.segcore.load.fieldData.readWindowSizeBytes` | `16777216` (16 MiB) | watched dynamically; non-positive values fall back to 16 MiB | target loaded bytes per contiguous read window |
- | `queryNode.segcore.load.admission.transientBudgetBytes` | unset: `2 GiB` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted transient bytes across load paths |
- | `queryNode.segcore.load.admission.slots` | unset: `20 × CPUNUM` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted, unfinished load windows, batches, index stream slices, and async metadata preparation operations |
--| `common.diskWriteNumThreads` | `CPUNUM` when unset | applied through disk-writer configuration | local mmap-finalization executor and write concurrency limit; explicit `0` disables both |
-+| `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` | `1` | watched dynamically | dedicated local I/O workers per CPU core. Explicit `0` uses the async load executor |
-+
-+All keys in this table and the entire `queryNode.segcore.load.localFileIO`
-+group are internal. They are omitted from the shipped YAML and can be set
-+explicitly in custom configuration.
-+
-+Use the suffixes below under `queryNode.segcore.load.localFileIO` in custom
-+YAML or dynamic configuration. For example, set
-+`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` to `0.5` for three
-+workers on six effective cores.
-+
-+| Legacy key | New suffix | Default |
-+|---|---|---|
-+| `common.diskWriteNumThreads` (ignored) | `threadPoolSizeRatio` | `1` worker per effective core |
-+| `common.diskWriteMode` | `writeMode` | `buffered` |
-+| `common.diskWriteBufferSizeKb` | `writeBufferSizeKb` | `64` KiB |
-+| `common.diskWriteRateLimiter.refillPeriodUs` | `rateLimiter.refillPeriodUs` | `100000` µs |
-+| `common.diskWriteRateLimiter.avgKBps` | `rateLimiter.avgKBps` | `262144` KiB/s |
-+| `common.diskWriteRateLimiter.maxBurstKBps` | `rateLimiter.maxBurstKBps` | `524288` KiB/s |
-+| `common.diskWriteRateLimiter.highPriorityRatio` | `rateLimiter.highPriorityRatio` | `-1` (disabled) |
-+| `common.diskWriteRateLimiter.middlePriorityRatio` | `rateLimiter.middlePriorityRatio` | `-1` (disabled) |
-+| `common.diskWriteRateLimiter.lowPriorityRatio` | `rateLimiter.lowPriorityRatio` | `-1` (disabled) |
-+
-+To preserve an old worker count, divide it by the effective CPU count and
-+set the ratio explicitly. Use zero to keep the dedicated pool disabled.
-+The other eight legacy keys still apply when the new value is missing or
-+equals its default. Remove the old keys when migrating.
-+
-+`writeBufferSizeKb` applies to each new sequential writer in both buffered
-+and direct modes. Values are clamped to 4–65536 KiB and rounded up to a
-+multiple of 4 KiB. Older buffered deployments could ignore an override.
-+Check existing overrides before upgrading because larger buffers increase
-+memory use per concurrent writer.
- 
--All six `queryNode.segcore.load` parameters and `common.diskWriteNumThreads`
--have `Export: false` and are absent from `milvus.yaml`. They remain available
--for explicit internal configuration.
- The previous `queryNode.segcore.storageV2` loading keys and `common` admission
- keys are removed without aliases; existing overrides must use the keys above.
- Async reads are enabled by default for supported loaders. Without explicit
-@@ -837,9 +865
-```
-
-**File**: `internal/core/src/index/LegacyIndexLoadTest.cpp` (modified, +70/-3)
-```diff
-@@ -16,6 +16,9 @@
- 
- #include "storage/AsyncLoadExecutor.h"
- #include "index/test_utils/IndexCacheTestUtils.h"
-+#include "index/test_utils/TestArtifactIO.h"
-+#include "index/vector/VectorLoadExecution.h"
-+#include "folly/system/ThreadName.h"
- 
- #include <gtest/gtest.h>
- #include <array>
-@@ -647,9 +650,12 @@ TEST_F(LegacyIndexLoadTest, SyncMaterializationUsesDirectIO) {
-     storage::V1RemoteSource source(context_, paths, {});
-     source.SetLoadContext(proto::common::LoadPriority::LOW, {});
-     const auto old_mode = storage::FileWriter::GetMode();
--    auto restore =
--        folly::makeGuard([&] { storage::FileWriter::SetMode(old_mode); });
--    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
-+    auto restore = folly::makeGuard([&] {
-+        storage::FileWriter::Configure(old_mode,
-+                                       storage::FileWriter::GetBufferSize());
-+    });
-+    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
-+                                   storage::FileWriter::GetBufferSize());
-     auto read = [](const std::string& path) {
-         std::ifstream input(path, std::ios::binary);
-         return std::vector<uint8_t>(std::istreambuf_iterator<char>(input), {});
-@@ -1706,6 +1712,67 @@ TEST_F(LegacyIndexLoadTest, MidReadCancellationDrainsThenRetriesSameSlot) {
+@@ -552,17 +563,76 @@ class FieldDataImpl : public FieldDataBase {
      }
- }
  
-+TEST(VectorLoadExecutionTest, SkipOperationCancelledWhileQueued) {
-+    struct CancelOnDispatch : folly::Executor {
-+        folly::CancellationSource source;
-+
-+        void
-+        add(folly::Func task) override {
-+            source.requestCancellation();
-+            task();
+  protected:
++    // Writes the validity of rows [length_, length_ + element_count), read
++    // from bits [offset, offset + element_count) of `valid_data`, and counts
++    // their nulls. A null `valid_data` marks every row valid. Callers hold
++    // tell_mutex_, have sized valid_data_, and advance length_ afterwards.
++    void
++    AppendValidity(const uint8_t* valid_data,
++                   ssize_t offset,
++                   ssize_t element_count) {
++        AssertInfo(nullable_, "validity is only kept for nullable field data");
++        using Policy = bitset::detail::ElementWiseBitsetPolicy<uint8_t>;
++        if (valid_data == nullptr) {
++            Policy::op_fill(valid_data_.data(), length_, element_count, true);
++            return;
 +        }
-+    } executor;
-+    bool called = false;
-+    auto task = RunVectorEngineTask(&executor, [&] { called = true; });
-+    EXPECT_THROW(folly::coro::blockingWait(folly::coro::co_withCancellation(
-+                     executor.source.getToken(), std::move(task))),
-+                 SegcoreError);
-+    EXPECT_FALSE(called);
-+}
++        Policy::op_copy(
++            valid_data, offset, valid_data_.data(), length_, element_count);
++        null_count_ +=
++            element_count - static_cast<int64_t>(Policy::op_count(
++                                valid_data_.data(), length_, element_count));
++    }
 +
-+TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
-+    TestArtifactData data;
-+    for (bool warmup : {true, false}) {
-+        auto cache = TestIndexCacheConfig();
-+        if (!warmup) {
-+            cache.meta.cache_warmup_policy =
-+                CacheWarmupPolicy::CacheWarmupPolicy_Disable;
-+        }
-+        const auto caller = std::this_thread::get_id();
-+        std::thread::id worker;
-+        std::string name;
-+        auto load = [&](storage::FileSource&,
-+                        const storage::LoadOptions&,
-+                        bool async,
-+                        folly::Executor* executor)
-+            -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
-+            EXPECT_TRUE(async);
-+            auto deserialize = [&] {
-+                worker = std::this_thread::get_id();
-+                name = folly::getCurrentThreadName().value_or("");
-+                throw std::runtime_error("deserialize failed");
-+            };
-+            co_await RunVectorEngineTask(executor, deserialize);
-+            co_return nullptr;
-+        };
-+        auto attempt = [&] {
-+            auto slot = CreateVectorSlot(
-+                {std::make_shared<TestArtifactSource>(data), true},
-+                {},
-+                cache,
-+                nullptr,
-+                load);
-+            slot->PinAllCells(nullptr).get();
-+        };
-+        EXPECT_THROW(attempt(), std::runtime_error);
-+        if (warmup) {
-+            EXPECT_EQ(worker, caller);
++    // Records the nulls of `array`, whose rows are appended at [length_,
++    // length_ + array.length()): nullable data stores its validity, and
++    // non-nullable data only counts them. Callers hold tell_mutex_, have
++    // sized the field, and advance length_ afterwards.
++    void
++    AppendArrowValidity(const arrow::Array& array) {
++        if (nullable_) {
++            AppendValidity(
++                array.null_bitmap_data(), array.offset(), array.length());
 +        } else {
-+            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
++            null_count_ += array.null_count();
 +        }
 +    }
++
++    // Rows that vector field data holds in data_: nullable vector data
++    // stores only its valid rows, non-nullable vector data stores every row.
++    // For nullable data this is also where the next valid row is written.
++    // Callers hold tell_mutex_, shared or exclusive.
++    int64_t
++    StoredVectorRowsLocked() const {
++        return nullable_ ? static_cast<int64_t>(length_) - null_count_
++                         : static_cast<int64_t>(length_);
++    }
++
+     FixedVector<Type> data_{};
+     FixedVector<uint8_t> valid_data_{};
+     // number of elements data_ can hold
+     int64_t num_rows_;
+-    size_t valid_count_{0};
+     mutable std::shared_mutex num_rows_mutex_;
++    // Guarded by tell_mutex_. Nullable data: the unset validity bits in [0,
++    // length_); scalar fills add to it only in AppendValidity, and vector
++    // fills in the same step as they advance length_. Nullable vector data
++    // stores only its valid rows, so length_ - null_count_ is their count
++    // and the offset in data_ of the next one (StoredVectorRowsLocked).
++    // Non-nullable data keeps no validity: the sum of null_count() over the
++    // Arrow arrays it was filled from, the only trace of nulls in input that
++    // cannot hold them (the FM index build rejects such input). Fills from
++    // raw pointers add nothing.
+     int64_t null_count_{0};
+     // number of actual elements in data_
+     size_t length_{};
+     mutable std::shared_mutex tell_mutex_;
+     const ssize_t dim_;
++
++ private:
++    // Appends the rows of a non-empty `array`. Nullable branches pass its
++    // validity to the 4-argument FillFieldData.
++    void
++    AppendArrowValues(const std::shared_ptr<arrow::Array>& array);
+ };
+ 
+ class FieldDataStringImpl : public FieldDataImpl<std::string, true> {
+@@ -634,25 +704,14 @@ class FieldDataStringImpl : public FieldDataImpl<std::string, true> {
+         }
+ 
+         std::lock_guard lck(tell_mutex_);
+-        null_count_ += array->null_count();
+         if (length_ + n > get_num_rows()) {
+             resize_field_data(length_ + n);
+         }
+ 
+         for (int64_t i = 0; i < n; ++i) {
+             data_[length_ + i] = std::string(array->GetView(i));
+         }
+-        if (IsNullable()) {
+-            auto valid_data = array->null_bitmap_data();
+-            if (valid_data != nullptr) {
+-
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifact.cpp` (modified, +8/-2)
+```diff
+@@ -257,12 +257,14 @@ SortedIndexArtifact<T>::SortedIndexArtifact(std::vector<IndexStructure<T>> data,
+                                             TargetBitmap valid_bitset,
+                                             std::vector<int32_t> idx_to_offsets,
+                                             size_t total_num_rows,
+-                                            bool nested)
++                                            bool nested,
++                                            bool exact_offsets)
+     : data_(std::move(data)),
+       valid_bitset_(std::move(valid_bitset)),
+       idx_to_offsets_(std::move(idx_to_offsets)),
+       total_num_rows_(total_num_rows),
+-      nested_(nested) {
++      nested_(nested),
++      exact_offsets_(exact_offsets) {
+     static_assert(std::is_trivially_copyable_v<IndexStructure<T>>);
+ }
+ 
+@@ -392,6 +394,10 @@ SortedIndexArtifact<T>::SerializeImpl(Output& sink) const {
+                      nlohmann::json(total_num_rows_));
+         sink.PutMeta(std::string(sort_format::kNested),
+                      nlohmann::json(nested_));
++        if (exact_offsets_) {
++            sink.PutMeta(std::string(sort_format::kIdxToOffsetsExact),
++                         nlohmann::json(true));
++        }
+         sink.WriteEntry(
+             std::string(sort_format::kIndexData), data_.data(), data_bytes);
+         sink.WriteEntry(std::string(sort_format::kIdxToOffsets),
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifact.h` (modified, +6/-1)
+```diff
+@@ -57,11 +57,15 @@ class SortedArtifact : public storage::Artifact {
+ template <typename T>
+ class SortedIndexArtifact final : public SortedArtifact {
+  public:
++    // `exact_offsets`: `idx_to_offsets` holds -1 for every invalid coordinate
++    // and a position in [0, data.size()) for every valid one. The single-cell
++    // V3 layout then records sort_format::kIdxToOffsetsExact.
+     SortedIndexArtifact(std::vector<IndexStructure<T>> data,
+                         TargetBitmap valid_bitset,
+                         std::vector<int32_t> idx_to_offsets,
+                         size_t total_num_rows,
+-                        bool nested);
++                        bool nested,
++                        bool exact_offsets);
+ 
+     ~SortedIndexArtifact() override;
+ 
+@@ -85,6 +89,7 @@ class SortedIndexArtifact final : public SortedArtifact {
+     std::vector<int32_t> idx_to_offsets_;
+     size_t total_num_rows_{0};
+     bool nested_{false};
++    bool exact_offsets_{false};
+ };
+ 
+ class SortedStringIndexArtifact final : public SortedArtifact {
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp` (modified, +91/-0)
+```diff
+@@ -1213,6 +1213,97 @@ TEST(SortedIndexArtifactTest, V3NumericPublishesCompleteAuxiliaryState) {
+         persisted.entries.contains(std::string(sort_format::kValidBitset)));
+ }
+ 
++// Whether `persisted` carries the exact-map marker of the single-cell layout.
++bool
++MarkedExact(const TestArtifactData& persisted) {
++    const auto it =
++        persisted.metadata.find(std::string(sort_format::kIdxToOffsetsExact));
++    return it != persisted.metadata.end() && it->second == true;
 +}
 +
- TEST_F(LegacyIndexLoadTest, VectorHeapAndMmapPreserveNullableAndAllNullRows) {
-     for (bool all_null : {false, true}) {
-         for (bool mmap : {false, true}) {
-```
-
-**File**: `internal/core/src/index/PackedIndexLoadTest.cpp` (modified, +12/-6)
-```diff
-@@ -222,9 +222,12 @@ TEST(ScalarIndexV3LoadTest, TypedStorageCleanupPrecedesFailedPlanCleanup) {
- 
- TEST(ScalarIndexV3AsyncTest, HeapAndMmapPreserveValuesAndNulls) {
-     const auto previous_mode = storage::FileWriter::GetMode();
--    auto restore_mode =
--        folly::makeGuard([&] { storage::FileWriter::SetMode(previous_mode); });
--    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
-+    auto restore_mode = folly::makeGuard([&] {
-+        storage::FileWriter::Configure(previous_mode,
-+                                       storage::FileWriter::GetBufferSize());
-+    });
-+    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
-+                                   storage::FileWriter::GetBufferSize());
-     milvus::OpContext context;
-     context.runtime_load_priority = 1;
-     for (bool use_async : {false, true}) {
-@@ -748,9 +751,12 @@ TEST(ScalarIndexV3AsyncTest, CancelledPayloadDrainsAndPreparedLoaderRetries) {
- TEST(ScalarIndexV3LoadTest,
-      BitmapCreateDefersTargetsAndCreatesIndependentReaders) {
-     const auto old_mode = storage::FileWriter::GetMode();
--    auto restore_mode = folly::makeGuard(
--        [old_mode] { storage::FileWriter::SetMode(old_mode); });
--    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
-+    auto restore_mode = folly::makeGuard([old_mode] {
-+        storage::FileWriter::Configure(old_mode,
-+                                       storage::FileWriter::GetBufferSize());
-+    });
-+    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
-+                                   storage::FileWriter::GetBufferSize());
-     const auto& backend =
-         ScalarReaderBackends().Get<std::string_view>("BitmapVarchar");
-     std::vector<std::string> values;
-```
-
-**File**: `internal/core/src/index/vector/README.md` (modified, +7/-0)
-```diff
-@@ -41,6 +41,13 @@ operator schedules prefetch concurrently with filtering; merely creating a Reade
- the engine. The temporary prefetch Reader releases its pin at destruction, after which residency
- follows the cache policy.
- 
-+With async reads, `RunLegacyLoad` schedules the load on ASYNC_LOAD. The vector loaders
-+send blocking file staging to LocalFileIOPool. Knowhere deserialization can synchronously
-+read remote streams, so background warmup and on-demand loads run engine calls on MIDDLE.
-+Foreground warmup uses the executor driven by the waiting caller, which can itself be
-+a MIDDLE worker. Later reloads use MIDDLE. A native call occupies its worker until it
-+returns, including time spent waiting for remote data.
-+
- A native lazy-loading backend manages its own data cache. Persisted loads with cache configuration
- use a non-evictable engine slot for loading admission and resident resource accounting; the slot
- does not evict the backend or its internal cache. Sparse vectors and VECTOR_ARRAY use the same
-```
-
-**File**: `internal/core/src/index/vector/VectorDiskFamilyTest.cpp` (modified, +8/-3)
-```diff
-@@ -546,7 +546,8 @@ template <typename T>
- void
- RunOrdinaryDiskSearch(bool mmap,
-                       bool resident = false,
--                      bool defer_load = false) {
-+                      bool defer_load = false,
-+                      bool use_async_load = false) {
-     auto files = storage::LocalDirectory::CreateOwned(
-         "/tmp", "vector_disk_family_XXXXXX", "vector disk family test");
-     const auto raw_path = files->Path() + "/raw";
-@@ -558,7 +559,8 @@ RunOrdinaryDiskSearch(bool mmap,
-               opened,
-               {.mmap = mmap,
-                .tensor = resident ? values.data() : nullptr,
--               .defer_load = defer_load});
-+               .defer_load = defer_load,
-+               .use_async_load = use_async_load});
-     ASSERT_NE(opened.base, nullptr);
-     const auto* reader = dynamic_cast<const IVectorReader*>(opened.base.get());
-     ASSERT_NE(reader, nullptr);
-@@ -942,7 +944,10 @@ TEST(VectorDiskCacheTest, NativeLazyEngineUsesAdmissionAndResidentAccounting) {
- }
- 
- TEST(VectorDiskFamilyTest, CachedFloatBuildLoadSearchAndRawCapability) {
--    RunOrdinaryDiskSearch<float>(false, false, true);
-+    for (bool async : {false, true}) {
-+        SCOPED_TRACE(async);
-+        RunOrdinaryDiskSearch<float>(false, false, true, async);
-+    }
- }
- 
- TEST(VectorDiskFamilyTest, FloatBuildLoadSearchAndRawCapability) {
-```
-
-**File**: `internal/core/src/index/vector/VectorDiskLoader.cpp` (modified, +30/-65)
-```diff
-@@ -17,9 +17,7 @@
- #include "common/OpContext.h"
- #include "storage/LocalFileIOPool.h"
- #include "index/vector/VectorDiskLoader.h"
--#include "index/LegacyIndexLoad.h"
--#include "index/SingleCellIndexStorageTranslator.h"
--#include "cachinglayer/Manager.h"
-+#include "index/vector/VectorLoadExecution.h"
- #include "knowhere/index/index_factory.h"
- #include "index/vector/VectorLoadUtils.h"
- 
-@@ -334,6 +332,7 @@ MakeEngine(const RuntimeParams& params,
- // deserialize one reader.
- folly::coro::Task<std::unique_ptr<KnowhereEngine>>
- OpenEngine(bool use_async,
-+           folly::Executor* executor,
-            storage::FileSource& source,
-            const RuntimeParams& params,
-            const DiskOpenOptions& open_options,
-@@ -347,7 +346,7 @@ OpenEngine(bool use_async,
-     std::optional<KnowhereEngine> owned_engine;
-     bool stream_backend = false;
-     {
--        auto local_io = [&] {
-+        auto engine_task = [&] {
-             local_handle = source.OpenDiskEngineFiles(
-                 storage::DiskEngineFileMode::LocalFiles, plan.engine_names);
-             selected_handle = local_handle;
-@@ -367,11 +366,7 @@ OpenEngine(bool use_async,
-                 selected_handle = stream_handle;
-             }
-         };
--        if (use_async) {
--            co_await storage::RunLocalFileIOAsync(local_io, priority);
--        } else {
--            local_io();
--        }
-+        co_await RunVectorEngineTask(executor, engine_task);
-     }
-     auto& engine = *owned_engine;
-     const auto prefix = selected_handle->LocalPrefix();
-@@ -383,26 +378,24 @@ OpenEngine(bool use_async,
-             use_async, source, plan, params, prefix, validity_bytes);
-     }
- 
-+    auto import_validity =
-+        [&](const knowhere::LoadOptions& options) -> folly::coro::Task<void> {
-+        if (options.validity.has_value()) {
-+            auto engine_task = [&] {
-+                const auto status = engine.native_index.ImportValidity(
-+                    *options.validity, options.mmap);
-+                if (status != knowhere::Status::success) {
-+                    ThrowDeserializeError(status);
-+                }
-+            };
-+            co_await RunVectorEngineTask(executor, engine_task);
-+        }
++// The builder marks a single-cell numeric map exact where each coordinate
++// holds at most one value: rows of a scalar field or of a JSON path, and
++// elements of a nested field. Each null coordinate of such a map holds -1 and
++// each valid one a position in [0, index_length). String maps, the blocked
++// layout and the V1/V2 layout, which persists no map, are not marked; for
++// ARRAY rows see SortedIndexLegacyOffsetsTest.ArrayMapIsNotChecked.
++TEST(SortedIndexArtifactTest, ExactOffsetsMarkerCoversOneValueMaps) {
++    const auto numbers = [] {
++        ScalarTestData<int64_t> data({30, 10, 20, 10, 40});
++        data.validity.reset(1);
++        data.validity.reset(4);
++        return data;
 +    };
-     if (plan.state == ArtifactState::EmptyEmbeddingList) {
-         auto empty = co_await DecodeEmptyEmbeddingList(use_async, source);
-         engine.SetDim(empty.dim);
-         engine.SetEmptyEmbListOffsets(std::move(empty.offsets));
--        if (input.validity.has_value()) {
--            {
--                auto local_io = [&] {
--                    const auto status = engine.native_index.ImportValidity(
--                        *input.validity, input.mmap);
--                    if (status != knowhere::Status::success) {
--                        ThrowDeserializeError(status);
--                    }
--                };
--                if (use_async && params.id_map_mmap.Any()) {
--                    co_await storage::RunLocalFileIOAsync(local_io, priority);
--                } else {
--                    local_io();
--                }
--            }
--        }
-+        co_await import_validity(input);
-         ValidateLoadedDimension(params,
-                                 engine.Dim(),
-                                 DimensionSource::PersistedArtifact,
-@@ -414,22 +407,7 @@ OpenEngine(bool use_async,
-                       "dim");
-         }
-         engine.SetDim(*params.runtime_dim);
--        if (input.validity.has_value()) {
--            {
--                auto local_io = [&] {
--                    const auto status = engine.native_index.ImportValidity(
--                        *input.validity, input.mmap);
--                    if (status != knowhere::Status::success) {
--                        ThrowDeserializeError(status);
--                    }
--                };
--                if (use_async && params.id_map_mmap.Any()) {
--                    co_await storage::RunLocalFileIOAsync(local_io, priority);
--                } else {
--                    local_io();
--                }
--            }
--        }
-+        co_await import_validity(input);
-         ValidateLoadedDimension(params,
-                                 engine.Dim(),
-                                 DimensionSource::RuntimeMetadata,
-@@ -486,18 +464,14 @@ OpenEngine(bool use_async,
-                 needs_external_validity =
-                     requirements.value().needs_external_validity;
-             };
--            if (use_async) {
--                co_await storage::RunLocalFileIOAsync(inspect, priority);
--            } else {
--                inspect();
--            }
-+            co_await RunVectorEngineTask(executor, inspect);
-             if (needs_external_validity) {
-                 input = co_await ReadValidity(
-                     use_async, source, plan, params, prefix, validity_bytes);
-             }
-         }
-         {
--            auto local_io = [&] {
-+            auto engine_task = [&] {
-                 const auto status = engi
-```
-
----
-
-### Incident Patch 3: `6f8ad495` (2026-12-20)
-**Commit Message**: test: add growing segment reload regression tests for absent text match and geometry fields (#57045)
-
-## Summary
-
-Add deterministic segcore regression unit tests on `master` for growing
-segment reload after schema evolution (related to #56915).
-
-On `master`, PR #53585 restructured growing indexes
-(`FillAbsentFieldsThrough` ->
-`CompleteGrowingRawRange(require_index_flush=true)` ->
-`PublishGrowingIndexesThroughRawReady` -> `FeedGrowingIndexRange` ->
-`growing_indexes_.FlushAll()`) so all three storage reload paths
-(StorageV1/V2/V3) and online `Reopen` already backfill text match
-indexes and `GEOMETRY` R-Tree indexes properly. This PR adds regression
-unit test coverage in `internal/core/unittest/test_schema_reopen.cpp` to
-prevent regressions on `master`, complementing the bugfix backports to
-`3.0` and `2.6`.
-
-### Tests Added (`internal/core/unittest/test_schema_reopen.cpp`)
-- `LoadGrowingBackfillsTextIndexWithDefaultValue`: verifies an absent
-nullable `VARCHAR` field with `default_value` and `enable_match=true`
-immediately matches all historical rows on growing reload and stays
-aligned for post-reload inserts.
-- `LoadGrowingBackfillsTextIndexNullableWithoutDefault`: verifies an
-absent 
-
-**File**: `internal/core/unittest/test_schema_reopen.cpp` (modified, +880/-0)
-```diff
-@@ -10,16 +10,25 @@
- // or implied. See the License for the specific language governing permissions and limitations under the License
- 
- #include <gtest/gtest.h>
-+#include <map>
- #include <memory>
- #include <numeric>
-+#include <optional>
-+#include <string>
- #include <vector>
- 
-+#include "common/Geometry.h"
-+#include "common/IndexMeta.h"
- #include "common/Schema.h"
- #include "common/Utils.h"
-+#include "index/Meta.h"
- #include "index/contracts/query/INullReader.h"
-+#include "index/contracts/query/ISpatialReader.h"
- #include "index/contracts/query/ITextMatchReader.h"
-+#include "knowhere/comp/index_param.h"
- #include "segcore/SegmentGrowingImpl.h"
- #include "test_utils/DataGen.h"
-+#include "test_utils/SegcoreConfigUtils.h"
- #include "test_utils/storage_test_utils.h"
- 
- using namespace milvus;
-@@ -307,3 +316,874 @@ TEST_F(SchemaReopenTest, ReopenBuildsTextIndexesForMultipleNewFields) {
-     ASSERT_NE(default_null_reader, nullptr);
-     EXPECT_EQ(default_null_reader->IsNotNull().count(), static_cast<size_t>(N));
- }
++    const auto& backend = ScalarReaderBackends().Get<int64_t>("SortedInt64");
++    const auto validity = numbers().validity.clone();
++    const auto single = SerializeV3(*BuildSorted(backend, numbers()));
++    EXPECT_TRUE(MarkedExact(single));
++    const auto& bytes =
++        single.entries.at(std::string(sort_format::kIdxToOffsets));
++    std::vector<int32_t> offsets(bytes.size() / sizeof(int32_t));
++    std::memcpy(offsets.data(), bytes.data(), offsets.size() * sizeof(int32_t));
++    const auto length =
++        single.metadata.at(std::string(sort_format::kIndexLength))
++            .get<int64_t>();
++    ASSERT_EQ(offsets.size(), validity.size());
++    for (size_t row = 0; row < offsets.size(); ++row) {
++        if (validity[row]) {
++            EXPECT_GE(offsets[row], 0) << row;
++            EXPECT_LT(offsets[row], length) << row;
++        } else {
++            EXPECT_EQ(offsets[row], -1) << row;
++        }
++    }
 +
-+namespace {
++    ScalarTestData<double> json_values({2.5, 0.5, 1.5});
++    json_values.validity.reset(0);
++    EXPECT_TRUE(MarkedExact(SerializeV3(*BuildSorted(
++        ScalarReaderBackends().Get<double>("JsonProjectedSortedDouble"),
++        std::move(json_values)))));
 +
-+constexpr int64_t kTextCommitAfterTestMs = 60 * 60 * 1000;
++    const auto& nested =
++        ScalarReaderBackends().Get<int64_t>("SortedInt64Nested");
++    auto nested_params = nested.BuildParams();
++    nested_params["nullable"] = true;
++    nested_params[ELEMENT_NULLABLE] = true;
++    ScalarTestData<int64_t> elements({10, 0, 20});
++    elements.domain = Domain::Element;
++    elements.validity_present = true;
++    elements.validity.reset(1);
++    const ScalarTestInput<int64_t> element_input(elements);
++    auto builder =
++        BuilderRegistry<ScalarBuildInput<int64_t>>::Instance().Create(
++            families::kSort, nested_params);
++    ASSERT_NE(builder, nullptr);
++    const auto nested_persisted =
++        SerializeV3(*std::move(*builder).Build(element_input.View()));
++    EXPECT_EQ(nested_persisted.metadata.at(std::string(sort_format::kNested)),
++              true);
++    EXPECT_TRUE(MarkedExact(nested_persisted));
 +
-+SegmentGrowingPtr
-+CreateGrowingSegmentWithTextCommitInterval(
-+    SchemaPtr schema,
-+    int64_t commit_interval_ms,
-+    IndexMetaPtr index_meta = milvus::empty_index_meta,
-+    int64_t segment_id = 1) {
-+    ScopedSegcoreConfigRestore restore;
-+    SegcoreConfig::default_config().set_growing_text_commit_interval_ms(
-+        commit_interval_ms);
-+    return CreateGrowingSegment(
-+        std::move(schema), std::move(index_meta), segment_id);
++    ScalarTestData<std::string_view> strings({"b", "a", "c"});
++    strings.validity.reset(1);
++    const auto string_persisted = SerializeV3(*BuildSorted(
++        ScalarReaderBackends().Get<std::string_view>("SortedVarchar"),
++        std::move(strings)));
++    EXPECT_TRUE(string_persisted.entries.contains(
++        std::string(sort_format::kIdxToOffsets)));
++    EXPECT_FALSE(MarkedExact(string_persisted));
++
++    const auto blocked =
++        BuildRows(numbers(), 7, backend.LoadParams({.row_count = 5}));
++    EXPECT_TRUE(
++        blocked.metadata.contains(std::string(sort_format::kBlockVersion)));
++    EXPECT_FALSE(MarkedExact(blocked));
++
++    const auto legacy = SerializeV1V2(*BuildSorted(backend, numbers()));
++    EXPECT_FALSE(
++        legacy.entries.contains(std::string(sort_format::kIdxToOffsets)));
++    EXPECT_FALSE(
++        legacy.entries.contains(std::string(sort_format::kIdxToOffsetsExact)));
++    EXPECT_FALSE(MarkedExact(legacy));
 +}
 +
-+void
-+AppendStringFieldData(InsertRecordProto* insert_record,
-+                      FieldId field_id,
-+                      const std::string& field_name,
-+                      DataType data_type,
-+                      const std::vector<std::string>& values,
-+                      const std::vector<bool>& valid_data) {
-+    auto* fd = insert_record->add_fields_data();
-+    fd->set_field_id(field_id.get());
-+    fd->set_field_name(field_name);
-+    fd->set_type(static_cast<proto::schema::DataType>(data_type));
-+    auto* scalars = fd->mutable_scalars();
-+    auto* strings = scalars->mutable_string_data();
-+    for (const auto& val : values) {
-+        strings->add_data(val);
-+    }
-+    for (bool v : valid_data) {
-+        scalars->add_valid_data(v);
-+    }
-+}
-+
-+void
-+AppendGeometryFieldData(InsertRecordProto* insert_record,
-+                        FieldId field_id,
-+                        const std::string& field_name,
-+                        const std::vector<std::string>& wkb_values,
-+                        const std::vector<bool>& valid_data) {
-+    auto* fd = insert_record->add_fields_data();
-+    fd->set_field_id(field_id.get());
-+    fd->set_field_name(field_name);
-+    fd->set_type(proto::schema::DataType::Geometry);
-+    auto* scalars = fd->mutable_scalars();
-+    auto* geoms = scalars->mutable_geometry_data();
-+    for (const auto& wkb : wkb_values) {
-+        geoms->add_data(wkb);
-+    }
-+    for (bool v : valid_data) {
-+        scalars->add_valid_data(v);
-+    }
-+}
-+
-+}  // namespace
-+
-+// #56915: Growing segment reload from binlogs written before AddField adds a
-+// nullable enable_match VARCHAR with default_value must backfill the growing
-+// text index for historical rows (and publish them immediately via FlushAll)
-+// and preserve doc-offset alignment for subsequent inserts.
-+TEST_F(SchemaReopenTest, LoadGrowingBackfillsTextIndexWithDefaultValue) {
-+    auto schema_v2 = std::make_shared<Schema>();
-+    schema_v2->AddDebugField(
-+        "vec", DataType::VECTOR_FLOAT, 128, knowhere::metric::L2);
-+    auto pk_fid = schema_v2->AddDebugField("pk", DataType::INT64);
-+    std::map<std::string, std::string> analyzer_params;
-+    DefaultValueType default_value;
-+    default_value.set_string_data("sample default text");
-+    auto text_fid =
-+        schema_v2->AddDebugVarcharField(FieldName("text_content"),
-+                                        DataType::VARCHAR,
-+                                        /*max_length=*/65535,
-+                                        /*nullable=*/true,
-+                                        /*enable_match=*/true,
-+                                        /*enable_analyzer=*/true,
-+                                        analyzer_params,
-+                                        std::make_optional(default_value));
-+    schema_v2->set_primary_field_id(pk_fid);
-+    schema_v2->set_schema_version(2);
-+
-+    auto segment =
-+        CreateGrowingSegmentWithTextCommitInterval(schema_v2, /*interval=*/0);
-+    auto* seg_impl = dynamic_cast<SegmentGrowingImpl*>(segment.get());
-+    ASSERT_NE(seg_impl, nullptr);
-+
-+    constexpr int64_t N = 20;
-+    auto dataset = DataGen(schema_v1_, N, /*seed=*/21);
-+    LoadGeneratedDataIntoSegment(dataset, seg_impl);
-+    ASSERT_EQ(segment->get_row_count(), N);
-+
-+    milvus::OpContext op_ctx;
-+    auto pw = seg_impl->PinGrowingIndex(&op_ctx, text_fid);
-+    ASSERT_TRUE(static_cast<bool>(pw));
-+    EXP
+ TEST(SortedIndexArtifactTest, MissingRequiredEntryIsRejected) {
+     const auto& backend =
+         ScalarReaderBackends().Get<int64_t>("SortedInt64NonNull");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57126** (2026-12-19): fix: isolate vector deserialization from local file I/O and size workers by CPU (@sparknack)
-- **PR #57120** (closed): fix: list clients again when they resume after the info TTL (@AyusK4)
-- **PR #57111** (closed): fix: read zilliz model client config case-insensitively and make its timeouts configurable (@xiaofan-luan)
-- **PR #57107** (2026-12-18): fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (@xiaofan-luan)
-- **PR #57104** (2026-12-18): enhance: [cp3.0] replace shared CGO Future cancellation monitoring with context callbacks (@sijie-ni-0214)
-- **PR #57101** (2026-12-18): enhance: use merr.Combine in import v3 failedHandler and gate CMEK import test stages (@xaxys)
+- **PR #57472** (2026-12-24): fix: Wake the WAL balancer when allowRebalance changes (@sijie-ni-0214)
+- **PR #57464** (closed): enhance: page and batch legacy Sort stats task cleanup (@Shanmukh-l33t)
+- **PR #57458** (2026-12-24): fix: count reused TEXT LOB references per Mix output segment (@XuanYang-cn)
+- **PR #57456** (2026-12-24): test: stabilize Go tests for write timestamps, snapshot exports, config and log rotation (@sijie-ni-0214)
+- **PR #57453** (2026-12-24): fix: [poc_2.6.17] retry transient storage errors on delta log read and insert log size lookup in binlog import (@czs007)
+- **PR #57441** (2026-12-24): fix: [3.0] wrap pre-registration broadcaster shutdown error as retriable (@weiliu1031)
 
 ---
 
@@ -2786,62 +3166,68 @@ absent
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. propagate op_ctx cancellation in growing segment load
+## X. remove per-value virtual calls from STL_SORT string index reads
 
 **RULE**:
-When implementing operations in `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abd4c4d2`: propagate op_ctx cancellation in growing segment load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d5cd0ce`: remove per-value virtual calls from STL_SORT string index reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-#include <functional>
-#include <unordered_set>
-#include <folly/CancellationToken.h>
-#include "common/OpContext.h"
-    std::function<void()> on_data_read;
-            if (counts_->on_data_read) {
-                counts_->on_data_read();
-            }
-        : CountedFileSystem(std::move(data),
-                            std::vector<std::string>{std::move(key)}) {
+#include <map>
+#include "index/contracts/query/IPatternMatchReader.h"
+// Offsets of the sections of a packed string payload whose offsets do not
+// wrap.
+struct PackedStringSections {
+    size_t string_offsets{0};
+    size_t string_data{0};
+    size_t posting_offsets{0};
+    size_t posting_data{0};
+    size_t payload_end{0};
+};
+
+uint32_t
+ReadPayloadU32(const std::vector<uint8_t>& payload, size_t offset) {
+    uint32_t value = 0;
+    EXPECT_LE(offset + sizeof(value), payload.size());
+    if (offset + sizeof(value) <= payload.size()) {
+        std::memcpy(&value, payload.data() + offset, sizeof(value));
     }
-    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
-                      std::vector<std::string> keys)
-          keys_(keys.begin(), keys.end()) {
-        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
-    std::unordered_set<std::string> keys_;
-TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
-    folly::CancellationSource cancel_source;
-    cancel_source.requestCancellation();
-    milvus::OpContext op_ctx(cancel_source.getToken());
+    return value;
+}
 
-    const int opens_before = fs_->counts->opens.load();
-    const int data_reads_before = fs_->counts->data_reads.load();
-    auto channel = std::make_shared<ArrowReaderChannel>(2);
+void
+WritePayloadU32(std::vector<uint8_t>& payload, size_t offset, uint32_t value) {
+    ASSERT_LE(offset + sizeof(value), payload.size());
+    std::memcpy(payload.data() + offset, &value, sizeof(value));
+}
 
-    try {
-        LoadWithStrategy({kKey},
-                         channel,
-                         1024,
-                         std::make_unique<ParallelDegree
+PackedStringSections
+LocatePackedStrings(const std::vector<uint8_t>& payload) {
+    PackedStringSections sections;
+    const auto unique = ReadPayloadU32(payload, 0);
+    EXPECT_GT(unique, 0);
+    if (unique == 0) {
+        return sections;
+    }
+    sections.string_offsets = sizeof(uint32_t);
+    sections.string_data = sections.string_offsets + unique *
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          key_(std::move(key)) {
-        if (counts->fail_opens || path != key_) {
-    std::string key_;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abd4c4d2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d5cd0ce` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

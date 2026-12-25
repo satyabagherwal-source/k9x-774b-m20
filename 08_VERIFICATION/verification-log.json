@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-OMYF",
-    "timestamp": "2026-12-23T02:32:05.943Z",
-    "repository": "max-sixty/worktrunk",
-    "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "e639ff01f4e7d28020bfff3a0796247837b38eb8e21102870ded5f462ece691d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-OYU8",
-    "timestamp": "2026-12-23T02:32:21.344Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "9ff64d6c87dd615e0a6b8f7ef2e3b730438a66502ecace1b711995195daafd94",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-61RX",
-    "timestamp": "2026-12-23T02:45:38.301Z",
-    "repository": "MiniMaxAI/MiniMax-H3-Image",
-    "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
-    "contentHash": "0066872742a3d43b0057670f3d89d7cdfea19d0cd1b26f0fa74a80b461888c8e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-641E",
     "timestamp": "2026-12-23T02:45:41.234Z",
     "repository": "ducaale/xh",
@@ -7490,6 +7445,51 @@
     "repository": "zenbu-labs/terminal-browser",
     "learningId": "learn-github-zenbu-labs-terminal-browser",
     "contentHash": "fc2c6f1d9d380c5149d06282b0a75629ee0309845929917acd8cdd7ab616890c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-I8Z6",
+    "timestamp": "2026-12-25T01:06:29.490Z",
+    "repository": "facebook/sam3",
+    "learningId": "learn-huggingface-facebook-sam3",
+    "contentHash": "b0757c7556a8ca964ce25a89b09c2ec59a6c7272f7e2a26fafd690784f8429cc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-IETC",
+    "timestamp": "2026-12-25T01:06:37.056Z",
+    "repository": "msasikanth/twine",
+    "learningId": "learn-github-msasikanth-twine",
+    "contentHash": "824092cdc9dca9be37c801c995f3f9a9a670558a0be9e14d1058552dce658d01",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-IKWE",
+    "timestamp": "2026-12-25T01:06:44.942Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "49d5d325f1a918b50780415b6847023471a6b22818cb56ecf31f7ec8ebcbb47e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T00:51:06.992Z",
+  "last_updated": "2026-12-25T01:06:44.961Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1909,14 +1909,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam3",
-      "content_hash": "b8891a35b713dbc23d3bff5420d4d6fae772d55c3888a87d7cd5d9725b32a48c",
-      "verified_at": "2026-12-20T02:20:11.831Z",
+      "content_hash": "b0757c7556a8ca964ce25a89b09c2ec59a6c7272f7e2a26fafd690784f8429cc",
+      "verified_at": "2026-12-25T01:06:29.509Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T02:20:11.831Z"
+      "last_updated": "2026-12-25T01:06:29.509Z"
     },
     "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF": {
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "0e77d4c891d3ebc326601c7999bb52a777e31b0b57bf2837fa21f54690c7b5c1",
-      "verified_at": "2026-12-23T17:09:17.498Z",
+      "content_hash": "49d5d325f1a918b50780415b6847023471a6b22818cb56ecf31f7ec8ebcbb47e",
+      "verified_at": "2026-12-25T01:06:44.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:09:17.498Z"
+      "last_updated": "2026-12-25T01:06:44.960Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -11526,14 +11526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-msasikanth-twine",
-      "content_hash": "f610020764022efe303f78a07fa12dcb2c635605776a8819843637eff1ba4bfa",
-      "verified_at": "2026-12-21T04:45:27.053Z",
+      "content_hash": "824092cdc9dca9be37c801c995f3f9a9a670558a0be9e14d1058552dce658d01",
+      "verified_at": "2026-12-25T01:06:37.075Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T04:45:27.053Z"
+      "last_updated": "2026-12-25T01:06:37.075Z"
     },
     "facebook/folly": {
       "repository": "facebook/folly",

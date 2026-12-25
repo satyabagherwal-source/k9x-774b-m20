@@ -21713,3 +21713,6 @@
 | `CYCLE-20261225-XQ5T` | `2026-12-25T00:50:31.985Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`cd6a7581...`) |
 | `CYCLE-20261225-YAD8` | `2026-12-25T00:50:58.172Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15834` | Yes (`3a48ea26...`) |
 | `CYCLE-20261225-YH5T` | `2026-12-25T00:51:06.977Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15835` | Yes (`fc2c6f1d...`) |
+| `CYCLE-20261225-I8Z6` | `2026-12-25T01:06:29.490Z` | `facebook/sam3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md` | Yes (`b0757c75...`) |
+| `CYCLE-20261225-IETC` | `2026-12-25T01:06:37.056Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15836` | Yes (`824092cd...`) |
+| `CYCLE-20261225-IKWE` | `2026-12-25T01:06:44.942Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15837` | Yes (`49d5d325...`) |

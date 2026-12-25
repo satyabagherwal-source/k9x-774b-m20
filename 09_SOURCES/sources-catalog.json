@@ -625,8 +625,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam3",
     "sourceVersion": "hf-facebook-sam3",
     "license": "Open-Source",
-    "contentHash": "b8891a35b713dbc23d3bff5420d4d6fae772d55c3888a87d7cd5d9725b32a48c",
-    "lastHarvestedAt": "2026-12-20T02:20:11.810Z",
+    "contentHash": "b0757c7556a8ca964ce25a89b09c2ec59a6c7272f7e2a26fafd690784f8429cc",
+    "lastHarvestedAt": "2026-12-25T01:06:29.496Z",
     "learningId": "learn-huggingface-facebook-sam3"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "29bef916",
+    "sourceVersion": "6f883e0c",
     "license": "Apache-2.0",
-    "contentHash": "0e77d4c891d3ebc326601c7999bb52a777e31b0b57bf2837fa21f54690c7b5c1",
-    "lastHarvestedAt": "2026-12-23T17:09:17.489Z",
+    "contentHash": "49d5d325f1a918b50780415b6847023471a6b22818cb56ecf31f7ec8ebcbb47e",
+    "lastHarvestedAt": "2026-12-25T01:06:44.949Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -7653,10 +7653,10 @@
     "repository": "msasikanth/twine",
     "platform": "github",
     "sourceUrl": "https://github.com/msasikanth/twine",
-    "sourceVersion": "30a874c6",
+    "sourceVersion": "6493a080",
     "license": "GPL-3.0",
-    "contentHash": "f610020764022efe303f78a07fa12dcb2c635605776a8819843637eff1ba4bfa",
-    "lastHarvestedAt": "2026-12-21T04:45:27.043Z",
+    "contentHash": "824092cdc9dca9be37c801c995f3f9a9a670558a0be9e14d1058552dce658d01",
+    "lastHarvestedAt": "2026-12-25T01:06:37.063Z",
     "learningId": "learn-github-msasikanth-twine"
   },
   "facebook-folly": {

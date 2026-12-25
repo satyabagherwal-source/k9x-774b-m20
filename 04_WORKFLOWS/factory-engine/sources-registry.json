@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T00:51:11.017Z",
-    "lastVerified": "2026-12-25T00:51:11.017Z",
+    "lastChecked": "2026-12-25T01:06:49.271Z",
+    "lastVerified": "2026-12-25T01:06:49.271Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -121,9 +121,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-25T00:07:48.702Z",
+    "lastChecked": "2026-12-25T01:06:40.912Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-25T00:07:48.702Z"
+    "lastVerified": "2026-12-25T01:06:40.912Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -419,14 +419,14 @@
     "officialUrl": "https://github.com/milvus-io/milvus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-23T17:09:15.594Z",
-    "lastVerified": "2026-12-23T17:09:15.594Z",
+    "lastChecked": "2026-12-25T01:06:42.711Z",
+    "lastVerified": "2026-12-25T01:06:42.711Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "0e77d4c891d3ebc326601c7999bb52a777e31b0b57bf2837fa21f54690c7b5c1",
+    "contentHash": "49d5d325f1a918b50780415b6847023471a6b22818cb56ecf31f7ec8ebcbb47e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -699,9 +699,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-24T18:02:58.190Z",
+    "lastChecked": "2026-12-25T01:06:35.695Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-24T18:02:58.190Z"
+    "lastVerified": "2026-12-25T01:06:35.695Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -1146,12 +1146,12 @@
     "lastVerified": "2026-12-23T19:42:47.160Z"
   },
   "zeromicro-go-zero": {
-    "name": "zeromicro/go-zero",
+    "name": "go-zero",
     "officialUrl": "https://github.com/zeromicro/go-zero",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-23T19:42:54.359Z",
-    "lastVerified": "2026-12-23T19:42:54.359Z",
+    "lastChecked": "2026-12-25T01:06:33.195Z",
+    "lastVerified": "2026-12-25T01:06:33.195Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeromicro-go-zero",
@@ -1160,7 +1160,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b79cfead"
   },
   "cryfs-cryfs": {
     "name": "cryfs",
@@ -7452,5 +7453,46 @@
     "lastChecked": "2026-12-25T00:50:33.570Z",
     "revisionIdentifier": "168982d9",
     "lastVerified": "2026-12-25T00:50:33.570Z"
+  },
+  "killercup-cargo-edit": {
+    "name": "cargo-edit",
+    "officialUrl": "https://github.com/killercup/cargo-edit",
+    "lastChecked": "2026-12-25T01:06:25.704Z",
+    "revisionIdentifier": "5cf6c0ba",
+    "lastVerified": "2026-12-25T01:06:25.704Z"
+  },
+  "hf-facebook-sam3": {
+    "name": "facebook/sam3",
+    "officialUrl": "https://huggingface.co/facebook/sam3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T01:06:28.226Z",
+    "lastVerified": "2026-12-25T01:06:28.226Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebook-sam3",
+    "contentHash": "b0757c7556a8ca964ce25a89b09c2ec59a6c7272f7e2a26fafd690784f8429cc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "msasikanth-twine": {
+    "name": "msasikanth/twine",
+    "officialUrl": "https://github.com/msasikanth/twine",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-25T01:06:34.749Z",
+    "lastVerified": "2026-12-25T01:06:34.749Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-msasikanth-twine",
+    "contentHash": "824092cdc9dca9be37c801c995f3f9a9a670558a0be9e14d1058552dce658d01",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

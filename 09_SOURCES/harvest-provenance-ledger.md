@@ -21746,3 +21746,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-25T00:50:31.990Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `e25fbf9a` | Multi-dimensional audit evidence | 2026-12-25T00:50:58.177Z |
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `083e8c1e` | Multi-dimensional audit evidence | 2026-12-25T00:51:06.982Z |
+| `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-25T01:06:29.496Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `6493a080` | Multi-dimensional audit evidence | 2026-12-25T01:06:37.063Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6f883e0c` | Multi-dimensional audit evidence | 2026-12-25T01:06:44.949Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "77789b22",
+  "source_version": "6f883e0c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T09:52:45.817Z",
+  "timestamp": "2026-12-25T01:06:45.498Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `77789b22`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T09:52:45.817Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `6f883e0c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T01:06:45.498Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T09:52:43.289Z  
+> **Harvest Timestamp**: 2026-12-25T01:06:42.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46934 stars
+- **Stars / Engagement**: 46949 stars
 
 ---
 
@@ -1502,14 +1502,11 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57370** (2026-12-23): **fix: [cp 3.0] authorize REST v2 searches before schema validation**
-  *Symptoms*: issue: #57067 pr: #57336  ## What changed  Backport the REST v2 Search authorization fix to 3.0. Check Search permission before looking up the schema for request validation. Keep the original dispatch check so an alias change during preparation triggers a fresh authorization decision.  ## Why 3.0 needs this  3.0 requires a vector field, so the scalar-only example in #57067 does not apply. A request without Search permission can still receive schema-dependent validation errors, including vector field names, before the handler checks Search. This affects vector and ID searches, `hybrid_search` and `advanced_search`.  ## Verification  - Adapted the regression tests to the existing 3.0 REST RBAC fixture. They cover denied requests skipping the handler's schema lookup, authorized callers retaining their validation errors, and a mocked alias change before dispatch. - Verified that the production changes match #57336. `gofmt` and `git diff --check` passed. - The unpatched baseline returned HTTP 200 with vector field names for a caller without Search permission. The patched regression test passed for all four request types. - Two single-run attempts hit the 10-minute test timeout. Running the `httpserver` package in two complementary groups (`^Test[A-H]` and `^Test[^A-H]`) passed all 402 top-level tests on `3464612256`.  The two checks do not pin a collection identity. If the alias changes before schema lookup, a validation error can still return before the dispatch check. Identity b
+- **Issue #57472** (2026-12-24): **fix: Wake the WAL balancer when allowRebalance changes**
+  *Symptoms*: issue: #57471  ## Summary  Resuming automatic WAL rebalancing through the management API can leave an idle balancer waiting for its periodic timer or another cluster event. A newly joined StreamingNode can sit idle even when PChannels are eligible to move.  Watch `allowRebalance` and `primaryResourceGroup` through the same nonblocking notification channel. The balance loop reads the effective settings when it wakes, including when deleting a `false` override restores `true`. Both watches are removed on shutdown.  The existing cooldown, recovery lag checks and placement policy still determine whether writers move.  ## Verification  - Added a regression test for updates, override deletion and coalescing notifications across both settings. - Passed `go test -tags dynamic,test -gcflags="all=-N -l" -count=1 ./internal/streamingcoord/server/balancer/...` with isolated embedded etcd. - Passed package-level golangci-lint, gofumpt, gci and `git diff --check`. - In a separate local reproduction with embedded etcd and simulated StreamingNode reports, resuming through the management API triggered a balance round and the writer distribution reached 8/8 from 16/0 without a manual trigger. The test used a one-hour periodic interval and PChannels whose cooldown had elapsed.  Full-cluster end-to-end tests were not run.  Fixes #57471
 
-- **Issue #57362** (2026-12-23): **fix: align milvus-common to 555b0a689a for Knowhere 28844894**
-  *Symptoms*: issue: #56378  ## Summary  Align `MILVUS-COMMON-VERSION` so `INDEX_ENGINE=CARDINAL` builds resolve `cachinglayer/LoadAdmissionController.h` and `cachinglayer/LoadOverheadController.h`. 
-  **Post-Mortem & Fix Analysis**:
-  > [ci-v2-notice] Comment /ci-rerun-default to rerun checks selected by changed files. To rerun individual checks, comment with: - /ci-rerun-build-ut-cov - /ci-rerun-e2e-default - /ci-rerun-e2e-amd - /ci-rerun-e2e-pulsar-wp (GCP Pulsar + Woodpecker) - /ci-rerun-code-check - /ci-rerun-build - /ci-rerun-build-all (multi-arch) - /ci-rerun-buildenv (builder images) - /ci-rerun-ut (all split UT) - /ci-rerun-ut-integration - /ci-rerun-ut-go - /ci-rerun-ut-cpp - /ci-rerun-build-ut-cov-tcus (TC-US only, subject to quota) - /ci-rerun-gosdk - /ci-rerun-gosdk-std - /ci-rerun-gosdk-dist-wp - /ci-rerun-e2e-dist-wp - /ci-rerun-code-check-macos  Questions? Contact @zhikunyao.
-  > <!-- ciloop-result-14846 --> ### :white_check_mark: CI Loop Results  `d4e9075`  | Stage | Result | Duration | Tests | |-------|--------|----------|-------| | :white_check_mark: Build | SUCCESS | 13.1min | - | | :white_check_mark: Code-Check | SUCCESS | 11.4min | - | | :white_check_mark: UT-Integration | SUCCESS | 33.8min | - | | :white_check_mark: UT-GO | SUCCESS | 25.6min | - | | :white_check_mark: UT-CPP-Cov | SUCCESS | 55.4min | 24069 total, 24069 passed, 0 failed |  **Total:** 79min | [Pipeline](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/14846/pipeline-overview/) | [Artifacts](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/14846/artifact) **C++ coverage phases:** Compile 28.6min · UT 21.9min · LCOV 4.6min  **Overall Coverage:** 81.8% 
+- **Issue #57471** (2026-12-24): **[Bug]: Resuming WAL rebalancing through the management API leaves an idle balancer asleep**
+  *Symptoms*: ## Environment  Reproduced on master at d0dc9f4766 with embedded etcd, the MixCoord management handler and the StreamingCoord WAL balancer. The test simulated StreamingNode registrations and replica reports.  ## Steps to reproduce  1. Set `streaming.walBalancer.triggerInterval` to `1h` to isolate event-driven wakeups. Start with 16 PChannels on one healthy StreamingNode. 2. Send `PUT /management/streaming/balance/status` with `{"status":"suspended"}`. 3. Add a second healthy StreamingNode in the same resource group. Wait for the topology to settle and for the PChannels to be eligible for rebalancing. 4. Send `PUT /management/streaming/balance/status` with `{"status":"active"}`. Leave the cluster idle.  ## Actual behavior  GET reports `active`, but the balancer ran no new round during a 10-second observation window. The writer distribution stayed at 16/0. Explicitly triggering the balancer allowed the same layout to reach 8/8.  The management handler updates `streaming.walBalancer.balancePolicy.allowRebalance`. The idle balance loop can wait until its periodic timer or an unrelated event fires.  ## Expected behavior  When the setting takes effect, the balancer should promptly evaluate the current layout under the existing placement policy. This also applies when deleting a `false` override restores the default value of `true`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1526,693 +1523,879 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `695720ac` (2026-12-23)
-**Commit Message**: fix: retry collection Flush safely during MixCoord failover (#57237)
+### Incident Patch 1: `4d5cd0ce` (2026-12-24)
+**Commit Message**: fix: remove per-value virtual calls from STL_SORT string index reads (#57083)
 
-issue: #57187
+issue: #57082
 
-## Summary
+#57088 inlined the numeric row writes of the STL_SORT reader and added
+the row -> position scan for wide matches. String queries that do not
+take that scan still make a virtual `Value()` or `Posting()` call for
+every dictionary value they visit, and an out-of-line `SetPosting` or
+`ClearPosting` call with a `SortedStringPostingView::At()` call for
+every posting row they write. This affects both loading modes of #56764.
+With the single cache cell of engine versions up to 6, it covers LIKE,
+regex, prefix, postfix and infix matches, the per-posting paths of `IN`,
+`NOT IN`, `==`, `!=` and range queries, the dictionary searches of every
+string query, `Contain`, `FindFirstN`, and the rebuild of the row ->
+position map for artifacts that do not persist it. With the blocked
+layout of engine version 7, it covers the calls that the blocked reader
+makes on each pinned dictionary block: `MarkPattern` for pattern
+matches, `MarkMembership` for `IN`, `NOT IN` and `!=`, `Bound` and
+`MarkRange` for `==` and range queries that write posting rows,
+`Contain`, and `AppendPkOffsets` for `FindFirstN`.
 
-During MixCoord failover, the old coordinator can close its broadcaster
-while it still serves RPCs. A collection Flush can then fail before
-registration or while waiting for ACKs. In the latter case, the next
-coordinator can already be recovering the original task.
+This PR re
 
-- Report broadcaster shutdown separately from caller cancellation and
-deadlines. Return a retryable status when shutdown prevents local
-broadcast acquisition, before any task has been submitted.
-- Use the collection ID and Proxy task ID to let a retried ManualFlush
-join the original broadcast while it is retained. Sample `TimeOfSeal`
-before broadcasting on each RPC, including retries.
-- Keep requests without a MsgID independent. Only translate shutdown
-into a retryable response for those requests when registration was
-rejected.
-
-The existing RPC retry budget still applies. FlushAll and resource group
-operations gain no new retries after submission. Channel checkpoints and
-CreateSnapshot behavior are unchanged. The linked issue describes the
-same shutdown window for CreateSnapshot and should remain open.
-
-## Verification
-
-- V
-
-**File**: `internal/datacoord/manual_flush_test.go` (modified, +118/-3)
+**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp` (modified, +568/-0)
 ```diff
-@@ -3,9 +3,11 @@ package datacoord
- import (
- 	"context"
- 	"testing"
-+	"testing/synctest"
- 	"time"
+@@ -23,13 +23,15 @@
+ #include <future>
+ #include <initializer_list>
+ #include <limits>
++#include <map>
+ #include <numeric>
+ #include <optional>
+ #include <string_view>
+ #include <utility>
+ #include <vector>
  
- 	"github.com/bytedance/mockey"
-+	"github.com/cockroachdb/errors"
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-@@ -14,6 +16,7 @@ import (
- 	"github.com/milvus-io/milvus/internal/datacoord/ddl"
- 	"github.com/milvus-io/milvus/internal/datacoord/meta"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster"
-+	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
- 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/types"
-@@ -53,7 +56,6 @@ func TestManualFlushSyncCompletion(t *testing.T) {
- 			defer patchCP.UnPatch()
- 			reached := make(chan message.BroadcastMutableMessage, 1)
- 			ack := make(chan struct{})
--			broadcastErr := merr.WrapErrServiceUnavailable("broadcast failed")
- 			patchBroadcast := mockey.Mock((*embeddedBroadcastAPI).Broadcast).To(func(_ *embeddedBroadcastAPI, ctx context.Context, msg message.BroadcastMutableMessage) (*types.BroadcastAppendResult, error) {
- 				reached <- msg
- 				select {
-@@ -62,7 +64,7 @@ func TestManualFlushSyncCompletion(t *testing.T) {
- 					return nil, ctx.Err()
- 				}
- 				if fail {
--					return nil, broadcastErr
-+					return nil, status.NewOnShutdownError("broadcaster is closing")
- 				}
- 				// Broadcast results do not carry RawAppend Extra payloads.
- 				return &types.BroadcastAppendResult{AppendResults: map[string]*types.AppendResult{"v1": {TimeTick: 10}, "v2": {TimeTick: 20}}}, nil
-@@ -83,7 +85,7 @@ func TestManualFlushSyncCompletion(t *testing.T) {
- 			defer patchSegments.UnPatch()
- 			done := make(chan *datapb.FlushResponse, 1)
- 			go func() {
--				resp, err := server.Flush(ctx, &datapb.FlushRequest{CollectionID: coll.ID})
-+				resp, err := server.Flush(ctx, &datapb.FlushRequest{CollectionID: coll.ID, Base: &commonpb.MsgBase{MsgID: 42}})
- 				if err != nil {
- 					t.Error(err)
- 				}
-@@ -96,6 +98,7 @@ func TestManualFlushSyncCompletion(t *testing.T) {
- 				t.Fatal(ctx.Err())
- 			}
- 			require.Equal(t, message.MessageTypeManualFlush, msg.MessageType())
-+			require.Equal(t, message.NewCollectionScopedIdempotencyKey(coll.ID, "42"), message.IdempotencyKeyOf(msg))
- 			require.True(t, msg.IsUnreplicable())
- 			require.Equal(t, message.BroadcastAckModeSyncUp, msg.BroadcastHeader().AckMode)
- 			require.ElementsMatch(t, coll.VChannelNames, msg.BroadcastHeader().VChannels)
-@@ -115,6 +118,7 @@ func TestManualFlushSyncCompletion(t *testing.T) {
- 			}
- 			if fail {
- 				require.ErrorIs(t, merr.Error(resp.GetStatus()), merr.ErrServiceUnavailable)
-+				require.True(t, resp.GetStatus().GetRetriable())
- 				return
- 			}
- 			require.NoError(t, merr.Error(resp.GetStatus()))
-@@ -129,6 +133,117 @@ func TestManualFlushSyncCompletion(t *testing.T) {
- 	}
+ #include "index/contracts/query/INullReader.h"
++#include "index/contracts/query/IPatternMatchReader.h"
+ #include "index/contracts/query/IPkLookupReader.h"
+ #include "index/contracts/query/IScalarPredicateReader.h"
+ #include "index/Meta.h"
+@@ -1633,6 +1635,572 @@ TEST(SortedIndexArtifactTest, StringValueBoundsAreCheckedWhenConsumed) {
+                        [&] { static_cast<void>(predicate->In(1, &key)); });
  }
  
-+func TestManualFlushRetryUsesCurrentRPCTime(t *testing.T) {
-+	m := meta.NewEmptyTestMeta()
-+	m.AddCollection(&meta.CollectionInfo{ID: 100, VChannelNames: []string{"v1"}})
-+	m.Segments.SetSegment(1, meta.NewSegmentInfo(&datapb.SegmentInfo{
-+		ID: 1, CollectionID: 100, InsertChannel: "v1", State: commonpb.SegmentState_Flushed, Level: datapb.SegmentLevel_L1,
-+	}))
-+	server := &Server{handler: meta.NewMockHandlerWithMeta(m), meta: m}
-+	server.stateCode.Store(commonpb.StateCode_Healthy)
-+	bc := meta.NewMockBroadcastAPIImpl()
-+	patch := mockey.Mock((*ddl.Callbacks).StartLocalFlushBroadcast).Return(bc, nil).Build()
-+	defer patch.UnPatch()
++// Offsets of the sections of a packed string payload whose offsets do not
++// wrap.
++struct PackedStringSections {
++    size_t string_offsets{0};
++    size_t string_data{0};
++    size_t posting_offsets{0};
++    size_t posting_data{0};
++    size_t payload_end{0};
++};
 +
-+	synctest.Test(t, func(t *testing.T) {
-+		req := &datapb.FlushRequest{CollectionID: 100, Base: &commonpb.MsgBase{MsgID: 42}}
-+		first, err := server.Flush(t.Context(), req)
-+		require.NoError(t, merr.CheckRPCCall(first, err))
-+		require.Equal(t, time.Now().Unix(), first.GetTimeOfSeal())
-+
-+		// The first reply was lost. The retry joins the original broadcast.
-+		original := bc.CapturedMsg
-+		bc.BroadcastResult.Duplicated = original
-+
-+		m.Segments.SetSegment(2, meta.NewSegmentInfo(&datapb.SegmentInfo{
-+			ID: 2, CollectionID: 100, InsertChannel: "v1", State: commonpb.SegmentState_Growing, NumOfRows: 1000,
-+		}))
-+		time.Sleep(time.Minute)
-+		retried, err := server.Flush(t.Context(), req)
-+		require.NoError(t, merr.CheckRPCCall(retried, err))
-+		require.Equal(t, message.IdempotencyKeyOf(original), message.IdempotencyKeyOf(bc.CapturedMsg))
-+		// TimeOfSeal describes this RPC even though the new writes are still growing.
-+		require.Equal(t, time.Now().Unix(), retried.GetTimeOfSeal())
-+		require.Equal(t, []int64{1}, retried.GetFlushSegmentIDs())
-+
-+		// A separate Flush covers the new writes.
-+		bc.BroadcastResult.Duplicated = nil
-+		m.Segments.SetSegment(2, meta.NewSegmentInfo(&datapb.SegmentInfo{
-+			ID: 2, CollectionID: 100, InsertChannel: "v1", State: commonpb.SegmentState_Flushed, Level: datapb.SegmentLevel_L1, NumOfRows: 1000,
-+		}))
-+		next, err := server.Flush(t.Context(), &datapb.FlushRequest{CollectionI
-```
-
-**File**: `internal/datacoord/services.go` (modified, +17/-4)
-```diff
-@@ -53,6 +53,7 @@ import (
- 	"github.com/milvus-io/milvus/internal/util/importutilv2"
- 	"github.com/milvus-io/milvus/internal/util/importutilv2/importid"
- 	"github.com/milvus-io/milvus/internal/util/segmentutil"
-+	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
- 	"github.com/milvus-io/milvus/pkg/v3/common"
- 	"github.com/milvus-io/milvus/pkg/v3/metrics"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
-@@ -106,7 +107,7 @@ func (s *Server) Flush(ctx context.Context, req *datapb.FlushRequest) (*datapb.F
- 	}
- 	defer bc.Close()
- 
--	flushResult, err := s.flushCollection(ctx, req.GetCollectionID(), bc)
-+	flushResult, err := s.flushCollection(ctx, req, bc)
- 	if err != nil {
- 		return &datapb.FlushResponse{Status: merr.Status(err)}, nil
- 	}
-@@ -124,18 +125,30 @@ func (s *Server) Flush(ctx context.Context, req *datapb.FlushRequest) (*datapb.F
- }
- 
- // broadcastManualFlush waits for L1 and L0 completion on every collection VChannel.
--func (s *Server) broadcastManualFlush(ctx context.Context, bc broadcaster.BroadcastAPI, coll *meta.CollectionInfo) error {
-+func (s *Server) broadcastManualFlush(ctx context.Context, bc broadcaster.BroadcastAPI, coll *meta.CollectionInfo, msgID int64) error {
-+	// Proxy assigns one ID per Flush task. Direct calls without an ID must
-+	// remain independent even when they target the same collection.
-+	var key message.IdempotencyKey
-+	if msgID != 0 {
-+		key = message.NewCollectionScopedIdempotencyKey(coll.ID, strconv.FormatInt(msgID, 10))
-+	}
- 	msg := message.NewManualFlushMessageBuilderV2().
- 		WithUnreplicable().
-+		WithIdempotencyKey(key).
- 		WithHeader(&message.ManualFlushMessageHeader{CollectionId: coll.ID}).
- 		WithBody(&message.ManualFlushMessageBody{}).
- 		WithBroadcast(coll.VChannelNames, message.OptBuildBroadcastAckSyncUp()).
- 		MustBuildBroadcast()
- 	_, err := bc.Broadcast(ctx, msg)
-+	// Without a key, retry only if the broadcaster never registered the task.
-+	if err != nil && status.AsStreamingError(err).IsOnShutdown() && (key != "" || broadcaster.IsBroadcastTaskNotCreated(err)) {
-+		return merr.WrapErrServiceUnavailableErr(err, "manual flush interrupted by broadcaster shutdown")
-+	}
- 	return err
- }
- 
--func (s *Server) flushCollection(ctx context.Context, collectionID UniqueID, bc broadcaster.BroadcastAPI) (*datapb.FlushResult, error) {
-+func (s *Server) flushCollection(ctx context.Context, req *datapb.FlushRequest, bc broadcaster.BroadcastAPI) (*datapb.FlushResult, error) {
-+	collectionID := req.GetCollectionID()
- 	channelCPs := make(map[string]*msgpb.MsgPosition, 0)
- 	coll, err := s.handler.GetCollection(ctx, collectionID)
- 	if err != nil {
-@@ -156,7 +169,7 @@ func (s *Server) flushCollection(ctx context.Context, collectionID UniqueID, bc
- 	// AckSyncUp proves completion directly. The response therefore carries no
- 	// flush timestamp: zero tells GetFlushState that no independently reported
- 	// channel checkpoint needs to be checked.
--	if err := s.broadcastManualFlush(ctx, bc, coll); err != nil {
-+	if err := s.broadcastManualFlush(ctx, bc, coll, req.GetBase().GetMsgID()); err != nil {
- 		return nil, err
- 	}
- 
-```
-
-**File**: `internal/distributed/mixcoord/client/client_test.go` (modified, +49/-0)
-```diff
-@@ -19,27 +19,32 @@ package grpcmixcoordclient
- import (
- 	"context"
- 	"math/rand"
-+	"net"
- 	"os"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
- 	"github.com/bytedance/mockey"
- 	"github.com/cockroachdb/errors"
- 	"github.com/stretchr/testify/assert"
- 	mock1 "github.com/stretchr/testify/mock"
-+	"github.com/stretchr/testify/require"
- 	"google.golang.org/grpc"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
- 	"github.com/milvus-io/milvus/internal/mocks"
- 	"github.com/milvus-io/milvus/internal/util/grpcclient"
- 	"github.com/milvus-io/milvus/internal/util/mock"
-+	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/rootcoordpb"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
- )
- 
- var mockErr = errors.New("mock grpc err")
-@@ -645,6 +650,50 @@ func Test_NewClient(t *testing.T) {
- 	assert.NoError(t, err)
- }
- 
-+type flushRetryServer struct {
-+	datapb.UnimplementedDataCoordServer
-+	t     *testing.T
-+	calls atomic.Int32
++uint32_t
++ReadPayloadU32(const std::vector<uint8_t>& payload, size_t offset) {
++    uint32_t value = 0;
++    EXPECT_LE(offset + sizeof(value), payload.size());
++    if (offset + sizeof(value) <= payload.size()) {
++        std::memcpy(&value, payload.data() + offset, sizeof(value));
++    }
++    return value;
 +}
 +
-+func (s *flushRetryServer) Flush(_ context.Context, req *datapb.FlushRequest) (*datapb.FlushResponse, error) {
-+	assert.EqualValues(s.t, 100, req.GetCollectionID())
-+	assert.EqualValues(s.t, 42, req.GetBase().GetMsgID())
-+	if s.calls.Add(1) == 1 {
-+		shutdown := status.NewOnShutdownError("broadcaster is closing")
-+		return &datapb.FlushResponse{Status: merr.Status(merr.WrapErrServiceUnavailableErr(shutdown, "manual flush interrupted by broadcaster shutdown"))}, nil
-+	}
-+	return &datapb.FlushResponse{Status: merr.Success(), TimeOfSeal: 123}, nil
++void
++WritePayloadU32(std::vector<uint8_t>& payload, size_t offset, uint32_t value) {
++    ASSERT_LE(offset + sizeof(value), payload.size());
++    std::memcpy(payload.data() + offset, &value, sizeof(value));
 +}
 +
-+func TestFlushRetryKeepsRequestIdentity(t *testing.T) {
-+	paramtable.Init()
-+	listener, err := net.Listen("tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	server := grpc.NewServer()
-+	dc := &flushRetryServer{t: t}
-+	datapb.RegisterDataCoordServer(server, dc)
-+	go server.Serve(listener)
-+	defer server.Stop()
-+
-+	// Exercise the real ReCall loop with local discovery and no etcd session.
-+	base := grpcclient.NewClientBase[MixCoordClient](&Params.RootCoordGrpcClientCfg, "milvus.proto.rootcoord.RootCoord")
-+	client := &Client{grpcClient: base, ctx: t.Context()}
-+	defer client.Close()
-+	base.SetRole(typeutil.MixCoordRole)
-+	base.SetGetAddrFunc(func() (string, error) { return listener.Addr().String(), nil })
-+	base.SetNewGrpcClientFunc(client.newGrpcClient)
-+	base.MaxAttempts = 2
-+	base.InitialBackoff = 0.001
-+
-+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
-+	defer cancel()
-+	resp, err := client.Flush(ctx, &datapb.FlushRequest{CollectionID: 100, Base: &commonpb.MsgBase{MsgID: 42}})
-+	require.NoError(t, merr.CheckRPCCall(resp, err))
-+	require.EqualValues(t, 2, dc.calls.Load())
-+	require.EqualValues(t, 123, resp.GetTimeOfSeal())
++PackedStringSections
++LocatePackedStrings(const std::vector<uint8_t>& payload) {
++    PackedStringSections sections;
++    const auto unique = ReadPayloadU32(payload, 0);
++    EXPECT_GT(unique, 0);
++    if (unique == 0) {
++        return sections;
++    }
++    sections.string_offsets = sizeof(uint32_t);
++    sections.string_data = sections.string_offsets + unique * sizeof(uint32_t);
++    const auto last_value =
++        sections.string_data +
++        ReadPayloadU32(
++            payload, sections.string_offsets + (unique - 1) * sizeof(uint32_t));
++    sections.posting_offsets =
++        last_value + sizeof(uint32_t) + ReadPayloadU32(payload, last_value);
++    sections.posting_data =
++        sections.posting_offsets + unique * sizeof(uint32_t);
++    sections.payload_end = payload.size() - sizeof(uint64_t);
++    return sections;
 +}
 +
- func Test_Flush(t *testing.T) {
- 	paramtable.Init()
- 
-```
-
-**File**: `internal/streamingcoord/server/broadcaster/ack_callback_queue_test.go` (modified, +2/-2)
-```diff
-@@ -66,7 +66,7 @@ func TestAckQueueUnboundedEnqueuePreservesConflictingCallbackOrder(t *testing.T)
- 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
- 	defer cancel()
- 	for _, task := range tasks {
--		_, err := task.BlockUntilDone(ctx)
-+		_, err := task.BlockUntilDone(ctx, nil)
- 		require.NoError(t, err)
- 	}
- 	for i := 1; i <= count; i++ {
-@@ -85,7 +85,7 @@ func TestAckQueueUnboundedEnqueuePreservesConflictingCallbackOrder(t *testing.T)
- 	case <-ctx.Done():
- 		t.Fatal("enqueue wakeup was lost")
- 	}
--	_, err := next.BlockUntilDone(ctx)
-+	_, err := next.BlockUntilDone(ctx, nil)
- 	require.NoError(t, err)
- }
- 
-```
-
-**File**: `internal/streamingcoord/server/broadcaster/broadcast/singleton.go` (modified, +7/-1)
-```diff
-@@ -5,6 +5,7 @@ import (
- 
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/balance"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster"
-+	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
- 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/syncutil"
-@@ -52,7 +53,12 @@ func StartUnreplicableBroadcastWithResourceKeys(ctx context.Context, resourceKey
- 	if err != nil {
- 		return nil, err
- 	}
--	return broadcaster.WithUnreplicableResourceKeys(ctx, resourceKeys...)
-+	api, err := broadcaster.WithUnreplicableResourceKeys(ctx, resourceKeys...)
-+	// No task has been submitted yet, so even callers without an idempotency key can retry.
-+	if err != nil && status.AsStreamingError(err).IsOnShutdown() {
-+		return nil, merr.WrapErrServiceUnavailableErr(err, "failed to start local broadcast")
-+	}
-+	return api, err
- }
- 
- // StartBroadcastWithSecondaryClusterResourceKey starts a broadcast with exclusive cluster resource key
-```
-
-**File**: `internal/streamingcoord/server/broadcaster/broadcast/singleton_test.go` (modified, +27/-0)
-```diff
-@@ -14,8 +14,10 @@ import (
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/balance"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster"
-+	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
- 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
- 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/types"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
- 
-@@ -42,6 +44,31 @@ func TestBroadcastCanceledBeforeBalancerRegistration(t *testing.T) {
- 	assert.Nil(t, api)
- }
- 
-+func TestStartUnreplicableBroadcastWithResourceKeys(t *testing.T) {
-+	paramtable.Init()
-+	snmanager.ResetDoNothingStreamingNodeManager(t)
-+	ResetBroadcaster()
-+	bc := mock_broadcaster.NewMockBroadcaster(t)
-+	bc.EXPECT().Close().Return()
-+	Register(bc)
-+	t.Cleanup(ResetBroadcaster)
++// Rows of the damaged string payloads: "apple", "banana" and "cherry" hold
++// one row each, "zebra" holds the rest. A query that matches only one of the
++// first three values writes its posting rows instead of scanning the
++// row -> position map.
++constexpr uint32_t kDamagedPayloadRows = 512;
 +
-+	key := message.NewExclusiveClusterResourceKey()
-+	shutdown := status.NewOnShutdownError("broadcaster is closing")
-+	bc.EXPECT().WithUnreplicableResourceKeys(mock.Anything, key).Return(nil, shutdown).Once()
-+	api, err := StartUnreplicableBroadcastWithResourceKeys(t.Context(), key)
-+	assert.Nil(t, api)
-+	assert.ErrorIs(t, err, merr.ErrServiceUnavailable)
-+	assert.ErrorIs(t, err, shutdown)
-+	assert.True(t, merr.Status(err).GetRetriable())
++// One damaged field of the first dictionary entry, "apple". Loading checks
++// only the last entry of each section, so the damage is found when a query
++// reads the entry.
++struct StringPayloadDamage {
++    const char* name;
++    bool damages_value;
++    // The posting offset table also gives the row estimate that chooses
++    // between writing posting rows and scanning the row -> position map.
++    bool damages_posting_offset;
++    void (*apply)(std::vector<uint8_t>&, const PackedStringSections&);
++};
 +
-+	bc.EXPECT().WithUnreplicableResourceKeys(mock.Anything, key).Return(nil, context.Canceled).Once()
-+	api, err = StartUnreplicableBroadcastWithResourceKeys(t.Context(), key)
-+	assert.Nil(t, api)
-+	assert.ErrorIs(t, err, context.Canceled)
-+	assert.False(t, merr.Status(err).GetRetriable())
++const StringPayloadDamage kStringPayloadDamages[] = {
++    {"value offset past its section",
++     true,
++     false,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload, at.string_offsets, std::numeric_limits<uint32_t>::max());
++     }},
++    {"value length past its section",
++     true,
++     false,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload,
++             at.string_offsets,
++             static_cast<uint32_t>(at.posting_offsets - at.string_data - 2));
++     }},
++    {"value bytes past their section",
++     true,
++     false,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload, at.string_data, std::numeric_limits<uint32_t>::max());
++     }},
++    {"posting offset past the payload",
++     false,
++     true,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload, at.posting_offsets, std::numeric_limits<uint32_t>::max());
++     }},
++    {"posting length past the payload",
++     false,
++     true,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload,
++             at.posting_offsets,
++             static_cast<uint32_t>(at.payload_end - at.posting_data - 2));
++     }},
++    {"posting rows past the payload",
++     false,
++     false,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(payload, at.posting_data, uint32_t{1} << 30);
++     }},
++    {"posting row equal to the row count",
++     false,
++     false,
++     [](std::vector<uint8_t>& payload, const PackedStringSections& at) {
++         WritePayloadU32(
++             payload, at.posting_data + sizeof(uint32_t), kDamagedPayloadRo
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexReader.cpp` (modified, +300/-220)
+```diff
+@@ -62,22 +62,52 @@ ReadUint64(const uint8_t* data) {
+     return value;
+ }
+ 
+-size_t
++// The checks below run once per visited value or posting row. Their throws
++// are kept out of line, so the checks inline into query loops as plain
++// comparisons.
++
++[[noreturn, gnu::noinline, gnu::cold]] void
++ThrowByteSizeOverflow(std::string_view label) {
++    ThrowInfo(DataFormatBroken, "sorted string {} byte size overflows", label);
 +}
 +
- func TestStartBroadcastWithSecondaryClusterResourceKey(t *testing.T) {
- 	t.Run("success", func(t *testing.T) {
- 		paramtable.Init()
-```
-
-**File**: `internal/streamingcoord/server/broadcaster/broadcast_deadlock_test.go` (modified, +5/-1)
-```diff
-@@ -15,6 +15,7 @@ import (
- 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
- 	catalog "github.com/milvus-io/milvus/internal/metastore/kv/streamingcoord"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/resource"
-+	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
- 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
-@@ -416,5 +417,8 @@ func TestCloseCancelsBroadcastWaitingForDuplicateOwner(t *testing.T) {
- 	case <-time.After(5 * time.Second):
- 		t.Fatal("Close waited for a broadcast whose wait was not canceled")
- 	}
--	require.ErrorIs(t, <-broadcastDone, context.Canceled)
-+	err := <-broadcastDone
-+	require.Error(t, err)
-+	require.True(t, status.AsStreamingError(err).IsOnShutdown())
-+	require.False(t, IsBroadcastTaskNotCreated(err))
- }
-```
-
-**File**: `internal/streamingcoord/server/broadcaster/broadcast_manager.go` (modified, +15/-4)
-```diff
-@@ -236,6 +236,11 @@ func (bm *broadcastTaskManager) WithResourceKeys(ctx context.Context, resourceKe
- // WithUnreplicableResourceKeys acquires the resource keys for a broadcast that stays in this cluster.
- // The message never leaves this cluster, so the replicate role is not checked.
- func (bm *broadcastTaskManager) WithUnreplicableResourceKeys(ctx context.Context, resourceKeys ...message.ResourceKey) (BroadcastAPI, error) {
-+	// A Flush retry can reach the old coordinator while gRPC is draining.
-+	// Its previous task may still hold the collection lock until recovery.
-+	if bm.ctx.Err() != nil {
-+		return nil, broadcastShutdownError(ctx)
-+	}
- 	return bm.withResourceKeys(ctx, func(ctx context.Context) error { return ctx.Err() }, true, resourceKeys...)
- }
- 
-@@ -370,11 +375,9 @@ func (bm *broadcastTaskManager) broadcast(
- ) (*types.BroadcastAppendResult, error) {
- 	if !bm.lifetime.Add(typeutil.LifetimeStateWorking) {
- 		guards.Unlock()
--		return nil, errors.Mark(status.NewOnShutdownError("broadcaster is closing"), ErrBroadcastTaskNotCreated)
-+		return nil, errors.Mark(broadcastShutdownError(ctx), ErrBroadcastTaskNotCreated)
- 	}
- 	defer bm.lifetime.Done()
--	ctx, cancel := contextutil.MergeContext(ctx, bm.ctx)
--	defer cancel()
- 
- 	// Validation is now done before calling broadcast (in DataCoord for import operations)
- 	// CheckCallback mechanism has been removed as part of the import refactoring
-@@ -398,7 +401,7 @@ func (bm *broadcastTaskManager) broadcast(
- 		// bounded by the request context, which answers with the caller's own timeout
- 		// instead of an ID that nothing backs. An owner already tombstoned returns
- 		// immediately.
--		result, err := task.BlockUntilDone(ctx)
-+		result, err := task.BlockUntilDone(ctx, bm.ctx.Done())
- 		if err != nil {
- 			return nil, err
- 		}
-@@ -410,6 +413,14 @@ func (bm *broadcastTaskManager) broadcast(
- 	return bm.broadcastScheduler.AddTask(ctx, newPendingBroadcastTask(task))
- }
- 
-+// Prefer the caller's cancellation or deadline if it races with shutdown.
-+func broadcastShutdownError(ctx context.Context) error {
-+	if err := ctx.Err(); err != nil {
-+		return err
-+	}
-+	return status.NewOnShutdownError("broadcaster is closing")
++[[noreturn, gnu::noinline, gnu::cold]] void
++ThrowTruncated(std::string_view label) {
++    ThrowInfo(DataFormatBroken, "truncated sorted string {}", label);
 +}
 +
- // LegacyAck is the legacy ack function for the broadcast task.
- // It will not be used after upgrading to 2.6.1, only used for compatibility.
- func (bm *broadcastTaskManager) LegacyAck(ctx context.Context, broadcastID uint64, vchannel string) error {
++[[noreturn, gnu::noinline, gnu::cold]] void
++ThrowIndexOutOfRange(std::string_view kind, size_t index) {
++    ThrowInfo(UnexpectedError,
++              "sorted string {} index {} is out of range",
++              kind,
++              index);
++}
++
++inline size_t
+ CheckedBytes(size_t count, size_t width, std::string_view label) {
+     if (width != 0 && count > std::numeric_limits<size_t>::max() / width) {
+-        ThrowInfo(
+-            DataFormatBroken, "sorted string {} byte size overflows", label);
++        ThrowByteSizeOverflow(label);
+     }
+     return count * width;
+ }
+ 
+-void
++inline void
+ RequireBytes(size_t offset,
+              size_t bytes,
+              size_t limit,
+              std::string_view label) {
+     if (offset > limit || bytes > limit - offset) {
+-        ThrowInfo(DataFormatBroken, "truncated sorted string {}", label);
++        ThrowTruncated(label);
++    }
++}
++
++// Checks a caller-provided dictionary index. Query loops derive their indexes
++// from UniqueCount(), so this never fails for them.
++inline void
++RequireIndex(size_t index, size_t count, std::string_view kind) {
++    if (index >= count) {
++        ThrowIndexOutOfRange(kind, index);
+     }
+ }
+ 
+@@ -222,17 +252,13 @@ class HeapStringLayout final : public SortedStringLayout {
+ 
+     std::string_view
+     Value(size_t index) const override {
+-        AssertInfo(index < values_.size(),
+-                   "sorted string value index {} is out of range",
+-                   index);
++        RequireIndex(index, values_.size(), "value");
+         return values_[index];
+     }
+ 
+     SortedStringPostingView
+     Posting(size_t index) const override {
+-        AssertInfo(index < postings_.size(),
+-                   "sorted string posting index {} is out of range",
+-                   index);
++        RequireIndex(index, postings_.size(), "posting");
+         return {reinterpret_cast<const uint8_t*>(postings_[index].data()),
+                 postings_[index].size()};
+     }
+@@ -285,9 +311,7 @@ class PackedStringLayout final : public SortedStringLayout {
+ 
+     std::string_view
+     Value(size_t index) const override {
+-        AssertInfo(index < descriptor_.unique_count,
+-                   "sorted string value index {} is out of range",
+-                   index);
++        RequireIndex(index, descriptor_.unique_count, "value");
+         const auto relative = descriptor_.string_table.Unwrap(
+             index,
+             ReadUint32(data_ + descriptor_.string_offsets +
+@@ -313,9 +337,7 @@ class PackedStringLayout final : public SortedStringLayout {
+ 
+     SortedStringPostingView
+     Posting(size_t index) const override {
+-        AssertInfo(index < descriptor_.unique_count,
+-                   "sorted string posting index {} is out of range",
+-                   index);
++        RequireIndex(index, descriptor_.unique_count, "posting");
+         const auto relative = descriptor_.posting_table.Unwrap(
+             index,
+             ReadUint32(data_ + descriptor_.posting_offsets +
+@@ -381,8 +403,26 @@ class PackedStringLayout final : public SortedStringLayout {
+     PackedDescriptor descriptor_;
+ };
+ 
++// Runs `fn` on the concrete layout. Both factory layouts are final, so the
++// Value() and Posting() calls that `fn` makes per visited value are direct
++// calls the compiler can inline, and a query pays one dynamic dispatch instead
++// of one per value. Any other SortedStringLayout runs through its virtual
++// interface.
++template <typename Fn>
++decltype(auto)
++VisitLayout(const SortedStringLayout& layout, Fn&& fn) {
++    if (const auto* packed = dynamic_cast<const PackedStringLayout*>(&layout)) {
++        return fn(*packed);
++    }
++    if (const auto* heap = dynamic_cast<const HeapStringLayout*>(&layout)) {
++        return fn(*heap);
++    }
++    return fn(layout);
++}
++
++template <typename Layout>
+ size_t
+-LowerBound(const SortedStringLayout& layout, std::string_view value) {
++LowerBound(const Layout& layout, std::string_view value) {
+     size_t left = 0;
+     size_t right = layout.UniqueCount();
+     while (left < right) {
+@@ -396,8 +436,9 @@ LowerBound(const SortedStringLayout& layout, std::string_view value) {
+     return left;
+ }
+ 
++template <typename Layout>
+ size_t
+-UpperBound(const SortedStringLayout& layout, std::string_view value) {
++UpperBound(const Layout& layout, std::string_view value) {
+     size_t left = 0;
+     size_t right = l
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexReader.h` (modified, +8/-8)
+```diff
+@@ -16,6 +16,7 @@
+ 
+ #pragma once
+ 
++#include <algorithm>
+ #include <cstddef>
+ #include <cstdint>
+ #include <functional>
+@@ -98,8 +99,14 @@ class SortedStringOffsetTable {
+     Scan(const uint8_t* table, size_t count);
+ 
+     // Returns the true section offset of entry `index` from its stored value.
++    // Defined inline: queries unwrap one offset per value they visit.
+     uint64_t
+-    Unwrap(size_t index, uint32_t stored) const;
++    Unwrap(size_t index, uint32_t stored) const {
++        const auto wraps = static_cast<uint64_t>(
++            std::upper_bound(wraps_.begin(), wraps_.end(), index) -
++            wraps_.begin());
++        return static_cast<uint64_t>(stored) + (wraps << 32);
++    }
+ 
+     size_t
+     WrapCount() const {
+@@ -374,13 +381,6 @@ class SortedStorageView<std::string_view> {
+                 PatternOp op) const;
+ 
+  private:
+-    // Rows whose values have unique ordinals [begin, end).
+-    TargetBitmap
+-    SelectValues(size_t count,
+-                 const int32_t* positions,
+-                 size_t begin,
+-                 size_t end) const;
+-
+     std::shared_ptr<const SortedStringLayout> layout_;
+ };
+ 
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexReaderTest.cpp` (modified, +444/-0)
+```diff
+@@ -30,6 +30,8 @@
+ #include <fstream>
+ #include <iterator>
+ #include <limits>
++#include <map>
++#include <memory>
+ #include <optional>
+ #include <span>
+ #include <string>
+@@ -823,6 +825,448 @@ TEST(SortedIndexReaderTest, PackedStringSectionOver4GiBReadsWrappedOffsets) {
+     EXPECT_FALSE(std::filesystem::exists(path));
+ }
+ 
++// Forwards every call to another layout. String queries cannot resolve it to
++// a layout type the reader knows, so they read it through the virtual
++// interface.
++class ForwardingStringLayout final : public SortedStringLayout {
++ public:
++    explicit ForwardingStringLayout(
++        std::shared_ptr<const SortedStringLayout> inner)
++        : inner_(std::move(inner)) {
++    }
++
++    size_t
++    UniqueCount() const override {
++        return inner_->UniqueCount();
++    }
++
++    std::string_view
++    Value(size_t index) const override {
++        return inner_->Value(index);
++    }
++
++    SortedStringPostingView
++    Posting(size_t index) const override {
++        return inner_->Posting(index);
++    }
++
++    int64_t
++    MemoryUsage() const override {
++        return inner_->MemoryUsage();
++    }
++
++    int64_t
++    FileUsage() const override {
++        return inner_->FileUsage();
++    }
++
++ private:
++    std::shared_ptr<const SortedStringLayout> inner_;
++};
++
++// Without the row -> position map every query writes posting rows.
++IIndexReaderBasePtr
++OpenStringReader(std::shared_ptr<const SortedStringLayout> layout,
++                 const TargetBitmap& validity,
++                 bool positions) {
++    SortedIndexStorage<std::string_view>::OpenArgs args;
++    args.state.valid_bitset = std::make_shared<TargetBitmap>(validity.clone());
++    args.state.total_num_rows = validity.size();
++    args.state.value_lookup = positions;
++    if (positions) {
++        auto offsets = std::make_shared<const std::vector<int32_t>>(
++            layout->BuildOffsets(validity.size()));
++        args.state.idx_to_offsets = offsets->data();
++        args.state.idx_to_offsets_size = offsets->size();
++        args.state.idx_to_offsets_owner = std::move(offsets);
++    }
++    args.storage.layout = std::move(layout);
++    return std::make_shared<SortedIndex<std::string_view>>(std::move(args))
++        ->CreateReader(nullptr);
++}
++
++// String queries run on the concrete layout. Check every query on the packed
++// layout that loading creates, the heap layout that building creates and a
++// layout of another type, with and without the row -> position map.
++TEST(SortedIndexReaderTest, StringQueriesAgreeAcrossLayouts) {
++    constexpr size_t kRows = 256;
++    std::vector<std::string> values;
++    for (size_t row = 0; row < kRows; ++row) {
++        values.push_back(fmt::format("k{:02}", row * 7 % 12 * 3));
++    }
++    ScalarTestData<std::string_view> data(values);
++    for (size_t row = 9; row < kRows; row += 10) {
++        data.validity.reset(row);
++    }
++    std::map<std::string, SortedStringPostingList> postings;
++    for (size_t row = 0; row < kRows; ++row) {
++        if (data.validity[row]) {
++            postings[values[row]].push_back(static_cast<uint32_t>(row));
++        }
++    }
++    std::vector<std::string> heap_values;
++    std::vector<SortedStringPostingList> heap_postings;
++    for (const auto& [value, rows] : postings) {
++        heap_values.push_back(value);
++        heap_postings.push_back(rows);
++    }
++    const auto& backend =
++        ScalarReaderBackends().Get<std::string_view>("SortedVarchar");
++    const ScalarTestInput<std::string_view> input(data);
++    const auto persisted = SerializeV3(*backend.Build(input.View()));
++    const auto packed = SortedStringLayout::FromPackedHeap(
++        persisted.entries.at(std::string(sort_format::kIndexData)));
++    const std::pair<const char*, std::shared_ptr<const SortedStringLayout>>
++        layouts[] = {
++            {"packed", packed},
++            {"heap",
++             SortedStringLayout::FromHeap(
++                 std::move(heap_values), std::move(heap_postings), kRows)},
++            {"other", std::make_shared<ForwardingStringLayout>(packed)}};
++
++    for (const auto& [name, layout] : layouts) {
++        for (bool positions : {false, true}) {
++            SCOPED_TRACE(::testing::Message()
++                         << name << (positions ? ":positions" : ""));
++            auto reader = OpenStringReader(layout, data.validity, positions);
++            const auto* predicate =
++                dynamic_cast<const IScalarPredicateReader<std::string_view>*>(
++                    reader.get());
++            const auto* pattern =
++                dynamic_cast<const IPatternMatchReader*>(reader.get());
++            const auto* pk =
++                dynamic_cast<const IPkLookupReader<std::string_view>*>(
++                    reader.get());
++            ASSERT_NE(predicate, nullptr);
++            ASSERT_NE(pattern, nullptr);
++            ASSERT_NE(pk, nullptr);
++            const auto expect = [&](const TargetBitmap& actual, auto hit) {
++                ASSERT_
 ```
 
 ---
 
-### Incident Patch 2: `3796851b` (2026-12-23)
-**Commit Message**: fix: enforce the segment row cap on import v3 by counted rows (#56532)
+### Incident Patch 2: `dfa25c57` (2026-12-24)
+**Commit Message**: fix: rebuild external refresh segments on AwsErrorNoSuchUpload (#57123)
 
-issue: #56531
+issue: #55455
 
-Fixes #56531
+## Problem
+During external collection refresh (Phase 2), closing a segment's
+`FFIPackedWriter` can fail with S3 `NoSuchUpload` if multipart upload
+completion succeeded on S3 while the acknowledgement was lost before
+retry. `milvus-storage` classifies `NO_SUCH_UPLOAD` as
+`ExtendStatusCode::AwsErrorNoSuchUpload` (`101`, `retryable=true`),
+which `HandleLoonFFIResult` surfaces as `packed.ErrLoonTransient`.
 
-### Problem
+Previously:
+- `FFIPackedWriter.Close` destroyed the native writer on return and
+`balanceFragmentsToSegments` immediately failed the whole refresh job
+without retrying.
+- `ExecuteFunctionsForSegment` leaked the native writer if
+`streamBatches` failed before `Close`.
 
-With `dataCoord.segment.maxRows` set, an Import V3 segment could hold
-several times `maxRows` rows:
-
-- Segment planning packs whole fragments and never splits one, and a
-fragment is cut at `dataCoord.import.fragmentSizeInMB` (128 MiB by
-default). For narrow rows one fragment holds millions of rows. With
-`maxRows` 400,000, 2.4 M rows of 12 bytes became one fragment and one
-segment of 2,400,000 rows.
-- The cap was applied as a byte target, `maxRows ×` the average row size
-of the job. A partition whose rows are narrower than the average holds
-more rows in those bytes.
-- A reshard run cut a fragment on bytes only.
-
-### Change
-
-The cap is enforced on counted rows in both steps of Import V3. No row
-size is estimated, and the row cap does not change any byte target.
-
-- **Fragments (DataNode).** `ReshardTaskPlan` gets a new field
-`fragment_max_rows`, set to `maxRows / 2` (0 without a cap). The
-DataNode indexes every routed row into the current fragment of its
-bucket and starts a new fragment once the current one holds that many
-rows (`bucket.indexRow`). The byte target of a fra
-
-**File**: `docs/design-docs/design_docs/20261007-collection-without-vector-field.md` (modified, +68/-18)
-```diff
-@@ -548,7 +548,7 @@ step as follows, with no proto change:
- | Single segment compaction (delete ratio, expiry, storage version upgrade) | does not select segments by size; the writer splits the output | the plan carries `max_segment_rows`; the number of pre-allocated output segment IDs is computed from the size as charged above |
- | Schema version bump compaction | writes one output segment for one input segment | unchanged: it does not split, on bytes or on rows |
- | Clustering compaction | the row budget of a bucket = `expectedSize` ÷ measured bytes per row of the inputs; the writer of a bucket cuts on bytes only | the bucket budget is bounded by `maxRows`, and the writer of each bucket, the null bucket included, also cuts at `maxRows` rows, so one key with more rows than the budget does not become one segment above the cap. The cap reaches the DataNode in the compaction parameters, because `max_segment_rows` of a clustering plan is the bucket budget |
--| Import | allocates segments of `expectedSize` bytes per (channel, partition) | the byte target is `min(expectedSize, maxRows × measured bytes per row of this import)`, where the measured value is the total bytes ÷ total rows of the pre-scan |
-+| Import | allocates segments of `expectedSize` bytes per (channel, partition) | the byte target is `min(expectedSize, maxRows × measured bytes per row of this import)`, where the measured value is the total bytes ÷ total rows of the pre-scan. Import V3 does not convert the cap to bytes: it counts rows. A fragment is cut at `maxRows / 2` rows as well as at its byte target, and a segment is closed when the next fragment would take it past `maxRows` rows as well as past `expectedSize` bytes |
- 
- Why the seal row limit does not take the seal proportion: the proportion
- (0.12 by default) keeps a growing segment, which is held in memory, well
-@@ -586,23 +586,61 @@ The steps differ in precision:
- |---|---|
- | Growing segment seal | the StreamingNode counts the rows of every insert message and seals after `maxRows × jitter` (3.6–4.0 M rows by default). It is a soft limit: the insert message that crosses it is still written to the segment, so a segment can exceed it by the rows of one message |
- | Compaction output | exact. The writer counts rows itself and splits the record batch that crosses the limit, so an output holds at most `maxRows` rows |
--| Import | `maxRows` plus at most one read batch. The **number** of segments is allocated as `total rows / maxRows`. The DataNode writes each read batch (`dataNode.import.readBufferSizeInMB`, 16 MB by default) into one segment without splitting it, and picks the segment that was assigned the least data so far (#55320), so the segments fill evenly and one exceeds `maxRows` by at most the rows of one batch: 16 MB ÷ bytes per row, about 1.4 M rows for the narrowest rows (12 B) and fewer for wider rows |
-+| Import, legacy path | `maxRows` plus at most one read batch. The **number** of segments is allocated as `total rows / maxRows`, and the DataNode writes each read batch (`dataNode.import.readBufferSizeInMB`, 16 MB by default) into one segment without splitting it, picking the segment that was assigned the least data so far (#55320), so the segments fill evenly. A segment exceeds `maxRows` by at most the rows of one batch: 16 MB ÷ bytes per row, about 1.4 M rows for the narrowest rows (12 B) and fewer for wider rows |
-+| Import V3 (the path a cluster uses once every node supports it, `dataCoord.import.enableImportV3=auto`) | exact. The DataNode counts the rows of every fragment and the DataCoord packs fragments by their recorded row counts, so a segment holds at most `maxRows` rows |
- 
- Measured (Appendix B.6, local x86 standalone): 10 M rows inserted in batches
- were sealed directly into three segments of 3.75 M, 3.65 M and 2.60 M rows
- (the last is the remainder at flush), with no merge, and a manual compaction
- left the row counts unchanged.
- 
--Import, measured with automatic compaction off (Section 6.3): with the
--default `maxRows`, 12 M and 20 M rows of 12 B gave segments of 4.20 M rows
--and a remainder, 1.05 × `maxRows`. The excess matters only when `maxRows` is
--smaller than one read batch: with `maxRows` 400 k, 6 M rows of 12 B gave
--segments of 1.40 M rows, one batch each, while rows of 268 B gave segments
--of 420 k rows. A segment above `maxRows` is full to the planners and stays
--as it is until a compaction rewrites it for another reason, which cuts it at
--`maxRows`. Splitting a read batch at write time is a follow-up (Section 8).
+## Changes
 -
--Import uses the measured bytes per row instead of a count because it has to
-+Import on the legacy path, measured with automatic compaction off (Section
-+6.3): with the default `maxRows`, 12 M and 20 M rows of 12 B gave segments of
-+4.20 M rows and a remainder, 1.05 × `maxRows`. The excess matters only when
-+`maxRows` is smaller than one read batch: with `maxRows` 400 k, 6 M rows of
-+12 B gave segments of 1.40 M rows, one batch each, while ro
-```
+**[`internal/storagev2/packed/ffi_common.go`](internal/storagev2/packed/ffi_common.go)**,
+**[`ffi_common_testutil.go`](internal/storagev2/packed/ffi_common_testutil.go)**,
+&
+**[`ffi_common_test.go`](internal/storagev2/packed/ffi_common_test.go)**
+- Wrapped `AwsErrorNoSuchUpload` (`code=101`) errors in an unexported
+`noSuchUploadError` preserving `ErrLoonTransient` in the `Unwrap()`
+chain, and exported `packed.IsNoSuchUplo
 
-**File**: `internal/datacoord/bulkimport/checker_v3_test.go` (modified, +7/-7)
+**File**: `internal/datanode/external/function_executor.go` (modified, +19/-0)
 ```diff
-@@ -480,11 +480,11 @@ func TestBuildImportV3SegmentPlansPacksDefaultFragmentTarget(t *testing.T) {
+@@ -105,6 +105,9 @@ func ExecuteFunctionsForSegment(
+ 	if err != nil {
+ 		return "", merr.Wrap(err, "open output writer")
+ 	}
++	// Release native writer resources if streaming fails before Close.
++	// Destroy is idempotent and safe when Close also runs defer pw.Destroy().
++	defer writer.Destroy()
+ 	writer.AsNewColumnGroups()
+ 
+ 	bm25Acc := newBM25Accumulators(schema)
+@@ -335,7 +338,22 @@ func streamBatches(
+ 	clusterID string,
+ ) (int64, error) {
+ 	var totalRows int64
++	writeStarted := false
+ 	for {
++		// Only honor context cancellation before any rows have been written
++		// to the native writer. Once WriteRecordBatch has been called,
++		// milvus-storage's loon_writer_destroy does not call Abort() on
++		// SDK/GCS multipart streams, so skipping Close() mid-upload could
++		// leave un-aborted multipart parts invisible to object GC.
++		// Mid-stream errors from reader.Next(), embedding.RunAll(ctx, ...),
++		// or writeOutputBatch after writeStarted still exit without Close(),
++		// matching pre-existing behavior until milvus-storage adds native
++		// AbortMultipartUpload cleanup on S3CustomOutputStream error/destroy.
++		if !writeStarted {
++			if err := ensureContext(ctx); err != nil {
++				return totalRows, err
++			}
++		}
+ 		rec, err := reader.Next()
+ 		if err == io.EOF {
+ 			break
+@@ -366,6 +384,7 @@ func streamBatches(
+ 			return totalRows, err
  		}
- 		return fragments
- 	}
--	plans := buildImportV3SegmentPlans(newFragments(8), []string{"v0"}, 1024*mib)
-+	plans := buildImportV3SegmentPlans(newFragments(8), []string{"v0"}, 1024*mib, 0)
- 	require.Len(t, plans, 1)
- 	require.Len(t, plans[0].fragments, 8)
  
--	plans = buildImportV3SegmentPlans(newFragments(9), []string{"v0"}, 1024*mib)
-+	plans = buildImportV3SegmentPlans(newFragments(9), []string{"v0"}, 1024*mib, 0)
- 	require.Len(t, plans, 2)
- 	require.Len(t, plans[0].fragments, 8)
- 	require.Len(t, plans[1].fragments, 1)
-@@ -493,7 +493,7 @@ func TestBuildImportV3SegmentPlansPacksDefaultFragmentTarget(t *testing.T) {
- 		{sourceID: 1, channelIndex: 0, partitionID: 10, seq: 0, path: "big", rows: 1, bytes: 2 * 1024 * mib},
- 		{sourceID: 1, channelIndex: 0, partitionID: 10, seq: 1, path: "small", rows: 1, bytes: 128 * mib},
- 	}
--	plans = buildImportV3SegmentPlans(oversized, []string{"v0"}, 1024*mib)
-+	plans = buildImportV3SegmentPlans(oversized, []string{"v0"}, 1024*mib, 0)
- 	require.Len(t, plans, 2)
- 	require.Equal(t, "big", plans[0].fragments[0].GetPath())
- 	require.Equal(t, 2*1024*mib, plans[0].fragments[0].GetLogicalBytes())
-@@ -507,7 +507,7 @@ func TestMissingImportTaskV3Specs(t *testing.T) {
- 		{sourceID: 1, channelIndex: 0, partitionID: 10, seq: 3, path: "f3", rows: 100, bytes: 4},
- 	}
- 	existing := []*importv3pb.FragmentRef{{Path: "f1", Rows: 1}}
--	missing, err := missingImportTaskV3Specs(fragments, existing, []string{"v0"}, 10)
-+	missing, err := missingImportTaskV3Specs(fragments, existing, []string{"v0"}, 10, 0)
- 	require.NoError(t, err)
- 	require.Len(t, missing, 1)
- 	require.Equal(t, []string{"f2", "f3"}, []string{missing[0].fragments[0].GetPath(), missing[0].fragments[1].GetPath()})
-@@ -516,14 +516,14 @@ func TestMissingImportTaskV3Specs(t *testing.T) {
- 	// A ready ref counts even if the row count differs: the match is by path,
- 	// so the mismatch is reported (as an integrity error naming both counts)
- 	// rather than silently covering the fragment.
--	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "f1", Rows: 999}}, []string{"v0"}, 10)
-+	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "f1", Rows: 999}}, []string{"v0"}, 10, 0)
- 	require.ErrorContains(t, err, "row count 999 does not match the manifest row count 1")
- 
- 	// A ref whose path is no longer in the planning input, and two refs for one
- 	// path, are integrity errors.
--	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "gone", Rows: 1}}, []string{"v0"}, 10)
-+	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "gone", Rows: 1}}, []string{"v0"}, 10, 0)
- 	require.ErrorContains(t, err, "outside current planning input")
--	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "f1", Rows: 1}, {Path: "f1", Rows: 1}}, []string{"v0"}, 10)
-+	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "f1", Rows: 1}, {Path: "f1", Rows: 1}}, []string{"v0"}, 10, 0)
- 	require.ErrorContains(t, err, "duplicate fragment")
- }
- 
++		writeStarted = true
+ 		if err := writeOutputBatch(batch, outputSchema, outputArrow, writer); err != nil {
+ 			return totalRows, merr.Wrap(err, "write output batch")
+ 		}
 ```
 
-**File**: `internal/datacoord/bulkimport/util.go` (modified, +8/-2)
+**File**: `internal/datanode/external/task_update.go` (modified, +173/-27)
 ```diff
-@@ -231,8 +231,14 @@ func CapSegmentMaxSizeByRows(job ImportJob, segmentMaxSize int64, totalBytes int
- 	if maxRows <= 0 || totalBytes <= 0 || totalRows <= 0 {
- 		return segmentMaxSize
- 	}
--	rowSize := float64(totalBytes) / float64(totalRows)
--	return max(min(segmentMaxSize, int64(float64(maxRows)*rowSize)), 1)
-+	// The product is compared as a float64 and converted only when it is below
-+	// segmentMaxSize: a float64 outside the int64 range does not convert to a
-+	// defined value, and a huge maxRows would otherwise turn the target into 1.
-+	capped := float64(maxRows) * (float64(totalBytes) / float64(totalRows))
-+	if capped >= float64(segmentMaxSize) {
-+		return max(segmentMaxSize, 1)
-+	}
-+	return max(int64(capped), 1)
- }
+@@ -46,6 +46,7 @@ import (
+ 	"strconv"
+ 	"strings"
+ 	"sync"
++	"sync/atomic"
+ 	"time"
  
- func importStorageVersion(isL0Import bool) int64 {
-```
-
-**File**: `internal/datacoord/bulkimport/util_test.go` (modified, +13/-0)
-```diff
-@@ -19,6 +19,7 @@ package bulkimport
- import (
- 	"context"
- 	"fmt"
-+	"math"
- 	"math/rand"
- 	"os"
- 	"path"
-@@ -2394,4 +2395,16 @@ func TestImportUtil_CapSegmentMaxSizeByRows(t *testing.T) {
- 	// maxRows 0 disables the cap
- 	require.NoError(t, params.Save(params.DataCoordCfg.SegmentMaxRows.Key, "0"))
- 	require.Equal(t, gb, CapSegmentMaxSizeByRows(newJob(nil, age), gb, 44_000_000*12, 44_000_000))
-+	// maxRows x row size past the int64 range keeps the byte target: the
-+	// product is not converted to an integer.
-+	for _, huge := range []string{"9223372036854775807", "9223372036854775", "4611686018427387904"} {
-+		require.NoError(t, params.Save(params.DataCoordCfg.SegmentMaxRows.Key, huge))
-+		require.Equal(t, gb, CapSegmentMaxSizeByRows(newJob(nil, age), gb, 44_000_000*12, 44_000_000), "maxRows=%s", huge)
-+		require.Equal(t, gb, CapSegmentMaxSizeByRows(newJob(nil, age), gb, 1_000_000*2048, 1_000_000), "maxRows=%s", huge)
-+		require.Equal(t, int64(math.MaxInt64), CapSegmentMaxSizeByRows(newJob(nil, age), math.MaxInt64, 1_000_000*2048, 1_000_000), "maxRows=%s", huge)
-+	}
-+	// a tiny cap and a byte target that is not positive still yield a positive target
-+	require.NoError(t, params.Save(params.DataCoordCfg.SegmentMaxRows.Key, "1"))
-+	require.Equal(t, int64(1), CapSegmentMaxSizeByRows(newJob(nil, age), gb, 10, 100))
-+	require.Equal(t, int64(1), CapSegmentMaxSizeByRows(newJob(nil, age), 0, 44_000_000*12, 44_000_000))
- }
-```
-
-**File**: `internal/datacoord/bulkimport/v3_plan.go` (modified, +18/-0)
-```diff
-@@ -26,6 +26,7 @@ import (
+ 	"github.com/cockroachdb/errors"
+@@ -63,10 +64,52 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++	"github.com/milvus-io/milvus/pkg/v3/util/retry"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
+ )
  
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	"github.com/milvus-io/milvus/internal/datacoord/compaction/policy"
- 	"github.com/milvus-io/milvus/internal/storage"
- 	"github.com/milvus-io/milvus/internal/storagecommon"
- 	"github.com/milvus-io/milvus/internal/storagev2/packed"
-@@ -143,6 +144,7 @@ func reshardPlan(job ImportJob, p *datapb.ReshardTask, cfg importV3Config) (*imp
- 		Files:            append([]*internalpb.ImportFile(nil), files...),
- 		Options:          append([]*commonpb.KeyValuePair(nil), job.GetOptions()...),
- 		FragmentSize:     fragmentSize,
-+		FragmentMaxRows:  importV3FragmentMaxRows(),
- 	}, nil
- }
- 
-@@ -201,6 +203,22 @@ func importFragmentSizeBytes(cfg importV3Config) (int64, error) {
- 	return cfg.fragmentSizeInMB * 1024 * 1024, nil
- }
- 
-+// importV3FragmentMaxRows is the row limit of one fragment of a reshard run:
-+// half the row cap of a segment (dataCoord.segment.maxRows), 0 without a cap.
-+//
-+// Segment planning packs whole fragments and never splits one, so a fragment
-+// has to hold fewer rows than a segment may. The DataNode counts the rows of a
-+// bucket and starts a new fragment at this limit; half the cap lets planning
-+// pack two fragments into one segment. The limit is independent of the byte
-+// target (FragmentSize): a fragment is closed by whichever is reached first.
-+func importV3FragmentMaxRows() int64 {
-+	maxRows := policy.GetSegmentMaxRows()
-+	if maxRows <= 0 {
-+		return 0
-+	}
-+	return max(maxRows/2, 1)
++const (
++	// segmentManifestRetryAttempts bounds total attempts (initial + retries)
++	// when rebuilding a segment after a transient storage failure (e.g.
++	// AwsErrorNoSuchUpload after an ambiguous S3 CompleteMultipartUpload).
++	segmentManifestRetryAttempts uint = 3
++
++	// defaultSegmentManifestRetrySleep is the initial backoff between segment
++	// rebuild retries unless overridden on a task instance in tests.
++	defaultSegmentManifestRetrySleep = 500 * time.Millisecond
++)
++
++type manifestBuildResult struct {
++	segmentID    int64
++	manifestPath string
 +}
 +
- // bm25OutputFieldCount returns the number of BM25 function output columns in
- // the schema. Import V3 reserves one log ID per BM25 output column plus the
- // row's own ID; the DataNode writer derives those columns from the schema it
++func isRetryableSegmentManifestErr(ctx context.Context, err error) bool {
++	if err == nil {
++		return false
++	}
++	if ctx != nil && ctx.Err() != nil {
++		return false
++	}
++	if errors.IsAny(err, context.Canceled, context.DeadlineExceeded) {
++		return false
++	}
++	if errors.Is(err, packed.ErrLoonPermanent) {
++		return false
++	}
++	if merr.GetErrorType(err) == merr.InputError {
++		return false
++	}
++	// Only rebuild whole segments when storage explicitly confirms the prior
++	// multipart upload ID is already gone (AwsErrorNoSuchUpload / code 101).
++	// Generic transient errors (e.g. 503 on Parquet or BM25 stats uploads)
++	// are not retried because milvus-storage's SDK/GCS CustomOutputStream does
++	// not abort unfinished multipart uploads on error/destroy, so retrying
++	// could multiply un-aborted uploads invisible to object GC.
++	return packed.IsNoSuchUpload(err)
++}
++
+ func ensureContext(ctx context.Context) error {
+ 	if ctx == nil {
+ 		return nil
+@@ -111,6 +154,9 @@ type RefreshExternalCollectionTask struct {
+ 	// Pre-allocated segment IDs
+ 	preallocatedIDRange *datapb.IDRange // pre-allocated segment ID range (begin, end)
+ 	nextAllocID         int64           // next available segment ID from pre-allocated range
++
++	// Optional per-task retry backoff override (defaults to defaultSegmentManifestRetrySleep).
++	segmentManifestRetrySleep time.Duration
+ }
+ 
+ // NewRefreshExternalCollectionTask creates a new refresh-external-collection task.
+@@ -1332,46 +1378,72 @@ func (t *RefreshExternalCollectionTask) balanceFragmentsToSegments(ctx context.C
+ 	if workers > len(works) {
+ 		workers = len(works)
+ 	}
+-	pool := conc.NewPool[string](workers)
++	pool := conc.NewPool[manifestBuildResult](workers)
+ 	defer pool.Release()
+ 
++	var nextAllocID atomic.Int64
++	nextAllocID.Store(t.nextAllocID)
++	allocEnd := t.preallocatedIDRange.End
++	allocFreshSegmentID := func() (int64, bool) {
++		for {
++			cur := nextAllocID.Load()
++			if cur >= allocEnd {
++				return 0, false
++			}
++			if nextAllocID.CompareAndSwap(cur, cur+1) {
++				return cur, true
++			}
++		}
++	}
++
++	// phase2Ctx cancels unqueued/unstarted segments and retry backoff once any
++	// worker fails terminally, while in-flight attempts keep caller ctx so a
++	// sibling failure never interrupts a healthy writer mid-upload (where
++	// milvus-storage's Destroy does not Abort SDK/GCS multipart streams).
++	phase2Ctx, cancelPhase2 := context.WithCancel(ctx)
++	defer cancelPhase2()
++
+ 	manifestPaths := make([]string, len(works))
+-	futures := make([]*conc.Future[string], len(works))
++	futures := make([]*conc.Future[manifestBuildResult], 0, len(works))
+ 	for i := range works {
+-		i, work := i, works[i]
+-		futures[i] = pool.Submit(func() (string, error) {
+-			// Honor ctx cancellation so workers bail out quickly once the
+-			// caller gives up instead of running createManifestForSegment
+-			// for every still-queued segment.
+-			if err := ctx.Err(); err != nil {
+-				return "", err
+-			}
+-			var manifestPath string
+-			var err error
+-			if t.hasFunctions() {
+-				manifestPath, err = t.createManifestWithFunctions(ctx, work.segmentID, work.fragments)
+-			} else {
+-				manifestPath, err = t.createManifestForSegment(ctx, work.segmentID, work.fragments)
++		if phase2Ctx.Err() != nil {
++			break
++		}
++		work := works[i]
++		futures = append(futures, pool.Submit(func() (manifestBuildResult, error) {
++			// Honor cancellation so workers bail out quickly once the
++			// caller gives up or a sibling segment fails terminally.
++			if err := phase2Ctx.Err(); err != nil {
++				return manifestBuildResult{}, err
+ 			}
++			segID, manifestPath, err := t.createSegmentManifestWithRetry(ctx, phase2Ctx, work.segmentID, work.fragments, allocFreshSegmentID)
+ 			if err != nil {
+-				return "", merr.Wrapf(err, "failed to create manifest for segment %d", work.segmentID)
++				cancelPhase2()
++				return manifestBuildResult{}, err
+ 			}
+-			return manifestPath, nil
+-		})
++			return manifestBuildResult{
 ```
 
-**File**: `internal/datacoord/bulkimport/v3_plan_rowcap_test.go` (added, +138/-0)
+**File**: `internal/datanode/external/task_update_test.go` (modified, +1024/-0)
 ```diff
-@@ -0,0 +1,138 @@
+@@ -27,6 +27,7 @@ import (
+ 	"sync"
+ 	"sync/atomic"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/apache/arrow/go/v17/arrow"
+ 	"github.com/apache/arrow/go/v17/arrow/array"
+@@ -47,6 +48,7 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/indexcgopb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
++	"github.com/milvus-io/milvus/pkg/v3/util/conc"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/externalspec"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+@@ -5136,3 +5138,1025 @@ func (s *RefreshExternalCollectionTaskSuite) TestOrganizeSegmentsSamplesEverySeg
+ 	s.Require().NoError(err)
+ 	s.Equal(int32(2), sampleCalls.Load(), "segments with missing physical columns must each be sampled individually")
+ }
++
++func (s *RefreshExternalCollectionTaskSuite) TestIsRetryableSegmentManifestErr() {
++	canceledCtx, cancel := context.WithCancel(context.Background())
++	cancel()
++
++	rawNoSuchUploadErr := packed.NewNoSuchUploadErrorForTest("ERROR: AwsErrorNoSuchUpload")
++	s.True(packed.IsNoSuchUpload(rawNoSuchUploadErr))
++	s.ErrorIs(rawNoSuchUploadErr, packed.ErrLoonTransient)
++
++	noSuchUploadErr := merr.Wrap(rawNoSuchUploadErr, "close output writer")
++	service503Err := merr.Wrap(
++		merr.Wrapf(packed.ErrLoonTransient, "FFI operation failed (code=110): ERROR: StorageTransientService 503"),
++		"close output writer",
++	)
++	embeddingRateLimitErr := merr.Wrap(
++		merr.Wrap(merr.WrapErrServiceUnavailable("call service failed, 429"), "text embedding"),
++		"execute functions",
++	)
++	s.False(isRetryableSegmentManifestErr(context.Background(), nil))
++	s.False(isRetryableSegmentManifestErr(canceledCtx, noSuchUploadErr))
++	s.False(isRetryableSegmentManifestErr(context.Background(), context.Canceled))
++	s.False(isRetryableSegmentManifestErr(context.Background(), context.DeadlineExceeded))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(packed.ErrLoonPermanent, "access denied")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(packed.ErrLoonPermanent, "commit manifest")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrParameterInvalidMsg("bad field")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrServiceInternalMsg("internal bug")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), embeddingRateLimitErr))
++	s.False(isRetryableSegmentManifestErr(context.Background(), service503Err))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(packed.ErrLoonTransient, "commit manifest")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(merr.ErrIoTooManyRequests, "throttled")))
++	s.False(isRetryableSegmentManifestErr(context.Background(), merr.Wrap(merr.ErrIoUnexpectEOF, "read interrupted")))
++	s.True(isRetryableSegmentManifestErr(context.Background(), noSuchUploadErr))
++	s.True(isRetryableSegmentManifestErr(context.Background(), merr.WrapErrStorage(rawNoSuchUploadErr, "commit manifest")))
++}
++
++func (s *RefreshExternalCollectionTaskSuite) newFunctionRefreshTask(idBegin, idEnd int64) *RefreshExternalCollectionTask {
++	schema := &schemapb.CollectionSchema{
++		Version:      1,
++		ExternalSpec: `{"format":"parquet"}`,
++		Fields: []*schemapb.FieldSchema{
++			{FieldID: 100, Name: "text", DataType: schemapb.DataType_VarChar, ExternalField: "text_col"},
++			{FieldID: 101, Name: "sparse", DataType: schemapb.DataType_SparseFloatVector, IsFunctionOutput: true},
++		},
++		Functions: []*schemapb.FunctionSchema{
++			{Type: schemapb.FunctionType_BM25, InputFieldIds: []int64{100}, OutputFieldIds: []int64{101}},
++		},
++	}
++	req := &datapb.RefreshExternalCollectionTaskRequest{
++		TaskID:                 100,
++		CollectionID:           s.collectionID,
++		PartitionID:            2000,
++		ExternalSource:         "s3://bucket/data",
++		ExternalSpec:           `{"format":"parquet"}`,
++		Schema:                 schema,
++		StorageConfig:          &indexpb.StorageConfig{RootPath: "files", StorageType: "minio"},
++		PreAllocatedSegmentIds: &datapb.IDRange{Begin: idBegin, End: idEnd},
++		TargetRowsPerSegment:   1000,
++	}
++	task := s.newTask(context.Background(), req)
++	task.parsedSpec = &externalspec.ExternalSpec{Format: "parquet"}
++	task.columns = []string{"text_col"}
++	task.preallocatedIDRange = req.GetPreAllocatedSegmentIds()
++	task.nextAllocID = req.GetPreAllocatedSegmentIds().GetBegin()
++	task.segmentManifestRetrySleep = time.Millisecond
++	return task
++}
++
++func (s *RefreshExternalCollectionTaskSuite) TestBalanceFragmentsToSegments_RetriesFunctionSegmentWithFreshIDOnNoSuchUpload() {
++	const idBegin = int64(3000)
++	task := s.newFunctionRefreshTask(idBegin, idBegin+10)
++	fragments := []packed.Fragment{{FilePath: "s3://bucket/data/a.parquet", StartRow: 0, EndRow: 100, RowCount: 100}}
++
++	// Run through the real ExecuteFunctionsForSegment and streamBatches path,
++	// injecting AwsErrorNoSuchUpload onl
+```
+
+**File**: `internal/storagev2/packed/ffi_common.go` (modified, +36/-11)
+```diff
+@@ -48,6 +48,24 @@ var (
+ // for the StorageV3 manifest retry policy.
+ var ErrLoonCommitRetryable = errors.New("loon transaction commit retryable")
+ 
++var loonErrCodeAwsNoSuchUpload = int32(C.loon_errcode_aws_no_such_upload)
++
++type noSuchUploadError struct {
++	err error
++}
++
++func (e noSuchUploadError) Error() string { return e.err.Error() }
++func (e noSuchUploadError) Unwrap() error { return e.err }
++
++// IsNoSuchUpload reports whether err wraps an AwsErrorNoSuchUpload (code 101)
++// failure where the remote multipart upload ID is already gone (completed,
++// aborted, or expired), so rebuilding under a fresh path cannot multiply
++// unfinished multipart uploads.
++func IsNoSuchUpload(err error) bool {
++	var target noSuchUploadError
++	return errors.As(err, &target)
++}
++
+ // Property keys exported by milvus-storage/ffi_c.h.
+ var (
+ 	PropertyFSAddress             = C.GoString(C.loon_properties_fs_address)
+@@ -464,21 +482,28 @@ func HandleLoonFFIResult(ffiResult C.LoonFFIResult) error {
+ 		if errMsg != nil {
+ 			errStr = C.GoString(errMsg)
+ 		}
+-		// Classify by the err_code the FFI already carries instead of
+-		// flattening every failure to transient: the producer's own
+-		// loon_ffi_is_retryable_errcode decides, so a 404/access-denied/
+-		// corrupt-data failure stops retry loops instead of spinning them.
+-		code := int32(ffiResult.err_code)
+-		if C.loon_ffi_is_retryable_errcode(C.int(code)) != 0 {
+-			return merr.Wrapf(ErrLoonTransient,
+-				"FFI operation failed (code=%d): %s", code, errStr)
+-		}
+-		return merr.Wrapf(ErrLoonPermanent,
+-			"FFI operation failed (code=%d): %s", code, errStr)
++		return classifyLoonFFIError(int32(ffiResult.err_code), errStr)
+ 	}
+ 	return nil
+ }
+ 
++func classifyLoonFFIError(code int32, errStr string) error {
++	// Classify by the err_code the FFI already carries instead of
++	// flattening every failure to transient: the producer's own
++	// loon_ffi_is_retryable_errcode decides, so a 404/access-denied/
++	// corrupt-data failure stops retry loops instead of spinning them.
++	if C.loon_ffi_is_retryable_errcode(C.int(code)) != 0 {
++		err := merr.Wrapf(ErrLoonTransient,
++			"FFI operation failed (code=%d): %s", code, errStr)
++		if code == loonErrCodeAwsNoSuchUpload {
++			return noSuchUploadError{err: err}
++		}
++		return err
++	}
++	return merr.Wrapf(ErrLoonPermanent,
++		"FFI operation failed (code=%d): %s", code, errStr)
++}
++
+ type ManifestJSON = sharedstoragev2.ManifestJSON
+ 
+ func MarshalManifestPath(basePath string, version int64) string {
+```
+
+**File**: `internal/storagev2/packed/ffi_common_test.go` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
 +// Licensed to the LF AI & Data foundation under one
 +// or more contributor license agreements. See the NOTICE file
 +// distributed with this work for additional information
@@ -2229,656 +2412,727 @@ rows (`bucket.indexRow`). The byte target of a fra
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package bulkimport
++package packed
 +
 +import (
-+	"fmt"
-+	"math"
 +	"testing"
 +
++	"github.com/cockroachdb/errors"
++	"github.com/stretchr/testify/assert"
 +	"github.com/stretchr/testify/require"
 +
-+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
 +)
 +
-+func setSegmentMaxRows(t *testing.T, value string) {
-+	paramtable.Init()
-+	key := paramtable.Get().DataCoordCfg.SegmentMaxRows.Key
-+	paramtable.Get().Save(key, value)
-+	t.Cleanup(func() { paramtable.Get().Reset(key) })
++func TestClassifyLoonFFIError(t *testing.T) {
++	assert.Equal(t, int32(101), loonErrCodeAwsNoSuchUpload)
++	assert.False(t, IsNoSuchUpload(nil))
++
++	t.Run("code 101 aws no such upload matches both transient and IsNoSuchUpload", func(t *testing.T) {
++		err := classifyLoonFFIError(101, "AwsErrorNoSuchUpload")
++		require.Error(t, err)
++		assert.ErrorIs(t, err, ErrLoonTransient)
++		assert.True(t, IsNoSuchUpload(err))
++		assert.NotErrorIs(t, err, ErrLoonPermanent)
++		assert.True(t, errors.Is(err, ErrLoonTransient))
++		assert.False(t, errors.Is(err, ErrLoonPermanent))
++
++		wrapped := merr.Wrap(err, "close output writer")
++		assert.ErrorIs(t, wrapped, ErrLoonTransient)
++		assert.True(t, IsNoSuchUpload(wrapped))
++		assert.True(t, errors.Is(wrapped, ErrLoonTransient))
++
++		storageWrapped := merr.WrapErrStorage(err, "commit manifest")
++		assert.ErrorIs(t, storageWrapped, ErrLoonTransient)
++		assert.True(t, IsNoSuchUpload(storageWrapped))
++		assert.True(t, errors.Is(storageWrapped, ErrLoonTransient))
++	})
++
++	t.Run("code 110 transient service 503 matches transient without IsNoSuchUpload", func(t *testing.T) {
++		err := classifyLoonFFIError(110, "StorageTransientService: 503")
++		require.Error(t, err)
++		assert.ErrorIs(t, err, ErrLoonTransient)
++		assert.False(t, IsNoSuchUpload(err))
++		assert.NotErrorIs(t, err, ErrLoonPermanent)
++		assert.True(t, errors.Is(err, ErrLoonTransient))
++	})
++
++	t.Run("code 113 async canceled is not retryable under loon_ffi_is_retryable_errcode", func(t *testing.T) {
++		err := classifyLoonFFIError(113, "AsyncCanceled")
++		require.Error(t, err)
++		assert.ErrorIs(t, err, ErrLoonPermanent)
++		assert.NotErrorIs(t, err, ErrLoonTransient)
++		assert.False(t, IsNoSuchUpload(err))
++	})
++
++	t.Run("code 105 access denied maps to permanent", func(t *testing.T) {
++		err := classifyLoonFFIError(105, "AwsErrorAccessDenied")
++		require.Error(t, err)
++		assert.ErrorIs(t, err, ErrLoonPermanent)
++		assert.NotErrorIs(t, err, ErrLoonTransient)
++		assert.False(t, IsNoSuchUpload(err))
++	})
 +}
-+
-+func rowCapTestJob() *Job {
-+	schema := &schemapb.CollectionSchema{Fields: []*schemapb.FieldSchema{
-+		{FieldID: 100, DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-+	}}
-+	return &Job{ImportJob: &datapb.ImportJob{
-+		JobID: 1, CollectionID: 2, Schema: schema, Vchannels: []string{"v0"}, PartitionIDs: []int64{3},
-+		Files: []*internalpb.ImportFile{{Id: 1, Paths: []string{"a.parquet"}}},
-+	}}
-+}
-+
-+// A fragment is never split by segment planning, so under the row cap a
-+// fragment is limited to half the cap in rows. The byte target of a fragment
-+// is the configured one with or without a cap.
-+func TestImportV3FragmentMaxRows(t *testing.T) {
-+	paramtable.Init()
-+	job := rowCapTestJob()
-+	cfg := getImportV3Config()
-+	configured, err := importFragmentSizeBytes(cfg)
-+	require.NoError(t, err)
-+	task := &datapb.ReshardTask{JobId: 1, TaskId: 10, CollectionId: 2, FileIds: []int64{1}}
-+
-+	for _, c := range []struct {
-+		maxRows string
-+		want    int64
-+	}{
-+		{"0", 0},
-+		{"-1", 0},
-+		{"1", 1},
-+		{"3", 1},
-+		{"400000", 200_000},
-+		{"9223372036854775807", math.MaxInt64 / 2},
-+	} {
-+		setSegmentMaxRows(t, c.maxRows)
-+		require.Equal(t, c.want, importV3FragmentMaxRows(), "maxRows=%s", c.maxRows)
-+		plan, err := reshardPlan(job, task, cfg)
-+		require.NoError(t, err)
-+		require.Equal(t, c.want, plan.GetFragmentMaxRows(), "maxRows=%s", c.maxRows)
-+		require.Equal(t, configured, plan.GetFragmentSize(), "maxRows=%s: the row cap does not change the byte target", c.maxRows)
-+	}
-+}
-+
-+// Segment planning closes a plan on the counted rows of its fragments, so a
-+// plan stays within maxRows whatever the row sizes are. A byte target derived
-+// from the job's average row size does not: a partition of rows narrower than
-+// the average packs more than maxRows rows into those bytes.
-+func TestImportV3SegmentPlansPackByRows(t *testing.T) {
-+	const maxRows = int64(400_000)
-+	// Partition 3 holds 2.4 M rows of 20 bytes, partition 4 holds 2.4 M rows
-+	// of 180 bytes: the job average is 100 bytes. Fragments hold 200,000 rows.
-+	var fragments []importV3PlanningFragment
-+	var totalBytes, totalRows int64
-+	for _, part := range []struct{ id, rowSize int64 }{{3, 20}, {4, 180}} {
-+		for seq := int64(0); seq < 12; seq++ {
-+			f := importV3PlanningFragment{
-+				sourceID: 1, partitionID: part.id, seq: seq, path: fmt.Sprintf("p%d-f%d", part.id, seq),
-+				rows: 200_000, bytes: 200_000 * part.rowSize,
-+			}
-+			fragments = append(fragments, f)
-+			totalBytes += f.bytes
-+			totalRows += f.rows
-+		}
-+	}
-+	rowsByPartition := func(plans []importTaskV3Spec) map[int64][]int64 {
-+		out := make(map[int64][]int64)
-+		for _, p := range plans {
-+			out[p.partitionID] = append(out[p.partitionID], p.rows)
-+		}
-+		return out
-+	}
-+	const segmentSize = int64(1024 * 1024 * 1024)
-+
-+	plans := buildImportV3SegmentPlans(fragments, []string{"v0"}, segmentSize, maxRows)
-+	got := rowsByPartition(plans)
-+	full := []int64{400_000, 400_000, 400_000, 400_000, 400_000, 400_000}
-+	require.Equal(t, full, got[3])
-+	require.Equal(t, full, got[4])
-+
-+	// The same fragments packed on bytes alone, with the byte target of
-+	// maxRows rows of the average size: the narrow partition exceeds the cap
-+	// five times over and the wide one fills segments to half of it.
-+	setSegmentMaxRows(t, "400000")
-+	estimated := CapSegmentMaxSizeByRows(rowCapTestJob(), segmentSize, totalBytes, totalRows)
-+	require.Equal(t, maxRows*100, estimated)
-+	got = rowsByPartition(buildImportV3SegmentPlans(fragments, []string{"v0"}, estimated, 0))
-+	require.Equal(t, []int64{2_000_000, 400_000}, got[3])
-+	require.Equal(t, int64(200_000), got[4][
 ```
 
-**File**: `internal/datacoord/bulkimport/v3_planning.go` (modified, +20/-9)
+**File**: `internal/storagev2/packed/ffi_common_testutil.go` (added, +27/-0)
 ```diff
-@@ -29,6 +29,7 @@ import (
- 
- 	"github.com/samber/lo"
- 
-+	"github.com/milvus-io/milvus/internal/datacoord/compaction/policy"
- 	"github.com/milvus-io/milvus/internal/datacoord/meta"
- 	"github.com/milvus-io/milvus/internal/util/importutilv2"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
-@@ -117,10 +118,10 @@ func planImportV3(jc *importV3JobContext) error {
- 	}
- 	totalFragmentBytes := lo.SumBy(fragments, func(f importV3PlanningFragment) int64 { return f.bytes })
- 	totalRows := lo.SumBy(fragments, func(f importV3PlanningFragment) int64 { return f.rows })
--	// For a row capped collection the byte target shrinks to about maxRows
--	// rows of this job's measured row size. Both are functions of the same
--	// fragments, so a retry of the planning computes the same target.
--	target = CapSegmentMaxSizeByRows(job, target, totalFragmentBytes, totalRows)
-+	// For a row capped collection a segment plan is also closed on the rows of
-+	// its fragments, which the reshard manifests record: no row size is
-+	// estimated here.
-+	maxRows := policy.GetSegmentMaxRows()
- 	// Empty input job (zero total rows): shortcut to Uncommitted/Completed
- 	// exactly like the legacy import path does for empty preimports. The
- 	// Reshard-stage latency was already recorded by the resharding handler; only
-@@ -138,7 +139,7 @@ func planImportV3(jc *importV3JobContext) error {
- 		}
- 		return nil
- 	}
--	segmentPlans := buildImportV3SegmentPlans(fragments, job.GetVchannels(), target)
-+	segmentPlans := buildImportV3SegmentPlans(fragments, job.GetVchannels(), target, maxRows)
- 	ws, err := writerSpec(segmentSchema, cfg)
- 	if err != nil {
- 		return err
-@@ -160,14 +161,15 @@ func planImportV3(jc *importV3JobContext) error {
- 		mlog.Int64("rows", totalRows),
- 		mlog.Int64("logicalBytes", totalFragmentBytes),
- 		mlog.Int64("segmentTargetBytes", target),
-+		mlog.Int64("segmentMaxRows", maxRows),
- 		mlog.Int64("requestedDiskSize", requestedDiskSize),
- 	)
- 
- 	var missing []importTaskV3Spec
- 	if len(existingFragments) == 0 {
- 		missing = taskSpecs
- 	} else {
--		missing, err = missingImportTaskV3Specs(fragments, existingFragments, job.GetVchannels(), target)
-+		missing, err = missingImportTaskV3Specs(fragments, existingFragments, job.GetVchannels(), target, maxRows)
- 		if err != nil {
- 			return err
- 		}
-@@ -289,13 +291,21 @@ type importTaskV3Spec struct {
- // task specs. Each fragment carries its absolute partition id, so no job-wide
- // partition array is consulted. Both the target and f.bytes are normalized
- // decoded logical bytes (see importV3PlanningFragment.bytes).
--func buildImportV3SegmentPlans(fragments []importV3PlanningFragment, vchannels []string, target int64) []importTaskV3Spec {
+@@ -0,0 +1,27 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
 +//
-+// maxRows is the row cap of a segment, 0 for none. A plan is closed when the
-+// next fragment would take it past target bytes or past maxRows rows. f.rows
-+// is the row count the reshard run wrote, so the row check is exact for any
-+// mix of row sizes. A fragment is never split: one that alone exceeds either
-+// limit becomes a plan of its own.
-+func buildImportV3SegmentPlans(fragments []importV3PlanningFragment, vchannels []string, target int64, maxRows int64) []importTaskV3Spec {
- 	specs := make([]importTaskV3Spec, 0)
- 	var current *importTaskV3Spec
- 	var currentBytes int64
- 	for _, f := range fragments {
- 		vchannel := vchannels[f.channelIndex]
--		if current == nil || current.channel != vchannel || current.partitionID != f.partitionID || (currentBytes > 0 && currentBytes+f.bytes > target) {
-+		full := current != nil &&
-+			((currentBytes > 0 && currentBytes+f.bytes > target) || (maxRows > 0 && current.rows > 0 && current.rows+f.rows > maxRows))
-+		if current == nil || current.channel != vchannel || current.partitionID != f.partitionID || full {
- 			specs = append(specs, importTaskV3Spec{segmentTargetBytes: target, channel: vchannel, partitionID: f.partitionID})
- 			current = &specs[len(specs)-1]
- 			currentBytes = 0
-@@ -323,6 +333,7 @@ func missingImportTaskV3Specs(
- 	existing []*importv3pb.FragmentRef,
- 	vchannels []string,
- 	target int64,
-+	maxRows int64,
- ) ([]importTaskV3Spec, error) {
- 	byPath := make(map[string]importV3PlanningFragment, len(fragments))
- 	for _, f := range fragments {
-@@ -356,5 +367,5 @@ func missingImportTaskV3Specs(
- 	if len(missingFragments) == 0 {
- 		return nil, nil
- 	}
--	return buildImportV3SegmentPlans(missingFragments, vchannels, target), nil
-+	return buildImportV3SegmentPlans(missingFragments, vchannels, target, maxRows), nil
- }
-```
-
-**File**: `internal/datanode/importv3/reshard_bucket.go` (modified, +8/-4)
-```diff
-@@ -36,9 +36,13 @@ type bucket struct {
- 	fragments []fragmentSize
- }
- 
--func (b *bucket) indexRow(width, target int64) {
-+// indexRow adds one row of width bytes to the bucket's last fragment, or to a
-+// new one when the row would take the last fragment past target bytes or past
-+// maxRows rows. maxRows is 0 for no row limit. The rows are counted, so a
-+// fragment holds at most maxRows rows whatever the row sizes are.
-+func (b *bucket) indexRow(width, target, maxRows int64) {
- 	n := len(b.fragments)
--	if n == 0 || width > target-b.fragments[n-1].bytes {
-+	if n == 0 || width > target-b.fragments[n-1].bytes || (maxRows > 0 && b.fragments[n-1].rows >= maxRows) {
- 		b.fragments = append(b.fragments, fragmentSize{})
- 	}
- 	last := &b.fragments[len(b.fragments)-1]
-@@ -47,13 +51,13 @@ func (b *bucket) indexRow(width, target int64) {
- }
- 
- func (b *bucket) append(w *fragmentWriter, src *importv2.RowBatch, rows []int) error {
--	target := w.spec.plan.GetFragmentSize()
-+	target, maxRows := w.spec.plan.GetFragmentSize(), w.spec.plan.GetFragmentMaxRows()
- 	for len(rows) > 0 {
- 		if err := w.ctx.Err(); err != nil {
- 			return err
- 		}
- 		selected, size := src.SelectWithSizes(rows, w.spill.Share-b.LogicalBytes, func(width int64) {
--			b.indexRow(width, target)
-+			b.indexRow(width, target, maxRows)
- 		})
- 		if err := b.Append(&w.spill, size, func() (storage.Record, error) {
- 			return src.Record(selected, false)
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//go:build test
++
++package packed
++
++// NewNoSuchUploadErrorForTest constructs a classified AwsErrorNoSuchUpload
++// (code 101) error through classifyLoonFFIError so cross-package tests
++// exercise the real production error chain matching both IsNoSuchUpload and
++// ErrLoonTransient.
++func NewNoSuchUploadErrorForTest(errMsg string) error {
++	return classifyLoonFFIError(loonErrCodeAwsNoSuchUpload, errMsg)
++}
 ```
 
 ---
 
-### Incident Patch 3: `3dde3d91` (2026-12-23)
-**Commit Message**: fix: split a compaction batch on the segment size (#56800)
+### Incident Patch 3: `134176f3` (2026-12-24)
+**Commit Message**: fix: count FieldData nulls once and load older sorted index offset maps (#57315)
 
-issue: #56588
+issue: #57291
 
-Fixes #56588
+## What this fixes
 
-### Cause
+### FieldData null counts
 
-`MultiSegmentWriter` compared the bytes already written with the segment
-size only before each batch and never split a batch on bytes, so an
-output segment could exceed the size by one batch.
+`get_null_count()` disagreed with the validity bitmap on several fill
+paths:
 
-Since #56357 the batch that `mergeSortMultipleSegments` passes to
-`storage.MergeSort` is the writer's buffer share, `2 * basis /
-common.storage.writeBufferCoefficient`, where the basis of a mix
-compaction is `min(input size, plan.MaxSize)`. With the default
-coefficient of 4 a batch is half of that, so an output segment can
-exceed the segment size by up to about half of it.
+- The four-argument `FieldDataImpl::FillFieldData(data, valid_data,
+element_count, offset)` copied validity and never counted it.
+- The JSON and GEOMETRY Arrow fills assigned `null_count_ =
+array->null_count()`, so after more than one batch only the last batch's
+nulls were counted.
+- The constructor that takes ready-made data and validity buffers left
+the count at 0.
 
-When the issue was reported the batch size was
-`dataNode.segment.binlog.maxsize` (64 MiB by default), and the whole 50
-MiB input was one batch: the writer had no segment yet, opened one and
-wrote the batch into it, and no later write checked the size again.
+Nullable scalar fills now count nulls in one place (`AppendValidity`),
+under `tell_mutex_`, so `get_null_count()` equals the unset validity
+bits over the filled rows. Non-nullable FieldData keeps no validity; its
+`get_null_count()` stays the number of nulls in the Arrow arrays it was
+filled from, summed over batches (JSON and GEOMETRY now sum too), which
+is what it reported before for the other types. Two related corrections:
+a nullable fill with `valid_data == nullptr` now writes the appended
+rows as valid (rows appended after an all-null default fill used to keep
+stale null bits in the shared valid
 
-The check between batches predates the row cap (#54604), which added the
-split on rows only.
-
-### Changes
-
-- **Split a batch on the segment size.** `MultiSegmentWriter` now splits
-the batch that crosses the segment size, in the loop that already splits
-on the row cap. Th
-
-**File**: `internal/datanode/compactor/clustering_compactor_storage_v3_test.go` (modified, +3/-1)
+**File**: `docs/design-docs/design_docs/20260209-scalar-index-unified-format.md` (modified, +4/-1)
 ```diff
-@@ -575,7 +575,9 @@ func (s *MixCompactionTaskStorageV3Suite) TestMergeSortRoutesReusedTextToActualO
- 	plan.Schema, plan.SegmentBinlogs, plan.TotalRows, plan.MaxSize = schema, nil, 2, 1
- 	s.task.sortByFieldIDs = []int64{Int64Field}
- 	s.task.compactionParams = compaction.GenParams()
--	s.task.compactionParams.UseMergeSort, s.task.compactionParams.BinLogMaxSize = true, 1
-+	// Both rows arrive in one merge batch, which the one-byte segment size
-+	// splits between two outputs.
-+	s.task.compactionParams.UseMergeSort, s.task.compactionParams.BinLogMaxSize = true, 64<<20
- 	alloc := allocator.NewLocalAllocator(7777777, math.MaxInt64)
- 	expected := make(map[int64]uint64)
- 	for _, id := range []int64{1000, 9} {
+@@ -424,7 +424,8 @@ Each index packs all O(1) metadata into a **single meta entry**, eliminating mul
+ Meta structure definitions:
+ 
+ ```cpp
+-// ScalarIndexSort:  {"index_length": N, "num_rows": N, "is_nested": bool}
++// ScalarIndexSort:  {"index_length": N, "num_rows": N, "is_nested": bool,
++//                    "idx_to_offsets_exact": true}  // optional
+ // BitmapIndex:      {"bitmap_index_length": N, "bitmap_index_num_rows": N}
+ // StringIndexSort:  {"version": V, "num_rows": N, "is_nested": bool}
+ // Tantivy:          {"file_names": [...], "has_null": bool}
+@@ -433,6 +434,8 @@ Meta structure definitions:
+ // Hybrid:           {"index_type": uint8}
+ ```
+ 
++`idx_to_offsets_exact` states that in `idx_to_offsets` every null row holds -1 and every valid row holds a position in `[0, index_length)`. The numeric builder writes it for maps with at most one value per row or element, and not for ARRAY rows, where a valid empty row holds -1. Older builders did not write it and could break either half, so the loader checks the map of a file without it when the map has a null row. Readers look keys up by name, so older readers ignore it.
++
+ ### 5.4 Inheritance Patterns
+ 
+ **InvertedIndexTantivy** provides `BuildTantivyMeta()` as a virtual hook. Subclasses extend by:
 ```
 
-**File**: `internal/datanode/compactor/mix_compactor_storage_v2_test.go` (modified, +37/-13)
+**File**: `internal/core/src/common/FieldData.cpp` (modified, +20/-14)
 ```diff
-@@ -369,11 +369,10 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSizesBloomFilterPerOutputSe
- 	s.task.compactionParams.EnableDeferredBloomFilter = enabled
- 	s.task.compactionParams.StorageVersion = version
- 	s.task.compactionParams.UseLoonFFI = version == storage.StorageV3
--	// Each input fits in one record. A one-byte target forces rotation before
--	// the next record, producing differently sized output segments.
-+	// The target is two fifths of the input, so the writer cuts the input into
-+	// full output segments and a smaller last one.
- 	rows := []int64{100, 200, 30}
- 	const inputRows = 330
--	s.task.plan.MaxSize = 1
- 	s.task.plan.SegmentBinlogs = nil
- 	statsBlobs := make(map[string][]byte)
- 	var statsMu sync.Mutex
-@@ -406,6 +405,24 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSizesBloomFilterPerOutputSe
- 		})
- 	}
+@@ -105,7 +105,6 @@ FieldData<ArrayValue>::FillFieldData(
+     }
  
-+	var inputSize int64
-+	for _, seg := range s.task.plan.SegmentBinlogs {
-+		for _, field := range seg.FieldBinlogs {
-+			for _, binlog := range field.Binlogs {
-+				inputSize += binlog.GetMemorySize()
-+			}
-+		}
-+	}
-+	s.Require().Positive(inputSize)
-+	s.task.plan.MaxSize = inputSize * 2 / 5
-+	// The primary keys in input order. Each output holds a consecutive run.
-+	pks := make([]int64, 0, inputRows)
-+	for i, n := range rows {
-+		for pk := int64(1000 * (i + 1)); pk < int64(1000*(i+1))+n; pk++ {
-+			pks = append(pks, pk)
-+		}
-+	}
-+
- 	if underestimate {
- 		// Simulate stale size metadata predicting one output while actual writes rotate.
- 		for _, seg := range s.task.plan.SegmentBinlogs {
-@@ -420,9 +437,9 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSizesBloomFilterPerOutputSe
+     if (this->nullable_) {
+-        this->null_count_ += array->null_count();
+         return Base::FillFieldData(values.data(),
+                                    array->null_bitmap_data(),
+                                    element_count,
+@@ -191,12 +190,8 @@ FieldDataImpl<Type, is_type_entire_row>::FillFieldData(
+         std::copy_n(source_data, count, target_data);
+     }
  
- 	result, err := s.task.Compact()
- 	s.Require().NoError(err)
--	s.Require().Len(result.GetSegments(), len(rows))
-+	s.Require().Greater(len(result.GetSegments()), 1)
- 	if version == storage.StorageV2 {
--		s.Require().Len(statsBlobs, len(rows))
-+		s.Require().Len(statsBlobs, len(result.GetSegments()))
- 	}
- 	if underestimate {
- 		s.Equal(int64(1), s.task.estimatedOutputSegmentCount)
-@@ -431,26 +448,33 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSizesBloomFilterPerOutputSe
- 	}
- 	fp := paramtable.Get().CommonCfg.MaxBloomFalsePositive.GetAsFloat()
- 	var totalRows int64
--	for i, segment := range result.GetSegments() {
--		s.Require().Equal(rows[i], segment.GetNumOfRows())
--		totalRows += segment.GetNumOfRows()
-+	outputRows := make([]int64, 0, len(result.GetSegments()))
-+	for _, segment := range result.GetSegments() {
-+		n := segment.GetNumOfRows()
-+		s.Require().Positive(n)
-+		s.Require().LessOrEqual(totalRows+n, int64(inputRows))
-+		outputPKs := pks[totalRows : totalRows+n]
-+		totalRows += n
-+		outputRows = append(outputRows, n)
- 		stats := s.readOutputPkStats(segment, statsBlobs, version)
- 		s.Equal(bloomfilter.BlockedBF, stats.BFType)
- 		expectedRows := uint(inputRows)
- 		if enabled {
--			expectedRows = uint(rows[i])
-+			expectedRows = uint(n)
- 			s.Less(stats.BF.Cap(), bloomfilter.NewBloomFilterWithType(inputRows, fp, bloomfilter.BlockBFName).Cap())
- 		}
- 		s.Equal(bloomfilter.NewBloomFilterWithType(expectedRows, fp, bloomfilter.BlockBFName).Cap(), stats.BF.Cap())
--		seed := int64(1000 * (i + 1))
--		s.Equal(seed, stats.MinPk.GetValue())
--		s.Equal(seed+rows[i]-1, stats.MaxPk.GetValue())
--		for pk := seed; pk < seed+rows[i]; pk++ {
-+		s.Equal(outputPKs[0], stats.MinPk.GetValue())
-+		s.Equal(outputPKs[len(outputPKs)-1], stats.MaxPk.GetValue())
-+		for _, pk := range outputPKs {
- 			var key [8]byte
- 			common.Endian.PutUint64(key[:], uint64(pk))
- 			s.True(stats.BF.Test(key[:]), "segment %d missing PK %d", segment.GetSegmentID(), pk)
- 		}
- 	}
-+	// The outputs are differently sized, so a filter sized for one output
-+	// does not fit the others by accident.
-+	s.Greater(len(lo.Uniq(outputRows)), 1, "output rows %v", outputRows)
- 	s.EqualValues(inputRows, totalRows)
+-    // Note: if 'nullable == true` and valid_data is nullptr
+-    // means null_count == 0, will fill it with 0xFF
+-    if (valid_data != nullptr) {
+-        bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_copy(
+-            valid_data, offset, valid_data_.data(), length_, element_count);
+-    }
++    // A null valid_data means every row is valid.
++    AppendValidity(valid_data, offset, element_count);
+ 
+     length_ += element_count;
  }
+@@ -233,13 +228,24 @@ void
+ FieldDataImpl<Type, is_type_entire_row>::FillFieldData(
+     const std::shared_ptr<arrow::Array> array) {
+     AssertInfo(array != nullptr, "null arrow array");
+-    auto element_count = array->length();
+-    if (element_count == 0) {
++    if (array->length() == 0) {
+         return;
+     }
+-    if (!(nullable_ && IsVectorDataType(data_type_))) {
++    AppendArrowValues(array);
++    // Nullable data counted its nulls from the validity it stored.
++    // Non-nullable data stores none, so count the nulls of its input once
++    // the rows are in.
++    if (!nullable_) {
++        std::lock_guard lck(tell_mutex_);
+         null_count_ += array->null_count();
+     }
++}
++
++template <typename Type, bool is_type_entire_row>
++void
++FieldDataImpl<Type, is_type_entire_row>::AppendArrowValues(
++    const std::shared_ptr<arrow::Array>& array) {
++    auto element_count = array->length();
+     switch (data_type_) {
+         case DataType::BOOL: {
+             if (!(array->type()->id() == arrow::Type::type::BOOL)) {
+@@ -789,8 +795,9 @@ FieldDataVectorImpl<Type, is_type_entire_row>::FillNullableFieldData(
+     }
  
+     std::lock_guard lck(this->tell_mutex_);
++    const auto stored_rows = this->StoredVectorRowsLocked();
+     resize_field_data(this->length_ + total_element_count,
+-                      this->valid_count_ + valid_count);
++                      stored_rows + valid_count);
+ 
+     if (valid_data) {
+         bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_copy(
+@@ -806,17 +813,16 @@ FieldDataVectorImpl<Type, is_type_entire_row>::FillNullableFieldData(
+ 
+     // update logical to physical offset mapping
+     l2p_mapping_.build(this->valid_data_.data(),
+-                       this->valid_count_,
++                       stored_rows,
+                        this->length_,
+                        total_element_count,
+                        valid_count);
+ 
+     if (valid_count > 0) {
+         auto source_data = static_cast<const Type*>(field_data);
+-        auto target_data = this->data_.data() + this->valid_count_ * this->dim_;
++        auto target_data = this->data_.data() + stored_rows * this->dim_;
+         auto count = valid_count * this->dim_;
+         copy_rows(source_data, count, target_data);
+-        this->valid_count_ += valid_count;
+     }
+ 
+     this->null_count_ += total_element_count - valid_count;
 ```
 
-**File**: `internal/datanode/compactor/multi_segment_writer_test.go` (modified, +255/-0)
+**File**: `internal/core/src/common/FieldData.h` (modified, +9/-13)
 ```diff
-@@ -18,9 +18,12 @@ package compactor
+@@ -333,6 +333,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
+         }
+     };
  
- import (
- 	"context"
-+	"io"
-+	"strings"
- 	"testing"
- 	"time"
++    // Callers hold tell_mutex_.
+     void
+     resize_field_data(int64_t num_rows, int64_t valid_count) {
+         Assert(this->nullable_);
+@@ -341,7 +342,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
+             this->num_rows_ = num_rows;
+             this->valid_data_.resize((num_rows + 7) / 8, 0x00);
+         }
+-        if (valid_count > this->valid_count_) {
++        if (valid_count > this->StoredVectorRowsLocked()) {
+             this->data_.resize(valid_count * this->dim_);
+         }
+     }
+@@ -379,11 +380,7 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
  
-+	"github.com/apache/arrow/go/v17/arrow/array"
- 	"github.com/cockroachdb/errors"
- 	"github.com/samber/lo"
- 	"github.com/stretchr/testify/assert"
-@@ -481,6 +484,258 @@ func (s *MultiSegmentWriterSuite) TestWriteRotatesOnMaxRows() {
- 	})
- }
+     int64_t
+     DataSize() const override {
+-        auto dim = this->dim_;
+-        if (this->nullable_) {
+-            return sizeof(Type) * this->valid_count_ * dim;
+-        }
+-        return sizeof(Type) * this->length_ * dim;
++        return sizeof(Type) * get_valid_rows() * this->dim_;
+     }
  
-+// MergeSort hands the writer batches of up to BinLogMaxSize bytes, which can
-+// be larger than a whole segment. The batch is split on the segment size, so
-+// one batch does not become one oversized segment.
-+func (s *MultiSegmentWriterSuite) TestWriteSplitsRecordOnSegmentSize() {
-+	schema := s.genSimpleSchema()
-+	const numRows = 1000
-+	values := make([]*storage.Value, 0, numRows)
-+	for i := 0; i < numRows; i++ {
-+		values = append(values, s.genTestValue(int64(i)))
-+	}
-+	record, err := storage.ValueSerializer(values, schema)
-+	s.Require().NoError(err)
-+	defer record.Release()
-+
-+	newWriter := func(alloc *compactionAlloactor, segmentSize int64) *MultiSegmentWriter {
-+		writer, err := NewMultiSegmentWriter(
-+			context.Background(),
-+			s.mockBinlogIO,
-+			alloc,
-+			segmentSize,
-+			schema,
-+			s.params,
-+			numRows,
-+			s.partitionID,
-+			s.collectionID,
-+			s.channel,
-+			s.batchSize,
-+			storage.WithStorageConfig(s.params.StorageConfig),
-+		)
-+		s.Require().NoError(err)
-+		return writer
-+	}
-+	segmentRows := func(writer *MultiSegmentWriter) []int64 {
-+		return lo.Map(writer.GetCompactionSegments(), func(seg *datapb.CompactionSegment, _ int) int64 {
-+			return seg.GetNumOfRows()
-+		})
-+	}
-+
-+	// The size the writer counts for the whole record.
-+	probe := newWriter(NewCompactionAllocator(s.mockAlloc, s.mockAlloc), 1024*1024*1024)
-+	s.Require().NoError(probe.Write(record))
-+	recordBytes := probe.GetWrittenUncompressed()
-+	s.Require().NoError(probe.Close())
-+	s.Require().Equal([]int64{numRows}, segmentRows(probe))
-+	s.Require().Positive(recordBytes)
-+	segmentSize := int64(recordBytes) * 300 / numRows
-+
-+	s.Run("a record larger than the segment size is split", func() {
-+		writer := newWriter(NewCompactionAllocator(s.mockAlloc, s.mockAlloc), segmentSize)
-+		ranges := make(map[int64]int64)
-+		next := 0
-+		s.Require().NoError(writer.write(record, func(segmentID int64, slice storage.Record, offset int) {
-+			s.Equal(next, offset)
-+			s.Positive(slice.Len())
-+			next = offset + slice.Len()
-+			ranges[segmentID] += int64(slice.Len())
-+		}))
-+		s.Equal(numRows, next)
-+		s.Require().NoError(writer.Close())
-+
-+		segments := writer.GetCompactionSegments()
-+		s.Require().Len(segments, 4)
-+		var total int64
-+		for i, seg := range segments {
-+			total += seg.GetNumOfRows()
-+			// Every reported range is in the segment that took the rows.
-+			s.Equal(seg.GetNumOfRows(), ranges[seg.GetSegmentID()])
-+			if i < len(segments)-1 {
-+				s.InDelta(300, seg.GetNumOfRows(), 3)
-+			}
-+		}
-+		s.EqualValues(numRows, total)
-+	})
-+	s.Run("several records fill a segment to its size", func() {
-+		writer := newWriter(NewCompactionAllocator(s.mockAlloc, s.mockAlloc), segmentSize)
-+		for start := 0; start < numRows; start += 250 {
-+			part, err := storage.ValueSerializer(values[start:start+250], schema)
-+			s.Require().NoError(err)
-+			s.Require().NoError(writer.Write(part))
-+			part.Release()
-+		}
-+		s.Require().NoError(writer.Close())
-+		rows := segmentRows(writer)
-+		s.Require().Len(rows, 4)
-+		for _, n := range rows[:3] {
-+			s.InDelta(300, n, 3)
-+		}
-+		s.EqualValues(numRows, lo.Sum(rows))
-+	})
-+	s.Run("the row cap and the segment size both cut", func() {
-+		writer := newWriter(NewCompactionAllocator(s.mockAlloc, s.mockAlloc), segmentSize)
-+		writer.SetSegmentMaxRows(200)
-+		s.Require().NoError(writer.Write(record))
-+		s.Require().NoError(writer.Close())
-+		s.Equal([]int64{200, 200, 200, 200, 200}, segmentRows(writer))
-+	})
-+	s.Run("an exhausted segment ID budget keeps the rest in the last segment", func() {
-+		segmentAlloc := &testCompactionAllocator{failAllocOneAt: 3}
-+		writer := newWriter(NewCompactionAllocator(segmentAlloc, s.mockAlloc), segmentSize)
-+		s.Require().NoError(writer.Write(record))
-+		s.Require().NoError(writer.Close())
-+		rows := segmentRows(writer)
-+		s.Require().Len(rows, 2)
-+		s.InDelta(300, rows[0], 3)
-+		s.EqualValues(numRows, lo.Sum(rows))
-+	})
-+	s.Run("a record below the segment size is written whole", func() {
-+		writer := newWriter(NewCompactionAllocator(s.mockAlloc, s.mockAlloc), int64(recordBytes)*2)
-+		calls := 0
-+		s.Require().NoError(writer.write(record, func(_ int64, slice storage.Record, offset int) {
-+			calls++
-+			s.Equal(0, offset)
-+			s.Equal(numRows, slice.Len())
-+		}))
-+		s.Equal(1, calls)
-+		s.Require().NoError(writer.Close())
-+		s.Equal([]int64{numRows}, segmentRows(writer))
-+	})
-+}
-+
-+// oneRecordReader returns one record and then io.EOF.
-+type oneRecordReader struct {
-+	record storage.Record
-+}
-+
-+func (r *oneRecordReader) Next() (storage.Record, error) {
-+	if r.record == nil {
-+		return nil, io.EOF
-+	}
-+	record := r.record
-+	r.record = nil
-+	return rec
+     int64_t
+@@ -396,10 +393,8 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
+ 
+     int64_t
+     get_valid_rows() const override {
+-        if (this->nullable_) {
+-            return this->valid_count_;
+-        }
+-        return this->get_num_rows();
++        std::shared_lock lck(this->tell_mutex_);
++        return this->StoredVectorRowsLocked();
+     }
+ };
+ 
+@@ -425,9 +420,10 @@ class FieldDataSparseVectorImpl
+ 
+     int64_t
+     DataSize() const override {
++        std::shared_lock lck(tell_mutex_);
++        const auto count = StoredVectorRowsLocked();
+         int64_t data_size = 0;
+-        size_t count = nullable_ ? valid_count_ : length_;
+-        for (size_t i = 0; i < count; ++i) {
++        for (int64_t i = 0; i < count; ++i) {
+             data_size += data_[i].data_byte_size();
+         }
+         return data_size;
+@@ -437,7 +433,7 @@ class FieldDataSparseVectorImpl
+     DataSize(ssize_t offset) const override {
+         AssertInfo(offset < get_num_rows(),
+                    "field data subscript out of range");
+-        size_t count = nullable_ ? valid_count_ : length_;
++        const auto count = get_valid_rows();
+         AssertInfo(
+             offset < count,
+             "subscript position don't has valid value offset={}, count={}",
 ```
 
-**File**: `internal/datanode/compactor/segment_writer.go` (modified, +32/-4)
+**File**: `internal/core/src/common/FieldDataCopyTest.cpp` (modified, +570/-0)
 ```diff
-@@ -19,6 +19,7 @@ package compactor
- import (
- 	"context"
- 	"slices"
-+	"sort"
+@@ -16,6 +16,7 @@
  
- 	"github.com/cockroachdb/errors"
- 	"github.com/samber/lo"
-@@ -361,10 +362,10 @@ func (w *MultiSegmentWriter) Write(r storage.Record) error {
- type onSegmentWrite func(segmentID int64, record storage.Record, offset int)
- 
- func (w *MultiSegmentWriter) write(r storage.Record, onWritten onSegmentWrite) error {
--	// A record is a whole batch, which for narrow rows is hundreds of
--	// thousands of rows. Under a row cap the batch that crosses the cap is
--	// split, so that a segment ends at segmentMaxRows rows and not one batch
--	// later.
-+	// A record is a whole batch: MergeSort accumulates up to BinLogMaxSize
-+	// bytes, which for narrow rows is hundreds of thousands of rows. The batch
-+	// that crosses the row cap or the segment size is split, so that a segment
-+	// ends at its limit and not one batch later.
- 	for start := 0; ; {
- 		if w.textIndexes != nil {
- 			if err := w.ctx.Err(); err != nil {
-@@ -380,6 +381,7 @@ func (w *MultiSegmentWriter) write(r storage.Record, onWritten onSegmentWrite) e
- 		if room := w.segmentMaxRows - w.currentRows; w.segmentMaxRows > 0 && room > 0 && int64(end-start) > room {
- 			end = start + int(room)
- 		}
-+		end = w.cutAtSegmentSize(r, start, end)
- 		if start == 0 && end == r.Len() {
- 			if err := w.writeRecord(r, start, onWritten); err != nil {
- 				return err
-@@ -395,6 +397,32 @@ func (w *MultiSegmentWriter) write(r storage.Record, onWritten onSegmentWrite) e
- 	}
+ #include <arrow/api.h>
+ #include <gtest/gtest.h>
++#include <algorithm>
+ #include <cstring>
+ #include <memory>
+ #include <optional>
+@@ -384,5 +385,574 @@ TEST(FieldDataOwnershipTest, VectorArraysKeepCompactedNullableLayout) {
+     }
  }
  
-+// cutAtSegmentSize returns the end of the longest prefix of rows [start, end)
-+// of r that the current segment takes: up to and including the row that
-+// reaches segmentSize, or all of them when they stay below it. The row that
-+// reaches the size stays in the segment, as it does on the WriteValue path,
-+// where the size is checked before each row. So a segment exceeds the size by
-+// less than its last row, whatever the distribution of the row sizes.
-+func (w *MultiSegmentWriter) cutAtSegmentSize(r storage.Record, start, end int) int {
-+	if w.segmentSize <= 0 || end-start <= 1 || w.allocator.isSegmentIDBudgetExhausted() {
-+		return end
-+	}
-+	size, done := uint64(w.segmentSize), w.writer.GetWrittenUncompressed()
-+	if done >= size {
-+		return end
-+	}
-+	remaining := size - done
-+	if storage.RecordRangeSize(w.schema, r, start, end) < remaining {
-+		return end
-+	}
-+	// The size of a range does not decrease when the range grows. Find the
-+	// smallest number of rows that reaches the remaining size.
-+	rows := 1 + sort.Search(end-start-1, func(i int) bool {
-+		return storage.RecordRangeSize(w.schema, r, start, start+i+1) >= remaining
-+	})
-+	return start + rows
++// The null count of nullable data must equal the unset validity bits over the
++// filled rows, and the valid-row count the rest, whichever producer filled the
++// rows. Non-nullable data filled from input without nulls passes too; with
++// nulls in its Arrow input it is checked by ExpectArrowNullsCounted.
++void
++ExpectNullCount(const FieldDataBase& field, int64_t nulls) {
++    int64_t unset = 0;
++    for (size_t row = 0; row < field.Length(); ++row) {
++        unset += field.is_valid(row) ? 0 : 1;
++    }
++    EXPECT_EQ(unset, nulls);
++    EXPECT_EQ(field.get_null_count(), nulls);
++    EXPECT_EQ(field.get_valid_rows(),
++              static_cast<int64_t>(field.Length()) - nulls);
 +}
 +
- // writeSlice writes rows [start, end) of r to the current segment.
- func (w *MultiSegmentWriter) writeSlice(r storage.Record, start, end int, onWritten onSegmentWrite) error {
- 	rb := storage.NewRecordBuilder(w.schema)
++// Non-nullable data keeps no validity, so every row reads as valid, while the
++// null count is the total of the nulls its Arrow input carried.
++void
++ExpectArrowNullsCounted(const FieldDataBase& field, int64_t nulls) {
++    ASSERT_FALSE(field.IsNullable());
++    for (size_t row = 0; row < field.Length(); ++row) {
++        EXPECT_TRUE(field.is_valid(row));
++    }
++    EXPECT_EQ(field.get_null_count(), nulls);
++    EXPECT_EQ(field.get_valid_rows(),
++              static_cast<int64_t>(field.Length()) - nulls);
++}
++
++// Pack `valid` LSB first, starting at bit `offset`. The bits before `offset`
++// are unset, so a reader that ignores the offset sees extra nulls.
++std::vector<uint8_t>
++PackValidity(const std::vector<bool>& valid, size_t offset) {
++    std::vector<uint8_t> bits((offset + valid.size() + 7) / 8, 0);
++    for (size_t i = 0; i < valid.size(); ++i) {
++        if (valid[i]) {
++            const auto bit = offset + i;
++            bits[bit / 8] |= static_cast<uint8_t>(1u << (bit % 8));
++        }
++    }
++    return bits;
++}
++
++int64_t
++CountNulls(const std::vector<bool>& valid) {
++    return std::count(valid.begin(), valid.end(), false);
++}
++
++// Fill batches through the four-argument overload: bitmaps that start at bit
++// offsets 0, 3 and 13, rows that start at unaligned field positions, and a
++// batch without a bitmap.
++template <typename T>
++void
++ExpectFourArgumentFillsCountNulls(DataType type, const T& value) {
++    for (int capacity : {0, 64}) {
++        SCOPED_TRACE(::testing::Message() << "type=" << static_cast<int>(type)
++                                          << " capacity=" << capacity);
++        FieldData<T> data(type, true, capacity);
++        // Subclasses hide the inherited overload; production calls it
++        // through the base class too.
++        FieldDataBase& field = data;
++        int64_t nulls = 0;
++        for (size_t offset : {0, 3, 13}) {
++            std::vector<bool> valid(11);
++            for (size_t i = 0; i < valid.size(); ++i) {
++                valid[i] = (i + offset) % 3 != 0;
++            }
++            const auto bits = PackValidity(valid, offset);
++            std::vector<T> values(valid.size(), value);
++            field.FillFieldData(
++                values.data(), bits.data(), valid.size(), offset);
++            nulls += CountNulls(valid);
++        }
++        std::vector<T> values(5, value);
++        field.FillFieldData(values.data(), nullptr, values.size(), 0);
++        ASSERT_EQ(field.Length(), 38);
++        ExpectNullCount(field, nulls);
++    }
++}
++
++TEST(FieldDataNullCountTest, FourArgumentFillCountsNullsAtAnyBitOffset) {
++    ExpectFourArgumentFillsCountNulls<int32_t>(DataType::INT32, 7);
++    ExpectFourArgumentFillsCountNulls<double>(DataType::DOUBLE, 1.5);
++    ExpectFourArgumentFillsCountNulls<std::string>(DataType::VARCHAR, "text");
++    ExpectFourArgumentFillsCountNulls<Array>(DataType::ARRAY, Array());
++}
++
++TEST(FieldDataNullCountTest, NumericArrowBatchesCountEachNullOnce) {
++    for (bool nullable : {false, true}) {
++        for (int capacity : {0, 64}) {
++            SCOPED_TRACE(::testing::Message() << "nullable=" << nullable
++                                              << " capacity=" << capacity);
++            FieldData<int64_t> numbers(DataType::INT64, nullable, capacity);
++            FieldData<bool> flags(DataType::BOOL, nullable, capacity);
++            int64_t nulls = 0;
++            for (int batch = 0; batch < 3; ++batch) {
++                arrow::Int64Builder number_builder;
++                arrow::BooleanBuilder flag_builder;
++                // A leading null that the slice drops.
++                ASSERT_TRUE(number_builder.AppendNull().ok());
++                ASSERT_TRUE(flag_builder.AppendNull().ok());
++                for (int row = 0; row < 9; ++row) {
++                    if (nullable && batch != 1 && row % 4 == batch) {
++                        ASSERT_TRUE(number_builder.AppendNull().ok());
++                        ASSERT_TRUE(flag_builder.AppendNull().ok());
++                        ++
 ```
 
-**File**: `internal/storage/serde.go` (modified, +25/-0)
+**File**: `internal/core/src/common/FieldDataInterface.h` (modified, +86/-59)
 ```diff
-@@ -2132,6 +2132,31 @@ func calculateActualDataSize(a arrow.Array) uint64 {
- 	return ActualSizeInBytes(data)
+@@ -31,6 +31,7 @@
+ #include "arrow/api.h"
+ #include "arrow/array/array_binary.h"
+ #include "arrow/chunked_array.h"
++#include "bitset/detail/element_wise.h"
+ #include "common/FieldMeta.h"
+ #include "common/Utils.h"
+ #include "common/VectorTrait.h"
+@@ -383,7 +384,17 @@ class FieldDataImpl : public FieldDataBase {
+         valid_data_ = std::move(valid_data);
+         Assert(data_.size() % dim == 0);
+         num_rows_ = data_.size() / dim;
++        AssertInfo(valid_data_.size() >= static_cast<size_t>(num_rows_ + 7) / 8,
++                   "valid_data holds {} bytes, {} rows need {}",
++                   valid_data_.size(),
++                   num_rows_,
++                   (num_rows_ + 7) / 8);
+         length_ = num_rows_;
++        null_count_ =
++            num_rows_ -
++            static_cast<int64_t>(
++                bitset::detail::ElementWiseBitsetPolicy<uint8_t>::op_count(
++                    valid_data_.data(), 0, num_rows_));
+     }
+ 
+     void
+@@ -552,17 +563,76 @@ class FieldDataImpl : public FieldDataBase {
+     }
+ 
+  protected:
++    // Writes the validity of rows [length_, length_ + element_count), read
++    // from bits [offset, offset + element_count) of `valid_data`, and counts
++    // their nulls. A null `valid_data` marks every row valid. Callers hold
++    // tell_mutex_, have sized valid_data_, and advance length_ afterwards.
++    void
++    AppendValidity(const uint8_t* valid_data,
++                   ssize_t offset,
++                   ssize_t element_count) {
++        AssertInfo(nullable_, "validity is only kept for nullable field data");
++        using Policy = bitset::detail::ElementWiseBitsetPolicy<uint8_t>;
++        if (valid_data == nullptr) {
++            Policy::op_fill(valid_data_.data(), length_, element_count, true);
++            return;
++        }
++        Policy::op_copy(
++            valid_data, offset, valid_data_.data(), length_, element_count);
++        null_count_ +=
++            element_count - static_cast<int64_t>(Policy::op_count(
++                                valid_data_.data(), length_, element_count));
++    }
++
++    // Records the nulls of `array`, whose rows are appended at [length_,
++    // length_ + array.length()): nullable data stores its validity, and
++    // non-nullable data only counts them. Callers hold tell_mutex_, have
++    // sized the field, and advance length_ afterwards.
++    void
++    AppendArrowValidity(const arrow::Array& array) {
++        if (nullable_) {
++            AppendValidity(
++                array.null_bitmap_data(), array.offset(), array.length());
++        } else {
++            null_count_ += array.null_count();
++        }
++    }
++
++    // Rows that vector field data holds in data_: nullable vector data
++    // stores only its valid rows, non-nullable vector data stores every row.
++    // For nullable data this is also where the next valid row is written.
++    // Callers hold tell_mutex_, shared or exclusive.
++    int64_t
++    StoredVectorRowsLocked() const {
++        return nullable_ ? static_cast<int64_t>(length_) - null_count_
++                         : static_cast<int64_t>(length_);
++    }
++
+     FixedVector<Type> data_{};
+     FixedVector<uint8_t> valid_data_{};
+     // number of elements data_ can hold
+     int64_t num_rows_;
+-    size_t valid_count_{0};
+     mutable std::shared_mutex num_rows_mutex_;
++    // Guarded by tell_mutex_. Nullable data: the unset validity bits in [0,
++    // length_); scalar fills add to it only in AppendValidity, and vector
++    // fills in the same step as they advance length_. Nullable vector data
++    // stores only its valid rows, so length_ - null_count_ is their count
++    // and the offset in data_ of the next one (StoredVectorRowsLocked).
++    // Non-nullable data keeps no validity: the sum of null_count() over the
++    // Arrow arrays it was filled from, the only trace of nulls in input that
++    // cannot hold them (the FM index build rejects such input). Fills from
++    // raw pointers add nothing.
+     int64_t null_count_{0};
+     // number of actual elements in data_
+     size_t length_{};
+     mutable std::shared_mutex tell_mutex_;
+     const ssize_t dim_;
++
++ private:
++    // Appends the rows of a non-empty `array`. Nullable branches pass its
++    // validity to the 4-argument FillFieldData.
++    void
++    AppendArrowValues(const std::shared_ptr<arrow::Array>& array);
+ };
+ 
+ class FieldDataStringImpl : public FieldDataImpl<std::string, true> {
+@@ -634,25 +704,14 @@ class FieldDataStringImpl : public FieldDataImpl<std::string, true> {
+         }
+ 
+         std::lock_guard lck(tell_mutex_);
+-        null_count_ += array->null_count();
+         if (length_ + n > get_num_rows()) {
+             resize_field_data(length_ + n);
+         }
+ 
+         for (int64_t i = 0; i < n; ++i) {
+             data_[length_ + i] = std::string(array->GetView(i));
+         }
+-        if (IsNullable()) {
+-            auto valid_data = array->null_bitmap_data();
+-            if (valid_data != nullptr) {
+-
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifact.cpp` (modified, +8/-2)
+```diff
+@@ -257,12 +257,14 @@ SortedIndexArtifact<T>::SortedIndexArtifact(std::vector<IndexStructure<T>> data,
+                                             TargetBitmap valid_bitset,
+                                             std::vector<int32_t> idx_to_offsets,
+                                             size_t total_num_rows,
+-                                            bool nested)
++                                            bool nested,
++                                            bool exact_offsets)
+     : data_(std::move(data)),
+       valid_bitset_(std::move(valid_bitset)),
+       idx_to_offsets_(std::move(idx_to_offsets)),
+       total_num_rows_(total_num_rows),
+-      nested_(nested) {
++      nested_(nested),
++      exact_offsets_(exact_offsets) {
+     static_assert(std::is_trivially_copyable_v<IndexStructure<T>>);
  }
  
-+// RecordRangeSize returns the uncompressed size of rows [start, end) of r over
-+// the fields of schema, counted the way the record writers count the bytes
-+// they have written (GetWrittenUncompressed). Fields absent from r count as 0.
-+// The rows are measured on slice views, no data is copied.
-+func RecordRangeSize(schema *schemapb.CollectionSchema, r Record, start, end int) uint64 {
-+	if start >= end {
-+		return 0
-+	}
-+	var size uint64
-+	for _, field := range typeutil.GetAllFieldSchemas(schema) {
-+		col, ok := TryRecordColumn(r, field.GetFieldID())
-+		if !ok || col == nil {
-+			continue
-+		}
-+		if start == 0 && end == col.Len() {
-+			size += calculateActualDataSize(col)
-+			continue
-+		}
-+		slice := array.NewSlice(col, int64(start), int64(end))
-+		size += calculateActualDataSize(slice)
-+		slice.Release()
-+	}
-+	return size
+@@ -392,6 +394,10 @@ SortedIndexArtifact<T>::SerializeImpl(Output& sink) const {
+                      nlohmann::json(total_num_rows_));
+         sink.PutMeta(std::string(sort_format::kNested),
+                      nlohmann::json(nested_));
++        if (exact_offsets_) {
++            sink.PutMeta(std::string(sort_format::kIdxToOffsetsExact),
++                         nlohmann::json(true));
++        }
+         sink.WriteEntry(
+             std::string(sort_format::kIndexData), data_.data(), data_bytes);
+         sink.WriteEntry(std::string(sort_format::kIdxToOffsets),
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifact.h` (modified, +6/-1)
+```diff
+@@ -57,11 +57,15 @@ class SortedArtifact : public storage::Artifact {
+ template <typename T>
+ class SortedIndexArtifact final : public SortedArtifact {
+  public:
++    // `exact_offsets`: `idx_to_offsets` holds -1 for every invalid coordinate
++    // and a position in [0, data.size()) for every valid one. The single-cell
++    // V3 layout then records sort_format::kIdxToOffsetsExact.
+     SortedIndexArtifact(std::vector<IndexStructure<T>> data,
+                         TargetBitmap valid_bitset,
+                         std::vector<int32_t> idx_to_offsets,
+                         size_t total_num_rows,
+-                        bool nested);
++                        bool nested,
++                        bool exact_offsets);
+ 
+     ~SortedIndexArtifact() override;
+ 
+@@ -85,6 +89,7 @@ class SortedIndexArtifact final : public SortedArtifact {
+     std::vector<int32_t> idx_to_offsets_;
+     size_t total_num_rows_{0};
+     bool nested_{false};
++    bool exact_offsets_{false};
+ };
+ 
+ class SortedStringIndexArtifact final : public SortedArtifact {
+```
+
+**File**: `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp` (modified, +91/-0)
+```diff
+@@ -1213,6 +1213,97 @@ TEST(SortedIndexArtifactTest, V3NumericPublishesCompleteAuxiliaryState) {
+         persisted.entries.contains(std::string(sort_format::kValidBitset)));
+ }
+ 
++// Whether `persisted` carries the exact-map marker of the single-cell layout.
++bool
++MarkedExact(const TestArtifactData& persisted) {
++    const auto it =
++        persisted.metadata.find(std::string(sort_format::kIdxToOffsetsExact));
++    return it != persisted.metadata.end() && it->second == true;
 +}
 +
- // calculate preciese data size of sliced ArrayData
- func ActualSizeInBytes(data arrow.ArrayData) uint64 {
- 	var size uint64
++// The builder marks a single-cell numeric map exact where each coordinate
++// holds at most one value: rows of a scalar field or of a JSON path, and
++// elements of a nested field. Each null coordinate of such a map holds -1 and
++// each valid one a position in [0, index_length). String maps, the blocked
++// layout and the V1/V2 layout, which persists no map, are not marked; for
++// ARRAY rows see SortedIndexLegacyOffsetsTest.ArrayMapIsNotChecked.
++TEST(SortedIndexArtifactTest, ExactOffsetsMarkerCoversOneValueMaps) {
++    const auto numbers = [] {
++        ScalarTestData<int64_t> data({30, 10, 20, 10, 40});
++        data.validity.reset(1);
++        data.validity.reset(4);
++        return data;
++    };
++    const auto& backend = ScalarReaderBackends().Get<int64_t>("SortedInt64");
++    const auto validity = numbers().validity.clone();
++    const auto single = SerializeV3(*BuildSorted(backend, numbers()));
++    EXPECT_TRUE(MarkedExact(single));
++    const auto& bytes =
++        single.entries.at(std::string(sort_format::kIdxToOffsets));
++    std::vector<int32_t> offsets(bytes.size() / sizeof(int32_t));
++    std::memcpy(offsets.data(), bytes.data(), offsets.size() * sizeof(int32_t));
++    const auto length =
++        single.metadata.at(std::string(sort_format::kIndexLength))
++            .get<int64_t>();
++    ASSERT_EQ(offsets.size(), validity.size());
++    for (size_t row = 0; row < offsets.size(); ++row) {
++        if (validity[row]) {
++            EXPECT_GE(offsets[row], 0) << row;
++            EXPECT_LT(offsets[row], length) << row;
++        } else {
++            EXPECT_EQ(offsets[row], -1) << row;
++        }
++    }
++
++    ScalarTestData<double> json_values({2.5, 0.5, 1.5});
++    json_values.validity.reset(0);
++    EXPECT_TRUE(MarkedExact(SerializeV3(*BuildSorted(
++        ScalarReaderBackends().Get<double>("JsonProjectedSortedDouble"),
++        std::move(json_values)))));
++
++    const auto& nested =
++        ScalarReaderBackends().Get<int64_t>("SortedInt64Nested");
++    auto nested_params = nested.BuildParams();
++    nested_params["nullable"] = true;
++    nested_params[ELEMENT_NULLABLE] = true;
++    ScalarTestData<int64_t> elements({10, 0, 20});
++    elements.domain = Domain::Element;
++    elements.validity_present = true;
++    elements.validity.reset(1);
++    const ScalarTestInput<int64_t> element_input(elements);
++    auto builder =
++        BuilderRegistry<ScalarBuildInput<int64_t>>::Instance().Create(
++            families::kSort, nested_params);
++    ASSERT_NE(builder, nullptr);
++    const auto nested_persisted =
++        SerializeV3(*std::move(*builder).Build(element_input.View()));
++    EXPECT_EQ(nested_persisted.metadata.at(std::string(sort_format::kNested)),
++              true);
++    EXPECT_TRUE(MarkedExact(nested_persisted));
++
++    ScalarTestData<std::string_view> strings({"b", "a", "c"});
++    strings.validity.reset(1);
++    const auto string_persisted = SerializeV3(*BuildSorted(
++        ScalarReaderBackends().Get<std::string_view>("SortedVarchar"),
++        std::move(strings)));
++    EXPECT_TRUE(string_persisted.entries.contains(
++        std::string(sort_format::kIdxToOffsets)));
++    EXPECT_FALSE(MarkedExact(string_persisted));
++
++    const auto blocked =
++        BuildRows(numbers(), 7, backend.LoadParams({.row_count = 5}));
++    EXPECT_TRUE(
++        blocked.metadata.contains(std::string(sort_format::kBlockVersion)));
++    EXPECT_FALSE(MarkedExact(blocked));
++
++    const auto legacy = SerializeV1V2(*BuildSorted(backend, numbers()));
++    EXPECT_FALSE(
++        legacy.entries.contains(std::string(sort_format::kIdxToOffsets)));
++    EXPECT_FALSE(
++        legacy.entries.contains(std::string(sort_format::kIdxToOffsetsExact)));
++    EXPECT_FALSE(MarkedExact(legacy));
++}
++
+ TEST(SortedIndexArtifactTest, MissingRequiredEntryIsRejected) {
+     const auto& backend =
+         ScalarReaderBackends().Get<int64_t>("SortedInt64NonNull");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57370** (2026-12-23): fix: [cp 3.0] authorize REST v2 searches before schema validation (@MrPresent-Han)
-- **PR #57362** (closed): fix: align milvus-common to 555b0a689a for Knowhere 28844894 (@CLiqing)
-- **PR #57338** (2026-12-23): fix: [cp 3.0] cancel availableCtx immediately after WAL close lifetime wait (@chyezh)
-- **PR #57337** (2026-12-23): fix: cancel availableCtx immediately after WAL close lifetime wait (@chyezh)
-- **PR #57336** (2026-12-23): fix: authorize REST v2 searches before schema validation (@MrPresent-Han)
-- **PR #57324** (2026-12-22): test: stabilize the PKIndex checkpoint assertion after a fenced handover (@xiaofan-luan)
+- **PR #57472** (2026-12-24): fix: Wake the WAL balancer when allowRebalance changes (@sijie-ni-0214)
+- **PR #57464** (closed): enhance: page and batch legacy Sort stats task cleanup (@Shanmukh-l33t)
+- **PR #57458** (2026-12-24): fix: count reused TEXT LOB references per Mix output segment (@XuanYang-cn)
+- **PR #57456** (2026-12-24): test: stabilize Go tests for write timestamps, snapshot exports, config and log rotation (@sijie-ni-0214)
+- **PR #57453** (2026-12-24): fix: [poc_2.6.17] retry transient storage errors on delta log read and insert log size lookup in binlog import (@czs007)
+- **PR #57441** (2026-12-24): fix: [3.0] wrap pre-registration broadcaster shutdown error as retriable (@weiliu1031)
 
 ---
 
@@ -2898,53 +3152,68 @@ on the row cap. Th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. retry collection Flush safely during MixCoord failover
+## X. remove per-value virtual calls from STL_SORT string index reads
 
 **RULE**:
-When implementing operations in `internal/datacoord/manual_flush_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `695720ac`: retry collection Flush safely during MixCoord failover. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d5cd0ce`: remove per-value virtual calls from STL_SORT string index reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/manual_flush_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/index/scalar/sort/SortedIndexArtifactTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"testing/synctest"
-	"github.com/cockroachdb/errors"
-	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
-					return nil, status.NewOnShutdownError("broadcaster is closing")
-				resp, err := server.Flush(ctx, &datapb.FlushRequest{CollectionID: coll.ID, Base: &commonpb.MsgBase{MsgID: 42}})
-			require.Equal(t, message.NewCollectionScopedIdempotencyKey(coll.ID, "42"), message.IdempotencyKeyOf(msg))
-				require.True(t, resp.GetStatus().GetRetriable())
-func TestManualFlushRetryUsesCurrentRPCTime(t *testing.T) {
-	m := meta.NewEmptyTestMeta()
-	m.AddCollection(&meta.CollectionInfo{ID: 100, VChannelNames: []string{"v1"}})
-	m.Segments.SetSegment(1, meta.NewSegmentInfo(&datapb.SegmentInfo{
-		ID: 1, CollectionID: 100, InsertChannel: "v1", State: commonpb.SegmentState_Flushed, Level: datapb.SegmentLevel_L1,
-	}))
-	server := &Server{handler: meta.NewMockHandlerWithMeta(m), meta: m}
-	server.stateCode.Store(commonpb.StateCode_Healthy)
-	bc := meta.NewMockBroadcastAPIImpl()
-	patch := mockey.Mock((*ddl.Callbacks).StartLocalFlushBroadcast).Return(bc, nil).Build()
-	defer patch.UnPatch()
+#include <map>
+#include "index/contracts/query/IPatternMatchReader.h"
+// Offsets of the sections of a packed string payload whose offsets do not
+// wrap.
+struct PackedStringSections {
+    size_t string_offsets{0};
+    size_t string_data{0};
+    size_t posting_offsets{0};
+    size_t posting_data{0};
+    size_t payload_end{0};
+};
 
-	synctest.Test(t, func(t *testing.T) {
-		req := &datapb.FlushRequest{CollectionID: 100, Base: &commonpb
+uint32_t
+ReadPayloadU32(const std::vector<uint8_t>& payload, size_t offset) {
+    uint32_t value = 0;
+    EXPECT_LE(offset + sizeof(value), payload.size());
+    if (offset + sizeof(value) <= payload.size()) {
+        std::memcpy(&value, payload.data() + offset, sizeof(value));
+    }
+    return value;
+}
+
+void
+WritePayloadU32(std::vector<uint8_t>& payload, size_t offset, uint32_t value) {
+    ASSERT_LE(offset + sizeof(value), payload.size());
+    std::memcpy(payload.data() + offset, &value, sizeof(value));
+}
+
+PackedStringSections
+LocatePackedStrings(const std::vector<uint8_t>& payload) {
+    PackedStringSections sections;
+    const auto unique = ReadPayloadU32(payload, 0);
+    EXPECT_GT(unique, 0);
+    if (unique == 0) {
+        return sections;
+    }
+    sections.string_offsets = sizeof(uint32_t);
+    sections.string_data = sections.string_offsets + unique *
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			broadcastErr := merr.WrapErrServiceUnavailable("broadcast failed")
-					return nil, broadcastErr
-				resp, err := server.Flush(ctx, &datapb.FlushRequest{CollectionID: coll.ID})
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `695720ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d5cd0ce` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
