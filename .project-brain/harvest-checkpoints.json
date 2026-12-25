@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T01:06:44.961Z",
+  "last_updated": "2026-12-25T01:20:36.268Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1924,14 +1924,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-      "content_hash": "9c0e1a9881e5469ee0212c84e77540dccdf2f44124a24828b2613485ff441661",
-      "verified_at": "2026-12-20T02:32:28.835Z",
+      "content_hash": "344baded185873f7b15d4d6c522735eb0b3784a433f83bf77fbdae59a170edb2",
+      "verified_at": "2026-12-25T01:20:23.398Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T02:32:28.835Z"
+      "last_updated": "2026-12-25T01:20:23.398Z"
     },
     "slopus/happy": {
       "repository": "slopus/happy",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "c8fe6f62e97e4399c69d9dd34d03ff1a2bcf26d9b3a33fe0f6edc7d360ab850b",
-      "verified_at": "2026-12-24T18:16:20.615Z",
+      "content_hash": "1d5a3a76b6a584e577cda7947d89e391e2f62eab52c9fc3fd5eb1839617e65b0",
+      "verified_at": "2026-12-25T01:20:36.267Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T18:16:20.615Z"
+      "last_updated": "2026-12-25T01:20:36.267Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",
@@ -10821,14 +10821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goharbor-harbor",
-      "content_hash": "1e205507c7f4430b9c040564c82afef0d3598bddc2e61899b0320850aff83329",
-      "verified_at": "2026-12-23T20:02:01.121Z",
+      "content_hash": "1660e936b004f19fd4d784a9c1cf188be4b0c95cc2ffa1f4d40de0efce257e0d",
+      "verified_at": "2026-12-25T01:20:33.992Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T20:02:01.121Z"
+      "last_updated": "2026-12-25T01:20:33.992Z"
     },
     "joreilly/PeopleInSpace": {
       "repository": "joreilly/PeopleInSpace",

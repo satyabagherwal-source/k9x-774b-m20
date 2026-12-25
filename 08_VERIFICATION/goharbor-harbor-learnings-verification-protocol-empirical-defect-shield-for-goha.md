@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T20:02:17.124Z",
+  "timestamp": "2026-12-25T01:20:43.090Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goharbor-harbor-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goharbor-harbor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T20:02:17.124Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T01:20:43.090Z`  
 > **Learning ID**: `LEARN-EVO-goharbor-harbor-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source**: github ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Source Version**: `0bf14981`  
+> **Source Version**: `d6fb13fa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T20:01:58.013Z  
+> **Timestamp**: 2026-12-25T01:20:32.090Z  
 > **Learning ID**: `learn-github-goharbor-harbor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T20:01:58.008Z  
+> **Harvest Timestamp**: 2026-12-25T01:20:32.086Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -703,176 +703,421 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0bf14981` (2026-12-23)
-**Commit Message**: test(robot): retry checking replication executions count (#24246)
+### Incident Patch 1: `d6fb13fa` (2026-12-24)
+**Commit Message**: enhance: refresh user state for active sessions (#24315)
 
-Executions Result Count Should Be previously only performed a single
-element count check after a static 10-second sleep. When replicating
-images asynchronously to external registries like AWS-ECR, the
-execution may still be InProgress after 10 seconds, causing flaky
-test failures.
+* enhance: refresh user state for active sessions
 
-Replace the static sleep with Retry Wait Element Count to poll until
-the expected number of executions reach the expected status.
+Load the current user record for each session request and preserve attributes supplied by the authentication provider.
 
-Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+Signed-off-by: jUDASmILE <[REDACTED_EMAIL]>
 
-**File**: `tests/resources/Harbor-Pages/Replication.robot` (modified, +2/-4)
-```diff
-@@ -289,10 +289,8 @@ Verify Artifacts Counts In Archive
-     [Arguments]  ${total_artifact_count}  ${tag}  ${total_artifact_count}  ${archive_count}
- 
- Executions Result Count Should Be
--    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}
--    Sleep  10
--    ${count}=  Get Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]
--    Should Be Equal As Integers  ${count}  ${expected_result_count}
-+    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}  ${times}=60
-+    Retry Wait Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]  ${expected_result_count}  times=${times}
- 
- Check Latest Replication Job Status
-     [Arguments]  ${expected_status}
-```
+* address comments
 
----
-
-### Incident Patch 2: `85d08f1d` (2026-12-23)
-**Commit Message**: Reserve PostgreSQL and Valkey GID 999 before installing shadow (#24617)
-
-* Reserve PostgreSQL GID before installing shadow
-
-Signed-off-by: stonezdj <[REDACTED_EMAIL]>
-(cherry picked from commit b0bdd9f99b7ed6deb81b6cc40a637b14e2545a77)
-
-* Reserve Valkey GID before installing shadow
-
-Signed-off-by: stonezdj <[REDACTED_EMAIL]>
-(cherry picked from commit 63356eafdc17a7a2a88869357438e73efa5eaabe)
-
-* Handle existing PostgreSQL and Valkey accounts
-
-Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+Signed-off-by: jUDASmILE <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+Signed-off-by: jUDASmILE <[REDACTED_EMAIL]>
 
-**File**: `make/photon/db/Dockerfile.base` (modified, +26/-3)
+**File**: `src/common/models/user.go` (modified, +4/-1)
 ```diff
-@@ -22,9 +22,32 @@ ARG TARGETARCH
- 
- ENV PGDATA=/var/lib/postgresql/data
- 
--RUN tdnf install -y shadow >> /dev/null \
--    && groupadd -r postgres --gid=999 \
--    && useradd -m -r -g postgres --uid=999 postgres
-+# Terminate the final record so read sees it and new entries start on a new line.
-+# Reserve GID 999 before package scripts can allocate it to utmp.
-+RUN set -e; \
-+    for file in /etc/group /etc/passwd; do \
-+        while IFS= read -r line; do :; done < "$file"; \
-+        if [ -n "$line" ]; then printf '\n' >> "$file"; fi; \
-+    done; \
-+    group_exists=false; \
-+    while IFS=: read -r name password gid members; do \
-+        case "$name:$gid" in \
-+            postgres:999) group_exists=true ;; \
-+            postgres:*|*:999) echo "Conflicting group: $name ($gid)" >&2; exit 1 ;; \
-+        esac; \
-+    done < /etc/group; \
-+    if [ "$group_exists" = false ]; then echo 'postgres:x:999:' >> /etc/group; fi; \
-+    tdnf install -y shadow >> /dev/null; \
-+    user_exists=false; \
-+    while IFS=: read -r name password uid gid rest; do \
-+        case "$name:$uid:$gid" in \
-+            postgres:999:999) user_exists=true ;; \
-+            postgres:*|*:999:*) echo "Conflicting user: $name ($uid:$gid)" >&2; exit 1 ;; \
-+        esac; \
-+    done < /etc/passwd; \
-+    if [ "$user_exists" = false ]; then \
-+        useradd -m -r -g postgres --uid=999 postgres; \
-+    fi
- 
- # Install pg18 (target version) + helpers. The base enables only the pinned
- # photon-snapshot repo, so temporarily enable all repos + un-pin the snapshot to
+@@ -32,7 +32,10 @@ type User struct {
+ 	Role            int    `json:"role_id"`
+ 	SysAdminFlag    bool   `json:"sysadmin_flag"`
+ 	// AdminRoleInAuth to store the admin privilege granted by external authentication provider
+-	AdminRoleInAuth bool      `json:"admin_role_in_auth"`
++	AdminRoleInAuth bool `json:"admin_role_in_auth"`
++	// SessionAuthMode records the authenticator that established a session.
++	// It is not part of the user API or persisted in the user table.
++	SessionAuthMode string    `json:"-"`
+ 	ResetUUID       string    `json:"reset_uuid"`
+ 	Salt            string    `json:"-"`
+ 	CreationTime    time.Time `json:"creation_time"`
 ```
 
-**File**: `make/photon/valkey/Dockerfile.base` (modified, +53/-7)
+**File**: `src/core/auth/authenticator.go` (modified, +3/-0)
 ```diff
-@@ -8,9 +8,32 @@ ARG VALKEY_SHA256
+@@ -162,6 +162,9 @@ func Login(ctx context.Context, m models.AuthModel) (*models.User, error) {
+ 		return nil, err
+ 	}
+ 	err = authenticator.PostAuthenticate(ctx, user)
++	if err == nil && user != nil {
++		user.SessionAuthMode = authMode
++	}
+ 	return user, err
+ }
  
- # ---- amd64: use tdnf package (unchanged from original) ----
- FROM goharbor/photon:5.0 AS amd64-base
--RUN tdnf install -y shadow >> /dev/null \
--    && groupadd -g 999 valkey \
--    && useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey
-+# Terminate the final record so read sees it and new entries start on a new line.
-+# Reserve GID 999 before package scripts can allocate it to utmp.
-+RUN set -e; \
-+    for file in /etc/group /etc/passwd; do \
-+        while IFS= read -r line; do :; done < "$file"; \
-+        if [ -n "$line" ]; then printf '\n' >> "$file"; fi; \
-+    done; \
-+    group_exists=false; \
-+    while IFS=: read -r name password gid members; do \
-+        case "$name:$gid" in \
-+            valkey:999) group_exists=true ;; \
-+            valkey:*|*:999) echo "Conflicting group: $name ($gid)" >&2; exit 1 ;; \
-+        esac; \
-+    done < /etc/group; \
-+    if [ "$group_exists" = false ]; then echo 'valkey:x:999:' >> /etc/group; fi; \
-+    tdnf install -y shadow >> /dev/null; \
-+    user_exists=false; \
-+    while IFS=: read -r name password uid gid rest; do \
-+        case "$name:$uid:$gid" in \
-+            valkey:999:999) user_exists=true ;; \
-+            valkey:*|*:999:*) echo "Conflicting user: $name ($uid:$gid)" >&2; exit 1 ;; \
-+        esac; \
-+    done < /etc/passwd; \
-+    if [ "$user_exists" = false ]; then \
-+        useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey; \
-+    fi
- RUN tdnf install -y valkey && tdnf clean all
+```
+
+**File**: `src/core/auth/authproxy/auth.go` (modified, +15/-6)
+```diff
+@@ -62,6 +62,11 @@ type Auth struct {
+ 	userMgr             user.Manager
+ }
  
- # ---- arm64: build from source (Photon OS has no valkey package for aarch64) ----
-@@ -31,10 +54,33 @@ RUN curl -fsSL -o valkey.tar.gz \
- RUN strip /usr/local/bin/valkey-* || true
++// New creates an HTTP auth proxy authenticator with a user manager.
++func New() *Auth {
++	return &Auth{userMgr: user.New()}
++}
++
+ type session struct {
+ 	SessionID string `json:"session_id,omitempty"`
+ }
+@@ -143,16 +148,22 @@ func (a *Auth) OnBoardUser(ctx context.Context, u *models.User) error {
  
- FROM goharbor/photon:5.0 AS arm64-base
--RUN tdnf install -y shadow openssl >> /dev/null \
--    && groupadd -g 999 valkey \
--    && useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey \
--    && tdnf clean all
-+# Terminate the final record so read sees it and new entries start on a new line.
-+# Reserve GID 999 before package scripts can allocate it to utmp.
-+RUN set -e; \
-+    for file in /etc/group /etc/passwd; do \
-+        while IFS= read -r line; do :; done < "$file"; \
-+        if [ -n "$line" ]; then printf '\n' >> "$file"; fi; \
-+    done; \
-+    group_exists=false; \
-+    while IFS=: read -r name password gid members; do \
-+        case "$name:$gid" in \
-+            valkey:999) group_exists=true ;; \
-+            valkey:*|*:999) echo "Conflicting group: $name ($gid)" >&2; exit 1 ;; \
-+        esac; \
-+    done < /etc/group; \
-+    if [ "$group_exists" = false ]; then echo 'valkey:x:999:' >> /etc/group; fi; \
-+    tdnf install -y shadow openssl >> /dev/null; \
-+    user_exists=false; \
-+    while IFS=: read -r name password uid gid rest; do \
-+        case "$name:$uid:$gid" in \
-+            valkey:999:999) user_exists=true ;; \
-+            valkey:*|*:999:*) echo "Conflicting user: $name ($uid:$gid)" >&2; exit 1 ;; \
-+        esac; \
-+    done < /etc/passwd; \
-+    if [ "$user_exists" = false ]; then \
-+        useradd -u 999 -g 999 -c "Valkey Database Server" -d /var/lib/redis -s /sbin/nologin -m valkey; \
-+    fi; \
-+    tdnf clean all
- COPY --from=arm64-builder /usr/local/bin/valkey-server /usr/local/bin/valkey-server
- COPY --from=arm64-builder /usr/local/bin/valkey-cli /usr/local/bin/valkey-cli
- COPY --from=arm64-builder /usr/local/bin/valkey-check-aof /usr/local/bin/valkey-check-aof
+ // PostAuthenticate generates the user model and on board the user.
+ func (a *Auth) PostAuthenticate(ctx context.Context, u *models.User) error {
+-	_, err := a.userMgr.GetByName(ctx, u.Username)
++	existing, err := a.userMgr.GetByName(ctx, u.Username)
+ 	if harborErrors.IsNotFoundErr(err) {
+ 		if err2 := a.fillInModel(u); err2 != nil {
+ 			return err2
+ 		}
+-		return a.OnBoardUser(ctx, u)
++		if err2 := a.OnBoardUser(ctx, u); err2 != nil {
++			return err2
++		}
+ 	} else if err != nil {
+ 		return err
++	} else {
++		// Preserve the privileges returned by the proxy while attaching the
++		// persistent Harbor user ID used by session refresh.
++		u.UserID = existing.UserID
+ 	}
+-	// do nothing if user exists in DB
++	u.SessionAuthMode = common.HTTPAuth
+ 	return nil
+ }
+ 
+@@ -260,7 +271,5 @@ func getTLSConfig(setting *cfgModels.HTTPAuthProxy) (*tls.Config, error) {
+ }
+ 
+ func init() {
+-	auth.Register(common.HTTPAuth, &Auth{
+-		userMgr: user.New(),
+-	})
++	auth.Register(common.HTTPAuth, New())
+ }
+```
+
+**File**: `src/core/auth/authproxy/auth_test.go` (modified, +13/-1)
+```diff
+@@ -186,11 +186,23 @@ func TestAuth_PostAuthenticate(t *testing.T) {
+ 		},
+ 	}
+ 	for _, c := range suite {
+-		a.PostAuthenticate(orm.Context(), c.input)
++		assert.NoError(t, a.PostAuthenticate(orm.Context(), c.input))
+ 		assert.Equal(t, c.expect.Username, c.input.Username)
+ 		assert.Equal(t, c.expect.Email, c.input.Email)
+ 		assert.Equal(t, c.expect.Realname, c.input.Realname)
+ 		assert.Equal(t, c.expect.Comment, c.input.Comment)
++		assert.Positive(t, c.input.UserID)
++		assert.Equal(t, common.HTTPAuth, c.input.SessionAuthMode)
++
++		// A subsequent proxy login starts with a fresh user without a database
++		// ID. It must keep the ID from onboarding without replacing the proxy's
++		// current authorization attributes with values from the database.
++		returning := &models.User{Username: c.input.Username, AdminRoleInAuth: true, GroupIDs: []int{17, 23}}
++		assert.NoError(t, a.PostAuthenticate(orm.Context(), returning))
++		assert.Equal(t, c.input.UserID, returning.UserID)
++		assert.Equal(t, common.HTTPAuth, returning.SessionAuthMode)
++		assert.True(t, returning.AdminRoleInAuth)
++		assert.Equal(t, []int{17, 23}, returning.GroupIDs)
+ 	}
+ 
+ }
+```
+
+**File**: `src/core/auth/authproxy/post_authenticate_test.go` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++// Copyright Project Harbor Authors
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//    http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package authproxy
++
++import (
++	"context"
++	"testing"
++
++	"github.com/goharbor/harbor/src/common"
++	"github.com/goharbor/harbor/src/common/models"
++	"github.com/goharbor/harbor/src/lib/errors"
++	"github.com/goharbor/harbor/src/pkg/user"
++)
++
++type postAuthUserManager struct {
++	user.Manager
++	existing  *models.User
++	onboarded bool
++}
++
++func (m *postAuthUserManager) GetByName(_ context.Context, _ string) (*models.User, error) {
++	if m.existing == nil {
++		return nil, errors.NotFoundError(nil)
++	}
++	return m.existing, nil
++}
++
++func (m *postAuthUserManager) Onboard(_ context.Context, u *models.User) error {
++	m.onboarded = true
++	u.UserID = 42
++	return nil
++}
++
++func TestPostAuthenticateSetsIdentityAndPreservesProxyPrivileges(t *testing.T) {
++	for _, tc := range []struct {
++		name     string
++		existing *models.User
++	}{
++		{name: "first login"},
++		{name: "returning login", existing: &models.User{UserID: 42, SysAdminFlag: true}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			manager := &postAuthUserManager{existing: tc.existing}
++			authenticator := &Auth{userMgr: manager}
++			u := &models.User{Username: "proxy-user", AdminRoleInAuth: true, GroupIDs: []int{17, 23}}
++			if err := authenticator.PostAuthenticate(context.Background(), u); err != nil {
++				t.Fatal(err)
++			}
++			if u.UserID != 42 || u.SessionAuthMode != common.HTTPAuth {
++				t.Fatalf("unexpected user ID or auth mode: %d, %q", u.UserID, u.SessionAuthMode)
++			}
++			if !u.AdminRoleInAuth || u.SysAdminFlag || len(u.GroupIDs) != 2 || u.GroupIDs[0] != 17 || u.GroupIDs[1] != 23 {
++				t.Fatalf("proxy privileges changed: %+v", u)
++			}
++			if manager.onboarded != (tc.existing == nil) {
++				t.Fatalf("unexpected onboarding: %v", manager.onboarded)
++			}
++		})
++	}
++}
++
++func TestNewInitializesUserManager(t *testing.T) {
++	if New().userMgr == nil {
++		t.Fatal("auth proxy authenticator has no user manager")
++	}
++}
+```
+
+**File**: `src/core/controllers/authproxy_redirect.go` (modified, +1/-1)
+```diff
+@@ -30,7 +30,7 @@ const (
+ 	postURIKey        = "postURI"
+ )
+ 
+-var helper = &authproxy.Auth{}
++var helper = authproxy.New()
+ 
+ // AuthProxyController handles requests with token that can be reviewed by authproxy.
+ type AuthProxyController struct {
+```
+
+**File**: `src/server/middleware/security/session.go` (modified, +33/-1)
+```diff
+@@ -20,10 +20,13 @@ import (
+ 
+ 	"github.com/beego/beego/v2/server/web"
+ 
++	"github.com/goharbor/harbor/src/common"
+ 	"github.com/goharbor/harbor/src/common/models"
+ 	"github.com/goharbor/harbor/src/common/security"
+ 	"github.com/goharbor/harbor/src/common/security/local"
++	"github.com/goharbor/harbor/src/lib"
+ 	"github.com/goharbor/harbor/src/lib/log"
++	pkguser "github.com/goharbor/harbor/src/pkg/user"
+ )
+ 
+ type session struct{}
+@@ -44,6 +47,35 @@ func (s *session) Generate(req *http.Request) security.Context {
+ 		log.Warning("can not convert the user in session to user model")
+ 		return nil
+ 	}
++	if user.UserID <= 0 {
++		// An old proxy session may not contain an ID. Looking up by name would
++		// allow a deleted user's session to attach to a new account of that name.
++		log.Warning("session user has no valid ID; reauthentication is required")
++		return nil
++	}
++	if lib.GetAuthMode(req.Context()) == common.HTTPAuth && user.SessionAuthMode != common.HTTPAuth && user.SessionAuthMode != common.DBAuth {
++		// Legacy sessions do not identify their authenticator. In particular, a
++		// proxy identity can have the same name and ID as the local superuser.
++		log.Warning("session authentication source is unknown; reauthentication is required")
++		return nil
++	}
++	currentUser, err := pkguser.Mgr.Get(req.Context(), user.UserID)
++	if err != nil {
++		log.Warningf("failed to load user %d for session: %v", user.UserID, err)
++		return nil
++	}
++	if currentUser == nil || currentUser.Deleted {
++		return nil
++	}
++	// These fields are supplied by the authentication provider and are not stored in the user table.
++	currentUser.AdminRoleInAuth = user.AdminRoleInAuth
++	currentUser.GroupIDs = user.GroupIDs
++	if user.SessionAuthMode == common.HTTPAuth {
++		// Proxy users derive administrator authority only from the provider.
++		currentUser.SysAdminFlag = false
++	}
++	currentUser.Password = ""
++	currentUser.Salt = ""
+ 	log.Debugf("a session security context generated for request %s %s", req.Method, req.URL.Path)
+-	return local.NewSecurityContext(&user)
++	return local.NewSecurityContext(currentUser)
+ }
+```
+
+**File**: `src/server/middleware/security/session_test.go` (modified, +191/-18)
+```diff
+@@ -15,6 +15,9 @@
+ package security
+ 
+ import (
++	"bytes"
++	"encoding/gob"
++	"errors"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"path/filepath"
+@@ -23,14 +26,28 @@ import (
+ 	"github.com/beego/beego/v2/server/web"
+ 	beegosession "github.com/beego/beego/v2/server/web/session"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/mock"
+ 	"github.com/stretchr/testify/require"
+ 
++	"github.com/goharbor/harbor/src/common"
+ 	"github.com/goharbor/harbor/src/common/models"
++	"github.com/goharbor/harbor/src/common/security/local"
++	"github.com/goharbor/harbor/src/lib"
++	pkguser "github.com/goharbor/harbor/src/pkg/user"
++	usertesting "github.com/goharbor/harbor/src/testing/pkg/user"
+ )
+ 
++func TestSessionAuthModeSurvivesSerialization(t *testing.T) {
++	// Beego's persistent session providers encode their values with gob.
++	original := models.User{UserID: 1, SessionAuthMode: common.HTTPAuth}
++	var data bytes.Buffer
++	require.NoError(t, gob.NewEncoder(&data).Encode(original))
++	var decoded models.User
++	require.NoError(t, gob.NewDecoder(&data).Decode(&decoded))
++	assert.Equal(t, original.SessionAuthMode, decoded.SessionAuthMode)
++}
++
+ func TestSession(t *testing.T) {
+-	var err error
+-	// initialize beego session manager
+ 	conf := &beegosession.ManagerConfig{
+ 		CookieName:      web.BConfig.WebConfig.Session.SessionName,
+ 		Gclifetime:      web.BConfig.WebConfig.Session.SessionGCMaxLifetime,
+@@ -40,23 +57,179 @@ func TestSession(t *testing.T) {
+ 		Domain:          web.BConfig.WebConfig.Session.SessionDomain,
+ 		CookieLifeTime:  web.BConfig.WebConfig.Session.SessionCookieLifeTime,
+ 	}
++	previousSessions := web.GlobalSessions
++	var err error
+ 	web.GlobalSessions, err = beegosession.NewManager("memory", conf)
+-	require.Nil(t, err)
++	require.NoError(t, err)
++	t.Cleanup(func() { web.GlobalSessions = previousSessions })
++
++	tests := []struct {
++		name        string
++		cached      any
++		current     *models.User
++		lookupError error
++		expectUser  bool
++		expectAdmin bool
++	}{
++		{name: "missing session user"},
++		{name: "invalid session user", cached: "invalid"},
++		{
++			name:       "admin flag refreshed",
++			cached:     models.User{UserID: 1, Username: "old", SysAdminFlag: true},
++			current:    &models.User{UserID: 1, Username: "updated", Password: "hash", Salt: "salt"},
++			expectUser: true,
++		},
++		{
++			name:        "admin flag granted",
++			cached:      models.User{UserID: 1},
++			current:     &models.User{UserID: 1, SysAdminFlag: true},
++			expectUser:  true,
++			expectAdmin: true,
++		},
++		{
++			name:       "external roles preserved",
++			cached:     models.User{UserID: 1, AdminRoleInAuth: true, GroupIDs: []int{3, 5}},
++			current:    &models.User{UserID: 1, Username: "ldap"},
++			expectUser: true, expectAdmin: true,
++		},
++		{name: "user deleted", cached: models.User{UserID: 1}, current: &models.User{UserID: 1, Deleted: true}},
++		{name: "user missing", cached: models.User{UserID: 1}, lookupError: errors.New("not found")},
++		{name: "lookup failed", cached: models.User{UserID: 1}, lookupError: errors.New("database unavailable")},
++		{name: "empty lookup result", cached: models.User{UserID: 1}},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			previousUserMgr := pkguser.Mgr
++			mgr := usertesting.NewManager(t)
++			pkguser.Mgr = mgr
++			t.Cleanup(func() { pkguser.Mgr = previousUserMgr })
++			if _, ok := tc.cached.(models.User); ok {
++				mgr.On("Get", mock.Anything, 1).Return(tc.current, tc.lookupError).Once()
++			}
+ 
+-	user := models.User{
+-		Username:     "admin",
+-		UserID:       1,
+-		Email:        "admin@example.com",
+-		SysAdminFlag: true,
++			req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1/api/projects/", nil)
++			store, err := web.GlobalSessions.SessionStart(httptest.NewRecorder(), req)
++			require.NoError(t, err)
++			if tc.cached != nil {
++				require.NoError(t, store.Set(req.Context(), "user", tc.cached))
++			}
++			ctx := (&session{}).Generate(req)
++			if !tc.expectUser {
++				assert.Nil(t, ctx)
++				return
++			}
++			require.NotNil(t, ctx)
++			assert.Equal(t, tc.expectAdmin, ctx.IsSysAdmin())
++			localCtx, ok := ctx.(*local.SecurityContext)
++			require.True(t, ok)
++			assert.Equal(t, tc.current.Username, localCtx.GetUsername())
++			assert.Empty(t, localCtx.User().Password)
++			assert.Empty(t, localCtx.User().Salt)
++			cached := tc.cached.(models.User)
++			assert.Equal(t, cached.GroupIDs, localCtx.User().GroupIDs)
++		})
++	}
++}
++
++// TestSessionAuthOrigin checks that a database administrator flag cannot
++// grant privileges to an externally authenticated user with the same account.
++func TestSessionAuthOrigin(t *testing.T) {
++	conf := &beegosession.ManagerConfig{
++		CookieName:      web.BConfig.WebConfig.Session.SessionName,
++		Gclifetime:      web.BConfig.WebConfig.Session.SessionGCMaxLifetime,
++		ProviderConfig:  filepath.ToSlash(web.BConfig.WebConfig.Session.SessionProviderConfig),
++		EnableSetCookie: web.BConfig.WebConfig.Session.SessionAutoSetCookie,
++	}
+
 ```
 
 #### Recent Merged Pull Requests:
@@ -901,35 +1146,34 @@ Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(robot): retry checking replication executions count
+## X. enhance: refresh user state for active sessions
 
 **RULE**:
-When implementing operations in `tests/resources/Harbor-Pages/Replication.robot`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/common/models/user.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0bf14981`: test(robot): retry checking replication executions count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6fb13fa`: enhance: refresh user state for active sessions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/resources/Harbor-Pages/Replication.robot`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/models/user.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}  ${times}=60
-    Retry Wait Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]  ${expected_result_count}  times=${times}
+	AdminRoleInAuth bool `json:"admin_role_in_auth"`
+	// SessionAuthMode records the authenticator that established a session.
+	// It is not part of the user API or persisted in the user table.
+	SessionAuthMode string    `json:"-"`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    [Arguments]  ${expected_status}  ${expected_trigger_type}  ${expected_result_count}
-    Sleep  10
-    ${count}=  Get Element Count  xpath=//clr-dg-row[contains(.,'${expected_status}') and contains(.,'${expected_trigger_type}')]
-    Should Be Equal As Integers  ${count}  ${expected_result_count}
+	AdminRoleInAuth bool      `json:"admin_role_in_auth"`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0bf14981` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6fb13fa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

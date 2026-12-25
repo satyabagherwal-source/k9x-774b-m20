@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T01:38:25.056Z",
+  "timestamp": "2026-12-25T01:20:44.874Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bee-san-ciphey-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bee-san-ciphey-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T01:38:25.056Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T01:20:44.874Z`  
 > **Learning ID**: `LEARN-EVO-bee-san-ciphey-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
-> **Source Version**: `4610f1c1`  
+> **Source Version**: `9d15615d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T01:38:10.307Z  
+> **Timestamp**: 2026-12-25T01:20:34.222Z  
 > **Learning ID**: `learn-github-bee-san-ciphey`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T01:38:10.302Z  
+> **Harvest Timestamp**: 2026-12-25T01:20:34.217Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -84,6 +84,7 @@ use std::time::{Duration, Instant};
 use ciphey::agent::{DecodeOutput, DecodeStatus, DecodeWithOutput, DetectOutput};
 use ciphey::config::Config;
 use ciphey::graph_svg::DecodeGraph;
+use ciphey::SearchReport;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -306,8 +307,7 @@ fn respond<T: Serialize>(response: &WorkerResponse<T>) -> ExitCode {
 
 /// Prints `message` as the worker's error response. It reads as an error whatever result
 /// the server expects.
-fn fail(message: String) -> ExitCode {
-    respond(&Worker
+fn fail(message: String) -> Exit
 ```
 
 ### Core Architecture Module: `src/decoders/core_socialist_values_decoder.rs`
@@ -1034,6 +1034,7 @@ function withStepTexts(r: SearchResult, texts: Map<number, { parent: number | nu
     checkerName: r.checkerName,
     description: r.description,
     confidence: r.confidence,
+    deepPass: r.deepPass,
     elapsedMs: r.elapsedMs,
     nodeId: r.nodeId,
   };
@@ -1088,7 +1089,7 @@ async function run(request: Decode): Promise<void> {
           seen: p.seen,
           depth: p.depth,
           nodes,
-          results: p.results.map((r) => withStepTexts(r, texts)),
+          results: p.results.map((r) =>
 ```
 
 ### Core Architecture Module: `web/src/workers/identify.worker.ts`
@@ -1286,13 +1287,11 @@ criterion_main!(benches);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #908** (2026-10-01): **index out of bounds**
-  *Symptoms*: Westdoor@DESKTOP-P9V3VCT MINGW64 ~/Downloads/ciphey-windows-x86_64 $ ./ciphey.exe -t "Mjc1NjI2ZDY1N2U2ZjU1NjY3OTY2Ng=="  thread '<unnamed>' (18928) panicked at src\decoders\vigenere_decoder.rs:169:41: index out of bounds: the len is 26 but the index is 149 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace 
+- **Issue #1256** (2026-12-24): **Inputs with no plaintext that still get an answer: 2 of 39 (Hill, Null cipher, Baconian, T9)**
+  *Symptoms*: Since #1163 Ciphey seldom answers an input that has no plaintext, but it still does for 2 of the 39 `no_answer` cases of the end-to-end corpus (`run.py --category no_answer`, master at `8e072cb4`, 0.13.0), with a high confidence:  | Input | Answer | Path | Confidence | |---|---|---|---:| | `DONKESRPQONFYCDHCFHK` (random letters) | `WRONSOTOWEHAWGHETHEF` | Hill | 0.9 | | `trand t cte was leaitst versulloums gre` (English-like letters) | `FLUB` | rot47 → Baconian | 0.81 |  390 more inputs made by the corpus's generator with ten other seeds get 6 answers:  | Input | Answer | Path | |---|---|---| | `qzvfmtmjfzhhuckdsssg` | `nmondenwilitaclacioo` | Hill | | `. . .... .-.. .- -. . ...- .-- -- --- .. . .-- -. .--- --. .` | `GUNWANCHEGOSOURACEWNWISH` | Morse Code → Hill | | `relomerorl ilorntid uine on rleryourrsatw sthealencliou wied` | `LONEHEEYER` | Null cipher | | `yrou tntnopepami ihwt eth tsednit is no tydrhaus at rtehe` | `YTIETINTAR` | Null cipher | | `on kn hem therove iscou thenkithemouleree ivathache f whe t ` | `CKNERLATITHDUGA` | rot47 → Baconian | | `uerous am the e whered be s men ttomullyseasththeveve pe of` | the input itself | - |  `cargo bench --bench plaintext -- --e2e` has one more: T9 reads the card number `4961120871966029` as `496 a us won by`.  **What they have in common.** One key-fitting cracker is enough for the plaintext checks to pass by chance, and the rule only looks at two or more free steps.  - **Hill** tries all 157,248 2x2 keys from 20 letters on, 
 
-- **Issue #903** (2026-10-01): **[BUG] Windows-CLI color syntax**
-  *Symptoms*: ciphey -f asdf.txt --enable-enhanced-detection ←[0m←[1m←[38;2;255;255;255mEnhanced detection enabled.←[0m  thread '<unnamed>' (20012) panicked at src\decoders\vigenere_decoder.rs:169:41: index out of bounds: the len is 26 but the index is 59 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace  
-  **Post-Mortem & Fix Analysis**:
-  > Ai suggest: works   <img width="665" height="326" alt="Image" src="https://github.com/user-attachments/assets/773847dd-e2ce-4467-b78d-d3cb3c0cbc0f" /> 
+- **Issue #1254** (2026-12-24): **Vigenère: 28 of 100 sentences found, 62 before #1163 (and 0 of 100 reversed)**
+  *Symptoms*: Ciphey 0.13.0 finds fewer than half as many plain Vigenère ciphertexts as master did before #1163, and none of the reversed ones measured below.  ``` $ ciphey -d -t 'Elq hepeeiep me phcmqr hyhqf gsi azq zew hepi zsnc xts etzqf oj xts ocmpur' ⛔️ ciphey has failed to decode the text. ```  This is Vigenère with the key `LEMON`, one of the 20 cases of #1031. Master at `4936513e`, just before #1163, answers `The treasure is buried under the old oak tree near the river by the bridge` via `atbash → Beaufort`.  **Cause.** The Vigenère decoder's own key search doesn't find `LEMON` here. Beaufort's does: Atbash and then Beaufort undoes Vigenère, with every key letter `k` replaced by `25 - k` (`OVNLM`). The search used to get there by itself. #1163's rule (`src/decoders/freedom.rs`) rejects a key-fitting cracker behind a transform, and this path is one.  **How much it costs.** 100 held-out sentences from `benches/data/plaintext/gutenberg.tsv` (30 to 79 letters), each encrypted with one of `KEY`, `LEMON`, `CIPHER`, `SECRET` and `CRYPTO`; 5 s timeout, no crib:  | | `4936513e` (before) | `8e072cb4` (0.13.0) | |---|---:|---:| | Vigenère: right | 62 | 28 | | ... of them via `Vigenere` / `atbash → Beaufort` | 28 / 34 | 28 / 0 | | Vigenère, then reversed: right | 62 | 0 | | wrong answers, both sets (200 inputs) | 11 | 1 |  `docs/benchmark-e2e.md` gave the cost as Vigenère under Reverse only (6 of 32 before, 0 after). Corpus v1 has four Vigenère cases and all four still pass, so it doesn't show
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1309,425 +1308,220 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3777a0cd` (2026-12-23)
-**Commit Message**: fix(search): explore in the same order whatever the thread timing (#1252)
+### Incident Patch 1: `9d15615d` (2026-12-25)
+**Commit Message**: tests: a search with out-of-order Brainfuck brackets ends in time (#1287)
 
-* fix(search): explore in the same order whatever the thread timing
-
-* test: the accented input's search is 71 nodes
-
-* perf(search): make nodes only of the texts that are kept
-
-* fix(wasm): into_par_iter on a Vec
-
-* perf(search): return only what decoders made
-
-* test(bench): the no-solution searches run out of candidates
-
-* perf(search): don't make the children of the batch that has the answer
-
----------
+Run the search as `ciphey -d -c 5` on the two short inputs that used to hang: the one with a `]` before its `[`, and the balanced one that a transposition turns into `][`. Each search runs on its own thread and must return within 20 s. Without the bracket-order checks in brainfuck_interpreter.rs it fails (the search panics or never returns).
 
 Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
-**File**: `benches/README.md` (modified, +6/-5)
+**File**: `tests/search_timeout.rs` (added, +64/-0)
 ```diff
-@@ -108,11 +108,12 @@ update the fixture. Search results are only checked in optimised builds: under
-   uses them in its edge costs. The search benchmarks clear them before every
-   iteration (`ciphey::reset_decoder_stats`), so each search explores in the same order
-   as in a fresh `ciphey` process instead of depending on how many searches ran before.
--* The no-solution searches end when the decoders run out of candidates, when the
--  search settles on a false positive, or at the timeout. Which one happens can depend on
--  machine speed, so only the "exhausted" and "timeout" outcomes are checked. Before
--  [#1031](https://github.com/bee-san/Ciphey/issues/1031) both gibberish inputs ended
--  early on a false positive (rot47 → Vigenere); now they run until the timeout.
-+* The no-solution searches end when nothing is left to try, which all four do since
-+  [#1163](https://github.com/bee-san/Ciphey/pull/1163), or else on a false positive or at
-+  the timeout. The search tries candidates in the same order on any number of threads
-+  ([#1139](https://github.com/bee-san/Ciphey/issues/1139)), and the check before the
-+  measurement has 60 seconds, so how a search ends doesn't depend on the machine. The
-+  measured searches still stop after 1 second.
- * The search runs on rayon's thread pool, so its numbers depend on core count and on
-   whatever else the machine is doing. Close other heavy work before comparing runs.
- 
-```
-
-**File**: `benches/data/search.toml` (modified, +9/-8)
-```diff
-@@ -6,7 +6,7 @@
- #              (["caesar", "Base64"] means base64(rot13(plaintext)))
- #   expected = the text perform_cracking returns today, checked before measuring.
- #   outcome  = no_solution only. How the search ends today:
--#                exhausted       Ok(None): every decoder rejects the input
-+#                exhausted       Ok(None): nothing is left to try
- #                false_positive  Ok(Some(..)): it settles on gibberish (before #1031 the two
- #                                gibberish cases ended as rot47 -> Vigenere this way)
- #                timeout         Err(Timeout): still searching when the 1 s timer fires
-@@ -1624,34 +1624,35 @@ expected = "a nice day"
- [[case]]
- kind = "no_solution"
- name = "gibberish"
--outcome = "timeout"
-+outcome = "exhausted"
- layers = []
- input = "T00 l3= ox+#G WKyV pajU6j qxH@ %B4+a 5Pn^ 7p_v1q 9sLvu *+36i R5rL&3 mVJZI iO0 Ut8_m COTV"
- expected = ""
- 
- [[case]]
- kind = "no_solution"
- name = "gibberish_long"
--outcome = "timeout"
-+outcome = "exhausted"
- layers = []
- input = "9HJJw TR!V H=cH Z&I2 X3J_@ Snyh _IP ~EoSLoS GYs XrRp0 t0Kx Ee~ qCAT O?7Hw 6mz# E9hEZ ?UM Tga% ZhL &&L7X 7Dzu E0i TTUr W%joc kGgj8 LVP=n 1?e Jb4Hz%c BXR5H KCH 8XbG #i!1 G?^i kh1_ b%NX BEaSR Fg!mt 79Fbf LA81ShT ZX8w EMB *@91 ccm# Qpso zOzEM 0ng KV986 lUHo O9uoR GrlpY iQ9R8+ 5uOZ6hf bQT# ^Kc j%^ KoiZYc9 m@_ EjBIi pCUT %pz xggxk7@ bk+ uU7u* T1*tc? zHd2rH fSA EzXfl 2jsl U0oso ^PV +nMqA 4v+j %4^_ !rBi H"
- expected = ""
- 
- [[case]]
--# Accented Latin letters. Every decoder used to reject them at once, so the search ran
--# out of candidates; ASCII shift, railfence and others read them now, and the search
--# runs until the timeout without accepting any of what they make.
-+# Accented Latin letters. The name is from when ASCII shift, railfence and others had started
-+# to read them and the search ran until the timeout, or ended on a false positive, depending
-+# on thread timing (#1139). Since #1163 it runs out of paths to try after 71 nodes.
- kind = "no_solution"
- name = "unicode_times_out"
--outcome = "timeout"
-+outcome = "exhausted"
- layers = []
- input = "éèêëàâäôöûüçéèêëàâäôöûüçéèêëàâäôöûüçéèêëàâäôöûüç"
- expected = ""
- 
- [[case]]
-+# Ran until the timeout before #1163
- kind = "no_solution"
- name = "gibberish_timeout"
--outcome = "timeout"
-+outcome = "exhausted"
- layers = []
- input = "haQa CCyXT 4pT y^jAA GavTV oMb ^fZk ytDJ QnkU LaA4 MUXE z&H =QpAx? JHRT ~^o #KN nQZqf w8de6 zU*2 m4^&H eOPmz i079 kWe29 q%7O JFus t=3n f@gO xjiC 8CyI^ %=4! ~+y8k QVK8es M@or zaOHat 6hy6 l+BGK SKXcGU F5m*e s0V^ ^Fp h0Ydv 7cSjc aRcI ruFwE4 ^Y0I2 XY4~g6 J6F Ry* LH*k1 ms6X =u^b3 Kv6JDet &4hH jAKqD c^I&_8 v#^ZWuY G8?ro o4? CFoL Gm!0V 5H1+ NOs+9+ CAHu *?T#x8 SDmQ!& bqsd?PN _uQU A^Lw ~x@zR +iO 1cI0 ma?= G2D1%q Xd&qFO ?R04KA& Y%?! QNY8I Jqzy0 UmfOb P?Bot Ccht? I%e Dt=O%! JwFa Y4SVE XXuu E%m_r ~1#yg sLl PZu 4qlycH O!vP~ 3va27Vu CLHLF4 JVrzqA ys#ZPj ePx^ MoTrlO XG7z fGue hYY ZyDDp EAyT dMw=C 0XIY %uAB MR&Zq uv7? fdB& hKj2j kHocC% 4oxQ &O!HXQ *Io la^^ +tZclS %LpmF Nz+ d=pyKn GvQtdO PfXATO Z4d1Lb fh&y~ kVj= 9uWbce ?mn8 5vtC Njl8q9 ICpCKj !B5s fM1Jp pRZD rjeX Vvhm1L +t?_ E8= F@e8m j0?19jM !lV0e cZA&E nXb0 81tlF qL2rX f4Ca!A aDcIy w7&9 DUZAJl w675q cSPkK~ bMuyM hNO _3E KzO_l Gt4?! loc %!vp 6vdVfh #HDcHG KLjb O6WXoQs J%W kH^@ DWR xtb +Re fFJ%O N@s 5vt7N kjfrr buBTb L#bmP3 O7P0 Bad nb7y m~j?W ADIt%qr XLs IV~Y Y^4E IRcg bQAc4 ~8~9Iy SRkZ Olf1SW sJc vPjh TI4&m F#*b0 fK_z1 Ca6 jP0 B@hn f=Ic Z!pk^ ~sf9gw 5@&4 2?QKB 40d2 i7Y dSxb AtH~C wlw6k ms=I=Q wBmI52 l9I1c# D^^xh #B9xv o5Y9gv R=GsP iAvni 6&eAGz 238!% WQGa NQJUI %rR jEnP1R 2ipaui if1q RgpA# 7cPuf Zjo 0gbs 3M2t NL0XE BERkT ADG e*A4 U@tx meT1q= HFKoM7 HA%#=f ku702y Vc0v hZE dVkJ RCR?n haAlx J+4Xb 5@DCS W1oq?b 8+Ke SUK8v J@l 6ZYOM smZ C5O Ln?+ d~z 7?=6@ j_^ 77D& T_D4T 5EqhQZa 9@a 6VBC8 lmW+ buTq Y7ZUlk H*LNcg ?%_WXd 5IK yp52# cZL ZcD 0KNaT gKJ%T"
- expected = ""
-```
-
-**File**: `benches/search.rs` (modified, +11/-2)
-```diff
-@@ -25,6 +25,10 @@ use std::time::Duration;
- /// Search timeout. The timer counts whole seconds, so 1 is the smallest useful value.
- const TIMEOUT_SECS: u32 = 1;
- 
-+/// Timeout of the check before the measurement. How a search ends mustn't depend on how fast
-+/// the machine is or what else it is doing, and on one busy core the longest takes over 1 second.
-+const VERIFY_TIMEOUT_SECS: u32 = 60;
+@@ -0,0 +1,64 @@
++//! A search must end when its timeout is up. `brainfuck-exe` 0.2.4 looks for the partner
++//! of a `]` past the end of the program for ever when the brackets are in the wrong order,
++//! and its instruction limit is not checked in that loop, so one decoder hung the whole
++//! search. These two inputs, run as `ciphey -d -c 5`, used to stay at 100% CPU past 20 s.
 +
- /// Unoptimised builds (`cargo test --benches`) are too slow to finish some searches
- /// within the timeout, so they only smoke-run the benchmarks without checking results.
- const VERIFY: bool = !cfg!(debug_assertions);
-@@ -82,8 +86,13 @@ fn verify(case: &SearchCase) {
-     if !VERIFY {
-         return;
-     }
--    let result = perform_cracking(&case.input, setup());
--    match (case.kind.as_str(), case.outcome.as_deref()) {
-+    let outcome = case.outcome.as_deref();
-+    let mut config = setup();
-+    if outcome != Some("timeout") {
-+        config.timeout = VERIFY_TIMEOUT_SECS;
++use ciphey::config::Config;
++use ciphey::perform_cracking;
++use ciphey::storage::database::DB_PATH;
++use ciphey::CipheyError;
++use serial_test::serial;
++use std::sync::mpsc::{self, RecvTimeoutError};
++use std::time::Duration;
++
++/// `-c 5`: the search gives up after 5 seconds.
++const TIMEOUT_SECS: u32 = 5;
++/// The whole call may take this long. A search without an answer runs to its timeout, and
++/// unoptimised builds on a slow runner need a little longer than that; the hang never
++/// returns at all.
++const LIMIT: Duration = Duration::from_secs(20);
++
++/// Searches `input` with `-d -c 5` on another thread and fails if it hasn't returned
++/// within `LIMIT`.
++fn search_within(input: &str) {
++    let text = input.to_string();
++    let (tx, rx) = mpsc::channel();
++    std::thread::spawn(move || {
++        // With no database path every connection is a fresh in-memory database, so an
++        // answer cached in ~/.ciphey can't stand in for the search under test.
++        let _ = DB_PATH.set(None);
++        ciphey::reset_decoder_stats();
++        let config = Config {
++            timeout: TIMEOUT_SECS,
++            human_checker_on: false,
++            ..Config::default()
++        };
++        let _ = tx.send(perform_cracking(&text, config));
++    });
++    let result = match rx.recv_timeout(LIMIT) {
++        Ok(result) => result,
++        Err(RecvTimeoutError::Timeout) => {
++            panic!("the search on {input:?} did not return within {LIMIT:?}")
++        }
++        Err(RecvTimeoutError::Disconnected) => panic!("the search on {input:?} panicked"),
++    };
++    // Neither input is a plaintext: the search either runs out its timeout or runs out of
++    // things to try. The point is that it ends, not what it finds.
++    match result {
++        Ok(_) | Err(CipheyError::Timeout { .. }) => {}
++        Err(error) => panic!("the search on {input:?} failed: {error}"),
 +    }
-+    let result = perform_cracking(&case.input, config);
-+    match (case.kind.as_str(), outcome) {
-         ("no_solution", Some("exhausted")) => assert!(
-             matches!(result, Ok(None)),
-             "{}: expected the search to exhaust, got {result:?}",
++}
++
++#[test]
++#[serial]
++fn a_search_with_out_of_order_brainfuck_brackets_ends_in_time() {
++    // The first has a `]` before its `[`; the second is balanced, but a transposition in
++    // the search turns it into `][`.
++    for input in [
++        "+++++++++++++++++++++]....[.",
++        "+++++++++++++++++++++[....].",
++    ] {
++        search_within(input);
++    }
++}
 ```
 
-**File**: `docs/wasm.md` (modified, +7/-6)
-```diff
-@@ -40,12 +40,13 @@ library needs it:
- 
- The answers are the same: on WebAssembly, `tests/wasm.rs` runs every decoder on its
- benchmark inputs and every search of the benchmark corpus that has a plaintext, and gets
--what native builds get. Searches of input that has no plaintext are the exception: where a
--native search ends (which false positive, if any, it settles on) can depend on thread
--timing. The WebAssembly search is sequential: it tries candidates in the same order as a
--native search on one thread (`RAYON_NUM_THREADS=1`), except where two candidates' scores
--differ only in the last bits of a logarithm or exponential, which WebAssembly's maths
--library rounds differently. On the benchmark corpus the results are the same.
-+what native builds get. The order is the same too: a native search tries candidates in the
-+order of the sequential WebAssembly search on any number of threads
-+([#1139](https://github.com/bee-san/Ciphey/issues/1139)). There are three exceptions. Two
-+candidates' scores can differ only in the last bits of a logarithm or exponential, which
-+WebAssembly's maths library rounds differently. A cracker with a time limit of its own, such
-+as Playfair's, can run out of it on a slow machine. And a search that ends at the timeout
-+gets further on a fast one.
- 
- ## The browser API
- 
-```
+---
 
-**File**: `src/decoders/substitution_generic_decoder.rs` (modified, +6/-4)
+### Incident Patch 2: `4ff2609b` (2026-12-25)
+**Commit Message**: ook: check the translated brackets with the shared Brainfuck validator (#1285)
+
+to_brainfuck already rejected a `]` before its `[`, so the decoder did not
+hang on master. Drop that duplicate depth counter and check the translated
+program with decoders::brainfuck::brackets_balanced_in_order before running
+it, so the Ook! decoder shares the one guard with the Brainfuck decoders.
+
+Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
+
+**File**: `src/decoders/ook_decoder.rs` (modified, +45/-14)
 ```diff
-@@ -5,7 +5,7 @@ use crate::checkers::CheckerTypes;
- use crate::decoders::binary_decoder::BinaryDecoder;
- use crate::decoders::morse_code::MorseCodeDecoder;
- use log::trace;
--use std::collections::{HashMap, HashSet};
-+use std::collections::HashMap;
+@@ -21,6 +21,7 @@
+ //! print more than 10,000 bytes or don't stop within the instruction limit are not decoded.
  
- /// Substitution Generic Decoder
- pub struct SubstitutionGenericDecoder;
-@@ -53,7 +53,7 @@ impl Crack for Decoder<SubstitutionGenericDecoder> {
+ use crate::checkers::CheckerTypes;
++use crate::decoders::brainfuck::brackets_balanced_in_order;
+ use crate::decoders::brainfuck_interpreter::BRAINFUCK_INSTRUCTION_LIMIT;
+ use crate::decoders::interface::{bytes_to_string, check_string_success};
  
-         // Generate all possible symbol mappings
-         let permutations = generate_permutations(&target_symbols);
--        let mut decoded_strings = HashSet::new();
-+        let mut decoded_strings: Vec<String> = Vec::new();
+@@ -92,6 +93,16 @@ impl Crack for Decoder<OokDecoder> {
+             return results;
+         };
  
-         for perm in permutations {
-             let mapping: HashMap<_, _> = unique_symbols
-@@ -90,14 +90,16 @@ impl Crack for Decoder<SubstitutionGenericDecoder> {
-             if let Some(texts) = decoder_result.unencrypted_text {
-                 for text in texts {
-                     trace!("Found potential decoded string: {}", text);
--                    decoded_strings.insert(text);
-+                    if !decoded_strings.contains(&text) {
-+                        decoded_strings.push(text);
-+                    }
-                 }
++        // brainfuck-exe only compares the numbers of `[` and `]`: a `]` before its `[` makes
++        // it look for the partner past the end of the program for ever
++        if !brackets_balanced_in_order(&program) {
++            debug!(
++                "Failed to decode Ook! because its translated brackets are out of order: {:?}",
++                program
++            );
++            return results;
++        }
++
+         let mut output = Vec::new();
+         if let Err(e) = Brainfuck::new(&program)
+             .with_instructions_limit(BRAINFUCK_INSTRUCTION_LIMIT)
+@@ -156,8 +167,9 @@ impl Crack for Decoder<OokDecoder> {
+ }
+ 
+ /// Translates an Ook! program into Brainfuck. `None` if `text` isn't a program this
+-/// decoder runs: it isn't made of Ook! tokens, is too short, reads input, has an unmatched
+-/// loop or never prints.
++/// decoder runs: it isn't made of Ook! tokens, is too short, reads input or never prints.
++/// The brackets of the program it returns are checked by the caller, with the same
++/// [`brackets_balanced_in_order`] the Brainfuck decoders use.
+ fn to_brainfuck(text: &str) -> Option<String> {
+     let bytes = text.as_bytes();
+     let count = count_symbols(bytes)?;
+@@ -172,7 +184,6 @@ fn to_brainfuck(text: &str) -> Option<String> {
+         .copied()
+         .filter(|&b| matches!(b, b'.' | b'?' | b'!'));
+     let mut program = String::with_capacity(count / 2);
+-    let mut depth: usize = 0;
+     let mut prints = false;
+     while let (Some(first), Some(second)) = (symbols.next(), symbols.next()) {
+         let instruction = match (first, second) {
+@@ -184,24 +195,16 @@ fn to_brainfuck(text: &str) -> Option<String> {
+                 prints = true;
+                 '.'
              }
-         }
+-            (b'!', b'?') => {
+-                depth += 1;
+-                '['
+-            }
+-            (b'?', b'!') => {
+-                // A `]` before its `[`. brainfuck-exe only checks that the counts match, and
+-                // would step back past the start of the program looking for the `[`.
+-                depth = depth.checked_sub(1)?;
+-                ']'
+-            }
++            (b'!', b'?') => '[',
++            (b'?', b'!') => ']',
+             (b'?', b'?') => continue,
+             // `Ook. Ook!`, `,`, reads input, which there is none of. The Brainfuck decoder
+             // doesn't run such programs either.
+             _ => return None,
+         };
+         program.push(instruction);
+     }
+-    (depth == 0 && prints).then_some(program)
++    prints.then_some(program)
+ }
  
-         // Nothing was identified as plaintext; return the decodings for the search to try
-         if !decoded_strings.is_empty() {
--            results.unencrypted_text = Some(decoded_strings.into_iter().collect());
-+            results.unencrypted_text = Some(decoded_strings);
-         }
+ /// Counts the symbols (`.`, `?` and `!`) in `text`, written as long tokens (`Ook.`), short
+@@ -245,6 +248,7 @@ mod tests {
+         decoders::{DecoderType, DECODER_MAP},
+         filtration_system::get_decoder_by_name,
+     };
++    use std::time::{Duration, Instant};
  
-         results
-```
-
-**File**: `src/parallel.rs` (modified, +22/-1)
-```diff
-@@ -31,7 +31,7 @@ mod sequential {
-         }
+     /// The example in issue #984: `++++++++[>+++++++++++++<-]>.+.`, which prints `hi`
+     const ISSUE_EXAMPLE: &str = "\
+@@ -629,6 +633,33 @@ mod tests {
+         assert_not_decoded(&from_brainfuck("++++++++[[>+++++++++++++<-]>.+.", true));
      }
  
--    /// `into_par_iter()` on a borrowed `Vec`: its `iter()`.
-+    /// `into_par_iter()` on a borrowed `Vec`: its `iter()`, and on a `Vec`: its `into_iter()`.
-     pub(crate) trait IntoParallelIterator {
-         /// The iterator
-         type Iter: Iterator;
-@@ -46,6 +46,15 @@ mod sequential {
-         }
-     }
- 
-+    // `T: Send` as in rayon. Without it `into_par_iter()` on a `Vec` behind a reference would
-+    // try to move the `Vec` if its items aren't `Send`, where rayon borrows it.
-+    impl<T: Send> IntoParallelIterator for Vec<T> {
-+        type Iter = std::vec::IntoIter<T>;
-+        fn into_par_iter(self) -> Self::Iter {
-+            self.into_iter()
-+        }
-+    }
-+
-     /// The `ParallelIterator` methods the library uses that `Iterator` has no method of
-     /// the same name for.
-     pub(crate) trait ParallelIterator: Iterator + Sized {
-@@ -93,6 +102,10 @@ mod tests {
-             items.par_iter().flat_map_iter(|&n| [n, n * 10]).collect()
-         }
- 
-+        pub(super) fn into_par_iter(items: Vec<u32>) -> Vec<u32> {
-+            items.into_par_iter().map(|n| n + 1).collect()
-+        }
-+
-         pub(super) fn find_map_first(items: &[u32]) -> Option<(usize, u32)> {
-             items
-                 .par_iter()
-@@ -125,6 +138,10 @@ mod tests {
-             items.par_iter().flat_map_iter(|&n| [n, n * 10]).collect()
-         }
- 
-+        pub(super) fn into_par_iter(items: Vec<u32>) -> Vec<u32> {
-+            items.into_par_iter().map(|n| n + 1).collect()
-+        }
-+
-         pub(super) fn find_map_first(items: &[u32]) -> Option<(usize, u32)> {
-             items
-                 .par_iter()
-@@ -141,6 +158,10 @@ mod tests {
-             rayon::flat_map_iter(&items)
-         );
-         assert_eq!(sequential::flat_map_iter(&items)[..4], [1, 10, 2, 20]);
++    #[test]
++    fn a_closing_bracket_before_its_opening_bracket_is_not_decoded() {
++        // `][` then 66 `+` and `.`, which prints `B` when the brackets are in order
++        let prints_b = format!("{}.", "+".repeat(66));
++        let program = format!("][{prints_b}");
++        let out_of_order = from_brainfuck(&program, false);
++        assert!(out_of_order.starts_with("Ook? Ook! Ook! Ook? "));
 +        assert_eq!(
-+            sequential::into_par_iter(items.clone()),
-+            rayon::into_par_iter(items.clone())
++            to_brainfuck(&out_of_order).as_deref(),
++            Some(program.as_str())
 +        );
-         // The first match in order, not just any match
-         assert_eq!(sequential::find_map_first(&items), Some((2, 3)));
-         assert_eq!(
-```
-
-**File**: `src/searchers/astar.rs` (modified, +199/-121)
-```diff
-@@ -8,6 +8,11 @@
- //! `h` is [`generate_heuristic`]. Ties go to the deeper node. Up to `PARALLEL_BATCH_SIZE`
- //! nodes are expanded concurrently per iteration, and within a node all decoders run
- //! concurrently (on WebAssembly, one after another: see [`crate::parallel`]).
-+//!
-+//! The order of the search doesn't depend on which of them is done first. Expanding a batch
-+//! only reads what the batches before it left behind: the texts seen and the decoders'
-+//! success rates. When two decoders of a batch make the same text, the first in the order of
-+//! the batch and the decoder list keeps it ([`AStar::keep_unseen`]).
- 
- use crate::cli_pretty_printing::decoded_how_many_times;
- use crate::clock::Deadline;
-@@ -21,12 +26,11 @@ use crate::filtration_system::get_all_decoders;
- 
- use log::{debug, trace};
- use std::cmp::Ordering;
--use std::collections::BinaryHeap;
-+use std::collections::{BinaryHeap, HashSet};
- use std::sync::atomic::{AtomicBool, Ordering as AtomicOrdering};
- use std::sync::{Arc, Mutex};
- 
- use crate::parallel::*;
--use dashmap::DashSet;
- 
- use crate::checkers::athena::Athena;
- use crate::checkers::checker_type::{Check, Checker};
-@@ -40,7 +44,7 @@ use crate::decoders::freedom::{counted_free_steps, freedom, is_dead_end, too_fre
- use crate::detection::CheckerKind;
- use crate::searchers::helper_functions::{
-     calculate_string_worth, check_if_string_cant_be_decoded, edge_cost, generate_heuristic,
--    is_common_sequence, update_decoder_stats,
-+    get_decoder_success_rate, is_common_sequence, update_decoder_stats,
- };
- use crate::storage::wait_athena_storage;
- use crate::DecoderResult;
-@@ -97,8 +101,6 @@ struct AStarNode {
-     cost: f32,
-     /// f = g + h.
-     total_cost: f32,
--    /// The last decoder's checker identified `state.text` as plaintext.
--    is_result: bool,
-     /// Unique within the search, in the order nodes were made: the input is 0. Set when
-     /// the batch that made the node is collected. 32 bits keep the open set's nodes small;
-     /// a search makes a few million nodes a minute.
-@@ -458,16 +460,98 @@ fn result_passes_sanity(node: &AStarNode, input_is_flag: bool) -> bool {
-     true
- }
- 
-+/// A decoder and its success rate before the batch, for [`edge_cost`].
-+type RatedDecoder = (Box<dyn Crack + Sync>, f32);
-+
-+/// What one decoder made of a node's text.
-+struct Expansion<'a> {
-+    /// The node.
-+    parent: &'a AStarNode,
-+    /// The decoder.
-+    decoder: &'a (dyn Crack + Sync),
-+    /// What the decoder returned. Its texts are moved to `texts`, unless one is a result.
-+    step: crate::CrackResult,
-+    /// The [`edge_cost`] of the step.
-+    cost: f32,
-+    /// The result if the decoder's checker accepted one, or else the texts to search on from,
-+    /// each with its [`calculate_hash`]. Never empty.
-+    texts: Vec<(u64, String)>,
-+    /// The [`AStarNode::id`] of the first text's node, the others follow. Set by
-+    /// [`AStar::keep_unseen`].
-+    first_id: u32,
-+}
-+
-+impl Expansion<'_> {
-+    /// The result node, or a child node for each text.
-+    fn into_nodes(self) -> Vec<AStarNode> {
-+        let Expansion {
-+            parent,
-+            decoder,
-+            step,
-+            cost,
-+            texts,
-+            first_id,
-+        } = self;
-+        let is_result = step.success;
-+        let cost = parent.cost + cost;
-+        texts
-+            .into_iter()
-+            .enumerate()
-+            .map(|(i, (_, text))| {
-+                let mut step = step.clone();
-+                if !is_result {
-+                    step.unencrypted_text = Some(vec![text.clone()]);
-+                }
-+                let mut path = parent.state.path.clone();
-+                path.push(step);
-+                let total_cost = if is_result {
-+                    f32::NEG_INFINITY
-+                } else {
-+                    cost + generate_heuristic(&text, &path, Some(decoder))
-+                };
-+                AStarNode {
-+                    state: DecoderResult {
-+                        text: vec![text],
-+                        path,
-+                    },
-+                    depth: parent.depth + 1,
-+                    cost,
-+                    total_cost,
-+                    id: first_id.saturating_add(i as u32),
-+                    parent: parent.id,
-+                }
-+            })
-+            .collect()
++        // brainfuck-exe 0.2.4 looks for the `[` of that `]` past the end of the program for
++        // ever, and its instruction limit isn't checked there, so the search would never end
++        let started = Instant::now();
++        assert_not_decoded(&out_of_order);
++        assert!(
++            started.elapsed() < Duration::from_secs(1),
++            "took {:?}",
++            started.elapsed()
++        );
++        // The same program with its brackets the other way round prints `B`
++        assert_eq!(
++            decode(&from_brainfuck(&format!("[]{prints_b}"), false)).as_deref(),
++            Some("B")
++        );
 +    }
-+}
 +
-+/// Every decoder, with the success rate it has now.
-+fn rated_decoders() -> Vec<RatedDecoder> {
-+    let decoders = get_all_decoders().components.into_iter();
-+    decoders
-+        .map(|decoder| {
-+            let success_rate = get_decoder_success_rate(decoder.get_name());
-+            (decoder, success_rate)
-+        })
-+        .collect()
-+}
-+
- /// Run every applicable decoder on the node's text, with an Athena checker at
--/// `sensitivity`, and return the children. Decoders that haven't started when the search
--/// is stopped or `deadline` passes are skipped.
--fn expand_node(
--    current_node: &AStarNode,
--    seen_stri
-```
-
-**File**: `src/searchers/helper_functions.rs` (modified, +4/-5)
-```diff
-@@ -220,12 +220,11 @@ pub fn looks_like_known_encoding(text: &str) -> bool {
- }
- 
- /// g increment for an edge produced by `decoder`. Unpopular decoders, decoders that have not
--/// produced useful output this run, and decoders that return many candidates (Caesar 25,
--/// railfence 72) all cost more; the `ln(n)` term is what keeps one railfence expansion from
--/// flooding the frontier.
--pub fn edge_cost(decoder: &(dyn Crack + Sync), num_candidates: usize) -> f32 {
-+/// produced useful output this run (`success_rate`, see [`get_decoder_success_rate`]), and
-+/// decoders that return many candidates (Caesar 25, railfence 72) all cost more; the `ln(n)`
-+/// term is what keeps one railfence expansion from flooding the frontier.
-+pub fn edge_cost(decoder: &(dyn Crack + Sync), num_candidates: usize, success_rate: f32) -> f32 {
-     let popularity = decoder.get_popularity().clamp(0.0, 1.0);
--    let success_rate = get_decoder_success_rate(decoder.get_name());
-     1.0 + (1.0 - popularity) * 0.5
-         + (1.0 - success_rate) * 0.25
-         + (num_candidates.max(1) as f32).ln() * 0.5
+     #[test]
+     fn programs_that_print_nothing_printable_are_not_decoded() {
+         // `++++++++` prints nothing
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1263** (2026-12-24): feat(web): give the default theme a look of its own (@bee-san)
-- **PR #1261** (2026-12-24): docs: the missing-decoders list is done (#1030) (@bee-san)
-- **PR #1260** (2026-12-24): Guardrail mode: flags on every answer and a guard for whole messages (#1162) (@bee-san)
-- **PR #1259** (2026-12-23): Add an agent skill and an MCP registry listing (@bee-san)
-- **PR #1258** (2026-12-24): Python package: ciphey 6 on PyPI (PyO3 and maturin wheels) (@bee-san)
-- **PR #1257** (2026-12-23): docs: current plaintext-detection and end-to-end numbers (#1031) (@bee-san)
+- **PR #1287** (2026-12-25): tests: a search with out-of-order Brainfuck brackets ends in time (@bee-san)
+- **PR #1285** (2026-12-25): ook: check the translated brackets with the shared Brainfuck validator (@bee-san)
+- **PR #1284** (2026-12-24): brainfuck: reject out-of-order brackets before running the interpreter (@bee-san)
+- **PR #1283** (2026-12-24): feat(web): searches may take 10 seconds (@bee-san)
+- **PR #1282** (2026-12-24): brainfuck: share the bracket-order check between the Brainfuck decoders (@bee-san)
+- **PR #1281** (2026-12-24): decode_with: a key, a score and a backwards check for every candidate, and the crackers' best guesses (@bee-san)
 
 ---
 
@@ -1747,40 +1541,57 @@ Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. search): explore in the same order whatever the thread timing
+## X. tests: a search with out-of-order Brainfuck brackets ends in time
 
 **RULE**:
-When implementing operations in `benches/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/search_timeout.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3777a0cd`: search): explore in the same order whatever the thread timing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d15615d`: tests: a search with out-of-order Brainfuck brackets ends in time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benches/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/search_timeout.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* The no-solution searches end when nothing is left to try, which all four do since
-  [#1163](https://github.com/bee-san/Ciphey/pull/1163), or else on a false positive or at
-  the timeout. The search tries candidates in the same order on any number of threads
-  ([#1139](https://github.com/bee-san/Ciphey/issues/1139)), and the check before the
-  measurement has 60 seconds, so how a search ends doesn't depend on the machine. The
-  measured searches still stop after 1 second.
+//! A search must end when its timeout is up. `brainfuck-exe` 0.2.4 looks for the partner
+//! of a `]` past the end of the program for ever when the brackets are in the wrong order,
+//! and its instruction limit is not checked in that loop, so one decoder hung the whole
+//! search. These two inputs, run as `ciphey -d -c 5`, used to stay at 100% CPU past 20 s.
+
+use ciphey::config::Config;
+use ciphey::perform_cracking;
+use ciphey::storage::database::DB_PATH;
+use ciphey::CipheyError;
+use serial_test::serial;
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::Duration;
+
+/// `-c 5`: the search gives up after 5 seconds.
+const TIMEOUT_SECS: u32 = 5;
+/// The whole call may take this long. A search without an answer runs to its timeout, and
+/// unoptimised builds on a slow runner need a little longer than that; the hang never
+/// returns at all.
+const LIMIT: Duration = Duration::from_secs(20);
+
+/// Searches `input` with `-d -c 5` on another thread and fails if it hasn't returned
+/// within `LIMIT`.
+fn search_within(input: &str) {
+    let text = input.to_string();
+    let (tx, rx) = mpsc::channel();
+    std::thread::spawn(move || {
+        // With no database path every connection
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-* The no-solution searches end when the decoders run out of candidates, when the
-  search settles on a false positive, or at the timeout. Which one happens can depend on
-  machine speed, so only the "exhausted" and "timeout" outcomes are checked. Before
-  [#1031](https://github.com/bee-san/Ciphey/issues/1031) both gibberish inputs ended
-  early on a false positive (rot47 → Vigenere); now they run until the timeout.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3777a0cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d15615d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

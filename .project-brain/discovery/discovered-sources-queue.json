@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T00:23:32.422Z",
+  "updated_at": "2026-12-25T01:20:42.806Z",
   "stats": {
-    "total_discovered": 22626,
+    "total_discovered": 22627,
     "approved_pending_harvest": 21516,
     "harvested_count": 0,
-    "rejected_count": 1110,
+    "rejected_count": 1111,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21460,
+      "COMMUNITY_AND_EXPERT": 21461,
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -490034,6 +490034,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
         "fileName": "crosspaste-crosspaste-desktop-learnings.md"
+      }
+    },
+    "SRC-9ABCADC3BC13": {
+      "id": "SRC-9ABCADC3BC13",
+      "url": "http://127.0.0.1/api/projects",
+      "title": "http://127.0.0.1/api/projects",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-25T01:20:42.806Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
       }
     }
   }

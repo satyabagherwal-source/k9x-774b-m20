@@ -21716,3 +21716,6 @@
 | `CYCLE-20261225-I8Z6` | `2026-12-25T01:06:29.490Z` | `facebook/sam3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md` | Yes (`b0757c75...`) |
 | `CYCLE-20261225-IETC` | `2026-12-25T01:06:37.056Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15836` | Yes (`824092cd...`) |
 | `CYCLE-20261225-IKWE` | `2026-12-25T01:06:44.942Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15837` | Yes (`49d5d325...`) |
+| `CYCLE-20261225-04EU` | `2026-12-25T01:20:23.382Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md` | Yes (`344baded...`) |
+| `CYCLE-20261225-0CL4` | `2026-12-25T01:20:33.976Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15838` | Yes (`1660e936...`) |
+| `CYCLE-20261225-0ECB` | `2026-12-25T01:20:36.251Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15839` | Yes (`1d5a3a76...`) |

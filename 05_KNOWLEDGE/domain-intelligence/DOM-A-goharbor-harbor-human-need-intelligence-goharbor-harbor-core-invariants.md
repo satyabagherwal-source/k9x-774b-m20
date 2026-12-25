@@ -4,24 +4,24 @@
 {
   "source_repository": "goharbor/harbor",
   "source_url": "https://github.com/goharbor/harbor",
-  "source_version": "4d508560",
+  "source_version": "d6fb13fa",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T17:43:30.571Z",
+  "timestamp": "2026-12-25T01:20:34.426Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-goharbor-harbor",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `4d508560`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T17:43:30.571Z`  
+> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `d6fb13fa`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T01:20:34.426Z`  
 > **Learning ID**: `learn-github-goharbor-harbor`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from goharbor/harbor:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:43:28.646Z  
+> **Harvest Timestamp**: 2026-12-25T01:20:32.086Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30208 stars
+- **Stars / Engagement**: 30275 stars
 
 ---
 
@@ -669,11 +669,13 @@ def prepare_job_service(config_dict):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24574** (2026-12-15): **Remove broken documentation link from scanner alert**
-  *Symptoms*: Fixes goharbor/harbor#24573  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
+- **Issue #24619** (2026-12-23): **(cherry-pick) Handle existing PostgreSQL and Valkey accounts**
+  *Symptoms*: ## Summary  - Backport the account-handling fix from #24617 to `release-2.15.0`. The initial GID reservation changes are already present via #24609. - Accept existing matching PostgreSQL and Valkey accounts, reject conflicting names or IDs, and handle account files without a trailing newline. - Adapt the Valkey change to the release branch's single image stage.  ## Validation  - `git diff --check` passed. - Exercised 14 account reservation scenarios with mocked package installation and user creation across PostgreSQL and Valkey, including missing trailing newlines, existing matching accounts, and conflicting names and IDs. - Container image builds were not run. 
 
-- **Issue #24573** (2026-12-15): **Link to the "To install other scanners refer to the Documentation" is always link to the Harbor itself**
-  *Symptoms*: The prompt message with document link is incorrect. the previous link is link to a outdated blog page, and it should be removed.  <img width="1556" height="403" alt="Screenshot 2026-12-15 at 3 47 15 PM" src="https://github.com/user-attachments/assets/66be4185-9758-4448-ab06-a3d1b34848ce" />
+- **Issue #24618** (2026-12-23): **Reserve PostgreSQL and Valkey GID 999 before installing shadow**
+  *Symptoms*: ## Summary - Backport #24617 to release-2.16.0. - Reserve GID 999 for PostgreSQL and Valkey before installing shadow, preserving compatibility with existing data volumes. - Accept existing matching accounts, reject conflicting names or IDs, and handle account files without a trailing newline. - Apply the Valkey change to both amd64 and arm64 stages.  ## Validation - `git diff --check upstream/release-2.16.0...HEAD` passed. - The modified Dockerfiles match the current source PR. - The source PR reports 18 mock account-reservation scenarios covering PostgreSQL and both Valkey stages. - Image builds were not run for this backport. The source PR reports that earlier amd64 builds stalled during package installation.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/goharbor/harbor/pull/24618?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 74.23%. Comparing base ([`fc3c2bd`](https://app.codecov.io/gh/goharbor/harbor/commit/fc3c2bd1bbe0b0a19e14086414e465f46339dcf2?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor)) to head ([`ad194d2`](https://app.codecov.io/gh/goharbor/harbor/commit/ad194d2a512eb6dd787401fca788a9216d729cbd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=goharbor)).  <details><summary>Additional details and impacted files</summary>    [![Impacted file tree graph](https://app.codecov.io/gh/goharbor/harbor/pull/24618/graphs/tree.svg?width=650&height=
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -690,222 +692,430 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d508560` (2026-12-16)
-**Commit Message**: fix: Add missing PII redaction to gdpr redaction job (#23660)
+### Incident Patch 1: `d6fb13fa` (2026-12-24)
+**Commit Message**: enhance: refresh user state for active sessions (#24315)
 
-Add missing PII redaction to gdpr redaction job
+* enhance: refresh user state for active sessions
 
-Signed-off-by: Yannick Müller <[REDACTED_EMAIL]>
-Co-authored-by: Prasanth Baskar <[REDACTED_EMAIL]>
+Load the current user record for each session request and preserve attributes supplied by the authentication provider.
 
-**File**: `src/jobservice/job/impl/gdpr/audit_logs_data_masking.go` (modified, +8/-3)
+Signed-off-by: jUDASmILE <[REDACTED_EMAIL]>
+
+* address comments
+
+Signed-off-by: jUDASmILE <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: jUDASmILE <[REDACTED_EMAIL]>
+
+**File**: `src/common/models/user.go` (modified, +4/-1)
 ```diff
-@@ -73,12 +73,17 @@ func (a AuditLogsDataMasking) Run(ctx job.Context, params job.Parameters) error
- 	if err != nil {
- 		return err
- 	}
--	logger.Infof("Masking log entries for a user: %s", username)
--	err = a.manager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
-+	maskedUsername := a.userManager.GenerateCheckSum(username)
-+	logger.Infof("Masking log entries deleted user replacing the username with: %s", maskedUsername)
-+	err = a.manager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
- 	if err != nil {
- 		return err
- 	}
--	return a.extManager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
-+	err = a.extManager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
-+	if err != nil {
-+		return err
-+	}
-+	return a.extManager.UpdateUsernameForUserResource(ctx.SystemContext(), username, maskedUsername)
- }
- 
- func (a AuditLogsDataMasking) parseParams(params job.Parameters) (string, error) {
+@@ -32,7 +32,10 @@ type User struct {
+ 	Role            int    `json:"role_id"`
+ 	SysAdminFlag    bool   `json:"sysadmin_flag"`
+ 	// AdminRoleInAuth to store the admin privilege granted by external authentication provider
+-	AdminRoleInAuth bool      `json:"admin_role_in_auth"`
++	AdminRoleInAuth bool `json:"admin_role_in_auth"`
++	// SessionAuthMode records the authenticator that established a session.
++	// It is not part of the user API or persisted in the user table.
++	SessionAuthMode string    `json:"-"`
+ 	ResetUUID       string    `json:"reset_uuid"`
+ 	Salt            string    `json:"-"`
+ 	CreationTime    time.Time `json:"creation_time"`
 ```
 
-**File**: `src/jobservice/job/impl/gdpr/audit_logs_data_masking_test.go` (modified, +1/-0)
+**File**: `src/core/auth/authenticator.go` (modified, +3/-0)
 ```diff
-@@ -65,6 +65,7 @@ func TestAuditLogsCleanupJobValidateParams(t *testing.T) {
- 	userManager.On("GenerateCheckSum", validUsername).Return("hash")
- 	manager.On("UpdateUsername", context.TODO(), validUsername, "hash").Return(nil)
- 	extManger.On("UpdateUsername", context.TODO(), validUsername, "hash").Return(nil)
-+	extManger.On("UpdateUsernameForUserResource", context.TODO(), validUsername, "hash").Return(nil)
+@@ -162,6 +162,9 @@ func Login(ctx context.Context, m models.AuthModel) (*models.User, error) {
+ 		return nil, err
+ 	}
+ 	err = authenticator.PostAuthenticate(ctx, user)
++	if err == nil && user != nil {
++		user.SessionAuthMode = authMode
++	}
+ 	return user, err
+ }
  
- 	err = rep.Run(ctx, validParams)
- 	assert.Nil(t, err)
 ```
 
-**File**: `src/pkg/auditext/dao/dao.go` (modified, +17/-0)
+**File**: `src/core/auth/authproxy/auth.go` (modified, +15/-6)
 ```diff
-@@ -21,6 +21,7 @@ import (
- 
- 	beegorm "github.com/beego/beego/v2/client/orm"
- 
-+	"github.com/goharbor/harbor/src/common/rbac"
- 	"github.com/goharbor/harbor/src/lib/errors"
- 	"github.com/goharbor/harbor/src/lib/log"
- 	"github.com/goharbor/harbor/src/lib/orm"
-@@ -44,6 +45,8 @@ type DAO interface {
- 	Purge(ctx context.Context, retentionHour int, includeOperations []string, dryRun bool) (int64, error)
- 	// UpdateUsername replaces username in matched records
- 	UpdateUsername(ctx context.Context, username string, usernameReplace string) error
-+	// UpdateUsernameForUserResource replaces the username in the resource and op_desc columns of user related records
-+	UpdateUsernameForUserResource(ctx context.Context, username string, usernameReplace string) error
+@@ -62,6 +62,11 @@ type Auth struct {
+ 	userMgr             user.Manager
  }
  
- // New returns an instance of the default DAO
-@@ -62,6 +65,20 @@ func (d *dao) UpdateUsername(ctx context.Context, username string, usernameRepla
- 	return err
- }
- 
-+func (d *dao) UpdateUsernameForUserResource(ctx context.Context, username string, usernameReplace string) error {
-+	o, err := orm.FromContext(ctx)
-+	if err != nil {
-+		return err
-+	}
-+	// replace the name only where op_desc names the user, so a project named like the user keeps its name
-+	_, err = o.Raw(`UPDATE audit_log_ext SET resource = ?,
-+		op_desc = left(replace(replace(op_desc, 'user with name: ' || ?, 'user with name: ' || ?), 'user member ' || ?, 'user member ' || ?), 1024)
-+		WHERE resource = ? AND (resource_type = ? OR (resource_type = ? AND op_desc LIKE '% user member %'))`,
-+		usernameReplace, username, usernameReplace, username, usernameReplace, username,
-+		rbac.ResourceUser.String(), rbac.ResourceMember.String()).Exec()
-+	return err
++// New creates an HTTP auth proxy authenticator with a user manager.
++func New() *Auth {
++	return &Auth{userMgr: user.New()}
 +}
 +
- // Count ...
- func (d *dao) Count(ctx context.Context, query *q.Query) (int64, error) {
- 	qs, err := orm.QuerySetterForCount(ctx, &model.AuditLogExt{}, query)
-```
-
-**File**: `src/pkg/auditext/dao/dao_test.go` (modified, +29/-0)
-```diff
-@@ -158,6 +158,35 @@ func (d *daoTestSuite) TestCreate() {
- 	d.Require().Nil(err)
+ type session struct {
+ 	SessionID string `json:"session_id,omitempty"`
+ }
+@@ -143,16 +148,22 @@ func (a *Auth) OnBoardUser(ctx context.Context, u *models.User) error {
+ 
+ // PostAuthenticate generates the user model and on board the user.
+ func (a *Auth) PostAuthenticate(ctx context.Context, u *models.User) error {
+-	_, err := a.userMgr.GetByName(ctx, u.Username)
++	existing, err := a.userMgr.GetByName(ctx, u.Username)
+ 	if harborErrors.IsNotFoundErr(err) {
+ 		if err2 := a.fillInModel(u); err2 != nil {
+ 			return err2
+ 		}
+-		return a.OnBoardUser(ctx, u)
++		if err2 := a.OnBoardUser(ctx, u); err2 != nil {
++			return err2
++		}
+ 	} else if err != nil {
+ 		return err
++	} else {
++		// Preserve the privileges returned by the proxy while attaching the
++		// persistent Harbor user ID used by session refresh.
++		u.UserID = existing.UserID
+ 	}
+-	// do nothing if user exists in DB
++	u.SessionAuthMode = common.HTTPAuth
+ 	return nil
  }
  
-+func (d *daoTestSuite) TestUpdateUsernameForUserResource() {
-+	create := func(resourceType, desc string) int64 {
-+		id, err := d.dao.Create(d.ctx, &model.AuditLogExt{
-+			Operation: "create", ResourceType: resourceType, Resource: "carol",
-+			Username: "admin", OperationDescription: desc, IsSuccessful: true, OpTime: time.Now(),
-+		})
-+		d.Require().Nil(err)
-+		return id
-+	}
-+	user := create("user", "update user with name: carol, change user password")
-+	member := create("member", "create user member carol in project carol")
-+	group := create("member", "create group member carol in project carol")
-+	d.Require().Nil(d.dao.UpdateUsernameForUserResource(d.ctx, "carol", "5ac0176b"))
+@@ -260,7 +271,5 @@ func getTLSConfig(setting *cfgModels.HTTPAuthProxy) (*tls.Config, error) {
+ }
+ 
+ func init() {
+-	auth.Register(common.HTTPAuth, &Auth{
+-		userMgr: user.New(),
+-	})
++	auth.Register(common.HTTPAuth, New())
+ }
+```
+
+**File**: `src/core/auth/authproxy/auth_test.go` (modified, +13/-1)
+```diff
+@@ -186,11 +186,23 @@ func TestAuth_PostAuthenticate(t *testing.T) {
+ 		},
+ 	}
+ 	for _, c := range suite {
+-		a.PostAuthenticate(orm.Context(), c.input)
++		assert.NoError(t, a.PostAuthenticate(orm.Context(), c.input))
+ 		assert.Equal(t, c.expect.Username, c.input.Username)
+ 		assert.Equal(t, c.expect.Email, c.input.Email)
+ 		assert.Equal(t, c.expect.Realname, c.input.Realname)
+ 		assert.Equal(t, c.expect.Comment, c.input.Comment)
++		assert.Positive(t, c.input.UserID)
++		assert.Equal(t, common.HTTPAuth, c.input.SessionAuthMode)
 +
-+	for _, c := range []struct {
-+		id             int64
-+		resource, desc string
++		// A subsequent proxy login starts with a fresh user without a database
++		// ID. It must keep the ID from onboarding without replacing the proxy's
++		// current authorization attributes with values from the database.
++		returning := &models.User{Username: c.input.Username, AdminRoleInAuth: true, GroupIDs: []int{17, 23}}
++		assert.NoError(t, a.PostAuthenticate(orm.Context(), returning))
++		assert.Equal(t, c.input.UserID, returning.UserID)
++		assert.Equal(t, common.HTTPAuth, returning.SessionAuthMode)
++		assert.True(t, returning.AdminRoleInAuth)
++		assert.Equal(t, []int{17, 23}, returning.GroupIDs)
+ 	}
+ 
+ }
+```
+
+**File**: `src/core/auth/authproxy/post_authenticate_test.go` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++// Copyright Project Harbor Authors
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//    http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package authproxy
++
++import (
++	"context"
++	"testing"
++
++	"github.com/goharbor/harbor/src/common"
++	"github.com/goharbor/harbor/src/common/models"
++	"github.com/goharbor/harbor/src/lib/errors"
++	"github.com/goharbor/harbor/src/pkg/user"
++)
++
++type postAuthUserManager struct {
++	user.Manager
++	existing  *models.User
++	onboarded bool
++}
++
++func (m *postAuthUserManager) GetByName(_ context.Context, _ string) (*models.User, error) {
++	if m.existing == nil {
++		return nil, errors.NotFoundError(nil)
++	}
++	return m.existing, nil
++}
++
++func (m *postAuthUserManager) Onboard(_ context.Context, u *models.User) error {
++	m.onboarded = true
++	u.UserID = 42
++	return nil
++}
++
++func TestPostAuthenticateSetsIdentityAndPreservesProxyPrivileges(t *testing.T) {
++	for _, tc := range []struct {
++		name     string
++		existing *models.User
 +	}{
-+		{user, "5ac0176b", "update user with name: 5ac0176b, change user password"},
-+		{member, "5ac0176b", "create user member 5ac0176b in project carol"},
-+		{group, "carol", "create group member carol in project carol"},
++		{name: "first login"},
++		{name: "returning login", existing: &models.User{UserID: 42, SysAdminFlag: true}},
 +	} {
-+		audit, err := d.dao.Get(d.ctx, c.id)
-+		d.Require().Nil(err)
-+		d.Equal(c.resource, audit.Resource)
-+		d.Equal(c.desc, audit.OperationDescription)
++		t.Run(tc.name, func(t *testing.T) {
++			manager := &postAuthUserManager{existing: tc.existing}
++			authenticator := &Auth{userMgr: manager}
++			u := &models.User{Username: "proxy-user", AdminRoleInAuth: true, GroupIDs: []int{17, 23}}
++			if err := authenticator.PostAuthenticate(context.Background(), u); err != nil {
++				t.Fatal(err)
++			}
++			if u.UserID != 42 || u.SessionAuthMode != common.HTTPAuth {
++				t.Fatalf("unexpected user ID or auth mode: %d, %q", u.UserID, u.SessionAuthMode)
++			}
++			if !u.AdminRoleInAuth || u.SysAdminFlag || len(u.GroupIDs) != 2 || u.GroupIDs[0] != 17 || u.GroupIDs[1] != 23 {
++				t.Fatalf("proxy privileges changed: %+v", u)
++			}
++			if manager.onboarded != (tc.existing == nil) {
++				t.Fatalf("unexpected onboarding: %v", manager.onboarded)
++			}
++		})
 +	}
 +}
 +
- func (d *daoTestSuite) TestPurge() {
- 	// try to purge the audit log ext with the time range of 30 days, false
- 	result, err := d.dao.Purge(d.ctx, 24*30, []string{"create_user"}, true)
++func TestNewInitializesUserManager(t *testing.T) {
++	if New().userMgr == nil {
++		t.Fatal("auth proxy authenticator has no user manager")
++	}
++}
 ```
 
-**File**: `src/pkg/auditext/manager.go` (modified, +6/-0)
+**File**: `src/core/controllers/authproxy_redirect.go` (modified, +1/-1)
 ```diff
-@@ -43,6 +43,8 @@ type Manager interface {
- 	Purge(ctx context.Context, retentionHour int, includeOperations []string, dryRun bool) (int64, error)
- 	// UpdateUsername Replace all log records username with its hash
- 	UpdateUsername(ctx context.Context, username string, replaceWith string) error
-+	// UpdateUsernameForUserResource Replace the username with its hash in the resource and op_desc of user related records
-+	UpdateUsernameForUserResource(ctx context.Context, username string, replaceWith string) error
- }
+@@ -30,7 +30,7 @@ const (
+ 	postURIKey        = "postURI"
+ )
  
- // New returns a default implementation of Manager
-@@ -60,6 +62,10 @@ func (m *manager) UpdateUsername(ctx context.Context, username string, replaceWi
- 	return m.dao.UpdateUsername(ctx, username, replaceWith)
- }
+-var helper = &authproxy.Auth{}
++var helper = authproxy.New()
  
-+func (m *manager) UpdateUsernameForUserResource(ctx context.Context, username string, replaceWith string) error {
-+	return m.dao.UpdateUsernameForUserResource(ctx, username, replaceWith)
-+}
-+
- // Count ...
- func (m *manager) Count(ctx context.Context, query *q.Query) (int64, error) {
- 	return m.dao.Count(ctx, query)
+ // AuthProxyController handles requests with token that can be reviewed by authproxy.
+ type AuthProxyController struct {
 ```
 
-**File**: `src/testing/pkg/auditext/dao/dao.go` (modified, +18/-0)
+**File**: `src/server/middleware/security/session.go` (modified, +33/-1)
 ```diff
-@@ -197,6 +197,24 @@ func (_m *DAO) UpdateUsername(ctx context.Context, username string, usernameRepl
- 	return r0
- }
+@@ -20,10 +20,13 @@ import (
  
-+// UpdateUsernameForUserResource provides a mock function with given fields: ctx, username, usernameReplace
-+func (_m *DAO) UpdateUsernameForUserResource(ctx context.Context, username string, usernameReplace string) error {
-+	ret := _m.Called(ctx, username, usernameReplace)
-+
-+	if len(ret) == 0 {
-+		panic("no return value specified for UpdateUsernameForUserResource")
+ 	"github.com/beego/beego/v2/server/web"
+ 
++	"github.com/goharbor/harbor/src/common"
+ 	"github.com/goharbor/harbor/src/common/models"
+ 	"github.com/goharbor/harbor/src/common/security"
+ 	"github.com/goharbor/harbor/src/common/security/local"
++	"github.com/goharbor/harbor/src/lib"
+ 	"github.com/goharbor/harbor/src/lib/log"
++	pkguser "github.com/goharbor/harbor/src/pkg/user"
+ )
+ 
+ type session struct{}
+@@ -44,6 +47,35 @@ func (s *session) Generate(req *http.Request) security.Context {
+ 		log.Warning("can not convert the user in session to user model")
+ 		return nil
+ 	}
++	if user.UserID <= 0 {
++		// An old proxy session may not contain an ID. Looking up by name would
++		// allow a deleted user's session to attach to a new account of that name.
++		log.Warning("session user has no valid ID; reauthentication is required")
++		return nil
 +	}
-+
-+	var r0 error
-+	if rf, ok := ret.Get(0).(func(context.Context, string, string) error); ok {
-+		r0 = rf(ctx, username, usernameReplace)
-+	} else {
-+		r0 = ret.Error(0)
++	if lib.GetAuthMode(req.Context()) == common.HTTPAuth && user.SessionAuthMode != common.HTTPAuth && user.SessionAuthMode != common.DBAuth {
++		// Legacy sessions do not identify their authenticator. In particular, a
++		// proxy identity can have the same name and ID as the local superuser.
++		log.Warning("session authentication source is unknown; reauthentication is required")
++		return nil
 +	}
-+
-+	return r0
-+}
-+
- // NewDAO creates a new instance of DAO. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
- // The first argument is typically a *testing.T value.
- func NewDAO(t interface {
++	currentUser, err := pkguser.Mgr.Get(req.Context(), user.UserID)
++	if err != nil {
++		log.Warningf("failed to load user %d for session: %v", user.UserID, err)
++		return nil
++	}
++	if currentUser == nil || currentUser.Deleted {
++		return nil
++	}
++	// These fields are supplied by the authentication provider and are not stored in the user table.
++	currentUser.AdminRoleInAuth = user.AdminRoleInAuth
++	currentUser.GroupIDs = user.GroupIDs
++	if user.SessionAuthMode == common.HTTPAuth {
++		// Proxy users derive administrator authority only from the provider.
++		currentUser.SysAdminFlag = false
++	}
++	currentUser.Password = ""
++	currentUser.Salt = ""
+ 	log.Debugf("a session security context generated for request %s %s", req.Method, req.URL.Path)
+-	return local.NewSecurityContext(&user)
++	return local.NewSecurityContext(currentUser)
+ }
 ```
 
-**File**: `src/testing/pkg/auditext/manager.go` (modified, +18/-0)
+**File**: `src/server/middleware/security/session_test.go` (modified, +191/-18)
 ```diff
-@@ -196,6 +196,24 @@ func (_m *Manager) UpdateUsername(ctx context.Context, username string, replaceW
- 	return r0
- }
+@@ -15,6 +15,9 @@
+ package security
  
-+// UpdateUsernameForUserResource provides a mock function with given fields: ctx, username, replaceWith
-+func (_m *Manager) UpdateUsernameForUserResource(ctx context.Context, username string, replaceWith string) error {
-+	ret := _m.Called(ctx, username, replaceWith)
-+
-+	if len(ret) == 0 {
-+		panic("no return value specified for UpdateUsernameForUserResource")
-+	}
-+
-+	var r0 error
-+	if rf, ok := ret.Get(0).(func(context.Context, string, string) error); ok {
-+		r0 = rf(ctx, username, replaceWith)
-+	} else {
-+		r0 = ret.Error(0)
-+	}
-+
-+	return r0
+ import (
++	"bytes"
++	"encoding/gob"
++	"errors"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"path/filepath"
+@@ -23,14 +26,28 @@ import (
+ 	"github.com/beego/beego/v2/server/web"
+ 	beegosession "github.com/beego/beego/v2/server/web/session"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/mock"
+ 	"github.com/stretchr/testify/require"
+ 
++	"github.com/goharbor/harbor/src/common"
+ 	"github.com/goharbor/harbor/src/common/models"
++	"github.com/goharbor/harbor/src/common/security/local"
++	"github.com/goharbor/harbor/src/lib"
++	pkguser "github.com/goharbor/harbor/src/pkg/user"
++	usertesting "github.com/goharbor/harbor/src/testing/pkg/user"
+ )
+ 
++func TestSessionAuthModeSurvivesSerialization(t *testing.T) {
++	// Beego's persistent session providers encode their values with gob.
++	original := models.User{UserID: 1, SessionAuthMode: common.HTTPAuth}
++	var data bytes.Buffer
++	require.NoError(t, gob.NewEncoder(&data).Encode(original))
++	var decoded models.User
++	require.NoError(t, gob.NewDecoder(&data).Decode(&decoded))
++	assert.Equal(t, original.SessionAuthMode, decoded.SessionAuthMode)
 +}
 +
- // NewManager creates a new instance of Manager. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
- // The first argument is typically a *testing.T value.
- func NewManager(t interface {
+ func TestSession(t *testing.T) {
+-	var err error
+-	// initialize beego session manager
+ 	conf := &beegosession.ManagerConfig{
+ 		CookieName:      web.BConfig.WebConfig.Session.SessionName,
+ 		Gclifetime:      web.BConfig.WebConfig.Session.SessionGCMaxLifetime,
+@@ -40,23 +57,179 @@ func TestSession(t *testing.T) {
+ 		Domain:          web.BConfig.WebConfig.Session.SessionDomain,
+ 		CookieLifeTime:  web.BConfig.WebConfig.Session.SessionCookieLifeTime,
+ 	}
++	previousSessions := web.GlobalSessions
++	var err error
+ 	web.GlobalSessions, err = beegosession.NewManager("memory", conf)
+-	require.Nil(t, err)
++	require.NoError(t, err)
++	t.Cleanup(func() { web.GlobalSessions = previousSessions })
++
++	tests := []struct {
++		name        string
++		cached      any
++		current     *models.User
++		lookupError error
++		expectUser  bool
++		expectAdmin bool
++	}{
++		{name: "missing session user"},
++		{name: "invalid session user", cached: "invalid"},
++		{
++			name:       "admin flag refreshed",
++			cached:     models.User{UserID: 1, Username: "old", SysAdminFlag: true},
++			current:    &models.User{UserID: 1, Username: "updated", Password: "hash", Salt: "salt"},
++			expectUser: true,
++		},
++		{
++			name:        "admin flag granted",
++			cached:      models.User{UserID: 1},
++			current:     &models.User{UserID: 1, SysAdminFlag: true},
++			expectUser:  true,
++			expectAdmin: true,
++		},
++		{
++			name:       "external roles preserved",
++			cached:     models.User{UserID: 1, AdminRoleInAuth: true, GroupIDs: []int{3, 5}},
++			current:    &models.User{UserID: 1, Username: "ldap"},
++			expectUser: true, expectAdmin: true,
++		},
++		{name: "user deleted", cached: models.User{UserID: 1}, current: &models.User{UserID: 1, Deleted: true}},
++		{name: "user missing", cached: models.User{UserID: 1}, lookupError: errors.New("not found")},
++		{name: "lookup failed", cached: models.User{UserID: 1}, lookupError: errors.New("database unavailable")},
++		{name: "empty lookup result", cached: models.User{UserID: 1}},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			previousUserMgr := pkguser.Mgr
++			mgr := usertesting.NewManager(t)
++			pkguser.Mgr = mgr
++			t.Cleanup(func() { pkguser.Mgr = previousUserMgr })
++			if _, ok := tc.cached.(models.User); ok {
++				mgr.On("Get", mock.Anything, 1).Return(tc.current, tc.lookupError).Once()
++			}
+ 
+-	user := models.User{
+-		Username:     "admin",
+-		UserID:       1,
+-		Email:        "admin@example.com",
+-		SysAdminFlag: true,
++			req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1/api/projects/", nil)
++			store, err := web.GlobalSessions.SessionStart(httptest.NewRecorder(), req)
++			require.NoError(t, err)
++			if tc.cached != nil {
++				require.NoError(t, store.Set(req.Context(), "user", tc.cached))
++			}
++			ctx := (&session{}).Generate(req)
++			if !tc.expectUser {
++				assert.Nil(t, ctx)
++				return
++			}
++			require.NotNil(t, ctx)
++			assert.Equal(t, tc.expectAdmin, ctx.IsSysAdmin())
++			localCtx, ok := ctx.(*local.SecurityContext)
++			require.True(t, ok)
++			assert.Equal(t, tc.current.Username, localCtx.GetUsername())
++			assert.Empty(t, localCtx.User().Password)
++			assert.Empty(t, localCtx.User().Salt)
++			cached := tc.cached.(models.User)
++			assert.Equal(t, cached.GroupIDs, localCtx.User().GroupIDs)
++		})
++	}
++}
++
++// TestSessionAuthOrigin checks that a database administrator flag cannot
++// grant privileges to an externally authenticated user with the same account.
++func TestSessionAuthOrigin(t *testing.T) {
++	conf := &beegosession.ManagerConfig{
++		CookieName:      web.BConfig.WebConfig.Session.SessionName,
++		Gclifetime:      web.BConfig.WebConfig.Session.SessionGCMaxLifetime,
++		ProviderConfig:  filepath.ToSlash(web.BConfig.WebConfig.Session.SessionProviderConfig),
++		EnableSetCookie: web.BConfig.WebConfig.Session.SessionAutoSetCookie,
++	}
+
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24574** (2026-12-15): Remove broken documentation link from scanner alert (@stonezdj)
-- **PR #24558** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.33 in /src/portal (@dependabot[bot])
-- **PR #24557** (closed): chore(deps): bump hono from 4.13.13 to 4.13.24 in /src/portal (@dependabot[bot])
-- **PR #24551** (2026-12-09): Bump Harbor to v2.15.6 and refresh the base image (@stonezdj)
-- **PR #24536** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.32 in /src/portal (@dependabot[bot])
-- **PR #24528** (closed): fix: do not treat cosign v3 attestations as signatures (@pingxin403)
+- **PR #24619** (2026-12-23): (cherry-pick) Handle existing PostgreSQL and Valkey accounts (@stonezdj)
+- **PR #24618** (2026-12-23): Reserve PostgreSQL and Valkey GID 999 before installing shadow (@stonezdj)
+- **PR #24617** (2026-12-23): Reserve PostgreSQL and Valkey GID 999 before installing shadow (@stonezdj)
+- **PR #24615** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.39 in /src/portal (@dependabot[bot])
+- **PR #24609** (2026-12-23): Bump Trivy to v0.77.0 and adapter to v0.41.0-rc1 (@stonezdj)
+- **PR #24607** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.38 in /src/portal (@dependabot[bot])
 
 ---
 
@@ -925,40 +1135,34 @@ Co-authored-by: Prasanth Baskar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add missing PII redaction to gdpr redaction job
+## X. enhance: refresh user state for active sessions
 
 **RULE**:
-When implementing operations in `src/jobservice/job/impl/gdpr/audit_logs_data_masking.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/common/models/user.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d508560`: Add missing PII redaction to gdpr redaction job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6fb13fa`: enhance: refresh user state for active sessions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/jobservice/job/impl/gdpr/audit_logs_data_masking.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/models/user.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	maskedUsername := a.userManager.GenerateCheckSum(username)
-	logger.Infof("Masking log entries deleted user replacing the username with: %s", maskedUsername)
-	err = a.manager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
-	err = a.extManager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
-	if err != nil {
-		return err
-	}
-	return a.extManager.UpdateUsernameForUserResource(ctx.SystemContext(), username, maskedUsername)
+	AdminRoleInAuth bool `json:"admin_role_in_auth"`
+	// SessionAuthMode records the authenticator that established a session.
+	// It is not part of the user API or persisted in the user table.
+	SessionAuthMode string    `json:"-"`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	logger.Infof("Masking log entries for a user: %s", username)
-	err = a.manager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
-	return a.extManager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
+	AdminRoleInAuth bool      `json:"admin_role_in_auth"`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d508560` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6fb13fa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

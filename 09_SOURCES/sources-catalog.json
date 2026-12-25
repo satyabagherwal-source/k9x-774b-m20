@@ -775,8 +775,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "9c0e1a9881e5469ee0212c84e77540dccdf2f44124a24828b2613485ff441661",
-    "lastHarvestedAt": "2026-12-20T02:32:28.816Z",
+    "contentHash": "344baded185873f7b15d4d6c522735eb0b3784a433f83bf77fbdae59a170edb2",
+    "lastHarvestedAt": "2026-12-25T01:20:23.389Z",
     "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "ed7c5a25",
+    "sourceVersion": "9d15615d",
     "license": "MIT",
-    "contentHash": "c8fe6f62e97e4399c69d9dd34d03ff1a2bcf26d9b3a33fe0f6edc7d360ab850b",
-    "lastHarvestedAt": "2026-12-24T18:16:20.605Z",
+    "contentHash": "1d5a3a76b6a584e577cda7947d89e391e2f62eab52c9fc3fd5eb1839617e65b0",
+    "lastHarvestedAt": "2026-12-25T01:20:36.258Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {
@@ -7183,10 +7183,10 @@
     "repository": "goharbor/harbor",
     "platform": "github",
     "sourceUrl": "https://github.com/goharbor/harbor",
-    "sourceVersion": "0bf14981",
+    "sourceVersion": "d6fb13fa",
     "license": "Apache-2.0",
-    "contentHash": "1e205507c7f4430b9c040564c82afef0d3598bddc2e61899b0320850aff83329",
-    "lastHarvestedAt": "2026-12-23T20:02:01.107Z",
+    "contentHash": "1660e936b004f19fd4d784a9c1cf188be4b0c95cc2ffa1f4d40de0efce257e0d",
+    "lastHarvestedAt": "2026-12-25T01:20:33.983Z",
     "learningId": "learn-github-goharbor-harbor"
   },
   "joreilly-peopleinspace": {

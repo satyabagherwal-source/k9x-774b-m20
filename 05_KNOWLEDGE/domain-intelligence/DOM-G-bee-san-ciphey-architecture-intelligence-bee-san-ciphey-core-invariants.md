@@ -4,24 +4,24 @@
 {
   "source_repository": "bee-san/Ciphey",
   "source_url": "https://github.com/bee-san/Ciphey",
-  "source_version": "ed7c5a25",
+  "source_version": "9d15615d",
   "license": "MIT",
-  "timestamp": "2026-12-24T18:16:21.006Z",
+  "timestamp": "2026-12-25T01:20:36.655Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bee-san-ciphey",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `ed7c5a25`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T18:16:21.006Z`  
+> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `9d15615d`).  
+> **License**: MIT | **Timestamp**: `2026-12-25T01:20:36.655Z`  
 > **Learning ID**: `learn-github-bee-san-ciphey`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bee-san/Ciphey:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T18:16:18.523Z  
+> **Harvest Timestamp**: 2026-12-25T01:20:34.217Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -73,6 +73,7 @@ use std::time::{Duration, Instant};
 use ciphey::agent::{DecodeOutput, DecodeStatus, DecodeWithOutput, DetectOutput};
 use ciphey::config::Config;
 use ciphey::graph_svg::DecodeGraph;
+use ciphey::SearchReport;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -295,8 +296,7 @@ fn respond<T: Serialize>(response: &WorkerResponse<T>) -> ExitCode {
 
 /// Prints `message` as the worker's error response. It reads as an error whatever result
 /// the server expects.
-fn fail(message: String) -> ExitCode {
-    respond(&Worker
+fn fail(message: String) -> Exit
 ```
 
 ### Core Architecture Module: `src/decoders/core_socialist_values_decoder.rs`
@@ -1023,6 +1023,7 @@ function withStepTexts(r: SearchResult, texts: Map<number, { parent: number | nu
     checkerName: r.checkerName,
     description: r.description,
     confidence: r.confidence,
+    deepPass: r.deepPass,
     elapsedMs: r.elapsedMs,
     nodeId: r.nodeId,
   };
@@ -1077,7 +1078,7 @@ async function run(request: Decode): Promise<void> {
           seen: p.seen,
           depth: p.depth,
           nodes,
-          results: p.results.map((r) => withStepTexts(r, texts)),
+          results: p.results.map((r) =>
 ```
 
 ### Core Architecture Module: `web/src/workers/identify.worker.ts`
@@ -1296,180 +1297,220 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1a046a6` (2026-12-24)
-**Commit Message**: fix(web): remove the signal flags from the identify page (#1268)
+### Incident Patch 1: `9d15615d` (2026-12-25)
+**Commit Message**: tests: a search with out-of-order Brainfuck brackets ends in time (#1287)
 
-The hoist beside and above the box on the identify page is gone, with its
-animation and the two drawn SVGs. The rest of the default theme is unchanged.
+Run the search as `ciphey -d -c 5` on the two short inputs that used to hang: the one with a `]` before its `[`, and the balanced one that a transposition turns into `][`. Each search runs on its own thread and must return within 20 s. Without the bracket-order checks in brainfuck_interpreter.rs it fails (the search panics or never returns).
 
 Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
-**File**: `web/README.md` (modified, +12/-14)
+**File**: `tests/search_timeout.rs` (added, +64/-0)
 ```diff
-@@ -195,10 +195,9 @@ look like themselves:
- 
- ### The default theme
- 
--Its idea is the signal. Ciphey's name flies beside the box on the home page in the
--[International Code of Signals](https://en.wikipedia.org/wiki/International_maritime_signal_flags),
--one flag for each letter: a cipher that is read by looking. By day the colours are the flags'
--(marine blue on cool white), by night a signal lamp's (yellow on navy).
-+Its idea is the signal: a cipher that is read by looking. By day the colours are
-+[the signal flags'](https://en.wikipedia.org/wiki/International_maritime_signal_flags) (marine blue
-+on cool white), by night a signal lamp's (yellow on navy).
- 
- - **Type.** [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) Next, and Mono for
-   what is encoded. They were drawn so that I, l and 1, or O and 0, can't be taken for each other,
-@@ -208,18 +207,17 @@ one flag for each letter: a cipher that is read by looking. By day the colours a
-   plaintext, which is filled with it and set large. Everything else is one of the navy's own greys.
- - **Surfaces.** Tone separates the page's areas. A frame is on what can be typed in, or lies over
-   the page. Controls have corners of 10 px, and what holds other things 18 px.
--- **Motion.** What has just come moves for 200 ms: an answer, a dialog, a notification. The flags
--  are hoisted once, on a first visit. Nothing moves with `prefers-reduced-motion`.
-+- **Motion.** What has just come moves for 200 ms: an answer, a dialog, a notification. Nothing
-+  moves with `prefers-reduced-motion`.
- 
- The colours are in `base.css` and the shapes in `src/styles/default.css`, which is for Light, Dark
--and Match Device, and for Capptucin, Darcula and Girly Pop: those are other palettes of it, without
--the flags. The other themes start from the plain shapes in `components.css`, `app.css`,
--`identify.css`, `language.css` and `ai.css`, and no rule of `default.css` reaches them, so a change
--to the default theme goes there. Its rules weigh more than the plain ones: one for all `h2` also
--beats `.history__list h2`.
--
--The two hoists in `src/styles/default/`, down a halyard and along one, were drawn for this site. To
--make the fonts again (25 KB and 15 KB, for every weight), from
-+and Match Device, and for Capptucin, Darcula and Girly Pop: those are other palettes of it. The
-+other themes start from the plain shapes in `components.css`, `app.css`, `identify.css`,
-+`language.css` and `ai.css`, and no rule of `default.css` reaches them, so a change to the default
-+theme goes there. Its rules weigh more than the plain ones: one for all `h2` also beats
-+`.history__list h2`.
+@@ -0,0 +1,64 @@
++//! A search must end when its timeout is up. `brainfuck-exe` 0.2.4 looks for the partner
++//! of a `]` past the end of the program for ever when the brackets are in the wrong order,
++//! and its instruction limit is not checked in that loop, so one decoder hung the whole
++//! search. These two inputs, run as `ciphey -d -c 5`, used to stay at 100% CPU past 20 s.
 +
-+To make the fonts again (25 KB and 15 KB, for every weight), from
- [Next](https://github.com/google/fonts/tree/main/ofl/atkinsonhyperlegiblenext) and
- [Mono](https://github.com/google/fonts/tree/main/ofl/atkinsonhyperlegiblemono), both SIL Open Font
- License:
++use ciphey::config::Config;
++use ciphey::perform_cracking;
++use ciphey::storage::database::DB_PATH;
++use ciphey::CipheyError;
++use serial_test::serial;
++use std::sync::mpsc::{self, RecvTimeoutError};
++use std::time::Duration;
++
++/// `-c 5`: the search gives up after 5 seconds.
++const TIMEOUT_SECS: u32 = 5;
++/// The whole call may take this long. A search without an answer runs to its timeout, and
++/// unoptimised builds on a slow runner need a little longer than that; the hang never
++/// returns at all.
++const LIMIT: Duration = Duration::from_secs(20);
++
++/// Searches `input` with `-d -c 5` on another thread and fails if it hasn't returned
++/// within `LIMIT`.
++fn search_within(input: &str) {
++    let text = input.to_string();
++    let (tx, rx) = mpsc::channel();
++    std::thread::spawn(move || {
++        // With no database path every connection is a fresh in-memory database, so an
++        // answer cached in ~/.ciphey can't stand in for the search under test.
++        let _ = DB_PATH.set(None);
++        ciphey::reset_decoder_stats();
++        let config = Config {
++            timeout: TIMEOUT_SECS,
++            human_checker_on: false,
++            ..Config::default()
++        };
++        let _ = tx.send(perform_cracking(&text, config));
++    });
++    let result = match rx.recv_timeout(LIMIT) {
++        Ok(result) => result,
++        Err(RecvTimeoutError::Timeout) => {
++            panic!("the search on {input:?} did not return within {LIMIT:?}")
++        }
++        Err(RecvTimeoutError::Disconnected) => panic!("the search on {input:?} panicked"),
++    };
++    // Neither input is a plaintext: the search either runs out its timeout or runs out of
++    // things to try. The point is that it ends, not what it finds.
++    match result {
++        Ok(_) | Err(CipheyError::Timeout { .. }) => {}
++        Err(error) => panic!("the search on {input:?} failed: {error}"),
++    }
++}
++
++#[test]
++#[serial]
++fn a_search_with_out_of_order_brainfuck_brackets_ends_in_time() {
++    // The first has a `]` before its `[`; the second is balanced, but a transposition in
++    // the search turns it into `][`.
++    for input in [
++        "+++++++++++++++++++++]....[.",
++        "+++++++++++++++++++++[....].",
++    ] {
++        search_within(input);
++    }
++}
 ```
 
-**File**: `web/src/styles/default.css` (modified, +0/-18)
+---
+
+### Incident Patch 2: `4ff2609b` (2026-12-25)
+**Commit Message**: ook: check the translated brackets with the shared Brainfuck validator (#1285)
+
+to_brainfuck already rejected a `]` before its `[`, so the decoder did not
+hang on master. Drop that duplicate depth counter and check the translated
+program with decoders::brainfuck::brackets_balanced_in_order before running
+it, so the Ook! decoder shares the one guard with the Brainfuck decoders.
+
+Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
+
+**File**: `src/decoders/ook_decoder.rs` (modified, +45/-14)
 ```diff
-@@ -319,24 +319,6 @@
- @keyframes arrive { from { opacity: 0; translate: 0 8px; } }
- @keyframes appear { from { opacity: 0; } }
+@@ -21,6 +21,7 @@
+ //! print more than 10,000 bytes or don't stop within the instruction limit are not decoded.
  
--/* --- The hoist, in the flags' own colours, so only where the palette is theirs --- */
--
--:root:is(:not([data-theme]), [data-theme="light"], [data-theme="dark"]) {
--  .view--new::before { content: ""; background: url("./default/hoist-row.svg") left / contain no-repeat; aspect-ratio: 424 / 73; width: min(100%, 300px); }
--  /* Whoever has been here before gets to the box sooner */
--  &.has-history .view--new::before { content: none; }
--  /* Beside the box, where there's room */
--  @media (min-width: 1240px) {
--    .view--new::before, &.has-history .view--new::before { content: ""; position: absolute; top: 8px; left: -108px; width: 68px; aspect-ratio: 73 / 424; background-image: url("./default/hoist.svg"); }
--  }
--  /* It is hoisted once, on a first visit */
--  @media (prefers-reduced-motion: no-preference) {
--    &:not(.has-history) .view--new::before { animation: hoist 700ms var(--ease-out); }
--  }
--}
--
--@keyframes hoist { from { opacity: 0; transform: translateY(56px); } }
--
- /* The reader's own colours: the logo in the text's, and the filled parts keep an edge */
- @media (forced-colors: active) {
-   :root:is(:not([data-theme]), [data-theme="light"], [data-theme="dark"], [data-theme="capptucin"], [data-theme="darcula"], [data-theme="girly"]) {
-```
-
-**File**: `web/src/styles/default/hoist-row.svg` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--<svg xmlns="http://www.w3.org/2000/svg" width="424" height="73" viewBox="0 0 424 73"><path stroke="#7c86a8" stroke-width="3" d="M0 3h424"/><path stroke="#7c86a8" stroke-width="3" d="M18 3v9M66 3v9"/><path fill="#17389b" d="M12 12h60v60h-60z"/><path fill="#ffffff" d="M12 24h60v36h-60z"/><path fill="#d2232e" d="M12 36h60v12h-60z"/><path fill="none" stroke="#7c86a8" d="M11.5 11.5h61v61h-61z"/><path stroke="#7c86a8" stroke-width="3" d="M86 3v9M134 3v9"/><path fill="#ffc933" d="M80 12h60v60h-60z"/><circle cx="110" cy="42" r="15" fill="#101a3a"/><path fill="none" stroke="#7c86a8" d="M79.5 11.5h61v61h-61z"/><path stroke="#7c86a8" stroke-width="3" d="M154 3v9M202 3v9"/><path fill="#17389b" d="M148 12h60v60h-60z"/><path fill="#ffffff" d="M168 32h20v20h-20z"/><path fill="none" stroke="#7c86a8" d="M147.5 11.5h61v61h-61z"/><path stroke="#7c86a8" stroke-width="3" d="M222 3v9M270 3v9"/><path fill="#ffffff" d="M216 12h60v60h-60z"/><path fill="#d2232e" d="M246 12h30v60h-30z"/><path fill="none" stroke="#7c86a8" d="M215.5 11.5h61v61h-61z"/><path stroke="#7c86a8" stroke-width="3" d="M290 3v9M338 3v9"/><path fill="#17389b" d="M284 12h60v30h-60z"/><path fill="#d2232e" d="M284 42h60v30h-60z"/><path fill="none" stroke="#7c86a8" d="M283.5 11.5h61v61h-61z"/><path stroke="#7c86a8" stroke-width="3" d="M358 3v9M406 3v9"/><path fill="#ffc933" d="M352 12h60v60h-60z"/><path fill="#d2232e" d="M364 12L376 12L352 36L352 24z"/><path fill="#d2232e" d="M388 12L400 12L352 60L352 48z"/><path fill="#d2232e" d="M412 12L412 24L364 72L352 72z"/><path fill="#d2232e" d="M412 36L412 48L388 72L376 72z"/><path fill="#d2232e" d="M412 60L412 72L412 72L400 72z"/><path fill="none" stroke="#7c86a8" d="M351.5 11.5h61v61h-61z"/></svg>
-```
-
-**File**: `web/src/styles/default/hoist.svg` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--<svg xmlns="http://www.w3.org/2000/svg" width="73" height="424" viewBox="0 0 73 424"><path stroke="#7c86a8" stroke-width="3" d="M3 0v424"/><path stroke="#7c86a8" stroke-width="3" d="M3 18h9M3 66h9"/><path fill="#17389b" d="M12 12h60v60h-60z"/><path fill="#ffffff" d="M12 24h60v36h-60z"/><path fill="#d2232e" d="M12 36h60v12h-60z"/><path fill="none" stroke="#7c86a8" d="M11.5 11.5h61v61h-61z"/><path stroke="#7c86a8" stroke-width="3" d="M3 86h9M3 134h9"/><path fill="#ffc933" d="M12 80h60v60h-60z"/><circle cx="42" cy="110" r="15" fill="#101a3a"/><path fill="none" stroke="#7c86a8" d="M11.5 79.5h61v61h-61z"/><path stroke="#7c86a8" stroke-width="3" d="M3 154h9M3 202h9"/><path fill="#17389b" d="M12 148h60v60h-60z"/><path fill="#ffffff" d="M32 168h20v20h-20z"/><path fill="none" stroke="#7c86a8" d="M11.5 147.5h61v61h-61z"/><path stroke="#7c86a8" stroke-width="3" d="M3 222h9M3 270h9"/><path fill="#ffffff" d="M12 216h60v60h-60z"/><path fill="#d2232e" d="M42 216h30v60h-30z"/><path fill="none" stroke="#7c86a8" d="M11.5 215.5h61v61h-61z"/><path stroke="#7c86a8" stroke-width="3" d="M3 290h9M3 338h9"/><path fill="#17389b" d="M12 284h60v30h-60z"/><path fill="#d2232e" d="M12 314h60v30h-60z"/><path fill="none" stroke="#7c86a8" d="M11.5 283.5h61v61h-61z"/><path stroke="#7c86a8" stroke-width="3" d="M3 358h9M3 406h9"/><path fill="#ffc933" d="M12 352h60v60h-60z"/><path fill="#d2232e" d="M24 352L36 352L12 376L12 364z"/><path fill="#d2232e" d="M48 352L60 352L12 400L12 388z"/><path fill="#d2232e" d="M72 352L72 364L24 412L12 412z"/><path fill="#d2232e" d="M72 376L72 388L48 412L36 412z"/><path fill="#d2232e" d="M72 400L72 412L72 412L60 412z"/><path fill="none" stroke="#7c86a8" d="M11.5 351.5h61v61h-61z"/></svg>
-```
-
-**File**: `web/tests/e2e/e2e.mjs` (modified, +11/-11)
-```diff
-@@ -1481,34 +1481,34 @@ for (const theme of ["tron-legacy", ...EVANGELION, "miku", "barbie", "lumon"]) {
-   });
+ use crate::checkers::CheckerTypes;
++use crate::decoders::brainfuck::brackets_balanced_in_order;
+ use crate::decoders::brainfuck_interpreter::BRAINFUCK_INSTRUCTION_LIMIT;
+ use crate::decoders::interface::{bytes_to_string, check_string_success};
+ 
+@@ -92,6 +93,16 @@ impl Crack for Decoder<OokDecoder> {
+             return results;
+         };
+ 
++        // brainfuck-exe only compares the numbers of `[` and `]`: a `]` before its `[` makes
++        // it look for the partner past the end of the program for ever
++        if !brackets_balanced_in_order(&program) {
++            debug!(
++                "Failed to decode Ook! because its translated brackets are out of order: {:?}",
++                program
++            );
++            return results;
++        }
++
+         let mut output = Vec::new();
+         if let Err(e) = Brainfuck::new(&program)
+             .with_instructions_limit(BRAINFUCK_INSTRUCTION_LIMIT)
+@@ -156,8 +167,9 @@ impl Crack for Decoder<OokDecoder> {
  }
  
--await check("default: its fonts are on every page, the name in flags on the home page, and only the shapes in the command line’s themes", async () => {
-+await check("default: its fonts are on every page, no flags on the identify page, and only the shapes in the command line’s themes", async () => {
-   const seen = [];
--  for (const [saved, flags] of [[undefined, true], ["dark", true], ["darcula", false], ["miku", null]]) {
-+  for (const [saved, ours] of [[undefined, true], ["dark", true], ["darcula", false], ["miku", null]]) {
-     const page = await open("", { saved });
-     try {
-       await engineReady(page);
-       const look = () =>
-         page.evaluate(async () => {
-           await document.fonts.ready;
--          const hoist = getComputedStyle(document.getElementById("view-new"), "::before");
-+          const before = getComputedStyle(document.getElementById("view-new"), "::before");
-           return {
-             fonts: performance.getEntriesByType("resource").filter((r) => r.name.includes("atkinson")).length,
-             text: getComputedStyle(document.body).fontFamily.includes("Atkinson Hyperlegible Next") && getComputedStyle(document.getElementById("input")).fontFamily.includes("Atkinson Hyperlegible Mono"),
--            flags: hoist.content !== "none" && hoist.backgroundImage.includes("hoist"),
-+            flags: before.content !== "none",
-           };
-         });
-       const home = await look();
--      const ours = flags !== null;
--      assert(home.text === ours && home.fonts === (ours ? 2 : 0) && home.flags === (flags === true), `${saved ?? "match device"}: ${JSON.stringify(home)}`);
--      seen.push(`${saved ?? "match device"}${home.flags ? " with flags" : ""}`);
--      if (flags !== true) continue;
--      // On a phone they are above the title, and make room for the box after a first visit
-+      const themed = ours !== null;
-+      assert(home.text === themed && home.fonts === (themed ? 2 : 0) && (ours === null || !home.flags), `${saved ?? "match device"}: ${JSON.stringify(home)}`);
-+      seen.push(`${saved ?? "match device"}`);
-+      if (ours !== true) continue;
-+      // Not on a phone either, before or after a first visit
-       await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
--      assert((await look()).flags, "no flags on a phone");
-+      assert(!(await look()).flags, "flags on a phone");
-       await submit(page, EXAMPLES.find((x) => x.id === "morse").input);
-       await decodeResult(page, 30_000);
-       await page.click("#new");
--      assert(!(await look()).flags, "the flags are still there after the first visit");
-+      assert(!(await look()).flags, "the flags are back after the first visit");
-     } finally {
-       await page.closeAll();
+ /// Translates an Ook! program into Brainfuck. `None` if `text` isn't a program this
+-/// decoder runs: it isn't made of Ook! tokens, is too short, reads input, has an unmatched
+-/// loop or never prints.
++/// decoder runs: it isn't made of Ook! tokens, is too short, reads input or never prints.
++/// The brackets of the program it returns are checked by the caller, with the same
++/// [`brackets_balanced_in_order`] the Brainfuck decoders use.
+ fn to_brainfuck(text: &str) -> Option<String> {
+     let bytes = text.as_bytes();
+     let count = count_symbols(bytes)?;
+@@ -172,7 +184,6 @@ fn to_brainfuck(text: &str) -> Option<String> {
+         .copied()
+         .filter(|&b| matches!(b, b'.' | b'?' | b'!'));
+     let mut program = String::with_capacity(count / 2);
+-    let mut depth: usize = 0;
+     let mut prints = false;
+     while let (Some(first), Some(second)) = (symbols.next(), symbols.next()) {
+         let instruction = match (first, second) {
+@@ -184,24 +195,16 @@ fn to_brainfuck(text: &str) -> Option<String> {
+                 prints = true;
+                 '.'
+             }
+-            (b'!', b'?') => {
+-                depth += 1;
+-                '['
+-            }
+-            (b'?', b'!') => {
+-                // A `]` before its `[`. brainfuck-exe only checks that the counts match, and
+-                // would step back past the start of the program looking for the `[`.
+-                depth = depth.checked_sub(1)?;
+-                ']'
+-            }
++            (b'!', b'?') => '[',
++            (b'?', b'!') => ']',
+             (b'?', b'?') => continue,
+             // `Ook. Ook!`, `,`, reads input, which there is none of. The Brainfuck decoder
+             // doesn't run such programs either.
+             _ => return None,
+         };
+         program.push(instruction);
      }
-```
-
-**File**: `web/tests/unit/themes.test.ts` (modified, +2/-2)
-```diff
-@@ -99,7 +99,7 @@ describe.each([
- });
+-    (depth == 0 && prints).then_some(program)
++    prints.then_some(program)
+ }
  
- describe.each([
--  { file: "default", themes: ["light"], urls: 4, licences: ["OFL-atkinson-hyperlegible-next.txt", "OFL-atkinson-hyperlegible-mono.txt"] },
-+  { file: "default", themes: ["light"], urls: 2, licences: ["OFL-atkinson-hyperlegible-next.txt", "OFL-atkinson-hyperlegible-mono.txt"] },
-   { file: "evangelion", themes: ["evangelion", "nerv"], urls: 2, licences: ["OFL-noto-serif.txt"] },
-   { file: "miku", themes: ["miku"], urls: 6, licences: ["OFL-m-plus-rounded-1c.txt"] },
-   { file: "barbie", themes: ["barbie"], urls: 8, licences: ["OFL-pacifico.txt", "OFL-figtree.txt"] },
-@@ -115,7 +115,7 @@ describe.each([
-       while (up && up.type !== "rule") up = up.parent as Rule["parent"];
-       if (!up) outer.push(...rule.selectors);
-     });
--    expect(outer.length).toBeGreaterThan(2);
-+    expect(outer.length).toBeGreaterThan(1);
-     expect(outer.filter((s) => !themes.some((id) => s.includes(`[data-theme="${id}"]`)))).toEqual([]);
-   });
-   it("has the files it names, and its fonts their licences", () => {
+ /// Counts the symbols (`.`, `?` and `!`) in `text`, written as long tokens (`Ook.`), short
+@@ -245,6 +248,7 @@ mod tests {
+         decoders::{DecoderType, DECODER_MAP},
+         filtration_system::get_decoder_by_name,
+     };
++    use std::time::{Duration, Instant};
+ 
+     /// The example in issue #984: `++++++++[>+++++++++++++<-]>.+.`, which prints `hi`
+     const ISSUE_EXAMPLE: &str = "\
+@@ -629,6 +633,33 @@ mod tests {
+         assert_not_decoded(&from_brainfuck("++++++++[[>+++++++++++++<-]>.+.", true));
+     }
+ 
++    #[test]
++    fn a_closing_bracket_before_its_opening_bracket_is_not_decoded() {
++        // `][` then 66 `+` and `.`, which prints `B` when the brackets are in order
++        let prints_b = format!("{}.", "+".repeat(66));
++        let program = format!("][{prints_b}");
++        let out_of_order = from_brainfuck(&program, false);
++        assert!(out_of_order.starts_with("Ook? Ook! Ook! Ook? "));
++        assert_eq!(
++            to_brainfuck(&out_of_order).as_deref(),
++            Some(program.as_str())
++        );
++        // brainfuck-exe 0.2.4 looks for the `[` of that `]` past the end of the program for
++        // ever, and its instruction limit isn't checked there, so the search would never end
++        let started = Instant::now();
++        assert_not_decoded(&out_of_order);
++        assert!(
++            started.elapsed() < Duration::from_secs(1),
++            "took {:?}",
++            started.elapsed()
++        );
++        // The same program with its brackets the other way round prints `B`
++        assert_eq!(
++            decode(&from_brainfuck(&format!("[]{prints_b}"), false)).as_deref(),
++            Some("B")
++        );
++    }
++
+     #[test]
+     fn programs_that_print_nothing_printable_are_not_decoded() {
+         // `++++++++` prints nothing
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1276** (2026-12-24): feat(web): every button clicks like a Hi75 keyboard (@bee-san)
-- **PR #1275** (2026-12-24): feat(web): the chat streams its answers, keeps its chats, and can be edited (@bee-san)
-- **PR #1273** (2026-12-24): feat(web): a chat where a reply is a hint for the next search (@bee-san)
-- **PR #1272** (2026-12-24): Inputs with no plaintext: ask for evidence behind one key-fitting step (#1256) (@bee-san)
-- **PR #1271** (2026-12-24): Vigenère: find short sentences again, also reversed (#1254) (@bee-san)
-- **PR #1270** (2026-12-24): Answer with a short word behind encodings if nothing else is found (#1255) (@bee-san)
+- **PR #1287** (2026-12-25): tests: a search with out-of-order Brainfuck brackets ends in time (@bee-san)
+- **PR #1285** (2026-12-25): ook: check the translated brackets with the shared Brainfuck validator (@bee-san)
+- **PR #1284** (2026-12-24): brainfuck: reject out-of-order brackets before running the interpreter (@bee-san)
+- **PR #1283** (2026-12-24): feat(web): searches may take 10 seconds (@bee-san)
+- **PR #1282** (2026-12-24): brainfuck: share the bracket-order check between the Brainfuck decoders (@bee-san)
+- **PR #1281** (2026-12-24): decode_with: a key, a score and a backwards check for every candidate, and the crackers' best guesses (@bee-san)
 
 ---
 
@@ -1489,55 +1530,57 @@ Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): remove the signal flags from the identify page
+## X. tests: a search with out-of-order Brainfuck brackets ends in time
 
 **RULE**:
-When implementing operations in `web/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/search_timeout.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1a046a6`: web): remove the signal flags from the identify page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d15615d`: tests: a search with out-of-order Brainfuck brackets ends in time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/search_timeout.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Its idea is the signal: a cipher that is read by looking. By day the colours are
-[the signal flags'](https://en.wikipedia.org/wiki/International_maritime_signal_flags) (marine blue
-on cool white), by night a signal lamp's (yellow on navy).
-- **Motion.** What has just come moves for 200 ms: an answer, a dialog, a notification. Nothing
-  moves with `prefers-reduced-motion`.
-and Match Device, and for Capptucin, Darcula and Girly Pop: those are other palettes of it. The
-other themes start from the plain shapes in `components.css`, `app.css`, `identify.css`,
-`language.css` and `ai.css`, and no rule of `default.css` reaches them, so a change to the default
-theme goes there. Its rules weigh more than the plain ones: one for all `h2` also beats
-`.history__list h2`.
+//! A search must end when its timeout is up. `brainfuck-exe` 0.2.4 looks for the partner
+//! of a `]` past the end of the program for ever when the brackets are in the wrong order,
+//! and its instruction limit is not checked in that loop, so one decoder hung the whole
+//! search. These two inputs, run as `ciphey -d -c 5`, used to stay at 100% CPU past 20 s.
 
-To make the fonts again (25 KB and 15 KB, for every weight), from
+use ciphey::config::Config;
+use ciphey::perform_cracking;
+use ciphey::storage::database::DB_PATH;
+use ciphey::CipheyError;
+use serial_test::serial;
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::Duration;
+
+/// `-c 5`: the search gives up after 5 seconds.
+const TIMEOUT_SECS: u32 = 5;
+/// The whole call may take this long. A search without an answer runs to its timeout, and
+/// unoptimised builds on a slow runner need a little longer than that; the hang never
+/// returns at all.
+const LIMIT: Duration = Duration::from_secs(20);
+
+/// Searches `input` with `-d -c 5` on another thread and fails if it hasn't returned
+/// within `LIMIT`.
+fn search_within(input: &str) {
+    let text = input.to_string();
+    let (tx, rx) = mpsc::channel();
+    std::thread::spawn(move || {
+        // With no database path every connection
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Its idea is the signal. Ciphey's name flies beside the box on the home page in the
-[International Code of Signals](https://en.wikipedia.org/wiki/International_maritime_signal_flags),
-one flag for each letter: a cipher that is read by looking. By day the colours are the flags'
-(marine blue on cool white), by night a signal lamp's (yellow on navy).
-- **Motion.** What has just come moves for 200 ms: an answer, a dialog, a notification. The flags
-  are hoisted once, on a first visit. Nothing moves with `prefers-reduced-motion`.
-and Match Device, and for Capptucin, Darcula and Girly Pop: those are other palettes of it, without
-the flags. The other themes start from the plain shapes in `components.css`, `app.css`,
-`identify.css`, `language.css` and `ai.css`, and no rule of `default.css` reaches them, so a change
-to the default theme goes there. Its rules weigh more than the plain ones: one for all `h2` also
-beats `.history__list h2`.
-
-The two hoists in `src/styles/default/`, down a halyard and along one, were drawn for this site. To
-make the fonts again (25 KB and 15 KB, for every weight), from
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1a046a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d15615d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

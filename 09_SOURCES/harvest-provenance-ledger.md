@@ -21749,3 +21749,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-25T01:06:29.496Z |
 | `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `6493a080` | Multi-dimensional audit evidence | 2026-12-25T01:06:37.063Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6f883e0c` | Multi-dimensional audit evidence | 2026-12-25T01:06:44.949Z |
+| `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-25T01:20:23.389Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `d6fb13fa` | Multi-dimensional audit evidence | 2026-12-25T01:20:33.983Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `9d15615d` | Multi-dimensional audit evidence | 2026-12-25T01:20:36.258Z |

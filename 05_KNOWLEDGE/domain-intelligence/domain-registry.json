@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T01:06:54.511Z",
-  "total_records": 4754,
+  "last_updated": "2026-12-25T01:20:45.430Z",
+  "total_records": 4755,
   "domains": {
     "A": {
-      "total": 60,
+      "total": 61,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -66,7 +66,8 @@
         "domain_intelligence-human-need-intelligence-temporalio-temporal-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-jithin-sabu-purge-app-core-invariants",
         "domain_intelligence-human-need-intelligence-k3s-io-k3s-core-invariants",
-        "domain_intelligence-human-need-intelligence-k3s-io-k3s-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-k3s-io-k3s-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-goharbor-harbor-learnings-core-invariants"
       ]
     },
     "B": {
@@ -21005,8 +21006,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-research-knowledge-intelligen.md",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-      "content_hash": "82aa36c61f8a4978e1bf963259c64ee96dcbcbe8009a4df081440af95d0b940b",
-      "created_at": "2026-12-20T02:32:29.242Z"
+      "content_hash": "649a294fbbd948ecdc3684bf5958bb91a702b57ed65a7e71653bb804afc5a009",
+      "created_at": "2026-12-25T01:20:23.793Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -21050,8 +21051,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-learnings-research-knowledge-.md",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
-      "content_hash": "d9eabb2d23997a1e9cfdeb560a130ba505c48a98b6ecd39efaadab9749737c26",
-      "created_at": "2026-12-20T02:32:51.289Z"
+      "content_hash": "81f1428f7155a31a33ac8ad8575d1b18b3a656204f74f7e1aff5a9cd73676e91",
+      "created_at": "2026-12-25T01:20:40.925Z"
     },
     "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants",
@@ -75886,8 +75887,8 @@
       "title": "Human & Need Intelligence: goharbor/harbor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-goharbor-harbor-human-need-intelligence-goharbor-harbor-core-invariants.md",
       "repository": "goharbor/harbor",
-      "content_hash": "53257486e29e01c000ebc730e8169539097ede9307870538dd383e1ab9e2488c",
-      "created_at": "2026-12-16T17:43:30.893Z"
+      "content_hash": "773e6abfeaddb7db0221d07170b7cc0cdfdcbcf6c7f04516db61530433a3ee14",
+      "created_at": "2026-12-25T01:20:34.836Z"
     },
     "DOM-H-AB23455B": {
       "record_id": "DOM-H-AB23455B",
@@ -82655,8 +82656,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "118469b26048818b9caaaf8abe671b8fcde3c5e66c2aef54f7cacafc7db78dd0",
-      "created_at": "2026-12-24T18:16:21.363Z"
+      "content_hash": "3eea9c7e6cee52f12df5f9ed3cd5ab1cd1e1031b8fcb9c34451c8a779bce78bb",
+      "created_at": "2026-12-25T01:20:37.017Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82664,8 +82665,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "774a98fd06fa034e2e6bc37c5e1d84a379563285a2f33356fd5aeca43e9c0121",
-      "created_at": "2026-12-24T01:38:25.724Z"
+      "content_hash": "6bc7f58e3da5e5180d1f645ec3d3e106633a72dd6441420a1ce06a100c704c9f",
+      "created_at": "2026-12-25T01:20:45.430Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",
@@ -86369,6 +86370,15 @@
       "repository": "linkwarden-linkwarden-learnings",
       "content_hash": "39299bed3397da659a1a7a777e013a00ea72af45761487ea5bf1fd9a173c6ceb",
       "created_at": "2026-12-24T23:43:17.127Z"
+    },
+    "domain_intelligence-human-need-intelligence-goharbor-harbor-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-goharbor-harbor-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: goharbor-harbor-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-goharbor-harbor-learnings-human-need-intelligence-goharbor-harbor-learnings-core.md",
+      "repository": "goharbor-harbor-learnings",
+      "content_hash": "bd77ed0480e9f299285fe137f7f75618c36536638e1833080d00c852e4f9cd17",
+      "created_at": "2026-12-25T01:20:43.662Z"
     }
   }
 }
