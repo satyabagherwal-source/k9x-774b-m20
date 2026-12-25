@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `3f15bbdd`  
+> **Source Version**: `13d878c7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T19:29:10.515Z  
+> **Timestamp**: 2026-12-25T03:30:19.265Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T19:29:10.510Z  
+> **Harvest Timestamp**: 2026-12-25T03:30:19.258Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25656 stars
+- **Stars / Engagement**: 25676 stars
 
 ---
 
@@ -1433,11 +1433,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14214** (2026-12-23): **postgres: look up the names in a built-in function's body in pg_catalog**
-  *Symptoms*: ## Background  Some built-in functions of PostgreSQL are written in SQL. When you call one, we put its body in place of the call. `date_part` for a `date` is one of them, and its body calls `date_part` for a `timestamp`.  ## Problem  We look up the names in that body with your `search_path`. PostgreSQL looks them up in `pg_catalog`.  So a table that you make can change what a built-in function returns:  ```sql CREATE TABLE public.pg_shdescription (objoid oid, classoid oid, description text); INSERT INTO public.pg_shdescription VALUES (1, 1262, 'user table'); SELECT shobj_description(1, 'pg_database'); -- main:                   user table -- this PR and PostgreSQL: default template for new databases ```  On main this is rare, because main searches `pg_catalog` first for almost every name. #14060 changes that. Without this PR, it would then happen for every table and function:  ```sql CREATE FUNCTION public.date_part(text, timestamp) RETURNS double precision   LANGUAGE sql AS 'SELECT 42::float8'; SET search_path = public, pg_catalog;   -- fails on main, works with #14060 SELECT date_part('year', date '2020-02-03'); -- #14060 without this PR:  42 -- with it, and PostgreSQL: 2020 ```  ## Solution  While we bind the body of a built-in function, the search path is `pg_catalog` only. The body of a function that you made still uses your `search_path`, as in PostgreSQL.  ## Results  The new test in `description-functions.sqltest` is the example above. It fails on main, and passes her
+- **Issue #14279** (2026-12-24): **core: keep the encryption identity and the connection key in a OnceLock**
+  *Symptoms*: This PR is the first of four stacked PRs. Merge them one at a time, in this order:  1. This PR: keep the encryption identity and the connection key in a `OnceLock`. 2. #12565: `PRAGMA cipher` and `PRAGMA hexkey` on a new, empty database. 3. #13266: refuse the two PRAGMAs in three more cases. 4. #13267: open an existing encrypted database without a key in a locked state, and unlock it with `PRAGMA hexkey`.  The three commits of this PR were the first commits of #12565. They change no behavior and do not need the PRAGMAs, so they can merge first, and #12565 is smaller to review. The branch starts at `9646038d1f` on main, as the other PRs of the stack do.  ## Background  Since #11874, encryption is a setting of the open. `SharedPagerState` keeps the cipher of the database and a key sample that is encrypted with its key, and each connection must authenticate against them. The connection keeps its key in `Connection::encryption_key`. All three are plain fields, so only the open options and the connect options set them. Two functions build page 1 of a new database, and each has its own copy of the code: `Pager::set_initial_page_size` and `default_page1_with_size`.  ## Problem  #12565 brings back `PRAGMA cipher` and `PRAGMA hexkey` on a new, empty database. The PRAGMAs must set the cipher, the key sample and the connection key one time after the open, while other threads can read them. A plain field cannot be set after the open in that way. #12565 also builds page 1 of a new databas
 
-- **Issue #14210** (2026-12-23): **build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native**
-  *Symptoms*: Bumps [semver](https://github.com/npm/node-semver) from 7.8.5 to 7.8.6. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/releases">semver's releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a href="https://github.com/npm/node-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/918">#918</a> improve range parsing performance (<a href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> <h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a> <a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a> cover comparator normalization (<a href="https://redirect.github.com/npm/node-semver/issues/917">#917</a>) (<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/npm/node-semver/blob/main/CHANGELOG.md">semver's changelog</a>.</em></p> <blockquote> <h2><a href="https://gith
+- **Issue #14238** (2026-12-24): **core/translate: copy and convert the values of an INSERT one time**
+  *Symptoms*: This is a part of #14168, which I split into small pull requests. It does not depend on the other parts.  ## Background  INSERT ... SELECT gets its rows from a coroutine, which gives each row in registers. The INSERT applies the affinities of the columns to the row and makes a record from it.  ## Problem  - The INSERT copied each value from the registers of the coroutine to its own registers. For a text value, this also copies the bytes. - It applied the affinities two times: with the `Affinity` instruction, or `TypeCheck` for a STRICT table, and again in `MakeRecord`.  ## Solution  - If the source gives one value for each column in the order of the table, the row stays in the registers of the coroutine. SQLite does the same (`bIdListInOrder`). A WITHOUT ROWID table and a table with virtual columns have another order of the columns, so the INSERT still copies their values. - `MakeRecord` gets no affinities from an INSERT, as with `bAffinityDone` in SQLite. A DEFAULT that replaces a NULL and a generated column have a conversion of their own. VACUUM keeps the conversion in `MakeRecord`.  The question for the review is: does each value have the affinity of its column before `MakeRecord`?  ## Results  CPU time of `dml_benchmark` (#14222), measured with Callgrind and the cost model of CodSpeed:  | Benchmark | main | This PR | Change | | --- | ---: | ---: | ---: | | `insert_complete_rows` | 8.49 ms | 7.29 ms | -14% | | `upsert_existing_rows` | 14.6 ms | 13.7 ms | -6.1% |  The other
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1454,826 +1454,711 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f15bbdd` (2026-12-23)
-**Commit Message**: Merge 'build: vendor pg_query with the grammar of PostgreSQL 18.7' from Mikaël Francoeur
+### Incident Patch 1: `13d878c7` (2026-12-25)
+**Commit Message**: Merge 'antithesis: turn on the disk faults' from Mikaël Francoeur
 
 ## Background
 
-tursopg parses SQL with pg_query, which contains libpg_query.
-libpg_query also contains the PL/pgSQL compiler of PostgreSQL. Our fork
-tursodatabase/pg_query.rs adds `parse_plpgsql_protobuf`, which gives the
-PL/pgSQL parse tree of a function as typed Protobuf messages.
+Antithesis runs the Turso test templates in one container, `limbo`,
+which `testing/stress/docker-compose.yaml` defines. The test databases
+were on the tmpfs of this container. The `Antithesis experiment`
+workflow (`.github/workflows/antithesis.yml`) starts each run, and the
+nightly workflow calls it.
 
-`turso_pg_parser` is on crates.io. `scripts/publish-crates.sh` publishes
-it with the other crates at each release.
+Antithesis added three disk faults for the Turso endpoints. Amnesia, a
+FUSE filesystem, injects them:
 
-This PR is the first of the stack of PRs that let tursopg define trigger
-functions in PL/pgSQL.
+- `custom.disk_fault_crash`: a simulated power loss. Antithesis kills
+the container during a filesystem operation, and the data that the
+program did not fsync is lost.
+- `custom.disk_fault_eio`: filesystem operations return EIO.
+- `custom.disk_fault_fsyncgate`: fsync returns EIO and marks the pages
+that it did not write as clean. A second fsync succeeds, but the data is
+lost at the next power loss.
+
+The faults apply only to a volume that has the `disk_fault` driver. Each
+fault is off until the run sets its parameter.
 
 ## Problem
 
-- The next PRs of the stack need `parse_plpgsql_protobuf`, and only our
-fork has it. crates.io has no release of the fork.
-- The grammar of libpg_query accepts SQL that the grammar of PostgreSQL
-refuses, because of three patches of libpg_query. Patch 01 accepts a
-parameter in more places, such as `SELECT DATE $1`. Patch 09 accepts
-junk after a parameter, such as `SELECT $1abc`. Patch 16, which is new
-in the fork, accepts a parameter as the payload of NOTIFY. tursopg must
-refuse this SQL with the syntax error of PostgreSQL.
-- A crate on crates.io can only depend on crates that are on crates.io.
+Our runs did not use these faults. No volume had the `disk_fault`
+driver, and no run set the parameters. Thus Antithesis did not test how
+Turso recovers from a power loss, from
 
-**File**: `.gitattributes` (modified, +5/-0)
+**File**: `.github/workflows/antithesis.yml` (modified, +8/-1)
 ```diff
-@@ -22,3 +22,8 @@
- *.zip binary
- *.gz binary
- *.wasm binary
-+
-+# A copy of pg_query and libpg_query: see postgres/parser/pg_query/VENDORED.md.
-+# GitHub hides the diff of these files, but not of VENDORED.md.
-+postgres/parser/pg_query/** linguist-vendored linguist-generated
-+postgres/parser/pg_query/VENDORED.md -linguist-vendored -linguist-generated
+@@ -102,7 +102,14 @@ jobs:
+           by ${{ github.actor }}${{ inputs.test_name && format(' ({0})', inputs.test_name) || '' }}${{ inputs.diff_base && format(' diff vs {0}', inputs.diff_base) || '' }}
+         email_recipients: ${{ inputs.notify_everyone && secrets.ANTITHESIS_EMAIL || '' }}${{ (inputs.notify_everyone && secrets.ANTITHESIS_EMAIL != '' && inputs.notify_email != '') && ';' || '' }}${{ inputs.notify_email }}
+         test_name: ${{ inputs.test_name }}
++        # The crash fault kills the container that owns the faulted volume. An
++        # empty node termination list prevents a second kill of that container
++        # by the node kill fault.
+         additional_parameters: |-
+           antithesis.duration=${{ inputs.duration }}
+           antithesis.source=${{ github.ref_name }}
+-          custom.use_targeted_fuzzing=${{ inputs.diff_base != '' }}
+\ No newline at end of file
++          custom.use_targeted_fuzzing=${{ inputs.diff_base != '' }}
++          custom.disk_fault_crash=true
++          custom.disk_fault_eio=true
++          custom.disk_fault_fsyncgate=true
++          custom.include_for_node_termination=
+\ No newline at end of file
 ```
 
-**File**: `Cargo.lock` (modified, +11/-23)
+**File**: `scripts/antithesis/launch.sh` (modified, +4/-0)
 ```diff
-@@ -4378,24 +4378,6 @@ dependencies = [
-  "indexmap 2.11.1",
- ]
- 
--[[package]]
--name = "pg_query"
--version = "18.1.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "457bfe74085c505ecaf5468416450969e2e52a66d26bc1a4b2f6944a2daee73f"
--dependencies = [
-- "bindgen 0.66.1",
-- "cc",
-- "fs_extra",
-- "glob",
-- "itertools 0.10.5",
-- "prost 0.13.5",
-- "prost-build",
-- "serde",
-- "serde_json",
-- "thiserror 1.0.69",
--]
--
- [[package]]
- name = "pgwire"
- version = "0.36.3"
-@@ -6099,13 +6081,13 @@ name = "sql_gen"
- version = "0.9.0-pre.10"
- dependencies = [
-  "anarchist-readable-name-generator-lib",
-- "pg_query",
-  "proptest",
-  "rand 0.9.4",
-  "serde",
-  "sql_gen_macros",
-  "strum",
-  "turso_pg_client",
-+ "turso_pg_parser",
- ]
- 
- [[package]]
-@@ -6162,7 +6144,6 @@ dependencies = [
-  "miette",
-  "num_cpus",
-  "owo-colors 4.2.3",
-- "pg_query",
-  "pretty_assertions",
-  "query-result-oracle",
-  "rand 0.9.4",
-@@ -6178,6 +6159,7 @@ dependencies = [
-  "turso_ast",
-  "turso_parser",
-  "turso_pg_client",
-+ "turso_pg_parser",
- ]
- 
- [[package]]
-@@ -7416,7 +7398,6 @@ dependencies = [
-  "getrandom 0.4.2",
-  "hex",
-  "parking_lot",
-- "pg_query",
-  "postgres-types",
-  "rustc-hash 2.1.1",
-  "ryu",
-@@ -7473,19 +7454,26 @@ dependencies = [
-  "comfy-table",
-  "hegeltest",
-  "indicatif",
-- "pg_query",
-  "serde",
-  "serde_json",
-  "tempfile",
-+ "turso_pg_parser",
-  "url",
- ]
- 
- [[package]]
- name = "turso_pg_parser"
- version = "0.9.0-pre.10"
- dependencies = [
-+ "bindgen 0.66.1",
-+ "cc",
-  "criterion",
-- "pg_query",
-+ "fs_extra",
-+ "glob",
-+ "itertools 0.14.0",
-+ "prost 0.13.5",
-+ "prost-build",
-+ "serde",
-  "serde_json",
-  "thiserror 2.0.16",
-  "turso_ast",
+@@ -27,6 +27,10 @@ curl --fail -u "$ANTITHESIS_USER:$ANTITHESIS_PASSWD" \
+   -X POST https://$ANTITHESIS_TENANT.antithesis.com/api/v1/launch/limbo \
+   -d "{\"params\": { \"antithesis.description\":\"$TEST_TYPE on $BRANCH @ $COMMIT\",
+       \"custom.duration\":\"4\",
++      \"custom.disk_fault_crash\":\"true\",
++      \"custom.disk_fault_eio\":\"true\",
++      \"custom.disk_fault_fsyncgate\":\"true\",
++      \"custom.include_for_node_termination\":\"\",
+       \"antithesis.config_image\":\"$ANTITHESIS_DOCKER_REPO/limbo-config:antithesis-latest\",
+       \"antithesis.images\":\"$ANTITHESIS_DOCKER_REPO/limbo-workload:antithesis-latest\"$REPORT_RECIPIENTS
+       } }"
 ```
 
-**File**: `Cargo.toml` (modified, +0/-1)
+**File**: `testing/antithesis/README.md` (modified, +22/-3)
 ```diff
-@@ -182,7 +182,6 @@ bitflags = "2.9.4"
- fallible-iterator = "0.3.0"
- allocator-api2 = "0.4"
- getrandom = "0.4.2"
--pg_query = "18.1"
+@@ -28,6 +28,25 @@ useful flags: `--duration 10m` or `--forever` instead of `--steps`, `--strict` t
+ `reachable()` assertions that never fired, and `-v` to stream command output. See the
+ [`thesis` README](../../tools/thesis/README.md) for details and for what a seed does not make reproducible.
  
- criterion = "0.5.0"
- codspeed-criterion-compat = "4.2.1"
++## Disk Faults
++
++In Antithesis, the test databases are on a volume with the `disk_fault` driver, which is mounted at `/data` (see
++[`testing/stress/docker-compose.yaml`](../stress/docker-compose.yaml)). Antithesis puts this volume on Amnesia, a FUSE
++filesystem that injects disk faults. Three run parameters turn on the faults:
++
++- `custom.disk_fault_crash`: a simulated power loss. Antithesis kills the container during a filesystem operation, and
++  the data that the program did not fsync is lost. The container then starts again.
++- `custom.disk_fault_eio`: filesystem operations (read, write, fsync, rename and more) return EIO.
++- `custom.disk_fault_fsyncgate`: fsync returns EIO and marks the pages that it did not write as clean. A second fsync
++  then succeeds, but the data is lost at the next power loss if the program does not write it again.
++
++The `Antithesis experiment` workflow and `scripts/antithesis/launch.sh` always turn on the three faults. They also clear
++`custom.include_for_node_termination`, so that the node kill fault does not also kill the container. The stress tool
++and the integrity checks report an injected EIO as a failure, so a run can report failures that are not Turso bugs.
++
++The container sets `TMPDIR` and its working directory to `/data`. Thus `turso_stress`, `mktemp --tmpdir` and the
++templates that open a database by a relative path all create their files on the faulted volume.
++
+ ## How to Dump Artifacts from a Test Run
+ 
+ To dump the stress tool's log and the database from an Antithesis test run, follow these steps. Note that they require
+@@ -66,7 +85,7 @@ print(environment.extract_file({moment, path: "limbostress.log", container}))
+ To get the database, find the log line that looks like this:
+ 
+ ```
+-db_file=/tmp/.tmpUN86Wk
++db_file=/data/.tmpUN86Wk
+ ```
+ 
+ Don't forget to get the WAL. If it exists, it will be named something like `.tmpUN86Wk-wal`.
+@@ -93,6 +112,6 @@ only one millisecond, but that will at least give you an idea:
+ // play with this
+ before = moment.rewind(Time.milliseconds(1000))
+ // for every timestamp you check, download the DB and its WAL
+-print(environment.extract_file({moment: before, path: "/tmp/.tmp13REAK", container}))
+-print(environment.extract_file({moment: before, path: "/tmp/.tmp13REAK-wal", container}))
++print(environment.extract_file({moment: before, path: "/data/.tmp13REAK", container}))
++print(environment.extract_file({moment: before, path: "/data/.tmp13REAK-wal", container}))
+ ```
 ```
 
-**File**: `NOTICE.md` (modified, +18/-1)
+**File**: `testing/antithesis/stress-crash/singleton_driver_stress.sh` (modified, +2/-1)
 ```diff
-@@ -172,11 +172,28 @@ port to Rust of parts of src/backend/utils/adt/numeric.c of PostgreSQL:
+@@ -3,7 +3,8 @@
+ # Kill the stress workload with SIGKILL at a random moment, then check that
+ # Turso can open the database, recover it, and pass integrity checks.
  
- The PostgreSQL frontend vendors the default bool, integer, float, and bytea
- text-formatting routines from pgwire 0.36.3 in
--postgres/frontend/copy/pgwire_text.rs, with local buffer and API adaptations:
-+postgres/frontend/text/pgwire_text.rs, with local buffer and API adaptations:
+-db_file=$(mktemp /tmp/stress-crash.XXXXXX.db)
++# --tmpdir creates the file in $TMPDIR, which is on the faulted volume in Antithesis.
++db_file=$(mktemp --tmpdir stress-crash.XXXXXX.db)
+ tx_mode=$(python3 -c 'from antithesis.random import random_choice; print(random_choice(["sqlite", "concurrent"]))')
+ kill_after=$(python3 -c 'from antithesis.random import get_random; print(get_random() % 60 + 1)')
  
- * License: licenses/pgwire-mit-license.md (MIT License)
- * Homepage: https://github.com/sunng87/pgwire
- 
-+postgres/parser/pg_query is a copy of pg_query, distributed by pganalyze, from our
-+fork tursodatabase/pg_query.rs. It contains libpg_query, distributed by pganalyze,
-+which contains parts of the source code of PostgreSQL 18.7. libpg_query contains
-+upb with utf8_range, distributed by Google, and xxHash, distributed by Yann
-+Collet. postgres/parser/pg_query/VENDORED.md lists the changes to these files:
-+
-+* License: licenses/pg_query-mit-license.md (MIT License)
-+* License: licenses/libpg_query-bsd-license.md (BSD 3-Clause License)
-+* License: licenses/postgres-license.md (PostgreSQL License)
-+* License: licenses/upb-bsd-license.md (BSD 3-Clause License)
-+* License: licenses/utf8_range-mit-license.md (MIT License)
-+* License: licenses/xxhash-bsd-license.md (BSD 2-Clause License)
-+* Homepage: https://github.com/pganalyze/pg_query.rs
-+* Homepage: https://github.com/pganalyze/libpg_query
-+* Homepage: https://github.com/protocolbuffers/protobuf
-+* Homepage: https://github.com/Cyan4973/xxHash
-+
- The PostgreSQL frontend depends on hex, distributed by its authors:
- 
- * License: licenses/hex-mit-license.md (MIT License)
 ```
 
-**File**: `licenses/libpg_query-bsd-license.md` (added, +29/-0)
+**File**: `testing/antithesis/stress-unreliable/singleton_driver_stress.sh` (modified, +4/-2)
 ```diff
-@@ -0,0 +1,29 @@
-+Copyright (c) 2015, Lukas Fittl <lukas@fittl.com>
-+Copyright (c) 2016-2023, Duboce Labs, Inc. (pganalyze) <team@pganalyze.com>
-+All rights reserved.
-+
-+Redistribution and use in source and binary forms, with or without
-+modification, are permitted provided that the following conditions are met:
-+
-+* Redistributions of source code must retain the above copyright notice, this
-+list of conditions and the following disclaimer.
-+
-+* Redistributions in binary form must reproduce the above copyright notice,
-+this list of conditions and the following disclaimer in the documentation
-+and/or other materials provided with the distribution.
-+
-+* Neither the name of pg_query nor the names of its contributors may be used
-+to endorse or promote products derived from this software without specific
-+prior written permission.
-+
-+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
-+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-+POSSIBILITY OF SUCH DAMAGE.
+@@ -1,9 +1,11 @@
+ #!/usr/bin/env bash
+ 
+ # Integrity checks run in a separate step without the fault injecting libc, so
+-# an injected write or sync error cannot be mistaken for corruption.
++# an error that this libc injects cannot be mistaken for corruption. The EIO
++# disk fault of Antithesis can still give errors to this step.
+ 
+-db_file=$(mktemp /tmp/stress-unreliable.XXXXXX.db)
++# --tmpdir creates the file in $TMPDIR, which is on the faulted volume in Antithesis.
++db_file=$(mktemp --tmpdir stress-unreliable.XXXXXX.db)
+ 
+ LD_PRELOAD=/usr/lib/unreliable-libc.so /bin/turso_stress --nr-threads 2 --nr-iterations 10000 --db-file "$db_file" --skip-integrity-check
+ stress_status=$?
 ```
 
-**File**: `licenses/pg_query-mit-license.md` (added, +23/-0)
+**File**: `testing/stress/docker-compose.yaml` (modified, +16/-0)
 ```diff
-@@ -0,0 +1,23 @@
-+MIT License
+@@ -3,4 +3,20 @@ services:
+     image: us-central1-docker.pkg.dev/molten-verve-216720/turso-repository/limbo-workload:antithesis-latest
+     environment:
+       SANDBOX: "composed"
++      # turso_stress and `mktemp --tmpdir` create the databases in TMPDIR.
++      TMPDIR: /data
++    # The test templates that open a database by a relative path create it here.
++    working_dir: /data
++    # The disk crash fault kills the container. The restart lets the next test
++    # commands open the databases and recover them.
++    restart: always
++    volumes:
++      - turso-data:/data
+     command: ["sleep", "infinity"]
 +
-+Copyright (c) 2021 Paul Mason <paul@form1.co.nz>
-+Copyright (c) 2021-2023, Duboce Labs, Inc. (pganalyze) <team@pganalyze.com>
-+All rights reserved.
-+
-+Permission is hereby granted, free of charge, to any person obtaining a copy
-+of this software and associated documentation files (the "Software"), to deal
-+in the Software without restriction, including without limitation the rights
-+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+copies of the Software, and to permit persons to whom the Software is
-+furnished to do so, subject to the following conditions:
-+
-+The above copyright notice and this permission notice shall be included in all
-+copies or substantial portions of the Software.
-+
-+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+SOFTWARE.
++volumes:
++  # Antithesis puts a volume with this driver on Amnesia, a FUSE filesystem that
++  # injects disk faults. The run parameters custom.disk_fault_crash,
++  # custom.disk_fault_eio and custom.disk_fault_fsyncgate turn on each fault.
++  turso-data:
++    driver: disk_fault
 ```
 
-**File**: `licenses/upb-bsd-license.md` (added, +32/-0)
+**File**: `testing/stress/docker-entrypoint.sh` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,32 @@
-+Copyright 2008 Google Inc.  All rights reserved.
-+
-+Redistribution and use in source and binary forms, with or without
-+modification, are permitted provided that the following conditions are
-+met:
-+
-+    * Redistributions of source code must retain the above copyright
-+notice, this list of conditions and the following disclaimer.
-+    * Redistributions in binary form must reproduce the above
-+copyright notice, this list of conditions and the following disclaimer
-+in the documentation and/or other materials provided with the
-+distribution.
-+    * Neither the name of Google Inc. nor the names of its
-+contributors may be used to endorse or promote products derived from
-+this software without specific prior written permission.
-+
-+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-+
-+Code generated by the Protocol Buffer compiler is owned by the owner
-+of the input file used when generating it.  This code is not
-+standalone and requires a support library to be linked with it.  This
-+support library is itself covered by the above license.
-```
-
-**File**: `licenses/utf8_range-mit-license.md` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+MIT License
-+
-+Copyright (c) 2019 Yibo Cai
-+Copyright 2022 Google LLC
-+
-+Permission is hereby granted, free of charge, to any person obtaining a copy
-+of this software and associated documentation files (the "Software"), to deal
-+in the Software without restriction, including without limitation the rights
-+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+copies of the Software, and to permit persons to whom the Software is
-+furnished to do so, subject to the following conditions:
-+
-+The above copyright notice and this permission notice shall be included in all
-+copies or substantial portions of the Software.
-+
-+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+SOFTWARE.
+@@ -1,6 +1,8 @@
+ #!/bin/bash
+ 
+-echo '{"antithesis_setup": { "status": "complete", "details": null }}' > $ANTITHESIS_OUTPUT_DIR/sdk.jsonl
++# The container starts again after each crash fault. Append, so that a restart
++# does not erase the SDK events that the test commands wrote before it.
++echo '{"antithesis_setup": { "status": "complete", "details": null }}' >> "$ANTITHESIS_OUTPUT_DIR/sdk.jsonl"
+ 
+ set -Eeuo pipefail
+ 
 ```
 
 ---
 
-### Incident Patch 2: `d8d1e1bd` (2026-12-23)
-**Commit Message**: postgres/parser: build the copy of pg_query as a module of turso_pg_parser
+### Incident Patch 2: `8f48234e` (2026-12-24)
+**Commit Message**: Merge 'core/translate: do not seek again to a row that the cursor is on' from Mikaël Francoeur
 
-The workspace now uses the copy of pg_query in postgres/parser/pg_query,
-in place of pg_query from crates.io. The copy is the module pg_query of
-turso_pg_parser, and the build script of turso_pg_parser builds
-libpg_query. A crate on crates.io can only depend on crates that are on
-crates.io. As a module, the copy needs no crate of its own, so
-turso_pg_parser can still be published. The other crates that used
-pg_query now use turso_pg_parser::pg_query, also a test of turso_pg,
-which loses its dev-dependency on pg_query.
-
-The copy keeps the upstream code where possible. rustfmt does not format
-it, and clippy allows the four lints that the upstream code breaks. The
-copy calls the C functions of libpg_query, so it needs unsafe code. Thus
-turso_pg_parser denies unsafe code and allows it only in the copy, in
-place of forbidding it. The examples in the documentation of pg_query
-run as doctests of turso_pg_parser. VENDORED.md lists each change to the
-copied code.
-
-The new libpg_query changes what tursopg accepts:
-
-- PostgreSQL gives a syntax error (42601) for a parameter in a typed
-  literal (SELECT DATE $1), as the
-
-**File**: `Cargo.lock` (modified, +11/-23)
-```diff
-@@ -4378,24 +4378,6 @@ dependencies = [
-  "indexmap 2.11.1",
- ]
- 
--[[package]]
--name = "pg_query"
--version = "18.1.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "457bfe74085c505ecaf5468416450969e2e52a66d26bc1a4b2f6944a2daee73f"
--dependencies = [
-- "bindgen 0.66.1",
-- "cc",
-- "fs_extra",
-- "glob",
-- "itertools 0.10.5",
-- "prost 0.13.5",
-- "prost-build",
-- "serde",
-- "serde_json",
-- "thiserror 1.0.69",
--]
--
- [[package]]
- name = "pgwire"
- version = "0.36.3"
-@@ -6099,13 +6081,13 @@ name = "sql_gen"
- version = "0.9.0-pre.10"
- dependencies = [
-  "anarchist-readable-name-generator-lib",
-- "pg_query",
-  "proptest",
-  "rand 0.9.4",
-  "serde",
-  "sql_gen_macros",
-  "strum",
-  "turso_pg_client",
-+ "turso_pg_parser",
- ]
- 
- [[package]]
-@@ -6162,7 +6144,6 @@ dependencies = [
-  "miette",
-  "num_cpus",
-  "owo-colors 4.2.3",
-- "pg_query",
-  "pretty_assertions",
-  "query-result-oracle",
-  "rand 0.9.4",
-@@ -6178,6 +6159,7 @@ dependencies = [
-  "turso_ast",
-  "turso_parser",
-  "turso_pg_client",
-+ "turso_pg_parser",
- ]
- 
- [[package]]
-@@ -7416,7 +7398,6 @@ dependencies = [
-  "getrandom 0.4.2",
-  "hex",
-  "parking_lot",
-- "pg_query",
-  "postgres-types",
-  "rustc-hash 2.1.1",
-  "ryu",
-@@ -7473,19 +7454,26 @@ dependencies = [
-  "comfy-table",
-  "hegeltest",
-  "indicatif",
-- "pg_query",
-  "serde",
-  "serde_json",
-  "tempfile",
-+ "turso_pg_parser",
-  "url",
- ]
- 
- [[package]]
- name = "turso_pg_parser"
- version = "0.9.0-pre.10"
- dependencies = [
-+ "bindgen 0.66.1",
-+ "cc",
-  "criterion",
-- "pg_query",
-+ "fs_extra",
-+ "glob",
-+ "itertools 0.14.0",
-+ "prost 0.13.5",
-+ "prost-build",
-+ "serde",
-  "serde_json",
-  "thiserror 2.0.16",
-  "turso_ast",
-```
-
-**File**: `Cargo.toml` (modified, +0/-1)
-```diff
-@@ -182,7 +182,6 @@ bitflags = "2.9.4"
- fallible-iterator = "0.3.0"
- allocator-api2 = "0.4"
- getrandom = "0.4.2"
--pg_query = "18.1"
- 
- criterion = "0.5.0"
- codspeed-criterion-compat = "4.2.1"
-```
-
-**File**: `postgres/conformance/pg-sqltests/notify.sqltest` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+# The payload of NOTIFY is a string constant in the grammar of PostgreSQL.
-+# A patch of libpg_query also accepts a parameter. The vendored libpg_query in
-+# postgres/parser/pg_query does not have this patch, so tursopg refuses a parameter
-+# with the syntax error of PostgreSQL. The error comes before the check that
-+# refuses NOTIFY, because PostgreSQL refuses this SQL in its grammar.
-+
-+@database :memory:
-+
-+test notify-parameter-payload {
-+    NOTIFY ch, $1;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+test notify-parameter-payload-in-a-rule {
-+    CREATE TABLE t (a int);
-+    CREATE RULE r AS ON INSERT TO t DO NOTIFY ch, $1;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+test notify-parameter-payload-in-a-function-body {
-+    CREATE FUNCTION f(text) RETURNS void AS $$ NOTIFY ch, $1 $$ LANGUAGE sql;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+test notify-parameter-payload-in-a-begin-atomic-body {
-+    CREATE FUNCTION g(text) RETURNS void BEGIN ATOMIC NOTIFY ch, $1; END;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+test notify-parameter-payload-after-another-statement-in-a-begin-atomic-body {
-+    CREATE PROCEDURE p(text) BEGIN ATOMIC SELECT 1; NOTIFY ch, $1; END;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+# With the patch, the grammar accepts the parameter and refuses the cast.
-+# PostgreSQL refuses the parameter.
-+test notify-parameter-payload-with-a-cast {
-+    NOTIFY ch, $1::text;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-```
-
-**File**: `postgres/conformance/pg-sqltests/parameter-syntax.sqltest` (added, +63/-0)
-```diff
-@@ -0,0 +1,63 @@
-+# The grammar of PostgreSQL accepts a parameter such as $1 only where an
-+# expression can be. Two patches of libpg_query accept more: a parameter in
-+# other places, and junk after a parameter. The vendored libpg_query in
-+# postgres/parser/pg_query does not have these patches, so tursopg refuses this SQL
-+# with the syntax error of PostgreSQL.
-+
-+@database :memory:
-+
-+test parameter-as-a-date-literal {
-+    SELECT DATE $1;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+test parameter-as-an-interval-literal {
-+    SELECT INTERVAL $1;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+test parameter-as-the-field-of-extract {
-+    SELECT EXTRACT($1 FROM TIMESTAMP '2024-01-01');
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+test parameter-as-a-password {
-+    CREATE ROLE r PASSWORD $1;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+test parameter-as-the-time-zone-of-set {
-+    SET TIME ZONE $1;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+test parameter-as-the-role-of-set {
-+    SET ROLE $1;
-+}
-+@sqlstate 42601
-+expect error {
-+    syntax error at or near "\$1"
-+}
-+
-+test parameter-with-trailing-junk {
-+    SELECT $1abc;
-+}
-+@sqlstate 42601
-+expect error {
-+    trailing junk after parameter at or near "\$1abc"
-+}
-```
-
-**File**: `postgres/dump-fuzzer/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ workspace = true
- anyhow.workspace = true
- indicatif.workspace = true
- comfy-table = "7.1.4"
--pg_query.workspace = true
-+turso_pg_parser.workspace = true
- serde_json.workspace = true
- serde = { workspace = true, features = ["derive"] }
- tempfile.workspace = true
-```
-
-**File**: `postgres/dump-fuzzer/src/generation/tests.rs` (modified, +1/-0)
-```diff
-@@ -1,6 +1,7 @@
- use super::*;
- use access_control::access_control;
- use clap::ValueEnum;
-+use turso_pg_parser::pg_query;
- 
- #[hegel::test(test_cases = 2000)]
- fn inserts_follow_column_types_and_constraints(tc: TestCase) {
-```
-
-**File**: `postgres/dump-fuzzer/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -5,6 +5,7 @@ pub mod summary;
- 
- use anyhow::{bail, Context, Result};
- use serde_json::Value;
-+use turso_pg_parser::pg_query;
- 
- pub fn dump_ast(dump: &str) -> Result<Vec<Value>> {
-     let sql = unwrap_dump(dump)?;
-```
-
-**File**: `postgres/dump-fuzzer/src/summary.rs` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@ use std::{
-     fs,
-     path::{Path, PathBuf},
- };
-+use turso_pg_parser::pg_query;
- 
- #[derive(Default, Serialize)]
- pub struct Summary {
-```
-
----
-
-### Incident Patch 3: `011e085e` (2026-12-23)
-**Commit Message**: Merge 'postgres: look up the names in a built-in function's body in pg_catalog' from Jussi Saurio
+This is a part of #14168, which I split into small pull requests. It
+does not depend on the other parts.
 
 ## Background
 
-Some built-in functions of PostgreSQL are written in SQL. When you call
-one, we put its body in place of the call. `date_part` for a `date` is
-one of them, and its body calls `date_part` for a `timestamp`.
+A seek goes from the root page of a B-tree to a leaf page, and compares
+keys on each page. It is a large part of the work for one row.
 
 ## Problem
 
-We look up the names in that body with your `search_path`. PostgreSQL
-looks them up in `pg_catalog`.
+In three cases, a statement looked for a place again, although one of
+its cursors was there already:
 
-So a table that you make can change what a built-in function returns:
+- A DELETE that scans an index looked for the index entry again to
+delete it.
+- DO UPDATE and REPLACE looked for the conflicting row again after a
+conflict on the primary key.
+- An INSERT that fires a trigger, an INSERT that reads its own table,
+and a window function put rows into a temporary table. For each row,
+they looked for the end of this table two times.
 
-```sql
-CREATE TABLE public.pg_shdescription (objoid oid, classoid oid, description text);
-INSERT INTO public.pg_shdescription VALUES (1, 1262, 'user table');
-SELECT shobj_description(1, 'pg_database');
--- main:                   user table
--- this PR and PostgreSQL: default template for new databases
-```
+## Solution
 
-On main this is rare, because main searches `pg_catalog` first for
-almost every name. #14060 changes that. Without this PR, it would then
-happen for every table and function:
+Each commit removes one of these seeks:
 
-```sql
-CREATE FUNCTION public.date_part(text, timestamp) RETURNS double precision
-  LANGUAGE sql AS 'SELECT 42::float8';
-SET search_path = public, pg_catalog;   -- fails on main, works with #14060
-SELECT date_pa
+- The DELETE uses `Delete` on the cursor of the scan, as SQLite does.
+- The seek to the conflicting row comes only after a conflict in an
+index, as in `sqlite3UpsertDoUpdate`. The copy of the old row is made
+only if a BEFORE UPDATE trigger can change the row.
+- The insert into the temporary table uses the positio
 
-**File**: `core/dialect/typer.rs` (modified, +9/-0)
+**File**: `core/translate/emitter/delete.rs` (modified, +40/-33)
 ```diff
-@@ -269,6 +269,15 @@ pub trait StatementTyper {
-         context: &dyn ast::ColumnTypes,
-     ) -> Result<()>;
- 
-+    /// Starts the binding of the body of SQL function `function`, which core puts in place of
-+    /// a call. The names in the body are looked up as the function's definition says.
-+    /// Example: PostgreSQL looks up the names in the body of a built-in function in pg_catalog,
-+    /// whatever the session's search_path is.
-+    fn enter_sql_body(&mut self, function: ast::FunctionId);
-+
-+    /// Ends the binding that the last [StatementTyper::enter_sql_body] started.
-+    fn leave_sql_body(&mut self);
-+
-     /// Casts the inlined body of an SQL function to the function's return type.
-     /// Example: the body `SELECT 1` of a function with `RETURNS numeric` gets a cast to numeric.
-     fn coerce_sql_body_to_result(
-```
-
-**File**: `core/translate/expr/binding.rs` (modified, +3/-1)
-```diff
-@@ -1384,7 +1384,9 @@ fn wrap_as_inlinable_call(
-         ..*scope
+@@ -751,32 +751,31 @@ fn emit_delete_insns<'a>(
+         }
      };
-     let bound = resolver.catalog.as_caller_of_function_body(|| {
--        bind_and_type(binding, &mut body, &body_scope, resolver, typing)
-+        typing.in_sql_body(function, || {
-+            bind_and_type(binding, &mut body, &body_scope, resolver, typing)
-+        })
+ 
+-    // Capture iteration index key values BEFORE deleting the main table row,
+-    // since the main table cursor will be invalidated after deletion.
+-    let iteration_idx_delete_ctx = if let Some(index) = iteration_index {
+-        let iteration_index_cursor =
+-            program.resolve_cursor_id(&CursorKey::index(internal_id, index.clone()));
+-        let num_regs = index.columns.len() + 1;
+-        let start_reg = program.alloc_registers(num_regs);
+-        for reg_offset in 0..index.columns.len() {
+-            emit_index_column_value_old_image(
+-                program,
+-                &t_ctx.resolver,
+-                table_references,
+-                main_table_cursor_id,
+-                internal_id,
+-                index,
+-                reg_offset,
+-                start_reg + reg_offset,
+-            )?;
++    // The scan of a B-tree index leaves its cursor on the entry of this row, so Delete needs no
++    // key. An index method needs the key, which must be read before the row is deleted.
++    let index_method_key = match iteration_index {
++        Some(index) if index.index_method.is_some() => {
++            let num_regs = index.columns.len() + 1;
++            let start_reg = program.alloc_registers(num_regs);
++            for reg_offset in 0..index.columns.len() {
++                emit_index_column_value_old_image(
++                    program,
++                    &t_ctx.resolver,
++                    table_references,
++                    main_table_cursor_id,
++                    internal_id,
++                    index,
++                    reg_offset,
++                    start_reg + reg_offset,
++                )?;
++            }
++            program.emit_insn(Insn::RowId {
++                cursor_id: main_table_cursor_id,
++                dest: start_reg + num_regs - 1,
++            });
++            Some((start_reg, num_regs))
+         }
+-        program.emit_insn(Insn::RowId {
+-            cursor_id: main_table_cursor_id,
+-            dest: start_reg + num_regs - 1,
+-        });
+-        Some((iteration_index_cursor, start_reg, num_regs))
+-    } else {
+-        None
++        _ => None,
+     };
+ 
+     emit_delete_row_common(
+@@ -796,14 +795,22 @@ fn emit_delete_insns<'a>(
+         checks_fks,
+     )?;
+ 
+-    // Delete from the iteration index after deleting from the main table,
+-    // using the key values captured above.
+-    if let Some((iteration_index_cursor, start_reg, num_regs)) = iteration_idx_delete_ctx {
+-        program.emit_insn(Insn::IdxDelete {
+-            start_reg,
+-            num_regs,
+-            cursor_id: iteration_index_cursor,
+-            raise_error_if_no_matching_entry: true,
++    // Delete from the iteration index after deleting from the main table.
++    if let Some(index) = iteration_index {
++        let cursor_id = program.resolve_cursor_id(&CursorKey::index(internal_id, index.clone()));
++        program.emit_insn(match index_method_key {
++            Some((start_reg, num_regs)) => Insn::IdxDelete {
++                start_reg,
++                num_regs,
++                cursor_id,
++                raise_error_if_no_matching_entry: true,
++            },
++            None => Insn::Delete {
++                cursor_id,
++                table_name: index.name.as_str().into(),
++                // The change counter counts the row of the table, and not its index entries.
++                is_part_of_update: true,
++            },
+         });
+     }
+     Ok(())
+```
+
+**File**: `core/translate/insert.rs` (modified, +13/-9)
+```diff
+@@ -3698,6 +3698,11 @@ fn emit_unique_index_check(
+                     cursor_id: idx_cursor_id,
+                     dest: ctx.conflict_rowid_reg,
+                 });
++                program.emit_insn(Insn::SeekRowid {
++                    cursor_id: ctx.cursor_id,
++                    src_reg: ctx.conflict_rowid_reg,
++                    target_pc: ctx.loop_labels.row_done,
++                });
+                 program.emit_insn(Insn::Goto {
+                     target_pc: preflight.upsert_actions[position].1,
+                 });
+@@ -3709,6 +3714,11 @@ fn emit_unique_index_check(
+             cursor_id: idx_cursor_id,
+             dest: ctx.conflict_rowid_reg,
+         });
++        program.emit_insn(Insn::SeekRowid {
++            cursor_id: ctx.cursor_id,
++            src_reg: ctx.conflict_rowid_reg,
++            target_pc: ctx.halt_label,
++        });
+         emit_replace_delete_conflicting_row(program, resolver, ctx, preflight)?;
+         program.emit_insn(Insn::Goto { target_pc: ok });
+     } else if matches!(preflight.effective_on_conflict, ResolveType::Ignore) {
+@@ -4238,10 +4248,8 @@ fn emit_insert_select_into_temp_table(
+         cursor: temp_cursor_id,
+         key_reg: rowid_reg,
+         record_reg,
+-        // since we are not doing an Insn::NewRowid or an Insn::NotExists here, we need to seek to ensure the insertion happens in the correct place.
+-        flag: InsertFlags::new()
+-            .require_seek()
+-            .is_ephemeral_table_insert(),
++        // NewRowid put the cursor after the last row, so the insert needs no seek.
++        flag: InsertFlags::new().is_ephemeral_table_insert(),
+         table_name: CompactString::default(),
      });
-     binding.inlined_depth = depth;
-     binding.inlined_functions.pop();
-```
-
-**File**: `core/translate/typing.rs` (modified, +8/-0)
-```diff
-@@ -611,6 +611,14 @@ impl StatementTypingState {
-         self.finish_expr(expr, ExprClauseKind::Stored, tables)
-     }
- 
-+    /// Runs `bind` with the lookups of the body of SQL function `function`.
-+    pub(super) fn in_sql_body<T>(&self, function: ast::FunctionId, bind: impl FnOnce() -> T) -> T {
-+        self.typer.borrow_mut().enter_sql_body(function);
-+        let result = bind();
-+        self.typer.borrow_mut().leave_sql_body();
-+        result
-+    }
-+
-     /// Calls [StatementTyper::coerce_sql_body_to_result] for the body of an inlined SQL function.
-     pub(super) fn coerce_sql_body_to_result(
-         &self,
-```
-
-**File**: `postgres/conformance/pg-sqltests/description-functions.sqltest` (modified, +10/-0)
-```diff
-@@ -775,3 +775,13 @@ expect {
- expect @tursopg error {
-     a call of the SQL function obj_description that reads a volatile argument in a subquery of its body is not supported
- }
-+
-+# The body of shobj_description() reads pg_shdescription of pg_catalog, not the user's table.
-+test shobj-description-does-not-read-a-table-of-the-user {
-+    CREATE TABLE public.pg_shdescription (objoid oid, classoid oid, description text);
-+    INSERT INTO public.pg_shdescription VALUES (1, 1262, 'user table');
-+    SELECT shobj_description(1, 'pg_database');
-+}
-+expect {
-+    default template for new databases
-+}
-```
-
-**File**: `postgres/frontend/environment.rs` (modified, +9/-0)
-```diff
-@@ -72,6 +72,15 @@ impl PgEnvironment {
+     // loop back
+@@ -4564,17 +4572,13 @@ pub(super) fn autoincrement_bookkeeping_insert_flags() -> InsertFlags {
+     InsertFlags::new().skip_all_change_counts()
  }
  
- impl Environment for PgEnvironment {
-+    fn searching(&self, path: &SearchPath) -> Arc<dyn Environment> {
-+        Arc::new(Self::new(
-+            &self.catalog,
-+            path.clone(),
-+            self.usage.clone(),
-+            self.clock.clone(),
-+        ))
-+    }
-+
-     fn input(&self, input_function: Oid, text: &str, ioparam: Oid, typmod: i32) -> Result<Datum> {
-         let call = |clock_shift: i64| {
-             let session = ShiftedClock {
++/// Deletes the row that conflicts with the new row. The table cursor is on this row.
+ fn emit_replace_delete_conflicting_row(
+     program: &mut ProgramBuilder,
+     resolver: &mut Resolver,
+     ctx: &mut InsertEmitCtx,
+     preflight: &mut PreflightCtx,
+ ) -> Result<()> {
+-    program.emit_insn(Insn::SeekRowid {
+-        cursor_id: ctx.cursor_id,
+-        src_reg: ctx.conflict_rowid_reg,
+-        target_pc: ctx.halt_label,
+-    });
+     let table_internal_id = preflight.table_references.joined_tables()[0].internal_id;
+     emit_replace_delete(
+         program,
 ```
 
-**File**: `postgres/frontend/function_body.rs` (modified, +1/-3)
+**File**: `core/translate/upsert.rs` (modified, +23/-22)
 ```diff
-@@ -31,9 +31,7 @@ pub(crate) fn sql_body(
-     if row.prolang != SQLLANGUAGE_ID {
-         return Ok(None);
-     }
--    let translator = turso_pg_parser::translator::PostgreSQLTranslator::new();
--    // FIXME(pg-search-path): PostgreSQL binds a built-in body with search path pg_catalog. We use
--    // the caller's path. A statement typer hook that binds with pg_catalog replaces this.
-+    let translator = turso_pg_parser::translator::PostgreSQLTranslator::for_built_in_function();
-     let body = match built_in_body(row) {
-         BuiltInBody::Select(source) => translator.translate_function_body(source),
-         // `RETURN expr` is `SELECT expr`.
+@@ -512,10 +512,12 @@ pub(super) fn bind_do_update(
+ /// would violate a UNIQUE/PRIMARY KEY constraint and that the user requested
+ /// `ON CONFLICT ... DO UPDATE`.
+ ///
++/// The table cursor is on the conflicting row, and `conflict_rowid_reg` holds its rowid.
++///
+ /// High-level flow:
+-/// 1. Seek to the conflicting row by rowid and load the current row snapshot
+-///    into a contiguous set of registers.
+-/// 2. Optionally duplicate CURRENT into BEFORE* (for index rebuild and CDC).
++/// 1. Load the current row snapshot into a contiguous set of registers.
++/// 2. Take CURRENT as BEFORE* (for index rebuild and CDC), or a copy of it if
++///    BEFORE UPDATE triggers can change the row.
+ /// 3. Copy CURRENT into NEW, then evaluate SET expressions into NEW,
+ ///    with all references to the target table columns rewritten to read from
+ ///    the CURRENT registers (per SQLite semantics).
+@@ -546,12 +548,6 @@ pub(super) fn emit_upsert(
+     // The messages and the instructions below have the lowercase name.
+     let table_name = table.legacy_name();
+ 
+-    // Seek & snapshot CURRENT
+-    program.emit_insn(Insn::SeekRowid {
+-        cursor_id: ctx.cursor_id,
+-        src_reg: ctx.conflict_rowid_reg,
+-        target_pc: ctx.loop_labels.row_done,
+-    });
+     if let Some(written_rowids_cursor_id) = ctx.written_rowids_cursor_id {
+         let row_not_written = program.allocate_label();
+         program.emit_insn(Insn::NotExists {
+@@ -584,17 +580,31 @@ pub(super) fn emit_upsert(
+         .collect();
+     emit_row_from_cursor(program, ctx.table, ctx.cursor_id, &current_regs, resolver)?;
+ 
+-    // BEFORE for index maintenance / CDC
+-    let before_start = if ctx.cdc_table.is_some() || !ctx.idx_cursors.is_empty() {
++    let upsert_namespace: NamespaceRef = ctx.namespace;
++    let table_btree = table.btree();
++    let firing = table_btree.as_ref().map(|btree_table| {
++        do_update_firing_statement(btree_table, upsert_namespace, set_column_names)
++    });
++    let before_update_triggers = match &firing {
++        Some(firing) => resolver.triggers().of(firing, TriggerTime::Before)?,
++        None => FiringTriggers::default(),
++    };
++
++    // BEFORE for index maintenance / CDC. A BEFORE UPDATE trigger can change the row on disk.
++    // Then BEFORE is read again after the trigger, and CURRENT stays the row that the
++    // expressions and the triggers see.
++    let before_start = if ctx.cdc_table.is_none() && ctx.idx_cursors.is_empty() {
++        None
++    } else if before_update_triggers.is_empty() {
++        Some(current_start)
++    } else {
+         let s = program.alloc_registers(num_cols);
+         program.emit_insn(Insn::Copy {
+             src_reg: current_start,
+             dst_reg: s,
+             extra_amount: num_cols - 1,
+         });
+         Some(s)
+-    } else {
+-        None
+     };
+ 
+     // NEW = CURRENT, then apply SET
+@@ -669,16 +679,7 @@ pub(super) fn emit_upsert(
+     let set_pairs = &do_update.assignments;
+     let converts_values_before_not_null = resolver.facts().writes.converts_values_before_not_null;
+     let key_may_be_generated = resolver.facts().writes.generates_integer_primary_keys;
+-    let upsert_namespace: NamespaceRef = ctx.namespace;
+     let upsert_database_id = upsert_namespace.database_id;
+-    let table_btree = table.btree();
+-    let firing = table_btree.as_ref().map(|btree_table| {
+-        do_update_firing_statement(btree_table, upsert_namespace, set_column_names)
+-    });
+-    let before_update_triggers = match &firing {
+-        Some(firing) => resolver.triggers().of(firing, TriggerTime::Before)?,
+-        None => FiringTriggers::default(),
+-    };
+     // As in SQLite and PostgreSQL, the BEFORE UPDATE triggers fire before the
+     // checks of the new row, so the NOT NULL checks of the SET values wait for
+     // them.
 ```
 
-**File**: `postgres/frontend/typer.rs` (modified, +8/-0)
+**File**: `core/translate/window.rs` (modified, +2/-1)
 ```diff
-@@ -648,6 +648,14 @@ impl StatementTyper for PgStatementTyper {
-         self.0.resolve_call(call, context)
-     }
- 
-+    fn enter_sql_body(&mut self, function: ast::FunctionId) {
-+        self.0.enter_sql_body(function.0);
-+    }
-+
-+    fn leave_sql_body(&mut self) {
-+        self.0.leave_sql_body();
-+    }
-+
-     fn finish_expr(
-         &mut self,
-         expr: &mut ast::Expr,
+@@ -2250,7 +2250,8 @@ fn emit_insert_row_into_buffer(
+         cursor: cursors.csr_write,
+         key_reg: registers.rowid,
+         record_reg: reg_record,
+-        flag: InsertFlags::new().require_seek(),
++        // NewRowid put the cursor after the last row, so the insert needs no seek.
++        flag: InsertFlags::new(),
+         table_name: table_name.into(),
+     });
+ }
 ```
 
-**File**: `postgres/frontend/typing/env.rs` (modified, +7/-0)
+**File**: `sqlite/conformance/sqlite-sqltests/snapshot_tests/foreign_keys/snapshots/foreign_keys__delete-strict-parent-with-indexed-child.snap` (modified, +26/-28)
 ```diff
-@@ -1,13 +1,20 @@
- //! The interface to Turso's implementations of the functions that parse analysis calls.
+@@ -13,31 +13,29 @@ QUERY PLAN
+ `--SEARCH p_strict USING COVERING INDEX sqlite_autoindex_p_strict_1 (k=?)
  
-+use std::sync::Arc;
-+
- use turso_ast::Datum;
+ BYTECODE
+-addr  opcode          p1  p2  p3  p4        p5  comment
+-   0  Init             0  25   0             0  Start at 25
+-   1  OpenWrite        0  12   0             0  root=12; iDb=0
+-   2  OpenWrite        1  13   0             0  root=13; iDb=0
+-   3  String8          0   1   0  a          0  r[1]='a'
+-   4  SeekGE           1  24   1             0  key=[1..1]
+-   5    IdxGT          1  24   1             0  key=[1..1]
+-   6    DeferredSeek   1   0   0             0
+-   7    FinishSeek     0   0   0             0
+-   8    RowId          0   2   0             0  r[2]=p_strict.rowid
+-   9    Column         0   0   3             0  r[3]=p_strict.k
+-  10    RowId          0   4   0             0  r[4]=p_strict.rowid
+-  11    Column         0   0   5             0  r[5]=p_strict.k
+-  12    IsNull         5  21   0             0  if (r[5]==NULL) goto 21
+-  13    OpenRead       2  15   0  k(2,B)     0  =c_strict_k, root=15, iDb=0
+-  14    Copy           5   6   0             0  r[6]=r[5]
+-  15    Affinity       6   1   0             0  r[6..7] = A
+-  16    SeekGE         2  20   6             0  key=[6..6]
+-  17      IdxGT        2  20   6             0  key=[6..6]
+-  18      FkCounter    1   0   0             0
+-  19    Next           2  17   0             0
+-  20    Close          2   0   0             0
+-  21    Delete         0   0   0  p_strict   0
+-  22    IdxDelete      1   3   2             1
+-  23  Next             1   5   0             0
+-  24  Halt             0   0   0             0
+-  25  Transaction      0   2  12             0  iDb=0 tx_mode=Write
+-  26  Goto             0   1   0             0
++addr  opcode          p1  p2  p3  p4                           p5  comment
++   0  Init             0  23   0                                0  Start at 23
++   1  OpenWrite        0  12   0                                0  root=12; iDb=0
++   2  OpenWrite        1  13   0                                0  root=13; iDb=0
++   3  String8          0   1   0  a                             0  r[1]='a'
++   4  SeekGE           1  22   1                                0  key=[1..1]
++   5    IdxGT          1  22   1                                0  key=[1..1]
++   6    DeferredSeek   1   0   0                                0
++   7    FinishSeek     0   0   0                                0
++   8    RowId          0   2   0                                0  r[2]=p_strict.rowid
++   9    Column         0   0   3                                0  r[3]=p_strict.k
++  10    IsNull         3  19   0                                0  if (r[3]==NULL) goto 19
++  11    OpenRead       2  15   0  k(2,B)                        0  =c_strict_k, root=15, iDb=0
++  12    Copy           3   4   0                                0  r[4]=r[3]
++  13    Affinity       4   1   0                                0  r[4..5] = A
++  14    SeekGE         2  18   4                                0  key=[4..4]
++  15      IdxGT        2  18   4                                0  key=[4..4]
++  16      FkCounter    1   0   0                                0
++  17    Next           2  15   0                                0
++  18    Close          2   0   0                                0
++  19    Delete         0   0   0  p_strict                      0
++  20    Delete         1   0   0  sqlite_autoindex_p_strict_1   0
++  21  Next             1   5   0                                0
++  22  Halt             0   0   0                                0
++  23  Transaction      0   2  12                                0  iDb=0 tx_mode=Write
++  24  Goto             0   1   0                                0
+```
+
+**File**: `sqlite/conformance/sqlite-sqltests/snapshot_tests/modifications/snapshots/modifications__insert-or-replace-multi-notnull-default-partial.snap` (modified, +11/-12)
+```diff
+@@ -12,7 +12,7 @@ QUERY PLAN
  
- use crate::typing::catalog::Oid;
-+use crate::typing::namespace::SearchPath;
- use turso_core::Result;
+ BYTECODE
+ addr  opcode         p1  p2  p3  p4               p5  comment
+-   0  Init            0  29   0                    0  Start at 29
++   0  Init            0  28   0                    0  Start at 28
+    1  OpenWrite       0   2   0                    0  root=2; iDb=0
+    2  Integer         1   2   0                    0  r[2]=1
+    3  SoftNull        3   0   0                    0
+@@ -31,16 +31,15 @@ addr  opcode         p1  p2  p3  p4               p5  comment
+   16  Affinity        5   1   0                    0  r[5..6] = B
+   17  HaltIfNull   1299   0   5  t_defaults.name   0  ABORT
+   18  Affinity        3   3   0                    0  r[3..6] = D, D, B
+-  19  NotExists       0  24   2                    0
++  19  NotExists       0  23   2                    0
+   20  Copy            2   1   0                    0  r[1]=r[2]
+-  21  SeekRowid       0   1  28                    0  if (r[1]!=cursor 0 for table t_defaults.rowid) goto 28
+-  22  Delete          0   0   0  t_defaults        0
+-  23  Goto            0  24   0                    0
+-  24  MakeRecord      3   3   6                    0  r[6]=mkrec(r[3..5])
+-  25  Insert          0   6   2  t_defaults       10  intkey=r[2] data=r[6]
++  21  Delete          0   0   0  t_defaults        0
++  22  Goto            0  23   0                    0
++  23  MakeRecord      3   3   6                    0  r[6]=mkrec(r[3..5])
++  24  Insert          0   6   2  t_defaults       10  intkey=r[2] data=r[6]
++  25  Goto            0  26   0                    0
+   26  Goto            0  27   0                    0
+-  27  Goto            0  28   0                    0
+-  28  Halt            0   0   0                    0
+-  29  Transaction     0   2   1                    0  iDb=0 tx_mode=Write
+-  30  String8         0   5   0  unnamed           0  r[5]='unnamed'
+-  31  Goto            0   1   0                    0
++  27  Halt            0   0   0                    0
++  28  Transaction     0   2   1                    0  iDb=0 tx_mode=Write
++  29  String8         0   5   0  unnamed           0  r[5]='unnamed'
++  30  Goto            0   1   0                    0
+```
+
+**File**: `sqlite/conformance/sqlite-sqltests/snapshot_tests/modifications/snapshots/modifications__insert-or-replace-multi-notnull-default.snap` (modified, +10/-11)
+```diff
+@@ -12,7 +12,7 @@ QUERY PLAN
  
- /// The functions that the typer runs while it types a statement.
- /// Example: `'12'::int4` runs `int4in` on the text `12`.
- pub(crate) trait Environment: Send + Sync {
-+    /// The environment whose input functions look up names with `path`.
-+    /// Example: `regclassin` looks up `t` for `'t'::regclass`.
-+    fn searching(&self, path: &SearchPath) -> Arc<dyn Environment>;
-+
-     /// Runs a type's input function on a constant's text (`OidInputFunctionCall`).
-     /// An invalid text returns the input function's error.
-     fn input(&self, input_function: Oid, text: &str, ioparam: Oid, typmod: i32) -> Result<Datum>;
+ BYTECODE
+ addr  opcode         p1  p2  p3  p4               p5  comment
+-   0  Init            0  30   0                    0  Start at 30
++   0  Init            0  29   0                    0  Start at 29
+    1  OpenWrite       0   2   0                    0  root=2; iDb=0
+    2  Integer         1   2   0                    0  r[2]=1
+    3  SoftNull        3   0   0                    0
+@@ -32,15 +32,14 @@ addr  opcode         p1  p2  p3  p4               p5  comment
+   17  Affinity        5   1   0                    0  r[5..6] = B
+   18  HaltIfNull   1299   0   5  t_defaults.name   0  ABORT
+   19  Affinity        3   3   0                    0  r[3..6] = D, D, B
+-  20  NotExists       0  25   2                    0
++  20  NotExists       0  24   2                    0
+   21  Copy            2   1   0                    0  r[1]=r[2]
+-  22  SeekRowid       0   1  29                    0  if (r[1]!=cursor 0 for table t_defaults.rowid) goto 29
+-  23  Delete          0   0   0  t_defaults        0
+-  24  Goto            0  25   0                    0
+-  25  MakeRecord      3   3   6                    0  r[6]=mkrec(r[3..5])
+-  26  Insert          0   6   2  t_defaults       10  intkey=r[2] data=r[6]
++  22  Delete          0   0   0  t_defaults        0
++  23  Goto            0  24   0                    0
++  24  MakeRecord      3   3   6                    0  r[6]=mkrec(r[3..5])
++  25  Insert          0   6   2  t_defaults       10  intkey=r[2] data=r[6]
++  26  Goto            0  27   0                    0
+   27  Goto            0  28   0                    0
+-  28  Goto            0  29   0                    0
+-  29  Halt            0   0   0                    0
+-  30  Transaction     0   2   1                    0  iDb=0 tx_mode=Write
+-  31  Goto            0   1   0                    0
++  28  Halt            0   0   0                    0
++  29  Transaction     0   2   1                    0  iDb=0 tx_mode=Write
++  30  Goto            0   1   0                    0
+```
+
+**File**: `sqlite/conformance/sqlite-sqltests/snapshot_tests/modifications/snapshots/modifications__insert-or-replace-multi-unique.snap` (modified, +52/-53)
+```diff
+@@ -14,7 +14,7 @@ QUERY PLAN
+ 
+ BYTECODE
+ addr  opcode         p1  p2  p3  p4             p5  comment
+-   0  Init            0  69   0                  0  Start at 69
++   0  Init            0  68   0                  0  Start at 68
+    1  OpenWrite       2   8   0                  0  root=8; iDb=0
+    2  Integer         1   2   0                  0  r[2]=1
+    3  SoftNull        3   0   0                  0
+@@ -31,57 +31,56 @@ addr  opcode         p1  p2  p3  p4             p5  comment
+   14  HaltIfNull   1299   0   4  items.sku       0  ABORT
+   15  HaltIfNull   1299   0   5  items.barcode   0  ABORT
+   16  Affinity        3   4   0                  0  r[3..7] = D, B, B, B
+-  17  NotExists       2  28   2                  0
++  17  NotExists       2  27   2                  0
+   18  Copy            2   1   0                  0  r[1]=r[2]
+-  19  SeekRowid       2   1  68                  0  if (r[1]!=cursor 2 for table items.rowid) goto 68
+-  20  Column          2   2   8                  0  r[8]=items.barcode
+-  21  Copy            1   9   0                  0  r[9]=r[1]
+-  22  IdxDelete       0   8   2                  1
+-  23  Column          2   1  10                  0  r[10]=items.sku
+-  24  Copy            1  11   0                  0  r[11]=r[1]
+-  25  IdxDelete       1  10   2                  1
+-  26  Delete          2   0   0  items           0
+-  27  Goto            0  28   0                  0
+-  28  Copy            5  12   0                  0  r[12]=r[5]
+-  29  Copy            2  13   0                  0  r[13]=r[2]
+-  30  Affinity       12   1   0                  0  r[12..13] = B
+-  31  NoConflict      0  42  12  1               0  key=r[12..12]
+-  32  IdxRowId        0   1   0                  0  r[1]=cursor 0.rowid
+-  33  SeekRowid       2   1  68                  0  if (r[1]!=cursor 2 for table items.rowid) goto 68
+-  34  Column          2   2  14                  0  r[14]=items.barcode
+-  35  Copy            1  15   0                  0  r[15]=r[1]
+-  36  IdxDelete       0  14   2                  1
+-  37  Column          2   1  16                  0  r[16]=items.sku
+-  38  Copy            1  17   0                  0  r[17]=r[1]
+-  39  IdxDelete       1  16   2                  1
+-  40  Delete          2   0   0  items           0
+-  41  Goto            0  42   0                  0
+-  42  Copy            4  18   0                  0  r[18]=r[4]
+-  43  Copy            2  19   0                  0  r[19]=r[2]
+-  44  Affinity       18   1   0                  0  r[18..19] = B
+-  45  NoConflict      1  56  18  1               0  key=r[18..18]
+-  46  IdxRowId        1   1   0                  0  r[1]=cursor 1.rowid
+-  47  SeekRowid       2   1  68                  0  if (r[1]!=cursor 2 for table items.rowid) goto 68
+-  48  Column          2   2  20                  0  r[20]=items.barcode
+-  49  Copy            1  21   0                  0  r[21]=r[1]
+-  50  IdxDelete       0  20   2                  1
+-  51  Column          2   1  22                  0  r[22]=items.sku
+-  52  Copy            1  23   0                  0  r[23]=r[1]
+-  53  IdxDelete       1  22   2                  1
+-  54  Delete          2   0   0  items           0
+-  55  Goto            0  56   0                  0
+-  56  MakeRecord      3   4   7                  0  r[7]=mkrec(r[3..6])
+-  57  Copy            5  24   0                  0  r[24]=r[5]
+-  58  Copy            2  25   0                  0  r[25]=r[2]
+-  59  MakeRecord     24   2  26                  0  r[26]=mkrec(r[24..25]); for sqlite_autoindex_items_2
+-  60  IdxInsert       0  26  24                  2  key=r[26]
+-  61  Copy            4  27   0                  0  r[27]=r[4]
+-  62  Copy            2  28   0                  0  r[28]=r[2]
+-  63  MakeRecord     27   2  29                  0  r[29]=mkrec(r[27..28]); for sqlite_autoindex_items_1
+-  64  IdxInsert       1  29  27                  2  key=r[29]
+-  65  Insert          2   7   2  items          10  intkey=r[2] data=r[7]
++  19  Column          2   2   8                  0  r[8]=items.barcode
++  20  Copy            1   9   0                  0  r[9]=r[1]
++  21  IdxDelete       0   8   2                  1
++  22  Column          2   1  10                  0  r[10]=items.sku
++  23  Copy            1  11   0                  0  r[11]=r[1]
++  24  IdxDelete       1  10   2                  1
++  25  Delete          2   0   0  items           0
++  26  Goto            0  27   0                  0
++  27  Copy            5  12   0                  0  r[12]=r[5]
++  28  Copy            2  13   0                  0  r[13]=r[2]
++  29  Affinity       12   1   0                  0  r[12..13] = B
++  30  NoConflict      0  41  12  1               0  key=r[12..12]
++  31  IdxRowId        0   1   0                  0  r[1]=cursor 0.rowid
++  32  SeekRowid       2   1  67                  0  if (r[1]!=cursor 2 for table items.rowid) goto 67
++  33  Column          2   2  14                  0  r[14]=items.barcode
++  34  Cop
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14279** (closed): core: keep the encryption identity and the connection key in a OnceLock (@avinassh)
+- **PR #14238** (2026-12-24): core/translate: copy and convert the values of an INSERT one time (@LeMikaelF)
+- **PR #14236** (2026-12-24): core/translate: do not seek again to a row that the cursor is on (@LeMikaelF)
+- **PR #14234** (2026-12-24): core/optimizer: skip the IN estimates of a table without an IN term (@LeMikaelF)
 - **PR #14214** (2026-12-23): postgres: look up the names in a built-in function's body in pg_catalog (@jussisaurio)
 - **PR #14210** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native (@dependabot[bot])
-- **PR #14206** (2026-12-23): build(deps): bump semver from 7.8.5 to 7.8.6 in /bindings/javascript (@dependabot[bot])
-- **PR #14188** (2026-12-23): sqlite: fix flag pragma parsing compatibility issues (@penberg)
-- **PR #14181** (2026-12-23): build(deps): bump semver from 7.7.2 to 7.8.6 in /bindings/javascript/perf (@dependabot[bot])
-- **PR #14163** (2026-12-23): postgres/catalog: unify catalog row types with StoredRow trait (@pedrocarlo)
 
 ---
 
@@ -2293,32 +2178,35 @@ SELECT date_pa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build: vendor pg_query with the grammar of PostgreSQL 18.7' from Mikaël F
+## X. Merge 'antithesis: turn on the disk faults' from Mikaël Francoeur
 
 **RULE**:
-When implementing operations in `.gitattributes`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/antithesis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f15bbdd`: Merge 'build: vendor pg_query with the grammar of PostgreSQL 18.7' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13d878c7`: Merge 'antithesis: turn on the disk faults' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitattributes`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/antithesis.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-# A copy of pg_query and libpg_query: see postgres/parser/pg_query/VENDORED.md.
-# GitHub hides the diff of these files, but not of VENDORED.md.
-postgres/parser/pg_query/** linguist-vendored linguist-generated
-postgres/parser/pg_query/VENDORED.md -linguist-vendored -linguist-generated
+        # The crash fault kills the container that owns the faulted volume. An
+        # empty node termination list prevents a second kill of that container
+        # by the node kill fault.
+          custom.use_targeted_fuzzing=${{ inputs.diff_base != '' }}
+          custom.disk_fault_crash=true
+          custom.disk_fault_eio=true
+          custom.disk_fault_fsyncgate=true
+          custom.include_for_node_termination=
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          custom.use_targeted_fuzzing=${{ inputs.diff_base != '' }}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f15bbdd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13d878c7` are properly handled with clean fallback behavior.

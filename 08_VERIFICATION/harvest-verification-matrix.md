@@ -21745,3 +21745,7 @@
 | `CYCLE-20261225-4YRB` | `2026-12-25T03:16:07.799Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15853` | Yes (`33723541...`) |
 | `CYCLE-20261225-51ZQ` | `2026-12-25T03:16:11.990Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15854` | Yes (`6a8c4f2b...`) |
 | `CYCLE-20261225-541K` | `2026-12-25T03:16:14.648Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15855` | Yes (`7d3f1b74...`) |
+| `CYCLE-20261225-MXDS` | `2026-12-25T03:30:05.824Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`b9834b1d...`) |
+| `CYCLE-20261225-N0F6` | `2026-12-25T03:30:09.762Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15856` | Yes (`98738d3c...`) |
+| `CYCLE-20261225-N5P5` | `2026-12-25T03:30:16.601Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15857` | Yes (`6a525ea7...`) |
+| `CYCLE-20261225-N9MH` | `2026-12-25T03:30:21.689Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15858` | Yes (`2ca527eb...`) |

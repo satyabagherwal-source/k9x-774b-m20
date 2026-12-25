@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T03:16:22.970Z",
+  "last_updated": "2026-12-25T03:30:40.253Z",
   "total_records": 4759,
   "domains": {
     "A": {
@@ -10968,10 +10968,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "d048535607fefc11842ebe094674b88616e24fcf1e63b72beb7be4e12e0375b2",
-      "created_at": "2026-12-24T20:56:28.762Z"
+      "content_hash": "3d8d317f58e3e69ea6c4c54afd3325a44791b5a735b4fa6882daf4bea7a35fcf",
+      "created_at": "2026-12-25T03:30:22.726Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -19104,8 +19104,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "078db19d029a3b01dcc94e5cc90c1ed1111c57d537ba6db46279196caa818f9c",
-      "created_at": "2026-12-22T18:05:16.154Z"
+      "content_hash": "67b7ee5966e0fbc5bb6048c6dc5808c6d875e0797a0908f038a096bb32174e46",
+      "created_at": "2026-12-25T03:30:10.757Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -19113,8 +19113,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "41f3567a0ab4454f097062e2f5b498d44312bd57ec977553933b8f9abb89604e",
-      "created_at": "2026-12-22T18:05:30.943Z"
+      "content_hash": "59d24e72351db1b97ab7c07cd871b9596172db9b19edeca25773576d25450e2f",
+      "created_at": "2026-12-25T03:30:34.044Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -21784,8 +21784,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-learnings-research-knowledge-int.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings",
-      "content_hash": "f9d869c3a673a28c8bb446b60ac4d93162018cdc71dac96bd1545d446c5b88e5",
-      "created_at": "2026-12-20T04:57:13.508Z"
+      "content_hash": "5e57f8ba2754a29ad935888a59c37cf9b8c45023f761153c6953af5234a2158d",
+      "created_at": "2026-12-25T03:30:36.027Z"
     },
     "DOM-D-F32FC521": {
       "record_id": "DOM-D-F32FC521",
@@ -27599,8 +27599,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "253d37370a48482e72de2c7d93c81a0fef697836e29e27f1ac0247def19c6778",
-      "created_at": "2026-12-20T05:41:40.713Z"
+      "content_hash": "372729e4b7069f64b02048975a6bedcaa656d1041d9e9a7c7264225be6e97259",
+      "created_at": "2026-12-25T03:30:40.253Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",
@@ -36153,8 +36153,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-research-knowledge-intelligence-.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-      "content_hash": "725f4b317a19f9444b1c1390ad62f32373676b3a4da3c91d583340f2e64d5be7",
-      "created_at": "2026-12-20T04:56:54.576Z"
+      "content_hash": "1294b1c8c8ca7a014918755797bdc87c6b9e19ebcd438c8be0d717b7bee13a71",
+      "created_at": "2026-12-25T03:30:06.409Z"
     },
     "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants",
@@ -50226,8 +50226,8 @@
       "title": "Human & Need Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-chaos-mesh-chaos-mesh-human-need-intelligence-chaos-mesh-chaos-mesh-core-invaria.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "07203fe262bd9e67d7c789c781d4e568705df50f6d4ba88d876a21b3beb01ef4",
-      "created_at": "2026-12-23T22:24:42.638Z"
+      "content_hash": "f77820c2242129f41eac94632f70fa0693fcc7f145fc19d200f97151e094123c",
+      "created_at": "2026-12-25T03:30:17.639Z"
     },
     "domain_intelligence-human-need-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",

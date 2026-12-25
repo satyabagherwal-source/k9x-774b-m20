@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T03:16:14.665Z",
+  "last_updated": "2026-12-25T03:30:21.719Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2272,14 +2272,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-      "content_hash": "109c401f3524abb2cb3a6dcbb62f7bc2af1dbcd086671b4e3561bfeec3cf35e1",
-      "verified_at": "2026-12-20T04:56:54.222Z",
+      "content_hash": "b9834b1d32cd2ac2179d6d342ccbf14d45437abe44e751a1c30ca3df48cc1493",
+      "verified_at": "2026-12-25T03:30:05.847Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T04:56:54.222Z"
+      "last_updated": "2026-12-25T03:30:05.847Z"
     },
     "amplifthq/opentag": {
       "repository": "amplifthq/opentag",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "8ee18c86b5674880942f028ab05e22b3d9efc14a11a56255e0b469683e0093eb",
-      "verified_at": "2026-12-23T22:24:41.646Z",
+      "content_hash": "6a525ea7765989b9c2d54c631e011cd9a175214caa613f4791a69b1188656260",
+      "verified_at": "2026-12-25T03:30:16.624Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T22:24:41.646Z"
+      "last_updated": "2026-12-25T03:30:16.624Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "dba2821450c5fbafaf3d830b394504d5a2a9578b1a0feab65c82fdba3df9d4a6",
-      "verified_at": "2026-12-24T20:56:27.769Z",
+      "content_hash": "2ca527ebad35893fb5d9b87d9868f7b460e9ec358f88d388c47a59e49c82c5e5",
+      "verified_at": "2026-12-25T03:30:21.719Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T20:56:27.769Z"
+      "last_updated": "2026-12-25T03:30:21.719Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "b5df749e41f6fefccb433d46ce517a4f56d95d5178a5a842b11123d710440fdc",
-      "verified_at": "2026-12-22T18:05:15.230Z",
+      "content_hash": "98738d3c001401a5c9ba61cf94886981245d8be598a991d6696e66a6656fea7f",
+      "verified_at": "2026-12-25T03:30:09.786Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T18:05:15.230Z"
+      "last_updated": "2026-12-25T03:30:09.786Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",

@@ -21778,3 +21778,7 @@ Every entry in this ledger must capture:
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `6b53903c` | Multi-dimensional audit evidence | 2026-12-25T03:16:07.804Z |
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `b36142bf` | Multi-dimensional audit evidence | 2026-12-25T03:16:11.996Z |
 | `learn-github-fission-fission` | `https://github.com/fission/fission` | `319dac53` | Multi-dimensional audit evidence | 2026-12-25T03:16:14.653Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-25T03:30:05.833Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `51241d45` | Multi-dimensional audit evidence | 2026-12-25T03:30:09.771Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `82db8785` | Multi-dimensional audit evidence | 2026-12-25T03:30:16.610Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `13d878c7` | Multi-dimensional audit evidence | 2026-12-25T03:30:21.704Z |

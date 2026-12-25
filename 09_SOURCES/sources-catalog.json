@@ -1465,8 +1465,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
     "sourceVersion": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
     "license": "Open-Source",
-    "contentHash": "109c401f3524abb2cb3a6dcbb62f7bc2af1dbcd086671b4e3561bfeec3cf35e1",
-    "lastHarvestedAt": "2026-12-20T04:56:54.205Z",
+    "contentHash": "b9834b1d32cd2ac2179d6d342ccbf14d45437abe44e751a1c30ca3df48cc1493",
+    "lastHarvestedAt": "2026-12-25T03:30:05.833Z",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8"
   },
   "amplifthq-opentag": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "ae6d1148",
+    "sourceVersion": "82db8785",
     "license": "Apache-2.0",
-    "contentHash": "8ee18c86b5674880942f028ab05e22b3d9efc14a11a56255e0b469683e0093eb",
-    "lastHarvestedAt": "2026-12-23T22:24:41.633Z",
+    "contentHash": "6a525ea7765989b9c2d54c631e011cd9a175214caa613f4791a69b1188656260",
+    "lastHarvestedAt": "2026-12-25T03:30:16.610Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "3f15bbdd",
+    "sourceVersion": "13d878c7",
     "license": "MIT",
-    "contentHash": "db99342ab8d36a96b6aa5b5c7df4e0351dd1491c0232227642246e8577907ab5",
-    "lastHarvestedAt": "2026-12-23T19:29:12.709Z",
+    "contentHash": "2ca527ebad35893fb5d9b87d9868f7b460e9ec358f88d388c47a59e49c82c5e5",
+    "lastHarvestedAt": "2026-12-25T03:30:21.704Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "f8d55a03",
+    "sourceVersion": "51241d45",
     "license": "NOASSERTION",
-    "contentHash": "b5df749e41f6fefccb433d46ce517a4f56d95d5178a5a842b11123d710440fdc",
-    "lastHarvestedAt": "2026-12-22T18:05:15.219Z",
+    "contentHash": "98738d3c001401a5c9ba61cf94886981245d8be598a991d6696e66a6656fea7f",
+    "lastHarvestedAt": "2026-12-25T03:30:09.771Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {

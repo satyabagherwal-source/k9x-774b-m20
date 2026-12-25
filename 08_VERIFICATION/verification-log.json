@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-3ITX",
-    "timestamp": "2026-12-23T04:35:38.901Z",
-    "repository": "facebook/sam-3d-body-dinov3",
-    "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
-    "contentHash": "56ce1bd8c52754dad15d15a871da02634d30938bfe436401fa44d19a1cc42300",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-3OMS",
-    "timestamp": "2026-12-23T04:35:46.420Z",
-    "repository": "chocoford/ExcalidrawZ",
-    "learningId": "learn-github-chocoford-excalidrawz",
-    "contentHash": "b3ae8908103edd363706a68b964b13cdcfd92df46c702c17172782db7fa266f2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-3RWP",
-    "timestamp": "2026-12-23T04:35:50.665Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "86687402f19951b25fd4bc018b2e912b30b6ecb596ab4f86bc7d66cdbacf3918",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-3SV2",
-    "timestamp": "2026-12-23T04:35:51.902Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "26de0df1fbfa52b3b2d6a94ecf8a95f0ca667c03c9f409dbf5b356a4654cb649",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-O97U",
     "timestamp": "2026-12-23T04:51:46.218Z",
     "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
@@ -7490,6 +7430,66 @@
     "repository": "fission/fission",
     "learningId": "learn-github-fission-fission",
     "contentHash": "7d3f1b74d7a3f792ac281303cde5c19cc7c468d5c0ed676a280606489e180345",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-MXDS",
+    "timestamp": "2026-12-25T03:30:05.824Z",
+    "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
+    "contentHash": "b9834b1d32cd2ac2179d6d342ccbf14d45437abe44e751a1c30ca3df48cc1493",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-N0F6",
+    "timestamp": "2026-12-25T03:30:09.762Z",
+    "repository": "zed-industries/zed",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "98738d3c001401a5c9ba61cf94886981245d8be598a991d6696e66a6656fea7f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-N5P5",
+    "timestamp": "2026-12-25T03:30:16.601Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "6a525ea7765989b9c2d54c631e011cd9a175214caa613f4791a69b1188656260",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-N9MH",
+    "timestamp": "2026-12-25T03:30:21.689Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "2ca527ebad35893fb5d9b87d9868f7b460e9ec358f88d388c47a59e49c82c5e5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

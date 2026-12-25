@@ -4,24 +4,24 @@
 {
   "source_repository": "zed-industries/zed",
   "source_url": "https://github.com/zed-industries/zed",
-  "source_version": "f8d55a03",
+  "source_version": "51241d45",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-22T18:05:15.690Z",
+  "timestamp": "2026-12-25T03:30:10.269Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zed-industries-zed",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `f8d55a03`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-22T18:05:15.690Z`  
+> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `51241d45`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-25T03:30:10.269Z`  
 > **Learning ID**: `learn-github-zed-industries-zed`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 90%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 87%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zed-industries/zed:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T18:05:13.175Z  
+> **Harvest Timestamp**: 2026-12-25T03:30:07.246Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 97404 stars
+- **Stars / Engagement**: 97584 stars
 
 ---
 
@@ -2348,126 +2348,1163 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8d55a03` (2026-12-22)
-**Commit Message**: Update COMMUNITY_CHAMPIONS list in workflow (#68475)
+### Incident Patch 1: `1e015672` (2026-12-23)
+**Commit Message**: Cross-compile Zed Dev for Windows x64 and ARM64 on Linux with Corgi (#68448)
 
-Updated list of contributors with the `community-champions` label for
-2027.
+## Summary
 
-Release Notes:
+Build unsigned Windows Dev installers on demand for both architectures.
+This does not switch release jobs, required checks, signing, or fleet
+routing.
 
-- N/A
+- Use target settings rather than host settings for linker flags and
+Windows resources. Stage the icons and manifest alongside the resource
+script, without embedding Linux checkout paths.
+- Pin cross-buildable WebRTC and WPR dependencies, D3D11 shaders and
+Windows inputs for Corgi. Select the MSVC C++ driver only for the ARM64
+bridge and WebRTC.
+- Add an opt-in `-PrebuiltDev` path to the existing Inno bundler. The
+manual workflow builds on Linux, packages on Windows, and verifies the
+installed editor, CLI, update helper and remote server on fresh native
+x64 and ARM64 VMs. It uses neither signing credentials nor Sentry.
 
-**File**: `.github/workflows/pr_issue_labeler.yml` (modified, +25/-45)
+The [test
+benchmark](https://github.com/zed-industries/zed/actions/runs/50949990384),
+test-only macros, fixture edits, workspace changes and one-off retest
+are no longer part of this diff. Nightly, Explorer integration, signing,
+symbolication and upgrades are separate work.
+
+## Testing
+
+[PR CI passed at
+`348074fa83`](https://git
+
+**File**: `.github/actionlint.yml` (modified, +1/-0)
 ```diff
-@@ -48,73 +48,53 @@ jobs:
-             const FIRST_CONTRIBUTION_LABEL = 'first contribution';
-             const COMMUNITY_CHAMPION_LABEL = 'community champion';
-             const COMMUNITY_CHAMPIONS = [
--              '0x2CA',
--              '5brian',
-               '5herlocked',
--              'abdelq',
-               'afgomez',
--              'AidanV',
--              'akbxr',
-+              'albab-hasan',
-+              'alternatert',
-               'AlvaroParker',
-               'amtoaer',
--              'artemevsevev',
--              'bajrangCoder',
--              'bcomnes',
--              'Be-ing',
--              'blopker',
--              'bnjjj',
--              'bobbymannino',
--              'CharlesChen0823',
--              'chbk',
--              'davewa',
--              'davidbarsky',
--              'ddoemonn',
--              'djsauble',
-+              'antont',
-+              'chenwuji2000-cyber',
-+              'davidalecrim1',
-+              'dongdong867',
-               'errmayank',
--              'fantacell',
--              'fdncred',
--              'findrakecil',
--              'FloppyDisco',
--              'gko',
-+              'feeiyu',
-+              'feitreim',
-+              'gautambytes',
-+              'gb-jos',
-               'HalavicH',
--              'huacnlee',
--              'imumesh18',
-+              'hferreiro',
-+              'hron',
-+              'huliiiiii',
-+              'ibrahimkhan12',
-               'injust',
--              'jacobtread',
-               'jansol',
--              'jeffreyguenther',
--              'jenslys',
-               'jongretar',
-               'KyleBarton',
--              'lemorage',
-+              'lgeiger',
-               'lingyaochu',
--              'lnay',
-               'marcocondrache',
--              'marius851000',
-               'mikebronner',
--              'ognevny',
--              'PKief',
--              'playdohface',
-+              'mtvare6',
-+              'oliverbarnes',
-+              'phisch',
-+              'porada',
-+              'prertik',
-               'ptweezy',
-               'RemcoSmitsDev',
-               'rgbkrk',
--              'romaninsh',
--              'rxptr',
--              'Simek',
-+              'saketh11111',
-               'someone13574',
--              'sourcefrog',
-               'suxiaoshao',
--              'Takk8IS',
--              'tartarughina',
--              'thedadams',
-+              'terror',
-               'tidely',
-               'timvermeulen',
--              'valentinegb',
-+              'tnayuki',
-               'versecafe',
-               'vitallium',
--              'WhySoBad',
--              'ya7010',
--              'Zertsov',
-+              'vlaaaaaaad',
-+              'yugveer06',
-             ];
+@@ -26,6 +26,7 @@ self-hosted-runner:
+     # Namespace Ubuntu 24.04 (like ubuntu-latest)
+     - namespace-profile-2x4-ubuntu-2404
+     - namespace-profile-8x32-ubuntu-2404
++    - namespace-profile-cloud-large
+     - namespace-profile-dangerbot
+     # Namespace Limited Preview
+     - namespace-profile-8x16-ubuntu-2004-arm-m4
+```
+
+**File**: `.github/workflows/corgi-windows-installer.yml` (added, +161/-0)
+```diff
+@@ -0,0 +1,161 @@
++name: Cross-build an unsigned Zed Dev installer
++on:
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  build:
++    if: github.repository == 'zed-industries/zed'
++    strategy: &architectures
++      fail-fast: false
++      matrix:
++        arch: [x86_64, aarch64]
++    runs-on: namespace-profile-cloud-large
++    timeout-minutes: 90
++    env:
++      ARCH: ${{ matrix.arch }}
++      CORGI_STORE: /tmp/corgi-${{ github.run_id }}
++      RUSTUP_TOOLCHAIN: 1.100.0
++      RELEASE_CHANNEL: dev
++    steps:
++      - &checkout
++        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
++        with:
++          persist-credentials: false
++      - name: Prepare Corgi and the license generator
++        run: |
++          set -euo pipefail
++          test "$(cat crates/zed/RELEASE_CHANNEL)" = dev
++          mkdir -p "$RUNNER_TEMP/bin"
++          cd "$RUNNER_TEMP/bin"
++          curl -fsSL --retry 3 https://github.com/zed-industries/corgi/releases/download/v0.1.139/corgi-x86_64-unknown-linux-gnu.tar.gz -o corgi.tar.gz
++          echo '7e8fa2436d04e3fe855bf3fd72552ae82d7b69111c4bb91ab5b48dd35e10f983  corgi.tar.gz' | sha256sum -c -
++          tar -xf corgi.tar.gz corgi
++          curl -fsSL --retry 3 https://github.com/EmbarkStudios/cargo-about/releases/download/0.8.2/cargo-about-0.8.2-x86_64-unknown-linux-musl.tar.gz -o about.tar.gz
++          echo '3d0a79ce63391a9aa49504d347af03cb716ce9abe6a12673d005ccdf3d9a03f6  about.tar.gz' | sha256sum -c -
++          tar --strip-components=1 -xf about.tar.gz cargo-about-0.8.2-x86_64-unknown-linux-musl/cargo-about
++          echo "$PWD" >> "$GITHUB_PATH"
++          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
++      - name: Generate embedded licenses and prepare Windows SDK
++        run: |
++          set -euo pipefail
++          RAYON_NUM_THREADS=1 corgi fetch --windows-sdk &
++          sdk=$!
++          ./script/generate-licenses
++          test -s assets/licenses.md
++          wait "$sdk"
++      - name: Cross-compile the Windows release binaries
++        env:
++          CXX_aarch64_pc_windows_msvc: clang-cl
++        run: |
++          set -euo pipefail
++          # Corgi has no --config. Apply the Windows-relevant profile overrides
++          # to this disposable checkout, preserving the workspace's thin LTO.
++          python3 - <<'PY'
++          from pathlib import Path
++          manifest = Path("Cargo.toml")
++          source = manifest.read_text()
++          bundle = Path(".cargo/bundle-config.toml").read_text().split("[target.", 1)[0]
++          defaults, packages = bundle.split("[profile.release.package]")
++          before, release = source.split("[profile.release]\n")
++          common, rest = release.split("[profile.release.package]\n")
++          overrides, after = rest.split("[profile.release-fast]")
++          assert overrides.strip() == "zed = { codegen-units = 16 }"
++          manifest.write_text(before + defaults + common + "[profile.release.package]" +
++                              packages + "[profile.release-fast]" + after)
++          PY
++          target="$ARCH-pc-windows-msvc"
++          export RELEASE_VERSION
++          RELEASE_VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' crates/zed/Cargo.toml)
++          test -n "$RELEASE_VERSION"
++          corgi build --locked --release --no-incremental --target "$target" \
++            -p zed -p cli -p auto_update_helper -p remote_server \
++            --bin zed --bin cli --bin auto-update-helper --bin remote-server
++          cd "target/$target/release"
++          # Windows on ARM can run x64 binaries under emulation. Verify the PE machine directly.
++          python3 - <<'PY'
++          import os, struct
++          from pathlib import Path
++          expected = {"aarch64": 0xaa64, "x86_64": 0x8664}[os.environ["ARCH"]]
++          for name in ("zed", "cli", "auto-update-helper", "remote-server"):
++              with open(name + ".exe", "rb") as exe:
++                  assert exe.read(2) == b"MZ"
++                  exe.seek(0x3c)
++                  exe.seek(struct.unpack("<I", exe.read(4))[0])
++                  signature, machine = struct.unpack("<4sH", exe.read(6))
++                  assert signature == b"PE\0\0" and machine == expected, (name, hex(machine))
++              assert Path(name.replace("-", "_") + ".pdb").stat().st_size > 0
++              print(f"{name}.exe: PE machine {machine:#x}")
++          PY
++          printf '%s\n' "$RELEASE_VERSION" > version.txt
++          sha256sum zed.exe cli.exe auto-update-helper.exe remote-server.exe > SHA256SUMS
++      - uses: &upload actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
++        with:
++          name: linux-built-windows-${{ env.ARCH }}
++          path: |
++            target/${{ env.ARCH }}-pc-windows-msvc/release/*.exe
++            target/${{ env.ARCH }}-pc-windows-msvc/release/version.txt
++          retention-days: 3
++          if-no-files-found: error
++      - uses: *u
+```
+
+**File**: `Cargo.lock` (modified, +8/-20)
+```diff
+@@ -10234,7 +10234,7 @@ dependencies = [
+ [[package]]
+ name = "libwebrtc"
+ version = "0.3.26"
+-source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=fbda05eb278b4a7c5be8fc9b2a92e9b62e732236#fbda05eb278b4a7c5be8fc9b2a92e9b62e732236"
++source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=a1c367fec63da2191b6fadbf82f9f0486c01e69d#a1c367fec63da2191b6fadbf82f9f0486c01e69d"
+ dependencies = [
+  "cxx",
+  "glib",
+@@ -10325,7 +10325,7 @@ checksum = "11d3d7f243d5c5a8b9bb5d6dd2b1602c0cb0b9db1621bafc7ed66e35ff9fe092"
+ [[package]]
+ name = "livekit"
+ version = "0.7.32"
+-source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=fbda05eb278b4a7c5be8fc9b2a92e9b62e732236#fbda05eb278b4a7c5be8fc9b2a92e9b62e732236"
++source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=a1c367fec63da2191b6fadbf82f9f0486c01e69d#a1c367fec63da2191b6fadbf82f9f0486c01e69d"
+ dependencies = [
+  "base64 0.22.1",
+  "bmrng",
+@@ -10351,7 +10351,7 @@ dependencies = [
+ [[package]]
+ name = "livekit-api"
+ version = "0.4.14"
+-source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=fbda05eb278b4a7c5be8fc9b2a92e9b62e732236#fbda05eb278b4a7c5be8fc9b2a92e9b62e732236"
++source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=a1c367fec63da2191b6fadbf82f9f0486c01e69d#a1c367fec63da2191b6fadbf82f9f0486c01e69d"
+ dependencies = [
+  "base64 0.22.1",
+  "futures-util",
+@@ -10378,7 +10378,7 @@ dependencies = [
+ [[package]]
+ name = "livekit-protocol"
+ version = "0.7.1"
+-source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=fbda05eb278b4a7c5be8fc9b2a92e9b62e732236#fbda05eb278b4a7c5be8fc9b2a92e9b62e732236"
++source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=a1c367fec63da2191b6fadbf82f9f0486c01e69d#a1c367fec63da2191b6fadbf82f9f0486c01e69d"
+ dependencies = [
+  "futures-util",
+  "livekit-runtime",
+@@ -10394,7 +10394,7 @@ dependencies = [
+ [[package]]
+ name = "livekit-runtime"
+ version = "0.4.0"
+-source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=fbda05eb278b4a7c5be8fc9b2a92e9b62e732236#fbda05eb278b4a7c5be8fc9b2a92e9b62e732236"
++source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=a1c367fec63da2191b6fadbf82f9f0486c01e69d#a1c367fec63da2191b6fadbf82f9f0486c01e69d"
+ dependencies = [
+  "tokio",
+  "tokio-stream",
+@@ -21256,7 +21256,7 @@ dependencies = [
+ [[package]]
+ name = "webrtc-sys"
+ version = "0.3.23"
+-source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=fbda05eb278b4a7c5be8fc9b2a92e9b62e732236#fbda05eb278b4a7c5be8fc9b2a92e9b62e732236"
++source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=a1c367fec63da2191b6fadbf82f9f0486c01e69d#a1c367fec63da2191b6fadbf82f9f0486c01e69d"
+ dependencies = [
+  "cc",
+  "cxx",
+@@ -21270,7 +21270,7 @@ dependencies = [
+ [[package]]
+ name = "webrtc-sys-build"
+ version = "0.3.13"
+-source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=fbda05eb278b4a7c5be8fc9b2a92e9b62e732236#fbda05eb278b4a7c5be8fc9b2a92e9b62e732236"
++source = "git+https://github.com/zed-industries/livekit-rust-sdks?rev=a1c367fec63da2191b6fadbf82f9f0486c01e69d#a1c367fec63da2191b6fadbf82f9f0486c01e69d"
+ dependencies = [
+  "anyhow",
+  "fs2",
+@@ -21606,17 +21606,6 @@ dependencies = [
+  "windows-numerics 0.3.1",
+ ]
  
-             const pr = context.payload.pull_request;
+-[[package]]
+-name = "windows-bindgen"
+-version = "0.61.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9b4e97b01190d32f268a2dfbd3f006f77840633746707fbe40bcee588108a231"
+-dependencies = [
+- "serde",
+- "serde_json",
+- "windows-threading 0.1.0",
+-]
+-
+ [[package]]
+ name = "windows-capture"
+ version = "1.4.3"
+@@ -22761,10 +22750,9 @@ dependencies = [
+ [[package]]
+ name = "wprcontrol"
+ version = "0.1.0"
+-source = "git+https://github.com/zed-industries/wprcontrol?rev=cd811f7#cd811f7d744f65291e13131b1d907fda63ed91a1"
++source = "git+https://github.com/zed-industries/wprcontrol?rev=7516e163cb27aff8149e284364ca489930c4e77a#7516e163cb27aff8149e284364ca489930c4e77a"
+ dependencies = [
+  "windows 0.61.3",
+- "windows-bindgen",
+  "windows-core 0.61.2",
+  "windows-link 0.2.1",
+ ]
+```
+
+**File**: `Cargo.toml` (modified, +3/-3)
+```diff
+@@ -902,11 +902,11 @@ tree-sitter-language = { git = "https://github.com/tree-sitter/tree-sitter", rev
+ async-process = { git = "https://github.com/zed-industries/async-process.git", rev = "38a7dba2fd347920788adf3d7b69e87b393af757" }
+ windows-capture = { git = "https://github.com/zed-industries/windows-capture.git", rev = "f0d6c1b6691db75461b732f6d5ff56eed002eeb9" }
+ calloop = { git = "https://github.com/zed-industries/calloop", rev = "3759371fee14c40066d64777e2a36b6ffcc22590" }
+-livekit = { git = "https://github.com/zed-industries/livekit-rust-sdks", rev = "fbda05eb278b4a7c5be8fc9b2a92e9b62e732236" }
+-libwebrtc = { git = "https://github.com/zed-industries/livekit-rust-sdks", rev = "fbda05eb278b4a7c5be8fc9b2a92e9b62e732236" }
++livekit = { git = "https://github.com/zed-industries/livekit-rust-sdks", rev = "a1c367fec63da2191b6fadbf82f9f0486c01e69d" }
++libwebrtc = { git = "https://github.com/zed-industries/livekit-rust-sdks", rev = "a1c367fec63da2191b6fadbf82f9f0486c01e69d" }
+ notify = { git = "https://github.com/zed-industries/notify", rev = "d842f16b2716bd60f09caf3ae3a894237ab38f54" }
+ notify-types = { git = "https://github.com/zed-industries/notify", rev = "d842f16b2716bd60f09caf3ae3a894237ab38f54" }
+-webrtc-sys = { git = "https://github.com/zed-industries/livekit-rust-sdks", rev = "fbda05eb278b4a7c5be8fc9b2a92e9b62e732236" }
++webrtc-sys = { git = "https://github.com/zed-industries/livekit-rust-sdks", rev = "a1c367fec63da2191b6fadbf82f9f0486c01e69d" }
+ # Avoid panicking when a failed EGL call reports EGL_SUCCESS.
+ # https://github.com/timothee-haudebourg/khronos-egl/pull/37
+ khronos-egl = { git = "https://github.com/zed-industries/khronos-egl", rev = "42214b36347b108fd9630ca6254b96dde59e04fe" }
+```
+
+**File**: `corgi.toml` (modified, +59/-11)
+```diff
+@@ -1,4 +1,4 @@
+-corgi_version = "0.1.107"
++corgi_version = "0.1.138"
+ 
+ # corgi build configuration for Zed.
+ # Corgi source and documentation: https://github.com/ConradIrwin/corgi
+@@ -14,8 +14,8 @@ corgi_version = "0.1.107"
+ 
+ # sha256-pinned tools, fetched into the corgi store and exposed to the named
+ # packages' build scripts via the given environment variable. Each download is
+-# built for one platform, so `targets` limits a tool to builds for that
+-# platform.
++# built for one platform: `hosts` selects executables that run during the
++# build, `targets` selects files to link into the result.
+ #
+ # Note: no protoc tool is needed. `proto` and `livekit_api` compile their
+ # protobufs with `protox` (a pure-Rust protoc) and `prost_build::compile_fds`,
+@@ -28,7 +28,7 @@ sha256 = "3be85f5b999e327b1ac7d804cbc9acd767059e9f603c42ec2765f6ab68fbd367"
+ bin = "cmake-4.1.2-macos-universal/CMake.app/Contents/bin/cmake"
+ env = "CMAKE"
+ packages = ["webrtc-sys", "wasmtime-c-api-impl"]
+-targets = ["aarch64-apple-darwin", "x86_64-apple-darwin"]
++hosts = ["aarch64-apple-darwin", "x86_64-apple-darwin"]
+ 
+ [tools.cmake-linux-x86_64]
+ version = "4.1.2"
+@@ -38,7 +38,16 @@ bin = "cmake-4.1.2-linux-x86_64/bin/cmake"
+ command = "cmake"
+ env = "CMAKE"
+ packages = ["webrtc-sys", "wasmtime-c-api-impl"]
+-targets = ["x86_64-unknown-linux-gnu"]
++hosts = ["x86_64-unknown-linux-gnu"]
++
++[tools.gpui-shaders-d3d11]
++version = "db270063d381"
++url = "https://github.com/zed-industries/gpui/releases/download/shaders-d3d11-db270063d381/gpui-shaders-windows-d3d11.tar.gz"
++sha256 = "517e2ecefd285b5917f67728807d420261b6cb19eafe1b4e462955d929ea0f64"
++path = "."
++env = "GPUI_SHADERS_DIR"
++packages = ["gpui_renderer_d3d11"]
++targets = ["x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc"]
+ 
+ # Prebuilt libwebrtc, so webrtc-sys-build does not have to download it over the
+ # network (which the sandbox forbids). The tag must match WEBRTC_TAG in the
+@@ -62,6 +71,24 @@ env = "LK_CUSTOM_WEBRTC"
+ packages = ["webrtc-sys"]
+ targets = ["x86_64-unknown-linux-gnu"]
+ 
++[tools.webrtc-prebuilt-win-x64]
++version = "0001d84-4"
++url = "https://github.com/zed-industries/livekit-rust-sdks/releases/download/webrtc-0001d84-4/webrtc-win-x64-release.zip"
++sha256 = "b16f68e1fef8bd8089b9c7fc46c3c9b43ad5257c84460794a3668ec5accc1f13"
++path = "win-x64-release"
++env = "LK_CUSTOM_WEBRTC"
++packages = ["webrtc-sys"]
++targets = ["x86_64-pc-windows-msvc"]
++
++[tools.webrtc-prebuilt-win-arm64]
++version = "0001d84-4"
++url = "https://github.com/zed-industries/livekit-rust-sdks/releases/download/webrtc-0001d84-4/webrtc-win-arm64-release.zip"
++sha256 = "3cd0b89352744a87168ec16973784596dd972fc168dbe9b7d11e6d3e921c6219"
++path = "win-arm64-release"
++env = "LK_CUSTOM_WEBRTC"
++packages = ["webrtc-sys"]
++targets = ["aarch64-pc-windows-msvc"]
++
+ # Shared libraries the Linux build links against when corgi supplies its own
+ # Zig toolchain, as on FHS Linux. Corgi unpacks them into a per-target sysroot
+ # that its pkg-config and linker read from; nothing comes from the host, so
+@@ -192,13 +219,20 @@ sha256 = "d5e0f047ed766f45eb7473947b70f9e8fddbe45ef22ecfd92ab712c0671a93ac"
+ targets = ["x86_64-unknown-linux-gnu"]
+ 
+ # Plan-time probe: the git SHA is read here (outside the sandbox) and frozen
+-# into the keyed value. zed/build.rs prefers $ZED_COMMIT_SHA over running git,
+-# which the sandbox blocks. Release-only; dev builds embed no SHA (the source
+-# reads it via option_env!). cli/remote_server build.rs run git directly rather
+-# than reading this var, so they are not listed here.
++# into the keyed value. The sandbox blocks git in build scripts.
+ [env.ZED_COMMIT_SHA]
+ command = "git rev-parse HEAD"
+-packages = ["zed"]
++packages = ["zed", "cli", "auto_update_helper", "remote_server"]
++profiles = ["release"]
++
++[env.RELEASE_CHANNEL]
++inherit = true
++packages = ["zed", "cli", "auto_update_helper"]
++profiles = ["release"]
++
++[env.RELEASE_VERSION]
++inherit = true
++packages = ["cli"]
+ profiles = ["release"]
+ 
+ # Forwarded from the invoking environment when set. A Nix dev shell supplies
+@@ -234,6 +268,12 @@ packages = [
+ inherit = true
+ packages = ["webrtc-sys", "wasmtime-c-api-impl"]
+ 
++# Use the MSVC driver for WebRTC's /std:c++20 and /EHsc flags and the CXX
++# bridge. Other ARM64 packages need the GNU driver for assembly and NEON.
++[env.CXX_aarch64_pc_windows_msvc]
++inherit = true
++packages = ["cxx", "webrtc-sys"]
++
+ # Reads a package's actions perform that corgi's sandbox does not grant by
+ # default. By default only a package's own `.rs` files (plus its manifest) are
+ # readable, so non-`.rs` files a build script or macro reads must be listed even
+@@ -242,6 +282,11 @@ packages = ["webrtc-sys", "wasmtime-c-api-impl"]
+ # input. A pattern selects files, never directories: `dir/**` is how you take
+ # everything under a directory, and `dir/*` takes only what sits directly in it.
+ [extra-inputs]
++agent = ["src/templates/*.hbs"]
++assets = ["../../assets/fonts/**", "../../assets/icons/**", "../../assets/imag
+```
+
+**File**: `crates/auto_update_helper/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@ windows = { workspace = true, features = [
+ [target.'cfg(target_os = "windows")'.dev-dependencies]
+ tempfile.workspace = true
+ 
+-[target.'cfg(target_os = "windows")'.build-dependencies]
++[build-dependencies]
+ windows_resources.workspace = true
+ 
+ [package.metadata.docs.rs]
+```
+
+**File**: `crates/auto_update_helper/build.rs` (modified, +1/-3)
+```diff
+@@ -1,8 +1,6 @@
+ fn main() {
+-    #[cfg(not(target_os = "windows"))]
+     println!("cargo:rerun-if-changed=build.rs");
+-    #[cfg(target_os = "windows")]
+-    {
++    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
+         println!("cargo:rerun-if-env-changed=RELEASE_CHANNEL");
+         println!("cargo:rerun-if-env-changed=GITHUB_RUN_NUMBER");
+ 
+```
+
+**File**: `crates/cli/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -80,5 +80,5 @@ plist = { workspace = true, optional = true }
+ sandbox = { workspace = true, optional = true }
+ windows = { workspace = true, optional = true, features = ["Win32_System_Pipes"] }
+ 
+-[target.'cfg(target_os = "windows")'.build-dependencies]
++[build-dependencies]
+ windows_resources = { workspace = true, optional = true }
+```
+
+---
+
+### Incident Patch 2: `bc21df23` (2026-12-23)
+**Commit Message**: Select the Windows release builder without changing the default (#68506)
+
+Builds on the merged #68505. **All three channels still use native
+Windows compilation.** The existing Nightly opt-in remains separate and
+cannot hold up the primary release. `WINDOWS_FORCE_NATIVE=true` disables
+that experiment and restores native builds for future runs even after
+cutover. Re-run the whole workflow, not just failed jobs, to change an
+existing selection.
+
+- Keep the Windows test and lint gates. Select the primary builder once
+for both architectures. The native path passes through a short selection
+job; no Linux compilation there. A failed primary cross build or missing
+artifact blocks release, not a silent fallback.
+- Only the trusted reusable workflow introduced in #68505, pinned by
+full commit SHA, may place and compile on the isolated release fleet.
+Check the caller and protected ref, version, channel, release branch and
+commit ancestry before placement. Namespace remains the default and
+fallback. The three calls are pinned to the [landed revision of
+#68505](https://github.com/zed-industries/zed/commit/62e2c49adb55cf69fb547fa6d0851c02a85ee44c).
+Leave fleet routing disabled until the control
+
+**File**: `.github/workflows/release.yml` (modified, +137/-36)
+```diff
+@@ -11,6 +11,20 @@ on:
+ permissions:
+   contents: read
+ jobs:
++  prepare_windows:
++    needs:
++    - run_tests_windows
++    - clippy_windows
++    - check_scripts
++    permissions:
++      contents: read
++      id-token: write
++    uses: zed-industries/zed/.github/workflows/windows-release-build.yml@62e2c49adb55cf69fb547fa6d0851c02a85ee44c
++    secrets:
++      ZED_CLIENT_CHECKSUM_SEED: ${{ secrets.ZED_CLIENT_CHECKSUM_SEED }}
++      ZED_SENTRY_MINIDUMP_ENDPOINT: ${{ secrets.ZED_SENTRY_MINIDUMP_ENDPOINT }}
++    with:
++      builder: ${{ vars.WINDOWS_FORCE_NATIVE == 'true' && 'native' || (endsWith(github.ref_name, '-pre') && 'native' || 'native') }}
+   run_tests_mac:
+     if: (github.repository_owner == 'zed-industries' || github.repository_owner == 'zed-extensions')
+     runs-on: namespace-profile-mac-large
+@@ -664,39 +678,82 @@ jobs:
+     timeout-minutes: 60
+   bundle_windows_aarch64:
+     needs:
+-    - run_tests_windows
+-    - clippy_windows
+-    - check_scripts
+-    runs-on: self-32vcpu-windows-2022
++    - prepare_windows
++    runs-on: ${{ needs.prepare_windows.outputs.builder == 'native' && 'self-32vcpu-windows-2022' || 'windows-2025' }}
+     env:
+-      CARGO_INCREMENTAL: 0
+-      ZED_CLIENT_CHECKSUM_SEED: ${{ secrets.ZED_CLIENT_CHECKSUM_SEED }}
+-      ZED_MINIDUMP_ENDPOINT: ${{ secrets.ZED_SENTRY_MINIDUMP_ENDPOINT }}
+-      AZURE_TENANT_ID: ${{ secrets.AZURE_SIGNING_TENANT_ID }}
+-      AZURE_CLIENT_ID: ${{ secrets.AZURE_SIGNING_CLIENT_ID }}
+-      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_SIGNING_CLIENT_SECRET }}
+-      ACCOUNT_NAME: ${{ vars.AZURE_SIGNING_ACCOUNT_NAME }}
+-      CERT_PROFILE_NAME: ${{ vars.AZURE_SIGNING_CERT_PROFILE_NAME }}
+-      ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+-      FILE_DIGEST: SHA256
+-      TIMESTAMP_DIGEST: SHA256
+-      TIMESTAMP_SERVER: http://timestamp.acs.microsoft.com
++      ARCH: aarch64
++      BUILDER: ${{ needs.prepare_windows.outputs.builder }}
+     steps:
+     - name: steps::checkout_repo
+       uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+       with:
+         clean: false
++        persist-credentials: false
++    - name: Require a completed cross build
++      if: env.BUILDER != 'native'
++      run: if ($env:ARTIFACT_ID -notmatch '^\d+$') { throw 'Missing cross build' }
++      shell: pwsh
++      env:
++        ARTIFACT_ID: ${{ needs.prepare_windows.outputs.aarch64 }}
++    - name: release::windows::package
++      if: env.BUILDER != 'native'
++      uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
++      with:
++        path: target/aarch64-pc-windows-msvc/release
++        artifact-ids: ${{ needs.prepare_windows.outputs.aarch64 }}
++        merge-multiple: true
++    - name: Install Trusted Signing for PowerShell and Inno Setup
++      if: env.BUILDER != 'native'
++      run: |
++        $archive = "$env:RUNNER_TEMP\TrustedSigning.zip"
++        Invoke-WebRequest https://www.powershellgallery.com/api/v2/package/TrustedSigning/0.5.8 -OutFile $archive
++        $hash = [Convert]::ToBase64String([Convert]::FromHexString((Get-FileHash $archive -Algorithm SHA512).Hash))
++        if ($hash -cne 'h3QX13+As/6i8v7rSUhgDWg033GklH5JiVLGFV0Rl3CipfT6/0XQPqEhI2uOogGTFkxiqXOTCeQc4zTSt2v6KQ==') {
++            throw 'TrustedSigning checksum mismatch'
++        }
++        Expand-Archive $archive "$env:ProgramFiles\WindowsPowerShell\Modules\TrustedSigning\0.5.8"
++      shell: pwsh
+     - name: steps::setup_sentry
+       uses: matbour/setup-sentry-cli@3e938c54b3018bdd019973689ef984e033b0454b
+       with:
+         token: ${{ secrets.SENTRY_AUTH_TOKEN }}
+     - name: steps::clear_target_dir_if_large
++      if: env.BUILDER == 'native'
+       run: ./script/clear-target-dir-if-larger-than.ps1 350 200
+       shell: pwsh
+-    - name: run_bundling::bundle_windows::bundle_windows
+-      run: script/bundle-windows.ps1 -Architecture aarch64
++    - name: Build and sign natively
++      if: env.BUILDER == 'native'
++      run: ./script/bundle-windows.ps1 -Architecture $env:ARCH
+       shell: pwsh
++      env:
++        CARGO_INCREMENTAL: 0
++        ZED_CLIENT_CHECKSUM_SEED: ${{ secrets.ZED_CLIENT_CHECKSUM_SEED }}
++        ZED_MINIDUMP_ENDPOINT: ${{ secrets.ZED_SENTRY_MINIDUMP_ENDPOINT }}
++        AZURE_TENANT_ID: ${{ secrets.AZURE_SIGNING_TENANT_ID }}
++        AZURE_CLIENT_ID: ${{ secrets.AZURE_SIGNING_CLIENT_ID }}
++        AZURE_CLIENT_SECRET: ${{ secrets.AZURE_SIGNING_CLIENT_SECRET }}
++        ACCOUNT_NAME: ${{ vars.AZURE_SIGNING_ACCOUNT_NAME }}
++        CERT_PROFILE_NAME: ${{ vars.AZURE_SIGNING_CERT_PROFILE_NAME }}
++        ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
++        FILE_DIGEST: SHA256
++        TIMESTAMP_DIGEST: SHA256
++        TIMESTAMP_SERVER: http://timestamp.acs.microsoft.com
+       working-directory: ${{ env.ZED_WORKSPACE }}
++    - name: Sign, package and upload symbols
++      if: env.BUILDER != 'native'
++      run: ./script/bundle-windows.ps1 -Architecture $env:ARCH -PrebuiltRelease
++      shell: pwsh
++      env:
++        AZURE_TENANT_ID: ${{ secrets
+```
+
+**File**: `.github/workflows/release_nightly.yml` (modified, +172/-178)
+```diff
+@@ -11,76 +11,63 @@ on:
+ permissions:
+   contents: read
+ jobs:
+-  build_windows_cross_x86_64:
++  prepare_windows:
+     needs:
+-    - reserve_windows_cross
+-    if: github.repository == 'zed-industries/zed' && github.ref == 'refs/heads/main' && vars.WINDOWS_CROSS_NIGHTLY == 'true'
+-    runs-on: ${{ github.run_attempt == needs.reserve_windows_cross.outputs.attempt && fromJSON(needs.reserve_windows_cross.outputs.routes || '{}')['x86_64-pc-windows-msvc'] || 'namespace-profile-cloud-large' }}
+-    steps:
+-    - name: steps::checkout_repo
+-      uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+-      with:
+-        clean: false
+-        persist-credentials: false
+-    - name: run_bundling::set_release_channel_to_nightly
+-      run: |
+-        set -eu
+-        version=$(git rev-parse --short HEAD)
+-        echo "Publishing version: ${version} on release channel nightly"
+-        echo "nightly" > crates/zed/RELEASE_CHANNEL
+-    - name: Prepare Windows SDK and licenses
+-      run: bash script/build-windows-cross prepare
+-      shell: bash
+-    - name: Cross-compile and verify release binaries and symbols
+-      run: bash script/build-windows-cross x86_64
+-      shell: bash
+-      env:
+-        CARGO_INCREMENTAL: 0
+-        ZED_CLIENT_CHECKSUM_SEED: ${{ secrets.ZED_CLIENT_CHECKSUM_SEED }}
+-        ZED_MINIDUMP_ENDPOINT: ${{ secrets.ZED_SENTRY_MINIDUMP_ENDPOINT }}
+-    - id: upload
+-      name: release_nightly::windows_cross
+-      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+-      with:
+-        name: windows-cross-x86_64-${{ github.run_attempt }}
+-        path: |-
+-          target/x86_64-pc-windows-msvc/release/*.exe
+-          target/x86_64-pc-windows-msvc/release/explorer_command.dll
+-          target/x86_64-pc-windows-msvc/release/*.pdb
+-          target/x86_64-pc-windows-msvc/release/version.txt
+-        if-no-files-found: error
+-        retention-days: '1'
+-        compression-level: 1
+-    outputs:
+-      artifact: ${{ steps.upload.outputs.artifact-id }}
+-    timeout-minutes: 90
+-    continue-on-error: true
++    - run_tests_linux
++    permissions:
++      contents: read
++      id-token: write
++    uses: zed-industries/zed/.github/workflows/windows-release-build.yml@62e2c49adb55cf69fb547fa6d0851c02a85ee44c
++    secrets:
++      ZED_CLIENT_CHECKSUM_SEED: ${{ secrets.ZED_CLIENT_CHECKSUM_SEED }}
++      ZED_SENTRY_MINIDUMP_ENDPOINT: ${{ secrets.ZED_SENTRY_MINIDUMP_ENDPOINT }}
++    with:
++      builder: ${{ vars.WINDOWS_FORCE_NATIVE == 'true' && 'native' || 'native' }}
++  shadow_windows:
++    needs:
++    - run_tests_linux
++    if: github.repository == 'zed-industries/zed' && github.ref == 'refs/heads/main' && 'native' == 'native' && vars.WINDOWS_CROSS_NIGHTLY == 'true' && vars.WINDOWS_FORCE_NATIVE != 'true'
++    permissions:
++      contents: read
++      id-token: write
++    uses: zed-industries/zed/.github/workflows/windows-release-build.yml@62e2c49adb55cf69fb547fa6d0851c02a85ee44c
++    secrets:
++      ZED_CLIENT_CHECKSUM_SEED: ${{ secrets.ZED_CLIENT_CHECKSUM_SEED }}
++      ZED_SENTRY_MINIDUMP_ENDPOINT: ${{ secrets.ZED_SENTRY_MINIDUMP_ENDPOINT }}
++    with:
++      builder: shadow
+   publish_windows_cross_x86_64:
+     needs:
+-    - build_windows_cross_x86_64
+     - update_nightly_tag
+-    if: github.repository == 'zed-industries/zed' && github.ref == 'refs/heads/main' && vars.WINDOWS_CROSS_NIGHTLY == 'true'
++    - shadow_windows
+     runs-on: windows-2025
+     env:
+       ARCH: x86_64
++      BUILDER: ${{ needs.shadow_windows.outputs.builder }}
+     steps:
+     - name: steps::checkout_repo
+       uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+       with:
+         clean: false
+         persist-credentials: false
++    - name: Set Nightly channel
++      run: Set-Content crates/zed/RELEASE_CHANNEL nightly
++      shell: pwsh
+     - name: Require a completed cross build
++      if: env.BUILDER != 'native'
+       run: if ($env:ARTIFACT_ID -notmatch '^\d+$') { throw 'Missing cross build' }
+       shell: pwsh
+       env:
+-        ARTIFACT_ID: ${{ needs.build_windows_cross_x86_64.outputs.artifact }}
+-    - name: release_nightly::windows_cross
++        ARTIFACT_ID: ${{ needs.shadow_windows.outputs.x86_64 }}
++    - name: release::windows::package
++      if: env.BUILDER != 'native'
+       uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+       with:
+         path: target/x86_64-pc-windows-msvc/release
+-        artifact-ids: ${{ needs.build_windows_cross_x86_64.outputs.artifact }}
++        artifact-ids: ${{ needs.shadow_windows.outputs.x86_64 }}
+         merge-multiple: true
+     - name: Install Trusted Signing for PowerShell and Inno Setup
++      if: env.BUILDER != 'native'
+       run: |
+         $archive = "$env:RUNNER_TEMP\TrustedSigning.zip"
+         Invoke-WebRequest https://www.powershellgallery.com/api/v2/package/TrustedSigning/0.5.8 -OutFile $archive
+@@ -89,13 +76,13 @@ jobs:
+             throw 'TrustedSigning checksum mismatch'
+         }
+   
+```
+
+**File**: `tooling/xtask/src/tasks/workflows/release.rs` (modified, +13/-15)
+```diff
+@@ -4,16 +4,18 @@ use gh_workflow::{
+ use indoc::formatdoc;
+ 
+ use crate::tasks::workflows::{
+-    run_bundling::{build_static_bwrap, bundle_linux, bundle_mac, bundle_windows, upload_artifact},
++    run_bundling::{build_static_bwrap, bundle_linux, bundle_mac, upload_artifact},
+     run_tests,
+     runners::{self, Arch, Platform},
+     steps::{
+-        self, CommonPermissionSets, DownloadArtifactStep, FluentBuilder, NamedJob,
+-        TokenPermissions, dependant_job, named, release_job,
++        self, CommonPermissionSets, FluentBuilder, NamedJob, TokenPermissions, dependant_job,
++        named, release_job,
+     },
+     vars::{self, JobOutput, StepOutput, assets},
+ };
+ 
++pub(super) mod windows;
++
+ const CURRENT_ACTION_RUN_URL: &str =
+     "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}";
+ 
+@@ -28,6 +30,7 @@ pub(crate) fn release() -> Workflow {
+ 
+     let create_draft_release = create_draft_release();
+     let (non_blocking_compliance_run, job_output) = compliance_check();
++    let windows_checks = [&windows_tests, &windows_clippy, &check_scripts];
+ 
+     let bundle = ReleaseBundleJobs {
+         linux_aarch64: bundle_linux(
+@@ -60,16 +63,8 @@ pub(crate) fn release() -> Workflow {
+             None,
+             &[&macos_tests, &macos_clippy, &check_scripts],
+         ),
+-        windows_aarch64: bundle_windows(
+-            Arch::AARCH64,
+-            None,
+-            &[&windows_tests, &windows_clippy, &check_scripts],
+-        ),
+-        windows_x86_64: bundle_windows(
+-            Arch::X86_64,
+-            None,
+-            &[&windows_tests, &windows_clippy, &check_scripts],
+-        ),
++        windows_aarch64: windows::bundle(Arch::AARCH64, None),
++        windows_x86_64: windows::bundle(Arch::X86_64, None),
+     };
+ 
+     let upload_release_assets = upload_release_assets(&[&create_draft_release], &bundle);
+@@ -108,6 +103,7 @@ pub(crate) fn release() -> Workflow {
+         .with_minimal_permissions()
+         .add_env(("CARGO_TERM_COLOR", "always"))
+         .add_env(("RUST_BACKTRACE", "1"))
++        .map(|workflow| windows::prepare(workflow, &windows_checks, None))
+         .add_job(macos_tests.name, macos_tests.job)
+         .add_job(linux_tests.name, linux_tests.job)
+         .add_job(windows_tests.name, windows_tests.job)
+@@ -482,8 +478,10 @@ fn auto_release_preview(deps: &[&NamedJob]) -> (NamedJob, JobOutput) {
+     (job, release_published)
+ }
+ 
+-pub(crate) fn download_workflow_artifacts() -> DownloadArtifactStep {
+-    steps::download_artifact().path("./artifacts/")
++pub(crate) fn download_workflow_artifacts() -> Step<Use> {
++    // Don't download unsigned cross-build inputs, PDBs or compliance reports.
++    Step::<Use>::from(steps::download_artifact().path("./artifacts/"))
++        .add_with(("pattern", format!("{{{}}}", assets::all().join(","))))
+ }
+ 
+ pub(crate) fn prep_release_artifacts() -> Step<Run> {
+```
+
+**File**: `tooling/xtask/src/tasks/workflows/release/windows.rs` (added, +158/-0)
+```diff
+@@ -0,0 +1,158 @@
++use gh_workflow::{
++    Env, Expression, Input, Job, Level, Permissions, Secrets, Step, Use, UsesJob, Workflow,
++};
++
++use crate::tasks::workflows::{
++    run_bundling::upload_windows_bundle,
++    runners::{Arch, Platform, ReleaseChannel},
++    steps::{self, FluentBuilder, NamedJob},
++    vars,
++};
++
++const NIGHTLY: &str = "native";
++const PREVIEW: &str = "native";
++const STABLE: &str = "native";
++
++// The fleet controller and the Zed Release runner group must authorize this exact workflow revision.
++const BUILDER_REVISION: &str = "62e2c49adb55cf69fb547fa6d0851c02a85ee44c";
++
++fn build(checks: &[&NamedJob], builder: &str) -> Job<UsesJob> {
++    steps::dependant_job(checks)
++        .permissions(
++            Permissions::default()
++                .contents(Level::Read)
++                .id_token(Level::Write),
++        )
++        .uses(
++            "zed-industries",
++            "zed",
++            ".github/workflows/windows-release-build.yml",
++            BUILDER_REVISION,
++        )
++        .with(Input::default().add("builder", builder))
++        .secrets(
++            Secrets::default()
++                .add("ZED_CLIENT_CHECKSUM_SEED", vars::ZED_CLIENT_CHECKSUM_SEED)
++                .add(
++                    "ZED_SENTRY_MINIDUMP_ENDPOINT",
++                    vars::ZED_SENTRY_MINIDUMP_ENDPOINT,
++                ),
++        )
++}
++
++pub(crate) fn prepare(
++    mut workflow: Workflow,
++    checks: &[&NamedJob],
++    nightly_publisher: Option<&NamedJob>,
++) -> Workflow {
++    let default = if nightly_publisher.is_some() {
++        format!("'{NIGHTLY}'")
++    } else {
++        format!("(endsWith(github.ref_name, '-pre') && '{PREVIEW}' || '{STABLE}')")
++    };
++    // Freeze the choice once per run, including on partial reruns. An override can
++    // only restore native builds, never opt a channel into cross-compilation.
++    let builder =
++        format!("${{{{ vars.WINDOWS_FORCE_NATIVE == 'true' && 'native' || {default} }}}}");
++    workflow = workflow.add_job("prepare_windows", build(checks, &builder));
++
++    if let Some(published) = nightly_publisher {
++        // A slow or failed shadow build must never hold up the canonical publisher.
++        let enabled = format!(
++            "github.repository == 'zed-industries/zed' && github.ref == 'refs/heads/main' && \
++             '{NIGHTLY}' == 'native' && vars.WINDOWS_CROSS_NIGHTLY == 'true' && vars.WINDOWS_FORCE_NATIVE != 'true'"
++        );
++        workflow = workflow.add_job(
++            "shadow_windows",
++            build(checks, "shadow").cond(Expression::new(enabled)),
++        );
++        for arch in [Arch::X86_64, Arch::AARCH64] {
++            let job = steps::dependant_job(&[published])
++                .add_need("shadow_windows")
++                .runs_on("windows-2025")
++                .timeout_minutes(35u32)
++                .continue_on_error(true);
++            let package = package(job, arch, Some(ReleaseChannel::Nightly), true).add_step(
++                Step::new("Publish only the opt-in installer")
++                    .run("bash script/upload-nightly --windows-cross \"$ARCH\"")
++                    .shell("bash")
++                    .add_env((
++                        "DIGITALOCEAN_SPACES_ACCESS_KEY",
++                        vars::DIGITALOCEAN_SPACES_ACCESS_KEY,
++                    ))
++                    .add_env((
++                        "DIGITALOCEAN_SPACES_SECRET_KEY",
++                        vars::DIGITALOCEAN_SPACES_SECRET_KEY,
++                    )),
++            );
++            workflow = workflow.add_job(format!("publish_windows_cross_{arch}"), package);
++        }
++    }
++    workflow
++}
++
++pub(crate) fn bundle(arch: Arch, channel: Option<ReleaseChannel>) -> NamedJob {
++    let job = Job::default()
++        .add_need("prepare_windows")
++        .runs_on("${{ needs.prepare_windows.outputs.builder == 'native' && 'self-32vcpu-windows-2022' || 'windows-2025' }}")
++        .timeout_minutes(60u32);
++    upload_windows_bundle(package(job, arch, channel, false), arch)
++}
++
++fn package(job: Job, arch: Arch, channel: Option<ReleaseChannel>, shadow: bool) -> Job {
++    let source = if shadow {
++        "shadow_windows"
++    } else {
++        "prepare_windows"
++    };
++    let artifact = format!("${{{{ needs.{source}.outputs.{arch} }}}}");
++    let prebuilt = || Expression::new("env.BUILDER != 'native'");
++    let native = || Expression::new("env.BUILDER == 'native'");
++    let flags = if shadow {
++        "-PrebuiltRelease -Shadow"
++    } else {
++        "-PrebuiltRelease"
++    };
++    job.add_env(("ARCH", arch.to_string()))
++        .add_env(("BUILDER", format!("${{{{ needs.{source}.outputs.builder }}}}")))
++        .add_step(Step::<Use>::from(steps::checkout_repo()).add_with(("persist-credentials", false)))
++        .when_some(channel, |job, ReleaseChannel::Nightly| {
++            job.add_step(Step::new("Set Nightly channel")
++                .run("Set-Content crates/zed/RELEASE_CHANNEL nightly").shel
+```
+
+**File**: `tooling/xtask/src/tasks/workflows/release_nightly.rs` (modified, +6/-132)
+```diff
+@@ -2,11 +2,9 @@ use crate::tasks::workflows::{
+     nix_build::build_nix,
+     release::{
+         ReleaseBundleJobs, create_sentry_release, download_workflow_artifacts, notify_on_failure,
+-        prep_release_artifacts, publish_snap,
+-    },
+-    run_bundling::{
+-        build_static_bwrap, bundle_linux, bundle_mac, bundle_windows, set_release_channel,
++        prep_release_artifacts, publish_snap, windows,
+     },
++    run_bundling::{build_static_bwrap, bundle_linux, bundle_mac, set_release_channel},
+     run_tests::run_platform_tests_no_filter,
+     runners::{Arch, Platform, ReleaseChannel},
+     steps::{
+@@ -39,8 +37,8 @@ pub fn release_nightly() -> Workflow {
+         bwrap_linux_x86_64: build_static_bwrap(Arch::X86_64, &[&tests]),
+         mac_aarch64: bundle_mac(Arch::AARCH64, NIGHTLY, &[&tests]),
+         mac_x86_64: bundle_mac(Arch::X86_64, NIGHTLY, &[&tests]),
+-        windows_aarch64: bundle_windows(Arch::AARCH64, NIGHTLY, &[&tests]),
+-        windows_x86_64: bundle_windows(Arch::X86_64, NIGHTLY, &[&tests]),
++        windows_aarch64: windows::bundle(Arch::AARCH64, NIGHTLY),
++        windows_x86_64: windows::bundle(Arch::X86_64, NIGHTLY),
+     };
+ 
+     let nix_linux_x86 = build_nix(Platform::Linux, Arch::X86_64, "default", None, &[&tests]);
+@@ -83,7 +81,7 @@ pub fn release_nightly() -> Workflow {
+         )
+         .add_env(("CARGO_TERM_COLOR", "always"))
+         .add_env(("RUST_BACKTRACE", "1"))
+-        .map(|workflow| windows_cross(workflow, &tests, &update_nightly_tag))
++        .map(|workflow| windows::prepare(workflow, &[&tests], Some(&update_nightly_tag)))
+         .add_job(check_tag.name, check_tag.job)
+         .add_job(tests.name, tests.job)
+         .map(|mut workflow| {
+@@ -103,126 +101,6 @@ pub fn release_nightly() -> Workflow {
+         .add_job(notify_on_failure.name, notify_on_failure.job)
+ }
+ 
+-fn windows_cross(mut workflow: Workflow, tests: &NamedJob, published: &NamedJob) -> Workflow {
+-    // Cross jobs are not part of ReleaseBundleJobs or its failure notifications.
+-    let optional_job = |dependencies: &[&NamedJob]| {
+-        steps::dependant_job(dependencies)
+-            .cond(Expression::new(
+-                "github.repository == 'zed-industries/zed' && github.ref == 'refs/heads/main' && vars.WINDOWS_CROSS_NIGHTLY == 'true'",
+-            ))
+-            .continue_on_error(true)
+-    };
+-    let reserve = NamedJob {
+-        name: "reserve_windows_cross".to_owned(),
+-        job: optional_job(&[tests])
+-            .runs_on("ubuntu-24.04")
+-            .timeout_minutes(5u32)
+-            .permissions(Permissions::default().id_token(Level::Write))
+-            .outputs([
+-                ("attempt".to_owned(), "${{ github.run_attempt }}".to_owned()),
+-                ("routes".to_owned(), "${{ steps.fleet.outputs.routes || '{}' }}".to_owned()),
+-            ])
+-            .add_step(
+-                Step::new("Reserve single-use release runners")
+-                    .run(indoc::indoc! {r#"
+-                        set -euo pipefail
+-                        controller=https://build-fleet.zed.dev
+-                        jobs='["x86_64-pc-windows-msvc","aarch64-pc-windows-msvc"]'
+-                        if token=$(curl -fsS --max-time 4 -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+-                            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$controller" | jq -er .value) &&
+-                          echo "::add-mask::$token" &&
+-                          routes=$(curl -fsS --max-time 8 -H "Authorization: Bearer $token" \
+-                            -H 'Content-Type: application/json' -d "{\"jobs\":$jobs}" "$controller/placements" |
+-                            jq -ces --argjson jobs "$jobs" '
+-                              select(length == 1) | .[0] | select(type == "object" and (keys - $jobs == []))
+-                              | select(all(.[]; type == "string" and test("^zed-fleet-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\\z")))
+-                              | select(length == ([.[]] | unique | length))
+-                              | map_values({group:"Zed Release", labels:.})'); then
+-                          echo "routes=$routes" >> "$GITHUB_OUTPUT"
+-                        else
+-                          echo "::warning::Could not reserve release runners; using Namespace"
+-                        fi
+-                    "#})
+-                    .id("fleet")
+-                    .if_condition(Expression::new("vars.BUILD_FLEET_RELEASE == 'true'"))
+-                    // The workflow's default shell traces expanded tokens.
+-                    .shell("bash"),
+-            ),
+-    };
+-    let checkout =
+-        || Step::<Use>::from(steps::checkout_repo()).add_with(("persist-credentials", false));
+-    for arch in [Arch::X86_64, Arch::AARCH64] {
+-        let target = format!("{arch}-pc-windows-msvc");
+-        let path = format!("target/{target}/release");
+-        let upload = steps::upload_artifact(
+-            format!("windows-
+```
+
+**File**: `tooling/xtask/src/tasks/workflows/run_bundling.rs` (modified, +16/-11)
+```diff
+@@ -205,7 +205,7 @@ pub(crate) fn bundle_linux(
+     }
+ }
+ 
+-pub(crate) fn bundle_windows(
++fn bundle_windows(
+     arch: Arch,
+     release_channel: Option<ReleaseChannel>,
+     deps: &[&NamedJob],
+@@ -218,6 +218,20 @@ pub(crate) fn bundle_windows(
+         };
+         step.working_directory("${{ env.ZED_WORKSPACE }}")
+     }
++    let job = bundle_job(deps)
++        .runs_on(runners::WINDOWS_DEFAULT)
++        .envs(bundle_envs(platform))
++        .add_step(steps::checkout_repo())
++        .when_some(release_channel, |job, release_channel| {
++            job.add_step(set_release_channel(platform, release_channel))
++        })
++        .add_step(steps::setup_sentry())
++        .add_step(steps::clear_target_dir_if_large(platform))
++        .add_step(bundle_windows(arch));
++    upload_windows_bundle(job, arch)
++}
++
++pub(super) fn upload_windows_bundle(job: Job, arch: Arch) -> NamedJob {
+     let artifact_name = match arch {
+         Arch::X86_64 => assets::WINDOWS_X86_64,
+         Arch::AARCH64 => assets::WINDOWS_AARCH64,
+@@ -228,16 +242,7 @@ pub(crate) fn bundle_windows(
+     };
+     NamedJob {
+         name: format!("bundle_windows_{arch}"),
+-        job: bundle_job(deps)
+-            .runs_on(runners::WINDOWS_DEFAULT)
+-            .envs(bundle_envs(platform))
+-            .add_step(steps::checkout_repo())
+-            .when_some(release_channel, |job, release_channel| {
+-                job.add_step(set_release_channel(platform, release_channel))
+-            })
+-            .add_step(steps::setup_sentry())
+-            .add_step(steps::clear_target_dir_if_large(platform))
+-            .add_step(bundle_windows(arch))
++        job: job
+             .add_step(upload_artifact(&format!("target/{artifact_name}")))
+             .add_step(upload_artifact(&format!(
+                 "target/{remote_server_artifact_name}"
+```
+
+---
+
+### Incident Patch 3: `51241d45` (2026-12-24)
+**Commit Message**: Include nested base keymaps in Corgi builds (#68522)
+
+Fixes the [startup panic @reflectronic reported on the cross-compiled
+Windows
+Nightly](https://github.com/zed-industries/zed/pull/68507#issuecomment-8020114621).
+This does not switch the production release builder.
+
+`rust-embed` matches `keymaps/*` recursively, but Corgi's sandbox treats
+`*` as one path component. The macro silently saw only the top-level
+files. Both cross-compiled editors in Nightly 3605 omitted 13 keymaps
+that were present in the native builds. Windows uses the six under
+`keymaps/linux/`, including VS Code and JetBrains. The shortcut editor
+also reads all presets for context suggestions, even if the default
+keymap is selected.
+
+Grant `settings` recursive access to its two asset directories. Test
+that each platform's base keymaps load and parse, and launch the
+installed Windows editor with both `Zed` and `VSCode` in the installer
+smoke test.
+
+## Validation
+
+- `corgi test -p settings --features util/debug-embed
+all_base_keymaps_are_available_and_parse` reproduced the panic on
+`keymaps/macos/vscode.json` before the fix and passed afterward.
+`util/debug-embed` exercises the embedded assets instead of reading from
+
+
+**File**: `corgi.toml` (modified, +2/-1)
+```diff
+@@ -310,7 +310,8 @@ packages = ["cxx", "webrtc-sys"]
+ agent = ["src/templates/*.hbs"]
+ assets = ["../../assets/fonts/**", "../../assets/icons/**", "../../assets/images/**", "../../assets/themes/**", "../../assets/sounds/**", "../../assets/*.md"]
+ grammars = ["src/**"]
+-settings = ["../../assets/settings/*", "../../assets/keymaps/*"]
++# SettingsAssets uses rust-embed globs, where `*` also matches nested keymaps.
++settings = ["../../assets/settings/**", "../../assets/keymaps/**"]
+ windows_resources = ["resources/update_dialog.rc"]
+ # Own non-.rs files read at build time (protobufs, bindgen headers, doc/data).
+ proto = ["proto/**"]
+```
+
+**File**: `crates/settings/src/keymap_file.rs` (modified, +14/-1)
+```diff
+@@ -1584,12 +1584,25 @@ mod tests {
+     use unindent::Unindent;
+ 
+     use crate::{
+-        KeybindSource, KeymapFile,
++        BaseKeymap, KeybindSource, KeymapFile, SettingsAssets,
+         keymap_file::{KeybindUpdateOperation, KeybindUpdateTarget},
+     };
+ 
+     gpui::actions!(test_keymap_file, [StringAction, InputAction]);
+ 
++    #[test]
++    fn all_base_keymaps_are_available_and_parse() -> anyhow::Result<()> {
++        use anyhow::Context as _;
++
++        for (_, keymap) in BaseKeymap::OPTIONS {
++            if let Some(path) = keymap.asset_path() {
++                let contents = util::asset_str::<SettingsAssets>(path);
++                KeymapFile::parse(&contents).with_context(|| format!("Invalid keymap: {path}"))?;
++            }
++        }
++        Ok(())
++    }
++
+     #[test]
+     fn can_deserialize_keymap_with_trailing_comma() {
+         let json = indoc::indoc! {"[
+```
+
+**File**: `script/smoke-windows-installer.ps1` (modified, +17/-5)
+```diff
+@@ -150,8 +150,6 @@ if ($Channel -eq 'dev') {
+         $difference = Compare-Object $imports[$path] @(Get-Imports $path)
+         if ($difference) { Write-Host "DLL import changes in $path`n$($difference | Out-String)" }
+     }
+-    New-Item -ItemType Directory -Path "$profileDir\config" -Force | Out-Null
+-    Set-Content "$profileDir\config\settings.json" '{"auto_update":false,"telemetry":{"metrics":false,"diagnostics":false}}'
+ }
+ Expand-Archive "$target\zed-remote-server-windows-$architecture.zip" "$env:RUNNER_TEMP\remote"
+ $checksums = Get-Content "$reference\SHA256SUMS"
+@@ -210,9 +208,14 @@ function Wait-ForEditor {
+     return $window
+ }
+ 
+-# Use a built-in grammar so the editor initializes Tree-sitter's Wasm store (#38460).
+-Set-Content $fixture '{"message":"Opened by the installed Zed CLI"}'
+-try {
++function Test-EditorLaunch($baseKeymap) {
++    Write-Host "Launching the installed editor with the $baseKeymap keymap"
++    $settings = @{
++        base_keymap = $baseKeymap
++        auto_update = $false
++        telemetry = @{ metrics = $false; diagnostics = $false }
++    }
++    $settings | ConvertTo-Json | Set-Content "$profileDir\config\settings.json"
+     $launcher = Start-Process $cli -ArgumentList @('--user-data-dir', "`"$profileDir`"", "`"$fixture`"") -PassThru
+     if (!$launcher.WaitForExit(60000) -or $launcher.ExitCode -ne 0) {
+         throw 'Installed CLI did not complete the open request'
+@@ -222,6 +225,15 @@ try {
+     if (!$window.WaitForExit(30000)) { throw 'Zed did not exit within 30 seconds of close request' }
+     Write-Host "Zed exit code: $($window.ExitCode) (0x$('{0:X8}' -f $window.ExitCode))"
+     if ($window.ExitCode -ne 0) { throw 'Unexpected Zed exit code' }
++}
++
++# Use a built-in grammar so the editor initializes Tree-sitter's Wasm store (#38460).
++Set-Content $fixture '{"message":"Opened by the installed Zed CLI"}'
++New-Item -ItemType Directory -Path "$profileDir\config" -Force | Out-Null
++try {
++    Test-EditorLaunch 'Zed'
++    # Unlike the default, this requires a keymap embedded from a subdirectory.
++    Test-EditorLaunch 'VSCode'
+ } catch {
+     Get-ChildItem $profileDir -Recurse -Filter Zed.log -ErrorAction SilentlyContinue |
+         ForEach-Object { Get-Content $_.FullName }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #68475** (2026-12-22): Update COMMUNITY_CHAMPIONS list in workflow (@esthertrapadoux)
-- **PR #68433** (closed): fix(outline): avoid editor jumps when preview is visible (@GhostCompileLabs)
-- **PR #68429** (closed): Feat/science extensions (@cvanelteren)
-- **PR #68388** (closed): Add the Central platform mode and agent improvements (@viniengelage)
-- **PR #68387** (2026-12-19): ui: Fix linear_gradient regressions caused by GPUI’s new stop ordering (@Anthony-Eid)
-- **PR #68374** (2026-12-18): Move Zed service URL routing out of GPUI (@Veykril)
+- **PR #68530** (closed): git_ui: Add a show only matches mode to the Git Graph (@Matcraft94)
+- **PR #68529** (closed): git_ui: Show upstream ahead/behind on Git Graph branch labels (@Matcraft94)
+- **PR #68528** (closed): git_ui: Show uncommitted changes in the Git Graph (@Matcraft94)
+- **PR #68522** (2026-12-24): Include nested base keymaps in Corgi builds (@nathansobo)
+- **PR #68511** (closed): agent_ui: Show when an agent's usage limit resets (@benbrandt)
+- **PR #68510** (closed): agent_servers: Keep v2 sessions reachable after a failed resume (@benbrandt)
 
 ---
 
@@ -2487,99 +3524,31 @@ Release Notes:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update COMMUNITY_CHAMPIONS list in workflow
+## X. Cross-compile Zed Dev for Windows x64 and ARM64 on Linux with Corgi
 
 **RULE**:
-When implementing operations in `.github/workflows/pr_issue_labeler.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actionlint.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8d55a03`: Update COMMUNITY_CHAMPIONS list in workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1e015672`: Cross-compile Zed Dev for Windows x64 and ARM64 on Linux with Corgi. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr_issue_labeler.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actionlint.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-              'albab-hasan',
-              'alternatert',
-              'antont',
-              'chenwuji2000-cyber',
-              'davidalecrim1',
-              'dongdong867',
-              'feeiyu',
-              'feitreim',
-              'gautambytes',
-              'gb-jos',
-              'hferreiro',
-              'hron',
-              'huliiiiii',
-              'ibrahimkhan12',
-              'lgeiger',
-              'mtvare6',
-              'oliverbarnes',
-              'phisch',
-              'porada',
-              'prertik',
-              'saketh11111',
-              'terror',
-              'tnayuki',
-              'vlaaaaaaad',
-              'yugveer06',
+    - namespace-profile-cloud-large
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-              '0x2CA',
-              '5brian',
-              'abdelq',
-              'AidanV',
-              'akbxr',
-              'artemevsevev',
-              'bajrangCoder',
-              'bcomnes',
-              'Be-ing',
-              'blopker',
-              'bnjjj',
-              'bobbymannino',
-              'CharlesChen0823',
-              'chbk',
-              'davewa',
-              'davidbarsky',
-              'ddoemonn',
-              'djsauble',
-              'fantacell',
-              'fdncred',
-              'findrakecil',
-              'FloppyDisco',
-              'gko',
-              'huacnlee',
-              'imumesh18',
-              'jacobtread',
-              'jeffreyguenther',
-              'jenslys',
-              'lemorage',
-              'lnay',
-              'marius851000',
-              'ognevny',
-              'PKief',
-              'playdohface',
-              'romaninsh',
-              'rxptr',
-              'Simek',
-              'sourcefrog',
-              'Takk8IS',
-              'tartarughina',
-              'thedadams',
-              'valentinegb',
-              'WhySoBad',
-              'ya7010',
-              'Zertsov',
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8d55a03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1e015672` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

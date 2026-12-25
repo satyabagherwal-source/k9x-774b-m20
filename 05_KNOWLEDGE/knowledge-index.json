@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T03:16:23.343Z",
+  "last_updated": "2026-12-25T03:30:40.717Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40738,
+  "total_items": 40745,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "8f48234e",
-      "content_hash": "d048535607fefc11842ebe094674b88616e24fcf1e63b72beb7be4e12e0375b2",
+      "source_version": "13d878c7",
+      "content_hash": "3d8d317f58e3e69ea6c4c54afd3325a44791b5a735b4fa6882daf4bea7a35fcf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T20:56:28.762Z"
+      "persisted_at": "2026-12-25T03:30:22.726Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "8f48234e",
-      "content_hash": "5b7ffd6b916120b9fc96844c0f9999b87e81af7322834d8dc9bae32960db556d",
+      "source_version": "13d878c7",
+      "content_hash": "a2fda30c0808b576d76ac41a75ffb87d6325eaf93682858bed70faa2ef7bac0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T20:56:29.173Z"
+      "persisted_at": "2026-12-25T03:30:23.232Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214572,13 +214572,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-limbo",
+      "slug": "tursodatabase-turso",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/limbo",
-      "source_version": "8f48234e",
-      "content_hash": "dba2821450c5fbafaf3d830b394504d5a2a9578b1a0feab65c82fdba3df9d4a6",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "13d878c7",
+      "content_hash": "2ca527ebad35893fb5d9b87d9868f7b460e9ec358f88d388c47a59e49c82c5e5",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214844,6 +214844,11 @@
           "number": 15626,
           "title": "Merge 'build(deps): bump semver from 7.8.5 to 7.8.6 in /examples/react-native' f",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15858,
+          "title": "Merge 'antithesis: turn on the disk faults' from Mikaël Francoeur",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214851,7 +214856,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T20:56:27.250Z",
+      "verified_at": "2026-12-25T03:30:21.020Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245504,8 +245509,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "f8d55a03",
-      "content_hash": "b5df749e41f6fefccb433d46ce517a4f56d95d5178a5a842b11123d710440fdc",
+      "source_version": "51241d45",
+      "content_hash": "98738d3c001401a5c9ba61cf94886981245d8be598a991d6696e66a6656fea7f",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -245648,6 +245653,11 @@
           "number": 15483,
           "title": "Update COMMUNITY_CHAMPIONS list in workflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15856,
+          "title": "Cross-compile Zed Dev for Windows x64 and ARM64 on Linux with Corgi",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245655,7 +245665,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:05:14.666Z",
+      "verified_at": "2026-12-25T03:30:09.124Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245697,10 +245707,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "f8d55a03",
-      "content_hash": "078db19d029a3b01dcc94e5cc90c1ed1111c57d537ba6db46279196caa818f9c",
+      "source_version": "51241d45",
+      "content_hash": "67b7ee5966e0fbc5bb6048c6dc5808c6d875e0797a0908f038a096bb32174e46",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T18:05:16.154Z"
+      "persisted_at": "2026-12-25T03:30:10.757Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -245709,10 +245719,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "f8d55a03",
-      "content_hash": "98f54c09238d54ab32f5329cddd35d3e82feb4d11a48c5ab101ccdaadad444d5",
+      "source_version": "51241d45",
+      "content_hash": "2f1d626758264c7155565bffc80ed0bb1ed120923480b69410303ca3e3c5b524",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:05:16.555Z"
+      "persisted_at": "2026-12-25T03:30:11.577Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -245734,9 +245744,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "41f3567a0ab4454f097062e2f5b498d44312bd57ec977553933b8f9abb89604e",
+      "content_hash": "59d24e72351db1b97ab7c07cd871b9596172db9b19edeca25773576d25450e2f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T18:05:30.943Z"
+      "persisted_at": "2026-12-25T03:30:34.044Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -245746,9 +245756,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "3696ce72be7cc946c730731cb8e9b3f1783fe58050d6550ea8fdab2c46336883",
+      "content_hash": "477a920518bd2567efa698a101e20c7705d7198206f48f049be580f9d92e0093",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:05:31.373Z"
+      "persisted_at": "2026-12-25T03:30:34.972Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -258855,7 +258865,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
       "source_version": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
-      "content_hash": "109c401f3524abb2cb3a6dcbb62f7bc2af1dbcd086671b4e3561bfeec3cf35e1",
+      "content_hash": "b9834b1d32cd2ac2179d6d342ccbf14d45437abe44e751a1c30ca3df48cc1493",
       "dossier_path": "07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md",
       "promoted_rules": [],
@@ -258864,7 +258874,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T04:56:53.813Z",
+      "verified_at": "2026-12-25T03:30:05.149Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258941,9 +258951,9 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings Core Invariants",
       "repository": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9d869c3a673a28c8bb446b60ac4d93162018cdc71dac96bd1545d446c5b88e5",
+      "content_hash": "5e57f8ba2754a29ad935888a59c37cf9b8c45023f761153c6953af5234a2158d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T04:57:13.508Z"
+      "persisted_at": "2026-12-25T03:30:36.027Z"
     },
     "learn-huggingface-vllm-sr-d3": {
       "learning_id": "learn-huggingface-vllm-sr-d3",
@@ -285917,8 +285927,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "ae6d1148",
-      "content_hash": "8ee18c86b5674880942f028ab05e22b3d9efc14a11a56255e0b469683e0093eb",
+      "source_version": "82db8785",
+      "content_hash": "6a525ea7765989b9c2d54c631e011cd9a175214caa613f4791a69b1188656260",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -286046,6 +286056,11 @@
           "number": 15676,
           "title": "forward raw stress-ng arguments to the daemon",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15857,
+          "title": "count response body read failures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286053,7 +286068,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T22:24:41.050Z",
+      "verified_at": "2026-12-25T03:30:15.920Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286107,10 +286122,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "ae6d1148",
-      "content_hash": "ed6e9cb6df25c847762c829eaa566015b937ced7c6288af89b8deb39ed63c134",
+      "source_version": "82db8785",
+      "content_hash": "4b42a73cbfd85231cd9df96dd400388aa2cc01bf36b889cbcf8e2350364b1e30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T22:24:43.061Z"
+      "persisted_at": "2026-12-25T03:30:18.167Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -286194,9 +286209,9 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "253d37370a48482e72de2c7d93c81a0fef697836e29e27f1ac0247def19c6778",
+      "content_hash": "372729e4b7069f64b02048975a6bedcaa656d1041d9e9a7c7264225be6e97259",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T05:41:40.713Z"
+      "persisted_at": "2026-12-25T03:30:40.253Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh-learning",
@@ -286206,9 +286221,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "b84eb8793f90cbaca519e939b21db5237c7f97597eba6bf1a8a8560e7c420190",
+      "content_hash": "6ce023b82ae55795a56dc890e132725f4bea186beb5e690a9af6f30e1ea8aa2e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T22:24:56.598Z"
+      "persisted_at": "2026-12-25T03:30:40.717Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -323591,9 +323606,9 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8 Core Invariants",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
       "source_version": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
-      "content_hash": "725f4b317a19f9444b1c1390ad62f32373676b3a4da3c91d583340f2e64d5be7",
+      "content_hash": "1294b1c8c8ca7a014918755797bdc87c6b9e19ebcd438c8be0d717b7bee13a71",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T04:56:54.576Z"
+      "persisted_at": "2026-12-25T03:30:06.409Z"
     },
     "rule-9401": {
       "learning_id": "rule-9401",
@@ -337865,10 +337880,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zed-industries-zed-agent-contract-zed-industries-zed-autonomous-specialist-perso.md",
       "title": "Agent Contract: zed-industries/zed Autonomous Specialist Persona",
       "repository": "zed-industries/zed",
-      "source_version": "2f808b3c",
-      "content_hash": "032bedfb5ee9e3a7c74379625fe489ebd4b9e1e7e6ca5cfbada5f19703d81370",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-21T02:11:54.884Z"
+      "source_version": "51241d45",
+      "content_hash": "3e4969bc458f97b084cfdd665c3034e9a98aaacf4b3cf666f63011cd97fae91c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T03:30:11.216Z"
     },
     "domain_intelligence-technical-construction-intelligence-zed-industries-zed-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -337890,9 +337905,9 @@
       "title": "Agent Contract: zed-industries-zed-learnings Autonomous Specialist Persona",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "7464ecc56e8ada9817f8bf72b3a72004552830da557566d275cb06590001dfb2",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-21T02:12:58.654Z"
+      "content_hash": "f302180fb543e1c01cbc340734e3a29581ac2cc4164063b3d02c8be9bcab7d85",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T03:30:34.537Z"
     },
     "candidate_directive-build-replace-the-loading-benchmark-page-and-keep-partial-benchmark-results": {
       "item_id": "candidate_directive-build-replace-the-loading-benchmark-page-and-keep-partial-benchmark-results",
@@ -390571,10 +390586,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-chaos-mesh-chaos-mesh-human-need-intelligence-chaos-mesh-chaos-mesh-core-invaria.md",
       "title": "Human & Need Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "ae6d1148",
-      "content_hash": "07203fe262bd9e67d7c789c781d4e568705df50f6d4ba88d876a21b3beb01ef4",
+      "source_version": "82db8785",
+      "content_hash": "f77820c2242129f41eac94632f70fa0693fcc7f145fc19d200f97151e094123c",
       "domain_letter": "A",
-      "persisted_at": "2026-12-23T22:24:42.638Z"
+      "persisted_at": "2026-12-25T03:30:17.639Z"
     },
     "candidate_directive-controllers-preserve-recovery-state-across-retries": {
       "item_id": "candidate_directive-controllers-preserve-recovery-state-across-retries",
@@ -573550,6 +573565,96 @@
       "content_hash": "1cbf3ef7dabf915438d1aed912ca619b9b0d22ad2bd4a7dffb72d47fdd700c4b",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T03:16:15.045Z"
+    },
+    "rule-15856": {
+      "learning_id": "rule-15856",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15856,
+      "title": "Cross-compile Zed Dev for Windows x64 and ARM64 on Linux with Corgi",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "51241d45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T03:30:09.124Z"
+    },
+    "candidate_directive-cross-compile-zed-dev-for-windows-x64-and-arm64-on-linux-with-corgi": {
+      "item_id": "candidate_directive-cross-compile-zed-dev-for-windows-x64-and-arm64-on-linux-with-corgi",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NIRG-cross-compile-zed-dev-for-windows-x64-and-arm64-on-linux-with-corgi.md",
+      "title": "Cross-compile Zed Dev for Windows x64 and ARM64 on Linux with Corgi",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "40a48544a93eaff3c4cc73d347be8d8839f1a59cb31e711f0ecf806c0761cba0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T03:30:33.534Z"
+    },
+    "rule-15857": {
+      "learning_id": "rule-15857",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15857,
+      "title": "count response body read failures",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "82db8785",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T03:30:15.920Z"
+    },
+    "candidate_directive-count-response-body-read-failures": {
+      "item_id": "candidate_directive-count-response-body-read-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N62S-count-response-body-read-failures.md",
+      "title": "count response body read failures",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "82db8785",
+      "content_hash": "4f79c555ba9966fea85d3913534c911a46e0396dfc42257b4cc3e416c84d3937",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-25T03:30:17.093Z"
+    },
+    "rule-15858": {
+      "learning_id": "rule-15858",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15858,
+      "title": "Merge 'antithesis: turn on the disk faults' from Mikaël Francoeur",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "13d878c7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T03:30:21.020Z"
+    },
+    "candidate_directive-merge-antithesis-turn-on-the-disk-faults-from-mika-l-francoeur": {
+      "item_id": "candidate_directive-merge-antithesis-turn-on-the-disk-faults-from-mika-l-francoeur",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NA0S-merge-antithesis-turn-on-the-disk-faults-from-mika-l-francoeur.md",
+      "title": "Merge 'antithesis: turn on the disk faults' from Mikaël Francoeur",
+      "repository": "tursodatabase/turso",
+      "source_version": "13d878c7",
+      "content_hash": "d3b46c12a163d3680582c9919400de59f9d32979c3629b6162cb1955fa5d2b61",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T03:30:22.205Z"
+    },
+    "candidate_directive-statuscheck-count-response-body-read-failures": {
+      "item_id": "candidate_directive-statuscheck-count-response-body-read-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NNHT-statuscheck-count-response-body-read-failures.md",
+      "title": "statuscheck): count response body read failures",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1931cc73a48e48b75826fa8f861fcf88989919d3d4cf9b5232c4f4d8bc8486a3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T03:30:39.667Z"
     }
   },
   "ai-builder-brain": {
