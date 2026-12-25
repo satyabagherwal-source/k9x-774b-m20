@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "509666eb",
+    "sourceVersion": "26eedeb4",
     "license": "Apache-2.0",
-    "contentHash": "c98b6426f12c1869f05d0beac6ae012e16039e80527c63c4bb07b83eb388bece",
-    "lastHarvestedAt": "2026-12-25T10:54:57.176Z",
+    "contentHash": "ed10079eff3f15d32d4f55941edae21ef3a88cea1dd581facc8c82a7de077f0c",
+    "lastHarvestedAt": "2026-12-25T12:32:55.376Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -14883,10 +14883,10 @@
     "repository": "beautifulrem/tdl-next",
     "platform": "github",
     "sourceUrl": "https://github.com/beautifulrem/tdl-next",
-    "sourceVersion": "168d9048",
+    "sourceVersion": "3fa997f1",
     "license": "AGPL-3.0",
-    "contentHash": "a67c6d190fa81d78a2f78b07258f1866a97076587e5d9795b7888fde198f21d4",
-    "lastHarvestedAt": "2026-12-23T14:10:20.893Z",
+    "contentHash": "edb9bda9139acb9f9f9341d7e46ad74a3a5efbfa6cafd24f66dd19a619a5f392",
+    "lastHarvestedAt": "2026-12-25T12:37:41.203Z",
     "learningId": "learn-github-beautifulrem-tdl-next"
   },
   "walidboulanouar-freefall": {

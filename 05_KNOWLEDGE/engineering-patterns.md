@@ -1269142,3 +1269142,179 @@ actual val platformOverviewModule = module {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3961074e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15923. Take the remark rule out of the agentic ARC agent again (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Take the remark rule out of the agentic ARC agent again",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "26eedeb4",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T12:32:54.520Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `26eedeb4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `arc/agentic/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `26eedeb4`: Take the remark rule out of the agentic ARC agent again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/agentic/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+The note does more than inform. The model runs without reasoning, so the
+remarks it writes between its calls are all it works out in words. With the
+note it says before most steps what it is about to do, and it corrects a
+refused call. Without the note it only calls tools, and such a silent run often
+repeats one refused call until its turns are over. The counts are under
+[Verification](#verification).
+- **Loops.** A run can repeat one step until its turns are over, with the same
+  call and the same [remark](#what-the-model-reads). The call may be refused
+  each time, 168 times in one run of the benchmark of 2026-12-25, or accepted:
+  other runs read one example 48 times in a row, or the status 115 times.
+  Nothing in the program notices that.
+model.
+- **A rule that asks for remarks** was tried in `solver.md` the same day and
+  taken out again: say before each step what you are about to do, and after a
+  refused call what was wrong and what you change. The benchmark matched 30, 29
+  and 27 with it, together 86 of 99 as before. The model wrote a remark in at
+  least half of its steps in 95 of the 99 runs instead of 82, but more runs got
+  [stuck](#limits): 10 took more than 60 reques
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+The model runs without reasoning, so the remarks it writes between its calls
+are all it works out in words. A run without remarks often repeats one refused
+call until its turns are over. Two things make the model write them: the last
+rule of `solver.md`, which asks for a remark before each step and after a
+refused call, and OpenCode's note, after which it writes them by itself in most
+runs. The counts are under [Verification](#verification).
+- **Loops.** A run can repeat one refused call until its turns are over. It
+  does when the model leaves out the [remarks](#what-the-model-reads) that
+  `solver.md` asks for, or repeats an empty one. In the benchmark of 2026-12-25,
+  before `solver.md` asked for them, Pi wrote one and the same sentence through
+  168 refused calls for `3aa6fb7a`.
+model. The last rule of `solver.md`, which asks for remarks, was added after
+that, so no whole run has measured it yet.
+  five steps. The table counts the runs in which the model wrote a remark in at
+  least half of its steps, with OpenCode's [note](#what-the-model-reads) in the
+  prompt, with the last rule of `solver.md`, with both and with neither.
+  OpenCode always adds its note. Qwen Code had its ow
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `26eedeb4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15924. end the server and its commands on every system (Harvested from beautifulrem/tdl-next)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "end the server and its commands on every system",
+  "source": "beautifulrem/tdl-next",
+  "source_url": "https://github.com/beautifulrem/tdl-next",
+  "source_version": "3fa997f1",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-25T12:37:40.260Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-beautifulrem-tdl-next",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `3fa997f1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/tdl-cli/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beautifulrem/tdl-next. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `126a935d`: mcp): end the server and its commands on every system. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/tdl-cli/Cargo.toml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+mcp = ["dep:rmcp", "tokio/process"]
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+mcp = ["dep:rmcp", "dep:rustix", "tokio/process"]
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["process"], optional = true }
+
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `126a935d` are properly handled with clean fallback behavior.

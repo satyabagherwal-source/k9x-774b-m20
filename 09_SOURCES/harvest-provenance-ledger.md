@@ -21861,3 +21861,5 @@ Every entry in this ledger must capture:
 | `learn-dom-i-067e2bc6` | `project://mohamedrejeb-calf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md` | 2026-12-25T11:44:51.926Z |
 | `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `7383e160` | Multi-dimensional audit evidence | 2026-12-25T12:11:14.024Z |
 | `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `73563f72` | Multi-dimensional audit evidence | 2026-12-25T12:11:38.379Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `26eedeb4` | Multi-dimensional audit evidence | 2026-12-25T12:32:55.376Z |
+| `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `3fa997f1` | Multi-dimensional audit evidence | 2026-12-25T12:37:41.203Z |

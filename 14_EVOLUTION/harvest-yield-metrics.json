@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T12:11:38.387Z",
-  "total_cycles_completed": 20482,
-  "total_learnings_persisted": 20482,
-  "total_rules_promoted": 17220,
+  "last_updated": "2026-12-25T12:37:41.209Z",
+  "total_cycles_completed": 20484,
+  "total_learnings_persisted": 20484,
+  "total_rules_promoted": 17222,
   "history": [
-    {
-      "timestamp": "2026-12-24T16:40:49.546Z",
-      "repository": "nezhahq/nezha",
-      "learningId": "learn-github-nezhahq-nezha",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T16:54:35.643Z",
-      "repository": "google/gemma-4-26B-A4B-it",
-      "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T17:16:07.156Z",
       "repository": "intfloat/multilingual-e5-small",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T12:11:38.387Z",
       "repository": "igorescodro/alkaa",
       "learningId": "learn-github-igorescodro-alkaa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T12:32:55.382Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T12:37:41.209Z",
+      "repository": "beautifulrem/tdl-next",
+      "learningId": "learn-github-beautifulrem-tdl-next",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

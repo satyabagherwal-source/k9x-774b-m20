@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "509666eb",
+  "source_version": "26eedeb4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T10:54:57.729Z",
+  "timestamp": "2026-12-25T12:32:55.757Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `509666eb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T10:54:57.729Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `26eedeb4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T12:32:55.757Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `509666eb`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `26eedeb4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T10:54:54.782Z  
+> **Harvest Timestamp**: 2026-12-25T12:32:53.596Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -50,16 +50,11 @@ PROVENANCE_END -->
 
 ### Core Architecture Module: `arc/agentic/src/conductor/opencode-worker.ts`
 ```
+import { mkdirSync } from "node:fs";
 import { registerHooks } from "node:module";
-import { parentPort, workerData } from "node:worker_threads";
-import { messageOf } from "../core/errors.ts";
+import { join } from "node:path";
 import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
-import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
-
-/**
- * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
- * session, and one message after another.
- */
+import { report, serve, settings } from "./worker.ts";
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -80,20 +75,17 @@ const workbench = "arc";
 /** How many seconds OpenCode may take to reach the workbench. */
 const connectLimit = 30;
 
-if (!parentPort) {
-  throw new Error("This module runs in a worker thread");
-}
-const run = parentPort;
-const { config, directory, database, agent, model } =
-  workerData as HostSettings;
+const { config, directory, home, agent, model } = settings;
 const location = { directory };
+const data: string = join(home, "data", "opencode");
+mkdirSync(data, { recursive: true });
 
 const opencode = await OpenCode.create({
   // Only the agent's directory configures OpenCode: neither the working
   // directory nor Claude Code's files do.
   config: { directory: config, project: false, claude: false },
   instructions: { claude: false },
-  database: { path: database },
+  database: { path: join(data, "opencode.db") },
   // The configuration names the model, and the agent has no files to watch.
   models: { fetch: false },
   fs: { filewatcher: false },
@@ -107,40 +99,24 @@ const { id: sessionID } = await opencode.sessions.create({
   model: { id, providerID, ...(variant === undefined ? {} : { variant }) },
   location,
 });
-report({ type: "event", event: { type: "session", session: sessionID } });
+report({ type: "session", session: sessionID });
 
 const reader = new EventReader();
 let connected = false;
-let turn: Promise<void> | undefined;
 
-run.on("message", (request: HostRequest) => {
-  if (request.type === "prompt") {
-    turn = answer(request.text);
-  } else {
-    void close();
-  }
-});
-
-async function answer(text: string): Promise<void> {
-  let error: string | undefined;
-  try {
+serve({
+  converse: async (text: string) => {
     if (!connected) {
       await connect();
       connected = true;
     }
     await converse(text);
-  } catch (reason) {
-    error = messageOf(reason);
-  }
-  report({ type: "stopped", error });
-}
-
-async function close(): Promise<void> {
-  await opencode.sessions.interrupt({ sessionID }).catch(() => undefined);
-  await turn;
-  await opencode.close();
-  run.close();
-}
+  },
+  interrupt: async () => {
+    await opencode.sessions.interrupt({ sessionID });
+  },
+  close: () => opencode.close(),
+});
 
 /**
  * Waits until OpenCode has the workbench's tools. Left to itself it waits two
@@ -214,7 +190,7 @@ async function converse(text: string): Promise<void> {
       default: {
         const progress = reader.read(event);
         if (progress) {
-          report({ type: "event", event: progress });
+          report(progress);
         }
       }
     }
@@ -241,7 +217,414 @@ function inOrder(address: string | undefined): typeof fetch {
   };
 }
 
-function report(message: HostReport): void {
+```
+
+### Core Architecture Module: `arc/agentic/src/conductor/pi-worker.ts`
+```
+import { join } from "node:path";
+import {
+  createAgentSession,
+  createExtensionRuntime,
+  defineTool,
+  ModelRuntime,
+  SessionManager,
+  SettingsManager,
+  type ResourceLoader,
+} from "@earendil-works/pi-coding-agent";
+import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
+import { composePrompt, parseModel, readAgent } from "./agent.ts";
+import { readEvent } from "./pi-events.ts";
+import { callLimit, connect } from "./workbench.ts";
+import { report, serve, settings } from "./worker.ts";
+
+const toolPrefix = "arc_";
+
+const retries = 6;
+
+const { config, directory, home, agent, model } = settings;
+const { steps, instructions } = readAgent(config, agent);
+
+const modelRuntime = await ModelRuntime.create({
+  authPath: join(home, "auth.json"),
+  modelsPath: join(config, "pi.json"),
+  modelsStorePath: join(home, "models-store.json"),
+});
+const invalid: string | undefined = modelRuntime.getError();
+if (invalid !== undefined) {
+  throw new Error(invalid);
+}
+const { provider, id } = parseModel(model);
+const known = modelRuntime.getModel(provider, id);
+if (!known) {
+  throw new Error(`it does not know the model ${model}`);
+}
+const prompt: string = composePrompt(
+  instructions,
+  { provider, id, name: known.name },
+  directory,
+);
+
+const { client, tools } = await connect();
+
+const resourceLoader: ResourceLoader = {
+  getExtensions: () => ({
+    extensions: [],
+    errors: [],
+    runtime: createExtensionRuntime(),
+  }),
+  getSkills: () => ({ skills: [], diagnostics: [] }),
+  getPrompts: () => ({ prompts: [], diagnostics: [] }),
+  getThemes: () => ({ themes: [], diagnostics: [] }),
+  getAgentsFiles: () => ({ agentsFiles: [] }),
+  getSystemPrompt: () => prompt,
+  getSystemPromptSource: () => undefined,
+  getAppendSystemPrompt: () => [],
+  getAppendSystemPromptSources: () => [],
+  extendResources: () => undefined,
+  reload: () => Promise.resolve(),
+};
+
+const { session } = await createAgentSession({
+  cwd: directory,
+  agentDir: home,
+  modelRuntime,
+  model: known,
+  thinkingLevel: "off",
+  resourceLoader,
+  sessionManager: SessionManager.create(directory, join(home, "sessions")),
+  settingsManager: SettingsManager.inMemory({
+    cacheWarming: "off",
+    retry: { maxRetries: retries },
+  }),
+  noTools: "builtin",
+  customTools: tools.map(({ name, description = "", inputSchema }) =>
+    defineTool({
+      name: `${toolPrefix}${name}`,
+      label: name,
+      description,
+      parameters: inputSchema,
+      executionMode: "sequential",
+      execute: async (_call, input, signal) => {
+        const { content } = CallToolResultSchema.parse(
+          await client.callTool(
+            { name, arguments: input as Record<string, unknown> },
+            undefined,
+            { timeout: callLimit, ...(signal ? { signal } : {}) },
+          ),
+        );
+        return {
+          content: content.flatMap((part) =>
+            part.type === "text" ? [{ type: "text", text: part.text }] : [],
+          ),
+          details: undefined,
+        };
+      },
+    }),
+  ),
+});
+report({ type: "session", session: session.sessionId });
+
+let requests = 0;
+let interrupted = false;
+session.subscribe((event) => {
+  readEvent(event)
+    .filter(({ type }) => !interrupted || type !== "tool_failed")
+    .forEach(report);
+  if (
+    event.type === "turn_end" &&
+    event.message.role === "assistant" &&
+    event.message.stopReason !== "error"
+  ) {
+    requests += 1;
+    if (requests === steps) {
+      void interrupt();
+    }
+  }
+});
+
+serve({
+  converse: async (text: string) => {
+    requests = 0;
+    interrupted = false;
+    await session.prompt(text, { expandPromptTemplates: false });
+    const answer = session.messages.findLast(
+      (message) => message.role === "assistant",
+    );
+    if (answer?.stopReason === "error") {
+      throw new Error(answer.errorMessage ?? "the model request failed");
+    }
+  },
+  interrupt,
+  close: async () => {
+    session.dispose();
+    await client.close();
+  },
+});
+
+async function interrupt(): Promise<void> {
+  interrupted = true;
+  await session.abort();
+}
+
+```
+
+### Core Architecture Module: `arc/agentic/src/conductor/qwen-code-worker.ts`
+```
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { PassThrough } from "node:stream";
+import {
+  query,
+  type SDKResultMessage,
+  type SDKSystemMessage,
+  type SDKUserMessage,
+} from "@qwen-code/sdk";
+import * as z from "zod";
+import { messageOf } from "../core/errors.ts";
+import { parse } from "../core/validation.ts";
+import { composePrompt, parseModel, readAgent } from "./agent.ts";
+import { EventReader } from "./qwen-code-events.ts";
+import { callLimit, connect } from "./workbench.ts";
+import { report, serve, settings } from "./worker.ts";
+
+const workbench = "arc";
+
+const toolPrefix = `mcp__${workbench}__`;
+
+const Configuration = z.looseObject({
+  modelProviders: z.record(
+    z.string(),
+    z.array(
+      z.looseObject({
+        id: z.string(),
+        name: z.string().optional(),
+        generationConfig: z
+          .looseObject({ extra_body: z.looseObject({}).prefault({}) })
+          .prefault({}),
+      }),
+    ),
+  ),
+  modelPricing: z
+    .record(
+      z.string(),
+      z.looseObject({
+        inputPerMillionTokens: z.number(),
+        cachedInputPerMillionTokens: z.number().optional(),
+        outputPerMillionTokens: z.number(),
+      }),
+    )
+    .default({}),
+});
+
+const { config, directory, agent, model } = settings;
+const { steps, instructions } = readAgent(config, agent);
+
+const file: string = join(config, "qwen-code.json");
+const configuration = parse(
+  Configuration,
+  JSON.parse(readFileSync(file, "utf8")),
+  file,
+);
+const { provider, id } = parseModel(model);
+const known = configuration.modelProviders[provider]?.find(
+  (candidate) => candidate.id === id,
+);
+if (!known) {
+  throw new Error(`it does not know the model ${model}`);
+}
+
+const { client, tools } = await connect();
+await client.close();
+known.generationConfig.extra_body.tools = tools.map(
+  ({ name, description, inputSchema }) => ({
+    type: "function",
+    function: {
+      name: `${toolPrefix}${name}`,
+      description,
+      parameters: inputSchema,
+      strict: false,
+    },
+  }),
+);
+
+const project: string = join(directory, ".qwen");
+const systemSettings: string = join(tmpdir(), "qwen-code.json");
+mkdirSync(project);
+writeFileSync(join(project, ".env"), "");
+writeFileSync(join(project, "output-language.md"), "");
+writeFileSync(systemSettings, JSON.stringify(configuration));
+
+const { ARC_WORKBENCH_URL = "", ARC_WORKBENCH_TOKEN = "" } = process.env;
+const messages = new PassThrough({ objectMode: true });
+const conversation = query({
+  prompt: messages as AsyncIterable<SDKUserMessage>,
+  options: {
+    cwd: directory,
+    env: { QWEN_CODE_SYSTEM_SETTINGS_PATH: systemSettings },
+    model: id,
+    permissionMode: "default",
+    systemPrompt: composePrompt(
+      instructions.replaceAll("arc_", toolPrefix),
+      { provider, id, name: known.name ?? id },
+      directory,
+    ),
+    mcpServers: {
+      [workbench]: {
+        httpUrl: ARC_WORKBENCH_URL,
+        headers: { Authorization: `Bearer ${ARC_WORKBENCH_TOKEN}` },
+        timeout: callLimit,
+        trust: true,
+      },
+    },
+  },
+});
+
+const reader = new EventReader(steps, configuration.modelPricing[id]);
+let turn: PromiseWithResolvers<void> | undefined;
+let interrupted = false;
+let session: string | undefined;
+void follow();
+
+serve({
+  converse: async (text: string) => {
+    reader.begin();
+    interrupted = false;
+    turn = Promise.withResolvers<void>();
+    messages.write({
+      type: "user",
+      session_id: "",
+      parent_tool_use_id: null,
+      message: { role: "user", content: text },
+    } satisfies SDKUserMessage);
+    await turn.promise;
+  },
+  interrupt,
+  close: () => conversation.close(),
+});
+
+async function follow(): Promise<void> {
+  try {
+    for await (const message of conversation) {
+      reader
+        .read(message)
+        .filter(({ type }) => !interrupted || type !== "tool_failed")
+        .forEach(report);
+      if (message.type === "system" && message.subtype === "init") {
+        open(message);
+      } else if (message.type === "result") {
+        settle(message);
+      } else if (reader.exhausted && !interrupted) {
+        await interrupt();
+      }
+    }
+    turn?.reject(new Error("it ended before the agent did"));
+  } catch (error) {
+    turn?.reject(new Error(messageOf(error), { cause: error }));
+  }
+}
+
+function open({
+  session_id,
+  tools: offered = [],
+  mcp_servers = [],
+}: SDKSystemMessage): void {
+  const status: string | undefined = mcp_servers.find(
+    ({ name }) => name === workbench,
+  )?.status;
+  const foreign: string[] = offered.filter(
+    (name: string) => !name.startsWith(toolPrefix),
+  );
+  if (status !== "connected") {
+    throw new Error(`it cannot reach the workbench: ${status ?? "unknown"}`);
+  }
+  if (foreign.length > 0) {
+    throw new Error(`it offers tools of its own: ${foreign.join(", ")}`);
+  }
+  if (session !== session_id) {
+    session = session_id;
+    report({ type: "session", session });
+  }
+}
+
+function settle(result: SDKResultMessage): void {
+  if (result.is_error && !interrupted) {
+    turn?.reject(new Error(result.error?.message ?? result.subtype));
+  } else {
+    turn?.resolve();
+  }
+}
+
+async function interrupt(): Promise<void> {
+  interrupted = true;
+  await conversation.interrupt();
+}
+
+```
+
+### Core Architecture Module: `arc/agentic/src/conductor/worker.ts`
+```
+import { parentPort, workerData } from "node:worker_threads";
+import { messageOf } from "../core/errors.ts";
+import type { AgentEvent } from "./conductor.ts";
+import type { HostReport, HostRequest, HostSettings } from "./host.ts";
+
+export interface Session {
+  converse(text: string): Promise<void>;
+  interrupt(): Promise<void>;
+  close(): Promise<void>;
+}
+
+if (!parentPort) {
+  throw new Error("This module runs in a worker thread");
+}
+const run = parentPort;
+const opened = Promise.withResolvers<Session>();
+let turn: Promise<void> | undefined;
+
+export const settings = workerData as HostSettings;
+
+run.on("message", (request: HostRequest) => {
+  switch (request.type) {
+    case "prompt":
+      turn = answer(request.text);
+      break;
+    case "close":
+      void close();
+      break;
+    case "stop":
+      process.exit(1);
+  }
+});
+
+export function serve(session: Session): void {
+  opened.resolve(session);
+}
+
+export function report(event: AgentEvent): void {
+  send({ type: "event", event });
+}
+
+async function answer(text: string): Promise<void> {
+  let error: string | undefined;
+  try {
+    const session: Session = await opened.promise;
+    await session.converse(text);
+  } catch (reason) {
+    error = messageOf(reason);
+  }
+  send({ type: "stopped", error });
+}
+
+async function close(): Promise<void> {
+  const session: Session = await opened.promise;
+  await session.interrupt().catch(() => undefined);
+  await turn;
+  await session.close();
+  run.close();
+}
+
+function send(message: HostReport): void {
   run.postMessage(message);
 }
 
@@ -462,117 +845,6 @@ export function retry<This>(policy: RetryPolicy<This>) {
 
 ```
 
-### Core Architecture Module: `arc/agentic/src/core/decorators/serialized.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Lets one call of an async method run at a time on each instance. Calls that
- * arrive meanwhile wait their turn and run in the order they arrived, whether
- * the calls before them succeeded or threw.
- */
-export function serialized<This extends object, Args extends unknown[], Return>(
-  method: AsyncMethod<This, Args, Return>,
-  _context: MethodContext<This, Args, Promise<Return>>,
-): AsyncMethod<This, Args, Return> {
-  const tails = new WeakMap<This, Promise<void>>();
-
-  return function (this: This, ...args: Args): Promise<Return> {
-    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
-    const result: Promise<Return> = previous.then(() =>
-      method.apply(this, args),
-    );
-    tails.set(
-      this,
-      result.then(
-        () => undefined,
-        () => undefined,
-      ),
-    );
-    return result;
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/decorators/timed.ts`
-```
-import type { AsyncMethod, MethodContext } from "./method.ts";
-
-/**
- * Measures an async method that succeeds and hands the instance, the elapsed
- * milliseconds and the result to the report. A method that throws reports
- * nothing.
- */
-export function timed<This, Return>(
-  report: (self: This, milliseconds: number, result: Return) => void,
-) {
-  return function <Args extends unknown[]>(
-    method: AsyncMethod<This, Args, Return>,
-    _context: MethodContext<This, Args, Promise<Return>>,
-  ): AsyncMethod<This, Args, Return> {
-    return async function (this: This, ...args: Args): Promise<Return> {
-      const startedAt: number = performance.now();
-      const result: Return = await method.apply(this, args);
-      report(this, performance.now() - startedAt, result);
-      return result;
-    };
-  };
-}
-
-```
-
-### Core Architecture Module: `arc/agentic/src/core/errors.ts`
-```
-/** Reads the message of whatever a `catch` clause received. */
-export function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-/**
- * Each error class names itself on its prototype rather than in a field, so
- * the name is already there when the stack trace is captured.
- */
-
-/** The configuration file or a command-line argument is unusable. */
-export class ConfigError extends Error {
-  static {
-    this.prototype.name = "ConfigError";
-  }
-}
-
-/** What is known about a failed Nucleoid run. */
-export interface NucleoidReport {
-  /** What Nucleoid printed about the failure. */
-  readonly diagnostic?: string | undefined;
-  /** The program that failed. */
-  readonly program?: string | undefined;
-}
-
-/** The Nucleoid executable failed, or printed something that is not a result. */
-export class NucleoidError extends Error {
-  static {
-    this.prototype.name = "NucleoidError";
-  }
-
-  constructor(
-    message: string,
-    readonly report: NucleoidReport = {},
-    options?: ErrorOptions,
-  ) {
-    super(message, options);
-  }
-}
-
-/** The agent that manages the flow failed, or stopped without a prediction. */
-export class AgentError extends Error {
-  static {
-    this.prototype.name = "AgentError";
-  }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -600,138 +872,251 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abb214ae` (2026-12-25)
-**Commit Message**: Draft NUC 259 Do-While and Repeat-While Loops
+### Incident Patch 1: `26eedeb4` (2026-12-25)
+**Commit Message**: Take the remark rule out of the agentic ARC agent again
 
-Category: Language compatibility, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 4 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 25-Dec-2026. No stale Draft
-was found first: NUC 258, the only allocated Draft, was allocated about
-twenty minutes before the draw.
-- No NUC proposes it. NUC 126 set do: with a final while line aside,
-  and NUCs 63, 115 and 126 list do ... while among the forms they did
-  not add.
-- At the accepted revision, a repeat: suite followed by a while line
-  raises SyntaxError("Expected 'until' after 'repeat'"), and do:
-  followed by an indented suite raises SyntaxError("Unexpected ':'").
-  No accepted test pins either spelling, and no executable case or
-  dataset record uses them.
+The rule asked for a remark before each step and showed no gain. The ARC
+Benchmark ran its 33 puzzles once with each harness: with the rule 30
+matched exactly with OpenCode, 29 with Pi and 27 with Qwen Code, without
+it 29, 29 and 28, together 86 of 99 both times.
 
-Requested change: add the exit-controlled loop of C, C++, Java,
-JavaScript, TypeScript, C# and Kotlin (do ... while) and of Swift
-(repeat ... while) in Nucleoid's indented layout: do: or repeat: opens
-the suite, and while CONDITION on its own line after it closes it. The
-loop is exactly NUC 126's repeat: closed by until not (CONDITION). The
-names do and while, and every accepted reading
+The model did talk its steps through more often, in 95 of the 99 runs
+instead of 82. But more runs got stuck: 10 took more than 60 requests
+instead of 3, and all runs together took 2,231 instead of 1,624. They
+repeated a call that was accepted, such as reading one example 48 times
+in a row, with the same sentence each time.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+solver.md is as it was in b962926b, and the README records the trial.
+process.pdf stays as it is: the rule changed no step that it shows.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+
+**File**: `arc/agentic/README.md` (modified, +22/-25)
 ```diff
-@@ -302,6 +302,7 @@ Created: 31-Jul-2026
- | [237](nuc-0237.md) | Nil as Null | Accepted |
- | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Accepted |
- | [244](nuc-0244.md) | C# Interpolated Strings | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
-+| [259](nuc-0259.md) | Do-While and Repeat-While Loops | Draft |
+@@ -666,12 +666,12 @@ The agent reads instructions and tool descriptions alongside JSON data:
+   go on, and every answer of the workbench, with error codes and field
+   paths instead of explanations.
  
- ### Documentation
+-The model runs without reasoning, so the remarks it writes between its calls
+-are all it works out in words. A run without remarks often repeats one refused
+-call until its turns are over. Two things make the model write them: the last
+-rule of `solver.md`, which asks for a remark before each step and after a
+-refused call, and OpenCode's note, after which it writes them by itself in most
+-runs. The counts are under [Verification](#verification).
++The note does more than inform. The model runs without reasoning, so the
++remarks it writes between its calls are all it works out in words. With the
++note it says before most steps what it is about to do, and it corrects a
++refused call. Without the note it only calls tools, and such a silent run often
++repeats one refused call until its turns are over. The counts are under
++[Verification](#verification).
  
-@@ -571,6 +572,7 @@ Created: 31-Jul-2026
- | [256](nuc-0256.md) | Simultaneous Updates | Standards Track | Runtime features | Accepted |
- | [257](nuc-0257.md) | Interactive Session Redo | Standards Track | Runtime features | Accepted |
- | [258](nuc-0258.md) | Error Traces | Standards Track | Runtime features | Draft |
-+| [259](nuc-0259.md) | Do-While and Repeat-While Loops | Standards Track | Language compatibility | Draft |
+ The examples follow `static`'s rule for the shared few-shot context: the agent
+ may read every instruction dataset, the running puzzle's own included.
+@@ -779,11 +779,11 @@ the dataset PDF belong to the workspace, not to `agentic`.
+   answered and had their calls carried out, the one that called `submit`
+   among them. The request that the end of the run cuts off is not in it,
+   and the run cannot tell whether the provider bills that request.
+-- **Loops.** A run can repeat one refused call until its turns are over. It
+-  does when the model leaves out the [remarks](#what-the-model-reads) that
+-  `solver.md` asks for, or repeats an empty one. In the benchmark of 2026-12-25,
+-  before `solver.md` asked for them, Pi wrote one and the same sentence through
+-  168 refused calls for `3aa6fb7a`.
++- **Loops.** A run can repeat one step until its turns are over, with the same
++  call and the same [remark](#what-the-model-reads). The call may be refused
++  each time, 168 times in one run of the benchmark of 2026-12-25, or accepted:
++  other runs read one example 48 times in a row, or the status 115 times.
++  Nothing in the program notices that.
+ - **Repaired arguments.** Before Qwen Code calls the workbench, it repairs
+   arguments that are not valid JSON: single quotes, a code fence, an end that
+   is cut off. No setting stops it, so a call that OpenCode and Pi refuse can
+@@ -889,33 +889,30 @@ of "Checks" and "Figures" above that were added after its run of 2026-12-23,
+ and the end of a run at its submission, were not part of that run.
  
- ## Copyright
+ Pi and Qwen Code were compared with OpenCode on 2026-12-25, with the default
+-model. The last rule of `solver.md`, which asks for remarks, was added after
+-that, so no whole run has measured it yet.
++model.
  
+ - **The benchmark.** The **ARC Benchmark** workflow ran its 33 puzzles once with
+   each harness. OpenCode and Pi matched 29 exactly and Qwen Code 28, no clear
+   difference in one run each. None of the three matched `0520fde7`, `8be77c9e`
+   and `fafffa47`. OpenCode also missed `28bf18c6`, Pi `3aa6fb7a`, and Qwen Code
+   `0ca9ddb6` and `0d3d703e`.
++- **A rule that asks for remarks** was tried in `solver.md` the same day and
++  taken out again: say before each step what you are about to do, and after a
++  refused call what was wrong and what you change. The benchmark matched 30, 29
++  and 27 with it, together 86 of 99 as before. The model wrote a remark in at
++  least half of its steps in 95 of the 99 runs instead of 82, but more runs got
++  [stuck](#limits): 10 took more than 60 requests instead of 3.
+ - **Without the note.** Before Pi and Qwen Code got OpenCode's
+   [note](#what-the-model-reads), local runs on the six puzzles of the
+   [batch runner](../README.md#parallel-local-run) matched all six exactly with
+   OpenCode and four each with Pi and Qwen Code. In three more runs each on
+   `3aa6fb7a` and `0ca9ddb6`, OpenCode matched in 5 of 6, Pi and Qwen Code in 1
+   of 6 each.
+ - **Remarks.** On `3aa6fb7a` and `0ca9ddb6`, eight runs each were cut off after
+-  five steps. The table counts the runs in which the model wrote a remark in at
+-  least half of its steps, with OpenCode's [note](#what-the-model-reads) in the
+-  prompt, with the last rule of `solver.md`, with both and with neither.
+-  OpenCode always adds its note. Qwen Code had its own startup context only in
+-  the row of the note, so its present setup, with all three, is not among them.
+-
+-  | In the prompt     | OpenCode | Pi     | Qwen Code |
+-  | ----------------- | -------- | ------ | --------- |
+-  | Neither           |          | 0 of 8 | 0 of 8    |
+-  | The note          | 6 of 8   | 8 of 8 | 6 of 8    |
+-  | The rule          |          | 7 of 8 | 6 of 8    |
+-  | The note and rule | 8 of 8   | 8 of 8 | 8 of 8    |
++  five steps. The model wrote a remark in at least half of its steps in 6 runs
++  with OpenCode, 8 with Pi and 6 with Qwen Code. Without the no
 ```
 
-**File**: `docs/nuc-0259.md` (added, +85/-0)
+**File**: `arc/agentic/agent/agents/solver.md` (modified, +0/-1)
 ```diff
-@@ -0,0 +1,85 @@
-+# NUC 259 -- Do-While and Repeat-While Loops
+@@ -69,4 +69,3 @@ Work from the whole to the parts.
+ - The prediction is what the rules and your drawings produce. There is no way to pass an answer grid, so do not look for one.
+ - Go on until `arc_submit` answers `{"ok": true, "frozen": true}`. Do not stop to ask or to report.
+ - Call several tools in one step when they do not depend on each other, such as reading several examples, setting the instances of several training pairs or drawing several objects.
+-- Before the calls of each step, say in one or two sentences what you are about to do. After a refused call, say first what the issues name and what you change.
+```
+
+---
+
+### Incident Patch 2: `8d5a9ad9` (2026-12-25)
+**Commit Message**: Ask the agentic ARC agent for a remark before each step
+
+The model runs without reasoning, so what it writes between its calls is
+all it works out in words. Some runs wrote nothing there, or the same
+empty sentence again and again, and repeated a refused call until their
+turns were over. solver.md now asks for a remark before each step and,
+after a refused call, for what was wrong and what changes. The user
+decided this.
+
+In runs cut off after five steps, the model kept writing remarks in 8 of
+8 runs with each harness, against 6 of 8 with OpenCode before. No whole
+run has measured the rule yet.
+
+The README records the ARC Benchmark of the commit before this one,
+without the rule: OpenCode and Pi matched 29 of 33 puzzles exactly, Qwen
+Code 28.
+
+The ARC instructions now accept that Qwen Code repairs tool arguments
+that are not valid JSON, for Qwen Code alone, because no setting stops
+it. process.pdf stays as it is: the rule changes no step that it shows.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +4/-2)
+```diff
+@@ -144,8 +144,10 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
+ - Require every tool call to carry one JSON object of arguments matching the
+   tool's schema. Validate its structure and values before code execution or
+   grid composition. Reject malformed JSON, invalid grids, and unknown
+-  operations explicitly; never strip text to manufacture success. What the
+-  agent writes besides its tool calls is shown and never acted on.
++  operations explicitly; never strip text to manufacture success. One exception
++  is accepted: Qwen Code itself repairs arguments that are not valid JSON before
++  it calls the workbench, and no setting stops it. What the agent writes besides
++  its tool calls is shown and never acted on.
+ - Keep errors visible. A refused call, and any other model-facing retry, uses
+   JSON error codes and field paths, stays within the caller's budget, and never
+   supplies test answers. Nucleoid's own diagnostic has a JSON field of its own.
+```
+
+**File**: `arc/agentic/README.md` (modified, +44/-27)
+```diff
+@@ -666,12 +666,12 @@ The agent reads instructions and tool descriptions alongside JSON data:
+   go on, and every answer of the workbench, with error codes and field
+   paths instead of explanations.
+ 
+-The note does more than inform. The model runs without reasoning, so the
+-remarks it writes between its calls are all it works out in words. With the
+-note it says before most steps what it is about to do, and it corrects a
+-refused call. Without the note it only calls tools, and such a silent run often
+-repeats one refused call until its turns are over. The counts are under
+-[Verification](#verification).
++The model runs without reasoning, so the remarks it writes between its calls
++are all it works out in words. A run without remarks often repeats one refused
++call until its turns are over. Two things make the model write them: the last
++rule of `solver.md`, which asks for a remark before each step and after a
++refused call, and OpenCode's note, after which it writes them by itself in most
++runs. The counts are under [Verification](#verification).
+ 
+ The examples follow `static`'s rule for the shared few-shot context: the agent
+ may read every instruction dataset, the running puzzle's own included.
+@@ -779,13 +779,18 @@ the dataset PDF belong to the workspace, not to `agentic`.
+   answered and had their calls carried out, the one that called `submit`
+   among them. The request that the end of the run cuts off is not in it,
+   and the run cannot tell whether the provider bills that request.
+-- **Silent runs.** With every harness, the model writes no
+-  [remarks](#what-the-model-reads) in some runs, and such a run can repeat one
+-  refused call until its turns are over.
++- **Loops.** A run can repeat one refused call until its turns are over. It
++  does when the model leaves out the [remarks](#what-the-model-reads) that
++  `solver.md` asks for, or repeats an empty one. In the benchmark of 2026-12-25,
++  before `solver.md` asked for them, Pi wrote one and the same sentence through
++  168 refused calls for `3aa6fb7a`.
+ - **Repaired arguments.** Before Qwen Code calls the workbench, it repairs
+   arguments that are not valid JSON: single quotes, a code fence, an end that
+   is cut off. No setting stops it, so a call that OpenCode and Pi refuse can
+-  reach the workbench there.
++  reach the workbench there. The
++  [ARC instructions](../../.claude/rules/arc.instructions.md#json-data-in-json-data-out)
++  accept that for Qwen Code alone. The workbench checks the repaired arguments
++  like any others.
+ 
+ ## Verification
+ 
+@@ -881,24 +886,36 @@ Results with a real model come from the **ARC Benchmark** workflow, which the
+ workspace describes under
+ [GitHub Actions reporting](../README.md#github-actions-reporting). The checks
+ of "Checks" and "Figures" above that were added after its run of 2026-12-23,
+-and the end of a run at its submission, are not measured with a real model.
+-
+-Pi and Qwen Code were compared with OpenCode in local runs of the default model
+-on 2026-12-25. The benchmark as a whole is not measured with either.
+-
++and the end of a run at its submission, were not part of that run.
 +
-+```
-+NUC: 259
-+Title: Do-While and Repeat-While Loops
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Language compatibility
-+Created: 25-Dec-2026
-+```
++Pi and Qwen Code were compared with OpenCode on 2026-12-25, with the default
++model. The last rule of `solver.md`, which asks for remarks, was added after
++that, so no whole run has measured it yet.
 +
-+## Abstract
-+
-+- Add the exit-controlled loop as C, C++, Java, JavaScript, TypeScript, C#
-+  and Kotlin spell it, `do ... while`, and as Swift spells it,
-+  `repeat ... while`, in Nucleoid's indented layout: `do:` or `repeat:`
-+  opens the loop's suite, and `while CONDITION` on its own line after the
-+  suite, at the indentation of `do` or `repeat`, closes it.
-+- The body runs once, and then again for as long as the condition holds,
-+  tested after every iteration with the truthiness of `if`. The loop is
-+  exactly [NUC 126](nuc-0126.md)'s `repeat:` loop closed by
-+  `until not (CONDITION)`, with its body semantics, its bound of 100,000
-+  iterations and its `TypeError("Loop did not terminate")`.
-+- Only programs that are syntax errors at the accepted revision change: a
-+  `repeat:` suite followed by a `while` line raises
-+  `SyntaxError("Expected 'until' after 'repeat'")`, and `do:` followed by
-+  an indented suite raises `SyntaxError("Unexpected ':'")`. `do` and
-+  `while` stay ordinary names, `do: NAME` keeps its accepted reading, and
-+  a `while` line after any other statement keeps the reading that
-+  [NUC 63](nuc-0063.md) keeps.
-+- The language gains no reserved word and no token. As a Language
-+  compatibility proposal in a continuous cycle, it skips the token
-+  comparison entirely; the skip is not a pass.
-+
-+## Motivation
-+
-+- Most of the languages that Nucleoid aspires to cover write an
-+  exit-controlled loop as `do { BODY } while (CONDITION)`: C, C++, Java,
-+  JavaScript, TypeScript, C# and Kotlin. Swift writes
-+  `repeat { BODY } while CONDITION`. Their condition says when the loop
-+  goes on.
-+- Nucleoid's exit-controlled loop, NUC 126's `repeat:` closed by
-+  `until CONDITION`, takes Pascal's and Lua's word order, whose condition
-+  says when the loop stops. A program ported from those languages, or
-+  written by a programmer who knows them, inverts each such condition into
-+  `until not (...)`, and the familiar spelling is rejected: `repeat:` with
-+  its suite and then `while x < 5` raises
-+  `SyntaxError("Expected 'until' after 'repeat'")`.
-+- NUC 126 set `do:` with a final `while CONDITION` line aside because "the
-+  condition reads in the opposite sense, and `while CONDITION` after a
-+  suite is an accepted juxtaposition of the name `while` and an expression
-+  that NUC 63 keeps". The opposite sense is the familiar one that this
-+  proposal adds beside `until`, and the juxtaposition stays: only a `while`
-+  line that closes a `do:` or bare `repeat:` suite, a syntax error today,
-+  gains the loop's reading.
-+- NUCs 63, 115 and 126 list `do ... while` among the forms they did not
-+  add, and no NUC proposes it.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
++- **The benchmark.** The **ARC Benchmark** workflow ran its 33 puzzles once with
++  each harness. OpenCode and Pi matched 29 exactly and Qwen Code 28, no clear
++  difference in one run each. None of the three matched `0520fde7`, `8be77c9e`
++  and `fafffa47`. OpenCode also missed `28bf18c6`, Pi `3aa6fb7a`, and Qwen Code
++  `0ca9ddb6` and `0d3d703e`.
++- **Without the note.** Before Pi and Qwen Code got OpenCode's
++  [note](#what-the-model-reads), local runs on the six puzzles of the
++  [batch runner](../README.md#parallel-local-run) matched all six exactly with
++  OpenCode and four each with Pi and Qwen Code. In three more runs each on
++  `3aa6fb7a` and `0ca9ddb6`, OpenCode matched in 5 of 6, Pi and Qwen Code in 1
++  of 6 each.
+ - **Remarks.** On `3aa6fb7a` and `0ca9ddb6`, eight runs each were cut off after
+-  five steps. The model wrote a remark in at least half of its steps in 6 runs
+-  with OpenCode, 8 with Pi and 6 with Qwen Code. Without the
+-  [note](#what-the-model-reads) and Qwen Code's own startup context, it did so
+-  in none of 8 runs with Pi and none of 8 with Qwen Code.
+-- **Whole runs without the note.** On the six puzzles of the
+-  [batch runner](../README.md#parallel-local-run), OpenCode matched all six
+-  exactly, Pi and Qwen Code four each. In three more runs each on `3aa6fb7a`
+-  and `0ca9ddb6`, OpenCode matched in 5 of 6, Pi and Qwen Code in 1 of 6 each.
+-- **Whole runs with the note.** On `3aa6fb7a`, with a single turn, Pi matched
+-  in 4 of 4 runs, against 0 of 4 without the note, and Qwen Code in 2 of 4. Its
+-  startup context, which it now gets as well, was still switched off then, so
+-  its present set
+```
+
+**File**: `arc/agentic/agent/agents/solver.md` (modified, +1/-0)
+```diff
+@@ -69,3 +69,4 @@ Work from the whole to the parts.
+ - The prediction is what the rules and your drawings produce. There is no way to pass an answer grid, so do not look for one.
+ - Go on until `arc_submit` answers `{"ok": true, "frozen": true}`. Do not stop to ask or to report.
+ - Call several tools in one step when they do not depend on each other, such as reading several examples, setting the instances of several training pairs or drawing several objects.
++- Before the calls of each step, say in one or two sentences what you are about to do. After a refused call, say first what the issues name and what you change.
 ```
 
 #### Recent Merged Pull Requests:
@@ -760,32 +1145,64 @@ names do and while, and every accepted reading
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 259 Do-While and Repeat-While Loops
+## X. Take the remark rule out of the agentic ARC agent again
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/agentic/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abb214ae`: Draft NUC 259 Do-While and Repeat-While Loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26eedeb4`: Take the remark rule out of the agentic ARC agent again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/agentic/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [259](nuc-0259.md) | Do-While and Repeat-While Loops | Draft |
-| [259](nuc-0259.md) | Do-While and Repeat-While Loops | Standards Track | Language compatibility | Draft |
+The note does more than inform. The model runs without reasoning, so the
+remarks it writes between its calls are all it works out in words. With the
+note it says before most steps what it is about to do, and it corrects a
+refused call. Without the note it only calls tools, and such a silent run often
+repeats one refused call until its turns are over. The counts are under
+[Verification](#verification).
+- **Loops.** A run can repeat one step until its turns are over, with the same
+  call and the same [remark](#what-the-model-reads). The call may be refused
+  each time, 168 times in one run of the benchmark of 2026-12-25, or accepted:
+  other runs read one example 48 times in a row, or the status 115 times.
+  Nothing in the program notices that.
+model.
+- **A rule that asks for remarks** was tried in `solver.md` the same day and
+  taken out again: say before each step what you are about to do, and after a
+  refused call what was wrong and what you change. The benchmark matched 30, 29
+  and 27 with it, together 86 of 99 as before. The model wrote a remark in at
+  least half of its steps in 95 of the 99 runs instead of 82, but more runs got
+  [stuck](#limits): 10 took more than 60 reques
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The model runs without reasoning, so the remarks it writes between its calls
+are all it works out in words. A run without remarks often repeats one refused
+call until its turns are over. Two things make the model write them: the last
+rule of `solver.md`, which asks for a remark before each step and after a
+refused call, and OpenCode's note, after which it writes them by itself in most
+runs. The counts are under [Verification](#verification).
+- **Loops.** A run can repeat one refused call until its turns are over. It
+  does when the model leaves out the [remarks](#what-the-model-reads) that
+  `solver.md` asks for, or repeats an empty one. In the benchmark of 2026-12-25,
+  before `solver.md` asked for them, Pi wrote one and the same sentence through
+  168 refused calls for `3aa6fb7a`.
+model. The last rule of `solver.md`, which asks for remarks, was added after
+that, so no whole run has measured it yet.
+  five steps. The table counts the runs in which the model wrote a remark in at
+  least half of its steps, with OpenCode's [note](#what-the-model-reads) in the
+  prompt, with the last rule of `solver.md`, with both and with neither.
+  OpenCode always adds its note. Qwen Code had its ow
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abb214ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26eedeb4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

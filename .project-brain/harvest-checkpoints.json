@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T12:11:38.391Z",
+  "last_updated": "2026-12-25T12:37:41.213Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "c98b6426f12c1869f05d0beac6ae012e16039e80527c63c4bb07b83eb388bece",
-      "verified_at": "2026-12-25T10:54:57.188Z",
+      "content_hash": "ed10079eff3f15d32d4f55941edae21ef3a88cea1dd581facc8c82a7de077f0c",
+      "verified_at": "2026-12-25T12:32:55.385Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T10:54:57.188Z"
+      "last_updated": "2026-12-25T12:32:55.385Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -22536,14 +22536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beautifulrem-tdl-next",
-      "content_hash": "a67c6d190fa81d78a2f78b07258f1866a97076587e5d9795b7888fde198f21d4",
-      "verified_at": "2026-12-23T14:10:21.009Z",
+      "content_hash": "edb9bda9139acb9f9f9341d7e46ad74a3a5efbfa6cafd24f66dd19a619a5f392",
+      "verified_at": "2026-12-25T12:37:41.212Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T14:10:21.009Z"
+      "last_updated": "2026-12-25T12:37:41.212Z"
     },
     "walidboulanouar/freefall": {
       "repository": "walidboulanouar/freefall",

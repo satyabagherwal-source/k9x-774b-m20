@@ -4,24 +4,24 @@
 {
   "source_repository": "beautifulrem/tdl-next",
   "source_url": "https://github.com/beautifulrem/tdl-next",
-  "source_version": "168d9048",
+  "source_version": "3fa997f1",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-23T14:10:21.407Z",
+  "timestamp": "2026-12-25T12:37:41.583Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-beautifulrem-tdl-next",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `168d9048`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-23T14:10:21.407Z`  
+> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `3fa997f1`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-25T12:37:41.583Z`  
 > **Learning ID**: `learn-github-beautifulrem-tdl-next`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from beautifulrem/tdl-next:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T14:10:19.756Z  
+> **Harvest Timestamp**: 2026-12-25T12:32:38.515Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3057 stars
+- **Stars / Engagement**: 3092 stars
 
 ---
 
@@ -356,7 +356,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::time::{Duration, Instant};
 
 use tdl_core::text::{format_rate, sanitize_single_line};
-use tdl_core::{TransferId, TransferState, format_binary_bytes};
+use tdl_core::{TransferId, TransferKind, TransferState, format_binary_bytes};
 use tdl_engine::{
     DcPoolTelemetry, EngineEvent, NoticeLevel, TaskProgressSnapshot, is_stale_transfer_update,
 };
@@ -368,6 +368,8 @@ use crate::style::Ink;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LogKind {
     Done,
+    /// The file reached the server, but its message is not sent yet.
+    Uploaded,
     Failed,
     Canceled,
     Wait,
@@ -393,6 +395,7 @@ impl LogLine {
     pub(super) fn plain(&self) -> String {
         let prefix = match self.kind {
             LogKind::Done => "done: ",
+            LogKind::Uploaded => "uploaded: ",
             LogKind::Failed => "failed: ",
             LogKind::Canceled => "canceled: ",
             LogKind::Wait => "",
@@ -401,7 +404,7 @@ impl LogLine {
             LogKind::Debug => "debug: ",
         };
         match (&self.detail, self.kind) {
-            (Some(d), LogKind::Done) => format!("{prefix}{} ({d})", self.text),
+            (Some(d), LogKind::Done | LogKind::Uploaded) => format!("{prefix}{} ({d})", self.text),
             (Some(d), _) => format!("{prefix}{}: {d}", self.text),
             (None, _) => format!("{prefix}{}", self.text),
         }
@@ -410,7 +413,7 @@ impl LogLine {
     /// The styled line printed above live progress, fitted to `width` columns.
     pub(super) fn row(&self, width: usize) -> Row {
         let (glyph, ink) = match self.kind {
-            LogKind::Done => ("✓", Ink::Ok),
+            LogKind::Done | LogKind::Uploaded => ("✓", Ink::Ok),
             LogKind::Failed | LogKind::Error => ("✗", Ink::Err),
             LogKind::Canceled => ("⊘", Ink::Dim),
             LogKind::Wait => ("◷", Ink::Warn),
@@ -423,7 +426,7 @@ impl LogLine {
         let text_ink = match self.kind {
             LogKind::Error | LogKind::Warn | LogKind::Wait => Some(ink),
             LogKind::Canceled | LogKind::Debug => Some(Ink::Dim),
-            LogKind::Done | LogKind::Failed => None,
+            LogKind::Done | LogKind::Uploaded | LogKind::Failed => None,
         };
         row.push(&self.text, text_ink);
         if let Some(d) = &self.detail {
@@ -635,13 +638,7 @@ impl InlineProgressState {
             .cloned()
             .unwrap_or_else(|| task_id.to_string());
         match to {
-            TransferState::Completed => {
-                let bytes = self
-                    .tasks
-                    .get(&task_id)
-                    .map_or(0, |t| t.total_bytes.max(t.bytes_done));
-                Some(LogLine::new(
-  
+            TransferState::Completed =
 ```
 
 ### Core Architecture Module: `crates/tdl-core/src/brand.rs`
@@ -2596,755 +2593,954 @@ impl<'de> Visitor<'de> for MessageVisitor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `168d9048` (2026-12-23)
-**Commit Message**: feat(upload): check a saved plan before uploading (#12)
+### Incident Patch 1: `126a935d` (2026-12-25)
+**Commit Message**: fix(mcp): end the server and its commands on every system (#55)
 
-up --dry-run --plan hashes the files and thumbnails into a plan, and
---expect-plan FILE compares it once before anything is sent or removed.
-The upload stops if a file no longer has the compared content.
+A cancelled call ended its command with SIGTERM, which only exists on
+Unix. On Windows the command was killed and could not put its records
+in order, so a refused upload was blocked the next time. A server that
+was killed itself left its commands running on every system. A client
+that stopped reading kept the server alive after a signal and after the
+end of its input.
 
-Refs #10.
+A command of the server now holds a pipe as its stdin and stops like
+after SIGTERM when that ends. This works everywhere, needs no signal,
+and also covers a server that is gone. The output of the server has a
+thread of its own, and at the end the server waits for it only as long
+as somebody reads.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +5/-1)
+**File**: `crates/tdl-cli/Cargo.toml` (modified, +1/-4)
 ```diff
-@@ -8,7 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
+@@ -13,7 +13,7 @@ workspace = true
  
- ### Added
+ [features]
+ default = ["tui", "serve", "mcp"]
+-mcp = ["dep:rmcp", "dep:rustix", "tokio/process"]
++mcp = ["dep:rmcp", "tokio/process"]
+ tui = ["dep:tdl-tui"]
+ serve = ["dep:tdl-serve"]
  
--- Save a `dl` or `fwd` preview made with `--dry-run --json` and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before transferring anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
-+- Save a `dl` or `fwd` preview made with `--dry-run --json`, or an `up` preview made with `--dry-run --plan`, and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before transferring or removing anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
-+
-+### Changed
-+
-+- The JSON output of `dl --dry-run` and `fwd --dry-run` now includes your account ID and namespace, and `dl` previews list each skipped message. Check it before you share a preview.
+@@ -45,9 +45,6 @@ tracing.workspace = true
+ tracing-subscriber.workspace = true
+ zeroize.workspace = true
  
- ## [0.2.4] - 2026-12-16
+-[target.'cfg(unix)'.dependencies]
+-rustix = { workspace = true, features = ["process"], optional = true }
+-
+ [target.'cfg(target_os = "linux")'.dependencies]
+ rustix = { workspace = true, features = ["param"] }
  
 ```
 
-**File**: `crates/tdl-cli/src/cli/transfer_args.rs` (modified, +10/-0)
+**File**: `crates/tdl-cli/src/cancel.rs` (modified, +23/-11)
 ```diff
-@@ -10,6 +10,7 @@ use super::args::{ExtFilterArgs, TableOutputArgs};
- #[cfg(feature = "serve")]
- pub(crate) const PORT_REQUIRES: [&str; 1] = ["serve"];
- pub(crate) const UPLOAD_TOPIC_REQUIRES: [&str; 1] = ["chat"];
-+pub(crate) const UPLOAD_PLAN_REQUIRES: [&str; 1] = ["dry_run"];
+@@ -9,6 +9,20 @@ use crate::config::SIGNAL_SHUTDOWN_TIMEOUT;
+ use crate::exit_code::CliError;
+ use tdl_engine::{CancelToken, EngineError};
  
- #[derive(Debug, Args)]
- pub struct DownloadArgs {
-@@ -198,6 +199,15 @@ pub struct UploadArgs {
-     #[arg(long)]
-     pub dry_run: bool,
- 
-+    /// Hash files and thumbnails and print a JSON plan for --expect-plan (requires --dry-run)
-+    // A conflicting flag can waive clap's requirement for --dry-run.
-+    #[arg(long, requires_all = UPLOAD_PLAN_REQUIRES, conflicts_with_all = ["expect_plan", "progress_jsonl"])]
-+    pub plan: bool,
++/// Set for a command that `tdln mcp` runs. The end of its stdin then stops it like
++/// `SIGTERM`, which Windows cannot send to another process. A command also stops this way
++/// when the server is gone.
++pub(crate) const STOP_WITH_STDIN_ENV: &str = "TDLN_STOP_WITH_STDIN";
 +
-+    /// Stop before uploading or removing files unless a fresh preview matches this saved plan
-+    #[arg(long, value_name = "FILE", value_hint = ValueHint::FilePath, conflicts_with = "dry_run")]
-+    pub expect_plan: Option<PathBuf>,
-+
-     /// Stream JSON Lines progress and errors on stderr (defaults stdout to --jsonl)
-     #[arg(long, conflicts_with = "dry_run")]
-     pub progress_jsonl: bool,
-```
-
-**File**: `crates/tdl-cli/src/commands/capabilities.rs` (modified, +1/-0)
-```diff
-@@ -105,6 +105,7 @@ fn effects_by_flag(cmd: &Command) -> Value {
- fn requires(command: &str, arg: &str) -> &'static [&'static str] {
-     match (command, arg) {
-         ("upload", "topic") => &cli::UPLOAD_TOPIC_REQUIRES,
-+        ("upload", "plan") => &cli::UPLOAD_PLAN_REQUIRES,
-         #[cfg(feature = "serve")]
-         ("download", "port") => &cli::PORT_REQUIRES,
-         _ => &[],
-```
-
-**File**: `crates/tdl-cli/src/commands/up.rs` (modified, +7/-15)
-```diff
-@@ -3,7 +3,7 @@ use std::sync::atomic::AtomicI32;
- 
- use serde::Serialize;
- use tdl_core::AppConfig;
--use tdl_engine::UploadOptions;
-+use tdl_engine::{TransferPlan, UploadOptions};
- 
- use crate::cancel::OnCancel;
- use crate::cli::UploadArgs;
-@@ -53,6 +53,8 @@ pub(super) async fn run(
-         group: args.group,
-         remove: args.rm,
-         restart: args.restart,
-+        plan: args.plan,
-+        expected_plan: TransferPlan::load(args.expect_plan, "upload").await?,
-     };
- 
-     if args.dry_run {
-@@ -131,20 +133,10 @@ async fn preview(
-         |engine, _, cancel| async move { Box::pin(engine.preview_upload(opts, cancel)).await },
-     )
-     .await?;
--    if output.json || output.jsonl {
--        write_json(
--            &output,
--            &serde_json::json!({
--                "dry_run": true,
--                "dry_run_count": items.len(),
--                "dry_run_items": items,
--                "skipped_idempotent": summary.skipped_idempotent,
--                "remove_requested": remove,
--                "would_remove_count": summary.would_remove_files.len(),
--                "would_remove_files": summary.would_remove_files.iter().map(|p|p.display().to_string()).collect::<Vec<_>>(),
--                "restart": restart,
--            }),
--        )?;
-+    if let Some(plan) = &summary.plan {
-+        write_json(&output, plan)?;
-+    } else if output.json || output.jsonl {
-+        write_json(&output, &summary.listing(&items, remove, restart))?;
-     } else {
-         for item in &items {
-             write_stdout_line(&tdl_core::text::sanitize_single_line(&format!(
-```
-
-**File**: `crates/tdl-cli/tests/integration/automation.rs` (modified, +6/-1)
-```diff
-@@ -412,6 +412,7 @@ fn schema_dependencies_match_the_parser() {
-     let dir = tmp.path().join("missing");
-     let cases: &[(&str, &str, &str, &str, &[&str])] = &[
-         ("up", "topic", "42", "chat", &["-p", "sample.bin"][..]),
-+        ("up", "plan", "", "dry_run", &["-p", "sample.bin"][..]),
-         #[cfg(feature = "serve")]
-         (
-             "dl",
-@@ -433,7 +434,11 @@ fn schema_dependencies_match_the_parser() {
-             .expect("required id");
-         let arg_flag = format!("--{arg}");
-         let dep_flag = format!("--{}", required["long"].as_str().expect("long"));
--        let mut argv = [&["tdln", cmd, &arg_flag, value][..], extra].concat();
-+        let mut argv = vec!["tdln", cmd, &arg_flag];
-+        if option["takes_value"] == true {
-+            argv.push(value);
-+        }
-+        argv.extend_from_slice(extra);
-         assert_eq!(
-             Cli::try_parse_from(&argv)
-                 .expect_err("missing dependency")
-```
-
-**File**: `crates/tdl-engine/src/services/file_identity.rs` (modified, +28/-2)
-```diff
-@@ -59,7 +59,8 @@ impl FileIdentity {
-     }
- 
-     /// Hashes the file's current contents into `sha256`, failing if the metadata captured in
--    /// `self` no longer describes the file when the read finishes. When `part_size` is given,
-+    /// `self` no longer describes the file when the read finishes, or if a digest from an earlier
-+    /// call no longer matches. When `part_size` is given,
-     /// the same single pass also records a per-part digest so wire payloads can be verified
-     /// before every send without a second read.
-     pub(super) fn fingerprint(
-@@ -90,19 +91,21 @@ impl FileIdentity {
-             }
-             remaining -= n as u64;
-         }
-+        let digest = h.finalize().into();
-         let meta = f.metadata()?;
-         if Self::from_path(path, &meta)
-             != (Self {
-                 sha256: None,
-                 ..*self
-             })
-+            || self.sha256.is_some_and(|known| known != digest)
-         {
-             return Err(EngineError::Integrity(format!(
-                 "upload input '{}' changed during inspection",
-                 path.display()
-             )));
-         }
--        self.sha256 = Some(h.finalize().into());
-+        self.sha256 = Some(digest);
-         Ok(checks)
-     }
- 
-@@ -148,6 +151,29 @@ fn modified_parts(meta: &std::fs::Metadata) -> (i64, u32) {
- #[cfg(test)]
- mod tests {
-     use super::*;
-+
-+    #[test]
-+    fn a_second_fingerprint_rejects_an_edit_that_keeps_size_and_time() {
-+        let tmp = tempfile::tempdir().expect("tempdir");
-+        let path = tmp.path().join("clip.bin");
-+        std::fs::write(&path, b"first").expect("write");
-+        let meta = std::fs::metadata(&path).expect("metadata");
-+        let mut identity = FileIdentity::from_path(&path, &meta);
-+        for _ in 0..2 {
-+            identity.fingerprint(&path, None, None).expect("unchanged");
-+        }
-+        std::fs::write(&path, b"other").expect("rewrite");
-+        std::fs::File::options()
-+            .write(true)
-+            .open(&path)
-+            .and_then(|file| file.set_modified(meta.modified()?))
-+            .expect("restore mtime");
-+        assert!(matches!(
-+            identity.fingerprint(&path, None, None),
-+            Err(EngineError::Integrity(_))
-+        ));
++/// Waits for the end of stdin if [`STOP_WITH_STDIN_ENV`] is set, and else for ever.
++async fn stdin_end() {
++    if std::env::var_os(STOP_WITH_STDIN_ENV).is_none() {
++        return std::future::pending().await;
 +    }
-+
-     #[test]
-     fn file_identity_accepts_legacy_pair_records() {
-         let legacy: FileIdentity = serde_json::from_value(serde_json::json!({
-```
-
-**File**: `crates/tdl-engine/src/services/up/mod.rs` (modified, +148/-31)
-```diff
-@@ -7,17 +7,20 @@ use std::collections::HashMap;
- use std::path::{Path, PathBuf};
- 
- use serde::Serialize;
-+use serde_json::{Value, json};
- use tdl_core::Namespace;
--use tdl_protocol::{MessageEntityData, PeerRefData};
-+use tdl_protocol::{MessageEntityData, PeerRefData, encode_hex_lower};
- 
- use crate::CancelToken;
- use crate::engine::EngineHandle;
- use crate::error::EngineError;
- use crate::services::file_identity::FileIdentity;
-+use crate::services::plan::{TransferPlan, fingerprint};
- use crate::services::{ExtensionFilter, html, resolve_peer_str};
- use delivery::upload_and_send_batch;
- use discover::{
--    PreparedUploadItem, UploadKind, collect_upload_files, group_upload_batches, prepare_upload_item,
-+    PreparedUploadItem, UploadFile, UploadKind, collect_upload_files, group_upload_batches,
-+    prepare_upload_item,
- };
- use plan::{UploadIdemRecord, plan_batch};
- use remove::{Removal, pending_sources, remove_batch};
-@@ -36,6 +39,10 @@ pub struct UploadOptions {
-     pub group: bool,
-     pub remove: bool,
-     pub restart: bool,
-+    /// Hash every input of a preview so that it yields a [`TransferPlan`].
-+    pub plan: bool,
-+    /// Stop before sending or removing anything unless a fresh preview matches this plan.
-+    pub expected_plan: Option<TransferPlan>,
- }
- 
- /// Per-file result recorded after `send_media` confirms delivery.
-@@ -55,11 +62,44 @@ pub struct UploadSummary {
-     pub removed_files: Vec<PathBuf>,
-     /// Files the requested batches would remove on success (preview only).
-     pub would_remove_files: Vec<PathBuf>,
-+    /// Files an earlier run already delivered (preview only).
-+    pub skipped_items: Vec<UploadPreviewItem>,
-+    /// The plan a preview produced with [`UploadOptions::plan`].
-+    pub plan: Option<TransferPlan>,
++    let read = || std::io::copy(&mut std::io::stdin().lock(), &mut std::io::sink());
++    let _ = tokio::task::spawn_blocking(read).await;
 +}
 +
-+impl UploadSummary {
-+    /// The JSON listing of a preview.
-+    pub fn listing(&self, items: &[UploadPreviewItem], remove: bool, restart: bool) -> Value {
-+        json!({
-+            "dry_run": true,
-+            "dry_run_count": items.len(),
-+            "dry_run_items": items,
-+            "skipped_idempotent": self.skipped_idempotent,
-+            "remove_requested": remove,
-+            "would_remove_count": self.would_remove_files.len(),
-+            "would_remove_files": self.would_remove_files.iter().map(|p| p.display().to_string()).collect::<Vec<_>>(),
-+            "restart": restart,
-+        })
-+    }
-+
-+    fn transfer_plan(
-+        &self,
-+        engine: &EngineHandle,
-+        ctx: &UploadBatchCtx<'_>,
-+        items: &[UploadPreviewItem],
-+    ) -> TransferPlan {
-+        let mut doc = self.listing(items, ctx.remove, ctx.restart);
-+        doc["skipped_items"] = json!(self.skipped_items);
-+        doc["sources_id"] = json!(ctx.sources_id);
-+        doc["caption_id"] = fingerprint(ctx.raw_caption).into();
-+        TransferPlan::new(engine, ctx.namespace, "upload", doc)
-+    }
+ /// Waits for `SIGHUP`, `SIGINT` or `SIGTERM` and returns its number. The signals are
+ /// registered before this returns.
+ fn next_signal() -> impl Future<Output = i32> {
+@@ -69,9 +83,12 @@ fn received_signal() -> watch::Receiver<i32> {
+             runtime.block_on(async {
+                 let signal = next_signal();
+                 let _ = listening.send(());
+-                let number = signal.await;
++                let number = tokio::select! {
++                    number = signal => number,
++                    () = stdin_end() => 15,
++                };
+                 sender.send_replace(number);
+-                end_with_stuck_output(number).await;
++                end_with_stuck_output(number).await
+             });
+         });
+         // An error means that nobody listens, so a signal ends the process by itself.
+@@ -83,15 +100,10 @@ fn received_signal() -> watch::Receiver<i32> {
+ 
+ /// Ends the process after a signal if it waits for somebody to read its output. That can
+ /// take for ever, and the signal no longer ends the process by itself.
+-async fn end_with_stuck_output(signal: i32) {
+-    loop {
+-        let write = crate::output::running_write();
+-        // The command has this time to stop by itself.
+-        tokio::time::sleep(2 * SIGNAL_SHUTDOWN_TIMEOUT).await;
+-        if write.is_some() && write == crate::output::running_write() {
+-            std::process::exit(128 + signal);
+-        }
+-    }
++async fn end_with_stuck_output(signal: i32) -> ! {
++    // The command has this time to stop by itself.
++    while !crate::output::is_stuck_for(2 * SIGNAL_SHUTDOWN_TIMEOUT).await {}
++    std::process::exit(128 + signal);
  }
  
- /// One planned upload as `EngineHandle::preview_upload` reports it, resolved without
- /// sending media, writing task state, or removing sources.
--#[derive(Debug, Serialize)]
-+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
- pub struct UploadPreviewItem {
-     #[serde(serialize_with = "crate::services::serialize_path_display")]
-     pub source_path: PathBuf,
-@@ -70,6 +110,11 @@ pub struct UploadPreviewItem {
-     pub batch: usize,
-     pub kind: &'static str,
-     pub thumb_path: Option<String>,
-+    /// Content digests, present in plans only.
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    pub source_sha256: Option<String>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    pub thumb_sha256: Option<String>,
- }
- 
- pub(crate) async fn submit_upload(
-@@ -95,14 +140,23 @@ pub(crate) async fn submit_upload(
-         ));
-     }
-     let extensions = ExtensionFilter::new(&opts.include_exts, &opts.exclude_exts)?;
--    let pending = pending_sources(engine, preview.is_none(), &cancel).await?;
--
--    let paths_for_scan = opts.paths;
--    let discovered =
--        tokio::task::spawn_blocking(move || collect_upload_files(&paths_for_scan, &extensions))
--            .await
--            .map_err(|e| EngineError::Io(format!("upload file discovery task panicked: {e}")))??;
--    if discovered.is_empty() {
-+    let checked = opts.expected_plan.is_some();
-+    let previewing = preview.is_some();
-+    // Finishing an earlier cleanup removes or restores files that no plan covers.
-+    let recover = !previewing && !checked;
-+    let pending = pending_sources(engine, previewing, recover, &cancel).await?;
-+
-+    let mut paths_for_scan = opts.paths;
-+    let discovered = tokio::task::spawn_blocking(move || {
-+        if checked {
-+            // The comparison reports files that are gone.
-+            paths_for_scan.retain(|path| path.try_exists().unwrap_or(true));
-+        }
-+        collect_upload_files(&paths_for_scan, &extensions)
-+    })
-+    .await
-+    .map_err(|e| EngineError::Io(format!("upload file discovery task panicked: {e}")))??;
-+    if discovered.i
+ /// Lets a signal cooperatively cancel `cancel` and records its number into `sig_num`.
 ```
 
-**File**: `crates/tdl-engine/src/services/up/plan.rs` (modified, +6/-2)
+**File**: `crates/tdl-cli/src/commands/mcp.rs` (modified, +44/-16)
 ```diff
-@@ -184,15 +184,19 @@ pub(super) async fn plan_batch(
-     let pending = ctx.pending;
-     // Hash sources once per batch so idempotent skips, post-send removals, and wire
-     // payloads all bind the inspected bytes, not just metadata. Real runs also record
--    // per-part digests in the same pass; fresh previews stay hash-free.
-+    // per-part digests in the same pass; fresh previews stay hash-free unless they make a plan.
-     let configured = engine.config().app.part_size;
+@@ -6,6 +6,7 @@ use std::num::NonZeroU32;
+ use std::process::{Output, Stdio};
+ use std::sync::Arc;
+ use std::sync::atomic::AtomicI32;
++use std::time::Duration;
  
-     let has_pending = !ctx.restart
-         && !pending.is_empty()
-         && batch
-             .iter()
-             .any(|item| pending.contains_key(&item.file.canon_path));
--    let batch = if verifying || receipts.iter().any(Option::is_some) || has_pending {
-+    let hash = verifying
-+        || ctx.sources_id.is_some()
-+        || has_pending
-+        || receipts.iter().any(Option::is_some);
-+    let batch = if hash {
-         let cancel = cancel.clone();
-         tokio::task::spawn_blocking(move || {
-             let mut batch = batch;
+ use rmcp::handler::server::router::tool::ToolRouter;
+ use rmcp::handler::server::wrapper::Parameters;
+@@ -15,10 +16,11 @@ use serde::Deserialize;
+ use serde_json::{Value, json};
+ use tdl_core::{MessageSourceInput, parse_message_source};
+ use tdl_engine::CancelToken;
+-use tokio::io::AsyncWriteExt as _;
+-use tokio::sync::RwLock;
++use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _, DuplexStream};
++use tokio::sync::{RwLock, oneshot};
+ 
+-use crate::cancel::{cancel_error, spawn_cancel_watcher};
++use crate::cancel::{STOP_WITH_STDIN_ENV, cancel_error, spawn_cancel_watcher};
++use crate::config::SIGNAL_SHUTDOWN_TIMEOUT;
+ use crate::exit_code::{CliError, CliExit};
+ 
+ #[derive(Deserialize, schemars::JsonSchema)]
+@@ -108,6 +110,10 @@ struct Server {
+     tool_router: ToolRouter<Self>,
+ }
+ 
++/// How long a command may take to stop. It gives itself half of this: once
++/// [`SIGNAL_SHUTDOWN_TIMEOUT`] for its work, and once to disconnect.
++const STOP_TIMEOUT: Duration = SIGNAL_SHUTDOWN_TIMEOUT.saturating_mul(4);
++
+ /// Adds `--name=value` for a value that is present. The `=` keeps a value that starts
+ /// with `-`, such as the ID of a group, from being read as an option.
+ fn option(args: &mut Vec<String>, name: &str, value: Option<impl std::fmt::Display>) {
+@@ -200,31 +206,26 @@ impl Server {
+         command
+             .args(args)
+             .args(["--json", "--json-errors"])
+-            .stdin(Stdio::null())
++            .env(STOP_WITH_STDIN_ENV, "1")
++            .stdin(Stdio::piped())
+             .stdout(Stdio::piped())
+             .stderr(Stdio::piped())
+             .kill_on_drop(true);
+         if !self.allow_send {
+             command.env("TDLN_READ_ONLY", "1");
+         }
+         let _call = self.calls.read().await;
+-        let child = command.spawn().map_err(failed)?;
+-        #[cfg(unix)]
+-        let pid = child.id().map(u32::cast_signed);
++        let mut child = command.spawn().map_err(failed)?;
++        let stdin = child.stdin.take();
+         let mut output = std::pin::pin!(child.wait_with_output());
+         tokio::select! {
+             output = &mut output => return Ok(tool_result(key, &output.map_err(failed)?)),
+             () = cancel.cancelled() => {}
+         }
+         // As after Ctrl-C, the command can still put its records in order, such as the
+         // receipt of an upload. Leaving here kills a command that has not ended.
+-        #[cfg(unix)]
+-        if let Some(pid) = pid.and_then(rustix::process::Pid::from_raw) {
+-            let _ = rustix::process::kill_process(pid, rustix::process::Signal::TERM);
+-            // A command gives itself this time once for its work and once to disconnect.
+-            let limit = 4 * crate::config::SIGNAL_SHUTDOWN_TIMEOUT;
+-            let _ = tokio::time::timeout(limit, output).await;
+-        }
++        drop(stdin);
++        let _ = tokio::time::timeout(STOP_TIMEOUT, output).await;
+         Err(ErrorData::internal_error("the call was cancelled", None))
+     }
+ }
+@@ -372,7 +373,7 @@ impl ServerHandler for Server {}
+ /// The input of the process, read on a thread of its own. Tokio reads it on a thread that
+ /// the runtime waits for when it ends, so after a signal the server would stay until the
+ /// client sent one more line.
+-fn stdin() -> tokio::io::DuplexStream {
++fn stdin() -> DuplexStream {
+     let (mut to_server, input) = tokio::io::duplex(64 * 1024);
+     let runtime = tokio::runtime::Handle::current();
+     std::thread::spawn(move || {
+@@ -391,6 +392,25 @@ fn stdin() -> tokio::io::DuplexStream {
+     input
+ }
+ 
++/// The output of the process, written on a thread of its own for the same reason: a client
++/// that does not read would keep the server for good. The receiver resolves when all of the
++/// output is written.
++fn stdout() -> (DuplexStream, oneshot::Receiver<()>) {
++    let (output, mut from_server) = tokio::io::duplex(64 * 1024);
++    let (writing, written) = oneshot::channel();
++    let runtime = tokio::runtime::Handle::current();
++    std::thread::spawn(move || {
++        let _writing = writing;
++        let mut buffer = [0; 8192];
++        while let Ok(read @ 1..) = runtime.block_on(from_server.read(&mut buffer)) {
++            if crate::output::write_stdout_bytes(&buffer[..read]).is_err() {
++                break;
++            }
++        }
++    });
++    (output, written)
++}
++
+ /// Serves MCP on stdin and stdout until the client closes the stream or a signal arrives.
+ pub(crate) async fn run(allow_send: bool, sig_num: Arc<AtomicI32>) -> Result<CliExit, CliError> {
+     // An option given here would not reach the commands that the tools run.
+@@ -408,15 +428,23 @@ pub(crate) async fn run(allow_send: bool, sig_num: Arc<AtomicI32>) -> Result<Cli
+     let failed = |err: &dyn std::fmt::Display| CliError::General(format!("MCP server: {err}"));
+     let server = Server
+```
+
+**File**: `crates/tdl-cli/src/output.rs` (modified, +10/-4)
+```diff
+@@ -1,5 +1,6 @@
+ use std::io::{self, ErrorKind, IsTerminal, Write};
+ use std::sync::atomic::{AtomicUsize, Ordering};
++use std::time::Duration;
+ 
+ use serde::Serialize;
+ 
+@@ -76,10 +77,15 @@ pub(crate) fn blocking_write<T>(write: impl FnOnce() -> T) -> T {
+     result
+ }
+ 
+-/// A value that stays the same for as long as one write runs, or `None` if none does.
+-pub(crate) fn running_write() -> Option<usize> {
+-    let ended = ENDED_WRITES.load(Ordering::SeqCst);
+-    (RUNNING_WRITES.load(Ordering::SeqCst) > 0).then_some(ended)
++/// Waits for `time` and tells whether one write ran all along, because nobody reads.
++pub(crate) async fn is_stuck_for(time: Duration) -> bool {
++    let running = || {
++        let ended = ENDED_WRITES.load(Ordering::SeqCst);
++        (RUNNING_WRITES.load(Ordering::SeqCst) > 0).then_some(ended)
++    };
++    let write = running();
++    tokio::time::sleep(time).await;
++    write.is_some() && write == running()
+ }
+ 
+ /// Writes `bytes` to the command's output stream, first erasing the connect indicator. A
+```
+
+**File**: `crates/tdl-cli/tests/integration/cli_binary_tests.rs` (modified, +43/-1)
+```diff
+@@ -2,7 +2,7 @@ use clap::{CommandFactory, Parser};
+ 
+ use tdl_cli::cli::Cli;
+ 
+-use crate::common::{tdln_cmd, tdln_with_data};
++use crate::common::{login_mock_cluster, tdln_cmd, tdln_with_data};
+ 
+ #[test]
+ fn binary_honors_boolish_envs_jsonl_single_line_and_api_id_validation() {
+@@ -283,6 +283,48 @@ fn json_and_jsonl_output_keep_their_exact_bytes() {
+     );
+ }
+ 
++/// `tdln mcp` stops a command through the end of its stdin, because Windows cannot send a
++/// signal to another process.
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn a_command_of_the_mcp_server_stops_with_its_stdin() {
++    use std::process::Stdio;
++    use std::time::{Duration, Instant};
++
++    let cluster = tdl_testkit::MockTelegramCluster::start().await;
++    let tmp = tempfile::tempdir().expect("tempdir");
++    login_mock_cluster(&cluster, tmp.path(), tmp.path());
++    // This server takes the connection and never answers.
++    let silent = std::net::TcpListener::bind("127.0.0.1:0").expect("bind");
++    let endpoint = silent.local_addr().expect("address").to_string();
++    let mut command = tdln_with_data(tmp.path(), tmp.path())
++        .args(["chat", "ls"])
++        .env("TDLN_STOP_WITH_STDIN", "1")
++        .env("TDLN_MTPROTO_ENDPOINT", endpoint)
++        .env("TDLN_TEST_DC_PUBKEY", cluster.dc_public_key_pem())
++        .env("TDLN_TEST_CDN_PUBKEY", cluster.cdn_public_key_pem())
++        .stdin(Stdio::piped())
++        .stdout(Stdio::null())
++        .stderr(Stdio::null())
++        .spawn()
++        .expect("spawn tdln chat ls");
++    let _connection = silent.accept().expect("connection");
++    assert!(command.try_wait().expect("state").is_none());
++
++    drop(command.stdin.take());
++    let start = Instant::now();
++    let status = loop {
++        if let Some(status) = command.try_wait().expect("state") {
++            break status;
++        }
++        if start.elapsed() > Duration::from_secs(10) {
++            command.kill().expect("kill");
++            panic!("the command still runs");
++        }
++        std::thread::sleep(Duration::from_millis(20));
++    };
++    assert_eq!(status.code(), Some(143));
++}
++
+ /// `login -T code` on an account with a 2FA password prints the password hint on stderr,
+ /// reads the password after the code, and prints the login receipt or JSON summary.
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+```
+
+**File**: `docs/cli.md` (modified, +1/-1)
+```diff
+@@ -413,7 +413,7 @@ Without `--allow-send`, the server has no tool that sends to Telegram. The [limi
+ 
+ `download` takes a chat or links to messages, and `forward` takes links to messages. Neither takes an exported file. No value in a list may contain a comma, for example a path for `upload`, and the chat to read from must not be blank. The server refuses such a value as an invalid parameter and does not run a command. If a command fails, the tool returns its [JSON error](automation.md#handle-errors) as `error`, and the JSON that it had printed, or `null`, as `output`. If the command crashed, `error` is a text with its exit status.
+ 
+-If the assistant cancels a call, the command stops as it does after `Ctrl-C`. On Windows, it ends at once. A cancelled `upload` or `forward` can already have sent some of the files or messages, so the assistant has to look at the chat with `export_messages` before it repeats the call. If a later `upload` reports an incomplete delivery confirmation, it can send a missing file again with `restart` and the same `chat`, `topic` and `caption`.
++If the assistant cancels a call, the command stops as it does after `Ctrl-C`. A cancelled `upload` or `forward` can already have sent some of the files or messages, so the assistant has to look at the chat with `export_messages` before it repeats the call. If a later `upload` reports an incomplete delivery confirmation, it can send a missing file again with `restart` and the same `chat`, `topic` and `caption`.
+ 
+ The server takes no other option. Set `TDLN_NS`, `TDLN_PROXY` and the other [environment variables](#environment-variables) where you start it, and sign in with `tdln login` in a terminal first. [MCP server](installation.md#mcp-server) shows how to add it to an assistant.
+ 
+```
+
+**File**: `docs/zh/cli.md` (modified, +1/-1)
+```diff
+@@ -415,7 +415,7 @@ tdln mcp [--allow-send]
+ 
+ `download` 接受一个聊天或若干消息链接，`forward` 接受消息链接，两者都不接受导出文件。列表中的值都不能包含逗号，例如 `upload` 的路径；要读取的聊天不能为空白。遇到这样的值，服务器会返回参数无效的错误，不运行命令。命令运行失败时，工具在 `error` 中返回它的 [JSON 错误](automation.md#处理错误)，在 `output` 中返回它已经输出的 JSON，没有时为 `null`。如果命令崩溃，`error` 是一段包含退出状态的文字。
+ 
+-助手取消一次调用时，对应的命令会停止，与按下 `Ctrl-C` 相同；在 Windows 上则立即结束。被取消的 `upload` 或 `forward` 可能已经发送了一部分文件或消息，所以重复调用之前，助手要先用 `export_messages` 查看聊天。如果之后的 `upload` 提示送达确认不完整（incomplete delivery confirmation），助手可以用 `restart` 重新发送缺少的文件，`chat`、`topic` 和 `caption` 与之前相同。
++助手取消一次调用时，对应的命令会停止，与按下 `Ctrl-C` 相同。被取消的 `upload` 或 `forward` 可能已经发送了一部分文件或消息，所以重复调用之前，助手要先用 `export_messages` 查看聊天。如果之后的 `upload` 提示送达确认不完整（incomplete delivery confirmation），助手可以用 `restart` 重新发送缺少的文件，`chat`、`topic` 和 `caption` 与之前相同。
+ 
+ 服务器不接受其他选项。请在启动它的地方设置 `TDLN_NS`、`TDLN_PROXY` 等[环境变量](#环境变量)，并先在终端里用 `tdln login` 登录。[MCP 服务器](installation.md#mcp-服务器)说明了怎样把它加到助手里。
+ 
+```
+
+**File**: `tests/e2e/tier2/test_mcp_server.py` (modified, +79/-23)
+```diff
+@@ -24,6 +24,27 @@
+ pytestmark = pytest.mark.tier2
+ 
+ 
++def processes() -> dict[int, int]:
++    """The parent of every process. One that ended can stay in the table for a while."""
++    columns = ["-o", "pid=", "-o", "ppid=", "-o", "stat="]
++    table = subprocess.run(
++        ["ps", "-A", *columns], capture_output=True, text=True, check=True
++    )
++    rows = [line.split() for line in table.stdout.splitlines()]
++    return {
++        int(row[0]): int(row[1])
++        for row in rows
++        if len(row) == 3 and not row[2].startswith("Z")
++    }
++
++
++def wait_for_end(pid: int) -> None:
++    deadline = time.monotonic() + 20.0
++    while pid in processes():
++        assert time.monotonic() < deadline, f"process {pid} still runs"
++        time.sleep(0.05)
++
++
+ class McpSession:
+     """A client of `tdln mcp` that sends one request at a time."""
+ 
+@@ -99,27 +120,16 @@ def cancel(self) -> None:
+         message = {"jsonrpc": "2.0", "method": "notifications/cancelled"}
+         self.send({**message, "params": params})
+ 
+-    def wait_for_command(self, *, running: bool) -> None:
++    def command(self) -> int:
++        """Waits until the server runs a command, and returns its process ID."""
+         deadline = time.monotonic() + 20.0
+-        while self.has_command() != running:
+-            assert time.monotonic() < deadline, f"command running: {not running}"
++        while True:
++            for pid, parent in processes().items():
++                if parent == self.proc.pid:
++                    return pid
++            assert time.monotonic() < deadline, "the server runs no command"
+             time.sleep(0.05)
+ 
+-    def has_command(self) -> bool:
+-        # A command that was stopped can stay in the table until the server collects it.
+-        table = subprocess.run(
+-            ["ps", "-A", "-o", "ppid=", "-o", "stat="],
+-            capture_output=True,
+-            text=True,
+-            check=True,
+-        )
+-        rows = [line.split() for line in table.stdout.splitlines()]
+-        return any(
+-            row[0] == str(self.proc.pid) and not row[1].startswith("Z")
+-            for row in rows
+-            if len(row) == 2
+-        )
+-
+     def refusal(self, name: str, arguments: dict[str, Any]) -> str:
+         """The reason why the server does not run the call at all."""
+         call = {"name": name, "arguments": arguments}
+@@ -193,15 +203,15 @@ def test_mcp_stops_the_command_of_a_call_that_the_client_cancels(
+         cluster.faults.inject_stall("messages.getDialogs", stall_seconds=60, times=None)
+         mcp = McpSession(runner, [], env)
+         mcp.start("list_chats", {})
+-        mcp.wait_for_command(running=True)
++        command = mcp.command()
+         mcp.cancel()
+-        mcp.wait_for_command(running=False)
++        wait_for_end(command)
+         # The server goes on to answer.
+         assert "list_chats" in mcp.tools()
+         assert mcp.close().returncode == 0
+ 
+ 
+-@pytest.mark.parametrize("end", ["cancel", "signal", "close"])
++@pytest.mark.parametrize("end", ["cancel", "signal", "close", "kill"])
+ def test_mcp_lets_a_stopped_upload_take_back_its_receipt(
+     runner: TdlRunner, sandbox: Sandbox, end: str
+ ) -> None:
+@@ -215,15 +225,19 @@ def test_mcp_lets_a_stopped_upload_take_back_its_receipt(
+         mcp.start("upload", upload)
+         assert wait_for_cluster_rpc(cluster, "messages.sendMedia")
+         time.sleep(0.5)  # The command has to receive the refusal.
++        command = mcp.command()
+         if end == "cancel":
+             mcp.cancel()
+-            mcp.wait_for_command(running=False)
+         elif end == "signal":
+             mcp.proc.send_signal(signal.SIGTERM)
+             assert mcp.proc.wait(timeout=15.0) == 143
+             runner.collect(mcp.proc)
++        elif end == "kill":
++            mcp.proc.kill()
++            runner.collect(mcp.proc)
+         else:
+             assert mcp.close().returncode == 0
++        wait_for_end(command)
+ 
+         if end != "cancel":
+             mcp = McpSession(runner, ["--allow-send"], env)
+@@ -233,6 +247,47 @@ def test_mcp_lets_a_stopped_upload_take_back_its_receipt(
+         assert mcp.close().returncode == 0
+ 
+ 
++@pytest.mark.parametrize("end", ["signal", "close"])
++def test_mcp_ends_also_when_nobody_reads_its_answers(
++    runner: TdlRunner, end: str
++) -> None:
++    with authenticated_cluster(runner) as (_, env):
++        mcp = McpSession(runner, ["--allow-send"], env)
++        # Together, the answers are larger than the pipe.
++        for number in range(100, 200):
++            mcp.send({"jsonrpc": "2.0", "id": number, "method": "tools/list"})
++        time.sleep(1.0)
++        assert mcp.proc.stdin is not None
++        if end == "signal":
++            mcp.proc.send_signal(signal.SIGTERM)
++            assert mcp.proc.wait(timeout=15.0) == 143
++        else:
++            mcp.proc.stdin.close()
++            mcp.proc.stdin = None
++            assert mcp.proc.wait(timeout=15.0) == 0
++
++
++def test_mcp_finishes_its_answers_f
 ```
 
 ---
 
-### Incident Patch 2: `c21a70db` (2026-12-23)
-**Commit Message**: feat(forward): check a saved plan before sending (#11)
+### Incident Patch 2: `dd9e0fcc` (2026-12-25)
+**Commit Message**: fix(cli): let a signal end a command with unread output (#51)
 
-fwd accepts --expect-plan FILE with the same contract as dl: one
-comparison before the first message is sent. A checked run does not fall
-back from direct to clone. Plans without a known account are rejected.
+A write into a full pipe blocks until someone reads. Tokio keeps the
+handlers of SIGINT, SIGTERM and SIGHUP for the life of the process, so
+nothing listened to them once a session was over, and only SIGKILL
+ended the command. The same happened to a transfer whose progress on
+stderr nobody read, and to a stuck debug log.
 
-Refs #10.
+One thread now listens for the whole life of the process and passes a
+signal on to every session, also to one that starts later. If a write
+is still the same one second after the signal, the thread ends the
+process with the code of the signal. A command that can stop by itself
+does that as before.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
+@@ -21,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
  
- ### Added
+ ### Fixed
  
--- Save a `dl --dry-run --json` preview and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before downloading anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
-+- Save a `dl` or `fwd` preview made with `--dry-run --json` and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before transferring anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
++- `Ctrl-C`, `SIGTERM` and `SIGHUP` now also end a command that waits for someone to read its output. Before, a command that wrote into a full pipe ignored them, and only `kill -9` ended it.
+ - `dl --dry-run` refuses a folder that is a symbolic link to nothing, as the download itself does. Before, it showed a plan that could not work.
  
- ## [0.2.4] - 2026-12-16
- 
+ ### Security
 ```
 
-**File**: `crates/tdl-cli/src/cli/transfer_args.rs` (modified, +4/-0)
+**File**: `crates/tdl-cli/src/cancel.rs` (modified, +80/-28)
 ```diff
-@@ -246,6 +246,10 @@ pub struct ForwardArgs {
-     #[arg(long = "dry-run")]
-     pub dry_run: bool,
- 
-+    /// Stop before sending unless a fresh preview matches this saved JSON dry run
-+    #[arg(long, value_name = "FILE", value_hint = ValueHint::FilePath, conflicts_with = "dry_run")]
-+    pub expect_plan: Option<PathBuf>,
+@@ -1,24 +1,17 @@
+ //! Signal registration, command cancellation and bounded shutdown.
+ use std::future::Future;
+-use std::sync::Arc;
+ use std::sync::atomic::{AtomicI32, Ordering};
++use std::sync::{Arc, OnceLock, mpsc};
 +
-     /// Forward only the specified messages, sending each separately without expanding albums
-     #[arg(long = "single")]
-     pub single: bool,
-```
-
-**File**: `crates/tdl-cli/src/commands/forward.rs` (modified, +6/-2)
-```diff
-@@ -2,7 +2,7 @@ use std::sync::Arc;
- use std::sync::atomic::AtomicI32;
++use tokio::sync::watch;
  
- use tdl_core::AppConfig;
--use tdl_engine::{ForwardMode, ForwardOptions, ForwardSummary};
-+use tdl_engine::{ForwardMode, ForwardOptions, ForwardSummary, TransferPlan};
+ use crate::config::SIGNAL_SHUTDOWN_TIMEOUT;
+ use crate::exit_code::CliError;
+ use tdl_engine::{CancelToken, EngineError};
  
- use crate::cancel::OnCancel;
- use crate::cli::{ForwardArgs, ForwardModeArg};
-@@ -40,6 +40,7 @@ pub(super) async fn run(
-         desc: args.desc,
-         drop_author: args.drop_author,
-         drop_captions: args.drop_captions,
-+        expected_plan: TransferPlan::load(args.expect_plan, "forward").await?,
-     };
- 
-     let submit = |engine: tdl_engine::EngineHandle, _, cancel| async move {
-@@ -59,7 +60,10 @@ pub(super) async fn run(
-     };
- 
-     if output.json || output.jsonl {
--        write_json(&output, &summary)?;
-+        match &summary.plan {
-+            Some(plan) => write_json(&output, plan)?,
-+            None => write_json(&output, &summary)?,
+-/// Spawns OS signal listeners (`SIGHUP`, `SIGINT`, `SIGTERM`) that cooperatively cancel `cancel`
+-/// and record the received signal number (`1`, `2`, or `15`) into `sig_num`.
+-///
+-/// Signal handlers are registered synchronously before returning so signals arriving
+-/// immediately after (e.g. right after an interactive prompt prints) are never lost.
+-pub(crate) fn spawn_cancel_watcher(
+-    cancel: CancelToken,
+-    sig_num: Arc<AtomicI32>,
+-) -> (Arc<AtomicI32>, impl Drop) {
+-    let guard = cancel.clone().drop_guard();
+-    let sig_out = Arc::clone(&sig_num);
+-
++/// Waits for `SIGHUP`, `SIGINT` or `SIGTERM` and returns its number. The signals are
++/// registered before this returns.
++fn next_signal() -> impl Future<Output = i32> {
+     #[cfg(unix)]
+     {
+         use tokio::signal::unix::{Signal, SignalKind, signal};
+@@ -33,30 +26,89 @@ pub(crate) fn spawn_cancel_watcher(
+         let mut sigint = signal(SignalKind::interrupt()).ok();
+         let mut sigterm = signal(SignalKind::terminate()).ok();
+         let mut sighup = signal(SignalKind::hangup()).ok();
+-        if sigint.is_some() || sigterm.is_some() || sighup.is_some() {
+-            tokio::spawn(async move {
+-                let sig = tokio::select! {
+-                    () = recv_signal(sigint.as_mut()) => Some(2),
+-                    () = recv_signal(sigterm.as_mut()) => Some(15),
+-                    () = recv_signal(sighup.as_mut()) => Some(1),
+-                    () = cancel.cancelled() => None,
+-                };
+-                if let Some(code) = sig {
+-                    let _ = sig_out.compare_exchange(0, code, Ordering::AcqRel, Ordering::Acquire);
+-                    cancel.cancel();
++        async move {
++            tokio::select! {
++                () = recv_signal(sigint.as_mut()) => 2,
++                () = recv_signal(sigterm.as_mut()) => 15,
++                () = recv_signal(sighup.as_mut()) => 1,
++            }
 +        }
-     } else {
-         render_forward_text(&summary, &output)?;
++    }
++
++    #[cfg(windows)]
++    {
++        let ctrl_c = tokio::signal::windows::ctrl_c().ok();
++        async move {
++            match ctrl_c {
++                Some(mut ctrl_c) => {
++                    ctrl_c.recv().await;
+                 }
++                None => std::future::pending().await,
++            }
++            2
++        }
++    }
++}
++
++/// The number of the signal that the process got, or 0 before one arrives. None is lost
++/// after this returns, not even one that arrives right after a prompt prints.
++///
++/// One thread listens for the whole life of the process. It has a runtime of its own,
++/// because a write that nobody reads can hold up the runtime of the command.
++fn received_signal() -> watch::Receiver<i32> {
++    static RECEIVED: OnceLock<watch::Sender<i32>> = OnceLock::new();
++    let listen = || {
++        let (received, _) = watch::channel(0);
++        let (listening, started) = mpsc::channel();
++        let sender = received.clone();
++        std::thread::spawn(move || {
++            let mut runtime = tokio::runtime::Builder::new_current_thread();
++            let Ok(runtime) = runtime.enable_all().build() else {
++                return;
++            };
++            runtime.block_on(async {
++                let signal = next_signal();
++                let _ = listening.send(());
++                let number = signal.await;
++                sender.send_replace(number);
++                end_with_stuck_output(number).await;
+             });
++        });
++        // An error means that nobody listens, so a signal ends the process by itself.
++        let _ = started.recv();
++        received
++    };
++    RECEIVED.get_or_init(listen).subscribe()
++}
++
++/// Ends the process after a signal if it waits for somebody to read its output. That can
++/// take for ever, and the signal no longer ends the process by itself.
++async fn end_with_stuck_output(signal: i32) {
++    loop {
++        let write = crate::output::running_write();
++        // The command has this time to stop by itself.
++        tokio::time::sleep(2 * SIGNAL_SHUTDOWN_TIMEOUT).await;
++        if write.is_some() && write == crate::output::running_write() {
++            std::process::exit(128 + signal);
+         }
      }
++}
+ 
+-    #[cfg(not(unix))]
++/// Lets a signal cooperatively cancel `cancel` and records its number into `sig_num`.
++pub(crate) fn spawn_cancel_watcher(
++    cancel: CancelToken,
++    sig_num: Arc<AtomicI32>,
++) -> (Arc<AtomicI32>, impl Drop) {
++    let guard = cancel.clone().drop_guard();
++    let sig_out = Arc::clone(&sig_num);
++    let mut received = received_signal();
+     tokio::spawn(async move {
+         tokio::select! {
+-      
 ```
 
-**File**: `crates/tdl-engine/src/services/forward.rs` (modified, +136/-23)
+**File**: `crates/tdl-cli/src/commands/dl.rs` (modified, +4/-15)
 ```diff
-@@ -4,6 +4,7 @@ mod staging;
- pub(crate) use staging::recover_interrupted_clones;
+@@ -136,7 +136,7 @@ pub(super) async fn run(
+ 
+     match args.watch.map(Duration::from_secs) {
+         Some(interval) => watch(opts, app, output, sig_num, args.progress_jsonl, interval).await,
+-        None => transfer(opts, app, output, sig_num, args.progress_jsonl, None).await,
++        None => transfer(opts, app, output, sig_num, args.progress_jsonl, false).await,
+     }
+ }
+ 
+@@ -159,7 +159,7 @@ async fn watch(
+             output,
+             Arc::clone(&sig_num),
+             progress_jsonl,
+-            Some(cancel.clone()),
++            true,
+         );
+         match run.await {
+             Err(CliError::Engine(err)) if err.is_retryable() => {
+@@ -176,16 +176,15 @@ async fn watch(
+     }
+ }
+ 
+-/// `watch_cancel` is the token of a `--watch` that repeats this download.
++/// `watching` is true for a `--watch` that repeats this download.
+ async fn transfer(
+     opts: DownloadOptions,
+     app: AppConfig,
+     output: OutputConfig,
+     sig_num: Arc<AtomicI32>,
+     progress_jsonl: bool,
+-    watch_cancel: Option<CancelToken>,
++    watching: bool,
+ ) -> Result<CliExit, CliError> {
+-    let watching = watch_cancel.is_some();
+     let mut summary = DownloadSummary::default();
+     let result = &mut summary;
+     let outcome = run_with_inline_progress(
+@@ -194,16 +193,6 @@ async fn transfer(
+         sig_num,
+         progress_jsonl,
+         |engine, _boot_app, cancel| async move {
+-            // This run misses a signal that arrived before it started to listen.
+-            if let Some(watch_cancel) = watch_cancel {
+-                let cancel = cancel.clone();
+-                tokio::spawn(async move {
+-                    tokio::select! {
+-                        () = watch_cancel.cancelled() => cancel.cancel(),
+-                        () = cancel.cancelled() => {}
+-                    }
+-                });
+-            }
+             Box::pin(engine.submit_download_into(opts, cancel, result)).await
+         },
+     )
+```
+
+**File**: `crates/tdl-cli/src/lib.rs` (modified, +2/-5)
+```diff
+@@ -171,7 +171,6 @@ fn report_failure(
+         if json_errors {
+             code.report_json(err.machine_code(code), &err.to_string(), err.engine_error());
+         } else {
+-            let mut stderr = io::stderr().lock();
+             let detected = system_proxy::active();
+             let hint = if err.is_connection_failure() {
+                 connecting::connection_hint(proxy_endpoint, detected.as_ref())
+@@ -180,13 +179,11 @@ fn report_failure(
+             };
+             let paint = style::Paint::stderr(out_cfg);
+             let msg = tdl_core::text::sanitize_single_line(&err.to_string());
+-            let _ = writeln!(
+-                stderr,
++            let _ = output::write_stderr_line(&format!(
+                 "{} {msg}{}",
+                 paint.ink("error:", style::Ink::Err),
+                 paint.ink(&hint, style::Ink::Dim)
+-            );
+-            let _ = stderr.flush();
++            ));
+         }
+     }
+     code
+```
+
+**File**: `crates/tdl-cli/src/logging.rs` (modified, +16/-1)
+```diff
+@@ -2,6 +2,21 @@ use std::io;
+ 
+ use tracing_subscriber::EnvFilter;
+ 
++use crate::output::blocking_write;
++
++/// `stderr` for log lines. A signal can end a write that nobody reads.
++struct LogWriter;
++
++impl io::Write for LogWriter {
++    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
++        blocking_write(|| io::stderr().write(bytes))
++    }
++
++    fn flush(&mut self) -> io::Result<()> {
++        blocking_write(|| io::stderr().flush())
++    }
++}
++
+ /// Initializes `tracing` logging strictly on `stderr` without exposing secrets.
+ ///
+ /// In normal mode (`debug == false`), `tracing` output is suppressed on terminal streams
+@@ -19,7 +34,7 @@ pub(crate) fn init_logging(debug: bool, color: bool) {
+     });
+ 
+     let _ = tracing_subscriber::fmt()
+-        .with_writer(io::stderr)
++        .with_writer(|| LogWriter)
+         .with_env_filter(filter)
+         .with_ansi(color)
+         .with_target(true)
+```
+
+**File**: `crates/tdl-cli/src/output.rs` (modified, +26/-2)
+```diff
+@@ -1,4 +1,5 @@
+ use std::io::{self, ErrorKind, IsTerminal, Write};
++use std::sync::atomic::{AtomicUsize, Ordering};
  
  use serde::Serialize;
-+use serde_json::json;
- use tdl_core::Namespace;
- use tdl_protocol::{
-     ForwardRequest, MessageEntityData, MessageSummary, PeerIdKind, PeerRefData, ProtocolError,
-@@ -14,6 +15,7 @@ use crate::CancelToken;
- use crate::engine::EngineHandle;
- use crate::error::EngineError;
- use crate::services::dl::sources::{collect_message_sources, fetch_dialog_message_groups};
-+use crate::services::plan::{TransferPlan, fingerprint};
- use crate::services::{MAX_GROUP_SIZE, html, resolve_peer_str, retry_rpc, retry_rpc_raw};
  
- /// Forwarding strategy (`direct` vs `clone`).
-@@ -51,6 +53,8 @@ pub struct ForwardOptions {
-     pub desc: bool,
-     pub drop_author: bool,
-     pub drop_captions: bool,
-+    /// Stop before sending anything unless a fresh preview matches this plan.
-+    pub expected_plan: Option<TransferPlan>,
- }
- 
- /// Planned dry-run forward/clone unit recorded when `ForwardOptions::dry_run` is enabled.
-@@ -59,6 +63,8 @@ pub struct ForwardDryRunItem {
-     pub from_peer_id: i64,
-     pub from_peer_kind: &'static str,
-     pub message_ids: Vec<i32>,
-+    /// Digest of the text, formatting and files of these messages.
-+    pub content_id: String,
-     pub to_peer_id: i64,
-     pub to_peer_kind: &'static str,
-     pub to_peer_label: String,
-@@ -79,6 +85,9 @@ pub struct ForwardSummary {
-     pub sent_message_ids: Vec<i32>,
-     #[serde(skip_serializing_if = "Vec::is_empty")]
-     pub dry_run_items: Vec<ForwardDryRunItem>,
-+    /// The plan a dry run produced.
-+    #[serde(skip)]
-+    pub plan: Option<TransferPlan>,
- }
- 
- #[derive(Debug, Clone)]
-@@ -92,6 +101,36 @@ impl ForwardUnit {
-     fn has_protected_content(&self) -> bool {
-         self.from_noforwards || self.msgs.iter().any(|m| m.noforwards)
-     }
-+
-+    fn mode(&self, requested: ForwardMode) -> ForwardMode {
-+        if self.has_protected_content() {
-+            ForwardMode::Clone
-+        } else {
-+            requested
-+        }
-+    }
-+
-+    /// Leaves out access hashes, file references and counters, which change without an edit.
-+    fn content_id(&self) -> String {
-+        let messages: Vec<_> = self
-+            .msgs
-+            .iter()
-+            .map(|m| {
-+                let media = m.media.as_ref().map(|media| {
-+                    (
-+                        media.location.payload_id(),
-+                        media.size,
-+                        &media.file_name,
-+                        &media.mime_type,
-+                        media.video_meta,
-+                        &media.audio_meta,
-+                    )
-+                });
-+                (m.id, &m.text, &m.entities, media)
-+            })
-+            .collect();
-+        fingerprint(messages)
-+    }
- }
- 
- fn record_dry_run_unit(
-@@ -101,14 +140,17 @@ fn record_dry_run_unit(
-     target: ForwardTarget<'_>,
-     to_peer_label: &str,
-     mode: ForwardMode,
--    silent: bool,
-+    opts: &ForwardOptions,
- ) {
-     let message_ids: Vec<i32> = if mode == ForwardMode::Clone {
-         unit.msgs
-             .iter()
-             .filter_map(|m| {
-                 if m.media.is_none() && m.text.is_empty() {
--                    emit_skip_empty_clone_notice(engine, unit.from_peer.id, m.id);
-+                    // A checked run reports the skip when it sends the unit.
-+                    if opts.dry_run {
-+                        emit_skip_empty_clone_notice(engine, unit.from_peer.id, m.id);
-+                    }
-                     None
-                 } else {
-                     Some(m.id)
-@@ -126,16 +168,18 @@ fn record_dry_run_unit(
-         from_peer_id: unit.from_peer.id,
-         from_peer_kind: unit.from_peer.kind.as_str(),
-         message_ids,
-+        content_id: unit.content_id(),
-         to_peer_id: target.peer.id,
-         to_peer_kind: target.peer.kind.as_str(),
-         to_peer_label: to_peer_label.to_string(),
-         topic_id: target.topic_id,
-         mode,
--        silent,
-+        silent: opts.silent,
-     });
- }
- 
--// A restricted forward falls back to cloning. Other failures stop the batch.
-+// A restricted forward falls back to cloning, unless a plan was approved for direct mode.
-+// Other failures stop the batch.
- async fn try_direct_forward(
-     engine: &EngineHandle,
-     opts: &ForwardOptions,
-@@ -165,7 +209,11 @@ async fn try_direct_forward(
-             summary.sent_message_ids.extend(ids);
-             Ok(true)
-         }
--        Err(ProtocolError::ForwardsRestricted | ProtocolError::DropAuthorForbidden) => Ok(false),
-+        Err(ProtocolError::ForwardsRestricted | ProtocolError::DropAuthorForbidden)
-+            if opts.expected_plan.is_none() =>
-+        {
-+            Ok(false)
-+        }
-         Err(err) => Err(EngineError::from(err)),
+@@ -62,11 +63,32 @@ impl OutputConfig {
      }
  }
-@@ -244,38 +292,46 @@ pub(crate) async fn submit_forward(
-         edited_caption: edited_caption.as_ref(),
-     };
  
--    for unit in units {
--        if cancel.is_cancelled() {
--          
-```
-
-**File**: `crates/tdl-engine/src/services/plan.rs` (modified, +19/-4)
-```diff
-@@ -100,6 +100,12 @@ impl TransferPlan {
- 
-     /// Fails with the differences unless `current` is exactly what was approved.
-     pub(super) fn approve(&self, current: &Self) -> Result<(), EngineError> {
-+        // Two unknown accounts would compare as equal.
-+        if self.0.get("account_id").is_none_or(Value::is_null) {
-+            return Err(EngineError::InvalidPlan(
-+                "the account is unknown. Log in again and make a new plan",
-+            ));
-+        }
-         let changes = self.changes(current);
-         if changes.is_empty() {
-             return Ok(());
-@@ -153,8 +159,9 @@ mod tests {
- 
-     #[test]
-     fn changes_cover_added_and_removed_fields_and_bound_long_lists() {
--        let saved = plan(json!({"gone": 1, "items": (0..40).collect::<Vec<_>>()}));
--        let current = plan(json!({"new": 2, "items": (1..41).collect::<Vec<_>>()}));
-+        let saved = plan(json!({"account_id": 7, "gone": 1, "items": (0..40).collect::<Vec<_>>()}));
-+        let current =
-+            plan(json!({"account_id": 7, "new": 2, "items": (1..41).collect::<Vec<_>>()}));
-         let changes = saved.changes(&current);
-         assert_eq!(
-             changes[0],
-@@ -169,7 +176,15 @@ mod tests {
-             json!({"field": "items", "omitted": 40 - MAX_ITEM_CHANGES})
-         );
-         assert_eq!(changes.len(), MAX_ITEM_CHANGES + 3);
--        assert!(saved.approve(&current).is_err());
--        assert!(saved.changes(&saved).is_empty());
-+        assert!(matches!(
-+            saved.approve(&current),
-+            Err(EngineError::PlanChanged(_))
-+        ));
-+        assert!(saved.approve(&saved).is_ok());
-+        let unknown = plan(json!({"account_id": null}));
-+        assert!(matches!(
-+            unknown.approve(&unknown),
-+            Err(EngineError::InvalidPlan(_))
-+        ));
-     }
++static RUNNING_WRITES: AtomicUsize = AtomicUsize::new(0);
++static ENDED_WRITES: AtomicUsize = AtomicUsize::new(0);
++
++/// Runs a write that takes as long as somebody needs to read the output, or for ever if
++/// nobody does. After a signal, it has about a second left.
++pub(crate) fn blocking_write<T>(write: impl FnOnce() -> T) -> T {
++    RUNNING_WRITES.fetch_add(1, Ordering::SeqCst);
++    let result = write();
++    ENDED_WRITES.fetch_add(1, Ordering::SeqCst);
++    RUNNING_WRITES.fetch_sub(1, Ordering::SeqCst);
++    result
++}
++
++/// A value that stays the same for as long as one write runs, or `None` if none does.
++pub(crate) fn running_write() -> Option<usize> {
++    let ended = ENDED_WRITES.load(Ordering::SeqCst);
++    (RUNNING_WRITES.load(Ordering::SeqCst) > 0).then_some(ended)
++}
++
+ /// Writes `bytes` to the command's output stream, first erasing the connect indicator. A
+ /// closed reader is [`CliError::BrokenPipe`], which ends the command quietly with exit 0.
+ fn write_out<W: Write>(out: &mut W, bytes: &[u8]) -> Result<(), CliError> {
+     crate::connecting::retire();
+-    written(out.write_all(bytes).and_then(|()| out.flush()))
++    written(blocking_write(|| {
++        out.write_all(bytes).and_then(|()| out.flush())
++    }))
  }
+ 
+ fn written(result: io::Result<()>) -> Result<(), CliError> {
+@@ -81,7 +103,9 @@ fn written(result: io::Result<()>) -> Result<(), CliError> {
+ pub(crate) fn copy_to_stdout(from: &mut impl io::Read) -> Result<(), CliError> {
+     crate::connecting::retire();
+     let mut out = io::stdout().lock();
+-    written(io::copy(from, &mut out).and_then(|_| out.flush()))
++    written(blocking_write(|| {
++        io::copy(from, &mut out).and_then(|_| out.flush())
++    }))
+ }
+ 
+ pub(crate) fn write_stdout_bytes(bytes: &[u8]) -> Result<(), CliError> {
 ```
 
-**File**: `docs/cli.md` (modified, +4/-2)
+**File**: `crates/tdl-cli/src/progress/mod.rs` (modified, +4/-2)
 ```diff
-@@ -219,6 +219,7 @@ tdln fwd --from SOURCE... [OPTIONS]
- | `--mode <MODE>` | `direct` | `direct` (server forward; auto-clones if restricted) or `clone` (headerless copy). Clone files in `data_dir/staging/clone_*` cannot be resumed. After an interruption, startup cancels the recorded staging tasks and removes identifiable temporary files. Re-run `tdln fwd` to retry. |
- | `--silent` | | Deliver silently without notification sound. |
- | `--dry-run` | | Preview planned forward actions without sending. |
-+| `--expect-plan <FILE>` | | Forward only if a fresh preview matches this [saved plan](#checking-a-saved-plan) (conflicts with `--dry-run`). |
- | `--single` | | Send only the messages specified by the sources, each separately. One link to an album sends just that item. To send every item separately, supply each link. |
- | `--desc` | | Forward in descending message ID order across chats. Unless `--single` is set, each album stays together and sorts by its highest included ID. |
- | `--drop-author` | | Strip original author header. |
-@@ -352,12 +353,13 @@ tdln dl -f out.json -d ./media --skip-same --dry-run --json > plan.json
- tdln dl -f out.json -d ./media --skip-same --expect-plan plan.json --json --json-errors
- ```
+@@ -264,8 +264,10 @@ impl Drop for InlineProgressTask {
+ fn write_plain_stderr(msg: &str) -> io::Result<()> {
+     crate::connecting::retire();
+     let mut err = io::stderr().lock();
+-    writeln!(err, "{msg}")?;
+-    err.flush()
++    crate::output::blocking_write(|| {
++        writeln!(err, "{msg}")?;
++        err.flush()
++    })
+ }
  
--The run makes a fresh preview and compares every field with the plan. If anything differs, it exits `1` with code `plan_changed` before downloading anything, and `changes` in the `--json-errors` record lists the differing fields. A file that is not a valid plan, or a plan with `failed` items, exits `2` with code `invalid_plan`.
-+This works for `dl` and `fwd`. The run makes a fresh preview and compares every field with the plan. If anything differs, it exits `1` with code `plan_changed` before transferring anything, and `changes` in the `--json-errors` record lists the differing fields. A file that is not a valid plan, or a plan with `failed` items, exits `2` with code `invalid_plan`.
- 
--- The comparison happens once, before the first transfer. After that, the download behaves like any other. For example, `--overwrite` also replaces a file that changes while the batch is running, and a directory that another program swaps for a link is followed.
-+- The comparison happens once, before the first transfer. After that, the transfer behaves like any other. For example, `--overwrite` also replaces a file that changes while the batch is running, and a directory that another program swaps for a link is followed.
- - Keep the output unedited, at most 64 MiB, and outside the download directory. The dry-run JSON and `plan_changed` errors can contain your account ID and local paths, so protect logs too. `plan_id` detects accidental edits. It is not a signature.
- - After an interrupted or partial run, make and review a new plan. `--skip-same` skips files that are already in place.
- - Templates that use `.DownloadDate` can produce a different path each time.
-+- For forwards, `content_id` covers text, formatting and files, but not custom emoji, polls, contacts or locations. If the server rejects a planned `direct` forward, the run fails instead of falling back to `clone`. `fwd` keeps no record of what it sent, so check the destination before repeating a partial run.
- 
- ## JSON output
- 
+ #[cfg(test)]
 ```
 
-**File**: `docs/zh/cli.md` (modified, +4/-2)
+**File**: `tests/e2e/tier2/test_f26_t2_cli_ux.py` (modified, +62/-1)
 ```diff
-@@ -221,6 +221,7 @@ tdln fwd --from SOURCE... [OPTIONS]
- | `--mode <MODE>` | `direct` | `direct`（服务端转发；受限时自动改为克隆）或 `clone`（不带转发来源的副本）。`data_dir/staging/clone_*` 中的暂存文件不能续传。中断后，启动恢复会取消已记录的暂存任务，清理身份匹配的临时文件。如需重试，请重新运行 `tdln fwd`。 |
- | `--silent` | | 静默发送，不发出通知提示音。 |
- | `--dry-run` | | 预览计划执行的转发操作，不实际发送。 |
-+| `--expect-plan <FILE>` | | 仅当重新预览的结果与[保存的计划](#校验保存的计划)一致时才转发（与 `--dry-run` 互斥）。 |
- | `--single` | | 只逐条发送来源中指定的消息。提供一条相册链接时只发送对应的一项。要逐项发送整本相册，请分别提供每一项的链接。 |
- | `--desc` | | 按消息 ID 跨聊天降序转发。未指定 `--single` 时，相册保持成组，按其中最大的消息 ID 排序。 |
- | `--drop-author` | | 去掉原作者标头。 |
-@@ -354,12 +355,13 @@ tdln dl -f out.json -d ./media --skip-same --dry-run --json > plan.json
- tdln dl -f out.json -d ./media --skip-same --expect-plan plan.json --json --json-errors
- ```
+@@ -1,13 +1,21 @@
+ from __future__ import annotations
  
--执行时会重新预览，并逐项与计划比较。只要有差异，命令就会在下载之前以退出码 `1` 和错误码 `plan_changed` 停止，并在 `--json-errors` 记录的 `changes` 中列出差异字段。文件不是有效计划，或计划含有 `failed` 条目时，退出码为 `2`，错误码为 `invalid_plan`。
-+`dl` 和 `fwd` 都支持这种用法。执行时会重新预览，并逐项与计划比较。只要有差异，命令就会在传输之前以退出码 `1` 和错误码 `plan_changed` 停止，并在 `--json-errors` 记录的 `changes` 中列出差异字段。文件不是有效计划，或计划含有 `failed` 条目时，退出码为 `2`，错误码为 `invalid_plan`。
++import contextlib
++import os
+ import signal
++import subprocess
++import time
+ from pathlib import Path
  
--- 只在首次传输前比较一次。之后与普通下载相同，例如 `--overwrite` 也会替换批次运行期间改动过的文件；如果其他程序把输出目录换成链接，后续文件会写入链接指向的位置。
-+- 只在首次传输前比较一次。之后与普通传输相同，例如 `--overwrite` 也会替换批次运行期间改动过的文件；如果其他程序把输出目录换成链接，后续文件会写入链接指向的位置。
- - 保留原始输出，不要编辑，大小不超过 64 MiB，并放在下载目录之外。预览 JSON 和 `plan_changed` 错误可能包含账号 ID 和本地路径，请同样保护日志。`plan_id` 只能发现意外改动，不是签名。
- - 中断或部分完成后，请重新生成并核对计划。`--skip-same` 可跳过已有文件。
- - 使用 `.DownloadDate` 的模板每次可能得到不同的路径。
-+- 转发计划的 `content_id` 覆盖文本、格式和文件，不包括自定义表情、投票、联系人和位置。如果服务器拒绝计划中的 `direct` 转发，命令会失败，不会回退到 `clone`。`fwd` 不记录已发送的消息，重试未完成的批次前请先检查目标聊天。
+ import pytest
  
- ## JSON 输出
- 
-```
-
-**File**: `tests/e2e/tier4/test_agent_skill.py` (modified, +50/-0)
-```diff
-@@ -379,6 +379,56 @@ def test_agent_upload_preview(runner: TdlRunner, sandbox: Sandbox) -> None:
-         assert (videos / "c.txt").exists()
+ from harness.mock_dc_client import MultiDcMockCluster
+ from harness.pty_driver import PtySession
+-from helpers_cluster import bootstrap_authenticated_cluster, free_tcp_port
++from helpers_cluster import (
++    authenticated_cluster,
++    bootstrap_authenticated_cluster,
++    free_tcp_port,
++)
+ from helpers_pty import (
+     has_ansi_csi,
+     has_sgr_color,
+@@ -93,6 +101,59 @@ def test_f26_t2_sigint_exit_code_and_clean_teardown(runner, sandbox) -> None:
+         assert not (out_dir / seeded.file_name).exists()
  
  
-+@pytest.mark.parametrize("mode", ["direct", "clone"])
-+def test_checked_forward(runner: TdlRunner, sandbox: Sandbox, mode: str) -> None:
-+    with authenticated_cluster(runner) as (cluster, env):
-+        for mid in (11, 12):
-+            seed_file(cluster, file_id=49300 + mid, msg_id=mid, text="original")
-+        args = ["fwd", "--mode", mode, "--json", "--single"]
-+        for mid in (11, 12):
-+            args.extend(["--from", f"https://t.me/c/2001/{mid}"])
-+        saved = sandbox.workdir / "fwd.json"
-+        preview = runner.run([*args, "--dry-run"], env=env, check=True)
-+        saved.write_text(preview.stdout)
-+        assert "original" not in preview.stdout
-+        check = [*args, "--expect-plan", str(saved), "--json-errors"]
-+        cluster.clear_audit()
-+        _assert_changed(runner.run([*check, "--silent"], env=env), "dry_run_items")
-+        _assert_changed(runner.run([*check, "--edit", "updated"], env=env), "edit_id")
-+        seed_file(cluster, file_id=49312, msg_id=12, text="changed")
-+        _assert_changed(runner.run(check, env=env), "dry_run_items")
-+        assert not any(
-+            rpc.startswith(("upload.", "messages.send", "messages.forward"))
-+            for rpc in cluster.state.rpc_names
-+        )
-+        seed_file(cluster, file_id=49312, msg_id=12, text="original")
-+        sent = runner.run(check, env=env, check=True).json()
-+        assert len(sent["sent_message_ids"]) == 2 and sent["dry_run_count"] == 0
++def full_pipe() -> tuple[int, int]:
++    """A pipe that holds all it can, so the next write to it blocks."""
++    read_end, write_end = os.pipe()
++    os.set_blocking(write_end, False)
++    for size in (4096, 1):
++        with contextlib.suppress(BlockingIOError):
++            while True:
++                os.write(write_end, b"x" * size)
++    os.set_blocking(write_end, True)
++    return read_end, write_end
 +
 +
-+def test_checked_forward_does_not_fall_back_to_clone(
-+    runner: TdlRunner, sandbox: Sandbox
++@pytest.mark.parametrize(
++    ("args", "stream", "sig", "rpc"),
++    [
++        (["chat", "ls"], "stdout", signal.SIGINT, "messages.getDialogs"),
++        (
++            ["dl", "-u", "https://t.me/testchannel/11", "--progress-jsonl"],
++            "stderr",
++            signal.SIGTERM,
++            "channels.getMessages",
++        ),
++        # With `RUST_LOG` below, this one writes a log line when it connects.
++        (["chat", "ls", "--debug"], "stderr", signal.SIGHUP, None),
++    ],
++)
++def test_f26_t2_signal_ends_a_command_whose_output_nobody_reads(
++    runner, sandbox, args, stream, sig, rpc
 +) -> None:
 +    with authenticated_cluster(runner) as (cluster, env):
-+        seed_file(cluster, file_id=49411, msg_id=11)
-+        args = ["fwd", "--from", "https://t.me/c/2001/11", "--json", "--json-errors"]
-+        saved = sandbox.workdir / "direct.json"
-+        saved.write_text(runner.run([*args, "--dry-run"], env=env, check=True).stdout)
-+        cluster.clear_audit()
-+        cluster.faults.add_rule(
-+            FaultRule(
-+                rpc_name="messages.forwardMessages",
-+                action="rpc_error",
-+                error_code=400,
-+                error_message="CHAT_FORWARDS_RESTRICTED",
-+                remaining=None,
-+            )
++        seed_download_files(cluster, [(11, "a.bin", 2 * 1024 * 1024, 72)])
++        read_end, write_end = full_pipe()
++        streams = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
++        proc = subprocess.Popen(
++            [str(runner.bin_path), *args],
++            stdin=subprocess.DEVNULL,
++            **{**streams, stream: write_end},
++            cwd=sandbox.workdir,
++            env={**sandbox.env(env), "RUST_LOG": "grammers_mtsender=info"},
 +        )
-+        result = runner.run([*args, "--expect-plan", str(saved)], env=env)
-+        assert result.returncode != 0 and not cluster.state.sent_media
-+        assert runner.run(args, env=env, check=True).json()["cloned_count"] == 1
++        try:
++            assert rpc is None or wait_for_cluster_rpc(cluster, rpc)
++            time.sleep(1.0)
++            assert proc.poll() is None, "the command did not wait for a reader"
++            proc.send_signal(sig)
++            assert proc.wait(timeout=10.0) == 128 + sig
++        finally:
++            proc.kill()
++            proc.wait()
++            os.close(read_end)
++            os.close(write_end)
 +
 +
- def test_agent_progress_while_running(runner: TdlRunner, sandbox: Sandbox) -> None:
-     """--progress-jsonl streams JSONL progress on stderr while --jsonl stays on stdout."""
-     with authenticated_cluster(runner) as (cluster, env):
+ def test_f26_t2_invalid_completion_shell_and_broken_pipe(
+     runner,
+ ) -> None:
+```
+
+---
+
+### Incident Patch 3: `d0390d65` (2026-12-25)
+**Commit Message**: test(tui): wait for a download to settle after the worker (#56)
+
+The worker gives a cancelled download 200 ms. On a slow Windows runner
+that was too short, so the test found the task still running and failed
+now and then. The program itself waits longer: it settles its transfers
+when it shuts the engine down. The test now waits for that as well.
+
+**File**: `crates/tdl-tui/tests/integration/engine_tui_tests/downloads.rs` (modified, +12/-7)
+```diff
+@@ -302,11 +302,16 @@ async fn worker_exit_during_stalled_download_persists_paused_not_running() {
+     let id = dl.wait_for_state(TransferState::Running).await.id;
+     dl.stop().await;
+ 
+-    let task = dl
+-        .storage
+-        .get_task(id)
+-        .await
+-        .expect("get task")
+-        .expect("task row");
+-    assert_eq!(task.state, TransferState::Paused);
++    // The worker does not wait long for a download. On a slow machine, it settles after the
++    // worker has gone, which `tdln` waits for when it shuts the engine down.
++    let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++    let state = loop {
++        let task = dl.storage.get_task(id).await.expect("get task");
++        let state = task.expect("task row").state;
++        if state != TransferState::Running || tokio::time::Instant::now() > deadline {
++            break state;
++        }
++        tokio::time::sleep(Duration::from_millis(10)).await;
++    };
++    assert_eq!(state, TransferState::Paused);
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12** (2026-12-23): feat(upload): check a saved plan before uploading (@beautifulrem)
-- **PR #11** (2026-12-23): feat(forward): check a saved plan before sending (@beautifulrem)
-- **PR #9** (2026-12-23): feat(download): check a saved plan before downloading (@beautifulrem)
-- **PR #4** (closed): Harden tdl-next and simplify repository internals (@beautifulrem)
-- **PR #3** (closed): Harden release installation and transfer finalization (@devin-ai-integration[bot])
-- **PR #2** (2026-12-05): docs: add an agent skill for coding assistants (@zxbdzh)
+- **PR #57** (2026-12-25): build: share dependency features between test builds (@beautifulrem)
+- **PR #56** (2026-12-25): test(tui): wait for a download to settle after the worker (@beautifulrem)
+- **PR #55** (2026-12-25): fix(mcp): end the server and its commands on every system (@beautifulrem)
+- **PR #54** (2026-12-25): fix(upload): name the file that has no confirmation (@beautifulrem)
+- **PR #53** (2026-12-25): fix(config): refuse an allowed chat with leading zeros (@beautifulrem)
+- **PR #52** (2026-12-25): fix(path): refuse a link to nothing in a preview (@beautifulrem)
 
 ---
 
@@ -3364,35 +3560,34 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. upload): check a saved plan before uploading
+## X. mcp): end the server and its commands on every system
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beautifulrem/tdl-next. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/tdl-cli/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beautifulrem/tdl-next. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `168d9048`: upload): check a saved plan before uploading. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `126a935d`: mcp): end the server and its commands on every system. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/tdl-cli/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Save a `dl` or `fwd` preview made with `--dry-run --json`, or an `up` preview made with `--dry-run --plan`, and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before transferring or removing anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
-
-### Changed
-
-- The JSON output of `dl --dry-run` and `fwd --dry-run` now includes your account ID and namespace, and `dl` previews list each skipped message. Check it before you share a preview.
+mcp = ["dep:rmcp", "tokio/process"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Save a `dl` or `fwd` preview made with `--dry-run --json` and pass it back with `--expect-plan FILE`. If a fresh preview differs, the command lists the changes and stops before transferring anything ([#8](https://github.com/beautifulrem/tdl-next/issues/8)). See [Checking a saved plan](docs/cli.md#checking-a-saved-plan).
+mcp = ["dep:rmcp", "dep:rustix", "tokio/process"]
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["process"], optional = true }
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `168d9048` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `126a935d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

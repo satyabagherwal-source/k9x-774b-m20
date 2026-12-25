@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T12:11:49.740Z",
+  "last_updated": "2026-12-25T12:37:51.871Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187870,11 +187870,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-9VMZ",
+      "id": "CD-7CZI",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9VMZ-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7CZI-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -189871,6 +189871,57 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5A7D8A-index-skip-password-protected-pdfs-and-u.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-7ATZ",
+      "directive_title": "Take the remark rule out of the agentic ARC agent again",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7ATZ-take-the-remark-rule-out-of-the-agentic-arc-agent-again.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-751R",
+      "directive_title": "end the server and its commands on every system",
+      "source_repo": "beautifulrem/tdl-next",
+      "source_commit": "3fa997f1",
+      "staged_file": "11_INBOX/candidate-directives/CD-751R-end-the-server-and-its-commands-on-every-system.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-78PL",
+      "directive_title": "mcp): end the server and its commands on every system",
+      "source_repo": "beautifulrem-tdl-next-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-78PL-mcp-end-the-server-and-its-commands-on-every-system.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-EE7939",
+      "directive_title": "Take the remark rule out of the agentic ARC agent again",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EE7939-take-the-remark-rule-out-of-the-agentic-.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-240DBA",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-240DBA-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-25"
     }
   ]
