@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T20:18:00.019Z",
+    "lastChecked": "2026-12-25T21:22:10.639Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T20:18:00.019Z"
+    "lastVerified": "2026-12-25T21:22:10.639Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T21:06:38.551Z",
-    "lastVerified": "2026-12-25T21:06:38.551Z",
+    "lastChecked": "2026-12-25T21:22:18.077Z",
+    "lastVerified": "2026-12-25T21:22:18.077Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1287,12 +1287,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rustcrypto-hashes": {
-    "name": "RustCrypto/hashes",
+    "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T11:16:30.409Z",
-    "lastVerified": "2026-12-25T11:16:30.409Z",
+    "lastChecked": "2026-12-25T21:22:05.811Z",
+    "lastVerified": "2026-12-25T21:22:05.811Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1301,7 +1301,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "05a57b27"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -1739,14 +1740,14 @@
     "officialUrl": "https://github.com/metalbear-co/mirrord",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T21:49:12.483Z",
-    "lastVerified": "2026-12-23T21:49:12.483Z",
+    "lastChecked": "2026-12-25T21:22:00.118Z",
+    "lastVerified": "2026-12-25T21:22:00.118Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "27066ef1b3acbff3d716a644804d2872682c5b880e0a00aef11f921bf938e341",
+    "contentHash": "2d3507465d51437c6fdcfc2241d9630e3848d8f718bcb44f6f60dfbbac668d1f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4483,14 +4484,14 @@
     "officialUrl": "https://github.com/slatedb/slatedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T09:09:12.232Z",
-    "lastVerified": "2026-12-24T09:09:12.232Z",
+    "lastChecked": "2026-12-25T21:22:12.731Z",
+    "lastVerified": "2026-12-25T21:22:12.731Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "3f3ef730c14eeba94cc2df13bd98c91e9dd87ffe8823b126f6840a2258e5d746",
+    "contentHash": "c985c6515cfce91a7f410f83a12e6edb739131fba57c6012457a939c01e7a760",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5079,14 +5080,14 @@
     "officialUrl": "https://github.com/gocd/gocd",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-24T13:23:44.741Z",
-    "lastVerified": "2026-12-24T13:23:44.741Z",
+    "lastChecked": "2026-12-25T21:22:08.551Z",
+    "lastVerified": "2026-12-25T21:22:08.551Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gocd-gocd",
-    "contentHash": "8f317d855be471444e2beae486ecfcb039571bf1d5555b0fbb8fdb84b8b0c41c",
+    "contentHash": "9771e84e4b89609c1e33fc674be06b6a6ab4c6c1efb49068330929f3839ae805",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9649,5 +9650,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "lifesciforge-seo-auditor": {
+    "name": "seo-auditor",
+    "officialUrl": "https://github.com/LifeSciForge/seo-auditor",
+    "lastChecked": "2026-12-25T21:21:58.142Z",
+    "revisionIdentifier": "cb5dbfbf",
+    "lastVerified": "2026-12-25T21:21:58.142Z"
+  },
+  "oliviertassinari-react-swipeable-views": {
+    "name": "react-swipeable-views",
+    "officialUrl": "https://github.com/oliviertassinari/react-swipeable-views",
+    "lastChecked": "2026-12-25T21:22:00.644Z",
+    "revisionIdentifier": "c637ad7d",
+    "lastVerified": "2026-12-25T21:22:00.644Z"
   }
 }

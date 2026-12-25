@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T21:08:07.323Z",
+  "last_updated": "2026-12-25T21:22:26.867Z",
   "total_records": 4808,
   "domains": {
     "A": {
@@ -11202,8 +11202,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "aa98befb98ee2785235997d7ee9bbdd8da7e13ac3267b9342128a7e4caf15198",
-      "created_at": "2026-12-24T13:23:47.887Z"
+      "content_hash": "38dee26c3a34f066f9dd7d2ba6c62b8c48313c9ba680bceab0234888f88d3078",
+      "created_at": "2026-12-25T21:22:11.279Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -11280,8 +11280,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "fe8841607db1c3bff266618dc9d6c631076e191b9d7e098c62bd5677725a394f",
-      "created_at": "2026-12-24T13:23:55.591Z"
+      "content_hash": "2dbb89b07949aa6f2d998a2349fa4e09a77d2fac774e822252e5d878890d7d40",
+      "created_at": "2026-12-25T21:22:24.815Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -17878,8 +17878,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "9f7940524fa6ea0cad56150c7123c6866ba37a80c23f0a711d8464d73d047143",
-      "created_at": "2026-12-24T09:09:14.831Z"
+      "content_hash": "e20b979709289aa32e9f9173dc0d98c2b0f10c9b34a9b8190ba966df5696fca8",
+      "created_at": "2026-12-25T21:22:14.920Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -21797,8 +21797,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "f45d0c2a984eeb43a849ec1a0111aa84dc87b2df327ba5441abd88918e07ad24",
-      "created_at": "2026-12-23T21:49:16.072Z"
+      "content_hash": "6fad6397da5153133a50142ca27ab24fb00269cb8d25ad3280bef2861e72fcd8",
+      "created_at": "2026-12-25T21:22:02.971Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -21824,8 +21824,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "613f5392fa407e20fa62d705c397ca007f287900b4f491569357d9632e3607c6",
-      "created_at": "2026-12-23T21:49:36.847Z"
+      "content_hash": "fcdca023c4273387a6b2e1a41df42d59e43d99048c623857f8340b71b6b3b29d",
+      "created_at": "2026-12-25T21:22:21.315Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -25248,8 +25248,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "892696a1c925180d5684a5c3a5f5676c28f73a53bb4e861311e1382b5d3edab9",
-      "created_at": "2026-12-24T09:09:44.922Z"
+      "content_hash": "96f0d39e1e8f8d741e346ab73bc8cef62de99fca9d2341249aaa8995427eafdc",
+      "created_at": "2026-12-25T21:22:26.867Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",

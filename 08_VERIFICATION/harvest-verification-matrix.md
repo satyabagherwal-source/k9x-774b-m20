@@ -21885,3 +21885,6 @@
 | `CYCLE-20261225-DKKE` | `2026-12-25T21:06:34.718Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`c6d6d010...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T21:07:14.772Z` | `hf-inclusionai-ling-3.3-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-75EE8316` [Domain D] | Yes (`8e6e74c4...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T21:08:04.476Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-AA1D7943` [Domain D] | Yes (`a9bf3017...`) |
+| `CYCLE-20261225-XG6L` | `2026-12-25T21:22:02.157Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15963` | Yes (`2d350746...`) |
+| `CYCLE-20261225-XMML` | `2026-12-25T21:22:10.509Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15964` | Yes (`9771e84e...`) |
+| `CYCLE-20261225-XPF1` | `2026-12-25T21:22:14.125Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11145` | Yes (`c985c651...`) |

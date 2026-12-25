@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-V9C4",
-    "timestamp": "2026-12-23T15:41:04.132Z",
-    "repository": "kubernetes-sigs/aws-load-balancer-controller",
-    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-    "contentHash": "1bf2ce2197397b6984725f2e9e6cf11844a44d10869d52996de360e722d78349",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-VD7A",
-    "timestamp": "2026-12-23T15:41:09.142Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "12e4a1eda2feb1d5ac089661278fe898154eb2f6832d34be8d70c0890e4bdeee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-G3QG",
-    "timestamp": "2026-12-23T15:57:16.648Z",
-    "repository": "convaiinnovations/laya",
-    "learningId": "learn-huggingface-convaiinnovations-laya",
-    "contentHash": "34ad643a5c6976bccef60d85ec4307de2645cbbe4a713ad09a7e433cbaa33d89",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-G9UA",
     "timestamp": "2026-12-23T15:57:24.562Z",
     "repository": "react/react-native",
@@ -7492,6 +7447,51 @@
     "contentHash": "c6d6d010e58e341046a28886a87c7ec272aafd72b2b99a176ddcc156734db036",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-XG6L",
+    "timestamp": "2026-12-25T21:22:02.157Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "2d3507465d51437c6fdcfc2241d9630e3848d8f718bcb44f6f60dfbbac668d1f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-XMML",
+    "timestamp": "2026-12-25T21:22:10.509Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "9771e84e4b89609c1e33fc674be06b6a6ab4c6c1efb49068330929f3839ae805",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-XPF1",
+    "timestamp": "2026-12-25T21:22:14.125Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "c985c6515cfce91a7f410f83a12e6edb739131fba57c6012457a939c01e7a760",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

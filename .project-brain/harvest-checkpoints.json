@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T21:06:34.735Z",
+  "last_updated": "2026-12-25T21:22:14.142Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "27066ef1b3acbff3d716a644804d2872682c5b880e0a00aef11f921bf938e341",
-      "verified_at": "2026-12-23T21:49:15.099Z",
+      "content_hash": "2d3507465d51437c6fdcfc2241d9630e3848d8f718bcb44f6f60dfbbac668d1f",
+      "verified_at": "2026-12-25T21:22:02.173Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T21:49:15.099Z"
+      "last_updated": "2026-12-25T21:22:02.173Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "3f3ef730c14eeba94cc2df13bd98c91e9dd87ffe8823b126f6840a2258e5d746",
-      "verified_at": "2026-12-24T09:09:14.095Z",
+      "content_hash": "c985c6515cfce91a7f410f83a12e6edb739131fba57c6012457a939c01e7a760",
+      "verified_at": "2026-12-25T21:22:14.141Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T09:09:14.095Z"
+      "last_updated": "2026-12-25T21:22:14.141Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "8f317d855be471444e2beae486ecfcb039571bf1d5555b0fbb8fdb84b8b0c41c",
-      "verified_at": "2026-12-24T13:23:46.984Z",
+      "content_hash": "9771e84e4b89609c1e33fc674be06b6a6ab4c6c1efb49068330929f3839ae805",
+      "verified_at": "2026-12-25T21:22:10.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T13:23:46.984Z"
+      "last_updated": "2026-12-25T21:22:10.526Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",

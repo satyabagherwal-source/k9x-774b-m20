@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T21:08:07.835Z",
+  "last_updated": "2026-12-25T21:22:27.192Z",
   "total_verified_learnings": 9415,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41047,
+  "total_items": 41051,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "cd6a13b7",
-      "content_hash": "aa98befb98ee2785235997d7ee9bbdd8da7e13ac3267b9342128a7e4caf15198",
+      "source_version": "7742d7b8",
+      "content_hash": "38dee26c3a34f066f9dd7d2ba6c62b8c48313c9ba680bceab0234888f88d3078",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T13:23:47.887Z"
+      "persisted_at": "2026-12-25T21:22:11.279Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "cd6a13b7",
-      "content_hash": "0ddfb4cc552442431ff00c68497f498369d30679576d032666efbb7fdbc2eccb",
+      "source_version": "7742d7b8",
+      "content_hash": "a78e654293130a74429e5f389f6370493fd37d3ba94da87368e0117f86d1a22e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T13:23:48.322Z"
+      "persisted_at": "2026-12-25T21:22:11.600Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113367,9 +113367,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe8841607db1c3bff266618dc9d6c631076e191b9d7e098c62bd5677725a394f",
+      "content_hash": "2dbb89b07949aa6f2d998a2349fa4e09a77d2fac774e822252e5d878890d7d40",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T13:23:55.591Z"
+      "persisted_at": "2026-12-25T21:22:24.815Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113379,9 +113379,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "eac40e195c306b4adf84ab8d559856233125c9fab70291be98e861b1241722b9",
+      "content_hash": "243c3eae9fb0e192271dd3a7800f5b877e159b859499f480eb6abcfe66154f9f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T13:23:56.017Z"
+      "persisted_at": "2026-12-25T21:22:25.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -239309,8 +239309,8 @@
       "slug": "slatedb-slatedb",
       "platform": "github",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "f8bd0d0b",
-      "content_hash": "3f3ef730c14eeba94cc2df13bd98c91e9dd87ffe8823b126f6840a2258e5d746",
+      "source_version": "cb2aff10",
+      "content_hash": "c985c6515cfce91a7f410f83a12e6edb739131fba57c6012457a939c01e7a760",
       "dossier_path": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "promoted_rules": [
@@ -239367,7 +239367,7 @@
         {
           "number": 11145,
           "title": "Update VOUCHED list",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 11538,
@@ -239430,7 +239430,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T09:09:13.615Z",
+      "verified_at": "2026-12-25T21:22:13.707Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239472,10 +239472,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "repository": "slatedb/slatedb",
-      "source_version": "a04c912a",
-      "content_hash": "7df7f690e055dee0bd962da28f4f861e90cc552e76e78fff684040f531bb8532",
+      "source_version": "cb2aff10",
+      "content_hash": "e20b979709289aa32e9f9173dc0d98c2b0f10c9b34a9b8190ba966df5696fca8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T19:59:51.886Z"
+      "persisted_at": "2026-12-25T21:22:14.920Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb",
@@ -239484,10 +239484,10 @@
       "relative_path": "08_VERIFICATION/slatedb-slatedb-verification-protocol-empirical-defect-shield-for-slatedb-slated.md",
       "title": "Verification Protocol: Empirical Defect Shield for slatedb/slatedb",
       "repository": "slatedb/slatedb",
-      "source_version": "f8bd0d0b",
-      "content_hash": "e104df51d61400517611f7ea6cad893241aa7838956286afe9670a67ed5ea511",
+      "source_version": "cb2aff10",
+      "content_hash": "2e1b5ca3f6937e1a491b51cf3856c982681124a2a885c4b42eccd1b1159ec434",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T09:09:15.367Z"
+      "persisted_at": "2026-12-25T21:22:15.251Z"
     },
     "learn-github-nucleoidai-nucleoid": {
       "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -254423,8 +254423,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "cd6a13b7",
-      "content_hash": "8f317d855be471444e2beae486ecfcb039571bf1d5555b0fbb8fdb84b8b0c41c",
+      "source_version": "7742d7b8",
+      "content_hash": "9771e84e4b89609c1e33fc674be06b6a6ab4c6c1efb49068330929f3839ae805",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -254607,6 +254607,11 @@
           "number": 15760,
           "title": "fix lockfile",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15964,
+          "title": "build(deps-ui): bump lru-cache in /server/src/main/webapp/WEB-INF/rails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254614,7 +254619,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T13:23:46.404Z",
+      "verified_at": "2026-12-25T21:22:10.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258763,8 +258768,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "099c4002",
-      "content_hash": "27066ef1b3acbff3d716a644804d2872682c5b880e0a00aef11f921bf938e341",
+      "source_version": "6814dcea",
+      "content_hash": "2d3507465d51437c6fdcfc2241d9630e3848d8f718bcb44f6f60dfbbac668d1f",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -258927,6 +258932,11 @@
           "number": 15674,
           "title": "bump hyper to 1.13.1, a request could wait behind a watch",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15963,
+          "title": "Upgrade Frida to 17.32.3 to fix crashes under gVisor",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258934,7 +258944,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T21:49:14.476Z",
+      "verified_at": "2026-12-25T21:22:01.742Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258976,10 +258986,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "099c4002",
-      "content_hash": "f45d0c2a984eeb43a849ec1a0111aa84dc87b2df327ba5441abd88918e07ad24",
+      "source_version": "6814dcea",
+      "content_hash": "6fad6397da5153133a50142ca27ab24fb00269cb8d25ad3280bef2861e72fcd8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T21:49:16.072Z"
+      "persisted_at": "2026-12-25T21:22:02.971Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -258988,10 +258998,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "099c4002",
-      "content_hash": "0fbc0b449f23d7705e287b7fe1de5477588599579a8d289dcd1081caa5fb86b3",
+      "source_version": "6814dcea",
+      "content_hash": "58b4f22c4201f123e92633d27848bfe4b1e5b89ebf18599751a35ab17e27c3bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T21:49:16.549Z"
+      "persisted_at": "2026-12-25T21:22:03.376Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -259172,9 +259182,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "613f5392fa407e20fa62d705c397ca007f287900b4f491569357d9632e3607c6",
+      "content_hash": "fcdca023c4273387a6b2e1a41df42d59e43d99048c623857f8340b71b6b3b29d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T21:49:36.847Z"
+      "persisted_at": "2026-12-25T21:22:21.315Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -259184,9 +259194,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "2434f5f00bd38b212dff18853a7d291cc0084c1689c0b9a347d5ba49454f336b",
+      "content_hash": "6629146af5ca9ad537b710fa8a62e51c64adbed613704b24f504319a64dab388",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T21:49:37.248Z"
+      "persisted_at": "2026-12-25T21:22:21.637Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -271784,9 +271794,9 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "892696a1c925180d5684a5c3a5f5676c28f73a53bb4e861311e1382b5d3edab9",
+      "content_hash": "96f0d39e1e8f8d741e346ab73bc8cef62de99fca9d2341249aaa8995427eafdc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T09:09:44.922Z"
+      "persisted_at": "2026-12-25T21:22:26.867Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings",
@@ -271796,9 +271806,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for slatedb-slatedb-learnings",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "5abc8fe8d2ea07fdaaaac80a64218345d68bfd5202ddf5ea0c2d69a47bce47c5",
+      "content_hash": "5e06e192aa4ea9144802f04083ae2440517885ddb1508851b7c8b38e5afd8657",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T09:09:45.199Z"
+      "persisted_at": "2026-12-25T21:22:27.192Z"
     },
     "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci": {
       "item_id": "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci",
@@ -397156,25 +397166,25 @@
       "rule_number": 11145,
       "title": "Update VOUCHED list",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "871b7396",
+      "source_version": "cb2aff10",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-28T20:36:59.576Z"
+      "verified_at": "2026-12-25T21:22:13.707Z"
     },
     "candidate_directive-update-vouched-list": {
       "item_id": "candidate_directive-update-vouched-list",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FJ91-update-vouched-list.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XYZ0-update-vouched-list.md",
       "title": "Update VOUCHED list",
-      "repository": "slatedb/slatedb",
-      "source_version": "871b7396",
-      "content_hash": "68eb01af9c8cbee922d512e967e21634b4de62f3cf1a3e6efb3b54adee0ee43d",
+      "repository": "slatedb-slatedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "269fe5ea3e9c9d97d40594ee8a19755c10de63b272ef63de9e8a17674ded38ba",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T20:37:00.092Z"
+      "persisted_at": "2026-12-25T21:22:26.509Z"
     },
     "candidate_directive-activate-add-print-hook-subcommand": {
       "item_id": "candidate_directive-activate-add-print-hook-subcommand",
@@ -578112,6 +578122,58 @@
       "content_hash": "ddd6a3673ce5d521be2303f1abfabcf3f20203d157d536de8921a7181e0263fd",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T21:07:19.544Z"
+    },
+    "rule-15963": {
+      "learning_id": "rule-15963",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15963,
+      "title": "Upgrade Frida to 17.32.3 to fix crashes under gVisor",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "6814dcea",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T21:22:01.742Z"
+    },
+    "candidate_directive-upgrade-frida-to-17-32-3-to-fix-crashes-under-gvisor": {
+      "item_id": "candidate_directive-upgrade-frida-to-17-32-3-to-fix-crashes-under-gvisor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XUOS-upgrade-frida-to-17-32-3-to-fix-crashes-under-gvisor.md",
+      "title": "Upgrade Frida to 17.32.3 to fix crashes under gVisor",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "18c9fdfa3b29e33c96076e96e05eea8705efa8ec79fe98d1700755294632d88e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T21:22:20.957Z"
+    },
+    "rule-15964": {
+      "learning_id": "rule-15964",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15964,
+      "title": "build(deps-ui): bump lru-cache in /server/src/main/webapp/WEB-INF/rails",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "7742d7b8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T21:22:10.037Z"
+    },
+    "candidate_directive-build-deps-ui-bump-lru-cache-in-server-src-main-webapp-web-inf-rails": {
+      "item_id": "candidate_directive-build-deps-ui-bump-lru-cache-in-server-src-main-webapp-web-inf-rails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XXDC-build-deps-ui-bump-lru-cache-in-server-src-main-webapp-web-inf-rails.md",
+      "title": "build(deps-ui): bump lru-cache in /server/src/main/webapp/WEB-INF/rails",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c3250fca38ab7861b94e23d932c2dca7cac0f54b33405274d6ad2a6ff7e3457",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T21:22:24.433Z"
     }
   },
   "ai-builder-brain": {

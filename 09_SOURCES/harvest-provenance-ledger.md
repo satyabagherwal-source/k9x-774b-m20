@@ -21918,3 +21918,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f484be46` | Multi-dimensional audit evidence | 2026-12-25T21:06:34.724Z |
 | `learn-dom-d-75ee8316` | `project://hf-inclusionai-ling-3.3-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-inclusionai-ling-3.3-flash-learnings.md` | 2026-12-25T21:07:14.772Z |
 | `learn-dom-d-aa1d7943` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-25T21:08:04.476Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `6814dcea` | Multi-dimensional audit evidence | 2026-12-25T21:22:02.163Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `7742d7b8` | Multi-dimensional audit evidence | 2026-12-25T21:22:10.516Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `cb2aff10` | Multi-dimensional audit evidence | 2026-12-25T21:22:14.132Z |

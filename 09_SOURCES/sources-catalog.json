@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "099c4002",
+    "sourceVersion": "6814dcea",
     "license": "MIT",
-    "contentHash": "27066ef1b3acbff3d716a644804d2872682c5b880e0a00aef11f921bf938e341",
-    "lastHarvestedAt": "2026-12-23T21:49:15.087Z",
+    "contentHash": "2d3507465d51437c6fdcfc2241d9630e3848d8f718bcb44f6f60dfbbac668d1f",
+    "lastHarvestedAt": "2026-12-25T21:22:02.163Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "f8bd0d0b",
+    "sourceVersion": "cb2aff10",
     "license": "Apache-2.0",
-    "contentHash": "3f3ef730c14eeba94cc2df13bd98c91e9dd87ffe8823b126f6840a2258e5d746",
-    "lastHarvestedAt": "2026-12-24T09:09:14.085Z",
+    "contentHash": "c985c6515cfce91a7f410f83a12e6edb739131fba57c6012457a939c01e7a760",
+    "lastHarvestedAt": "2026-12-25T21:22:14.132Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "cd6a13b7",
+    "sourceVersion": "7742d7b8",
     "license": "Apache-2.0",
-    "contentHash": "8f317d855be471444e2beae486ecfcb039571bf1d5555b0fbb8fdb84b8b0c41c",
-    "lastHarvestedAt": "2026-12-24T13:23:46.973Z",
+    "contentHash": "9771e84e4b89609c1e33fc674be06b6a6ab4c6c1efb49068330929f3839ae805",
+    "lastHarvestedAt": "2026-12-25T21:22:10.516Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {

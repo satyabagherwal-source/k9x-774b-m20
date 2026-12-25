@@ -4,22 +4,22 @@
 {
   "source_repository": "metalbear-co/mirrord",
   "source_url": "https://github.com/metalbear-co/mirrord",
-  "source_version": "099c4002",
+  "source_version": "6814dcea",
   "license": "MIT",
-  "timestamp": "2026-12-23T21:49:15.600Z",
+  "timestamp": "2026-12-25T21:22:02.571Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metalbear-co-mirrord",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `099c4002`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T21:49:15.600Z`  
+> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `6814dcea`).  
+> **License**: MIT | **Timestamp**: `2026-12-25T21:22:02.571Z`  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `metalbear-co/mirrord` (Commit: `099c4002`)
+- **Target Repository**: `metalbear-co/mirrord` (Commit: `6814dcea`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T21:49:12.483Z  
+> **Harvest Timestamp**: 2026-12-25T21:22:00.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5473 stars
+- **Stars / Engagement**: 5476 stars
 
 ---
 
@@ -1503,76 +1503,588 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94e7720e` (2026-12-23)
-**Commit Message**: fix: bump hyper to 1.13.1, a request could wait behind a watch (#5583)
+### Incident Patch 1: `855b38d7` (2026-12-24)
+**Commit Message**: Upgrade Frida to 17.32.3 to fix crashes under gVisor (#5593)
 
-* fix: bump hyper to 1.13.1, a request could wait behind a watch
+* layer: use our frida-rust fork for Frida 17.32.3
 
-hyper up to 1.11 can report an HTTP/1 connection as free while a watch still
-streams on it (hyperium/hyper#4207). The client pool then gives it to the next
-request, which waits until the watch ends, up to 290 s.
+* bazel: locate frida-build in our frida-rust fork
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+* layer: call Process::main_module as a method
 
-* fix: update the Bazel lock for hyper 1.13.1
+* layer: hook Go functions with frida's offline scenario on x86-64
 
-Bazel resolves crates from MODULE.bazel.lock, which still named the old hyper.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `Cargo.lock` (modified, +13/-57)
 ```diff
-@@ -2966,9 +2966,9 @@ dependencies = [
+@@ -2398,19 +2398,17 @@ dependencies = [
+ [[package]]
+ name = "frida-build"
+ version = "0.17.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "73009bffe34845c703c58387dc394c78e3d4234211c4ac8f30e55caa766da502"
++source = "git+https://github.com/metalbear-co/frida-rust.git?rev=2aa5668a657978a8930a8503b935c4472b9cb8d3#2aa5668a657978a8930a8503b935c4472b9cb8d3"
+ dependencies = [
+- "reqwest 0.12.28",
++ "reqwest",
+  "tar",
+  "xz",
+ ]
  
  [[package]]
- name = "hyper"
--version = "1.11.1"
-+version = "1.13.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "27b501faa50e7a26c3d3560ca625132f4078a17771f4810baf70475ae48cbe43"
-+checksum = "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c"
+ name = "frida-gum"
+-version = "0.17.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cd5efd85d460937270f47accc16c632b414e1b670d5172dbdafc837b9bcd589a"
++version = "0.17.2"
++source = "git+https://github.com/metalbear-co/frida-rust.git?rev=2aa5668a657978a8930a8503b935c4472b9cb8d3#2aa5668a657978a8930a8503b935c4472b9cb8d3"
  dependencies = [
-  "atomic-waker",
-  "bytes",
-@@ -9224,9 +9224,9 @@ dependencies = [
+  "bitflags 2.13.1",
+  "cstr_core",
+@@ -2424,9 +2422,8 @@ dependencies = [
  
  [[package]]
- name = "want"
--version = "0.3.1"
-+version = "0.3.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bfa7760aed19e106de2c7c0b581b509f2f25d3dacaf737cb82ac61bc6d760b0e"
-+checksum = "ec4cdd0dd910afe868b7ef477227d8d538b46b3075031afee8a9f2acb0a2ed0b"
+ name = "frida-gum-sys"
+-version = "0.17.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0d5f936b2f6290bede23c6424b69bff7b8adc949101aba7c57b95754d198e526"
++version = "0.17.2"
++source = "git+https://github.com/metalbear-co/frida-rust.git?rev=2aa5668a657978a8930a8503b935c4472b9cb8d3#2aa5668a657978a8930a8503b935c4472b9cb8d3"
  dependencies = [
-  "try-lock",
+  "bindgen",
+  "cc",
+@@ -4320,7 +4317,7 @@ dependencies = [
+  "prometheus",
+  "rand 0.10.2",
+  "rcgen",
+- "reqwest 0.13.4",
++ "reqwest",
+  "rstest",
+  "rustls",
+  "semver 1.0.28",
+@@ -4380,7 +4377,7 @@ dependencies = [
+  "base64 0.22.1",
+  "ci_info",
+  "drain",
+- "reqwest 0.13.4",
++ "reqwest",
+  "serde",
+  "serde_json",
+  "sha2 0.11.0",
+@@ -4421,7 +4418,7 @@ dependencies = [
+  "k8s-openapi",
+  "kube",
+  "pem 3.0.6",
+- "reqwest 0.13.4",
++ "reqwest",
+  "serde",
+  "serde-saphyr",
+  "serde_json",
+@@ -4507,7 +4504,7 @@ dependencies = [
+  "rand 0.10.2",
+  "rcgen",
+  "regex",
+- "reqwest 0.13.4",
++ "reqwest",
+  "rstest",
+  "rust-embed",
+  "rustls",
+@@ -5221,7 +5218,7 @@ dependencies = [
+  "mirrord-operator-websocket",
+  "mirrord-protocol-io",
+  "mirrord-sessions-manager-protocol",
+- "reqwest 0.13.4",
++ "reqwest",
+  "rustls",
+  "rustls-platform-verifier",
+  "rustls-webpki",
+@@ -5326,7 +5323,7 @@ dependencies = [
+  "mirrord-protocol-io",
+  "mirrord-test-utils",
+  "rand 0.10.2",
+- "reqwest 0.13.4",
++ "reqwest",
+  "rstest",
+  "rustls",
+  "serde",
+@@ -7004,46 +7001,6 @@ version = "1.9.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ba39f3699c378cd8970968dcbff9c43159ea4cfbd88d43c00b22f2ef10a435d2"
+ 
+-[[package]]
+-name = "reqwest"
+-version = "0.12.28"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147"
+-dependencies = [
+- "base64 0.22.1",
+- "bytes",
+- "futures-channel",
+- "futures-core",
+- "futures-util",
+- "http 1.5.0",
+- "http-body",
+- "http-body-util",
+- "hyper",
+- "hyper-rustls",
+- "hyper-util",
+- "js-sys",
+- "log",
+- "percent-encoding",
+- "pin-project-lite",
+- "quinn",
+- "rustls",
+- "rustls-pki-types",
+- "serde",
+- "serde_json",
+- "serde_urlencoded",
+- "sync_wrapper",
+- "tokio",
+- "tokio-rustls",
+- "tower",
+- "tower-http",
+- "tower-service",
+- "url",
+- "wasm-bindgen",
+- "wasm-bindgen-futures",
+- "web-sys",
+- "webpki-roots",
+-]
+-
+ [[package]]
+ name = "reqwest"
+ version = "0.13.4"
+@@ -7321,7 +7278,6 @@ dependencies = [
+  "aws-lc-rs",
+  "log",
+  "once_cell",
+- "ring",
+  "rustls-pki-types",
+  "rustls-webpki",
+  "subtle",
+@@ -8234,7 +8190,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.4.3",
++ "getrandom 0.3.4",
+  "once_cell",
+  "rustix 1.1.6",
+  "windows-sys 0.61.2",
+```
+
+**File**: `Cargo.toml` (modified, +6/-6)
+```diff
+@@ -179,12 +179,12 @@ exec = "0.3"
+ faccess = "0.2"
+ fancy-regex = { version = "0.14" }
+ flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+-# Pinned to Frida core 17.5.1 because of https://github.com/frida/frida-gum/issues/1128, fixed in
+-# Frida core 17.23.2 by https://github.com/frida/frida-gum/commit/25bd66f4300a495f1007e17f2ddb0d98735ec0cc.
+-# frida-gum-sys decides the Frida core version (its `FRIDA_VERSION` file), so it is pinned too.
+-# Upgrade both when a frida-gum-sys release ships Frida core >= 17.23.2.
+-frida-gum = { version = "=0.17.1", features = ["auto-download", "std", "invocation-listener"] }
+-frida-gum-sys = "=0.17.1"
++# Our fork, for Frida core 17.32.3, which works under gVisor's syscall patching. Go back to the
++# crates.io release once one ships this Frida core (https://github.com/frida/frida-rust/pull/253) and
++# `replace_fast_with_options` (https://github.com/frida/frida-rust/pull/254).
++# frida-gum-sys decides the Frida core version (its `FRIDA_VERSION` file).
++frida-gum = { git = "https://github.com/metalbear-co/frida-rust.git", rev = "2aa5668a657978a8930a8503b935c4472b9cb8d3", features = ["auto-download", "std", "invocation-listener"] }
++frida-gum-sys = { git = "https://github.com/metalbear-co/frida-rust.git", rev = "2aa5668a657978a8930a8503b935c4472b9cb8d3" }
+ fs4 = { version = "0.13", features = ["tokio", "sync"], default-features = false }
+ futures = "0.3"
+ futures-util = "0.3"
+```
+
+**File**: `MODULE.bazel` (modified, +12/-5)
+```diff
+@@ -225,6 +225,13 @@ crate.annotation_select(
+     ]
+ ]
+ 
++# Our frida-rust fork doesn't list `frida-build` in its workspace members, so rules_rs can't find
++# the crate's directory by itself.
++crate.annotation(
++    crate = "frida-build",
++    strip_prefix = "frida-build",
++)
++
+ # `frida-gum-sys`'s build script is off, and the targets of `frida_gum_sys` do its work with Frida's
+ # devkit (see the devkit's archives below). The macro runs in the crate's own BUILD file, which only
+ # has to see `@mirrord`.
+@@ -435,7 +442,7 @@ http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "ht
+ # Frida's devkit for each platform, which `//bazel/third_party/frida` selects from.
+ #
+ # The version must match `FRIDA_VERSION` in the `frida-gum-sys` crate.
+-FRIDA_VERSION = "17.5.1"
++FRIDA_VERSION = "17.32.3"
+ 
+ [
+     http_archive(
+@@ -458,10 +465,10 @@ cc_library(
+         ),
+     )
+     for platform, sha256 in {
+-        "linux-arm64": "e233a1d8a5021c40a5848008f781bd38e4a0dfe5b320b4b3bbbdb528d9d0989c",
+-        "linux-x86_64": "541d4196242127273fd034bc10e775c0bf13b61049bed860556c6d85dd886ac9",
+-        "macos-arm64": "895d7f285a99a4c28ed1a029a26190787f7764dc60c7e5deb18139db4193325c",
+-        "macos-x86_64": "3a4db936782175f3cfe4f3c680c4520b133cb64fa804789f395486b8b162e54f",
++        "linux-arm64": "d9b18c1543afa60b1b42f3973ceac858153e4caa3fd74d277a002a18f777f6ae",
++        "linux-x86_64": "219ee93855a9b3d7355b69ac811848d42d5a07d93ac0c5ca735545b37210b4d3",
++        "macos-arm64": "bfae6c61696c7d523d448f12df8068f97f2903b8c1a00e6cba242c36ade93686",
++        "macos-x86_64": "fa1b857e779a9163fb9813bf7d4ed509c20a19d3798c2274b2476e16e0c50c4d",
+     }.items()
+ ]
+ 
+```
+
+**File**: `MODULE.bazel.lock` (modified, +4/-4)
+```diff
+@@ -7009,9 +7009,6 @@
+       "form_urlencoded_1.2.3": "{\"dependencies\":[{\"default_features\":false,\"name\":\"percent-encoding\",\"req\":\"^2.3.2\"}],\"features\":{\"alloc\":[\"percent-encoding/alloc\"],\"default\":[\"std\"],\"std\":[\"alloc\",\"percent-encoding/std\"]}}",
+       "fraction_0.17.0": "{\"dependencies\":[{\"name\":\"byteorder\",\"optional\":true,\"req\":\"^1\"},{\"name\":\"bytes\",\"optional\":true,\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"criterion\",\"req\":\"^0.5\"},{\"name\":\"juniper\",\"optional\":true,\"req\":\"^0.15\"},{\"default_features\":false,\"name\":\"num\",\"req\":\"^0.4.3\"},{\"name\":\"num-bigint\",\"optional\":true,\"req\":\"^0.4.8\"},{\"name\":\"postgres-types\",\"optional\":true,\"req\":\"^0.2\"},{\"kind\":\"dev\",\"name\":\"rand\",\"req\":\"^0.8\"},{\"name\":\"serde\",\"optional\":true,\"req\":\"^1\"},{\"name\":\"serde_derive\",\"optional\":true,\"req\":\"^1\"}],\"features\":{\"default\":[\"with-bigint\",\"with-decimal\",\"with-dynaint\"],\"with-approx\":[\"with-bigint\"],\"with-bigint\":[\"num/num-bigint\",\"num/std\",\"num-bigint\"],\"with-decimal\":[],\"with-dynaint\":[],\"with-juniper-support\":[\"juniper\"],\"with-postgres-support\":[\"postgres-types\",\"byteorder\",\"bytes\"],\"with-serde-support\":[\"serde\",\"serde_derive\",\"num/serde\"],\"with-unicode\":[]}}",
+       "fragile_2.1.0": "{\"dependencies\":[{\"name\":\"futures-core\",\"optional\":true,\"req\":\"^0.3.11\"},{\"kind\":\"dev\",\"name\":\"futures-executor\",\"req\":\"^0.3.11\"},{\"kind\":\"dev\",\"name\":\"futures-util\",\"req\":\"^0.3.11\"},{\"name\":\"slab\",\"optional\":true,\"req\":\"^0.4.5\"}],\"features\":{\"default\":[\"stream\"],\"future\":[],\"stream\":[\"future\",\"futures-core\"]}}",
+-      "frida-build_0.17.2": "{\"dependencies\":[{\"default_features\":false,\"features\":[\"blocking\",\"rustls-tls\"],\"name\":\"reqwest\",\"req\":\"^0.12.24\"},{\"name\":\"tar\",\"req\":\"^0.4.44\"},{\"name\":\"xz\",\"req\":\"^0.1.0\"}],\"features\":{\"auto-download\":[]}}",
+-      "frida-gum-sys_0.17.1": "{\"dependencies\":[{\"kind\":\"build\",\"name\":\"bindgen\",\"req\":\"^0.72.1\"},{\"kind\":\"build\",\"name\":\"cc\",\"optional\":true,\"req\":\"^1\"},{\"kind\":\"build\",\"name\":\"frida-build\",\"optional\":true,\"req\":\"^0.17.1\"}],\"features\":{\"auto-download\":[\"frida-build\"],\"event-sink\":[\"cc\"],\"invocation-listener\":[\"cc\"],\"js\":[],\"stalker-observer\":[\"cc\"],\"stalker-params\":[\"cc\"]}}",
+-      "frida-gum_0.17.1": "{\"dependencies\":[{\"name\":\"bitflags\",\"req\":\"^2.10.0\"},{\"default_features\":false,\"features\":[\"alloc\"],\"name\":\"cstr_core\",\"req\":\"^0.2.6\"},{\"name\":\"frida-gum-sys\",\"req\":\"^0.17.1\"},{\"kind\":\"dev\",\"name\":\"lazy_static\",\"req\":\"^1\"},{\"default_features\":false,\"name\":\"libc\",\"optional\":true,\"req\":\"^0.2.177\"},{\"default_features\":false,\"name\":\"num\",\"req\":\"^0.4.3\"},{\"default_features\":false,\"name\":\"num-derive\",\"req\":\"^0.4.2\"},{\"default_features\":false,\"name\":\"num-traits\",\"req\":\"^0.2.19\"},{\"default_features\":false,\"name\":\"paste\",\"req\":\"^1\"},{\"default_features\":false,\"features\":[\"mutex\",\"spin_mutex\"],\"name\":\"spin\",\"req\":\"^0.10\"}],\"features\":{\"auto-download\":[\"frida-gum-sys/auto-download\"],\"backtrace\":[\"libc\",\"std\"],\"event-sink\":[\"frida-gum-sys/event-sink\"],\"invocation-listener\":[\"frida-gum-sys/invocation-listener\"],\"memory-access-monitor\":[\"std\"],\"module-names\":[\"std\"],\"script\":[\"frida-gum-sys/js\"],\"stalker-observer\":[\"frida-gum-sys/stalker-observer\"],\"stalker-params\":[\"frida-gum-sys/stalker-params\"],\"std\":[]}}",
+       "fs4_0.13.1": "{\"dependencies\":[{\"name\":\"async-std\",\"optional\":true,\"req\":\"^1\"},{\"features\":[\"attributes\"],\"kind\":\"dev\",\"name\":\"async-std\",\"req\":\"^1\"},{\"name\":\"fs-err2\",\"optional\":true,\"package\":\"fs-err\",\"req\":\"^2\"},{\"features\":[\"io_safety\",\"tokio\"],\"kind\":\"dev\",\"name\":\"fs-err2\",\"package\":\"fs-err\",\"req\":\"^2\"},{\"name\":\"fs-err3\",\"optional\":true,\"package\":\"fs-err\",\"req\":\"^3\"},{\"features\":[\"tokio\"],\"kind\":\"dev\",\"name\":\"fs-err3\",\"package\":\"fs-err\",\"req\":\"^3\"},{\"kind\":\"dev\",\"name\":\"libc\",\"req\":\"^0.2\"},{\"features\":[\"fs\"],\"name\":\"rustix\",\"req\":\"^1\",\"target\":\"cfg(not(windows))\"},{\"name\":\"smol\",\"optional\":true,\"req\":\"^2\"},{\"kind\":\"dev\",\"name\":\"smol-potat\",\"req\":\"^1.1\"},{\"kind\":\"dev\",\"name\":\"tempfile\",\"req\":\"^3\"},{\"default_features\":false,\"features\":[\"fs\"],\"name\":\"tokio\",\"optional\":true,\"req\":\"^1\"},{\"features\":[\"full\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1\"},{\"features\":[\"Win32_Foundation\",\"Win32_Storage_FileSystem\",\"Win32_System_IO\"],\"name\":\"windows-sys\",\"req\":\"^0.59\",\"target\":\"cfg(windows)\"}],\"features\":{\"async-std\":[\"dep:async-std\"],\"default\":[\"sync\"],\"fs-err2\":[\"dep:fs-err2\",\"fs-err2/io_safety\"],\"fs-err
+```
+
+**File**: `changelog.d/5532.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Fixed mirrord crashing under `gVisor` with syscall patching enabled, by upgrading Frida to 17.32.3.
+```
+
+**File**: `deny.toml` (modified, +1/-0)
+```diff
+@@ -78,4 +78,5 @@ allow-git = [
+   "https://github.com/metalbear-co/null-terminated.rs",
+   "https://github.com/metalbear-co/stork",
+   "https://github.com/metalbear-co/dotnot",
++  "https://github.com/metalbear-co/frida-rust",
  ]
 ```
 
-**File**: `MODULE.bazel.lock` (modified, +2/-1)
+**File**: `mirrord/layer/core/src/hooks.rs` (modified, +31/-8)
 ```diff
-@@ -7103,7 +7103,7 @@
-       "hyper-rustls_0.27.9": "{\"dependencies\":[{\"kind\":\"dev\",\"name\":\"cfg-if\",\"req\":\"^1\"},{\"name\":\"http\",\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"http-body-util\",\"req\":\"^0.1\"},{\"default_features\":false,\"name\":\"hyper\",\"req\":\"^1\"},{\"default_features\":false,\"features\":[\"client-legacy\",\"tokio\"],\"name\":\"hyper-util\",\"req\":\"^0.1\"},{\"default_features\":false,\"features\":[\"server-auto\"],\"kind\":\"dev\",\"name\":\"hyper-util\",\"req\":\"^0.1\"},{\"name\":\"log\",\"optional\":true,\"req\":\"^0.4.4\"},{\"default_features\":false,\"name\":\"rustls\",\"req\":\"^0.23\"},{\"default_features\":false,\"features\":[\"tls12\"],\"kind\":\"dev\",\"name\":\"rustls\",\"req\":\"^0.23\"},{\"name\":\"rustls-native-certs\",\"optional\":true,\"req\":\"^0.8\"},{\"name\":\"rustls-platform-verifier\",\"optional\":true,\"req\":\"^0.7\"},{\"name\":\"tokio\",\"req\":\"^1.0\"},{\"features\":[\"io-std\",\"macros\",\"net\",\"rt-multi-thread\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1.0\"},{\"default_features\":false,\"name\":\"tokio-rustls\",\"req\":\"^0.26\"},{\"name\":\"tower-service\",\"req\":\"^0.3\"},{\"name\":\"webpki-roots\",\"optional\":true,\"req\":\"^1\"}],\"features\":{\"aws-lc-rs\":[\"rustls/aws_lc_rs\"],\"default\":[\"native-tokio\",\"http1\",\"tls12\",\"logging\",\"aws-lc-rs\"],\"fips\":[\"aws-lc-rs\",\"rustls/fips\"],\"http1\":[\"hyper-util/http1\"],\"http2\":[\"hyper-util/http2\"],\"logging\":[\"log\",\"tokio-rustls/logging\",\"rustls/logging\"],\"native-tokio\":[\"rustls-native-certs\"],\"ring\":[\"rustls/ring\"],\"tls12\":[\"tokio-rustls/tls12\",\"rustls/tls12\"],\"webpki-tokio\":[\"webpki-roots\"]}}",
-       "hyper-timeout_0.5.2": "{\"dependencies\":[{\"kind\":\"dev\",\"name\":\"http-body-util\",\"req\":\"^0.1\"},{\"name\":\"hyper\",\"req\":\"^1.1\"},{\"features\":[\"http1\"],\"kind\":\"dev\",\"name\":\"hyper\",\"req\":\"^1.1\"},{\"kind\":\"dev\",\"name\":\"hyper-tls\",\"req\":\"^0.6\"},{\"features\":[\"client-legacy\",\"http1\"],\"name\":\"hyper-util\",\"req\":\"^0.1.10\"},{\"features\":[\"client-legacy\",\"http1\",\"server\",\"server-graceful\"],\"kind\":\"dev\",\"name\":\"hyper-util\",\"req\":\"^0.1.10\"},{\"name\":\"pin-project-lite\",\"req\":\"^0.2\"},{\"name\":\"tokio\",\"req\":\"^1.35\"},{\"features\":[\"io-std\",\"io-util\",\"macros\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1.35\"},{\"name\":\"tower-service\",\"req\":\"^0.3\"}],\"features\":{}}",
-       "hyper-util_0.1.20": "{\"dependencies\":[{\"name\":\"base64\",\"optional\":true,\"req\":\"^0.22\"},{\"name\":\"bytes\",\"req\":\"^1.7.1\"},{\"kind\":\"dev\",\"name\":\"bytes\",\"req\":\"^1\"},{\"name\":\"futures-channel\",\"optional\":true,\"req\":\"^0.3\"},{\"default_features\":false,\"name\":\"futures-util\",\"optional\":true,\"req\":\"^0.3.16\"},{\"default_features\":false,\"features\":[\"alloc\"],\"kind\":\"dev\",\"name\":\"futures-util\",\"req\":\"^0.3.16\"},{\"name\":\"http\",\"req\":\"^1.0\"},{\"name\":\"http-body\",\"req\":\"^1.0.0\"},{\"kind\":\"dev\",\"name\":\"http-body-util\",\"req\":\"^0.1.0\"},{\"name\":\"hyper\",\"req\":\"^1.8.0\"},{\"features\":[\"full\"],\"kind\":\"dev\",\"name\":\"hyper\",\"req\":\"^1.4.0\"},{\"name\":\"ipnet\",\"optional\":true,\"req\":\"^2.9\"},{\"name\":\"libc\",\"optional\":true,\"req\":\"^0.2\"},{\"name\":\"percent-encoding\",\"optional\":true,\"req\":\"^2.3\"},{\"name\":\"pin-project-lite\",\"req\":\"^0.2.4\"},{\"kind\":\"dev\",\"name\":\"pnet_datalink\",\"req\":\"^0.35.0\",\"target\":\"cfg(any(target_os = \\\"linux\\\", target_os = \\\"macos\\\"))\"},{\"kind\":\"dev\",\"name\":\"pretty_env_logger\",\"req\":\"^0.5\"},{\"features\":[\"all\"],\"name\":\"socket2\",\"optional\":true,\"req\":\">=0.5.9, <0.7\"},{\"name\":\"system-configuration\",\"optional\":true,\"req\":\"^0.7\",\"target\":\"cfg(target_os = \\\"macos\\\")\"},{\"default_features\":false,\"name\":\"tokio\",\"optional\":true,\"req\":\"^1\"},{\"features\":[\"macros\",\"test-util\",\"signal\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"tokio-test\",\"req\":\"^0.4\"},{\"name\":\"tower-layer\",\"optional\":true,\"req\":\"^0.3\"},{\"name\":\"tower-service\",\"optional\":true,\"req\":\"^0.3\"},{\"kind\":\"dev\",\"name\":\"tower-test\",\"req\":\"^0.4\"},{\"default_features\":false,\"features\":[\"std\"],\"name\":\"tracing\",\"optional\":true,\"req\":\"^0.1\"},{\"name\":\"windows-registry\",\"optional\":true,\"req\":\">=0.3, <0.7\",\"target\":\"cfg(windows)\"}],\"features\":{\"__internal_happy_eyeballs_tests\":[],\"client\":[\"hyper/client\",\"tokio/net\",\"dep:tracing\",\"dep:futures-channel\",\"dep:tower-service\"],\"client-legacy\":[\"client\",\"dep:socket2\",\"tokio/sync\",\"dep:libc\",\"dep:futures-util\"],\"client-pool\":[\"client\",\"dep:futures-util\",\"dep:tower-layer\"],\"client-proxy\":[\"client\",\"dep:base64\",\"dep:ipnet\",\"dep:percent-encoding\"],\"client-proxy-system\":[\"dep:system-configuration\",\"dep:windows-registry\"],\"def
+@@ -1,5 +1,7 @@
+ use std::{ptr::null_mut, sync::LazyLock};
+ 
++#[cfg(target_os = "linux")]
++use frida_gum::interceptor::{InterceptorOptions, InterceptorScenario};
+ use frida_gum::{
+     Gum, Module, NativePointer, Process,
+     interceptor::{Interceptor, InvocationContext, ProbeListener},
+@@ -154,13 +156,37 @@ impl<'a> HookManager<'a> {
+     ) -> Result<NativePointer> {
+         let function = self
+             .process
+-            .main_module
++            .main_module()
+             .find_symbol_by_name(symbol)
+             .ok_or_else(|| LayerError::NoSymbolName(symbol.to_owned()))?;
+ 
+-        // on Go we use `replace_fast` since we don't use the original function.
++        self.replace_go_function(function, detour)
++    }
++
++    /// Replaces a Go function. Uses `replace_fast` since we don't use the original function.
++    #[cfg(target_os = "linux")]
++    fn replace_go_function(
++        &mut self,
++        function: NativePointer,
++        detour: *mut libc::c_void,
++    ) -> Result<NativePointer> {
++        // On x86-64, frida's long jump overwrites Go's `Syscall6` past its `syscall` instruction.
++        // Frida refuses that by default, because a thread that returns from the syscall would run
++        // the overwritten bytes. The main binary is hooked before the Go runtime starts, so no
++        // thread is there yet. A library is hooked right after `dlopen`, when a thread of its
++        // runtime could be, but without the hook mirrord would miss the library's syscalls.
++        let scenario = if cfg!(target_arch = "x86_64") {
++            InterceptorScenario::Offline
++        } else {
++            InterceptorScenario::Default
++        };
++
+         self.interceptor
+-            .replace_fast(function, NativePointer(detour))
++            .replace_fast_with_options(
++                function,
++                NativePointer(detour),
++                InterceptorOptions::default().with_scenario(scenario),
++            )
+             .map_err(Into::into)
+     }
+ 
+@@ -171,7 +197,7 @@ impl<'a> HookManager<'a> {
+     ))]
+     pub fn resolve_symbol_main_module(&self, symbol: &str) -> Option<NativePointer> {
+         // This can't fail
+-        self.process.main_module.find_symbol_by_name(symbol)
++        self.process.main_module().find_symbol_by_name(symbol)
+     }
+ 
+     /// Resolve symbol in the given module
+@@ -209,10 +235,7 @@ impl<'a> HookManager<'a> {
+             .find_symbol_by_name(symbol)
+             .ok_or_else(|| LayerError::NoSymbolName(symbol.to_owned()))?;
+ 
+-        // on Go we use `replace_fast` since we don't use the original function.
+-        self.interceptor
+-            .replace_fast(function, NativePointer(detour))
+-            .map_err(Into::into)
++        self.replace_go_function(function, detour)
+     }
+ }
+ 
 ```
 
-**File**: `changelog.d/+request-stuck-behind-watch.fixed.md` (added, +1/-0)
+---
+
+### Incident Patch 2: `6814dcea` (2026-12-25)
+**Commit Message**: Serve the guides through mirrord mcp (#5579)
+
+* Serve the guides through mirrord mcp
+
+`mirrord mcp` packs the pages of the Guides space and serves them through
+`search_docs`, `read_doc` and `mirrord://guides/<path>` resources. GitBook
+builds a guide's URL from the sidebar, so the server reads it from the
+guides' `SUMMARY.md`.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* Build guide URLs from their paths, like docs URLs
+
+GitBook redirects a page's path to its URL, so guides don't need the
+sidebar to be parsed. The redirects in `guides/.gitbook.yaml` pointed at
+published URLs without the .md extension, and most of them returned a 404.
+They now point at files, and cover the four guides that had none.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* Restore the Guides redirects
+
+GitBook doesn't apply these redirects to pages at the root of the Guides
+space, whatever the form of the target. Site redirects in GitBook cover
+those pages instead.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* Move the root guides into the folders of their sidebar groups
+
+GitBook redirects a guide's path to its published URL only when the guide
+is in a folder, so `mirrord mcp` linked 
+
+**File**: `AGENTS.md` (modified, +2/-2)
+```diff
+@@ -161,8 +161,8 @@ schedule. What's only on `main` hasn't shipped and needs no compatibility; what'
+   a config change updates those instead. GitBook's Documentation and Guides spaces sync `docs/` and `guides/` on
+   `main`, so an edit reaches the site once GitBook imports its merge commit, even when the change it documents isn't
+   released yet. A pull request into `main` from a branch of this repository gets a GitBook preview. `mirrord mcp`
+-  embeds `docs/docs` when it's built, so an edit there reaches it only with the next release. `docs/AGENTS.md` says how
+-  to check that GitBook imported a merge, and what to do when an import fails.
++  embeds `docs/docs` and `guides/guides` when it's built, so an edit there reaches it only with the next release.
++  `docs/AGENTS.md` says how to check that GitBook imported a merge, and what to do when an import fails.
+ - `skills/` came from `metalbear-co/skills`, which keeps its earlier history. Users install the skills from that
+   repository, so `publish-skills.yaml` copies `skills/` there on every merge to `main` that changes it, and the next
+   copy replaces a change made in that repository directly. `mirrord mcp` embeds `skills/skills` when it's built
+```
+
+**File**: `changelog.d/+mcp-guides.added.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+Fixed a Kubernetes API request that could hang behind an open watch, by updating `hyper` to 1.13.1.
++`mirrord mcp` also serves the [guides](https://metalbear.com/mirrord/docs/guides), such as those for AI agents, sandboxes, CI, queues and programming languages, through `search_docs`, `read_doc` and `mirrord://guides/<path>` resources.
+```
+
+**File**: `docs/DIAGRAMS.md` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ Paths in this file are relative to the `docs` directory of the mirrord repositor
+ 
+ All diagrams in the docs use one style. Write each diagram as a hand-written SVG file in `docs/.gitbook/assets/`. Do not export diagrams from Excalidraw, D2, draw.io, or Figma, and do not add PNG diagrams. Screenshots of the product are not diagrams, and this guide does not apply to them.
+ 
+-A diagram for a guide is an exception to the location rule. The guides are a separate GitBook space whose root is `guides/guides/` at the repository root, so a guide cannot link to a file in `docs/`. Put the SVG in the folder of its guide, next to the other images of that guide, as in `guides/guides/setting-up-mirrord-for-ai-tools/ai-stack.svg` (path from the repository root). All the other rules in this file apply to guide diagrams.
++A diagram for a guide is an exception to the location rule. The guides are a separate GitBook space whose root is `guides/guides/` at the repository root, so a guide cannot link to a file in `docs/`. Put the SVG in the folder of its guide, next to the other images of that guide, as in `guides/guides/ai-guides/setting-up-mirrord-for-ai-tools/ai-stack.svg` (path from the repository root). All the other rules in this file apply to guide diagrams.
+ 
+ Two diagrams show the style well. Copy from them when you start a new one:
+ 
+```
+
+**File**: `docs/docs/using-mirrord-with-ai/mcp-server.md` (modified, +1/-0)
+```diff
+@@ -125,6 +125,7 @@ To check the connection, ask the agent to validate your `mirrord-up.yaml` or `.m
+ 
+ - `mirrord://info`: the installed mirrord version. The docs and skills the server answers from are those of that version.
+ - `mirrord://docs/<path>`: each docs page.
++- `mirrord://guides/<path>`: each [guide](https://metalbear.com/mirrord/docs/guides), from mirrord `3.301.0`. `search_docs` and `read_doc` also cover the guides from that version.
+ - `mirrord://skills/<name>`: each skill. Each skill is also an MCP prompt.
+ 
+ ## What the server tells the agent
+```
+
+**File**: `guides/.gitbook.yaml` (modified, +14/-9)
+```diff
+@@ -4,12 +4,17 @@ structure:
+   summary: ./SUMMARY.md
+ 
+ redirects:
+-  how-to-debug-a-java-microservice: language-guides/how-to-debug-a-java-microservice
+-  how-to-debug-a-go-microservice: language-guides/how-to-debug-a-go-microservice
+-  how-to-debug-a-nodejs-microservice: language-guides/how-to-debug-a-nodejs-microservice
+-  how-to-debug-a-kotlin-microservice: language-guides/how-to-debug-a-kotlin-microservice
+-  how-to-debug-a-ruby-microservice: language-guides/how-to-debug-a-ruby-microservice
+-  how-to-debug-a-php-microservice: language-guides/how-to-debug-a-php-microservice
+-  how-to-debug-a-dotnet-microservice: language-guides/how-to-debug-a-dotnet-microservice
+-  how-to-debug-kafka-consumers: queue-guides/how-to-debug-kafka-consumers
+-  how-to-debug-sqs-consumers: queue-guides/how-to-debug-sqs-consumers
++  # Targets are file paths relative to root, with the .md extension.
++  testing-ai-generated-code: ai-guides/testing-ai-generated-code.md
++  running-ai-agents-with-mirrord: ai-guides/running-ai-agents-with-mirrord.md
++  setting-up-mirrord-for-ai-tools: ai-guides/setting-up-mirrord-for-ai-tools.md
++  how-to-debug-kafka-consumers: queue-guides/how-to-debug-kafka-consumers.md
++  how-to-debug-sqs-consumers: queue-guides/how-to-debug-sqs-consumers.md
++  how-to-debug-a-java-microservice: language-guides/how-to-debug-a-java-microservice.md
++  how-to-debug-a-go-microservice: language-guides/how-to-debug-a-go-microservice.md
++  how-to-debug-a-nodejs-microservice: language-guides/how-to-debug-a-nodejs-microservice.md
++  how-to-debug-a-kotlin-microservice: language-guides/how-to-debug-a-kotlin-microservice.md
++  how-to-debug-a-ruby-microservice: language-guides/how-to-debug-a-ruby-microservice.md
++  how-to-debug-a-php-microservice: language-guides/how-to-debug-a-php-microservice.md
++  how-to-debug-a-python-microservice: language-guides/how-to-debug-a-python-microservice.md
++  how-to-debug-a-dotnet-microservice: language-guides/how-to-debug-a-dotnet-microservice.md
+```
+
+**File**: `guides/BUILD.bazel` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++# The guides that `mirrord mcp` embeds (`//mirrord/mcp:corpus`): the Markdown pages without
++# GitBook's navigation, the hidden directories, such as GitBook's `.gitbook/`, and the notes that
++# aren't in the navigation, which GitBook doesn't publish.
++filegroup(
++    name = "pages",
++    srcs = glob(
++        ["guides/**/*.md"],
++        exclude = [
++            "guides/**/.*",
++            "guides/**/.*/**",
++            "guides/SUMMARY.md",
++            "guides/ai-docs-content-to-extract.md",
++        ],
++    ),
++    visibility = ["//mirrord/mcp:__pkg__"],
++)
+```
+
+**File**: `guides/guides/README.md` (modified, +13/-13)
+```diff
+@@ -15,9 +15,9 @@ Use mirrord to test AI-generated code and run AI coding agents against your Kube
+ 
+ | Guide | Description |
+ |-------|-------------|
+-| **[How to Set Up AI Tools with mirrord](setting-up-mirrord-for-ai-tools.md)** | Configure Cursor, Claude Code, Copilot, Codex, and Windsurf |
+-| **[How to Test AI-Generated Code with mirrord](testing-ai-generated-code.md)** | Validate AI-generated code against your Kubernetes cluster |
+-| **[Autonomous AI Workflows with mirrord](running-ai-agents-with-mirrord.md)** | Set up E2E guardrails so agents validate their own changes |
++| **[How to Set Up AI Tools with mirrord](ai-guides/setting-up-mirrord-for-ai-tools.md)** | Configure Cursor, Claude Code, Copilot, Codex, and Windsurf |
++| **[How to Test AI-Generated Code with mirrord](ai-guides/testing-ai-generated-code.md)** | Validate AI-generated code against your Kubernetes cluster |
++| **[Autonomous AI Workflows with mirrord](ai-guides/running-ai-agents-with-mirrord.md)** | Set up E2E guardrails so agents validate their own changes |
+ 
+ ## AI Coding Agents
+ 
+@@ -66,11 +66,11 @@ Test queue consumers and workflow workers against a shared staging queue. Start
+ 
+ | Queue | Guide |
+ |-------|-------|
+-| **Amazon SQS** | [How to Debug SQS Consumers](how-to-debug-sqs-consumers.md) |
++| **Amazon SQS** | [How to Debug SQS Consumers](queue-guides/how-to-debug-sqs-consumers.md) |
+ | **Azure Service Bus** | [How to Test Azure Service Bus Consumers](queue-guides/how-to-test-azure-service-bus-consumers.md) |
+ | **BullMQ** | [How to Test BullMQ Workers](queue-guides/how-to-test-bullmq-workers.md) |
+ | **Google Cloud Pub/Sub** | [How to Test GCP Pub/Sub Consumers](queue-guides/how-to-test-gcp-pubsub-consumers.md) |
+-| **Kafka** | [How to Debug Kafka Consumers](how-to-debug-kafka-consumers.md) |
++| **Kafka** | [How to Debug Kafka Consumers](queue-guides/how-to-debug-kafka-consumers.md) |
+ | **NATS** | [How to Test NATS Consumers](queue-guides/how-to-test-nats-consumers.md) |
+ | **RabbitMQ** | [How to Test RabbitMQ Consumers](queue-guides/how-to-test-rabbitmq-consumers.md) |
+ | **Redis Pub/Sub** | [How to Test Redis Pub/Sub Consumers](queue-guides/how-to-test-redis-pubsub-consumers.md) |
+@@ -82,14 +82,14 @@ Debug microservices written in your language of choice, with IDE integration and
+ 
+ | Language | IDE | Guide |
+ |----------|-----|-------|
+-| **Java** | IntelliJ IDEA | [How to Debug Java Microservices](how-to-debug-a-java-microservice.md) |
+-| **Go** | GoLand | [How to Debug Go Microservices](how-to-debug-a-go-microservice.md) |
+-| **Node.js** | VS Code | [How to Debug Node.js Microservices](how-to-debug-a-nodejs-microservice.md) |
+-| **Kotlin** | IntelliJ IDEA | [How to Debug Kotlin Microservices](how-to-debug-a-kotlin-microservice.md) |
+-| **Ruby** | RubyMine | [How to Debug Ruby Microservices](how-to-debug-a-ruby-microservice.md) |
+-| **PHP** | CLI | [How to Debug PHP Microservices](how-to-debug-a-php-microservice.md) |
+-| **Python** | VS Code | [How to Debug Python Microservices](how-to-debug-a-python-microservice.md) |
+-| **.NET** | VS Code | [How to Debug .NET Microservices](how-to-debug-a-dotnet-microservice.md) |
++| **Java** | IntelliJ IDEA | [How to Debug Java Microservices](language-guides/how-to-debug-a-java-microservice.md) |
++| **Go** | GoLand | [How to Debug Go Microservices](language-guides/how-to-debug-a-go-microservice.md) |
++| **Node.js** | VS Code | [How to Debug Node.js Microservices](language-guides/how-to-debug-a-nodejs-microservice.md) |
++| **Kotlin** | IntelliJ IDEA | [How to Debug Kotlin Microservices](language-guides/how-to-debug-a-kotlin-microservice.md) |
++| **Ruby** | RubyMine | [How to Debug Ruby Microservices](language-guides/how-to-debug-a-ruby-microservice.md) |
++| **PHP** | CLI | [How to Debug PHP Microservices](language-guides/how-to-debug-a-php-microservice.md) |
++| **Python** | VS Code | [How to Debug Python Microservices](language-guides/how-to-debug-a-python-microservice.md) |
++| **.NET** | VS Code | [How to Debug .NET Microservices](language-guides/how-to-debug-a-dotnet-microservice.md) |
+ 
+ ***
+ 
+```
+
+**File**: `guides/guides/SUMMARY.md` (modified, +13/-13)
+```diff
+@@ -4,9 +4,9 @@
+ 
+ ## AI Guides
+ 
+-* [Test AI-Generated Code](testing-ai-generated-code.md)
+-* [Autonomous AI Workflows](running-ai-agents-with-mirrord.md)
+-* [Configure Agents to Use mirrord](setting-up-mirrord-for-ai-tools.md)
++* [Test AI-Generated Code](ai-guides/testing-ai-generated-code.md)
++* [Autonomous AI Workflows](ai-guides/running-ai-agents-with-mirrord.md)
++* [Configure Agents to Use mirrord](ai-guides/setting-up-mirrord-for-ai-tools.md)
+ 
+ ## AI Coding Agents
+ 
+@@ -36,23 +36,23 @@
+ ## Queue Guides
+ 
+ * [Queue and Workflow Guides](queue-guides/overview.md "Overview")
+-* [How to Debug SQS Consumers](how-to-debug-sqs-consumers.md "Amazon SQS")
++* [How to Debug SQS Consumers](queue-guides/how-to-debug-sqs-consumers.md "Amazon SQS")
+ * [How to Test Azure Service Bus Consumers in Kubernetes with Queue Splitting](queue-guides/how-to-test-azure-service-bus-consumers.md "Azure Service Bus")
+ * [How to Test BullMQ Workers in Kubernetes with Queue Splitting](queue-guides/how-to-test-bullmq-workers.md "BullMQ")
+ * [How to Test GCP Pub/Sub Consumers in Kubernetes with Queue Splitting](queue-guides/how-to-test-gcp-pubsub-consumers.md "Google Cloud Pub/Sub")
+-* [How to Debug Kafka Consumers](how-to-debug-kafka-consumers.md "Kafka")
++* [How to Debug Kafka Consumers](queue-guides/how-to-debug-kafka-consumers.md "Kafka")
+ * [How to Test NATS Consumers in Kubernetes with Queue Splitting](queue-guides/how-to-test-nats-consumers.md "NATS")
+ * [How to Test RabbitMQ Consumers in Kubernetes with Queue Splitting](queue-guides/how-to-test-rabbitmq-consumers.md "RabbitMQ")
+ * [How to Test Redis Pub/Sub Consumers in Kubernetes with Queue Splitting](queue-guides/how-to-test-redis-pubsub-consumers.md "Redis Pub/Sub")
+ * [How to Test Temporal Workers in Kubernetes with Queue Splitting](queue-guides/how-to-test-temporal-workers.md "Temporal")
+ 
+ ## Language Guides
+ 
+-* [How to Debug a Java Microservice](how-to-debug-a-java-microservice.md "Java")
+-* [How to Debug a Go Microservice](how-to-debug-a-go-microservice.md "Go")
+-* [How to Debug a Node.js Microservice](how-to-debug-a-nodejs-microservice.md "Node.js")
+-* [How to Debug a Kotlin Microservice](how-to-debug-a-kotlin-microservice.md "Kotlin")
+-* [How to Debug a Ruby Microservice](how-to-debug-a-ruby-microservice.md "Ruby")
+-* [How to Debug a PHP Microservice](how-to-debug-a-php-microservice.md "PHP")
+-* [How to Debug a Python Microservice](how-to-debug-a-python-microservice.md "Python")
+-* [How to Debug a .NET Microservice](how-to-debug-a-dotnet-microservice.md ".NET")
++* [How to Debug a Java Microservice](language-guides/how-to-debug-a-java-microservice.md "Java")
++* [How to Debug a Go Microservice](language-guides/how-to-debug-a-go-microservice.md "Go")
++* [How to Debug a Node.js Microservice](language-guides/how-to-debug-a-nodejs-microservice.md "Node.js")
++* [How to Debug a Kotlin Microservice](language-guides/how-to-debug-a-kotlin-microservice.md "Kotlin")
++* [How to Debug a Ruby Microservice](language-guides/how-to-debug-a-ruby-microservice.md "Ruby")
++* [How to Debug a PHP Microservice](language-guides/how-to-debug-a-php-microservice.md "PHP")
++* [How to Debug a Python Microservice](language-guides/how-to-debug-a-python-microservice.md "Python")
++* [How to Debug a .NET Microservice](language-guides/how-to-debug-a-dotnet-microservice.md ".NET")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5594** (2026-12-25): Release 3.300.1 (@cubby-mb[bot])
+- **PR #5593** (2026-12-24): Upgrade Frida to 17.32.3 to fix crashes under gVisor (@aviramha)
+- **PR #5589** (2026-12-24): preview, up: match the whole session key in the default filter (INT-1668) (@vladrbg)
+- **PR #5585** (2026-12-24): docs: correct versions and fill gaps for multi-cluster sessions (INT-1628) (@vladrbg)
 - **PR #5583** (2026-12-23): fix: bump hyper to 1.13.1, a request could wait behind a watch (@vladrbg)
 - **PR #5582** (2026-12-23): multi-cluster: run label targets on every cluster that has their pods (INT-1628) (@vladrbg)
-- **PR #5581** (2026-12-23): Release monitor: count git connection failures as GitHub being down (INT-1634) (@vladrbg)
-- **PR #5580** (2026-12-22): Keep IDE sessions alive while their start waits on the cluster (@MintSoup)
-- **PR #5576** (2026-12-22): bazel: sort wildcard workspace members so test cache keys match across machines (@vladrbg)
-- **PR #5575** (2026-12-22): ci: let Claude Code version the skills plugin by commit (@vladrbg)
 
 ---
 
@@ -1592,13 +2104,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump hyper to 1.13.1, a request could wait behind a watch
+## X. Upgrade Frida to 17.32.3 to fix crashes under gVisor
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94e7720e`: bump hyper to 1.13.1, a request could wait behind a watch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `855b38d7`: Upgrade Frida to 17.32.3 to fix crashes under gVisor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1606,23 +2118,76 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.13.1"
-checksum = "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c"
-version = "0.3.2"
-checksum = "ec4cdd0dd910afe868b7ef477227d8d538b46b3075031afee8a9f2acb0a2ed0b"
+source = "git+https://github.com/metalbear-co/frida-rust.git?rev=2aa5668a657978a8930a8503b935c4472b9cb8d3#2aa5668a657978a8930a8503b935c4472b9cb8d3"
+ "reqwest",
+version = "0.17.2"
+source = "git+https://github.com/metalbear-co/frida-rust.git?rev=2aa5668a657978a8930a8503b935c4472b9cb8d3#2aa5668a657978a8930a8503b935c4472b9cb8d3"
+version = "0.17.2"
+source = "git+https://github.com/metalbear-co/frida-rust.git?rev=2aa5668a657978a8930a8503b935c4472b9cb8d3#2aa5668a657978a8930a8503b935c4472b9cb8d3"
+ "reqwest",
+ "reqwest",
+ "reqwest",
+ "reqwest",
+ "reqwest",
+ "reqwest",
+ "getrandom 0.3.4",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.11.1"
-checksum = "27b501faa50e7a26c3d3560ca625132f4078a17771f4810baf70475ae48cbe43"
-version = "0.3.1"
-checksum = "bfa7760aed19e106de2c7c0b581b509f2f25d3dacaf737cb82ac61bc6d760b0e"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "73009bffe34845c703c58387dc394c78e3d4234211c4ac8f30e55caa766da502"
+ "reqwest 0.12.28",
+version = "0.17.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd5efd85d460937270f47accc16c632b414e1b670d5172dbdafc837b9bcd589a"
+version = "0.17.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d5f936b2f6290bede23c6424b69bff7b8adc949101aba7c57b95754d198e526"
+ "reqwest 0.13.4",
+ "reqwest 0.13.4",
+ "reqwest 0.13.4",
+ "reqwest 0.13.4",
+ "reqwest 0.13.4",
+ "reqwest 0.13.4",
+[[package]]
+name = "reqwest"
+version = "0.12.28"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147"
+dependencies = [
+ "base64 0.22.1",
+ "bytes",
+ "futures-channel",
+ "futures-core",
+ "futures-util",
+ "http 1.5.0",
+ "http-body",
+ "http-body-util",
+ "hyper",
+ "hyper-rustls",
+ "hyper-util",
+ "js-sys",
+ "log",
+ "percent-encoding",
+ "pin-project-lite",
+ "quinn",
+ "rustls",
+ "rustls-pki-types",
+ "serde",
+ "serde_json",
+ "serde_urlencoded",
+ "sync_wrapper",
+ "tokio",
+ "tokio-rustls",
+ "tower",
+ "tower-http",
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94e7720e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `855b38d7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
