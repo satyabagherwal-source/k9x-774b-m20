@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T14:42:18.994Z",
-    "lastVerified": "2026-12-25T14:42:18.994Z",
+    "lastChecked": "2026-12-25T15:05:15.798Z",
+    "lastVerified": "2026-12-25T15:05:15.798Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -131,9 +131,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-25T13:24:00.208Z",
+    "lastChecked": "2026-12-25T15:05:15.789Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-25T13:24:00.208Z"
+    "lastVerified": "2026-12-25T15:05:15.789Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -218,9 +218,9 @@
   "herdrdev-herdr": {
     "name": "herdr",
     "officialUrl": "https://github.com/herdrdev/herdr",
-    "lastChecked": "2026-12-23T16:33:36.719Z",
+    "lastChecked": "2026-12-25T15:05:00.848Z",
     "revisionIdentifier": "fc0f99a5",
-    "lastVerified": "2026-12-23T16:33:36.719Z"
+    "lastVerified": "2026-12-25T15:05:00.848Z"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
     "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -1909,9 +1909,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-25T05:03:33.258Z",
+    "lastChecked": "2026-12-25T15:05:10.821Z",
     "revisionIdentifier": "71dd0c84",
-    "lastVerified": "2026-12-25T05:03:33.258Z"
+    "lastVerified": "2026-12-25T15:05:10.821Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -3371,9 +3371,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-24T04:04:39.193Z",
+    "lastChecked": "2026-12-25T15:05:13.284Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-24T04:04:39.193Z"
+    "lastVerified": "2026-12-25T15:05:13.284Z"
   },
   "kuberwastaken-claurst": {
     "name": "claurst",
@@ -3896,9 +3896,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-12-24T06:29:40.084Z",
+    "lastChecked": "2026-12-25T15:05:08.304Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-12-24T06:29:40.084Z"
+    "lastVerified": "2026-12-25T15:05:08.304Z"
   },
   "helixdb-helix-db": {
     "name": "helix-db",
@@ -9233,5 +9233,19 @@
     "lastChecked": "2026-12-25T14:42:09.062Z",
     "revisionIdentifier": "b6cfb6d0",
     "lastVerified": "2026-12-25T14:42:09.062Z"
+  },
+  "yuripinto-xseo": {
+    "name": "xseo",
+    "officialUrl": "https://github.com/yuripinto/xseo",
+    "lastChecked": "2026-12-25T15:05:03.321Z",
+    "revisionIdentifier": "d335452f68",
+    "lastVerified": "2026-12-25T15:05:03.321Z"
+  },
+  "jinxiansen-swiftui": {
+    "name": "SwiftUI",
+    "officialUrl": "https://github.com/Jinxiansen/SwiftUI",
+    "lastChecked": "2026-12-25T15:05:05.786Z",
+    "revisionIdentifier": "d8192c12",
+    "lastVerified": "2026-12-25T15:05:05.786Z"
   }
 }
