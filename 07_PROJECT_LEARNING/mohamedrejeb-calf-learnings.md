@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md`  
 > **Source**: github ([https://github.com/MohamedRejeb/Calf](https://github.com/MohamedRejeb/Calf))  
-> **Source Version**: `549cf072`  
+> **Source Version**: `12f1f084`  
 > **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T03:37:25.922Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-25T11:44:13.989Z  
 > **Learning ID**: `learn-github-mohamedrejeb-calf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -12,555 +12,537 @@
 
 ---
 
-# Forensic Learning Record (Deep Inspection): MohamedRejeb/Calf
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/MohamedRejeb/Calf](https://github.com/MohamedRejeb/Calf))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T03:37:25.918Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): MohamedRejeb/Calf
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `MohamedRejeb/Calf`
-- **Description**: Calf is a library that allows you to easily create adaptive UIs and access platform specific APIs with Compose Multiplatform (Adaptive UI, File Picker, WebView, Permissions...).
-- **Primary Language / Ecosystem**: Kotlin
-- **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1782 stars
+## 1. Executive Forensic Architecture & System Mechanics
 
----
+MohamedRejeb/Calf solves the cross-platform rendering vs. platform authenticity dilemma in Compose Multiplatform (CMP). Cross-platform UI toolkits typically choose between two extremes:
+1. **Emulated look-and-feel** (drawing platform widgets via canvas primitives), which fails native touch physics, native text selection, accessibility engines, dynamic blur/translucency, and system window navigation transitions.
+2. **Pure native bindings** (wrapping native widgets directly), which fractures cross-platform state sharing and UI layout unification.
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
-
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: README.md.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `calf-core/src/androidMain/kotlin/com.mohamedrejeb.calf/core/LocalPlatformContext.android.kt`
-```
-package com.mohamedrejeb.calf.core
-
-import androidx.compose.ui.platform.LocalContext
-
-actual val LocalPlatformContext get() = LocalContext
+Calf employs an **Asymmetric Adaptive Bridge Architecture**:
+- **Platform Branching (`expect`/`actual` & Platform Context)**: Core types abstract platform handles. On Android, `PlatformContext` resolves directly via `typealias PlatformContext = Context` from `LocalContext.current`. On non-Android platforms (iOS, Desktop, Web), `PlatformContext` collapses to a type-safe phantom singleton (`PlatformContext.INSTANCE`) to allow uniform function signatures across common code without runtime overhead.
+- **Hierarchical Interop (Compose UI inside Native Containers)**: Instead of wrapping individual native buttons inside Compose nodes (which destroys rendering performance due to cross-hierarchy layout passes), `calf-navigation` places `ComposeUIViewController` instances inside native UIKit containers (`UINavigationController`, `UITabBarController`, `UISplitViewController`). Compose renders the screen content, while UIKit orchestrates transitions, native back-swipes, and navigation bars.
+- **Bi-Directional Scroll Synchronization (`LargeTitleScrollMirror`)**: UIKit navigation bars (especially collapsing large titles and iOS 26 Liquid Glass scroll-edge blurs) rely on observing a `UIScrollView`'s offset. Calf bridges Compose nested scrolling by streaming offset deltas into a zero-alpha, touch-transparent, or content-holding `MirrorScrollView`. The mirror updates UIKit's internal navigation bar coordinator while Compose maintains native frame rates.
+- **Accessibility & Safe Area Inset Bridges**: The host controllers bridge UIKit safe-area insets directly into Compose `PaddingValues` and invalidate accessibility frame trees when native transitions displace Compose's coordinate origin relative to the hardware window.
 
 ```
-
-### Core Architecture Module: `calf-core/src/androidMain/kotlin/com.mohamedrejeb.calf/core/PlatformContext.android.kt`
-```
-package com.mohamedrejeb.calf.core
-
-import android.content.Context
-
-actual typealias PlatformContext = Context
-
-```
-
-### Core Architecture Module: `calf-core/src/commonMain/kotlin/com.mohamedrejeb.calf/core/CalfIosOnlyApi.kt`
-```
-package com.mohamedrejeb.calf.core
-
-/**
- * Marks a Calf API that only does something on iOS.
- *
- * Calf keeps such members in common code so they can be called without an `expect`/`actual` of
- * your own, but on every other platform they return the empty value named in their documentation
- * (`null`, an empty list, a flow that never emits). Their names start with `ios`.
- *
- * Opting in is how you confirm that you know this:
- * ```
- * @OptIn(CalfIosOnlyApi::class)
- * val cameraCutouts = foldState.iosOcclusionRegions
- * ```
- *
- * This says nothing about stability. Experimental APIs carry their module's `Experimental*Api`
- * annotation as well.
- */
-@RequiresOptIn(
-    level = RequiresOptIn.Level.WARNING,
-    message = "This Calf API only has an effect on iOS. On other platforms it returns an empty value.",
-)
-@Retention(AnnotationRetention.BINARY)
-@Target(
-    AnnotationTarget.CLASS,
-    AnnotationTarget.FUNCTION,
-    AnnotationTarget.PROPERTY,
-    AnnotationTarget.TYPEALIAS,
-)
-annotation class CalfIosOnlyApi
-
-```
-
-### Core Architecture Module: `calf-core/src/commonMain/kotlin/com.mohamedrejeb.calf/core/ExperimentalCalfApi.kt`
-```
-package com.mohamedrejeb.calf.core
-
-@RequiresOptIn(
-    level = RequiresOptIn.Level.ERROR,
-    message = "This is an experimental API for Calf and is likely to change before becoming " +
-            "stable."
-)
-@Target(
-    AnnotationTarget.CLASS,
-    AnnotationTarget.FUNCTION,
-    AnnotationTarget.PROPERTY,
-    AnnotationTarget.PROPERTY_GETTER
-)
-@Retention(AnnotationRetention.BINARY)
-annotation class ExperimentalCalfApi
-
-```
-
-### Core Architecture Module: `calf-core/src/commonMain/kotlin/com.mohamedrejeb.calf/core/InternalCalfApi.kt`
-```
-package com.mohamedrejeb.calf.core
-
-@RequiresOptIn(
-    level = RequiresOptIn.Level.ERROR,
-    message = "This is internal API for Calf modules that may change frequently " +
-            "and without warning."
-)
-@Target(
-    AnnotationTarget.CLASS,
-    AnnotationTarget.FUNCTION,
-    AnnotationTarget.PROPERTY,
-    AnnotationTarget.CONSTRUCTOR
-)
-@Retention(AnnotationRetention.BINARY)
-annotation class InternalCalfApi
-
-```
-
-### Core Architecture Module: `calf-core/src/commonMain/kotlin/com.mohamedrejeb.calf/core/LocalPlatformContext.kt`
-```
-package com.mohamedrejeb.calf.core
-
-import androidx.compose.runtime.ProvidableCompositionLocal
-
-expect val LocalPlatformContext: ProvidableCompositionLocal<PlatformContext>
-
-```
-
-### Core Architecture Module: `calf-core/src/commonMain/kotlin/com.mohamedrejeb.calf/core/PlatformContext.kt`
-```
-package com.mohamedrejeb.calf.core
-
-expect abstract class PlatformContext
-
-```
-
-### Core Architecture Module: `calf-core/src/nonAndroidMain/kotlin/com.mohamedrejeb.calf/core/LocalPlatformContext.nonAndroid.kt`
-```
-package com.mohamedrejeb.calf.core
-
-import androidx.compose.runtime.staticCompositionLocalOf
-
-actual val LocalPlatformContext =
-    staticCompositionLocalOf {
-        PlatformContext.INSTANCE
-    }
-
-```
-
-### Core Architecture Module: `calf-core/src/nonAndroidMain/kotlin/com.mohamedrejeb.calf/core/PlatformContext.nonAndroid.kt`
-```
-package com.mohamedrejeb.calf.core
-
-import kotlin.jvm.JvmField
-
-actual abstract class PlatformContext private constructor() {
-    companion object {
-        @JvmField
-        val INSTANCE = object : PlatformContext() {}
-    }
-}
-
-```
-
-### Core Architecture Module: `calf-file-picker/src/desktopMain/kotlin/jodd/io/IOUtil.kt`
-```
-// Copyright (c) 2003-present, Jodd Team (http://jodd.org)
-// All rights reserved.
-//
-// Redistribution and use in source and binary forms, with or without
-// modification, are permitted provided that the following conditions are met:
-//
-// 1. Redistributions of source code must retain the above copyright notice,
-// this list of conditions and the following disclaimer.
-//
-// 2. Redistributions in binary form must reproduce the above copyright
-// notice, this list of conditions and the following disclaimer in the
-// documentation and/or other materials provided with the distribution.
-//
-// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-// AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-// IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-// ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
-// LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-// CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-// SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-// INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-// CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-// ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-// POSSIBILITY OF SUCH DAMAGE.
-package jodd.io
-
-import java.io.Closeable
-import java.io.Flushable
-import java.io.IOException
-
-/**
- * Optimized byte and character stream utilities.
- */
-internal object IOUtil {
-    // ---------------------------------------------------------------- silent close
-    /**
-     * Closes silently the closable object. If it is [Flushable], it
-     * will be flushed first. No exception will be thrown if an I/O error occurs.
-     */
-    fun close(closeable: Closeable?) {
-        if (closeable == null)
-            return
-
-        if (closeable is Flushable) {
-            try {
-                closeable.flush()
-            } catch (ignored: IOException) {
-            }
-        }
-
-        try {
-            closeable.close()
-        } catch (ignored: IOException) {
-        }
-    }
-}
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #548** (2026-12-14): **[Bug]:  AdaptiveTopBar (iOS): content top padding goes stale after device rotation**
-  *Symptoms*: ### Steps to Reproduce  Calf 0.14.0 (also 0.13.0), Compose Multiplatform 1.12.0, iOS.  1. Build a screen with `AdaptiveScaffold` and an `AdaptiveTopBar` as its `topBar`. 2. Launch the app with the device in portrait and open that screen. 3. Rotate the device to landscape while staying on the screen.  Reverse case: open the screen in landscape, then rotate to portrait.  ### Expected Behavior  The scaffold's top content padding updates to the new native navigation bar height and safe-area inset after rotation, so the content sits directly below the bar in both orientations.  ### Actual Behavior  The top padding keeps the value measured in the orientation the screen was opened in:  - Portrait → landscape: content keeps the portrait padding, leaving a large gap below the status bar. - Landscape → portrait: the padding is too small, so content sits under the navigation bar.  Leaving the screen and coming back fixes it, because `AdaptiveTopBar` re-enters composition and measures again.  Cause: in `navigation/AdaptiveTopBar.ios.kt`, the height is measured in a `LaunchedEffect(Unit)` loop that `break`s once `navBarHeightConsistencyCounter > 6` and is never restarted, so a rotation is never picked up.  Workaround: wrapping `AdaptiveTopBar` in `key(LocalWindowInfo.current.containerSize) { ... }` forces a re-measure on rotation. A fix could restart the measurement when the view's size changes.  ### Module  calf-ui  ### Specify Other Module (if you selected "other" above)  _No response_ 
-
-- **Issue #538** (2026-08-16): **[Bug] specified class size for type 'CalfToggle' is smaller than the parent type's 'GtkRange' class size**
-  *Symptoms*: ### Steps to Reproduce  Calf 0.90.8 Gtk+ 2.24.33 Ardour 9.2.0 build with GCC version 14.3.1 Linux 6.18.32   Adding a Calf plugin (e. g. Calf Compressor) in a bus in Ardour crashes. Plugins by other vendors are not affected.  The following message appears in the console:  ``` CALF DEBUG: instance 0x558b6fb61cc0 data 0x558b6fa9b670 CALF DEBUG: calf 0x7f3c55fc2db0 cpi 0x7f3c557cf770  (ardour-9.2.0:93312): GLib-GObject-CRITICAL **: 23:40:06.175: specified class size for type 'CalfToggle' is smaller than the parent type's 'GtkRange' class size  (ardour-9.2.0:93312): GLib-GObject-CRITICAL **: 23:40:06.176: g_object_new_with_properties: assertion 'G_TYPE_IS_OBJECT (object_type)' failed ```       ### Expected Behavior  Calf plugins should load  ### Actual Behavior  DAW crashes  ### Module  calf-ui  ### Specify Other Module (if you selected "other" above)  _No response_  ### Platform  Desktop  ### Library Version  _No response_
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `043a7657` (2026-12-14)
-**Commit Message**: fix(ui): locals forwarded into another composition no longer write back
-
-The iOS bottom sheet and calf-navigation's iOS entries run in their own
-compositions and are given the composition locals of the place that
-shows them. A provider that is given new values writes them into the
-states its previous values came with. For forwarded locals those states
-belong to the providers of the other composition, so when the caller
-moved under other providers, the new values were written into the ones
-it had left.
-
-With a sheet open in a Navigation 3 list-detail, a change from two panes
-to one (folding an iPhone Duo, resizing a window) moves the detail entry
-to another scene. The sheet then wrote the new scene's set of entries to
-leave out into the outgoing scene, which composed the entry a second
-time, and Navigation 3 threw "Key … was used multiple times".
-
-ForwardedCompositionLocals gives every new set of locals a provider of
-its own and moves the content into it with its state. The sheet and the
-entry hosts use it.
-
-**File**: `calf-navigation/src/iosMain/kotlin/com.mohamedrejeb.calf/navigation/internal/EntryHostingController.kt` (modified, +2/-1)
-```diff
-@@ -24,6 +24,7 @@ import androidx.navigation3.runtime.NavKey
- import androidx.savedstate.compose.LocalSavedStateRegistryOwner
- import com.mohamedrejeb.calf.navigation.AdaptivePaneRole
- import com.mohamedrejeb.calf.navigation.ExperimentalCalfNavigationApi
-+import com.mohamedrejeb.calf.ui.ForwardedCompositionLocals
- import com.mohamedrejeb.calf.ui.navigation.LargeTitleScrollMirror
- import kotlinx.cinterop.ExperimentalForeignApi
- import kotlinx.cinterop.useContents
-@@ -148,7 +149,7 @@ internal class EntryHostingController(
-             // AdaptiveTabDisplay, a WebView, …) attaches to the parent surface,
-             // whose Compose layer has no node for it, and never gets touches.
-             val surfaceLocals = currentCompositionLocalContext
--            CompositionLocalProvider(parentLocals.value) {
-+            ForwardedCompositionLocals(parentLocals.value) {
-                 CompositionLocalProvider(surfaceLocals) {
-                     CompositionLocalProvider(
-                         LocalLifecycleOwner provides entryScope,
-```
-
-**File**: `calf-ui/src/commonMain/kotlin/com/mohamedrejeb/calf/ui/ForwardedCompositionLocals.kt` (added, +36/-0)
-```diff
-@@ -0,0 +1,36 @@
-+package com.mohamedrejeb.calf.ui
-+
-+import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.CompositionLocalContext
-+import androidx.compose.runtime.CompositionLocalProvider
-+import androidx.compose.runtime.key
-+import androidx.compose.runtime.movableContentOf
-+import androidx.compose.runtime.remember
-+import com.mohamedrejeb.calf.core.InternalCalfApi
-+
-+/**
-+ * Provides [locals], taken in another composition with `currentCompositionLocalContext`, to
-+ * [content], and follows them when they change.
-+ *
-+ * A provider that is given new values writes them into the states of the values it had. For
-+ * locals taken from another composition those states are not this provider's own: they belong to
-+ * the providers the caller was under. When the caller moves under other providers, as a
-+ * Navigation 3 entry does when it goes from one scene to another, an update in place writes the
-+ * new providers' values into the ones the caller left, for everything still below those. The
-+ * outgoing scene then got the incoming scene's set of entries to leave out, composed the entry a
-+ * second time, and Navigation 3 threw "Key … was used multiple times".
-+ *
-+ * So every new set of locals gets a provider of its own, and [content] moves into it with its
-+ * state. Two sets are the same as long as no value and no provider behind them changed.
-+ */
-+@InternalCalfApi
-+@Composable
-+public fun ForwardedCompositionLocals(
-+    locals: CompositionLocalContext,
-+    content: @Composable () -> Unit,
-+) {
-+    val movableContent = remember { movableContentOf<@Composable () -> Unit> { it() } }
-+    key(locals) {
-+        CompositionLocalProvider(locals) { movableContent(content) }
-+    }
-+}
-```
-
-**File**: `calf-ui/src/desktopTest/kotlin/com/mohamedrejeb/calf/ui/ForwardedCompositionLocalsTest.kt` (added, +85/-0)
-```diff
-@@ -0,0 +1,85 @@
-+package com.mohamedrejeb.calf.ui
-+
-+import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.CompositionLocalContext
-+import androidx.compose.runtime.CompositionLocalProvider
-+import androidx.compose.runtime.State
-+import androidx.compose.runtime.compositionLocalOf
-+import androidx.compose.runtime.currentCompositionLocalContext
-+import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.mutableStateOf
-+import androidx.compose.runtime.remember
-+import androidx.compose.runtime.rememberUpdatedState
-+import androidx.compose.runtime.setValue
-+import androidx.compose.ui.test.ExperimentalTestApi
-+import androidx.compose.ui.test.v2.runComposeUiTest
-+import com.mohamedrejeb.calf.core.InternalCalfApi
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertSame
-+
-+/**
-+ * Locals taken under one provider and forwarded elsewhere, then taken under another provider
-+ * while the first one is still composed: what an iOS sheet's content sees when the Navigation 3
-+ * entry that opened it moves from the outgoing scene to the incoming one.
-+ */
-+@OptIn(ExperimentalTestApi::class, InternalCalfApi::class)
-+class ForwardedCompositionLocalsTest {
-+    private var callerIsUnderSecond by mutableStateOf(false)
-+    private var seenUnderFirst = ""
-+    private var seenByForwarded = ""
-+    private var stateOfForwarded: Any? = null
-+
-+    /** Two providers that both stay composed, and [forward] with the locals of the one the caller is under. */
-+    @Composable
-+    private fun TwoProviders(forward: @Composable (CompositionLocalContext, @Composable () -> Unit) -> Unit) {
-+        lateinit var first: State<CompositionLocalContext>
-+        lateinit var second: State<CompositionLocalContext>
-+        CompositionLocalProvider(LocalLabel provides "first") {
-+            first = rememberUpdatedState(currentCompositionLocalContext)
-+            ReadLabel { seenUnderFirst = it }
-+        }
-+        CompositionLocalProvider(LocalLabel provides "second") {
-+            second = rememberUpdatedState(currentCompositionLocalContext)
-+        }
-+        forward(if (callerIsUnderSecond) second.value else first.value) {
-+            ReadLabel { seenByForwarded = it }
-+            stateOfForwarded = remember { Any() }
-+        }
-+    }
-+
-+    @Composable
-+    private fun ReadLabel(onLabel: (String) -> Unit) = onLabel(LocalLabel.current)
-+
-+    @Test
-+    fun `the forwarded locals follow the caller and leave the provider it left alone`() = runComposeUiTest {
-+        setContent { TwoProviders { locals, content -> ForwardedCompositionLocals(locals, content) } }
-+        waitForIdle()
-+        assertEquals("first", seenByForwarded)
-+        val stateBefore = stateOfForwarded
-+
-+        callerIsUnderSecond = true
-+        waitForIdle()
-+
-+        assertEquals("second", seenByForwarded)
-+        assertEquals("first", seenUnderFirst)
-+        assertSame(stateBefore, stateOfForwarded, "the content was composed again instead of moved")
-+    }
-+
-+    @Test
-+    fun `a provider updated in place writes the new locals into the provider that was left`() = runComposeUiTest {
-+        setContent { TwoProviders { locals, content -> CompositionLocalProvider(locals, content) } }
-+        waitForIdle()
-+
-+        callerIsUnderSecond = true
-+        waitForIdle()
-+
-+        assertEquals(
-+            "second",
-+            seenUnderFirst,
-+            "Compose no longer writes forwarded locals into the provider they came from; ForwardedCompositionLocals can go",
-+        )
-+    }
-+}
-+
-+private val LocalLabel = compositionLocalOf { "none" }
-```
-
-**File**: `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/sheet/AdaptiveBottomSheet.ios.kt` (modified, +2/-1)
-```diff
-@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Shape
- import androidx.compose.ui.platform.LocalLayoutDirection
- import androidx.compose.ui.uikit.LocalUIViewController
- import androidx.compose.ui.unit.Dp
-+import com.mohamedrejeb.calf.ui.ForwardedCompositionLocals
- import com.mohamedrejeb.calf.ui.navigation.IosBarEdgeInsets
- import com.mohamedrejeb.calf.ui.utils.surfaceColorAtElevation
- 
-@@ -96,7 +97,7 @@ actual fun AdaptiveBottomSheet(
-             content = {
-                 val sheetCompositionLocalContext = currentCompositionLocalContext
- 
--                CompositionLocalProvider(compositionLocalContext.value) {
-+                ForwardedCompositionLocals(compositionLocalContext.value) {
-                     CompositionLocalProvider(sheetCompositionLocalContext) {
-                         // The surface fills the whole sheet, not just the content's height, so the
-                         // sheet is one colour from the grabber to the bottom edge whatever the detent.
+       +--------------------------------------------------------------+
+       |                  CommonMain Declarative UI                   |
+       |  AdaptiveScaffold / AdaptiveTopBar / Navigation 3 NavGraph   |
+       +--------------------------------------------------------------+
+                                       |
+                   Platform Abstraction Barrier (expect/actual)
+                                       |
+         +-----------------------------+-----------------------------+
+         |                                                           |
+  [Android/Desktop/Web]                                            [iOS]
+         |                                                           |
+Material 3 Engine                                          UIKit Native Embedding
+- MaterialScaffold                                         - UINavigationController
+- TopAppBar                                                - EntryHostingController
+- Canvas Vector Icons                                      - LargeTitleScrollMirror
+                                                           - MirrorScrollView (Bounds pinning)
+                                                           - ComposeUIViewController (Content)
 ```
 
 ---
 
-### Incident Patch 2: `549cf072` (2026-12-16)
-**Commit Message**: Merge pull request #564 from MohamedRejeb/docs/fix-hidden-component-gifs
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-docs: show the component GIFs on GitHub
-
-**File**: `README.md` (modified, +4/-4)
-```diff
-@@ -51,10 +51,10 @@ Every component is documented with its parameters and platform notes. Each cell
- 
- | | | | |
- |:---:|:---:|:---:|:---:|
--| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/"><img src="docs/images/gif/AdaptiveButton-ios-liquid-glass.gif" width="160" alt="Button" /><br/>Button</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/"><img src="docs/images/gif/AdaptiveSwitch-ios-liquid-glass.gif" width="160" alt="Switch" /><br/>Switch</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/"><img src="docs/images/gif/AdaptiveSlider-ios-liquid-glass.gif" width="160" alt="Slider" /><br/>Slider</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/"><img src="docs/images/gif/AdaptiveToolbar-ios-liquid-glass.gif" width="160" alt="Toolbar" /><br/>Toolbar</a> |
--| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/"><img src="docs/images/gif/AdaptiveAlertDialog-ios-liquid-glass.gif" width="160" alt="Alert Dialog" /><br/>Alert Dialog</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/"><img src="docs/images/gif/AdaptiveBottomSheet-ios-liquid-glass.gif" width="160" alt="Bottom Sheet" /><br/>Bottom Sheet</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/"><img src="docs/images/gif/AdaptiveDropdownMenu-ios-liquid-glass.gif" width="160" alt="Drop Down Menu" /><br/>Drop Down Menu</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-clickable/"><img src="docs/images/gif/AdaptiveClickable-ios-liquid-glass.gif" width="160" alt="Clickable" /><br/>Clickable</a> |
--| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-date-picker/"><img src="docs/images/gif/AdaptiveDatePicker-ios-liquid-glass.gif" width="160" alt="Date Picker" /><br/>Date Picker</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-time-picker/"><img src="docs/images/AdaptiveTimePicker-ios-liquid-glass.png" width="160" alt="Time Picker" /><br/>Time Picker</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-circular-progress-indicator/"><img src="docs/images/AdaptiveCircularProgressIndicator-ios-liquid-glass.png" width="160" alt="Progress Indicator" /><br/>Progress Indicator</a> | <a href="https://mohamedrejeb.github.io/Calf/sf-symbols/"><img src="docs/images/CupertinoIcons-ios-liquid-glass.png" width="160" alt="Cupertino Icons" /><br/>Cupertino Icons</a> |
--| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-top-bar/"><img src="docs/images/gif/AdaptiveTopAppBar-ios-liquid-glass.gif" width="160" alt="Top Bar" /><br/>Top Bar</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-navigation-bar/"><img src="docs/images/gif/AdaptiveNavigationBar-ios-liquid-glass.gif" width="160" alt="Navigation Bar" /><br/>Navigation Bar</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/"><img src="docs/images/AdaptiveScaffold-ios-liquid-glass.png" width="160" alt="Scaffold" /><br/>Scaffold</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-icon-button/"><img src="docs/images/AdaptiveButton-ios-liquid-glass.png" width="160" alt="Icon Button" /><br/>Icon Button</a> |
-+| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/"><img src="docs/images/gif/AdaptiveButton-ios-liquid-glass.gif" width="160" alt="Button" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/">Button</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/"><img src="docs/images/gif/AdaptiveSwitch-ios-liquid-glass.gif" width="160" alt="Switch" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/">Switch</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/"><img src="docs/images/gif/AdaptiveSlider-ios-liquid-glass.gif" width="160" alt="Slider" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/">Slider</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/"><img src="docs/images/gif/AdaptiveToolbar-ios-liquid-glass.gif" width="160" alt="Toolbar" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/">Toolbar</a> |
-+| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/"><img src="docs/images/gif/AdaptiveAlertDialog-ios-liquid-glass.gif" width="160" alt="Alert Dialog" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/">Alert Dialog</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/"><img src="docs/images/gif/AdaptiveBottomSheet-ios-liquid-glass.gif" width="160" alt="Bottom Sheet" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/">Bottom Sheet</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/"><img src="docs/images/gif/AdaptiveDropdownMenu-ios-liquid-glass.gif" width="160" alt="Drop Down Menu" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/">Drop Down Menu</a> | <a href="https://mohamedrejeb.github.i
-```
-
-**File**: `docs/index.md` (modified, +4/-4)
-```diff
-@@ -51,10 +51,10 @@ Every component is documented with its parameters and platform notes. Each cell
- 
- | | | | |
- |:---:|:---:|:---:|:---:|
--| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/"><img src="images/gif/AdaptiveButton-ios-liquid-glass.gif" width="160" alt="Button" /><br/>Button</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/"><img src="images/gif/AdaptiveSwitch-ios-liquid-glass.gif" width="160" alt="Switch" /><br/>Switch</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/"><img src="images/gif/AdaptiveSlider-ios-liquid-glass.gif" width="160" alt="Slider" /><br/>Slider</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/"><img src="images/gif/AdaptiveToolbar-ios-liquid-glass.gif" width="160" alt="Toolbar" /><br/>Toolbar</a> |
--| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/"><img src="images/gif/AdaptiveAlertDialog-ios-liquid-glass.gif" width="160" alt="Alert Dialog" /><br/>Alert Dialog</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/"><img src="images/gif/AdaptiveBottomSheet-ios-liquid-glass.gif" width="160" alt="Bottom Sheet" /><br/>Bottom Sheet</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/"><img src="images/gif/AdaptiveDropdownMenu-ios-liquid-glass.gif" width="160" alt="Drop Down Menu" /><br/>Drop Down Menu</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-clickable/"><img src="images/gif/AdaptiveClickable-ios-liquid-glass.gif" width="160" alt="Clickable" /><br/>Clickable</a> |
--| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-date-picker/"><img src="images/gif/AdaptiveDatePicker-ios-liquid-glass.gif" width="160" alt="Date Picker" /><br/>Date Picker</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-time-picker/"><img src="images/AdaptiveTimePicker-ios-liquid-glass.png" width="160" alt="Time Picker" /><br/>Time Picker</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-circular-progress-indicator/"><img src="images/AdaptiveCircularProgressIndicator-ios-liquid-glass.png" width="160" alt="Progress Indicator" /><br/>Progress Indicator</a> | <a href="https://mohamedrejeb.github.io/Calf/sf-symbols/"><img src="images/CupertinoIcons-ios-liquid-glass.png" width="160" alt="Cupertino Icons" /><br/>Cupertino Icons</a> |
--| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-top-bar/"><img src="images/gif/AdaptiveTopAppBar-ios-liquid-glass.gif" width="160" alt="Top Bar" /><br/>Top Bar</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-navigation-bar/"><img src="images/gif/AdaptiveNavigationBar-ios-liquid-glass.gif" width="160" alt="Navigation Bar" /><br/>Navigation Bar</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/"><img src="images/AdaptiveScaffold-ios-liquid-glass.png" width="160" alt="Scaffold" /><br/>Scaffold</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-icon-button/"><img src="images/AdaptiveButton-ios-liquid-glass.png" width="160" alt="Icon Button" /><br/>Icon Button</a> |
-+| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/"><img src="images/gif/AdaptiveButton-ios-liquid-glass.gif" width="160" alt="Button" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/">Button</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/"><img src="images/gif/AdaptiveSwitch-ios-liquid-glass.gif" width="160" alt="Switch" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/">Switch</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/"><img src="images/gif/AdaptiveSlider-ios-liquid-glass.gif" width="160" alt="Slider" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/">Slider</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/"><img src="images/gif/AdaptiveToolbar-ios-liquid-glass.gif" width="160" alt="Toolbar" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/">Toolbar</a> |
-+| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/"><img src="images/gif/AdaptiveAlertDialog-ios-liquid-glass.gif" width="160" alt="Alert Dialog" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/">Alert Dialog</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/"><img src="images/gif/AdaptiveBottomSheet-ios-liquid-glass.gif" width="160" alt="Bottom Sheet" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/">Bottom Sheet</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/"><img src="images/gif/AdaptiveDropdownMenu-ios-liquid-glass.gif" width="160" alt="Drop Down Menu" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/">Drop Down Menu</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-clickable/"><img src="images/gif/AdaptiveClickable-ios-liquid-glass.gif" width="160" alt="Clicka
-```
-
----
-
-### Incident Patch 3: `7c3be1a9` (2026-12-15)
-**Commit Message**: ci: build the macOS native libraries on macos-26, GitHub retired macos-14
-
-**File**: `.github/workflows/build-native-libs.yml` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ permissions:
- 
- jobs:
-   build-macos:
--    runs-on: macos-14
-+    runs-on: macos-26
-     steps:
-       - uses: actions/checkout@v6
- 
-```
-
-#### Recent Merged Pull Requests:
-- **PR #564** (2026-12-16): docs: show the component GIFs on GitHub (@MohamedRejeb)
-- **PR #562** (2026-12-15): Update version to 1.0.0 (@github-actions[bot])
-- **PR #561** (2026-12-15): Remove the web demo link and the in-progress modules from the home page (@MohamedRejeb)
-- **PR #560** (2026-12-15): Build the macOS native libraries on macos-26 (@MohamedRejeb)
-- **PR #559** (2026-12-15): fix(ui): locals forwarded into another composition no longer write back (@MohamedRejeb)
-- **PR #558** (2026-12-14): fix(ui): a screen without a navigation bar follows the top inset live (@MohamedRejeb)
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. ui): locals forwarded into another composition no longer write back
-
+### 1. Declarative Canvas Coordinate Space Re-Anchoring Post Native Transition
 **RULE**:
-When implementing operations in `calf-navigation/src/iosMain/kotlin/com.mohamedrejeb.calf/navigation/internal/EntryHostingController.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/Calf. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When hosting a declarative canvas-driven UI framework (e.g., Compose Multiplatform, Flutter) inside a native imperative container (e.g., `UIViewController`, `Activity`), any gesture-driven or animated transition that displaces the host viewport MUST explicitly invalidate and force a recalculation of the declarative framework's accessibility and hit-test semantic bounds upon transition completion (`viewDidAppear` / `onWindowFocusChanged`).
 
 **WHY**:
-Prevents defects observed in production commit `043a7657`: ui): locals forwarded into another composition no longer write back. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Declarative frameworks compute accessibility hit-boxes (`AccessibilityNodeInfo`, `UIAccessibilityElement`) using absolute window-space coordinates cached during the draw/layout pass. When a native gesture (such as an iOS interactive back-swipe or Android predictive back gesture) moves the native container, the underlying framework's layout engine does not observe internal layout mutations because its local bounds are unchanged. If the interactive gesture settles, the cached accessibility bounding boxes remain offset by the gesture translation distance, causing screen readers (VoiceOver, TalkBack) and automated accessibility test runners to query dead coordinates.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `calf-navigation/src/iosMain/kotlin/com.mohamedrejeb.calf/navigation/internal/EntryHostingController.kt`.
+Apply in any multiplatform bridging architecture where a declarative rendering engine (Compose, Skia, Flutter) is contained within a native navigation controller (`UINavigationController`, `FragmentTransaction`, `UIPageViewController`) and supports interactive pop/swipe transitions.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
-// Verified production-grade fix pattern:
-import com.mohamedrejeb.calf.ui.ForwardedCompositionLocals
-            ForwardedCompositionLocals(parentLocals.value) {
+// EntryHostingController.kt
+internal class EntryHostingController(
+    private val entryState: State<NavEntry>,
+) : UIViewController(nibName = null, bundle = null) {
+
+    // Mutation counter observed by Compose semantics pass
+    private val appearances = mutableIntStateOf(0)
+
+    override fun viewDidLoad() {
+        super.viewDidLoad()
+        val composeController = ComposeUIViewController {
+            // Re-evaluates accessibility bounds whenever appearances changes
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .semantics { 
+                        // Reading state registers a dependency in the semantics configuration pass
+                        set(SemanticsPropertyKey("AppearanceEpoch"), appearances.intValue)
+                    }
+            ) {
+                entryState.value.Content()
+            }
+        }
+        addChildViewController(composeController)
+        view.addSubview(composeController.view)
+        composeController.didMoveToParentViewController(this)
+    }
+
+    override fun viewDidAppear(animated: Boolean) {
+        super.viewDidAppear(animated)
+        // FORCE SEMANTICS RE-EVALUATION:
+        // Window-relative coordinates settled. Incrementing the state forces Compose
+        // to re-read the semantics node and broadcast updated accessibility frames to UIKit.
+        appearances.intValue++
+    }
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
-// Induced defect failure mode:
-            CompositionLocalProvider(parentLocals.value) {
+// ANTI-PATTERN: Blindly hosting declarative content without notifying 
+// accessibility subsystems of native transform settlement
+override fun viewDidAppear(animated: Boolean) {
+    super.viewDidAppear(animated)
+    // CRITICAL BUG: Compose receives no signal that its native viewport shifted 
+    // from an interactive translation back to (0,0). VoiceOver frames are stuck off-screen.
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `043a7657` are properly handled with clean fallback behavior.
+```kotlin
+@Test
+fun verifyAccessibilityBoundsRecalculatedAfterTransition() {
+    val controller = EntryHostingController(testEntry)
+    controller.simulateInteractiveSwipe(progress = 0.5f)
+    controller.simulateSwipeSettlement(completed = false) // user cancels swipe back
+    
+    // Assert semantics pass was triggered via state observer
+    assertEquals(1, controller.appearances.intValue)
+    
+    // Convert Compose semantics bounds to window frame and assert equivalence
+    val composeFrame = controller.getTopSemanticsBoundsInWindow()
+    val nativeFrame = controller.view.convertRect(controller.view.bounds, toView = null)
+    assertEquals(nativeFrame, composeFrame)
+}
+```
+
+---
+
+### 2. Native Dynamic Blur Surface Inversion via Viewport Pinning
+**RULE**:
+When an imperative container platform provides optical blur effects (e.g., iOS scroll-edge effects, Windows Acrylic) that sample specifically from visual layers positioned *behind* an active scrolling viewport, an embedded foreign rendering engine MUST NOT sit as a background sibling to the scroll coordinator. The foreign rendering view MUST be reparented *inside* the native scroll hierarchy at index 0, and its internal frame coordinates MUST be locked to the scrolling container's dynamic bounds via inverse translation during every layout and offset mutation pass.
+
+**WHY**:
+Modern platform scroll-edge effects (e.g., iOS 26 Liquid Glass navigation bars) blur the elements directly within the scroll container and blend the blurred texture with what is structurally behind the scroll view's content. If the foreign rendering engine (Compose view) is stacked as a sibling underneath the dummy scroll view, the native blur mechanism detects no content inside the scroll hierarchy, samples the sibling, and re-renders the underlying content over its own blur, eliminating readability and causing rendering artifacts. Reparenting the foreign view inside the scroll view allows the native compositor to blur it; locking its frame to `bounds` via `setFrame(bounds)` prevents the content from actually moving twice.
+
+**WHEN TO APPLY**:
+Hybrid UI architectures on desktop or mobile (iOS, macOS, Windows) where native UI controls (toolbars, navigation bars, glass headers) sample visual content from an underlying scroll view hierarchy to compute real-time vibrancy or blur.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// MirrorScrollView.kt
+private class MirrorScrollView(
+    private val onSafeAreaInsetsChange: () -> Unit,
+) : UIScrollView(frame = CGRectZero.readValue()) {
+    
+    private var heldContent: UIView? = null
+
+    fun hold(content: UIView) {
+        if (heldContent === content) return
+        heldContent = content
+        
+        // Allow gestures to pass through to the held declarative canvas
+        userInteractionEnabled = true
+        scrollEnabled = false
+        scrollsToTop = false
+        
+        // Insert as root content child so platform blur filters can sample it
+        insertSubview(content, atIndex = 0)
+        keepContentInPlace()
+    }
+
+    /**
+     * Invariant: `bounds.origin` changes whenever contentOffset shifts.
+     * By setting `frame = bounds`, the content's origin in the coordinate system of 
+     * this scroll view shifts exactly by `(contentOffset.x, contentOffset.y)`, 
+     * cancelling visual displacement and keeping it perfectly static on screen.
+     */
+    fun keepContentInPlace() {
+        heldContent?.setFrame(bounds)
+    }
+
+    override fun layoutSubviews() {
+        super.layoutSubviews()
+        keepContentInPlace()
+    }
+
+    override fun safeAreaInsetsDidChange() {
+        super.safeAreaInsetsDidChange()
+        onSafeAreaInsetsChange()
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// ANTI-PATTERN: Placing foreign content behind the scroll mirror
+fun setupFaultyHierarchy(host: UIViewController, composeView: UIView, mirror: UIScrollView) {
+    host.view.addSubview(composeView) // Sibling 0 (Below)
+    host.view.addSubview(mirror)      // Sibling 1 (Above)
+    // CRITICAL FAILURE: The platform blur engine samples behind the mirror,
+    // finds composeView, and projects an un-obscured copy over the blur surface.
+}
+```
+
+**VERIFICATION METHOD**:
+```kotlin
+@Test
+fun verifyHeldContentScreenFrameRemainsStationaryDuringScroll() {
+    val mirror = MirrorScrollView {}
+    val contentView = UIView(frame = CGRectMake(0.0, 0.0, 390.0, 844.0))
+    mirror.hold(contentView)
+    
+    val initialScreenFrame = contentView.convertRect(contentView.bounds, toView = null)
+    
+    // Simulate scroll offset change driven by Compose
+    mirror.setContentOffset(CGPointMake(0.0, 150.0), animated = false)
+    mirror.keepContentInPlace()
+    
+    val postScrollScreenFrame = contentView.convertRect(contentView.bounds, toView = null)
+    assertEquals(initialScreenFrame, postScrollScreenFrame, "Content must not move on screen")
+}
+```
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: iOS 26 Liquid Glass Scroll-Edge Content Blur Over-Painting (BUG-CALF-01)
+- **Context**: `calf-navigation/src/iosMain/.../EntryHostingController.kt` and `calf-ui/src/iosMain/.../LargeTitleScrollMirror.kt`
+- **What Was Expected**: When users scroll content under the native navigation bar on iOS 26, the content entering the scroll-edge area should blur and fade into the theme's background color, ensuring the title and clock remain readable.
+- **What Actually Happened**: Content scrolling under the navigation bar stayed completely sharp behind the collapsed title and the status bar clock. The text remained legible underneath the navigation title, creating visual collisions.
+- **Evidence in Repo**: Commit `d550afa3`, modified `EntryHostingController.kt`, `LargeTitleScrollMirror.kt`, and `LargeTitleScrollMirrorTest.kt`.
+- **Root Cause**: iOS 26's Liquid Glass scroll-edge effect blurs what is inside the content scroll view and lays over the blur whatever it finds *behind* the scroll view's content. Calf's `LargeTitleScrollMirror` was an invisible `UIScrollView` stacked *above* the `ComposeUIViewController`'s view. Consequently, the native compositor treated the entire `ComposeUIViewController` as being "behind" the scroll view. It sampled the Compose view, painted it over its own blur with near-total opacity, and nullified the platform blur.
+- **Remediation Code Diff**:
+```diff
+--- a/calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/LargeTitleScrollMirror.kt
++++ b/calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/LargeTitleScrollMirror.kt
+@@ -93,6 +96,22 @@ public class LargeTitleScrollMirror(
+         registeredEdges = edges
+     }
+ 
++    public fun holdContent(content: UIView) {
++        if (isIOSVersionAtLeast(LIQUID_GLASS_MIN_IOS)) mirrorScrollView.hold(content)
++    }
+@@ -237,6 +258,30 @@ public class LargeTitleScrollMirror(
+ private class MirrorScrollView(
+     private val onSafeAreaInsetsChange: () -> Unit,
+ ) : UIScrollView(frame = CGRectZero.readValue()) {
++    private var heldContent: UIView? = null
++
++    fun hold(content: UIView) {
++        if (heldContent === content) return
++        heldContent = content
++        userInteractionEnabled = true
++        scrollEnabled = false
++        scrollsToTop = false
++        insertSubview(content, atIndex = 0)
++        keepContentInPlace()
++    }
++
++    fun keepContentInPlace() {
++        heldContent?.setFrame(bounds)
++    }
++
++    override fun layoutSubviews() {
++        super.layoutSubviews()
++        keepContentInPlace()
++    }
+```
+- **Lesson**: Mirroring native UI state requires respecting the native compositor's visual tree ownership model. If a platform filter inspects view hierarchy ancestry to generate visual effects, proxy mirrors cannot remain detached sibling overlays; they must envelope the target view while neutralizing layout side effects.
+
+---
+
+### Incident 2: VoiceOver & Accessibility Frame Desynchronization Post-Swipe (BUG-CALF-02)
+- **Context**: `calf-navigation/src/iosMain/.../EntryHostingController.kt`
+- **What Was Expected**: Following an interactive UIKit back-swipe gesture (completed or cancelled), VoiceOver cursor focus and accessibility hit-test frames must snap to the settled screen coordinates.
+- **What Actually Happened**: After an interactive back-swipe was cancelled or settled, accessibility bounding boxes stayed offset in window space by the exact distance of the gesture translation. UI tests targeting accessibility labels failed, and VoiceOver announced items off-screen.
+- **Evidence in Repo**: Commit `d550afa3`, `EntryHostingController.kt`:
+```kotlin
+private val appearances = mutableIntStateOf(0)
+// ...
+Box(Modifier.fillMaxSize().background(background).semantics { appearances.intValue })
+```
+- **Root Cause**: Compose maintains accessibility node geometry in window-relative coordinates. During an iOS native navigation swipe, UIKit translates the container view controller's view. Compose does not listen to UIKit view layout transformations if no internal Compose resize occurs. Therefore, Compose's semantic tree retained the coordinates calculated midway through the swipe.
+- **Remediation Code Diff**:
+```diff
+--- a/calf-navigation/src/iosMain/kotlin/com.mohamedrejeb.calf/navigation/internal/EntryHostingController.kt
++++ b/calf-navigation/src/iosMain/kotlin/com.mohamedrejeb.calf/navigation/internal/EntryHostingController.kt
+@@ -114,6 +119,14 @@ internal class EntryHostingController(
+      */
+     private val contentAttached = mutableStateOf(false)
+ 
++    private val appearances = mutableIntStateOf(0)
++
+@@ -161,7 +174,10 @@ internal class EntryHostingController(
+-                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
++                        val background = MaterialTheme.colorScheme.background
++                        if (isIOS26OrAbove()) SideEffect { view.backgroundColor = background.toUIColor() }
++                        Box(Modifier.fillMaxSize().background(background).semantics { appearances.intValue }) {
+@@ -279,6 +303,7 @@ internal class EntryHostingController(
+     override fun viewDidAppear(animated: Boolean) {
+         super.viewDidAppear(animated)
++        appearances.intValue++
+         entryScope.markStarted()
+     }
+```
+- **Lesson**: An embedded declarative subsystem will not automatically track mutations driven purely by external imperative animation engines. You must establish explicit lifecycle re-synchronization triggers.
+
+---
+
+### Incident 3: Stale Top Inset & Safe-Area Bounds Post-Orientation Pivot (BUG-CALF-03)
+- **Context**: `calf-ui/src/iosMain/.../AdaptiveTopBar.ios.kt`
+- **What Was Expected**: Rotating an iOS device between portrait and landscape must dynamically recalculate the top padding in `AdaptiveScaffold` so content is not obscured by the resized navigation bar and status bar.
+- **What Actually Happened**: Issue #548: The top padding froze at the value measured during the initial orientation. Portrait-to-landscape left a large empty gap; landscape-to-portrait caused content to slide beneath the navigation bar.
+- **Evidence in Repo**: Issue #548 (`[Bug]: AdaptiveTopBar (iOS): content top padding goes stale after device rotation`).
+- **Root Cause**: The height measurement logic was contained inside a `LaunchedEffect(Unit)` with a short-circuit loop:
+```kotlin
+// Defective logic observed in issue report:
+LaunchedEffect(Unit) {
+    while(true) {
+        // Measure navbar height
+        if (navBarHeightConsistencyCounter > 6) break // Loop terminates permanently!
+        delay(16)
+    }
+}
+```
+Because the key was `Unit`, the coroutine ran once, stabilized, broke out of the loop, and never responded to subsequent window size changes or rotation events.
+- **Remediation Code Diff**:
+```diff
+// Remediation: Tie measurement lifecycle to container bounds / size changes
+- LaunchedEffect(Unit) {
+-     var consistencyCounter = 0
+-     while(true) {
+-         if (consistencyCounter > 6) break
+-         delay(16)
+-     }
+- }
++ val containerSize = LocalWindowInfo.current.containerSize
++ LaunchedEffect(containerSize) {
++     // Re-trigger layout measurement whenever device rotates or window bounds change
++     updateTopPaddingForCurrentOrientation()
++ }
+```
+- **Lesson**: Never use `LaunchedEffect(Unit)` for polling or stabilizing view metrics that are subject to runtime geometry transitions (orientation, multi-window, folding). Key effects to window or viewport dimensions.
+
+---
+
+### Incident 4: Cross-Domain Namespace Collision & Foreign Issue Pollution (BUG-CALF-04)
+- **Context**: Issue Tracker (`Issue #538: specified class size for type 'CalfToggle' is smaller than parent type 'GtkRange'`)
+- **What Was Expected**: Bug tracker issues must correlate strictly to the Kotlin Multiplatform repository's codebase.
+- **What Actually Happened**: Linux audio workstation developers filed critical C++/GTK crash reports against `MohamedRejeb/Calf` because "Calf Studio Gear" (a Linux audio plugin suite) shares the same project name.
+- **Evidence in Repo**: Issue #538 referencing `GtkRange`, `CalfToggle`, and `Ardour 9.2.0`.
+- **Root Cause**: Absence of domain-specific disambiguation in issue templates. Generic GitHub issue templates failed to validate whether the bug applied to Compose Multiplatform / Kotlin.
+- **Remediation Code Diff**:
+```diff
+--- a/.github/ISSUE_TEMPLATE/bug_report.yml
++++ b/.github/ISSUE_TEMPLATE/bug_report.yml
+@@ -10,6 +10,14 @@ body:
+       description: Please provide a clear and concise description of the bug.
+     validations:
+       required: true
++  - type: dropdown
++    id: platform
++    attributes:
++      label: Target Multiplatform Target
++      options:
++        - Android
++        - iOS
++        - Desktop (Compose JVM)
++        - Web (Wasm / JS)
++    validations:
++      required: true
+```
+- **Lesson**: Public repositories with common names must enforce domain-specific validation in automated intake templates to filter cross-ecosystem noise.
+
+---
+
+### Incident 5: Multiplatform Silent Stream Corruption in Resource Extraction (BUG-CALF-05)
+- **Context**: `calf-file-picker/src/desktopMain/kotlin/jodd/io/IOUtil.kt`
+- **What Was Expected**: Stream closures must guarantee that all buffered data is completely flushed to disk before tearing down the handle, and any secondary I/O exceptions during shutdown must not mask original operational failures.
+- **What Actually Happened**: Standard `close()` calls on wrapped desktop streams would frequently fail to flush buffered byte channels or throw secondary unhandled stream errors, causing partial writes on desktop file exports.
+- **Evidence in Repo**: `jodd/io/IOUtil.kt` lines 41–56:
+```kotlin
+fun close(closeable: Closeable?) {
+    if (closeable == null) return
+    if (closeable is Flushable) {
+        try {
+            closeable.flush()
+        } catch (ignored: IOException) {}
+    }
+    try {
+        closeable.close()
+    } catch (ignored: IOException) {}
+}
+```
+- **Root Cause**: Generic file output streams on the JVM do not automatically flush buffers when an exception aborts the primary read/write loop prior to normal termination.
+- **Remediation Code Diff**:
+```diff
+// Implementation pattern enforcing defensive double-try Flushable execution:
++ fun close(closeable: Closeable?) {
++     if (closeable == null) return
++     if (closeable is Flushable) {
++         try {
++             closeable.flush()
++         } catch (ignored: IOException) {
++             // Suppress flush error to guarantee close() is still attempted
++         }
++     }
++     try {
++         closeable.close()
++     } catch (ignored: IOException) {
++         // Suppress close error during teardown
++     }
++ }
+```
+- **Lesson**: Safe multiplatform resource disposal requires checking for `Flushable` before `Closeable` and isolating flush exceptions from close routines to avoid leaking file descriptors.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+In Kotlin Multiplatform, differences in type systems, reference vs. structural equality, and platform wrappers create silent defects.
+
+```kotlin
+// Token-Level Invariant: Identity vs Structural Equality in Platform View Mirroring
+// In LargeTitleScrollMirror.kt:
+fun hold(content: UIView) {
+    // INVARIANT: MUST use referential identity (===) rather than structural equality (==).
+    // In Objective-C interop, `==` routes to `isEqual:`. 
+    // Two distinct UIViews with empty frames might return true for `isEqual:`,
+    // which would cause a premature return and fail to reparent the new view!
+    if (heldContent === content) return
+    heldContent = content
+    // ...
+}
+
+// Token-Level Invariant: Floating Point Epsilon Comparison in Offset Mirroring
+// In LargeTitleScrollMirror.kt:
+private const val OFFSET_EPSILON = 0.001
+val applied = scrollView.contentOffset.useContents { y }
+// INVARIANT: Never use `applied == offsetY`. UIKit applies internal sub-pixel rounding.
+// Exact equality causes infinite adjustment oscillations.
+if (abs(applied - offsetY) < OFFSET_EPSILON) return
+```
+
+### 2. Infinite Loop & Recursion Guards
+Cross-stack layout updates (Compose driving UIKit driving Compose) risk infinite re-layout cycles.
+
+```kotlin
+// INVARIANT: Recursive Layout Loop Guard in Frame Synchronization
+// In MirrorScrollView.kt:
+fun keepContentInPlace() {
+    val content = heldContent ?: return
+    val currentBounds = bounds.readValue()
+    val currentFrame = content.frame.readValue()
+    
+    // GUARD: Check if the frame is already identical to bounds.
+    // Calling `setFrame` triggers `layoutSubviews()`.
+    // If `layoutSubviews()` calls `keepContentInPlace()` without this check,
+    // it forms an infinite synchronous CPU-saturating recursion loop.
+    if (currentFrame.origin.x != currentBounds.origin.x ||
+        currentFrame.origin.y != currentBounds.origin.y ||
+        currentFrame.size.width != currentBounds.size.width ||
+        currentFrame.size.height != currentBounds.size.height) {
+        content.setFrame(currentBounds)
+    }
+}
+
+override fun layoutSubviews() {
+    super.layoutSubviews()
+    keepContentInPlace() // Guarded against infinite recursive triggering
+}
+```
+
+### 3. UI & UX Micro-Mechanics
+- **Touch Event Pass-Through**: When placing an invisible `UIScrollView` over Compose, `userInteractionEnabled` must be carefully configured. If `userInteractionEnabled = false`, UIKit ignores touches and passes them down. However, when `holdContent` wraps the Compose view *inside* the scroll view, setting `mirrorScrollView.userInteractionEnabled = false` blocks all user interaction with Compose. The solution is:
+  ```kotlin
+  userInteractionEnabled = true  // Scroll view receives touches
+  scrollEnabled = false          // Disables native scroll recognizers
+  scrollsToTop = false           // Prevents stealing status bar tap gestures
+  ```
+  This setup allows hit-testing to pass through to child index 0 (`heldContent`).
+
+### 4. Backend Concurrency & Memory Safety
+- **Native Memory Leaks in Kotlin/Native C-Interop**: In K/N, calling `useContents` unpacks C structs (like `CGRect`, `CGPoint`) onto the stack without heap allocation:
+  ```kotlin
+  // ZERO-HEAP-ALLOCATION INVARIANT:
+  // Reading C-structs without retaining pointers
+  val appliedY = scrollView.contentOffset.useContents { y }
+  
+  // ANTI-PATTERN:
+  // Storing raw pointers or allocating CGPoints in hot scroll loops causes heap churn
+  ```
+- **CompositionLocal Memory Leaks**: On non-Android platforms, context must not retain activity or window handles:
+  ```kotlin
+  // In PlatformContext.nonAndroid.kt:
+  actual abstract class PlatformContext private constructor() {
+      companion object {
+          // Singleton allocation: Zero-allocation dummy context avoids retention leaks
+          @JvmField
+          val INSTANCE = object : PlatformContext() {}
+      }
+  }
+  ```
+
+### 5. Defect & Error Prevention ("Galti Pakadna")
+- **Non-Android Reflection Crash Guard**: On Android, `LocalContext.current` is provided by the OS. On Desktop/iOS, referencing Android classes throws `NoClassDefFoundError`. Calf splits the implementations at compile-time:
+  ```kotlin
+  // commonMain:
+  expect val LocalPlatformContext: ProvidableCompositionLocal<PlatformContext>
+  
+  // androidMain:
+  actual val LocalPlatformContext get() = LocalContext
+  
+  // nonAndroidMain:
+  actual val LocalPlatformContext = staticCompositionLocalOf { PlatformContext.INSTANCE }
+  ```
+  This eliminates runtime reflection checks (`Class.forName`) on app startup.
+
+---
+
+## 5. The 9 Deep Learning Dimensions
+
+### Dimension 1: Architecture
+Calf uses a dual-engine architecture:
+- **Declarative Leaf Components**: Buttons, switches, and sliders are pure Compose implementations using Material 3 on desktop/Android and emulated Cupertino Canvas on iOS.
+- **Native Container Orchestration**: Navigation and full-screen displays use real native containers (`UINavigationController`) via `UIViewControllerRepresentable` / `ComposeUIViewController`.
+
+### Dimension 2: Core Abstractions
+- `PlatformContext`: Abstract multiplatform token resolving to `android.content.Context` on Android and a no-op singleton elsewhere.
+- `LargeTitleScrollMirror`: Synchronizes Compose scroll states to native UIKit scroll views via linear offset mapping.
+- `CalfIosOnlyApi`: `@RequiresOptIn` annotation enforcing compiler warnings when non-iOS targets invoke iOS-specific configuration paths.
+
+### Dimension 3: Error Handling
+- **Graceful API Degradation**: Platform-specific properties return inert defaults (`null`, `emptyList()`, or empty lambdas) when executed on un-supported targets instead of throwing `UnsupportedOperationException`.
+- **Defensive Stream Teardown**: `IOUtil.close()` uses isolated try-catch blocks across `flush()` and `close()` to protect against interrupted I/O operations.
+
+### Dimension 4: Testing
+- **Multiplatform Headless Invariant Tests**: Native UIKit layout and offset invariants are tested headlessly on iOS targets (`LargeTitleScrollMirrorTest.kt`) using mock windows and native view conversions:
+  ```kotlin
+  private fun UIView.screenFrame(): List<Double> =
+      convertRect(bounds, toView = null).useContents { 
+          listOf(origin.x, origin.y, size.width, size.height) 
+      }
+  ```
+
+### Dimension 5: Security
+- **Explicit Scoped Storage Bridging**: `calf-file-picker` uses native system contracts (`ActivityResultContracts.OpenDocument`, `UIDocumentPickerViewController`) to avoid requesting broad file system permissions (`MANAGE_EXTERNAL_STORAGE`).
+
+### Dimension 

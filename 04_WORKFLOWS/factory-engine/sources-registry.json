@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T11:16:40.853Z",
-    "lastVerified": "2026-12-25T11:16:40.853Z",
+    "lastChecked": "2026-12-25T11:44:21.351Z",
+    "lastVerified": "2026-12-25T11:44:21.351Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -121,9 +121,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-25T09:55:18.033Z",
+    "lastChecked": "2026-12-25T11:41:25.597Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-25T09:55:18.033Z"
+    "lastVerified": "2026-12-25T11:41:25.597Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1319,9 +1319,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-25T03:04:22.989Z",
+    "lastChecked": "2026-12-25T11:41:20.683Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-25T03:04:22.989Z"
+    "lastVerified": "2026-12-25T11:41:20.683Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2839,9 +2839,9 @@
   "vearch-vearch": {
     "name": "vearch",
     "officialUrl": "https://github.com/vearch/vearch",
-    "lastChecked": "2026-12-24T02:07:31.448Z",
+    "lastChecked": "2026-12-25T11:41:23.111Z",
     "revisionIdentifier": "bae78b18",
-    "lastVerified": "2026-12-24T02:07:31.448Z"
+    "lastVerified": "2026-12-25T11:41:23.111Z"
   },
   "orf-gping": {
     "name": "gping",
@@ -3478,9 +3478,9 @@
   "liftbridge-io-liftbridge": {
     "name": "liftbridge",
     "officialUrl": "https://github.com/liftbridge-io/liftbridge",
-    "lastChecked": "2026-12-24T04:45:43.204Z",
+    "lastChecked": "2026-12-25T11:41:18.136Z",
     "revisionIdentifier": "f11b4395",
-    "lastVerified": "2026-12-24T04:45:43.204Z"
+    "lastVerified": "2026-12-25T11:41:18.136Z"
   },
   "dingodb-dingo": {
     "name": "dingo",
@@ -8962,6 +8962,37 @@
     "learningId": "learn-github-gitliveapp-firebase-kotlin-sdk",
     "contentHash": "a349838f977c1122b67227e7b0ff08e5db18bf076a8076369b2c2b389bff6e12",
     "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "1password-typeshare": {
+    "name": "typeshare",
+    "officialUrl": "https://github.com/1Password/typeshare",
+    "lastChecked": "2026-12-25T11:41:10.633Z",
+    "revisionIdentifier": "7d3189c9",
+    "lastVerified": "2026-12-25T11:41:10.633Z"
+  },
+  "bourd-dev-seo-skills": {
+    "name": "seo-skills",
+    "officialUrl": "https://github.com/bourd-dev/seo-skills",
+    "lastChecked": "2026-12-25T11:41:13.083Z",
+    "revisionIdentifier": "4b0005f6e6",
+    "lastVerified": "2026-12-25T11:41:13.083Z"
+  },
+  "mohamedrejeb-calf": {
+    "name": "MohamedRejeb/Calf",
+    "officialUrl": "https://github.com/MohamedRejeb/Calf",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-25T11:41:19.750Z",
+    "lastVerified": "2026-12-25T11:41:19.750Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mohamedrejeb-calf",
+    "contentHash": "19ee29d9c7c6ccef35081ece35963d98af04cd2f53ac6014d8ef76c2ba6676e6",
+    "promotedRulesCount": 2,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",

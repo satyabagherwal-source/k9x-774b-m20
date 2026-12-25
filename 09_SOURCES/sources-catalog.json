@@ -8133,10 +8133,10 @@
     "repository": "MohamedRejeb/Calf",
     "platform": "github",
     "sourceUrl": "https://github.com/MohamedRejeb/Calf",
-    "sourceVersion": "549cf072",
+    "sourceVersion": "12f1f084",
     "license": "Apache-2.0",
-    "contentHash": "1f20d8d122fa4ef557492d0c67869bc749a78810daed942c7260dcfb0ab481b8",
-    "lastHarvestedAt": "2026-12-18T03:37:27.442Z",
+    "contentHash": "19ee29d9c7c6ccef35081ece35963d98af04cd2f53ac6014d8ef76c2ba6676e6",
+    "lastHarvestedAt": "2026-12-25T11:44:16.820Z",
     "learningId": "learn-github-mohamedrejeb-calf"
   },
   "gitliveapp-firebase-kotlin-sdk": {

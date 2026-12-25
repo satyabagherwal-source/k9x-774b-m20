@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-DZYC",
-    "timestamp": "2026-12-23T11:15:42.276Z",
-    "repository": "open-policy-agent/opa",
-    "learningId": "learn-github-open-policy-agent-opa",
-    "contentHash": "3ecd83cea20d8e53a4622be9d92633aabd5f7d4807e6f0c504e64b0efaf7ed87",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-E4BE",
     "timestamp": "2026-12-23T11:15:47.930Z",
     "repository": "topoteretes/cognee",
@@ -7492,6 +7477,21 @@
     "contentHash": "c52dae93ee67c7faddd5bd4936a6258accb36c15a60d7f1314a16adb1b781011",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-AG8E",
+    "timestamp": "2026-12-25T11:44:16.814Z",
+    "repository": "MohamedRejeb/Calf",
+    "learningId": "learn-github-mohamedrejeb-calf",
+    "contentHash": "19ee29d9c7c6ccef35081ece35963d98af04cd2f53ac6014d8ef76c2ba6676e6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

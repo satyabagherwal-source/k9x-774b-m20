@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-25T11:17:21.443Z",
+  "updated_at": "2026-12-25T11:44:51.920Z",
   "statistics": {
-    "total_nodes": 1225,
-    "total_edges": 429,
+    "total_nodes": 1226,
+    "total_edges": 430,
     "domain_distribution": {
       "D": 581,
       "M": 1,
@@ -17,12 +17,12 @@
       "F": 74,
       "B": 18,
       "E": 3,
-      "I": 26,
+      "I": 27,
       "C": 1,
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 414,
+      "CONSTRAINED_BY_ARCHITECTURE": 415,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 5
     }
@@ -27307,6 +27307,29 @@
       ],
       "created_at": "2026-12-25T11:17:21.442Z",
       "updated_at": "2026-12-25T11:17:21.442Z"
+    },
+    "DOM-I-067E2BC6": {
+      "id": "DOM-I-067E2BC6",
+      "domain": "I",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "iOS 26 Liquid Glass Scroll-Edge Content Blur Over-Painting (BUG-CALF-01)",
+      "summary": "iOS 26's Liquid Glass scroll-edge effect blurs what is inside the content scroll view and lays over the blur whatever it finds *behind* the  -> Mirroring native UI state requires respecting the native compositor's visual tree ownership model. If a platform filter inspects view hierar",
+      "confidence": 0.94,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://mohamedrejeb-calf/mohamedrejeb-calf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T11:44:21.563Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mohamedrejeb-calf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "I",
+        "Content & Information Intelligence",
+        "F"
+      ],
+      "created_at": "2026-12-25T11:44:51.920Z",
+      "updated_at": "2026-12-25T11:44:51.920Z"
     }
   },
   "edges": [
@@ -31599,6 +31622,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-74A027B7 [D] with Domain M",
       "created_at": "2026-12-25T11:17:21.442Z"
+    },
+    {
+      "id": "EDGE-AB6A3C2BEDC8",
+      "sourceId": "DOM-I-067E2BC6",
+      "targetId": "NODE-F-domain-bridge-f",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-I-067E2BC6 [I] with Domain F",
+      "created_at": "2026-12-25T11:44:51.920Z"
     }
   ]
 }

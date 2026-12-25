@@ -21824,3 +21824,5 @@
 | `CYCLE-20261225-ARC0` | `2026-12-25T11:16:31.584Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`edc7d506...`) |
 | `CYCLE-20261225-AV24` | `2026-12-25T11:16:36.412Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15918` | Yes (`c52dae93...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T11:17:21.450Z` | `hf-neuphonic-neutts-mini-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-74A027B7` [Domain D] | Yes (`566a43f2...`) |
+| `CYCLE-20261225-AG8E` | `2026-12-25T11:44:16.814Z` | `MohamedRejeb/Calf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15919, Rule 15920` | Yes (`19ee29d9...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T11:44:51.926Z` | `mohamedrejeb-calf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-067E2BC6` [Domain I] | Yes (`a1b15f13...`) |

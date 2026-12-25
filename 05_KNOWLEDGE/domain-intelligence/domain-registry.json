@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T11:17:29.631Z",
-  "total_records": 4782,
+  "last_updated": "2026-12-25T11:44:59.685Z",
+  "total_records": 4785,
   "domains": {
     "A": {
       "total": 61,
@@ -3954,7 +3954,7 @@
       ]
     },
     "I": {
-      "total": 283,
+      "total": 286,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4238,7 +4238,10 @@
         "DOM-I-3FCB3500",
         "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-core-invariants",
         "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants",
-        "DOM-I-005EF1FB"
+        "DOM-I-005EF1FB",
+        "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-core-invariants",
+        "DOM-I-067E2BC6",
+        "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-learnings-core-invariants"
       ]
     },
     "J": {
@@ -25953,8 +25956,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "629fa72f7fd847e4273a49a8f30a0c6388a4229a9d73aee679057559d8b1bf8f",
-      "created_at": "2026-12-25T09:37:00.412Z"
+      "content_hash": "48ddb2659cda28a528af1466edf8691075c2272879bd9dfbf202bcc620275857",
+      "created_at": "2026-12-25T11:44:57.040Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -81189,8 +81192,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "d9b9713be6e70d3962394092f5f8b02a07a3f4479d29027b72424af76142181a",
-      "created_at": "2026-12-25T01:34:28.437Z"
+      "content_hash": "0cead52aa0890a507b55626ebf3a37bb87d511fdf800230f29d907b0b3f216e4",
+      "created_at": "2026-12-25T11:44:59.685Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -86964,6 +86967,66 @@
       "repository": "hf-neuphonic-neutts-mini-1-learnings",
       "content_hash": "e8b1fd08611d3d11c224ff68decf8d153dd3cf9c4766dcf130507f771ddfdba0",
       "created_at": "2026-12-25T11:17:22.365Z"
+    },
+    "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: MohamedRejeb/Calf Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mohamedrejeb-calf-content-information-intelligence-mohamedrejeb-calf-core-invari.md",
+      "repository": "MohamedRejeb/Calf",
+      "content_hash": "37896fc881f56aa37db2038d8d91d0ee807680321376e9c77ea3cdf9b60c606f",
+      "created_at": "2026-12-25T11:44:17.953Z"
+    },
+    "DOM-I-067E2BC6": {
+      "record_id": "DOM-I-067E2BC6",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "F",
+          "id": "design",
+          "name": "Design Intelligence"
+        }
+      ],
+      "title": "iOS 26 Liquid Glass Scroll-Edge Content Blur Over-Painting (BUG-CALF-01)",
+      "content": "Mirroring native UI state requires respecting the native compositor's visual tree ownership model. If a platform filter inspects view hierarchy ancestry to generate visual effects, proxy mirrors cannot remain detached sibling overlays; they must envelope the target view while neutralizing layout side effects.",
+      "content_hash": "a1b15f13b5c9c2c64c092d68d530bbb0907679a90e913f4cf3123c71d40cbc6e",
+      "summary": "iOS 26's Liquid Glass scroll-edge effect blurs what is inside the content scroll view and lays over the blur whatever it finds *behind* the  -> Mirroring native UI state requires respecting the native compositor's visual tree ownership model. If a platform filter inspects view hierar",
+      "provenance": {
+        "source_uri": "project://mohamedrejeb-calf/mohamedrejeb-calf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T11:44:21.563Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mohamedrejeb-calf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `d550afa3`, modified `EntryHostingController.kt`, `LargeTitleScrollMirror.kt`, and `LargeTitleScrollMirrorTest.kt`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "F"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.94,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T11:44:51.856Z"
+    },
+    "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: mohamedrejeb-calf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mohamedrejeb-calf-learnings-content-information-intelligence-mohamedrejeb-calf-l.md",
+      "repository": "mohamedrejeb-calf-learnings",
+      "content_hash": "43e495404d5e26f6ddf0ed00ec0e53990ca404b12284561bd28c539e5bab2db7",
+      "created_at": "2026-12-25T11:44:53.335Z"
     }
   }
 }

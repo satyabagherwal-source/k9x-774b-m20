@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T11:16:36.426Z",
-  "total_cycles_completed": 20479,
-  "total_learnings_persisted": 20479,
-  "total_rules_promoted": 17216,
+  "last_updated": "2026-12-25T11:44:16.827Z",
+  "total_cycles_completed": 20480,
+  "total_learnings_persisted": 20480,
+  "total_rules_promoted": 17218,
   "history": [
-    {
-      "timestamp": "2026-12-24T16:26:40.829Z",
-      "repository": "ydb-platform/ydb",
-      "learningId": "learn-github-ydb-platform-ydb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T16:26:41.804Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1396,13 @@
       "repository": "lioensky/VCPToolBox",
       "learningId": "learn-github-lioensky-vcptoolbox",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T11:44:16.827Z",
+      "repository": "MohamedRejeb/Calf",
+      "learningId": "learn-github-mohamedrejeb-calf",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

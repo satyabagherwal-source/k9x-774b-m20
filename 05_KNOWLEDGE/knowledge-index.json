@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T11:17:30.075Z",
+  "last_updated": "2026-12-25T11:45:00.022Z",
   "total_verified_learnings": 9411,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40910,
+  "total_items": 40918,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8df99c1303ae71059d86d8ce3b67e01782825abcf090c79bcdb57e97bcc9f66c",
+      "content_hash": "54f2d3e6781718c42dcccfb90b6f5fc3295f2454daeedd0c4ac49a66f5edf32e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T09:37:00.864Z"
+      "persisted_at": "2026-12-25T11:44:57.375Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "177c8c9a79bffba67bf8dd4177fce96b5f86ddc23810e0415f3003eebfd9196f",
+      "content_hash": "0c711b8e7c28479904279171d54020b23d7112d994d21f675f48b36e3d5a9e95",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T09:37:01.256Z"
+      "persisted_at": "2026-12-25T11:44:57.679Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -275349,9 +275349,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "629fa72f7fd847e4273a49a8f30a0c6388a4229a9d73aee679057559d8b1bf8f",
+      "content_hash": "48ddb2659cda28a528af1466edf8691075c2272879bd9dfbf202bcc620275857",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T09:37:00.412Z"
+      "persisted_at": "2026-12-25T11:44:57.040Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -507230,8 +507230,8 @@
       "slug": "mohamedrejeb-calf",
       "platform": "github",
       "source_url": "https://github.com/MohamedRejeb/Calf",
-      "source_version": "549cf072",
-      "content_hash": "1f20d8d122fa4ef557492d0c67869bc749a78810daed942c7260dcfb0ab481b8",
+      "source_version": "12f1f084",
+      "content_hash": "19ee29d9c7c6ccef35081ece35963d98af04cd2f53ac6014d8ef76c2ba6676e6",
       "dossier_path": "07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md",
       "promoted_rules": [
@@ -507244,6 +507244,16 @@
           "number": 14720,
           "title": "locals forwarded into another composition no longer write back",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15919,
+          "title": "Declarative Canvas Coordinate Space Re-Anchoring Post Native Transition",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15920,
+          "title": "Native Dynamic Blur Surface Inversion via Viewport Pinning",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -507251,7 +507261,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T03:37:27.062Z",
+      "verified_at": "2026-12-25T11:44:16.412Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -507305,10 +507315,10 @@
       "relative_path": "08_VERIFICATION/mohamedrejeb-calf-verification-protocol-empirical-defect-shield-for-mohamedrejeb.md",
       "title": "Verification Protocol: Empirical Defect Shield for MohamedRejeb/Calf",
       "repository": "MohamedRejeb/Calf",
-      "source_version": "549cf072",
-      "content_hash": "f28b6213301b80c29ed98bfa1ed64fc266a4b09e0d227988b87b7856eee35924",
+      "source_version": "12f1f084",
+      "content_hash": "69e37776ff6969974aa87590d33cd4e278b1e0c8f404f1b9248fb28416b166b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:37:28.560Z"
+      "persisted_at": "2026-12-25T11:44:18.553Z"
     },
     "candidate_directive-cover-reset-behavior-in-known-answer-tests": {
       "item_id": "candidate_directive-cover-reset-behavior-in-known-answer-tests",
@@ -507392,9 +507402,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mohamedrejeb-calf-learnings",
       "repository": "mohamedrejeb-calf-learnings",
       "source_version": "HEAD",
-      "content_hash": "161bee6a9f33fc655555cf3ed9a8fe23cf0cbe8c4294a903d26a322c52824891",
+      "content_hash": "238964aee57dc98c4d69e38e84c286ec08557595e264e9839f23d939b460c663",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:37:45.465Z"
+      "persisted_at": "2026-12-25T11:44:53.990Z"
     },
     "candidate_directive-skein-cover-reset-behavior-in-known-answer-tests": {
       "item_id": "candidate_directive-skein-cover-reset-behavior-in-known-answer-tests",
@@ -545954,13 +545964,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I86L-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BD0G-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "7dc62aded0f14c49b99bfd5632039dcb339a837c5373c174b860b73303dd240b",
+      "content_hash": "1b4dc8530f4ca7db1afe22bbd60ecc930dee050199da21f184b95ba3a71278db",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T01:34:28.077Z"
+      "persisted_at": "2026-12-25T11:44:59.296Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -545970,9 +545980,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9b9713be6e70d3962394092f5f8b02a07a3f4479d29027b72424af76142181a",
+      "content_hash": "0cead52aa0890a507b55626ebf3a37bb87d511fdf800230f29d907b0b3f216e4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T01:34:28.437Z"
+      "persisted_at": "2026-12-25T11:44:59.685Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -545982,9 +545992,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d1c11594597ba3fb5968ddb051a78a85186201dbc8e14ea41f276eeb3f98f74",
+      "content_hash": "1817f2b3f4e2fdc94a6a113da58a4bc75d2b2c23bf55ff8e78ca3d012e7138b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T01:34:28.751Z"
+      "persisted_at": "2026-12-25T11:45:00.022Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -572866,13 +572876,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QRJV-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BAZ3-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba5dee03b08283902e0db73ab87faf87005556def33e789e7bac2d714ea1714a",
+      "content_hash": "b13f6c748a1758c4855639ae7ffac7cfecb1f0cf37c45db3cdbd66ba1862585a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T09:36:59.901Z"
+      "persisted_at": "2026-12-25T11:44:56.656Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -576105,6 +576115,106 @@
       "content_hash": "51a4692388d7d5b17008b79295673c984b6bd0fb5529f49ad258c8875798c56f",
       "domain_letter": "K",
       "persisted_at": "2026-12-25T11:17:25.995Z"
+    },
+    "rule-15919": {
+      "learning_id": "rule-15919",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15919,
+      "title": "Declarative Canvas Coordinate Space Re-Anchoring Post Native Transition",
+      "source_url": "https://github.com/MohamedRejeb/Calf",
+      "source_version": "12f1f084",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T11:44:16.412Z"
+    },
+    "rule-15920": {
+      "learning_id": "rule-15920",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15920,
+      "title": "Native Dynamic Blur Surface Inversion via Viewport Pinning",
+      "source_url": "https://github.com/MohamedRejeb/Calf",
+      "source_version": "12f1f084",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T11:44:16.412Z"
+    },
+    "candidate_directive-declarative-canvas-coordinate-space-re-anchoring-post-native-transition": {
+      "item_id": "candidate_directive-declarative-canvas-coordinate-space-re-anchoring-post-native-transition",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B7T4-declarative-canvas-coordinate-space-re-anchoring-post-native-transition.md",
+      "title": "Declarative Canvas Coordinate Space Re-Anchoring Post Native Transition",
+      "repository": "mohamedrejeb-calf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "10810171565f4efdd80668c1596554def6e6ee722ac178e6148f9feda82261fc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T11:44:52.553Z"
+    },
+    "candidate_directive-native-dynamic-blur-surface-inversion-via-viewport-pinning": {
+      "item_id": "candidate_directive-native-dynamic-blur-surface-inversion-via-viewport-pinning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B7T4-native-dynamic-blur-surface-inversion-via-viewport-pinning.md",
+      "title": "Native Dynamic Blur Surface Inversion via Viewport Pinning",
+      "repository": "mohamedrejeb-calf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cea4561e3c1ade541a8ecd034358f2c11733a50667ad9e70009ef9fe755182c2",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-25T11:44:52.945Z"
+    },
+    "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mohamedrejeb-calf-content-information-intelligence-mohamedrejeb-calf-core-invari.md",
+      "title": "Content & Information Intelligence: MohamedRejeb/Calf Core Invariants",
+      "repository": "MohamedRejeb/Calf",
+      "source_version": "12f1f084",
+      "content_hash": "37896fc881f56aa37db2038d8d91d0ee807680321376e9c77ea3cdf9b60c606f",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T11:44:17.953Z"
+    },
+    "agent_contract-agent-contract-mohamedrejeb-calf-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-mohamedrejeb-calf-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/mohamedrejeb-calf-agent-contract-mohamedrejeb-calf-autonomous-specialist-persona.md",
+      "title": "Agent Contract: MohamedRejeb/Calf Autonomous Specialist Persona",
+      "repository": "MohamedRejeb/Calf",
+      "source_version": "12f1f084",
+      "content_hash": "a4dcc9db803b132baecd1d2e0482a3dd91dd90eed8fea532431997a53ec29d33",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T11:44:18.263Z"
+    },
+    "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mohamedrejeb-calf-learnings-content-information-intelligence-mohamedrejeb-calf-l.md",
+      "title": "Content & Information Intelligence: mohamedrejeb-calf-learnings Core Invariants",
+      "repository": "mohamedrejeb-calf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43e495404d5e26f6ddf0ed00ec0e53990ca404b12284561bd28c539e5bab2db7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T11:44:53.335Z"
+    },
+    "agent_contract-agent-contract-mohamedrejeb-calf-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-mohamedrejeb-calf-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/mohamedrejeb-calf-learnings-agent-contract-mohamedrejeb-calf-learnings-autonomou.md",
+      "title": "Agent Contract: mohamedrejeb-calf-learnings Autonomous Specialist Persona",
+      "repository": "mohamedrejeb-calf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd0870aa092ae938582a57a9d67970f25809a7ef5aa6e4320bef195b034a0832",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T11:44:53.682Z"
     }
   },
   "ai-builder-brain": {

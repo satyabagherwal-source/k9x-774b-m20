@@ -1268733,3 +1268733,261 @@ function buildFinalReport(report, previousReport, fallback) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `63672986` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15919. Declarative Canvas Coordinate Space Re-Anchoring Post Native Transition (Harvested from MohamedRejeb/Calf)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Declarative Canvas Coordinate Space Re-Anchoring Post Native Transition",
+  "source": "MohamedRejeb/Calf",
+  "source_url": "https://github.com/MohamedRejeb/Calf",
+  "source_version": "12f1f084",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T11:44:14.936Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mohamedrejeb-calf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MohamedRejeb/Calf](https://github.com/MohamedRejeb/Calf) (Revision: `12f1f084`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When hosting a declarative canvas-driven UI framework (e.g., Compose Multiplatform, Flutter) inside a native imperative container (e.g., `UIViewController`, `Activity`), any gesture-driven or animated transition that displaces the host viewport MUST explicitly invalidate and force a recalculation of the declarative framework's accessibility and hit-test semantic bounds upon transition completion (`viewDidAppear` / `onWindowFocusChanged`).
+
+**WHY**:
+Declarative frameworks compute accessibility hit-boxes (`AccessibilityNodeInfo`, `UIAccessibilityElement`) using absolute window-space coordinates cached during the draw/layout pass. When a native gesture (such as an iOS interactive back-swipe or Android predictive back gesture) moves the native container, the underlying framework's layout engine does not observe internal layout mutations because its local bounds are unchanged. If the interactive gesture settles, the cached accessibility bounding boxes remain offset by the gesture translation distance, causing screen readers (VoiceOver, TalkBack) and automated accessibility test runners to query dead coordinates.
+
+**WHEN TO APPLY**:
+Apply in any multiplatform bridging architecture where a declarative rendering engine (Compose, Skia, Flutter) is contained within a native navigation controller (`UINavigationController`, `FragmentTransaction`, `UIPageViewController`) and supports interactive pop/swipe transitions.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// EntryHostingController.kt
+internal class EntryHostingController(
+    private val entryState: State<NavEntry>,
+) : UIViewController(nibName = null, bundle = null) {
+
+    // Mutation counter observed by Compose semantics pass
+    private val appearances = mutableIntStateOf(0)
+
+    override fun viewDidLoad() {
+        super.viewDidLoad()
+        val composeController = ComposeUIViewController {
+            // Re-evaluates accessibility bounds whenever appearances changes
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .semantics { 
+                        // Reading state registers a dependency in the semantics configuration pass
+                        set(SemanticsPropertyKey("AppearanceEpoch"), appearances.intValue)
+                    }
+            ) {
+                entryState.value.Content()
+            }
+        }
+        addChildViewController(composeController)
+        view.addSubview(composeController.view)
+        composeController.didMoveToParentViewController(this)
+    }
+
+    override fun viewDidAppear(animated: Boolean) {
+        super.viewDidAppear(animated)
+        // FORCE SEMANTICS RE-EVALUATION:
+        // Window-relative coordinates settled. Incrementing the state forces Compose
+        // to re-read the semantics node and broadcast updated accessibility frames to UIKit.
+        appearances.intValue++
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// ANTI-PATTERN: Blindly hosting declarative content without notifying 
+// accessibility subsystems of native transform settlement
+override fun viewDidAppear(animated: Boolean) {
+    super.viewDidAppear(animated)
+    // CRITICAL BUG: Compose receives no signal that its native viewport shifted 
+    // from an interactive translation back to (0,0). VoiceOver frames are stuck off-screen.
+}
+```
+
+**VERIFICATION METHOD**:
+```kotlin
+@Test
+fun verifyAccessibilityBoundsRecalculatedAfterTransition() {
+    val controller = EntryHostingController(testEntry)
+    controller.simulateInteractiveSwipe(progress = 0.5f)
+    controller.simulateSwipeSettlement(completed = false) // user cancels swipe back
+    
+    // Assert semantics pass was triggered via state observer
+    assertEquals(1, controller.appearances.intValue)
+    
+    // Convert Compose semantics bounds to window frame and assert equivalence
+    val composeFrame = controller.getTopSemanticsBoundsInWindow()
+    val nativeFrame = controller.view.convertRect(controller.view.bounds, toView = null)
+    assertEquals(nativeFrame, composeFrame)
+}
+```
+
+---
+
+
+---
+
+## 15920. Native Dynamic Blur Surface Inversion via Viewport Pinning (Harvested from MohamedRejeb/Calf)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Native Dynamic Blur Surface Inversion via Viewport Pinning",
+  "source": "MohamedRejeb/Calf",
+  "source_url": "https://github.com/MohamedRejeb/Calf",
+  "source_version": "12f1f084",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T11:44:15.894Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mohamedrejeb-calf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [MohamedRejeb/Calf](https://github.com/MohamedRejeb/Calf) (Revision: `12f1f084`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an imperative container platform provides optical blur effects (e.g., iOS scroll-edge effects, Windows Acrylic) that sample specifically from visual layers positioned *behind* an active scrolling viewport, an embedded foreign rendering engine MUST NOT sit as a background sibling to the scroll coordinator. The foreign rendering view MUST be reparented *inside* the native scroll hierarchy at index 0, and its internal frame coordinates MUST be locked to the scrolling container's dynamic bounds via inverse translation during every layout and offset mutation pass.
+
+**WHY**:
+Modern platform scroll-edge effects (e.g., iOS 26 Liquid Glass navigation bars) blur the elements directly within the scroll container and blend the blurred texture with what is structurally behind the scroll view's content. If the foreign rendering engine (Compose view) is stacked as a sibling underneath the dummy scroll view, the native blur mechanism detects no content inside the scroll hierarchy, samples the sibling, and re-renders the underlying content over its own blur, eliminating readability and causing rendering artifacts. Reparenting the foreign view inside the scroll view allows the native compositor to blur it; locking its frame to `bounds` via `setFrame(bounds)` prevents the content from actually moving twice.
+
+**WHEN TO APPLY**:
+Hybrid UI architectures on desktop or mobile (iOS, macOS, Windows) where native UI controls (toolbars, navigation bars, glass headers) sample visual content from an underlying scroll view hierarchy to compute real-time vibrancy or blur.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// MirrorScrollView.kt
+private class MirrorScrollView(
+    private val onSafeAreaInsetsChange: () -> Unit,
+) : UIScrollView(frame = CGRectZero.readValue()) {
+    
+    private var heldContent: UIView? = null
+
+    fun hold(content: UIView) {
+        if (heldContent === content) return
+        heldContent = content
+        
+        // Allow gestures to pass through to the held declarative canvas
+        userInteractionEnabled = true
+        scrollEnabled = false
+        scrollsToTop = false
+        
+        // Insert as root content child so platform blur filters can sample it
+        insertSubview(content, atIndex = 0)
+        keepContentInPlace()
+    }
+
+    /**
+     * Invariant: `bounds.origin` changes whenever contentOffset shifts.
+     * By setting `frame = bounds`, the content's origin in the coordinate system of 
+     * this scroll view shifts exactly by `(contentOffset.x, contentOffset.y)`, 
+     * cancelling visual displacement and keeping it perfectly static on screen.
+     */
+    fun keepContentInPlace() {
+        heldContent?.setFrame(bounds)
+    }
+
+    override fun layoutSubviews() {
+        super.layoutSubviews()
+        keepContentInPlace()
+    }
+
+    override fun safeAreaInsetsDidChange() {
+        super.safeAreaInsetsDidChange()
+        onSafeAreaInsetsChange()
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// ANTI-PATTERN: Placing foreign content behind the scroll mirror
+fun setupFaultyHierarchy(host: UIViewController, composeView: UIView, mirror: UIScrollView) {
+    host.view.addSubview(composeView) // Sibling 0 (Below)
+    host.view.addSubview(mirror)      // Sibling 1 (Above)
+    // CRITICAL FAILURE: The platform blur engine samples behind the mirror,
+    // finds composeView, and projects an un-obscured copy over the blur surface.
+}
+```
+
+**VERIFICATION METHOD**:
+```kotlin
+@Test
+fun verifyHeldContentScreenFrameRemainsStationaryDuringScroll() {
+    val mirror = MirrorScrollView {}
+    val contentView = UIView(frame = CGRectMake(0.0, 0.0, 390.0, 844.0))
+    mirror.hold(contentView)
+    
+    val initialScreenFrame = contentView.convertRect(contentView.bounds, toView = null)
+    
+    // Simulate scroll offset change driven by Compose
+    mirror.setContentOffset(CGPointMake(0.0, 150.0), animated = false)
+    mirror.keepContentInPlace()
+    
+    val postScrollScreenFrame = contentView.convertRect(contentView.bounds, toView = null)
+    assertEquals(initialScreenFrame, postScrollScreenFrame, "Content must not move on screen")
+}
+```
+
+---
