@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-24T23:55:24.387Z",
+  "last_updated": "2026-12-25T00:08:01.739Z",
   "total_records": 4754,
   "domains": {
     "A": {
@@ -11418,8 +11418,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "a419aa96f5e7c76a10404d219ad3bd5fc738abf766038a986f7b642463495d76",
-      "created_at": "2026-12-22T00:27:09.114Z"
+      "content_hash": "bb21405af3a7a113f189cf029091d27d66d27c6007af29a98666dc5d54a5ddf0",
+      "created_at": "2026-12-25T00:07:53.299Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -11478,8 +11478,8 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-learnings-technical-construction-intelligence-mintple.md",
       "repository": "mintplex-labs-anything-llm-learnings",
-      "content_hash": "0a68a498b9a13cb2b10f7ed29cc9dfc9cd50b2f14310d25288d13c7a80ed06bf",
-      "created_at": "2026-12-22T00:27:25.733Z"
+      "content_hash": "0be35fc83e54e168c947b19a6c9e548516f958ed96d19c8bd29f94a4c5ded17b",
+      "created_at": "2026-12-25T00:08:01.739Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant",
@@ -20597,8 +20597,8 @@
       "title": "Research & Knowledge Intelligence: Phocinae/Phocinae-Largha-150M-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-research-knowledge-intelligence-phocinae-pho.md",
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
-      "content_hash": "e7a86e718f5020e8d63de3ab3fa0edaf6368f342dee10522e15fb8bd91959a95",
-      "created_at": "2026-12-20T01:22:33.443Z"
+      "content_hash": "a56a6d70f58d71f2fb1ce27feebe6564ff18da0c01662b1cbb3b3f28d06c711c",
+      "created_at": "2026-12-25T00:07:37.697Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants",
@@ -20684,8 +20684,8 @@
       "title": "Research & Knowledge Intelligence: hf-phocinae-phocinae-largha-150m-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-phocinae-phocinae-largha-150m-v1-learnings",
-      "content_hash": "ba7d4b4c4a37a9c86451ab03a4b37396ccda743a32b733970fdd4a2da622af38",
-      "created_at": "2026-12-20T01:22:53.341Z"
+      "content_hash": "ba3596b64df71cadaba41f9a76e748ce6e6c00b0d55785ab82ddc89e7106bd09",
+      "created_at": "2026-12-25T00:07:57.314Z"
     },
     "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants",
@@ -22307,8 +22307,8 @@
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "repository": "microsoft/react-native-windows",
-      "content_hash": "4cb54eef39f58b84178f923905cfce78bb48fd0975339ede46610a92558a7a6b",
-      "created_at": "2026-12-21T03:50:13.280Z"
+      "content_hash": "e41711f1266b759a1b8bffda04219e1aefa9e1d9d238cf353ecfedcabf40aac4",
+      "created_at": "2026-12-25T00:07:45.599Z"
     },
     "DOM-D-31A60A1E": {
       "record_id": "DOM-D-31A60A1E",
@@ -22409,8 +22409,8 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-learnings-technical-construction-intelligence-mic.md",
       "repository": "microsoft-react-native-windows-learnings",
-      "content_hash": "9943408b61dae75357c8b8d8df151646d2ca4765fe2739a1cbb6b896b4fa148c",
-      "created_at": "2026-12-21T03:50:26.749Z"
+      "content_hash": "2a9cb2db55ad5b8fc5094f88991c14a777ea7eb78c96b6867df3d1299fcb3ecc",
+      "created_at": "2026-12-25T00:07:59.410Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants",

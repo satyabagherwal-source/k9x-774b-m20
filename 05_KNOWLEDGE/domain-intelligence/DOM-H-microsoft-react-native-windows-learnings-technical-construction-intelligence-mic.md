@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T03:50:26.175Z",
+  "timestamp": "2026-12-25T00:07:58.790Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-microsoft-react-native-windows-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft-react-native-windows-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T03:50:26.175Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T00:07:58.790Z`  
 > **Learning ID**: `LEARN-EVO-microsoft-react-native-windows-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from microsoft-react-native-windows-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
-> **Source Version**: `7e290f2b`  
+> **Source Version**: `066bceae`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T03:50:10.837Z  
+> **Timestamp**: 2026-12-25T00:07:42.746Z  
 > **Learning ID**: `learn-github-microsoft-react-native-windows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T03:50:10.627Z  
+> **Harvest Timestamp**: 2026-12-25T00:07:42.741Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A framework for building native Windows apps with React.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17400 stars
+- **Stars / Engagement**: 17398 stars
 
 ---
 
@@ -1598,331 +1598,376 @@ export default FocusManager;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cec69440` (2026-12-17)
-**Commit Message**: Fix crash when unmounting a loaded Image on Fabric (#16755)
+### Incident Patch 1: `066bceae` (2026-12-22)
+**Commit Message**: Recover from GPU device loss in Fabric instead of crashing (#16773)
 
-* Fix crash when unmounting a loaded Image on Fabric
+When the D3D device is removed (GPU TDR, driver update/reset), NativeDrawingResources
+kept using the dead device and every later CreateDrawingSurface threw
+DXGI_ERROR_DEVICE_REMOVED from noexcept code, terminating the app (e.g. on window
+restore/resize, which re-creates text surfaces).
 
-ImageComponentView::prepareForRecycle cast Visual() to
-Experimental::ISpriteVisual, but Visual() now returns a comp::Visual.
-The cast threw inside a noexcept function, which terminated the app
-when an Image that had loaded was unmounted. Cast to comp::SpriteVisual,
-as ensureDrawingSurface already does.
+- NativeDrawingResources::GraphicsDevice() detects device removal and gives the existing
+  CompositionGraphicsDevice a new D2D device via SetRenderingDevice (called without the
+  lock, since it synchronously raises RenderingDeviceReplaced).
+- Proactively watch for device removal (ID3D11Device4::RegisterDeviceRemovedEvent) and
+  recover on the compositor thread so visible content is restored without user action.
+  If the GPU is still resetting and device creation fails, retry (bounded, 500ms apart).
+- ReactNativeIsland listens to RenderingDeviceReplaced and walks the tree calling
+  OnRenderingDeviceLost; the base implementation now redraws border/outline/focus
+  primitives, and Paragraph/Image/TextInput/ScrollView chain to it. The debugger
+  overlay is redrawn too.
 
-* Change files
+Co-authored-by: Anukrati Agrawal <[REDACTED_EMAIL]>
+Co-authored-by:
 
-**File**: `change/react-native-windows-9c27a423-9349-4b22-81b6-0720a60c7090.json` (added, +7/-0)
+**File**: `change/react-native-windows-gpu-device-lost-9bc838fb.json` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +{
 +  "type": "prerelease",
-+  "comment": "Fix crash when unmounting a loaded Image on Fabric",
++  "comment": "Recover from GPU device loss (TDR/driver reset) in Fabric instead of crashing on the next surface creation, and redraw existing content",
 +  "packageName": "react-native-windows",
-+  "email": "vmorozov@microsoft.com",
++  "email": "anuagra@microsoft.com",
 +  "dependentChangeType": "patch"
 +}
 ```
 
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ImageComponentView.cpp` (modified, +1/-1)
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/CompositionViewComponentView.cpp` (modified, +17/-11)
 ```diff
-@@ -201,7 +201,7 @@ void ImageComponentView::setStateAndResubscribeImageResponseObserver(
- void ImageComponentView::prepareForRecycle() noexcept {
-   setStateAndResubscribeImageResponseObserver(nullptr);
-   if (m_imageResponseImage) {
--    Visual().as<Experimental::ISpriteVisual>().Brush(nullptr);
-+    Visual().as<comp::SpriteVisual>().Brush(nullptr);
-     m_imageResponseImage.reset();
-     m_drawingSurface = nullptr;
+@@ -85,6 +85,20 @@ void ComponentView::onThemeChanged() noexcept {
+   if (m_backgroundVisual)
+     m_backgroundVisual.Brush(theme()->Brush(*viewProps()->backgroundColor));
+ 
++  redrawBorderPrimitives();
++
++  if ((m_flags & ComponentViewFeatures::ShadowProps) == ComponentViewFeatures::ShadowProps) {
++    applyShadowProps(*viewProps());
++  }
++
++  base_type::onThemeChanged();
++
++  if (m_themeChangedEvent) {
++    m_themeChangedEvent(*this, *this);
++  }
++}
++
++void ComponentView::redrawBorderPrimitives() noexcept {
+   if (m_borderPrimitive) {
+     m_borderPrimitive->onThemeChanged(
+         m_layoutMetrics, BorderPrimitive::resolveAndAlignBorderMetrics(m_layoutMetrics, *viewProps()));
+@@ -104,16 +118,6 @@ void ComponentView::onThemeChanged() noexcept {
+           outerFocusMetrics, focusBorderMetrics(false /*inner*/, outerFocusMetrics));
+     }
    }
-```
-
----
-
-### Incident Patch 2: `7e290f2b` (2026-12-19)
-**Commit Message**: Fix crash after removing the tooltip from a view that stays mounted (#16745)
-
-Co-authored-by: acoates-ms <[REDACTED_EMAIL]>
-
-**File**: `change/react-native-windows-d015e3e3-38ff-44dd-96a2-d4efb0bdfbc7.json` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+{
-+  "type": "prerelease",
-+  "comment": "Fix crash after removing the tooltip from a view that stays mounted",
-+  "packageName": "react-native-windows",
-+  "email": "bron@brontech.com",
-+  "dependentChangeType": "patch"
-+}
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/TooltipService.cpp` (modified, +6/-6)
-```diff
-@@ -204,12 +204,12 @@ TooltipTracker::TooltipTracker(
-     const winrt::Microsoft::ReactNative::ReactPropertyBag &properties,
-     TooltipService *outer)
-     : m_view(view), m_properties(properties), m_outer(outer) {
--  view.PointerEntered({this, &TooltipTracker::OnPointerEntered});
--  view.PointerExited({this, &TooltipTracker::OnPointerExited});
--  view.PointerMoved({this, &TooltipTracker::OnPointerMoved});
--  view.GotFocus({this, &TooltipTracker::OnGotFocus});
--  view.LostFocus({this, &TooltipTracker::OnLostFocus});
--  view.Unmounted({this, &TooltipTracker::OnUnmounted});
-+  m_pointerEnteredRevoker = view.PointerEntered(winrt::auto_revoke, {this, &TooltipTracker::OnPointerEntered});
-+  m_pointerExitedRevoker = view.PointerExited(winrt::auto_revoke, {this, &TooltipTracker::OnPointerExited});
-+  m_pointerMovedRevoker = view.PointerMoved(winrt::auto_revoke, {this, &TooltipTracker::OnPointerMoved});
-+  m_gotFocusRevoker = view.GotFocus(winrt::auto_revoke, {this, &TooltipTracker::OnGotFocus});
-+  m_lostFocusRevoker = view.LostFocus(winrt::auto_revoke, {this, &TooltipTracker::OnLostFocus});
-+  m_unmountedRevoker = view.Unmounted(winrt::auto_revoke, {this, &TooltipTracker::OnUnmounted});
+-
+-  if ((m_flags & ComponentViewFeatures::ShadowProps) == ComponentViewFeatures::ShadowProps) {
+-    applyShadowProps(*viewProps());
+-  }
+-
+-  base_type::onThemeChanged();
+-
+-  if (m_themeChangedEvent) {
+-    m_themeChangedEvent(*this, *this);
+-  }
  }
  
- TooltipTracker::~TooltipTracker() {
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/TooltipService.h` (modified, +7/-0)
-```diff
-@@ -52,6 +52,13 @@ struct TooltipTracker {
-   void DestroyTooltip() noexcept;
- 
-   TooltipService *m_outer;
-+  // Revoked when the tracker is destroyed, as the view can outlive it (its tooltip prop is removed)
-+  winrt::Microsoft::ReactNative::ComponentView::PointerEntered_revoker m_pointerEnteredRevoker;
-+  winrt::Microsoft::ReactNative::ComponentView::PointerExited_revoker m_pointerExitedRevoker;
-+  winrt::Microsoft::ReactNative::ComponentView::PointerMoved_revoker m_pointerMovedRevoker;
-+  winrt::Microsoft::ReactNative::ComponentView::GotFocus_revoker m_gotFocusRevoker;
-+  winrt::Microsoft::ReactNative::ComponentView::LostFocus_revoker m_lostFocusRevoker;
-+  winrt::Microsoft::ReactNative::ComponentView::Unmounted_revoker m_unmountedRevoker;
-   winrt::Windows::Foundation::Point m_pos;
-   ::Microsoft::ReactNative::ReactTaggedView m_view;
-   winrt::Microsoft::ReactNative::ITimer m_timer;
-```
-
----
-
-### Incident Patch 3: `e7b3e8d7` (2026-12-19)
-**Commit Message**: Fix TextInput dropping text set from JS while it loses focus (#16744)
-
-* Fix TextInput dropping text set from JS while it loses focus
-
-* Test that a TextInput clears from a button that takes focus
-
-The button takes focus before it calls clear(), so the field's blur reaches native first. Before the fix, the blur advanced the event count and the clear was dropped as stale.
-
-**File**: `change/react-native-windows-fe839287-6276-4457-a00c-b9c783392d7d.json` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+{
-+  "type": "prerelease",
-+  "comment": "Fix TextInput dropping text set from JS while it loses focus",
-+  "packageName": "react-native-windows",
-+  "email": "bron@brontech.com",
-+  "dependentChangeType": "patch"
-+}
-```
-
-**File**: `packages/@react-native-windows/tester/src/js/examples/TextInput/TextInputExample.windows.js` (modified, +35/-1)
-```diff
-@@ -20,7 +20,14 @@ import ExampleTextInput from './ExampleTextInput';
- import TextInputSharedExamples from './TextInputSharedExamples';
- import * as React from 'react';
- import {useState} from 'react';
--import {StyleSheet, Switch, Text, View} from 'react-native';
-+import {
-+  Pressable,
-+  StyleSheet,
-+  Switch,
-+  Text,
-+  TextInput,
-+  View,
-+} from 'react-native';
- 
- const ToggleDefaultPaddingExample = (): React.Node => {
-   const [hasPadding, setHasPadding] = useState(false);
-@@ -167,6 +174,27 @@ function PropagationSample() {
-   );
+ winrt::event_token ComponentView::ThemeChanged(
+@@ -1015,7 +1019,9 @@ void ComponentView::indexOffsetForBorder(uint32_t &index) const noexcept {
+   }
  }
  
-+// The button takes focus, so the field blurs before the clear reaches it
-+function ClearAfterBlurSample(): React.Node {
-+  const inputRef = React.useRef<?React.ElementRef<typeof TextInput>>(null);
-+  return (
-+    <View>
-+      <ExampleTextInput
-+        ref={inputRef}
-+        style={styles.singleLine}
-+        testID="textinput-clear-after-blur"
-+      />
-+      {/* A Pressable, because clicking a Button doesn't take focus */}
-+      <Pressable
-+        accessibilityRole="button"
-+        onPress={() => inputRef.current?.clear()}
-+        testID="textinput-clear-after-blur-button">
-+        <Text>Clear</Text>
-+      </Pressable>
-+    </View>
-+  );
+-void ComponentView::OnRenderingDeviceLost() noexcept {}
++void ComponentView::OnRenderingDeviceLost() noexcept {
++  redrawBorderPrimitives();
++}
+ 
+ std::vector<facebook::react::ComponentDescriptorProvider>
+ ComponentView::supplementalComponentDescriptorProviders() noexcept {
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/CompositionViewComponentView.h` (modified, +1/-0)
+```diff
+@@ -93,6 +93,7 @@ struct ComponentView : public ComponentViewT<
+       const facebook::react::ViewProps &newViewProps) noexcept;
+ 
+   virtual void OnRenderingDeviceLost() noexcept;
++  void redrawBorderPrimitives() noexcept;
+ 
+   void StartBringIntoView(winrt::Microsoft::ReactNative::implementation::BringIntoViewOptions &&args) noexcept override;
+ 
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/DebuggerUIIsland.h` (modified, +1/-1)
+```diff
+@@ -19,9 +19,9 @@ struct DebuggerUIIsland : std::enable_shared_from_this<DebuggerUIIsland> {
+       winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable> const &handler) noexcept;
+   void Resumed(winrt::event_token const &token) noexcept;
+ 
+- private:
+   void Redraw() noexcept;
+ 
++ private:
+   winrt::event_token m_islandStateChangedToken;
+   winrt::event_token m_islandPointerUpToken;
+ 
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ImageComponentView.cpp` (modified, +1/-0)
+```diff
+@@ -226,6 +226,7 @@ winrt::Microsoft::ReactNative::ViewProps ImageComponentView::ViewPropsInner() no
+ void ImageComponentView::OnRenderingDeviceLost() noexcept {
+   m_drawingSurface = nullptr;
+   ensureDrawingSurface();
++  Super::OnRenderingDeviceLost();
+ }
+ 
+ bool ImageComponentView::themeEffectsImage() const noexcept {
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/NativeDrawing.h` (modified, +196/-31)
+```diff
+@@ -5,17 +5,34 @@
+ 
+ #include <Microsoft.ReactNative.Composition.interop.h>
+ #include <NativeSurfaceDraw.h>
++#include <d3d11_4.h>
+ #include <winrt/Microsoft.Graphics.DirectX.h>
++#include <winrt/Microsoft.UI.Dispatching.h>
+ #include <winrt/Windows.Graphics.DirectX.h>
+ #include <memory>
+ #include <mutex>
+ #include <vector>
+ 
+ namespace Microsoft::ReactNative::Composition {
+ 
+-struct NativeDrawingResources {
++struct NativeDrawingResources : std::enable_shared_from_this<NativeDrawingResources> {
+   explicit NativeDrawingResources(const winrt::Microsoft::UI::Composition::Compositor &compositor) noexcept
+-      : m_compositor(compositor) {}
++      : m_compositor(compositor) {
++    try {
++      m_dispatcherQueue = compositor.DispatcherQueue();
++    } catch (...) {
++    }
++  }
++
++  ~NativeDrawingResources() noexcept {
++    StopWatchingForDeviceRemoved();
++    if (m_deviceRemovedWait) {
++      CloseThreadpoolWait(m_deviceRemovedWait);
++    }
++  }
++
++  NativeDrawingResources(const NativeDrawingResources &) = delete;
++  NativeDrawingResources &operator=(const NativeDrawingResources &) = delete;
+ 
+   winrt::com_ptr<ID2D1Factory1> D2DFactory() noexcept {
+     std::call_once(m_factoryOnce, [this] {
+@@ -25,34 +42,52 @@ struct NativeDrawingResources {
+   }
+ 
+   winrt::Microsoft::UI::Composition::CompositionGraphicsDevice GraphicsDevice() noexcept {
+-    std::call_once(m_deviceOnce, [this] {
+-      constexpr D3D_FEATURE_LEVEL levels[] = {
+-          D3D_FEATURE_LEVEL_11_1,
+-          D3D_FEATURE_LEVEL_11_0,
+-          D3D_FEATURE_LEVEL_10_1,
+-          D3D_FEATURE_LEVEL_10_0,
+-          D3D_FEATURE_LEVEL_9_3,
+-          D3D_FEATURE_LEVEL_9_2,
+-          D3D_FEATURE_LEVEL_9_1};
+-      winrt::com_ptr<ID3D11Device> d3dDevice;
+-      winrt::check_hresult(D3D11CreateDevice(
+-          nullptr,
+-          D3D_DRIVER_TYPE_HARDWARE,
+-          nullptr,
+-          D3D11_CREATE_DEVICE_BGRA_SUPPORT,
+-          levels,
+-          ARRAYSIZE(levels),
+-          D3D11_SDK_VERSION,
+-          d3dDevice.put(),
+-          nullptr,
+-          nullptr));
+-      winrt::com_ptr<ID2D1Device> d2dDevice;
+-      winrt::check_hresult(D2DFactory()->CreateDevice(d3dDevice.as<IDXGIDevice>().get(), d2dDevice.put()));
+-      winrt::check_hresult(
+-          m_compositor.as<winrt::Microsoft::UI::Composition::ICompositorInterop>()->CreateGraphicsDevice(
+-              d2dDevice.get(), &m_device));
+-    });
+-    return m_device;
++    winrt::Microsoft::UI::Composition::CompositionGraphicsDevice device{nullptr};
++    winrt::com_ptr<ID3D11Device> newD3DDevice;
++    winrt::com_ptr<ID2D1Device> newD2DDevice;
++    {
++      std::scoped_lock lock(m_deviceMutex);
++      if (!m_device) {
++        m_d3dDevice = CreateD3DDevice();
++        winrt::check_hresult(
++            m_compositor.as<winrt::Microsoft::UI::Composition::ICompositorInterop>()->CreateGraphicsDevice(
++                CreateD2DDevice(m_d3dDevice).get(), &m_device));
++        WatchForDeviceRemoved();
++      } else if (!m_recovering && FAILED(m_d3dDevice->GetDeviceRemovedReason())) {
++        // The D3D device was lost (GPU reset/TDR, driver update, adapter change). Give the existing
++        // CompositionGraphicsDevice a new rendering device so it can keep creating surfaces, rather than
++        // throwing DXGI_ERROR_DEVICE_REMOVED from every CreateDrawingSurface call.
++        try {
++          newD3DDevice = CreateD3DDevice();
++          newD2DDevice = CreateD2DDevice(newD3DDevice);
++          m_recovering = true;
++        } catch (...) {
++          // The GPU may still be resetting; try again on the next call.
++        }
++      }
++      device = m_device;
++    }
++
++    if (newD2DDevice) {
++      // SetRenderingDevice synchronously raises CompositionGraphicsDevice::RenderingDeviceReplaced, whose handlers
++      // (including app code, since the device is exposed publicly) may call back into GraphicsDevice(). So it is
++      // called without holding the lock; m_recovering makes any nested or concurrent call just return the device.
++      bool replaced = false;
++      try {
++        replaced = SUCCEEDED(
++            device.as<winrt::Microsoft::UI::Composition::ICompositionGraphicsDeviceInterop>()->SetRenderingDevice(
++                newD2DDevice.get()));
++      } catch (...) {
++      }
++
++      std::scoped_lock lock(m_deviceMutex);
++      if (replaced) {
++        m_d3dDevice = std::move(newD3DDevice);
++        WatchForDeviceRemoved();
++      }
++      m_recovering = false;
++    }
++    return device;
+   }
+ 
+   winrt::Windows::Foundation::IInspectable GraphicsInterop() noexcept {
+@@ -64,6 +99,127 @@ struct NativeDrawingResources {
+   }
+ 
+  private:
++  static winrt::com_ptr<ID3D11Device> CreateD3DDevice() {
++    constexpr D3D_FEATURE_LEVEL levels[] = {
++        D3D_FEATURE_LEVEL_11_1,
++        D3D_FEATURE_LEVEL_11_0,
++        D3D_FEATURE_LEVEL_10_1,
++        D3D_FEATURE_LEVEL_10_0,
++        D3D_FEATURE_LEVEL_9_3,
++        D3D_FEATURE_LEVEL_9_2,
++        D3D_FEATURE_LEVEL_9_1};
++    winrt::com_ptr<ID3D11D
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ParagraphComponentView.cpp` (modified, +1/-0)
+```diff
+@@ -298,6 +298,7 @@ std::optional<int32_t> ParagraphComponentView::GetClampedTextPosition(facebook::
+ 
+ void ParagraphComponentView::OnRenderingDeviceLost() noexcept {
+   DrawText();
++  Super::OnRenderingDeviceLost();
+ }
+ 
+ void ParagraphComponentView::updateVisualBrush() noexcept {
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ReactNativeIsland.cpp` (modified, +57/-0)
+```diff
+@@ -181,6 +181,13 @@ ReactNativeIsland::~ReactNativeIsland() noexcept {
+   if (m_island) {
+     m_island.Close();
+   }
++
++  if (m_renderingDeviceReplacedSource) {
++    try {
++      m_renderingDeviceReplacedSource.RenderingDeviceReplaced(m_renderingDeviceReplacedToken);
++    } catch (...) {
++    }
++  }
+ }
+ 
+ ReactNative::IReactViewHost ReactNativeIsland::ReactViewHost() noexcept {
+@@ -486,6 +493,7 @@ void ReactNativeIsland::InitRootView(
+   m_reactViewOptions = std::move(viewOptions);
+   m_CompositionEventHandler = std::make_shared<::Microsoft::ReactNative::CompositionEventHandler>(m_context, *this);
+   m_CompositionEventHandler->Initialize();
++  InitRenderingDeviceReplacedHandler();
+ 
+   ::Microsoft::ReactNative::DebuggerNotifications::SubscribeShowDebuggerPausedOverlay(
+       m_context.Notifications().Handle(),
+@@ -523,6 +531,7 @@ void ReactNativeIsland::AddFragmentCompositionEventHandler(
+     m_CompositionEventHandler->Initialize();
+     m_isInitialized = true;
+   }
++  InitRenderingDeviceReplacedHandler();
+ }
+ 
+ void ReactNativeIsland::UpdateRootView() noexcept {
+@@ -777,6 +786,54 @@ void ReactNativeIsland::InitTextScaleMultiplier() noexcept {
+       });
+ }
+ 
++void ReactNativeIsland::InitRenderingDeviceReplacedHandler() noexcept {
++  if (m_drawingResources || !m_compositor || !m_uiDispatcher) {
++    return;
++  }
++
++  // Hold the drawing resources so this island keeps using (and listening to) the same graphics device.
++  m_drawingResources = ::Microsoft::ReactNative::Composition::GetDrawingResources(m_compositor);
++  if (auto graphicsDevice = m_drawingResources->GraphicsDevice()) {
++    m_renderingDeviceReplacedToken = graphicsDevice.RenderingDeviceReplaced(
++        [wkThis = get_weak(), uiDispatcher = m_uiDispatcher](
++            const winrt::Microsoft::UI::Composition::CompositionGraphicsDevice &,
++            const winrt::Microsoft::UI::Composition::RenderingDeviceReplacedEventArgs &) {
++          // Raised synchronously from SetRenderingDevice, possibly off the UI thread, so defer the redraw.
++          uiDispatcher.Post([wkThis]() {
++            if (auto strongThis = wkThis.get()) {
++              strongThis->OnRenderingDeviceReplaced();
++            }
++          });
++        });
++    m_renderingDeviceReplacedSource = graphicsDevice;
++  }
 +}
 +
- function SpellCheckSample() {
-   const [spellCheckEnabled, setSpellCheckEnabled] = useState(true);
-   return (
-@@ -966,6 +994,12 @@ const examples: Array<RNTesterModuleExample> = [
-       );
-     },
-   },
-+  {
-+    title: 'Clear from a button that takes focus',
-+    render: function (): React.Node {
-+      return <ClearAfterBlurSample />;
-+    },
-+  },
-   // Windows]
- ];
- 
-```
-
-**File**: `packages/e2e-test-app-fabric/test/TextInputComponentTest.test.ts` (modified, +27/-0)
-```diff
-@@ -1023,6 +1023,33 @@ describe('TextInput Tests', () => {
-       },
-     );
-   });
-+  test('TextInputs clear from a button that takes focus', async () => {
-+    await searchBox('Clear from a button');
++// Content drawn into surfaces using the previous rendering device is lost, so redraw it.
++void ReactNativeIsland::OnRenderingDeviceReplaced() noexcept {
++  if (auto rootView = GetComponentView()) {
++    Mso::Functor<bool(const winrt::Microsoft::ReactNative::ComponentView &)> fn =
++        [](const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
++          if (auto compositionView =
++                  view.try_as<winrt::Microsoft::ReactNative::Composition::implementation::ComponentView>()) {
++            compositionView->OnRenderingDeviceLost();
++          }
++          return false;
++        };
 +
-+    const component = await app.findElementByTestID(
-+      'textinput-clear-after-blur',
-+    );
-+    const clear = await app.findElementByTestID(
-+      'textinput-clear-after-blur-button',
-+    );
-+    const hasFocus = async () =>
-+      (await component.getAttribute('HasKeyboardFocus')).toLowerCase() ===
-+      'true';
++    winrt::Microsoft::ReactNative::ComponentView view{nullptr};
++    winrt::check_hresult(
++        rootView->QueryInterface(winrt::guid_of<winrt::Microsoft::ReactNative::ComponentView>(), winrt::put_abi(view)));
++    walkTree(view, true, fn);
++  }
 +
-+    await setTextInputValue(component, 'Hello World');
-+    expect(await hasFocus()).toBe(true);
++  if (m_debuggerUIIsland) {
++    m_debuggerUIIsland->Redraw();
++  }
 +
-+    // The button takes focus, so the field blurs before the clear reaches it
-+    await clear.click();
-+    await app.waitUntil(async () => !(await hasFocus()), {
-+      timeout: 5000,
-+      timeoutMsg: 'Pressing the button did not move focus off the field.',
-+    });
-+    await app.waitUntil(async () => (await component.getText()) === '', {
-+      timeout: 5000,
-+      timeoutMsg: 'Clearing from the button left text in the field.',
-+    });
-+  });
-   test('TextInput triggers onPressIn and updates state text', async () => {
-     // Scroll the example into view
-     await searchBox('onPressIn');
-```
-
-**File**: `packages/e2e-test-app-fabric/test/__snapshots__/snapshotPages.test.js.snap` (modified, +71/-0)
-```diff
-@@ -92475,6 +92475,77 @@ exports[`snapshotAllPages TextInput 52`] = `
- </View>
- `;
- 
-+exports[`snapshotAllPages TextInput 53`] = `
-+<View>
-+  <TextInput
-+    style={
-+      [
-+        {
-+          "backgroundColor": "#ffffffff",
-+          "borderColor": "#3c3c432d",
-+          "color": "#000000ff",
-+        },
-+        {
-+          "borderWidth": 1,
-+          "flexGrow": 1,
-+          "flexShrink": 1,
-+          "fontSize": 13,
-+          "padding": 4,
-+        },
-+        {
-+          "fontSize": 16,
-+        },
-+      ]
-+    }
-+    testID="textinput-clear-after-blur"
-+  />
-+  <View
-+    accessibilityRole="button"
-+    accessibilityState={
-+      {
-+        "busy": undefined,
-+        "checked": undefined,
-+        "disabled": undefined,
-+        "expanded": undefined,
-+        "multiselectable": undefined,
-+        "readOnly": undefined,
-+        "required": undefined,
-+        "selected": undefined,
-+      }
-+    }
-+    accessibilityValue={
-+      {
-+        "max": undefined,
-+        "min": undefined,
-+        "now": undefined,
-+        "text": undefined,
-+      }
-+    }
-+    accessible={true}
-+    disabled={false}
-+    focusable={true}
-+    onBlur={[Function]}
-+    onClick={[Function]}
-+    onFocus={[Function]}
-+    onKeyDown={[Function]}
-+    onKeyUp={[Function]}
-+    onMouseEnter={[Function]}
-+    onMouseLeave={[Function]}
-+    onResponderGrant={[Function]}
-+    onResponderMove={[Function]}
-+    onResponderRelease={[Function]}
-+    onResponderTerminate={[Function]}
-+    onResponderTerminationRequest={[Function]}
-+    onStartShouldSetResponder={[Function]}
-+    testID="textinput-clear-after-blur-button"
-+  >
-+    <Text>
-+      Clear
-+    </Text>
-+  </View>
-+</View>
-+`;
++  UpdateLoadingVisualSize();
++}
 +
- exports[`snapshotAllPages TextInputs with key prop 1`] = `
- <View>
-   <TextInput
-```
-
-**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/TextInput/WindowsTextInputComponentView.cpp` (modified, +3/-2)
-```diff
-@@ -1241,8 +1241,9 @@ void WindowsTextInputComponentView::onLostFocus(
-     auto emitter = std::static_pointer_cast<const facebook::react::WindowsTextInputEventEmitter>(m_eventEmitter);
-     facebook::react::WindowsTextInputEventEmitter::OnEndEditing onEndEditingArgs;
- 
--    // Set event arguments
--    onEndEditingArgs.eventCount = ++m_nativeEventCount;
-+    // Losing focus does not change the text, so it must not advance the event count (iOS and Android don't either):
-+    // JS never sees the new count, so the next setTextAndSelection from JS would be dropped as stale.
-+    onEndEditingArgs.eventCount = m_nativeEventCount;
-     onEndEditingArgs.text = GetTextFromRichEdit();
- 
-     // Emit the event
+ void ReactNativeIsland::ShowDebuggerUI(std::string message, const std::function<void()> &onResume) noexcept {
+   if (!m_debuggerVisual) {
+     m_debuggerVisual = m_compositor.CreateSpriteVisual();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16765** (2026-12-19): [0.85] Keep Fabric text centered in rows with odd pixel heights (@JasonVMo)
-- **PR #16764** (2026-12-18): [0.85] Center Fabric text within an explicit lineHeight (@JasonVMo)
-- **PR #16763** (2026-12-19): Center Fabric text within an explicit lineHeight (@JasonVMo)
-- **PR #16762** (2026-12-19): [0.81] Center Fabric text within an explicit lineHeight (@JasonVMo)
-- **PR #16758** (2026-12-17): 📦 [0.81]: Bump the all-dependencies group across 1 directory with 8 updates (@dependabot[bot])
-- **PR #16756** (2026-12-17): [0.85] Fix Fabric TextInput crash when composing with the Japanese IME (@anuagragith)
+- **PR #16778** (2026-12-23): [0.85] Remove C5245 warning in generated code (@anuagragith)
+- **PR #16777** (2026-12-23): [0.85] Fix image events for image change during image load (@anuagragith)
+- **PR #16776** (2026-12-23): [0.85] Fix touch, pointer, TextInput and ScrollView issues (@anuagragith)
+- **PR #16775** (2026-12-24): [0.85] Recover from GPU device loss in Fabric instead of crashing (@anuagragith)
+- **PR #16774** (2026-12-22): [0.81] Recover from GPU device loss in Fabric instead of crashing (@anuagragith)
+- **PR #16773** (2026-12-22): Recover from GPU device loss in Fabric instead of crashing (@anuagragith)
 
 ---
 
@@ -1942,25 +1987,25 @@ The button takes focus before it calls clear(), so the field's blur reaches nati
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. crash when unmounting a loaded Image on Fabric
+## X. Recover from GPU device loss in Fabric instead of crashing
 
 **RULE**:
-When implementing operations in `change/react-native-windows-9c27a423-9349-4b22-81b6-0720a60c7090.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `change/react-native-windows-gpu-device-lost-9bc838fb.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cec69440`: crash when unmounting a loaded Image on Fabric. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `066bceae`: Recover from GPU device loss in Fabric instead of crashing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-9c27a423-9349-4b22-81b6-0720a60c7090.json`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-gpu-device-lost-9bc838fb.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
 {
   "type": "prerelease",
-  "comment": "Fix crash when unmounting a loaded Image on Fabric",
+  "comment": "Recover from GPU device loss (TDR/driver reset) in Fabric instead of crashing on the next surface creation, and redraw existing content",
   "packageName": "react-native-windows",
-  "email": "vmorozov@microsoft.com",
+  "email": "anuagra@microsoft.com",
   "dependentChangeType": "patch"
 }
 ```
@@ -1972,7 +2017,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cec69440` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `066bceae` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -21704,3 +21704,6 @@
 | `CYCLE-20261224-Y97Y` | `2026-12-24T23:54:57.454Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | Yes (`d22a2161...`) |
 | `CYCLE-20261224-YCCF` | `2026-12-24T23:55:01.503Z` | `ouch-org/ouch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15829` | Yes (`a5ca32e1...`) |
 | `CYCLE-20261224-YMAH` | `2026-12-24T23:55:14.393Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15830` | Yes (`5ef37670...`) |
+| `CYCLE-20261225-EJH1` | `2026-12-25T00:07:37.237Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`199cbd32...`) |
+| `CYCLE-20261225-EP7I` | `2026-12-25T00:07:44.670Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15831` | Yes (`1c2ca373...`) |
+| `CYCLE-20261225-EV5X` | `2026-12-25T00:07:52.389Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15832` | Yes (`0cf242b8...`) |

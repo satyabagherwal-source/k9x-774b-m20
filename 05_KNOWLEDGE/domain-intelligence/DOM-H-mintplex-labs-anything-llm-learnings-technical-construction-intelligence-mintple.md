@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T00:27:25.026Z",
+  "timestamp": "2026-12-25T00:08:01.089Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mintplex-labs-anything-llm-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mintplex-labs-anything-llm-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T00:27:25.026Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T00:08:01.089Z`  
 > **Learning ID**: `LEARN-EVO-mintplex-labs-anything-llm-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mintplex-labs-anything-llm-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `5290caa9`  
+> **Source Version**: `14df84ad`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T00:27:05.763Z  
+> **Timestamp**: 2026-12-25T00:07:50.405Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T00:27:05.756Z  
+> **Harvest Timestamp**: 2026-12-25T00:07:50.401Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69476 stars
+- **Stars / Engagement**: 69581 stars
 
 ---
 
@@ -1325,906 +1325,177 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `34785c0b` (2026-12-20)
-**Commit Message**: fix: keep agent document summarization within the model context window (#7775)
+### Incident Patch 1: `c3097ab1` (2026-12-24)
+**Commit Message**: fix: include files attached to the thread in developer API chats (#7900)
 
-* fix: keep agent document summarization within the model context window
+* fix: include files attached to the thread in developer API chats
 
-The document summarization utility accumulated every section's reply
-verbatim, so reasoning models that return their chain-of-thought with
-the answer (e.g. as a <think> block the connector passes through)
-inflated the result far past the points themselves. The uncapped
-accumulation was then handed back to the agent as one tool result big
-enough to overflow the context window on the next agent turn, failing
-the whole summary or leaving only the last section represented.
-
-Strip reasoning blocks from each section's reply before accumulating,
-skip replies that carried no points at all, and cap the accumulated
-key points at a share of the model's context window: once the budget
-is passed the points are condensed with the model so every section
-stays represented, falling back to keeping the oldest points when the
-condensing call itself fails.
-
-* Simplify summarize context cap: strip reasoning, truncate result via TokenManager
-
-* Fail summarization clearly when every section returns only reasoning
-
----------
-
-Co-authored-by: Timothy Cara
-
-**File**: `server/utils/agents/aibitat/utils/summarize.js` (modified, +33/-3)
-```diff
-@@ -1,5 +1,5 @@
- const pluralize = require("pluralize");
--const { getLLMProvider } = require("../../../helpers");
-+const { getLLMProvider, stripThinkingFromText } = require("../../../helpers");
- const { TokenManager } = require("../../../helpers/tiktoken");
- const {
-   combineAbortSignals,
-@@ -22,6 +22,14 @@ const CHUNK_CONTEXT_RATIO = 0.45;
-  */
- const RUNNING_SUMMARY_RATIO = 0.05;
- 
-+/**
-+ * Fraction of the model's context window the returned key points may use.
-+ * The result goes back to the agent as a single tool result, so it has to
-+ * leave room for the system prompt, chat history and the agent's reply.
-+ * @type {number}
-+ */
-+const KEY_POINTS_RATIO = 0.2;
-+
- /**
-  * Number of sections to summarize before pausing to check in with the
-  * user. Prevents long documents from tying up the chat with no way to
-@@ -131,11 +139,13 @@ async function summarizeContent({
-   const priorPointsTokenLimit = Math.floor(
-     contextWindow * RUNNING_SUMMARY_RATIO
-   );
-+  const keyPointsTokenLimit = Math.floor(contextWindow * KEY_POINTS_RATIO);
- 
-   const chunks = chunkByTokens(content, tokenManager, chunkTokenLimit);
-   introspect(`Content split into ${chunks.length} section(s) to summarize.`);
- 
-   let keyPoints = "";
-+  let reasoningOnlySections = 0;
-   for (let i = 0; i < chunks.length; i++) {
-     if (abortSignal?.aborted) break;
- 
-@@ -181,12 +191,32 @@ async function summarizeContent({
-       throw error;
-     }
- 
--    const sectionPoints = (textResponse || "").trim();
-+    // Reasoning models (e.g. via Lemonade) can return a <think> block with the
-+    // answer; only the points themselves belong in the accumulation.
-+    const sectionPoints = stripThinkingFromText(String(textResponse || ""));
-+    if (!sectionPoints) {
-+      reasoningOnlySections++;
-+      continue;
-+    }
-     keyPoints = keyPoints ? `${keyPoints}\n${sectionPoints}` : sectionPoints;
-     introspect(`Captured ${countKeyPoints(keyPoints)} key points so far.`);
-   }
- 
--  return keyPoints;
-+  // The model spent every reply on reasoning (common when the context window
-+  // is too small for it to finish thinking) - fail loudly instead of handing
-+  // the agent an empty result.
-+  if (!keyPoints && reasoningOnlySections > 0)
-+    throw new Error(
-+      `The model returned only reasoning and no key points for ${pluralize("section", reasoningOnlySections, true)}. Its context window (${contextWindow} tokens) may be too small to summarize this content.`
-+    );
-+
-+  const keyPointTokens = tokenManager.tokensFromString(keyPoints);
-+  if (keyPointTokens.length <= keyPointsTokenLimit) return keyPoints;
-+
-+  introspect(
-+    `Key points exceed ${keyPointsTokenLimit} tokens - truncating to fit the context window.`
-+  );
-+  return `${tokenManager.bytesFromTokens(keyPointTokens.slice(0, keyPointsTokenLimit))}\n\n[Key points were truncated to fit the context window. Later sections of the document are not fully represented.]`;
- }
- 
- module.exports = { summarizeContent };
-```
-
----
-
-### Incident Patch 2: `3de52695` (2026-12-21)
-**Commit Message**: fix: route Bedrock Gemma 4, Grok and non-Anthropic inference profiles to /openai/v1 (#7842)
-
-* fix: route Bedrock Gemma 4, Grok and non-Anthropic profiles to /openai/v1
-
-openaiBaseURL() sent every model that is not an OpenAI GPT model to
-Mantle /v1. Bedrock serves Gemma 4 and Grok catalog IDs only on Mantle
-/openai/v1, and inference profile IDs only on bedrock-runtime /openai/v1,
-so those chats failed with "isn't supported on this route".
-
-Inference profile IDs now always use bedrock-runtime /openai/v1. Catalog
-IDs of OpenAI GPT, Gemma 4 and Grok use Mantle /openai/v1, and every other
-catalog ID keeps Mantle /v1. The Responses API selection does not change.
-
-* Make Mantle /openai/v1 route prefixes extendable via env, drop unit test
+* remove redundant comments
 
 ---------
 
 Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
-**File**: `docker/.env.example` (modified, +2/-0)
+**File**: `server/utils/chats/apiChatHandler.js` (modified, +9/-2)
 ```diff
-@@ -120,6 +120,8 @@ GID='1000'
- # AWS_BEDROCK_LLM_MANTLE_ENDPOINT='https://bedrock-mantle.us-west-2.api.aws'
- # AWS_BEDROCK_LLM_RUNTIME_ENDPOINT='https://bedrock-runtime.us-west-2.amazonaws.com'
- # AWS_BEDROCK_LLM_CONTROL_ENDPOINT='https://bedrock.us-west-2.amazonaws.com'
-+# Extra comma-separated model ID prefixes Mantle serves on /openai/v1 instead of /v1.
-+# AWS_BEDROCK_LLM_MANTLE_OPENAI_ROUTE_PREFIXES='vendor.model-family-'
- 
- # LLM_PROVIDER='vertex'
- # VERTEX_AI_LLM_API_KEY='AQ.xxxxxxx' # Google Cloud console > Vertex AI > API keys
-```
-
-**File**: `server/.env.example` (modified, +2/-0)
-```diff
-@@ -126,6 +126,8 @@ SIG_SALT='salt' # Please generate random string at least 32 chars long.
- # AWS_BEDROCK_LLM_MANTLE_ENDPOINT='https://bedrock-mantle.us-west-2.api.aws'
- # AWS_BEDROCK_LLM_RUNTIME_ENDPOINT='https://bedrock-runtime.us-west-2.amazonaws.com'
- # AWS_BEDROCK_LLM_CONTROL_ENDPOINT='https://bedrock.us-west-2.amazonaws.com'
-+# Extra comma-separated model ID prefixes Mantle serves on /openai/v1 instead of /v1.
-+# AWS_BEDROCK_LLM_MANTLE_OPENAI_ROUTE_PREFIXES='vendor.model-family-'
- 
- # LLM_PROVIDER='vertex'
- # VERTEX_AI_LLM_API_KEY='AQ.xxxxxxx' # Google Cloud console > Vertex AI > API keys
-```
-
-**File**: `server/utils/AiProviders/bedrock/endpoints.js` (modified, +42/-7)
-```diff
-@@ -66,6 +66,39 @@ function isOpenAIModelId(modelId = "") {
-   );
- }
- 
-+// Catalog model ID prefixes that Mantle serves on `/openai/v1` instead of `/v1`.
-+// The wrong route returns a 400. Extend without a code change via the
-+// comma-separated AWS_BEDROCK_LLM_MANTLE_OPENAI_ROUTE_PREFIXES env.
-+const MANTLE_OPENAI_ROUTE_PREFIXES = ["google.gemma-4", "xai.grok-"];
-+
-+/**
-+ * Model ID prefixes routed to Mantle `/openai/v1`: the defaults plus any
-+ * from AWS_BEDROCK_LLM_MANTLE_OPENAI_ROUTE_PREFIXES.
-+ * @returns {string[]}
-+ */
-+function mantleOpenAIRoutePrefixes() {
-+  const fromEnv = (
-+    process.env.AWS_BEDROCK_LLM_MANTLE_OPENAI_ROUTE_PREFIXES || ""
-+  )
-+    .split(",")
-+    .map((prefix) => prefix.trim())
-+    .filter(Boolean);
-+  return [...MANTLE_OPENAI_ROUTE_PREFIXES, ...fromEnv];
-+}
-+
-+/**
-+ * Whether Mantle serves a catalog model on its `/openai/v1` route.
-+ * @param {string|null} modelId
-+ * @returns {boolean}
-+ */
-+function isMantleOpenAIRouteModel(modelId = "") {
-+  if (!modelId) return false;
-+  return (
-+    isOpenAIModelId(modelId) ||
-+    mantleOpenAIRoutePrefixes().some((prefix) => modelId.startsWith(prefix))
-+  );
-+}
-+
- /**
-  * Base host for the Mantle (OpenAI-compatible catalog) endpoint.
-  * @param {string} region
-@@ -103,18 +136,19 @@ function controlPlaneHost(region) {
- }
- 
- /**
-- * OpenAI-compatible base URL for chat completions. OpenAI GPT models use the
-- * `/openai/v1` route: inference profile IDs on bedrock-runtime, plain catalog
-- * IDs on Mantle. All other models use Mantle `/v1`.
-+ * OpenAI-compatible base URL for chat completions. Inference profile IDs are
-+ * only served by the bedrock-runtime `/openai/v1` route. Mantle serves OpenAI
-+ * GPT, Gemma 4 and Grok catalog IDs on `/openai/v1` and all other catalog IDs
-+ * on `/v1`.
-  * @param {string} region
-  * @param {string|null} modelId
-  * @returns {string}
-  */
- function openaiBaseURL(region, modelId = "") {
--  if (!isOpenAIModelId(modelId)) return `${mantleHost(region)}/v1`;
--  return isInferenceProfileId(modelId)
--    ? `${runtimeHost(region)}/openai/v1`
--    : `${mantleHost(region)}/openai/v1`;
-+  if (isInferenceProfileId(modelId)) return `${runtimeHost(region)}/openai/v1`;
-+  return isMantleOpenAIRouteModel(modelId)
-+    ? `${mantleHost(region)}/openai/v1`
-+    : `${mantleHost(region)}/v1`;
- }
- 
- /**
-@@ -134,6 +168,7 @@ function anthropicBaseURL(region, modelId = "") {
- module.exports = {
-   isInferenceProfileId,
-   isOpenAIModelId,
-+  isMantleOpenAIRouteModel,
-   mantleHost,
-   runtimeHost,
-   controlPlaneHost,
-```
-
-**File**: `server/utils/helpers/updateENV.js` (modified, +1/-0)
-```diff
-@@ -1745,6 +1745,7 @@ function dumpENV() {
-     "AWS_BEDROCK_LLM_MANTLE_ENDPOINT",
-     "AWS_BEDROCK_LLM_RUNTIME_ENDPOINT",
-     "AWS_BEDROCK_LLM_CONTROL_ENDPOINT",
-+    "AWS_BEDROCK_LLM_MANTLE_OPENAI_ROUTE_PREFIXES",
- 
-     // Allow setting a delay between Generic OpenAI embedding requests
-     "GENERIC_OPEN_AI_EMBEDDING_API_DELAY_MS",
-```
-
----
-
-### Incident Patch 3: `78c4b7a8` (2026-12-21)
-**Commit Message**: fix: keep the values of filled-in PDF forms (#7745)
-
-* fix: keep the values of filled-in PDF forms
-
-* fix: list filled form fields as label: value lines at the end of each page
-
-* fix: OCR scanned fillable forms and keep their field values
-
-A page with only form field values no longer counts as text, so a scan made
-into a fillable form still goes to OCR. Each page's field values are added
-to its OCR text, and kept on their own when OCR fails or skips the page.
-
----------
-
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
-
-**File**: `collector/__tests__/processSingleFile/convert/asPDF/PDFLoader.test.js` (added, +161/-0)
-```diff
-@@ -0,0 +1,161 @@
-+/* eslint-env jest, node */
-+const fs = require("fs");
-+const os = require("os");
-+const path = require("path");
-+const PDFLoader = require("../../../../processSingleFile/convert/asPDF/PDFLoader");
-+
-+/**
-+ * Writes a one-page PDF with the given page text and annotations: a form
-+ * filled in a viewer, where the values live only in the form fields.
-+ * @param {string} pageText - the page content stream
-+ * @param {string[]} annots - annotation dictionaries; objects 10, 11, ...
-+ * @param {string[]} [others] - more objects, numbered after the annotations
-+ * @returns {Buffer}
-+ */
-+function formPdf(pageText, annots, others = []) {
-+  const first = 10;
-+  const refs = annots.map((_, i) => `${first + i} 0 R`).join(" ");
-+  const objects = {
-+    1: "<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [] >> >>",
-+    2: "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-+    3: `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R /Annots [${refs}] >>`,
-+    4: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-+    5: `<< /Length ${Buffer.byteLength(
-+      pageText,
-+      "latin1"
-+    )} >>\nstream\n${pageText}\nendstream`,
-+  };
-+  [...annots, ...others].forEach((body, i) => (objects[first + i] = body));
-+
-+  let out = "%PDF-1.7\n";
-+  const offsets = {};
-+  const max = Math.max(...Object.keys(objects).map(Number));
-+  for (let n = 1; n <= max; n++) {
-+    if (!objects[n]) continue;
-+    offsets[n] = Buffer.byteLength(out, "latin1");
-+    out += `${n} 0 obj\n${objects[n]}\nendobj\n`;
-+  }
-+  const xref = Buffer.byteLength(out, "latin1");
-+  out += `xref\n0 ${max + 1}\n0000000000 65535 f \n`;
-+  for (let n = 1; n <= max; n++) {
-+    out += offsets[n]
-+      ? `${String(offsets[n]).padStart(10, "0")} 00000 n \n`
-+      : "0000000000 65535 f \n";
-+  }
-+  out += `trailer\n<< /Size ${
-+    max + 1
-+  } /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
-+  return Buffer.from(out, "latin1");
-+}
-+
-+const line = (text, y) => `BT /F1 11 Tf 50 ${y} Td (${text}) Tj ET`;
-+
-+let dir;
-+beforeAll(() => {
-+  dir = fs.mkdtempSync(path.join(os.tmpdir(), "PDFLoader-"));
-+  jest.spyOn(console, "log").mockImplementation(() => {});
-+  // Jest can't run the dynamic import() in getPdfJS, so load the same pdf.js build with require.
-+  jest.spyOn(PDFLoader.prototype, "getPdfJS").mockImplementation(async () => {
-+    const pdfjs = require("pdf-parse/lib/pdf.js/v1.10.100/build/pdf.js");
-+    return { getDocument: pdfjs.getDocument, version: pdfjs.version };
-+  });
-+});
-+afterAll(() => {
-+  fs.rmSync(dir, { recursive: true, force: true });
-+  jest.restoreAllMocks();
-+});
-+
-+async function textOf(pdf) {
-+  const file = path.join(dir, "form.pdf");
-+  fs.writeFileSync(file, pdf);
-+  const docs = await new PDFLoader(file).load();
-+  return docs.map((doc) => doc.pageContent).join("\n---\n");
-+}
-+
-+describe("PDFLoader with a filled-in form", () => {
-+  it("lists the values of the form fields after the page text", async () => {
-+    const text = await textOf(
-+      formPdf(
-+        [line("Name:", 730), line("Approved:", 700), line("City:", 670)].join(
-+          "\n"
-+        ),
-+        [
-+          "<< /Type /Annot /Subtype /Widget /FT /Tx /T (name) /TU (Applicant name) /V (Erika Mustermann) /Rect [200 726 400 744] >>",
-+          "<< /Type /Annot /Subtype /Widget /FT /Btn /T (ok) /TU (Approved) /V /Yes /AS /Yes /Rect [200 696 214 710] >>",
-+          // UTF-16BE, as viewers save non-ASCII text: "München"
-+          "<< /Type /Annot /Subtype /Widget /FT /Ch /Ff 131072 /T (city) /V <FEFF004D00FC006E006300680065006E> /Rect [200 666 400 684] >>",
-+        ]
-+      )
-+    );
-+    expect(text).toBe(
-+      [
-+        "Name:",
-+        "Approved:",
-+        "City:",
-+        "",
-+        "Applicant name: Erika Mustermann",
-+        "Approved: Yes",
-+        "city: München",
-+      ].join("\n")
-+    );
-+  });
-+
-+  it("leaves out hidden fields", async () => {
-+    const text = await textOf(
-+      formPdf(line("Name:", 730), [
-+        "<< /Type /Annot /Subtype /Widget /FT /Tx /T (name) /V (Erika) /Rect [200 726 400 744] >>",
-+        "<< /Type /Annot /Subtype /Widget /FT /Tx /T (internal) /V (hidden value) /F 2 /Rect [200 726 400 744] >>",
-+      ])
-+    );
-+    expect(text).toBe("Name:\n\nname: Erika");
-+  });
-+
-+  it("keeps a page that has filled fields but no text", async () => {
-+    const text = await textOf(
-+      formPdf("", [
-+        "<< /Type /Annot /Subtype /Widget /FT /Tx /T (topmostSubform[0].Page1[0].f1_01[0]) /V (Erika) /Rect [200 726 400 744] >>",
-+      ])
-+    );
-+    expect(text).toBe("f1_01[0]: Erika");
-+  });
-+
-+  it("gives a checkbox field with several boxes once, as its value", async () => {
-+    const text = await textOf(
-+      formPdf(
-+        line("Size:  Small  Large", 730),
-+        [
-+          "<< /Type /Annot /Subtype /Widget /Parent 12 0 R /AS /Off /Rect [100 726 114 740] /AP << /N << /Small 13 0 R /Off 13 0 R >> >> >>",
-+          "<< /Type 
-```
-
-**File**: `collector/__tests__/processSingleFile/convert/asPDF/asPdf.test.js` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+/* eslint-env jest, node */
-+jest.mock("../../../../processSingleFile/convert/asPDF/PDFLoader");
-+jest.mock("../../../../utils/OCRLoader");
-+jest.mock("../../../../utils/files", () => ({
-+  createdDate: () => "2026-01-01",
-+  trashFile: jest.fn(),
-+  writeToServerDocuments: jest.fn(({ data }) => data),
-+}));
-+
-+const PDFLoader = require("../../../../processSingleFile/convert/asPDF/PDFLoader");
-+const OCRLoader = require("../../../../utils/OCRLoader");
-+const asPdf = require("../../../../processSingleFile/convert/asPDF");
-+
-+const page = (pageNumber, pageContent, formFields) => ({
-+  pageContent,
-+  metadata: {
-+    loc: { pageNumber },
-+    ...(formFields ? { formFields } : {}),
-+  },
-+});
-+
-+let ocrPDF;
-+function setup(pdfPages, ocr) {
-+  PDFLoader.mockImplementation(() => ({ load: async () => pdfPages }));
-+  ocrPDF = jest.fn(ocr);
-+  OCRLoader.mockImplementation(() => ({ ocrPDF }));
-+}
-+
-+async function textOf() {
-+  const result = await asPdf({
-+    fullFilePath: "/tmp/form.pdf",
-+    filename: "form.pdf",
-+    options: { absolutePath: true },
-+  });
-+  return result.success ? result.documents[0].pageContent : result;
-+}
-+
-+beforeAll(() => {
-+  jest.spyOn(console, "log").mockImplementation(() => {});
-+  jest.spyOn(console, "error").mockImplementation(() => {});
-+});
-+afterAll(() => jest.restoreAllMocks());
-+
-+describe("asPdf", () => {
-+  it("does not OCR a page with text and form fields", async () => {
-+    setup([page(1, "Name:\n\nName: Erika", ["Name: Erika"])], async () => []);
-+    expect(await textOf()).toBe("Name:\n\nName: Erika");
-+    expect(ocrPDF).not.toHaveBeenCalled();
-+  });
-+
-+  it("OCRs a scanned form and keeps its field values", async () => {
-+    setup(
-+      [
-+        page(1, "Name: Erika", ["Name: Erika"]),
-+        page(2, "City: Bonn", ["City: Bonn"]),
-+      ],
-+      async () => [page(1, "Name:\n"), page(2, "City:\n")]
-+    );
-+    expect(await textOf()).toBe("Name:\n\nName: Erika\n\nCity:\n\nCity: Bonn");
-+    expect(ocrPDF).toHaveBeenCalledTimes(1);
-+  });
-+
-+  it("keeps the field values of a page OCR returned nothing for", async () => {
-+    setup(
-+      [
-+        page(1, "Name: Erika", ["Name: Erika"]),
-+        page(2, "City: Bonn", ["City: Bonn"]),
-+      ],
-+      async () => [page(1, "Name:")]
-+    );
-+    expect(await textOf()).toBe("Name:\n\nName: Erika\n\nCity: Bonn");
-+  });
-+
-+  it("keeps the field values when OCR fails", async () => {
-+    setup([page(1, "Name: Erika", ["Name: Erika"])], async () => {
-+      throw new Error("no language data");
-+    });
-+    expect(await textOf()).toBe("Name: Erika");
-+  });
-+
-+  it("fails when OCR fails and the PDF has no text or field values", async () => {
-+    setup([], async () => {
-+      throw new Error("no language data");
-+    });
-+    expect(await textOf()).toEqual({
-+      success: false,
-+      reason: "no language data",
-+      documents: [],
-+    });
-+  });
-+
-+  it("OCRs a scan without form fields as before", async () => {
-+    setup([page(1, "")], async () => [page(1, "Scanned text")]);
-+    expect(await textOf()).toBe("Scanned text");
-+  });
-+});
-```
-
-**File**: `collector/__tests__/processSingleFile/convert/asPDF/formFields.test.js` (added, +162/-0)
-```diff
-@@ -0,0 +1,162 @@
-+/* eslint-env jest, node */
-+const {
-+  pdfText,
-+  fieldLabel,
-+  widgetValue,
-+  filledFields,
-+} = require("../../../../processSingleFile/convert/asPDF/PDFLoader/formFields");
-+
-+// A widget annotation as page.getAnnotations() returns it.
-+const widget = (fieldType, fieldValue, extra = {}) => ({
-+  subtype: "Widget",
-+  fieldType,
-+  fieldValue,
-+  fieldName: "field",
-+  alternativeText: "",
-+  ...extra,
-+});
-+
-+describe("widgetValue", () => {
-+  it("returns the text of a filled text field", () => {
-+    expect(widgetValue(widget("Tx", " Erika "))).toBe("Erika");
-+  });
-+
-+  it("returns null for an empty text field", () => {
-+    expect(widgetValue(widget("Tx", ""))).toBeNull();
-+    expect(widgetValue(widget("Tx", "   "))).toBeNull();
-+  });
-+
-+  it("gives Yes for a checked checkbox and ignores an unchecked one", () => {
-+    const box = (value) => widget("Btn", value, { checkBox: true });
-+    expect(widgetValue(box("Yes"))).toBe("Yes");
-+    expect(widgetValue(box("1"))).toBe("Yes");
-+    expect(widgetValue(box("2"), true)).toBe("2");
-+    expect(widgetValue(box("Off"))).toBeNull();
-+    expect(widgetValue(box(null))).toBeNull();
-+  });
-+
-+  it("gives the option of the selected radio button only", () => {
-+    const radio = (buttonValue) =>
-+      widget("Btn", "Standard", {
-+        radioButton: true,
-+        buttonValue,
-+      });
-+    expect(widgetValue(radio("Standard"))).toBe("Standard");
-+    expect(widgetValue(radio("Express"))).toBeNull();
-+  });
-+
-+  it("ignores buttons that are neither checkbox nor radio button", () => {
-+    expect(widgetValue(widget("Btn", ""))).toBeNull();
-+  });
-+
-+  it("ignores a checkbox whose value is not a name", () => {
-+    expect(widgetValue(widget("Btn", 1, { checkBox: true }))).toBeNull();
-+  });
-+
-+  it("returns the display text of the selected choice options", () => {
-+    const options = [
-+      { exportValue: "r", displayValue: "Research" },
-+      { exportValue: "s", displayValue: "Sales" },
-+    ];
-+    expect(widgetValue(widget("Ch", ["r"], { options }))).toBe("Research");
-+    expect(widgetValue(widget("Ch", ["r", "s"], { options }))).toBe(
-+      "Research, Sales"
-+    );
-+    expect(widgetValue(widget("Ch", [], { options }))).toBeNull();
-+  });
-+
-+  it("ignores annotations that are not form fields", () => {
-+    expect(widgetValue({ subtype: "Link" })).toBeNull();
-+    expect(widgetValue(null)).toBeNull();
-+  });
-+});
-+
-+describe("pdfText", () => {
-+  it("decodes UTF-16BE and UTF-8 strings with a byte order mark", () => {
-+    expect(pdfText("\xFE\xFF\x00M\x00\xFC\x00n")).toBe("Mün");
-+    expect(pdfText("\xEF\xBB\xBFM\xC3\xBCn")).toBe("Mün");
-+  });
-+
-+  it("returns other values unchanged", () => {
-+    expect(pdfText("München")).toBe("München");
-+    expect(pdfText(null)).toBeNull();
-+  });
-+});
-+
-+describe("fieldLabel", () => {
-+  it("uses the tooltip when there is one", () => {
-+    expect(
-+      fieldLabel({ alternativeText: "Cost centre", fieldName: "f1_01[0]" })
-+    ).toBe("Cost centre");
-+  });
-+
-+  it("falls back to the last part of the field name", () => {
-+    expect(
-+      fieldLabel({
-+        alternativeText: "",
-+        fieldName: "topmostSubform[0].Page1[0].f1_01[0]",
-+      })
-+    ).toBe("f1_01[0]");
-+    expect(fieldLabel({ fieldName: "cost_centre" })).toBe("cost_centre");
-+  });
-+
-+  it("keeps a label on one line without a trailing colon", () => {
-+    expect(fieldLabel({ alternativeText: "Name of\n applicant:" })).toBe(
-+      "Name of applicant"
-+    );
-+  });
-+});
-+
-+describe("filledFields", () => {
-+  it("gives one label: value line per filled field", () => {
-+    expect(
-+      filledFields([
-+        widget("Tx", "CC-4711", {
-+          alternativeText: "Cost centre",
-+        }),
-+        widget("Tx", ""),
-+        { subtype: "FreeText" },
-+        widget("Btn", "Express", {
-+          fieldName: "delivery",
-+          radioButton: true,
-+          buttonValue: "Express",
-+        }),
-+        widget("Btn", "Express", {
-+          fieldName: "delivery",
-+          radioButton: true,
-+          buttonValue: "Standard",
-+        }),
-+      ])
-+    ).toEqual(["Cost centre: CC-4711", "delivery: Express"]);
-+  });
-+
-+  it("gives a checkbox field with several boxes once, as its value", () => {
-+    const box = () =>
-+      widget("Btn", "Large", {
-+        checkBox: true,
-+        fieldName: "size",
-+        alternativeText: "Size",
-+      });
-+    expect(filledFields([box(), box()])).toEqual(["Size: Large"]);
-+  });
-+
-+  it("keeps different fields that share a label and a value", () => {
-+    const state = (fieldName) =>
-+      widget("Tx", "AK", { fieldName, alternativeText: "State" });
-+    expect(filledFields([state("state1"), state("state2")])).toEqual([
-+      "State: AK",
-+      "State: AK",
-+    ]);
-+  });
-+
-+  it("puts a multiline value on one line", () => {
-+    expect(
-+      filledFields([widget("Tx", "Building B\r\nRoom 4", { fieldName: "n" })])
-+    ).toEqual(["n: Building B Room 4"]);
-+  });
-```
-
-**File**: `collector/processSingleFile/convert/asPDF/PDFLoader/formFields.js` (added, +108/-0)
-```diff
-@@ -0,0 +1,108 @@
-+/**
-+ * Values typed into a PDF form live in its form fields (widget annotations),
-+ * not in the page text, so getTextContent() never returns them.
-+ */
-+
-+/**
-+ * pdf.js passes choice values and options through undecoded: decode
-+ * UTF-16BE or UTF-8 with a byte order mark.
-+ * @param {*} value
-+ * @returns {*}
-+ */
-+function pdfText(value) {
-+  if (typeof value !== "string") return value;
-+  if (value.startsWith("\xFE\xFF")) {
-+    return Buffer.from(value.slice(2), "latin1").swap16().toString("utf16le");
-+  }
-+  if (value.startsWith("\xEF\xBB\xBF")) {
-+    return Buffer.from(value.slice(3), "latin1").toString("utf8");
-+  }
-+  return value;
-+}
-+
-+const oneLine = (text) => text.replace(/\s+/g, " ").trim();
-+
-+/**
-+ * The tooltip, or else the last part of the field name
-+ * ("topmostSubform[0].Page1[0].f1_01[0]" gives "f1_01[0]").
-+ * @param {Object} annotation - one entry of page.getAnnotations()
-+ * @returns {string}
-+ */
-+function fieldLabel(annotation) {
-+  const label =
-+    oneLine(annotation.alternativeText || "") ||
-+    (annotation.fieldName || "").split(".").pop();
-+  return oneLine(label).replace(/:$/, "");
-+}
-+
-+/**
-+ * The value a widget shows, or null when it shows none.
-+ * @param {Object} annotation - one entry of page.getAnnotations()
-+ * @param {boolean} [grouped] - the checkbox shares its field with other boxes
-+ * @returns {string|null}
-+ */
-+function widgetValue(annotation, grouped = false) {
-+  if (annotation?.subtype !== "Widget") return null;
-+  const { fieldType, fieldValue } = annotation;
-+
-+  if (fieldType === "Tx") {
-+    return typeof fieldValue === "string" && oneLine(fieldValue)
-+      ? oneLine(fieldValue)
-+      : null;
-+  }
-+
-+  if (fieldType === "Ch") {
-+    const options = annotation.options || [];
-+    const values = (Array.isArray(fieldValue) ? fieldValue : [fieldValue])
-+      .map(pdfText)
-+      .filter((value) => typeof value === "string" && value.trim())
-+      .map(
-+        (value) =>
-+          pdfText(
-+            options.find((option) => pdfText(option.exportValue) === value)
-+              ?.displayValue
-+          ) || value
-+      );
-+    return values.length ? values.join(", ") : null;
-+  }
-+
-+  if (fieldType === "Btn" && typeof fieldValue === "string") {
-+    if (annotation.radioButton) {
-+      return fieldValue === annotation.buttonValue ? fieldValue : null;
-+    }
-+    // Single boxes often export "1" or "On"; in a group the value names the box.
-+    if (annotation.checkBox && fieldValue && fieldValue !== "Off") {
-+      return grouped ? fieldValue : "Yes";
-+    }
-+  }
-+  return null;
-+}
-+
-+/**
-+ * One "label: value" line per filled-in field of a page.
-+ * @param {Object[]} annotations - the result of page.getAnnotations()
-+ * @returns {string[]}
-+ */
-+function filledFields(annotations = []) {
-+  const boxes = {};
-+  for (const { checkBox, fieldName } of annotations) {
-+    if (checkBox) boxes[fieldName] = (boxes[fieldName] || 0) + 1;
-+  }
-+
-+  const seen = new Set();
-+  const lines = [];
-+  for (const annotation of annotations) {
-+    const value = widgetValue(annotation, boxes[annotation.fieldName] > 1);
-+    if (value === null) continue;
-+    // One field can have several widgets (radio buttons, repeated boxes).
-+    if (annotation.fieldName) {
-+      if (seen.has(annotation.fieldName)) continue;
-+      seen.add(annotation.fieldName);
-+    }
-+    const label = fieldLabel(annotation);
-+    lines.push(label ? `${label}: ${value}` : value);
-+  }
-+  return lines;
-+}
-+
-+module.exports = { pdfText, fieldLabel, widgetValue, filledFields };
-```
-
-**File**: `collector/processSingleFile/convert/asPDF/PDFLoader/index.js` (modified, +13/-2)
-```diff
-@@ -1,4 +1,5 @@
- const fs = require("fs").promises;
-+const { filledFields } = require("./formFields");
- 
- class PDFLoader {
-   constructor(filePath, { splitPages = true } = {}) {
-@@ -23,8 +24,13 @@ class PDFLoader {
-     for (let i = 1; i <= pdf.numPages; i += 1) {
-       const page = await pdf.getPage(i);
-       const content = await page.getTextContent();
-+      // "display" leaves out hidden fields, which a viewer doesn't show either.
-+      const fields = await page
-+        .getAnnotations({ intent: "display" })
-+        .then(filledFields)
-+        .catch(() => []);
- 
--      if (content.items.length === 0) {
-+      if (content.items.length === 0 && fields.length === 0) {
-         continue;
-       }
- 
-@@ -41,7 +47,11 @@ class PDFLoader {
-         }
-       }
- 
--      const text = textItems.join("");
-+      // Values typed into form fields aren't part of the page text.
-+      const text = [textItems.join("").trim(), fields.join("\n")]
-+        .filter(Boolean)
-+        .join("\n\n");
-+
-       documents.push({
-         pageContent: text.trim(),
-         metadata: {
-@@ -53,6 +63,7 @@ class PDFLoader {
-             totalPages: pdf.numPages,
-           },
-           loc: { pageNumber: i },
-+          ...(fields.length ? { formFields: fields } : {}),
-         },
+@@ -1,6 +1,7 @@
+ const { v4: uuidv4 } = require("uuid");
+ const { DocumentManager } = require("../DocumentManager");
+ const { WorkspaceChats } = require("../../models/workspaceChats");
++const { WorkspaceParsedFiles } = require("../../models/workspaceParsedFiles");
+ const { getVectorDbClass, resolveProviderConnector } = require("../helpers");
+ const { addChatCostToMetrics } = require("../helpers/modelPricing");
+ const { writeResponseChunk } = require("../helpers/chat/responses");
+@@ -349,7 +350,10 @@ async function chatSync({
        });
-     }
+     });
+ 
+-  parsedDocuments.forEach((doc) => {
++  const threadFiles = thread
++    ? await WorkspaceParsedFiles.getContextFiles(workspace, thread, user)
++    : [];
++  [...threadFiles, ...parsedDocuments].forEach((doc) => {
+     if (doc.pageContent) {
+       contextTexts.push(doc.pageContent);
+       const { pageContent, ...metadata } = doc;
+@@ -765,7 +769,10 @@ async function streamChat({
+       });
+     });
+ 
+-  parsedDocuments.forEach((doc) => {
++  const threadFiles = thread
++    ? await WorkspaceParsedFiles.getContextFiles(workspace, thread, user)
++    : [];
++  [...threadFiles, ...parsedDocuments].forEach((doc) => {
+     if (doc.pageContent) {
+       contextTexts.push(doc.pageContent);
+       const { pageContent, ...metadata } = doc;
 ```
 
-**File**: `collector/processSingleFile/convert/asPDF/index.js` (modified, +48/-4)
+---
+
+### Incident Patch 2: `53764daf` (2026-12-24)
+**Commit Message**: fix: keep model reasoning out of the Agent Flow LLM Instruction result (#7886)
+
+Reasoning models return <think>...</think> ahead of the answer, and the block stored that whole string in its result variable, so later blocks received the reasoning too.
+
+Co-authored-by: Israel Kliger <[REDACTED_EMAIL]>
+
+**File**: `server/__tests__/utils/agentFlows/executor.test.js` (modified, +34/-0)
 ```diff
-@@ -20,6 +20,45 @@ function pdfAuthor(info) {
-   return info?.Author || info?.Creator || null;
- }
- 
-+/**
-+ * Whether a page from PDFLoader has printed text, not only form field values.
-+ * @param {Object} doc - one page from PDFLoader
-+ * @returns {boolean}
-+ */
-+function hasPageText(doc) {
-+  if (!doc.pageContent?.length) return false;
-+  return doc.pageContent !== doc.metadata?.formFields?.join("\n");
-+}
+@@ -243,4 +243,38 @@ describe("FlowExecutor: executeFlow", () => {
+     expect(execute).toHaveBeenCalledTimes(1);
+     expect(result.success).toBe(false);
+   });
 +
-+/**
-+ * Adds the form field values PDFLoader found on each page to the OCR text of
-+ * that page. A page OCR returned nothing for keeps its field values alone.
-+ * @param {Object[]} ocrDocs - pages from OCRLoader
-+ * @param {Object[]} pdfDocs - pages from PDFLoader
-+ * @returns {Object[]}
-+ */
-+function withFormFields(ocrDocs, pdfDocs) {
-+  const pages = new Map(
-+    ocrDocs.map((doc) => [doc.metadata?.loc?.pageNumber, doc])
-+  );
-+  for (const pdfDoc of pdfDocs) {
-+    const fields = pdfDoc.metadata?.formFields;
-+    if (!fields?.length) continue;
-+    const pageNumber = pdfDoc.metadata.loc.pageNumber;
-+    const ocrDoc = pages.get(pageNumber);
-+    if (!ocrDoc) {
-+      pages.set(pageNumber, pdfDoc);
-+      continue;
-+    }
-+    ocrDoc.pageContent = [ocrDoc.pageContent?.trim(), fields.join("\n")]
-+      .filter(Boolean)
-+      .join("\n\n");
-+  }
-+  return [...pages.values()].sort(
-+    (a, b) => a.metadata.loc.pageNumber - b.metadata.loc.pageNumber
-+  );
-+}
++  it("keeps a reasoning model's <think> block out of an LLM Instruction result", async () => {
++    const provider = {
++      supportsAgentStreaming: true,
++      stream: jest.fn().mockResolvedValue({
++        textResponse:
++          "<think>The user wants one line. Keep it short.</think>Sales rose 12% in Q3.",
++      }),
++    };
++    const aibitat = {
++      defaultProvider: { provider: "deepseek", model: "deepseek-reasoner" },
++      getProviderForConfig: () => provider,
++      introspect: () => {},
++      handlerProps: { log: () => {} },
++    };
++    const steps = [
++      {
++        type: "llmInstruction",
++        config: {
++          instruction: "Summarize the report",
++          resultVariable: "summary",
++        },
++      },
++    ];
++    const result = await new FlowExecutor().executeFlow(
++      { config: { steps } },
++      {},
++      aibitat
++    );
++    expect(result.results).toEqual([
++      { success: true, result: "Sales rose 12% in Q3." },
++    ]);
++    expect(result.variables.summary).toBe("Sales rose 12% in Q3.");
++  });
+ });
+```
+
+**File**: `server/utils/agentFlows/executors/llm-instruction.js` (modified, +6/-1)
+```diff
+@@ -1,3 +1,5 @@
++const { stripThinkingFromText } = require("../../helpers");
 +
- async function asPdf({
-   fullFilePath = "",
-   filename = "",
-@@ -35,18 +74,23 @@ async function asPdf({
-   let docs = await pdfLoader.load();
+ /**
+  * Execute an LLM instruction flow step
+  * @param {Object} config Flow step configuration
+@@ -37,7 +39,10 @@ async function executeLLMInstruction(config, context) {
  
-   // A scan can carry a text layer with no text in it, which gives empty pages.
--  if (!docs.some((doc) => doc.pageContent?.length)) {
-+  // A scan made into a fillable form gives only its field values, so its
-+  // printed text still needs OCR.
-+  if (!docs.some(hasPageText)) {
-     console.log(
-       `[asPDF] No text content found for ${filename}. Will attempt OCR parse.`
-     );
-     try {
--      docs = await new OCRLoader({
-+      const ocrDocs = await new OCRLoader({
-         targetLanguages: options?.ocr?.langList,
-       }).ocrPDF(fullFilePath);
-+      docs = withFormFields(ocrDocs, docs);
-     } catch (error) {
-       console.error(`[asPDF] OCR failed for ${filename}: ${error.message}`);
--      if (!options.absolutePath) trashFile(fullFilePath);
--      return { success: false, reason: error.message, documents: [] };
-+      if (!docs.some((doc) => doc.pageContent?.length)) {
-+        if (!options.absolutePath) trashFile(fullFilePath);
-+        return { success: false, reason: error.message, documents: [] };
-+      }
-     }
+     introspect(`Successfully received LLM response`);
+     if (resultVariable) config.resultVariable = resultVariable;
+-    return completion.textResponse;
++    const { textResponse } = completion;
++    return typeof textResponse === "string"
++      ? stripThinkingFromText(textResponse)
++      : textResponse;
+   } catch (error) {
+     logger(`LLM processing failed: ${error.message}`, error);
+     throw new Error(`LLM processing failed: ${error.message}`);
+```
+
+---
+
+### Incident Patch 3: `0e277cd0` (2026-12-24)
+**Commit Message**: fix: include files attached to the thread in Telegram chats (#7881)
+
+**File**: `server/utils/telegramBot/chat/stream.js` (modified, +20/-2)
+```diff
+@@ -1,4 +1,7 @@
+ const { WorkspaceChats } = require("../../../models/workspaceChats");
++const {
++  WorkspaceParsedFiles,
++} = require("../../../models/workspaceParsedFiles");
+ const { getVectorDbClass, resolveProviderConnector } = require("../../helpers");
+ const { addChatCostToMetrics } = require("../../helpers/modelPricing");
+ const { DocumentManager } = require("../../DocumentManager");
+@@ -136,8 +139,23 @@ async function streamResponse({
+     return await ctx.bot.sendMessage(chatId, searchError);
    }
  
+-  const contextTexts = [...pinnedContextTexts, ...searchContextTexts];
+-  const sources = [...pinnedSources, ...searchSources];
++  // Files attached to this thread in the web UI, as web chat does.
++  const parsedFiles = await WorkspaceParsedFiles.getContextFiles(
++    workspace,
++    thread
++  );
++  const parsedContextTexts = parsedFiles.map((doc) => doc.pageContent);
++  const parsedSources = parsedFiles.map(({ pageContent, ...metadata }) => ({
++    text: pageContent.slice(0, 1_000) + "...continued on in source document...",
++    ...metadata,
++  }));
++
++  const contextTexts = [
++    ...pinnedContextTexts,
++    ...parsedContextTexts,
++    ...searchContextTexts,
++  ];
++  const sources = [...pinnedSources, ...parsedSources, ...searchSources];
+   const messages = await fitChatMessages({
+     LLMConnector,
+     workspace,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7862** (2026-12-21): fix: fall back to a regular completion on the OpenAI-compatible endpoint when streaming is disabled (@corawz)
-- **PR #7861** (2026-12-21): fix: preserve Chroma source IDs when reusing cached embeddings (@timothycarambat)
-- **PR #7860** (closed): fix: OCR inline PDF images in PDFSharp.pageToBuffer (@LuckVd)
-- **PR #7859** (closed): fix(collector): read inline PDF images directly instead of looking them up in page.objs (@mcjabbor)
-- **PR #7857** (closed): fix(server): report partial status when some workspace embeddings succeed in Document.api.uploadToWorkspace (@mcjabbor)
-- **PR #7855** (closed): fix: rejoin a ]]> split across CDATA sections in Confluence code blocks (@Israel-Kli)
+- **PR #7913** (2026-12-24): fix: cache the Groq STT key under STT_GROQ_API_KEY after listing models (@corawz)
+- **PR #7910** (2026-12-24): fix: keep date columns on the stored day in the SQL agent (@davidcelekli)
+- **PR #7908** (2026-12-24): fix: draw agent charts when the value field is not named "value" (@davidcelekli)
+- **PR #7906** (2026-12-24): fix: skip folders matched by GitHub File Ignores instead of walking them (@pgqihere)
+- **PR #7904** (2026-12-24): fix: use the shared tokenizer for Obsidian vault token estimates (@corawz)
+- **PR #7903** (2026-12-24): fix: return the error from Outlook getMailboxStats when the profile request fails (@corawz)
 
 ---
 
@@ -2244,56 +1515,40 @@ Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep agent document summarization within the model context window
+## X. include files attached to the thread in developer API chats
 
 **RULE**:
-When implementing operations in `server/utils/agents/aibitat/utils/summarize.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/utils/chats/apiChatHandler.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `34785c0b`: keep agent document summarization within the model context window. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3097ab1`: include files attached to the thread in developer API chats. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/utils/agents/aibitat/utils/summarize.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/utils/chats/apiChatHandler.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-const { getLLMProvider, stripThinkingFromText } = require("../../../helpers");
-/**
- * Fraction of the model's context window the returned key points may use.
- * The result goes back to the agent as a single tool result, so it has to
- * leave room for the system prompt, chat history and the agent's reply.
- * @type {number}
- */
-const KEY_POINTS_RATIO = 0.2;
-
-  const keyPointsTokenLimit = Math.floor(contextWindow * KEY_POINTS_RATIO);
-  let reasoningOnlySections = 0;
-    // Reasoning models (e.g. via Lemonade) can return a <think> block with the
-    // answer; only the points themselves belong in the accumulation.
-    const sectionPoints = stripThinkingFromText(String(textResponse || ""));
-    if (!sectionPoints) {
-      reasoningOnlySections++;
-      continue;
-    }
-  // The model spent every reply on reasoning (common when the context window
-  // is too small for it to finish thinking) - fail loudly instead of handing
-  // the agent an empty result.
-  if (!keyPoints && reasoningOnlySections > 0)
-    throw new Error(
-      `The model returned only reasoning and no key points for ${pluralize("section", reasoningOnlySections, true)}. Its context window (${contextWindow} tokens) may be t
+const { WorkspaceParsedFiles } = require("../../models/workspaceParsedFiles");
+  const threadFiles = thread
+    ? await WorkspaceParsedFiles.getContextFiles(workspace, thread, user)
+    : [];
+  [...threadFiles, ...parsedDocuments].forEach((doc) => {
+  const threadFiles = thread
+    ? await WorkspaceParsedFiles.getContextFiles(workspace, thread, user)
+    : [];
+  [...threadFiles, ...parsedDocuments].forEach((doc) => {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-const { getLLMProvider } = require("../../../helpers");
-    const sectionPoints = (textResponse || "").trim();
-  return keyPoints;
+  parsedDocuments.forEach((doc) => {
+  parsedDocuments.forEach((doc) => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `34785c0b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3097ab1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

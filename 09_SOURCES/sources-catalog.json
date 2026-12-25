@@ -465,8 +465,8 @@
     "sourceUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
     "sourceVersion": "hf-phocinae-phocinae-largha-150m-v1",
     "license": "Open-Source",
-    "contentHash": "1f14eb61fa6f60577985d6e576cba12dc566eeacbe708f1341bb189e7dad86a3",
-    "lastHarvestedAt": "2026-12-20T01:22:33.066Z",
+    "contentHash": "199cbd326eacc2764d730961b540731946a2130085becd5a543f67f479c20124",
+    "lastHarvestedAt": "2026-12-25T00:07:37.243Z",
     "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1"
   },
   "hf-comfy-org-qwen-image-2.1": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "5290caa9",
+    "sourceVersion": "14df84ad",
     "license": "MIT",
-    "contentHash": "b3e98610be6b18acd756a3094f5522bf1feb9df944393a41b0f351d9d295d276",
-    "lastHarvestedAt": "2026-12-22T00:27:08.089Z",
+    "contentHash": "0cf242b808c179e08cef77ad25f75c89b9e51d8d6fbfbb4d706b497c9937ec6c",
+    "lastHarvestedAt": "2026-12-25T00:07:52.395Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {
@@ -7533,10 +7533,10 @@
     "repository": "microsoft/react-native-windows",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/react-native-windows",
-    "sourceVersion": "7e290f2b",
+    "sourceVersion": "066bceae",
     "license": "NOASSERTION",
-    "contentHash": "83b4a5f08b5b88536c46d3d45604e336b6659f742f7656603f979e9eaa938422",
-    "lastHarvestedAt": "2026-12-21T03:50:12.466Z",
+    "contentHash": "1c2ca3734c33cd22cf24599536abd1882b06aaa15f1ba152c0a07ef38aab24d7",
+    "lastHarvestedAt": "2026-12-25T00:07:44.675Z",
     "learningId": "learn-github-microsoft-react-native-windows"
   },
   "paradedb-paradedb": {

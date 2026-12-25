@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-24T23:55:18.433Z",
-    "lastVerified": "2026-12-24T23:55:18.433Z",
+    "lastChecked": "2026-12-25T00:07:56.571Z",
+    "lastVerified": "2026-12-25T00:07:56.571Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,18 +102,28 @@
     "revisionIdentifier": "33388992"
   },
   "mintplex-labs-anything-llm": {
-    "name": "anything-llm",
+    "name": "Mintplex-Labs/anything-llm",
     "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "lastChecked": "2026-12-23T15:57:25.602Z",
-    "revisionIdentifier": "5290caa9",
-    "lastVerified": "2026-12-23T15:57:25.602Z"
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-25T00:07:50.401Z",
+    "lastVerified": "2026-12-25T00:07:50.401Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mintplex-labs-anything-llm",
+    "contentHash": "0cf242b808c179e08cef77ad25f75c89b9e51d8d6fbfbb4d706b497c9937ec6c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 20,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-24T23:16:51.100Z",
+    "lastChecked": "2026-12-25T00:07:48.702Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-24T23:16:51.100Z"
+    "lastVerified": "2026-12-25T00:07:48.702Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -390,8 +400,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T16:54:41.897Z",
-    "lastVerified": "2026-12-24T16:54:41.897Z",
+    "lastChecked": "2026-12-25T00:07:43.578Z",
+    "lastVerified": "2026-12-25T00:07:43.578Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -825,9 +835,9 @@
   "kong-kubernetes-ingress-controller": {
     "name": "kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "lastChecked": "2026-12-23T18:44:41.046Z",
+    "lastChecked": "2026-12-25T00:07:41.085Z",
     "revisionIdentifier": "d543d21a",
-    "lastVerified": "2026-12-23T18:44:41.046Z"
+    "lastVerified": "2026-12-25T00:07:41.085Z"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -7285,5 +7295,46 @@
     "lastChecked": "2026-12-24T23:54:59.022Z",
     "revisionIdentifier": "ef49367c",
     "lastVerified": "2026-12-24T23:54:59.022Z"
+  },
+  "bgreenwell-doxx": {
+    "name": "doxx",
+    "officialUrl": "https://github.com/bgreenwell/doxx",
+    "lastChecked": "2026-12-25T00:07:33.485Z",
+    "revisionIdentifier": "062819a1",
+    "lastVerified": "2026-12-25T00:07:33.485Z"
+  },
+  "hf-phocinae-phocinae-largha-150m-v1": {
+    "name": "Phocinae/Phocinae-Largha-150M-v1",
+    "officialUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T00:07:36.139Z",
+    "lastVerified": "2026-12-25T00:07:36.139Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+    "contentHash": "199cbd326eacc2764d730961b540731946a2130085becd5a543f67f479c20124",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "microsoft-react-native-windows": {
+    "name": "microsoft/react-native-windows",
+    "officialUrl": "https://github.com/microsoft/react-native-windows",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-25T00:07:42.741Z",
+    "lastVerified": "2026-12-25T00:07:42.741Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-microsoft-react-native-windows",
+    "contentHash": "1c2ca3734c33cd22cf24599536abd1882b06aaa15f1ba152c0a07ef38aab24d7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }
