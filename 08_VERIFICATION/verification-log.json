@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-QNXU",
-    "timestamp": "2026-12-23T09:33:34.770Z",
-    "repository": "anshpay/simbox",
-    "learningId": "learn-github-anshpay-simbox",
-    "contentHash": "f8901ee19a972495834c1ae506ad9f6d3a11bf7a2a34b702bfacbc40f2b5a7eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-QRUS",
-    "timestamp": "2026-12-23T09:33:39.844Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "4926de594e3e91a73d3f7beea314c995cba8a72c13485cf898a709c9f6596afd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-F7VF",
     "timestamp": "2026-12-23T09:52:40.347Z",
     "repository": "argoproj/argo-workflows",
@@ -7492,6 +7462,36 @@
     "contentHash": "f40a99f96ce9884a06d9a07dd1b9c7be38a6f9cff38a8ccda2ae3d725c2c3450",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-OYQ7",
+    "timestamp": "2026-12-25T09:35:35.887Z",
+    "repository": "EL4CTEO/fast-anything",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "868b17e2a0fdd5fc82f7d5a071538c646cc02661cc22082326b73e5599d76155",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-PH9N",
+    "timestamp": "2026-12-25T09:35:59.915Z",
+    "repository": "PeerDB-io/peerdb",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "520868d7023da235b529b36806ef4ad8be5222d4b844dd91403af7975c2a1eba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

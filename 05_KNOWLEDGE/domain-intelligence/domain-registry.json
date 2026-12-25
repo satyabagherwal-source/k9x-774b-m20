@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T09:09:43.322Z",
-  "total_records": 4770,
+  "last_updated": "2026-12-25T09:37:00.412Z",
+  "total_records": 4771,
   "domains": {
     "A": {
       "total": 61,
@@ -146,7 +146,7 @@
       ]
     },
     "D": {
-      "total": 1531,
+      "total": 1532,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1678,7 +1678,8 @@
         "domain_intelligence-research-knowledge-intelligence-fermionresearch-neutrino-2-core-invariants",
         "DOM-D-63BEDD90",
         "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-neutrino-2-learnings-core-inv",
-        "DOM-D-0FC863A1"
+        "DOM-D-0FC863A1",
+        "DOM-D-3A574945"
       ]
     },
     "E": {
@@ -25941,8 +25942,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8c18e79c534fc053016930607d24f5fbeafa90983b66be6601cceea5b89f0173",
-      "created_at": "2026-12-25T09:09:43.322Z"
+      "content_hash": "629fa72f7fd847e4273a49a8f30a0c6388a4229a9d73aee679057559d8b1bf8f",
+      "created_at": "2026-12-25T09:37:00.412Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -32308,8 +32309,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "b696945d9961478f5b1b0ed157405ffe71784042f37213b9886bfb6caee43195",
-      "created_at": "2026-12-24T03:30:16.955Z"
+      "content_hash": "63ad3bd0491d8e4c8e05214fb5a6e2b476765acfce80a8d0e53f9acdb7eb000b",
+      "created_at": "2026-12-25T09:36:01.902Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -32317,8 +32318,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "b1427da9246659d16cc9ff84accbe1e81e1162b0b53a997ef802a650fea31125",
-      "created_at": "2026-12-24T03:30:33.145Z"
+      "content_hash": "9a017087fb7416c36869d3c08232c04a59047bded38721e9975391ce9768b555",
+      "created_at": "2026-12-25T09:36:54.903Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -55956,8 +55957,8 @@
       "title": "Technical Construction Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-technical-construction-intelligence-el4cteo-fast-anything-.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "1611f83a130eff798bf096c50f0dd7a83f89d945ddb7ee6fc5b88af0faeac464",
-      "created_at": "2026-12-22T23:24:56.086Z"
+      "content_hash": "f6a18c41e94aa5441135670c6ee20caa105f34a5fbd4053c123ebb961c151333",
+      "created_at": "2026-12-25T09:35:37.913Z"
     },
     "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria",
@@ -55965,8 +55966,8 @@
       "title": "Technical Construction Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-learnings-technical-construction-intelligence-el4cteo-fast.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "093565b022c41edb68d32abdb4c5ddccff8226536906ed9527067962145b9639",
-      "created_at": "2026-12-22T23:25:07.783Z"
+      "content_hash": "5c320a7c2578ddb37685ce26ae601fef42407130527f95ac9994ccb81303b408",
+      "created_at": "2026-12-25T09:36:08.090Z"
     },
     "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",
@@ -86670,6 +86671,40 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-25T09:09:31.567Z"
+    },
+    "DOM-D-3A574945": {
+      "record_id": "DOM-D-3A574945",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "Untyped `_id` Invalidation in Structured Ingestion Mappings (BUG-PEERDB-01)",
+      "content": "Validation utilities must remain decoupled from connector-specific semantics by parameterizing source exemptions via `ignoredColumns` slices rather than embedding connector type checks inside generic validation libraries.",
+      "content_hash": "a17f76d8e8bd06b1478733c7bb958825ca56d8473839b7351e07405c2aa7f12d",
+      "summary": "`ValidateColumns` was hardcoded to assume that every column in the schema mapping required a destination type definition, violating the prin -> Validation utilities must remain decoupled from connector-specific semantics by parameterizing source exemptions via `ignoredColumns` slices",
+      "provenance": {
+        "source_uri": "project://peerdb-io-peerdb/peerdb-io-peerdb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T09:36:09.261Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (peerdb-io-peerdb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `30619301`, PR #5235, Resolves DBI-1473. Files: `flow/cmd/validate_mirror.go`, `flow/connectors/utils/structured/validations.go`, `flow/connectors/utils/structured/validations_test.go`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T09:36:52.408Z"
     }
   }
 }

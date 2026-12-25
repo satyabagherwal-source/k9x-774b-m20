@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T09:06:49.872Z",
+  "last_updated": "2026-12-25T09:35:59.937Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "b8e771417153d1689427121b315f78cf25bc47d465dbeacee1cf41844a04eb72",
-      "verified_at": "2026-12-24T03:30:16.002Z",
+      "content_hash": "520868d7023da235b529b36806ef4ad8be5222d4b844dd91403af7975c2a1eba",
+      "verified_at": "2026-12-25T09:35:59.936Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T03:30:16.002Z"
+      "last_updated": "2026-12-25T09:35:59.936Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -19971,14 +19971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-el4cteo-fast-anything",
-      "content_hash": "04743fe6883333816ac9a4568117d960c00f1941e06fc424d5efb5030ee55da3",
-      "verified_at": "2026-12-22T23:24:55.410Z",
+      "content_hash": "868b17e2a0fdd5fc82f7d5a071538c646cc02661cc22082326b73e5599d76155",
+      "verified_at": "2026-12-25T09:35:35.908Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T23:24:55.410Z"
+      "last_updated": "2026-12-25T09:35:35.908Z"
     },
     "daveebbelaar/bama": {
       "repository": "daveebbelaar/bama",

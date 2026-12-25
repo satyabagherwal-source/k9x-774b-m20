@@ -21836,3 +21836,6 @@ Every entry in this ledger must capture:
 | `learn-dom-k-621db276` | `project://apache-maka` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md` | 2026-12-25T09:07:35.285Z |
 | `learn-dom-h-b4de403f` | `project://apache-maka` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md` | 2026-12-25T09:08:25.190Z |
 | `learn-dom-k-05066771` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-25T09:09:31.658Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `36630542` | Multi-dimensional audit evidence | 2026-12-25T09:35:35.894Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `30619301` | Multi-dimensional audit evidence | 2026-12-25T09:35:59.923Z |
+| `learn-dom-d-3a574945` | `project://peerdb-io-peerdb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md` | 2026-12-25T09:36:52.505Z |

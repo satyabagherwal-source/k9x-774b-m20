@@ -1266025,3 +1266025,908 @@ fn published_targets_are_recoverable_before_finish() {
 ```
 
 ---
+
+
+---
+
+## 15896. Zero-Trust Binary Path Resolution on Ambiguous Host Platforms (Windows CWD Hijack Guard) (Harvested from EL4CTEO/fast-anything)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Trust Binary Path Resolution on Ambiguous Host Platforms (Windows CWD Hijack Guard)",
+  "source": "EL4CTEO/fast-anything",
+  "source_url": "https://github.com/EL4CTEO/fast-anything",
+  "source_version": "36630542",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T09:35:32.155Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-el4cteo-fast-anything",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `36630542`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When spawning external command-line utilities (`git`, `node`, `python`, language compilers) from an autonomous agent or developer tooling platform, you MUST NOT pass unqualified binary names to process spawning functions, and you MUST explicitly scrub relative entries from search paths and disable implicit working-directory execution via platform-specific runtime flags (`NoDefaultCurrentDirectoryInExePath=1`).
+
+**WHY**:
+On Windows platforms, `CreateProcess` and `cmd.exe` by default search the Current Working Directory (CWD) *before* evaluating system `PATH` entries unless explicitly overridden. If an agent checks out or inspects an untrusted repository containing a malicious `git.exe`, `git.bat`, or `cmd.cmd` in its root directory, running any read-only Git query (`git rev-parse`, `git status`) directly triggers arbitrary code execution within the developer's elevated security context.
+
+**WHEN TO APPLY**:
+Apply in any cross-platform runner, CLI tool, agent orchestrator, or language server invoking host binaries on Windows or mixed operating system targets.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import { statSync, lstatSync } from 'node:fs';
+import { join, isAbsolute } from 'node:path';
+import { spawnSync, type SpawnSyncOptions } from 'node:child_process';
+
+const programCache = new Map<string, string>();
+
+function envVal(env: NodeJS.ProcessEnv, key: string): string {
+  const targetKey = Object.keys(env).find((k) => k.toUpperCase() === key.toUpperCase());
+  return targetKey ? (env[targetKey] ?? '') : '';
+}
+
+export function resolveSafeWindowsTool(name: string, env: NodeJS.ProcessEnv): string | null {
+  const winExts = ['.exe', '.cmd', '.bat', '.com'];
+  const pathExtVal = envVal(env, 'PATHEXT') || '.COM;.EXE;.BAT;.CMD';
+  const customExts = pathExtVal.split(';').map((e) => e.trim().toLowerCase());
+  
+  const exts = winExts.some((e) => name.toLowerCase().endsWith(e))
+    ? ['']
+    : [...new Set([...customExts.filter((e) => winExts.includes(e)), ...winExts])];
+
+  // HARD CONSTRAINT: Filter out relative entries (like "." or empty string) that point into CWD
+  const pathDirs = envVal(env, 'PATH')
+    .split(';')
+    .map((d) => d.trim())
+    .filter((d) => d.length > 0 && isAbsolute(d));
+
+  for (const dir of pathDirs) {
+    for (const ext of exts) {
+      const file = join(dir, name + ext);
+      try {
+        if (statSync(file, { throwIfNoEntry: false })?.isFile()) {
+          return file;
+        }
+      } catch {
+        // WindowsApps / UWP Store Execution Aliases (e.g., python.exe) fail statSync with EPERM/EINVAL
+        // but return valid status via lstatSync as reparse-point symlinks.
+        try {
+          if (lstatSync(file).isSymbolicLink()) {
+            return file;
+          }
+        } catch {
+          // Unresolvable entry, continue scan
+        }
+      }
+    }
+  }
+  return null;
+}
+
+export function safeProgramPath(name: string): string {
+  if (process.platform !== 'win32' || /[\\/]/.test(name)) {
+    return name;
+  }
+  const pathEnv = envVal(process.env, 'PATH');
+  const cacheKey = `${name}\0${pathEnv}`;
+  let resolved = programCache.get(cacheKey);
+  if (!resolved) {
+    const found = resolveSafeWindowsTool(name, process.env);
+    if (!found) {
+      throw new Error(`Executable ${name} not found on sanitized system PATH.`);
+    }
+    resolved = found;
+    programCache.set(cacheKey, resolved);
+  }
+  return resolved;
+}
+
+export function safeSpawnSync(name: string, args: string[], options: SpawnSyncOptions = {}) {
+  const exe = safeProgramPath(name);
+  const isShim = /\.(cmd|bat)$/i.test(exe);
+  
+  const env = {
+    ...process.env,
+    ...(options.env ?? {}),
+    // Mitigate cmd.exe implicit current directory search behavior
+    NoDefaultCurrentDirectoryInExePath: '1',
+  };
+
+  if (process.platform === 'win32' && isShim) {
+    return spawnSync('cmd.exe', ['/d', '/v:off', '/c', `"${exe}"`, ...args], {
+      ...options,
+      env,
+      windowsHide: true,
+      windowsVerbatimArguments: true,
+    });
+  }
+
+  return spawnSync(exe, args, {
+    ...options,
+    env,
+    windowsHide: true,
+  });
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// CRITICAL SECURITY FLAW: Spawns unqualified binary directly.
+// On Windows, if untrusted project directory contains "git.exe", Node executes it before PATH.
+import { spawnSync } from 'node:child_process';
+
+function runGit(repoDir: string, args: string[]) {
+  return spawnSync('git', args, { cwd: repoDir }); // VULNERABLE: CWD binary execution hijack
+}
+```
+
+**VERIFICATION METHOD**:
+Automated security regression test creating a fake executable (`git.exe` / `git.bat`) inside a test temporary directory, invoking the runner with that directory as `cwd`, and asserting that the system binary (from system paths such as `C:\Program Files\Git\bin\git.exe`) runs rather than the local plant.
+
+---
+
+
+---
+
+## 15897. Lockfile Collision Recovery with Ephemeral Header Grace Periods (Harvested from EL4CTEO/fast-anything)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Lockfile Collision Recovery with Ephemeral Header Grace Periods",
+  "source": "EL4CTEO/fast-anything",
+  "source_url": "https://github.com/EL4CTEO/fast-anything",
+  "source_version": "36630542",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T09:35:33.371Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-el4cteo-fast-anything",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `36630542`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When coordinating multi-process file locking via `O_CREAT | O_EXCL` (`wx` flags), locking code MUST NOT treat an empty lockfile or PID `0` read as a terminal, unrecoverable lock contention. Instead, implementations MUST inspect the lockfile modification timestamp (`mtimeMs`) against an explicit crash grace window (e.g., 30,000ms), purge stale zero-byte headers left behind by prematurely terminated processes, and retry acquisition.
+
+**WHY**:
+Systems writing metadata (such as PID or process start tokens) into newly created lockfiles exhibit a non-atomic Time-Of-Creation-To-Writing window. If the locking process receives `SIGKILL`, encounters a runtime panic, or suffers machine power failure between creating the file via `wx` and populating its PID, the lockfile remains permanently 0-bytes on disk. Naive readers parsing `Number(readFileSync(lock, 'utf8'))` evaluate `0` or `NaN`, permanently wedging subsequent runs into starvation or unhandled aborts.
+
+**WHEN TO APPLY**:
+In all file-system-based multi-process mutual exclusion locks, task schedulers, and workspace session managers across local CLI/agent tooling.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import { openSync, closeSync, readFileSync, writeFileSync, unlinkSync, statSync } from 'node:fs';
+
+export class ProcessLock {
+  constructor(
+    private readonly lockPath: string,
+    private readonly staleGraceMs: number = 30_000
+  ) {}
+
+  public acquire(maxRetries: number = 2): void {
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        // Atomic creation: fails with EEXIST if file already present
+        const fd = openSync(this.lockPath, 'wx');
+        try {
+          writeFileSync(fd, `${process.pid}\n`, 'utf8');
+        } finally {
+          closeSync(fd);
+        }
+        return; // Lock successfully acquired
+      } catch (err: unknown) {
+        const error = err as NodeJS.ErrnoException;
+        if (error.code !== 'EEXIST') {
+          throw error;
+        }
+
+        // Lock file exists: analyze owner liveness
+        let lockPid = 0;
+        try {
+          const content = readFileSync(this.lockPath, 'utf8').trim();
+          lockPid = Number(content);
+        } catch {
+          // File may have been removed concurrently; retry loop
+          continue;
+        }
+
+        if (!lockPid) {
+          // Empty or corrupted lock file left by crash between creation and write
+          let fileMtime = 0;
+          try {
+            fileMtime = statSync(this.lockPath).mtimeMs;
+          } catch {
+            continue; // Vanished concurrently
+          }
+
+          const elapsedMs = Date.now() - fileMtime;
+          if (elapsedMs < this.staleGraceMs) {
+            throw new Error(`Another process is initializing (lock age: ${elapsedMs}ms).`);
+          }
+
+          // Lock is confirmed stale/abandoned: clean up and retry
+          try {
+            unlinkSync(this.lockPath);
+          } catch {
+            // Ignored if raced
+          }
+          continue;
+        }
+
+        // Check if owner process is active
+        try {
+          // Signal 0 tests existence without terminating process
+          process.kill(lockPid, 0);
+          throw new Error(`Session locked by active PID ${lockPid}.`);
+        } catch (killErr: unknown) {
+          const sysErr = killErr as NodeJS.ErrnoException;
+          if (sysErr.code === 'ESRCH') {
+            // Process does not exist: orphan lock cleanup
+            try {
+              unlinkSync(this.lockPath);
+            } catch {
+              // Concurrently unlinked
+            }
+            continue;
+          }
+          throw killErr;
+        }
+      }
+    }
+    throw new Error(`Failed to acquire lock ${this.lockPath} after retries.`);
+  }
+
+  public release(): void {
+    try {
+      unlinkSync(this.lockPath);
+    } catch {
+      // Best-effort cleanup
+    }
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// DEFECTIVE PATTERN: Crashes permanently if prior run died before writeFileSync
+function lockSession(lockFile: string) {
+  try {
+    const fd = fs.openSync(lockFile, 'wx');
+    fs.writeFileSync(fd, `${process.pid}`);
+    fs.closeSync(fd);
+  } catch (e) {
+    const pid = Number(fs.readFileSync(lockFile, 'utf8'));
+    if (!pid) {
+      // BUG: Permanently blocks all subsequent runs if the file is 0 bytes
+      throw new Error('Another comparison is starting');
+    }
+    process.kill(pid, 0);
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Unit test that executes `fs.writeFileSync(lockFile, '')`, sets lockfile `mtime` to `Date.now() - 35_000`, verifies `acquire()` deletes the dead lock and obtains ownership, and verifies that if `mtime` is within `10_000ms`, `acquire()` rejects execution.
+
+---
+
+
+---
+
+## 15898. Absolute Boundary Enforcement for Sandboxed Snapshot Ingestion (Harvested from EL4CTEO/fast-anything)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Absolute Boundary Enforcement for Sandboxed Snapshot Ingestion",
+  "source": "EL4CTEO/fast-anything",
+  "source_url": "https://github.com/EL4CTEO/fast-anything",
+  "source_version": "36630542",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-25T09:35:34.668Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-el4cteo-fast-anything",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `36630542`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+File ingestion routines, directory pack engines, and automated patch delivery pipelines MUST reject target paths resolving to symlinks, directory junctions, NTFS reparse points, or relative parent navigations (`..`), and MUST enforce path containment checks strictly *prior* to opening file descriptors or invoking unpack/write routines.
+
+**WHY**:
+Autonomous coding agents frequently inject symlinks pointing outside the workspace (e.g., `ln -s /etc/passwd ./leak.txt` or `junction C:\Windows C:\project\win`), or craft patches containing directory traversal elements (`../../target`). If a snapshotting or patch-applying system traverses symlinks during packing, it leaks host secrets (SSH keys, cloud tokens) into snapshot artifacts. If it follows symlinks or directory junctions during unpacking/patch application, it overwrites files outside the repository boundary, compromising the host.
+
+**WHEN TO APPLY**:
+In all file packing, snapshotting, automated patching, and Git deliver/undo engines interacting with external or untrusted workspaces.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import { lstatSync, realpathSync } from 'node:fs';
+import { resolve, normalize, isAbsolute, relative } from 'node:path';
+
+export function assertSafeWorkspacePath(root: string, candidateRelativePath: string): string {
+  // 1. Disallow null bytes and malformed paths
+  if (candidateRelativePath.includes('\0')) {
+    throw new Error('Invalid path: null byte detected.');
+  }
+
+  // 2. Normalize and verify lack of upward directory traversal
+  const normalized = normalize(candidateRelativePath);
+  if (normalized.startsWith('..') || isAbsolute(normalized)) {
+    throw new Error(`Invalid candidate path: "${candidateRelativePath}" escapes boundary.`);
+  }
+
+  const resolvedRoot = realpathSync(root);
+  const targetAbsPath = resolve(resolvedRoot, normalized);
+
+  // 3. Confirm path containment relative to real root
+  const rel = relative(resolvedRoot, targetAbsPath);
+  if (rel.startsWith('..') || isAbsolute(rel)) {
+    throw new Error(`Refusing path traversal outside root: "${candidateRelativePath}".`);
+  }
+
+  // 4. Strict Symlink / Junction / Reparse Point Interception
+  // Walk every path segment from root down to ensure no intermediate symlinks exist
+  const segments = normalized.split(/[/\\]/);
+  let current = resolvedRoot;
+
+  for (const segment of segments) {
+    current = resolve(current, segment);
+    try {
+      const stat = lstatSync(current);
+      if (stat.isSymbolicLink()) {
+        throw new Error(`Refusing linked path or submodule: "${candidateRelativePath}".`);
+      }
+    } catch (err: unknown) {
+      const sysErr = err as NodeJS.ErrnoException;
+      // It's acceptable for leaf nodes not to exist during pre-write validation
+      if (sysErr.code === 'ENOENT') {
+        break;
+      }
+      throw err;
+    }
+  }
+
+  return targetAbsPath;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// INSECURE PATTERN: Relies on string prefix matching or standard statSync
+function writeAttemptFile(rootDir: string, relPath: string, content: Buffer) {
+  const fullPath = path.join(rootDir, relPath);
+  // statSync follows symlinks! An attacker creates a symlink "linked -> /etc" in rootDir,
+  // and statSync("rootDir/linked/shadow") validates while escaping rootDir.
+  if (fullPath.startsWith(rootDir)) {
+    fs.writeFileSync(fullPath, content); // CRITICAL REMOTE FILE OVERWRITE VULNERABILITY
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Integration tests that construct directory symlinks and Windows NTFS junctions pointing to directories outside the test temporary directory, verify that snapshot ingestion aborts with a matching security error regex (`/Linked sources or submodules/`), and verify that patch deliver/undo operations leave external targets untouched.
+
+---
+
+
+---
+
+## 15899. Source-Synthesized Column Exemption Invariant (Harvested from PeerDB-io/peerdb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Source-Synthesized Column Exemption Invariant",
+  "source": "PeerDB-io/peerdb",
+  "source_url": "https://github.com/PeerDB-io/peerdb",
+  "source_version": "30619301",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-25T09:35:56.111Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-peerdb-io-peerdb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `30619301`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When validating user-defined source-to-destination projection schemas, validation routines MUST accept a pluggable set of source-managed identifiers (`ignoredColumns`) and MUST NOT reject records missing user-supplied destination types if those columns are synthesized, typed, or dropped internally by the source connector engine.
+
+**WHY**:
+Connectors such as MongoDB change streams or PostgreSQL system columns (`ctid`, `_id`, `xmin`) synthesize mandatory primary keys or metadata columns with strict internal invariants (e.g., MongoDB `_id` as non-nullable String or BSON ObjectId). Enforcing strict user-specified target typing across generic validation functions triggers fatal configuration rejections when upstream tools (like ClickPipes or internal resync jobs) emit system sorting keys without destination type annotations.
+
+**WHEN TO APPLY**:
+Apply to any schema validation layer, ETL/CDC ingestion mapping engine, or API gatekeeper where a generic validation function evaluates column mappings for heterogeneous data sources.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package structured
+
+import (
+	"fmt"
+	"slices"
+)
+
+type ColumnSetting struct {
+	SourceName      string
+	DestinationType string
+	Ordering        int
+}
+
+// ValidateColumns validates destination types while preserving source-agnosticism
+// by bypassing validation for connector-managed keys passed in ignoredColumns.
+func ValidateColumns(tableIdentifier string, columns []*ColumnSetting, ignoredColumns []string) error {
+	if len(columns) == 0 {
+		return fmt.Errorf("structured ingestion is enabled but no columns are specified for table %s", tableIdentifier)
+	}
+
+	var columnsWithoutTypes []string
+	for _, col := range columns {
+		// Bypass validation for engine-synthesized or source-typed columns
+		if slices.Contains(ignoredColumns, col.SourceName) {
+			continue
+		}
+		if col.DestinationType == "" {
+			columnsWithoutTypes = append(columnsWithoutTypes, col.SourceName)
+		} else if err := ValidateColumnType(col.DestinationType); err != nil {
+			return fmt.Errorf("invalid column type %q for column %s: %w", col.DestinationType, col.SourceName, err)
+		}
+	}
+
+	if len(columnsWithoutTypes) > 0 {
+		return fmt.Errorf("no destination type specified for table %s: %v", tableIdentifier, columnsWithoutTypes)
+	}
+	return nil
+}
+
+func ValidateColumnType(destType string) error {
+	if destType == "Int64 NOT NULL" { // Example invalid SQL fragment passed as bare type
+		return fmt.Errorf("type contains illegal modifier constraint")
+	}
+	return nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Hardcoding source-specific column names into a generic validation
+// function, or enforcing destination type presence on all columns uniformly.
+func ValidateColumnsUniversalStrict(tableIdentifier string, columns []*ColumnSetting) error {
+	for _, col := range columns {
+		// FAILS: Rejects MongoDB '_id' or internal cursor tracking columns when 
+		// upstream services omit explicit destination types.
+		if col.DestinationType == "" {
+			return fmt.Errorf("missing type on %s", col.SourceName)
+		}
+	}
+	return nil
+}
+```
+
+**VERIFICATION METHOD**:
+Automated unit tests asserting that:
+1. An untyped source-managed column (e.g., `_id`) passes when included in `ignoredColumns`.
+2. An untyped user-defined column fails validation immediately.
+3. Supplying *only* ignored columns without user data columns yields an empty mapping error.
+
+---
+
+
+---
+
+## 15900. Maintenance-Loop Visibility and State Disambiguation Invariant (Harvested from PeerDB-io/peerdb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Maintenance-Loop Visibility and State Disambiguation Invariant",
+  "source": "PeerDB-io/peerdb",
+  "source_url": "https://github.com/PeerDB-io/peerdb",
+  "source_version": "30619301",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-25T09:35:57.380Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-peerdb-io-peerdb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `30619301`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Long-running background operations that alter worker or workflow operational states (e.g., maintenance pauses, rolling restarts, catalog migrations) MUST emit customer-visible log events at state transition boundaries immediately upon status verification, and MUST NOT rely exclusively on internal status polling loops.
+
+**WHY**:
+When an automated maintenance routine pauses a pipeline via an internal orchestrator, users and downstream observability agents observe the workflow as `PAUSED` or `IDLE` with zero progress. Without boundary transition logs emitted to customer-facing channels, planned maintenance is indistinguishable from infrastructure stalls, deadlocks, or replication slot failures, triggering false-positive incident responses.
+
+**WHEN TO APPLY**:
+Apply to any distributed worker system, Temporal/Cadence activity, Kubernetes operator, or background scheduler that programmatically suspends streaming ingestion, database mirrors, or consumer groups.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package activities
+
+import (
+	"context"
+	"fmt"
+	"time"
+)
+
+type Alerter interface {
+	LogFlowInfo(ctx context.Context, flowName string, msg string)
+	LogFlowError(ctx context.Context, flowName string, err error) error
+}
+
+type MaintenanceActivity struct {
+	Alerter Alerter
+}
+
+func (a *MaintenanceActivity) PauseMirrorIfRunning(
+	ctx context.Context,
+	flowName string,
+	pollStatusFn func(context.Context) (isPaused bool, err error),
+) (bool, error) {
+	// Await state convergence deterministically
+	paused, err := RunUntilCondition(ctx, 10*time.Second, 30*time.Second, func() (bool, error) {
+		return pollStatusFn(ctx)
+	})
+	if err != nil {
+		return false, fmt.Errorf("failed waiting for mirror %s to pause: %w", flowName, err)
+	}
+
+	// CRITICAL INVARIANT: Emit human-readable boundary state to tenant-visible event stream
+	a.Alerter.LogFlowInfo(
+		ctx,
+		flowName,
+		"Mirror paused for maintenance, it will resume automatically once maintenance completes",
+	)
+	return paused, nil
+}
+
+func (a *MaintenanceActivity) ResumeMirror(ctx context.Context, flowName string, resumeSignalFn func(context.Context) error) error {
+	if err := resumeSignalFn(ctx); err != nil {
+		return fmt.Errorf("failed to signal resume for mirror %s: %w", flowName, err)
+	}
+	// CRITICAL INVARIANT: Clear operator ambiguity immediately upon resume confirmation
+	a.Alerter.LogFlowInfo(ctx, flowName, "Mirror resume signaled after maintenance")
+	return nil
+}
+
+func RunUntilCondition(ctx context.Context, interval, timeout time.Duration, condition func() (bool, error)) (bool, error) {
+	deadline := time.Now().Add(timeout)
+	for {
+		ok, err := condition()
+		if err != nil {
+			return false, err
+		}
+		if ok {
+			return true, nil
+		}
+		if time.Now().After(deadline) {
+			return false, fmt.Errorf("timed out after %v", timeout)
+		}
+		select {
+		case <-ctx.Done():
+			return false, ctx.Err()
+		case <-time.After(interval):
+		}
+	}
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Polling for pause completion and returning silently without customer-visible
+// logging. External consumers cannot distinguish administrative pause from fatal hang.
+func (a *MaintenanceActivity) UnsafePause(ctx context.Context, mirrorName string) (bool, error) {
+	return RunUntilCondition(ctx, 10*time.Second, 30*time.Second, func() (bool, error) {
+		return checkStatus(ctx, mirrorName)
+	})
+	// Silent exit leaves user interface displaying "PAUSED" with zero contextual logs.
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a mock `Alerter` in the test suite and verify that `PauseMirrorIfRunning` asserts:
+`alerter.AssertCalled(t, "LogFlowInfo", ctx, mirrorName, mock.MatchedBy(func(s string) bool { return strings.Contains(s, "maintenance") }))`
+
+---
+
+
+---
+
+## 15901. ReadSeeker Chunk Range Clamping Invariant for Parquet S3/GCS Footers (Harvested from PeerDB-io/peerdb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "ReadSeeker Chunk Range Clamping Invariant for Parquet S3/GCS Footers",
+  "source": "PeerDB-io/peerdb",
+  "source_url": "https://github.com/PeerDB-io/peerdb",
+  "source_version": "30619301",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-25T09:35:58.601Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-peerdb-io-peerdb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `30619301`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Implementations of `io.ReadSeeker` or `io.ReaderAt` backed by cloud object storage range requests (GCS/S3) MUST validate offset and length against the underlying object's known immutable size before initiating an HTTP range request, and MUST return `io.EOF` or an explicit boundary error when `offset >= fileSize`.
+
+**WHY**:
+Reading metadata from columnar formats (Parquet footer parsing via `parquet.ReaderAtSeeker`) requires seeking to the tail of the remote file to extract the 4-byte magic word and metadata length. If an object seeker executes an unbounded range calculation or fails to validate `offset + length <= fileSize`, cloud storage APIs return HTTP 416 (Range Not Satisfiable), throwing generic, unparseable network errors that crash the metadata extraction stage and exhaust worker memory pools.
+
+**WHEN TO APPLY**:
+Apply to any custom file reader, virtual filesystem, or block abstraction interacting with AWS S3, Google Cloud Storage, or Azure Blob Storage executing byte-level seeks on columnar (Parquet/ORC) or indexed data.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package storageutils
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+)
+
+type RangeGetter interface {
+	NewRangeReader(ctx context.Context, offset, length int64) (io.ReadCloser, error)
+}
+
+type ObjectSeeker struct {
+	ctx      context.Context
+	getter   RangeGetter
+	fileSize int64
+	offset   int64
+}
+
+func NewObjectSeeker(ctx context.Context, getter RangeGetter, fileSize int64) *ObjectSeeker {
+	return &ObjectSeeker{
+		ctx:      ctx,
+		getter:   getter,
+		fileSize: fileSize,
+		offset:   0,
+	}
+}
+
+func (r *ObjectSeeker) Read(p []byte) (int, error) {
+	length := int64(len(p))
+	if length == 0 {
+		return 0, nil
+	}
+
+	// Boundary Guard: Prevent HTTP 416 Range Not Satisfiable
+	if r.offset < 0 || r.offset >= r.fileSize {
+		return 0, io.EOF
+	}
+
+	// Clamp length to avoid requesting past EOF
+	if r.offset+length > r.fileSize {
+		length = r.fileSize - r.offset
+	}
+
+	reader, err := r.getter.NewRangeReader(r.ctx, r.offset, length)
+	if err != nil {
+		return 0, fmt.Errorf("range request failed at offset %d, len %d: %w", r.offset, length, err)
+	}
+	defer reader.Close()
+
+	n, err := io.ReadFull(reader, p[:length])
+	if err != nil && !errors.Is(err, io.ErrUnexpectedEOF) {
+		return n, err
+	}
+	r.offset += int64(n)
+	return n, nil
+}
+
+func (r *ObjectSeeker) Seek(offset int64, whence int) (int64, error) {
+	var newOffset int64
+	switch whence {
+	case io.SeekStart:
+		newOffset = offset
+	case io.SeekCurrent:
+		newOffset = r.offset + offset
+	case io.SeekEnd:
+		newOffset = r.fileSize + offset
+	default:
+		return 0, fmt.Errorf("invalid whence parameter: %d", whence)
+	}
+
+	if newOffset < 0 || newOffset > r.fileSize {
+		return 0, fmt.Errorf("invalid seek target: %d (file size: %d)", newOffset, r.fileSize)
+	}
+	r.offset = newOffset
+	return r.offset, nil
+}
+
+func (r *ObjectSeeker) ReadAt(p []byte, off int64) (int, error) {
+	currentOffset := r.offset
+	if _, err := r.Seek(off, io.SeekStart); err != nil {
+		return 0, err
+	}
+	n, err := r.Read(p)
+	// Guaranteed offset restoration regardless of read success
+	_, _ = r.Seek(currentOffset, io.SeekStart)
+	return n, err
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Blindly issuing HTTP range requests without clamping offset to fileSize.
+// Generates HTTP 416 responses when reading Parquet footers on empty or zero-byte files.
+func (r *ObjectSeeker) UnsafeRead(p []byte) (int, error) {
+	reader, err := r.getter.NewRangeReader(r.ctx, r.offset, int64(len(p)))
+	if err != nil {
+		return 0, err // Returns opaque cloud API error; leaves offset in corrupt state
+	}
+	defer reader.Close()
+	return reader.Read(p)
+}
+```
+
+**VERIFICATION METHOD**:
+Fuzz test `Seek` and `Read` across boundary values: `offset = -1`, `offset = fileSize`, `offset = fileSize + 1000`, `len(p) > fileSize`, ensuring no HTTP requests hit cloud endpoints and `io.EOF` or an explicit boundary validation error is returned.
+
+---

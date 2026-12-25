@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T09:06:49.867Z",
-  "total_cycles_completed": 20464,
-  "total_learnings_persisted": 20464,
-  "total_rules_promoted": 17192,
+  "last_updated": "2026-12-25T09:35:59.932Z",
+  "total_cycles_completed": 20466,
+  "total_learnings_persisted": 20466,
+  "total_rules_promoted": 17198,
   "history": [
-    {
-      "timestamp": "2026-12-24T15:00:18.961Z",
-      "repository": "citusdata/citus",
-      "learningId": "learn-github-citusdata-citus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T15:15:32.925Z",
-      "repository": "TencentCloud/Octop",
-      "learningId": "learn-github-tencentcloud-octop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T15:15:33.252Z",
       "repository": "BAAI/bge-reranker-v2-m3",
@@ -1403,6 +1389,20 @@
       "repository": "apache/maka",
       "learningId": "learn-github-apache-maka",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T09:35:35.904Z",
+      "repository": "EL4CTEO/fast-anything",
+      "learningId": "learn-github-el4cteo-fast-anything",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T09:35:59.932Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

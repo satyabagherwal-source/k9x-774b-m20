@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T07:46:38.829Z",
+    "lastChecked": "2026-12-25T09:34:12.501Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T07:46:38.829Z"
+    "lastVerified": "2026-12-25T09:34:12.501Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T09:06:54.789Z",
-    "lastVerified": "2026-12-25T09:06:54.789Z",
+    "lastChecked": "2026-12-25T09:36:05.666Z",
+    "lastVerified": "2026-12-25T09:36:05.666Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -936,9 +936,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-25T01:52:50.126Z",
+    "lastChecked": "2026-12-25T09:34:07.507Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-25T01:52:50.126Z"
+    "lastVerified": "2026-12-25T09:34:07.507Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2564,9 +2564,9 @@
   "pingcap-autoflow": {
     "name": "autoflow",
     "officialUrl": "https://github.com/pingcap/autoflow",
-    "lastChecked": "2026-12-24T00:57:56.064Z",
+    "lastChecked": "2026-12-25T09:34:10.198Z",
     "revisionIdentifier": "bea6675e",
-    "lastVerified": "2026-12-24T00:57:56.064Z"
+    "lastVerified": "2026-12-25T09:34:10.198Z"
   },
   "hf-google-embeddinggemma-biomed": {
     "name": "google/embeddinggemma-biomed",
@@ -3174,14 +3174,14 @@
     "officialUrl": "https://github.com/PeerDB-io/peerdb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T03:30:13.801Z",
-    "lastVerified": "2026-12-24T03:30:13.801Z",
+    "lastChecked": "2026-12-25T09:34:11.081Z",
+    "lastVerified": "2026-12-25T09:34:11.081Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "b8e771417153d1689427121b315f78cf25bc47d465dbeacee1cf41844a04eb72",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "520868d7023da235b529b36806ef4ad8be5222d4b844dd91403af7975c2a1eba",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8770,5 +8770,36 @@
     "lastChecked": "2026-12-25T09:04:29.133Z",
     "revisionIdentifier": "abc1d4ce",
     "lastVerified": "2026-12-25T09:04:29.133Z"
+  },
+  "el4cteo-fast-anything": {
+    "name": "EL4CTEO/fast-anything",
+    "officialUrl": "https://github.com/EL4CTEO/fast-anything",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T09:34:03.726Z",
+    "lastVerified": "2026-12-25T09:34:03.726Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "868b17e2a0fdd5fc82f7d5a071538c646cc02661cc22082326b73e5599d76155",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "serpapi-google-search-results-nodejs": {
+    "name": "google-search-results-nodejs",
+    "officialUrl": "https://github.com/serpapi/google-search-results-nodejs",
+    "lastChecked": "2026-12-25T09:33:59.964Z",
+    "revisionIdentifier": "f6d03fc9",
+    "lastVerified": "2026-12-25T09:33:59.964Z"
+  },
+  "apppear-chartview": {
+    "name": "ChartView",
+    "officialUrl": "https://github.com/AppPear/ChartView",
+    "lastChecked": "2026-12-25T09:34:02.530Z",
+    "revisionIdentifier": "df0b2641",
+    "lastVerified": "2026-12-25T09:34:02.530Z"
   }
 }

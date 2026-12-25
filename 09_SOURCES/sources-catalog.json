@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "4d21fa0e",
+    "sourceVersion": "30619301",
     "license": "AGPL-3.0",
-    "contentHash": "b8e771417153d1689427121b315f78cf25bc47d465dbeacee1cf41844a04eb72",
-    "lastHarvestedAt": "2026-12-24T03:30:15.990Z",
+    "contentHash": "520868d7023da235b529b36806ef4ad8be5222d4b844dd91403af7975c2a1eba",
+    "lastHarvestedAt": "2026-12-25T09:35:59.923Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -13233,10 +13233,10 @@
     "repository": "EL4CTEO/fast-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/EL4CTEO/fast-anything",
-    "sourceVersion": "c598c374",
+    "sourceVersion": "36630542",
     "license": "Apache-2.0",
-    "contentHash": "04743fe6883333816ac9a4568117d960c00f1941e06fc424d5efb5030ee55da3",
-    "lastHarvestedAt": "2026-12-22T23:24:55.400Z",
+    "contentHash": "868b17e2a0fdd5fc82f7d5a071538c646cc02661cc22082326b73e5599d76155",
+    "lastHarvestedAt": "2026-12-25T09:35:35.894Z",
     "learningId": "learn-github-el4cteo-fast-anything"
   },
   "daveebbelaar-bama": {
