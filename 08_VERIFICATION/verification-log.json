@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-3N7B",
-    "timestamp": "2026-12-23T13:55:36.887Z",
-    "repository": "KORMo-VL/KORMo-Web-11B",
-    "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
-    "contentHash": "ac3b63edcf94e0bed68d42d3bb5fbf2f20a1e0fe7dcb5d7bc8383bbdd480c861",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-3SW6",
     "timestamp": "2026-12-23T13:55:44.262Z",
     "repository": "NervJS/taro",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "65773ad463099931854388e4d38f2f62b913287cea056a43153390ab9aa64038",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-AG5S",
+    "timestamp": "2026-12-25T18:16:11.344Z",
+    "repository": "sharkdp/bat",
+    "learningId": "learn-github-sharkdp-bat",
+    "contentHash": "3fd90b7181bb39988fe280666d924d9a8cf1300d1c71b063848ed5f2e13234b4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

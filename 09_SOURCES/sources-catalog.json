@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "61398f03",
+    "sourceVersion": "fe0ba833",
     "license": "Apache-2.0",
-    "contentHash": "206d53702c7fc71a2724eb1ed1ac3d16131770dc1849bdb5b30b3a8957f792ec",
-    "lastHarvestedAt": "2026-12-23T19:15:37.379Z",
+    "contentHash": "3fd90b7181bb39988fe280666d924d9a8cf1300d1c71b063848ed5f2e13234b4",
+    "lastHarvestedAt": "2026-12-25T18:16:11.351Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {

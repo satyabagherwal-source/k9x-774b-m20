@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T17:36:33.592Z",
+  "last_updated": "2026-12-25T18:16:11.366Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "206d53702c7fc71a2724eb1ed1ac3d16131770dc1849bdb5b30b3a8957f792ec",
-      "verified_at": "2026-12-23T19:15:37.389Z",
+      "content_hash": "3fd90b7181bb39988fe280666d924d9a8cf1300d1c71b063848ed5f2e13234b4",
+      "verified_at": "2026-12-25T18:16:11.365Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T19:15:37.389Z"
+      "last_updated": "2026-12-25T18:16:11.365Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",

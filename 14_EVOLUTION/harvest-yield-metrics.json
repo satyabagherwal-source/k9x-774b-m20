@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T17:36:33.588Z",
-  "total_cycles_completed": 20507,
-  "total_learnings_persisted": 20507,
-  "total_rules_promoted": 17243,
+  "last_updated": "2026-12-25T18:16:11.360Z",
+  "total_cycles_completed": 20508,
+  "total_learnings_persisted": 20508,
+  "total_rules_promoted": 17244,
   "history": [
-    {
-      "timestamp": "2026-12-24T19:08:30.603Z",
-      "repository": "kubeshark/kubeshark",
-      "learningId": "learn-github-kubeshark-kubeshark",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T19:23:50.835Z",
       "repository": "lilylilith/QI_2.1_AnyAngle",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-25T17:36:33.588Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T18:16:11.360Z",
+      "repository": "sharkdp/bat",
+      "learningId": "learn-github-sharkdp-bat",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
