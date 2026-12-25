@@ -21768,3 +21768,6 @@
 | `CYCLE-20261225-G52S` | `2026-12-25T05:16:47.668Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md` | Yes (`a1ec5a45...`) |
 | `CYCLE-20261225-G98F` | `2026-12-25T05:16:53.055Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15866` | Yes (`d18d504b...`) |
 | `CYCLE-20261225-GFVB` | `2026-12-25T05:17:01.655Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md` | Yes (`7495bef3...`) |
+| `CYCLE-20261225-X3RE` | `2026-12-25T05:29:59.114Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`9347cd1f...`) |
+| `CYCLE-20261225-X56O` | `2026-12-25T05:30:00.960Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15867` | Yes (`b07ef3b9...`) |
+| `CYCLE-20261225-X8KR` | `2026-12-25T05:30:05.355Z` | `ParthJadhav/app-store-screenshots` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15868` | Yes (`78eb6221...`) |

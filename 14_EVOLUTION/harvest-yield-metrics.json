@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T05:17:01.824Z",
-  "total_cycles_completed": 20433,
-  "total_learnings_persisted": 20433,
-  "total_rules_promoted": 17162,
+  "last_updated": "2026-12-25T05:30:05.369Z",
+  "total_cycles_completed": 20436,
+  "total_learnings_persisted": 20436,
+  "total_rules_promoted": 17164,
   "history": [
-    {
-      "timestamp": "2026-12-24T11:22:57.564Z",
-      "repository": "tencent/Hy4.1-flash",
-      "learningId": "learn-huggingface-tencent-hy4-1-flash",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T11:44:31.676Z",
-      "repository": "deepseek-ai/DeepSeek-V3",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T11:44:33.831Z",
-      "repository": "webrtc-rs/webrtc",
-      "learningId": "learn-github-webrtc-rs-webrtc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T11:44:39.727Z",
       "repository": "lingodotdev/lingo.dev",
@@ -1403,6 +1382,27 @@
       "repository": "langchain4j/langchain4j",
       "learningId": "learn-github-langchain4j-langchain4j",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T05:29:59.129Z",
+      "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T05:30:00.973Z",
+      "repository": "google/tcmalloc",
+      "learningId": "learn-github-google-tcmalloc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T05:30:05.369Z",
+      "repository": "ParthJadhav/app-store-screenshots",
+      "learningId": "learn-github-parthjadhav-app-store-screenshots",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

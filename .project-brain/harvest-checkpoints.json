@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T05:17:01.828Z",
+  "last_updated": "2026-12-25T05:30:05.372Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2631,14 +2631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-      "content_hash": "6c5e3068ac2ce12e21eda794565a00a9b844ca56cd32585316692f7cbc85c76a",
-      "verified_at": "2026-12-20T06:49:00.585Z",
+      "content_hash": "9347cd1fc7fd04d3ae4b8f577a11b62af5782947500d6cfc7e7cda09af3d2030",
+      "verified_at": "2026-12-25T05:29:59.132Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T06:49:00.585Z"
+      "last_updated": "2026-12-25T05:29:59.132Z"
     },
     "OpenMOSS-Team/MOSS-Image-Base": {
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
@@ -11571,14 +11571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-tcmalloc",
-      "content_hash": "0dd5ea163c71807cae47228fecfa71bc8e1359c057db66c2723dcce53649e152",
-      "verified_at": "2026-12-22T20:12:54.088Z",
+      "content_hash": "b07ef3b955da9d20db0519993e5dcf74adc98b79cc14fc82d2f7adc82cca1059",
+      "verified_at": "2026-12-25T05:30:00.975Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T20:12:54.088Z"
+      "last_updated": "2026-12-25T05:30:00.975Z"
     },
     "russhwolf/multiplatform-settings": {
       "repository": "russhwolf/multiplatform-settings",
@@ -11976,14 +11976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-parthjadhav-app-store-screenshots",
-      "content_hash": "4216b8f4a833544fe7d47d178292f01aca3d74ce3a328d892a795474c1111264",
-      "verified_at": "2026-12-21T10:12:32.071Z",
+      "content_hash": "78eb62219a17c537f8834592a9cde851a929faf836f6d89b0cabc7f5bb1dc46c",
+      "verified_at": "2026-12-25T05:30:05.372Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T10:12:32.071Z"
+      "last_updated": "2026-12-25T05:30:05.372Z"
     },
     "Juanpe/About-SwiftUI": {
       "repository": "Juanpe/About-SwiftUI",

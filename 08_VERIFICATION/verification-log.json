@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-OHI1",
-    "timestamp": "2026-12-23T05:47:56.185Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "dc77a03e116060f9e589ea9310b6a72dfd1969489b3ee64e73336b6798b1832d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-99L5",
-    "timestamp": "2026-12-23T06:04:05.705Z",
-    "repository": "Edge0/Edge0-145B-NVFP4",
-    "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
-    "contentHash": "337fa27dab33a236e34ae7d1b24b2a17e50dda49007eb373d29df3bc56933533",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-9G46",
-    "timestamp": "2026-12-23T06:04:14.166Z",
-    "repository": "NihilDigit/piko",
-    "learningId": "learn-github-nihildigit-piko",
-    "contentHash": "0fbb79898178992d38c5024e40c4494a16373b7d41eba2ef8175fc029420aadb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-9L5P",
     "timestamp": "2026-12-23T06:04:20.701Z",
     "repository": "apache/pinot",
@@ -7492,6 +7447,51 @@
     "contentHash": "7495bef3c06d36ee26f41c85bb38faf26a232c53d7b0741b53daf85cbe9c7805",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-X3RE",
+    "timestamp": "2026-12-25T05:29:59.114Z",
+    "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+    "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
+    "contentHash": "9347cd1fc7fd04d3ae4b8f577a11b62af5782947500d6cfc7e7cda09af3d2030",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-X56O",
+    "timestamp": "2026-12-25T05:30:00.960Z",
+    "repository": "google/tcmalloc",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "b07ef3b955da9d20db0519993e5dcf74adc98b79cc14fc82d2f7adc82cca1059",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-X8KR",
+    "timestamp": "2026-12-25T05:30:05.355Z",
+    "repository": "ParthJadhav/app-store-screenshots",
+    "learningId": "learn-github-parthjadhav-app-store-screenshots",
+    "contentHash": "78eb62219a17c537f8834592a9cde851a929faf836f6d89b0cabc7f5bb1dc46c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

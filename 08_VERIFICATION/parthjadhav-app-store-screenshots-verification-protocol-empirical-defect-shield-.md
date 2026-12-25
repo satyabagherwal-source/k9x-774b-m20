@@ -4,22 +4,22 @@
 {
   "source_repository": "ParthJadhav/app-store-screenshots",
   "source_url": "https://github.com/ParthJadhav/app-store-screenshots",
-  "source_version": "9d564719",
+  "source_version": "4214aa67",
   "license": "MIT",
-  "timestamp": "2026-12-21T10:12:32.404Z",
+  "timestamp": "2026-12-25T05:30:05.768Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-parthjadhav-app-store-screenshots",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) (Revision: `9d564719`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T10:12:32.404Z`  
+> **Provenance**: Harvested from [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) (Revision: `4214aa67`).  
+> **License**: MIT | **Timestamp**: `2026-12-25T05:30:05.768Z`  
 > **Learning ID**: `learn-github-parthjadhav-app-store-screenshots`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ParthJadhav/app-store-screenshots` (Commit: `9d564719`)
+- **Target Repository**: `ParthJadhav/app-store-screenshots` (Commit: `4214aa67`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T10:12:26.655Z  
+> **Harvest Timestamp**: 2026-12-25T05:30:03.482Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: end to end app store screenshot creation using AI
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8340 stars
+- **Stars / Engagement**: 8367 stars
 
 ---
 
@@ -80,19 +80,48 @@ import { encodeCanvasPng } from "./png-encode";
 
 const SETTLE_POLL_MS = 50;
 const SETTLE_TIMEOUT_MS = 8000;
+const HIDDEN_WAIT_MS = 50;
 const FINGERPRINT_SIZE = 12;
+/** Too little of an image to tell whether it was painted, such as a phone's rounded corner. */
+const MIN_VISIBLE_SHARE = 0.05;
 const BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const SVG_PREFIX = "data:image/svg+xml;charset=utf-8,";
 
 type Box = { x: number; y: number; w: number; h: number };
-type Sample = Box & { full?: Box; bezel: boolean; coversCrop: boolean };
+type Sample = Box & { full?: Box; bezel: boolean };
 
 export type RenderedSlide = {
   /** Draw the settled slide at the given export size as opaque 24-bit PNG bytes. */
   toPng: (w: number, h: number) => Promise<Uint8Array>;
 };
 
-const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+/**
+ * Wait for `work`, or only a short time while the page is hidden: browsers stop
+ * animation frames there, and may put off decoding images, until it is shown.
+ */
+function waitUnlessHidden(work: Promise<unknown>): Promise<void> {
+  return new Promise((resolve) => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const update = () => {
+      clearTimeout(timer);
+      if (document.hidden) timer = setTimeout(done, HIDDEN_WAIT_MS);
+    };
+    const done = () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", update);
+      resolve();
+    };
+    document.addEventListener("visibilitychange", update);
+    update();
+    work.then(done, done);
+  });
+}
+
+function nextFrame(): Promise<void> {
+  let frame = 0;
+  const painted = new Promise((resolve) => { frame = requestAnimationFrame(resolve); });
+  return waitUnlessHidden(painted).then(() => cancelAnimationFrame(frame));
+}
 
 /**
  * Wait two animation frames, so React's render and the browser's layout and
@@ -106,10 +135,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => {
-      image.decode().then(
-        () => resolve(image),
-        () => resolve(image),
-      );
+      void waitUnlessHidden(image.decode()).then(() => resolve(image));
     };
     image.onerror = () => reject(new Error("Couldn't load the rendered slide"));
     image.src = src;
@@ -121,15 +147,16 @@ function intersects(a: DOMRect, b: DOMRect) {
 }
 
 // Keep the frame geometry and replace only the image content.
-function blankImages(svg: string, mode: "blank" | "probe" | "bezels" = "blank") {
+function blankImages(svg: string, mode: "blank" | "frames" | "images" | "bezels" = "blank") {
   if (!svg.startsWith(SVG_PREFIX)) throw new Error("Could not verify images in the rendered slide.");
   const markup = decodeURIComponent(svg.slice(SVG_PREFIX.length));
   const blanked = markup.replace(/<img\b[^>]*>/g, (tag) => {
     if (mode === "bezels" && tag.includes('data-export-check="full"')) return tag;
     return tag.replace(/\ssrc="[^"]*"/, ` src="${BLANK_GIF}"`);
   });
-  if (mode === "probe") {
-    const style = "<style>[data-export-frame]{background:linear-gradient(red,cyan)!important}</style>";
+  if (mode === "frames" || mode === "images") {
+    const target = mode === "frames" ? "[data-export-frame]" : 'img:not([data-export-check="full"])';
+    const style = `<style>${target}{background:linear-gradient(red,cyan)!important}</style>`;
     return SVG_PREFIX + encodeURIComponent(blanked.replace(/<\/svg>$/, style + "</svg>"));
   }
   return SVG_PREFIX + encodeURIComponent(blanked);
@@ -197,7 +224,16 @@ export async function renderSlide(
   const visible = Array.from(el.querySelectorAll("img")).filter(
     (image) => !!image.getAttribute("src") && isVisible(image),
   );
-  await Promise.all(visible.map((image) => image.decode().catch(() => undefined)));
+  await Promise.all(visible.map(async (image) => {
+    // An image that hasn't loaded would look empty below and skip its check.
+    if (!image.complete) {
+      await new Promise((resolve) => {
+        image.addEventListener("load", resolve, { once: true });
+        image.addEventListener("error", resolve, { once: true });
+      });
+    }
+    await waitUnlessHidden(image.decode());
+  }));
 
   signal?.throwIfAborted();
   const { ctx: scratch } = createContext(FINGERPRINT_SIZE, FINGERPRINT_SIZE, true);
@@ -208,7 +244,7 @@ export async function renderSlide(
   // a ring-shaped logo overlay) would look "missing" there even when painted,
   // so those are checked over their full box instead, as are frames marked
   // data-export-check="full" whose middle is covered by the screen layer.
-  // Images with no visible pixels at all are skipped.
+  // Images with no visible pixels at all, or barely on this screen, are skipped.
   const boxes = visible
     .map((image): Sample | null => {
       const coverage = alphaCoverage(image, scratch);
@@ -220,9 +256,9 @@ export async function renderSlide(
       const top = Math.max(r.top, root.top);
       const w = (Math.min(r.right, root.right) - left) * sx;
       const h = (Math.min(r.bottom, root.bottom) - top) * sy;
+      if (Math.min(w / (r.width * sx), h / (r.height * sy)) < MIN_VISIBLE_SHARE) return null;
       return {
         bezel,
-        coversCrop: bezel && r.left <= root.left && r.top <= root.top && r.right >= root.right && r.bottom >= root.bottom,
         full: inset ? { x: (left - root.left) * sx, y: (top - root.top) * sy, w, h } : undefined,
         x: (left - root.left) * sx + w * inset,
         y: (top - root.top) * sy + h * inset,
@@ -243,40 +279,6 @@ export async function renderSlide(
   signal?.throwIfAborted();
   const { canvas, ctx } = createContext(width, height);
   const draw = (image: HTMLImageElement) => {
-    signal?.throwIfAborted();
-    ctx.fillStyle = backgroundColor;
-    ctx.fillRect(0, 0, width, height);
-    ctx.drawImage(image, 0, 0, width, height);
-  };
-
-  // The screenshot may be missing even when a rounded bezel paints over its
-  // corners. Verify the bezels first, then use that settled view as the
-  // screenshot baseline. Both passes share the same canvas and time budget.
-  const deadline = performance.now() + SETTLE_TIMEOUT_MS;
-  const settle = async (src: string, baseline: (string | undefined)[]) => {
-    const image = await loadImage(src);
-    let prev: string[] | null = null;
-    for (;;) {
-      draw(image);
-      const cur = fingerprint(canvas, boxes, scratch);
-      const missing = cur.filter((fp, i) => fp === baseline[i]).length;
-      const stable = prev !== null && cur.every((fp, i) => fp === prev![i]);
-      if (stable && missing === 0) return cur;
-      if (performance.now() >= deadline) {
-        throw new Error(missing
-          ? `${missing} image(s) did not finish rendering. Check the screenshots and retry.`
-          : "The slide did not finish rendering. Retry the export.");
-      }
-      prev = cur;
-      await nextFrame();
-      await sleep(SETTLE_POLL_MS);
-    }
-  };
-
-  if (boxes.length > 0) {
-    draw(await loadImage(blankImages(svg)));
-    const baseline: (string | undefined)[] = fingerprint(canvas, boxes, scratch);
-    
 ```
 
 ### Core Architecture Module: `skills/app-store-screenshots/template/src/lib/png-worker.ts`
@@ -579,404 +581,103 @@ export async function GET() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `569cebe2` (2026-12-19)
-**Commit Message**: Show live alignment guides for nearby layers and screen edges (#78)
+### Incident Patch 1: `6ba77ce5` (2026-12-24)
+**Commit Message**: Fix the manual install so Claude Code finds the skill (#91)
 
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ Example screenshots generated with this skill were accepted for [Bloom Coffee Sh
- - **Connected canvas** - view the whole screenshot strip at once, drag elements across screen boundaries, then export each screen as a precise crop.
- - **Isolated mode** - preserve legacy decks where offscreen elements should not leak into neighboring exports.
- - **Find a screen** — press ⌘K or Ctrl+K to search across devices by text, layout or screen number. Each deck remembers your last screen until you reload.
--- **Canvas controls** - zoom with Ctrl/⌘ + scroll or a pinch, nudge the selection with the arrow keys, snap to the screen's centre line while dragging (Alt places freely), and hold Shift to rotate in 15° steps. On touch screens, tap to select, then drag or resize with finger-sized handles.
-+- **Canvas controls** - zoom with Ctrl/⌘ + scroll or a pinch, nudge the selection with the arrow keys, align layers to nearby edges and centres while dragging (Alt places freely), and hold Shift to rotate in 15° steps. On touch screens, tap to select, then drag or resize with finger-sized handles.
- - **Screen sidebar** - add, select, and drag-to-reorder screens with live thumbnails; long decks only draw the thumbnails near view.
- - **Inspector** - edit layout, labels, headlines, screenshots, element stacking, and transforms from the right panel. A **Copy ideas** menu next to the headline drops in a proven formula to rewrite. On a phone it docks under the canvas as a bottom sheet.
- - **Theme picker** - switch palette presets from the toolbar, including one preset per named style.
-```
+The README's manual install cloned the whole repository into `~/.claude/skills/app-store-screenshots`, which left `SKILL.md` two folders too deep, so Claude Code never listed the skill. The instructions now clone to `~/app-store-screenshots` and symlink the inner skill folder into place, so `git pull` updates it. They also cover copying where symlinks aren't available, and removing the folder left by the old instructions first. A new unit test runs the README's commands in a temporary home folder with a stand-in for `git`; it failed on the old instructions and passes now, along with typecheck, lint and all 198 unit tests. The browser suites were not run, and the unit test count in `docs/testing/e2e.md` was left alone because it was already out of date (184 listed, 197 before this change).
 
-**File**: `skills/app-store-screenshots/SKILL.md` (modified, +2/-2)
-```diff
-@@ -876,7 +876,7 @@ project/
-     │   │   ├── slide-canvas.tsx        # Data-driven screen/deck renderer (all layouts)
-     │   │   ├── slide-elements.tsx      # A screen's caption, devices, overlays and magnifier
-     │   │   ├── feature-graphic.tsx     # Play Store feature graphic canvas
--    │   │   ├── movable.tsx             # Drag / resize / rotate wrapper: centre snapping, touch handles
-+    │   │   ├── movable.tsx             # Drag / resize / rotate wrapper: alignment guides, touch handles
-     │   │   ├── editable-text.tsx       # Inline canvas copy editing
-     │   │   ├── canvas-guides.tsx       # Screen outlines and creative safe-area guides (never exported)
-     │   │   └── device-frames.tsx       # Phone, IPad, AppleTV, AppleWatch, CarPlayScreen, MacWindow, Android
-@@ -890,7 +890,7 @@ project/
-         ├── types.ts                    # Slide / ProjectState / Theme types
-         ├── storage.ts                  # useProject() — autosave, undo/redo history, live reload from disk
-         ├── project-file.ts             # Server side: project file path, read and revision
--        ├── placement.ts                # Pure geometry: clamping, centre snapping, nudging, rotation steps
-+        ├── placement.ts                # Pure geometry: clamping, alignment guides, nudging, rotation steps
-         ├── sheet.ts                    # Pure geometry: the phone inspector sheet's stops and where a drag settles
-         ├── element-edits.ts            # Duplicate, copy and paste of text and image elements
-         ├── export-plan.ts              # What an export covers: decks, screens, sizes, file and bundle names
-```
+Co-authored-by: Claude <[REDACTED_EMAIL]>
 
-**File**: `skills/app-store-screenshots/template/README.md` (modified, +1/-1)
+**File**: `README.md` (modified, +9/-1)
 ```diff
-@@ -196,7 +196,7 @@ In the inspector, **Magnifier → Add** places a loupe over the device. Click or
- - **Find a screen** with the search button beside **Screens**, or press `⌘K` / `Ctrl+K` outside a text field. Search the open deck and other edited decks by device, layout, headline, label or text overlay in the current language. Type `3` for the third screen or `watch #3` for the third Apple Watch screen. Use the arrow keys and Enter to jump, or Escape to stay put. Each device remembers its last screen until you reload.
- - **Zoom** with the buttons at the bottom right, `Ctrl`/`⌘` + scroll, a trackpad pinch, or a two-finger pinch on a touch screen. The canvas zooms around the pointer, from a quarter of the fitted size up to 4×.
- - **Arrow keys** move the selected element by about one preview pixel, or ten with `Shift`. With nothing selected (`Esc` deselects), `↑`/`↓` or `j`/`k` change screen.
--- **Dragging** snaps an element's centre to the centre line of the screen it is over, and to the vertical middle of the canvas; a pink guide shows the line. Hold `Alt` to place it freely.
-+- **Dragging** lines up the selection with the edges and centres of the screen and nearby layers. Pink guides show where it will land. On a connected canvas, the screen under the selection's centre supplies the guides. Hold `Alt` to place it freely.
- - **Shift-drag** locks movement to the first horizontal or vertical direction. Hold `Alt` too to skip snapping on that axis.
- - **Shift-resize** keeps the starting proportions. Release `Shift` while resizing to adjust width and height independently. Devices and round magnifiers always keep their proportions.
- - **Rotating** with the corner handle turns freely; hold `Shift` for 15° steps.
-```
-
-**File**: `skills/app-store-screenshots/template/docs/testing/e2e.md` (modified, +1/-1)
-```diff
-@@ -75,7 +75,7 @@ ZIP-content checks read each download from the `absolutePath` the runner returns
- | Inspector/canvas label, headline/tagline, copy ideas | Direct editable headline formula, locale edits and deck editing; harness inline clearing/retyping, plain paste, fallback behavior and caption appearance. |
- | Text/image elements, size, transforms, layering | UI harness adds/selects/deletes text and image elements; actual pointer drag/resize; rotation, fit, fade, stacking and undo; draft-size Escape cancels. |
- | Element duplicate, copy, cut and paste | UI harness, with the real system clipboard: the **Duplicate** button and ⌘D copy the selected image (own id, same rotation, stepped aside, on top) without duplicating the screen; ⌘C then ⌘V on another screen pastes it there and leaves the original; ⌘X removes it as one undoable step; pasting on another device scales it; pasting inside a text field adds no element. On a connected canvas, the duplicate of an image that rests on the next screen lands one step beside it rather than back on its own screen. |
--| Canvas controls: zoom, nudge, snapping, stepped rotation | UI harness nudges with arrow keys (and Shift), drops next to the centre line with and without Alt, checks the guide appears only near the line, Shift-rotates to a 15° step, and Ctrl+wheel zooms around the pointer without saving or adding an undo step. Unit tests cover the geometry. |
-+| Canvas controls: zoom, nudge, snapping, stepped rotation | UI harness nudges with arrow keys (and Shift), drops next to the centre line with and without Alt, checks alignment to other layers before and after a drop in isolated and connected canvases, undoes the move, Shift-rotates to a 15° step, and Ctrl+wheel zooms around the pointer without saving or adding an undo step. Unit tests cover the geometry. |
- | Layout/background/text contrast/theme/font menus | UI harness explores layouts, secondary screenshot preservation, custom backgrounds and draft hex, typography reset; iterates built-in themes/fonts and preserves content; browser harness verifies feature-graphic contrast. |
- | Screenshot picker/upload, secondary screenshots, icons | Actual PNG/JPEG round trips, inspector picker, feature graphic icon PNG composition, reloading uploaded assets; invalid files retain previous selection; race/clear latest upload wins. Screens panel imports cover file order, mixed valid and corrupt images, drop, cancel, device switching and single-step Undo/Redo. |
- | Font import, errors and overlapping imports | Valid real WOFF2 upload/browser decode/reload/export; invalid/truncated containers rejected; latest response wins; font-load timeout unlocks controls. |
-```
-
-**File**: `skills/app-store-screenshots/template/src/components/editor/movable.tsx` (modified, +35/-13)
-```diff
-@@ -3,7 +3,7 @@ import * as React from "react";
- import { Rnd } from "react-rnd";
- import { RotateCw, Trash2 } from "lucide-react";
- import type { Rect } from "@/lib/layouts";
--import { clampRect, dragAxis, type DragAxis, movedEnough, normalizeRotation, snapRotation, snapToCentre, type Box } from "@/lib/placement";
-+import { clampRect, dragAxis, type DragAxis, movedEnough, normalizeRotation, snapRotation, snapToGuides, type Box } from "@/lib/placement";
- import type { ElementTransform } from "@/lib/types";
- import { useCoarsePointer } from "@/lib/use-media-query";
- import { EDITABLE_TEXT_SELECTOR } from "./editable-text";
-@@ -12,7 +12,7 @@ type Props = {
-   rect: Rect;
-   boundsW: number;
-   boundsH: number;
--  /** Width of one screen, for centre snapping. Bounds are a row of these on a connected canvas. */
-+  /** Width of one screen, for alignment guides. Bounds are a row of these on a connected canvas. */
-   screenW: number;
-   editable?: boolean;
-   previewScale: number;
-@@ -27,14 +27,27 @@ type Props = {
-   onSelect?: () => void;
- };
+@@ -77,10 +77,18 @@ This works with Claude Code, Cursor, Windsurf, OpenCode, Codex, and other agents
  
--type Guides = { x: number | null; y: number | null; screenX: number };
-+type Guides = { x: number | null; y: number | null; screenX: number; translate: string };
+ ### Manual install
+ 
++If you followed the earlier instructions, which cloned straight into `~/.claude/skills/app-store-screenshots`, delete that folder first. Otherwise `ln -s` silently puts the link inside it.
 +
-+// Isolated screens have separate parents. Connected screens share one and
-+// already use strip coordinates. Read exact selection boxes once per drag,
-+// without forcing layout or converting rounded CSS pixels back to canvas units.
-+function siblingBoxes(node: HTMLElement): Box[] {
-+  const peers: Box[] = [];
-+  for (const other of node.parentElement?.querySelectorAll<HTMLElement>(":scope > [data-snap-box]") ?? []) {
-+    if (other === node) continue;
-+    const [x, y, width, height] = other.dataset.snapBox!.split(",").map(Number);
-+    peers.push({ x, y, width, height });
-+  }
-+  return peers;
+ ```bash
+-git clone https://github.com/ParthJadhav/app-store-screenshots ~/.claude/skills/app-store-screenshots
++git clone https://github.com/ParthJadhav/app-store-screenshots ~/app-store-screenshots
++mkdir -p ~/.claude/skills
++ln -s ~/app-store-screenshots/skills/app-store-screenshots ~/.claude/skills/app-store-screenshots
+ ```
+ 
++Keep the clone, because the link points into it. To update, run `git -C ~/app-store-screenshots pull`.
++
++Where symlinks aren't available, copy `~/app-store-screenshots/skills/app-store-screenshots` to `~/.claude/skills/app-store-screenshots` instead, and copy it again after each update.
++
+ ## Usage
+ 
+ Once installed, ask your coding agent for store screenshots:
+```
+
+**File**: `skills/app-store-screenshots/template/tests/unit/manual-install.test.ts` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++import { spawnSync } from "node:child_process";
++import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { fileURLToPath } from "node:url";
++import { afterEach, describe, expect, it } from "vitest";
++
++const SKILL = fileURLToPath(new URL("../../../SKILL.md", import.meta.url));
++const README = fileURLToPath(new URL("../../../../../README.md", import.meta.url));
++
++// Stands in for `git clone <url> <dir>`: lays out the repository without the network.
++const GIT_STUB = `#!/usr/bin/env bash
++set -e
++[ "$1" = clone ] && [ "$#" -eq 3 ] || { echo "unexpected: git $*" >&2; exit 1; }
++mkdir -p "$3/skills/app-store-screenshots"
++cp "$SKILL_SOURCE" "$3/skills/app-store-screenshots/SKILL.md"
++`;
++
++/** The first bash block under "### Manual install". */
++function manualInstallCommands() {
++  const section = readFileSync(README, "utf8").split(/^### Manual install\s*$/m)[1]?.split(/^#{1,3} /m)[0];
++  const block = section?.match(/^```bash\n([\s\S]*?)^```/m)?.[1];
++  if (!block) throw new Error('README.md has no bash block under "### Manual install"');
++  return block;
 +}
- 
- // On-screen size of the controls, whatever the canvas zoom. Fingers need more.
- const HANDLE_PX = 14;
- const HANDLE_PX_COARSE = 28;
- const BUTTON_PX = 28;
- const BUTTON_PX_COARSE = 36;
--// How close (in on-screen px) a dragged element's centre must be to a centre line to snap.
-+// Snap distance in on-screen pixels, independent of zoom.
- const SNAP_PX = 6;
- const GUIDE_COLOR = "rgba(236, 72, 153, 0.95)";
- 
-@@ -66,6 +79,7 @@ export function Movable({
-   const coarse = useCoarsePointer();
-   const [guides, setGuides] = React.useState<Guides | null>(null);
-   const dragged = React.useRef(false);
-+  const peers = React.useRef<Box[]>([]);
-   const [axis, setAxis] = React.useState<DragAxis>("both");
-   const [resizeShift, setResizeShift] = React.useState<boolean | null>(null);
-   const resizing = resizeShift !== null;
-@@ -171,7 +185,7 @@ export function Movable({
-   const icon = button / 2;
-   // Alt suppresses snapping independently of the movement axis.
-   const snap = (box: Box, event: { altKey?: boolean }, direction: DragAxis) =>
--    event.altKey ? null : snapToCentre(box, screenW, boundsW, boundsH, SNAP_PX / controlScale, direction);
-+    event.altKey ? null : snapToGuides(box, screenW, boundsW, boundsH, SNAP_PX / controlScale, direction, peers.current, allowOverflow);
-   const line = 1.5 / controlScale;
- 
-   return (
-@@ -191,6 +205,7 @@ export function Movable({
-         enableResizing={!coarse || selected}
-         position={{ x: display.x, y: display.y }}
-         size={{ width: display.width, height: display.height }}
-+        data-snap-box={[display.x, display.y, display.width, display.height].join(",")}
-         onDragStart={() => {
-           dragged.current = false;
-           onSelect?.();
-@@ -201,17 +216,23 @@ export function Movable({
-         }}
-         onDrag={(e, d) => {
-           // A deliberate drag may end close to its origin to engage a guide.
--          dragged.current ||= movedEnough(d.x - display.x, d.y - display.y, previewScale);
--          if (!dragged.current) return;
-+          if (!dragged.current) {
-+            if (!movedEnough(d.x - display.x, d.y - display.y, previewScale)) return;
-+            dragged.current = true;
-+            peers.current = siblingBoxes(d.node);
-+          }
-           const direction = dragAxis(axis, e.shiftKey, d.x - display.x, d.y - display.y);
-           if (direction !== axis) setAxis(direction);
--          const snapped = snap({ x: d.x, y: d.y, width: display.width, height: display.height }, e, direction);
-+          const moving = { ...display, x: direction === "y" ? display.x : d.x, y: direction === "x" ? display.y : d.y };
-+          const snapped = snap(moving, e, direction);
-           const next = snapped && (snapped.guideX !== null || snapped.guideY !== null)
--            ? { x: snapped.guideX, y: snapped.guideY, screenX: snapped.screenX }
-+            ? {
-+                x: snapped.guideX, y: snapped.guideY, screenX: snapped.screenX,
-+                // Overlay the correction on Rnd's transform so the pointer stays free to leave the guide.
-+                translate: `${snapped.box.x - moving.x}px ${snapped.box.y - moving.y}px`,
-+            
-```
-
-**File**: `skills/app-store-screenshots/template/src/lib/placement.ts` (modified, +41/-20)
-```diff
-@@ -65,7 +65,7 @@ export function dragAxis(previous: DragAxis, shift: boolean, dx: number, dy: num
-   return Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
- }
- 
--export type CentreSnap = {
-+export type GuideSnap = {
-   box: Box;
-   /** Canvas x of the vertical guide the box snapped to, if any. */
-   guideX: number | null;
-@@ -75,30 +75,51 @@ export type CentreSnap = {
-   screenX: number;
- };
- 
--/**
-- * Pull a box whose centre is within `threshold` of the centre of the screen it
-- * is over (horizontally) or of the canvas (vertically) onto that centre line.
-- * A connected canvas is a row of `screenW`-wide screens, `boundsW` in total.
-- */
--export function snapToCentre(box: Box, screenW: number, boundsW: number, boundsH: number, threshold: number, axis: DragAxis = "both"): CentreSnap {
-+/** Use the screen under the selection centre, even across a connected strip. */
-+export function snapToGuides(
-+  box: Box, screenW: number, boundsW: number, boundsH: number, threshold: number,
-+  axis: DragAxis = "both", peers: readonly Box[] = [], allowOverflow = false,
-+): GuideSnap {
-   const cx = box.x + box.width / 2;
--  const cy = box.y + box.height / 2;
-   const screens = Math.max(1, Math.round(boundsW / screenW));
-   const index = Math.max(0, Math.min(screens - 1, Math.floor(cx / screenW)));
-   const screenX = index * screenW;
--  const centreX = screenX + screenW / 2;
--  const centreY = boundsH / 2;
--  const snapX = axis !== "y" && Math.abs(cx - centreX) <= threshold;
--  const snapY = axis !== "x" && Math.abs(cy - centreY) <= threshold;
-+  const screen = { x: screenX, y: 0, width: screenW, height: boundsH };
-+  const targets = [screen, ...peers.filter((p) => p.x < screenX + screenW && p.x + p.width > screenX)];
 +
-+  function align(key: "x" | "y") {
-+    const start = box[key];
-+    let position = start;
-+    let guide: number | null = null;
-+    if (axis !== "both" && axis !== key) return { position, guide };
-+    const size = key === "x" ? "width" : "height";
-+    let distance = Infinity;
-+    function consider(line: number, offset: number) {
-+      if (line < screen[key] || line > screen[key] + screen[size]) return;
-+      const next = line - offset;
-+      const delta = Math.abs(next - start);
-+      // Screen wins ties. Skip alignments the bounds would undo on release.
-+      if (delta > threshold || delta >= distance) return;
-+      if (clampRect({ ...box, [key]: next }, boundsW, boundsH, allowOverflow)[key] !== next) return;
-+      position = next;
-+      guide = line;
-+      distance = delta;
-+    }
-+    for (const target of targets) {
-+      consider(target[key] + target[size] / 2, box[size] / 2);
-+      for (const edge of [target[key], target[key] + target[size]]) {
-+        consider(edge, 0);
-+        consider(edge, box[size]);
-+      }
-+    }
-+    return { position, guide };
-+  }
++let root = "";
++afterEach(() => {
++  if (root) rmSync(root, { recursive: true, force: true });
++  root = "";
++});
 +
-+  const x = align("x");
-+  const y = align("y");
-   return {
--    box: {
--      ...box,
--      x: snapX ? centreX - box.width / 2 : box.x,
--      y: snapY ? centreY - box.height / 2 : box.y,
--    },
--    guideX: snapX ? centreX : null,
--    guideY: snapY ? centreY : null,
--    screenX,
-+    box: { ...box, x: x.position, y: y.position },
-+    guideX: x.guide, guideY: y.guide, screenX,
-   };
- }
- 
-```
-
-**File**: `skills/app-store-screenshots/template/tests/harness/ui-bug-bash.cjs` (modified, +34/-0)
-```diff
-@@ -336,6 +336,40 @@ const fixture = (extra = {}) => ({
-       assert.equal(saved.transforms, undefined);
-       await page.close();
-     });
-+    await check('drag guides align layer edges before release, across screens and in one undo', async () => {
-+      for (const connectedCanvas of [false, true]) {
-+        const logo = { id: 'logo', src: '', transform: { ...rect, x: 259, y: 390, width: 80, height: 54 } };
-+        const title = { id: 'title', text: { en: 'Align here' }, transform: { ...rect, x: 85.25, y: 65.5, width: 110, height: 68 } };
-+        const first = slide('First', { imageElements: [logo], textElements: connectedCanvas ? [] : [title] });
-+        const slides = connectedCanvas ? [first, slide('Next', { textElements: [title] })] : [first];
-+        const { page, latest } = await open(fixture({ connectedCanvas, slidesByDevice: { watchos: slides } }));
-+        const layer = page.locator('main .rnd-editable').filter({ hasText: 'Pick an image' });
-+        const peer = await page.locator('main .rnd-editable').filter({ hasText: 'Align here' }).boundingBox();
-+        const start = await layer.boundingBox();
-+        await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
-+        await page.mouse.down();
-+        const x = peer.x + start.width / 2, y = peer.y + peer.height + start.height / 2;
-+        await page.keyboard.down('Alt');
-+        await page.mouse.move(x + 4, y + 4, { steps: 9 });
-+        assert.equal(await page.locator('[data-snap-guide]').count(), 0);
-+        await page.keyboard.up('Alt');
-+        await page.mouse.move(x + 3, y + 3);
-+        await page.locator('[data-snap-guide="x"]').waitFor({ timeout: 1500 });
-+        assert.equal(await page.locator('[data-snap-guide="y"]').count(), 1);
-+        const preview = await layer.boundingBox();
-+        assert.ok(Math.abs(preview.x - peer.x) < 0.1 && Math.abs(preview.y - peer.y - peer.height) < 0.1);
-+        await page.mouse.up();
-+        await pause(750);
-+        assert.equal(await page.locator('[data-snap-guide]').count(), 0);
-+        const saved = latest().slidesByDevice.watchos[0].imageElements[0].transform;
-+        assert.equal(saved.x, title.transform.x + (connectedCanvas ? 422 : 0));
-+        assert.equal(saved.y, title.transform.y + title.transform.height);
-+        await page.keyboard.press('ControlOrMeta+z');
-+        await pause(750);
-+        assert.deepEqual(latest().slidesByDevice.watchos[0].imageElements[0].transform, logo.transform);
-+        await page.close();
-+      }
++// Projects scaffolded from this template get this test too, but not the skill or its README.
++describe.skipIf(!existsSync(SKILL) || !existsSync(README))("README manual install", () => {
++  it("puts SKILL.md where Claude Code looks for it", () => {
++    root = mkdtempSync(join(tmpdir(), "manual-install-"));
++    const home = join(root, "home");
++    const bin = join(root, "bin");
++    mkdirSync(home);
++    mkdirSync(bin);
++    writeFileSync(join(bin, "git"), GIT_STUB, { mode: 0o755 });
++
++    const run = spawnSync("bash", ["-e", "-c", manualInstallCommands()], {
++      cwd: root,
++      encoding: "utf8",
++      env: { ...process.env, HOME: home, PATH: `${bin}:${process.env.PATH}`, SKILL_SOURCE: SKILL },
 +    });
-     await check('Shift locks a canvas drag to one axis without snapping the other', async () => {
-       // Two pixels off the middle, close enough to snap on an unconstrained drag.
-       const logo = { id: 'logo', src: '', transform: { ...rect, x: 133 } };
-```
-
-**File**: `skills/app-store-screenshots/template/tests/unit/placement.test.ts` (modified, +42/-9)
-```diff
-@@ -1,5 +1,5 @@
- import { describe, expect, it } from "vitest";
--import { canLeaveScreen, clampRect, dragAxis, movedEnough, normalizeRotation, nudgeStep, nudged, snapRotation, snapToCentre } from "../../src/lib/placement";
-+import { canLeaveScreen, clampRect, dragAxis, movedEnough, normalizeRotation, nudgeStep, nudged, snapRotation, snapToGuides } from "../../src/lib/placement";
- 
- it("measures drag and resize jitter at the displayed scale", () => {
-   for (const scale of [0.2, 0.5, 1, 2]) {
-@@ -18,10 +18,10 @@ it("locks Shift drags to the first dominant axis and releases for free movement"
- 
- it("does not snap or show a guide on the locked coordinate", () => {
-   const box = { x: 401, y: 452, width: 200, height: 100 };
--  expect(snapToCentre(box, 1000, 1000, 1000, 6, "x")).toMatchObject({
-+  expect(snapToGuides(box, 1000, 1000, 1000, 6, "x")).toMatchObject({
-     box: { x: 400, y: 452 }, guideX: 500, guideY: null,
-   });
--  expect(snapToCentre(box, 1000, 1000, 1000, 6, "y")).toMatchObject({
-+  expect(snapToGuides(box, 1000, 1000, 1000, 6, "y")).toMatchObject({
-     box: { x: 401, y: 450 }, guideX: null, guideY: 500,
-   });
- });
-@@ -61,20 +61,20 @@ describe("rotation", () => {
-   });
- });
- 
--describe("snapToCentre", () => {
-+describe("snapToGuides", () => {
-   const screenW = 1000;
-   const boundsH = 2000;
- 
-   it("snaps a nearly centred box to its screen's centre line", () => {
--    const snap = snapToCentre({ x: 395, y: 100, width: 200, height: 300 }, screenW, 3000, boundsH, 10);
-+    const snap = snapToGuides({ x: 395, y: 100, width: 200, height: 300 }, screenW, 3000, boundsH, 10);
-     expect(snap.box.x).toBe(400);
-     expect(snap.box.y).toBe(100);
-     expect(snap.guideX).toBe(500);
-     expect(snap.guideY).toBeNull();
-   });
- 
-   it("uses the screen the box is over on a connected canvas", () => {
--    const snap = snapToCentre({ x: 1404, y: 846, width: 200, height: 300 }, screenW, 3000, boundsH, 10);
-+    const snap = snapToGuides({ x: 1404, y: 846, width: 200, height: 300 }, screenW, 3000, boundsH, 10);
-     expect(snap.screenX).toBe(1000);
-     expect(snap.guideX).toBe(1500);
-     expect(snap.box.x).toBe(1400);
-@@ -85,13 +85,46 @@ describe("snapToCentre", () => {
- 
-   it("leaves a box outside the threshold untouched", () => {
-     const box = { x: 100, y: 100, width: 200, height: 300 };
--    expect(snapToCentre(box, screenW, 3000, boundsH, 10)).toMatchObject({ box, guideX: null, guideY: null });
-+    expect(snapToGuides(box, screenW, 3000, boundsH, 10)).toMatchObject({ box, guideX: null, guideY: null });
++    expect(run.status, run.stderr).toBe(0);
++
++    const installed = join(home, ".claude/skills/app-store-screenshots/SKILL.md");
++    expect(existsSync(installed), `${installed} is missing`).toBe(true);
++    expect(readFileSync(installed, "utf8")).toBe(readFileSync(SKILL, "utf8"));
 +  });
-+
-+  it("chooses the nearest edge on each axis, including an adjacent edge at the threshold", () => {
-+    const box = { x: 96, y: 214, width: 64, height: 40 };
-+    const peers = [
-+      { x: 90, y: 10, width: 100, height: 210 },
-+      { x: 98, y: 0, width: 72, height: 80 },
-+    ];
-+    expect(snapToGuides(box, screenW, 1000, boundsH, 6, "both", peers)).toMatchObject({
-+      box: { x: 98, y: 220 }, guideX: 98, guideY: 220,
-+    });
-+    expect(snapToGuides(box, screenW, 1000, boundsH, 5, "x", peers)).toMatchObject({
-+      box: { x: 98, y: 214 }, guideX: 98, guideY: null,
-+    });
-+  });
-+
-+  it("aligns different-sized layers by centre and ignores layers on other screens", () => {
-+    const box = { x: 1103, y: 204, width: 100, height: 60 };
-+    const peer = { x: 1050, y: 170, width: 200, height: 120 };
-+    const other = { ...peer, x: 50, y: 174 };
-+    expect(snapToGuides(box, screenW, 3000, boundsH, 6, "both", [other, peer])).toMatchObject({
-+      box: { x: 1100, y: 200 }, guideX: 1150, guideY: 230, screenX: 1000,
-+    });
-+  });
-+
-+  it("prefers the screen on ties, including seams, and keeps overflow reachable", () => {
-+    const box = { x: 897, y: 3, width: 100, height: 60 };
-+    const peer = { ...box, x: 894, y: 6 };
-+    expect(snapToGuides(box, screenW, 3000, boundsH, 6, "both", [peer], true)).toMatchObject({
-+      box: { x: 900, y: 0 }, guideX: 1000, guideY: 0,
-+    });
-+    const outside = { ...box, x: -99, y: 250 };
-+    expect(snapToGuides(outside, screenW, 1000, boundsH, 6, "both", [], true).guideX).toBeNull();
-   });
- 
-   it("never snaps to a screen that doesn't exist", () => {
-     // Centre is left of the first screen and right of the last.
--    expect(snapToCentre({ x: -700, y: 0, width: 200, height: 10 }, screenW, 3000, boundsH, 10).screenX).toBe(0);
--    expect(snapToCentre({ x: 3400, y: 0, width: 200, height: 10 }, screenW, 3000, boundsH, 10).screenX).toBe(2000);
-+    expect(snapToGuides({ x: -700, y: 0, width: 200, height: 10 }, screenW, 3000, boundsH, 10).screenX).toBe(0);
-+    expect(snapToGuides({ x: 3400, y: 0, width: 200, height: 10 }, screenW, 3000, boundsH, 10).screenX).toBe(2000);
-   });
- });
- 
++});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #83** (2026-12-21): Fit all screens in the editor, even on long decks (@ParthJadhav)
-- **PR #82** (2026-12-20): Pan across the canvas with Space-drag or the middle mouse button (@ParthJadhav)
-- **PR #81** (2026-12-19): Align selected layers to screen edges and centers (@ParthJadhav)
-- **PR #80** (2026-12-19): Drag captions and text overlays directly on the canvas (@ParthJadhav)
-- **PR #79** (2026-12-19): Reveal the edited screen when undoing or redoing a change (@ParthJadhav)
-- **PR #78** (2026-12-19): Align dragged layers with nearby edges and centres on the canvas (@ParthJadhav)
+- **PR #99** (2026-12-24): Continue existing projects and offer editor updates (@ParthJadhav)
+- **PR #98** (2026-12-24): Show the agents, install command and first prompt atop the README (@ParthJadhav)
+- **PR #97** (2026-12-24): Keep an export running while its tab is in the background (@ParthJadhav)
+- **PR #96** (2026-12-24): Give the feature graphic the background its look asks for (@ParthJadhav)
+- **PR #95** (2026-12-24): Keep migrated projects isolated when they had no project file (@ParthJadhav)
+- **PR #94** (2026-12-24): Pick up captures overwritten on disk without reloading the editor (@ParthJadhav)
 
 ---
 
@@ -996,13 +697,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Show live alignment guides for nearby layers and screen edges
+## X. the manual install so Claude Code finds the skill
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ParthJadhav/app-store-screenshots. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `569cebe2`: Show live alignment guides for nearby layers and screen edges. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ba77ce5`: the manual install so Claude Code finds the skill. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -1010,17 +711,25 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- **Canvas controls** - zoom with Ctrl/⌘ + scroll or a pinch, nudge the selection with the arrow keys, align layers to nearby edges and centres while dragging (Alt places freely), and hold Shift to rotate in 15° steps. On touch screens, tap to select, then drag or resize with finger-sized handles.
+If you followed the earlier instructions, which cloned straight into `~/.claude/skills/app-store-screenshots`, delete that folder first. Otherwise `ln -s` silently puts the link inside it.
+
+git clone https://github.com/ParthJadhav/app-store-screenshots ~/app-store-screenshots
+mkdir -p ~/.claude/skills
+ln -s ~/app-store-screenshots/skills/app-store-screenshots ~/.claude/skills/app-store-screenshots
+Keep the clone, because the link points into it. To update, run `git -C ~/app-store-screenshots pull`.
+
+Where symlinks aren't available, copy `~/app-store-screenshots/skills/app-store-screenshots` to `~/.claude/skills/app-store-screenshots` instead, and copy it again after each update.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- **Canvas controls** - zoom with Ctrl/⌘ + scroll or a pinch, nudge the selection with the arrow keys, snap to the screen's centre line while dragging (Alt places freely), and hold Shift to rotate in 15° steps. On touch screens, tap to select, then drag or resize with finger-sized handles.
+git clone https://github.com/ParthJadhav/app-store-screenshots ~/.claude/skills/app-store-screenshots
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `569cebe2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ba77ce5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

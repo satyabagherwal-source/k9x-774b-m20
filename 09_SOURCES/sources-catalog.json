@@ -1665,8 +1665,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
     "sourceVersion": "hf-nvidia-qwen3.8-flash-next-fp4-local",
     "license": "Open-Source",
-    "contentHash": "6c5e3068ac2ce12e21eda794565a00a9b844ca56cd32585316692f7cbc85c76a",
-    "lastHarvestedAt": "2026-12-20T06:49:00.564Z",
+    "contentHash": "9347cd1fc7fd04d3ae4b8f577a11b62af5782947500d6cfc7e7cda09af3d2030",
+    "lastHarvestedAt": "2026-12-25T05:29:59.120Z",
     "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local"
   },
   "hf-openmoss-team-moss-image-base": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "e3ad9308",
+    "sourceVersion": "cdbb11ce",
     "license": "Apache-2.0",
-    "contentHash": "0dd5ea163c71807cae47228fecfa71bc8e1359c057db66c2723dcce53649e152",
-    "lastHarvestedAt": "2026-12-22T20:12:54.079Z",
+    "contentHash": "b07ef3b955da9d20db0519993e5dcf74adc98b79cc14fc82d2f7adc82cca1059",
+    "lastHarvestedAt": "2026-12-25T05:30:00.966Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
@@ -7963,10 +7963,10 @@
     "repository": "ParthJadhav/app-store-screenshots",
     "platform": "github",
     "sourceUrl": "https://github.com/ParthJadhav/app-store-screenshots",
-    "sourceVersion": "9d564719",
+    "sourceVersion": "4214aa67",
     "license": "MIT",
-    "contentHash": "4216b8f4a833544fe7d47d178292f01aca3d74ce3a328d892a795474c1111264",
-    "lastHarvestedAt": "2026-12-21T10:12:32.063Z",
+    "contentHash": "78eb62219a17c537f8834592a9cde851a929faf836f6d89b0cabc7f5bb1dc46c",
+    "lastHarvestedAt": "2026-12-25T05:30:05.362Z",
     "learningId": "learn-github-parthjadhav-app-store-screenshots"
   },
   "juanpe-about-swiftui": {

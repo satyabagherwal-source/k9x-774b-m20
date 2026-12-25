@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T07:40:17.190Z",
+  "timestamp": "2026-12-25T05:30:11.428Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-google-tcmalloc-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google-tcmalloc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T07:40:17.190Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T05:30:11.428Z`  
 > **Learning ID**: `LEARN-EVO-google-tcmalloc-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from google-tcmalloc-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source**: github ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
-> **Source Version**: `ce325e7d`  
+> **Source Version**: `cdbb11ce`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T07:40:03.416Z  
+> **Timestamp**: 2026-12-25T05:29:58.982Z  
 > **Learning ID**: `learn-github-google-tcmalloc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T07:40:03.404Z  
+> **Harvest Timestamp**: 2026-12-25T05:29:58.977Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5427 stars
+- **Stars / Engagement**: 5432 stars
 
 ---
 
@@ -1276,13 +1276,13 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2032** (2026-12-17): **Report peak backed bytes for generic.peak_memory_usage in GetProperties.**
-  *Symptoms*: Report peak backed bytes for generic.peak_memory_usage in GetProperties.  MallocExtension::GetNumericProperty("generic.peak_memory_usage") reports peak backed bytes, while MallocExtension::GetProperties() still returned sampled application bytes. Returning peak backed bytes in both APIs makes generic.peak_memory_usage consistent and includes allocator fragmentation alongside application demand. 
+- **Issue #2051** (2026-12-22): **Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc.**
+  *Symptoms*: Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc. 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2032/checks?check_run_id=154094860331) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2051/checks?check_run_id=158070725624) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
-- **Issue #2031** (2026-12-17): **Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`.**
-  *Symptoms*: Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`. 
+- **Issue #2050** (2026-12-22): **Add holdback experiment for subreleasing unbacked hugepages.**
+  *Symptoms*: Add holdback experiment for subreleasing unbacked hugepages. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1299,89 +1299,66 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce325e7d` (2026-12-17)
-**Commit Message**: Report peak backed bytes for generic.peak_memory_usage in GetProperties.
+### Incident Patch 1: `cdbb11ce` (2026-12-22)
+**Commit Message**: Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc.
 
-MallocExtension::GetNumericProperty("generic.peak_memory_usage") reports peak backed bytes, while MallocExtension::GetProperties() still returned sampled application bytes. Returning peak backed bytes in both APIs makes generic.peak_memory_usage consistent and includes allocator fragmentation alongside application demand.
-PiperOrigin-RevId: 1047412446
+PiperOrigin-RevId: 1051075115
 
-**File**: `tcmalloc/tcmalloc.cc` (modified, +1/-1)
+**File**: `tcmalloc/internal/pageflags.cc` (modified, +3/-3)
 ```diff
-@@ -472,7 +472,7 @@ extern "C" void MallocExtension_Internal_GetProperties(
-   (*result)["generic.bytes_in_use_by_app"].value = bytes_in_use_by_app;
-   (*result)["generic.heap_size"].value = HeapSizeBytes(stats.pageheap);
-   (*result)["generic.peak_memory_usage"].value =
--      static_cast<uint64_t>(stats.peak_stats.sampled_application_bytes);
-+      static_cast<uint64_t>(stats.peak_stats.backed_bytes);
-   (*result)["generic.realized_fragmentation"].value = static_cast<uint64_t>(
-       100. * safe_div(stats.peak_stats.backed_bytes -
-                           stats.peak_stats.sampled_application_bytes,
+@@ -122,10 +122,10 @@ void UpdateBitmapRun(bool cond, int i, int& run_start,
+ }  // namespace
+ 
+ PageFlags::PageFlags()
+-    : fd_(signal_safe_open("/proc/self/pageflags", O_RDONLY)) {}
++    : fd_(signal_safe_open("/proc/self/pageflags", O_RDONLY | O_CLOEXEC)) {}
+ 
+ PageFlags::PageFlags(const char* const alternate_filename)
+-    : fd_(signal_safe_open(alternate_filename, O_RDONLY)) {
++    : fd_(signal_safe_open(alternate_filename, O_RDONLY | O_CLOEXEC)) {
+   if (fd_ == -1) {
+     TC_LOG("Could not open %s (errno %d)", alternate_filename, errno);
+   }
+@@ -352,7 +352,7 @@ PageFlagsBase::PageFlagsBitmaps PageFlags::GetSinglePageBitmaps(
+ uint64_t PageFlags::MaybeReadStaleScanSeconds(const char* filename) {
+   if (cached_scan_seconds_ != 0) return cached_scan_seconds_;
+ 
+-  int fd = signal_safe_open(filename, O_RDONLY);
++  int fd = signal_safe_open(filename, O_RDONLY | O_CLOEXEC);
+   if (fd == -1) {
+     TC_LOG("could not open %s (errno %d)", filename, errno);
+     return 0;
 ```
 
-**File**: `tcmalloc/testing/malloc_extension_test.cc` (modified, +39/-0)
+**File**: `tcmalloc/internal/residency.cc` (modified, +2/-2)
 ```diff
-@@ -22,6 +22,7 @@
- #include <new>
- #include <optional>
- #include <utility>
-+#include <vector>
+@@ -137,7 +137,7 @@ void Update(const uint64_t input, const size_t size, const size_t page_index,
+ }  // namespace
  
- #include "gmock/gmock.h"
- #include "gtest/gtest.h"
-@@ -176,6 +177,44 @@ TEST(MallocExtension, Properties) {
-   }
+ ResidencyPageMap::ResidencyPageMap()
+-    : fd_(signal_safe_open("/proc/self/pagemap", O_RDONLY)) {
++    : fd_(signal_safe_open("/proc/self/pagemap", O_RDONLY | O_CLOEXEC)) {
+   TC_CHECK_GE(sizeof(buf_), kSizeOfHugepageInPagemap,
+               "Buffer size is not large enough to hold the pagemap entries");
+   TC_CHECK_LE(kHardwarePagesInHugePage, kMaxResidencyBits,
+@@ -146,7 +146,7 @@ ResidencyPageMap::ResidencyPageMap()
  }
  
-+TEST(MallocExtension, PeakMemoryUsageMatchesNumericProperty) {
-+  if (kSanitizerPresent) {
-+    GTEST_SKIP() << "Running under sanitizers";
-+  }
-+
-+  // Disable profile sampling so subsequent allocations raise peak backed bytes
-+  // without proportionally increasing sampled application bytes.
-+  ScopedParameter<MallocExtension::GetProfileSamplingInterval,
-+                  MallocExtension::SetProfileSamplingInterval>
-+      disable_sampling(0);
-+
-+  constexpr size_t kChunkSize = 256 << 10;
-+  constexpr size_t kNumChunks = 128;
-+  std::vector<void*> allocs;
-+  allocs.reserve(kNumChunks);
-+  for (size_t i = 0; i < kNumChunks; ++i) {
-+    void* volatile ptr = ::operator new(kChunkSize);
-+    allocs.push_back(static_cast<void*>(ptr));
-+  }
-+
-+  const std::optional<size_t> before =
-+      MallocExtension::GetNumericProperty("generic.peak_memory_usage");
-+  const auto properties = MallocExtension::GetProperties();
-+  const std::optional<size_t> after =
-+      MallocExtension::GetNumericProperty("generic.peak_memory_usage");
-+
-+  for (void* ptr : allocs) {
-+    sized_delete(ptr, kChunkSize);
-+  }
-+
-+  ASSERT_NE(before, std::nullopt);
-+  ASSERT_NE(after, std::nullopt);
-+  ASSERT_THAT(properties,
-+              testing::Contains(testing::Key("generic.peak_memory_usage")));
-+  EXPECT_GE(properties.at("generic.peak_memory_usage").value, *before);
-+  EXPECT_LE(properties.at("generic.peak_memory_usage").value, *after);
-+}
-+
- // Test that when we resize the slab repeatedly, the metadata metric is
- // positive.
- TEST(MallocExtension, DynamicSlabMallocMetadata) {
+ ResidencyPageMap::ResidencyPageMap(const char* const alternate_filename)
+-    : fd_(signal_safe_open(alternate_filename, O_RDONLY)) {
++    : fd_(signal_safe_open(alternate_filename, O_RDONLY | O_CLOEXEC)) {
+   TC_CHECK_GE(sizeof(buf_), kSizeOfHugepageInPagemap,
+               "Buffer size is not large enough to hold the pagemap entries");
+   TC_CHECK_LE(kHardwarePagesInHugePage, kMaxResidencyBits,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2032** (2026-12-17): Report peak backed bytes for generic.peak_memory_usage in GetProperties. (@copybara-service[bot])
-- **PR #2031** (2026-12-17): Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`. (@copybara-service[bot])
-- **PR #2030** (2026-12-17): Enable SONIC experiment for unfiltered hugepage collapse. (@copybara-service[bot])
-- **PR #2027** (2026-12-16): Delete .github/CODEOWNERS. (@copybara-service[bot])
-- **PR #2026** (2026-12-16): Convert TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED into a holdback. (@copybara-service[bot])
-- **PR #2023** (2026-12-16): Skip ShrinkToUsageLimit when memory limits are unchanged. (@copybara-service[bot])
+- **PR #2051** (2026-12-22): Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc. (@copybara-service[bot])
+- **PR #2050** (2026-12-22): Add holdback experiment for subreleasing unbacked hugepages. (@copybara-service[bot])
+- **PR #2049** (2026-12-22): Remove release_stale_pages opt-out wiring and make stale-page release unconditional. (@copybara-service[bot])
+- **PR #2047** (2026-12-22): Remove unused use_all_buckets_for_few_object_spans_in_cfl declaration. (@copybara-service[bot])
+- **PR #2046** (2026-12-22): Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION. (@copybara-service[bot])
+- **PR #2045** (closed): No public description (@copybara-service[bot])
 
 ---
 
@@ -1401,31 +1378,35 @@ PiperOrigin-RevId: 1047412446
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Report peak backed bytes for generic.peak_memory_usage in GetProperties.
+## X. Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so inter
 
 **RULE**:
-When implementing operations in `tcmalloc/tcmalloc.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/internal/pageflags.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce325e7d`: Report peak backed bytes for generic.peak_memory_usage in GetProperties.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cdbb11ce`: Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/tcmalloc.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/internal/pageflags.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      static_cast<uint64_t>(stats.peak_stats.backed_bytes);
+    : fd_(signal_safe_open("/proc/self/pageflags", O_RDONLY | O_CLOEXEC)) {}
+    : fd_(signal_safe_open(alternate_filename, O_RDONLY | O_CLOEXEC)) {
+  int fd = signal_safe_open(filename, O_RDONLY | O_CLOEXEC);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      static_cast<uint64_t>(stats.peak_stats.sampled_application_bytes);
+    : fd_(signal_safe_open("/proc/self/pageflags", O_RDONLY)) {}
+    : fd_(signal_safe_open(alternate_filename, O_RDONLY)) {
+  int fd = signal_safe_open(filename, O_RDONLY);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce325e7d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cdbb11ce` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -21801,3 +21801,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-25T05:16:47.674Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `c835d5c0` | Multi-dimensional audit evidence | 2026-12-25T05:16:53.061Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `09a844b6` | Multi-dimensional audit evidence | 2026-12-25T05:17:01.662Z |
+| `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-25T05:29:59.120Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `cdbb11ce` | Multi-dimensional audit evidence | 2026-12-25T05:30:00.966Z |
+| `learn-github-parthjadhav-app-store-screenshots` | `https://github.com/ParthJadhav/app-store-screenshots` | `4214aa67` | Multi-dimensional audit evidence | 2026-12-25T05:30:05.362Z |
