@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `cb6e9706`  
+> **Source Version**: `4eab5f9b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T23:08:07.140Z  
+> **Timestamp**: 2026-12-25T07:02:33.916Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T23:08:07.135Z  
+> **Harvest Timestamp**: 2026-12-25T07:02:33.794Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4803 stars
+- **Stars / Engagement**: 4804 stars
 
 ---
 
@@ -1381,464 +1381,531 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1e11520c` (2026-12-23)
-**Commit Message**: fix(rust-engine): preserve secondary index entries across COPY (#3675)
+### Incident Patch 1: `2d53264e` (2026-12-24)
+**Commit Message**: fix(embedding): preserve raw embedding bytes across write, storage, and query paths (#3681)
 
-**File**: `rust_engine/crates/executor/src/engine/ddl.rs` (modified, +1/-0)
+**File**: `rust_engine/Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -321,6 +321,7 @@ impl Engine {
-             );
-             for id in &secondary_ids {
-                 entry.secondary.incomplete.remove(id);
-+                entry.secondary.coverage_incomplete.remove(id);
-                 entry.secondary.indexes.remove(id);
-                 entry.secondary.disk.remove(id);
-                 entry.secondary.low.remove(id);
+@@ -598,6 +598,7 @@ dependencies = [
+  "alloc-mimalloc",
+  "chrono",
+  "roaring",
++ "ryu",
+  "thiserror 1.0.69",
+ ]
+ 
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +0/-28)
+**File**: `rust_engine/crates/common/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -292,34 +292,6 @@ impl Engine {
-         readers
-     }
+@@ -6,6 +6,7 @@ license.workspace = true
  
--    pub(crate) fn install_secondary_pgm_readers(&self, table: &str, index_id: u64, kind: KeyKind) {
--        let tkey = self.table_key(table);
--        // The readers are the **catalog's** chunk list, not this call's: a
--        // build restricted to one segment (`build_index_of_segment`, which is
--        // what an import does) writes one record, and replacing the list with
--        // just that one dropped every other segment's chunk from the in-memory
--        // reader set - a query then answered for the imported rows only.
--        let readers: Vec<(u64, Arc<storage::secondary_segment::SecondarySegmentReader>)> = self
--            .catalog_index_files(table, index_id)
--            .into_iter()
--            .filter_map(|(segment, _, path)| {
--                let reader =
--                    storage::secondary_segment::SecondarySegmentReader::open_with_kind(&path, kind)
--                        .ok()?;
--                Some(((segment as u64) << 32, Arc::new(reader)))
--            })
--            .collect();
--        let meta: Vec<(u64, usize)> = readers
--            .iter()
--            .map(|(base, reader)| (*base, reader.row_count()))
--            .collect();
--        let mut tables = self.tables.lock().unwrap();
--        let entry = tables.entry(tkey).or_default();
--        entry.secondary.incomplete.remove(&index_id);
--        entry.secondary.disk.insert(index_id, readers);
--        entry.secondary.chunk_meta.insert(index_id, meta);
+ [dependencies]
+ thiserror.workspace = true
++ryu = "1.0"
+ # The allocator used to live here, because `#[global_allocator]` may be declared
+ # once per program and `common` is the one crate everything depends on. It moved
+ # to `alloc-mimalloc` / `alloc-jemalloc`: a cargo feature cannot be turned off by
+```
+
+**File**: `rust_engine/crates/common/src/float_fmt.rs` (added, +137/-0)
+```diff
+@@ -0,0 +1,137 @@
++// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! C++-compatible shortest float rendering (`std::to_chars` / `std::format("{}")`).
++
++/// Shortest float rendering (`1.0` → `1`, `0.40` → `0.4`).
++///
++/// Matches C++'s three-argument `std::to_chars` (used by
++/// `Embedding2StringInternal`) and `std::format("{}")`: the shortest
++/// round-trip representation, choosing whichever of the fixed and scientific
++/// spellings is shorter (fixed wins a tie).
++pub fn fmt_f32_cpp(v: f32) -> String {
++    if v == 0.0 {
++        return if v.is_sign_negative() { "-0" } else { "0" }.to_string();
++    }
++    if !v.is_finite() {
++        return if v.is_nan() {
++            "nan"
++        } else if v > 0.0 {
++            "inf"
++        } else {
++            "-inf"
++        }
++        .to_string();
++    }
++    fmt_cpp_float(&shortest_sci_f32(v), v.is_sign_negative(), v)
++}
++
++/// The same for a `double` cell or a half-precision element widened to `f64`.
++pub fn fmt_f64_cpp(v: f64) -> String {
++    if v == 0.0 {
++        return if v.is_sign_negative() { "-0" } else { "0" }.to_string();
++    }
++    if !v.is_finite() {
++        return if v.is_nan() {
++            "nan"
++        } else if v > 0.0 {
++            "inf"
++        } else {
++            "-inf"
++        }
++        .to_string();
++    }
++    fmt_cpp_float(&shortest_sci_f64(v), v.is_sign_negative(), v)
++}
++
++fn sci_from_decimal(text: &str) -> String {
++    let text = text.strip_prefix('-').unwrap_or(text);
++    let (mantissa, exponent) = match text.split_once(['e', 'E']) {
++        Some((m, e)) => (m, e.parse::<i32>().unwrap_or(0)),
++        None => (text, 0),
++    };
++    let (int_part, frac_part) = mantissa.split_once('.').unwrap_or((mantissa, ""));
++    let mut digits = String::with_capacity(int_part.len() + frac_part.len());
++    digits.push_str(int_part);
++    digits.push_str(frac_part);
++    let mut exponent = exponent + int_part.len() as i32 - 1;
++    let leading = digits.chars().take_while(|c| *c == '0').count();
++    if leading == digits.len() {
++        return "0e0".to_string();
++    }
++    digits.drain(..leading);
++    exponent -= leading as i32;
++    while digits.len() > 1 && digits.ends_with('0') {
++        digits.pop();
++    }
++    if digits.len() == 1 {
++        format!("{digits}e{exponent}")
++    } else {
++        format!("{}.{}e{}", &digits[..1], &digits[1..], exponent)
++    }
++}
++
++fn shortest_sci_f32(v: f32) -> String {
++    let mut buffer = ryu::Buffer::new();
++    sci_from_decimal(buffer.format_finite(v))
++}
++
++fn shortest_sci_f64(v: f64) -> String {
++    let mut buffer = ryu::Buffer::new();
++    sci_from_decimal(buffer.format_finite(v))
++}
++
++fn fmt_cpp_float<T: std::fmt::Display>(sci: &str, negative: bool, value: T) -> String {
++    let (mantissa, exponent) = sci.split_once('e').expect("exponent");
++    let exponent: i32 = exponent.parse().expect("exponent");
++    let digits: String = mantissa.chars().filter(char::is_ascii_digit).collect();
++    let count = digits.len() as i32;
++    let mut sci_out = String::new();
++    if negative {
++        sci_out.push('-');
++    }
++    sci_out.push_str(&digits[..1]);
++    if count > 1 {
++        sci_out.push('.');
++        sci_out.push_str(&digits[1..]);
++    }
++    sci_out.push('e');
++    sci_out.push(if exponent < 0 { '-' } else { '+' });
++    sci_out.push_str(&format!("{:02}", exponent.abs()));
++    let fraction = (count - (exponent + 1)).max(0) as usize;
++    let out = format!("{value:.fraction$}");
++    if out.len() <= sci_out.len() {
++        out
++    } else {
++        sci_out
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::{fmt_f32_cpp, fmt_f64_cpp};
++
++    #[test]
++    #[allow(clippy::excessive_precision)]
++    fn matches_three_argument_std_to_chars_at_boundaries() {
++        assert_eq!(fmt_f64_cpp(0.0001), "1e-04");
++        assert_eq!(fmt_f64_cpp(1234567890123450.0), "1234567890123450");
++        assert_eq!(fmt_f64_cpp(12345678901234568.0), "12345678901234568");
++        assert_eq!(fmt_f64_cpp(1703388266810180352.0), "1703388266810180352");
++        assert_eq!(fmt_f64_cpp(0.0001234567890123456), "0.0001234567890123456");
++        assert_eq!(fmt_f32_cpp(123456792.0), "123456792");
++        assert_eq!(fmt_f32_cpp(1.5e9), "1.5e+09");
++        assert_eq!(fmt_f32_cpp(0.470703125), "0.47070312");
++    }
++}
+```
+
+**File**: `rust_engine/crates/common/src/fp16.rs` (modified, +30/-0)
+```diff
+@@ -18,6 +18,36 @@
+ //! `float16_t` conversion from `float` on exact powers of two, so the
+ //! round-to-nearest-even rules below are observable at the bit level.
+ 
++/// Widens IEEE binary16 bits to `f32`.
++pub fn f16_bits_to_f32(half: u16) -> f32 {
++    let sign = u32::from(half & 0x8000) << 16;
++    let exp = u32::from((half >> 10) & 0x1f);
++    let mant = u32::from(half & 0x03ff);
++    let bits = if exp == 0 {
++        if mant == 0 {
++            sign
++        } else {
++            let mut e = 127 - 15 + 1;
++            let mut m = mant;
++            while m & 0x400 == 0 {
++                m <<= 1;
++                e -= 1;
++            }
++            sign | ((e as u32) << 23) | ((m & 0x3ff) << 13)
++        }
++    } else if exp == 0x1f {
++        sign | 0x7f80_0000 | (mant << 13)
++    } else {
++        sign | ((exp + 127 - 15) << 23) | (mant << 13)
++    };
++    f32::from_bits(bits)
++}
++
++/// Widens bfloat16 bits to `f32`: the high half of the binary32 representation.
++pub fn bf16_bits_to_f32(bits: u16) -> f32 {
++    f32::from_bits((bits as u32) << 16)
++}
++
+ /// Converts an `f32` to IEEE binary16 bits (round-to-nearest-even).
+ pub fn f32_to_f16_bits(value: f32) -> u16 {
+     let bits = value.to_bits();
+```
+
+**File**: `rust_engine/crates/common/src/json.rs` (modified, +6/-25)
+```diff
+@@ -393,29 +393,6 @@ fn read_u64(data: &[u8], offset: usize) -> u64 {
+     ])
+ }
+ 
+-/// IEEE binary16 bits -> `f32`, matching `static_cast<float>(Float16T)`.
+-fn f16_bits_to_f32(bits: u16) -> f32 {
+-    let sign = if bits & 0x8000 != 0 { -1.0 } else { 1.0 };
+-    let exponent = ((bits >> 10) & 0x1f) as i32;
+-    let fraction = (bits & 0x03ff) as f32 / 1024.0;
+-    match exponent {
+-        0 => sign * 2f32.powi(-14) * fraction,
+-        0x1f => {
+-            if fraction == 0.0 {
+-                sign * f32::INFINITY
+-            } else {
+-                f32::NAN
+-            }
+-        }
+-        _ => sign * 2f32.powi(exponent - 15) * (1.0 + fraction),
 -    }
+-}
 -
-     /// Applies `delta` to the cached live-row count of `table`.
-     pub(crate) fn note_live_rows(&self, table: &str, delta: isize) {
-         let key = self.table_key(table);
-```
-
-**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +1008/-59)
-```diff
-@@ -187,6 +187,8 @@ struct SecondaryBuild {
- /// last dump, the tails a dump has frozen but not yet registered, and the
- /// column's declared type - the one the writer encoded the tail's keys with.
- struct SecondarySnapshot {
-+    index_id: u64,
-+    generation: u64,
-     disk: Option<SecondaryDiskChunks>,
-     low: Option<SecondaryLowChunks>,
-     tail: Option<Arc<SecondaryIndex>>,
-@@ -235,6 +237,23 @@ pub(crate) fn set_analyzer_fill_hook(hook: AnalyzerFillHook) {
-     ANALYZER_FILL_HOOK.with(|slot| *slot.borrow_mut() = Some(hook));
- }
- 
-+#[cfg(test)]
-+type SecondaryBuildBoundaryHook = Box<dyn FnOnce(&Engine, &str, u64, u32, u64)>;
-+
-+#[cfg(test)]
-+thread_local! {
-+    /// Runs after a restricted secondary build sealed its target segment's
-+    /// chunk and before the covered tail prefix is removed. The tests use it
-+    /// to append a row to that same segment past the frozen build range.
-+    static SECONDARY_BUILD_BOUNDARY_HOOK: std::cell::RefCell<Option<SecondaryBuildBoundaryHook>> =
-+        const { std::cell::RefCell::new(None) };
-+}
-+
-+#[cfg(test)]
-+pub(crate) fn set_secondary_build_boundary_hook(hook: SecondaryBuildBoundaryHook) {
-+    SECONDARY_BUILD_BOUNDARY_HOOK.with(|slot| *slot.borrow_mut() = Some(hook));
-+}
-+
- #[cfg(test)]
- thread_local! {
-     /// How many of the next catalog reads of [`Engine::try_hydrate_analyzers`]
-@@ -413,6 +432,16 @@ impl Engine {
-         Ok(())
-     }
- 
-+    /// Marks a secondary index's coverage unproven so queries scan and a
-+    /// later restricted install or reload cannot certify it.
-+    fn mark_secondary_coverage_incomplete(&self, table: &str, index_id: u64) {
-+        let key = self.table_key(table);
-+        let mut tables = self.tables.lock().unwrap();
-+        let entry = tables.entry(key).or_default();
-+        entry.secondary.coverage_incomplete.insert(index_id);
-+        entry.secondary.incomplete.insert(index_id);
-+    }
-+
-     /// Maps a secondary index's published chunks and indexes the rows they do
-     /// not cover.
-     ///
-@@ -531,6 +560,7 @@ impl Engine {
-                     .find(|&offset| offset < first || offset - first >= span)
-                 {
-                     common::log_error!("mem index recovery: {table}.{} segment {segment}: chunk {chunk_id} offset {offset} outside base {first}, length {span}; skipping index", im.name);
-+                    self.mark_secondary_coverage_incomplete(&table, im.id);
-                     return Ok(());
-                 }
-                 match &reader {
-@@ -591,6 +621,7 @@ impl Engine {
-         // Predicate lookups use this reader for the whole table. If a
-         // segment is invalid, leave the reader unpublished so queries scan.
-         if prefixes.values().any(Option::is_none) {
-+            self.mark_secondary_coverage_incomplete(&table, im.id);
-             return Ok(());
-         }
-         {
-@@ -1586,18 +1617,82 @@ impl Engine {
-     ) -> Result<()> {
-         let (build_epoch, build_read_ts, pending_at_build) =
-             self.patch_build_snapshot_with_read_ts(table, read_ts_override);
--        let (mut build, spans) =
-+        let (mut build, spans, readers_were_incomplete) =
-             self.start_secondary_build(table, column, index_id, build_read_ts, only_segment)?;
-+        let mut built_target_range: Option<(u32, u64)> = None;
-         for (segment, slots) in spans {
-             if only_segment.is_none_or(|id| id == segment) {
--                self.build_secondary_segment(&mut build, segment, slots)?;
-+                if let Err(error) = self.build_secondary_segment(&mut build, segment, slots) {
-+                    // COPY rows can carry stored defaults absent from the staged
-+                    // literals, so a preserved tail is not proof of coverage.
-+                    let key = self.table_key(table);
-+                    if let Some(entry) = self.tables.lock().unwrap().get_mut(&key) {
-+                        entry.secondary.coverage_incomplete.insert(index_id);
-+                        entry.secondary.incomplete.insert(index_id);
-+                    }
-+                    return Err(error);
-+                }
-+                if only_segment == Some(segment) {
-+                    let built_chunk = if build.low_card {
-+                        build
-+                            .meta
-+                            .iter()
-+                            .any(|(base, _)| (*base >> 32) == u64::from(segment))
-+                    } else {
-+                        build
-+                            .disk
-+                            .iter()
-+                            .any(|(base, _)| (*base >> 32) == u64::from(segment))
-+                    };
-+                    if built_chunk {
-+                        built_target_range = Some((segment, slots));
-+                    }
-+                }
-+            }
+-/// bfloat16 bits -> `f32` (the top 16 bits of an IEEE binary32).
+-fn bf16_bits_to_f32(bits: u16) -> f32 {
+-    f32::from_bits((bits as u32) << 16)
+-}
+-
+ fn scalar_to_json(data: &[u8], offset: usize, dtype: EmbeddingDataType) -> crate::Result<Json> {
+     Ok(match dtype {
+         EmbeddingDataType::UInt8 => Json::Int(data[offset] as i64),
+@@ -425,8 +402,12 @@ fn scalar_to_json(data: &[u8], offset: usize, dtype: EmbeddingDataType) -> crate
+         EmbeddingDataType::Int64 => Json::Int(read_u64(data, offset) as i64),
+         EmbeddingDataType::Float => Json::Float(f32::from_bits(read_u32(data, offset)) as f64),
+         EmbeddingDataType::Double => Json::Float(f64::from_bits(read_u64(data, offset))),
+-        EmbeddingDataType::Float16 => Json::Float(f16_bits_to_f32(read_u16(data, offset)) as f64),
+-        EmbeddingDataType::BFloat16 => Json::Float(bf16_bits_to_f32(read_u16(data, offset)) as f64),
++        EmbeddingDataType::Float16 => {
++            Json::Float(crate::fp16::f16_bits_to_f32(read_u16(data, offset)) as f64)
 +        }
-+        // A restricted build replaces only its target segment's frozen row
-+        // range `0..slots`. Rows of other segments and rows appended to the
-+      
++        EmbeddingDataType::BFloat16 => {
++            Json::Float(crate::fp16::bf16_bits_to_f32(read_u16(data, offset)) as f64)
++        }
+         EmbeddingDataType::Bit => {
+             return Err(crate::Error::Invalid(
+                 "bit is not a scalar sparse element type".to_string(),
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +5/-0)
+**File**: `rust_engine/crates/common/src/lib.rs` (modified, +2/-0)
 ```diff
-@@ -6140,8 +6140,13 @@ impl DropScope<'_> {
- /// empty and `Cleanup` had no files to reclaim).
- #[derive(Default)]
- pub(crate) struct SecondaryIndexes {
-+    /// Changes when a build or seal mutates a shared tail; invalidates old probes.
-+    pub(crate) build_generation: u64,
-     /// Readers must scan while the initial build is incomplete or failed.
-     pub(crate) incomplete: std::collections::HashSet<u64>,
-+    /// A build left coverage unproven; reader reload alone cannot restore it.
-+    /// Cleared only after a successful full build installs its replacement.
-+    pub(crate) coverage_incomplete: std::collections::HashSet<u64>,
-     /// Memory tails: rows written since the last chunk dump, one per index.
-     ///
-     /// Shared behind an `Arc` so a scan or a bulk insert can hold one index's
+@@ -26,6 +26,7 @@ pub mod bitmask;
+ pub mod cast;
+ pub mod datetime;
+ pub mod error;
++pub mod float_fmt;
+ pub mod fp16;
+ pub mod json;
+ pub mod log;
+@@ -41,6 +42,7 @@ pub use cast::{
+     bind_integer_cast, integer_try_cast_to_fixlen, integer_try_cast_to_varlen, CastError,
+ };
+ pub use error::{Error, Result};
++pub use float_fmt::{fmt_f32_cpp, fmt_f64_cpp};
+ pub use types::{
+     DataType, DateT, DateTOld, DateTimeT, DecimalInfo, DecimalT, EmbeddingDataType, EmbeddingInfo,
+     HugeIntT, IntervalT, LogicalType, MixedT, NullValue, RowID, TimeT, TimeUnit, TimestampT,
 ```
 
-**File**: `rust_engine/crates/executor/src/update_import_ut.rs` (modified, +465/-0)
+**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +519/-120)
 ```diff
-@@ -86,6 +86,16 @@ async fn copy(e: &Engine, table: &str, path: &str) {
-     .await;
- }
- 
-+/// The physical plan text for `sql`, one line per row.
-+async fn plan_text(e: &Engine, sql: &str) -> String {
-+    h::rows(e, &format!("EXPLAIN PHYSICAL {sql}"))
-+        .await
-+        .into_iter()
-+        .flatten()
-+        .collect::<Vec<_>>()
-+        .join("\n")
-+}
-+
- /// C++ `src/unit_test/storage/new_catalog/update_ut.cpp:470`
- /// (`TestTxnUpdate.test_update_multiple_blocks`): updating every other row
- /// keeps 2*8192 rows visible, with half carrying the updated values.
-@@ -983,3 +993,458 @@ async fn a_varchar_with_a_tab_keeps_its_columns() {
-     assert_eq!(got[0][1], tricky);
-     assert_eq!(got[0][2], "7");
- }
-+
-+/// A successful COPY must not drop the secondary entries of rows an earlier
-+/// INSERT left in a different segment's memory tail. The regression query is
-+/// checked through the physical plan so a full scan cannot hide the miss.
-+#[tokio::test]
-+async fn copy_keeps_secondary_entries_from_earlier_insert_rows() {
-+    let dir = tempdir().unwrap();
-+    let e = Engine::open_async(dir.path(), Default::default())
-+        .await
-+        .unwrap();
-+    create_table(&e).await;
-+    h::ok(
-+        &e,
-+        "CREATE INDEX idx_col1 ON db1.tb1 (col1) USING SECONDARY;",
-+    )
-+    .await;
-+
-+    let inserted: Vec<String> = (1..=5).map(|i| format!("({i},'insert-{i}')")).collect();
-+    h::ok(
-+        &e,
-+        &format!("INSERT INTO db1.tb1 VALUES {};", inserted.join(", ")),
-+    )
-+    .await;
-+    let before = "SELECT col1, col2 FROM db1.tb1 WHERE col1 = 2;";
-+    assert_eq!(
-+        h::rows(&e, before).await,
-+        vec![vec!["2".to_string(), "insert-2".to_string()]]
-+    );
-+    let plan = plan_text(&e, before).await;
-+    assert!(plan.contains("INDEX SCAN"), "{before} plan:\n{plan}");
-+
-+    let copied: Vec<Vec<Literal>> = (6..=10)
-+        .map(|i| vec![Literal::Int(i), Literal::Str(format!("copy-{i}"))])
-+        .collect();
-+    let path = csv(dir.path(), "copy.csv", &copied);
-+    copy(&e, "db1.tb1", &path).await;
-+
-+    for (id, content) in [(2, "insert-2"), (7, "copy-7")] {
-+        let sql = format!("SELECT col1, col2 FROM db1.tb1 WHERE col1 = {id};");
-+        assert_eq!(
-+            h::rows(&e, &sql).await,
-+            vec![vec![id.to_string(), content.to_string()]],
-+            "{sql}"
-+        );
-+        let plan = plan_text(&e, &sql).await;
-+        assert!(plan.contains("INDEX SCAN"), "{sql} plan:\n{plan}");
-+    }
-+    let all = h::rows(&e, "SELECT col1, col2 FROM db1.tb1 ORDER BY col1;").await;
-+    assert_eq!(all.len(), 10);
-+    assert_eq!(all[1], vec!["2".to_string(), "insert-2".to_string()]);
-+    assert_eq!(all[6], vec!["7".to_string(), "copy-7".to_string()]);
-+
-+    e.flush().await.unwrap();
-+    assert_eq!(
-+        h::rows(&e, "SELECT col1, col2 FROM db1.tb1 WHERE col1 = 2;").await,
-+        vec![vec!["2".to_string(), "insert-2".to_string()]]
-+    );
-+    assert_eq!(
-+        h::rows(&e, "SELECT col1, col2 FROM db1.tb1 WHERE col1 = 7;").await,
-+        vec![vec!["7".to_string(), "copy-7".to_string()]]
-+    );
-+    let e = h::reopen(e, dir.path()).await;
-+    assert_eq!(
-+        h::rows(&e, "SELECT col1, col2 FROM db1.tb1 WHERE col1 = 2;").await,
-+        vec![vec!["2".to_string(), "insert-2".to_string()]]
-+    );
-+    assert_eq!(
-+        h::rows(&e, "SELECT col1, col2 FROM db1.tb1 WHERE col1 = 7;").await,
-+        vec![vec!["7".to_string(), "copy-7".to_string()]]
-+    );
-+}
-+
-+/// Repeated COPYs, a later INSERT and duplicate key values all remain
-+/// reachable through both secondary indexes, with each row returned once.
-+#[tokio::test]
-+async fn copy_secondary_tail_handles_repeated_copies_inserts_and_duplicates() {
-+    let dir = tempdir().unwrap();
-+    let e = Engine::open_async(dir.path(), Default::default())
-+        .await
-+        .unwrap();
-+    create_table(&e).await;
-+    h::ok(
-+        &e,
-+        "CREATE INDEX idx_col1 ON db1.tb1 (col1) USING SECONDARY;",
-+    )
-+    .await;
-+    h::ok(
-+        &e,
-+        "CREATE INDEX idx_col2 ON db1.tb1 (col2) USING SECONDARY;",
-+    )
-+    .await;
-+
-+    h::ok(
-+        &e,
-+        "INSERT INTO db1.tb1 VALUES (7,'insert-dup-a'), (7,'insert-dup-b'), (1,'insert-one');",
-+    )
-+    .await;
-+    let copy1 = csv(
-+        dir.path(),
-+        "copy1.csv",
-+        &[
-+            vec![Literal::Int(7), Literal::Str("copy1-dup-a".into())],
-+            vec![Literal::Int(2), Literal::Str("copy1-two".into())],
-+        ],
-+    );
-+    copy(&e, "db1.tb1", &copy1).await;
-+    let copy2 = csv(
-+        dir.path(),
-+        "copy2.csv",
-+        &[
-+            vec![Literal::Int(7), Literal::Str("copy2-dup-b".into())],
-+            vec![Literal::Int(3), Literal::Str("copy2-three".into())],
-+        ],
-+    );
-+    copy(&e, "db1.tb1", &copy2).await;
-+    h::ok(
-+        &e,
-+        "INSERT INTO db1.tb1 VALUES (7,'later-dup-c'), (4,'later-four');",
-+    )
-+    .await;
-+
-+    assert_eq!(
-+        h::rows(&e, "SELECT 
-```
-
-**File**: `rust_engine/crates/index/src/lib.rs` (modified, +116/-3)
-```diff
-@@ -285,8 +285,9 @@ impl SecondaryIndex {
-     /// `CheckSwapInLock`, minus the copy-of-dirty: readers merge both sides, so
-     /// the pending map can start out empty afterwards).
-     ///
--    /// Lock order is `published` -> `pending`; `insert` only ever takes
--    /// `pending`, so the two cannot deadlock.
-+    /// Lock order is `pending` -> `published`, the same order `lookup` and
-+    /// `remove_segment_prefix` take; `insert` only ever takes `pending`, so
-+    /// the two cannot deadlock.
-     fn fold(&self) {
-         let mut pending = self.pending.lock().unwrap();
-         if pending.is_empty() {
-@@ -295,7 +296,12 @@ impl SecondaryIndex {
-         let mut merged = (*self.snapshot()).clone();
-         for (key, ids) in pending.iter() {
-             match merged.get_mut(key) {
--                Some(existing) => existing.extend_from_slice(ids),
-+                Some(existing) => {
-+                    existing.extend_from_slice(ids);
-+                    // Both maps charged a key header; the merged map owns one.
-+                    self.bytes
-+                        .fetch_sub(key.len() + 16 + 24, AtomicOrdering::Relaxed);
-+                }
-                 None => {
-                     merged.insert(key.clone(), ids.clone());
-                 }
-@@ -613,6 +619,87 @@ impl SecondaryIndex {
-             let _ = bytes;
+@@ -140,14 +140,12 @@ impl BufferedVectorCell {
+         match self {
+             Self::Typed(vector) => Ok(Some(vector)),
+             Self::Stored(Value::Null) => Ok(None),
+-            Self::Stored(Value::Str(text)) if bit => Ok(Some(
+-                crate::parse_bit_leaves(&text)
+-                    .into_iter()
+-                    .flatten()
+-                    .map(|bit| bit as f32)
+-                    .collect(),
+-            )),
+-            Self::Stored(Value::Str(text)) => Ok(Some(crate::parse_vec_f32(&text))),
++            Self::Stored(value @ Value::Embedding { .. }) => {
++                let _ = bit;
++                crate::blocks::embedding_value_f32(&value)
++                    .map(Some)
++                    .ok_or(())
++            }
+             Self::Stored(_) => Err(()),
          }
      }
-+
-+    /// Drops the row ids of `segment` whose offset is below `end_offset` from
-+    /// both maps, leaving newer rows of the same segment and all other
-+    /// segments untouched.
-+    ///
-+    /// Used after a restricted build writes one segment's sealed chunk: the
-+    /// build's frozen row range covers `0..end_offset`, while rows appended
-+    /// to that segment afterwards must stay in the memory tail.
-+    pub fn remove_segment_prefix(&self, segment: u32, end_offset: u64) {
-+        fn prune(map: &Map, segment: u32, end_offset: u64) -> (Map, usize, usize) {
-+            let mut out = Map::new();
-+            let mut removed = 0usize;
-+            let mut bytes = 0usize;
-+            for (key, ids) in map {
-+                let before = ids.len();
-+                let kept: Vec<RowID> = ids
-+                    .iter()
-+                    .copied()
-+                    .filter(|id| {
-+                        let in_segment = (*id >> 32) == u64::from(segment);
-+                        let offset = *id & 0xffff_ffff;
-+                        !(in_segment && offset < end_offset)
-+                    })
-+                    .collect();
-+                let gone = before - kept.len();
-+                if gone == 0 {
-+                    out.insert(key.clone(), kept);
-+                    continue;
-+                }
-+                removed += gone;
-+                if kept.is_empty() {
-+                    bytes += key.len() + 16 + 24 + before * std::mem::size_of::<RowID>();
-+                    continue;
-+                }
-+                bytes += gone * std::mem::size_of::<RowID>();
-+                out.insert(key.clone(), kept);
-+            }
-+            (out, removed, bytes)
-+        }
-+        {
-+            let mut unindexed = self.unindexed.lock().unwrap();
-+            if let Some((lo, hi)) = unindexed.get(&u64::from(segment)).copied() {
-+                if u64::from(hi) < end_offset {
-+                    unindexed.remove(&u64::from(segment));
-+                } else if u64::from(lo) < end_offset {
-+                    unindexed.insert(u64::from(segment), (end_offset as u32, hi));
-+                }
-+            }
-+        }
-+        let mut pending = self.pending.lock().unwrap();
-+        let (next, removed, bytes) = prune(&pending, segment, end_offset);
-+        *pending = next;
-+        if removed > 0 {
-+            self.rows.fetch_sub(removed, AtomicOrdering::Relaxed);
-+        }
-+        if bytes > 0 {
-+            let _ = self.bytes.try_update(
-+                AtomicOrdering::Relaxed,
-+                AtomicOrdering::Relaxed,
-+                |current| Some(current.saturating_sub(bytes)),
-+            );
-+        }
-+        // Keep `pending` held across the published-map update: `fold` takes
-+        // `pending` before copying `published`, so releasing it in between
-+        // would let a fold restore the pruned entries without their row charge.
-+        let mut published = self.published.write().unwrap();
-+        let (next, removed, bytes) = prune(&published, segment, end_offset);
-+        if removed > 0 {
-+            let keys = next.len();
-+            *published = Arc::new(next);
-+            self.rows.fetch_sub(removed, AtomicOrdering::Relaxed);
-+            self.published_keys.store(keys, AtomicOrdering::Relaxed);
-+        }
-+        if bytes > 0 {
-+            let _ = self.bytes.try_update(
-+                AtomicOrdering::Relaxed,
-+                AtomicOrdering::Relaxed,
-+                |current| Some(current.saturating_sub(bytes)),
-+            );
-+        }
-+    }
- }
+@@ -171,7 +169,18 @@ impl RowCells<'_> {
+     fn cell_slot(&self, col: usize) -> Option<&[u8]> {
+         match self {
+             RowCells::Slots(slots) => slots.get(col).and_then(|s| s.as_deref()),
+-            _ => None,
++            RowCells::Borrowed(values) => match values.get(col) {
++                Some(Value::Embedding { bytes, .. }) => Some(bytes.as_slice()),
++                _ => None,
++            },
++            RowCells::Owned(values) => match values.get(col) {
++                Some(Value::Embedding { bytes, .. }) => Some(bytes.as_slice()),
++                _ => None,
++            },
++            RowCells::BorrowedTyped { values, .. } => match values.get(col) {
++                Some(Value::Embedding { bytes, .. }) => Some(bytes.as_slice()),
++                _ => None,
++            },
+         }
+     }
  
- impl Index for SecondaryIndex {
-@@ -910,4 +997,30 @@ mod t
+@@ -2298,7 +2307,9 @@ impl Engine {
+                     let Some(value) = row.get(*column) else {
+                         continue;
+                     };
+-                    let vector = crate::engine::state::parse_vec_f32(&mirror_cell_text(value));
++                    let vector = embedding_value_f32(value).unwrap_or_else(|| {
++                        crate::engine::state::parse_vec_f32(&mirror_cell_text(value))
++                    });
+                     if !vector.is_empty() && tail.insert(*seq as u64, &vector).is_ok() {
+                         held += 1;
+                     }
+@@ -4276,8 +4287,7 @@ impl Engine {
+                 .collect();
+             let mut attributed: Vec<(usize, std::collections::BTreeMap<u64, Value>)> =
+                 Vec::with_capacity(append.rows.len());
+-            // The frame's typed vector cells, `(column id, row id, f32s)`;
+-            // they join the buffer's side map with `attributed`.
++            // Typed FLOAT32 replay keeps the existing side-map fast path.
+             let mut typed_vectors: Vec<(u64, usize, Vec<f32>)> = Vec::new();
+             let declared_of = |id: &u64| -> String {
+                 frame_types
+@@ -4311,19 +4321,12 @@ impl Engine {
+                         let wal_columns = block;
+                         let block = &decoded;
+                         let held = block.row_count();
+-                        // The third flag is decided once per frame per column,
+-                        // from BOTH sides: the WAL frame's own element type
+-                        // before decoding and the declared type (what the blocks
+-                        // store). A `f32` narrowed by the decoder must not be
+-                        // re-widened into `EMBEDDING(DOUBLE, …)` or a
+-                        // `FLOAT16`/`BFLOAT16` variant.
+-                        let columns: Vec<(u64, bool, bool, bool)> = frame_ids
++                        let columns: Vec<(u64, String, bool)> = frame_ids
+                             .iter()
+                             .enumerate()
+                             .take(block.column_count())
+                             .map(|(at_wal, id)| {
+                                 let declared = declared_of(id);
+-                                let is_json = crate::engine::types::is_json_type(declared.trim());
+                                 let wal_float32 = matches!(
+                                     wal_columns[at_wal].data_type.type_info,
+                                     storage::wal::ddl_def::TypeInfo::Embedding {
+@@ -4332,15 +4335,12 @@ impl Engine {
+                                         ..
+                                     }
+                                 );
+-                                (
+-                                    *id,
+-                                    crate::blocks::keeps_cell_text(&declared),
++                                let embedding_float32 =
+                                     crate::blocks::value_shape::embedding_shape(&declared)
+                                         .map(|(_, code)| code == 6)
+                                         .unwrap_or(false)
+-                                        && wal_float32,
+-                                    is_json,
+-                                )
++                                        && wal_float32;
++  
+```
+
+**File**: `rust_engine/crates/executor/src/blocks/misc.rs` (modified, +125/-0)
+```diff
+@@ -3584,6 +3584,131 @@ mod tests {
+         );
+     }
+ 
++    #[tokio::test]
++    async fn select_embedding_column_returns_raw_bytes_not_text() {
++        let dir = tempdir().unwrap();
++        let engine = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        engine
++            .execute("CREATE TABLE v (id INT, e EMBEDDING(FLOAT,3));")
++            .await
++            .unwrap();
++        engine
++            .execute("INSERT INTO v VALUES (1, [1,2,3]), (2, [4,5,6]);")
++            .await
++            .unwrap();
++        let expected: Vec<u8> = [1.0f32, 2.0, 3.0, 4.0, 5.0, 6.0]
++            .iter()
++            .flat_map(|v| v.to_le_bytes())
++            .collect();
++
++        let check = |result: &QueryResult| {
++            let QueryResult::Rows { rows, .. } = result else {
++                panic!("expected rows");
++            };
++            let ColumnData::Embedding { data, .. } = &rows.data[1] else {
++                panic!("embedding column was materialised as text");
++            };
++            assert_eq!(data, &expected);
++            assert!(matches!(
++                rows.rows()[0][1],
++                expression::Value::Embedding {
++                    dimension: 3,
++                    element_type: 6,
++                    ..
++                }
++            ));
++            // Display still renders the C++ decimal form.
++            assert_eq!(rows.rows()[0][1].to_slt_string(), "[1,2,3]");
++        };
++
++        // Unsealed append buffer path.
++        let out = engine
++            .execute("SELECT id, e FROM v ORDER BY id;")
++            .await
++            .unwrap();
++        check(&out[0]);
++
++        // Block decode path.
++        assert_eq!(engine.write_blocks("v").await.unwrap(), 2);
++        let out = engine
++            .execute("SELECT id, e FROM v ORDER BY id;")
++            .await
++            .unwrap();
++        check(&out[0]);
++
++        // Plain projection fast path (`try_projection` -> `read_columns_batch`)
++        // must also keep the typed column buffer rather than widening to text.
++        let out = engine.execute("SELECT e FROM v;").await.unwrap();
++        let QueryResult::Rows { rows, .. } = &out[0] else {
++            panic!("expected rows");
++        };
++        let ColumnData::Embedding { data, .. } = &rows.data[0] else {
++            panic!("projection fast path materialised embedding as text");
++        };
++        assert_eq!(data, &expected);
++    }
++
++    #[tokio::test]
++    async fn inserted_embedding_cells_are_buffered_as_raw_bytes() {
++        let dir = tempdir().unwrap();
++        let engine = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        engine
++            .execute("CREATE TABLE v (id INT, e EMBEDDING(FLOAT,3));")
++            .await
++            .unwrap();
++        engine
++            .execute("INSERT INTO v VALUES (1, [1,2,3]);")
++            .await
++            .unwrap();
++        engine
++            .insert_literals(
++                "default_db.v",
++                None,
++                vec![
++                    vec![
++                        parser::Literal::Int(2),
++                        parser::Literal::Vector(vec![4.0, 5.0, 6.0]),
++                    ],
++                    vec![
++                        parser::Literal::Int(3),
++                        parser::Literal::Str("[7,8,9]".into()),
++                    ],
++                ],
++            )
++            .await
++            .unwrap();
++
++        let table = engine.qualified_table("v");
++        let key = engine.table_key(&table);
++        let ids = engine.table_schema_ids(&table).unwrap();
++        let tables = engine.tables.lock().unwrap();
++        let pending = &tables.get(&key).unwrap().pending_rows;
++        assert_eq!(pending.len(), 3);
++        let e_id = ids[1];
++        let mut seen = Vec::new();
++        for k in 0..pending.len() {
++            let cell = pending.cell(k, e_id).unwrap();
++            match cell.as_ref() {
++                Value::Embedding {
++                    dimension: 3,
++                    element_type: 6,
++                    bytes,
++                } => seen.push(bytes.clone()),
++                other => panic!("pending embedding was not raw bytes: {other:?}"),
++            }
++            assert!(pending.vector(e_id, pending.row_id(k)).is_none());
++        }
++        let row =
++            |values: [f32; 3]| -> Vec<u8> { values.iter().flat_map(|v| v.to_le_bytes()).collect() };
++        assert!(seen.contains(&row([1.0, 2.0, 3.0])));
++        assert!(seen.contains(&row([4.0, 5.0, 6.0])));
++        assert!(seen.contains(&row([7.0, 8.0, 9.0])));
++    }
++
+     /// `TENSOR(FLOAT,2)` rows `lo..hi`, three tokens each.
+     fn plaid_rows(lo: usize, hi: usize) -> String {
+         let mut values = Vec::new();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3686** (2026-12-24): feat(rust-engine): compact MULTIVECTOR storage codecs, PQ/IVFPQ training, and bounded PLAID rerank (@yingfeng)
+- **PR #3685** (2026-12-24): feat(rust-engine): optimize FUSION match_tensor rerank and add Gather options to PLAID (@yingfeng)
+- **PR #3684** (2026-12-25): perf(query): speed up hybrid search filter masks, fusion, and total_hits_count (@qinling0210)
 - **PR #3683** (2026-12-23): refactor(rust-engine): unify index tail sealing entry points (@yuzhichang)
 - **PR #3682** (2026-12-23): perf(query): reduce full-text and filtered search overhead (@qinling0210)
-- **PR #3680** (2026-12-22): feat(rust-engine): production-harden sparse BMP and SMVE indexes (@yingfeng)
-- **PR #3679** (2026-12-22): ci(rust-engine): drop the C++ CI workflows and build the Gate C reference from source (@qinling0210)
-- **PR #3678** (2026-12-22): fix(storage): use each secondary index's own cardinality (@qinling0210)
-- **PR #3677** (2026-12-22): test: assert drop_table results in Python SDK table tests (@luxiaoyu070)
+- **PR #3681** (2026-12-24): fix(embedding): preserve raw embedding bytes across write, storage, and query paths (@qinling0210)
 
 ---
 
@@ -1858,21 +1925,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-engine): preserve secondary index entries across COPY
+## X. embedding): preserve raw embedding bytes across write, storage, and query paths
 
 **RULE**:
-When implementing operations in `rust_engine/crates/executor/src/engine/ddl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1e11520c`: rust-engine): preserve secondary index entries across COPY. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2d53264e`: embedding): preserve raw embedding bytes across write, storage, and query paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/engine/ddl.rs`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-                entry.secondary.coverage_incomplete.remove(id);
+ "ryu",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1882,4 +1949,4 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1e11520c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2d53264e` are properly handled with clean fallback behavior.

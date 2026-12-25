@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T06:49:21.026Z",
+  "last_updated": "2026-12-25T07:02:45.392Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40784,
+  "total_items": 40787,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "968880141397c09c31206e28ac07458fe6d2004923766bf77af83380e0f6bba1",
+      "content_hash": "d4b3405515594954c8118cc92da24711f32a5d8120d1ca287cb19dcada9e1d6b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T04:15:56.971Z"
+      "persisted_at": "2026-12-25T07:02:45.079Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d28f84bedc0d171de6d73c8bfc48f6343963e71007331948886d2922ba97ef9",
+      "content_hash": "263a7fa65ab80979ff7f675288a85b340d882e6074c75c5656bc4f7ed4ed76db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T04:15:57.412Z"
+      "persisted_at": "2026-12-25T07:02:45.392Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a673e03e09e12b126e97684a19d80b4abb553ad821441e38370ad2a903f32ebc",
+      "content_hash": "aaacfe20cdc1a4148a73cfa889b7ca3edec0993c0fdbd810012d45b902c04790",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T06:05:09.317Z"
+      "persisted_at": "2026-12-25T07:02:43.401Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -222543,8 +222543,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "cb6e9706",
-      "content_hash": "79ce219bc8d190c5a2172be166fad9f74a90f2046a27b1202bbede142a19dfeb",
+      "source_version": "4eab5f9b",
+      "content_hash": "40de8483102051120fddcaf6f78df14217ca9946ea46e5040addcbbdc26a672f",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -222702,6 +222702,11 @@
           "number": 15683,
           "title": "preserve secondary index entries across COPY",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15874,
+          "title": "preserve raw embedding bytes across write, storage, and query paths",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222709,7 +222714,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T23:08:08.659Z",
+      "verified_at": "2026-12-25T07:02:35.343Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222763,10 +222768,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "cb6e9706",
-      "content_hash": "21c4b087223a2da71fe2c85a7050fd2bf3f3eea22c433806d3372e6b8d1414c6",
+      "source_version": "4eab5f9b",
+      "content_hash": "e55db2c80622e3f5121d203160e6332df887f77f2a646a46949d89077581ee94",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T23:08:10.695Z"
+      "persisted_at": "2026-12-25T07:02:36.884Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -223056,9 +223061,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc27db18390788c61409e8a7bd0ac4a92ab51aea481d94345750332374d16ce8",
+      "content_hash": "cb2735dc9fe65fec3b2d6e4d507763098044481cf9d0b073282815620f70510e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T07:22:11.178Z"
+      "persisted_at": "2026-12-25T07:02:41.318Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -324587,10 +324592,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "201fe206",
-      "content_hash": "a434fdc003d68a75353aac0e748670f9b1794062a3a4e7fa885b991d2810b618",
+      "source_version": "4eab5f9b",
+      "content_hash": "e00bad5b416d293531cb5291f12e0ab32cc15f7c08885838fe688e4474acb028",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T07:22:01.248Z"
+      "persisted_at": "2026-12-25T07:02:36.509Z"
     },
     "rule-9426": {
       "learning_id": "rule-9426",
@@ -345323,9 +345328,9 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "91eae2c3a2854f024f3837e376fb0a53ca38c4b30122d89fdd44d367e3ddfc90",
+      "content_hash": "359776cb555401e68ea619dea04abc7b715ae10879ba9cdafc36ff5f2c61c9d2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T07:22:10.703Z"
+      "persisted_at": "2026-12-25T07:02:40.992Z"
     },
     "rule-9884": {
       "learning_id": "rule-9884",
@@ -566810,13 +566815,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9VRS-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8E76-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f95917af06db00795f92f1cda96042617c02f10fa0c476fd758c85cbb290d2b",
+      "content_hash": "d8c00bcb11b46e5947e5e0ff48791b9621a0ce0e0aebb4bb3e70dbf7850053ad",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T04:15:56.440Z"
+      "persisted_at": "2026-12-25T07:02:44.706Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -569281,13 +569286,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6AVU-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8CNR-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b53719fba7b913756962c50c4ee48cd2848543f35e3cd73f0881d1fd30a537b6",
+      "content_hash": "fc9f07aba1a5430da91c0aeb9fb11d3f06d84e5d205c3f5cacde4f72cd54760d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T06:05:07.867Z"
+      "persisted_at": "2026-12-25T07:02:42.712Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569297,9 +569302,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "239f262c3bb9f06366cd3ab16fa3272583a615d85ebac9ae7d212a2d2dca9d48",
+      "content_hash": "12dd8b47c1c0576ab074201dc44b0ac73edfabbd63bd032a207556bde35678a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T06:05:08.648Z"
+      "persisted_at": "2026-12-25T07:02:43.077Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -574238,6 +574243,44 @@
       "content_hash": "231959f91f5b8b33d953a5a63888e3bb3a4ce9c019484ddb272329d860a61e60",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T06:49:16.707Z"
+    },
+    "rule-15874": {
+      "learning_id": "rule-15874",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15874,
+      "title": "preserve raw embedding bytes across write, storage, and query paths",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "4eab5f9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T07:02:35.343Z"
+    },
+    "candidate_directive-preserve-raw-embedding-bytes-across-write-storage-and-query-paths": {
+      "item_id": "candidate_directive-preserve-raw-embedding-bytes-across-write-storage-and-query-paths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-87LC-preserve-raw-embedding-bytes-across-write-storage-and-query-paths.md",
+      "title": "preserve raw embedding bytes across write, storage, and query paths",
+      "repository": "infiniflow/infinity",
+      "source_version": "4eab5f9b",
+      "content_hash": "fa28678ef67d645cd28bdd3297168b55954ce9055991c867abc951bfc3adbf11",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T07:02:36.145Z"
+    },
+    "candidate_directive-embedding-preserve-raw-embedding-bytes-across-write-storage-and-query-paths": {
+      "item_id": "candidate_directive-embedding-preserve-raw-embedding-bytes-across-write-storage-and-query-paths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8B1Q-embedding-preserve-raw-embedding-bytes-across-write-storage-and-query-paths.md",
+      "title": "embedding): preserve raw embedding bytes across write, storage, and query paths",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "97f14bc5fe5e21ccb233663c07e9c9a91c11b2b072e492dbf58d839818512667",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T07:02:40.623Z"
     }
   },
   "ai-builder-brain": {

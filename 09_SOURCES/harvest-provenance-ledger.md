@@ -21817,3 +21817,4 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `9a7121aa` | Multi-dimensional audit evidence | 2026-12-25T06:37:49.522Z |
 | `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-25T06:49:04.545Z |
 | `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `28898702` | Multi-dimensional audit evidence | 2026-12-25T06:49:08.734Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `4eab5f9b` | Multi-dimensional audit evidence | 2026-12-25T07:02:35.751Z |

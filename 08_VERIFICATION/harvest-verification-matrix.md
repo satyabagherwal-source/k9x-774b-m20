@@ -21784,3 +21784,4 @@
 | `CYCLE-20261225-CCI4` | `2026-12-25T06:37:49.516Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15872` | Yes (`a512f811...`) |
 | `CYCLE-20261225-QTCT` | `2026-12-25T06:49:04.541Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | Yes (`bd8f5181...`) |
 | `CYCLE-20261225-QWL6` | `2026-12-25T06:49:08.730Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15873` | Yes (`315121f1...`) |
+| `CYCLE-20261225-87A9` | `2026-12-25T07:02:35.745Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15874` | Yes (`40de8483...`) |

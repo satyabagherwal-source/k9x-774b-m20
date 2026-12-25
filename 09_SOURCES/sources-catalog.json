@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "cb6e9706",
+    "sourceVersion": "4eab5f9b",
     "license": "Apache-2.0",
-    "contentHash": "79ce219bc8d190c5a2172be166fad9f74a90f2046a27b1202bbede142a19dfeb",
-    "lastHarvestedAt": "2026-12-23T23:08:09.231Z",
+    "contentHash": "40de8483102051120fddcaf6f78df14217ca9946ea46e5040addcbbdc26a672f",
+    "lastHarvestedAt": "2026-12-25T07:02:35.751Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
