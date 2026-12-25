@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-AELK",
-    "timestamp": "2026-12-23T07:56:57.320Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "5041c377bd994c94fb4dd09adf6efe88fdae56bd1c004c77047ae678b74de50b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-XZ97",
-    "timestamp": "2026-12-23T08:15:17.179Z",
-    "repository": "Sandflow/dust-research-v1-9b",
-    "learningId": "learn-huggingface-sandflow-dust-research-v1-9b",
-    "contentHash": "ff63fdd74d819ee9a62c8e498ce1747f40a376c352071f60a308b3d8a218b147",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-ZNF2",
-    "timestamp": "2026-12-23T08:16:35.150Z",
-    "repository": "1jehuang/jcode",
-    "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "87b469656cd81f05ed5f3752a6c7472e71baff88cbf3f62c52176c9f4030b8fa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-062X",
-    "timestamp": "2026-12-23T08:44:58.953Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-    "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-    "contentHash": "adab1905fe634f8e471beaa671528fe87d03d09e91a027ed0a0c8af26bf5693b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-Q8ZG",
     "timestamp": "2026-12-23T09:05:15.772Z",
     "repository": "IFM/PAN2",
@@ -7490,6 +7430,66 @@
     "repository": "skyhook-io/radar",
     "learningId": "learn-github-skyhook-io-radar",
     "contentHash": "e08c913b2fa8300b6870a5995a9b9aa3cb1f0a3ee8149276046f48cdf88404ce",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-K8ON",
+    "timestamp": "2026-12-25T08:35:56.279Z",
+    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf",
+    "contentHash": "96f9bc77ff9b4c7035f1b7bb99b339314d300b7fb61cd7c5fedba075b29f0b46",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-KUDQ",
+    "timestamp": "2026-12-25T08:36:24.398Z",
+    "repository": "Maatify/php-seo",
+    "learningId": "learn-github-maatify-php-seo",
+    "contentHash": "72cae5e28914faf7a75f65ff772a4566bfedc0a267a4d8ca62c40e00f1e0935d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-MU9S",
+    "timestamp": "2026-12-25T08:37:57.568Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "7c0430a6078225a938c2d0345b6a72e15aa8e12d39158d9a32f095a256784d91",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-NA27",
+    "timestamp": "2026-12-25T08:38:18.031Z",
+    "repository": "okteto/okteto",
+    "learningId": "learn-github-okteto-okteto",
+    "contentHash": "35f2a4a20a2d35c23240c6ca7226ef1062e8599f5e760659519866197d09bbb0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

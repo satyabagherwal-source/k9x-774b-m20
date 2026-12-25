@@ -6212,3 +6212,7 @@ https://github.com/axoviq-ai/synthadoc
 # --- Automatically Discovered by AI Scout Engine [2026-12-24T21:20:35.040Z] ---
 # [AI-AGENTS] WASasquatch/was-node-suite-comfyui (1214 score) - Create images and finish them like a pro, with prompt edits, masking, retouching
 https://github.com/WASasquatch/was-node-suite-comfyui
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-25T08:32:55.799Z] ---
+# [HUGGINGFACE-AI-MODELS] ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF (4430 score) - Verified Hugging Face Model: ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF (
+https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF

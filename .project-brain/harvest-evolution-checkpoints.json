@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T08:00:07.832Z",
+  "last_updated": "2026-12-25T08:38:32.374Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-25T07:02:43.751Z",
@@ -738,7 +738,7 @@
       "staged_for_review": 1
     },
     "okteto-okteto-learnings.md": {
-      "processed_at": "2026-12-22T21:12:30.612Z",
+      "processed_at": "2026-12-25T08:38:28.996Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4793,7 +4793,7 @@
       "staged_for_review": 1
     },
     "maatify-seo-learnings.md": {
-      "processed_at": "2026-12-12T20:45:29.040Z",
+      "processed_at": "2026-12-25T08:38:26.324Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5311,9 +5311,14 @@
       "processed_at": "2026-12-24T22:13:37.642Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings.md": {
+      "processed_at": "2026-12-25T08:38:22.810Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13668,
+  "total_dossiers_evaluated": 13671,
   "total_canonical_promoted": 1200,
-  "total_staged_for_review": 10076
+  "total_staged_for_review": 10078
 }

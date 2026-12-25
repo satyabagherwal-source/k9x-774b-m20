@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T07:59:58.419Z",
+  "last_updated": "2026-12-25T08:38:18.052Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4086,14 +4086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "1d5a3a76b6a584e577cda7947d89e391e2f62eab52c9fc3fd5eb1839617e65b0",
-      "verified_at": "2026-12-25T01:20:36.267Z",
+      "content_hash": "7c0430a6078225a938c2d0345b6a72e15aa8e12d39158d9a32f095a256784d91",
+      "verified_at": "2026-12-25T08:37:57.589Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T01:20:36.267Z"
+      "last_updated": "2026-12-25T08:37:57.589Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",
@@ -5316,14 +5316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-okteto-okteto",
-      "content_hash": "7c0e118be4b964368c613e9b798244e293f76e4f56a63170646faaa8d170a7a0",
-      "verified_at": "2026-12-22T21:12:20.275Z",
+      "content_hash": "35f2a4a20a2d35c23240c6ca7226ef1062e8599f5e760659519866197d09bbb0",
+      "verified_at": "2026-12-25T08:38:18.051Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T21:12:20.275Z"
+      "last_updated": "2026-12-25T08:38:18.051Z"
     },
     "supervc-stack/VectorChord": {
       "repository": "supervc-stack/VectorChord",
@@ -12561,14 +12561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maatify-php-seo",
-      "content_hash": "ba1f899c584a3e951100b954b21fc1c7dce30b083e6ea16d906ace8e23086440",
-      "verified_at": "2026-12-12T20:45:22.907Z",
+      "content_hash": "72cae5e28914faf7a75f65ff772a4566bfedc0a267a4d8ca62c40e00f1e0935d",
+      "verified_at": "2026-12-25T08:36:24.419Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T20:45:22.907Z"
+      "last_updated": "2026-12-25T08:36:24.419Z"
     },
     "exyte/PopupView": {
       "repository": "exyte/PopupView",
@@ -23459,6 +23459,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-24T21:20:41.132Z"
+    },
+    "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF": {
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf",
+      "content_hash": "96f9bc77ff9b4c7035f1b7bb99b339314d300b7fb61cd7c5fedba075b29f0b46",
+      "verified_at": "2026-12-25T08:35:56.301Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-25T08:35:56.301Z"
     }
   },
   "repos": {

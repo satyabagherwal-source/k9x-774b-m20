@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T08:00:07.559Z",
-  "total_verified_learnings": 9407,
+  "last_updated": "2026-12-25T08:38:31.958Z",
+  "total_verified_learnings": 9408,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40812,
+  "total_items": 40835,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239081,8 +239081,8 @@
       "slug": "okteto-okteto",
       "platform": "github",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "7b7ca9fa",
-      "content_hash": "7c0e118be4b964368c613e9b798244e293f76e4f56a63170646faaa8d170a7a0",
+      "source_version": "919a4992",
+      "content_hash": "35f2a4a20a2d35c23240c6ca7226ef1062e8599f5e760659519866197d09bbb0",
       "dossier_path": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "promoted_rules": [
@@ -239175,6 +239175,11 @@
           "number": 15505,
           "title": "add the divert header to the virtual services deployed with the istio d",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15890,
+          "title": "keep the baggage and the mirrors of the virtual services with the istio",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239182,7 +239187,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T21:12:19.689Z",
+      "verified_at": "2026-12-25T08:38:17.396Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239224,10 +239229,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "repository": "okteto/okteto",
-      "source_version": "e64d1d4b",
-      "content_hash": "0b83766194358d7a69482ebea6af371b576029d8cc91a8a0c35096893090a86c",
+      "source_version": "919a4992",
+      "content_hash": "a7c1a3cd54fdf6334f26bdd5e9008568f3e2cd88f191d51c3a29290c177e64b8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T06:31:30.443Z"
+      "persisted_at": "2026-12-25T08:38:19.060Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto",
@@ -239236,10 +239241,10 @@
       "relative_path": "08_VERIFICATION/okteto-okteto-verification-protocol-empirical-defect-shield-for-okteto-okteto.md",
       "title": "Verification Protocol: Empirical Defect Shield for okteto/okteto",
       "repository": "okteto/okteto",
-      "source_version": "e64d1d4b",
-      "content_hash": "0469e1bb33980bace3b58bc831c52ee30642ed2e728e776fe24ab45c71d2a103",
+      "source_version": "919a4992",
+      "content_hash": "44ddf0c7bbf34829fc389a6fcd08b5440b0e8bd7b09e4414b946d0d7d4494c54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:31:30.936Z"
+      "persisted_at": "2026-12-25T08:38:19.608Z"
     },
     "learn-github-slatedb-slatedb": {
       "learning_id": "learn-github-slatedb-slatedb",
@@ -240476,9 +240481,9 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "788c3de0c52a58b82c7fa40897cb334824030264245ec12d2bdd2a8f4add7eb6",
+      "content_hash": "5e5dcee45a9adeffa058a6cb4514fc139aaa78f10708618fa4f84c094c12ad33",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T06:31:39.637Z"
+      "persisted_at": "2026-12-25T08:38:31.485Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings",
@@ -240488,9 +240493,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "7deaf2657c85d1c4c276dd5678f641acef79d6e85bbcb1d9b1950735f050d08b",
+      "content_hash": "db5d3ac8de748407aa176bb898c0663375d52ed1d8316b3ce1d0e8f87535c509",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T21:12:33.236Z"
+      "persisted_at": "2026-12-25T08:38:31.958Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -496056,14 +496061,19 @@
       "slug": "maatify-seo",
       "platform": "github",
       "source_url": "https://github.com/Maatify/seo",
-      "source_version": "d6bdb5f5",
-      "content_hash": "ba1f899c584a3e951100b954b21fc1c7dce30b083e6ea16d906ace8e23086440",
+      "source_version": "8dd9da37",
+      "content_hash": "72cae5e28914faf7a75f65ff772a4566bfedc0a267a4d8ca62c40e00f1e0935d",
       "dossier_path": "07_PROJECT_LEARNING/maatify-seo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/maatify-seo-learnings.md",
       "promoted_rules": [
         {
           "number": 13755,
           "title": "use the approved Maatify logo block in the README",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15886,
+          "title": "accept redirect and override updates that change nothing",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -496072,7 +496082,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T20:45:22.452Z",
+      "verified_at": "2026-12-25T08:36:23.758Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -496126,10 +496136,10 @@
       "relative_path": "08_VERIFICATION/maatify-seo-verification-protocol-empirical-defect-shield-for-maatify-php-seo.md",
       "title": "Verification Protocol: Empirical Defect Shield for Maatify/php-seo",
       "repository": "Maatify/php-seo",
-      "source_version": "d6bdb5f5",
-      "content_hash": "a3477099535ca2a33334b52221e2f6b619366bed9079b6af0d4c59afc36672ef",
+      "source_version": "8dd9da37",
+      "content_hash": "d16cd9597fb93b58c42f20ef02f3f9a04c982e3ecf673b1bdb91f98d5de228e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T20:45:24.033Z"
+      "persisted_at": "2026-12-25T08:36:25.919Z"
     },
     "candidate_directive-docs-use-the-approved-maatify-logo-block-in-the-readme": {
       "item_id": "candidate_directive-docs-use-the-approved-maatify-logo-block-in-the-readme",
@@ -496163,9 +496173,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maatify-seo-learnings",
       "repository": "maatify-seo-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ba0a93e744ea69a1ede8313d0cd10ef2cbcc85ce2dd0e3230b9c16a63ce5b0b",
+      "content_hash": "085122cc4826165b7a67dc5fb059e9d17a0499483f279d585fb3b78a5af80bc9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T20:45:31.355Z"
+      "persisted_at": "2026-12-25T08:38:28.493Z"
     },
     "learn-github-davo20019-seo-analysis": {
       "learning_id": "learn-github-davo20019-seo-analysis",
@@ -519794,13 +519804,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ista-daslab-deepseek-v4-1-flas",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-verification-protocol-empir.md",
-      "title": "Verification Protocol: Empirical Defect Shield for ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "72cacd83c3f585159d290e172605e56d2df08a70ccc5aae86073c61103ec5dd3",
+      "relative_path": "08_VERIFICATION/hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf-verification-protocol-empir.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf",
+      "content_hash": "da1306452ced2850f67969350f09d41349cf52645e1357e8d06fcad4a4c6ca17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T09:50:19.775Z"
+      "persisted_at": "2026-12-25T08:35:58.019Z"
     },
     "learn-huggingface-fishaudio-realtime1-mini-thinker": {
       "learning_id": "learn-huggingface-fishaudio-realtime1-mini-thinker",
@@ -519992,13 +520002,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ista-daslab-deepseek-v4-1-f",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-verification-prot.md",
-      "title": "Verification Protocol: Empirical Defect Shield for hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "relative_path": "08_VERIFICATION/hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf-learnings-verification-prot.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2f3102fd6dd34b1c2ebed2944ea6f5e00c0fb4c9808dc4e7b3f75fdd01e88b0",
+      "content_hash": "077bbae320fc14848887d01f719a1ba486f50cae69db4bbcc0cf368354b9c154",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T09:51:41.538Z"
+      "persisted_at": "2026-12-25T08:38:25.787Z"
     },
     "candidate_directive-net-restore-socket-timeout-and-bound-reads-strictly-to-deadline": {
       "item_id": "candidate_directive-net-restore-socket-timeout-and-bound-reads-strictly-to-deadline",
@@ -554523,8 +554533,8 @@
       "slug": "bee-san-ciphey",
       "platform": "github",
       "source_url": "https://github.com/bee-san/Ciphey",
-      "source_version": "9d15615d",
-      "content_hash": "1d5a3a76b6a584e577cda7947d89e391e2f62eab52c9fc3fd5eb1839617e65b0",
+      "source_version": "a949fd42",
+      "content_hash": "7c0430a6078225a938c2d0345b6a72e15aa8e12d39158d9a32f095a256784d91",
       "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "promoted_rules": [
@@ -554562,6 +554572,21 @@
           "number": 15839,
           "title": "a search with out-of-order Brainfuck brackets ends in time",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15887,
+          "title": "Two-Tiered Heuristic Fallback on Negative Evidence Bound",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15888,
+          "title": "Parent-Liveness Polling via Non-Blocking Standard Input EOF",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15889,
+          "title": "Non-Allocating Structural Validation Gate (Zero-Copy Lexer Filter)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -554569,7 +554594,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T01:20:35.795Z",
+      "verified_at": "2026-12-25T08:37:56.876Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -554611,10 +554636,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "9d15615d",
-      "content_hash": "3eea9c7e6cee52f12df5f9ed3cd5ab1cd1e1031b8fcb9c34451c8a779bce78bb",
+      "source_version": "a949fd42",
+      "content_hash": "53fd8651ba33927699cefd201597c3cb700421de951bfeb6a7603b4d721718b4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T01:20:37.017Z"
+      "persisted_at": "2026-12-25T08:37:59.712Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -554623,10 +554648,10 @@
       "relative_path": "08_VERIFICATION/bee-san-ciphey-verification-protocol-empirical-defect-shield-for-bee-san-ciphey.md",
       "title": "Verification Protocol: Empirical Defect Shield for bee-san/Ciphey",
       "repository": "bee-san/Ciphey",
-      "source_version": "9d15615d",
-      "content_hash": "7c392344462605a5c93712331b754676a5309bc1dd998041601709517c3df4f6",
+      "source_version": "a949fd42",
+      "content_hash": "426c627db55f43be036896c14824a3a586eeb31c9e91858842ae3f0a853e1e05",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T01:20:37.331Z"
+      "persisted_at": "2026-12-25T08:38:00.646Z"
     },
     "rule-15318": {
       "learning_id": "rule-15318",
@@ -574630,6 +574655,329 @@
       "content_hash": "4f7fd995e42688f592f35f2ace126573ef647125f625b167849bcf24bf0f3240",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T08:00:06.885Z"
+    },
+    "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf": {
+      "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "slug": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf",
+      "content_hash": "96f9bc77ff9b4c7035f1b7bb99b339314d300b7fb61cd7c5fedba075b29f0b46",
+      "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15883,
+          "title": "Invariant Quantization Granularity for Fused MoE Storage",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15884,
+          "title": "Gumbel-Softmax Temperature Annealing Invariant for Discrete Codebook Stability",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15885,
+          "title": "Asymmetric Dynamic Offloading & Buffer Recycling for Streaming 763B Inference",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-25T08:35:55.657Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15883": {
+      "learning_id": "rule-15883",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15883,
+      "title": "Invariant Quantization Granularity for Fused MoE Storage",
+      "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T08:35:55.658Z"
+    },
+    "rule-15884": {
+      "learning_id": "rule-15884",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15884,
+      "title": "Gumbel-Softmax Temperature Annealing Invariant for Discrete Codebook Stability",
+      "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T08:35:55.658Z"
+    },
+    "rule-15885": {
+      "learning_id": "rule-15885",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15885,
+      "title": "Asymmetric Dynamic Offloading & Buffer Recycling for Streaming 763B Inference",
+      "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T08:35:55.658Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf-technical-construction-inte.md",
+      "title": "Technical Construction Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF Core Invariants",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf",
+      "content_hash": "14a5fabfa45368affe2f7d55ac352e9841bc1ae8614c94b63e4bd3d522f06b81",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T08:35:57.464Z"
+    },
+    "rule-15886": {
+      "learning_id": "rule-15886",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15886,
+      "title": "accept redirect and override updates that change nothing",
+      "source_url": "https://github.com/Maatify/seo",
+      "source_version": "8dd9da37",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T08:36:23.758Z"
+    },
+    "candidate_directive-accept-redirect-and-override-updates-that-change-nothing": {
+      "item_id": "candidate_directive-accept-redirect-and-override-updates-that-change-nothing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NHCV-accept-redirect-and-override-updates-that-change-nothing.md",
+      "title": "accept redirect and override updates that change nothing",
+      "repository": "maatify-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "402734a7dd3cb5fa567cbb88fe864c7ab9563d9cd58a11d91482a1fa996aa7a6",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-25T08:38:27.488Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-maatify-php-seo-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-maatify-php-seo-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-maatify-seo-search-distribution-intelligence-maatify-php-seo-core-invariants.md",
+      "title": "Search & Distribution Intelligence: Maatify/php-seo Core Invariants",
+      "repository": "Maatify/php-seo",
+      "source_version": "8dd9da37",
+      "content_hash": "cfd088db49ba545adc713ee86dfc7b4521a2aed599ff72b5d748f31e6fc2662a",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-25T08:36:25.435Z"
+    },
+    "rule-15887": {
+      "learning_id": "rule-15887",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15887,
+      "title": "Two-Tiered Heuristic Fallback on Negative Evidence Bound",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "a949fd42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T08:37:56.876Z"
+    },
+    "rule-15888": {
+      "learning_id": "rule-15888",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15888,
+      "title": "Parent-Liveness Polling via Non-Blocking Standard Input EOF",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "a949fd42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T08:37:56.876Z"
+    },
+    "rule-15889": {
+      "learning_id": "rule-15889",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15889,
+      "title": "Non-Allocating Structural Validation Gate (Zero-Copy Lexer Filter)",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "a949fd42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T08:37:56.876Z"
+    },
+    "candidate_directive-two-tiered-heuristic-fallback-on-negative-evidence-bound": {
+      "item_id": "candidate_directive-two-tiered-heuristic-fallback-on-negative-evidence-bound",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MUO0-two-tiered-heuristic-fallback-on-negative-evidence-bound.md",
+      "title": "Two-Tiered Heuristic Fallback on Negative Evidence Bound",
+      "repository": "bee-san/Ciphey",
+      "source_version": "a949fd42",
+      "content_hash": "86b2f18c4cb0918099fe3b6a82afd51efc5ae44ae0d77895afc1cc154224a14b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-25T08:37:58.084Z"
+    },
+    "candidate_directive-parent-liveness-polling-via-non-blocking-standard-input-eof": {
+      "item_id": "candidate_directive-parent-liveness-polling-via-non-blocking-standard-input-eof",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MUO2-parent-liveness-polling-via-non-blocking-standard-input-eof.md",
+      "title": "Parent-Liveness Polling via Non-Blocking Standard Input EOF",
+      "repository": "bee-san/Ciphey",
+      "source_version": "a949fd42",
+      "content_hash": "43454337bc1d96ddbfc62264921957b668dbd5d44ef356f2cff4bf03a74adacc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T08:37:58.644Z"
+    },
+    "candidate_directive-non-allocating-structural-validation-gate-zero-copy-lexer-filter": {
+      "item_id": "candidate_directive-non-allocating-structural-validation-gate-zero-copy-lexer-filter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MUO3-non-allocating-structural-validation-gate-zero-copy-lexer-filter.md",
+      "title": "Non-Allocating Structural Validation Gate (Zero-Copy Lexer Filter)",
+      "repository": "bee-san/Ciphey",
+      "source_version": "a949fd42",
+      "content_hash": "2d5145c8fc8ffe180566618a262bdcc384f3c5426cffa2c73e18114a9ca629ef",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T08:37:59.178Z"
+    },
+    "agent_contract-agent-contract-bee-san-ciphey-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-bee-san-ciphey-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/bee-san-ciphey-agent-contract-bee-san-ciphey-autonomous-specialist-persona.md",
+      "title": "Agent Contract: bee-san/Ciphey Autonomous Specialist Persona",
+      "repository": "bee-san/Ciphey",
+      "source_version": "a949fd42",
+      "content_hash": "d004f6b744790be1a3dd76a3006b30f5e4bd8933bd378823a88a177391d3fb12",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T08:38:00.212Z"
+    },
+    "rule-15890": {
+      "learning_id": "rule-15890",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15890,
+      "title": "keep the baggage and the mirrors of the virtual services with the istio",
+      "source_url": "https://github.com/okteto/okteto",
+      "source_version": "919a4992",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T08:38:17.396Z"
+    },
+    "candidate_directive-keep-the-baggage-and-the-mirrors-of-the-virtual-services-with-the-istio": {
+      "item_id": "candidate_directive-keep-the-baggage-and-the-mirrors-of-the-virtual-services-with-the-istio",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NAGC-keep-the-baggage-and-the-mirrors-of-the-virtual-services-with-the-istio.md",
+      "title": "keep the baggage and the mirrors of the virtual services with the istio",
+      "repository": "okteto/okteto",
+      "source_version": "919a4992",
+      "content_hash": "f1805b3defb17f63cd7997a2dc7eeb0bc46ee29197ce8d369a649abe16ad8556",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T08:38:18.541Z"
+    },
+    "candidate_directive-invariant-quantization-granularity-for-fused-moe-storage": {
+      "item_id": "candidate_directive-invariant-quantization-granularity-for-fused-moe-storage",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NEDB-invariant-quantization-granularity-for-fused-moe-storage.md",
+      "title": "Invariant Quantization Granularity for Fused MoE Storage",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3af60001cb8a93d384250947ce0fbb9bf3557b87f7622bd4f8b504e9c3854c8a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T08:38:23.617Z"
+    },
+    "candidate_directive-gumbel-softmax-temperature-annealing-invariant-for-discrete-codebook-stability": {
+      "item_id": "candidate_directive-gumbel-softmax-temperature-annealing-invariant-for-discrete-codebook-stability",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NEDB-gumbel-softmax-temperature-annealing-invariant-for-discrete-codebook-stability.md",
+      "title": "Gumbel-Softmax Temperature Annealing Invariant for Discrete Codebook Stability",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bdfdf022cdf2e5e46d04e22bb37295fb1d27b4d6a361ad52087c7621082d51b5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T08:38:24.188Z"
+    },
+    "candidate_directive-asymmetric-dynamic-offloading-buffer-recycling-for-streaming-763b-inference": {
+      "item_id": "candidate_directive-asymmetric-dynamic-offloading-buffer-recycling-for-streaming-763b-inference",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NEDC-asymmetric-dynamic-offloading-buffer-recycling-for-streaming-763b-inference.md",
+      "title": "Asymmetric Dynamic Offloading & Buffer Recycling for Streaming 763B Inference",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c64acf96ca26f430173eb9f15c2f31ab68ea215f44e5c6a7cca613efb30b4110",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T08:38:24.729Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf-learnings-technical-constru.md",
+      "title": "Technical Construction Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "60b10eb9868d60e36ad4f6b343e4dad22abdb99352d8a688bac17ed733eefb35",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T08:38:25.292Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-maatify-seo-learnings-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-maatify-seo-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-maatify-seo-learnings-search-distribution-intelligence-maatify-seo-learnings-cor.md",
+      "title": "Search & Distribution Intelligence: maatify-seo-learnings Core Invariants",
+      "repository": "maatify-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6fd3d91deb5cb4cbe36535a29090fa8c91d801f3d771f5c921274fa03eea27a6",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-25T08:38:28.015Z"
+    },
+    "candidate_directive-divert-keep-the-baggage-and-the-mirrors-of-the-virtual-services-with-the-istio": {
+      "item_id": "candidate_directive-divert-keep-the-baggage-and-the-mirrors-of-the-virtual-services-with-the-istio",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NK08-divert-keep-the-baggage-and-the-mirrors-of-the-virtual-services-with-the-istio.md",
+      "title": "divert): keep the baggage and the mirrors of the virtual services with the istio",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1a3b71346dbbbd58bc7a4e2b84b2b119c35568b7dc12fe5472e8662272042e3d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T08:38:30.921Z"
     }
   },
   "ai-builder-brain": {

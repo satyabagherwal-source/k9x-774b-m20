@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T07:46:50.559Z",
+  "updated_at": "2026-12-25T08:38:26.597Z",
   "stats": {
-    "total_discovered": 22686,
-    "approved_pending_harvest": 21572,
+    "total_discovered": 22688,
+    "approved_pending_harvest": 21574,
     "harvested_count": 0,
     "rejected_count": 1114,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21517,
+      "COMMUNITY_AND_EXPERT": 21519,
       "OFFICIAL_DOCUMENTATION": 689,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -491326,6 +491326,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
         "fileName": "ontos-ai-knowhere-learnings.md"
+      }
+    },
+    "SRC-1FDA73ABE2BC": {
+      "id": "SRC-1FDA73ABE2BC",
+      "url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "title": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T08:38:22.964Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings.md",
+        "fileName": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings.md"
+      }
+    },
+    "SRC-1A4A5045F500": {
+      "id": "SRC-1A4A5045F500",
+      "url": "https://github.com/Maatify/php-seo/issues/260",
+      "title": "https://github.com/Maatify/php-seo/issues/260",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T08:38:26.597Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
       }
     }
   }

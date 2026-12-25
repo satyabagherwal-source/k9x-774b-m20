@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T08:00:07.243Z",
-  "total_records": 4763,
+  "last_updated": "2026-12-25T08:38:31.485Z",
+  "total_records": 4767,
   "domains": {
     "A": {
       "total": 61,
@@ -2636,7 +2636,7 @@
       ]
     },
     "H": {
-      "total": 1298,
+      "total": 1300,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3935,7 +3935,9 @@
         "DOM-H-BFDB9D8C",
         "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-core-invariants",
         "domain_intelligence-technical-construction-intelligence-linkwarden-linkwarden-learnings-core-invaria",
-        "DOM-H-EC602C09"
+        "DOM-H-EC602C09",
+        "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco",
+        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-"
       ]
     },
     "I": {
@@ -4227,7 +4229,7 @@
       ]
     },
     "J": {
-      "total": 105,
+      "total": 107,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4333,7 +4335,9 @@
         "DOM-J-3F2358F6",
         "DOM-J-41E38F3B",
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-cor",
-        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-lea"
+        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-lea",
+        "domain_intelligence-search-distribution-intelligence-maatify-php-seo-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-maatify-seo-learnings-core-invariants"
       ]
     },
     "K": {
@@ -17824,8 +17828,8 @@
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "0b83766194358d7a69482ebea6af371b576029d8cc91a8a0c35096893090a86c",
-      "created_at": "2026-12-19T06:31:30.443Z"
+      "content_hash": "a7c1a3cd54fdf6334f26bdd5e9008568f3e2cd88f191d51c3a29290c177e64b8",
+      "created_at": "2026-12-25T08:38:19.060Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants",
@@ -17911,8 +17915,8 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-learnings-content-information-intelligence-okteto-okteto-learnings.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "788c3de0c52a58b82c7fa40897cb334824030264245ec12d2bdd2a8f4add7eb6",
-      "created_at": "2026-12-19T06:31:39.637Z"
+      "content_hash": "5e5dcee45a9adeffa058a6cb4514fc139aaa78f10708618fa4f84c094c12ad33",
+      "created_at": "2026-12-25T08:38:31.485Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -82664,8 +82668,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "3eea9c7e6cee52f12df5f9ed3cd5ab1cd1e1031b8fcb9c34451c8a779bce78bb",
-      "created_at": "2026-12-25T01:20:37.017Z"
+      "content_hash": "53fd8651ba33927699cefd201597c3cb700421de951bfeb6a7603b4d721718b4",
+      "created_at": "2026-12-25T08:37:59.712Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -86525,6 +86529,42 @@
       "repository": "ontos-ai-knowhere-learnings",
       "content_hash": "551909d88703614891e04295cf21eed8cf8e130053951fb4c7f3f0b114e3a4cf",
       "created_at": "2026-12-25T07:46:51.680Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf-technical-construction-inte.md",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "content_hash": "14a5fabfa45368affe2f7d55ac352e9841bc1ae8614c94b63e4bd3d522f06b81",
+      "created_at": "2026-12-25T08:35:57.464Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-maatify-php-seo-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-maatify-php-seo-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: Maatify/php-seo Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-maatify-seo-search-distribution-intelligence-maatify-php-seo-core-invariants.md",
+      "repository": "Maatify/php-seo",
+      "content_hash": "cfd088db49ba545adc713ee86dfc7b4521a2aed599ff72b5d748f31e6fc2662a",
+      "created_at": "2026-12-25T08:36:25.435Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf-learnings-technical-constru.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings",
+      "content_hash": "60b10eb9868d60e36ad4f6b343e4dad22abdb99352d8a688bac17ed733eefb35",
+      "created_at": "2026-12-25T08:38:25.292Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-maatify-seo-learnings-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-maatify-seo-learnings-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: maatify-seo-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-maatify-seo-learnings-search-distribution-intelligence-maatify-seo-learnings-cor.md",
+      "repository": "maatify-seo-learnings",
+      "content_hash": "6fd3d91deb5cb4cbe36535a29090fa8c91d801f3d771f5c921274fa03eea27a6",
+      "created_at": "2026-12-25T08:38:28.015Z"
     }
   }
 }

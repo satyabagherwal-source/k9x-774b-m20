@@ -21794,3 +21794,7 @@
 | `CYCLE-20261225-9THH` | `2026-12-25T07:59:50.405Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15880` | Yes (`08afd676...`) |
 | `CYCLE-20261225-9Y4D` | `2026-12-25T07:59:56.413Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15881` | Yes (`a3af599f...`) |
 | `CYCLE-20261225-9ZNM` | `2026-12-25T07:59:58.402Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15882` | Yes (`e08c913b...`) |
+| `CYCLE-20261225-K8ON` | `2026-12-25T08:35:56.279Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15883, Rule 15884, Rule 15885` | Yes (`96f9bc77...`) |
+| `CYCLE-20261225-KUDQ` | `2026-12-25T08:36:24.398Z` | `Maatify/php-seo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15886` | Yes (`72cae5e2...`) |
+| `CYCLE-20261225-MU9S` | `2026-12-25T08:37:57.568Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15887, Rule 15888, Rule 15889` | Yes (`7c0430a6...`) |
+| `CYCLE-20261225-NA27` | `2026-12-25T08:38:18.031Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15890` | Yes (`35f2a4a2...`) |

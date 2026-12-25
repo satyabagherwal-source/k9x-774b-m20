@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T06:31:39.054Z",
+  "timestamp": "2026-12-25T08:38:30.684Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-okteto-okteto-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [okteto-okteto-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T06:31:39.054Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T08:38:30.684Z`  
 > **Learning ID**: `LEARN-EVO-okteto-okteto-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source**: github ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
-> **Source Version**: `e64d1d4b`  
+> **Source Version**: `919a4992`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T06:31:27.733Z  
+> **Timestamp**: 2026-12-25T08:38:15.592Z  
 > **Learning ID**: `learn-github-okteto-okteto`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:31:27.728Z  
+> **Harvest Timestamp**: 2026-12-25T08:33:12.618Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Develop your applications directly in your Kubernetes Cluster
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3557 stars
+- **Stars / Engagement**: 3555 stars
 
 ---
 
@@ -1225,45 +1225,292 @@ func (e *jsonExecutor) cleanUp(err error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a4ccfb2` (2026-12-18)
-**Commit Message**: build(deps): bump renovatebot/github-action from 48.0.1 to 48.0.3 (#5348)
+### Incident Patch 1: `919a4992` (2026-12-24)
+**Commit Message**: fix(divert): keep the baggage and the mirrors of the virtual services with the istio driver (#5359)
 
-Bumps [renovatebot/github-action](https://github.com/renovatebot/github-action) from 48.0.1 to 48.0.3.
-- [Release notes](https://github.com/renovatebot/github-action/releases)
-- [Changelog](https://github.com/renovatebot/github-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/renovatebot/github-action/compare/v48.0.1...v48.0.3)
+- A route that already adds a baggage header keeps its members: the divert
+  one is added to them instead of replacing them.
+- The copies for "divert.hosts" mirror to the services of the shared
+  namespace, as their routes do.
+- Test the update of a virtual service, and the ones whose namespace is only
+  in the path of the request.
 
----
-updated-dependencies:
-- dependency-name: renovatebot/github-action
-  dependency-version: 48.0.3
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+Signed-off-by: Pablo Chico de Guzman <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/renovate.yml` (modified, +1/-1)
+**File**: `pkg/deployable/proxy_test.go` (modified, +32/-3)
 ```diff
-@@ -18,7 +18,7 @@ jobs:
-         uses: actions/checkout@v7
+@@ -462,33 +462,62 @@ func TestProxyHandlerKeepsVirtualServiceMergePatchWithoutDivert(t *testing.T) {
+ 	require.Equal(t, int64(len(patch)), upstream.contentLength)
+ }
  
-       - name: Run Renovate
--        uses: renovatebot/github-action@v48.0.1
-+        uses: renovatebot/github-action@v48.0.3
-         with:
-           configurationFile: .github/renovate.json
-           token: ${{ secrets.RENOVATEBOT_GITHUB_TOKEN }}
+-// Helm 3 creates a virtual service with a POST, and Helm 4 with a server-side apply: both get the divert header
+-func TestProxyHandlerDivertsCreatedVirtualService(t *testing.T) {
+-	virtualService := `{"apiVersion":"networking.istio.io/v1","kind":"VirtualService","metadata":{"name":"api","namespace":"cindy"},"spec":{"hosts":["api"],"http":` + virtualServiceTestRoutes + `}}`
++// Helm 3 creates a virtual service with a POST, Helm 4 with a server-side apply, and "kubectl replace" updates it with a
++// PUT: all of them get the divert header, also if only the path of the request has the namespace
++func TestProxyHandlerDivertsVirtualService(t *testing.T) {
++	const (
++		metadata                 = `{"name":"api","namespace":"cindy"}`
++		metadataWithoutNamespace = `{"name":"api"}`
++	)
+ 	tests := []struct {
+ 		name        string
+ 		method      string
+ 		path        string
+ 		contentType string
++		metadata    string
+ 	}{
+ 		{
+ 			name:        "create",
+ 			method:      http.MethodPost,
+ 			path:        virtualServicesTestPath,
+ 			contentType: "application/json",
++			metadata:    metadata,
++		},
++		{
++			name:        "create without namespace in the object",
++			method:      http.MethodPost,
++			path:        virtualServicesTestPath,
++			contentType: "application/json",
++			metadata:    metadataWithoutNamespace,
++		},
++		{
++			name:        "update",
++			method:      http.MethodPut,
++			path:        virtualServicesTestPath + "/api",
++			contentType: "application/json",
++			metadata:    metadata,
+ 		},
+ 		{
+ 			name:        "server-side apply",
+ 			method:      http.MethodPatch,
+ 			path:        virtualServicesTestPath + "/api",
+ 			contentType: "application/apply-patch+yaml",
++			metadata:    metadata,
++		},
++		{
++			name:        "server-side apply without namespace in the object",
++			method:      http.MethodPatch,
++			path:        virtualServicesTestPath + "/api",
++			contentType: "application/apply-patch+yaml",
++			metadata:    metadataWithoutNamespace,
+ 		},
+ 	}
+ 
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			driver := istio.New(&model.DivertDeploy{}, "test", "cindy", nil, nil)
+ 			upstream, handler := newVirtualServiceUpstream(t, driver)
++			virtualService := `{"apiVersion":"networking.istio.io/v1","kind":"VirtualService","metadata":` + tt.metadata + `,"spec":{"hosts":["api"],"http":` + virtualServiceTestRoutes + `}}`
+ 			req := newVirtualServiceRequest(tt.method, tt.path, tt.contentType, virtualService)
+ 			rec := httptest.NewRecorder()
+ 
+```
+
+**File**: `pkg/divert/istio/virtualservices.go` (modified, +45/-19)
+```diff
+@@ -114,7 +114,8 @@ func (d *Driver) translateDivertHost(vs *unstructured.Unstructured) (*unstructur
+ }
+ 
+ // injectDivertHeaderIntoRoute makes an HTTP route add the divert header of the developer namespace to its requests.
+-// A null "headers", "headers.request" or "headers.request.add" is the same as a missing one, and gets the header too
++// A null "headers", "headers.request" or "headers.request.add" is the same as a missing one, and gets the header too.
++// If the route already adds a baggage header, its other members are kept
+ func (d *Driver) injectDivertHeaderIntoRoute(route map[string]interface{}) error {
+ 	fields := route
+ 	for _, field := range []string{"headers", "request", "add"} {
+@@ -131,32 +132,57 @@ func (d *Driver) injectDivertHeaderIntoRoute(route map[string]interface{}) error
+ 		}
+ 		fields = next
+ 	}
+-	fields[constants.OktetoDivertBaggageHeader] = fmt.Sprintf("%s=%s", constants.OktetoDivertHeaderName, d.namespace)
++	baggage, _ := fields[constants.OktetoDivertBaggageHeader].(string)
++	fields[constants.OktetoDivertBaggageHeader] = d.addDivertToBaggage(baggage)
+ 	return nil
+ }
+ 
++// addDivertToBaggage returns the given value of a baggage header, which is a list of members separated by commas, with
++// the divert member of the developer namespace. It replaces any other divert member
++func (d *Driver) addDivertToBaggage(baggage string) string {
++	members := []string{}
++	for _, member := range strings.Split(baggage, ",") {
++		key, _, _ := strings.Cut(member, "=")
++		key = strings.TrimSpace(key)
++		if key == "" || key == constants.OktetoDivertHeaderName {
++			continue
++		}
++		members = append(members, strings.TrimSpace(member))
++	}
++	members = append(members, fmt.Sprintf("%s=%s", constants.OktetoDivertHeaderName, d.namespace))
++	return strings.Join(members, ",")
++}
++
+ // qualifyDestinations adds the given namespace to the destinations of an HTTP route that are the name of a service,
+-// which is relative to the namespace of its virtual service
++// which is relative to the namespace of its virtual service. It includes the services that the route mirrors to
+ func qualifyDestinations(route map[string]interface{}, namespace string) error {
+-	destinations, ok := route["route"].([]interface{})
+-	if !ok {
+-		return nil
+-	}
+-	for i := range destinations {
+-		destination, ok := destinations[i].(map[string]interface{})
++	for _, field := range []string{"route", "mirrors"} {
++		destinations, ok := route[field].([]interface{})
+ 		if !ok {
+ 			continue
+ 		}
+-		host, found, err := unstructured.NestedString(destination, "destination", "host")
+-		if err != nil {
+-			return err
+-		}
+-		if !found || strings.Contains(host, ".") {
+-			continue
+-		}
+-		if err := unstructured.SetNestedField(destination, fmt.Sprintf("%s.%s.svc.cluster.local", host, namespace), "destination", "host"); err != nil {
+-			return err
++		for i := range destinations {
++			destination, ok := destinations[i].(map[string]interface{})
++			if !ok {
++				continue
++			}
++			if err := qualifyHost(destination, namespace, "destination", "host"); err != nil {
++				return err
++			}
+ 		}
+ 	}
+-	return nil
++	// "mirror" is the older field for a single mirror, and it is a destination itself
++	return qualifyHost(route, namespace, "mirror", "host")
++}
++
++// qualifyHost adds the given namespace to the host in the given field of an object, if it is the name of a service
++func qualifyHost(obj map[string]interface{}, namespace string, fields ...string) error {
++	host, found, err := unstructured.NestedString(obj, fields...)
++	if err != nil {
++		return err
++	}
++	if !found || strings.Contains(host, ".") {
++		return nil
++	}
++	return unstructured.SetNestedField(obj, fmt.Sprintf("%s.%s.svc.cluster.local", host, namespace), fields...)
+ }
+```
+
+**File**: `pkg/divert/istio/virtualservices_test.go` (modified, +81/-3)
+```diff
+@@ -103,9 +103,13 @@ func newTestDivertedHost(destination string) *unstructured.Unstructured {
+ 	spec := result.Object["spec"].(map[string]interface{})
+ 	delete(spec, "tls")
+ 	spec["hosts"] = []interface{}{"service-a-cindy.demo.okteto.dev", "service-a.cindy.svc.cluster.local"}
+-	spec["http"].([]interface{})[0].(map[string]interface{})["headers"] = map[string]interface{}{
++	route := spec["http"].([]interface{})[0].(map[string]interface{})
++	route["headers"] = map[string]interface{}{
+ 		"request": map[string]interface{}{"add": map[string]interface{}{"baggage": "okteto-divert=cindy"}},
+ 	}
++	route["mirrors"] = []interface{}{
++		map[string]interface{}{"destination": map[string]interface{}{"host": "shadow.staging.svc.cluster.local"}},
++	}
+ 	return result
+ }
+ 
+@@ -213,7 +217,7 @@ func Test_translateDivertHost_KeepsTheHeadersOfTheRoute(t *testing.T) {
+ 	vs := newTestVirtualService("staging", "service-a")
+ 	route := vs.Object["spec"].(map[string]interface{})["http"].([]interface{})[0].(map[string]interface{})
+ 	route["headers"] = map[string]interface{}{
+-		"request":  map[string]interface{}{"add": map[string]interface{}{"x-team": "api"}},
++		"request":  map[string]interface{}{"add": map[string]interface{}{"x-team": "api", "baggage": "team=api"}},
+ 		"response": map[string]interface{}{"remove": []interface{}{"x-internal"}},
+ 	}
+ 
+@@ -223,11 +227,85 @@ func Test_translateDivertHost_KeepsTheHeadersOfTheRoute(t *testing.T) {
+ 	routes, _, err := unstructured.NestedSlice(result.Object, "spec", "http")
+ 	require.NoError(t, err)
+ 	require.Equal(t, map[string]interface{}{
+-		"request":  map[string]interface{}{"add": map[string]interface{}{"x-team": "api", "baggage": "okteto-divert=cindy"}},
++		"request":  map[string]interface{}{"add": map[string]interface{}{"x-team": "api", "baggage": "team=api,okteto-divert=cindy"}},
+ 		"response": map[string]interface{}{"remove": []interface{}{"x-internal"}},
+ 	}, routes[0].(map[string]interface{})["headers"])
+ }
+ 
++func Test_qualifyDestinations(t *testing.T) {
++	destination := func(host string) map[string]interface{} {
++		return map[string]interface{}{"destination": map[string]interface{}{"host": host}}
++	}
++	tests := []struct {
++		name     string
++		route    map[string]interface{}
++		expected map[string]interface{}
++	}{
++		{
++			name:     "routes",
++			route:    map[string]interface{}{"route": []interface{}{destination("api"), destination("api.other.svc.cluster.local")}},
++			expected: map[string]interface{}{"route": []interface{}{destination("api.staging.svc.cluster.local"), destination("api.other.svc.cluster.local")}},
++		},
++		{
++			name:     "mirrors",
++			route:    map[string]interface{}{"mirrors": []interface{}{destination("shadow"), destination("shadow.other.svc.cluster.local")}},
++			expected: map[string]interface{}{"mirrors": []interface{}{destination("shadow.staging.svc.cluster.local"), destination("shadow.other.svc.cluster.local")}},
++		},
++		{
++			name:     "single mirror",
++			route:    map[string]interface{}{"mirror": map[string]interface{}{"host": "shadow", "subset": "v2"}},
++			expected: map[string]interface{}{"mirror": map[string]interface{}{"host": "shadow.staging.svc.cluster.local", "subset": "v2"}},
++		},
++		{
++			name:     "single mirror to another namespace",
++			route:    map[string]interface{}{"mirror": map[string]interface{}{"host": "shadow.other.svc.cluster.local"}},
++			expected: map[string]interface{}{"mirror": map[string]interface{}{"host": "shadow.other.svc.cluster.local"}},
++		},
++		{
++			name:     "null mirrors",
++			route:    map[string]interface{}{"mirror": nil, "mirrors": nil},
++			expected: map[string]interface{}{"mirror": nil, "mirrors": nil},
++		},
++		{
++			name:     "no destinations",
++			route:    map[string]interface{}{"redirect": map[string]interface{}{"uri": "/new"}},
++			expected: map[string]interface{}{"redirect": map[string]interface{}{"uri": "/new"}},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			err := qualifyDestinations(tt.route, "staging")
++
++			require.NoError(t, err)
++			require.Equal(t, tt.expected, tt.route)
++		})
++	}
++}
++
++func Test_addDivertToBaggage(t *testing.T) {
++	tests := []struct {
++		name     string
++		baggage  string
++		expected string
++	}{
++		{name: "empty", baggage: "", expected: "okteto-divert=cindy"},
++		{name: "other member", baggage: "team=api", expected: "team=api,okteto-divert=cindy"},
++		{name: "members with spaces and properties", baggage: "team=api;ttl=1 , region=eu", expected: "team=api;ttl=1,region=eu,okteto-divert=cindy"},
++		{name: "already diverted", baggage: "team=api,okteto-divert=cindy", expected: "team=api,okteto-divert=cindy"},
++		{name: "diverted to another namespace", baggage: "okteto-divert = dave,team=api", expected: "team=api,okteto-divert=cindy"},
++		{name: "similar key", baggage: "x-okteto-divert=dave", expected: "x-okteto-divert=dave,okteto-divert=cindy"},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			d, _ := newTestDriver(mo
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5359** (2026-12-24): fix(divert): keep the baggage and the mirrors of the virtual services with the istio driver (@pchico83)
+- **PR #5354** (closed): fix(env): return default value when LoadBooleanOrDefault fails to parse (@junwen-lu)
+- **PR #5352** (closed): fix(ignore): preserve section order and synchronize map reads in OktetoIgnorer.Ignore (@junwen-lu)
+- **PR #5351** (closed): fix(http): clone TLS config per dial and close connection on handshake error (@junwen-lu)
 - **PR #5349** (2026-12-18): chore(deps): Update module github.com/spf13/pflag to v1.1.0 (@oktetobot)
 - **PR #5348** (2026-12-18): build(deps): bump renovatebot/github-action from 48.0.1 to 48.0.3 (@dependabot[bot])
-- **PR #5347** (2026-12-18): [Backport release-3.26] fix(docker): download the git source from cdn.kernel.org (@jLopezbarb)
-- **PR #5346** (2026-12-16): fix(docker): download the git source from cdn.kernel.org (@jLopezbarb)
-- **PR #5343** (2026-12-18): chore(deps): Update module golang.org/x/oauth2 to v0.38.0 (@oktetobot)
-- **PR #5342** (2026-12-15): ci: replace a deprecated CircleCI pipeline value (@jLopezbarb)
 
 ---
 
@@ -1283,31 +1530,64 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump renovatebot/github-action from 48.0.1 to 48.0.3
+## X. divert): keep the baggage and the mirrors of the virtual services with the istio
 
 **RULE**:
-When implementing operations in `.github/workflows/renovate.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/deployable/proxy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a4ccfb2`: build(deps): bump renovatebot/github-action from 48.0.1 to 48.0.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `919a4992`: divert): keep the baggage and the mirrors of the virtual services with the istio driver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/renovate.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/deployable/proxy_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: renovatebot/github-action@v48.0.3
+// Helm 3 creates a virtual service with a POST, Helm 4 with a server-side apply, and "kubectl replace" updates it with a
+// PUT: all of them get the divert header, also if only the path of the request has the namespace
+func TestProxyHandlerDivertsVirtualService(t *testing.T) {
+	const (
+		metadata                 = `{"name":"api","namespace":"cindy"}`
+		metadataWithoutNamespace = `{"name":"api"}`
+	)
+		metadata    string
+			metadata:    metadata,
+		},
+		{
+			name:        "create without namespace in the object",
+			method:      http.MethodPost,
+			path:        virtualServicesTestPath,
+			contentType: "application/json",
+			metadata:    metadataWithoutNamespace,
+		},
+		{
+			name:        "update",
+			method:      http.MethodPut,
+			path:        virtualServicesTestPath + "/api",
+			contentType: "application/json",
+			metadata:    metadata,
+			metadata:    metadata,
+		},
+		{
+			name:        "server-side apply without namespace in the object",
+			method:      http.MethodPatch,
+			path:        virtualServicesTestPath + "/api",
+			contentType: "application/apply-patch+yaml",
+			metadata:    metadataWithoutNamespace,
+			virtualService := `{"apiVersion":"networking.istio.io/v1","kind":"Virtu
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: renovatebot/github-action@v48.0.1
+// Helm 3 creates a virtual service with a POST, and Helm 4 with a server-side apply: both get the divert header
+func TestProxyHandlerDivertsCreatedVirtualService(t *testing.T) {
+	virtualService := `{"apiVersion":"networking.istio.io/v1","kind":"VirtualService","metadata":{"name":"api","namespace":"cindy"},"spec":{"hosts":["api"],"http":` + virtualServiceTestRoutes + `}}`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a4ccfb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `919a4992` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

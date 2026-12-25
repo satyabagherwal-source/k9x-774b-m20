@@ -21827,3 +21827,7 @@ Every entry in this ledger must capture:
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `bb2c0574` | Multi-dimensional audit evidence | 2026-12-25T07:59:50.411Z |
 | `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `d05a8adc` | Multi-dimensional audit evidence | 2026-12-25T07:59:56.419Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `eff18210` | Multi-dimensional audit evidence | 2026-12-25T07:59:58.409Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-25T08:35:56.287Z |
+| `learn-github-maatify-php-seo` | `https://github.com/Maatify/seo` | `8dd9da37` | Multi-dimensional audit evidence | 2026-12-25T08:36:24.406Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `a949fd42` | Multi-dimensional audit evidence | 2026-12-25T08:37:57.576Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `919a4992` | Multi-dimensional audit evidence | 2026-12-25T08:38:18.038Z |
