@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T17:36:44.580Z",
+  "last_updated": "2026-12-25T17:53:21.336Z",
   "directives": [
     {
       "id": "CD-001",
@@ -184155,11 +184155,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-OEX2",
+      "id": "CD-H1E4",
       "directive_title": "webhooks/github: Add option to omit repository name from topics.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-OEX2-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-H1E4-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -185870,11 +185870,11 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-VPYC",
+      "id": "CD-GZSO",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VPYC-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GZSO-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -187870,11 +187870,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-K80W",
+      "id": "CD-H31Z",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-K80W-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-H31Z-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -190462,6 +190462,33 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-517F1E-agent-avoid-panicking-design-system-time.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-88EFFA",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-88EFFA-agent-avoid-panicking-design-system-time.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-B11CBE",
+      "directive_title": "webhooks/github: Add option to omit repository name from topics.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B11CBE-webhooks-github-add-option-to-omit-repos.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-34B361",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-34B361-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-25"
     }
   ]

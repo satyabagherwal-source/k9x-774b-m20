@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T16:33:55.189Z",
+    "lastChecked": "2026-12-25T17:53:15.913Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T16:33:55.189Z"
+    "lastVerified": "2026-12-25T17:53:15.913Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T17:36:38.043Z",
-    "lastVerified": "2026-12-25T17:36:38.043Z",
+    "lastChecked": "2026-12-25T17:53:15.921Z",
+    "lastVerified": "2026-12-25T17:53:15.921Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -356,8 +356,8 @@
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-25T06:49:11.013Z",
-    "lastVerified": "2026-12-25T06:49:11.013Z",
+    "lastChecked": "2026-12-25T17:53:10.950Z",
+    "lastVerified": "2026-12-25T17:53:10.950Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -905,12 +905,12 @@
     "lastVerified": "2026-12-25T02:47:38.587Z"
   },
   "burntsushi-ripgrep": {
-    "name": "BurntSushi/ripgrep",
+    "name": "ripgrep",
     "officialUrl": "https://github.com/BurntSushi/ripgrep",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T19:02:33.867Z",
-    "lastVerified": "2026-12-23T19:02:33.867Z",
+    "lastChecked": "2026-12-25T17:53:00.926Z",
+    "lastVerified": "2026-12-25T17:53:00.926Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-burntsushi-ripgrep",
@@ -919,7 +919,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "496a9db8"
   },
   "hf-meta-llama-llama-3.1-8b-instruct": {
     "name": "meta-llama/Llama-3.1-8B-Instruct",
@@ -3768,9 +3769,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-24T05:44:39.948Z",
+    "lastChecked": "2026-12-25T17:53:13.434Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-24T05:44:39.948Z"
+    "lastVerified": "2026-12-25T17:53:13.434Z"
   },
   "mufeedvh-code2prompt": {
     "name": "mufeedvh/code2prompt",
@@ -4299,12 +4300,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "openyurtio-openyurt": {
-    "name": "openyurtio/openyurt",
+    "name": "openyurt",
     "officialUrl": "https://github.com/openyurtio/openyurt",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T08:35:08.957Z",
-    "lastVerified": "2026-12-24T08:35:08.957Z",
+    "lastChecked": "2026-12-25T17:53:08.457Z",
+    "lastVerified": "2026-12-25T17:53:08.457Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openyurtio-openyurt",
@@ -4313,7 +4314,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3d1c0e64"
   },
   "vlcn-io-cr-sqlite": {
     "name": "cr-sqlite",
@@ -9361,5 +9363,19 @@
     "lastChecked": "2026-12-25T17:36:17.004Z",
     "revisionIdentifier": "a68da3e3",
     "lastVerified": "2026-12-25T17:36:17.004Z"
+  },
+  "chris-c-thomas-oxideseo": {
+    "name": "OxideSEO",
+    "officialUrl": "https://github.com/chris-c-thomas/OxideSEO",
+    "lastChecked": "2026-12-25T17:53:03.448Z",
+    "revisionIdentifier": "88feb867f5",
+    "lastVerified": "2026-12-25T17:53:03.448Z"
+  },
+  "emergetools-pow": {
+    "name": "Pow",
+    "officialUrl": "https://github.com/EmergeTools/Pow",
+    "lastChecked": "2026-12-25T17:53:05.948Z",
+    "revisionIdentifier": "1b4b1dda",
+    "lastVerified": "2026-12-25T17:53:05.948Z"
   }
 }
