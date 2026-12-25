@@ -8193,10 +8193,10 @@
     "repository": "nsh07/Tomato",
     "platform": "github",
     "sourceUrl": "https://github.com/nsh07/Tomato",
-    "sourceVersion": "e731e611",
+    "sourceVersion": "c37d88af",
     "license": "GPL-3.0",
-    "contentHash": "ffdc4b9ad62b8f5c8a29fc1d21c40752447766f95ebb8af8a5df9f323ac8c950",
-    "lastHarvestedAt": "2026-12-21T17:06:52.838Z",
+    "contentHash": "62ff09b22d1fcc1d197a5836610bcfe72c481a18f7acf9842432a688746b175e",
+    "lastHarvestedAt": "2026-12-25T13:51:43.042Z",
     "learningId": "learn-github-nsh07-tomato"
   },
   "modelcontextprotocol-kotlin-sdk": {
@@ -15313,10 +15313,10 @@
     "repository": "xingkongliang/skills-manager",
     "platform": "github",
     "sourceUrl": "https://github.com/xingkongliang/skills-manager",
-    "sourceVersion": "3c22d13c",
+    "sourceVersion": "15bd5d4a",
     "license": "MIT",
-    "contentHash": "656deffe80f43f259345899bdd50fe9ddb7d1ffaad1d453260f0020711fd8ac6",
-    "lastHarvestedAt": "2026-12-22T12:54:59.451Z",
+    "contentHash": "59dbd73cd1ea2c1350f660f448e841333c706535bf2ef3b32e742567b8a5973a",
+    "lastHarvestedAt": "2026-12-25T13:51:38.660Z",
     "learningId": "learn-github-xingkongliang-skills-manager"
   },
   "hf-comfy-org-comfy-tatami": {

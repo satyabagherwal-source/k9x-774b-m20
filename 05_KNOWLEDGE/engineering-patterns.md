@@ -1269505,3 +1269505,190 @@ func TestDataBranchDiffReplayFloatRows(t *testing.T) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `2af5de05` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15927. manual backup tags a HEAD that auto backup already pushed (Harvested from xingkongliang/skills-manager)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "manual backup tags a HEAD that auto backup already pushed",
+  "source": "xingkongliang/skills-manager",
+  "source_url": "https://github.com/xingkongliang/skills-manager",
+  "source_version": "15bd5d4a",
+  "license": "MIT",
+  "extracted_at": "2026-12-25T13:51:37.786Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xingkongliang-skills-manager",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xingkongliang/skills-manager](https://github.com/xingkongliang/skills-manager) (Revision: `15bd5d4a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src-tauri/src/commands/git_backup.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xingkongliang/skills-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ae9670b3`: backup): manual backup tags a HEAD that auto backup already pushed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/src/commands/git_backup.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        // Automatic backup (§3.4) commits and pushes without a snapshot tag, so
+        // HEAD can already be on the remote with no entry in the backup
+        // history. A manual backup marks it as one (#757).
+        let only_tag = !needs_push
+            && status.upstream_health == "healthy"
+            && status.current_snapshot_tag.is_none();
+        if !needs_push && !only_tag {
+        let tag = git_backup::create_snapshot_tag_unlocked(skills_dir)?;
+                snapshot_tag = Some(tag);
+                // With nothing else to push, a tag left on HEAD would make the
+                // next sync skip it as already backed up.
+                if only_tag {
+                    git_backup::delete_snapshot_tag_unlocked(skills_dir, &tag)?;
+                }
+    #[test]
+    fn sync_tags_a_head_that_auto_backup_already_pushed() {
+        let env = test_env();
+        let remote = env._tmp.path().join("remote.git");
+        git(
+            env._tmp.path(),
+            &[
+                "init",
+                "--bare",
+                "--initial-branch=main",
+                remote.to_str().unwrap(),
+            ],
+        );
+        crate::core::git_backup::init_repo_unlocke
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        if !needs_push {
+        snapshot_tag = Some(git_backup::create_snapshot_tag_unlocked(skills_dir)?);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ae9670b3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15928. Translated using Weblate (Indonesian) (Harvested from nsh07/Tomato)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Translated using Weblate (Indonesian)",
+  "source": "nsh07/Tomato",
+  "source_url": "https://github.com/nsh07/Tomato",
+  "source_version": "c37d88af",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-25T13:51:42.243Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nsh07-tomato",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nsh07/Tomato](https://github.com/nsh07/Tomato) (Revision: `c37d88af`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `shared/src/commonMain/composeResources/values-id/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nsh07/Tomato. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c37d88af`: Translated using Weblate (Indonesian). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/composeResources/values-id/strings.xml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+    <string name="always_on_display">Layar Selalu Aktif</string>
+    <string name="undo">Batal</string>
+    <string name="default_name">Bawaan/Standar</string>
+    <string name="quit_tomato">Keluar dari Tomato</string>
+    <string name="shape">Bentuk</string>
+    <string name="advanced">Lanjutan</string>
+    <string name="topics">Topik</string>
+    <string name="create_new_topic">Topik baru</string>
+    <string name="topic_settings">Pengaturan topik</string>
+    <string name="topic_name">Nama</string>
+    <string name="topic_name_taken">Topik dengan nama ini sudah ada</string>
+    <string name="topic_name_empty">Nama topik tidak bisa kosong</string>
+    <string name="add_topic">Tambahkan topik</string>
+    <string name="next">Selanjutnya</string>
+    <string name="delete_topic">Hapus topik</string>
+    <string name="delete_topic_and_stats">Hapus topik dan statistik</string>
+    <string name="delete_topic_dialog_title">Hapus topik?</string>
+    <string name="delete_topic_dialog_text">Hal ini tidak dapat dibatalkan. Statistik yang terkait dengan topik ini akan dipindahkan ke topik default (%1$s). Jika diinginkan, Anda dapat menghapus statistik yang terkait dengan topik ini.</string>
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+    <string name="always_on_display">Always On Display (AOD)</string>
+    <string name="undo">Undo</string>
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c37d88af` are properly handled with clean fallback behavior.

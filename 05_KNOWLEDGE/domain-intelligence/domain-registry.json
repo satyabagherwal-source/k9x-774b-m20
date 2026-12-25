@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T13:24:14.991Z",
-  "total_records": 4785,
+  "last_updated": "2026-12-25T13:52:21.709Z",
+  "total_records": 4788,
   "domains": {
     "A": {
       "total": 61,
@@ -4357,7 +4357,7 @@
       ]
     },
     "K": {
-      "total": 399,
+      "total": 401,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4757,11 +4757,13 @@
         "domain_intelligence-quality-verification-intelligence-biomejs-biome-core-invariants",
         "domain_intelligence-quality-verification-intelligence-biomejs-biome-learnings-core-invariants",
         "DOM-K-621DB276",
-        "DOM-K-05066771"
+        "DOM-K-05066771",
+        "domain_intelligence-quality-verification-intelligence-nsh07-tomato-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-nsh07-tomato-learnings-core-invariants"
       ]
     },
     "L": {
-      "total": 83,
+      "total": 84,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4845,7 +4847,8 @@
         "domain_intelligence-deployment-operations-intelligence-axoviq-ai-synthadoc-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-axoviq-ai-synthadoc-learnings-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-core-invariants",
-        "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-learnings-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-ontos-ai-knowhere-learnings-core-invariants",
+        "DOM-L-377231E1"
       ]
     },
     "M": {
@@ -25956,8 +25959,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c6e98925931ac208d810959665e4bd6d9311221d17179b68d23051a9ca3f4fb1",
-      "created_at": "2026-12-25T12:37:52.274Z"
+      "content_hash": "648b126663cb9697d71be748b81c05a8679a5e3ce3a415c291cd26323e50ca17",
+      "created_at": "2026-12-25T13:52:21.709Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -83856,8 +83859,8 @@
       "title": "Content & Information Intelligence: xingkongliang/skills-manager Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-xingkongliang-skills-manager-content-information-intelligence-xingkongliang-skil.md",
       "repository": "xingkongliang/skills-manager",
-      "content_hash": "87a9b12f432861ed8de48f6fba8d5b9c7dc6d8ca42b00a22dfaf2c2e00f519e1",
-      "created_at": "2026-12-22T12:55:00.472Z"
+      "content_hash": "4449ba007fd48d16e719f27d7d953837a2759466b9b5f449fd2c21a40df4c356",
+      "created_at": "2026-12-25T13:51:39.503Z"
     },
     "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-learnings-core-inv": {
       "record_id": "domain_intelligence-content-information-intelligence-xingkongliang-skills-manager-learnings-core-inv",
@@ -83865,8 +83868,8 @@
       "title": "Content & Information Intelligence: xingkongliang-skills-manager-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-xingkongliang-skills-manager-learnings-content-information-intelligence-xingkong.md",
       "repository": "xingkongliang-skills-manager-learnings",
-      "content_hash": "7bef6c1e6ba9fdeef5dce6f3acfaff638fc710392c20d5dd590f1b767b2e3cb8",
-      "created_at": "2026-12-22T12:55:18.079Z"
+      "content_hash": "12fd3c1f39204f7c136292ea47a01d3a18a2e49986b9c29ba67e69f38244abe4",
+      "created_at": "2026-12-25T13:52:15.282Z"
     },
     "DOM-H-46D08F25": {
       "record_id": "DOM-H-46D08F25",
@@ -87027,6 +87030,72 @@
       "repository": "mohamedrejeb-calf-learnings",
       "content_hash": "43e495404d5e26f6ddf0ed00ec0e53990ca404b12284561bd28c539e5bab2db7",
       "created_at": "2026-12-25T11:44:53.335Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-nsh07-tomato-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-nsh07-tomato-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: nsh07/Tomato Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-nsh07-tomato-quality-verification-intelligence-nsh07-tomato-core-invariants.md",
+      "repository": "nsh07/Tomato",
+      "content_hash": "e8e0b221379833a6964ee891a145edbed141c113f144abd1326ebad3c4442386",
+      "created_at": "2026-12-25T13:51:43.795Z"
+    },
+    "DOM-L-377231E1": {
+      "record_id": "DOM-L-377231E1",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "I",
+          "id": "content_information",
+          "name": "Content & Information Intelligence"
+        }
+      ],
+      "title": "backup): manual backup tags a HEAD that auto backup already pushed",
+      "content": "When implementing operations in `src-tauri/src/commands/git_backup.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xingkongliang/skills-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "559be5df301bb3b9297e589a1b05f03769a8e080780208fd1a57741833cfcb0c",
+      "summary": "Prevents defects observed in production commit `ae9670b3`: backup): manual backup tags a HEAD that auto backup already pushed. Unvalidated e -> When implementing operations in `src-tauri/src/commands/git_backup.rs`, engineers MUST enforce rigorous boundary validation, safe state tran",
+      "provenance": {
+        "source_uri": "project://xingkongliang-skills-manager/xingkongliang-skills-manager-learnings.md",
+        "source_version": "15bd5d4a",
+        "observed_at": "2026-12-25T13:51:36.969Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xingkongliang-skills-manager)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of xingkongliang-skills-manager"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "I"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.91,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T13:52:13.266Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-nsh07-tomato-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-nsh07-tomato-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: nsh07-tomato-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-nsh07-tomato-learnings-quality-verification-intelligence-nsh07-tomato-learnings-.md",
+      "repository": "nsh07-tomato-learnings",
+      "content_hash": "2c7925e140a7efc4ed0cbabafe7d20f7bf5a48127e2ef49c012a50df19807131",
+      "created_at": "2026-12-25T13:52:17.985Z"
     }
   }
 }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-YF9R",
-    "timestamp": "2026-12-23T11:59:34.863Z",
-    "repository": "linkerd/linkerd2",
-    "learningId": "learn-github-linkerd-linkerd2",
-    "contentHash": "d813c6102997853cf098edfaef30370d8c15b938e7745bb364a1817feb66555d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-1ED2",
-    "timestamp": "2026-12-23T12:01:53.654Z",
-    "repository": "laurent22/joplin",
-    "learningId": "learn-github-laurent22-joplin",
-    "contentHash": "ff0d02aa041d9a67deb98e649756e5ab7abd4de7e4f9518234ad8f1d1b0d2d70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-S6J0",
     "timestamp": "2026-12-23T12:22:43.212Z",
     "repository": "sensenova/SenseNova-Loop-9B",
@@ -7490,6 +7460,36 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "4fd49d2aa3fd2c057bd942e4ba393a2a0382718ad1c37eb56b0b22ec4d1b0bb9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-U8PS",
+    "timestamp": "2026-12-25T13:51:38.656Z",
+    "repository": "xingkongliang/skills-manager",
+    "learningId": "learn-github-xingkongliang-skills-manager",
+    "contentHash": "59dbd73cd1ea2c1350f660f448e841333c706535bf2ef3b32e742567b8a5973a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-UC3I",
+    "timestamp": "2026-12-25T13:51:43.038Z",
+    "repository": "nsh07/Tomato",
+    "learningId": "learn-github-nsh07-tomato",
+    "contentHash": "62ff09b22d1fcc1d197a5836610bcfe72c481a18f7acf9842432a688746b175e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T12:37:45.848Z",
+  "updated_at": "2026-12-25T13:52:17.039Z",
   "stats": {
-    "total_discovered": 22703,
-    "approved_pending_harvest": 21589,
+    "total_discovered": 22707,
+    "approved_pending_harvest": 21593,
     "harvested_count": 0,
     "rejected_count": 1114,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21533,
+      "COMMUNITY_AND_EXPERT": 21537,
       "OFFICIAL_DOCUMENTATION": 689,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -491700,6 +491700,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md",
         "fileName": "beautifulrem-tdl-next-learnings.md"
+      }
+    },
+    "SRC-F01B2E9DEB99": {
+      "id": "SRC-F01B2E9DEB99",
+      "url": "https://example.com/r.git",
+      "title": "https://example.com/r.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T13:52:13.833Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md",
+        "fileName": "xingkongliang-skills-manager-learnings.md"
+      }
+    },
+    "SRC-7F7FDC44F731": {
+      "id": "SRC-7F7FDC44F731",
+      "url": "https://example.com/skills.git",
+      "title": "https://example.com/skills.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T13:52:14.069Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md",
+        "fileName": "xingkongliang-skills-manager-learnings.md"
+      }
+    },
+    "SRC-4BEC0B06526D": {
+      "id": "SRC-4BEC0B06526D",
+      "url": "https://example.com/fork.git",
+      "title": "https://example.com/fork.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T13:52:14.267Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md",
+        "fileName": "xingkongliang-skills-manager-learnings.md"
+      }
+    },
+    "SRC-1E7F41761BBF": {
+      "id": "SRC-1E7F41761BBF",
+      "url": "https://hosted.weblate.org/projects/tomato/strings/id",
+      "title": "https://hosted.weblate.org/projects/tomato/strings/id",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T13:52:17.039Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nsh07-tomato-learnings.md",
+        "fileName": "nsh07-tomato-learnings.md"
       }
     }
   }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T13:24:15.400Z",
+  "last_updated": "2026-12-25T13:52:22.466Z",
   "total_verified_learnings": 9411,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40931,
+  "total_items": 40938,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "17679da665b8c240fea2dba2a54aa3c205e111ee7d33bbdf181f6c573667850a",
+      "content_hash": "2955a8f7e922b19b246587a6793e6a471431b388234a74aaf7f39cd1d01b5f9d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T12:37:52.665Z"
+      "persisted_at": "2026-12-25T13:52:22.104Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a302f88e7db6cf5864e33a9756fd8d2b3cfe7daf923af62da38ffee65e1aa927",
+      "content_hash": "0571104548dd4592191510722fc5e7ad01dfdd69767b6aa8e15aa70d73fc04ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T12:37:53.007Z"
+      "persisted_at": "2026-12-25T13:52:22.466Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -270041,8 +270041,8 @@
       "slug": "nsh07-tomato",
       "platform": "github",
       "source_url": "https://github.com/nsh07/Tomato",
-      "source_version": "e731e611",
-      "content_hash": "ffdc4b9ad62b8f5c8a29fc1d21c40752447766f95ebb8af8a5df9f323ac8c950",
+      "source_version": "c37d88af",
+      "content_hash": "62ff09b22d1fcc1d197a5836610bcfe72c481a18f7acf9842432a688746b175e",
       "dossier_path": "07_PROJECT_LEARNING/nsh07-tomato-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nsh07-tomato-learnings.md",
       "promoted_rules": [
@@ -270070,6 +270070,11 @@
           "number": 15301,
           "title": "bundle jdk.security.auth module for Linux file dialogs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15928,
+          "title": "Translated using Weblate (Indonesian)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270077,7 +270082,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T17:06:52.257Z",
+      "verified_at": "2026-12-25T13:51:42.671Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270131,10 +270136,10 @@
       "relative_path": "08_VERIFICATION/nsh07-tomato-verification-protocol-empirical-defect-shield-for-nsh07-tomato.md",
       "title": "Verification Protocol: Empirical Defect Shield for nsh07/Tomato",
       "repository": "nsh07/Tomato",
-      "source_version": "30d4172b",
-      "content_hash": "520992229c911b3483e809046bcfb62d3af4c05df5fb5010b8390c6dce1ba100",
+      "source_version": "c37d88af",
+      "content_hash": "e61125f6d7416327ae6a5783c18199324f2b77f523bd2d8e21e874933d5ec596",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:16:27.524Z"
+      "persisted_at": "2026-12-25T13:51:44.270Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-videorebirthai-hyperflow-h3-flash-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-videorebirthai-hyperflow-h3-flash-learnings-c",
@@ -270180,9 +270185,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nsh07-tomato-learnings",
       "repository": "nsh07-tomato-learnings",
       "source_version": "HEAD",
-      "content_hash": "6df99474d547952733e0b2f2606488af07701ba06e0ed42c41e85b8141f8dc7e",
+      "content_hash": "010fc028f2dc2abbb16b398c15dba7e137f2ac1e5f8f815ed2c577561756457d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:07:13.580Z"
+      "persisted_at": "2026-12-25T13:52:18.385Z"
     },
     "rule-8645": {
       "learning_id": "rule-8645",
@@ -275359,9 +275364,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6e98925931ac208d810959665e4bd6d9311221d17179b68d23051a9ca3f4fb1",
+      "content_hash": "648b126663cb9697d71be748b81c05a8679a5e3ce3a415c291cd26323e50ca17",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T12:37:52.274Z"
+      "persisted_at": "2026-12-25T13:52:21.709Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -559393,14 +559398,19 @@
       "slug": "xingkongliang-skills-manager",
       "platform": "github",
       "source_url": "https://github.com/xingkongliang/skills-manager",
-      "source_version": "3c22d13c",
-      "content_hash": "656deffe80f43f259345899bdd50fe9ddb7d1ffaad1d453260f0020711fd8ac6",
+      "source_version": "15bd5d4a",
+      "content_hash": "59dbd73cd1ea2c1350f660f448e841333c706535bf2ef3b32e742567b8a5973a",
       "dossier_path": "07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md",
       "promoted_rules": [
         {
           "number": 15443,
           "title": "never overwrite or delete an edited agent copy silently",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15927,
+          "title": "manual backup tags a HEAD that auto backup already pushed",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -559409,7 +559419,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T12:54:58.797Z",
+      "verified_at": "2026-12-25T13:51:38.201Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -559451,10 +559461,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-xingkongliang-skills-manager-content-information-intelligence-xingkongliang-skil.md",
       "title": "Content & Information Intelligence: xingkongliang/skills-manager Core Invariants",
       "repository": "xingkongliang/skills-manager",
-      "source_version": "3c22d13c",
-      "content_hash": "87a9b12f432861ed8de48f6fba8d5b9c7dc6d8ca42b00a22dfaf2c2e00f519e1",
+      "source_version": "15bd5d4a",
+      "content_hash": "4449ba007fd48d16e719f27d7d953837a2759466b9b5f449fd2c21a40df4c356",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T12:55:00.472Z"
+      "persisted_at": "2026-12-25T13:51:39.503Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xingkongliang-skills-manager": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xingkongliang-skills-manager",
@@ -559463,10 +559473,10 @@
       "relative_path": "08_VERIFICATION/xingkongliang-skills-manager-verification-protocol-empirical-defect-shield-for-x.md",
       "title": "Verification Protocol: Empirical Defect Shield for xingkongliang/skills-manager",
       "repository": "xingkongliang/skills-manager",
-      "source_version": "3c22d13c",
-      "content_hash": "7d75f1f6d345d4080a98da406acb25e1f71c0c68d3cc2f99c71ec9c46c51322a",
+      "source_version": "15bd5d4a",
+      "content_hash": "6ed3798c808e5144979d8134583638554e502d829d50e4f2ae510daaaff5f163",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T12:55:00.874Z"
+      "persisted_at": "2026-12-25T13:51:39.985Z"
     },
     "rule-15444": {
       "learning_id": "rule-15444",
@@ -559528,9 +559538,9 @@
       "title": "Content & Information Intelligence: xingkongliang-skills-manager-learnings Core Invariants",
       "repository": "xingkongliang-skills-manager-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bef6c1e6ba9fdeef5dce6f3acfaff638fc710392c20d5dd590f1b767b2e3cb8",
+      "content_hash": "12fd3c1f39204f7c136292ea47a01d3a18a2e49986b9c29ba67e69f38244abe4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T12:55:18.079Z"
+      "persisted_at": "2026-12-25T13:52:15.282Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xingkongliang-skills-manager-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xingkongliang-skills-manager-l",
@@ -559540,9 +559550,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xingkongliang-skills-manager-learnings",
       "repository": "xingkongliang-skills-manager-learnings",
       "source_version": "HEAD",
-      "content_hash": "b750c4c429643ad4f9a5912fb73bf3efafb4d0328f5de1c79bf620be4a1c441a",
+      "content_hash": "8091784e0823b6227497474e89a67f0fcdf67072db75af73efcfe3f9ea61ade2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T12:55:18.508Z"
+      "persisted_at": "2026-12-25T13:52:15.694Z"
     },
     "candidate_directive-goctl-run-protoc-before-creating-the-rpc-module-and-scaffold": {
       "item_id": "candidate_directive-goctl-run-protoc-before-creating-the-rpc-module-and-scaffold",
@@ -572912,13 +572922,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7CZI-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-V5LY-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "18fbdfad026e165ebeab303edd5ed6c671ed8024335b187fc05a3a0962ce3dd4",
+      "content_hash": "38f766e876bc9edd5c6c1aa3faf8bb10d95916711c146df77f6b4e243d7be847",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T12:37:51.871Z"
+      "persisted_at": "2026-12-25T13:52:21.288Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -576419,6 +576429,94 @@
       "content_hash": "99f1bf49cc3ec323b7b50390b0ade2d2e2d8cba9300fb6aac1cf49f4a0aa0888",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T13:24:11.924Z"
+    },
+    "rule-15927": {
+      "learning_id": "rule-15927",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15927,
+      "title": "manual backup tags a HEAD that auto backup already pushed",
+      "source_url": "https://github.com/xingkongliang/skills-manager",
+      "source_version": "15bd5d4a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T13:51:38.201Z"
+    },
+    "candidate_directive-manual-backup-tags-a-head-that-auto-backup-already-pushed": {
+      "item_id": "candidate_directive-manual-backup-tags-a-head-that-auto-backup-already-pushed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U90R-manual-backup-tags-a-head-that-auto-backup-already-pushed.md",
+      "title": "manual backup tags a HEAD that auto backup already pushed",
+      "repository": "xingkongliang/skills-manager",
+      "source_version": "15bd5d4a",
+      "content_hash": "6c938bd8df566ce966eebfe234c9468fe521a50851a40ed19e4b007c5118c6bd",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-25T13:51:39.052Z"
+    },
+    "rule-15928": {
+      "learning_id": "rule-15928",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15928,
+      "title": "Translated using Weblate (Indonesian)",
+      "source_url": "https://github.com/nsh07/Tomato",
+      "source_version": "c37d88af",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T13:51:42.671Z"
+    },
+    "candidate_directive-translated-using-weblate-indonesian": {
+      "item_id": "candidate_directive-translated-using-weblate-indonesian",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V2RG-translated-using-weblate-indonesian.md",
+      "title": "Translated using Weblate (Indonesian)",
+      "repository": "nsh07-tomato-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6562064c139359d0c8b495d8590d5363e09ffafb81ef16681f643f96da95837b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T13:52:17.596Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-nsh07-tomato-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-nsh07-tomato-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-nsh07-tomato-quality-verification-intelligence-nsh07-tomato-core-invariants.md",
+      "title": "Quality & Verification Intelligence: nsh07/Tomato Core Invariants",
+      "repository": "nsh07/Tomato",
+      "source_version": "c37d88af",
+      "content_hash": "e8e0b221379833a6964ee891a145edbed141c113f144abd1326ebad3c4442386",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T13:51:43.795Z"
+    },
+    "candidate_directive-backup-manual-backup-tags-a-head-that-auto-backup-already-pushed": {
+      "item_id": "candidate_directive-backup-manual-backup-tags-a-head-that-auto-backup-already-pushed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V0NY-backup-manual-backup-tags-a-head-that-auto-backup-already-pushed.md",
+      "title": "backup): manual backup tags a HEAD that auto backup already pushed",
+      "repository": "xingkongliang-skills-manager-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00ea37f0881371ce02f725f74eb9dd269dc82ce66a5114d41dbf1c058ced69ef",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-25T13:52:14.880Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-nsh07-tomato-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-nsh07-tomato-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-nsh07-tomato-learnings-quality-verification-intelligence-nsh07-tomato-learnings-.md",
+      "title": "Quality & Verification Intelligence: nsh07-tomato-learnings Core Invariants",
+      "repository": "nsh07-tomato-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c7925e140a7efc4ed0cbabafe7d20f7bf5a48127e2ef49c012a50df19807131",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T13:52:17.985Z"
     }
   },
   "ai-builder-brain": {

@@ -21833,3 +21833,6 @@
 | `CYCLE-20261225-2NWV` | `2026-12-25T13:02:12.367Z` | `patrickdevivo/askgit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`7e886e37...`) |
 | `CYCLE-20261225-UIAV` | `2026-12-25T13:23:51.463Z` | `stencil-hq/tern` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15925` | Yes (`8a611d40...`) |
 | `CYCLE-20261225-USCU` | `2026-12-25T13:24:04.494Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15926` | Yes (`4fd49d2a...`) |
+| `CYCLE-20261225-U8PS` | `2026-12-25T13:51:38.656Z` | `xingkongliang/skills-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15927` | Yes (`59dbd73c...`) |
+| `CYCLE-20261225-UC3I` | `2026-12-25T13:51:43.038Z` | `nsh07/Tomato` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15928` | Yes (`62ff09b2...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T13:52:13.334Z` | `xingkongliang-skills-manager` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-377231E1` [Domain L] | Yes (`559be5df...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T13:24:04.514Z",
+  "last_updated": "2026-12-25T13:51:43.050Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12321,14 +12321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nsh07-tomato",
-      "content_hash": "ffdc4b9ad62b8f5c8a29fc1d21c40752447766f95ebb8af8a5df9f323ac8c950",
-      "verified_at": "2026-12-21T17:06:52.849Z",
+      "content_hash": "62ff09b22d1fcc1d197a5836610bcfe72c481a18f7acf9842432a688746b175e",
+      "verified_at": "2026-12-25T13:51:43.050Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T17:06:52.849Z"
+      "last_updated": "2026-12-25T13:51:43.050Z"
     },
     "modelcontextprotocol/kotlin-sdk": {
       "repository": "modelcontextprotocol/kotlin-sdk",
@@ -23181,14 +23181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xingkongliang-skills-manager",
-      "content_hash": "656deffe80f43f259345899bdd50fe9ddb7d1ffaad1d453260f0020711fd8ac6",
-      "verified_at": "2026-12-22T12:54:59.462Z",
+      "content_hash": "59dbd73cd1ea2c1350f660f448e841333c706535bf2ef3b32e742567b8a5973a",
+      "verified_at": "2026-12-25T13:51:38.668Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T12:54:59.462Z"
+      "last_updated": "2026-12-25T13:51:38.668Z"
     },
     "Comfy-Org/Comfy-Tatami": {
       "repository": "Comfy-Org/Comfy-Tatami",

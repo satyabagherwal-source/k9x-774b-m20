@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T13:24:08.858Z",
-    "lastVerified": "2026-12-25T13:24:08.858Z",
+    "lastChecked": "2026-12-25T13:51:47.140Z",
+    "lastVerified": "2026-12-25T13:51:47.140Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -182,8 +182,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T12:11:09.960Z",
-    "lastVerified": "2026-12-25T12:11:09.960Z",
+    "lastChecked": "2026-12-25T13:51:47.016Z",
+    "lastVerified": "2026-12-25T13:51:47.016Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1652,8 +1652,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-25T04:15:46.602Z",
-    "lastVerified": "2026-12-25T04:15:46.602Z",
+    "lastChecked": "2026-12-25T13:51:42.090Z",
+    "lastVerified": "2026-12-25T13:51:42.090Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -3134,9 +3134,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-24T03:16:03.718Z",
+    "lastChecked": "2026-12-25T13:51:44.546Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-24T03:16:03.718Z"
+    "lastVerified": "2026-12-25T13:51:44.546Z"
   },
   "ekzhang-bore": {
     "name": "bore",
@@ -3720,9 +3720,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-24T05:44:34.959Z",
+    "lastChecked": "2026-12-25T13:51:39.533Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-24T05:44:34.959Z"
+    "lastVerified": "2026-12-25T13:51:39.533Z"
   },
   "spacejam-sled": {
     "name": "sled",
@@ -9133,5 +9133,46 @@
     "lastChecked": "2026-12-25T13:23:50.183Z",
     "revisionIdentifier": "701e8f81",
     "lastVerified": "2026-12-25T13:23:50.183Z"
+  },
+  "xingkongliang-skills-manager": {
+    "name": "xingkongliang/skills-manager",
+    "officialUrl": "https://github.com/xingkongliang/skills-manager",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T13:51:36.753Z",
+    "lastVerified": "2026-12-25T13:51:36.753Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-xingkongliang-skills-manager",
+    "contentHash": "59dbd73cd1ea2c1350f660f448e841333c706535bf2ef3b32e742567b8a5973a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ildrm-northstar-seo": {
+    "name": "northstar-seo",
+    "officialUrl": "https://github.com/ildrm/northstar-seo",
+    "lastChecked": "2026-12-25T13:51:34.335Z",
+    "revisionIdentifier": "5ec9c7dc23",
+    "lastVerified": "2026-12-25T13:51:34.335Z"
+  },
+  "nsh07-tomato": {
+    "name": "nsh07/Tomato",
+    "officialUrl": "https://github.com/nsh07/Tomato",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-25T13:51:41.432Z",
+    "lastVerified": "2026-12-25T13:51:41.432Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nsh07-tomato",
+    "contentHash": "62ff09b22d1fcc1d197a5836610bcfe72c481a18f7acf9842432a688746b175e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

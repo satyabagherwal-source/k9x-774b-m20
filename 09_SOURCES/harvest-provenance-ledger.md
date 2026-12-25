@@ -21866,3 +21866,6 @@ Every entry in this ledger must capture:
 | `learn-github-patrickdevivo-askgit` | `https://github.com/patrickdevivo/askgit` | `43086dff` | Multi-dimensional audit evidence | 2026-12-25T13:02:12.371Z |
 | `learn-github-stencil-hq-tern` | `https://github.com/stencil-hq/tern` | `fa1ef9ea` | Multi-dimensional audit evidence | 2026-12-25T13:23:51.469Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `6c89baeb` | Multi-dimensional audit evidence | 2026-12-25T13:24:04.501Z |
+| `learn-github-xingkongliang-skills-manager` | `https://github.com/xingkongliang/skills-manager` | `15bd5d4a` | Multi-dimensional audit evidence | 2026-12-25T13:51:38.660Z |
+| `learn-github-nsh07-tomato` | `https://github.com/nsh07/Tomato` | `c37d88af` | Multi-dimensional audit evidence | 2026-12-25T13:51:43.042Z |
+| `learn-dom-l-377231e1` | `project://xingkongliang-skills-manager` | `15bd5d4a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md` | 2026-12-25T13:52:13.334Z |

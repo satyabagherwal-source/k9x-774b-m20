@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T13:24:04.509Z",
-  "total_cycles_completed": 20487,
-  "total_learnings_persisted": 20487,
-  "total_rules_promoted": 17225,
+  "last_updated": "2026-12-25T13:51:43.047Z",
+  "total_cycles_completed": 20489,
+  "total_learnings_persisted": 20489,
+  "total_rules_promoted": 17227,
   "history": [
-    {
-      "timestamp": "2026-12-24T17:33:37.338Z",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T17:33:51.321Z",
-      "repository": "ytsaurus/ytsaurus",
-      "learningId": "learn-github-ytsaurus-ytsaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T17:47:39.289Z",
       "repository": "Qwen/Qwen3-8B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T13:24:04.509Z",
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T13:51:38.666Z",
+      "repository": "xingkongliang/skills-manager",
+      "learningId": "learn-github-xingkongliang-skills-manager",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T13:51:43.047Z",
+      "repository": "nsh07/Tomato",
+      "learningId": "learn-github-nsh07-tomato",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

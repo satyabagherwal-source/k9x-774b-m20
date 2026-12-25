@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md`  
 > **Source**: github ([https://github.com/xingkongliang/skills-manager](https://github.com/xingkongliang/skills-manager))  
-> **Source Version**: `3c22d13c`  
+> **Source Version**: `15bd5d4a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T12:54:57.278Z  
+> **Timestamp**: 2026-12-25T13:51:36.969Z  
 > **Learning ID**: `learn-github-xingkongliang-skills-manager`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xingkongliang/skills-manager](https://github.com/xingkongliang/skills-manager))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T12:54:57.271Z  
+> **Harvest Timestamp**: 2026-12-25T13:51:36.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A lightweight desktop app to manage, sync, and organize AI agent skills across 50+ coding tools — Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8204 stars
+- **Stars / Engagement**: 8253 stars
 
 ---
 
@@ -1974,6 +1974,9 @@ pub fn file_manager_command(path: &Path, action: FileManagerAction) -> (String, 
 pub fn run(path: &Path, action: FileManagerAction) -> std::io::Result<ExitStatus> {
     let (program, args) = file_manager_command(path, action);
     let mut command = Command::new(program);
+    // xdg-open and the file manager it starts are host programs: in the
+    // AppImage they must not load the bundled libraries (#708).
+    super::host_process::use_host_libraries(&mut command);
 
     #[cfg(target_os = "windows")]
     {
@@ -2380,13 +2383,13 @@ fn is_in_git_dir(path: &Path) -> bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #757** (2026-12-22): **[Bug] auto backup 不创建 sm-v-* 快照标签，导致「备份历史」不显示新记录且「再次备份」无效果**
+  *Symptoms*: ## What happened? / 发生了什么？  当 `auto backup` 自动提交并推送改动（例如更新 Preset、新增/更新 Skill）时，**不会创建 `sm-v-YYYYMMDD-HHMMSS-<sha>` 快照标签**。  这会导致以下界面与交互割裂： 1. 备份页底部的 **「备份历史」** 只筛选带 `sm-v-*` 标签的提交，因此不会显示 `auto backup` 提交，列表仍停留在更早的手动备份记录上。 2. 顶部状态卡片显示 **「已备份」**，但副文案同时显示 **「最近可见快照：暂无快照。」**，容易误以为备份没有成功。 3. 此时点击 **「再次备份」**，由于自动备份已经把改动提交推送走了、工作区是干净的（`audit_log` 中为 `committed=false merged=false pushed=false`），也不会给当前 `HEAD` 补打 `sm-v-*` 快照标签。  ### 复现步骤 1. 开启自动备份并连接 Git 远端（SSH `main` 分支）。 2. 更新 Preset 或新增/更新一个 Skill，等待 `auto backup` 自动执行 `commit + push`。 3. 打开「备份」页面查看「备份历史」，并点击「再次备份」。 4. 远端 `main` 已有新的 `auto backup` 提交（无 `sm-v-*` 标签），但「备份历史」无新记录且「再次备份」不会生成新快照标签。  ### 期望行为 / 改进建议 以下任一方案均可消除该困惑： 1. 点击 **「再次备份」** 时，如果当前 `HEAD` 尚无 `sm-v-*` 标签，补打快照标签并推送。 2. 或让 **`auto backup`** 也按策略/配置生成 `sm-v-*` 快照标签。 3. 或在 **「备份历史」** 中同时展示未打标签的 `auto backup` 提交，并优化「最近可见快照：暂无快照。」提示文案。  ## Diagnostics / 诊断信息  - App version: `1.46.0` - OS: Windows - Central repo path: `~/.skills-manager/skills` - Backup remote: SSH (`main` branch) - 关键现象：`git tag -l` 仅包含手动备份创建的 `sm-v-*` 标签；`audit_log` 中手动点击「再次备份」记录为 `committed=false merged=false pushed=false`。  ## Full logs (optional) / 完整日志（可选）  以下是摘录与本问题相关的 `git_backup` / `auto_backup` 日志对比：  **手动备份（会创建并推送 `sm-v-*` 快照标签）：** ```text 2026-12-12T18:24:00.749+08:00 INFO  [app_lib::core::git_backup] git commit: committed staged changes 2026-12-12T18:24:07.892+08:00 INFO  [app_lib::core::git_backup] git snapshot: created tag sm-v-20261212-102407-843c057 2026-12-12T18:24:07.984+08:00 INFO  [app
+  **Post-Mortem & Fix Analysis**:
+  > Fixed in #758 by @SanzarRehman, and part of the next release. When everything is already pushed, **Back Up Again** now adds an entry to the backup history instead of doing nothing.  Thanks for the report!  ---  已由 #758 修复，随下个版本发布：内容都已推送时，点「再次备份」也会在备份历史里留下一条记录。感谢反馈！ 
+
 - **Issue #730** (2026-12-09): **运行崩溃**
   *Symptoms*: ## What happened? / 发生了什么？  <!-- A short description and steps to reproduce, if possible. Screenshots are welcome. 简单描述问题，如能给出复现步骤更好。可以附截图。 -->   ## Diagnostics / 诊断信息  <!-- In Skills Manager → Settings → About, click "Report Issue". It copies app version, OS, central repo path, AND a recent log excerpt to the clipboard. Paste it here (Ctrl+V / Cmd+V).  打开 Skills Manager → 设置 → 关于，点「报告问题」按钮， 应用会自动复制版本号、系统信息、中央仓库路径和最近日志摘要到剪贴板，直接粘贴到这里即可。 -->   ## Full logs (optional) / 完整日志（可选）  <!-- For complex issues, click "Export Logs" in Settings → About. A zip will be saved to your Downloads folder — drag it into this issue's attachment area.  对于复杂问题，请点「导出日志」按钮，应用会在下载文件夹生成 zip 文件， 直接把 zip 拖到本 issue 的附件区即可。 -->   
-
-- **Issue #724** (2026-12-15): **崩溃日志报告**
-  *Symptoms*: **Diagnostics** (auto-collected by Skills Manager)  - App version: `1.44.0` - OS: `windows Microsoft Windows [�汾 10.0.28020.3562] (x86_64)` - UI locale: `zh` - Enabled agents: claude_code, codex, antigravity, 1 custom - Central repo: `C:\Users\24438\.skills-manager`  **Last panic** (2026-11-25 15:20:33)  ``` [2026-11-25T15:20:33.785+08:00] PANIC at ~\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tao-0.34.5\src\platform_impl\windows\event_loop\runner.rs:368:25 cannot move state from Destroyed  ```  **Recent log** (`~\AppData\Local\com.agentskills.desktop\logs\skills-manager.log`, 155 lines, includes warnings/errors)  ```log 2026-11-25T10:00:50.865+08:00 INFO  [app_lib] startup: window handle + close hook in 0 ms 2026-11-25T10:00:50.865+08:00 INFO  [app_lib] startup: setup() body total 32 ms 2026-11-25T10:00:51.043+08:00 INFO  [app_lib::commands::settings] frontend startup: i18n_ready 236 ms 2026-11-25T10:00:51.044+08:00 INFO  [app_lib::commands::settings] frontend startup: root_rendered 238 ms 2026-11-25T10:00:51.113+08:00 INFO  [app_lib::commands::settings] frontend startup: refresh_app_data_start 297 ms 2026-11-25T10:00:51.120+08:00 INFO  [app_lib::commands::presets] get_presets: 1 presets in 0 ms 2026-11-25T10:00:51.130+08:00 INFO  [app_lib::commands::tools] get_tool_status: 55 tools in 9 ms 2026-11-25T10:00:51.139+08:00 INFO  [app_lib::commands::projects] get_projects: 2 projects in 17 ms 2026-11-25T10:00:51.146+08:00 INFO  [app_lib::commands::skills] get_managed_sk
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the crash report. This panic (`cannot move state from Destroyed`) is the same one tracked in #615, so we will follow it there. The update failures in your log are a separate thing: those three skills were removed from the upstream repository; the next release marks such skills as "removed upstream" instead of failing every round.  > 中文摘要：崩溃与 #615 相同，在那边跟进。日志里的更新失败是上游删了那三个 skill，下个版本会标成「上游已删除」，不再每轮报错。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2403,979 +2406,1153 @@ fn is_in_git_dir(path: &Path) -> bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `163dec00` (2026-12-22)
-**Commit Message**: fix: never overwrite or delete an edited agent copy silently (#768)
+### Incident Patch 1: `ae9670b3` (2026-12-22)
+**Commit Message**: fix(backup): manual backup tags a HEAD that auto backup already pushed (#758)
 
-* fix: show deployments by what is on disk
+* fix(backup): manual backup tags a HEAD that auto backup already pushed
 
-A record in skill_targets was shown as a deployment whether or not anything
-was there. Since agent path changes keep their records (#761), a moved agent
-still showed its presets as applied, and clicking one removed the old folder's
-skills instead of adding them. A folder deleted by hand also stayed listed, and
-deploying it again reported no change.
+Automatic backup commits and pushes without a snapshot tag (§3.4). After
+such a round the working tree is clean and HEAD is level with the remote,
+so a manual "Back up again" found nothing to push and stopped before
+tagging: the backup history showed no new entry.
 
-- deployed_records keeps the records whose link or copy is on disk where the
-  agent reads it now. The app, the tray and the CLI's list, status, preset
-  status and changed_pairs ask it; nothing that decides a write or a removal
-  does.
-- Changing or resetting an agent's path reloads the skills as well.
-- The frontend no longer compares folder paths as text.
+When the sync has nothing to push but HEAD carries no snapshot tag, tag
+it and push the tag.
 
-* fix: refresh the tray and agent edits with the deployment state
+Fixes #757
 
-- A folder changed outside the app now rebuilds the tray too: it shows presets
-  by what is on disk, and a click acts on what it shows.
-- Adding or removing a custom agent reloads the skills, as a path change does.
-- deployed_records and deployment_target ask the same question about a recorded
-  place, so
+* fix(sync): refuse to undeploy an agent's edited copy unless told to delete it (#759)
 
-**File**: `skills/manage-skills/SKILL.md` (modified, +22/-8)
+Undeploys the user asks for refuse a copy that holds content not in the library and change nothing; the app offers "Delete anyway", the CLI exits with TARGET_CONFLICT and gains --force (Agent interface change). Automatic removals keep an edited copy and drop its record. Also fixes undeploy deleting the skill from the library when the agent folder had been linked into it.
+
+* fix(backup): untag HEAD again when the snapshot tag push fails
+
+Otherwise the next no-change sync sees a tagged HEAD, skips it and never
+pushes the tag.
+
+* feat: stop replaying the active preset (#761)
+
+* feat:
+
+**File**: `src-tauri/src/commands/git_backup.rs` (modified, +184/-2)
 ```diff
-@@ -52,7 +52,9 @@ description: Manage the user's shared agent-skill library via skills-manager-cli
- ### When a deployment is refused
+@@ -607,17 +607,29 @@ fn run_sync_blocking(
+         let status = git_backup::get_status(skills_dir)?;
+         let needs_push =
+             committed || status.ahead > 0 || status.upstream_health == "no_upstream";
+-        if !needs_push {
++        // Automatic backup (§3.4) commits and pushes without a snapshot tag, so
++        // HEAD can already be on the remote with no entry in the backup
++        // history. A manual backup marks it as one (#757).
++        let only_tag = !needs_push
++            && status.upstream_health == "healthy"
++            && status.current_snapshot_tag.is_none();
++        if !needs_push && !only_tag {
+             break;
+         }
+         // Reuses an existing tag on HEAD, so retries don't mint duplicates.
+-        snapshot_tag = Some(git_backup::create_snapshot_tag_unlocked(skills_dir)?);
++        let tag = git_backup::create_snapshot_tag_unlocked(skills_dir)?;
+         match git_backup::push_unlocked(skills_dir) {
+             Ok(()) => {
++                snapshot_tag = Some(tag);
+                 pushed = true;
+                 break;
+             }
+             Err(e) => {
++                // With nothing else to push, a tag left on HEAD would make the
++                // next sync skip it as already backed up.
++                if only_tag {
++                    git_backup::delete_snapshot_tag_unlocked(skills_dir, &tag)?;
++                }
+                 let msg = format!("{e:#}");
+                 let rejected = msg.contains("non-fast-forward")
+                     || msg.contains("fetch first")
+@@ -1125,6 +1137,176 @@ mod tests {
+         assert!(quiet.snapshot_tag.is_none());
+     }
  
- A deploy that would overwrite something that is not ours is refused outright —
--nothing at those paths is deleted, and nothing else in the batch is applied.
-+nothing at those paths is deleted, and nothing else in the batch is applied
-+(`skills sync` is the exception: it deploys the rest, then fails naming the
-+paths it left).
- That failure is machine-readable, so report the actual paths rather than the
- sentence:
- 
-@@ -74,7 +76,8 @@ The project commands, and undeploying a global copy, refuse the same way, with t
- | `exists and is not this library skill` | `projects deploy` | that directory holds something else; it was left alone and nothing in the batch was written |
- | `skills "…" (…) and "…" (…) would both be written here` | `projects deploy` | two library skills have the same directory name and only one can live there; ask the user which one, then deploy just that one |
- | `has content not in the library (…)` | `projects undeploy` | the project copy may have edits, extra files (`.gitignore`, `.git`, links) or be a link the user made to somewhere else; `projects import` it first, or remove it with `--force` only if they say it can go |
--| `has content not in the library (it was edited, …)` or `cannot be compared with the library (…)` | `skills undeploy`, `presets undeploy` | the agent's copy holds changes the library lacks (an edit, an added or changed `.gitignore`, any extra file, link or execute bit), or could not be checked; nothing was removed; they can copy what they want to keep out of that folder first, and you rerun with `--force` only if they say the copy can go |
-+| `has content not in the library (it was edited, …)` or `cannot be compared with the library (…)` | `skills undeploy`, `presets undeploy` | the agent's copy was edited after it was deployed (a changed file, an added or changed `.gitignore`, any extra file, link or execute bit), or could not be checked; nothing was removed; they can copy what they want to keep out of that folder first, and you rerun with `--force` only if they say the copy can go |
-+| `is the library's own folder` | `projects undeploy` | the project's skills folder is a link to the library, so removing there would delete the skill itself; `--force` does not change that; the user has to replace that link first |
- | `library copy differs from the project copy` | `projects import` | importing would overwrite the library version; `--force` only if they want the project version to win |
- | `another copy of this skill also differs from the library` | `projects import` | several agents' copies were edited differently; they must pick one by hand |
- 
-@@ -175,9 +178,18 @@ Background checks and automatic updates skip these skills. `skills update --all`
-   "held_back_removals": ["library: templates/mine.pptx"] }
- ```
- 
--The field is omitted entirely when nothing is held back, so test for its presence rather than for an empty array. `refreshed: false` *with* `held_back_removals` is **not a failure and not something to retry** — the skill is untouched and still on its old version. Show the user the listed paths and ask. There is no CLI flag to override this; only the desktop app can confirm and proceed, because only a person can say those files are expendable. The paths are prefixed with where they live (`library`, or an agent key for a deployed copy).
-+The field is omitted entirely when nothing is held back, so test for its presence rather than for an empty array. `refreshed: false` *with* `held_back_removals` is **not a failure and not something to retry** — the skill is untouched and still on its old version. Show the user the listed paths and ask. There is no CLI flag to override this; only the desktop app can confirm and proceed, because only a person can say those files are expendable. Every path is in the library directory, hence the `library: ` prefix.
- 
--Note what this does *not* cover: a file the user edited that the new version also ships is reported as surviving, because its path survives — the update overwrites their edits silently. Warn anyone keeping local modifications inside a skill folder.
-+Note what this does *not* cover: a library file the user edited that the new version also ships is reported as surviving, because its path survives — the update overwrites their edits silently. Warn anyone keeping local modifications inside a library skill.
++    #[test]
++    fn sync_tags_a_head_that_auto_backup_already_pushed() {
++        let env = test_env();
++        let remote = env._tmp.path().join("remote.git");
++        git(
++            env._tmp.path(),
++            &[
++                "init",
++                "--bare",
++                "--initial-branch=main",
++                remote.to_str().unwrap(),
++            ],
++        );
++        crate::core::git_backup::init_repo_unlocked(&env.skills_dir, "Device A").unwrap();
++        crate::core::git_backup::set_remote_unlocked(&env.skills_dir, remote.to_str().unwrap())
++            .unwrap();
++        crate::core::git_backup::push_unlocked(&env.skills_dir).unwrap();
++        run_sync_blocking(&env.store, &env.skills_dir, "backup").unwrap();
 +
-+**Agents' copies (copy mode) are only refreshed while nobody has edited them.** An edited one stays on its old version, the library is updated all the same, and the report names the folder:
++        // What an automatic backup round does: commit and push, no tag.
++        std::fs::write(env.skills_dir.join("auto.md"), "a").unwrap();
++        crate::core::git_backup::commit_all_unlocked(&env.skills_dir, "auto backup").unwrap();
++        crate::core::git_backup::push_unlocked(&env.skills_dir).unwrap();
++        let status = crate::core::git_backup::get_status(&env.skills_dir).unwrap();
++        assert_eq!(status.ahead, 0);
++        assert!(status.current_snapshot_tag.is_none());
 +
-+```jsonc
-+{ "name": "ppt-master", "refreshed": true,
-+  "kept_copies": ["/Users/me/.claude/skills/ppt-master"] }
-+```
++        // "Back up again" now marks that HEAD as a backup point and pushes it.
++        let outcome = run_sync_blocking(&env.store, &env.skills_dir, "backup").unwrap();
++        assert!(!outcome.committed);
++        assert!(outcome.pushed);
++        let tag = outcome.snapshot_tag.expect("HEAD must get a snapshot tag");
++        let status = crate::core::git_backup::get_status(&env.skills_dir).unwrap();
++        assert_eq!(status.current_snapshot_tag.as_deref(), Some(tag.as_str()));
++        let remote_tags = std::process::Command::new("git")
++            .arg("-C")
++            .arg(&remote)
++            .args(["tag", "--list", "sm-v-*"])
++            .output()
++            .unwrap();
++        assert!(String::from_utf8_lossy(&remote_tags.stdout).contains(&tag));
 +
-+`kept_copies` is omitted when empty, and `skills set-source` reports it too. Tell the user that agent still has the old version with their edits. To move it to the new one, they co
++        // Once HEAD carries a tag, a further sync stays a no-op.
++        let quiet = run_sync_blocking(&env.store, &env.skills_dir, "backup").unwrap();
++        assert!(!quiet.pushed);
++        assert!(quiet.snapshot_tag.is_none());
++    }
++
++    #[test]
++    fn sync_retries_a_snapshot_tag_whose_push_failed() {
++        let env = test_env();
++        let remote = env._tmp.path().join("remote.git");
++        git(
++            env._tmp.path(),
++            &[
++                "init",
++                "--bare",
++                "--initial-branch=main",
++                remote.to_str().unwrap(),
++            ],
++        );
++        crate::core::git_backup::init_repo_unlocked(&env.skills_dir, "Device A").unwrap();
++        crate::core::git_backup::set_remote_unlocked(&env.skills_dir, remote.to_str().unwrap())
++            .unwrap();
++        crate::core::git_backup::push_unlocked(&env.skills_dir).unwrap();
++        run_sync_blocking(&env.store, &env.skills_dir, "backup").unwrap();
++
++        // An automatic backup round leaves an untagged HEAD on the remote.
++        std::fs::write(env.skills_dir.join("auto.md"), "a").unwrap();
++        crate::core::git_backup::commit_all_unlocked(&env.skills_dir, "auto backup").unwrap();
++        crate::core::git_backup::push_unlocked(&env.skills_dir).unwrap();
+
 ```
 
-**File**: `src-tauri/src/bin/skills-manager-cli.rs` (modified, +66/-4)
+**File**: `src-tauri/src/core/git_backup.rs` (modified, +5/-0)
 ```diff
-@@ -575,8 +575,9 @@ struct SkillDeploymentReport {
-     changed_pairs: usize,
-     skills: Vec<String>,
-     /// Paths left in place: they no longer match the deployment we recorded —
--    /// someone else's content now lives there (#363) — or a deploy moved the
--    /// skill to the agent's new directory and the old copy or link stays (#718).
-+    /// someone else's content now lives there (#363), or the copy was edited —
-+    /// or a deploy moved the skill to the agent's new directory and the old
-+    /// copy or link stays (#718).
-     #[serde(skip_serializing_if = "Vec::is_empty")]
-     preserved: Vec<String>,
+@@ -802,6 +802,11 @@ pub(crate) fn create_snapshot_tag_unlocked(skills_dir: &Path) -> Result<String>
+     Ok(tag)
  }
-@@ -682,6 +683,10 @@ struct UpdateReport {
+ 
++/// Delete a local snapshot tag, such as one whose push failed.
++pub(crate) fn delete_snapshot_tag_unlocked(skills_dir: &Path, tag: &str) -> Result<()> {
++    run_git_checked(skills_dir, &["tag", "-d", tag])
++}
++
+ /// List snapshot versions, newest first.
+ pub fn list_snapshot_versions(
+     skills_dir: &Path,
+```
+
+---
+
+### Incident Patch 2: `66cec922` (2026-12-24)
+**Commit Message**: fix(update): report edits the new version would overwrite (#256) (#506)
+
+* fix(update): report edits the new version would overwrite (#256)
+
+Compare the library copy with the installed revision and the new version, so
+an update warns about files the user changed that it would write over.
+
+- The installed revision is fetched by commit id before the repo lock, narrowed
+  to the skill's subpath, and prepared like a library copy. When nothing moved
+  upstream the update's own checkout is that revision. No revision, an
+  unfetchable one, or a local source means removals only, as before.
+- `removals::overwritten_paths` reports a file when the new version writes
+  different content over it and it no longer matches the baseline. CRLF-only
+  differences are not edits. A folder the new version replaces with a file is
+  left to `removed_paths`.
+- `PendingRemoval.kind` (`removed` | `overwritten`) is part of the approval
+  token. The dialog and the CLI's `held_back_changes` carry it;
+  `held_back_removals` keeps its format.
+- The installed revision is stored in the synchronized metadata
+  (`source.revision`), so it survives re-indexing after an edit and follows the
+  files across devices. Metad
+
+**File**: `src-tauri/src/bin/skills-manager-cli.rs` (modified, +73/-10)
+```diff
+@@ -233,18 +233,22 @@ enum SkillsCommand {
+     /// what --all passes over. A skill that failed carries `error`, the exit
+     /// code is 1, and the others stay updated.
+     ///
+-    /// An update replaces the skill's library directory. Files there that the
+-    /// new version does not have would be lost, so such an update is held
+-    /// back: `refreshed: false` with `held_back_removals` listing them.
+-    /// Nothing changed and retrying does not help. Show the user the paths;
+-    /// only the desktop app can go ahead. A library file the user edited and
+-    /// the new version also has is overwritten without a word.
++    /// An update replaces the skill's library directory. When that would lose
++    /// files there, it is held back: `refreshed: false`, the paths in
++    /// `held_back_removals`, and in `held_back_changes` the `kind` of each:
++    /// `removed` (the new version does not have it) or `overwritten` (the user
++    /// edited it and the new version also has it). Nothing changed and retrying
++    /// does not help. Show the user the paths; only the desktop app can go
++    /// ahead. Edits are found by fetching the installed version. When that is
++    /// not possible, or the skill came from a local folder, they are
++    /// overwritten without a word.
+     ///
+     /// Agents' copies are refreshed too, except edited ones: `kept_copies`
+     /// lists those, still on the old version. To replace one, let the user
+     /// save their edits first, then `skills undeploy --force` and deploy again.
+     ///
+-    /// `held_back_removals` and `kept_copies` are omitted when empty.
++    /// `held_back_removals`, `held_back_changes` and `kept_copies` are omitted
++    /// when empty.
+     Update {
+         /// Skill ids, names, directory names or library paths. All of them
+         /// are looked up before any is updated
+@@ -915,6 +919,11 @@ struct InstallReport {
+     not_deployed_to: Vec<String>,
+ }
+ 
++/// The legacy `held_back_removals` string for one held-back change.
++fn describe_pending_removal(p: &cmd::PendingRemoval) -> String {
++    format!("library: {}", p.path)
++}
++
+ #[derive(Debug, Serialize)]
+ struct UpdateReport {
+     update_status: String,
+@@ -927,12 +936,16 @@ struct UpdateReport {
+     /// website snapshot) instead of failing on it, as `skills check` does.
+     skipped: bool,
+     /// Present when the update was held back because it would have removed
+-    /// these paths (#256). Nothing changed, and the CLI offers no way to
++    /// these paths, or overwritten the user's edits to them (#256). Nothing changed, and the CLI offers no way to
+     /// accept: approving means seeing the list, which needs a person, so it
+     /// only exists in the app. A bare `refreshed: false` would read as
      /// "already up to date".
      #[serde(skip_serializing_if = "Vec::is_empty", default)]
      held_back_removals: Vec<String>,
-+    /// Present when the library was updated but these agent copies were not:
-+    /// they were edited, and an update never overwrites that.
++    /// Structured companion to `held_back_removals`: the same paths, each with
++    /// whether it would be removed or overwritten.
 +    #[serde(skip_serializing_if = "Vec::is_empty", default)]
-+    kept_copies: Vec<String>,
- }
- 
- #[derive(Debug, Serialize)]
-@@ -700,6 +705,9 @@ struct RemoveReport {
-     deleted: usize,
-     failed: Vec<String>,
-     dry_run: bool,
-+    /// Agent copies left in place because they were edited.
-+    #[serde(skip_serializing_if = "Vec::is_empty")]
-+    kept_copies: Vec<String>,
- }
- 
- #[derive(Debug, Serialize)]
-@@ -1568,6 +1576,23 @@ fn verify_deployment_state(
-                             ));
-                         } else {
-                             succeeded.insert((skill_id.clone(), agent_key.clone()));
-+                            // A deploy leaves an edited copy as it is, which
-+                            // may be an old version: say so.
-+                            let rows: Vec<_> = current_targets
-+                                .iter()
-+                                .filter(|row| row.target_path == target.target_path)
-+                                .collect();
-+                            if !preserved.contains(&target.target_path)
-+                                && sync_engine::is_edited_copy(
-+                                    Path::new(&target.target_path),
-+                                    &target.mode,
-+                                    scenario_service::library_source(store, skill_id).as_deref(),
-+                                    &scenario_service::recorded_hashes(&rows),
-+                                )
-+                                .unwrap_or(true)
-+                            {
-+                                preserved.push(target.target_path.clone());
-+                            }
-                         }
-                         // A deployment moved to the agent's new directory
-                         // leaves the old one on disk: it may hold edits, and
-@@ -1637,6 +1662,7 @@ fn verify_deployment_state(
-                                     path,
-                                     &previous.mode,
-                                     source.as_deref(),
-+                                    &scenario_service::recorded_hashes(&[previous]),
-                                 )
-                             };
-                             let preserved_deliberately = !ours.unwrap_or(true);
-@@ -2213,6 +2239,7 @@ fn run_update(
++    held_back_changes: Vec<cmd::PendingRemoval>,
+     /// Present when the library was updated but these agent copies were not:
+     /// they were edited, and an update never overwrites that.
+     #[serde(skip_serializing_if = "Vec::is_empty", default)]
+@@ -2581,6 +2594,7 @@ fn run_update(
                  error: None,
                  skipped: true,
                  held_back_removals: Vec::new(),
-+                kept_copies: Vec::new(),
++                held_back_changes: Vec::new(),
+                 kept_copies: Vec::new(),
              });
              continue;
-         }
-@@ -2230,8 +2257,9 @@ fn run_update(
+@@ -2599,8 +2613,9 @@ fn run_update(
                          held_back_removals: r
                              .pending_removals
                              .iter()
--                            .map(|p| format!("{}: {}", p.location, p.path))
-+                            .map(|p| format!("library: {}", p.path))
+-                            .map(|p| format!("library: {}", p.path))
++                            .map(describe_pending_removal)
                              .collect(),
-+                        kept_copies: r.kept_copies,
++                        held_back_changes: r.pending_removals,
+                         kept_copies: r.kept_copies,
                      },
                      Err(e) => UpdateReport {
-                         update_status: "error".to_string(),
-@@ -2242,6 +2270,7 @@ fn run_update(
+@@ -2612,6 +2627,7 @@ fn run_update(
                          error: Some(e.message.clone()),
                          skipped: false,
                          held_back_removals: Vec::new(),
-+                        kept_copies: Vec::new(),
++                        held_back_changes: Vec::new(),
+                         kept_copies: Vec::new(),
                      },
                  }
-             }
-@@ -2257,8 +2286,9 @@ fn run_update(
+@@ -2628,8 +2644,9 @@ fn run_update(
                      held_back_removals: r
                          .pending_removals
                          .iter()
--                        .map(|p| format!("{}: {}", p.location, p.path))
-+                        .map(|p| format!("library: {}", p.path))
+-                        .map(|p| format!("library: {}", p.path))
++                        .map(describe_pending_removal)
                          .collect(),
-+                    kept_copies: r.kept_copies,
++                    held_back_changes: r.pending_removals,
+                     kept_copies: r.kept_copies,
                  },
                  Err(e) => UpdateReport {
-                     update_status: "error".to_string(),
-@@ -2269,6 +2299,7 @@ fn run_update(
-                     error: Some(e.message.clone()),
-                     skipped: false,
-                     held_back_removals: Vec::new(),
-+                  
+@@ -2641,6 +2658,7 @@ fn run
 ```
 
-**File**: `src-tauri/src/commands/agent_workspace.rs` (modified, +11/-13)
+**File**: `src-tauri/src/commands/skills.rs` (modified, +403/-16)
 ```diff
-@@ -518,21 +518,13 @@ pub fn backfill_stranded_agent_targets(store: &SkillStore) -> usize {
-             // we now run concurrently with the user (post-#248 the backfill is
-             // off the setup path). Re-hash both sides of THIS skill immediately
-             // before writing so an edit made since the scan is never clobbered
--            // by the central copy. One dir each — cheap. Explicit existence
--            // checks because hash_directory treats a missing dir like an empty
--            // one instead of failing.
-+            // by the central copy. One dir each — cheap. Not by hash, which does
-+            // not see an edited `.gitignore`. Fail closed: if either side can't
-+            // be read, don't write.
-             let local_path = Path::new(&skill.path);
-             let center_path = Path::new(&matched.central_path);
-             let fresh_match = local_path.exists()
--                && center_path.exists()
--                && match (
--                    content_hash::hash_directory(local_path),
--                    content_hash::hash_directory(center_path),
--                ) {
--                    (Ok(local), Ok(center)) => local == center,
--                    // Fail closed: if either side can't be read, don't write.
--                    _ => false,
--                };
-+                && sync_engine::copy_is_unedited(local_path, center_path, &[]).unwrap_or(false);
-             if !fresh_match {
-                 log::info!(
-                     "backfill: skipping stranded skill '{}' on agent '{}': content changed since scan",
-@@ -543,7 +535,7 @@ pub fn backfill_stranded_agent_targets(store: &SkillStore) -> usize {
-             }
- 
-             // AdoptExisting: this repairs a target row that was never written,
--            // so no record vouches for the directory. The hash equality check
-+            // so no record vouches for the directory. The comparison
-             // above is what makes overwriting it safe.
-             match scenario_service::sync_single_skill_to_tool(
-                 store,
-@@ -1273,6 +1265,12 @@ mod tests {
-         // Stranded precondition: no targets at all.
-         assert!(store.get_all_targets().unwrap().is_empty());
- 
-+        // Equal by hash, which does not see `.gitignore`: not ours to replace.
-+        std::fs::write(skill_dir.join(".gitignore"), "mine\n").unwrap();
-+        assert_eq!(backfill_stranded_agent_targets(&store), 0);
-+        std::fs::remove_file(skill_dir.join(".gitignore")).unwrap();
-+        store.set_setting(super::BACKFILL_SIG_KEY, "").unwrap();
-+
-         let repaired = backfill_stranded_agent_targets(&store);
-         assert_eq!(repaired, 1);
- 
-```
-
-**File**: `src-tauri/src/commands/projects.rs` (modified, +52/-11)
-```diff
-@@ -1470,6 +1470,7 @@ pub fn delete_project_skill_internal(
-     };
- 
-     ensure_dir_within_root(&target, &target_root)?;
-+    refuse_library_dir(&target)?;
-     // Check the directory that is about to go, not one found by name: the
-     // enabled and disabled slots can hold different things.
-     if !force {
-@@ -1497,12 +1498,29 @@ pub fn remove_planned_project_copy(
-         .find(|root| path.starts_with(root))
-         .ok_or_else(|| AppError::invalid_input("Invalid skill directory path"))?;
-     ensure_dir_within_root(&path, &root)?;
-+    refuse_library_dir(&path)?;
-     if !force {
-         ensure_removable(store, &record, &path)?;
-     }
-     remove_workspace_skill_target(&path)
+@@ -63,10 +63,31 @@ pub struct ReimportSkillResult {
+     pub kept_copies: Vec<String>,
  }
  
-+/// A project's skills folder can be a link to the library. What it lists is
-+/// then the library's own folders, which no removal from a project may delete,
-+/// `force` or not.
-+fn refuse_library_dir(target: &Path) -> Result<(), AppError> {
-+    if !sync_engine::is_library_dir(target, "copy", None).map_err(AppError::io)? {
-+        return Ok(());
-+    }
-+    Err(AppError::target_conflict(
-+        "Refusing to remove a skill from the library: this project's skills folder is a link to it",
-+        vec![TargetConflictDetail {
-+            path: target.to_string_lossy().to_string(),
-+            reason: "is the library's own folder".to_string(),
-+        }],
-+    ))
-+}
-+
- /// Refuse unless what sits at `target` is a scanned project skill whose
- /// removal cannot lose content the library lacks.
- fn ensure_removable(store: &SkillStore, record: &ProjectRecord, target: &Path) -> Result<(), AppError> {
-@@ -1913,25 +1931,25 @@ fn removal_is_safe(
-             }
-         });
-     }
--    // A real copy needs equal hashes *and* nothing the library copy lacks:
--    // the hash skips `.gitignore`, `.git` and links, so equal hashes alone
--    // would let those go with it (#593). An unreadable entry is not proof of
--    // absence, so an error here is unsafe too.
-+    // Equal hashes are not enough for a real copy: the hash skips `.gitignore`,
-+    // `.git` and links, which would go with it (#593). A copy that cannot be
-+    // read is unsafe too.
-     sync_status == "in_sync"
-         && matched.is_some_and(|managed| {
--            crate::core::removals::removed_paths(
-+            sync_engine::copy_is_unedited(
-                 Path::new(&variant.path),
-                 Path::new(&managed.central_path),
-+                &[],
-             )
--            .is_ok_and(|extra| extra.is_empty())
-+            .unwrap_or(false)
-         })
- }
- 
- /// Why a copy is not safe to remove. An in-sync copy can only be unsafe
--/// because it holds entries the hash does not see.
-+/// because of something the hash does not see.
- fn unsafe_removal_reason(sync_status: &str) -> String {
-     if sync_status == "in_sync" {
--        "has content not in the library (files the library copy lacks, such as .gitignore, .git or links)".to_string()
-+        "has content not in the library (it differs in something like .gitignore, .git, links or execute bits)".to_string()
-     } else {
-         format!("has content not in the library (sync status: {sync_status})")
-     }
-@@ -1984,6 +2002,8 @@ pub fn plan_project_undeploy(
-         if !skill_ids.contains(&matched.id) {
-             continue;
-         }
-+        // Here, so that a dry run says it and nothing else is removed first.
-+        refuse_library_dir(Path::new(&variant.path))?;
-         let sync_status = classify_sync_status(variant, Some(matched));
-         plan.push(ProjectRemovalTarget {
-             skill_id: matched.id.clone(),
-@@ -3173,6 +3193,24 @@ mod project_plan_tests {
-         assert!(fx.repo.join(".claude/skills/mine/SKILL.md").is_file());
-     }
- 
-+    /// With the project's skills folder linked to the library, removing a skill
-+    /// from the project deleted it from the library.
-+    #[cfg(unix)]
-+    #[test]
-+    fn delete_never_reaches_the_library_through_a_linked_skills_folder() {
-+        let fx = fixture(&["claude_code"]);
-+        let demo = library_skill(&fx, "s-demo", "demo", "# Demo");
-+        fs::remove_dir(fx.repo.join(".claude/skills")).unwrap();
-+        std::os::unix::fs::symlink(central_repo::skills_dir(), fx.repo.join(".claude/skills")).unwrap();
-+
-+        let err = delete_project_skill_internal(&fx.store, fx.project_id.clone(), "demo".into(), "claude_code".into(), true).unwrap_err();
-+
-+        assert_eq!(conflict_paths(&err).len(), 1);
-+        assert!(Path::new(&demo.central_path).join("SKILL.md").is_file());
-+        let plan = plan_project_undeploy(&fx.store, &fx.project_id, &ids(&[&demo]), &[]);
-+        assert_eq!(conflict_paths(&plan.unwrap_err()).len(), 1, "a dry run says so too");
-+    }
-+
-     /// A directory the scanner does not recognize as a skill (no SKILL.md)
-     /// cannot be judged, so without force it is not deleted either.
-     #[test]
-@@ -3266,16 +3304,19 @@ mod project_plan_tests {
-     }
- 
-     /// Equal hashes do not prove a copy holds nothing o
-```
-
-**File**: `src-tauri/src/commands/skills.rs` (modified, +459/-233)
-```diff
-@@ -40,6 +40,9 @@ pub struct UpdateSkillResult {
-     /// remote moves on, or the skill writes another file while the dialog is
-     /// open, the approval no longer matches and the user is asked again.
-     pub removal_approval: Option<String>,
-+    /// Agents' copies left on the old version because they were edited, as
-+    /// paths. The library itself was updated.
-+    pub kept_copies: Vec<String>,
- }
- 
- /// Stands in for a revision when binding a re-import's approval: there is no
-@@ -54,25 +57,22 @@ pub struct ReimportSkillResult {
-     pub pending_removals: Vec<PendingRemoval>,
-     /// Approves exactly `pending_removals` — see [`UpdateSkillResult`].
-     pub removal_approval: Option<String>,
-+    /// Agents' copies left on the old version because they were edited, as
-+    /// paths. The library itself was updated.
-+    pub kept_copies: Vec<String>,
- }
- 
--/// Where a path about to be removed lives.
-+/// A path in the library directory about to be removed.
+-/// A path in the library directory about to be removed.
++/// A path in the library directory the replacement would take away.
  #[derive(Debug, Clone, Serialize)]
  pub struct PendingRemoval {
--    /// [`LIBRARY_LOCATION`], or the key of the agent whose deployed copy holds
--    /// it. The user needs to know which directory to go and rescue.
--    pub location: String,
      pub path: String,
++    pub kind: PendingRemovalKind,
++}
++
++/// How a replacement takes a path away.
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
++#[serde(rename_all = "snake_case")]
++pub enum PendingRemovalKind {
++    /// The new version does not have it. See [`crate::core::removals::removed_paths`].
++    Removed,
++    /// The user changed it and the new version writes over it. See
++    /// [`crate::core::removals::overwritten_paths`].
++    Overwritten,
++}
++
++impl PendingRemovalKind {
++    fn as_str(self) -> &'static str {
++        match self {
++            Self::Removed => "removed",
++            Self::Overwritten => "overwritten",
++        }
++    }
  }
  
--/// `PendingRemoval::location` for the central library, as opposed to an agent's
--/// deployed copy.
--pub const LIBRARY_LOCATION: &str = "library";
--
  enum UpdateOutcome {
-     SourceGone,
-     Applied {
-         content_changed: bool,
-+        kept_copies: Vec<String>,
-     },
-     /// Declined, having changed nothing.
-     Held {
-@@ -81,68 +81,92 @@ enum UpdateOutcome {
-     },
- }
- 
--/// Everything a replacement would take away — from the library and from every
--/// copy-mode deployment of this skill.
--///
--/// `staged` is the tree about to be installed, or `None` when the library keeps
--/// what it already has. Even then the deployments are torn down and rebuilt from
--/// it, which loses files just as effectively, so they are always checked.
-+/// Everything replacing the library directory with `staged` would take away.
-+/// Agents' copies are not asked about: an edited one is never rewritten
-+/// (`resync_copy_targets`).
- ///
+@@ -89,16 +110,38 @@ enum UpdateOutcome {
  /// Compared against the *staged* tree rather than the source it came from: the
  /// installer drops `.git` and every symlink, so anything else would report a
  /// path as surviving that the swap goes on to remove.
++///
++/// `baseline` is the installed revision's files, prepared as the installer
++/// prepares a library copy (see [`InstalledBaseline`]). With it, files the user
++/// changed that the new version writes over are reported too; without one —
++/// a local source has no upstream revision, and a revision may not be
++/// fetchable — only removals are.
  pub(crate) fn pending_removals_for(
--    store: &SkillStore,
      skill: &SkillRecord,
--    staged: Option<&Path>,
-+    staged: &Path,
+     staged: &Path,
++    baseline: Option<&Path>,
  ) -> Result<Vec<PendingRemoval>, AppError> {
--    let library = Path::new(&skill.central_path);
--    let mut pending = Vec::new();
--
--    if let Some(staged) = staged {
--        for path in crate::core::removals::removed_paths(library, staged).map_err(AppError::io)? {
--            pending.push(PendingRemoval {
--                location: LIBRARY_LOCATION.to_string(),
--                path,
--            });
--        }
--    }
-+    let paths = crate::core::removals::removed_paths(Path::new(&skill.central_path), staged)
-+        .map_err(AppError::io)?;
-+    Ok(paths
-+        .into_iter()
-+        .map(|path| PendingRemoval { path })
-+        .collect())
-+}
- 
--    let effective_new = staged.unwrap_or(library);
-+/// The agents whose copy of `skill` nobody has edited, so an update may rewrite
-+/// it. Ask before the library changes: a copy is compared with the version it
-+/// was made from.
-+pub(crate) fn unedited_copies(
-+    store: &SkillStore,
-+    skill: &SkillRecord,
-+) -> Result<HashSet<String>, AppError> {
-     let targets = store
-         .get_targets_for_skill(&skill.id)
-         .map_err(AppError::db)?;
--    // The copies the update will refresh (`resync_copy_targets`): a dormant
--    // agent's copy is left as it is, so its files are not at stake.
--    let live = scenario_service::live_records(store, &targets);
--    for target in targets {
--        if target.mode != "copy" || !live.contains(&(target.skill_id.clone(), target.tool.clone()))
--        {
--            continue;
--        }
--        for path in
--            crate::core::removals::removed_paths(Path::new(&target.target_path), effective_new)
--                .map_err(AppError::io)?
--        {
--            pending.push(PendingRemoval {
--                location: target.tool.clone(),
--                path,
--            });
--        }
--    }
--    Ok(pending)
-+    // Agents sharing a folder have a row each, and an old row may lack the hash.
-+    let mut memo = Default::default();
-+    let keys: Vec<_> = targets
-+        .iter()
-+        .map(|target| scenario_service::ownership_key(Path::new(&target.target_path), &mut memo))
+-    let paths = crate::core::removals::removed_paths(Path::new(&skill.central_path), staged)
+-        .map_err(AppError::io)?;
+-    Ok(paths
++    let library = Path::new(&skill.central_path);
++    let mut pending: Vec<PendingRemoval> = crate::core::removals::removed_paths(library, staged)
++        .map_err(AppError::io)?
+         .into_iter()
+-        .map(|path| PendingRemoval { path })
+-        .collect())
++        .map(|path| PendingRemoval {
++            path,
++            kind: PendingRemovalKind::Removed,
++        })
 +        .collect();
-+    Ok(targets
-+        .iter()
-+        .zip(&keys)
-+        .filter(|(target, key)| {
-+            let rows: Vec<_> = targets
-+                .iter()
-+                .zip(&keys)
-+                .filter(|(_, other)| other == key)
-+                .map(|(row, _)| row)
-+                .collect();
-+            t
-```
-
-**File**: `src-tauri/src/commands/sync.rs` (modified, +12/-5)
-```diff
-@@ -102,6 +102,7 @@ pub(crate) fn unsync_skill_from_tool_internal(
-                     &target_path,
-                     &target.mode,
-                     source.as_deref(),
-+                    &scenario_service::recorded_hashes(&[target]),
-                 )
-             };
-             match outcome {
-@@ -1017,6 +1018,8 @@ mod tests {
-         fs::write(target.join("unique.txt"), "edited").unwrap();
-         disable_agent(&store, "agent_a");
-         let mut skill = store.get_skill_by_id("s1").unwrap().unwrap();
-+        // As if nobody had edited it: being dormant alone has to protect it.
-+        let unedited = std::collections::HashSet::from(["agent_a".to_string()]);
-         skill.content_hash = Some("updated".to_string());
-         store
-             .update_skill_after_reinstall(
-@@ -1035,7 +1038,7 @@ mod tests {
-             )
-             .unwrap();
++    if let Some(baseline) = baseline {
++        pending.extend(
++            crate::core::removals::overwritten_paths(library, baseline, staged)
++                .map_err(AppError::io)?
++                .into_iter()
++                .map(|path| PendingRemoval {
++                    path,
++                    kind: PendingRemovalKind::Overwritten,
++                }),
++        );
++    }
++    Ok(pending)
+ }
  
--        crate::commands::skills::resync_copy_targets(&store, "s1").unwrap();
-+        crate::commands::skills::resync_copy_targets(&store, "s1", &unedited).unwrap();
+ /// The agents whose copy of `skill` nobody has edited, so an update may rewrite
+@@ -161,15 +204,135 @@ fn copies_on_disk(targets: &[SkillTargetRecord]) -> Vec<String> {
+     paths.into_iter().cloned().collect()
+ }
  
-         assert_eq!(
-             fs::read_to_string(target.join("unique.txt")).unwrap(),
-@@ -1108,6 +1111,8 @@ mod tests {
-         fs::create_dir_all(&moved).unwrap();
-         configure_custom_tools(&store, &[("agent_a", &moved)]);
-         let mut skill = store.get_skill_by_id("s1").unwrap().unwrap();
-+        // As if nobody had edited it: being dormant alone has to protect it.
-+        let unedited = std::collections::HashSet::from(["agent_a".to_string()]);
-         skill.content_hash = Some("updated".to_string());
-         store
-             .update_skill_after_reinstall(
-@@ -1126,7 +1131,7 @@ mod tests {
-             )
-             .unwrap();
- 
--        crate::commands::skills::resync_copy_targets(&store, "s1").unwrap();
-+        crate::commands::skills::resync_copy_targets(&store, "s1", &unedited).unwrap();
- 
-         assert_eq!(
-             fs::read_to_string(target.join("unique.txt")).unwrap(),
-@@ -1696,13 +1701,15 @@ mod tests {
-         for b_first in [false, true] {
-             let (_tmp, store, target) = shared_dir_with_one_skill();
-             let mut skill = store.get_skill_by_id("s1").unwrap().unwrap();
--            skill.content_hash = Some("h1".to_string());
-+            let library = PathBuf::from(&skill.central_path);
-+            let hash = || crate::core::content_hash::hash_directory(&library).ok();
-+            skill.content_hash = hash();
-             store.upsert_skill(&skill).unwrap();
-             add_active_preset(&store, &["s1"]);
-             sync_skill_to_tool_internal(&store, "s1", "agent_a").unwrap();
-             // The library moves on; A's copy is now stale but unedited.
--            fs::write(PathBuf::from(&skill.central_path).join("unique.txt"), "v2").unwrap();
--            skill.content_hash = Some("h2".to_string());
-+            fs::write(library.join("unique.txt"), "v2").unwrap();
-+            skill.content_hash = hash();
-             store.upsert_skill(&skill).unwrap();
- 
-             let run = || {
-```
-
-**File**: `src-tauri/src/commands/tools.rs` (modified, +23/-2)
-```diff
-@@ -957,6 +957,7 @@ mod tests {
-     fn edited_copy() -> MovedTool {
-         let deployed = deploy_before_the_move("copy");
-         set_library_hash(&deployed);
-+        fs::remove_file(deployed.old_copy.join("notes.md")).unwrap();
-         deploy_active_preset(&deployed.store);
-         fs::write(
-             deployed.old_copy.join("SKILL.md"),
-@@ -1008,7 +1009,9 @@ mod tests {
-             )
-         }),
-         ("copies after an update", |store| {
--            crate::commands::skills::resync_copy_targets(store, "a")
-+            let skill = store.get_skill_by_id("a").unwrap().unwrap();
-+            let unedited = crate::commands::skills::unedited_copies(store, &skill)?;
-+            crate::commands::skills::resync_copy_targets(store, "a", &unedited).map(drop)
-         }),
-     ];
- 
-@@ -1277,11 +1280,29 @@ mod tests {
-         }
-     }
- 
-+    /// A library change reaches a copy nobody edited, and never one somebody
-+    /// did.
-     #[test]
--    fn a_resync_still_delivers_a_library_change() {
-+    fn a_resync_delivers_a_library_change_to_an_unedited_copy_only() {
-         for (name, resync) in RESYNCS {
-+            let edited = edited_copy();
-+            let skill = edited.store.get_skill_by_id("a").unwrap().unwrap();
-+            fs::write(Path::new(&skill.central_path).join("unique.txt"), "library v2").unwrap();
-+            set_library_hash(&edited);
-+            let _ = resync(&edited.store);
-+            assert!(copy_still_edited(&edited), "{name} overwrote the edited copy");
-+            assert_eq!(
-+                fs::read_to_string(edited.old_copy.join("unique.txt")).unwrap(),
-+                "library",
-+                "{name} wrote into the edited copy"
-+            );
-+            drop(edited);
++/// The installed revision of a git-sourced skill, as a fixed reference for
++/// telling the user's edits from upstream's changes (#256).
++///
++/// It cannot be the library itself, nor its recorded `content_hash`: both follow
++/// whatever is on disk, and the hash is rewritten from disk on every re-index.
++/// The upstream files at `source_revision` do not drift.
++///
++/// Prepared by the installer, so it has exactly the shape a library copy of
++/// that revision had. Both directories are removed on drop.
++struct InstalledBaseline {
++    checkout: Option<PathBuf>,
++    prepared: PathBuf,
++}
 +
-             let deployed = edited_copy();
-             let skill = deployed.store.get_skill_by_id("a").unwrap().unwrap();
-+            // Undo the edit: this copy has its recorded hash again.
-+            let library = Path::new(&skill.central_path);
-+            fs::copy(library.join("SKILL.md"), deployed.old_copy.join("SKILL.md")).unwrap();
-             fs::write(
-                 Path::new(&skill.central_path).join("unique.txt"),
-                 "library v2",
++impl InstalledBaseline {
++    fn path(&self) -> &Path {
++        &self.prepared
++    }
++}
++
++impl Drop for InstalledBaseline {
++    fn drop(&mut self) {
++        let _ = remove_path_if_exists(&self.prepared);
++        if let Some(checkout) = &self.checkout {
++            git_fetcher::cleanup_temp(checkout);
++        }
++    }
++}
++
++/// Build the [`InstalledBaseline`] for an update, or `None` when there is none
++/// to be had: the skill predates recorded revisions, or the revision cannot be
++/// fetched (rewritten history, a server that will not serve a commit by id).
++/// The update then checks for removals alone, as it did before baselines
++/// existed — it is never blocked on one.
++///
++/// `checkout` and `checkout_skill_dir` are the update's own checkout at
++/// `remote_revision`. When nothing has moved upstream they already are the
++/// installed revision, and no fetch is needed.
++///
++/// Errs only on cancellation, which belongs to the whole update.
++fn installed_baseline(
++    skill: &SkillRecord,
++    git_source: &GitSkillSource,
++    checkout_skill_dir: &Path,
++    remote_revision: &str,
++    proxy_url: Option<&str>,
++    cancel: Option<&Arc<AtomicBool>>,
++) -> Result<Option<InstalledBaseline>, AppError> {
++    let Some(installed_revision) = skill.source_revision.as_deref() else {
++        return Ok(None);
++    };
++
++    let fetched = if installed_revision == remote_revision {
++        None
++    } else {
++        match git_fetcher
+```
+
+**File**: `src-tauri/src/core/auto_backup.rs` (modified, +1/-0)
+```diff
+@@ -627,6 +627,7 @@ mod tests {
+                     ref_: None,
+                     subpath: None,
+                     branch: None,
++                    revision: None,
+                 },
+             };
+             std::fs::write(
 ```
 
 **File**: `src-tauri/src/core/content_hash.rs` (modified, +6/-0)
 ```diff
-@@ -296,6 +296,12 @@ pub fn hash_directory(dir: &Path) -> Result<String> {
-     Ok(hash_entries(&list_content_files(dir)))
+@@ -352,6 +352,12 @@ pub(crate) fn fold_crlf(content: &[u8]) -> Cow<'_, [u8]> {
+     Cow::Owned(folded)
  }
  
-+/// [`hash_directory`], except that a file or directory that cannot be read is
-+/// an error instead of hashing as if it were empty or absent.
-+pub fn hash_directory_strict(dir: &Path) -> Result<String> {
-+    hash_entries_reading(&list_content_files_strict(dir)?, true)
++/// Whether two files hold the same content once CRLF is folded to LF in text —
++/// the per-file comparison [`hash_entries_eol_insensitive`] makes over a tree.
++pub fn same_content_eol_insensitive(a: &[u8], b: &[u8]) -> bool {
++    a == b || fold_crlf(a) == fold_crlf(b)
 +}
 +
- /// True when `content` is text this may safely fold: valid UTF-8 with no NUL.
+ /// Hash the same content scope as [`hash_entries`], with CRLF folded to LF in
+ /// text files.
  ///
- /// Both halves are needed, and both are deliberately stricter than git's
 ```
 
----
-
-### Incident Patch 2: `c907d45c` (2026-12-08)
-**Commit Message**: fix(ui): run the startup skill update round once per launch
-
-The startup check-and-update effect depended on `loading`, which
-refreshAppData flips on every app-files-changed event. Its guard only
-blocked overlap, so with a busy file watcher the whole round
-(check_all_skill_updates, then batch_update_skills when auto-apply is on)
-re-ran back to back for hours: about every 34 s overnight, each round
-re-cloning a repo for a skill whose upstream path is gone and raising
-held-back / failed toasts. sonner pauses toast timers while the page is
-hidden, so those toasts piled up, and every round re-wrote
-auto_update_last_run_at, which kept the hourly Rust scheduler from ever
-coming due. The WebContent process reached 4 GB and WebKit killed it,
-leaving a white window.
-
-Mark the round done inside the timer, as the app update check beside it
-already does, and give the three auto-update toasts fixed ids so a repeat
-replaces rather than stacks.
-
-**File**: `REVIEW.md` (modified, +1/-0)
+**File**: `src-tauri/src/core/git_fetcher.rs` (modified, +280/-2)
 ```diff
-@@ -129,3 +129,4 @@ caught it.
- | #413: `cli_bridge` spawned without `CREATE_NO_WINDOW` | Checking every new Windows spawn for the flag |
- | #433: adapter judged mergeable, Windows path wrong | Checking path resolution on all three platforms |
- | #482: `/`-joined path failed on Windows | Approving Windows CI before merge |
-+| Startup skill update round keyed on `loading`, re-ran on every file-change refresh until WebKit killed the page (found 2026-12-09) | Asking whether a "once" effect keyed on a state that every refresh flips can re-run; the app update check beside it already had the guard |
-```
-
-**File**: `src/context/AppContext.test.tsx` (added, +76/-0)
-```diff
-@@ -0,0 +1,76 @@
-+// @vitest-environment jsdom
-+import { act } from "react";
-+import { afterEach, beforeEach, expect, it, vi } from "vitest";
-+import { mount, cleanup } from "../test-utils/mount";
-+import type { ManagedSkill } from "../lib/tauri";
-+import { AppProvider } from "./AppContext";
-+
-+const mocks = vi.hoisted(() => ({
-+  invoke: vi.fn(),
-+  listeners: new Map<string, () => void>(),
-+}));
-+vi.mock("@tauri-apps/api/core", () => ({ invoke: mocks.invoke }));
-+vi.mock("@tauri-apps/api/event", () => ({
-+  listen: async (event: string, handler: () => void) => {
-+    mocks.listeners.set(event, handler);
-+    return () => {};
-+  },
-+}));
-+vi.mock("../i18n", () => ({ default: { t: (key: string) => key } }));
-+
-+const gitSkill = {
-+  id: "alpha", name: "alpha", source_type: "git", update_status: "update_available",
-+  targets: [], preset_ids: [], tags: [],
-+} as unknown as ManagedSkill;
-+
-+beforeEach(() => {
-+  vi.useFakeTimers();
-+  mocks.listeners.clear();
-+  mocks.invoke.mockImplementation(async (cmd: string) => {
-+    if (cmd === "get_managed_skills") return [gitSkill];
-+    if (cmd === "check_app_update") return { has_update: false };
-+    if (cmd === "batch_update_skills") return { refreshed: 0, held_back: ["alpha"], failed: [] };
-+    if (cmd === "get_settings" || cmd === "get_active_preset") return null;
-+    // Slow like the real one (~200 ms), so `loading` actually renders as true
-+    // between refreshes instead of being batched away.
-+    if (cmd === "get_projects") await new Promise((resolve) => setTimeout(resolve, 200));
-+    return [];
-+  });
-+});
-+afterEach(() => {
-+  cleanup();
-+  vi.useRealTimers();
-+});
-+
-+const calls = (cmd: string) => mocks.invoke.mock.calls.filter(([c]) => c === cmd).length;
-+
-+async function advance(ms: number) {
-+  await act(async () => {
-+    await vi.advanceTimersByTimeAsync(ms);
-+  });
-+}
-+
-+// Every file-change event re-runs refreshAppData, which flips `loading`. The
-+// startup check must not come back with it: in-flight-only guarding re-ran the
-+// whole check-and-update round back to back for as long as files kept moving.
-+it("runs the startup skill update round once, not again after each file change", async () => {
-+  mount(
-+    <AppProvider>
-+      <div />
-+    </AppProvider>
-+  );
-+  await advance(300); // initial refresh settles, `loading` goes false
-+  await advance(3500);
-+  expect(calls("check_all_skill_updates")).toBe(1);
-+  expect(calls("batch_update_skills")).toBe(0); // auto_update_apply is off here
-+
-+  // The first round has finished; now let the watcher fire a few times.
-+  for (let i = 0; i < 3; i++) {
-+    act(() => mocks.listeners.get("app-files-changed")?.());
-+    await advance(600); // the listener's debounce: refresh starts, `loading` true
-+    await advance(300); // refresh done, `loading` false
-+    await advance(3500);
-+  }
-+  expect(calls("get_projects")).toBeGreaterThan(3); // the refreshes did happen
-+  expect(calls("check_all_skill_updates")).toBe(1);
-+});
-```
-
-**File**: `src/context/AppContext.tsx` (modified, +19/-9)
-```diff
-@@ -46,6 +46,9 @@ const AppContext = createContext<AppState | null>(null);
- export function AppProvider({ children }: { children: ReactNode }) {
-   const SKILL_UPDATE_TOAST_ID = "skill-update-available";
-   const APP_UPDATE_TOAST_ID = "app-update-available";
-+  const AUTO_UPDATED_TOAST_ID = "skill-auto-updated";
-+  const AUTO_UPDATE_HELD_BACK_TOAST_ID = "skill-auto-update-held-back";
-+  const AUTO_UPDATE_FAILED_TOAST_ID = "skill-auto-update-failed";
-   const [presets, setPresets] = useState<Preset[]>([]);
-   const [activePreset, setActivePreset] = useState<Preset | null>(null);
-   const [viewedPresetId, setViewedPresetIdState] = useState<string | null>(() => {
-@@ -63,7 +66,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
-   const [helpOpen, setHelpOpen] = useState(false);
-   const [detailSkillId, setDetailSkillId] = useState<string | null>(null);
-   const [appUpdate, setAppUpdate] = useState<AppUpdateInfo | null>(null);
--  const autoCheckInFlightRef = useRef(false);
-+  const skillUpdateCheckedRef = useRef(false);
-   const appUpdateCheckedRef = useRef(false);
-   const lastUpdateNotificationRef = useRef<string | null>(null);
-   const lastActivePresetIdRef = useRef<string | null>(null);
-@@ -343,16 +346,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
- 
-   // Check skill updates on startup (non-blocking, silent). When the user has
-   // opted in via the Settings toggle, also apply any available updates.
-+  //
-+  // Once per process, like the app update check above, and for the same
-+  // reason: `refreshAppData` flips `loading` on every file-change event. The
-+  // old in-flight guard only blocked overlap, so a busy watcher re-ran the
-+  // whole check-and-update round back to back for hours, and its toasts piled
-+  // up while the window was hidden (sonner pauses their timers then).
-   useEffect(() => {
--    if (loading || managedSkills.length === 0) return;
-+    if (loading || managedSkills.length === 0 || skillUpdateCheckedRef.current) return;
-     const hasGitSkills = managedSkills.some(
-       (s) => s.source_type === "git" || s.source_type === "skillssh"
-     );
--    if (!hasGitSkills || autoCheckInFlightRef.current) return;
-+    if (!hasGitSkills) return;
- 
-     // Delay to avoid slowing down initial render
-     const timer = setTimeout(() => {
--      autoCheckInFlightRef.current = true;
-+      skillUpdateCheckedRef.current = true;
-       (async () => {
-         try {
-           await api.checkAllSkillUpdates(false);
-@@ -374,7 +383,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
-               skills = await api.getManagedSkills();
-               if (result.refreshed > 0) {
-                 toast.success(
--                  i18n.t("mySkills.autoUpdated", { count: result.refreshed })
-+                  i18n.t("mySkills.autoUpdated", { count: result.refreshed }),
-+                  { id: AUTO_UPDATED_TOAST_ID }
-                 );
-               }
-               // Held back rather than applied: updating would have removed
-@@ -384,15 +394,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
-                   i18n.t("mySkills.batchHeldBack", {
-                     count: result.held_back.length,
-                     names: result.held_back.slice(0, 3).join("、"),
--                  })
-+                  }),
-+                  { id: AUTO_UPDATE_HELD_BACK_TOAST_ID }
-                 );
-               }
-               if (result.failed.length > 0) {
-                 console.warn("Auto-update failures:", result.failed);
-                 toast.error(
-                   i18n.t("mySkills.autoUpdateFailed", {
-                     count: result.failed.length,
--                  })
-+                  }),
-+                  { id: AUTO_UPDATE_FAILED_TOAST_ID }
-                 );
-               }
-             }
-@@ -406,8 +418,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
-           // Startup round is non-blocking and does not toast on failure, but
-           // log so a broken check/update is still diagnosable.
-           console.error("Startup skill update round failed:", err);
--        } finally {
--          autoCheckInFlightRef.current = false;
-         }
-       })();
-     }, 3000);
-```
-
----
-
-### Incident Patch 3: `661bc337` (2026-12-15)
-**Commit Message**: fix(cli): deploy counts and verifies targets left at an agent's old directory (#746)
-
-When a built-in agent's default skills directory moves (Antigravity in #605),
-rows deployed before the move still point at the old path. `skills deploy` and
-`presets deploy` counted those pairs as already deployed (`changed_pairs: 0`),
-so the rewrite to the new directory went unaudited and dry runs hid it.
-
-Both commands now treat a target outside the agent's current skills directory
-as drifted; `presets deploy` also checks the recorded mode, as `skills deploy`
-already did (#654). Verification fails a target still outside the directory.
-The old copy or link is not deleted: it may hold edits and nothing proves it
-is still ours, so it is listed in the report's `preserved` instead.
-
-CLI behaviour change: `changed_pairs` and the audit now include these pairs,
-and `preserved` can appear on deploy reports.
-
-Startup migration and automatic release of the old path from #719 are left
-out: they could overwrite another agent's edited shared copy or remove a link
-the user put there themselves.
-
-Addresses #718.
-
-Co-authored-by: JonathanPitre <[REDACTED_EMAIL]>
-
-**File**: `src-tauri/src/bin/skills-manager-cli.rs` (modified, +169/-12)
-```diff
-@@ -540,8 +540,9 @@ struct SkillDeploymentReport {
-     pair_count: usize,
-     changed_pairs: usize,
-     skills: Vec<String>,
--    /// Paths left in place because they no longer match the deployment we
--    /// recorded — someone else's content now lives there (#363).
-+    /// Paths left in place: they no longer match the deployment we recorded —
-+    /// someone else's content now lives there (#363) — or a deploy moved the
-+    /// skill to the agent's new directory and the old copy or link stays (#718).
-     #[serde(skip_serializing_if = "Vec::is_empty")]
-     preserved: Vec<String>,
- }
-@@ -1297,6 +1298,35 @@ fn resolve_skill_references(
-     Ok(skills)
- }
- 
-+fn adapter_skills_roots(store: &SkillStore) -> std::collections::HashMap<String, PathBuf> {
-+    tool_adapters::all_tool_adapters(store)
-+        .into_iter()
-+        .map(|adapter| {
-+            let root = adapter.skills_dir();
-+            (adapter.key, root)
-+        })
-+        .collect()
-+}
-+
-+/// A recorded deployment a deploy leaves alone: healthy, in the mode the
-+/// `sync_mode` setting asks for (#654), and under the agent's current skills
-+/// directory. A built-in agent whose default directory moved still has rows at
-+/// the old path, which the agent no longer reads (#718).
-+fn target_is_current_for_deploy(
-+    target: &app_lib::core::skill_store::SkillTargetRecord,
-+    configured_mode: Option<&str>,
-+    adapter_roots: &std::collections::HashMap<String, PathBuf>,
-+) -> bool {
-+    target.status == "ok"
-+        && scenario_service::recorded_mode_satisfies(
-+            &target.mode,
-+            sync_engine::sync_mode_for_tool(&target.tool, configured_mode),
-+        )
-+        && adapter_roots.get(&target.tool).is_some_and(|root| {
-+            scenario_service::is_skill_path_within_root(Path::new(&target.target_path), root)
-+        })
-+}
-+
- fn run_skill_deployment(
-     store: &SkillStore,
-     references: &[String],
-@@ -1319,19 +1349,16 @@ fn run_skill_deployment(
-         select_agent_keys_for_removal(store, requested_agents, &skill_ids, &existing_targets)?
-     };
-     let pair_count = skills.len() * agent_keys.len();
--    // A deployed pair still changes when its recorded mode is not what the
--    // `sync_mode` setting asks for now: the deployment rewrites it (a link
--    // becomes a copy), so it has to be counted and audited (#654).
-+    // A deployed pair still changes when the deployment rewrites it: wrong
-+    // mode (#654) or a path outside the agent's current directory (#718). It
-+    // has to be counted and audited.
-     let configured_mode = store.get_setting("sync_mode")?;
-+    let adapter_roots = adapter_skills_roots(store);
-     let existing: std::collections::HashSet<(String, String)> = existing_targets
+@@ -1309,8 +1309,6 @@ pub fn compare_subtrees(
+     installed: &HashSet<(String, String)>,
+     proxy_url: Option<&str>,
+ ) -> Result<SubtreeComparison> {
+-    // Revisions reach the command line, so only full object ids get there.
+-    let is_object_id = |rev: &str| rev.len() == 40 && rev.bytes().all(|b| b.is_ascii_hexdigit());
+     let pairs: Vec<&(String, String)> = installed
          .iter()
-         .filter(|target| {
-             !deploy
--                || (target.status == "ok"
--                    && scenario_service::recorded_mode_satisfies(
--                        &target.mode,
--                        sync_engine::sync_mode_for_tool(&target.tool, configured_mode.as_deref()),
--                    ))
-+                || target_is_current_for_deploy(target, configured_mode.as_deref(), &adapter_roots)
-         })
-         .map(|target| (target.skill_id.clone(), target.tool.clone()))
-         .collect();
-@@ -1419,6 +1446,7 @@ fn verify_deployment_state(
-     previous_targets: &[app_lib::core::skill_store::SkillTargetRecord],
- ) -> anyhow::Result<DeploymentVerification> {
-     let current_targets = store.get_all_targets()?;
-+    let adapter_roots = adapter_skills_roots(store);
-     let mut failures = Vec::new();
-     let mut preserved = Vec::new();
-     let mut succeeded = std::collections::HashSet::new();
-@@ -1431,13 +1459,40 @@ fn verify_deployment_state(
-             if deployed {
-                 match current.filter(|target| target.status == "ok") {
-                     Some(target) => {
--                        if let Err(error) = std::fs::symlink_metadata(&target.target_path) {
-+                        if adapter_roots.get(agent_key).is_some_and(|root| {
-+                            !scenario_service::is_skill_path_within_root(
-+                                Path::new(&target.target_path),
-+                                root,
-+                            )
-+                        }) {
-+                            failures.push(format!(
-+                                "{skill_id}@{agent_key}: target is outside the agent's current skills directory ({})",
-+                                target.target_path
-+                            ));
-+                        } else if let Err(error) = std::fs::symlink_metadata(&target.target_path) {
-                             failures.push(format!(
-                                 "{skill_id}@{agent_key}: target is missing ({error})"
-                             ));
-                         } else {
-                             succeeded.insert((skill_id.clone(), agent_key.clone()));
-                         }
-+                
-```
-
-**File**: `src-tauri/src/core/scenario_service.rs` (modified, +1/-1)
-```diff
-@@ -119,7 +119,7 @@ fn deployment_target(
-         .unwrap_or_else(|| root.join(target_name))
+         .filter(|(rev, subpath)| rev != head && is_object_id(rev) && !subpath.is_empty())
+@@ -1414,6 +1412,121 @@ pub fn checkout_revision(repo_dir: &Path, revision: &str) -> Result<()> {
+     Ok(())
  }
  
--fn is_skill_path_within_root(path: &Path, root: &Path) -> bool {
-+pub fn is_skill_path_within_root(path: &Path, root: &Path) -> bool {
-     path.strip_prefix(root).is_ok_and(|relative| {
-         !relative.as_os_str().is_empty()
-             && relative
++/// Revisions reach the git command line, where anything but a full object id
++/// could be read as an option.
++fn is_object_id(rev: &str) -> bool {
++    rev.len() == 40 && rev.bytes().all(|b| b.is_ascii_hexdigit())
++}
++
++/// Check out one exact commit of `url` into a fresh temporary directory.
++///
++/// For reading a revision other than the one an install or update checkout is
++/// at: every clone here is `--depth 1` at a branch tip, so an earlier commit is
++/// never already present. This fetches the commit by id — which a server must be
++/// willing to serve (GitHub is; a server may refuse an id no ref points at) —
++/// narrowed to `subpath` the way [`clone_repo_ref_scoped`] narrows, and falling
++/// back to the whole tree when the narrow fetch is unavailable.
++///
++/// The result is detached from its promisor like every other checkout handed
++/// out of this module. Callers clean it up with [`cleanup_temp`].
++pub fn checkout_commit_scoped(
++    url: &str,
++    revision: &str,
++    subpath: Option<&str>,
++    cancel: Option<&Arc<AtomicBool>>,
++    proxy_url: Option<&str>,
++) -> Result<PathBuf> {
++    // It may come from synchronized metadata.
++    if !is_object_id(revision) {
++        bail!("not a commit id: {revision:?}");
++    }
++    narrow_then_whole(sparse_pattern(subpath), |sparse| {
++        fetch_commit_into_temp(url, revision, sparse, cancel, proxy_url)
++    })
++}
++
++/// Tries `fetch` narrowed to `sparse`, and on any failure but a cancellation
++/// once more for the whole tree. A cancelled fetch must not be followed by a
++/// second one: the user asked for the whole operation to stop.
++fn narrow_then_whole(
++    sparse: Option<String>,
++    mut fetch: impl FnMut(Option<&str>) -> Result<PathBuf>,
++) -> Result<PathBuf> {
++    if let Some(sparse) = sparse {
++        match fetch(Some(&sparse)) {
++            Ok(dir) => return Ok(dir),
++            Err(e) if is_cancellation(&e) => return Err(e),
++            Err(e) => {
++                log::info!("narrow fetch of '{sparse}' unavailable, using the whole tree: {e}");
++            }
++        }
++    }
++    fetch(None)
++}
++
++fn fetch_commit_into_temp(
++    url: &str,
++    revision: &str,
++    sparse: Option<&str>,
++    cancel: Option<&Arc<AtomicBool>>,
++    proxy_url: Option<&str>,
++) -> Result<PathBuf> {
++    let dir = std::env::temp_dir().join(format!("{CLONE_TEMP_PREFIX}{}", uuid::Uuid::new_v4()));
++    let result = (|| -> Result<()> {
++        std::fs::create_dir_all(&dir)?;
++        let quiet = None;
++        run_git_watched_at(&dir, &["init", "--quiet"], None, cancel, &quiet)?;
++        run_git_watched_at(&dir, &["remote", "add", "origin", url], None, cancel, &quiet)?;
++        if let Some(sparse) = sparse {
++            // Registered before the fetch, so the checkout below may fetch the
++            // blobs it writes — and only those.
++            run_git_watched_at(&dir, &["config", "remote.origin.promisor", "true"], None, cancel, &quiet)?;
++            run_git_watched_at(
++                &dir,
++                &["config", "remote.origin.partialclonefilter", "blob:none"],
++                None,
++                cancel,
++                &quiet,
++            )?;
++            run_git_watched_at(
++                &dir,
++                &["fetch", "--depth", "1", "--filter=blob:none", "origin", revision],
++                proxy_url,
++                cancel,
++                &quiet,
++            )?;
++            run_git_watched_at(
++                &dir,
++                &["sparse-checkout", "set", "--cone", sparse],
++                proxy_url,
++                cancel,
++                &quiet,
++            )?;
++        } else {
++            run_git_watched_at(
++                &dir,
++                &["fetch", "--depth", "1", "origin", revision],
++                proxy_url,
++                cancel,
++                &quiet,
++            )?;
++        }
++        run_git_watched_at(&dir, &["checkout", "--detach", "FETCH_HEAD"], proxy_url, cancel, &quiet)?;
++        if let Some(sparse) = sparse {
++            if !sparse_checkout_holds_a_skill(&dir, sparse) {
++                bail!("'{sparse}' is not a skill directory at {revision} of {url}");
++            }
++        }
++        Ok(())
++    })();
++    if let Err(e) = result {
++        let _ = std::fs::remove_dir_all(&dir);
++        return Err(e);
++    }
++    detach_from_promisor(&dir);
++    Ok(dir)
++}
++
+ /// The s
+```
+
+**File**: `src-tauri/src/core/merge/decision.rs` (modified, +57/-7)
+```diff
+@@ -8,10 +8,11 @@
+ //! same plan (§10 convergence).
+ 
+ use anyhow::{Result, bail};
++use git2::Oid;
+ use std::collections::{BTreeMap, BTreeSet};
+ 
+ use super::snapshot::{FileEntry, SkillObj, Snapshot, attrs_eq, skill_identical};
+-use crate::core::sync_metadata::{SkillMetaFile, path_key};
++use crate::core::sync_metadata::{SkillMetaFile, SourceMeta, path_key};
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Side {
+@@ -82,10 +83,15 @@ pub fn decide(input: &DecisionInput) -> Result<MergePlan> {
+         };
+         match snap.skills.get(id) {
+             Some(obj) => {
++                let mut meta = obj.meta.clone();
++                // Either device may have pinned its own side of the same skill.
++                if let (Some(o), Some(t)) = (input.ours.skills.get(id), input.theirs.skills.get(id)) {
++                    meta.source.revision = merged_revision(obj.content, &obj.meta.source, [o, t]);
++                }
+                 plan.skills.insert(
+                     id.clone(),
+                     PlannedSkill {
+-                        meta: obj.meta.clone(),
++                        meta,
+                         content: obj.content,
+                         renamed_for_collision: false,
+                         changed_from_theirs: *side == Side::Theirs,
+@@ -129,7 +135,9 @@ pub fn decide(input: &DecisionInput) -> Result<MergePlan> {
+             }
+             (None, Some(o), Some(t)) => {
+                 if skill_identical(o, t) {
+-                    plan.skills.insert(id.clone(), planned(o, false));
++                    let mut skill = planned(o, false);
++                    skill.meta.source.revision = merged_revision(o.content, &o.meta.source, [o, t]);
++                    plan.skills.insert(id.clone(), skill);
+                 } else {
+                     // 双新增分叉 → true conflict, keep ours.
+                     plan.skills.insert(id.clone(), planned(o, false));
+@@ -260,6 +268,22 @@ fn only_separators_normalized(b: &SkillMetaFile, x: &SkillMetaFile) -> bool {
+     attrs_eq(&normalized, x)
+ }
+ 
++/// The installed revision of a merged skill: that of a side holding both the
++/// merged content and the merged source, since it is only true of those. With
++/// two such sides either will do, as the skill is the same at both revisions;
++/// the larger is taken so that every device picks the same one.
++fn merged_revision(
++    content: Option<Oid>,
++    source: &SourceMeta,
++    sides: [&SkillObj; 2],
++) -> Option<String> {
++    sides
++        .into_iter()
++        .filter(|s| s.content == content && s.meta.source.same_origin(source))
++        .filter_map(|s| s.meta.source.revision.clone())
++        .max()
++}
++
+ /// Component-level merge (§3): content / path / attrs each decide
+ /// independently; any per-component two-sided divergence conflicts the whole
+ /// skill.
+@@ -293,11 +317,11 @@ fn merge_components(b: &SkillObj, o: &SkillObj, t: &SkillObj) -> ComponentOutcom
+             if attrs_eq(&o.meta, &t.meta) {
+                 Some((o.meta.clone(), false))
+             } else if only_separators_normalized(&b.meta, &o.meta)
+-                && t.meta.source == b.meta.source
++                && t.meta.source.same_origin(&b.meta.source)
+             {
+                 Some((SkillMetaFile { source: o.meta.source.clone(), ..t.meta.clone() }, true))
+             } else if only_separators_normalized(&b.meta, &t.meta)
+-                && o.meta.source == b.meta.source
++                && o.meta.source.same_origin(&b.meta.source)
+             {
+                 Some((SkillMetaFile { source: t.meta.source.clone(), ..o.meta.clone() }, true))
+             } else {
+@@ -318,7 +342,10 @@ fn merge_components(b: &SkillObj, o: &SkillObj, t: &SkillObj) -> ComponentOutcom
+                 path_key: path_key(path),
+                 enabled: attrs_src.enabled,
+                 tags: attrs_src.tags.clone(),
+-                source: attrs_src.source.clone(),
++                source: SourceMeta {
++                    revision: merged_revision(*content, &attrs_src.source, [o, t]),
++                    ..attrs_src.source.clone()
++                },
+             };
+             let from_theirs = c_t || p_t || a_t;
+             ComponentOutcome::Merged {
+@@ -511,7 +538,6 @@ fn suffixed_path(path: &str, n: u32) -> String {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+-    use crate::core::sync_metadata::SourceMeta;
+ 
+     fn oid(n: u8) -> git2::Oid {
+         git2::Oid::from_str(&format!("{:040x}", n)).unwrap()
+@@ -533,6 +559,7 @@ mod tests {
+                     ref_: None,
+                     subpath: None,
+                     branch: None,
++                    revision: None,
+                 },
+             },
+             content: Some(oid(content)),
+@@ -583,6 +610,7 @@ mod tests {
+             ref_: Some("https://example.com/r.git".to_string()),
+             subpath: Some(subpath.to_string()),
+             branch: None,
++            revision: None,
+         };
+         obj
+     }
+@@ -747,6 +775,28 @@ mod tes
+```
+
+**File**: `src-tauri/src/core/merge/integration_tests.rs` (modified, +116/-0)
+```diff
+@@ -114,6 +114,22 @@ impl Device {
+         ).unwrap();
+     }
+ 
++    /// Record a git source and the revision the library copy came from.
++    fn set_git_source(&self, id: &str, url: &str, revision: Option<&str>) {
++        let mut meta = self.meta_of(id).unwrap();
++        meta.source.source_type = "git".to_string();
++        meta.source.ref_ = Some(url.to_string());
++        meta.source.revision = revision.map(str::to_string);
++        std::fs::write(
++            self.skills.join(format!(".skills-manager/skills/{id}.json")),
++            sync_metadata::canonical_json_bytes(&meta).unwrap(),
++        ).unwrap();
++    }
++
++    fn revision_of(&self, id: &str) -> Option<String> {
++        self.meta_of(id).unwrap().source.revision
++    }
++
+     fn activate(&self) {
+         central_repo::set_test_base_dir_override(Some(self.base.clone()));
+     }
+@@ -139,6 +155,7 @@ impl Device {
+                 ref_: None,
+                 subpath: None,
+                 branch: None,
++                revision: None,
+             },
+         };
+         let meta_dir = self.skills.join(".skills-manager/skills");
+@@ -1112,3 +1129,102 @@ fn ignored_file_in_the_way_blocks_with_guidance() {
+         "precious local data"
+     );
+ }
++
++// ── installed revision (#256) ──
++
++const UPSTREAM: &str = "https://example.com/skills.git";
++
++/// A seeds one git skill installed at revision `r0`, pushes, B clones.
++fn seeded_git_pair(env: &Env) -> (Device, Device) {
++    let a = env.device_a();
++    a.write_skill("skill-1", "alpha", "base content");
++    a.set_git_source("skill-1", UPSTREAM, Some("r0"));
++    a.commit("seed");
++    a.push();
++    let b = env.device_b();
++    (a, b)
++}
++
++/// An update check moves the recorded revision forward whenever the repository
++/// has new commits, even if this skill did not change. Two devices checking at
++/// different times is not a conflict.
++#[test]
++fn devices_that_checked_at_different_times_do_not_conflict() {
++    let env = setup();
++    let (a, b) = seeded_git_pair(&env);
++    a.activate();
++    a.set_git_source("skill-1", UPSTREAM, Some("r1"));
++    a.commit("checked on A");
++    b.activate();
++    b.set_git_source("skill-1", UPSTREAM, Some("r2"));
++    b.commit("checked on B");
++    b.push();
++
++    let summary = a.pull();
++    assert!(summary.new_conflicts.is_empty(), "{summary:?}");
++    assert_eq!(a.revision_of("skill-1").as_deref(), Some("r2"));
++    a.push();
++    b.pull();
++    assert_eq!(a.tree_oid(), b.tree_oid());
++}
++
++/// Same for a skill one device deleted: the other device's check is not an edit
++/// that should hold the deletion back.
++#[test]
++fn a_check_on_one_device_does_not_block_a_deletion_on_the_other() {
++    let env = setup();
++    let (a, b) = seeded_git_pair(&env);
++    b.activate();
++    b.set_git_source("skill-1", UPSTREAM, Some("r2"));
++    b.commit("checked on B");
++    b.push();
++    a.activate();
++    a.remove_skill("skill-1", "alpha");
++    a.commit("delete");
++
++    let summary = a.pull();
++    assert!(summary.new_conflicts.is_empty(), "{summary:?}");
++    assert!(a.meta_of("skill-1").is_none());
++}
++
++/// The revision describes the files, so it comes from the side the files came
++/// from. Taking the other one would report upstream's changes as the user's.
++#[test]
++fn the_installed_revision_follows_the_content() {
++    let env = setup();
++    let (a, b) = seeded_git_pair(&env);
++    a.activate();
++    a.write_skill("skill-1", "alpha", "updated content");
++    a.set_git_source("skill-1", UPSTREAM, Some("r1"));
++    a.commit("update on A");
++    b.activate();
++    b.set_git_source("skill-1", UPSTREAM, Some("r2"));
++    b.commit("checked on B");
++    b.push();
++
++    let summary = a.pull();
++    assert!(summary.new_conflicts.is_empty(), "{summary:?}");
++    assert_eq!(a.skill_md("alpha"), "updated content");
++    assert_eq!(a.revision_of("skill-1").as_deref(), Some("r1"));
++}
++
++/// A device that switched the skill to another source must not get the old
++/// source's revision back from a device that only checked for updates.
++#[test]
++fn a_changed_source_does_not_inherit_the_old_source_revision() {
++    let env = setup();
++    let (a, b) = seeded_git_pair(&env);
++    a.activate();
++    a.set_git_source("skill-1", "https://example.com/fork.git", None);
++    a.commit("new source on A");
++    b.activate();
++    b.set_git_source("skill-1", UPSTREAM, Some("r2"));
++    b.commit("checked on B");
++    b.push();
++
++    let summary = a.pull();
++    assert!(summary.new_conflicts.is_empty(), "{summary:?}");
++    let source = a.meta_of("skill-1").unwrap().source;
++    assert_eq!(source.ref_.as_deref(), Some("https://example.com/fork.git"));
++    assert_eq!(source.revision, None);
++}
+```
+
+**File**: `src-tauri/src/core/merge/snapshot.rs` (modified, +9/-1)
+```diff
+@@ -36,8 +36,16 @@ pub struct SkillObj {
+ 
+ /// Component-level equality (§2): `content` / `path` / `attrs` are compared
+ /// independently.
++///
++/// The installed revision is left out: it describes the content, and an update
++/// check moves it whenever the repository has new commits, even if the skill
++/// did not change. Counting that as an edit would make two devices that checked
++/// at different times conflict.
+ pub fn attrs_eq(a: &SkillMetaFile, b: &SkillMetaFile) -> bool {
+-    a.name == b.name && a.enabled == b.enabled && a.tags == b.tags && a.source == b.source
++    a.name == b.name
++        && a.enabled == b.enabled
++        && a.tags == b.tags
++        && a.source.same_origin(&b.source)
+ }
+ 
+ pub fn skill_identical(a: &SkillObj, b: &SkillObj) -> bool {
+```
+
+---
+
+### Incident Patch 3: `50a134b5` (2026-12-24)
+**Commit Message**: fix(linux): open links and folders without the AppImage's LD_LIBRARY_PATH (#750)
+
+* fix(linux): open links and folders without the AppImage's LD_LIBRARY_PATH
+
+AppRun puts the bundled libraries first on LD_LIBRARY_PATH and every
+process the app starts inherits it. The host launchers that open links
+and folders (xdg-open, gio, kde-open) then load the bundled copies: gio
+fails with an undefined symbol, and kde-open failed the same way through
+libcurl -> libnghttp2, so links silently did not open (#708).
+
+git_command already drops the variable for git when APPDIR is set. Do the
+same for links (a new open_external_url command, http/https/mailto only,
+which runs the opener plugin's launchers in the same order) and for the
+file manager. macOS, Windows and non-AppImage Linux keep their current
+code paths.
+
+Fixes #708
+
+* fix(links): open preview links through the app's command, and hand launchers the parsed URL
+
+---------
+
+Co-authored-by: MagnanGG <[REDACTED_EMAIL]>
+Co-authored-by: xingkongliang <[REDACTED_EMAIL]>
+
+**File**: `src-tauri/Cargo.lock` (modified, +1/-0)
+```diff
+@@ -4961,6 +4961,7 @@ dependencies = [
+  "keyring",
+  "log",
+  "notify",
++ "open",
+  "rand 0.8.5",
+  "regex",
+  "reqwest 0.12.28",
+```
+
+**File**: `src-tauri/Cargo.toml` (modified, +5/-0)
+```diff
+@@ -60,3 +60,8 @@ clap = { version = "4.5", features = ["derive"] }
+ 
+ [target.'cfg(windows)'.dependencies]
+ junction = "2"
++
++# Already in the tree through tauri-plugin-opener. Used directly for its launcher
++# list, so links can be opened without the AppImage's LD_LIBRARY_PATH (#708).
++[target.'cfg(target_os = "linux")'.dependencies]
++open = "5"
+```
+
+**File**: `src-tauri/src/commands/settings.rs` (modified, +15/-1)
+```diff
+@@ -4,7 +4,7 @@ use std::sync::Arc;
+ use tauri::{Manager, State};
+ 
+ use crate::core::{
+-    central_repo, error::AppError, file_manager, log_sanitize, scenario_service,
++    central_repo, error::AppError, file_manager, host_process, log_sanitize, scenario_service,
+     skill_store::SkillStore, skillssh_api,
+ };
+ 
+@@ -182,6 +182,20 @@ pub async fn open_central_repo_folder() -> Result<(), AppError> {
+     .await?
+ }
+ 
++/// Open a web or mail link with the desktop's default handler.
++///
++/// The frontend uses this instead of the opener plugin's `openUrl`: in the
++/// Linux AppImage the plugin's launcher inherits the bundled
++/// `LD_LIBRARY_PATH`, which breaks the host's `gio` and `kde-open` (#708).
++#[tauri::command]
++pub async fn open_external_url(url: String) -> Result<(), AppError> {
++    let url = host_process::parse_external_url(&url).map_err(AppError::invalid_input)?;
++    tauri::async_runtime::spawn_blocking(move || {
++        host_process::open_url(&url).map_err(|e| AppError::io(format!("Failed to open link: {e}")))
++    })
++    .await?
++}
++
+ /// Reads `version` (`latest.json`) or `tag_name` (Releases API).
+ fn parse_latest_release(body: &serde_json::Value) -> Result<(String, String), AppError> {
+     let raw_version = body["version"]
+```
+
+**File**: `src-tauri/src/core/file_manager.rs` (modified, +3/-0)
+```diff
+@@ -72,6 +72,9 @@ pub fn file_manager_command(path: &Path, action: FileManagerAction) -> (String,
+ pub fn run(path: &Path, action: FileManagerAction) -> std::io::Result<ExitStatus> {
+     let (program, args) = file_manager_command(path, action);
+     let mut command = Command::new(program);
++    // xdg-open and the file manager it starts are host programs: in the
++    // AppImage they must not load the bundled libraries (#708).
++    super::host_process::use_host_libraries(&mut command);
+ 
+     #[cfg(target_os = "windows")]
+     {
+```
+
+**File**: `src-tauri/src/core/host_process.rs` (added, +201/-0)
+```diff
+@@ -0,0 +1,201 @@
++//! Starting host programs (link handlers, file managers) from the app.
++//!
++//! Inside the Linux AppImage, `AppRun` puts the bundled libraries first on
++//! `LD_LIBRARY_PATH`, and every process the app starts inherits it. Host
++//! programs built against the newer system libraries then load the bundled
++//! copies instead: `gio` fails with `undefined symbol:
++//! g_unix_mount_entry_get_options`, and `kde-open` has failed the same way
++//! through `libcurl` → `libnghttp2`, so links and folders silently do not
++//! open (#708). `git_command` already drops the variable for git; this does
++//! the same for the launchers that open URLs and folders.
++
++use std::io;
++use std::process::{Command, Stdio};
++
++/// Whether the app runs from an AppImage. `AppRun` sets `APPDIR`, the same
++/// signal `git_command` relies on.
++pub fn in_appimage() -> bool {
++    cfg!(target_os = "linux") && std::env::var_os("APPDIR").is_some()
++}
++
++/// Drop the AppImage's library path from a command that runs a host program.
++///
++/// Outside an AppImage, `LD_LIBRARY_PATH` is the user's own and is kept.
++pub fn use_host_libraries(cmd: &mut Command) {
++    use_host_libraries_if(cmd, in_appimage());
++}
++
++fn use_host_libraries_if(cmd: &mut Command, in_appimage: bool) {
++    if in_appimage {
++        cmd.env_remove("LD_LIBRARY_PATH");
++    }
++}
++
++/// Schemes the app hands to the desktop. The links it opens are web pages,
++/// and the opener plugin's default scope allows the same plus `tel:`.
++const EXTERNAL_SCHEMES: [&str; 3] = ["http", "https", "mailto"];
++
++/// Check that `url` is an absolute URL the desktop should open.
++///
++/// Launchers get the parsed form, not the text that came in: the parser skips
++/// leading spaces and drops line breaks, while a launcher that sees them no
++/// longer recognizes a URL and takes the text for a file path.
++pub fn parse_external_url(url: &str) -> Result<tauri::Url, String> {
++    let parsed = tauri::Url::parse(url).map_err(|e| format!("Invalid URL {url:?}: {e}"))?;
++    if EXTERNAL_SCHEMES.contains(&parsed.scheme()) {
++        Ok(parsed)
++    } else {
++        Err(format!(
++            "Refusing to open {url:?}: scheme {:?} is not allowed",
++            parsed.scheme()
++        ))
++    }
++}
++
++/// Open a URL with the desktop's default handler.
++///
++/// In an AppImage, runs the launchers the opener plugin uses (`xdg-open`,
++/// then `gio open`, …, in the `open` crate's order) without the bundled
++/// library path. Everywhere else it is the opener plugin's own `open_url`,
++/// unchanged.
++pub fn open_url(url: &tauri::Url) -> io::Result<()> {
++    #[cfg(target_os = "linux")]
++    if in_appimage() {
++        return spawn_first(open::commands(url.as_str()), true);
++    }
++    tauri_plugin_opener::open_url(url.as_str(), None::<&str>).map_err(io::Error::other)
++}
++
++/// Start the first launcher that can be spawned, as `open::that_detached`
++/// does, without waiting for it: `xdg-open` can block until the browser it
++/// started exits. A thread reaps the child so it does not linger as a zombie.
++#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
++fn spawn_first(commands: Vec<Command>, in_appimage: bool) -> io::Result<()> {
++    let mut last_err = None;
++    for mut cmd in commands {
++        use_host_libraries_if(&mut cmd, in_appimage);
++        cmd.stdin(Stdio::null())
++            .stdout(Stdio::null())
++            .stderr(Stdio::null());
++        match cmd.spawn() {
++            Ok(mut child) => {
++                std::thread::spawn(move || {
++                    let _ = child.wait();
++                });
++                return Ok(());
++            }
++            Err(err) => last_err = Some(err),
++        }
++    }
++    Err(last_err
++        .unwrap_or_else(|| io::Error::new(io::ErrorKind::NotFound, "no launcher to open the URL")))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::ffi::OsStr;
++
++    fn library_path_entry(cmd: &Command) -> Option<Option<&OsStr>> {
++        cmd.get_envs()
++            .find(|(key, _)| *key == "LD_LIBRARY_PATH")
++            .map(|(_, value)| value)
++    }
++
++    #[test]
++    fn inside_an_appimage_the_library_path_is_removed() {
++        let mut cmd = Command::new("xdg-open");
++        use_host_libraries_if(&mut cmd, true);
++        // `Some(None)`: explicitly removed, so the child does not inherit it.
++        assert_eq!(library_path_entry(&cmd), Some(None));
++    }
++
++    #[test]
++    fn outside_an_appimage_the_environment_is_left_alone() {
++        let mut cmd = Command::new("xdg-open");
++        use_host_libraries_if(&mut cmd, false);
++        assert_eq!(library_path_entry(&cmd), None);
++    }
++
++    #[test]
++    fn web_and_mail_links_are_accepted() {
++        for url in [
++            "https://github.com/xingkongliang/skills-manager",
++            "http://example.com/a?b=c#d",
++            "mailto:someone@example.com",
++        ] {
++            assert_eq!(parse_external_url(url).unwrap().as_str(), url);
++        }
++    }
++
++    
+```
+
+**File**: `src-tauri/src/core/mod.rs` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ mod git_command;
+ pub mod git_credentials;
+ pub mod git_fetcher;
+ pub mod github_api;
++pub mod host_process;
+ pub mod install_cancel;
+ pub mod installer;
+ pub mod log_sanitize;
+```
+
+**File**: `src-tauri/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -1067,6 +1067,7 @@ pub fn run() {
+             commands::settings::get_central_repo_warnings,
+             commands::settings::set_central_repo_path,
+             commands::settings::open_central_repo_folder,
++            commands::settings::open_external_url,
+             commands::settings::check_app_update,
+             commands::settings::update_install_blocker,
+             commands::settings::get_diagnostic_info,
+```
+
+**File**: `src/components/SkillDetailPanel.test.tsx` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ vi.mock("../lib/tauri", () => ({
+ // AgentIcon reads custom-agent icons from the app context; loading the real
+ // module would also start i18n, which reads settings through the tauri mock.
+ vi.mock("../context/AppContext", () => ({ useOptionalApp: () => null }));
+-vi.mock("@tauri-apps/plugin-opener", () => ({ openUrl: vi.fn() }));
++vi.mock("../lib/openUrl", () => ({ openUrl: vi.fn() }));
+ vi.mock("@tauri-apps/plugin-clipboard-manager", () => ({ writeText: vi.fn() }));
+ vi.mock("./SkillSourceDiffViewer", () => ({
+   SkillSourceDiffViewer: ({ entries }: { entries: { relative_path: string }[] }) => (
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #781** (2026-12-22): feat: ask for a star at the bottom of What's new (@xingkongliang)
-- **PR #779** (2026-12-22): feat(cli): put the command contracts in --help and say what to do in refusals (@xingkongliang)
-- **PR #778** (2026-12-22): docs(skill): say which CLI version manage-skills describes (@xingkongliang)
-- **PR #777** (2026-12-22): fix(market): show a globe for skills published by a website (@xingkongliang)
-- **PR #776** (2026-12-22): docs: record the #765 escape in the review guide (@xingkongliang)
-- **PR #775** (2026-12-22): fix: stop refreshes from piling up on each other (@xingkongliang)
+- **PR #805** (2026-12-25): feat(sidebar): show presets above projects, with everything reachable (@xingkongliang)
+- **PR #804** (2026-12-25): fix(ui): keep the update pill in place while selecting, and drop outdated text (@xingkongliang)
+- **PR #802** (2026-12-24): feat(library): list every skill a batch update left alone, and filter by update (@xingkongliang)
+- **PR #801** (2026-12-24): docs(readme): say which features belong in Skills Manager (@xingkongliang)
+- **PR #800** (2026-12-24): fix(ui): restore macOS title bar interactions (@xingkongliang)
+- **PR #799** (closed): feat(ai): background AI organization tasks, cancel/resume, and Bailian CLI fix (@Eason0315)
 
 ---
 
@@ -3395,36 +3572,56 @@ Co-authored-by: JonathanPitre <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. never overwrite or delete an edited agent copy silently
+## X. backup): manual backup tags a HEAD that auto backup already pushed
 
 **RULE**:
-When implementing operations in `skills/manage-skills/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xingkongliang/skills-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src-tauri/src/commands/git_backup.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xingkongliang/skills-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `163dec00`: never overwrite or delete an edited agent copy silently. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ae9670b3`: backup): manual backup tags a HEAD that auto backup already pushed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/manage-skills/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/src/commands/git_backup.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-nothing at those paths is deleted, and nothing else in the batch is applied
-(`skills sync` is the exception: it deploys the rest, then fails naming the
-paths it left).
-| `has content not in the library (it was edited, …)` or `cannot be compared with the library (…)` | `skills undeploy`, `presets undeploy` | the agent's copy was edited after it was deployed (a changed file, an added or changed `.gitignore`, any extra file, link or execute bit), or could not be checked; nothing was removed; they can copy what they want to keep out of that folder first, and you rerun with `--force` only if they say the copy can go |
-| `is the library's own folder` | `projects undeploy` | the project's skills folder is a link to the library, so removing there would delete the skill itself; `--force` does not change that; the user has to replace that link first |
-The field is omitted entirely when nothing is held back, so test for its presence rather than for an empty array. `refreshed: false` *with* `held_back_removals` is **not a failure and not something to retry** — the skill is untouched and still on its old version. Show the user the listed paths and ask. There is no CLI flag to override this; onl
+        // Automatic backup (§3.4) commits and pushes without a snapshot tag, so
+        // HEAD can already be on the remote with no entry in the backup
+        // history. A manual backup marks it as one (#757).
+        let only_tag = !needs_push
+            && status.upstream_health == "healthy"
+            && status.current_snapshot_tag.is_none();
+        if !needs_push && !only_tag {
+        let tag = git_backup::create_snapshot_tag_unlocked(skills_dir)?;
+                snapshot_tag = Some(tag);
+                // With nothing else to push, a tag left on HEAD would make the
+                // next sync skip it as already backed up.
+                if only_tag {
+                    git_backup::delete_snapshot_tag_unlocked(skills_dir, &tag)?;
+                }
+    #[test]
+    fn sync_tags_a_head_that_auto_backup_already_pushed() {
+        let env = test_env();
+        let remote = env._tmp.path().join("remote.git");
+        git(
+            env._tmp.path(),
+            &[
+                "init",
+                "--bare",
+                "--initial-branch=main",
+                remote.to_str().unwrap(),
+            ],
+        );
+        crate::core::git_backup::init_repo_unlocke
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-nothing at those paths is deleted, and nothing else in the batch is applied.
-| `has content not in the library (it was edited, …)` or `cannot be compared with the library (…)` | `skills undeploy`, `presets undeploy` | the agent's copy holds changes the library lacks (an edit, an added or changed `.gitignore`, any extra file, link or execute bit), or could not be checked; nothing was removed; they can copy what they want to keep out of that folder first, and you rerun with `--force` only if they say the copy can go |
-The field is omitted entirely when nothing is held back, so test for its presence rather than for an empty array. `refreshed: false` *with* `held_back_removals` is **not a failure and not something to retry** — the skill is untouched and still on its old version. Show the user the listed paths and ask. There is no CLI flag to override this; only the desktop app can confirm and proceed, because only a person can say those files are expendable. The paths are prefixed with where they live (`library`, or an agent key for a deployed copy).
-Note what this does *not* cover: a file the user edited that the new version also ships is reported as surviving, because its path surviv
+        if !needs_push {
+        snapshot_tag = Some(git_backup::create_snapshot_tag_unlocked(skills_dir)?);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `163dec00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ae9670b3` are properly handled with clean fallback behavior.

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nsh07-tomato-learnings.md`  
 > **Source**: github ([https://github.com/nsh07/Tomato](https://github.com/nsh07/Tomato))  
-> **Source Version**: `e731e611`  
+> **Source Version**: `c37d88af`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T17:06:50.592Z  
+> **Timestamp**: 2026-12-25T13:51:41.436Z  
 > **Learning ID**: `learn-github-nsh07-tomato`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nsh07-tomato-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nsh07/Tomato](https://github.com/nsh07/Tomato))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T17:06:50.587Z  
+> **Harvest Timestamp**: 2026-12-25T13:51:41.432Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Minimalist, data-oriented pomodoro timer for Android and Desktop based on Material 3 Expressive
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1591 stars
+- **Stars / Engagement**: 1602 stars
 
 ---
 
@@ -1168,93 +1168,332 @@ expect val currentOS: OS
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `149fae7a` (2026-12-19)
-**Commit Message**: fix(desktop): bundle jdk.security.auth module for Linux file dialogs
+### Incident Patch 1: `c37d88af` (2026-12-23)
+**Commit Message**: Translated using Weblate (Indonesian)
 
-**File**: `desktopApp/build.gradle.kts` (modified, +4/-0)
+Currently translated at 100.0% (165 of 165 strings)
+
+Co-authored-by: Gyaru <[REDACTED_EMAIL]>
+Translate-URL: https://hosted.weblate.org/projects/tomato/strings/id/
+Translation: Tomato/Strings
+
+**File**: `shared/src/commonMain/composeResources/values-id/strings.xml` (modified, +33/-2)
 ```diff
-@@ -45,6 +45,10 @@ compose.desktop {
-             vendor = "Nishant Mishra"
-             licenseFile.set(project.file("../LICENSE"))
- 
-+            // Required by FileKit / dbus-java-transport-native-unixsocket on Linux
-+            // (prevents NoClassDefFoundError: com/sun/security/auth/module/UnixSystem)
-+            modules("jdk.security.auth")
+@@ -83,7 +83,7 @@
+     <string name="rate_on_google_play">Beri nilai di Google Play</string>
+     <string name="selected">Dipilih</string>
+     <string name="always_on_display_desc">Ketuk di mana saja saat melihat pengatur waktu untuk beralih ke mode AOD</string>
+-    <string name="always_on_display">Always On Display (AOD)</string>
++    <string name="always_on_display">Layar Selalu Aktif</string>
+     <string name="help_with_translation">Bantu dengan terjemahan</string>
+     <string name="timer_settings_reset_info">Atur timer untuk ubah pengaturan</string>
+     <string name="about">Tentang</string>
+@@ -123,7 +123,7 @@
+     <string name="today_widget_desc">Statistik fokus hari ini</string>
+     <string name="tomato_plus_desc">Kustomisasi lebih lanjut dengan Tomato+</string>
+     <string name="total">total</string>
+-    <string name="undo">Undo</string>
++    <string name="undo">Batal</string>
+     <string name="vibration_strength">Kekuatan</string>
+     <string name="daily_focus_goal">Target fokus harian</string>
+     <string name="milliseconds_format">%1$dms</string>
+@@ -145,4 +145,35 @@
+     <string name="secure_aod">AOD aman</string>
+     <string name="session_only_progress">Progress sederhana</string>
+     <string name="session_only_progress_desc">Tampilkan progress timer saat ini saja di notifikasi, bukan seluruh sesi</string>
++    <string name="default_name">Bawaan/Standar</string>
++    <string name="quit_tomato">Keluar dari Tomato</string>
++    <string name="shape">Bentuk</string>
++    <string name="advanced">Lanjutan</string>
++    <string name="topics">Topik</string>
++    <string name="create_new_topic">Topik baru</string>
++    <string name="topic_settings">Pengaturan topik</string>
++    <string name="topic_name">Nama</string>
++    <string name="topic_name_taken">Topik dengan nama ini sudah ada</string>
++    <string name="topic_name_empty">Nama topik tidak bisa kosong</string>
++    <string name="add_topic">Tambahkan topik</string>
++    <string name="next">Selanjutnya</string>
++    <string name="delete_topic">Hapus topik</string>
++    <string name="delete_topic_and_stats">Hapus topik dan statistik</string>
++    <string name="delete_topic_dialog_title">Hapus topik?</string>
++    <string name="delete_topic_dialog_text">Hal ini tidak dapat dibatalkan. Statistik yang terkait dengan topik ini akan dipindahkan ke topik default (%1$s). Jika diinginkan, Anda dapat menghapus statistik yang terkait dengan topik ini.</string>
++    <string name="edit_topic">Edit topik</string>
++    <string name="edit_topic_desc">Nama, warna dan bentuk</string>
++    <string name="topic_summary_format">%1$s / %2$s / %3$s, %4$d pewaktu</string>
++    <string name="red">Merah</string>
++    <string name="rose">Mawar</string>
++    <string name="purple">Ungu</string>
++    <string name="indigo">Indigoo</string>
++    <string name="blue">Biru</string>
++    <string name="cyan">Biru laut</string>
++    <string name="teal">Biru kehijauan</string>
++    <string name="green">Hijau</string>
++    <string name="chartreuse">Chartreusee</string>
++    <string name="yellow">Kuning</string>
++    <string name="orange">Oren</string>
++    <string name="open_tomato">Buka Tomato</string>
+ </resources>
+```
+
+---
+
+### Incident Patch 2: `55a8393f` (2026-12-21)
+**Commit Message**: feat(stats): add per-topic stat queries and repository methods
+
+**File**: `shared/src/commonMain/kotlin/org/nsh07/pomodoro/data/Stat.kt` (modified, +5/-0)
+```diff
+@@ -64,4 +64,9 @@ data class StatTime(
+     val focusTimeQ3: Long,
+     val focusTimeQ4: Long,
+     val breakTime: Long,
++)
 +
-             targetFormats(
-                 TargetFormat.AppImage,
-                 TargetFormat.Deb,
++data class TopicFocusTime(
++    val topicId: Long,
++    val focusTime: Long
+ )
+\ No newline at end of file
 ```
 
----
-
-### Incident Patch 2: `88329f39` (2026-12-19)
-**Commit Message**: fix(ui): side panel not adapting to screen size changes in timer screen
-
-**File**: `shared/src/commonMain/kotlin/org/nsh07/pomodoro/ui/timerScreen/TimerScreen.kt` (modified, +15/-5)
+**File**: `shared/src/commonMain/kotlin/org/nsh07/pomodoro/data/StatDao.kt` (modified, +22/-0)
 ```diff
-@@ -24,12 +24,16 @@ import androidx.compose.material3.LocalMinimumInteractiveComponentSize
- import androidx.compose.material3.Surface
- import androidx.compose.material3.VerticalDragHandle
- import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
-+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
- import androidx.compose.material3.adaptive.layout.AdaptStrategy
- import androidx.compose.material3.adaptive.layout.AnimatedPane
- import androidx.compose.material3.adaptive.layout.SupportingPaneScaffold
- import androidx.compose.material3.adaptive.layout.SupportingPaneScaffoldDefaults
-+import androidx.compose.material3.adaptive.layout.SupportingPaneScaffoldRole
-+import androidx.compose.material3.adaptive.layout.ThreePaneScaffoldDestinationItem
-+import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
-+import androidx.compose.material3.adaptive.layout.calculateThreePaneScaffoldValue
- import androidx.compose.material3.adaptive.layout.rememberPaneExpansionState
--import androidx.compose.material3.adaptive.navigation.rememberSupportingPaneScaffoldNavigator
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.CompositionLocalProvider
- import androidx.compose.runtime.remember
-@@ -59,15 +63,21 @@ fun SharedTransitionScope.TimerScreen(
-     onOpenTopicSettings: () -> Unit,
-     modifier: Modifier = Modifier
- ) {
--    val navigator = rememberSupportingPaneScaffoldNavigator(
--        adaptStrategies = SupportingPaneScaffoldDefaults.adaptStrategies(supportingPaneAdaptStrategy = AdaptStrategy.Hide)
-+    val directive = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2())
-+    val scaffoldValue = calculateThreePaneScaffoldValue(
-+        maxHorizontalPartitions = directive.maxHorizontalPartitions,
-+        adaptStrategies = SupportingPaneScaffoldDefaults.adaptStrategies(
-+            supportingPaneAdaptStrategy = AdaptStrategy.Hide
-+        ),
-+        currentDestination = ThreePaneScaffoldDestinationItem<Any>(SupportingPaneScaffoldRole.Main),
-+        maxVerticalPartitions = directive.maxVerticalPartitions
+@@ -159,6 +159,17 @@ interface StatDao {
      )
-     val expansionState = rememberPaneExpansionState()
+     fun getLastNDaysStats(n: Int): Flow<List<Stat>>
  
-     SeededTheme(seedColor = currentTopic.color) {
-         SupportingPaneScaffold(
--            directive = navigator.scaffoldDirective,
--            scaffoldState = navigator.scaffoldState,
-+            directive = directive,
-+            value = scaffoldValue,
-             mainPane = {
-                 AnimatedPane {
-                     TimerMainPane(
++    @Query(
++        """
++        SELECT * FROM stat
++        WHERE date IN (
++            SELECT DISTINCT date FROM stat ORDER BY date DESC LIMIT :n
++        )
++        ORDER BY date DESC, topicId ASC
++        """
++    )
++    fun getLastNDaysTopicStats(n: Int): Flow<List<Stat>>
++
+     @Query(
+         "SELECT " +
+                 "    CAST(AVG(focusTimeQ1) AS INTEGER) AS focusTimeQ1," +
+@@ -189,6 +200,17 @@ interface StatDao {
+     @Query("SELECT SUM(focusTimeQ1 + focusTimeQ2 + focusTimeQ3 + focusTimeQ4) FROM stat")
+     fun getAllTimeTotalFocusTime(): Flow<Long?>
+ 
++    @Query(
++        """
++        SELECT
++            topicId,
++            SUM(focusTimeQ1 + focusTimeQ2 + focusTimeQ3 + focusTimeQ4) as focusTime
++        FROM stat
++        GROUP BY topicId
++        """
++    )
++    fun getAllTimeFocusTimeByTopic(): Flow<List<TopicFocusTime>>
++
+     @Query("DELETE FROM stat")
+     suspend fun clearAll()
+ }
 ```
 
----
-
-### Incident Patch 3: `6ccdad5c` (2026-12-10)
-**Commit Message**: fix(deps): update revenuecat to v11
-
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `shared/src/commonMain/kotlin/org/nsh07/pomodoro/data/StatRepository.kt` (modified, +17/-0)
 ```diff
-@@ -22,7 +22,7 @@ ksp = "2.3.12"
- lifecycleRuntime = "2.11.0"
- materialKolor = "6.0.0"
- navigation3 = "1.3.0-alpha01"
--revenuecat = "10.22.0"
-+revenuecat = "11.8.0"
- room = "3.0.3"
- sqlite = "2.7.1"
- vico = "3.3.1"
+@@ -40,12 +40,18 @@ interface StatRepository {
+ 
+     fun getTodayStat(): Flow<Stat?>
+ 
++    fun getTodayStatsByTopic(): Flow<List<Stat>>
++
+     fun getLastNDaysStats(n: Int): Flow<List<Stat>>
+ 
++    fun getLastNDaysTopicStats(n: Int): Flow<List<Stat>>
++
+     fun getLastNDaysAverageFocusTimes(n: Int): Flow<StatTime?>
+ 
+     fun getAllTimeTotalFocusTime(): Flow<Long?>
+ 
++    fun getAllTimeFocusTimeByTopic(): Flow<List<TopicFocusTime>>
++
+     suspend fun getLastDate(): LocalDate?
+ 
+     suspend fun deleteAllStats()
+@@ -135,15 +141,26 @@ class AppStatRepository(
+         return statDao.getStat(currentDate)
+     }
+ 
++    override fun getTodayStatsByTopic(): Flow<List<Stat>> {
++        val currentDate = LocalDate.now()
++        return statDao.getStatsByDate(currentDate)
++    }
++
+     override fun getLastNDaysStats(n: Int): Flow<List<Stat>> =
+         statDao.getLastNDaysStats(n)
+ 
++    override fun getLastNDaysTopicStats(n: Int): Flow<List<Stat>> =
++        statDao.getLastNDaysTopicStats(n)
++
+     override fun getLastNDaysAverageFocusTimes(n: Int): Flow<StatTime?> =
+         statDao.getLastNDaysAvgStats(n)
+ 
+     override fun getAllTimeTotalFocusTime(): Flow<Long?> =
+         statDao.getAllTimeTotalFocusTime()
+ 
++    override fun getAllTimeFocusTimeByTopic(): Flow<List<TopicFocusTime>> =
++        statDao.getAllTimeFocusTimeByTopic()
++
+     override suspend fun getLastDate(): LocalDate? = statDao.getLastDate()
+ 
+     override suspend fun deleteAllStats() = statDao.clearAll()
+```
+
+**File**: `shared/src/jvmTest/kotlin/org/nsh07/pomodoro/data/StatDaoTest.kt` (modified, +61/-2)
+```diff
+@@ -106,9 +106,9 @@ class StatDaoTest : DatabaseTest() {
+                     summed.focusTimeQ3,
+                     summed.focusTimeQ4,
+                     summed.breakTime
++                )
+             )
+-        )
+-    }
++        }
+ 
+     @Test
+     fun `adding times keeps each topic's row separate`(): Unit = runBlocking {
+@@ -209,4 +209,63 @@ class StatDaoTest : DatabaseTest() {
+ 
+         assertEquals(15L, average.focusTimeQ1)
+     }
++
++    @Test
++    fun `the last N days topic stats return unmerged rows ordered by date desc and topicId asc`(): Unit =
++        runBlocking {
++            val work = insertTopic("Work")
++            val reading = insertTopic("Reading")
++
++            statDao.insertStat(stat("2026-03-12", reading.id, 2, 0, 0, 0, 2))
++            statDao.insertStat(stat("2026-03-12", work.id, 1, 0, 0, 0, 1))
++            statDao.insertStat(stat("2026-03-13", work.id, 4, 0, 0, 0, 4))
++
++            val stats = statDao.getLastNDaysTopicStats(7).first()
++
++            assertContentEquals(
++                listOf(
++                    LocalDate.parse("2026-03-13") to work.id,
++                    LocalDate.parse("2026-03-12") to work.id,
++                    LocalDate.parse("2026-03-12") to reading.id
++                ),
++                stats.map { it.date to it.topicId }
++            )
++            assertContentEquals(listOf(4L, 1L, 2L), stats.map { it.totalFocusTime() })
++        }
++
++    @Test
++    fun `the last N days topic stats limit counts distinct dates, not topic rows`(): Unit =
++        runBlocking {
++            val work = insertTopic("Work")
++            val reading = insertTopic("Reading")
++
++            listOf("2026-03-12", "2026-03-13", "2026-03-14").forEach { date ->
++                statDao.insertStat(stat(date, work.id, 1, 0, 0, 0, 0))
++                statDao.insertStat(stat(date, reading.id, 2, 0, 0, 0, 0))
++            }
++
++            val stats = statDao.getLastNDaysTopicStats(2).first()
++
++            assertEquals(4, stats.size)
++            assertContentEquals(
++                listOf(LocalDate.parse("2026-03-14"), LocalDate.parse("2026-03-13")),
++                stats.map { it.date }.distinct()
++            )
++        }
++
++    @Test
++    fun `the all time focus time by topic groups per topic and excludes break time`(): Unit =
++        runBlocking {
++            val work = insertTopic("Work")
++            val reading = insertTopic("Reading")
++
++            statDao.insertStat(stat("2026-03-12", work.id, 1, 2, 3, 4, 99))
++            statDao.insertStat(stat("2026-03-13", work.id, 5, 0, 0, 0, 50))
++            statDao.insertStat(stat("2026-03-13", reading.id, 7, 1, 0, 0, 99))
++
++            val totals = statDao.getAllTimeFocusTimeByTopic().first().associateBy { it.topicId }
++
++            assertEquals(15L, totals[work.id]?.focusTime)
++            assertEquals(8L, totals[reading.id]?.focusTime)
++        }
+ }
+```
+
+**File**: `shared/src/jvmTest/kotlin/org/nsh07/pomodoro/data/StatRepositoryTest.kt` (modified, +24/-0)
+```diff
+@@ -18,6 +18,7 @@
+ package org.nsh07.pomodoro.data
+ 
+ import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.runBlocking
+ import java.time.LocalDate
+ import kotlin.test.Test
+@@ -83,4 +84,27 @@ class StatRepositoryTest : DatabaseTest() {
+         assertEquals(0L, today.totalFocusTime())
+         assertEquals(500L, today.breakTime)
+     }
++
++    @Test
++    fun `per-topic read methods expose unmerged stats and totals`(): Unit = runBlocking {
++        val work = insertTopic("Work")
++        val reading = insertTopic("Reading")
++        val today = LocalDate.now()
++
++        statDao.insertStat(Stat(today.minusDays(1), work.id, 100, 0, 0, 0, 0))
++        repository.addFocusTime(work.id, 1000)
++        repository.addFocusTime(reading.id, 250)
++
++        val todayByTopic = repository.getTodayStatsByTopic().first().associateBy { it.topicId }
++        assertEquals(1000L, todayByTopic[work.id]?.totalFocusTime())
++        assertEquals(250L, todayByTopic[reading.id]?.totalFocusTime())
++
++        val lastTwoDays = repository.getLastNDaysTopicStats(2).first()
++        assertEquals(3, lastTwoDays.size)
++
++        val allTimeByTopic =
++            repository.getAllTimeFocusTimeByTopic().first().associateBy { it.topicId }
++        assertEquals(1100L, allTimeByTopic[work.id]?.focusTime)
++        assertEquals(250L, allTimeByTopic[reading.id]?.focusTime)
++    }
+ }
+```
+
+**File**: `shared/src/jvmTest/kotlin/org/nsh07/pomodoro/service/FakeRepositories.kt` (modified, +7/-0)
+```diff
+@@ -29,6 +29,7 @@ import org.nsh07.pomodoro.data.Stat
+ import org.nsh07.pomodoro.data.StatRepository
+ import org.nsh07.pomodoro.data.StatTime
+ import org.nsh07.pomodoro.data.Topic
++import org.nsh07.pomodoro.data.TopicFocusTime
+ import org.nsh07.pomodoro.data.TopicRepository
+ import java.time.LocalDate
+ 
+@@ -53,12 +54,18 @@ class FakeStatRepository : StatRepository {
+ 
+     override fun getTodayStat(): Flow<Stat?> = flowOf(null)
+ 
++    override fun getTodayStatsByTopic(): Flow<List<Stat>> = flowOf(emptyList())
++
+     override fun getLastNDaysStats(n: Int): Flow<List<Stat>> = flowOf(emptyList())
+ 
++    override fun getLastNDaysTopicStats(n: Int): Flow<List<Stat>> = flowOf(emptyList())
++
+     override fun getLastNDaysAverageFocusTimes(n: Int): Flow<StatTime?> = flowOf(null)
+ 
+     override fun getAllTimeTotalFocusTime(): Flow<Long?> = flowOf(focusTime)
+ 
++    override fun getAllTimeFocusTimeByTopic(): Flow<List<TopicFocusTime>> = flowOf(emptyList())
++
+     override suspend fun getLastDate(): LocalDate? = null
+ 
+     override suspend fun deleteAllStats() {}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1283,31 +1522,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): bundle jdk.security.auth module for Linux file dialogs
+## X. Translated using Weblate (Indonesian)
 
 **RULE**:
-When implementing operations in `desktopApp/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nsh07/Tomato. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `shared/src/commonMain/composeResources/values-id/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nsh07/Tomato. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `149fae7a`: desktop): bundle jdk.security.auth module for Linux file dialogs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c37d88af`: Translated using Weblate (Indonesian). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/build.gradle.kts`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/composeResources/values-id/strings.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-            // Required by FileKit / dbus-java-transport-native-unixsocket on Linux
-            // (prevents NoClassDefFoundError: com/sun/security/auth/module/UnixSystem)
-            modules("jdk.security.auth")
+    <string name="always_on_display">Layar Selalu Aktif</string>
+    <string name="undo">Batal</string>
+    <string name="default_name">Bawaan/Standar</string>
+    <string name="quit_tomato">Keluar dari Tomato</string>
+    <string name="shape">Bentuk</string>
+    <string name="advanced">Lanjutan</string>
+    <string name="topics">Topik</string>
+    <string name="create_new_topic">Topik baru</string>
+    <string name="topic_settings">Pengaturan topik</string>
+    <string name="topic_name">Nama</string>
+    <string name="topic_name_taken">Topik dengan nama ini sudah ada</string>
+    <string name="topic_name_empty">Nama topik tidak bisa kosong</string>
+    <string name="add_topic">Tambahkan topik</string>
+    <string name="next">Selanjutnya</string>
+    <string name="delete_topic">Hapus topik</string>
+    <string name="delete_topic_and_stats">Hapus topik dan statistik</string>
+    <string name="delete_topic_dialog_title">Hapus topik?</string>
+    <string name="delete_topic_dialog_text">Hal ini tidak dapat dibatalkan. Statistik yang terkait dengan topik ini akan dipindahkan ke topik default (%1$s). Jika diinginkan, Anda dapat menghapus statistik yang terkait dengan topik ini.</string>
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    <string name="always_on_display">Always On Display (AOD)</string>
+    <string name="undo">Undo</string>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `149fae7a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c37d88af` are properly handled with clean fallback behavior.

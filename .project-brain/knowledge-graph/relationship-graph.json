@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-25T11:44:51.920Z",
+  "updated_at": "2026-12-25T13:52:13.330Z",
   "statistics": {
-    "total_nodes": 1226,
-    "total_edges": 430,
+    "total_nodes": 1227,
+    "total_edges": 432,
     "domain_distribution": {
       "D": 581,
       "M": 1,
       "H": 333,
       "J": 42,
       "K": 110,
-      "L": 34,
+      "L": 35,
       "G": 1,
       "F": 74,
       "B": 18,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 415,
+      "CONSTRAINED_BY_ARCHITECTURE": 417,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 5
     }
@@ -27330,6 +27330,30 @@
       ],
       "created_at": "2026-12-25T11:44:51.920Z",
       "updated_at": "2026-12-25T11:44:51.920Z"
+    },
+    "DOM-L-377231E1": {
+      "id": "DOM-L-377231E1",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "backup): manual backup tags a HEAD that auto backup already pushed",
+      "summary": "Prevents defects observed in production commit `ae9670b3`: backup): manual backup tags a HEAD that auto backup already pushed. Unvalidated e -> When implementing operations in `src-tauri/src/commands/git_backup.rs`, engineers MUST enforce rigorous boundary validation, safe state tran",
+      "confidence": 0.91,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://xingkongliang-skills-manager/xingkongliang-skills-manager-learnings.md",
+        "source_version": "15bd5d4a",
+        "observed_at": "2026-12-25T13:51:36.969Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xingkongliang-skills-manager)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G",
+        "I"
+      ],
+      "created_at": "2026-12-25T13:52:13.329Z",
+      "updated_at": "2026-12-25T13:52:13.329Z"
     }
   },
   "edges": [
@@ -31632,6 +31656,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-I-067E2BC6 [I] with Domain F",
       "created_at": "2026-12-25T11:44:51.920Z"
+    },
+    {
+      "id": "EDGE-A3E7EB87C0D0",
+      "sourceId": "DOM-L-377231E1",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-377231E1 [L] with Domain G",
+      "created_at": "2026-12-25T13:52:13.330Z"
+    },
+    {
+      "id": "EDGE-8731C76392A7",
+      "sourceId": "DOM-L-377231E1",
+      "targetId": "NODE-I-domain-bridge-i",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-377231E1 [L] with Domain I",
+      "created_at": "2026-12-25T13:52:13.330Z"
     }
   ]
 }
