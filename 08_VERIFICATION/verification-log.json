@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-8RQB",
-    "timestamp": "2026-12-23T02:19:45.635Z",
-    "repository": "Automattic/harper",
-    "learningId": "learn-github-automattic-harper",
-    "contentHash": "541758efd5f954ec4ebbf3de9da5c044207b841773e55cb5f1e611f426333aca",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-91UP",
-    "timestamp": "2026-12-23T02:19:58.753Z",
-    "repository": "StarTrail-org/LEANN",
-    "learningId": "learn-github-startrail-org-leann",
-    "contentHash": "9b613040d3f39535abd0b34211f09e0821263f23270aaa6cb8655358cea31deb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-OLGY",
-    "timestamp": "2026-12-23T02:32:04.018Z",
-    "repository": "VideoRebirthAI/hyperflow-h3-flash",
-    "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-    "contentHash": "65ae38f1c98343684504b3389177962a50c6d82fc8039528a1ef75d40564be30",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-OMYF",
     "timestamp": "2026-12-23T02:32:05.943Z",
     "repository": "max-sixty/worktrunk",
@@ -7492,6 +7447,51 @@
     "contentHash": "af18338ffeddbae8c872949cd8c0bc4b9563b5877de862e3109183321eb822f5",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-XQ5T",
+    "timestamp": "2026-12-25T00:50:31.985Z",
+    "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+    "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+    "contentHash": "cd6a75819d7be0a13cbe6f7bdc70b2082581d7483e5d0e22fdfbf2222f99467b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-YAD8",
+    "timestamp": "2026-12-25T00:50:58.172Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "3a48ea26221637682d7f74c3050dcb2b49ec49b5525464ef557bbd69b30a48bc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-YH5T",
+    "timestamp": "2026-12-25T00:51:06.977Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "fc2c6f1d9d380c5149d06282b0a75629ee0309845929917acd8cdd7ab616890c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

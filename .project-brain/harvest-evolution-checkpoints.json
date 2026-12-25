@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T00:39:20.358Z",
+  "last_updated": "2026-12-25T00:51:16.066Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-25T00:39:14.608Z",
@@ -413,7 +413,7 @@
       "staged_for_review": 1
     },
     "pingcap-tidb-learnings.md": {
-      "processed_at": "2026-12-23T19:29:18.350Z",
+      "processed_at": "2026-12-25T00:51:14.025Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1353,7 +1353,7 @@
       "staged_for_review": 1
     },
     "zenbu-labs-terminal-browser-learnings.md": {
-      "processed_at": "2026-12-22T14:28:35.740Z",
+      "processed_at": "2026-12-25T00:51:11.264Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2768,7 +2768,7 @@
       "staged_for_review": 0
     },
     "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md": {
-      "processed_at": "2026-12-20T02:05:32.267Z",
+      "processed_at": "2026-12-25T00:51:13.162Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5313,7 +5313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13578,
+  "total_dossiers_evaluated": 13581,
   "total_canonical_promoted": 1198,
-  "total_staged_for_review": 10010
+  "total_staged_for_review": 10013
 }

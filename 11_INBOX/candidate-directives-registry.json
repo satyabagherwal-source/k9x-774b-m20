@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T00:39:18.686Z",
+  "last_updated": "2026-12-25T00:51:14.945Z",
   "directives": [
     {
       "id": "CD-001",
@@ -188019,6 +188019,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-51D664-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-YANV",
+      "directive_title": "restore COMPARE MATERIALIZED VIEW snapshots in memory",
+      "source_repo": "pingcap/tidb",
+      "source_commit": "e25fbf9a",
+      "staged_file": "11_INBOX/candidate-directives/CD-YANV-restore-compare-materialized-view-snapshots-in-memory.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YHGI",
+      "directive_title": "keep a video playing when its size arrives after playback starts",
+      "source_repo": "zenbu-labs/terminal-browser",
+      "source_commit": "083e8c1e",
+      "staged_file": "11_INBOX/candidate-directives/CD-YHGI-keep-a-video-playing-when-its-size-arrives-after-playback-starts.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YL3C",
+      "directive_title": "pixel: keep a video playing when its size arrives after playback starts",
+      "source_repo": "zenbu-labs-terminal-browser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YL3C-pixel-keep-a-video-playing-when-its-size-arrives-after-playback-starts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-E58505",
+      "directive_title": "Forensic Learning Record (Deep Inspection): nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E58505-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-YNB4",
+      "directive_title": "executor: restore COMPARE MATERIALIZED VIEW snapshots in memory",
+      "source_repo": "pingcap-tidb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YNB4-executor-restore-compare-materialized-view-snapshots-in-memory.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
     }
   ]
 }

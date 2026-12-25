@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T00:39:19.166Z",
+  "last_updated": "2026-12-25T00:51:15.362Z",
   "total_records": 4754,
   "domains": {
     "A": {
@@ -14802,8 +14802,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "2828be3d9a06025ee39fcdb11cd2b089d5b039261a702f7750fa1aefd02c0b69",
-      "created_at": "2026-12-23T19:29:09.283Z"
+      "content_hash": "4090fbf5c2c79f430f5b0f697117341374f938362a81690e891d5b8fbf0207a0",
+      "created_at": "2026-12-25T00:50:58.980Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -14871,8 +14871,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "a0820aaf0dd7dcc290c1e9e30bea8c199b295ed8062b02497b84aa3936ee38ab",
-      "created_at": "2026-12-23T19:29:19.953Z"
+      "content_hash": "8e2ee76dbf3071657017f1bf1d079bde859fa6dea381695d4835276ce830642d",
+      "created_at": "2026-12-25T00:51:15.362Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -17806,8 +17806,8 @@
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "ee3fb9d45f15f946f7c114d9d0edb6e949f09d69411649d51322ec4f67c8d0e1",
-      "created_at": "2026-12-22T14:28:20.547Z"
+      "content_hash": "805a504420f73bf750f2d715c9c414ff37192223b04c110a31d82a2ac9d47611",
+      "created_at": "2026-12-25T00:51:07.729Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants",
@@ -17842,8 +17842,8 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-learnings-architecture-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "217acc2bf9a189623c5cb793088b5f239d1a3c43e69faeeccc38f069331bab5b",
-      "created_at": "2026-12-22T14:28:37.349Z"
+      "content_hash": "c4e72b0bc31cc9aa249af9c2bb1176a661336cd031e7d7cbb9b17ab9666db6d3",
+      "created_at": "2026-12-25T00:51:12.408Z"
     },
     "DOM-D-2F30EB65": {
       "record_id": "DOM-D-2F30EB65",
@@ -20849,8 +20849,8 @@
       "title": "Research & Knowledge Intelligence: nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-      "content_hash": "b4eae9b3988bd57d0ef4089e582e1a8c1547ee6f064440dcbf96b681e855a054",
-      "created_at": "2026-12-20T02:05:18.694Z"
+      "content_hash": "8a454db89d74405169f520cb7dbec6f9d5d79fc9384e3e8108f35f21bff22024",
+      "created_at": "2026-12-25T00:50:32.378Z"
     },
     "domain_intelligence-architecture-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-onejs-one-core-invariants",
@@ -20867,8 +20867,8 @@
       "title": "Research & Knowledge Intelligence: hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings",
-      "content_hash": "f45d6bef5bd4d58088c0656054836a5cbab49c208a61eef3e17d9e5bc9afadf3",
-      "created_at": "2026-12-20T02:05:32.665Z"
+      "content_hash": "7c5cce91d95ff76a8f5ccf45de45c95de0ea1633bc8e4bfb9ea115b5486725c6",
+      "created_at": "2026-12-25T00:51:13.610Z"
     },
     "DOM-F-053419E8": {
       "record_id": "DOM-F-053419E8",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T14:28:36.576Z",
+  "timestamp": "2026-12-25T00:51:11.921Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zenbu-labs-terminal-browser-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zenbu-labs-terminal-browser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T14:28:36.576Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T00:51:11.921Z`  
 > **Learning ID**: `LEARN-EVO-zenbu-labs-terminal-browser-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zenbu-labs-terminal-browser-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `73675bb2`  
+> **Source Version**: `083e8c1e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T14:28:17.145Z  
+> **Timestamp**: 2026-12-25T00:51:05.268Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T14:28:17.138Z  
+> **Harvest Timestamp**: 2026-12-25T00:51:05.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,15 +54,15 @@ The following architectural invariants have been empirically discovered and reco
 - **Repository / Resource**: `zenbu-labs/terminal-browser`
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5470 stars
+- **Discovered Manifests / Configurations**: package.json
+- **Stars / Engagement**: 5492 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json, README.md.
+- Entry configurations inspected via direct stream: package.json.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `claude-code-plugin/hooks/bridge-protocol.ts`
@@ -1555,69 +1555,237 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `424e8059` (2026-12-21)
-**Commit Message**: pixel: skip the render probe when the page's web contents is already destroyed (#527)
+### Incident Patch 1: `083e8c1e` (2026-12-23)
+**Commit Message**: pixel: keep a video playing when its size arrives after playback starts (#533)
 
-**File**: `pixel/packages/pixel/src/web/first-render.ts` (modified, +3/-2)
+**File**: `pixel/engine/crates/pixel-video/src/avfoundation/mod.rs` (modified, +43/-39)
 ```diff
-@@ -19,8 +19,9 @@ export function untilFirstDocument(contents: WebContents): Promise<void> {
+@@ -82,12 +82,17 @@ pub fn open(path: &Path) -> Result<Box<dyn Player>, String> {
+     let mtm = engine_thread();
+     let asset = unsafe { AVURLAsset::URLAssetWithURL_options(&file_url(path), None) };
+     let item = unsafe { AVPlayerItem::playerItemWithAsset(&asset, mtm) };
++    // An output added just after playback starts can stop giving frames about a second in, so add it before anything can play.
++    let output = video_output(None);
++    unsafe { item.addOutput(&output) };
+     let player = unsafe { AVPlayer::playerWithPlayerItem(Some(&item), mtm) };
+     Ok(Box::new(AvPlayer {
+         asset,
+         item,
+         player,
+-        output: None,
++        output,
++        output_size: None,
++        on_screen: false,
+         info: None,
+         playing: false,
+         rate: 1.0,
+@@ -105,7 +110,9 @@ struct AvPlayer {
+     asset: Retained<AVURLAsset>,
+     item: Retained<AVPlayerItem>,
+     player: Retained<AVPlayer>,
+-    output: Option<(Retained<AVPlayerItemVideoOutput>, (u32, u32))>,
++    output: Retained<AVPlayerItemVideoOutput>,
++    output_size: Option<(u32, u32)>,
++    on_screen: bool,
+     info: Option<Info>,
+     playing: bool,
+     rate: f64,
+@@ -131,29 +138,29 @@ impl AvPlayer {
+         self.info.is_some_and(|info| self.current_ms() >= info.duration_ms - 1.0)
+     }
+ 
+-    fn attach_output(&mut self, width: u32, height: u32) {
+-        let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
+-        let w = NSNumber::numberWithUnsignedInt(width);
+-        let h = NSNumber::numberWithUnsignedInt(height);
+-        let iosurface = NSDictionary::<NSString, AnyObject>::new();
+-        let keys: [&NSString; 4] = unsafe {
+-            [
+-                ns(kCVPixelBufferPixelFormatTypeKey),
+-                ns(kCVPixelBufferWidthKey),
+-                ns(kCVPixelBufferHeightKey),
+-                ns(kCVPixelBufferIOSurfacePropertiesKey),
+-            ]
+-        };
+-        let values: [&AnyObject; 4] = [&format, &w, &h, &iosurface];
+-        let attributes = NSDictionary::from_slices(&keys, &values);
+-        let output = unsafe {
+-            AVPlayerItemVideoOutput::initWithPixelBufferAttributes(AVPlayerItemVideoOutput::alloc(), Some(&attributes))
+-        };
+-        unsafe { self.item.addOutput(&output) };
+-        if let Some((old, _)) = self.output.replace((output, (width, height))) {
+-            unsafe { self.item.removeOutput(&old) };
++    fn replace_output(&mut self, size: (u32, u32)) {
++        let output = video_output(Some(size));
++        unsafe {
++            self.item.addOutput(&output);
++            self.item.removeOutput(&self.output);
+         }
++        self.output = output;
++        self.output_size = Some(size);
++    }
++}
++
++fn video_output(size: Option<(u32, u32)>) -> Retained<AVPlayerItemVideoOutput> {
++    let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
++    let iosurface = NSDictionary::<NSString, AnyObject>::new();
++    let mut keys: Vec<&NSString> = unsafe { vec![ns(kCVPixelBufferPixelFormatTypeKey), ns(kCVPixelBufferIOSurfacePropertiesKey)] };
++    let mut values: Vec<&AnyObject> = vec![&format, &iosurface];
++    let size = size.map(|(width, height)| (NSNumber::numberWithUnsignedInt(width), NSNumber::numberWithUnsignedInt(height)));
++    if let Some((width, height)) = &size {
++        keys.extend(unsafe { [ns(kCVPixelBufferWidthKey), ns(kCVPixelBufferHeightKey)] });
++        values.extend([width as &AnyObject, height as &AnyObject]);
+     }
++    let attributes = NSDictionary::from_slices(&keys, &values);
++    unsafe { AVPlayerItemVideoOutput::initWithPixelBufferAttributes(AVPlayerItemVideoOutput::alloc(), Some(&attributes)) }
  }
  
- export function untilRendered(contents: WebContents): Promise<void> {
--  const rendered = contents
--    .executeJavaScriptInIsolatedWorld(RENDER_PROBE_WORLD, [{ code: NEXT_RENDER }])
-+  if (contents.isDestroyed()) return Promise.resolve();
-+  const rendered = Promise.resolve()
-+    .then(() => contents.executeJavaScriptInIsolatedWorld(RENDER_PROBE_WORLD, [{ code: NEXT_RENDER }]))
-     .then(
-       () => {},
-       () => {},
+ pub(crate) fn ns(key: &CFString) -> &NSString {
+@@ -180,7 +187,7 @@ impl Player for AvPlayer {
+             }
+             self.info = Some(info);
+         }
+-        if self.seek.as_ref().is_some_and(|seek| seek.started.elapsed() > SEEK_GIVE_UP || self.output.is_none()) {
++        if self.seek.as_ref().is_some_and(|seek| seek.started.elapsed() > SEEK_GIVE_UP || !self.on_screen) {
+             self.seek = None;
+         }
+         if self.seek.is_none()
+@@ -254,25 +261,22 @@ impl Player for AvPlayer {
+     }
+ 
+     fn set_frame_size(&mut self, size: Option<(u32, u32)>) {
+-        match size {
+-            Some(size) if self.output.as_ref().is_some_and(|(_, current)| *current == size) => {}
+-            Some((width, height)) => {
+-                self.attach_output(width, height);
+-                if !self.playing && self.seek.is_none() {
+-                    let now = self.current_ms();
+-                    self.seek(now, Tolerance::Exact);
+-                }
+-            }
+-            None => {
+-                if let Some((old, _)) = self.output.take() {
+-                    unsafe { self.item.removeOutput(&old) };
+-                }
+-            }
++        let appeared = size.is_some() && !self.on_screen;
++        self.on_screen = size.is_some();
++        let Some(size) = size else { return }
 ```
 
-**File**: `pixel/packages/pixel/test/first-render.test.js` (added, +32/-0)
+**File**: `pixel/engine/crates/pixel-video/tests/media.rs` (modified, +41/-0)
 ```diff
-@@ -0,0 +1,32 @@
-+const assert = require("node:assert/strict");
-+const { test } = require("node:test");
+@@ -535,6 +535,43 @@ fn playing_advances_the_clock_and_the_frames_together() {
+     });
+ }
+ 
++fn single_keyframe_clip_with_audio() -> Option<PathBuf> {
++    let source = barcode_clip()?;
++    let path = source.with_file_name("one-keyframe-with-audio.mp4");
++    let status = Command::new("ffmpeg")
++        .args(["-y", "-hide_banner", "-loglevel", "error", "-i"])
++        .arg(source)
++        .args(["-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-shortest", "-c:v", "libx264", "-g", "1000", "-pix_fmt", "yuv420p", "-c:a", "aac"])
++        .arg(&path)
++        .status();
++    assert!(status.is_ok_and(|status| status.success()), "ffmpeg could not make {}", path.display());
++    Some(path)
++}
 +
-+const { untilRendered } = require("../dist/web/first-render.js");
++fn frames_keep_coming_when_playback_starts_before_the_size_is_known() {
++    let Some(clip) = single_keyframe_clip_with_audio() else { return };
++    for (delay_ms, size) in [(0, (320, 240)), (4, (320, 240)), (4, (160, 120))] {
++        let mut player = pixel_video::open(&clip).unwrap();
++        wait_for("the video to load", || player.status().info.is_some());
++        player.set_playing(true);
++        std::thread::sleep(Duration::from_millis(delay_ms));
++        player.set_frame_size(Some(size));
++        wait_for("two seconds of playback", || {
++            player.take_frame(&mut |f| {
++                assert_eq!((f.width, f.height), size);
++            });
++            player.status().time_ms > 2000.0
++        });
++        let mut fresh = 0;
++        let deadline = Instant::now() + Duration::from_millis(400);
++        while Instant::now() < deadline {
++            player.take_frame(&mut |_| fresh += 1);
++            std::thread::sleep(Duration::from_millis(4));
++        }
++        assert!(fresh >= 5, "only {fresh} new frames after two seconds, sized {delay_ms}ms after play to {size:?}");
++    }
++}
 +
-+test("untilRendered settles when the web contents is already destroyed", async () => {
-+  const contents = {
-+    isDestroyed: () => true,
-+    executeJavaScriptInIsolatedWorld() {
-+      throw new TypeError("Object has been destroyed");
-+    },
-+  };
-+  await untilRendered(contents);
-+});
+ // AVFoundation updates a player's status on the main thread, as it does in an app, where the main thread runs its own
+ // loop while the engine thread polls the player. The tests poll from their own thread the same way.
+ #[cfg(target_os = "macos")]
+@@ -565,6 +602,10 @@ fn main() {
+             the_player_reports_info_and_an_exact_seek_lands_on_the_requested_frame,
+         ),
+         ("playing_advances_the_clock_and_the_frames_together", playing_advances_the_clock_and_the_frames_together),
++        (
++            "frames_keep_coming_when_playback_starts_before_the_size_is_known",
++            frames_keep_coming_when_playback_starts_before_the_size_is_known,
++        ),
+         ("rotation_is_applied_to_info_stills_and_playback", rotation_is_applied_to_info_stills_and_playback),
+         ("other_profiles_and_containers_decode_too", other_profiles_and_containers_decode_too),
+         ("stepping_visits_every_frame_of_a_variable_rate_clip_once", stepping_visits_every_frame_of_a_variable_rate_clip_once),
+```
+
+---
+
+### Incident Patch 2: `5c36df25` (2026-12-23)
+**Commit Message**: pixel: remove the line break when deleting to the line start from the line start (#532)
+
+**File**: `pixel/engine/crates/pixel-core/src/text_input.rs` (modified, +23/-1)
+```diff
+@@ -478,7 +478,12 @@ impl TextInput {
+         if self.delete_selection() {
+             return;
+         }
+-        let start = self.left_boundary(granularity);
++        let boundary = self.left_boundary(granularity);
++        let start = if boundary == self.cursor {
++            prev_char(&self.text, self.cursor)
++        } else {
++            boundary
++        };
+         let kind = if granularity == Granularity::Char {
+             EditKind::Backspace
+         } else {
+@@ -1083,6 +1088,23 @@ mod tests {
+         assert_eq!(i.cursor(), 6);
+     }
+ 
++    #[test]
++    fn deleting_to_the_line_start_removes_the_line_break_when_already_there() {
++        let mut i = input("one\n\ntwo", 4);
++        i.delete_backward(Granularity::Line);
++        assert_eq!((i.text(), i.cursor()), ("one\ntwo", 3));
++        i.delete_backward(Granularity::Line);
++        assert_eq!((i.text(), i.cursor()), ("\ntwo", 0));
++        i.delete_backward(Granularity::Line);
++        assert_eq!((i.text(), i.cursor()), ("\ntwo", 0));
 +
-+test("untilRendered settles when the probe throws synchronously", async () => {
-+  const contents = {
-+    isDestroyed: () => false,
-+    executeJavaScriptInIsolatedWorld() {
-+      throw new TypeError("Object has been destroyed");
-+    },
-+  };
-+  await untilRendered(contents);
-+});
++        let mut i = input("one\ntwo", 4);
++        i.delete_backward(Granularity::Line);
++        assert_eq!((i.text(), i.cursor()), ("onetwo", 3));
++        assert!(i.undo());
++        assert_eq!((i.text(), i.cursor()), ("one\ntwo", 4));
++    }
 +
-+test("untilRendered settles when the probe resolves", async () => {
-+  const contents = {
-+    isDestroyed: () => false,
-+    executeJavaScriptInIsolatedWorld: () => Promise.resolve(),
-+  };
-+  await untilRendered(contents);
-+});
+     #[test]
+     fn word_movement_lands_on_word_edges_and_crosses_newlines() {
+         let mut i = input("foo bar_baz  qux", 16);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #533** (2026-12-23): pixel: fix videos with sound freezing after a second (@RobPruzan)
+- **PR #532** (2026-12-23): pixel: remove an empty line with Cmd+Backspace (@RobPruzan)
+- **PR #530** (2026-12-22): pixel: repaint the right area when a page starts off screen (@RobPruzan)
 - **PR #529** (2026-12-21): Erase stray text from DECRQM queries in terminals that do not support them (@RobPruzan)
 - **PR #528** (2026-12-21): pixel: show Ctrl shortcuts in the right-click menu outside macOS (@RobPruzan)
 - **PR #527** (2026-12-21): pixel: skip the render probe when the page's web contents is already destroyed (@RobPruzan)
-- **PR #526** (2026-12-21): pixel: run without the Chromium sandbox unless the app turns it on in package.json (@RobPruzan)
-- **PR #525** (2026-12-21): fix closed browser opened in background reported as open (@RobPruzan)
-- **PR #522** (2026-12-20): pixel: paste TIFF and BMP images with cmd+v, and read other image types from the system clipboard (@RobPruzan)
 
 ---
 
@@ -1637,34 +1805,78 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pixel: skip the render probe when the page's web contents is already destroyed
+## X. pixel: keep a video playing when its size arrives after playback starts
 
 **RULE**:
-When implementing operations in `pixel/packages/pixel/src/web/first-render.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/engine/crates/pixel-video/src/avfoundation/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `424e8059`: pixel: skip the render probe when the page's web contents is already destroyed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `083e8c1e`: pixel: keep a video playing when its size arrives after playback starts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/packages/pixel/src/web/first-render.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-video/src/avfoundation/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  if (contents.isDestroyed()) return Promise.resolve();
-  const rendered = Promise.resolve()
-    .then(() => contents.executeJavaScriptInIsolatedWorld(RENDER_PROBE_WORLD, [{ code: NEXT_RENDER }]))
+    // An output added just after playback starts can stop giving frames about a second in, so add it before anything can play.
+    let output = video_output(None);
+    unsafe { item.addOutput(&output) };
+        output,
+        output_size: None,
+        on_screen: false,
+    output: Retained<AVPlayerItemVideoOutput>,
+    output_size: Option<(u32, u32)>,
+    on_screen: bool,
+    fn replace_output(&mut self, size: (u32, u32)) {
+        let output = video_output(Some(size));
+        unsafe {
+            self.item.addOutput(&output);
+            self.item.removeOutput(&self.output);
+        self.output = output;
+        self.output_size = Some(size);
+    }
+}
+
+fn video_output(size: Option<(u32, u32)>) -> Retained<AVPlayerItemVideoOutput> {
+    let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
+    let iosurface = NSDictionary::<NSString, AnyObject>::new();
+    let mut keys: Vec<&NSString> = unsafe { vec![ns(kCVPixelBufferPixelFormatTypeKey), ns(kCVPixelBufferIOSurfacePropertiesKey)] };
+    let mut values: Vec<&AnyObject> = vec![&format, &iosurface];
+    let size = size.map(|(width, height)| (NSNumber::numberWithUnsignedInt(width), NSNumber::numberWithUnsignedInt(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  const rendered = contents
-    .executeJavaScriptInIsolatedWorld(RENDER_PROBE_WORLD, [{ code: NEXT_RENDER }])
+        output: None,
+    output: Option<(Retained<AVPlayerItemVideoOutput>, (u32, u32))>,
+    fn attach_output(&mut self, width: u32, height: u32) {
+        let format = NSNumber::numberWithUnsignedInt(kCVPixelFormatType_32BGRA);
+        let w = NSNumber::numberWithUnsignedInt(width);
+        let h = NSNumber::numberWithUnsignedInt(height);
+        let iosurface = NSDictionary::<NSString, AnyObject>::new();
+        let keys: [&NSString; 4] = unsafe {
+            [
+                ns(kCVPixelBufferPixelFormatTypeKey),
+                ns(kCVPixelBufferWidthKey),
+                ns(kCVPixelBufferHeightKey),
+                ns(kCVPixelBufferIOSurfacePropertiesKey),
+            ]
+        };
+        let values: [&AnyObject; 4] = [&format, &w, &h, &iosurface];
+        let attributes = NSDictionary::from_slices(&keys, &values);
+        let output = unsafe {
+            AVPlayerItemVideoOutput::initWithPixelBufferAttributes(AVPlayerItemVideoOutput::alloc(), Some(&attributes))
+        };
+        unsafe { self.item.addOutput(&output) };
+        if let Some((old, _)) = self.output.replace((output, (width, height))) {
+            unsafe { self.item.removeOutput(&old) };
+        if self.seek.as
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `424e8059` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `083e8c1e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

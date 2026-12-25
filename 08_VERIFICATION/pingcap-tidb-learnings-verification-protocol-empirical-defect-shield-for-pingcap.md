@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T19:29:19.298Z",
+  "timestamp": "2026-12-25T00:51:14.790Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T19:29:19.298Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T00:51:14.790Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `d6835d83`  
+> **Source Version**: `e25fbf9a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T19:29:06.349Z  
+> **Timestamp**: 2026-12-25T00:50:56.419Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T19:29:06.343Z  
+> **Harvest Timestamp**: 2026-12-25T00:50:56.414Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40885 stars
+- **Stars / Engagement**: 40888 stars
 
 ---
 
@@ -1951,11 +1951,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75315** (2026-12-23): **ingestor: isolate local engine SST ingestion loop**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72437  Problem Summary:  The local engine file mixes its lifecycle and data access with the queue that merges and ingests SST files. Keeping the ingestion loop together makes its flush, progress, and pending-size invariants easier to review.  ### What changed and how does it work?  - Move the contiguous SST queue, merge, ingest, and flush block from `engine.go` into `engine_ingest.go`. - Keep the existing logic unchanged, including low-disk direct ingestion, pending file-size accounting, and flush progress.  This is extracted from #74049; that PR retains the change until this PR merges.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Validation (Ready profile):  - `make bazel_prepare` - `./tools/check/failpoint-go-test.sh pkg/ingestor/ingestctrl -ru
+- **Issue #75370** (2026-12-24): **executor: disallow GCS sources for LOAD DATA and IMPORT INTO**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75353  Problem Summary: GCS URIs are accepted as IMPORT INTO and LOAD DATA sources and as IMPORT INTO cloud storage settings in 8.5.8.  ### What changed and how does it work?  Reject `gs://` and `gcs://` sources for IMPORT INTO and LOAD DATA, and reject GCS values for the IMPORT INTO `cloud_storage_uri` option and global `tidb_cloud_storage_uri`. Accept mixed-case schemes for detection. Retain GCS support in `intest` builds so existing GCS integration tests continue to run.  Handling a GCS value for `tidb_cloud_storage_uri` persisted before or during a rolling upgrade is out of scope for this PR. When an upgraded node reloads that value, `IMPORT INTO` without an explicit `cloud_storage_uri` may use local disk or a previously configured S3 bucket.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [x] Integration test - [x] Manual test (add detailed scripts or steps below)  make server, and started a v8.5.8 playground 
 
-- **Issue #75275** (2026-12-23): **Sysbench oltp_point_select QPS drops 1.76% after #72856**
-  *Symptoms*: ## Bug Report  ### 1. Minimal reproduce step (Required)  1. Deploy a cluster with three TiDB and three TiKV instances under default `REPEATABLE READ` isolation with prepared plan cache enabled. Pin TiKV to `fefc79afb04d` and PD to `9fae72bb6819`. 2. Prepare the sysbench tables (32 tables, 10,000,000 rows per table). Run `oltp_point_select` against TiDB with 240 client threads (80 threads per TiDB instance) for 10 minutes per run after warmup, keeping the dataset and client settings the same for both commits. 3. Compare the TiDB commits listed below on the same cluster using symmetric ordering (`A, B, B, A`), keeping TiKV and PD fixed.  ### 2. What did you expect to see? (Required)  Comparable point-select throughput and compile latency on both TiDB commits.  ### 3. What did you see instead (Required)  Mean QPS decreased by **1.76%** relative to the parent commit after #72856 (2 runs per commit on the same cluster, `p = 0.046`; an independent 4-vs-4 comparison also reproduced a **1.16%** QPS drop, `p = 0.0058`).  | Description | TiDB | TiKV | PD | Mean QPS | | --- | --- | --- | --- | ---: | | Last success | pingcap/tidb@049bb177fa01 | tikv/tikv@fefc79afb04d | tikv/pd@9fae72bb6819 | 336,369.11 | | First regression | pingcap/tidb@40c5806c3f6c | tikv/tikv@fefc79afb04d | tikv/pd@9fae72bb6819 | 330,446.09 |  Average query latency increased from `0.5739` to `0.5846 ms` (`+1.87%`), and average compile latency (`compile_avg`) increased from `26.40` to `29.01 µs` (**`+9.91%`**, `p = 9.
+- **Issue #75363** (2026-12-25): **[release-8.5] server: add connection type, TLS version and cipher suite to connection event logs**
+  *Symptoms*: This is an automated cherry-pick of #75326  /assign bb7133  <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75325  Problem Summary:  The `connection event` logs (`tidb_enable_connection_event_log`) do not show whether a connection uses TLS, which TLS version, or which cipher suite.  ### What changed and how does it work?  The `connection event` log (`login_success` and `logout`) gets three new fields:  - `connectionType`: `TCP`, `UnixSocket`, or `SSL/TLS`, the same values audit plugins get in `ConnectionInfo.ConnectionType`. - `tlsVersion`: for example `TLSv1.3`, the same names as the `Ssl_version` status variable. Empty for non-TLS connections. - `cipherSuite`: for example `TLS_AES_128_GCM_SHA256`, the same names as the `Ssl_cipher` status variable. Empty for non-TLS connections.  `connectInfo()` and the log now share one helper that decides the connection type, so both always agree. On release-8.5 the TLS state comes from the connection's own TLS handshake. This branch has no gateway-forwarded TLS state, so that case from #75326 does not app
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1972,792 +1972,543 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3373fb0` (2026-12-23)
-**Commit Message**: br: honor metadata concurrency and stop looping on ingested SST read failures (#75208)
+### Incident Patch 1: `3bd81a56` (2026-12-24)
+**Commit Message**: executor: restore COMPARE MATERIALIZED VIEW snapshots in memory (#75279)
 
-ref pingcap/tidb#50701, ref pingcap/tidb#74882
+close pingcap/tidb#75252
 
-**File**: `br/pkg/restore/log_client/log_file_manager.go` (modified, +1/-1)
+**File**: `pkg/executor/mview_compare.go` (modified, +20/-41)
 ```diff
-@@ -423,7 +423,7 @@ func (lm *LogFileManager) GetCompactionIter(ctx context.Context) iter.TryNextor[
+@@ -84,7 +84,7 @@ type compareMaterializedViewRecordSetExec struct {
+ 	exec.BaseExecutor
+ 
+ 	recordSet sqlexec.RecordSet
+-	release   func() error
++	release   func()
+ 	closeOnce sync.Once
+ 	closeErr  error
  }
- 
- func (lm *LogFileManager) GetIngestedSSTs(ctx context.Context) iter.TryNextor[SSTs] {
--	return iter.FlatMap(lm.withMigrations.IngestedSSTs(ctx, lm.storage), func(c *backuppb.IngestedSSTs) iter.TryNextor[SSTs] {
-+	return iter.FlatMap(lm.withMigrations.IngestedSSTs(ctx, lm.storage, lm.metadataDownloadBatchSize), func(c *backuppb.IngestedSSTs) iter.TryNextor[SSTs] {
- 		remap := map[int64]int64{}
- 		for _, r := range c.RewrittenTables {
- 			remap[r.AncestorUpstream] = r.Upstream
-```
-
-**File**: `br/pkg/restore/log_client/migration.go` (modified, +4/-2)
-```diff
-@@ -436,8 +436,10 @@ func (wm *WithMigrations) Compactions(ctx context.Context, s storeapi.Storage) i
- 	})
- }
- 
--func (wm *WithMigrations) IngestedSSTs(ctx context.Context, s storeapi.Storage) iter.TryNextor[*backuppb.IngestedSSTs] {
--	filteredOut := iter.FilterOut(stream.LoadIngestedSSTs(ctx, s, wm.fullBackups), func(ebk stream.IngestedSSTsGroup) bool {
-+func (wm *WithMigrations) IngestedSSTs(
-+	ctx context.Context, s storeapi.Storage, concurrency uint,
-+) iter.TryNextor[*backuppb.IngestedSSTs] {
-+	filteredOut := iter.FilterOut(stream.LoadIngestedSSTs(ctx, s, wm.fullBackups, concurrency), func(ebk stream.IngestedSSTsGroup) bool {
- 		gts := ebk.GroupTS()
- 		// Note: if a backup happens during restoring, though its `backupts` is less than the ingested ssts' groupts,
- 		// it is still possible that it backed the restored stuffs up.
-```
-
-**File**: `br/pkg/restore/log_client/migration_test.go` (modified, +6/-6)
-```diff
-@@ -620,7 +620,7 @@ func TestNotRestoreIncomplete(t *testing.T) {
- 	wm.AddIngestedSSTs(pef(t, ebk, 0, strg))
- 	wm.SetRestoredTS(91)
- 
--	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg))
-+	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg, 0))
- }
- 
- func TestRestoreSegmented(t *testing.T) {
-@@ -634,7 +634,7 @@ func TestRestoreSegmented(t *testing.T) {
- 	wm.AddIngestedSSTs(pef(t, ebk2, 1, strg))
- 	wm.SetRestoredTS(91)
- 
--	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg), "001", "002")
-+	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg, 1), "001", "002")
- }
- 
- func TestFilteredOut(t *testing.T) {
-@@ -651,7 +651,7 @@ func TestFilteredOut(t *testing.T) {
- 	wm.SetRestoredTS(89)
- 	wm.SetStartTS(42)
- 
--	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg))
-+	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg, 2))
- }
- 
- func TestMultiRestores(t *testing.T) {
-@@ -672,7 +672,7 @@ func TestMultiRestores(t *testing.T) {
- 	wm.AddIngestedSSTs(pef(t, ebka2, 4, strg))
- 	wm.SetRestoredTS(91)
- 
--	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg), "101", "102", "001", "002")
-+	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg, 2), "101", "102", "001", "002")
- }
- 
- func TestMultiFilteredOutOne(t *testing.T) {
-@@ -693,7 +693,7 @@ func TestMultiFilteredOutOne(t *testing.T) {
- 	wm.AddIngestedSSTs(pef(t, ebka2, 4, strg))
- 	wm.SetRestoredTS(89)
- 
--	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg), "101", "102")
-+	assertFullBackupPfxs(t, wm.IngestedSSTs(ctx, strg, 2), "101", "102")
- }
- 
- func TestError(t *testing.T) {
-@@ -709,6 +709,6 @@ func TestError(t *testing.T) {
- 		*err = errors.New("not my fault")
- 	})
- 
--	it := wm.IngestedSSTs(ctx, strg)
-+	it := wm.IngestedSSTs(ctx, strg, 1)
- 	require.ErrorContains(t, it.TryNext(ctx).Err, "not my fault")
- }
-```
-
-**File**: `br/pkg/stream/stream_metas.go` (modified, +24/-32)
-```diff
-@@ -508,6 +508,8 @@ type MigrationExt struct {
- 	s                storeapi.Storage
- 	prefix           string
- 	operationContext operation.Context
-+	// IngestedSSTConcurrency limits metadata reads during migration. Zero uses the default.
-+	IngestedSSTConcurrency uint
- 	// The hooks used for tracking the execution.
- 	// See the `Hooks` type for more details.
- 	Hooks Hooks
-@@ -790,12 +792,8 @@ func (m MigrationExt) Load(ctx context.Context, opts ...LoadOptions) (Migrations
- }
- 
- func (m MigrationExt) DryRun(f func(MigrationExt)) []objstore.Effect {
--	batchSelf := MigrationExt{
--		s:                objstore.Batch(m.s),
--		prefix:           m.prefix,
--		operationContext: m.operationContext,
--		Hooks:            m.Hooks,
--	}
-+	batchSelf := m
-+	batchSelf.s = objstore.Batch(m.s)
- 	f(batchSelf)
- 	return batchSelf.s.(*objstore.Batched).ReadOnlyEffects()
- }
-@@ -1068,6 +1066,8 @@ func (m MigrationExt) migrateTo(ctx context.Context, mig *pb.Migration, opts ...
- 	result := MigratedTo{
- 		NewBase: NewMigration(),
- 	}
-+	// A BASE-only retry skips log truncation but must preserve the existing cutoff.
-+	result.NewBase.TruncatedTo = mig.TruncatedTo
- 	m.processCompactions(ctx, mig, &result)
- 	m.processDestroyPrefixes(ctx, mig, &result)
- 	m.processExtFullBackup(ctx, mig, &result)
-@@ -1289,7 +1289,6 @@ func (m MigrationExt) tryRemovePrefix(ctx context.Context, pfx string, out *Migr
- 
- // processTruncatedTo tries to remove outdated compaction, filling the not-yet removed compactions to the new migration.
- func (m MigrationExt) processTruncatedTo(ctx context.Context, mig *pb.Migration, result *MigratedTo) {
--	result.NewBase.TruncatedTo = mig.TruncatedTo
- 	m.Hooks.StartLoadingMetaForTruncating()
- 	mdSet := new(StreamMetadataSet)
- 	mdSet.MetadataDownloadBatchSize = migrationMetadataDownloadBatchSize
-@@ -1325,34 +1324,23 @@ func (m MigrationExt) processCompactions(ctx context.Context, mig *pb.Migration,
- }
- 
- func (m MigrationExt) processExtFullBackup(ctx context.Context, mig *pb.Migration, result *MigratedTo) {
--	groups := LoadIngestedSSTs(ctx, m.s, mig.IngestedSstPaths)
--	processGroup := func(outErr error, e IngestedSSTsGroup) (copyToNewMig bool, err error) {
--		if outErr != nil {
--			return true, outErr
--		}
--
--		if !e.GroupFinished() {
--			return true, nil
--		}
--
--		if e.GroupTS() >= mig.TruncatedTo {
--			return true, nil
--		}
--
--		for _, b := range e {
--			m.tryRemovePrefix(ctx, b.FilesPrefixHint, result)
--		}
--		return false, nil
--	}
--	for err, item := range iter.AsSeq(ctx, groups) {
--		copyToNewMig, err := processGroup(err, item)
-+	groups := LoadIngestedSSTs(ctx, m.s, mig.IngestedSstPaths, m.IngestedSSTConcurrency)
-+	for err, group := range iter.AsSeq(ctx, groups) {
- 		if err != nil {
-+			// LoadIngestedSSTs fails before emitting any group. Preserve every path
-+			// for a retry and stop consuming the terminal error from iter.Fail.
- 			result.Warn(err)
-+			result.NewBase.IngestedSstPaths = mig.IngestedSstPaths
-+			return
- 		}
--		if copyToNewMig {
--			for _, exb := range item {
--				result.NewBase.IngestedSstPaths = append(result.NewBase.IngestedSstPaths, exb.path)
-+		if !group.GroupFinished() || group.GroupTS() >= mig.TruncatedTo {
-+			for _, backup := range group {
-+				result.NewBase.IngestedSstPaths = append(result.NewBase.IngestedSstPaths, backup.path)
- 			}
-+			continue
-+		}
-+		for _, backup := range group {
-+			m.tryRemovePrefix(ctx, backup.FilesPrefixHint, result)
- 		}
- 	}
- }
-@@ -1386,7 +1374,11 @@ func LoadIngestedSSTs(
- 	ctx context.Context,
- 	s storeapi.Storage,
- 	paths []string,
-+	concurrency uint,
- ) iter.TryNextor[IngestedSSTsGroup] {
-+	if concurrency == 0 {
-+		concurrency = migrationMetadataDownloadBatchSize
-+	}
- 	ctx, cancel := context.WithCancel(ctx)
- 	defer cancel()
- 
-@@ -1403,7 +1395,7 @@ func LoadIngestedSSTs(
- 				Item:  PathedIngestedSSTs{IngestedSSTs: backup, path: name},
- 			}, nil
- 		},
--		iter.WithConcurrency(migrationMetadataDownloadBatchSize),
-+		iter.WithConcurrency(concurrency),
- 	)
- 	// Transform emits in completion order. Restore path order before validating each group's finished marker.
- 	backups := make([]PathedIngestedSSTs, len(paths))
-```
-
-**File**: `br/pkg/stream/stream_metas_test.go` (modified, +105/-0)
-```diff
-@@ -16,6 +16,7 @@ import (
- 	"strings"
- 	"sync"
- 	"testing"
-+	"testing/synctest"
- 	"time"
- 
- 	"github.com/fsouza/fake-gcs-server/fakestorage"
-@@ -3053,6 +3054,110 @@ func TestCreator(t *testing.T) {
- 	require.Equal(t, mig.Version, SupportedMigVersion)
- }
- 
-+type ingestedSSTReadHook struct {
-+	storeapi.Storage
-+	beforeRead func(context.Context, string) error
-+}
-+
-+func (s ingestedSSTReadHook) ReadFile(ctx context.Context, name string) ([]byte, error) {
-+	if err := s.beforeRead(ctx, name); err != nil {
-+		return nil, err
-+	}
-+	return s.Storage.ReadFile(ctx, name)
-+}
-+
-+func TestIngestedSSTReadOrder(t *testing.T) {
-+	s := tmp(t)
-+	id := makeID()
-+	paths := []string{
-+		pef(t, extFullBkup(id, prefix("first")), 1, s),
-+		pef(t, extFullBkup(id, prefix("middle")), 2, s),
-+		pef(t, extFullBkup(id, prefix("last"), finished(), asIfTS(10)), 3, s),
-+	}
-+	synctest.Test(t, func(t *testing.T) {
-+		// Hold both slots, then let the later segments overtake the first.
-+		started := make(chan string, len(paths))
-+		first, rest := make(chan struct{}), make(chan struct{})
-+		est := MigrationExtension(ingestedSSTReadHook{s, func(_ context.Context, name string) error {
-+			started <- name
-+			if name == paths[0] {
-+				<-first
-+			} else {
-+				<-rest
-+			}
-+			return nil
-+		}})
-+		est.IngestedSSTConcurrency = 2
-+		result := MigratedTo{NewBase: NewMigration()}
-+		go est.processExtFullBackup(t.Context(), mig(mExtFullBackup(paths...), mTruncatedTo(10)), &result)
-+		synctest.Wait()
-+		require.Len(t, started, 2)
-+		close(rest)
-+		synctest.Wait()
-+		close(first)
-+		synctest.Wait()
-+		require.Empty(t, result.Warnings)
-+		require.Equal(t, paths, result.NewBase.IngestedSstPaths)
-+	})
-+}
-+
-+func TestCancelIngestedSSTReads(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		ctx, cancel := context.WithCancel(t.Context())
-+		defer cancel()
-+		s := ingestedSSTReadHook{beforeRead: func(ctx context.Context, _ string) error {
-+			<-ctx.Done()
-+			return ctx.Err()
-+		}}
-+		done := make(chan error, 1)
-+		go func() {
-+			groups := LoadIngestedSSTs(ctx, s, []string{"a", "b", "c"}, 2)
-+			done <- groups.TryNext(ctx).Err
-+		}()
-+		synctest.Wait()
-+		cancel()
-+		require.ErrorContains(t, <-done, context.Canceled.Error())
-+	})
-+}
-+
-+func TestTruncateRetriesIngestedSSTRead(t *testing.T) {
-+	ctx := t.Context()
-+	s := tmp(t)
-+	old := pef(t, extFullBkup(prefix("old"), makeID(), asIfTS(9), finished()), 1, s)
-+	keep := pef(t, extFullBkup(prefix("keep"), makeID(), asIfTS(10), finished()), 2, s)
-+	require.NoError(t, s.WriteFile(ctx, "old/data.sst", []byte("data")))
-+	require.NoError(t, s.WriteFile(ctx, "keep/data.sst", []byte("data")))
-+	pmig(s, 1, mig(mExtFullBackup(old, keep), mTruncatedTo(10)))
-+
-+	// Both objects are valid. Only the first truncate sees a storage outage.
-+	unavailable := ingestedSSTReadHook{s, func(_ context.Context, name string) error {
-+		if name == keep {
-+			return errors.New("temporary storage failure")
-+		}
-+		return nil
-+	}}
-+	result, err := MigrationExtension(unavailable).MergeAndMigrateTo(ctx, math.MaxInt, MMOptSkipLockingInTest())
-+	require.NoError(t, err)
-+	require.Len(t, result.Warnings, 1)
-+	require.ErrorContains(t, result.Warnings[0], "temporary storage failure")
-+	require.FileExists(t, path.Join(s.Base(), "old/data.sst"))
-+
-+	// Retry from the persisted BASE after the original migration was removed.
-+	est := MigrationExtension(s)
-+	loaded, err := est.Load(ctx)
-+	require.NoError(t, err)
-+	require.Equal(t, []string{old, keep}, loaded.Base.IngestedSstPaths)
-+	result, err = est.MergeAndMigrateTo(ctx, math.MaxInt, MMOptSkipLockingInTest())
-+	require.NoError(t, err)
-+	require.Empty(t, result.Warnings)
-+	loaded, err = est.Load(ctx)
-+	require.NoError(t, err)
-+	require.Equal(t, uint64(10), loaded.Base.TruncatedTo)
-+	require.Equal(t, []string{keep}, loaded.Base.IngestedSstPaths)
-+	require.NoFileExists(t, path.Join(s.Base(), "old/data.sst"))
-+	require.FileExists(t, path.Join(s.Base(), "keep/data.sst"))
-+}
-+
- func TestGroupedExtFullBackup(t *testing.T) {
- 	ctx := context.Background()
- 	s := tmp(t)
-```
-
-**File**: `br/pkg/task/stream.go` (modified, +1/-0)
-```diff
-@@ -1192,6 +1192,7 @@ func RunStreamTruncate(c context.Context, g glue.Glue, cmdName string, cfg *Stre
- 
- 	if cfg.CleanUpCompactions {
- 		est := stream.MigrationExtension(extStorage).WithOperationContext(cfg.OperationContext)
-+		est.IngestedSSTConcurrency = cfg.MetadataDownloadBatchSize
- 		est.Hooks = stream.NewProgressBarHooks(console)
- 		newSN := math.MaxInt
- 		optPrompt := stream.MMOptInteractiveCheck(func(ctx context.Context, m *backuppb.Migration) bool {
-```
-
----
-
-### Incident Patch 2: `127912cf` (2026-12-23)
-**Commit Message**: ddl: fix flaky cancellation in the MLog ADD COLUMN refresh lock test (#75259)
-
-close pingcap/tidb#73418
-
-**File**: `pkg/ddl/tests/materializedviewlog/mview_output_log_test.go` (modified, +16/-9)
-```diff
-@@ -222,29 +222,36 @@ func TestAlterMaterializedViewLogAddColumnRefreshLockLifetime(t *testing.T) {
- 				tk.MustExec("create table t_alter_mlog_lock (a int not null, b int not null)")
- 				tk.MustExec("create materialized view log on t_alter_mlog_lock (a, b)")
- 				tk.MustExec("create materialized view mv_alter_mlog_lock (a, s, cnt) refresh fast as select a, sum(b), count(1) from t_alter_mlog_lock group by a")
--				tk.MustExec("create materialized view log on mv_alter_mlog_lock (a)")
--				mv, err := dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("mv_alter_mlog_lock"))
--				require.NoError(t, err)
--				lockName := fmt.Sprintf("mv_refresh_%d_%d", mv.Meta().DBID, mv.Meta().ID)
- 
-+				isAddColumnJob := func(job *model.Job) bool {
-+					return job.TableName == "$mlog$mv_alter_mlog_lock" &&
-+						(job.Type == model.ActionAddColumn || job.Type == model.ActionMultiSchemaChange)
-+				}
-+				// Register before CREATE to exercise the same-named job on every run.
-+				// Its final schema sync callback can run after CREATE returns.
- 				if rollback {
- 					cancelTK := newMViewTestKit(t, store)
- 					var cancelled atomic.Bool
- 					testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/afterWaitSchemaSynced", func(job *model.Job) {
--						if job.TableName != "$mlog$mv_alter_mlog_lock" || !cancelled.CompareAndSwap(false, true) {
-+						if !isAddColumnJob(job) || !job.IsRunning() || !cancelled.CompareAndSwap(false, true) {
- 							return
- 						}
- 						errs, err := ddl.CancelJobs(context.Background(), cancelTK.Session(), []int64{job.ID})
--						require.NoError(t, err)
--						require.Len(t, errs, 1)
--						require.NoError(t, errs[0])
-+						if err != nil || len(errs) != 1 || errs[0] != nil {
-+							t.Errorf("failed to cancel %s job %d: err=%v, job errors=%v", job.Type, job.ID, err, errs)
-+						}
- 					})
- 				}
-+				tk.MustExec("create materialized view log on mv_alter_mlog_lock (a)")
-+				mv, err := dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("mv_alter_mlog_lock"))
-+				require.NoError(t, err)
-+				lockName := fmt.Sprintf("mv_refresh_%d_%d", mv.Meta().DBID, mv.Meta().ID)
-+
- 				paused := make(chan struct{})
- 				resume := make(chan struct{})
- 				var signalled atomic.Bool
- 				testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeWaitSchemaSynced", func(job *model.Job, _ int64) {
--					if job.TableName == "$mlog$mv_alter_mlog_lock" &&
-+					if isAddColumnJob(job) &&
- 						(job.IsDone() || job.IsRollbackDone()) && signalled.CompareAndSwap(false, true) {
- 						close(paused)
- 						<-resume
-```
-
----
-
-### Incident Patch 3: `15600cc4` (2026-12-23)
-**Commit Message**: test: stabilize flaky TestLDAPStartTLSTimeout (#75246)
-
-close pingcap/tidb#75245
-
-**File**: `pkg/privilege/privileges/ldap/BUILD.bazel` (modified, +2/-1)
-```diff
-@@ -32,8 +32,9 @@ go_test(
-         "test/ldap.key",
-     ],
-     flaky = True,
--    shard_count = 5,
-+    shard_count = 6,
-     deps = [
-+        "//pkg/privilege/conn",
-         "@com_github_go_asn1_ber_asn1_ber//:asn1-ber",
-         "@com_github_go_ldap_ldap_v3//:ldap",
-         "@com_github_ngaut_pools//:pools",
-```
-
-**File**: `pkg/privilege/privileges/ldap/ldap_common_test.go` (modified, +523/-6)
-```diff
-@@ -16,19 +16,23 @@ package ldap
- 
- import (
- 	"bufio"
-+	"context"
- 	"crypto/tls"
- 	"crypto/x509"
- 	_ "embed"
-+	"errors"
- 	"io"
- 	"net"
- 	"strconv"
- 	"sync"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
- 	ber "github.com/go-asn1-ber/asn1-ber"
- 	"github.com/go-ldap/ldap/v3"
- 	"github.com/ngaut/pools"
-+	"github.com/pingcap/tidb/pkg/privilege/conn"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -277,7 +281,13 @@ func TestLDAPStartTLSTimeout(t *testing.T) {
- 	var ln net.Listener
- 	startListen := make(chan struct{})
- 	afterTimeout := make(chan struct{})
--	defer close(afterTimeout)
-+	closeAfterTimeout := sync.OnceFunc(func() {
-+		close(afterTimeout)
-+	})
-+	defer closeAfterTimeout()
-+	closeListener := sync.OnceFunc(func() {
-+		_ = ln.Close()
-+	})
- 
- 	// this test only tests whether the LDAP with LTS enabled will fallback from StartTLS
- 	startListenErr := make(chan error, 1)
-@@ -295,18 +305,22 @@ func TestLDAPStartTLSTimeout(t *testing.T) {
- 		startListen <- struct{}{}
- 
- 		conn, err := ln.Accept()
--		require.NoError(t, err)
-+		if err != nil {
-+			return
-+		}
- 
- 		<-afterTimeout
- 		require.NoError(t, conn.Close())
- 
- 		// close the server
--		require.NoError(t, ln.Close())
-+		closeListener()
- 	}()
- 
- 	require.NoError(t, <-startListenErr)
- 	<-startListen
- 	defer func() {
-+		closeAfterTimeout()
-+		closeListener()
- 		serverWg.Wait()
- 	}()
- 
-@@ -326,9 +340,512 @@ func TestLDAPStartTLSTimeout(t *testing.T) {
- 
- 	now := time.Now()
- 	_, err = impl.connectionFactory()
--	afterTimeout <- struct{}{}
- 	dur := time.Since(now)
--	require.Greater(t, dur, 2*time.Second)
--	require.Less(t, dur, 3*time.Second)
-+	closeAfterTimeout()
-+	require.GreaterOrEqual(t, dur, ldapTimeout)
-+	require.Less(t, dur, 2*ldapTimeout)
- 	require.ErrorContains(t, err, "connection timed out")
- }
-+
-+type mockAuthConn struct {
-+	packets    [][]byte
-+	nextPacket int
-+	written    [][]byte
-+	flushCount int
-+}
-+
-+var _ conn.AuthConn = (*mockAuthConn)(nil)
-+
-+func (m *mockAuthConn) WriteAuthMoreData(data []byte) error {
-+	cp := make([]byte, len(data))
-+	copy(cp, data)
-+	m.written = append(m.written, cp)
-+	return nil
-+}
-+
-+func (m *mockAuthConn) ReadPacket() ([]byte, error) {
-+	if m.nextPacket >= len(m.packets) {
-+		return nil, errors.New("unexpected ReadPacket call")
-+	}
-+	pkt := m.packets[m.nextPacket]
-+	m.nextPacket++
-+	return pkt, nil
-+}
-+
-+func (m *mockAuthConn) Flush(_ context.Context) error {
-+	m.flushCount++
-+	return nil
-+}
-+
-+type mockBindStep struct {
-+	resultCode int64
-+	serverCred []byte
-+}
-+
-+type mockLDAPConfig struct {
-+	method             string
-+	searchAttr         string
-+	searchDN           string
-+	steps              []mockBindStep
-+	whoAmIResultCode   int64
-+	whoAmIIncludeValue bool
-+	whoAmIAuthzID      string
-+}
-+
-+type mockLDAPServer struct {
-+	impl          *ldapSASLAuthImpl
-+	factoryCount  atomic.Int32
-+	saslBindCount atomic.Int32
-+	whoAmICount   atomic.Int32
-+	peerErrors    chan error
-+}
-+
-+func newMockLDAPServer(t *testing.T, cfg mockLDAPConfig) *mockLDAPServer {
-+	t.Helper()
-+	srv := &mockLDAPServer{
-+		impl: &ldapSASLAuthImpl{
-+			ldapAuthImpl: &ldapAuthImpl{
-+				bindRootDN:  "cn=root,dc=example,dc=com",
-+				bindRootPWD: "secret",
-+				bindBaseDN:  "dc=example,dc=com",
-+				searchAttr:  cfg.searchAttr,
-+			},
-+			saslAuthMethod: cfg.method,
-+		},
-+		peerErrors: make(chan error, 8),
-+	}
-+	if srv.impl.searchAttr == "" {
-+		srv.impl.searchAttr = "uid"
-+	}
-+
-+	var mu sync.Mutex
-+	var clients []*ldap.Conn
-+	var peers []net.Conn
-+	var wg sync.WaitGroup
-+
-+	srv.impl.ldapConnectionPool = pools.NewResourcePool(func() (pools.Resource, error) {
-+		srv.factoryCount.Add(1)
-+		client, peer := net.Pipe()
-+		ldapConn := ldap.NewConn(client, false)
-+		ldapConn.Start()
-+		ldapConn.SetTimeout(ldapTimeout)
-+		mu.Lock()
-+		clients = append(clients, ldapConn)
-+		peers = append(peers, peer)
-+		mu.Unlock()
-+
-+		wg.Go(func() {
-+			stepIdx := 0
-+			for {
-+				request, err := ber.ReadPacket(peer)
-+				if err != nil {
-+					srv.peerErrors <- err
-+					return
-+				}
-+				if len(request.Children) < 2 {
-+					srv.peerErrors <- errors.New("invalid mock LDAP request")
-+					return
-+				}
-+				msgID := request.Children[0]
-+				op := request.Children[1]
-+
-+				switch op.Tag {
-+				case ldap.ApplicationBindRequest:
-+					resultCode := int64(ldap.LDAPResultSuccess)
-+					var serverCred []byte
-+					if len(op.Children) >= 3 && op.Children[2].Tag == 3 {
-+						srv.saslBindCount.Add(1)
-+						if stepIdx < len(cfg.steps) {
-+							resultCode = cfg.steps[stepIdx].resultCode
-+							serverCred = cfg.steps[stepIdx].serverCred
-+						}
-+						stepIdx++
-+					}
-+					resp := ber.NewSequence("LDAP response")
-+					resp.AppendChild(msgID)
-+					bindResp := ber.Encode(ber.ClassApplication, ber.TypeConstructed, ldap.ApplicationBindResponse, nil, "Bind response")
-+					bindResp.AppendChild(ber.NewInteger(ber.ClassUniversal, ber.TypePrimitive, ber.TagEnumerated, resultCode, "Result code"))
-+					bindResp.AppendChild(ber.NewString(ber.ClassUniversal, ber.TypePrimitive, ber.TagOctetString, "", "
-```
-
-**File**: `pkg/privilege/privileges/ldap/sasl.go` (modified, +75/-23)
-```diff
-@@ -16,8 +16,10 @@ package ldap
- 
- import (
- 	"context"
-+	"strings"
- 
- 	"github.com/go-ldap/ldap/v3"
-+	"github.com/ngaut/pools"
- 	"github.com/pingcap/errors"
- 	"github.com/pingcap/tidb/pkg/privilege/conn"
- )
-@@ -29,8 +31,8 @@ type ldapSASLAuthImpl struct {
- }
- 
- // AuthLDAPSASL authenticates the user through LDAP SASL
--func (impl *ldapSASLAuthImpl) AuthLDAPSASL(userName string, dn string, clientCred []byte, authConn conn.AuthConn) error {
--	dn, ldapConn, err := func() (string, *ldap.Conn, error) {
-+func (impl *ldapSASLAuthImpl) AuthLDAPSASL(userName string, dn string, clientCred []byte, authConn conn.AuthConn) (retErr error) {
-+	resolvedDN, expectedDN, saslAuthMethod, pool, ldapConn, err := func() (string, *ldap.DN, string, *pools.ResourcePool, *ldap.Conn, error) {
- 		// It's fine to just `RLock` here, even we're fetching resources from the pool, because the resource pool can be
- 		// accessed concurrently. The `RLock` here is to protect the configurations.
- 		//
-@@ -40,60 +42,110 @@ func (impl *ldapSASLAuthImpl) AuthLDAPSASL(userName string, dn string, clientCre
- 		impl.RLock()
- 		defer impl.RUnlock()
- 
--		var err error
-+		saslAuthMethod := impl.saslAuthMethod
-+		pool := impl.ldapConnectionPool
-+
-+		var (
-+			resolvedDN string
-+			err        error
-+		)
- 		if len(dn) == 0 {
--			dn, err = impl.searchUser(userName)
-+			resolvedDN, err = impl.searchUser(userName)
- 			if err != nil {
--				return "", nil, err
-+				return "", nil, "", nil, nil, err
- 			}
- 		} else {
--			dn = impl.canonicalizeDN(userName, dn)
-+			resolvedDN = impl.canonicalizeDN(userName, dn)
-+		}
-+
-+		expectedDN, err := ldap.ParseDN(resolvedDN)
-+		if err != nil || len(expectedDN.RDNs) == 0 {
-+			return "", nil, "", nil, nil, errors.New("invalid LDAP DN")
- 		}
- 
- 		ldapConn, err := impl.getConnection()
- 		if err != nil {
--			return "", nil, errors.Wrap(err, "create LDAP connection")
-+			return "", nil, "", nil, nil, errors.Wrap(err, "create LDAP connection")
- 		}
- 
--		return dn, ldapConn, nil
-+		return resolvedDN, expectedDN, saslAuthMethod, pool, ldapConn, nil
- 	}()
+@@ -333,7 +333,7 @@ func (e *CompareMaterializedViewExec) readCompareMaterializedViewLastSuccessRead
  	if err != nil {
- 		return err
+ 		return 0, err
+ 	}
+-	defer func() { _ = cleanup() }()
++	defer cleanup()
+ 
+ 	refreshInfo, err := readRefreshInfoSnapshot(ctx, sctx.GetSQLExecutor(), mviewID)
+ 	if err != nil {
+@@ -358,36 +358,35 @@ func (e *CompareMaterializedViewExec) openCompareMaterializedViewQueryExec(
+ 	mviewInfo *model.MaterializedViewInfo,
+ 	sql string,
+ ) (exec.Executor, error) {
+-	sctx, cleanup, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
++	sctx, cleanupSnapshot, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 	sessVars := sctx.GetSessionVars()
+ 	restoreDefinitionSession, err := ddl.InitMViewSession(sessVars, mviewInfo,
+ 		sessVars.CurrentDB, sessVars.ResourceGroupName)
+ 	if err != nil {
+-		_ = cleanup()
++		cleanupSnapshot()
+ 		return nil, err
+ 	}
+-	snapshotCleanup := cleanup
+-	cleanup = func() error {
++	cleanup := func() {
+ 		restoreDefinitionSession()
+-		return snapshotCleanup()
++		cleanupSnapshot()
  	}
  
--	defer impl.putConnection(ldapConn)
--	for {
--		resultCode, serverCred, err := ldapConn.ServerBindStep(clientCred, dn, impl.saslAuthMethod, nil)
--		if err != nil {
--			return err
-+	defer func() {
-+		if retErr != nil {
-+			ldapConn.Close()
-+			pool.Put(nil)
-+			return
- 		}
-+		pool.Put(ldapConn)
-+	}()
- 
--		// The client is still waiting for the last serverCred, so cannot break the loop right now even if the `resultCode`
--		// is 0
--		err = authConn.WriteAuthMoreData(serverCred)
--		if err != nil {
-+	writeCred := func(serverCred []byte) error {
-+		if err := authConn.WriteAuthMoreData(serverCred); err != nil {
- 			return err
- 		}
--
- 		// In TiDB, all `context.Context` before `dispatch` is all `context.Background()` with some KV used for log, so
- 		// it's just fine to use `context.Background()` here.
--		err = authConn.Flush(context.Background())
-+		return authConn.Flush(context.Background())
-+	}
-+
-+	cred := clientCred
-+	for {
-+		resultCode, serverCred, err := ldapConn.ServerBindStep(cred, resolvedDN, saslAuthMethod, nil)
- 		if err != nil {
- 			return err
- 		}
- 
--		// `resultCode == 0` means the result is `LDAP_SUCCESS`, the authentication succeeds and we could go further now.
-+		// `resultCode == 0` means the result is `LDAP_SUCCESS`, verify the bound identity before sending the final token.
- 		if resultCode == 0 {
--			break
-+			whoAmIRes, err := ldapConn.WhoAmI(nil)
-+			if err != nil {
-+				return errors.Wrap(err, "verify LDAP SASL identity")
-+			}
-+			if err = verifyBoundIdentity(whoAmIRes, expectedDN); err != nil {
-+				return err
-+			}
-+			return writeCred(serverCred)
-+		}
-+
-+		if err = writeCred(serverCred); err != nil {
-+			return err
- 		}
- 
--		clientCred, err = authConn.ReadPacket()
-+		cred, err = authConn.ReadPacket()
- 		if err != nil {
- 			return err
- 		}
+ 	rs, err := sctx.GetSQLExecutor().ExecuteInternal(ctx, sql)
+ 	if err != nil {
+-		_ = cleanup()
++		cleanup()
+ 		return nil, err
  	}
-+}
- 
--	return nil
-+func verifyBoundIdentity(res *ldap.WhoAmIResult, expectedDN *ldap.DN) error {
-+	if res == nil {
-+		return errors.New("empty LDAP SASL identity")
+ 	if rs == nil {
+-		_ = cleanup()
++		cleanup()
+ 		return nil, errors.New("compare materialized view: query returned nil record set")
+ 	}
+ 	schema, err := buildCompareMaterializedViewRecordSetSchema(rs)
+ 	if err != nil {
+ 		_ = rs.Close()
+-		_ = cleanup()
++		cleanup()
+ 		return nil, err
+ 	}
+ 	return &compareMaterializedViewRecordSetExec{
+@@ -400,21 +399,21 @@ func (e *CompareMaterializedViewExec) openCompareMaterializedViewQueryExec(
+ func (e *CompareMaterializedViewExec) openCompareMaterializedViewSnapshotSession(
+ 	ctx context.Context,
+ 	snapshotTS uint64,
+-) (sessionctx.Context, func() error, error) {
++) (sessionctx.Context, func(), error) {
+ 	sctx, err := e.GetSysSession()
+ 	if err != nil {
+ 		return nil, nil, err
+ 	}
+-	restore, err := prepareCompareMaterializedViewSnapshotSession(sctx, snapshotTS)
+-	if err != nil {
++	restore := sctx.GetSessionVars().SaveSnapshotState()
++	cleanup := func() {
++		restore()
+ 		e.ReleaseSysSession(ctx, sctx)
 +	}
-+	authzID := strings.TrimLeft(res.AuthzID, " \t\r\n")
-+	if strings.TrimSpace(authzID) == "" {
-+		return errors.New("empty LDAP SASL identity")
-+	}
-+	// Currently only OpenLDAP dn: authorization IDs are handled; other LDAP server implementations can extend this check as needed.
-+	if len(authzID) >= 3 && strings.EqualFold(authzID[:3], "dn:") {
-+		rawDN := authzID[3:]
-+		if strings.TrimSpace(rawDN) == "" {
-+			return errors.New("empty LDAP SASL identity")
-+		}
-+		boundDN, err := ldap.ParseDN(rawDN)
-+		if err != nil || len(boundDN.RDNs) == 0 {
-+			return errors.New("invalid LDAP SASL identity")
-+		}
-+		if !boundDN.EqualFold(expectedDN) {
-+			return errors.New("LDAP SASL identity mismatch")
-+		}
-+		return nil
-+	}
-+	return errors.New("unsupported LDAP SASL identity format")
++	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
++		cleanup()
+ 		return nil, nil, err
+ 	}
+-	return sctx, func() error {
+-		restoreErr := restore()
+-		e.ReleaseSysSession(ctx, sctx)
+-		return restoreErr
+-	}, nil
++	return sctx, cleanup, nil
  }
  
- // SetSASLAuthMethod sets the authentication method used by SASL
+ func (e *CompareMaterializedViewExec) openCompareMaterializedViewOutputWriter(
+@@ -591,22 +590,6 @@ func buildCompareMaterializedViewOutputCreateTableSQL(
+ 	return "CREATE TABLE " + qualifiedName + strings.TrimPrefix(tableDefSQL, tablePrefix), nil
+ }
+ 
+-func prepareCompareMaterializedViewSnapshotSession(
+-	sctx sessionctx.Context,
+-	snapshotTS uint64,
+-) (func() error, error) {
+-	sessVars := sctx.GetSessionVars()
+-	origSnapshotTS := sessVars.SnapshotTS
+-
+-	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
+-		return nil, err
+-	}
+-
+-	return func() error {
+-		return setCompareMaterializedViewSnapshot(sctx, origSnapshotTS)
+-	}, nil
+-}
+-
+ func setCompareMaterializedViewSnapshot(sctx sessionctx.Context, snapshotTS uint64) error {
+ 	snapshot := ""
+ 	if snapshotTS != 0 {
+@@ -899,13 +882,9 @@ func (e *compareMaterializedViewRecordSetExec) Close() error {
+ 				e.closeErr = baseErr
+ 			}
+ 		}()
+-		defer func() {
+-			if e.release != nil {
+-				if releaseErr := e.release(); e.closeErr == nil {
+-					e.closeErr = releaseErr
+-				}
+-			}
+-		}()
++		if e.release != nil {
++			defer e.release()
++		}
+ 		if e.recordSet != nil {
+ 			e.closeErr = e.recordSet.Close()
+ 		}
+```
+
+**File**: `pkg/executor/test/executor/executor_test.go` (modified, +22/-0)
+```diff
+@@ -1734,6 +1734,27 @@ func TestHistoryReadInTxn(t *testing.T) {
+ 	tk.MustExec("update his_t0 set v=v+1")
+ 	tk.MustExec("insert into his_t1 values(10, 100)")
+ 
++	ctx := kv.WithInternalSourceType(context.Background(), kv.InternalTxnOthers)
++	exec := tk.Session().GetRestrictedSQLExecutor()
++	const query = "select v from his_t0 where id=1"
++	// A separate snapshot must leave the caller's one-shot stale read pending.
++	tk.MustExec("set @@tx_read_ts = @a")
++	rows, _, err := exec.ExecRestrictedSQL(ctx,
++		[]sqlexec.OptionFuncAlias{sqlexec.ExecOptionWithSnapshot(ts2), sqlexec.ExecOptionUseCurSession}, query)
++	require.NoError(t, err)
++	require.Len(t, rows, 1)
++	require.Equal(t, int64(11), rows[0].GetInt64(0))
++	tk.MustQuery(query).Check(testkit.Rows("10"))
++	tk.MustQuery(query).Check(testkit.Rows("12"))
++
++	// Without a snapshot override the restricted read itself consumes tx_read_ts.
++	tk.MustExec("set @@tx_read_ts = @a")
++	rows, _, err = exec.ExecRestrictedSQL(ctx, []sqlexec.OptionFuncAlias{sqlexec.ExecOptionUseCurSession}, query)
++	require.NoError(t, err)
++	require.Len(t, rows, 1)
++	require.Equal(t, int64(10), rows[0].GetInt64(0))
++	tk.MustQuery(query).Check(testkit.Rows("12"))
++
+ 	init := func(isolation string, setSnapshotBeforeTxn bool) {
+ 		if isolation == "none" {
+ 			tk.MustExec("set @@tidb_snapshot=@a")
+@@ -1801,6 +1822,7 @@ func TestHistoryReadInTxn(t *testing.T) {
+ 				require.Equal(t, 1, len(rows))
+ 				require.Equal(t, int64(1), rows[0].GetInt64(0))
+ 				require.Equal(t, int64(11), rows[0].GetInt64(1))
++				tk.MustQuery("select @@tidb_snapshot = @a").Check(testkit.Rows("1"))
+ 				tk.MustQuery("select * from his_t0 where id=1").Check(testkit.Rows("1 10"))
+ 				tk.MustQuery("show tables like 'his_%'").Check(testkit.Rows("his_t0"))
+ 
+```
+
+**File**: `pkg/executor/test/materializedview/materialized_view_compare_test.go` (modified, +40/-5)
+```diff
+@@ -28,6 +28,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/parser/auth"
+ 	"github.com/pingcap/tidb/pkg/privilege"
+ 	"github.com/pingcap/tidb/pkg/sessionctx"
++	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
+ 	"github.com/pingcap/tidb/pkg/testkit"
+ 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
+ 	"github.com/stretchr/testify/require"
+@@ -77,6 +78,7 @@ func TestCompareMaterializedView(t *testing.T) {
+ 	t.Run("PrivilegeSkeleton", testCompareMaterializedViewPrivilegeSkeleton)
+ 	t.Run("PrivilegeCheckBeforeSnapshotResolution", testCompareMaterializedViewPrivilegeCheckBeforeSnapshotResolution)
+ 	t.Run("SummaryAndOutput", testCompareMaterializedViewSummaryAndOutput)
++	t.Run("SnapshotRestored", testCompareMaterializedViewSnapshotRestored)
+ 	t.Run("StaleReadOnlyTransaction", testCompareMaterializedViewStaleReadOnlyTransaction)
+ 	t.Run("UsesSnapshotMetadataAfterOutOfPlaceCutover", testCompareMaterializedViewUsesSnapshotMetadataAfterOutOfPlaceCutover)
+ 	t.Run("OutputWriterBatchesByTxnSize", testCompareMaterializedViewOutputWriterBatchesByTxnSize)
+@@ -92,11 +94,13 @@ func nextCompareTimestamp(t *testing.T, tk *testkit.TestKit) string {
+ 	t.Helper()
+ 
+ 	mustSetMockGCSafePoint(t, tk, time.Date(2006, 1, 2, 15, 4, 5, 0, time.UTC))
+-	// AS OF timestamps have no TSO logical component; move past the last commit millisecond.
+-	time.Sleep(10 * time.Millisecond)
+-	ts := fmt.Sprint(tk.MustQuery("select now(6)").Rows()[0][0])
+-	time.Sleep(10 * time.Millisecond)
+-	return ts
++	// AS OF has no TSO logical component. Pick the next millisecond after the
++	// store's current version, even when the local clock trails the store.
++	version, err := tk.Session().GetStore().CurrentVersion(kv.GlobalTxnScope)
++	require.NoError(t, err)
++	ts := oracle.GetTimeFromTS(version.Ver).Add(time.Millisecond)
++	require.Eventually(t, func() bool { return time.Now().After(ts) }, 5*time.Second, 10*time.Millisecond)
++	return ts.In(tk.Session().GetSessionVars().Location()).Format("2006-01-02 15:04:05.000000")
+ }
+ 
+ func testCompareMaterializedViewPrivilegeSkeleton(t *testing.T) {
+@@ -227,6 +231,37 @@ func testCompareMaterializedViewSummaryAndOutput(t *testing.T) {
+ 		))
+ }
+ 
++func testCompareMaterializedViewSnapshotRestored(t *testing.T) {
++	store, dom := testkit.CreateMockStoreAndDomain(t)
++	tk := newMViewTestKit(t, store)
++	tk.MustExec("use test")
++	tk.MustExec("create table t_compare_restore (a int not null)")
++	tk.MustExec("insert into t_compare_restore values (1)")
++	tk.MustExec("create materialized view log on t_compare_restore (a)")
++	tk.MustExec("create materialized view mv_compare_restore (a, cnt) as select a, count(*) from t_compare_restore group by a")
++	ts := nextCompareTimestamp(t, tk)
++
++	compareSQL := fmt.Sprintf("compare materialized view mv_compare_restore as of timestamp '%s'", ts)
++	tk.MustQuery(compareSQL).Rows()
++
++	// SET updates the cached snapshot before checking the GC safe point.
++	mustSetMockGCSafePoint(t, tk, time.Now().Add(time.Hour))
++	require.ErrorContains(t, tk.QueryToErr(compareSQL), "snapshot is older than GC safe point")
++
++	// Hold each session until the end so we check distinct borrowers.
++	pool := dom.SysSessionPool()
++	for range 16 {
++		resource, err := pool.Get()
++		require.NoError(t, err)
++		t.Cleanup(func() { pool.Put(resource) })
++		vars := resource.(sessionctx.Context).GetSessionVars()
++		snapshot, _ := vars.GetSystemVar(vardef.TiDBSnapshot)
++		require.Empty(t, snapshot)
++		require.Zero(t, vars.SnapshotTS)
++		require.Nil(t, vars.SnapshotInfoschema)
++	}
++}
++
+ func testCompareMaterializedViewStaleReadOnlyTransaction(t *testing.T) {
+ 	store, _ := testkit.CreateMockStoreAndDomain(t)
+ 	tk := newMViewTestKit(t, store)
+```
+
+**File**: `pkg/session/session.go` (modified, +7/-10)
+```diff
+@@ -2305,14 +2305,15 @@ func ExecRestrictedStmt4Test(ctx context.Context, s sessionapi.Session,
+ 
+ // only set and clean session with execOption
+ func (s *session) useCurrentSession(execOption sqlexec.ExecOption) (*session, func(), error) {
+-	var err error
+-	orgSnapshotInfoSchema, orgSnapshotTS := s.sessionVars.SnapshotInfoschema, s.sessionVars.SnapshotTS
++	restoreSnapshot := func() {}
+ 	if execOption.SnapshotTS != 0 {
+-		if err = s.sessionVars.SetSystemVar(vardef.TiDBSnapshot, strconv.FormatUint(execOption.SnapshotTS, 10)); err != nil {
+-			return nil, nil, err
++		restoreSnapshot = s.sessionVars.SaveSnapshotState()
++		err := s.sessionVars.SetSystemVar(vardef.TiDBSnapshot, strconv.FormatUint(execOption.SnapshotTS, 10))
++		if err == nil {
++			s.sessionVars.SnapshotInfoschema, err = getSnapshotInfoSchema(s, execOption.SnapshotTS)
+ 		}
+-		s.sessionVars.SnapshotInfoschema, err = getSnapshotInfoSchema(s, execOption.SnapshotTS)
+ 		if err != nil {
++			restoreSnapshot()
+ 			return nil, nil, err
+ 		}
+ 	}
+@@ -2339,11 +2340,7 @@ func (s *session) useCurrentSession(execOption sqlexec.ExecOption) (*session, fu
+ 	return s, func() {
+ 		s.sessionVars.AnalyzeVersion = prevStatsVer
+ 		s.sessionVars.EnableAnalyzeSnapshot = prevAnalyzeSnapshot
+-		if err := s.sessionVars.SetSystemVar(vardef.TiDBSnapshot, ""); err != nil {
+-			logutil.BgLogger().Error("set tidbSnapshot error", zap.Error(err))
+-		}
+-		s.sessionVars.SnapshotInfoschema = orgSnapshotInfoSchema
+-		s.sessionVars.SnapshotTS = orgSnapshotTS
++		restoreSnapshot()
+ 		s.sessionVars.PartitionPruneMode.Store(prePruneMode)
+ 		s.sessionVars.StmtCtx.OriginalSQL = prevSQL
+ 		s.sessionVars.StmtCtx.StmtType = prevStmtType
+```
+
+**File**: `pkg/sessionctx/variable/session.go` (modified, +18/-0)
+```diff
+@@ -3136,6 +3136,24 @@ func (s *SessionVars) GetSessionStatesSystemVar(name string) (string, bool, erro
+ 	return "", false, nil
+ }
+ 
++// SaveSnapshotState returns a function that restores tidb_snapshot and any
++// pending tx_read_ts after a temporary snapshot override.
++func (s *SessionVars) SaveSnapshotState() func() {
++	snapshot, ok := s.systems[vardef.TiDBSnapshot]
++	ts, is := s.SnapshotTS, s.SnapshotInfoschema
++	// Setting a non-empty tidb_snapshot replaces TxnReadTS, leaving the original used flag intact.
++	txnReadTS := s.TxnReadTS
++	return func() {
++		if ok {
++			s.systems[vardef.TiDBSnapshot] = snapshot
++		} else {
++			delete(s.systems, vardef.TiDBSnapshot)
++		}
++		s.SnapshotTS, s.SnapshotInfoschema = ts, is
++		s.TxnReadTS = txnReadTS
++	}
++}
++
+ // getSnapshotTSState preserves the effective timestamp, which can differ from
+ // the cached string after changing time_zone or setting tx_read_ts.
+ func getSnapshotTSState(s *SessionVars) (string, bool, error) {
+```
+
+**File**: `pkg/sessionctx/variable/varsutil_test.go` (modified, +6/-0)
+```diff
+@@ -774,12 +774,18 @@ func TestSessionStatesSystemVar(t *testing.T) {
+ 	t.Run("snapshot readback", func(t *testing.T) {
+ 		vars := NewSessionVars(nil)
+ 		require.NoError(t, vars.SetSystemVar(vardef.TimeZone, "+08:00"))
++		restore := vars.SaveSnapshotState()
+ 		const snapshot = "2020-01-02 03:04:05.123456"
+ 		require.NoError(t, vars.SetSystemVar(vardef.TiDBSnapshot, snapshot))
+ 		value, keep, err := vars.GetSessionStatesSystemVar(vardef.TiDBSnapshot)
+ 		require.NoError(t, err)
+ 		require.True(t, keep)
+ 		require.Equal(t, snapshot, value)
++
++		restore()
++		_, ok := vars.GetSystemVar(vardef.TiDBSnapshot)
++		require.False(t, ok)
++		require.Zero(t, vars.SnapshotTS)
+ 	})
+ 	t.Run("ambiguous read timestamp", func(t *testing.T) {
+ 		vars := NewSessionVars(nil)
+```
+
+---
+
+### Incident Patch 2: `fba6dd2a` (2026-12-24)
+**Commit Message**: server: add connection type, TLS version and cipher suite to connection event logs (#75326)
+
+close pingcap/tidb#75325
+
+**File**: `pkg/server/BUILD.bazel` (modified, +2/-0)
+```diff
+@@ -231,6 +231,7 @@ go_test(
+         "//pkg/util/dbterror/exeerrors",
+         "//pkg/util/execdetails",
+         "//pkg/util/intest",
++        "//pkg/util/logutil",
+         "//pkg/util/metricsutil",
+         "//pkg/util/plancodec",
+         "//pkg/util/replayer",
+@@ -265,5 +266,6 @@ go_test(
+         "@org_uber_go_goleak//:goleak",
+         "@org_uber_go_zap//:zap",
+         "@org_uber_go_zap//zapcore",
++        "@org_uber_go_zap//zaptest/observer",
+     ],
+ )
+```
+
+**File**: `pkg/server/conn_test.go` (modified, +80/-0)
+```diff
+@@ -70,6 +70,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/util/breakpoint"
+ 	"github.com/pingcap/tidb/pkg/util/chunk"
+ 	"github.com/pingcap/tidb/pkg/util/dbterror/exeerrors"
++	"github.com/pingcap/tidb/pkg/util/logutil"
+ 	"github.com/pingcap/tidb/pkg/util/metricsutil"
+ 	"github.com/pingcap/tidb/pkg/util/plancodec"
+ 	"github.com/pingcap/tidb/pkg/util/sqlkiller"
+@@ -82,6 +83,8 @@ import (
+ 	"github.com/tikv/client-go/v2/testutils"
+ 	"github.com/tikv/client-go/v2/tikvrpc"
+ 	tikvutil "github.com/tikv/client-go/v2/util"
++	"go.uber.org/zap"
++	"go.uber.org/zap/zaptest/observer"
+ )
+ 
+ func TestMatchIdentityWithVariantsStarter(t *testing.T) {
+@@ -1034,6 +1037,83 @@ func testDispatch(t *testing.T, inputs []dispatchInput, capability uint32) {
+ 	}
+ }
+ 
++func TestConnectionEventLogFields(t *testing.T) {
++	store := testkit.CreateMockStore(t)
++	se, err := session.CreateSession4Test(store)
++	require.NoError(t, err)
++	// Enable the log after bootstrap, which loads the global variable's default value.
++	originalEnableConnectionEventLog := vardef.EnableConnectionEventLog.Swap(true)
++	t.Cleanup(func() {
++		vardef.EnableConnectionEventLog.Store(originalEnableConnectionEventLog)
++	})
++	se.GetSessionVars().User = &auth.UserIdentity{Username: "root", Hostname: "localhost"}
++	tc := &TiDBContext{
++		Session: se,
++		stmts:   make(map[int]*TiDBStatement),
++	}
++	conn, peerConn := net.Pipe()
++	t.Cleanup(func() {
++		require.NoError(t, conn.Close())
++		require.NoError(t, peerConn.Close())
++	})
++
++	for _, tt := range []struct {
++		name         string
++		isUnixSocket bool
++		tlsState     *tls.ConnectionState
++		connType     string
++		tlsVersion   string
++		cipherSuite  string
++	}{
++		{name: "tcp", connType: variable.ConnTypeSocket},
++		{name: "unix socket", isUnixSocket: true, connType: variable.ConnTypeUnixSocket},
++		{
++			// In Starter mode the gateway forwards its TLS state over a Unix socket.
++			name:         "unix socket with forwarded tls",
++			isUnixSocket: true,
++			tlsState:     &tls.ConnectionState{Version: tls.VersionTLS13, CipherSuite: tls.TLS_AES_256_GCM_SHA384},
++			connType:     variable.ConnTypeUnixSocket,
++			tlsVersion:   "TLSv1.3",
++			cipherSuite:  "TLS_AES_256_GCM_SHA384",
++		},
++		{
++			name:        "tls 1.3",
++			tlsState:    &tls.ConnectionState{Version: tls.VersionTLS13, CipherSuite: tls.TLS_AES_128_GCM_SHA256},
++			connType:    variable.ConnTypeTLS,
++			tlsVersion:  "TLSv1.3",
++			cipherSuite: "TLS_AES_128_GCM_SHA256",
++		},
++		{
++			name:        "tls 1.2",
++			tlsState:    &tls.ConnectionState{Version: tls.VersionTLS12, CipherSuite: tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},
++			connType:    variable.ConnTypeTLS,
++			tlsVersion:  "TLSv1.2",
++			cipherSuite: "ECDHE-RSA-AES256-GCM-SHA384",
++		},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			cc := &clientConn{
++				connectionID: 1,
++				bufReadConn:  serverutil.NewBufferedReadConn(conn),
++				isUnixSocket: tt.isUnixSocket,
++				tlsConnState: tt.tlsState,
++			}
++			cc.SetCtx(tc)
++			core, recorded := observer.New(zap.InfoLevel)
++			cc.logConnectionEvent(logutil.WithLogger(context.Background(), zap.New(core)), "login_success")
++
++			entries := recorded.FilterMessage("connection event").All()
++			require.Len(t, entries, 1)
++			fields := entries[0].ContextMap()
++			require.Equal(t, "login_success", fields["event"])
++			require.Equal(t, "root@localhost", fields["user"])
++			require.Equal(t, tt.connType, fields["connectionType"])
++			require.Equal(t, tt.tlsVersion, fields["tlsVersion"])
++			require.Equal(t, tt.cipherSuite, fields["cipherSuite"])
++		})
++	}
++}
++
+ func TestGetSessionVarsWaitTimeout(t *testing.T) {
+ 	store := testkit.CreateMockStore(t)
+ 
+```
+
+**File**: `pkg/server/server.go` (modified, +27/-6)
+```diff
+@@ -982,19 +982,40 @@ func (cc *clientConn) logConnectionEvent(ctx context.Context, event string) {
+ 	if !vardef.EnableConnectionEventLog.Load() {
+ 		return
+ 	}
++	connType, _ := cc.connTypeAndTLSState()
++	var tlsVersion, cipherSuite string
++	// Read the TLS state even for a Unix socket connection: in Starter mode the
++	// gateway forwards its TLS state over the socket, and Ssl_version and
++	// Ssl_cipher report it as well.
++	if tlsState := cc.getTLSState(); tlsState != nil {
++		tlsVersion = tlsutil.VersionName(tlsState.Version)
++		cipherSuite = tlsutil.CipherSuiteName(tlsState.CipherSuite)
++	}
+ 	logutil.Logger(ctx).Info("connection event",
+ 		zap.String("event", event),
+ 		zap.Stringer("user", cc.getCtx().GetSessionVars().User),
+-		zap.String("remoteAddr", cc.bufReadConn.RemoteAddr().String()))
++		zap.String("remoteAddr", cc.bufReadConn.RemoteAddr().String()),
++		zap.String("connectionType", connType),
++		zap.String("tlsVersion", tlsVersion),
++		zap.String("cipherSuite", cipherSuite))
++}
++
++// connTypeAndTLSState returns the connection type, and the TLS state when the
++// connection uses TLS (nil otherwise).
++func (cc *clientConn) connTypeAndTLSState() (string, *tls.ConnectionState) {
++	if cc.isUnixSocket {
++		return variable.ConnTypeUnixSocket, nil
++	}
++	if tlsState := cc.getTLSState(); tlsState != nil {
++		return variable.ConnTypeTLS, tlsState
++	}
++	return variable.ConnTypeSocket, nil
+ }
+ 
+ func (cc *clientConn) connectInfo() *variable.ConnectionInfo {
+-	connType := variable.ConnTypeSocket
++	connType, tlsState := cc.connTypeAndTLSState()
+ 	sslVersion := ""
+-	if cc.isUnixSocket {
+-		connType = variable.ConnTypeUnixSocket
+-	} else if tlsState := cc.getTLSState(); tlsState != nil {
+-		connType = variable.ConnTypeTLS
++	if tlsState != nil {
+ 		sslVersionNum := tlsState.Version
+ 		switch sslVersionNum {
+ 		case tls.VersionTLS12:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #75315** (closed): ingestor: isolate local engine SST ingestion loop (@D3Hunter)
-- **PR #75259** (2026-12-23): ddl: fix flaky cancellation in the MLog ADD COLUMN refresh lock test (@windtalker)
-- **PR #75246** (2026-12-23): test: stabilize flaky TestLDAPStartTLSTimeout (@YangKeao)
-- **PR #75226** (closed): [release-8.5] executor, planner: escape predicate values in TiFlash system table queries (@ti-chi-bot[bot])
-- **PR #75221** (2026-12-23): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
-- **PR #75213** (2026-12-23): ddl, dxf: support configurable task concurrency limits in Classic (@Leavrth)
+- **PR #75370** (2026-12-24): executor: disallow GCS sources for LOAD DATA and IMPORT INTO (@D3Hunter)
+- **PR #75363** (2026-12-25): [release-8.5] server: add connection type, TLS version and cipher suite to connection event logs (@ti-chi-bot[bot])
+- **PR #75362** (closed): [release-8.5] store/copr, distsql: never return a partial result on tidb_max_keys_read stop (@ti-chi-bot[bot])
+- **PR #75358** (2026-12-24): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
+- **PR #75330** (2026-12-24): executor: hide the instance of analyze jobs under SEM (@0xPoe)
+- **PR #75326** (2026-12-24): server: add connection type, TLS version and cipher suite to connection event logs (@bb7133)
 
 ---
 
@@ -2777,31 +2528,90 @@ close pingcap/tidb#75245
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. br: honor metadata concurrency and stop looping on ingested SST read failures
+## X. executor: restore COMPARE MATERIALIZED VIEW snapshots in memory
 
 **RULE**:
-When implementing operations in `br/pkg/restore/log_client/log_file_manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/executor/mview_compare.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d3373fb0`: br: honor metadata concurrency and stop looping on ingested SST read failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3bd81a56`: executor: restore COMPARE MATERIALIZED VIEW snapshots in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `br/pkg/restore/log_client/log_file_manager.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/mview_compare.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	return iter.FlatMap(lm.withMigrations.IngestedSSTs(ctx, lm.storage, lm.metadataDownloadBatchSize), func(c *backuppb.IngestedSSTs) iter.TryNextor[SSTs] {
+	release   func()
+	defer cleanup()
+	sctx, cleanupSnapshot, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
+		cleanupSnapshot()
+	cleanup := func() {
+		cleanupSnapshot()
+		cleanup()
+		cleanup()
+		cleanup()
+) (sessionctx.Context, func(), error) {
+	restore := sctx.GetSessionVars().SaveSnapshotState()
+	cleanup := func() {
+		restore()
+	}
+	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
+		cleanup()
+	return sctx, cleanup, nil
+		if e.release != nil {
+			defer e.release()
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return iter.FlatMap(lm.withMigrations.IngestedSSTs(ctx, lm.storage), func(c *backuppb.IngestedSSTs) iter.TryNextor[SSTs] {
+	release   func() error
+	defer func() { _ = cleanup() }()
+	sctx, cleanup, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
+		_ = cleanup()
+	snapshotCleanup := cleanup
+	cleanup = func() error {
+		return snapshotCleanup()
+		_ = cleanup()
+		_ = cleanup()
+		_ = cleanup()
+) (sessionctx.Context, func() error, error) {
+	restore, err := prepareCompareMaterializedViewSnapshotSession(sctx, snapshotTS)
+	if err != nil {
+	return sctx, func() error {
+		restoreErr := restore()
+		e.ReleaseSysSession(ctx, sctx)
+		return restoreErr
+	}, nil
+func prepareCompareMaterializedViewSnapshotSession(
+	sctx sessionctx.Context,
+	snapshotTS uint64,
+) (func() error, error) {
+	sessVars := sctx.GetSessionVars()
+	origSnapshotTS := sessVars.SnapshotTS
+
+	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
+		return nil, err
+	}
+
+	return func() error {
+		return setCompareMaterializedViewSnapshot(sctx, origSnapshotTS)
+	}, nil
+}
+
+		defer func() {
+			if e.release != nil {
+				if releaseErr := e.release(); e.closeErr == nil {
+					e.closeErr = releaseErr
+				}
+			}
+		}()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d3373fb0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3bd81a56` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

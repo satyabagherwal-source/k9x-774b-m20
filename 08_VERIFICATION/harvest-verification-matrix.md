@@ -21710,3 +21710,6 @@
 | `CYCLE-20261225-YPPX` | `2026-12-25T00:23:18.453Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`d97cbffe...`) |
 | `CYCLE-20261225-YVOC` | `2026-12-25T00:23:26.172Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15833` | Yes (`77133128...`) |
 | `CYCLE-20261225-IXXC` | `2026-12-25T00:39:02.208Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`af18338f...`) |
+| `CYCLE-20261225-XQ5T` | `2026-12-25T00:50:31.985Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`cd6a7581...`) |
+| `CYCLE-20261225-YAD8` | `2026-12-25T00:50:58.172Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15834` | Yes (`3a48ea26...`) |
+| `CYCLE-20261225-YH5T` | `2026-12-25T00:51:06.977Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15835` | Yes (`fc2c6f1d...`) |
