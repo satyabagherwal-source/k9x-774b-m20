@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T18:37:39.176Z",
+  "last_updated": "2026-12-25T18:50:03.224Z",
   "total_verified_learnings": 9411,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40984,
+  "total_items": 40993,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236276,8 +236276,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "a32e6920",
-      "content_hash": "cef240ffb345a52c54b8b25f67d713faa321cb8f7690a7ceeae143327cf20e3b",
+      "source_version": "cc1e11d6",
+      "content_hash": "a5a730ffb493b201b990dcbaa6976d5420c9c281a0a423ad09c072c17802d05d",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -236395,6 +236395,11 @@
           "number": 15477,
           "title": "the two nightly failures and check the OpenAPI spec in CI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15948,
+          "title": "bound index waits and fail cutover on incomplete builds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236402,7 +236407,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T17:27:47.397Z",
+      "verified_at": "2026-12-25T18:49:16.923Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239482,8 +239487,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "8205b3c6",
-      "content_hash": "65773ad463099931854388e4d38f2f62b913287cea056a43153390ab9aa64038",
+      "source_version": "38859499",
+      "content_hash": "38363a6a95dbe77ad946eb0af9d745c366b39017fb6af6490bd0fcc964b70fef",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240446,6 +240451,11 @@
           "number": 15942,
           "title": "Draft NUC 263 Input Junctions of Reasoning Selections",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15949,
+          "title": "Draft NUC 264 Undoable Compiled Program Batches",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240453,7 +240463,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T17:36:33.054Z",
+      "verified_at": "2026-12-25T18:49:19.098Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240507,10 +240517,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8205b3c6",
-      "content_hash": "8a6c3f0e03cd98c80828145e2e97f68c3daa67ee8de026c9177cf994e5cecea8",
+      "source_version": "38859499",
+      "content_hash": "4b64f03c2c0126f2ddf0383f007afe70a8e556bacff1058c0b6181dcc1e45b3b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T17:36:35.139Z"
+      "persisted_at": "2026-12-25T18:49:21.048Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242771,10 +242781,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8205b3c6",
-      "content_hash": "6cbc367300539709c7345ab2c8b60b488403bbaafbeed8872ada2a6fae7b23cd",
+      "source_version": "38859499",
+      "content_hash": "e6329522c613a5f86255b99c30bc02247fd73d58b27ca64016f2749680886706",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T17:36:34.377Z"
+      "persisted_at": "2026-12-25T18:49:20.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242855,13 +242865,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "7fc038f0",
-      "content_hash": "285df0242d0fa9400a2d8afd00eba391bff3a7a4ad377df1f002233b4feadb98",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "794d65f0",
+      "content_hash": "1aa32b5c71121b5303392375c447b2e796e750329ffd3df3f1363e9e05171620",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -243142,6 +243152,11 @@
           "number": 15849,
           "title": "keep live thinking excerpts and cell revisions current",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15946,
+          "title": "gate non-text replies, harden /compact and 409 conflicts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243149,7 +243164,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T02:47:32.457Z",
+      "verified_at": "2026-12-25T18:49:05.706Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243188,37 +243203,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "7fc038f0",
-      "content_hash": "c6f12282c0676d622c69fa8379959da91cb432e2c5399647c695d25c003ac4f9",
+      "source_version": "794d65f0",
+      "content_hash": "a947cd9f72e1a77a838f75edc189853ff585a35dad0d21e38bfb94a150501aa5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T02:47:34.039Z"
+      "persisted_at": "2026-12-25T18:49:06.895Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "7fc038f0",
-      "content_hash": "198a5852116f6a5a0c7f24e69a37a04c84be099ec7a2fe81b270a1dbc41c23d8",
+      "source_version": "794d65f0",
+      "content_hash": "9334af551b6e663e95d61872f286f8e0363e2c21a14ba7228fd1b8092a20af14",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T02:47:34.479Z"
+      "persisted_at": "2026-12-25T18:49:07.390Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "7fc038f0",
-      "content_hash": "888cea8ae6df7c940e4ba3fd47f103d53658fd1dc09ca5fcb9b9c1bf873fe1cc",
+      "source_version": "794d65f0",
+      "content_hash": "12e1f88dfcd8642dbe571c28334f6f57575f34a9b6cbf5ee2b55f3843b0ecabd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T02:47:34.904Z"
+      "persisted_at": "2026-12-25T18:49:07.737Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -251027,8 +251042,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "c2e1ee69",
-      "content_hash": "bdc7fddc82819053a3845db9a29c4e84fa16ad731b603e6d965012cdcad71c00",
+      "source_version": "e3d0a412",
+      "content_hash": "6985e0524a819b4807e2693cc445a0fa8af0d7bacca4e090106f972335c38bff",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -251191,6 +251206,11 @@
           "number": 15737,
           "title": "Improve the error for object config values not nested under `value`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15947,
+          "title": "expand exclusion rule for replacing dependent targeted resources",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251198,7 +251218,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T09:36:43.431Z",
+      "verified_at": "2026-12-25T18:49:12.431Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251240,10 +251260,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "c2e1ee69",
-      "content_hash": "8f402fe88c4390ebcbaef2b7fe309d2a45c5794d44308d79d217f7f3da90ec61",
+      "source_version": "e3d0a412",
+      "content_hash": "9b9ba31090d939731c8f759911b6b95b2817d376823adb5b352d120bda30fd3a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-24T09:36:44.861Z"
+      "persisted_at": "2026-12-25T18:49:13.666Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi",
@@ -251252,10 +251272,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "c2e1ee69",
-      "content_hash": "06d81a50eee09fecb70a563a5fcef22638c59f96fd7bb64d30aa182bffba833e",
+      "source_version": "e3d0a412",
+      "content_hash": "9197db04972dbe602ebb01bb81414527885de5c94624f4d34a89a7cc451b5ce4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T09:36:45.349Z"
+      "persisted_at": "2026-12-25T18:49:14.040Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -251535,9 +251555,9 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e631acb2268f2603b2fb97057048e5e872c61a5e297c09ee19d43c563a40544",
+      "content_hash": "11db2dcd274edb1317a94804c0826e4f789fa3d02b16965fff7d580c7f32c8ff",
       "domain_letter": "I",
-      "persisted_at": "2026-12-24T09:39:53.682Z"
+      "persisted_at": "2026-12-25T18:50:02.811Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings",
@@ -251547,9 +251567,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "10da6036d34444e514c160b45dccb95ad74217d281ed9fcdc56eeb26f41d3b23",
+      "content_hash": "06415976332b71bc489694013f2f49622510dd5cc0edef7a7c3ecf9675d32719",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T09:39:54.035Z"
+      "persisted_at": "2026-12-25T18:50:03.224Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -256211,9 +256231,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec91a1a1d3da69322c858de264640edf703ecc8c277f0713f3081d09c1894a0e",
+      "content_hash": "63228c731df9a61d8dde18008f6aa5a115cde047615257ee4306e62c76b05ef8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T19:43:02.401Z"
+      "persisted_at": "2026-12-25T18:49:25.335Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -256235,9 +256255,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e43fe4e86bd679d756cd5a88137f9a0f24d754882bbdf0fea15d0818101aa8b",
+      "content_hash": "d3ce79eafb746b68b0dec46093c7d67299e36ffa9f7a323545b0479c9fc59dd3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T19:43:02.750Z"
+      "persisted_at": "2026-12-25T18:49:25.705Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -256247,9 +256267,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "5742ed042865ff5e7f34d9235ed616ee601a5f767f6fbfc1752de368a04ba2a5",
+      "content_hash": "4880db6585dd31cae389c44a2d0cdba35e3e85a085091af18d15df680dbafd66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T19:43:03.161Z"
+      "persisted_at": "2026-12-25T18:49:26.057Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -271957,10 +271977,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "repository": "jellyfin/Swiftfin",
-      "source_version": "282be8aa",
-      "content_hash": "474479d3a089fe6ce8e805852b5cb3dcd7e66471cf1fe42b76a70cb5137117f3",
+      "source_version": "a127a7d8",
+      "content_hash": "2945ca172b883f6e110e7bc114e6cd7e49ffeb9974d5fa5137ca155f3432536f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T20:17:31.876Z"
+      "persisted_at": "2026-12-25T18:49:08.574Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin",
@@ -272020,9 +272040,9 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "repository": "jellyfin-swiftfin-learnings",
       "source_version": "HEAD",
-      "content_hash": "18574acd9266eb2e57e6f7124fb5fc3d7178f6eec9b117314b106729248a302d",
+      "content_hash": "eef818f83be6fd4475995b521ec16c6af87b8c8f204b837d7b82163b61641359",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T20:17:46.140Z"
+      "persisted_at": "2026-12-25T18:49:58.433Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings",
@@ -375578,10 +375598,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8205b3c6",
-      "content_hash": "298b5cb0243a667b1c177b8a9c77d52432d630919cbd8ba76c559eaed322b0e4",
+      "source_version": "38859499",
+      "content_hash": "c6874310fee4c9c1343c8cf0660d88efed88f16dc69496aea1255954db34d7fb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T17:36:34.789Z"
+      "persisted_at": "2026-12-25T18:49:20.707Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -422111,10 +422131,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
       "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "5a716d72",
-      "content_hash": "3be419ec1fea3411e7b5f67d107bd11b49fc345eb75b6436a4c810f59c5c298a",
+      "source_version": "cc1e11d6",
+      "content_hash": "9d0382bca6ba46a0353c7d6c4a69e789e9f48eeb85948fc94592a3225eece038",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T08:47:16.084Z"
+      "persisted_at": "2026-12-25T18:49:18.127Z"
     },
     "candidate_directive-docs-add-buddy-works-to-ci-cd-integrations": {
       "item_id": "candidate_directive-docs-add-buddy-works-to-ci-cd-integrations",
@@ -577181,6 +577201,122 @@
       "content_hash": "023c4468be7b5bb6eb5cb32d573dbd2649f767b1142f4f8dedd09c9ea9a5b728",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T18:37:38.281Z"
+    },
+    "rule-15946": {
+      "learning_id": "rule-15946",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15946,
+      "title": "gate non-text replies, harden /compact and 409 conflicts",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "794d65f0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T18:49:05.706Z"
+    },
+    "candidate_directive-gate-non-text-replies-harden-compact-and-409-conflicts": {
+      "item_id": "candidate_directive-gate-non-text-replies-harden-compact-and-409-conflicts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GS6I-gate-non-text-replies-harden-compact-and-409-conflicts.md",
+      "title": "gate non-text replies, harden /compact and 409 conflicts",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "794d65f0",
+      "content_hash": "26a8d0e50863f743e5c153bd3af0137eba21eb7a5c0b68e22b107e8cea265dee",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T18:49:06.476Z"
+    },
+    "rule-15947": {
+      "learning_id": "rule-15947",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15947,
+      "title": "expand exclusion rule for replacing dependent targeted resources",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "e3d0a412",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T18:49:12.431Z"
+    },
+    "candidate_directive-expand-exclusion-rule-for-replacing-dependent-targeted-resources": {
+      "item_id": "candidate_directive-expand-exclusion-rule-for-replacing-dependent-targeted-resources",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HZAD-expand-exclusion-rule-for-replacing-dependent-targeted-resources.md",
+      "title": "expand exclusion rule for replacing dependent targeted resources",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "125ffc7be4dca4efff832e7b38b8754bf2c9140110ef2971da8a7c648309b55b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T18:50:02.342Z"
+    },
+    "rule-15948": {
+      "learning_id": "rule-15948",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15948,
+      "title": "bound index waits and fail cutover on incomplete builds",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "cc1e11d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T18:49:16.923Z"
+    },
+    "candidate_directive-bound-index-waits-and-fail-cutover-on-incomplete-builds": {
+      "item_id": "candidate_directive-bound-index-waits-and-fail-cutover-on-incomplete-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H0UK-bound-index-waits-and-fail-cutover-on-incomplete-builds.md",
+      "title": "bound index waits and fail cutover on incomplete builds",
+      "repository": "HelixDB/helix-db",
+      "source_version": "cc1e11d6",
+      "content_hash": "1ffbb0835e53258cd42d6bbfba6e7f75139a57fad7036f8a74d3e005dc706105",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T18:49:17.709Z"
+    },
+    "rule-15949": {
+      "learning_id": "rule-15949",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15949,
+      "title": "Draft NUC 264 Undoable Compiled Program Batches",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "38859499",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T18:49:19.098Z"
+    },
+    "candidate_directive-draft-nuc-264-undoable-compiled-program-batches": {
+      "item_id": "candidate_directive-draft-nuc-264-undoable-compiled-program-batches",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H2L0-draft-nuc-264-undoable-compiled-program-batches.md",
+      "title": "Draft NUC 264 Undoable Compiled Program Batches",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "38859499",
+      "content_hash": "dbf0aef7be0ccf7b561e90d4dc90133b92709345f88535e8981ac359485bf5b0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T18:49:19.958Z"
+    },
+    "candidate_directive-feishu-bridge-gate-non-text-replies-harden-compact-and-409-conflicts": {
+      "item_id": "candidate_directive-feishu-bridge-gate-non-text-replies-harden-compact-and-409-conflicts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H6EZ-feishu-bridge-gate-non-text-replies-harden-compact-and-409-conflicts.md",
+      "title": "feishu-bridge): gate non-text replies, harden /compact and 409 conflicts",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "40f2623efb43ff2e60092fa4de11dee15a905adf12c37a99c0dc9bd60fcf882e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T18:49:24.925Z"
     }
   },
   "ai-builder-brain": {

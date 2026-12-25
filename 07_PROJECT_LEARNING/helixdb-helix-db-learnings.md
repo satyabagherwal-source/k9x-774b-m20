@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `a32e6920`  
+> **Source Version**: `cc1e11d6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T17:27:45.400Z  
+> **Timestamp**: 2026-12-25T18:49:15.731Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T17:27:45.392Z  
+> **Harvest Timestamp**: 2026-12-25T18:49:15.726Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6400 stars
+- **Stars / Engagement**: 6409 stars
 
 ---
 
@@ -2049,425 +2049,860 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a32e6920` (2026-12-22)
-**Commit Message**: Fix the two nightly failures and check the OpenAPI spec in CI (#1474)
+### Incident Patch 1: `2dacd113` (2026-12-24)
+**Commit Message**: neo4j-migrate: bound index waits and fail cutover on incomplete builds (#1421)
 
-Fixes both jobs failing in Cloud launch nightly, plus the CI gaps
-reported in #1433. Only tests and workflows change; there is no database
-or stored-data change.
+Fixes HEL-1082
+Fixes HEL-1083
 
-Closes #1433
+A finite migration could wait indefinitely for a mirrored index, and
+`finalize` could report success after a build aborted. This change
+bounds index work, preserves CDC progress across restarts and checks the
+checkpoint before cutover.
 
-## Trace fuzz target
+### Recovery behavior
 
-The target parsed any schema version, then panicked when validation
-rejected it.
+- Catch up on CDC before submitting index creates or reporting a
+definition conflict. With `--follow --retry-indexes`, keep applying
+events while previous builds and aborts settle. Drain the last batch
+before updating the plan.
+- Persist the plan before sending creates. If a response gets lost, use
+the new read-only `get_index_build(spec)` query to recover the operation
+in the same storage scope. An exact match includes uniqueness,
+dimensions and metric. On older servers the migrator warns and submits
+only current definitions. When re-enabling mirroring it defers
+uniqueness to `finalize` if it cannot check a previous conversion.
+- Refresh Neo4j definitions after the wait. A dropped index gets no
+create and a redefined one gets only its current definition. Existing
+Helix indexes stay in place. A conflicting active defi
 
+**File**: `crates/ast/src/nesting.rs` (modified, +1/-0)
 ```diff
- fuzz(data)
--  trace = parse(data), or return
--  validate(trace), or panic
-+  trace = parse and validate(data), or return
-   assert the trace survives a JSON round trip
+@@ -187,6 +187,7 @@ fn ast_children<'a>(node: &'a AstNode, push: &mut impl FnMut(Node<'a>)) {
+         | AstNode::Edges { .. }
+         | AstNode::CreateIndex { .. }
+         | AstNode::DropIndex { .. }
++        | AstNode::GetIndexBuild { .. }
+         | AstNode::GetIndexOperation { .. }
+         | AstNode::RetryIndexOperation { .. }
+         | AstNode::AbortIndexOperation { .. }
 ```
 
-Two seeds are added: a full index lifecycle trace, so fuzzing starts
-past validation, and the unsupported-schema input that crashed. A unit
-test fails if either stops doing its job.
-
-## Queued index publication soak
-
-A write can lose its commit to a concurrent index drop. Nothing is
-committed, and the database returns `StaleIndexGeneration`, which is
-documented as retryable. The soak treated it as fatal.
-
+**File**: `crates/ast/src/testing/variants.rs` (modified, +4/-0)
 ```diff
- execute(request)
-   transaction conflict    -> retry
-+  stale index generation  -> retry, counted in the summary line
-   index backpressure      -> wait, retry
-   anything else           -> fail
+@@ -340,6 +340,9 @@ pub fn ast_nodes() -> Vec<AstNode> {
+                 direction: RangeIndexDirection::Desc,
+             },
+         },
++        AstNode::GetIndexBuild {
++            spec: IndexSpec::node_equality("User", "email"),
++        },
+         AstNode::GetIndexOperation {
+             operation_id: String::from("00000000-0000-0000-0000-000000000001"),
+         },
+@@ -782,6 +785,7 @@ variant_guard!(ast_variant, AST_VARIANTS, AstNode, {
+     AstNode::EdgeProperties { .. } => "edge_properties",
+     AstNode::CreateIndex { .. } => "create_index",
+     AstNode::DropIndex { .. } => "drop_index",
++    AstNode::GetIndexBuild { .. } => "get_index_build",
+     AstNode::GetIndexOperation { .. } => "get_index_operation",
+     AstNode::RetryIndexOperation { .. } => "retry_index_operation",
+     AstNode::AbortIndexOperation { .. } => "abort_index_operation",
 ```
 
-This is an old race, not a recent regression. Fo
-
-**File**: `.github/workflows/docker-image.yml` (modified, +1/-1)
+**File**: `crates/ast/src/traversal.rs` (modified, +14/-0)
 ```diff
-@@ -133,7 +133,7 @@ jobs:
-       IMAGE_REPOSITORY: ghcr.io/helixdb/helixdb
-     steps:
-       - uses: actions/checkout@v6
--      - uses: docker/setup-buildx-action@v3
-+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
-       - name: Validate release source and version
-         env:
-           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-```
-
-**File**: `.github/workflows/onboarding-docs.yml` (modified, +4/-0)
-```diff
-@@ -11,6 +11,7 @@ on:
-       - "crates/cli/tests/install.ps1"
-       - "crates/cli/src/commands/init.rs"
-       - "crates/cli/src/commands/chef.rs"
-+      - "crates/server/src/http.rs"
-       - "docs/**"
-       - "sdks/go/go.mod"
-       - "sdks/python/pyproject.toml"
-@@ -27,6 +28,7 @@ on:
-       - "crates/cli/tests/install.ps1"
-       - "crates/cli/src/commands/init.rs"
-       - "crates/cli/src/commands/chef.rs"
-+      - "crates/server/src/http.rs"
-       - "docs/**"
-       - "sdks/go/go.mod"
-       - "sdks/python/pyproject.toml"
-@@ -54,6 +56,8 @@ jobs:
-           node-version: "24"
-       - name: Validate documentation contracts
-         run: node docs/scripts/check-docs.mjs
-+      - name: Validate the OpenAPI spec against the server routes
-+        run: node docs/scripts/check-openapi.mjs
-       - name: Validate generated documentation indexes
-         run: |
-           node docs/scripts/generate-llms.mjs --check
-```
-
-**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/index_lifecycle.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"schema_version":1,"seed":8,"requests":[{"start":{"request_id":1,"started_at":1,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"create","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":2,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":2,"started_at":3,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"write","action":{"kind":"insert_node","id":1,"label":"Doc","properties":{"rank":{"kind":"i64","value":7}}}}},"end":{"finished_at":4,"commit_sequence":1,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":3,"started_at":5,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"build","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":6,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":4,"started_at":7,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"activate","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":8,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":5,"started_at":9,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":1,"action":{"domain":"read","action":{"action":"point","kind":"node","id":1}}},"end":{"finished_at":10,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"entities","value":[{"kind":"node","id":1}]}}}},{"start":{"request_id":6,"started_at":11,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"drop","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":12,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}}]}
-```
-
-**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/unsupported_schema.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"schema_version":4,"seed":8,"requests":[]}
-```
-
-**File**: `crates/db-testkit/fuzz/fuzz_targets/stateful_action_trace.rs` (modified, +1/-4)
-```diff
-@@ -6,12 +6,9 @@ use helix_db_testkit::trace::ReplayTrace;
- use libfuzzer_sys::fuzz_target;
- 
- fuzz_target!(|data: &[u8]| {
--    let Ok(trace) = serde_json::from_slice::<ReplayTrace>(data) else {
-+    let Ok(trace) = ReplayTrace::from_json(data) else {
-         return;
-     };
--    trace
--        .validate()
--        .expect("deserialized replay traces must satisfy their lifecycle contract");
-     let encoded = trace
-         .to_json()
-         .expect("validated replay trace must serialize");
-```
-
-**File**: `crates/db-testkit/src/trace.rs` (modified, +20/-0)
-```diff
-@@ -438,6 +438,26 @@ mod tests {
-         assert_eq!(decoded.seed(), StableSeed::new(8));
-     }
- 
-+    /// The fuzz target returns early on input `from_json` rejects, so a seed
-+    /// that stops parsing would silently stop covering lifecycle validation.
-+    #[test]
-+    fn fuzz_seeds_keep_reaching_the_validation_they_cover() {
-+        let lifecycle = ReplayTrace::from_json(include_bytes!(
-+            "../fuzz/corpus/stateful_action_trace/index_lifecycle.json"
-+        ))
-+        .unwrap();
-+        assert_eq!(lifecycle.requests().len(), 6);
-+
-+        let error = ReplayTrace::from_json(include_bytes!(
-+            "../fuzz/corpus/stateful_action_trace/unsupported_schema.json"
-+        ))
-+        .unwrap_err();
-+        assert!(
-+            matches!(&error, TestkitError::TraceViolation(message) if message == "unsupported trace schema 4"),
-+            "{error}"
-+        );
-+    }
-+
-     #[test]
-     fn validation_rejects_duplicate_ids_bad_clocks_and_failed_commits() {
-         let first = RequestTrace {
-```
-
-**File**: `crates/db/src/index_lifecycle/queue/soak_tests.rs` (modified, +13/-4)
-```diff
-@@ -64,7 +64,7 @@ use crate::encoding::v2::values::{decode_partition_mapping, decode_statistics_en
- use crate::index_lifecycle::text::statistics::present_contribution;
- use crate::index_lifecycle::work::{TextPartition, TextStatisticsContribution};
- use crate::index_lifecycle::{ActiveIndexHandle, VectorPhysicalLayout};
--use crate::HelixDB;
-+use crate::{HelixDB, HelixDbError};
- 
- const TENANTS: [&str; 4] = ["ta", "tb", "tc", "td"];
- const VOCABULARY: [&str; 8] = [
-@@ -163,6 +163,7 @@ struct Counters {
-     ops: [AtomicU64; OPS.len()],
-     chains: [AtomicU64; 6],
-     write_conflicts: AtomicU64,
-+    write_stale_indexes: AtomicU64,
-     write_backpressure: AtomicU64,
-     strong_vector_checks: AtomicU64,
-     strong_text_checks: AtomicU64,
-@@ -314,8 +315,9 @@ pub(super) fn env_or(name: &str, default: u64) -> u64 {
-         .unwrap_or(default)
+@@ -780,6 +780,11 @@ pub enum AstNode {
+         /// Maximum traversal depth.
+         max_depth: usize,
+     },
++    /// Read the build for an exact index definition in the request scope.
++    GetIndexBuild {
++        /// All settings, including uniqueness, dimensions and metric.
++        spec: IndexSpec,
++    },
  }
  
--/// Executes `request` as a client would: conflicts and index backpressure
--/// retry; anything else fails the soak.
-+/// Executes `request` as a client would: conflicts, index backpressure, and
-+/// writes that lost their commit to an index drop retry; anything else fails
-+/// the soak.
- async fn execute(
-     db: &HelixDB,
-     counters: &Counters,
-@@ -327,6 +329,11 @@ async fn execute(
-             Err(error) if error.is_transaction_conflict() => {
-                 counters.write_conflicts.fetch_add(1, Ordering::Relaxed);
-             }
-+            // A commit conflict whose cause was a drop of an index the write
-+            // maintains. Nothing committed, and a retry reads the new catalog.
-+            Err(HelixDbError::StaleIndexGeneration { .. }) => {
-+                counters.write_stale_indexes.fetch_add(1, Ordering::Relaxed);
+ impl AstNode {
+@@ -798,6 +803,7 @@ impl AstNode {
+             | Self::TextSearchNodes { .. }
+             | Self::VectorSearchEdges { .. }
+             | Self::TextSearchEdges { .. }
++            | Self::GetIndexBuild { .. }
+             | Self::HybridSearchNodes { .. }
+             | Self::HybridSearchEdges { .. }
+             | Self::GetIndexOperation { .. }
+@@ -913,6 +919,7 @@ impl AstNode {
+                 | Self::EdgeProperties { .. }
+                 | Self::CreateIndex { .. }
+                 | Self::DropIndex { .. }
++                | Self::GetIndexBuild { .. }
+                 | Self::GetIndexOperation { .. }
+                 | Self::RetryIndexOperation { .. }
+                 | Self::AbortIndexOperation { .. }
+@@ -939,6 +946,7 @@ impl ArenaAstNode<'_> {
+             | Self::TextSearchNodes { .. }
+             | Self::VectorSearchEdges { .. }
+             | Self::TextSearchEdges { .. }
++            | Self::GetIndexBuild { .. }
+             | Self::HybridSearchNodes { .. }
+             | Self::HybridSearchEdges { .. }
+             | Self::GetIndexOperation { .. }
+@@ -2116,6 +2124,12 @@ impl Traversal<Empty, ReadOnly> {
+         self.mutation_source(AstNode::DropIndex { spec })
+     }
+ 
++    /// Look up the build for this exact index, including abort cleanup.
++    /// Returns index_not_found if absent, dropped or configured differently.
++    pub fn get_index_build(self, spec: IndexSpec) -> Traversal<Terminal> {
++        self.source(AstNode::GetIndexBuild { spec })
++    }
++
+     /// Read one retained index operation in this request's storage scope.
+     pub fn get_index_operation(self, operation_id: impl Into<String>) -> Traversal<Terminal> {
+         self.source(AstNode::GetIndexOperation {
+```
+
+**File**: `crates/db/src/execution/interpreter/ddl.rs` (modified, +4/-0)
+```diff
+@@ -27,6 +27,10 @@ impl<'db> ExecutionContext<'db> {
+             crate::index_lifecycle::IndexOperationId::new(uuid).map_err(HelixDbError::from)
+         };
+         match plan {
++            ir::IndexDdlPlan::GetBuild { spec } => {
++                let status = self.db.get_index_build(self.tenant_scope, spec).await?;
++                Ok(ExecutionValue::IndexOperationStatus(status))
 +            }
-             Err(error) if error.is_index_backpressure() => {
-                 counters.write_backpressure.fetch_add(1, Ordering::Relaxed);
-                 tokio::time::sleep(Duration::from_millis(5)).await;
-@@ -2006,12 +2013,14 @@ async fn soak(seed: u64, phase: Duration) {
-         .map(Counters::get)
-         .collect::<Vec<_>>();
-     println!(
--        "{context}: ops {ops:?} chains {chains:?} write conflicts {} write 429s {} \
-+        "{context}: ops {ops:?} chains {chains:?} write conflicts {} \
-+         write stale indexes {} write 429s {} \
-          strong vector checks {} strong text checks {} eventual checks {} read 429s {} \
-          graph checks {} \
-          L0 compactions {} ({} while pending) last-run compactions {} ({} while pending) \
-          builds {:?} publication {totals:?}",
-         Counters::get(&counters.write_conflicts),
-+        Counters::get(&counters.write_stale_indexes),
-         Counters::get(&counters.write_backpressure),
-         Counters::get(&counters.strong_vector_checks),
-         Counters::get(&counters.strong_text_checks),
+             ir::IndexDdlPlan::GetOperation { operation_id: id } => {
+                 let status = self
+                     .db
+```
+
+**File**: `crates/db/src/execution/interpreter/dispatch.rs` (modified, +31/-7)
+```diff
+@@ -541,17 +541,15 @@ mod tests {
+     async fn get_operation_does_not_commit_an_open_graph_write() {
+         let db = test_support::open_db("dispatch-get-op-does-not-commit").await;
+         let mut context = ExecutionContext::new(&db, context::ParamBindings::default());
++        let spec = ir::IndexDdlCreateSpec::NodeEquality {
++            key: helix_planner::catalog::ScopedPropertyKey::try_new("User", "email").unwrap(),
++            uniqueness: helix_planner::catalog::IndexUniqueness::NonUnique,
++        };
+         let create = context
+             .execute_op(
+                 &exec::ExecOp::IndexDdl {
+                     plan: ir::IndexDdlPlan::Create {
+-                        spec: ir::IndexDdlCreateSpec::NodeEquality {
+-                            key: helix_planner::catalog::ScopedPropertyKey::try_new(
+-                                "User", "email",
+-                            )
+-                            .unwrap(),
+-                            uniqueness: helix_planner::catalog::IndexUniqueness::NonUnique,
+-                        },
++                        spec: spec.clone(),
+                         mode: ir::IndexCreateMode::ErrorIfExists,
+                     },
+                 },
+@@ -607,6 +605,32 @@ mod tests {
+             "uncommitted graph write must not be visible on a snapshot"
+         );
+ 
++        // A receipt can be recovered only in the scope that created it.
++        use crate::encoding::keys::scope::{DataScope, TenantId};
++        let other = DataScope::Tenant(TenantId::from_u128(1));
++        assert!(matches!(
++            db.get_index_build(other, &spec).await,
++            Err(HelixDbError::IndexNotFound(_))
++        ));
++        let recovered = context
++            .execute_op(
++                &exec::ExecOp::IndexDdl {
++                    plan: ir::IndexDdlPlan::GetBuild { spec },
++                },
++                ExecutionValue::Stream(Vec::new()),
++            )
++            .await
++            .unwrap();
++        let ExecutionValue::IndexOperationStatus(build) = recovered else {
++            panic!("expected the accepted build");
++        };
++        assert_eq!(
++            build.common().operation_id.as_uuid().to_string(),
++            operation_id.as_str()
++        );
++        assert!(context.has_request_write_scope());
++        assert!(db.inner_db().get(&node_key).await.unwrap().is_none());
++
+         let status = context
+             .execute_op(
+                 &exec::ExecOp::IndexDdl {
+```
+
+**File**: `crates/db/src/lib.rs` (modified, +40/-0)
+```diff
+@@ -3156,6 +3156,46 @@ impl HelixDB {
+         &self.inner.config
+     }
+ 
++    /// Recover a lost create receipt without enqueuing DDL. A shared property
++    /// key alone is insufficient to identify a build after a schema change.
++    async fn get_index_build(
++        &self,
++        scope: DataScope,
++        spec: &ir::IndexDdlCreateSpec,
++    ) -> Result<index_lifecycle::IndexOperationStatus> {
++        use index_lifecycle::{repository::load_index_record, IndexStateV2};
++
++        let definition = runtime_catalog::dynamic_index_definition_from_create_spec(spec)?;
++        let identity = definition.identity();
++        let record = match self.storage() {
++            HelixStorage::Reader(reader) => {
++                load_index_record(reader.as_ref(), scope, &identity).await?
++            }
++            HelixStorage::Writer(writer) => {
++                let snapshot = writer.db().snapshot()?;
++                load_index_record(snapshot.as_ref(), scope, &identity).await?
++            }
++        };
++        let missing = || HelixDbError::IndexNotFound(format!("{identity:?}"));
++        let record = record
++            .filter(|index| index.definition() == &definition)
++            .ok_or_else(missing)?;
++        let id = match record.state() {
++            IndexStateV2::Building {
++                build_operation_id, ..
++            }
++            | IndexStateV2::Aborting {
++                build_operation_id, ..
++            } => *build_operation_id,
++            IndexStateV2::Active {
++                completed_build_operation_id,
++                ..
++            } => *completed_build_operation_id,
++            IndexStateV2::Dropping { .. } | IndexStateV2::Dropped { .. } => return Err(missing()),
++        };
++        self.get_index_operation(scope, id).await
++    }
++
+     /// Reads one retained index operation in exactly `scope`.
+     ///
+     /// A wrong scope is intentionally indistinguishable from an unknown or
+```
+
+**File**: `crates/planner/src/exec/returns.rs` (modified, +1/-0)
+```diff
+@@ -50,6 +50,7 @@ pub(crate) fn return_shape_from_ast(root: &AstNode) -> ReturnShape {
+         | AstNode::Exists { .. }
+         | AstNode::CreateIndex { .. }
+         | AstNode::DropIndex { .. }
++        | AstNode::GetIndexBuild { .. }
+         | AstNode::GetIndexOperation { .. }
+         | AstNode::RetryIndexOperation { .. }
+         | AstNode::AbortIndexOperation { .. } => ReturnShape::Scalar,
+```
+
+**File**: `crates/planner/src/ir/index_ddl.rs` (modified, +8/-3)
+```diff
+@@ -146,12 +146,17 @@ pub enum IndexDdlPlan {
+         /// Validated operation ID.
+         operation_id: IndexOperationId,
+     },
++    /// Read the current build for an exact definition in the execution scope.
++    GetBuild {
++        /// Index definition to match.
++        spec: IndexDdlCreateSpec,
++    },
+ }
+ 
+ impl IndexDdlPlan {
+     /// CREATE/DROP/RETRY/ABORT own a catalog transaction and must not share an
+-    /// open graph write. [`Self::GetOperation`] is a status read and stays on
+-    /// the request transaction already open.
++    /// open graph write. Status reads by ID or definition can use the open
++    /// request transaction.
+     ///
+     /// ```
+     /// use helix_planner::catalog::{IndexUniqueness, ScopedPropertyKey};
+@@ -175,7 +180,7 @@ impl IndexDdlPlan {
+     /// ```
+     pub const fn requires_isolated_catalog_transaction(&self) -> bool {
+         match self {
+-            Self::GetOperation { .. } => false,
++            Self::GetOperation { .. } | Self::GetBuild { .. } => false,
+             Self::Create { .. }
+             | Self::Drop { .. }
+             | Self::RetryOperation { .. }
 ```
 
 ---
 
-### Incident Patch 2: `af929074` (2026-12-21)
-**Commit Message**: Make the policy fixture arithmetic exact on every distance kernel
+### Incident Patch 2: `fda7fe6c` (2026-12-24)
+**Commit Message**: neo4j-migrate: restore Windows builds and check them in CI (#1420)
 
-The fixture's 23-bit components let NEON, SSE and AVX kernels round dot
-products and squared distances differently from the scalar kernel, so the
-pinned score bits held on one CPU only (scalar vs NEON already differed for
-cosine and Euclidean). Components are now multiples of 2^-7 in [-1, 1), so
-every product and partial sum is exact in any summation order and cosine
-norms are kernel-independent by contract. The layer draw keeps its 24-bit
-state so layers are unchanged. The mode-and-dial pins also expose adaptive
-bypass expansions.
+Fixes HEL-1081
 
-**File**: `crates/db/tests/unit/vector/search.rs` (modified, +145/-96)
+The migrator is a workspace member. Its unconditional use of Tokio’s
+Unix signal module prevented Windows builds.
+
+- Register listeners before connecting to Neo4j or acquiring a lease. A
+registration error fails startup with the handler name. Only a delivered
+signal requests a graceful stop.
+- Handle SIGINT and SIGTERM on Unix. On Windows handle Ctrl+C,
+Ctrl+Break, console close and system shutdown. Windows can still force
+termination before cleanup completes.
+- Check the migrator binary on the Windows CLI runner and include
+migrator edits in both workflow path filters. This catches
+platform-specific compile errors without building the server test
+harness for this check.
+
+### Verification
+
+- `cargo check --locked -p helix-neo4j-migrate --bin
+helix-neo4j-migrate`
+- `cargo test --locked -p helix-neo4j-migrate` (99 tests including
+doctests)
+- `cargo fmt --all -- --check`
+- `python3 scripts/validate-cargo-target-references.py
+--skip-test-filters`
+
+The migrator compile step passed on Windows 2025. On macOS, SIGINT and
+SIGTERM each stopped a live offline migration with exit 75. Both
+restarts passed full v
+
+**File**: `.github/workflows/cli-tests.yml` (modified, +5/-0)
 ```diff
-@@ -1098,17 +1098,38 @@ const POLICY_FIXTURE_NODES: u64 = 300;
- /// Component count of every policy fixture vector.
- const POLICY_FIXTURE_DIMENSION: usize = 16;
+@@ -8,6 +8,7 @@ on:
+       - "Cargo.lock"
+       - "crates/cli/**"
+       - "crates/metrics/**"
++      - "tools/neo4j-migrate/**"
+       - "sdks/typescript/**"
+       - "docs/database/helix-db/start-here/quickstart.mdx"
+   push:
+@@ -18,6 +19,7 @@ on:
+       - "Cargo.lock"
+       - "crates/cli/**"
+       - "crates/metrics/**"
++      - "tools/neo4j-migrate/**"
+       - "sdks/typescript/**"
+       - "docs/database/helix-db/start-here/quickstart.mdx"
+   schedule:
+@@ -61,6 +63,9 @@ jobs:
+         working-directory: sdks/typescript
+       - name: Validate locked workspace metadata
+         run: cargo metadata --locked --format-version 1 --no-deps
++      - name: Check the Neo4j migrator on Windows
++        if: runner.os == 'Windows'
++        run: cargo check --locked -p helix-neo4j-migrate --bin helix-neo4j-migrate
+       - name: Unit and binary integration tests
+         run: cargo test --locked -p helix-metrics -p helix-cli --all-targets
  
--/// Deterministic xorshift vector with components in `[-1, 1)`.
--fn policy_fixture_vector(seed: u64) -> Vec<f32> {
-+/// Deterministic xorshift states, one per fixture vector component.
-+fn policy_fixture_states(seed: u64) -> impl Iterator<Item = u64> {
-     let mut state = seed.wrapping_mul(0x9e37_79b9_7f4a_7c15) | 1;
--    (0..POLICY_FIXTURE_DIMENSION)
--        .map(|_| {
--            state ^= state << 13;
--            state ^= state >> 7;
--            state ^= state << 17;
--            (state >> 40) as f32 / (1_u64 << 23) as f32 - 1.0
--        })
--        .collect()
-+    (0..POLICY_FIXTURE_DIMENSION).map(move |_| {
-+        state ^= state << 13;
-+        state ^= state >> 7;
-+        state ^= state << 17;
-+        state
+```
+
+**File**: `tools/neo4j-migrate/src/main.rs` (modified, +56/-8)
+```diff
+@@ -212,20 +212,21 @@ async fn main() -> anyhow::Result<ExitCode> {
+     };
+     match cli.command {
+         Command::Run(args) => {
++            // Install on the startup path so registration errors fail the
++            // command before it connects to Neo4j or acquires a lease.
++            let signal = shutdown_signal()?;
+             let stats = Arc::new(Stats::default());
+             let phase = Arc::new(std::sync::Mutex::new("starting"));
+             let reporter =
+                 stats::spawn_reporter(stats.clone(), phase.clone(), Duration::from_secs(10));
+             let (stop_tx, stop_rx) = tokio::sync::watch::channel(false);
+             tokio::spawn(async move {
+-                let mut term =
+-                    tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+-                        .expect("installing the SIGTERM handler");
+-                tokio::select! {
+-                    _ = tokio::signal::ctrl_c() => {}
+-                    _ = term.recv() => {}
+-                }
+-                tracing::info!("stop requested; finishing the current batch");
++                let Some(signal) = signal.await else {
++                    tracing::error!("shutdown signal streams closed without a stop request");
++                    stop_tx.closed().await;
++                    return;
++                };
++                tracing::info!(signal, "stop requested; finishing the current batch");
+                 let _ = stop_tx.send(true);
+             });
+             let options = Options {
+@@ -351,6 +352,45 @@ async fn main() -> anyhow::Result<ExitCode> {
+     }
+ }
+ 
++/// Register all listeners synchronously. Only a delivered event requests a
++/// graceful stop. The OS may still force termination during host shutdown.
++#[cfg(unix)]
++fn shutdown_signal() -> anyhow::Result<impl Future<Output = Option<&'static str>>> {
++    use anyhow::Context as _;
++    use tokio::signal::unix::{signal, SignalKind};
++
++    let mut interrupt = signal(SignalKind::interrupt()).context("installing the SIGINT handler")?;
++    let mut terminate =
++        signal(SignalKind::terminate()).context("installing the SIGTERM handler")?;
++    Ok(async move {
++        tokio::select! {
++            Some(()) = interrupt.recv() => Some("SIGINT"),
++            Some(()) = terminate.recv() => Some("SIGTERM"),
++            else => None,
++        }
 +    })
 +}
 +
-+/// Deterministic xorshift vector whose components are multiples of `2^-7` in
-+/// `[-1, 1)`: the top 8 bits of each state.
-+///
-+/// The coarse grid keeps every kernel's arithmetic exact, so pinned scores do
-+/// not depend on which distance kernel the CPU selects: a component product,
-+/// squared difference or absolute difference is a multiple of `2^-14` below 4,
-+/// so every partial sum of 16 of them is a multiple of `2^-14` below `2^6` and
-+/// fits the 24-bit f32 significand. Scalar, SSE, AVX, NEON and FMA kernels then
-+/// all return the exact dot product, squared Euclidean or Manhattan distance,
-+/// in any summation order. Cosine norms are bit-identical on every kernel by
-+/// contract (see `Cosine::norm_no_header`), and the remaining cosine steps are
-+/// single correctly rounded operations.
-+fn policy_fixture_vector(seed: u64) -> Vec<f32> {
-+    let vector = policy_fixture_states(seed)
-+        .map(|state| (state >> 56) as f32 / 128.0 - 1.0)
-+        .collect::<Vec<_>>();
-+    assert!(
-+        vector.iter().any(|component| *component != 0.0),
-+        "fixture vectors must have a cosine norm"
-+    );
-+    vector
- }
- 
- /// Builds one dense graph whose topology depends only on `D` and the seeds.
-@@ -1133,7 +1154,12 @@ async fn policy_fixture_index<D: Distance + 'static>(db: &Db, name: &str) -> Vec
-         let txn = db.begin(IsolationLevel::Snapshot).unwrap();
-         let measured = MeasuredVectorTransaction::new(&txn);
-         for &node_id in chunk {
--            let uniform = (policy_fixture_vector(node_id + 1_000_000)[0] + 1.0) / 2.0;
-+            // A 24-bit draw: on the coarse component grid a zero draw, and so a
-+            // clamped, very tall layer, would be likely across 300 nodes.
-+            let uniform = policy_fixture_states(node_id + 1_000_000)
-+                .next()
-+                .map(|state| (state >> 40) as f32 / (1_u64 << 24) as f32)
-+                .unwrap();
-             index
-                 .insert_with_measured_transaction(
-                     &measured,
-@@ -1168,6 +1194,7 @@ struct PolicyFixtureOutcome {
-     simhash_filtered: usize,
-     pre_simhash_sample_dropped: usize,
-     simhash_passed_after_sampling: usize,
-+    simhash_bypass_expansions: usize,
-     /// FNV-1a over every non-timing [`SearchStats`] field of every query.
-     counter_digest: u64,
- }
-@@ -1271,6 +1298,7 @@ async fn policy_fixture_outcome<D: Distance>(
-         simhash_filtered: 0,
-         pre_simhash_sample_dropped: 0,
-         simhash_passed_after_sampling: 0,
-+        simhash_bypass_expansions: 0,
-         counter_digest: 0xcbf2_9ce4_8422_2325,
-     };
-     for query in policy_fixture_queries() {
-@@ -1286,6 +1314,7 @@ async fn policy_fixture_outcome<D: Distance>(
-         outcome.pre_simhash_sample_dropped += stats.pre_simhash_sample_dropped;
-         outcome.simhash_passed_after_sampling += stats.simhash_passed_after_sampling;
-         outcome.counter_digest = policy_fixture_counter_digest(outcome.counter_digest, &stats);
-+        outcome.simhash_bypass_expansions += stats.simhash_bypass_expansions;
++#[cfg(windows)]
++fn shutdown_signal() -> anyhow::Result<impl Future<Output = Option<&'static str>>> {
++    use anyhow::Context as _;
++    use tokio::signal::windows;
++
++    let mut interrupt = windows::ctrl_c().context("installing the Ctrl+C handler")?;
++    let mut ctrl_break = windows::ctrl_break().context("installing the Ctrl+Break handler")?;
++    let mut close = windows::ctrl_close().context("installing the console close handler")?;
++    let mut shutdown = windows::ctrl_shutdown().context("installing the shutdown handler")?;
++    Ok(async move {
++        tokio::select! {
++            Some(()) = interrupt.recv() => Some("Ctrl+C"),
++            Some(()) = ctrl_break.recv() => Some("Ctrl+Break"),
++            Some(()) = close.recv() => Some("console close"),
++            Some(()) = shutdown.recv() => Some("system shutdown"),
++            else => None,
++        }
++    })
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -360,6 +400,14 @@ mod tests {
+         <Cli as clap::CommandFactory>::command().debug_assert();
      }
-     txn.rollback();
-     outcome
-@@ -1342,27 +1371,27 @@ async fn cosine_layer0_search_is_pinned_in_every_mode() {
-         [
-             (
-                 SimHashMode::Off,
--                1_089_501_290_647_051_217,
--                5_287,
-+                5_869_749_692_236_373_293,
-+                5_282,
-                 0,
-                 0,
--                5_267
-+                5_262
-             ),
-             (
-                 SimHashMode::Always,
--                2_326_734_444_087_506_598,
--                209,
--                1_581,
--                1_595,
--                189
-+                24_579_540_848_743_201,
-+                229,
-+                1_777,
-+                1_753,
-+                209
-             ),
-             (
-                 SimHashMode::Adaptive,
--                1_089_501_290_647_051_217,
--                3_232,
--                1_945,
--                1_964,
--                3_212
-+                5_869_749_692_236_373_293,
-+               
+ 
++    #[tokio::test]
++    async fn installing_listeners_does_not_request_a_stop() {
++        let signal = shutdown_signal().unwrap();
++        assert!(tokio::time::timeout(Duration::from_millis(20), signal)
++            .await
++            .is_err());
++    }
++
+     #[test]
+     fn tuning_defaults_parse() {
+         let Command::Run(args) = Cli::try_parse_from(["migrate", "run"]).unwrap().command else {
 ```
 
 ---
 
-### Incident Patch 3: `36abfd89` (2026-12-22)
-**Commit Message**: test: stop the trace fuzz target from failing on traces it should reject
+### Incident Patch 3: `863aed2a` (2026-12-24)
+**Commit Message**: Limit the memory a query over several ranges holds (#1487)
 
-**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/index_lifecycle.json` (added, +1/-0)
+## Problem
+
+A query over two or more range indexes reads them side by side until the
+smallest one ends. While it did that, it kept every entry it read from
+the first index in memory, values included.
+
+Over two huge ranges that is a lot of memory for one query, and nothing
+limited it. This came in with a7a2a4ee1 and has not been released.
+
+## Fix
+
 ```diff
-@@ -0,0 +1 @@
-+{"schema_version":1,"seed":8,"requests":[{"start":{"request_id":1,"started_at":1,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"create","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":2,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":2,"started_at":3,"snapshot_sequence":0,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"write","action":{"kind":"insert_node","id":1,"label":"Doc","properties":{"rank":{"kind":"i64","value":7}}}}},"end":{"finished_at":4,"commit_sequence":1,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":3,"started_at":5,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"build","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":6,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":4,"started_at":7,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"activate","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":8,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}},{"start":{"request_id":5,"started_at":9,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":1,"action":{"domain":"read","action":{"action":"point","kind":"node","id":1}}},"end":{"finished_at":10,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"entities","value":[{"kind":"node","id":1}]}}}},{"start":{"request_id":6,"started_at":11,"snapshot_sequence":1,"runtime":1,"tenant":"tenant","selected_generation":null,"action":{"domain":"index","action":{"kind":"drop","generation":{"definition":{"family":"secondary","name":"by_rank","element":"node","property":"rank","unique":false},"generation":1}}}},"end":{"finished_at":12,"commit_sequence":null,"outcome":{"status":"success","value":{"kind":"acknowledged"}}}}]}
+ read the ranges side by side until one ends
+-  keep every entry of the first range
++  keep the first 1 MiB of entries, then only read past the rest
++  reopen the first range after the last entry kept
 ```
 
-**File**: `crates/db-testkit/fuzz/corpus/stateful_action_trace/unsupported_schema.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"schema_version":4,"seed":8,"requests":[]}
-```
+- Memory is now 1 MiB of entries, plus one bitmap per other range.
+- An entry is read at most twice.
+- Queries that fit in 1 MiB (about 17,000 integers) read exactly what
+they did before.
+- If reading fails part way, the scan now ends, so it can't carry on
+with rows missing.
 
-**File**: `crates/db-testkit/fuzz/fuzz_targets/stateful_action_trace.rs` (modified, +1/-4)
+## Speed and memory
+
+`count()` over two ranges, release build, data in memory:
+
+| Rows per range | Before | After | Entries held, before | After |
+|---|---|---|---|---|
+| 20,000 integers | 197 ms | 182 ms | 1.2 MB | 1.1 MB |
+| 200,000 integers | 3,458 ms | 3,664 ms | 12.1 MB | 1.2 MB |
+| 200,000 str
+
+**File**: `crates/db/src/execution/interpreter/range_window_tests.rs` (modified, +69/-0)
 ```diff
-@@ -6,12 +6,9 @@ use helix_db_testkit::trace::ReplayTrace;
- use libfuzzer_sys::fuzz_target;
+@@ -1004,6 +1004,75 @@ async fn unlimited_two_edge_ranges_read_the_smaller_range_in_either_written_orde
+     db.close().await.unwrap();
+ }
  
- fuzz_target!(|data: &[u8]| {
--    let Ok(trace) = serde_json::from_slice::<ReplayTrace>(data) else {
-+    let Ok(trace) = ReplayTrace::from_json(data) else {
-         return;
-     };
--    trace
--        .validate()
--        .expect("deserialized replay traces must satisfy their lifecycle contract");
-     let encoded = trace
-         .to_json()
-         .expect("validated replay trace must serialize");
-```
-
-**File**: `crates/db-testkit/src/trace.rs` (modified, +20/-0)
-```diff
-@@ -438,6 +438,26 @@ mod tests {
-         assert_eq!(decoded.seed(), StableSeed::new(8));
-     }
- 
-+    /// The fuzz target returns early on input `from_json` rejects, so a seed
-+    /// that stops parsing would silently stop covering lifecycle validation.
-+    #[test]
-+    fn fuzz_seeds_keep_reaching_the_validation_they_cover() {
-+        let lifecycle = ReplayTrace::from_json(include_bytes!(
-+            "../fuzz/corpus/stateful_action_trace/index_lifecycle.json"
-+        ))
-+        .unwrap();
-+        assert_eq!(lifecycle.requests().len(), 6);
-+
-+        let error = ReplayTrace::from_json(include_bytes!(
-+            "../fuzz/corpus/stateful_action_trace/unsupported_schema.json"
-+        ))
-+        .unwrap_err();
-+        assert!(
-+            matches!(&error, TestkitError::TraceViolation(message) if message == "unsupported trace schema 4"),
-+            "{error}"
++/// Two broad ranges whose driver entries outgrow the race's buffer still
++/// return every row once, reading only the driver entries past the buffer
++/// again: `body` holds 60 values of 40 KB, of which 1 MB, 26 entries, is
++/// buffered.
++#[tokio::test]
++async fn unlimited_two_ranges_buffer_a_bounded_part_of_the_driver() {
++    let db = test_support::open_db_with_config(
++        test_support::in_memory_config("unlimited-large-ranges")
++            .with_range_index("Post", "createdAt")
++            .with_range_index("Post", "body"),
++    )
++    .await;
++    let mut ids = Vec::new();
++    for created in 0..60_i64 {
++        ids.push(
++            test_support::add_node_with_properties(
++                &db,
++                "Post",
++                vec![
++                    ("createdAt", PropertyValue::I64(created)),
++                    (
++                        "body",
++                        // Ties of ten, in descending creation order.
++                        PropertyValue::from(format!(
++                            "{:03}{}",
++                            6 - created / 10,
++                            "x".repeat(40 * 1024)
++                        )),
++                    ),
++                ],
++            )
++            .await,
 +        );
 +    }
++    let predicate = Predicate::and(vec![
++        Predicate::gte("body", "0"),
++        Predicate::gte("createdAt", 0),
++    ]);
++    let ascending = (0..6)
++        .rev()
++        .flat_map(|tie| ids[tie * 10..][..10].to_vec())
++        .collect::<Vec<_>>();
++    for (order, expected) in [
++        (helix_ast::traversal::Order::Asc, ascending),
++        (helix_ast::traversal::Order::Desc, ids.clone()),
++    ] {
++        let traversal = || {
++            g().n_with_label_where("Post", predicate.clone())
++                .order_by("body", order)
++                .id()
++        };
++        assert_eq!(drivers(&db, traversal()), ["body"], "{order:?}");
++        let (rows, reads) = run_counted(&db, traversal()).await;
++        assert_eq!(node_ids(rows), expected, "{order:?}");
++        assert_eq!(
++            reads,
++            Reads {
++                records: 60,
++                entries: 60 + 60 + 34,
++                fallbacks: 0
++            },
++            "{order:?}"
++        );
++    }
++    let (counted, _) = run_counted(&db, g().n_with_label_where("Post", predicate).count()).await;
++    assert_eq!(counted, ExecutionValue::Count(60));
++    db.close().await.unwrap();
++}
 +
-     #[test]
-     fn validation_rejects_duplicate_ids_bad_clocks_and_failed_commits() {
-         let first = RequestTrace {
+ /// Every raced range joins the race, and the first index to end, wherever it
+ /// sits among the filters, is the set the driver checks.
+ ///
+```
+
+**File**: `crates/db/src/index_lifecycle/secondary.rs` (modified, +3/-0)
+```diff
+@@ -16373,6 +16373,9 @@ pub(crate) use exact::RangeScanCounters;
+ #[cfg(test)]
+ mod ordered_tests;
+ 
++#[cfg(test)]
++mod race_tests;
++
+ #[cfg(test)]
+ mod test_read_counters;
+ 
+```
+
+**File**: `crates/db/src/index_lifecycle/secondary/exact/ordered.rs` (modified, +115/-49)
+```diff
+@@ -123,17 +123,49 @@ impl Lane<'_> {
+     }
+ }
+ 
++/// The bytes of driver entries a [race](DriverRows::race) buffers before it
++/// stops, so a buffer is larger by at most one entry.
++///
++/// That is some 17,000 integer entries, or 4,000 of 200-byte strings; a race
++/// that stops within them reads the driver once. Reading the rest again made
++/// counts over larger in-memory ranges take up to 1.4 times as long as an
++/// unbounded buffer did; a buffer of 4 MiB saved 6% of that.
++const RACE_BUFFER_BYTES: usize = 1024 * 1024;
++
++/// An open scan of a driver range, with what opened it, so that a
++/// [race](DriverRows::race) can open the rest of it again.
++struct DriverScan {
++    bounds: (Bound<Bytes>, Bound<Bytes>),
++    order: slatedb::IterationOrder,
++    rows: slatedb::DbIterator,
++}
++
++impl DriverScan {
++    async fn open(
++        lane: Lane<'_>,
++        reader: &(impl DbReadOps + Sync),
++        bounds: (Bound<Bytes>, Bound<Bytes>),
++        order: slatedb::IterationOrder,
++    ) -> Result<Self> {
++        Ok(Self {
++            rows: lane.scan(reader, bounds.clone(), order).await?,
++            bounds,
++            order,
++        })
++    }
++}
++
+ /// A driver range's index entries: those a [race](Self::race) buffered,
+ /// then the rest of its scan.
+ struct DriverRows {
+     buffered: VecDeque<CheckedEntry>,
+     /// Admits `buffered` until it drains.
+     memory: Option<query_resources::Reservation>,
+-    live: Option<slatedb::DbIterator>,
++    live: Option<DriverScan>,
+ }
+ 
+ impl DriverRows {
+-    fn new(live: Option<slatedb::DbIterator>) -> Self {
++    fn new(live: Option<DriverScan>) -> Self {
+         Self {
+             buffered: VecDeque::new(),
+             memory: None,
+@@ -152,10 +184,10 @@ impl DriverRows {
+         progress: &dyn ExactRangeScanProgress,
+     ) -> Result<Option<CheckedEntry>> {
+         let Some(entry) = self.buffered.pop_front() else {
+-            let Some(rows) = &mut self.live else {
++            let Some(scan) = &mut self.live else {
+                 return Ok(None);
+             };
+-            let Some(row) = rows.next().await? else {
++            let Some(row) = scan.rows.next().await? else {
+                 self.live = None;
+                 return Ok(None);
+             };
+@@ -169,14 +201,26 @@ impl DriverRows {
+ 
+     /// Read the driver's entries in step with the entries of every raced
+     /// `residual` range's own index, one entry of each per round, until one
+-    /// of them ends; the driver's entries read are buffered, in order, for
+-    /// [`Self::next`].
++    /// of them ends; the first of the driver's entries read are buffered, in
++    /// order, for [`Self::next`].
++    ///
++    /// Once [`RACE_BUFFER_BYTES`] are buffered, the race only counts further
++    /// driver entries, and the scan after the last one buffered is then opened
++    /// again. So however many entries it reads, a race reads none more than
++    /// twice, and holds that buffer and one bitmap of owners per raced range.
++    ///
++    /// `reader` must still show what it did when the driver's scan was opened.
++    /// It may change once this returns: no scan is opened later, not even when
++    /// the buffer drains.
++    ///
++    /// A race that fails ends the driver, which then yields nothing rather
++    /// than skip the entries that were read but not buffered.
+     ///
+     /// Returns the owners of the raced index that ended first, or `None`
+     /// when the driver ended first or no range is raced. Either way every
+     /// index read at most one entry more than the smaller of the driver and
+     /// the raced index that ended, and the scan then verifies at most that
+-    /// many records: the driver's buffered entries, or the driver entries
++    /// many records: those of the driver's entries, or of the driver entries
+     /// whose owners the returned set holds. The set's owners are unverified,
+     /// so the caller keeps checking the residual on each record. Without
+     /// statistics, this bounds an unlimited intersection's record reads by
+@@ -188,9 +232,9 @@ impl DriverRows {
+         residual: &[ResidualRange],
+         progress: &dyn ExactRangeScanProgress,
+     ) -> Result<Option<bitmap::Bitmap>> {
+-        if self.live.is_none() {
++        let Some(mut scan) = self.live.take() else {
+             return Ok(None);
+-        }
++        };
+         let budget = progress.budget();
+         let mut raced = Vec::new();
+         for residual in residual {
+@@ -220,40 +264,60 @@ impl DriverRows {
+             ));
+         }
+         if raced.is_empty() {
++            self.live = Some(scan);
+             return Ok(None);
+         }
++        let mut buffered = VecDeque::new();
+         let mut memory = budget.map(|budget| budget.reserve(0)).transpose()?;
+-        loop {
++        let mut bytes = 0;
++        // Whether the driver was read past its last buffered entry.
++        let mut read_past = false;
++        let first_to_end = 'race: loop {
+             progress.checkpoint()?;
+```
+
+**File**: `crates/db/src/index_lifecycle/secondary/race_tests.rs` (added, +749/-0)
+```diff
+@@ -0,0 +1,749 @@
++//! Raced ranges whose driver has more entries than the race buffers.
++//!
++//! Values are padded so that a few hundred rows outgrow the buffer. Both
++//! serving paths must return what checking every row would, in index order,
++//! whether or not the driver's scan was opened again part way.
++use std::ops::RangeInclusive;
++use std::sync::atomic::{AtomicUsize, Ordering};
++
++use helix_planner::ir::RangeScanIteration::{self, Forward, Reverse};
++use proptest::prelude::*;
++
++use super::tests::{active_read_handle, test_db};
++use super::*;
++use crate::config::SecondaryIndexDefinition;
++use crate::encoding::v2::values::property::encode_properties;
++use crate::query_resources::Budget;
++
++/// One element: its driver value, `tie`, padded to `width`, and its raced
++/// `age`.
++#[derive(Debug, Clone, Copy, PartialEq)]
++struct Row {
++    id: u64,
++    tie: u16,
++    width: usize,
++    age: i64,
++}
++
++impl Row {
++    fn name(self) -> PropertyValue {
++        PropertyValue::String(format!("{:04}{}", self.tie, "x".repeat(self.width)))
++    }
++}
++
++/// A query for the elements whose `tie` is in `ties` and whose `age` is in
++/// every range of `ages`, each of which is raced.
++#[derive(Debug, Clone)]
++struct Wanted {
++    ties: RangeInclusive<u16>,
++    ages: Vec<RangeInclusive<i64>>,
++}
++
++impl Wanted {
++    /// Every `tie`, raced against the ages of at most `age`.
++    fn aged_up_to(age: i64) -> Self {
++        Self {
++            ties: 0..=9_999,
++            ages: vec![i64::MIN..=age],
++        }
++    }
++}
++
++/// Elements range-indexed on `name`, which drives, and `age`, which is raced.
++/// The two indexes have opposite directions, so each has its own lane.
++struct Elements {
++    db: slatedb::Db,
++    name: ActiveIndexHandle,
++    age: ActiveIndexHandle,
++}
++
++impl Elements {
++    async fn new(kind: IndexElementKind, direction: RangeIndexDirection, rows: &[Row]) -> Self {
++        let db = test_db("raced-ranges").await;
++        let definition = |property, direction| {
++            match kind {
++                IndexElementKind::Node => {
++                    SecondaryIndexDefinition::node_range_with_direction("Post", property, direction)
++                }
++                IndexElementKind::Edge => {
++                    SecondaryIndexDefinition::edge_range_with_direction("LINK", property, direction)
++                }
++            }
++            .unwrap()
++        };
++        let opposite = match direction {
++            RangeIndexDirection::Asc => RangeIndexDirection::Desc,
++            RangeIndexDirection::Desc => RangeIndexDirection::Asc,
++        };
++        let elements = Self {
++            name: active_read_handle(&db, definition("name", direction)).await,
++            age: active_read_handle(&db, definition("age", opposite)).await,
++            db,
++        };
++        let mut batch = slatedb::WriteBatch::new();
++        for (key, value) in rows.iter().flat_map(|&row| elements.stored(row)) {
++            batch.put(key, value);
++        }
++        // The database rejects an empty batch.
++        if !rows.is_empty() {
++            elements.db.write(batch).await.unwrap();
++        }
++        elements
++    }
++
++    /// The driver entry, the raced entry and the record of `row`.
++    fn stored(&self, row: Row) -> [(Bytes, Bytes); 3] {
++        let id = IndexEntityId::new(row.id);
++        let entry = |handle: &ActiveIndexHandle, value: &PropertyValue| {
++            let definition = handle.secondary_definition().unwrap();
++            let RangeValueProjection::Indexed(value) =
++                project_range_value(value, storage_direction(handle))
++            else {
++                panic!("test values are indexable");
++            };
++            (
++                secondary_entry_key(
++                    handle.scope(),
++                    handle.index_id(),
++                    handle.generation(),
++                    definition,
++                    CanonicalSecondaryValue::range(value),
++                    id,
++                )
++                .unwrap(),
++                encode_secondary_entry(&SecondaryEntryValue {
++                    index_id: handle.index_id(),
++                    generation: handle.generation(),
++                    lane: definition_lane(definition),
++                    entity_id: id,
++                }),
++            )
++        };
++        let definition = self.name.secondary_definition().unwrap();
++        [
++            entry(&self.name, &row.name()),
++            entry(&self.age, &PropertyValue::I64(row.age)),
++            (
++                authoritative_property_key(
++                    self.name.scope(),
++                    IndexEntity {
++                        kind: definition.element_kind(),
++                        id,
++                    },
++                ),
++                encode_properties(&[
++                    Property::string("$label", definition.label().as_str()),
++                    Property::new("name", row.name()),
++                   
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1474** (2026-12-22): Fix the two nightly failures and check the OpenAPI spec in CI (@xav-db)
-- **PR #1437** (2026-12-21): Search Euclidean and Manhattan vectors without neighbour sampling (HEL-1116) (@xav-db)
-- **PR #1436** (2026-12-20): Release Docker v0.0.23 and CLI 3.10.1 (@xav-db)
-- **PR #1435** (2026-12-21): db: storage primitives for dedicated-cluster backups and restores (@xav-db)
-- **PR #1434** (2026-12-20): Native hybrid search with reciprocal rank fusion (@xav-db)
-- **PR #1428** (2026-12-18): docs: update which sorts and filters a range index serves (@mintlify[bot])
+- **PR #1489** (2026-12-24): Read wide ranges beside a null check 64 KB at a time (@xav-db)
+- **PR #1487** (2026-12-24): Limit the memory a query over several ranges holds (@xav-db)
+- **PR #1486** (2026-12-24): Wake the index worker when an abort's caller goes away (@xav-db)
+- **PR #1485** (2026-12-24): Plan branches and repeats over a source known to be empty (@xav-db)
+- **PR #1484** (2026-12-23): Skip indexed rows when a wide range checks for null (@xav-db)
+- **PR #1478** (2026-12-23): Report the reads of Cypher counts served by a range index (@xav-db)
 
 ---
 
@@ -2487,28 +2922,28 @@ bypass expansions.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the two nightly failures and check the OpenAPI spec in CI
+## X. neo4j-migrate: bound index waits and fail cutover on incomplete builds
 
 **RULE**:
-When implementing operations in `.github/workflows/docker-image.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ast/src/nesting.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a32e6920`: the two nightly failures and check the OpenAPI spec in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2dacd113`: neo4j-migrate: bound index waits and fail cutover on incomplete builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docker-image.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ast/src/nesting.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+        | AstNode::GetIndexBuild { .. }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      - uses: docker/setup-buildx-action@v3
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a32e6920` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2dacd113` are properly handled with clean fallback behavior.

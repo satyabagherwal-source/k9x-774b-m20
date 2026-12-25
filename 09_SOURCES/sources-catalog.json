@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "8205b3c6",
+    "sourceVersion": "38859499",
     "license": "Apache-2.0",
-    "contentHash": "65773ad463099931854388e4d38f2f62b913287cea056a43153390ab9aa64038",
-    "lastHarvestedAt": "2026-12-25T17:36:33.582Z",
+    "contentHash": "38363a6a95dbe77ad946eb0af9d745c366b39017fb6af6490bd0fcc964b70fef",
+    "lastHarvestedAt": "2026-12-25T18:49:19.581Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "f057010a",
+    "sourceVersion": "794d65f0",
     "license": "MIT",
-    "contentHash": "953ac5fd6e72faf6b8df4f17f717a7d0e8ea2c0c9a6c46fe5a2cc880f01fa666",
-    "lastHarvestedAt": "2026-12-23T19:42:49.150Z",
+    "contentHash": "1aa32b5c71121b5303392375c447b2e796e750329ffd3df3f1363e9e05171620",
+    "lastHarvestedAt": "2026-12-25T18:49:06.101Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "a32e6920",
+    "sourceVersion": "cc1e11d6",
     "license": "Apache-2.0",
-    "contentHash": "cef240ffb345a52c54b8b25f67d713faa321cb8f7690a7ceeae143327cf20e3b",
-    "lastHarvestedAt": "2026-12-22T17:27:48.033Z",
+    "contentHash": "a5a730ffb493b201b990dcbaa6976d5420c9c281a0a423ad09c072c17802d05d",
+    "lastHarvestedAt": "2026-12-25T18:49:17.346Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "c2e1ee69",
+    "sourceVersion": "e3d0a412",
     "license": "Apache-2.0",
-    "contentHash": "bdc7fddc82819053a3845db9a29c4e84fa16ad731b603e6d965012cdcad71c00",
-    "lastHarvestedAt": "2026-12-24T09:36:43.903Z",
+    "contentHash": "6985e0524a819b4807e2693cc445a0fa8af0d7bacca4e090106f972335c38bff",
+    "lastHarvestedAt": "2026-12-25T18:49:12.865Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -8333,10 +8333,10 @@
     "repository": "jellyfin/Swiftfin",
     "platform": "github",
     "sourceUrl": "https://github.com/jellyfin/Swiftfin",
-    "sourceVersion": "282be8aa",
+    "sourceVersion": "a127a7d8",
     "license": "MPL-2.0",
-    "contentHash": "1a4db8c39b1630c05234af66e3e060132b4209cefbe697596cdd49caa79c8075",
-    "lastHarvestedAt": "2026-12-21T20:17:31.485Z",
+    "contentHash": "e544b4e1e07f7187d3409dc836d074f49f5196604189880b71016da37b4d2721",
+    "lastHarvestedAt": "2026-12-25T18:49:08.160Z",
     "learningId": "learn-github-jellyfin-swiftfin"
   },
   "sergdort-moderncleanarchitectureswiftui": {

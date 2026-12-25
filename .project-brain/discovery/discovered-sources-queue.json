@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T18:37:37.025Z",
+  "updated_at": "2026-12-25T18:49:57.817Z",
   "stats": {
-    "total_discovered": 22733,
-    "approved_pending_harvest": 21618,
+    "total_discovered": 22736,
+    "approved_pending_harvest": 21621,
     "harvested_count": 0,
     "rejected_count": 1115,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21561,
+      "COMMUNITY_AND_EXPERT": 21564,
       "OFFICIAL_DOCUMENTATION": 689,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -492353,6 +492353,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-77499034F371": {
+      "id": "SRC-77499034F371",
+      "url": "https://github.com/user-attachments/assets/53665142-5652-4fe2-a39a-14cc8d4e6f8e",
+      "title": "https://github.com/user-attachments/assets/53665142-5652-4fe2-a39a-14cc8d4e6f8e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T18:49:56.948Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
+        "fileName": "jellyfin-swiftfin-learnings.md"
+      }
+    },
+    "SRC-3E43BE70462B": {
+      "id": "SRC-3E43BE70462B",
+      "url": "https://github.com/user-attachments/assets/c39bc82b-6134-4439-a303-98df12aa4ace",
+      "title": "https://github.com/user-attachments/assets/c39bc82b-6134-4439-a303-98df12aa4ace",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T18:49:57.194Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
+        "fileName": "jellyfin-swiftfin-learnings.md"
+      }
+    },
+    "SRC-16C7F5C44897": {
+      "id": "SRC-16C7F5C44897",
+      "url": "https://translate.jellyfin.org/projects/swiftfin/swiftfin/en_GB",
+      "title": "https://translate.jellyfin.org/projects/swiftfin/swiftfin/en_GB",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T18:49:57.817Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
+        "fileName": "jellyfin-swiftfin-learnings.md"
       }
     }
   }

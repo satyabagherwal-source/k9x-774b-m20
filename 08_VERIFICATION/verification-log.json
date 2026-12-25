@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-40OI",
-    "timestamp": "2026-12-23T13:55:54.354Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "00b62a427cb741f93abaac5524c8f03ab80a2a989aace04047d4fa8599b3e9c7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-MLAU",
-    "timestamp": "2026-12-23T14:10:20.886Z",
-    "repository": "beautifulrem/tdl-next",
-    "learningId": "learn-github-beautifulrem-tdl-next",
-    "contentHash": "a67c6d190fa81d78a2f78b07258f1866a97076587e5d9795b7888fde198f21d4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-MM8M",
-    "timestamp": "2026-12-23T14:10:22.102Z",
-    "repository": "briaai/RMBG-3.0",
-    "learningId": "learn-huggingface-briaai-rmbg-3-0",
-    "contentHash": "7470129a609fb484ed96b200960c5584a705b23bf756267b3554b3be8cbb0089",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-7527",
-    "timestamp": "2026-12-23T14:26:19.615Z",
-    "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-    "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-    "contentHash": "de9a96851b8839a4e856785f5ddf3375757f01d20728a7d6048f186c9422dbc4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-7BB4",
-    "timestamp": "2026-12-23T14:26:27.712Z",
-    "repository": "karakeep-app/karakeep",
-    "learningId": "learn-github-karakeep-app-karakeep",
-    "contentHash": "84aa9ab7da045a9b09a2dd709c192af5d9dc818ee32dc8c7949f6fd071d43bb0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-7BGU",
     "timestamp": "2026-12-23T14:26:27.918Z",
     "repository": "dosco/deeporg",
@@ -7490,6 +7415,81 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "ab1e5d0005103a279302442d65650bb74f930d2a451ac0c995e2914abd70ce69",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-GRW1",
+    "timestamp": "2026-12-25T18:49:06.097Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "1aa32b5c71121b5303392375c447b2e796e750329ffd3df3f1363e9e05171620",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-GTH8",
+    "timestamp": "2026-12-25T18:49:08.156Z",
+    "repository": "jellyfin/Swiftfin",
+    "learningId": "learn-github-jellyfin-swiftfin",
+    "contentHash": "e544b4e1e07f7187d3409dc836d074f49f5196604189880b71016da37b4d2721",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-GX3X",
+    "timestamp": "2026-12-25T18:49:12.861Z",
+    "repository": "pulumi/pulumi",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "6985e0524a819b4807e2693cc445a0fa8af0d7bacca4e090106f972335c38bff",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-H0KE",
+    "timestamp": "2026-12-25T18:49:17.342Z",
+    "repository": "HelixDB/helix-db",
+    "learningId": "learn-github-helixdb-helix-db",
+    "contentHash": "a5a730ffb493b201b990dcbaa6976d5420c9c281a0a423ad09c072c17802d05d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-H2AH",
+    "timestamp": "2026-12-25T18:49:19.577Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "38363a6a95dbe77ad946eb0af9d745c366b39017fb6af6490bd0fcc964b70fef",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

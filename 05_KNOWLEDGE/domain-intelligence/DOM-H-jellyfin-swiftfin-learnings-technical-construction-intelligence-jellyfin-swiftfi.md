@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T20:17:45.925Z",
+  "timestamp": "2026-12-25T18:49:58.279Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jellyfin-swiftfin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jellyfin-swiftfin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T20:17:45.925Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T18:49:58.279Z`  
 > **Learning ID**: `LEARN-EVO-jellyfin-swiftfin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jellyfin-swiftfin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source**: github ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
-> **Source Version**: `282be8aa`  
+> **Source Version**: `a127a7d8`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T20:17:30.368Z  
+> **Timestamp**: 2026-12-25T18:49:07.063Z  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T20:17:30.183Z  
+> **Harvest Timestamp**: 2026-12-25T18:49:07.059Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4351 stars
+- **Stars / Engagement**: 4355 stars
 
 ---
 
@@ -662,11 +662,11 @@ extension MediaPlayerQueue {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2549** (2026-12-23): **Always play Live TV at normal speed**
+  *Symptoms*: Fixes #2533  When you pick a playback speed for a movie, it's saved for the whole app, and Live TV was using it too. At 2x it catches up with the broadcast and keeps freezing, and there's no speed control on Live TV to fix it.  Live TV now always plays at 1x. Your saved speed isn't changed, so movies and shows still use it.   The keyboard speed shortcuts and hold to speed up on Apple TV also do nothing on Live TV now.   Before:  https://github.com/user-attachments/assets/53665142-5652-4fe2-a39a-14cc8d4e6f8e   After:  https://github.com/user-attachments/assets/c39bc82b-6134-4439-a303-98df12aa4ace    Testing:  I used the iPhone simulator with the default player and a local Jellyfin server with a test channel and a test movie, with the saved speed set to 2x. Live TV froze before the fix and played steadily after it, and the movie stayed at 2x.  I couldn't test Live TV on the AVPlayer option because the test channel wouldn't load there. The Apple TV builds but couldnt run 
+
 - **Issue #2534** (2026-12-18): **External text subtitles (SRT/VTT) not displayed with AVPlayer engine (work with MPV)**
   *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  External text subtitles (.srt and .vtt) are listed and selectable in Swiftfin, but are never rendered when the AVPlayer engine is used. With the MPV engine, and/or in the Jellyfin web client, the same subtitles display correctly.  ### Additional testing - Same files, same server, same account:   - MPV engine (iPhone and Apple TV): SRT and WebVTT subtitles are displayed.   - AVPlayer engine (iPhone and Apple TV): neither SRT nor WebVTT is displayed.   - Jellyfin web client: displayed. - Hand-written 2-cue test file (cues at 0:05 and 0:10, UTF-8) behaves the same, so file content/encoding is not the cause. - Trie
-
-- **Issue #2530** (2026-12-17): **Icon stutter on focus changes in detail view**
-  *Symptoms*: ### This issue respects the following points:  - [x] This is a **bug**, not a question or a configuration issue; Please visit our [forum or chat rooms](https://jellyfin.org/contact/) first to troubleshoot with volunteers, before creating a report. - [x] This issue is **not** already reported on [GitHub](https://github.com/jellyfin/Swiftfin/issues?q=is%3Aopen+is%3Aissue). - [x] I have read the [Common Issues](https://github.com/jellyfin/Swiftfin/blob/main/Documentation/common_issues.md) documentation and this issue was not mentioned there. - [x] I'm using an up to date version of Swiftfin; We generally do not support previous older versions. If possible, please update to the latest version before opening an issue. - [x] I agree to follow Jellyfin's [Code of Conduct](https://jellyfin.org/docs/general/community-standards.html#code-of-conduct).  ### Description of the bug  I was noticing stuttering when changing focus to or from the favorite or completed buttons on my 2nd Gen Apple TV. The buttons change state multiple times during the focus change.  This was not noticeable in the Apple TV emulator on my M3 Pro Mac, but is very noticeable on my 2nd Generation Apple TV 4K.  ## Root Cause  ItemView held its FocusCoordinator as a @StateObject, so every focus change in the action bar (Play, watched, favorite, ...) invalidated the whole page. ContentGroupScrollView and every content row below it, including all cast and season posters is affected by this excessive invalidation. Content
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -683,35 +683,35 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `282be8aa` (2026-12-21)
-**Commit Message**: Translated using Weblate (Lithuanian)
+### Incident Patch 1: `a127a7d8` (2026-12-24)
+**Commit Message**: Translated using Weblate (English (United Kingdom))
 
-Currently translated at 69.2% (726 of 1048 strings)
+Currently translated at 2.7% (29 of 1049 strings)
 
 Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/lt/
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/en_GB/
 
 
 
 ---
 
-### Incident Patch 2: `bd402e37` (2026-12-21)
-**Commit Message**: Translated using Weblate (Catalan)
+### Incident Patch 2: `5e19b8a0` (2026-12-24)
+**Commit Message**: Translated using Weblate (English (United Kingdom))
 
-Currently translated at 100.0% (1048 of 1048 strings)
+Currently translated at 2.7% (29 of 1049 strings)
 
 Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/ca/
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/en_GB/
 
 
 
 #### Recent Merged Pull Requests:
+- **PR #2549** (2026-12-23): Always play Live TV at normal speed (@gxlactuss)
+- **PR #2548** (2026-12-22): Observable migration (@LePips)
+- **PR #2547** (closed): Add Jellyfin web tab (@djmango)
+- **PR #2546** (closed): Add offline downloads (@djmango)
+- **PR #2545** (closed): Adapt browsing and player to folded screens (@djmango)
 - **PR #2541** (2026-12-21): Toolbar Profile Image Content Margins (@LePips)
-- **PR #2538** (2026-12-20): Accessible Format Styles (@LePips)
-- **PR #2536** (2026-12-20): Player button sizing, animations, autoplay adjustments (@LePips)
-- **PR #2535** (2026-12-21): Adds an opt-in "Start in Landscape" toggle under Settings (@lzgh0102)
-- **PR #2531** (2026-12-17): Fix item view stutter on focus changes (@AndrewReaganM)
-- **PR #2528** (closed): Add custom CA and client certificate (mTLS) support (@tosiek)
 
 ---
 

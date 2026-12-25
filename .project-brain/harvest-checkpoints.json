@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T18:37:23.883Z",
+  "last_updated": "2026-12-25T18:49:19.590Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "65773ad463099931854388e4d38f2f62b913287cea056a43153390ab9aa64038",
-      "verified_at": "2026-12-25T17:36:33.591Z",
+      "content_hash": "38363a6a95dbe77ad946eb0af9d745c366b39017fb6af6490bd0fcc964b70fef",
+      "verified_at": "2026-12-25T18:49:19.589Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T17:36:33.591Z"
+      "last_updated": "2026-12-25T18:49:19.589Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "285df0242d0fa9400a2d8afd00eba391bff3a7a4ad377df1f002233b4feadb98",
-      "verified_at": "2026-12-25T02:47:33.040Z",
+      "content_hash": "1aa32b5c71121b5303392375c447b2e796e750329ffd3df3f1363e9e05171620",
+      "verified_at": "2026-12-25T18:49:06.110Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T02:47:33.040Z"
+      "last_updated": "2026-12-25T18:49:06.110Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "cef240ffb345a52c54b8b25f67d713faa321cb8f7690a7ceeae143327cf20e3b",
-      "verified_at": "2026-12-22T17:27:48.048Z",
+      "content_hash": "a5a730ffb493b201b990dcbaa6976d5420c9c281a0a423ad09c072c17802d05d",
+      "verified_at": "2026-12-25T18:49:17.354Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T17:27:48.048Z"
+      "last_updated": "2026-12-25T18:49:17.354Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "bdc7fddc82819053a3845db9a29c4e84fa16ad731b603e6d965012cdcad71c00",
-      "verified_at": "2026-12-24T09:36:43.914Z",
+      "content_hash": "6985e0524a819b4807e2693cc445a0fa8af0d7bacca4e090106f972335c38bff",
+      "verified_at": "2026-12-25T18:49:12.874Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T09:36:43.914Z"
+      "last_updated": "2026-12-25T18:49:12.874Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",
@@ -12531,14 +12531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jellyfin-swiftfin",
-      "content_hash": "1a4db8c39b1630c05234af66e3e060132b4209cefbe697596cdd49caa79c8075",
-      "verified_at": "2026-12-21T20:17:31.496Z",
+      "content_hash": "e544b4e1e07f7187d3409dc836d074f49f5196604189880b71016da37b4d2721",
+      "verified_at": "2026-12-25T18:49:08.169Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T20:17:31.496Z"
+      "last_updated": "2026-12-25T18:49:08.169Z"
     },
     "sergdort/ModernCleanArchitectureSwiftUI": {
       "repository": "sergdort/ModernCleanArchitectureSwiftUI",

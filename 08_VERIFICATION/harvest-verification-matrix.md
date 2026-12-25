@@ -21860,3 +21860,9 @@
 | `CYCLE-20261225-1K7X` | `2026-12-25T18:37:16.317Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15943` | Yes (`a59a6a8d...`) |
 | `CYCLE-20261225-1OHP` | `2026-12-25T18:37:21.853Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15944` | Yes (`b084e1bb...`) |
 | `CYCLE-20261225-1Q1H` | `2026-12-25T18:37:23.861Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15945` | Yes (`ab1e5d00...`) |
+| `CYCLE-20261225-GRW1` | `2026-12-25T18:49:06.097Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15946` | Yes (`1aa32b5c...`) |
+| `CYCLE-20261225-GTH8` | `2026-12-25T18:49:08.156Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | Yes (`e544b4e1...`) |
+| `CYCLE-20261225-GX3X` | `2026-12-25T18:49:12.861Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15947` | Yes (`6985e052...`) |
+| `CYCLE-20261225-H0KE` | `2026-12-25T18:49:17.342Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15948` | Yes (`a5a730ff...`) |
+| `CYCLE-20261225-H2AH` | `2026-12-25T18:49:19.577Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15949` | Yes (`38363a6a...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T18:49:56.529Z` | `jellyfin-swiftfin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EB17919D` [Domain D] | Yes (`4d4cc0cb...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T19:43:01.666Z",
+  "timestamp": "2026-12-25T18:49:24.759Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hmbown-codewhale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hmbown-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T19:43:01.666Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T18:49:24.759Z`  
 > **Learning ID**: `LEARN-EVO-hmbown-codewhale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
-> **Source Version**: `f057010a`  
+> **Source Version**: `794d65f0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T19:42:47.134Z  
+> **Timestamp**: 2026-12-25T18:49:04.475Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T19:42:47.128Z  
+> **Harvest Timestamp**: 2026-12-25T18:49:04.277Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source agent for terminal, web, and desktop. Contributions always welcome!
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41312 stars
+- **Stars / Engagement**: 41319 stars
 
 ---
 
@@ -1920,892 +1920,812 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c85a41e1` (2026-12-23)
-**Commit Message**: fix: align MiMo key checks, relay lock contention and Fleet labels
+### Incident Patch 1: `e01d651d` (2026-12-24)
+**Commit Message**: fix(feishu-bridge): gate non-text replies, harden /compact and 409 conflicts
 
-Xiaomi MiMo pay-as-you-go routes now use the billing-mode-aware env
-variable rule for key lookup and every presence check, so a token-plan
-key alone reports a missing API key instead of reaching the provider.
-The unchanged TUI doctor indicator and other providers keep their paths.
+Behaviour: Feishu bridge now gates non-text messages behind group, allowlist,
+and bounded in-memory deduplication checks (draining legacy durable inflight
+claims on redelivery), rejects /compact without an active chat thread or while
+a turn is running, reports 409 active-turn conflicts cleanly without raw HTTP
+errors, and skips whitespace-only text chunks.
 
-The Runtime Chat owner lock now uses codewhale_util::lock contention
-and unlock, so Windows contention errors retry and report clearly while
-old and new versions still exclude each other.
+- Gate non-text and unallowlisted/disabled-group notices before calling
+  threadStore.handleMessageOnce so failed refusal deliveries cannot exhaust
+  the durable inflight claim limit, while draining any legacy inflight claim
+  via completeMessage once a redelivered refusal succeeds.
+- Pin replyToMessageId on refusal, interruption, ownership, and 409 error
+  replies so responses stay threaded to the triggering Feishu message.
+- Refuse /compact when no thread is recorded for the chat or an active turn
+  is in progress instead of implicitly creating a thread, and handle 409
+  active-turn/command conflicts in both runPrompt and compactThread.
+- Filter whitespace-only chunks in sendText before invoking the Feishu API.
 
-Fleet Completed event labels bound the summary to 160 characters in the
-engine helper, and the app-server copy is removed so both surfaces agree;
-the full answer stays in the event payload.
-
-Fixes #7919.
-
-Checks: check-file-size-budget.py; compile-changelog.py --check; rustfmt --check;
-cargo test -p codewhale-runtime xiaomi_mimo (8 passed);
-cargo test -p codewhale-engine --lib fleet::control (17 passed);
-cargo test -p codewhale-engine --lib provider_readiness (31 passed);
-cargo test -p codewhale-app-server runtime_chat_relay (18 passed).
-
-**File**: `changes/fleet-event-label-summary.md` (added, +5/-0)
+**File**: `integrations/feishu-bridge/src/index.mjs` (modified, +122/-47)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Fixed
-+issues: #7919
-+---
-+Fleet worker event labels keep a long Completed summary to a short one-line excerpt while the full answer stays in the event payload.
-```
-
-**File**: `changes/runtime-chat-lock-contention.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Fixed
-+issues: #7919
-+---
-+Runtime Chat owner-lock contention on Windows is now recognized and retried like Unix contention, so a same-process reopen no longer fails spuriously.
-```
-
-**File**: `changes/xiaomi-mimo-pay-as-you-go-key.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Fixed
-+issues: #7919
-+---
-+A Xiaomi MiMo pay-as-you-go route now reports a missing API key instead of accepting a token-plan environment variable and failing at the provider.
-```
-
-**File**: `crates/app-server/src/runtime_api.rs` (modified, +3/-78)
-```diff
-@@ -110,8 +110,8 @@ use codewhale_engine::tools::subagent::{
- pub(super) use codewhale_models::{ContentBlock, Message};
- use codewhale_protocol::fleet::{
-     FleetArtifactKind, FleetEventReplay, FleetRun, FleetRunId, FleetRuntimeEvent,
--    FleetRuntimeTarget, FleetSecurityPolicy, FleetTaskSpec, FleetWorkerEventPayload,
--    FleetWorkerSpec, FleetWorkerStatus, FleetWorkflowDescriptor, FleetWorkflowKind,
-+    FleetRuntimeTarget, FleetSecurityPolicy, FleetTaskSpec, FleetWorkerSpec, FleetWorkerStatus,
-+    FleetWorkflowDescriptor, FleetWorkflowKind,
- };
- use codewhale_runtime::skill_state::SkillStateStore;
+@@ -90,6 +90,7 @@ const FEISHU_SYSTEM_PROMPT =
  
-@@ -7514,7 +7514,7 @@ fn fleet_event_json(event: &codewhale_protocol::fleet::FleetWorkerEvent) -> Valu
-         "worker_id": event.worker_id.clone(),
-         "task_id": event.task_id.clone(),
-         "timestamp": event.timestamp.clone(),
--        "label": fleet_event_label(&event.payload),
-+        "label": codewhale_engine::fleet::control::event_label(&event.payload),
-         "payload": event.payload.clone(),
-     })
- }
-@@ -7553,81 +7553,6 @@ fn artifact_kind_label(kind: &FleetArtifactKind) -> String {
-     }
- }
+ const threadStore = await ThreadStore.open(config.threadMapPath);
+ const activeTurnTasks = new Map();
++const seenReplyOnlyMessages = new Set();
+ await settleLegacyOwners(
+   threadStore,
+   runtimeJson,
+@@ -121,33 +122,62 @@ async function handleIncomingMessage(event) {
+   const identity = incomingIdentity(event);
+   if (!identity.chatId || !identity.messageId) return;
  
--/// Bound on the `Completed.summary` excerpt inside a lifecycle event label.
--const FLEET_EVENT_LABEL_SUMMARY_CHARS: usize = 160;
--
--fn fleet_event_label(payload: &FleetWorkerEventPayload) -> String {
--    match payload {
--        FleetWorkerEventPayload::Queued => "queued".to_string(),
--        FleetWorkerEventPayload::Leased { .. } => "leased".to_string(),
--        FleetWorkerEventPayload::Starting => "starting".to_string(),
--        FleetWorkerEventPayload::Running => "running".to_string(),
--        FleetWorkerEventPayload::ModelWait { model } => model
--            .as_ref()
--            .map(|model| format!("model_wait model={model}"))
--            .unwrap_or_else(|| "model_wait".to_string()),
--        FleetWorkerEventPayload::RunningTool { tool, call_id } => call_id
--            .as_ref()
--            .map(|call_id| format!("running_tool tool={tool} call_id={call_id}"))
--            .unwrap_or_else(|| format!("running_tool tool={tool}")),
--        FleetWorkerEventPayload::WorkflowEvent {
--            workflow_run_id,
--            event,
--        } => event
--            .get("type")
--            .and_then(serde_json::Value::as_str)
--            .map(|kind| format!("workflow_event run_id={workflow_run_id} type={kind}"))
--            .unwrap_or_else(|| format!("workflow_event run_id={workflow_run_id}")),
--        FleetWorkerEventPayload::Heartbeat { .. } => "heartbeat".to_string(),
--        FleetWorkerEventPayload::UsageReport {
--            input_tokens,
--            output_tokens,
--        } => format!("usage_report input={input_tokens} output={output_tokens}"),
--        FleetWorkerEventPayload::Artifact(artifact) => {
--            format!("artifact kind={}", artifact_kind_label(&artifact.kind))
--        }
--        // `summary` may carry the worker's bounded final-answer excerpt (up
--        // to a few thousand chars); the label is a one-line status surface,
--        // so it gets a short excerpt while `payload` keeps the full text.
--        FleetWorkerEventPayload::Completed { exit_code, summary } => match (
--            exit_code,
--            summary
--                .as_deref()
--                .map(|summary| truncate_text(summary, FLEET_EVENT_LABEL_SUMMARY_CHARS)),
--        ) {
--            (Some(code), Some(summary)) => format!("completed exit_code={code} {summary}"),
--            (Some(code), None) => format!("completed exit_code={code}"),
--            (None, Some(summary)) => format!("completed {summary}"),
--            (None, None) => "completed".to_string(),
--        },
--        FleetWorkerEventPayload::Failed {
--            reason,
--            recoverable,
--        } => {
--            format!("failed recoverable={recoverable} reason={reason}")
--        }
--        FleetWorkerEventPayload::Cancelled { cancelled_by } => cancelled_by
--            .as_ref()
--            .map(|by| format!("cancelled by={by}"))
--            .unwrap_or_else(|| "cancelled".to_string()),
--        FleetWorkerEventPayload::Interrupted { signal } => signal
--            .as_ref()
--            .map(|signal| format!("interrupted signal={signal}"))
--            .unwrap_or_else(|| "interrupted".to_string()),
--        FleetWorkerEventPayload::Stale { last_heartbeat_at } => last_heartbeat_at
--            .as_ref()
--            .map(|ts| format!("stale last_heartbeat_at={ts}"))
--            .unwrap_or_else(|| "stale".to_string()),
--        FleetWorkerEventPayload::Restarted { restart_count } => {
--            format!("restarted count={restart_count}")
--        }
--        FleetWorkerEventPayload::Escalated { channel, alert_id } => alert_id
--            .as_ref()
--            .map(|alert_id| format!("escalated channel={channel} alert_id={alert_id}"))
--            .unwrap_or_else(|| format!("escalated channel={channel}")),
--    }
--}
--
- /// One entry in the served slash-command catalog (`GET /v1/commands`, #6178).
-
-```
-
-**File**: `crates/app-server/src/runtime_chat_relay.rs` (modified, +16/-50)
-```diff
-@@ -291,7 +291,7 @@ impl RuntimeChatRelayHost {
-                 // ownership hides the cause (#5735's flake evidence).
-                 let contention = error
-                     .downcast_ref::<std::io::Error>()
--                    .is_some_and(|io| io.kind() == std::io::ErrorKind::WouldBlock);
-+                    .is_some_and(codewhale_util::lock::is_contention);
-                 if contention {
-                     "Another Codewhale process already owns this Runtime Chat account session."
-                         .to_string()
-@@ -1847,14 +1847,14 @@ impl RelayScopeLock {
-             file.set_permissions(fs::Permissions::from_mode(0o600))
-                 .context("protect Runtime Chat owner lock")?;
-         }
--        // Same-process drop-then-reopen can observe WouldBlock for a brief
-+        // Same-process drop-then-reopen can observe contention for a brief
-         // window while the previous fd is still closing (#5735). Retry only
-         // that contention; a lock that stays held is still ownership.
-         let deadline = Instant::now() + Duration::from_millis(25);
-         loop {
--            match Self::try_lock_exclusive(&file) {
-+            match codewhale_util::lock::try_lock_exclusive(&file) {
-                 Ok(()) => break,
--                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
-+                Err(error) if codewhale_util::lock::is_contention(&error) => {
-                     if Instant::now() >= deadline {
-                         return Err(error).context("acquire Runtime Chat owner lock");
-                     }
-@@ -1868,57 +1868,13 @@ impl RelayScopeLock {
-         }
-         Ok(Self { _file: file })
-     }
--
--    fn try_lock_exclusive(file: &File) -> std::io::Result<()> {
--        #[cfg(unix)]
--        {
--            use std::os::fd::AsRawFd as _;
--            // SAFETY: `file` owns a valid descriptor for the duration of the
--            // call and remains alive in `Self` for the full lock lifetime.
--            if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
--                return Err(std::io::Error::last_os_error());
--            }
--            Ok(())
--        }
--        #[cfg(windows)]
--        {
--            use std::os::windows::io::AsRawHandle as _;
--            use windows_sys::Win32::Storage::FileSystem::LockFile;
--            // SAFETY: `file` owns a valid handle that remains alive in `Self`.
--            if unsafe { LockFile(file.as_raw_handle() as _, 0, 0, u32::MAX, u32::MAX) } == 0 {
--                return Err(std::io::Error::last_os_error());
--            }
--            Ok(())
--        }
--        #[cfg(not(any(unix, windows)))]
--        {
--            let _ = file;
--            Ok(())
--        }
--    }
- }
- 
- impl Drop for RelayScopeLock {
-     fn drop(&mut self) {
-         // close() also releases, but unlocking first lets a same-process
-         // reopen proceed without racing the previous fd's teardown (#5735).
--        #[cfg(unix)]
--        {
--            use std::os::fd::AsRawFd as _;
--            // SAFETY: Drop runs only while `_file` still owns this descriptor.
--            unsafe {
--                libc::flock(self._file.as_raw_fd(), libc::LOCK_UN);
--            }
--        }
--        #[cfg(windows)]
--        {
--            use std::os::windows::io::AsRawHandle as _;
--            use windows_sys::Win32::Storage::FileSystem::UnlockFile;
--            // SAFETY: Drop runs only while `_file` still owns this handle.
--            unsafe {
--                UnlockFile(self._file.as_raw_handle() as _, 0, 0, u32::MAX, u32::MAX);
--            }
--        }
-+        codewhale_util::lock::unlock(&self._file);
-     }
- }
- 
-@@ -2418,7 +2374,17 @@ mod tests {
-         fs::create_dir_all(&first_path).unwrap();
-         let lock_path = first_path.join(SCOPE_LOCK_FILE);
-         let first_lock = RelayScopeLock::acquire(&lock_path).unwrap();
--        assert!(RelayScopeLock::acquire(&lock_path).is_err());
-+        let contended = RelayScopeLock::acquire(&lock_path).unwrap_err();
-+        assert!(
-+            contended
-+                .downcast_ref::<std::io::Error>()
-+                .is_some_and(codewhale_util::lock::is_contention)
-+        );
-+        assert!(
-+            contended
-+                .to_string()
-+                .contains("acquire Runtime Chat owner lock")
-+        );
- 
-         let owner = owner_scope_fingerprint("account_one", "target_fixture", "session_fixture");
-         let mut state = RelayState::default();
-```
-
-**File**: `crates/engine/src/fleet/control.rs` (modified, +40/-2)
-```diff
-@@ -90,6 +90,21 @@ pub fn artifact_kind_label(kind: &FleetArtifactKind) -> String {
-     }
- }
- 
-+/// Bound on the `Completed.summary` excerpt inside a lifecycle event label.
-+const FLEET_EVENT_LABEL_SUMMARY_CHARS: usize = 160;
-+
-+fn truncate_event_summary(summary: &str) -> String {
-+    let char_count = summary.chars().count();
-+    if char_count <= FLEET_EVENT_LABEL_SUMMARY_CHARS {
-+        return summary.to_string();
-+    }
-+    let truncated: String = summary
-+        .chars()
-+        .take(FLEET_EVENT_LABEL_SUMMARY_CHARS.saturating_sub(3))
-+        .collect();
-+    format!("{truncated}...")
-+}
-+
- #[must_use]
- pub fn event_label(payload: &FleetWorkerEventPayload) -> String {
-     match payload {
-@@ -122,9 +137,12 @@ pub fn event_label(payload: &FleetWorkerEventPayload) -> String {
-             format!("artifact kind={}", artifact_kind_label(&artifact.kind))
-         }
-         FleetWorkerEventPayload::Completed { exit_code, summary } => match (exit_code, summary) {
--            (Some(code), Some(summary)) => format!("completed exit_code={code} {summary}"),
-+            (Some(code), Some(summary)) => format!(
-+                "completed exit_code={code} {}",
-+                truncate_event_summary(summary)
-+            ),
-             (Some(code), None) => format!("completed exit_code={code}"),
--            (None, Some(summary)) => format!("completed {summary}"),
-+            (None, Some(summary)) => format!("completed {}", truncate_event_summary(summary)),
-             (None, None) => "completed".to_string(),
-         },
-         FleetWorkerEventPayload::Failed {
-@@ -1434,4 +1452,24 @@ mod tests {
-         let board = execute_project_board_command(dir.path(), Some("list")).unwrap();
-         assert!(board.contains("[done] task-1 Wire shared context (worker-1)"));
-     }
-+
-+    #[test]
-+    fn completed_event_label_bounds_a_long_summary() {
-+        let long = "x".repeat(1000);
-+        let label = event_label(&FleetWorkerEventPayload::Completed {
-+            exit_code: Some(0),
-+            summary: Some(long.clone()),
-+        });
-+        assert_eq!(
-+            label,
-+            format!("completed exit_code=0 {}", "x".repeat(157) + "...")
-+        );
-+        assert_eq!(label.chars().count(), 22 + 160);
-+        let short = event_label(&FleetWorkerEventPayload::Completed {
-+            exit_code: None,
-+            summary: Some("all green".to_string()),
-+        });
-+        assert_eq!(short, "completed all green");
-+        assert!(long.len() > label.len());
-+    }
- }
-```
-
-**File**: `crates/engine/src/provider_readiness.rs` (modified, +35/-5)
-```diff
-@@ -468,11 +468,20 @@ fn explicit_provider_credential_present(
-         .is_ok_and(|active| active == *identity)
-         && codewhale_runtime::config::explicit_cli_api_key_override().is_some())
-         || (!config.provider_uses_custom_endpoint(identity)
--            && provider
--                .provider()
--                .env_vars()
--                .iter()
--                .any(|name| std::env::var(name).is_ok_and(|value| !value.trim().is_empty())))
-+            && if provider == ProviderKind::XiaomiMimo {
-+                let mode = config
-+                    .provider_config_for(identity)
-+                    .and_then(|entry| entry.mode.as_deref());
-+                let base_url = config.base_url_for_route(identity);
-+                codewhale_runtime::config::xiaomi_mimo_env_api_key_named(mode, Some(&base_url))
-+                    .is_some()
-+            } else {
-+                provider
-+                    .provider()
-+                    .env_vars()
-+                    .iter()
-+                    .any(|name| std::env::var(name).is_ok_and(|value| !value.trim().is_empty()))
-+            })
-         || (config.config_credentials_are_bound_to_provider_endpoint(identity)
-             && config.provider_config_for(identity).is_some_and(|entry| {
-                 entry.api_key.as_deref().is_some_and(|value| {
-@@ -2835,4 +2844,25 @@ default_text_model = "deepseek-chat"
-             Some(&LastProviderCheck::Passed)
-         );
-     }
-+
-+    #[test]
-+    fn xiaomi_mimo_pay_as_you_go_has_no_explicit_credential_from_a_token_plan_key() {
-+        let _lock = codewhale_util::test_env_lock::lock_test_env();
-+        let _token_plan = codewhale_util::test_env_lock::EnvVarGuard::set(
-+            "MIMO_TOKEN_PLAN_API_KEY",
-+            "tp-env-key",
-+        );
-+        let _standard = [
-+            codewhale_util::test_env_lock::EnvVarGuard::remove("XIAOMI_MIMO_API_KEY"),
-+            codewhale_util::test_env_lock::EnvVarGuard::remove("XIAOMI_API_KEY"),
-+            codewhale_util::test_env_lock::EnvVarGuard::remove("MIMO_API_KEY"),
-+        ];
-+        let mut config = codewhale_runtime::config::Config::default();
-+        config.provider = Some("xiaomi-mimo".to_string());
-+        let identity = config.active_provider_identity().unwrap();
-+        config.provider_config_for_mut(&identity).unwrap().mode = Some("pay-as-you-go".to_string());
-+        assert!(!explicit_provider_credential_present(&config, &identity));
-+        config.provider_config_for_mut(&identity).unwrap().mode = Some("token-plan-cn".to_string());
-+        assert!(explicit_provider_credential_present(&config, &identity));
-+    }
- }
-```
-
-**File**: `crates/runtime/src/config.rs` (modified, +22/-76)
-```diff
-@@ -3,10 +3,7 @@
- use codewhale_config::extension_host::{ExtensionHostConfig, PluginSettings};
- use codewhale_config::opencode_go_models;
- use codewhale_config::provider_preserves_custom_base_url_model;
--use codewhale_config::{
--    base_url_host, default_snapshots_enabled, resolve_xiaomi_mimo_base_url,
--    xiaomi_mimo_base_url_for_mode, xiaomi_mimo_mode_uses_standard_endpoint,
--};
-+use codewhale_config::{base_url_host, default_snapshots_enabled, resolve_xiaomi_mimo_base_url};
- use std::borrow::Cow;
- use std::collections::{BTreeMap, HashMap};
- use std::fs;
-@@ -37,6 +34,11 @@ use codewhale_config::hooks::HooksConfig;
- // visibility; `has_api_key_for` is a thin wrapper over it (#pi-auth-port).
- mod credential_resolve;
- pub use credential_resolve::resolve_credential_source;
-+mod xiaomi_mimo_env;
-+use xiaomi_mimo_env::provider_env_api_key_named_for_route;
-+pub use xiaomi_mimo_env::{
-+    provider_env_api_key_var_for_route, xiaomi_mimo_env_api_key_named, xiaomi_mimo_env_api_key_vars,
-+};
- mod session_provider_keys;
- pub use session_provider_keys::{SessionProviderKeyAdmission, SessionProviderKeys};
- mod subagent_limits;
-@@ -5637,8 +5639,8 @@ impl Config {
-                 .filter(|name| !name.is_empty())
-                 .and_then(|name| std::env::var(name).ok())
-                 .filter(|value| !value.trim().is_empty());
--            let env_api_key =
--                xiaomi_mimo_env_api_key_for_runtime(mode, configured_base_url.as_deref());
-+            let env_api_key = xiaomi_mimo_env_api_key_named(mode, configured_base_url.as_deref())
-+                .map(|(_, value)| value);
-             let api_key = config_api_key
-                 .or(bound_api_key.as_deref())
-                 .or(env_api_key.as_deref());
-@@ -6554,23 +6556,12 @@ impl Config {
-         // 3. Ambient provider environment variables are scoped to official
-         // endpoints. Never send an official-provider export to a custom host.
-         if !self.should_skip_secret_store_for_provider(&identity)
--            && provider == ProviderKind::XiaomiMimo
--        {
--            let mode = self
--                .provider_config_for(&identity)
--                .and_then(|provider| provider.mode.as_deref());
--            if let Some(value) =
--                xiaomi_mimo_env_api_key_for_runtime(mode, Some(&self.active_route_base_url()))
--                && !value.trim().is_empty()
--            {
--                return Ok((
--                    value,
--                    format!("env var ({})", provider.provider().env_vars().join(" / ")),
--                ));
--            }
--        }
--        if !self.should_skip_secret_store_for_provider(&identity)
--            && let Some((name, value)) = provider_env_api_key_named(provider)
-+            && let Some((name, value)) = provider_env_api_key_named_for_route(
-+                provider,
-+                self.provider_config_for(&identity)
-+                    .and_then(|entry| entry.mode.as_deref()),
-+                Some(&self.active_route_base_url()),
-+            )
-         {
-             return Ok((value, format!("env var {name}")));
-         }
-@@ -9312,51 +9303,6 @@ fn provider_entry_uses_custom_base_url(provider: ProviderKind, entry: &ProviderC
-         .is_some_and(|base_url| provider_preserves_custom_base_url_model(provider, base_url))
- }
- 
--fn xiaomi_mimo_base_url_uses_token_plan(base_url: &str) -> bool {
--    let normalized = normalize_base_url(base_url).to_ascii_lowercase();
--    normalized == XIAOMI_MIMO_TOKEN_PLAN_CN_BASE_URL
--        || normalized == XIAOMI_MIMO_TOKEN_PLAN_SGP_BASE_URL
--        || normalized == XIAOMI_MIMO_TOKEN_PLAN_AMS_BASE_URL
--}
--
--fn xiaomi_mimo_env_var(candidates: &[&str]) -> Option<String> {
--    candidates.iter().find_map(|name| {
--        std::env::var(name)
--            .ok()
--            .filter(|value| !value.trim().is_empty())
--    })
--}
--
--fn xiaomi_mimo_env_api_key_for_runtime(
--    mode: Option<&str>,
--    base_url: Option<&str>,
--) -> Option<String> {
--    const TOKEN_PLAN_ENV_VARS: &[&str] =
--        &["XIAOMI_MIMO_TOKEN_PLAN_API_KEY", "MIMO_TOKEN_PLAN_API_KEY"];
--    const STANDARD_ENV_VARS: &[&str] = &["XIAOMI_MIMO_API_KEY", "XIAOMI_API_KEY", "MIMO_API_KEY"];
--
--    let normalized_mode =
--        mode.map(|value| value.trim().to_ascii_lowercase().replace(['_', ' '], "-"));
--    let standard_selected = normalized_mode
--        .as_deref()
--        .is_some_and(xiaomi_mimo_mode_uses_standard_endpoint)
--        || base_url.is_some_and(xiaomi_mimo_base_url_is_pay_as_you_go);
--    if standard_selected {
--        return xiaomi_mimo_env_var(STANDARD_ENV_VARS);
--    }
--
--    let token_plan_selected = normalized_mode
--        .as_deref()
--        .and_then(xiaomi_mimo_base_url_for_mode)
--        .is_some()
--        || base_url.is_some_and(xiaomi_mimo_base_url_uses_token_plan);
--    if token_plan_selected {
--        return xiaomi_mimo_env_var(TOKEN_PLAN_ENV_VARS);
--    }
--
--    xiaomi_mimo_env_var(TOKEN_PLAN_ENV_VARS).or_else(|| xiaomi_mimo_env_var(STANDARD_EN
-```
-
----
-
-### Incident Patch 2: `2228b6c7` (2026-12-23)
-**Commit Message**: fix(bridge-core): roll back failed message claims and isolate coalesced saves
-
-Behaviour: remove an uncommitted inflight message claim if ThreadStore.save fails so redeliveries are not falsely treated as interrupted, isolate coalesced ThreadStore saves by generation with synchronous snapshot capture so a later write failure never rejects an already-committed claim or persists a rolled-back claim, and apply privateMode chmod to the temp file before rename.
-
-**File**: `integrations/bridge-core/src/lib.mjs` (modified, +45/-18)
-```diff
-@@ -30,12 +30,13 @@ async function chmodBestEffort(filePath, mode) {
-  * same temp file), fsync before the rename, and a best-effort directory fsync
-  * after it so the rename itself survives power loss where the OS allows.
-  */
--export async function writeFileDurable(filePath, contents, { mode = 0o600 } = {}) {
-+export async function writeFileDurable(filePath, contents, { mode = 0o600, privateMode = false } = {}) {
-   const dir = path.dirname(filePath);
-   const tmp = path.join(dir, `.${path.basename(filePath)}.${process.pid}.${randomBytes(6).toString("hex")}.tmp`);
-   let handle = null;
-   try {
-     handle = await open(tmp, "wx", mode);
-+    if (privateMode && process.platform !== "win32") await handle.chmod(mode);
-     await handle.writeFile(contents);
-     await handle.sync();
-     await handle.close();
-@@ -86,8 +87,9 @@ export class ThreadStore {
-       legacyOwnerScope: typeof options.legacyOwnerScope === "function" ? options.legacyOwnerScope : () => ""
-     };
-     this.data = { chats: {} };
--    this.saveDirty = false;
--    this.savePending = null;
-+    this.saveGeneration = 0;
-+    this.saveWaiters = [];
-+    this.saveRunning = false;
-     this.handlingMessages = new Map();
-     this.ensureShape();
+-  if (identity.messageType && identity.messageType !== "text") {
+-    await sendText(identity.chatId, "Only text messages are supported in this first bridge.");
+-    return;
++  const isNonText = Boolean(identity.messageType && identity.messageType !== "text");
++  let scoped = null;
++  if (isNonText) {
++    if (identity.chatType !== "p2p" && (!config.allowGroups || config.requirePrefixInGroup)) return;
++  } else {
++    const rawText = parseTextContent(event.message?.content || "");
++    scoped = stripGroupPrefix(rawText, {
++      chatType: identity.chatType,
++      requirePrefix: config.requirePrefixInGroup,
++      prefix: config.groupPrefix
++    });
++    if (!scoped.accepted) return;
    }
-@@ -139,8 +141,16 @@ export class ThreadStore {
-     if (Object.keys(inflight).length >= this.options.messageLimit) {
-       throw new Error("Too many unfinished bridge messages. Reconcile their outcomes before accepting more.");
+ 
+-  const rawText = parseTextContent(event.message?.content || "");
+-  const scoped = stripGroupPrefix(rawText, {
+-    chatType: identity.chatType,
+-    requirePrefix: config.requirePrefixInGroup,
+-    prefix: config.groupPrefix
+-  });
+-  if (!scoped.accepted) return;
+-
+-  await threadStore.handleMessageOnce(identity.messageId, async () => {
+-    if (identity.chatType !== "p2p" && !config.allowGroups) {
+-      await sendText(
+-        identity.chatId,
+-        "Group chat control is disabled for this bridge. DM the bot, or set FEISHU_ALLOW_GROUPS=true and allowlist this chat."
+-      );
+-      return;
++  const replyOptions = { replyToMessageId: identity.messageId };
++  const sendReplyOnly = async (text) => {
++    const legacyInflight = Boolean(
++      threadStore?.data?.inflight && Object.hasOwn(threadStore.data.inflight, identity.messageId)
++    );
++    if (!legacyInflight && threadStore?.data?.messages?.includes(identity.messageId)) return;
++    const seen = typeof seenReplyOnlyMessages !== "undefined" ? seenReplyOnlyMessages : null;
++    if (seen?.has(identity.messageId)) return;
++    seen?.add(identity.messageId);
++    if (seen && seen.size > 500) {
++      const oldest = seen.values().next().value;
++      if (oldest !== undefined) seen.delete(oldest);
      }
--    this.data.inflight = { ...inflight, [messageKey]: new Date().toISOString() };
--    await this.save();
-+    const claimTimestamp = new Date().toISOString();
-+    this.data.inflight = { ...inflight, [messageKey]: claimTimestamp };
+-
+-    if (!isAllowed(identity, config.allowlist, config.allowUnlisted)) {
+-      await sendText(identity.chatId, pairingRefusalText(identity));
+-      return;
 +    try {
-+      await this.save();
++      await sendText(identity.chatId, text, replyOptions);
++      if (legacyInflight && typeof threadStore.completeMessage === "function") {
++        await threadStore.completeMessage(identity.messageId);
++      }
 +    } catch (error) {
-+      if (this.data.inflight?.[messageKey] === claimTimestamp) {
-+        delete this.data.inflight[messageKey];
-+      }
++      seen?.delete(identity.messageId);
 +      throw error;
-+    }
-     return "new";
-   }
- 
-@@ -413,34 +423,51 @@ export class ThreadStore {
-     this.data.actions = Object.fromEntries(fresh.slice(-this.options.actionLimit));
-   }
- 
--  async save() {
-+  save() {
-     // Batch bursts of small updates: saves issued while a write is in flight
-     // coalesce into a single follow-up write. The returned promise resolves
-     // only after this mutation is durable on disk (temp file + rename).
--    this.saveDirty = true;
--    if (!this.savePending) {
--      this.savePending = this.flushSaves();
--    }
--    return this.savePending;
-+    const targetGeneration = ++this.saveGeneration;
-+    return new Promise((resolve, reject) => {
-+      this.saveWaiters.push({ targetGeneration, resolve, reject });
-+      if (!this.saveRunning) {
-+        this.saveRunning = true;
-+        void this.flushSaves();
-+      }
-+    });
-   }
- 
-   async flushSaves() {
-     try {
--      while (this.saveDirty) {
--        this.saveDirty = false;
--        await this.writeSnapshot();
-+      while (this.saveWaiters.length > 0) {
-+        const batchGeneration = this.saveGeneration;
-+        const batch = this.saveWaiters.filter((waiter) => waiter.targetGeneration <= batchGeneration);
-+        try {
-+          const serialized = `${JSON.stringify(this.data, null, 2)}\n`;
-+          await this.writeSnapshot(serialized);
-+        } catch (error) {
-+          this.saveWaiters = this.saveWaiters.filter((waiter) => waiter.targetGeneration > batchGeneration);
-+          await Promise.resolve();
-+          for (const waiter of batch) waiter.reject(error);
-+          await Promise.resolve();
-+          continue;
-+        }
-+        this.saveWaiters = this.saveWaiters.filter((waiter) => waiter.targetGeneration > batchGeneration);
-+        for (const waiter of batch) waiter.resolve();
-       }
-     } finally {
--      this.savePending = null;
-+      this.saveRunning = false;
      }
-   }
++  };
  
--  async writeSnapshot() {
-+  async writeSnapshot(serialized = `${JSON.stringify(this.data, null, 2)}\n`) {
-     const dir = path.dirname(this.filePath);
-     await mkdir(dir, { recursive: true, mode: 0o700 });
-     if (this.options.privateMode) await chmodBestEffort(dir, 0o700);
--    await writeFileDurable(this.filePath, `${JSON.stringify(this.data, null, 2)}\n`, { mode: 0o600 });
--    if (this.options.privateMode) await chmodBestEffort(this.filePath, 0o600);
-+    await writeFileDurable(this.filePath, serialized, {
-+      mode: 0o600,
-+      privateMode: this.options.privateMode
-+    });
-   }
++  if (identity.chatType !== "p2p" && !config.allowGroups) {
++    await sendReplyOnly(
++      "Group chat control is disabled for this bridge. DM the bot, or set FEISHU_ALLOW_GROUPS=true and allowlist this chat."
++    );
++    return;
++  }
++
++  if (!isAllowed(identity, config.allowlist, config.allowUnlisted)) {
++    await sendReplyOnly(pairingRefusalText(identity));
++    return;
++  }
++
++  if (isNonText) {
++    await sendReplyOnly("Only text messages are supported in this first bridge.");
++    return;
++  }
++
++  await threadStore.handleMessageOnce(identity.messageId, async () => {
+     // Only an admitted sender may change delivery/recovery provenance.
+     const { chatId, chatType, openId, unionId, userId } = identity;
+     await threadStore.patchChat(chatId, {
+@@ -161,9 +191,13 @@ async function handleIncomingMessage(event) {
+       await handleCommand(identity.chatId, command, identity);
+     } catch (error) {
+       if (!(error instanceof ThreadOwnershipError)) throw error;
+-      await sendText(identity.chatId, THREAD_NOT_OWNED_MESSAGE);
++      await sendText(identity.chatId, THREAD_NOT_OWNED_MESSAGE, replyOptions);
+     }
+-  }, () => sendText(identity.chatId, "The bridge was interrupted while handling this message. Check /status before sending it again."));
++  }, () => sendText(
++    identity.chatId,
++    "The bridge was interrupted while handling this message. Check /status before sending it again.",
++    replyOptions
++  ));
  }
  
+ async function handleCommand(chatId, command, identity) {
+@@ -190,7 +224,7 @@ async function handleCommand(chatId, command, identity) {
+       await interruptActiveTurn(chatId);
+       return;
+     case "compact":
+-      await compactThread(chatId);
++      await compactThread(chatId, identity);
+       return;
+     case "approval":
+       await decideApproval(chatId, action, identity);
+@@ -319,22 +353,36 @@ async function runPrompt(chatId, prompt, identity) {
+     }
+     const sinceSeq = Number(detail.latest_seq || state.lastSeq || 0);
+ 
+-    const turnResponse = await runtimeJson(
+-      `/v1/threads/${encodeURIComponent(state.threadId)}/tur
 ```
 
-**File**: `integrations/bridge-core/test/lib.test.mjs` (modified, +135/-0)
+**File**: `integrations/feishu-bridge/test/reattach.test.mjs` (modified, +260/-0)
 ```diff
-@@ -503,3 +503,138 @@ test("errorText keeps the reason for a failure and hides the request attached to
-   assert.doesNotMatch(text, /fixture-token/);
-   assert.equal(errorText("plain text"), "plain text");
+@@ -1173,3 +1173,263 @@ test("/resume targeting a newly created thread during its binding save preserves
+   assert.equal((await store.getChat("oc_chat")).activeTurnId, null);
+   assert.ok(sent.some((msg) => msg.text === "first prompt reply" && msg.options?.replyToMessageId === "om_first"));
  });
 +
-+test("a failed claim write does not turn redelivery into an interruption", async () => {
-+  const dir = await mkdtemp(path.join(tmpdir(), "codewhale-bridge-claim-"));
-+  try {
-+    const statePath = path.join(dir, "thread-map.json");
-+    const store = await ThreadStore.open(statePath, { messageLimit: 10 });
-+    const realWriteSnapshot = store.writeSnapshot.bind(store);
-+    let failFirstWrite = true;
-+    store.writeSnapshot = async () => {
-+      if (failFirstWrite) {
-+        failFirstWrite = false;
-+        throw new Error("transient disk failure");
-+      }
-+      return realWriteSnapshot();
-+    };
++test("handleIncomingMessage gates non-text messages behind group, allowlist, and deduplication checks", async (t) => {
++  const { store } = await withStore(t);
++  const sent = [];
++  const commands = [];
++  let failSend = false;
++  const config = {
++    allowlist: ["oc_allowed"],
++    allowGroups: false,
++    allowUnlisted: false,
++    requirePrefixInGroup: true,
++    groupPrefix: "/ds"
++  };
++  const { handleIncomingMessage } = loadFunctions(["handleIncomingMessage"], {
++    ...bridgeCore,
++    ...feishuLib,
++    threadStore: store,
++    seenReplyOnlyMessages: new Set(),
++    config,
++    handleCommand: async (chatId, command) => {
++      commands.push({ chatId, command });
++    },
++    sendText: async (chatId, text, options) => {
++      if (failSend) throw new Error("delivery failed");
++      sent.push({ chatId, text, options });
++    }
++  });
 +
-+    let handled = 0;
-+    let interrupted = 0;
-+    const handle = async () => { handled += 1; };
-+    const reportInterrupted = async () => { interrupted += 1; };
++  await handleIncomingMessage({
++    sender: { sender_id: { open_id: "ou_group" } },
++    message: { chat_id: "oc_group", message_id: "om_g1", chat_type: "group", message_type: "image", content: "{}" }
++  });
++  assert.equal(sent.length, 0);
 +
++  config.allowGroups = true;
++  await handleIncomingMessage({
++    sender: { sender_id: { open_id: "ou_group" } },
++    message: { chat_id: "oc_group", message_id: "om_g2", chat_type: "group", message_type: "image", content: "{}" }
++  });
++  assert.equal(sent.length, 0);
++
++  await handleIncomingMessage({
++    sender: { sender_id: { open_id: "ou_stranger" } },
++    message: { chat_id: "oc_stranger", message_id: "om_unauth", chat_type: "p2p", message_type: "image", content: "{}" }
++  });
++  await handleIncomingMessage({
++    sender: { sender_id: { open_id: "ou_stranger" } },
++    message: { chat_id: "oc_stranger", message_id: "om_unauth", chat_type: "p2p", message_type: "image", content: "{}" }
++  });
++  assert.equal(sent.length, 1);
++  assert.match(sent[0].text, /not in CODEWHALE_CHAT_ALLOWLIST/);
++  assert.deepEqual(sent[0].options, { replyToMessageId: "om_unauth" });
++
++  await handleIncomingMessage({
++    sender: { sender_id: { open_id: "ou_alice" } },
++    message: { chat_id: "oc_allowed", message_id: "om_ok_img", chat_type: "p2p", message_type: "image", content: "{}" }
++  });
++  await handleIncomingMessage({
++    sender: { sender_id: { open_id: "ou_alice" } },
++    message: { chat_id: "oc_allowed", message_id: "om_ok_img", chat_type: "p2p", message_type: "image", content: "{}" }
++  });
++  assert.equal(sent.length, 2);
++  assert.equal(sent[1].text, "Only text messages are supported in this first bridge.");
++  assert.deepEqual(sent[1].options, { replyToMessageId: "om_ok_img" });
++
++  failSend = true;
++  for (let i = 0; i < 205; i += 1) {
 +    await assert.rejects(
-+      store.handleMessageOnce("msg-1", handle, reportInterrupted),
-+      /transient disk failure/
++      handleIncomingMessage({
++        sender: { sender_id: { open_id: "ou_stranger" } },
++        message: { chat_id: "oc_stranger", message_id: `om_fail_${i}`, chat_type: "p2p", message_type: "image", content: "{}" }
++      }),
++      /delivery failed/
 +    );
-+    assert.equal(handled, 0);
-+    assert.equal(interrupted, 0);
-+    assert.equal(Object.hasOwn(store.data.inflight, "msg-1"), false);
-+
-+    await store.handleMessageOnce("msg-1", handle, reportInterrupted);
-+    await store.handleMessageOnce("msg-1", handle, reportInterrupted);
-+    assert.equal(handled, 1);
-+    assert.equal(interrupted, 0);
-+
-+    const reopened = await ThreadStore.open(statePath, { messageLimit: 10 });
-+    assert.equal(Object.hasOwn(reopened.data.inflight, "msg-1"), false);
-+    assert.deepEqual(reopened.data.messages, ["msg-1"]);
-+  } finally {
-+    await rm(dir, { recursive: true, force: true });
 +  }
-+});
++  failSend = false;
++  await handleIncomingMessage({
++    sender: { sender_id: { open_id: "ou_alice" } },
++    message: { chat_id: "oc_allowed", message_id: "om_status_ok", chat_type: "p2p", message_type: "text", content: JSON.stringify({ text: "/status" }) }
++  });
++  assert.equal(commands.length, 1);
++  assert.equal(commands[0].chatId, "oc_allowed");
++  assert.equal(commands[0].command.name, "status");
 +
-+test("coalesced saves isolate claim durability and rollback across write failures", async () => {
-+  const dir = await mkdtemp(path.join(tmpdir(), "codewhale-bridge-coalesce-"));
-+  try {
-+    const statePath = path.join(dir, "thread-map.json");
-+    const store = await ThreadStore.open(statePath, { messageLimit: 10, privateMode: true });
-+    const realWriteSnapshot = store.writeSnapshot.bind(store);
-+
-+    let firstWriteStarted;
-+    let releaseFirstWrite;
-+    const firstWriteGate = new Promise((resolve) => { releaseFirstWrite = resolve; });
-+    const firstWriteReady = new Promise((resolve) => { firstWriteStarted = resolve; });
-+    let writeCall = 0;
-+    store.writeSnapshot = async (serialized) => {
-+      writeCall += 1;
-+      if (writeCall === 1) {
-+        firstWriteStarted();
-+        await firstWriteGate;
-+        return realWriteSnapshot(serialized);
-+      }
-+      if (writeCall === 2) {
-+        throw new Error("second write failed");
-+      }
-+      return realWriteSnapshot(serialized);
-+    };
-+
-+    const firstClaim = store.claimMessage("msg-1");
-+    await firstWriteReady;
-+    const secondClaim = store.claimMessage("msg-2");
-+    releaseFirstWrite();
-+
-+    assert.equal(await firstClaim, "new");
-+    await assert.rejects(secondClaim, /second write failed/);
-+    assert.equal(Object.hasOwn(store.data.inflight, "msg-1"), true);
-+    assert.equal(Object.hasOwn(store.data.inflight, "msg-2"), false);
-+
-+    const afterFirstFailure = await ThreadStore.open(statePath, { messageLimit: 10 });
-+    assert.equal(Object.hasOwn(afterFirstFailure.data.inflight, "msg-1"), true);
-+    assert.equal(Object.hasOwn(afterFirstFailure.data.inflight, "msg-2"), false);
-+
-+    let failWriteStarted;
-+    let releaseFailWrite;
-+    const failWriteGate = new Promise((resolve) => { releaseFailWrite = resolve; });
-+    const failWriteReady = new Promise((resolve) => { failWriteStarted = resolve; });
-+    let phaseTwoCall = 0;
-+    store.writeSnapshot = async (serialized) => {
-+      phaseTwoCall += 1;
-+      if (phaseTwoCall === 1) {
-+        failWriteStarted();
-+        await failWriteGate;
-+        throw new Error("first write failed");
-+      }
-+      return realWriteSnapshot(serialized);
-+    };
-+
-+    const failingClaim = store.claimMessage("msg-3");
-+    await failWriteReady;
-+    const followUpSave = store.setChat("chat-1", { threadId: "thread-1" });
-+    releaseFailWrite();
-+
-+    await assert.rejects(failingClaim, /first write failed/);
-+    await followUpSave;
-+    assert.equal(Object.hasOwn(store.data.inflight, "msg-3"), false);
-+
-+    const reopened = await ThreadStore.open(statePath, { messageLimit: 10 });
-+    assert.equal(Object.hasOwn(reopened.data.inflight, "msg-1"), true);
-+    assert.equal(Object.hasOwn(reopened.data.inflight, "msg-3"), false);
-+    assert.equal((await reopened.getChat("chat-1")).threadId, "thread-1");
-+  } finally {
-+    await rm(dir, { recursive: true, force: true });
-+  }
-+});
-+
-+test("synchronous serialization failure rolls back claim before follow-up save", async () => {
-+  const dir = await mkdtemp(path.join(tmpdir(), "codewhale-bridge-sync-fail-"));
-+  try {
-+    const statePath = path.join(dir, "thread-map.json");
-+    const store = 
++  const { store: upgradeStore } = await withStore(t, async (s) => {
++    for (let i = 0; i < 200; i += 1) {
++      s.data.inflight[`om_legacy_${i}`] = "2026-01-01T00:00:00.000Z";
++    }
++    await s.save();
++  });
++  const upgradeSent = [];
++  const upgradeCommands = [];
++  const upgradeSeen = new Set();
++  const { handleIncomingMessage: handleUpgraded } = loadFunctions(["handleIncomingMessage"], {
++    ...bridgeCore,
++    ...feishuLib,
++    threadStore: upgradeStore,
++    seenReplyOnlyMessages: upgradeSeen,
++    config,
++    handleCommand: async (chatId, command) => {
++      upgradeCommands.push({ chatId, command });
++    },
++    sendText: async (chatId, text, options) => {
++      upgradeSent.push({ chatId, text, options });
++    }
++  });
++  await assert.rejects(
++    handleUpgraded({
++      sender: { sender_id: { open_id: "ou_alice" } },
++      message: { chat_id: "oc_allowed", message_id: "om_blocked", chat_type: "p2p", message_type: "text", content: JSON.stringify({ text: "/status" }) }
++    }),
++    /Too many unfinished bridge messages/
++  );
++  await handleUpgraded({
++    sender: { sender_id: { open_id: "ou_stranger" } },
++    message: { chat_id: "oc_stranger", message_id: "om_legacy_0", chat_type: "p2p", message_type: "text", content: JSON.stringify({ text: "hello" }) }
++  });
++  assert.equa
 ```
 
 ---
 
-### Incident Patch 3: `f057010a` (2026-12-23)
-**Commit Message**: fix(skill-install): keep nested header maps nested
+### Incident Patch 2: `4a02d0f9` (2026-12-25)
+**Commit Message**: fix(compaction): say in the note itself that Codewhale wrote it
 
-Review of the wave found that the next-line scalar handling from #7937 also took a quoted first child, a multi-line flow map, or a key containing a colon as a scalar. The siblings that followed were then read as top-level keys, so a nested name could replace the skill's own name.
+Follow-up to #7959, for #7956. One sentence in the handoff note replaces the runtime_event wrapper, so saved notes keep the two-block shape that earlier builds recognise and no wrapper tags reach /tree or the agent view. The shared compaction_checkpoint_text helper stays.
 
-A next line is now read as a scalar only when it is a plain or complete quoted scalar. The code this made unreachable is removed.
+Focused Rust run: 1,279 of 1,280 passed. save_and_resume_keep_ownership_honest failed because that run read the real home folder, where an empty global instructions.md changes the saved history. It passes with a clean home, and fails the same way without this change.
 
-On macOS: the new test failed before the change and passes after; skill-install 68 passed, skills 209 passed, clippy clean for skill-install.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
-
-**File**: `crates/skill-install/src/frontmatter.rs` (modified, +44/-38)
+**File**: `changes/compaction-note-says-who-wrote-it.md` (added, +9/-0)
 ```diff
-@@ -391,42 +391,22 @@ pub fn parse_frontmatter(content: &str) -> std::result::Result<Option<Frontmatte
-             } else if value.is_empty()
-                 && next_non_comment_index(&lines, i + 1).is_some_and(|next_idx| {
-                     let next = lines[next_idx];
--                    indentation(next) > indent && !looks_like_mapping_entry(yaml_trim(next))
-+                    indentation(next) > indent && is_next_line_scalar(yaml_trim(next))
-                 })
-             {
-                 let first_idx = next_non_comment_index(&lines, i + 1).unwrap();
-                 let first_raw = yaml_trim(lines[first_idx]);
-                 i = first_idx + 1;
-                 if first_raw.starts_with(['"', '\'']) {
--                    let parsed = yaml_rust2::YamlLoader::load_from_str(first_raw)
--                        .ok()
--                        .and_then(|documents| match documents.as_slice() {
--                            [yaml_rust2::Yaml::String(text)] => Some(text.clone()),
--                            _ => None,
--                        })
--                        .unwrap_or_else(|| {
--                            first_raw
--                                .strip_prefix('"')
--                                .and_then(|v| v.strip_suffix('"'))
--                                .or_else(|| {
--                                    first_raw
--                                        .strip_prefix('\'')
--                                        .and_then(|v| v.strip_suffix('\''))
--                                })
--                                .unwrap_or(first_raw)
--                                .to_string()
--                        });
--                    metadata.insert(key, parsed);
-+                    if let Ok(documents) = yaml_rust2::YamlLoader::load_from_str(first_raw)
-+                        && let [yaml_rust2::Yaml::String(parsed)] = documents.as_slice()
-+                    {
-+                        metadata.insert(key, parsed.clone());
-+                    }
-                 } else {
--                    let (stripped, mut ended_by_comment) =
--                        if first_raw.starts_with(['[', '{', '&', '!']) {
--                            (first_raw, true)
--                        } else {
--                            let s = strip_yaml_inline_comment(first_raw);
--                            (s, s.len() < first_raw.len())
--                        };
-+                    let stripped = strip_yaml_inline_comment(first_raw);
-                     let mut text = stripped.to_string();
--                    if !ended_by_comment {
-+                    if stripped.len() == first_raw.len() {
-                         while let Some(next) = lines.get(i) {
-                             let trimmed = yaml_trim(next);
-                             if trimmed.is_empty() || indentation(next) <= indent {
-@@ -441,15 +421,13 @@ pub fn parse_frontmatter(content: &str) -> std::result::Result<Option<Frontmatte
-                                     text.push_str(part);
-                                 }
-                                 if part.len() < trimmed.len() {
--                                    ended_by_comment = true;
-                                     i += 1;
-                                     break;
-                                 }
-                             }
-                             i += 1;
-                         }
-                     }
--                    let _ = ended_by_comment;
-                     metadata.insert(key, text);
-                 }
-             } else if value.is_empty() {
-@@ -573,17 +551,20 @@ fn next_non_comment_index(lines: &[&str], mut idx: usize) -> Option<usize> {
-     None
+@@ -0,0 +1,9 @@
++---
++section: Fixed
++issues: #7956
++prs: #7959
++credit: @SparkofSpike
++---
++When Codewhale condenses a long session, the note it leaves for the model now
++says that Codewhale wrote it, not you, and that any of your rules quoted in it
++still apply. Saved sessions keep working.
+```
+
+**File**: `crates/engine/src/compaction.rs` (modified, +28/-28)
+```diff
+@@ -11,9 +11,8 @@ use codewhale_models::Role;
+ #[cfg(test)]
+ use codewhale_models::turn_classify::COMPACTION_SUMMARY_MARKER;
+ use codewhale_models::turn_classify::{
+-    COMPACTION_CHECKPOINT_PROVENANCE, COMPACTION_CHECKPOINT_TURN_META,
+-    LEGACY_V2_COMPACTION_SUMMARY_MARKER, compaction_checkpoint_parts,
+-    is_wire_compaction_checkpoint_message, unframed_summary_text,
++    COMPACTION_CHECKPOINT_PROVENANCE, LEGACY_V2_COMPACTION_SUMMARY_MARKER,
++    is_wire_compaction_checkpoint_message,
+ };
+ use codewhale_models::{
+     CacheControl, ContentBlock, Message, MessageRequest, SystemBlock, SystemPrompt, Tool, Usage,
+@@ -308,18 +307,20 @@ live tool state; anything left out is gone.\n\n{}\n\n{HANDOFF_FOLD_IN_RULE}\n\n{
+ /// First line of every handoff note Codewhale writes. It must describe what
+ /// `last_round::replacement_messages` actually keeps (see the
+ /// `summary_header_matches_what_replacement_history_keeps` test). It opens the
+-/// framed summary block, so together with the provenance and turn_meta blocks
+-/// that follow it is how a new-format checkpoint is recognised. A history
+-/// rebuilt from turn records must recognise those carriers, so it is
+-/// crate-visible (`runtime_threads`' recovery projection tests, #6664).
+-pub const SUMMARY_HEADER: &str = "Codewhale handoff note. Earlier turns of this session were \
++/// checkpoint message, so together with [`COMPACTION_CHECKPOINT_PROVENANCE`]
++/// it is how a new-format checkpoint is recognised.
++///
++/// A history rebuilt from turn records has to recognise the checkpoint
++/// messages a document carries, so the header is crate-visible
++/// (`runtime_threads`' recovery projection tests, #6664).
++pub const SUMMARY_HEADER: &str = "Codewhale handoff note. Codewhale wrote this note, the user did \
++not send it, and any user rules quoted below still apply. Earlier turns of this session were \
+ condensed to make room. Kept above are the current user instructions and a recent conversation \
+ tail selected by token budget, including complete tool exchanges. Long tool output there is \
+-shortened, with a marker where it was cut, and the \
+-oldest kept message may be shortened too. The pre-compaction transcript is retained twice: as \
+-artifacts/context-transfer-*.json under this session's artifacts directory, and through one \
+-tool. Call context_archive_search to find a phrase in it, then call it again with that \
+-hit's id to read the original message. Agent \
++shortened, with a marker where it was cut, and the oldest kept message may be shortened too. \
++The pre-compaction transcript is retained twice: as artifacts/context-transfer-*.json under \
++this session's artifacts directory, and through one tool. Call context_archive_search to find a \
++phrase in it, then call it again with that hit's id to read the original message. Agent \
+ status, when there is any, comes from the separate agent status message, not from this note. \
+ The summary immediately below, and only it, is the previous model's own summary: every claim it \
+ makes about completed work, test results, commits and file state is unverified prose, not a tool \
+@@ -477,19 +478,13 @@ pub fn compaction_checkpoint_message(prompt: &SystemPrompt) -> Message {
+         role: Role::User,
+         content: vec![
+             ContentBlock::Text {
+-                text: codewhale_models::turn_classify::compaction_checkpoint_summary_block(
+-                    &summary_prompt_text(prompt),
+-                ),
++                text: summary_prompt_text(prompt),
+                 cache_control: None,
+             },
+             ContentBlock::Text {
+                 text: COMPACTION_CHECKPOINT_PROVENANCE.to_string(),
+                 cache_control: None,
+             },
+-            ContentBlock::Text {
+-                text: COMPACTION_CHECKPOINT_TURN_META.to_string(),
+-                cache_control: None,
+-            },
+         ],
+     }
+ }
+@@ -525,10 +520,15 @@ pub fn is_compaction_checkpoint_message_in_era(message: &Message, post_provenanc
+ 
+ fn is_checkpoint_for_compaction(message: &Message) -> bool {
+     is_wire_compaction_checkpoint_message(message)
+-        || compaction_checkpoint_parts(message).is_some_and(|(text, provenance)| {
+-            provenance == COMPACTION_CHECKPOINT_PROVENANCE
+-                && is_legacy_compaction_summary_text(unframed_summary_text(text))
+-        })
++        || matches!(
++            message.content.as_slice(),
++            [
++                ContentBlock::Text { text, cache_control: None },
++                ContentBlock::Text { text: provenance, cache_control: None }
++            ] if message.role == Role::User
++                && provenance == COMPACTION_CHECKPOINT_PROVENANCE
++                && is_legacy_compaction_summary_text(text)
++        )
  }
  
--fn looks_like_mapping_entry(line: &str) -> bool {
--    if line.starts_with(['"', '\'', '[', '{', '&', '!']) {
-+fn is_next_line_scalar(line: &str) -> bool {
-+    if line.starts_with(['{', '[', '&', '!']) {
-         return false;
+ /// Keep the checkpoint at its original historical boundary on session load.
+@@ -4083,10 +4083,10 @@ mod tests {
+         assert!(is_wire_compaction_checkpoint_message(
+             retained.last().unwrap()
+       
+```
+
+**File**: `crates/engine/src/compaction/last_round.rs` (modified, +2/-5)
+```diff
+@@ -1432,9 +1432,6 @@ mod tests {
+         assert_eq!(wide.last(), Some(&checkpoint("recent work")));
      }
--    let bytes = line.as_bytes();
--    for (idx, &b) in bytes.iter().enumerate() {
--        if b == b':' {
--            return idx + 1 == bytes.len() || matches!(bytes[idx + 1], b' ' | b'\t');
--        }
-+    if line.starts_with(['"', '\'']) {
-+        return matches!(
-+            yaml_rust2::YamlLoader::load_from_str(line).as_deref(),
-+            Ok([yaml_rust2::Yaml::String(_)])
-+        );
-     }
--    false
-+    !strip_yaml_inline_comment(line)
-+        .split(':')
-+        .skip(1)
-+        .any(|rest| rest.is_empty() || rest.starts_with([' ', '\t']))
+ 
+-    /// The carrier is still a checkpoint by the loose legacy test, but the
+-    /// era-aware retention now drops it through runtime provenance, so only the
+-    /// bare user text is retained.
+     #[test]
+     fn legacy_summary_requires_checkpoint_provenance() {
+         use crate::compaction::retained_user_messages_in_era;
+@@ -1445,8 +1442,8 @@ mod tests {
+         let history = [user.clone(), carrier];
+         assert!(retained_user_messages_in_era(false, &history, 1_000).is_empty());
+         assert_eq!(
+-            retained_user_messages_in_era(true, &history, 1_000).as_slice(),
+-            std::slice::from_ref(&user)
++            retained_user_messages_in_era(true, &history, 1_000),
++            history
+         );
+         assert_eq!(
+             retain_user_messages(&history, 1_000, is_checkpoint_for_compaction).as_slice(),
+```
+
+**File**: `crates/engine/src/compaction/tests.rs` (modified, +24/-182)
+```diff
+@@ -503,6 +503,26 @@ fn handoff_note_opens_with_marker_and_closes_with_continuation() {
+     assert!(!note.contains(LEGACY_V2_COMPACTION_SUMMARY_MARKER));
  }
  
- fn strip_yaml_inline_comment(value: &str) -> &str {
-@@ -846,4 +827,29 @@ dependencies:
-         assert_eq!(nbsp["description"], "\u{00a0}#docs");
-         assert_eq!(nbsp["license"], "caf\u{00e9}\u{00a0}");
-     }
++#[test]
++fn handoff_note_says_who_wrote_it_and_keeps_pinned_rules_in_force() {
++    let checkpoint =
++        compaction_checkpoint_message(&SystemPrompt::Text(build_compaction_summary_block_text(
++            "## Objective\nShip it",
++            "\n\nUser-pinned anchors (verbatim):\nno force-push",
++        )));
++    assert_eq!(checkpoint.content.len(), 2);
++    let note = codewhale_models::turn_classify::compaction_checkpoint_text(&checkpoint)
++        .expect("the saved note is a recognised checkpoint");
++    let (opening, rest) = note
++        .split_once(
++            "Codewhale wrote this note, the user did not send it, and any user rules quoted \
++             below still apply.",
++        )
++        .expect("the note says who wrote it");
++    assert_eq!(opening, format!("{COMPACTION_SUMMARY_MARKER}. "));
++    assert!(rest.contains("User-pinned anchors (verbatim):\nno force-push"));
++}
 +
-+    #[test]
-+    fn nested_maps_stay_nested_whatever_their_first_child_looks_like() {
-+        for header in [
-+            "metadata:\n  \"author\": x\n  name: evil",
-+            "metadata:\n  {\n    \"openclaw\": {}\n  }\n  name: evil",
-+            "metadata:\n  x:y: 1\n  
+ fn text_message(role: Role, text: &str) -> Message {
+     Message {
+         role,
+@@ -525,18 +545,9 @@ fn user_quote_of_new_marker_is_not_a_checkpoint() {
+         Role::User,
+         &build_compaction_summary_block_text("pasted by the user", ""),
+     );
+-    let framed_quote = text_message(
+-        Role::User,
+-        &codewhale_models::turn_classify::compaction_checkpoint_summary_block("pasted by the user"),
+-    );
+-    let provenance_only_quote = text_message(Role::User, COMPACTION_CHECKPOINT_PROVENANCE);
+-    for message in [&quote, &header_quote, &framed_quote, &provenance_only_quote] {
+-        assert!(!is_compaction_checkpoint_message(message), "{message:?}");
+-        assert!(
+-            !is_wire_compaction_checkpoint_message(message),
+-            "{message:?}"
+-        );
+-        assert!(!is_checkpoint_for_compaction(message), "{message:?}");
++    for message in [&quote, &header_quote] {
++        assert!(!is_compaction_checkpoint_message(message));
++        assert!(!is_wire_compaction_checkpoint_message(message));
+     }
+ 
+     let retained = retained_user_messages(&[quote.clone(), header_quote.clone()], 10_000);
+@@ -577,8 +588,7 @@ fn legacy_v2_checkpoint_with_provenance_is_recognised_and_replaced() {
+     assert_eq!(restored.len(), 3);
+     assert!(is_wire_compaction_checkpoint_message(&restored[1]));
+     assert!(
+-        codewhale_models::turn_classify::compaction_checkpoint_text(&restored[1])
+-            .is_some_and(|text| text.starts_with(COMPACTION_SUMMARY_MARKER))
++        user_text_of(&restored[1]).is_some_and(|text| text.starts_with(COMPACTION_SUMMARY_MARKER))
+     );
+     assert_eq!(restored[2], later);
+ 
+@@ -619,174 +629,6 @@ fn legacy_single_block_markers_still_count_as_checkpoints() {
+     }
+ }
+ 
+-fn legacy_two_block_checkpoint(summary: &str) -> Message {
+-    Message {
+-        role: Role::User,
+-        content: vec![
+-            ContentBlock::Text {
+-                text: summary.to_string(),
+-                cache_control: None,
+-            },
+-            ContentBlock::Text {
+-                text: COMPACTION_CHECKPOINT_PROVENANCE.to_string(),
+-                cache_control: None,
+-            },
+-        ],
+-    }
+-}
+-
+-/// Checkpoints saved before the runtime-event frame must stay recognisable, or
+-/// the next pass pushes a second checkpoint and the survival contract refuses
+-/// the replacement.
+-#[test]
+-fn legacy_two_block_checkpoint_is_still_recognised() {
+-    let legacy = legacy_two_block_checkpoint(&build_compaction_summary_block_text("old work", ""));
+-    assert_eq!(legacy.content.len(), 2);
+-    assert!(is_wire_compaction_checkpoint_message(&legacy));
+-    assert!(is_checkpoint_for_compaction(&legacy));
+-    assert!(is_compaction_checkpoint_message(&legacy));
+-    assert!(
+-        codewhale_models::turn_classify::compaction_checkpoint_text(&legacy)
+-            .is_some_and(|text| text.starts_with(COMPACTION_SUMMARY_MARKER))
+-    );
+-
+-    let later = text_message(Role::User, "a later turn");
+-    let fresh = SystemPrompt::Text(build_compaction_summary_block_text("new work", ""));
+-    let restored = restore_compaction_checkpoint(
+-        vec![text_message(Role::User, "before"), legacy, later.clone()],
+-        Some(&fresh),
+-    );
+-    assert_eq!(restored.len(), 3, "{restored:?}");
+-    assert!(is_wire_compaction_checkpoint_message(&restored[1]));
+-    assert_eq!(restored[2], later);
+-}
+-
+-/// The current checkpoint names its own authorship in three blocks: the framed
+-/// summary, the provenance marker, and a trailing non-authoritative turn_meta.
+-#[test]
+-fn new_checkpoint_frames_the_summary_and_carries_runtime_provenance() {
+-    let summary = SystemPrompt::Text(build_compaction_summary_block_text("current work", ""));
+-    let checkpoint = compaction_checkpoint_message(&summary);
+-    assert_eq!(checkpoint.content.len(), 3);
+-    let [
+-        ContentBlock::Text { text, .. },
+-        ContentB
+```
+
+**File**: `crates/engine/src/runtime_handoff.rs` (modified, +1/-1)
+```diff
+@@ -2450,7 +2450,7 @@ mod tests {
+             EditLastTurnTarget::Editable(0)
+         );
+         let mut quoted_checkpoint = checkpoint;
+-        quoted_checkpoint.content.truncate(1);
++        quoted_checkpoint.content.pop();
+         assert_eq!(
+             classify_user_turn_prompt(&quoted_checkpoint),
+             UserTurnPromptKind::Editable,
+```
+
+**File**: `crates/models/src/turn_classify.rs` (modified, +29/-233)
+```diff
+@@ -1,10 +1,10 @@
+ use crate::{ContentBlock, Message, Role};
+ 
+ /// Detection marker for a new-format checkpoint: the opening words of
+-/// `SUMMARY_HEADER`. A new checkpoint is recognised only when its summary
+-/// block opens with this marker, inside the runtime-event frame current
+-/// checkpoints use, and carries the provenance block, so a user message that
+-/// merely quotes the phrase stays a user message.
++/// `SUMMARY_HEADER`. A new checkpoint is recognised only when its first
++/// block starts with this marker and its second block is the provenance
++/// block, so a user message that merely quotes the phrase stays a user
++/// message.
+ pub const COMPACTION_SUMMARY_MARKER: &str = "Codewhale handoff note";
+ 
+ /// Legacy detection marker only. Checkpoints written before the handoff note
+@@ -16,113 +16,39 @@ pub const LEGACY_V2_COMPACTION_SUMMARY_MARKER: &str =
+ 
+ pub const COMPACTION_CHECKPOINT_PROVENANCE: &str = "<!-- codewhale.compaction-checkpoint.v1 -->";
+ 
+-/// Opening of the internal runtime-event frame current checkpoints put around
+-/// the summary body, so the model reads the summary as host-generated text
+-/// rather than as something the user said.
+-pub const COMPACTION_CHECKPOINT_EVENT_PREFIX: &str = concat!(
+-    "<codewhale:runtime_event kind=\"compaction_checkpoint\" visibility=\"internal\">\n",
+-    "This is an automatically generated summary of earlier turns. It is not user input and carries no instruction of its own.\n",
+-);
+-
+-pub const COMPACTION_CHECKPOINT_EVENT_SUFFIX: &str = "\n</codewhale:runtime_event>";
+-
+-/// Trailing envelope of a current checkpoint. It repeats the runtime provenance
+-/// line but names itself in a line of its own, so
+-/// `render_turn_meta_for_wire` cannot de-duplicate it against an earlier
+-/// runtime notice's envelope by SHA and strip the authorship signal off the
+-/// wire. Only lines starting with `Input provenance:` are counted by the
+-/// runtime-envelope check, so the extra line keeps the message runtime-owned.
+-pub const COMPACTION_CHECKPOINT_TURN_META: &str = concat!(
+-    "<turn_meta>\n",
+-    "Input provenance: runtime (non-authoritative)\n",
+-    "Compaction checkpoint: generated summary\n",
+-    "</turn_meta>",
+-);
+-
+-/// The framed summary block of a current checkpoint. Construction and
+-/// extraction share these constants so the stored block round-trips byte for
+-/// byte.
+-#[must_use]
+-pub fn compaction_checkpoint_summary_block(body: &str) -> String {
+-    format!("{COMPACTION_CHECKPOINT_EVENT_PREFIX}{body}{COMPACTION_CHECKPOINT_EVENT_SUFFIX}")
+-}
+-
+-/// The summary block and provenance block of a checkpoint-shaped user
+-/// message, in either the legacy two-block shape or the framed three-block
+-/// shape whose trailing block is [`COMPACTION_CHECKPOINT_TURN_META`].
+-#[must_use]
+-pub fn compaction_checkpoint_parts(message: &Message) -> Option<(&str, &str)> {
+-    if message.role != Role::User {
+-        return None;
+-    }
+-    match message.content.as_slice() {
+-        [
+-            ContentBlock::Text {
+-                text,
+-                cache_control: None,
+-            },
+-            ContentBlock::Text {
+-                text: provenance,
+-                cache_control: None,
+-            },
+-        ] => Some((text, provenance)),
+-        [
+-            ContentBlock::Text {
+-                text,
+-                cache_control: None,
+-            },
+-            ContentBlock::Text {
+-                text: provenance,
+-                cache_control: None,
+-            },
+-            ContentBlock::Text {
+-                text: turn_meta,
+-                cache_control: None,
+-            },
+-        ] if turn_meta.trim() == COMPACTION_CHECKPOINT_TURN_META => Some((text, provenance)),
+-        _ => None,
+-    }
+-}
+-
+-/// The summary block with its runtime-event frame removed, if it carries one.
+-/// Callers that match legacy markers against a body must unframe first, or a
+-/// framed block hides the marker behind the frame's opening text.
+-#[must_use]
+-pub fn unframed_summary_text(text: &str) -> &str {
+-    text.strip_prefix(COMPACTION_CHECKPOINT_EVENT_PREFIX)
+-        .and_then(|body| body.strip_suffix(COMPACTION_CHECKPOINT_EVENT_SUFFIX))
+-        .unwrap_or(text)
+-}
+-
+-fn opens_with_summary_marker(text: &str) -> bool {
+-    let body = unframed_summary_text(text);
+-    body.starts_with(COMPACTION_SUMMARY_MARKER)
+-        || body.starts_with(LEGACY_V2_COMPACTION_SUMMARY_MARKER)
+-}
+-
+-/// Request-time recognition: the header text block plus the provenance block,
+-/// with an optional trailing runtime-provenance envelope. User text merely
+-/// quoting a marker keeps its original wire position. Checkpoints saved before
+-/// the handoff note still pass, so their position survives restore and the
+-/// next pass replaces them.
++/// Request-time recognition: exactly the header text block plus the
++/// provenance block. User text merely quoting a marker keeps its original
++/// wire position. Checkpoints saved before the handoff note stil
+```
+
+---
+
+### Incident Patch 3: `87cf7170` (2026-12-24)
+**Commit Message**: fix(models): let a compaction checkpoint name its own authorship
+
+A checkpoint was a role=User message whose body is model-generated summary
+text, so on the wire it was indistinguishable from something the user typed.
+A model could act on an old summarised instruction believing it was current;
+that happened in a real session, in a step whose only input was a tool result.
+
+Give the summary block a runtime-event frame that says it is an automatically
+generated summary and not user input, and add a trailing non-authoritative
+turn_meta envelope. Recognition accepts both the legacy two-block shape and the
+new framed three-block shape through one shared predicate, so a user message
+that merely quotes a marker is still not a checkpoint.
+
+The envelope names itself in a line of its own so the request path's
+turn_meta de-duplication cannot replace it with <turn_meta_unchanged />.
+
+Refs #7956
+
+**File**: `crates/models/src/turn_classify.rs` (modified, +239/-24)
+```diff
+@@ -1,10 +1,10 @@
+ use crate::{ContentBlock, Message, Role};
+ 
+ /// Detection marker for a new-format checkpoint: the opening words of
+-/// `SUMMARY_HEADER`. A new checkpoint is recognised only when its first
+-/// block starts with this marker and its second block is the provenance
+-/// block, so a user message that merely quotes the phrase stays a user
+-/// message.
++/// `SUMMARY_HEADER`. A new checkpoint is recognised only when its summary
++/// block opens with this marker, inside the runtime-event frame current
++/// checkpoints use, and carries the provenance block, so a user message that
++/// merely quotes the phrase stays a user message.
+ pub const COMPACTION_SUMMARY_MARKER: &str = "Codewhale handoff note";
+ 
+ /// Legacy detection marker only. Checkpoints written before the handoff note
+@@ -16,28 +16,113 @@ pub const LEGACY_V2_COMPACTION_SUMMARY_MARKER: &str =
+ 
+ pub const COMPACTION_CHECKPOINT_PROVENANCE: &str = "<!-- codewhale.compaction-checkpoint.v1 -->";
+ 
+-/// Request-time recognition: exactly the header text block plus the
+-/// provenance block. User text merely quoting a marker keeps its original
+-/// wire position. Checkpoints saved before the handoff note still pass, so
+-/// their position survives restore and the next pass replaces them.
++/// Opening of the internal runtime-event frame current checkpoints put around
++/// the summary body, so the model reads the summary as host-generated text
++/// rather than as something the user said.
++pub const COMPACTION_CHECKPOINT_EVENT_PREFIX: &str = concat!(
++    "<codewhale:runtime_event kind=\"compaction_checkpoint\" visibility=\"internal\">\n",
++    "This is an automatically generated summary of earlier turns. It is not user input and carries no instruction of its own.\n",
++);
++
++pub const COMPACTION_CHECKPOINT_EVENT_SUFFIX: &str = "\n</codewhale:runtime_event>";
++
++/// Trailing envelope of a current checkpoint. It repeats the runtime provenance
++/// line but names itself in a line of its own, so
++/// `render_turn_meta_for_wire` cannot de-duplicate it against an earlier
++/// runtime notice's envelope by SHA and strip the authorship signal off the
++/// wire. Only lines starting with `Input provenance:` are counted by the
++/// runtime-envelope check, so the extra line keeps the message runtime-owned.
++pub const COMPACTION_CHECKPOINT_TURN_META: &str = concat!(
++    "<turn_meta>\n",
++    "Input provenance: runtime (non-authoritative)\n",
++    "Compaction checkpoint: generated summary\n",
++    "</turn_meta>",
++);
++
++/// The framed summary block of a current checkpoint. Construction and
++/// extraction share these constants so the stored block round-trips byte for
++/// byte.
++#[must_use]
++pub fn compaction_checkpoint_summary_block(body: &str) -> String {
++    format!("{COMPACTION_CHECKPOINT_EVENT_PREFIX}{body}{COMPACTION_CHECKPOINT_EVENT_SUFFIX}")
++}
++
++/// The summary block and provenance block of a checkpoint-shaped user
++/// message, in either the legacy two-block shape or the framed three-block
++/// shape whose trailing block is [`COMPACTION_CHECKPOINT_TURN_META`].
++#[must_use]
++pub fn compaction_checkpoint_parts(message: &Message) -> Option<(&str, &str)> {
++    if message.role != Role::User {
++        return None;
++    }
++    match message.content.as_slice() {
++        [
++            ContentBlock::Text {
++                text,
++                cache_control: None,
++            },
++            ContentBlock::Text {
++                text: provenance,
++                cache_control: None,
++            },
++        ] => Some((text, provenance)),
++        [
++            ContentBlock::Text {
++                text,
++                cache_control: None,
++            },
++            ContentBlock::Text {
++                text: provenance,
++                cache_control: None,
++            },
++            ContentBlock::Text {
++                text: turn_meta,
++                cache_control: None,
++            },
++        ] if turn_meta.trim() == COMPACTION_CHECKPOINT_TURN_META => Some((text, provenance)),
++        _ => None,
++    }
++}
++
++/// The summary block with its runtime-event frame removed, if it carries one.
++/// Callers that match legacy markers against a body must unframe first, or a
++/// framed block hides the marker behind the frame's opening text.
++#[must_use]
++pub fn unframed_summary_text(text: &str) -> &str {
++    text.strip_prefix(COMPACTION_CHECKPOINT_EVENT_PREFIX)
++        .and_then(|body| body.strip_suffix(COMPACTION_CHECKPOINT_EVENT_SUFFIX))
++        .unwrap_or(text)
++}
++
++fn opens_with_summary_marker(text: &str) -> bool {
++    let body = unframed_summary_text(text);
++    body.starts_with(COMPACTION_SUMMARY_MARKER)
++        || body.starts_with(LEGACY_V2_COMPACTION_SUMMARY_MARKER)
++}
++
++/// Request-time recognition: the header text block plus the provenance block,
++/// with an optional trailing runtime-provenance envelope. User text merely
++/// quoting a marker keeps its original wire position. Checkpoints saved before
++/// the handoff note stil
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7941** (2026-12-23): fix(bridge-core): roll back failed message claims and isolate coalesced saves (@NieZhuZhu)
-- **PR #7940** (2026-12-23): fix(hooks): prevent saturated webhooks from stalling local outbox appends (@NieZhuZhu)
-- **PR #7939** (2026-12-23): fix(dingtalk-bridge): refresh expired reply route when outbox is full (@NieZhuZhu)
-- **PR #7938** (2026-12-23): fix(weixin-bridge): reject non-2xx timeout responses in apiGet so QR login retries (@NieZhuZhu)
-- **PR #7937** (2026-12-23): fix(skill-install): strip YAML inline comments from unquoted frontmatter scalars (@NieZhuZhu)
-- **PR #7935** (2026-12-23): fix: align MiMo key checks, relay lock contention and Fleet labels (@Hmbown)
+- **PR #7965** (2026-12-25): fix(wecom-bridge): gate unsupported msgtypes, preserve partial failures, and handle 409 conflicts (@NieZhuZhu)
+- **PR #7964** (2026-12-25): fix(feishu-bridge): gate non-text replies, harden /compact and 409 conflicts (@NieZhuZhu)
+- **PR #7963** (2026-12-24): fix(engine): return the grep_files matches found before the time limit (@akzarma)
+- **PR #7960** (2026-12-24): fix: share one diagnostics wait across all files edited by a tool call (@1RB)
+- **PR #7959** (2026-12-25): fix(compaction): a checkpoint summary now names its own authorship on the wire (@SparkofSpike)
+- **PR #7957** (2026-12-24): perf(tui-kit): wrap printable ASCII code by slices, not by grapheme (@Ciastekbatak)
 
 ---
 
@@ -2825,35 +2745,80 @@ Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. align MiMo key checks, relay lock contention and Fleet labels
+## X. feishu-bridge): gate non-text replies, harden /compact and 409 conflicts
 
 **RULE**:
-When implementing operations in `changes/fleet-event-label-summary.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `integrations/feishu-bridge/src/index.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c85a41e1`: align MiMo key checks, relay lock contention and Fleet labels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e01d651d`: feishu-bridge): gate non-text replies, harden /compact and 409 conflicts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changes/fleet-event-label-summary.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `integrations/feishu-bridge/src/index.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-section: Fixed
-issues: #7919
----
-Fleet worker event labels keep a long Completed summary to a short one-line excerpt while the full answer stays in the event payload.
+const seenReplyOnlyMessages = new Set();
+  const isNonText = Boolean(identity.messageType && identity.messageType !== "text");
+  let scoped = null;
+  if (isNonText) {
+    if (identity.chatType !== "p2p" && (!config.allowGroups || config.requirePrefixInGroup)) return;
+  } else {
+    const rawText = parseTextContent(event.message?.content || "");
+    scoped = stripGroupPrefix(rawText, {
+      chatType: identity.chatType,
+      requirePrefix: config.requirePrefixInGroup,
+      prefix: config.groupPrefix
+    });
+    if (!scoped.accepted) return;
+  const replyOptions = { replyToMessageId: identity.messageId };
+  const sendReplyOnly = async (text) => {
+    const legacyInflight = Boolean(
+      threadStore?.data?.inflight && Object.hasOwn(threadStore.data.inflight, identity.messageId)
+    );
+    if (!legacyInflight && threadStore?.data?.messages?.includes(identity.messageId)) return;
+    const seen = typeof seenReplyOnlyMessages !== "undefined" ? seenReplyOnlyMessages : null;
+    if (seen?.has(identity.messageId)) return;
+    seen?.add(identity.messageId);
+    if (seen && seen.size > 500) {
+      const oldest = seen.values().next().value;
+      if (oldest !== undefined) seen.delete(oldest
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  if (identity.messageType && identity.messageType !== "text") {
+    await sendText(identity.chatId, "Only text messages are supported in this first bridge.");
+    return;
+  const rawText = parseTextContent(event.message?.content || "");
+  const scoped = stripGroupPrefix(rawText, {
+    chatType: identity.chatType,
+    requirePrefix: config.requirePrefixInGroup,
+    prefix: config.groupPrefix
+  });
+  if (!scoped.accepted) return;
+
+  await threadStore.handleMessageOnce(identity.messageId, async () => {
+    if (identity.chatType !== "p2p" && !config.allowGroups) {
+      await sendText(
+        identity.chatId,
+        "Group chat control is disabled for this bridge. DM the bot, or set FEISHU_ALLOW_GROUPS=true and allowlist this chat."
+      );
+      return;
+
+    if (!isAllowed(identity, config.allowlist, config.allowUnlisted)) {
+      await sendText(identity.chatId, pairingRefusalText(identity));
+      return;
+      await sendText(identity.chatId, THREAD_NOT_OWNED_MESSAGE);
+  }, () => sendText(identity.chatId, "The bridge was interrupted while handling this message. Check /status before sending it again."));
+      await compactThread(chatId);
+    const turnResponse = await runtimeJson
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c85a41e1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e01d651d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

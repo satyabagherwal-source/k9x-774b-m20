@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "8205b3c6",
+  "source_version": "38859499",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T17:36:33.954Z",
+  "timestamp": "2026-12-25T18:49:19.957Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `8205b3c6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T17:36:33.954Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `38859499`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T18:49:19.957Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T17:36:31.558Z  
+> **Harvest Timestamp**: 2026-12-25T18:49:17.808Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -875,75 +875,77 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8205b3c6` (2026-12-25)
-**Commit Message**: Draft NUC 263 Input Junctions of Reasoning Selections
+### Incident Patch 1: `38859499` (2026-12-25)
+**Commit Message**: Draft NUC 264 Undoable Compiled Program Batches
 
-Category: Reasoning enhancement. No stale allocated Draft; the continuous cycle drew index 3 uniformly from the five eligible categories.
+Category: Runtime features. No stale allocated Draft; one uniform draw selected index 1 of five eligible NUC 1 categories.
 
-Add the contextual |> junctions filter for steps with at least two recorded direct inputs, even when those inputs are not selected. Keep the order, records, distances, direction and subscriptions of a live reasoning selection. Preserve existing parses, names and behavior.
+Add Runtime::run_compiled_batch_undoable to return one committed log with every result of an atomic batch. Preserve the single step budget and per-program execution boundaries. This is a new host capability: the batch API discards the log and undoable single programs commit independently.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -262,6 +262,7 @@ Created: 31-Jul-2026
- | [251](nuc-0251.md) | Consecutive Quantifiers | Accepted |
- | [252](nuc-0252.md) | Maximize and Minimize Statements | Accepted |
- | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Accepted |
-+| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Draft |
+@@ -158,6 +158,7 @@ Created: 31-Jul-2026
+ | [256](nuc-0256.md) | Simultaneous Updates | Accepted |
+ | [257](nuc-0257.md) | Interactive Session Redo | Accepted |
+ | [258](nuc-0258.md) | Error Traces | Draft |
++| [264](nuc-0264.md) | Undoable Compiled Program Batches | Draft |
  
- ### Language compatibility
+ ### Utility enhancement
  
-@@ -579,6 +580,7 @@ Created: 31-Jul-2026
- | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
+@@ -581,6 +582,7 @@ Created: 31-Jul-2026
  | [261](nuc-0261.md) | Equals Method Aliases | Standards Track | Language compatibility | Draft |
  | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Accepted |
-+| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+ | [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
++| [264](nuc-0264.md) | Undoable Compiled Program Batches | Standards Track | Runtime features | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0263.md` (added, +64/-0)
+**File**: `docs/nuc-0264.md` (added, +66/-0)
 ```diff
-@@ -0,0 +1,64 @@
-+# NUC 263 -- Input Junctions of Reasoning Selections
+@@ -0,0 +1,66 @@
++# NUC 264 -- Undoable Compiled Program Batches
 +
 +```
-+NUC: 263
-+Title: Input Junctions of Reasoning Selections
++NUC: 264
++Title: Undoable Compiled Program Batches
 +Author: Copilot <223556219+Copilot@users.noreply.github.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Reasoning enhancement
++Category: Runtime features
 +Created: 25-Dec-2026
-+Requires: 48, 145
++Requires: 173, 221, 254, 257
 +```
 +
 +## Abstract
 +
-+- Add the contextual pipeline filter `SELECTION |> junctions`. Keep each
-+  step with at least two recorded direct inputs, in selection order.
-+  Read the same `from` list that [NUC 145](nuc-0145.md) counts, including
-+  inputs whose steps are outside the selection.
-+- Return a live selection, not a list of counts. Evaluate the source
-+  once and preserve the retained records, distances and walk direction.
-+  Rewiring a calculation can change membership without changing its value.
-+- Keep `junctions` an ordinary name outside the stage. Respect shadowing
-+  and preserve every previously accepted parse and its behavior.
++- Add `Runtime::run_compiled_batch_undoable` to the Rust library.
++  Borrow a slice of `CompiledProgram` values and return the ordered
++  results and one committed `Transaction` for the entire batch.
++- Keep [NUC 173](nuc-0173.md)'s execution boundaries, step budget and
++  error behavior. On failure, roll back the whole batch and return the
++  original error, with no partial results or log. An empty slice returns
++  an empty vector and an empty inactive log without touching the runtime.
++- Let the host use the existing `rollback` or `rollback_undoable` on the
++  returned log, under the same ordering rules as for a single run.
++  Add no language spelling, command or change to existing run methods.
 +
 +## Motivation
 +
-+- If `total = price + fee` and `receipt = total * 10`, only `total`
-+  combines two recorded inputs. `why receipt |> junctions |> nodes`
-+  would give `["total"]`. The same step still combines the two inputs
-+  when `depth(1)` leaves both of their own steps out.
-+- `(why receipt).filter(s -> s.from.length > 1)` finds those records
-+  today, but returns a list. Neither that list nor the numbers from
-+  `|> indegrees` can continue a reasoning walk. A filter can answer
-+  which junctions are on a particular path or how far away they are.
-+- The accepted parser reports `TypeError("junctions is not an operation")`
-+  for `receipt |> why |> junctions`.
++- An editor can load compiled JSON facts, apply a set of compiled rules
++  and run a query as one action. If the user undoes that action, the
++  host needs to undo the facts and the rules together, without rerunning
++  the programs.
++- `run_compiled_batch` discards the log on success. Separate calls of
++  `run_compiled_undoable` commit separately, reset the step budget and
++  return separate logs. Concatenating sources loses program boundaries
++  and can turn a return from the first program into a return from all.
++- The batch already records the changes it needs to undo a failure.
++  Let the caller keep that log after success instead of cloning the
++  runtime or building a second transaction mechanism.
 +
 +## Rationale
 +
@@ -975,357 +977,441 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ---
 
-### Incident Patch 2: `a122bbfc` (2026-12-25)
-**Commit Message**: NUC 262 Reactive Logarithms and Exponentials Near Zero
+### Incident Patch 2: `c0b4190a` (2026-12-25)
+**Commit Message**: NUC 263 Input Junctions of Reasoning Selections
 
-Accepted under the automatic acceptance rule. The independent evaluator and deterministic gate accepted this continuous Utility enhancement. Required lexer comparison: 3 shorter, 1,808 unchanged, none longer.
+Accepted under the automatic acceptance rule. The evaluator and core gate accepted this continuous Reasoning enhancement. Required lexer comparison: 3 shorter, 1,811 unchanged, none longer.
 
-Build, warning-denied Clippy and rustdoc, formatting and the full suite passed independently and after integration: 6,812 passed, 25 ignored, all 6,825 prior identities retained. Replayed 1,811 pinned programs. Only formerly failing native calls change, including those whose TypeError was caught, as in NUC 246. Advisory score unscored: missing rubric.
+Build, warning-denied Clippy and rustdoc, formatting and the full suite passed independently and after integration: 6,826 passed, 25 ignored, all 6,837 previous identities retained. All 1,814 pinned programs replayed. Prior successful parses and runtime behavior were preserved. Stage::Junctions needs an arm in exhaustive Rust matches; versions remain human-owned. No advisory rubric.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-**File**: `FEATURES.md` (modified, +23/-0)
+**File**: `FEATURES.md` (modified, +29/-0)
 ```diff
-@@ -1456,6 +1456,29 @@ course
-   degrees to starboard instead gives 133.8. See the
-   [root contract](nucleoid.spec.md#reactive-floored-modulo).
+@@ -1667,6 +1667,35 @@ assert(trace, ["subtotal"])
+   and distances. See the
+   [root contract](nucleoid.spec.md#intermediate-steps-of-reasoning-selections).
  
-+## Reactive logarithms and exponentials near zero
++## Input junctions of reasoning selections
 +
-+**Math.expm1 keeps small changes visible on a large amount**
++**Trace charges that combine independent inputs**
 +
 +```nuc
-+amount = 1e21
-+rate = 1e-20
-+change = Math.round(amount * Math.expm1(rate))
-+assert(change, 10)
-+amount = 10000
-+rate = 0.05
-+assert(change, 513)
++net = 100
++shipping = 5
++due = net + shipping
++pair = due + due
++tax = 2
++charge = pair + tax
++amounts = affects net |> junctions |> holds
++assert(amounts, [105, 212])
++shipping = 10
++assert(amounts, [110, 222])
++due = net + net
++assert(amounts, [402])
 +1
 +# return: 1
 +```
 +
-+- `Math.expm1(rate)` converts a continuously compounded rate to a
-+  fractional change. Here `Math.exp(rate) - 1` would lose the first
-+  change entirely. The declaration follows both `amount` and `rate`.
-+- `Math.log1p` converts a fractional change back to a logarithmic rate
-+  without first rounding the sum with one. See [NUC 262](docs/nuc-0262.md)
-+  and the [root contract](nucleoid.spec.md#reactive-logarithms-and-exponentials-near-zero).
++- `affects net |> junctions` keeps the calculations that combine at
++  least two recorded inputs. `shipping` and `tax` count even though
++  neither depends on `net`. Reading `due` twice gives `pair` only one
++  input.
++- When `due` starts reading only `net`, the live query drops it. `charge`
++  still combines `pair` and `tax`. See [NUC 263](docs/nuc-0263.md) and
++  the [root contract](nucleoid.spec.md#input-junctions-of-reasoning-selections).
 +
- ## Hypotheticals
+ ## List and population sums
  
- **Suppose blocks answer what-if questions without changing the model**
+ **Sums keep totals live as instances change**
 ```
 
 **File**: `dataset/nucleoid.spec.jsonl` (modified, +4/-3)
 ```diff
-@@ -1129,6 +1129,7 @@
- {"id":"spec-1129","description":"Nucleoid moves a population one step from its old states and lets a rule follow once","code":"class Place\ndock = {load: 9}\nPlace(load=7, behind=Place(load=2, behind=Place(load=4, behind=dock)))\nbelt = []\nif Place.length: belt.push(Place.map(place -> place.load))\ndef advance():\n    together:\n        for place in Place: place.load = place.behind.load\nadvance()\ndock.load = 1\nadvance()\nbelt","return":"[[4,2,7],[9,4,2],[1,9,4]]"}
+@@ -1130,6 +1130,7 @@
  {"id":"spec-1130","description":"Nucleoid refuses to assign one fact twice in one event","code":"class Machine\nMachine(rate=2)\nMachine(rate=5)\nstock = 1\ntry:\n    together:\n        for machine in Machine: stock += machine.rate\ncatch: assert: error, \"TypeError: Cannot assign 'stock' twice inside together\"\ndef hour(made):\n    together:\n        for machine in Machine: made += machine.rate\n        stock += made\nhour(0)\nhour(0)\nstock","return":"15"}
  {"id":"spec-1131","description":"Nucleoid tracks intermediate steps as the ends of the model change","code":"base = 3\ncost = base * 2\nbill = cost + 1\nidle = 9\nmiddle = model |> intermediates |> nodes\nassert(middle, [\"cost\"])\nreceipt = bill * 2\nassert(middle, [\"cost\", \"bill\"])\nbill = base + 4\nassert(middle, [\"bill\"])\nreceipt = 14\nassert(middle, [])\n1","return":"1"}
--{"id":"spec-1132","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
--{"id":"spec-1133","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
--{"id":"spec-1134","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
-+{"id":"spec-1132","description":"Nucleoid preserves small changes with log1p and expm1","code":"x = 1e-20\nlogChange = Math.log1p(x)\ngrowth = Math.expm1(x)\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = -1e-20\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = 0.5\nassert(Math.round(logChange * 1000), 405)\nassert(Math.round(growth * 1000), 649)\n1","return":"1"}
-+{"id":"spec-1133","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
-+{"id":"spec-1134","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
-+{"id":"spec-1135","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
+ {"id":"spec-1132","description":"Nucleoid preserves small changes with log1p and expm1","code":"x = 1e-20\nlogChange = Math.log1p(x)\ngrowth = Math.expm1(x)\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = -1e-20\nassert(logChange / x, 1)\nassert(growth / x, 1)\nx = 0.5\nassert(Math.round(logChange * 1000), 405)\nassert(Math.round(growth * 1000), 649)\n1","return":"1"}
+-{"id":"spec-1133","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
+-{"id":"spec-1134","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
+-{"id":"spec-1135","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
++{"id":"spec-1133","description":"Nucleoid tracks input junctions through equal-valued rewiring","code":"price = 7\nfee = 1\ntotal = price + fee\nreceipt = total * 10\njoins = why receipt |> junctions |> nodes\nassert(joins, [\"total\"])\ntotal = price + 1\nassert(receipt, 80)\nassert(joins, [])\nreceipt = total * 10 + fee\nassert(joins, [\"receipt\"])\ntotal = price + fee\nassert(joins, [\"receipt\", \"total\"])\n1","return":"1"}
++{"id":"spec-1134","description":"Nucleoid keeps base ten exponentiation reactive","code":"power = 2\nscale = Math.exp10(power)\nassert(scale, 100)\npower = 3\nassert(scale, 1000)\npower = -1\nassert(scale, 0.1)\npower = 0\nassert(scale, 1)\npower = \"2\"\nassert(scale, 100)\npower = -2\nassert(scale, 0.01)\npower = 1.5\nassert(scale, Math.pow(10, power))\npower = 309\nassert(scale, Number.POSITIVE_INFINITY)\npower = -400\nassert(scale, 0)\npower = Number.NEGATIVE_INFINITY\nassert(scale, 0)\npower = Number.NaN\nassert(String(scale), \"NaN\")\npower = 3\nassert(scale, 1000)\nscale","return":"1000"}
++{"id":"spec-1135","description":"Nucleoid omits colons before number led object values","code":"seed = 2\nrecord = {width 3, \"height\" 4, 1 5, bias 1 + seed, \"1\" 6}\nassert(record.width, 3)\nassert(record.height, 4)\nassert(record[\"1\"], 6)\nassert(record.bias, 3)\nseed = 7\nassert(record.bias, 8)\nassert(record.width, 3)\n1","return":"1"}
++{"id":"spec-1136","description":"Nucleoid isolates disconnected reasoning steps","code":"base = 2\nderived = base + 3\nalone = 9\nsolo = model |> isolated\nassert(solo.map(s -> s.node), [\"alone\"])\nassert(solo.map(s -> s.holds), [9])\nassert(solo[0].from, [])\nassert(solo[0].state, \"stated\")\nbase = 7\nassert(solo.map(s -> s.node), [\"alone\"])\n1","return":"1"}
 ```
 
-**File**: `dataset/nucleoid.synth.262.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.263.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-262-0001","description":"Keep a tiny logarithmic rate even when adding the change to one loses it","code":"x = 1e-20\n[Math.log(1 + x), Math.log1p(x) / x, Math.log1p(-x) / x]","return":"[0,1,-1]"}
-+{"id":"synth-262-0002","description":"Estimate how many intervals have at least one arrival at a very small Poisson mean","code":"intervals = 1e21\nmean = 1e-20\nprobability = -Math.expm1(-mean)\nMath.round(intervals * probability)","return":"10"}
-+{"id":"synth-262-0003","description":"Update logarithmic basis points when a gain becomes a loss","code":"rate = 0.05\npoints = Math.round(10000 * Math.log1p(rate))\nassert(points, 488)\nrate = -0.05\npoints","return":"-513"}
-+{"id":"synth-262-0004","description":"Compound a changing monthly return for a year and report the gain in basis points","code":"rate = 0.02\nmonths = 12\ngain = Math.round(10000 * Math.expm1(months * Math.log1p(rate)))\nassert(gain, 2682)\nrate = -0.01\ngain","return":"-1136"}
-+{"id":"synth-262-0005","description":"Track the logarithmic rate of each account independently","code":"class Account\n$Account.points = Math.round(10000 * Math.log1p($Account.rate))\na = Account(rate=0.03)\nb = Account(rate=0.01)\na.rate = -0.02\n[a.points, b.points]","return":"[-202,100]"}
-+{"id":"synth-262-0006","description":"Convert a growing list of log returns to rounded percentage changes","code":"rates = [0, 0.25]\nchanges = rates.map(x -> Math.round(100 * Math.expm1(x)))\nrates.push(-0.25)\nchanges","return":"[0,28,-22]"}
-+{"id":"synth-262-0007","description":"Distinguish the logarithm at a total loss from changes below its domain","code":"[Math.log1p(-1) == -1 / 0, Number.isNaN(Math.log1p(-1.01)), Number.isNaN(Math.log1p(-1 / 0)), Math.log1p(1 / 0) == 1 / 0]","return":"[true,true,true,true]"}
-+{"id":"synth-262-0008","description":"An exponential change approaches a total loss at negative infinity and overflows for large positive rates","code":"[Math.expm1(-1 / 0), Math.expm1(1000) == 1 / 0, Math.expm1(1 / 0) == 1 / 0, Number.isNaN(Math.expm1(0 / 0))]","return":"[-1,true,true,true]"}
-+{"id":"synth-262-0009","description":"Use reciprocals to distinguish the signs of zero after both conversions","code":"[1 / Math.log1p(-0) == -1 / 0, 1 / Math.expm1(-0) == -1 / 0, 1 / Math.log1p(0) == 1 / 0, 1 / Math.expm1(0) == 1 / 0]","return":"[true,true,true,true]"}
-+{"id":"synth-262-0010","description":"Convert numeric text and literal null but distinguish omission and nonnumeric text","code":"[Math.round(100 * Math.log1p(\" 0.5 \")), Math.expm1(null), Number.isNaN(Math.log1p()), Number.isNaN(Math.expm1(\"bad\"))]","return":"[41,0,true,true]"}
-+{"id":"synth-262-0011","description":"Wait for a missing extra argument even though it contributes no number","code":"probe = {}\nchange = Math.expm1(1e-20, probe.ready)\nassert(change, null)\nprobe.ready = true\nchange * 1e20","return":"1"}
-+{"id":"synth-262-0012","description":"Undo a rate change after observing the logarithm at minus one","code":"x = 0\nlogged = Math.log1p(x)\ngrowth = Math.expm1(x)\ntry:\n    x = -1\n    throw logged == -1 / 0\ncatch err: seen = err\n[seen, x, logged, growth]","return":"[true,0,0,0]"}
++{"id":"synth-263-0001","description":"Find the cost calculation that combines a base price and a fee in the explanation of a bill","code":"base = 3\nfee = 2\ncost = base + fee\nbill = cost * 4\nwhy bill |> junctions |> nodes","return":"[\"cost\"]"}
++{"id":"synth-263-0002","description":"Count equal-valued inputs separately but not two reads of the same total","code":"left = 4\nright = 4\ntotal = left + right\ncopy = total + total\nwhy copy |> junctions |> entries","return":"[[\"total\",8]]"}
++{"id":"synth-263-0003","description":"Show both direct inputs to a bill even when a depth limit excludes their steps","code":"hrs = 3\nrate = 15\ncharge = hrs * rate\nvat = 2\nbill = charge + vat\nwhy bill |> depth(0) |> junctions |> edges","return":"[[\"charge\",\"bill\"],[\"vat\",\"bill\"]]"}
++{"id":"synth-263-0004","description":"Keep the original distances to the two junctions affected by a size input","code":"seed = 2\nscale = 4\nsize = seed * scale\narea = size * size\ntax = 3\nprice = area + tax\naffects seed |> junctions |> distances","return":"[1,3]"}
++{"id":"synth-263-0005","description":"Read the direct input counts of junctions in the order of a union","code":"a = 2\nb = 3\nc = a * b\nd = c + a\nfull = a + c + d\nfull |> union(d) |> union(c) |> junctions |> indegrees","return":"[3,2,2]"}
++{"id":"synth-263-0006","description":"Replacing a labor input by a constant removes the junction without changing the price","code":"parts = 5\nlabor = 2\nprice = parts + labor\nwatch = price |> junctions |> nodes\nassert(watch, [\"price\"])\nprice = parts + 2\n[price, watch]","return":"[7,[]]"}
++{"id":"synth-263-0007","description":"An initially empty model selection gains its first calculation with two inputs","code":"selected = model |> junctions |> nodes\nbase = 9\nunits = 2\nassert(selected, [])\ncost = base * units\nselected","return":"[\"cost\"]"}
++{"id":"synth-263-0008","description":"List the names and values of two measurements that use the same dimensions","code":"width = 3\nheight = 4\narea = width * height\nperimeter = 2 * (width + height)\nmodel |> junctions |> entries","return":"[[\"area\",12],[\"perimeter\",14]]"}
++{"id":"synth-263-0009","description":"Follow the impact direction to stop at a copy rather than the later bill","code":"net = 100\nfee = 5\ndue = net + fee\ncopy = due + due\ntax = 1\nbill = copy + tax\naffects net |> junctions |> path(copy) |> nodes","return":"[\"due\"]"}
++{"id":"synth-263-0010","description":"A failed edit temporarily removes a price junction and restores its held amount","code":"cost = 10\nfee = 5\nprice = cost + fee\nselected = why price |> junctions |> holds\ntry:\n    price = cost + 5\n    throw selected.length\ncatch err: seen = err\n[seen, selected]","return":"[0,[15]]"}
++{"id":"synth-263-0011","description":"A missing property becomes a junction when the lot cost is assigned","code":"class Lot\nlot = Lot()\nsize = 2\nunit = 5\njoins = lot.cost |> junctions |> nodes\nassert(joins, [])\nlot.cost = size * unit\njoins","return":"[\"lot.cost\"]"}
++{"id":"synth-263-0012","description":"Keep a junction between the initial facts and a final adjustment","code":"base = 2\nfactor = 3\nscaled = base * factor\nadjustment = 1\nfinal = scaled + adjustment\nwhy final |> intermediates |> junctions |> nodes","return":"[\"scaled\"]"}
 ```
 
-**File**: `docs/README.md` (modified, +31/-0)
+**File**: `docs/README.md` (modified, +35/-0)
 ```diff
-@@ -4340,6 +4340,19 @@ Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md)
-   receiver method or syntax is added. See the
-   [floored modulo contract](../nucleoid.spec.md#reactive-floored-modulo).
+@@ -7470,6 +7470,8 @@ route.shift()
+ - `selection |> intermediates` keeps steps at neither end of that
+   selection ([NUC 260](nuc-0260.md)). A step at only one end is neither
+   isolated nor intermediate.
++- `selection |> junctions` keeps steps with at least two recorded direct
++  inputs, whether or not those inputs are selected ([NUC 263](nuc-0263.md)).
+ - `selection |> nodes` lists the steps' `node` names, as
+   `(selection).map(step => step.node)` does for the selection the pipeline
+   denotes ([NUC 112](nuc-0112.md)).
+@@ -9632,6 +9634,7 @@ selection |> origins                  steps that rest on no step of the selectio
+ selection |> outcomes                 steps that no step of the selection rests on (NUC 128)
+ selection |> isolated                 steps that are both ends of the original selection (NUC 170)
+ selection |> intermediates            steps at neither end of the original selection (NUC 260)
++selection |> junctions                steps with at least two inputs in their from list (NUC 263)
+ reference |> why |> nodes             the node names of an explanation, in its order (NUC 112)
+ reference |> why |> stated |> nodes   the names of the facts an explanation rests on (NUC 112)
+ reference |> affects |> nodes         the names of what a change of the reference reaches (NUC 112)
+@@ -9914,6 +9917,38 @@ assert(steps, [])
+   A binding shadows it with `TypeError("intermediates is not an operation")`.
+   See the [normative contract](../nucleoid.spec.md#intermediate-steps-of-reasoning-selections).
  
-+- [NUC 262](nuc-0262.md) adds native static `Math.log1p(x)` for the
-+  natural logarithm of `1 + x` and `Math.expm1(x)` for the exponential
-+  of `x` minus one. Both retain tiny changes of either sign and preserve
-+  signed zero. `Math.log1p(-1)` is `-Infinity`; smaller inputs give
-+  `NaN`. `Math.expm1(-1 / 0)` is `-1`; positive overflow gives
-+  `Infinity`. Both propagate `NaN` and positive infinity.
-+  Arguments evaluate left to right. An Undefined argument, even an
-+  extra, makes the call Undefined. Otherwise only the first converts
-+  as for `Math.log`, with `NaN` for omission. Declarations track reads
-+  in all arguments. Native method names read without a call remain
-+  Undefined. See the
-+  [near-zero contract](../nucleoid.spec.md#reactive-logarithms-and-exponentials-near-zero).
-+
- ### Reactive hypotenuse
- 
- ```
-@@ -4424,6 +4437,22 @@ Dancer.map(d -> d.spot)
-   dancers. Every new dancer changes `Dancer.length`, which re-evaluates
-   the spot of every dancer: the lead moves from spot 1 to spot 3.
- 
-+### Reactive logarithms and exponentials near zero
++## Input junctions of reasoning selections (NUC 263)
 +
 +```
-+rate = 0.1
-+points = Math.round(10000 * Math.log1p(rate))
-+assert(points, 953)
-+rate = -0.2
-+assert(points, -2231)
++units = 4
++price = 3
++cost = units * price
++tax = 2
++bill = cost + tax
++limit = 0
++groups = (why bill |> depth(limit) |> junctions).map(.from)
++assert(groups, [["cost", "tax"]])
++limit = 1
++assert(groups, [["cost", "tax"], ["units", "price"]])
++cost = units * 3
++assert(groups, [["cost", "tax"]])
 +1
 +```
 +
-+- `Math.log1p converts a changing rate to logarithmic basis points`
-+  in `tests/reference.md` returns `1`. The declaration expresses the
-+  logarithmic rate in units of one ten-thousandth. A gain of 10% gives
-+  953 units and a loss of 20% gives −2231.
++- At depth zero the explanation contains only `bill`, but it still
++  records both `cost` and `tax`. At depth one `cost` qualifies too.
++  Replacing `price` by the literal `3` leaves the value of `cost`
++  unchanged but removes its second input.
++- `junctions` keeps each step whose `from` list has length two or more.
++  This is the count reported by `indegrees`, not a count of paths or
++  distinct values. A repeated read of one input counts once.
++- Unlike `indegrees`, this filter returns a selection. It evaluates the
++  source once, retains records in order with their distances and walk
++  direction, and keeps all source observations even when nothing qualifies.
++- Only the stage gives `junctions` special meaning. A binding shadows it
++  with `TypeError("junctions is not an operation")`. See [NUC 263](nuc-0263.md)
++  and the [normative contract](../nucleoid.spec.md#input-junctions-of-reasoning-selections).
 +
- ### Reactive cubing argument dependencies
+ ## Copyright
  
- ```
-@@ -9487,6 +9516,8 @@ Math.asinh(value)                        static inverse hyperbolic sine (NUC 236
- Math.acosh(value)                        static inverse hyperbolic cosine; NaN below 1 (NUC 236)
- Math.atanh(value)                        static inverse hyperbolic tangent; NaN outside -1 to 1 (NUC 236)
- Math.floorMod(dividend, divisor)         static floored modulo with the sign of the divisor; NaN for a zero divisor (NUC 246)
-+Math.log1p(value)                        static natural logarithm of one plus the value (NUC 262)
-+Math.expm1(value)                        static exponential of the value minus one (NUC 262)
- Name[0]  Name["id"]  Name.find(...)    address an instance
- value[start:end]  value[-n:]           slice, negative counts from the end
- Name[start:end]  Name[:]  Name[-n:]    instance list range (NUC 61)
+ Copyright 2020 Nucleoid
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -214,7 +214,7 @@ Created: 31-Jul-2026
- | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Accepted |
- | [246](nuc-0246.md) | Reactive Floored Modulo | Accepted |
- | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Accepted |
--| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Draft |
-+| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Accepted |
+@@ -262,7 +262,7 @@ Created: 31-Jul-2026
+ | [251](nuc-0251.md) | Consecutive Quantifiers | Accepted |
+ | [252](nuc-0252.md) | Maximize and Minimize Statements | Accepted |
+ | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Accepted |
+-| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Draft |
++| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Accepted |
  
- ### Reasoning enhancement
+ ### Language compatibility
  
-@@ -578,7 +578,7 @@ Created: 31-Jul-2026
- | [259](nuc-0259.md) | Do-While and Repeat-While Loops | Standards Track | Language compatibility | Rejected: not backward compatible: the accepted program `while = (c) -> c`, `repeat = 0`, `as = 0`, `x = 0`, `repeat 2 as do:`, `    x += 1`, `while x < 5`, `x` returns `2.0` at the accepted revision but `5.0` on the candidate, whose first parse run now reads `repeat 2 as` as juxtaposed names before a do-while loop, so NUC 195's indexed loop named `do` is never read |
+@@ -580,7 +580,7 @@ Created: 31-Jul-2026
  | [260](nuc-0260.md) | Intermediate Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
  | [261](nuc-0261.md) | Equals Method Aliases | Standards Track | Language compatibility | Draft |
--| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Draft |
-+| [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Accepted |
+ | [262](nuc-0262.md) | Reactive Logarithms and Exponentials Near Zero | Standards Track | Utility enhancement | Accepted |
+-| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
++| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0262.md` (modified, +147/-6)
+**File**: `docs/nuc-0263.md` (modified, +160/-6)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 262
- Title: Reactive Logarithms and Exponentials Near Zero
- Author: Can Mingir <canmingir@gmail.com>
+ NUC: 263
+ Title: Input Junctions of Reasoning Selections
+ Author: Copilot <223556219+Copilot@users.noreply.github.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Utility enhancement
+ Category: Reasoning enhancement
  Created: 25-Dec-2026
-@@ -40,23 +40,164 @@ Created: 25-Dec-2026
+@@ -38,23 +38,177 @@ Requires: 48, 145
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- Use one native operation per change. Rewriting `Math.log(1 + x)` or
-+  `Math.exp(x) - 1` would change the rounding of existing programs.
-+  Expanding a call into a hyperbolic formula could evaluate `x` twice.
-+- Follow `Math.log` and `Math.exp` at domain boundaries. A live rate can
-+  cross a boundary and return without a failed update or a clamp that
-+  hides the boundary.
++- A junction is a property of the recorded step. Restricting the count to
++  the selected subgraph would make `total` cease to be a junction when
++  `depth` hides `price` and `fee`. Counting paths would also select a
++  step such as `receipt` that reads only one calculation.
++- Use the recorded inputs rather than the rule text or the held values.
++  `price + price` reads one input twice. `price + fee` reads two even
++  when their values are equal.
++- Reuse a selection filter so that later stages can still use the walk.
++  A separate count query followed by a second selection could also
++  repeat an effect in a source expression such as `depth(limit())`.
  
  ## Specification
  
 -- Pending: the proposer completes this section.
-+- Add two case-sensitive calls wherever dispatch reaches native `Math`.
-+  Evaluate supplied arguments once, left to right. If any resulting
-+  argument is Undefined, even an extra, return Undefined. Otherwise
-+  convert only the first as for `Math.log`; omission gives `NaN`.
-+- `Math.log1p(x)` computes the natural logarithm of `1 + x`. At `-1` it
-+  returns `-Infinity`, and below `-1`, including `-Infinity`, it returns
-+  `NaN`.
-+- `Math.expm1(x)` computes `e` raised to `x`, minus one. At `-Infinity`
-+  it returns `-1`; positive overflow gives `Infinity`.
-+- Both preserve the sign of zero, map `Infinity` to `Infinity` and
-+  propagate `NaN`. Finite approximations may vary in the last digits.
-+- Declarations and class rules follow reads in all arguments, with the
-+  usual deferral on null bindings and rollback on errors. In the
-+  [specification](../nucleoid.spec.md#reactive-logarithms-and-exponentials-near-zero)
-+  both declarations retain the tiny change, then give different results
-+  at a larger rate.
++- Add only `SELECTION |> junctions`. Select the source once. For each
++  step, retain it exactly when the length of its recorded `from` list
++  is at least two. Count the same inputs as [NUC 145](nuc-0145.md),
++  whether selected or not. Do not traverse the graph again.
++- Keep the retained steps in source order, including their identities,
++  `node`, `holds`, `rule`, `state` and `from`. Preserve distances and
++  the most recent walk direction for `depth`, `distances` and `path`.
++  Further filters, walks, set operations and projections operate on
++  the retained selection.
++- Keep the source's value and structural observations even for rejected
++  steps and empty results. Rewiring alone can change membership.
++  Rollback restores both the result and its observations.
++- Keep ordinary source coercion. A reference selects its own step,
++  `model` selects the current model and a materialized list is data,
++  not a saved walk. An undefined selection remains undefined.
++- In the [specification](../nucleoid.spec.md#input-junctions-of-reasoning-selections),
++  replacing `fee` with `1` leaves `receipt` at `80` but removes the
++  only junction. The next two edits add one junction at a time.
 +
 +```
-+x = 1e-20
-+logChange = Math.log1p(x)
-+growth = Math.expm1(x)
-+assert(logChange / x, 1)
-+assert(growth / x, 1)
-+x = -1e-20
-+assert(logChange / x, 1)
-+assert(growth / x, 1)
-+x = 0.5
-+assert(Math.round(logChange * 1000), 405)
-+assert(Math.round(growth * 1000), 649)
++price = 7
++fee = 1
++total = price + fee
++receipt = total * 10
++joins = why receipt |> junctions |> nodes
++assert(joins, ["total"])
++total = price + 1
++assert(receipt, 80)
++assert(joins, [])
++receipt = total * 10 + fee
++assert(joins, ["receipt"])
++total = price + fee
++assert(joins, ["receipt", "total"])
 +1
 +```
  
  ## Errors
  
 -- Pending: the proposer completes this section.
-+- No new errors. Domain, pole and overflow results are numbers. Argument
-+  errors propagate before the Undefined check: with `probe = {}` and no
-+  binding for `missing`, `Math.expm1(probe.rate, missing)` still raises
-+  `ReferenceError("missing is not defined")`.
++- A local, parameter, state variable, function or class named `junctions`
++  shadows the stage. The ordinary operation check raises
++  `TypeError("junctions is not an operation")` before source selection.
++  Later stages still check their own bindings first.
++- No other error is added. Without a binding for `missing`,
++  `missing |> junctions` raises `ReferenceError("missing is not defined")`.
++  `1 |> junctions` raises `TypeError("Cannot explain 1")`.
++  A projection still ends a pipeline: `why e |> nodes |> junctions`
++  raises `TypeError("Cannot explain e|>why|>nodes")`.
  
  ## Backwards Compatibility
  
 -- Pending: the proposer completes this section.
-+- Only native calls that would have raised
-+  `TypeError("Math.log1p is not a function")` or
-+  `TypeError("Math.expm1 is not a function")` change. A `try` that caught
-+  that error now continues with the number instead of entering `catch`.
-+- Keep all existing syntax and lookup rules. An alias of native `Math`
-+  reaches the same calls. A variable or parameter holding a user object
-+  named `Math` keeps its own members. Bare reads such as `Math.log1p` and
-+  `Math["expm1"]` remain Undefined. No free function or instance method
-+  is installed.
++- Keep `junctions` an Identifier. There is no prefix, keyword, new token
++  kind or call alias. Names, properties and calls retain their usual
++  lookup. `model |> junctions(1)` reads as two juxtaposed statements,
++  not a filter taking an argument.
++- Keep the first success of the entire existing parser, including the
++  `isolated`, membership-abbreviation and [NUC 260](nuc-0260.md) retries.
++  This includes programs that fail at run time and standalone expressions
++  or template interpolations that ignore trailing tokens.
++- Only after failure, if a parser encountered `junctions` after `|>`,
++  run the sequence through membership abbreviations once more with
++  **both** `intermediates` and `junctions` available. Carry the readings
++  through restarts, probes and interpolations. Mustache groups keep
++  their own grammar, so `"{{model |> junctions}}"` remains text.
++- If the last sequence fails, return the earlier diagnostic unaltered.
++  For example, `a |> intermediates |> junctions |> unknown` still gives
++  `TypeError("intermediates is not an operation")`. No limit changes.
++- Append `Stage::Junctions` to the public Rust enum without moving
++  existing variants. Downstream exhaustive matches need an additional
++  arm. The maintainer decides the release version.
  
  ## Reference Implementation
  
 -- Pending: the proposer completes this section.
-+- `math_unary` in `src/builtins/numeric.rs` calls `f64::ln_1p` and
-+  `f64::exp_m1` on the already converted argument. `tests/math_near_zero.rs`
-+  covers numeric boundaries, dispatch and live updates.
-+- The specification's accepted counterpart uses
-+  `2 * Math.atanh(x / (2 + x))` and `2 * Math.sinh(x / 2) * Math.exp(x / 2)`.
-+  The [feature example's](../FEATURES.md#reactive-logarithms-and-exponentials-near-zero)
-+  counterpart uses the latter identity for its rate. The
-+  [reference example's](README.md#reactive-logarithms-and-exponentials-near-zero)
-+  counterpart uses `Math.log(1 + rate)` at `0.1` and `-0.2`. The pairs
-+  compare the stated ratios and rounded results, not bitwise equality
-+  in general.
-+
-+## Evaluation
-+
-+- **Accepted** on 25-Dec-2026 under the automatic acceptance rule. The
-+  independent evaluator and deterministic gate both returned **Accepted**,
-+  with no failed policy checks. This continuous cycle found no stale
-+  allocated Draft and drew Utility enhancement (index 2 of five eligible
-+  categories, probability 1/5). These are native Math helpers, not a
-+  Runtime features proposal. Neither the ARC nor the user-requested
-+  basis applies.
-+- The pushed allocation `64fa56a9fac97f29b8a086fbe22c7e96b0668bc3` pins
-+  the accepted language. The frozen tree was
-+  `357c2754816b0e9842ed0e7534a4413c3d2aa843`, with proposal blob
-+  `c59291f102bac57ae9ea24db2b9debc96253bfaf` before outcome metadata.
-+  The Rust improvement pass added checks for negative zero through
-+  conversions and the diagnostics for wrong-case names.
-+- **Build and tests:** `cargo build --all-targets`, warning-denied
-+  all-target Clippy, `cargo fmt --check` and warning-denied private
-+  rustdoc passed. `cargo test --no-fail-fast` passed 6,812 tests, with
-+  none failing and the same 25 ignored. All 6,825 existing test identities
-+  rema
++- `src/lang/ast/parser/source.rs` runs the bounded retries and
++  `parser/expression.rs` lowers the stage to `Expr::Reason`.
++  `src/lang/ast/reason.rs` checks shadowing. The [grammar](nucleoid.ebnf)
++  describes the contextual reading.
++- `Step::is_junction` in `src/reasoning.rs` checks `step
 ```
 
-**File**: `nucleoid.spec.md` (modified, +50/-0)
+**File**: `docs/nucleoid.ebnf` (modified, +25/-4)
 ```diff
-@@ -41257,6 +41257,22 @@ assert(middle, [])
+@@ -1118,7 +1118,8 @@ stage
+       | ORIGINS
+       | OUTCOMES
+       | ISOLATED
+-      | INTERMEDIATES                                       /* Expr::Reason */
++      | INTERMEDIATES
++      | JUNCTIONS                                           /* Expr::Reason */
+       | DEPTH LPAREN expression RPAREN                       /* Expr::Depth */
+       | PATH LPAREN expression RPAREN                        /* Expr::Path */
+       | (INTERSECT | EXCEPT) LPAREN expression RPAREN        /* Expr::Combine */
+@@ -2791,6 +2792,7 @@ enumName
+       | OUTCOMES
+       | ISOLATED
+       | INTERMEDIATES
++      | JUNCTIONS
+       | MODEL
+       | FIRST
+       | LAST
+@@ -2893,6 +2895,7 @@ ORIGINS          ::= 'origins'
+ OUTCOMES         ::= 'outcomes'
+ ISOLATED         ::= 'isolated'
+ INTERMEDIATES    ::= 'intermediates'
++JUNCTIONS        ::= 'junctions'
+ MODEL            ::= 'model'
+ FIRST            ::= 'first'
+ LAST             ::= 'last'
+@@ -2984,7 +2987,7 @@ WORD_TOKEN
+       | MODE | WHY | AFFECTS | STATED | DERIVED | DIFF | DEPTH | PATH
+       | INTERSECT | EXCEPT | EXCEPTION | AS | UNION | XOR | NODES | HOLDS
+       | EDGES | INDEGREES | DISTANCES | ENTRIES | ORIGINS | OUTCOMES | ISOLATED
+-      | INTERMEDIATES | MODEL
++      | INTERMEDIATES | JUNCTIONS | MODEL
+       | FIRST | LAST | PREVIOUS | INIT | PYTHON_INIT
+ 
+ NEWLINE
+@@ -3762,6 +3765,16 @@ REGEX_ESCAPE
+  * tokens and a program that fails at run time. If the retry fails too,
+  * return the earlier error unchanged. The lexer still gives Identifier;
+  * there is no prefix or call alias. No nesting or chain limit changes.
++ * Only after all previous runs fail, including the INTERMEDIATES retry
++ * when applicable, and a stage parser encountered JUNCTIONS after PIPE
++ * in any of them, repeat the sequence through the membership abbreviation
++ * run once, with both INTERMEDIATES and JUNCTIONS enabled (NUC 263).
++ * Start from the original tokens and physical-line metadata. Restarts,
++ * probes, tentative statements, ISOLATED runs and template interpolations
++ * inherit both readings; they do not start their own retry. Keep any
++ * earlier success, including ignored suffixes and run-time errors, and
++ * return the original diagnostic if the final sequence fails. JUNCTIONS
++ * is an Identifier, not a keyword, prefix or call alias. No limit changes.
+  *
+  * Mustache-interpolation contract (NUC 187), for a quotedString and a
+  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
+@@ -3792,7 +3805,7 @@ REGEX_ESCAPE
+  * argument-row run, the assignment run, the ordinal run, the tally run,
+  * the abbreviation run, the operator runs, the uniqueness runs, the equal
+  * runs, the solve runs, the consecutive runs, the maximize runs, the
+- * membership abbreviation run or the INTERMEDIATES retry, even in
++ * membership abbreviation run, the INTERMEDIATES or JUNCTIONS retry, even in
+  * a program that those runs read, so a group such as
+  * '{{(none x in xs: x)}}' is text (NUC 189), and so are
+  * '{{ ((n) -> { repeat n as k: pass; return k })(3) }}' (NUC 195),
+@@ -3815,7 +3828,8 @@ REGEX_ESCAPE
+  * '{{(all consecutive a, b in xs: b > a)}}' (NUC 251) and
+  * '{{(() -> { maximize x in xs: x; return x })()}}' (NUC 252) and
+  * '{{x in xs or in ys}}' (NUC 255) and
+- * '{{model |> intermediates}}' (NUC 260), while
++ * '{{model |> intermediates}}' (NUC 260) and
++ * '{{model |> junctions}}' (NUC 263), while
+  * '{{ {...o}.a }}' interpolates.
+  *
+  * Limits:
+@@ -4092,6 +4106,13 @@ REGEX_ESCAPE
+  *                             the same path, record, observation, ranking
+  *                             and shadowing rules as ISOLATED. The stage
+  *                             is nonterminal.
++ * s |> junctions           -> Expr::Reason with Stage::Junctions. Select s
++ *                             once. Keep the steps with at least two inputs
++ *                             in their recorded from lists, as counted by
++ *                             INDEGREES, even when the inputs are outside s.
++ *                             Retain order, records, distances, direction
++ *                             and source observations. This nonterminal
++ *                             stage is shadowed like INTERMEDIATES.
+  * An object containing spread uses Expr::SpreadObject, with later entries
+  * winning; otherwise it uses Expr::ObjectLiteral. Numeric keys become text,
+  * and a shorthand entry 'name' is the entry 'name: name'.
+```
+
+**File**: `nucleoid.spec.md` (modified, +55/-0)
+```diff
+@@ -41273,6 +41273,24 @@ assert(Math.round(growth * 1000), 649)
  1
  # return: 1
  ---
-+# Nucleoid preserves small changes with log1p and expm1
++# Nucleoid tracks input junctions through equal-valued rewiring
 +
-+x = 1e-20
-+logChange = Math.log1p(x)
-+growth = Math.expm1(x)
-+assert(logChange / x, 1)
-+assert(growth / x, 1)
-+x = -1e-20
-+assert(logChange / x, 1)
-+assert(growth / x, 1)
-+x = 0.5
-+assert(Math.round(logChange * 1000), 405)
-+assert(Math.round(growth * 1000), 649)
++price = 7
++fee = 1
++total = price + fee
++receipt = total * 10
++joins = why receipt |> junctions |> nodes
++assert(joins, ["total"])
++total = price + 1
++assert(receipt, 80)
++assert(joins, [])
++receipt = total * 10 + fee
++assert(joins, ["receipt"])
++total = price + fee
++assert(joins, ["receipt", "total"])
 +1
 +# return: 1
 +---
  # Nucleoid keeps base ten exponentiation reactive
  power = 2
  scale = Math.exp10(power)
-@@ -42178,6 +42194,40 @@ assert(solo.map(s -> s.node), ["alone"])
-   specify the executable behavior. `tests/math_floor_mod.rs` executes the
-   rest.
+@@ -42810,6 +42828,43 @@ assert(solo.map(s -> s.node), ["alone"])
+   A failed retry returns the original error. A `{{...}}` string group
+   keeps its own earlier grammar: `"{{model |> intermediates}}"` is text.
  
-+## Reactive logarithms and exponentials near zero
++## Input junctions of reasoning selections
 +
-+- [NUC 262](docs/nuc-0262.md) adds two case-sensitive native static
-+  `Math` calls. Compute each directly: at `x = 1e-20` and `x = -1e-20`
-+  both return `x`, while `Math.log(1 + x)` and `Math.exp(x) - 1` still
-+  round to zero. Other finite approximations can vary in the last digits
-+  across platforms.
-+- `Math.log1p(x)` is the natural logarithm of `1 + x`. It returns
-+  `-Infinity` at `-1` and `NaN` below `-1`, including at `-Infinity`.
-+- `Math.expm1(x)` is the exponential of `x` minus one. It returns `-1`
-+  at `-Infinity` and `Infinity` on positive overflow. Both functions
-+  preserve the sign of zero and return `Infinity` for `Infinity` and
-+  `NaN` for `NaN`. None of these results raises an error.
-+- Evaluate each supplied argument once, left to right. Errors propagate
-+  before dispatch. Any top-level Undefined argument, including a missing
-+  property in an extra position, makes the result Undefined. Otherwise
-+  only the first value converts, as for `Math.log`. Omission gives `NaN`.
-+  Literal `null` and the keyword `undefined` convert to zero, as do blank
-+  strings and empty lists. Booleans give zero or one, dates milliseconds,
-+  numeric strings their trimmed number and singleton lists their item's
-+  conversion. Other nonnumeric values give `NaN`.
-+- Declarations and class rules track reads in every argument, including
-+  extras. Reading a null binding can defer the declaration until a later
-+  write. Failed transactions restore values and dependencies.
-+- Only calls that reached the native
-+  `TypeError("Math.log1p is not a function")` or
-+  `TypeError("Math.expm1 is not a function")` change. A `try` continues
-+  after such a call instead of entering `catch`. Native namespace aliases use
-+  the same dispatch. Bare and indexed property reads remain Undefined;
-+  shadowing objects, user methods and ordinary names keep their meaning.
-+- `Nucleoid preserves small changes with log1p and expm1` exercises both
-+  calls as `x` changes. `tests/math_near_zero.rs` covers the boundaries
-+  and argument rules.
++- [NUC 263](docs/nuc-0263.md) adds `SELECTION |> junctions`. Select the
++  source once. Keep each step with at least two recorded direct inputs:
++  the length of its `from` list, as counted by
++  [indegrees](#input-counts-of-reasoning-selections), is at least two.
++  Count the whole list even when `depth`, a filter or the walk itself
++  leaves out the input steps.
++- Two input names with equal values count separately. Reading the same
++  input twice does not give it two entries. Do not count paths, transitive
++  dependencies or names in the text of the rule that it did not read.
++- Return a selection, not a projection. Keep the retained steps in order
++  with their identity, `node`, `holds`, `rule`, `state`, `from`, distance
++  and last walk direction. Subsequent stages operate on this selection.
++  A stored list of records stays data. An undefined selection, such as
++  one produced by `depth(null)`, stays undefined.
++- Preserve the source's value reads and shape observations, including
++  those of rejected steps. A live query can gain or lose junctions on
++  equal-valued rewiring, as in `Nucleoid tracks input junctions through
++  equal-valued rewiring`. An empty result, an empty model and a missing
++  property keep their subscriptions. Rollback restores the result and
++  its observations. The filter performs no additional graph walk.
++- `junctions` is an ordinary identifier except in the pipeline stage.
++  A local, parameter, variable, function or class binding shadows it with
++  `TypeError("junctions is not an operation")` before source selection.
++  The usual stage checks, source errors and projection boundaries apply:
++  `missing |> junctions` without a binding for `missing` raises
++  `ReferenceError("missing is not defined")`, and
++  `why e |> nodes |> junctions` raises `TypeError("Cannot explain e|>why|>nodes")`.
++- Keep every earlier successful parse, including run-time failures and
++  ignored trailing tokens. Only after the full sequence, including the
++  `intermediates` retry where applicable, fails having encountered
++  `junctions` as a stage, retry once with both filters enabled throughout
++  the sequence, probes and interpolations. If it fails, keep the original
++  diagnostic. Mustache groups keep their earlier grammar. There is no new
++  prefix, call, keyword, token kind or limit.
 +
- ## Population instance removal
+ ## Reusable compiled programs
  
- - [NUC 162](docs/nuc-0162.md) adds `Name.remove(instance)` to class
-```
-
-**File**: `src/builtins/numeric.rs` (modified, +2/-0)
-```diff
-@@ -76,9 +76,11 @@ fn math_unary(name: &str, first: f64) -> Option<f64> {
-             }
-         }
-         "exp" => first.exp(),
-+        "expm1" => first.exp_m1(),
-         "exp2" => 2.0_f64.powf(first),
-         "exp10" => 10.0_f64.powf(first),
-         "log" => first.ln(),
-+        "log1p" => first.ln_1p(),
-         "log2" => first.log2(),
-         "log10" => first.log10(),
-         "sin" | "Sin" => first.sin(),
+ - The Rust library exposes
 ```
 
 #### Recent Merged Pull Requests:
@@ -1354,13 +1440,13 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 263 Input Junctions of Reasoning Selections
+## X. Draft NUC 264 Undoable Compiled Program Batches
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8205b3c6`: Draft NUC 263 Input Junctions of Reasoning Selections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `38859499`: Draft NUC 264 Undoable Compiled Program Batches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1368,8 +1454,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Draft |
-| [263](nuc-0263.md) | Input Junctions of Reasoning Selections | Standards Track | Reasoning enhancement | Draft |
+| [264](nuc-0264.md) | Undoable Compiled Program Batches | Draft |
+| [264](nuc-0264.md) | Undoable Compiled Program Batches | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1379,7 +1465,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8205b3c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `38859499` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

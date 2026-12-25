@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T18:37:38.281Z",
+  "last_updated": "2026-12-25T18:50:02.342Z",
   "directives": [
     {
       "id": "CD-001",
@@ -190583,6 +190583,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-GS6I",
+      "directive_title": "gate non-text replies, harden /compact and 409 conflicts",
+      "source_repo": "codewhale-hq/Codewhale",
+      "source_commit": "794d65f0",
+      "staged_file": "11_INBOX/candidate-directives/CD-GS6I-gate-non-text-replies-harden-compact-and-409-conflicts.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HZAD",
+      "directive_title": "expand exclusion rule for replacing dependent targeted resources",
+      "source_repo": "pulumi-pulumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HZAD-expand-exclusion-rule-for-replacing-dependent-targeted-resources.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-H0UK",
+      "directive_title": "bound index waits and fail cutover on incomplete builds",
+      "source_repo": "HelixDB/helix-db",
+      "source_commit": "cc1e11d6",
+      "staged_file": "11_INBOX/candidate-directives/CD-H0UK-bound-index-waits-and-fail-cutover-on-incomplete-builds.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-H2L0",
+      "directive_title": "Draft NUC 264 Undoable Compiled Program Batches",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "38859499",
+      "staged_file": "11_INBOX/candidate-directives/CD-H2L0-draft-nuc-264-undoable-compiled-program-batches.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-H6EZ",
+      "directive_title": "feishu-bridge): gate non-text replies, harden /compact and 409 conflicts",
+      "source_repo": "hmbown-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-H6EZ-feishu-bridge-gate-non-text-replies-harden-compact-and-409-conflicts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-C9EEED",
+      "directive_title": "expand exclusion rule for replacing dependent targeted resources",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pulumi-pulumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C9EEED-expand-exclusion-rule-for-replacing-depe.md",
+      "staged_date": "2026-12-25"
     }
   ]
 }

@@ -21893,3 +21893,9 @@ Every entry in this ledger must capture:
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `b2f6600b` | Multi-dimensional audit evidence | 2026-12-25T18:37:16.323Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `fc2c8986` | Multi-dimensional audit evidence | 2026-12-25T18:37:21.860Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e49baba9` | Multi-dimensional audit evidence | 2026-12-25T18:37:23.867Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `794d65f0` | Multi-dimensional audit evidence | 2026-12-25T18:49:06.101Z |
+| `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `a127a7d8` | Multi-dimensional audit evidence | 2026-12-25T18:49:08.160Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `e3d0a412` | Multi-dimensional audit evidence | 2026-12-25T18:49:12.865Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `cc1e11d6` | Multi-dimensional audit evidence | 2026-12-25T18:49:17.346Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `38859499` | Multi-dimensional audit evidence | 2026-12-25T18:49:19.581Z |
+| `learn-dom-d-eb17919d` | `project://jellyfin-swiftfin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | 2026-12-25T18:49:56.529Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "pulumi/pulumi",
   "source_url": "https://github.com/pulumi/pulumi",
-  "source_version": "c2e1ee69",
+  "source_version": "e3d0a412",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T09:36:44.370Z",
+  "timestamp": "2026-12-25T18:49:13.244Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pulumi-pulumi",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `c2e1ee69`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T09:36:44.370Z`  
+> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `e3d0a412`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T18:49:13.244Z`  
 > **Learning ID**: `learn-github-pulumi-pulumi`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pulumi/pulumi` (Commit: `c2e1ee69`)
+- **Target Repository**: `pulumi/pulumi` (Commit: `e3d0a412`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T09:36:41.920Z  
+> **Harvest Timestamp**: 2026-12-25T18:49:11.260Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26059 stars
+- **Stars / Engagement**: 26058 stars
 
 ---
 
@@ -1723,251 +1723,202 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c2e1ee69` (2026-12-23)
-**Commit Message**: Improve the error for object config values not nested under `value` (#26207)
+### Incident Patch 1: `e3d0a412` (2026-12-24)
+**Commit Message**: expand exclusion rule for replacing dependent targeted resources (#26324)
 
-An object config value in `Pulumi.yaml` that isn't nested under `value`
-used to print every failed schema alternative. It now prints one error:
+We currently only count some types of dependencies as dependencies,
+but should count all of them instead.  Otherwise we still get flakes
+here in CI.
 
-```
-#/config/foo: object values must be nested under a 'value' key
-```
-
-Fixes #16056
-
----------
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `changelog/pending/cli-config-fix-20261217-143829.yaml` (added, +4/-0)
+**File**: `pkg/engine/lifecycletest/fuzzing/exclude.go` (modified, +5/-6)
 ```diff
-@@ -0,0 +1,4 @@
-+component: cli/config
-+kind: fix
-+body: Improve the error for object config values in `Pulumi.yaml` that are not nested under `value`
-+time: 2026-12-17T14:38:29.716371+01:00
-```
-
-**File**: `sdk/go/common/workspace/project.go` (modified, +25/-0)
-```diff
-@@ -633,6 +633,10 @@ func ValidateProject(raw any) error {
- 		return err
- 	}
+@@ -873,13 +873,12 @@ func ExcludeDroppedReplaceDependentTargetedUpdate(
  
-+	if err := validateConfigObjects(project["config"]); err != nil {
-+		return err
-+	}
-+
- 	notAllowedRe := regexp.MustCompile(`'(\w[a-zA-Z0-9_]*)' not allowed$`)
- 
- 	var errs []error
-@@ -678,6 +682,27 @@ func ValidateProject(raw any) error {
- 	return errors.Join(errs...)
- }
- 
-+func validateConfigObjects(config any) error {
-+	entries, ok := config.(map[string]any)
-+	if !ok {
-+		return nil
-+	}
-+
-+	declarationKeys := []string{"type", "items", "description", "secret", "default", "value"}
-+
-+	var errs []error
-+	for _, name := range slices.Sorted(maps.Keys(entries)) {
-+		entry, ok := entries[name].(map[string]any)
-+		if !ok || len(entry) == 0 {
-+			continue
-+		}
-+		if !slices.ContainsFunc(declarationKeys, func(key string) bool { _, has := entry[key]; return has }) {
-+			errs = append(errs, fmt.Errorf("#/config/%s: object values must be nested under a 'value' key", name))
-+		}
-+	}
-+	return errors.Join(errs...)
-+}
-+
- // maxValidationAttributeDistance is the maximum Levenshtein distance we'll
- // tolerate when searching for attribute names the user might have meant to
- // type.
-```
-
-**File**: `sdk/go/common/workspace/project_test.go` (modified, +18/-0)
-```diff
-@@ -249,6 +249,24 @@ func TestProjectLoadJSON(t *testing.T) {
+ 	dependedOn := make(map[resource.URN]bool)
+ 	for _, res := range snap.Resources {
+-		for _, dep := range res.Dependencies {
+-			dependedOn[dep] = true
++		provider, allDeps := res.AsResource().GetAllDependencies()
++		if ref, err := providers.ParseReference(provider); err == nil {
++			dependedOn[ref.URN()] = true
  		}
- 	})
- 
-+	t.Run("object config value", func(t *testing.T) {
-+		t.Parallel()
-+
-+		_, err := writeAndLoad(t, `{"name": "project", "runtime": "test", "config": {"aws:my-key": {"some-field": "x"}}}`)
-+
-+		assert.ErrorContains(t, err, "#/config/aws:my-key: object values must be nested under a 'value' key")
-+		assert.NotContains(t, err.Error(), "oneOf failed")
-+	})
-+
-+	t.Run("unknown config declaration attribute", func(t *testing.T) {
-+		t.Parallel()
-+
-+		_, err := writeAndLoad(t,
-+			`{"name": "project", "runtime": "test", "config": {"key": {"type": "string", "unknown": "x"}}}`)
-+
-+		assert.ErrorContains(t, err, "#/config/key: additionalProperties 'unknown' not allowed")
-+	})
-+
- 	t.Run("multiple errors, 2", func(t *testing.T) {
- 		t.Parallel()
+-		for _, deps := range res.PropertyDependencies {
+-			for _, dep := range deps {
+-				dependedOn[dep] = true
+-			}
++		for _, dep := range allDeps {
++			dependedOn[dep.URN] = true
+ 		}
+ 	}
  
 ```
 
 ---
 
-### Incident Patch 2: `e88bd3b7` (2026-12-23)
-**Commit Message**: Changelog for v3.283.0 (#26317)
+### Incident Patch 2: `30d88bd4` (2026-12-24)
+**Commit Message**: set some limits for extracting tars (#26303)
 
-Co-authored-by: github-actions <[REDACTED_EMAIL]>
+Set some size limits for extracting archives, in case the user gets
+tricked into downloading a tar bomb. While we still can't verify the
+contents of the archive, we also want to make sure that just
+downloading and extracting plugins etc. doesn't cause issues *before*
+they are run.
 
-**File**: `CHANGELOG.md` (modified, +33/-0)
+(I'm kinda ambivalent about doing this, but it's definitely not going to
+hurt, so I think we might as well).
+
+Fixes IAC-5046
+
+---------
+
+Co-authored-by: Ian Wahbe <[REDACTED_EMAIL]>
+
+**File**: `sdk/go/common/util/archive/archive.go` (modified, +24/-1)
 ```diff
-@@ -1,5 +1,38 @@
- # Changelog
+@@ -121,7 +121,6 @@ func extractFile(r *tar.Reader, header *tar.Header, root *os.Root, dir string, r
+ 		}
+ 		defer contract.IgnoreClose(dst)
  
-+## 3.283.0 (2026-12-23)
-+
-+### Features
-+
-+- [cli] Report CLI and descendant working-set metrics through OpenTelemetry and Go execution traces [#26196](https://github.com/pulumi/pulumi/pull/26196)
-+- [cli] Embed provider checksums in SDKs with the experimental pulumi package gen-sdk --plugin-checksums flag [#26218](https://github.com/pulumi/pulumi/pull/26218)
-+
-+### Bug Fixes
-+
-+- [cli/display] Include policy violations in the `--json` output of `pulumi preview` and `pulumi up` [#26286](https://github.com/pulumi/pulumi/pull/26286)
-+- [programgen] Fix a panic in the PCL binder when the discriminator of a union input is not a string [#26130](https://github.com/pulumi/pulumi/pull/26130)
-+- [backend/service] Show the account-locked message from Pulumi Cloud instead of asking to log in again [#26194](https://github.com/pulumi/pulumi/pull/26194)
-+- [engine] Preserve provider plugin checksums for matching releases during updates [#26202](https://github.com/pulumi/pulumi/pull/26202)
-+- [backend/service] Remove the stored credentials for an account that Pulumi Cloud reports as locked [#26228](https://github.com/pulumi/pulumi/pull/26228)
-+- [auto/nodejs] Mark stack outputs that contain nested secrets as secret [#26231](https://github.com/pulumi/pulumi/pull/26231)
-+- [auto/python] Mark stack outputs that contain nested secrets as secret [#26232](https://github.com/pulumi/pulumi/pull/26232)
-+- [auto] Prevent stack names from redirecting stack settings reads and writes outside the workspace [#26248](https://github.com/pulumi/pulumi/pull/26248)
-+- [auto/python] Hide environment variable values when printing a workspace or stack [#26249](https://github.com/pulumi/pulumi/pull/26249)
-+- [cli] Prevent DNS rebinding attacks against the CLI profiling server [#26250](https://github.com/pulumi/pulumi/pull/26250)
-+- [cli/display] Redact secret archives in property diffs unless --show-secrets is enabled [#26251](https://github.com/pulumi/pulumi/pull/26251)
-+- [sdk/go] Return errors for unsupported tar entries and invalid file URIs when reading archives [#26266](https://github.com/pulumi/pulumi/pull/26266)
-+- [pkg] Fix schema binding taking exponential time on deeply nested required object types [#26267](https://github.com/pulumi/pulumi/pull/26267)
-+- [cli] Fix `pulumi stack output --shell` writing output names and typographic quotes to the script without escaping [#26268](https://github.com/pulumi/pulumi/pull/26268)
-+- [programgen/go] Escape logical names in generated Go programs [#26274](https://github.com/pulumi/pulumi/pull/26274)
-+- [cli] Restrict the view-trace web server to the loopback interface [#26284](https://github.com/pulumi/pulumi/pull/26284)
-+- [sdkgen/python] Accept nested outputs in arguments to Python output-versioned functions [#26305](https://github.com/pulumi/pulumi/pull/26305)
-+- [cli] Fix `pulumi policy new` resolving relative local template paths with `--dir` [#26309](https://github.com/pulumi/pulumi/pull/26309)
-+- [cli] Fix `pulumi new` resolving relative local template paths with `--dir` [#26310](https://github.com/pulumi/pulumi/pull/26310)
-+
-+### Improvements
-+
-+- [sdk/go] Improve the performance of registering resources and calling invokes [#26221](https://github.com/pulumi/pulumi/pull/26221)
-+- [cli] Add `--diff` to `pulumi stack history events --summary` to include per-property diffs [#26132](https://github.com/pulumi/pulumi/pull/26132)
- ## 3.282.0 (2026-12-20)
+-		// We're not concerned with potential tarbombs, so disable gosec.
+ 		if _, err = io.Copy(dst, r); err != nil {
+ 			return fmt.Errorf("untarring file %s: %w", path, err)
+ 		}
+@@ -181,11 +180,24 @@ func ExtractTGZ(r io.Reader, dir string) error {
+ 	return ExtractTGZWithRemap(r, dir, func(path string) string { return path })
+ }
  
- ### Features
-```
-
-**File**: `changelog/3.283.0.md` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+## 3.283.0 (2026-12-23)
++const (
++	// maxExtractBytes bounds the total uncompressed size of an archive, well above the largest provider plugins.
++	maxExtractBytes = 4 << 30
++	// maxExtractEntries bounds the number of entries in an archive.
++	maxExtractEntries = 100_000
++)
 +
-+### Features
+ // ExtractTGZ uncompresses a .tar.gz/.tgz file into a specific directory.
+ //
+ // rename is called on each file header and can be used to rename files during
+ // unpacking. If rename returns "", the file will be dropped.
++//
++// Extraction fails if the archive expands past 4 GiB or contains more than 100,000 entries.
+ func ExtractTGZWithRemap(r io.Reader, dir string, rename func(path string) string) error {
++	return extractTGZ(r, dir, rename, maxExtractBytes, maxExtractEntries)
++}
 +
-+- [cli] Report CLI and descendant working-set metrics through OpenTelemetry and Go execution traces [#26196](https://github.com/pulumi/pulumi/pull/26196)
-+- [cli] Embed provider checksums in SDKs with the experimental pulumi package gen-sdk --plugin-checksums flag [#26218](https://github.com/pulumi/pulumi/pull/26218)
++func extractTGZ(r io.Reader, dir string, rename func(path string) string, maxBytes int64, maxEntries int) error {
+ 	// Convert to absolute path so that path traversal checks in extractFile are reliable.
+ 	absDir, err := filepath.Abs(dir)
+ 	if err != nil {
+@@ -208,6 +220,8 @@ func ExtractTGZWithRemap(r io.Reader, dir string, rename func(path string) strin
+ 	defer contract.IgnoreClose(root)
+ 
+ 	tr := tar.NewReader(gzr)
++	var entries int
++	var size int64
+ 	for {
+ 		header, err := tr.Next()
+ 		if err != nil {
+@@ -217,6 +231,15 @@ func ExtractTGZWithRemap(r io.Reader, dir string, rename func(path string) strin
+ 			return fmt.Errorf("extracting: %w", err)
+ 		}
+ 
++		entries++
++		if entries > maxEntries {
++			return fmt.Errorf("archive has more than %d entries", maxEntries)
++		}
++		if header.Size > maxBytes-size {
++			return fmt.Errorf("archive expands to more than %d bytes", maxBytes)
++		}
++		size += header.Size
 +
-+### Bug Fixes
+ 		if err = extractFile(tr, header, root, absDir, rename); err != nil {
+ 			return err
+ 		}
+```
+
+**File**: `sdk/go/common/util/archive/archive_test.go` (modified, +66/-0)
+```diff
+@@ -729,6 +729,72 @@ func TestExtractTGZChainedSymlinkWithin(t *testing.T) {
+ 	assert.Equal(t, "hello", string(got))
+ }
+ 
++func TestExtractTGZMaxBytes(t *testing.T) {
++	t.Parallel()
 +
-+- [cli/display] Include policy violations in the `--json` output of `pulumi preview` and `pulumi up` [#26286](https://github.com/pulumi/pulumi/pull/26286)
-+- [programgen] Fix a panic in the PCL binder when the discriminator of a union input is not a string [#26130](https://github.com/pulumi/pulumi/pull/26130)
-+- [backend/service] Show the account-locked message from Pulumi Cloud instead of asking to log in again [#26194](https://github.com/pulumi/pulumi/pull/26194)
-+- [engine] Preserve provider plugin checksums for matching releases during updates [#26202](https://github.com/pulumi/pulumi/pull/26202)
-+- [backend/service] Remove the stored credentials for an account that Pulumi Cloud reports as locked [#26228](https://github.com/pulumi/pulumi/pull/26228)
-+- [auto/nodejs] Mark stack outputs that contain nested secrets as secret [#26231](https://github.com/pulumi/pulumi/pull/26231)
-+- [auto/python] Mark stack outputs that contain nested secrets as secret [#26232](https://github.com/pulumi/pulumi/pull/26232)
-+- [auto] Prevent stack names from redirecting stack settings reads and writes outside the workspace [#26248](https://github.com/pulumi/pulumi/pull/26248)
-+- [auto/python] Hide environment variable values when printing a workspace or stack [#26249](https://github.com/pulumi/pulumi/pull/26249)
-+- [cli] Prevent DNS rebinding attacks against the CLI profiling server [#26250](https://github.com/pulumi/pulumi/pull/26250)
-+- [cli/display] Redact secret archives in property diffs unless --show-secrets is enabled [#26251](https://github.com/pulumi/pulumi/pull/26251)
-+- [sdk/go] Return errors for unsupported tar entries and invalid file URIs when reading archives [#26266](https://github.com/pulumi/pulumi/pull/26266)
-+- [pkg] Fix schema binding taking exponential time on deeply nested required object types [#26267](https://github.com/pulumi/pulumi/pull/26267)
-+- [cli] Fix `pulumi stack output --shell` writing output names and typographic quotes to the script without escaping [#26268](https://github.com/pulumi/pulumi/pull/26268)
-+- [programgen/go] Escape logical names in generated Go programs [#26274](https://github.com/pulumi/pulumi/pull/26274)
-+- [cli] Restrict the view-trace web server to the loopback interface [#26284](https://github.com/pulumi/pulumi/pull/26284)
-+- [sdkgen/python] Accept nested outputs in arguments to Python output-versioned functions [#26305](https://github.com/pulumi/pulumi/pull/26305)
-+- [cli] Fix `pulumi policy new` resolving relative local template paths with `--dir` [#26309](https://github.com/pulumi/pulumi/pull/26309)
-+- [cli] Fix `pulumi new` resolving relative local template paths with `--dir` [#26310](https://github.com/pulumi/pulumi/pull/26310)
++	tarball := buildTGZEntries(t, []tarEntry{
++		{name: "a.txt", contents: strings.Repeat("a", 600)},
++		{name: "b.txt", contents: strings.Repeat("b", 600)},
++	}).Bytes()
++	identity := func(path string) string { return path }
 +
-+### Improvements
++	dest := t.TempDir()
++	err := extractTGZ(bytes.NewReader(tarball), dest, identity, 1000, 100)
++	require.ErrorContains(t, err, "archive expands to more than 1000 bytes")
++	got, err := os.ReadFile(filepath.Join(dest, "a.txt"))
++	require.NoError(t, err)
++	require.Len(t, got, 600)
++	assert.NoFileExists(t, filepath.Join(dest, "b.txt"))
 +
-+- [sdk/go] Improve the performance of registering resources and calling invokes [#26221](https://github.com/pulumi/pulumi/pull/26221)
-+- [cli] Add `--diff` to `pulumi stack history events --summary` to include per-property diffs [#26132](https://github.com/pulumi/pulumi/pull/26132)
-```
-
-**File**: `changelog/pending/20261023--cli-display--include-policy-violations-in-json-preview.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: cli/display
--kind: fix
--body: Include policy violations in the `--json` output of `pulumi preview` and `pulumi up`
--time: 2026-10-23T00:00:00Z
-```
-
-**File**: `changelog/pending/20261214--programgen--pcl-union-discriminator-panic.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: programgen
--kind: fix
--body: Fix a panic in the PCL binder when the discriminator of a union input is not a string
--time: 2026-12-14T11:40:00.000000000+05:30
-```
-
-**File**: `changelog/pending/20261217--sdk-go--stack-trace-frames.yaml` (removed, +0/-3)
-```diff
-@@ -1,3 +0,0 @@
--component: sdk/go
--kind: improvement
--body: Improve the performance of registering resources and calling invokes
-```
-
-**File**: `changelog/pending/auto-fix-20261221-104157.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: auto
--kind: fix
--body: Prevent stack names from redirecting stack settings reads and writes outside the workspace
--time: 2026-12-21T10:41:57.536388+01:00
-```
-
-**File**: `changelog/pending/auto-nodejs-fix-20261218-163313.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: auto/nodejs
--kind: fix
--body: Mark stack outputs that contain nested secrets as secret
--time: 2026-12-18T16:33:13.856417+01:00
-```
-
-**File**: `changelog/pending/auto-python-fix-20261218-164406.yaml` (removed, +0/-4)
-```diff
-@@ -1,4 +0,0 @@
--component: auto/python
--kind: fix
--body: Mark stack outputs that contain nested secrets as secret
--time: 2026-12-18T16:44:06.574449+01:00
++	dest = t.TempDir()
++	require.NoError(t, extractTGZ(bytes.NewReader(tarball), dest, identity, 1200, 100))
++	assert.FileExists(t, filepath.Join(dest, "b.txt"))
++}
++
++func TestExtractTGZBomb(t *testing.T) {
++	t.Parallel()
++
++	const size = 64 << 20
++	var buf bytes.Buffer
++	gw, err := gzip.NewWriterLevel(&buf, gzip.BestCompression)
++	require.NoError(t, err)
++	tw := tar.NewWriter(gw)
++	require.NoError(t, tw.WriteHeader(&tar.Header{Name: "bomb", Mode: 0o600, Size: size, Typeflag: tar.TypeReg}))
++	_, err = tw.Write(make([]byte, size))
++	require.NoError(t, err)
++	require.NoError(t, tw.Close())
++	require.NoError(t, gw.Close())
++	require.Less(t, buf.Len(), 1<<20)
++
++	dest := t.TempDir()
++	err = extractTGZ(&buf, dest, func(path string) string { return path }, 1<<20, 100)
++	require.ErrorContains(t, err, "archive expands to more than 1048576 bytes")
++	assert.NoFileExists(t, filepath.Join(dest, "bomb"))
++}
++
++func TestExtractTGZMaxEntries(t *testing.T) {
++	t.Parallel()
++
++	entries := make([]tarEntry, 0, 11)
++	for i := range 11 {
++		entries = append(entries, tarEntry{name: fmt.Sprintf("file%d.txt", i), contents: "x"})
++	}
++	tarball := buildTGZEntries(t, entries).Bytes()
++	dropAll := func(string) string { return "" }
++
++	dest := t.TempDir()
++	err := extractTGZ(bytes.NewReader(tarball), dest, func(path string) string { return path }, 1000, 10)
++	require.ErrorContains(t, err, "archive has more than 10 entries")
++	extracted, err := os.ReadDir(dest)
++	require.NoError(t, err)
++	require.Len(t, extracted, 10)
++
++	err = extractTGZ(bytes.NewReader(tarball), t.TempDir(), dropAll, 1000, 10)
++	require.ErrorContains(t, err, "archive has more than 10 entries")
++
++	require.NoError(t, extractTGZ(bytes.NewReader(tarball), t.TempDir(), dropAll, 1000, 11))
++}
++
+ func FuzzExtractTGZ(f *testing.F) {
+ 	if runtime.GOOS == "windows" {
+ 		f.Skip("Skipped on Windows: symlink creation requires elevated privileges")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #26324** (2026-12-24): expand exclusion rule for replacing dependent targeted resources (@tgummerer)
 - **PR #26317** (2026-12-23): Changelog for v3.283.0 (@pulumi-bot)
 - **PR #26313** (2026-12-23): Freeze v3.283.0 (@pulumi-bot)
 - **PR #26310** (2026-12-22): Fix relative local template paths in pulumi new (@iwahbe)
 - **PR #26309** (2026-12-22): Fix relative local template paths in pulumi policy new (@iwahbe)
 - **PR #26307** (2026-12-22): teach agents to use slog (@tgummerer)
-- **PR #26306** (closed): [sdkgen/python] Accept nested outputs in invokes while preserving plain argument types (@iwahbe)
 
 ---
 
@@ -1987,34 +1938,40 @@ Co-authored-by: github-actions <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Improve the error for object config values not nested under `value`
+## X. expand exclusion rule for replacing dependent targeted resources
 
 **RULE**:
-When implementing operations in `changelog/pending/cli-config-fix-20261217-143829.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/engine/lifecycletest/fuzzing/exclude.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c2e1ee69`: Improve the error for object config values not nested under `value`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3d0a412`: expand exclusion rule for replacing dependent targeted resources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/cli-config-fix-20261217-143829.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/engine/lifecycletest/fuzzing/exclude.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-component: cli/config
-kind: fix
-body: Improve the error for object config values in `Pulumi.yaml` that are not nested under `value`
-time: 2026-12-17T14:38:29.716371+01:00
+		provider, allDeps := res.AsResource().GetAllDependencies()
+		if ref, err := providers.ParseReference(provider); err == nil {
+			dependedOn[ref.URN()] = true
+		for _, dep := range allDeps {
+			dependedOn[dep.URN] = true
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		for _, dep := range res.Dependencies {
+			dependedOn[dep] = true
+		for _, deps := range res.PropertyDependencies {
+			for _, dep := range deps {
+				dependedOn[dep] = true
+			}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c2e1ee69` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3d0a412` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
