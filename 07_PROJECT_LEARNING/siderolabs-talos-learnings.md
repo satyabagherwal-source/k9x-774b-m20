@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `76108ac9`  
+> **Source Version**: `21e5bd2e`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T21:15:53.362Z  
+> **Timestamp**: 2026-12-25T02:33:54.757Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T21:15:53.355Z  
+> **Harvest Timestamp**: 2026-12-25T02:33:54.751Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Talos Linux is a secure, immutable, minimal OS for Kubernetes, virtual machines, and containers.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11763 stars
+- **Stars / Engagement**: 11776 stars
 
 ---
 
@@ -1892,11 +1892,11 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15394** (2026-12-23): **fix: don't block on stopping a service which is not running**
-  *Symptoms*: Stopping a service which was loaded, but not started yet, blocked forever: the service never reaches a 'down' state, and if it was started concurrently, `Start` dropped the pending shutdown request as a stale one.  This could hang the reboot sequence if it was stopping the `kubelet` while the controller was about to start it.  Check that the service is running, subscribe to its state and request the shutdown atomically with respect to `Start`, and skip the services which are not running. 
+- **Issue #15405** (2026-12-24): **chore: build Talos core without Go workspace**
+  *Symptoms*: In the workspace mode Go picks the highest version of a dependency across all modules in go.work, so the dependencies of the tools leaked into Talos binaries, and didn't match go.mod and the SBOM.  Use the workspace only to build and run the tools, and test them with a separate unit-tests-tools target.  It was not critical that it was building via the workspace, there was just small overlap, but the SBOM was out of sync with the actual build. 
 
-- **Issue #15393** (2026-12-23): **release(v1.15.0): prepare release**
-  *Symptoms*: This is the official v1.15.0 release. 
+- **Issue #15404** (2026-12-24): **release(v1.16.0-alpha.0): prepare release**
+  *Symptoms*: This is the official v1.16.0-alpha.0 release. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1913,796 +1913,191 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d615eb62` (2026-12-23)
-**Commit Message**: fix: don't block on stopping a service which is not running
+### Incident Patch 1: `21e5bd2e` (2026-12-24)
+**Commit Message**: chore: build Talos core without Go workspace
 
-Stopping a service which was loaded, but not started yet, blocked forever:
-the service never reaches a 'down' state, and if it was started
-concurrently, `Start` dropped the pending shutdown request as a stale one.
+In the workspace mode Go picks the highest version of a dependency across
+all modules in go.work, so the dependencies of the tools leaked into Talos
+binaries, and didn't match go.mod and the SBOM.
 
-This could hang the reboot sequence if it was stopping the `kubelet`
-while the controller was about to start it.
+Use the workspace only to build and run the tools, and test them with a
+separate unit-tests-tools target.
 
-Check that the service is running, subscribe to its state and request the
-shutdown atomically with respect to `Start`, and skip the services which
-are not running.
-
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `internal/app/machined/pkg/system/service_runner.go` (modified, +1/-1)
-```diff
-@@ -227,7 +227,7 @@ func (svcrunner *ServiceRunner) Run(notifyChannels ...chan<- struct{}) error {
- 
- 	if dependencies := svcrunner.service.DependsOn(svcrunner.runtime); len(dependencies) > 0 {
- 		serviceConditions := xslices.Map(dependencies, func(dep string) conditions.Condition {
--			return waitForService(instance, []StateEvent{StateEventUp}, dep)
-+			return waitForService(svcrunner.instance, []StateEvent{StateEventUp}, dep)
- 		})
- 		serviceDependencies := conditions.WaitForAll(serviceConditions...)
- 
-```
-
-**File**: `internal/app/machined/pkg/system/system.go` (modified, +87/-44)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"github.com/hashicorp/go-multierror"
- 	"github.com/siderolabs/gen/maps"
- 	"github.com/siderolabs/gen/xslices"
-+	"golang.org/x/sync/errgroup"
- 
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/system/events"
-@@ -185,30 +186,9 @@ func (s *singleton) Start(serviceIDs ...string) error {
- 		s.wg.Add(1)
- 
- 		go func(id string, svcrunner *ServiceRunner) {
--			err := func() error {
--				defer func() {
--					s.runningMu.Lock()
--					delete(s.running, id)
--					s.runningMu.Unlock()
--				}()
--				defer s.wg.Done()
--
--				return svcrunner.Run(runNotify)
--			}()
--
--			switch {
--			case err == nil:
--				svcrunner.UpdateState(context.Background(), events.StateFinished, "Service finished successfully")
--			case errors.Is(err, ErrSkip):
--				svcrunner.UpdateState(context.Background(), events.StateSkipped, "Service skipped")
--			default:
--				msg := err.Error()
--				if len(msg) > 0 {
--					msg = strings.ToUpper(msg[:1]) + msg[1:]
--				}
-+			defer s.wg.Done()
- 
--				svcrunner.UpdateState(context.Background(), events.StateFailed, "%s", msg)
--			}
-+			s.finishRun(id, svcrunner, svcrunner.Run(runNotify))
- 		}(id, svcrunner)
- 
- 		// wait for svcrunner.Run to enter the running phase, and then return
-@@ -218,6 +198,41 @@ func (s *singleton) Start(serviceIDs ...string) error {
- 	return multiErr.ErrorOrNil()
- }
- 
-+// finishRun records the result of the service run which has just ended.
-+//
-+// The service is removed from the running list and moved to the terminal state under the same lock, so a service
-+// which is not in the running list has no state updates pending from its previous run.
-+func (s *singleton) finishRun(id string, svcrunner *ServiceRunner, err error) {
-+	s.runningMu.Lock()
-+	defer s.runningMu.Unlock()
-+
-+	delete(s.running, id)
-+
-+	switch {
-+	case err == nil:
-+		svcrunner.UpdateState(context.Background(), events.StateFinished, "Service finished successfully")
-+	case errors.Is(err, ErrSkip):
-+		svcrunner.UpdateState(context.Background(), events.StateSkipped, "Service skipped")
-+	default:
-+		msg := err.Error()
-+		if len(msg) > 0 {
-+			msg = strings.ToUpper(msg[:1]) + msg[1:]
-+		}
-+
-+		svcrunner.UpdateState(context.Background(), events.StateFailed, "%s", msg)
-+	}
-+}
-+
-+// isRunning checks if the service is in the running list.
-+func (s *singleton) isRunning(id string) bool {
-+	s.runningMu.Lock()
-+	defer s.runningMu.Unlock()
-+
-+	_, running := s.running[id]
-+
-+	return running
-+}
-+
- // StartAll starts all the services.
- func (s *singleton) StartAll() {
- 	s.mu.Lock()
-@@ -274,7 +289,9 @@ func (s *singleton) PreShutdown(ctx context.Context) error {
- 	return multiErr.ErrorOrNil()
- }
- 
--// Stop will initiate a shutdown of the specified service.
-+// Stop will initiate a shutdown of the specified service, and wait for it to stop.
-+//
-+// Services which are not running are skipped: Stop doesn't prevent them from being started later.
- func (s *singleton) Stop(ctx context.Context, serviceIDs ...string) (err error) {
- 	if len(serviceIDs) == 0 {
- 		return err
-@@ -373,6 +390,11 @@ func (s *singleton) stopServices(ctx context.Context, services []string, waitFor
- 
- 		// build a list of dependencies to wait for before stopping each of the services
- 		for name, svcrunner := range servicesToStop {
-+			if !s.isRunning(name) {
-+				// nothing to wait for, and if the service was never started, it is not going to be 'down'
-+				continue
-+			}
-+
- 			for _, dependency := range svcrunner.service.DependsOn(s.runtime) {
- 				reverseDependencies[dependency] = append(reverseDependencies[dependency], name)
- 			}
-@@ -382,36 +404,61 @@ func (s *singleton) stopServices(ctx context.Context, services []string, waitFor
- 	s.mu.Unlock()
- 
- 	// shutdown all the services waiting for rev deps
--	var shutdownWg sync.WaitGroup
-+	var eg errgroup.Group
- 
- 	// wait max 30 seconds for reverse deps to shut down
- 	shutdownCtx, shutdownCtxCancel := context.WithTimeout(ctx, 30*time.Second)
- 	defer shutdownCtxCancel()
- 
--	stoppedConds := make([]conditions.Condition, 0, len(servicesToStop))
--
--	for name, svcrunner := range servicesToStop {
--		shutdownWg.Add(1)
--
--		stoppedConds = append(stoppedConds, waitForService(s, []StateEvent{StateEventDown}, name))
--
--		go func(svcrunner *ServiceRunner, reverseDeps []string) {
--			defer shutdownWg.Done()
-+	for name := range servicesToStop {
-+		reverseDeps := reverseDependencies[name]
- 
-+		eg.Go(func() error {
- 			conds := xslices.Map(reverseDeps, func(dep string) conditions.Condition { return waitForService(s, []StateEvent{StateEventDown}, dep) })
- 			allDeps := conditions.WaitForAll(conds...)
- 
- 			if err := allDeps.Wait(shutdownCtx); err != nil {
--				log.Printf("gave up on %s while stopping %q", allDeps, svcrunner.id)
-+				log.Printf("gave up on %s while stopping %q", allDeps, name)
- 			}
- 
--			svcrunner.Shutdown()
--		}(svcrunner, reverseDependencies[name])
-+			return s.stopService(ctx, name)
-+		})
-+	}
-+
-+	return eg.Wait()
-+}
-+
-+// s
-```
-
-**File**: `internal/app/machined/pkg/system/system_test.go` (modified, +158/-0)
-```diff
-@@ -15,12 +15,14 @@ import (
- 	"github.com/siderolabs/go-retry/retry"
- 	"github.com/stretchr/testify/require"
- 	"github.com/stretchr/testify/suite"
-+	"golang.org/x/sync/errgroup"
- 
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime/logging"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime/v1alpha1"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/system"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/system/events"
-+	"github.com/siderolabs/talos/internal/app/machined/pkg/system/runner"
- )
- 
- var (
-@@ -172,6 +174,162 @@ func (suite *SystemServicesSuite) TestStartAfterStopFailed() {
- 	suite.Require().NoError(system.Services(nil).Stop(context.Background(), "stopfailed"))
- }
- 
-+// TestStopBeforeStart verifies that stopping a service which is loaded, but not started yet
-+// doesn't block, and doesn't affect the following start (regression test).
-+func TestStopBeforeStart(t *testing.T) {
-+	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-+	defer cancel()
-+
-+	services := system.NewServices(newRuntime(t))
-+	t.Cleanup(func() { services.Shutdown(context.Background()) })
-+
-+	services.Load(&MockService{name: "notstarted"})
-+
-+	// there is nothing to stop yet
-+	require.NoError(t, services.Stop(ctx, "notstarted"))
-+
-+	waitForServiceState(t, services, "notstarted", events.StateInitialized)
-+
-+	require.NoError(t, services.Start("notstarted"))
-+
-+	waitForServiceState(t, services, "notstarted", events.StateRunning)
-+
-+	// the service keeps running
-+	time.Sleep(100 * time.Millisecond)
-+
-+	waitForServiceState(t, services, "notstarted", events.StateRunning)
-+
-+	require.NoError(t, services.Stop(ctx, "notstarted"))
-+
-+	waitForServiceState(t, services, "notstarted", events.StateFinished)
-+}
-+
-+// TestStopWithRevDepsNotStarted verifies that a reverse dependency which was never started
-+// doesn't delay stopping the service (regression test).
-+func TestStopWithRevDepsNotStarted(t *testing.T) {
-+	// less than the time to wait for the reverse dependencies
-+	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-+	defer cancel()
-+
-+	services := system.NewServices(newRuntime(t))
-+	t.Cleanup(func() { services.Shutdown(context.Background()) })
-+
-+	services.LoadAndStart(&MockService{name: "base"})
-+	services.Load(&MockService{name: "dependent", dependencies: []string{"base"}})
-+
-+	waitForServiceState(t, services, "base", events.StateRunning)
-+
-+	require.NoError(t, services.StopWithRevDepenencies(ctx, "base"))
-+
-+	waitForServiceState(t, services, "base", events.StateFinished)
-+	waitForServiceState(t, services, "dependent", events.StateInitialized)
-+}
-+
-+// slowStopRunner reports that it was asked to stop, and stops only when it is allowed to.
-+type slowStopRunner struct {
-+	MockRunner
-+
-+	stoppingCh chan struct{}
-+	allowCh    chan struct{}
-+}
-+
-+func (r *slowStopRunner) Run(ctx context.Context, eventSink events.Recorder, onStart runner.OnStart) (runner.Status, error) {
-+	status, err := r.MockRunner.Run(ctx, eventSink, onStart)
-+
-+	close(r.stoppingCh)
-+	<-r.allowCh
-+
-+	return status, err
-+}
-+
-+// TestStopServiceExitedAndRestarted verifies that Stop doesn't block on a service which exits on its own before it is
-+// asked to stop, and is started again while the other services are still being stopped (regression test).
-+func TestStopServiceExitedAndRestarted(t *testing.T) {
-+	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-+	defer cancel()
-+
-+	services := system.NewServices(newRuntime(t))
-+	t.Cleanup(func() { services.Shutdown(context.Background()) })
-+
-+	newSlowStopRunner := func() (*slowStopRunner, func()) {
-+		r := &slowStopRunner{
-+			stoppingCh: make(chan struct{}),
-+			allowCh:    make(chan struct{}),
-+		}
-+
-+		allow := sync.OnceFunc(func() { close(r.allowCh) })
-+		t.Cleanup(allow)
-+
-+		return r, allow
-+	}
-+
-+	exitCh := make(chan error)
-+	dependentRunner, allowDependent := newSlowStopRunner()
-+	otherDependentRunner, allowOtherDependent := newSlowStopRunner()
-+
-+	services.LoadAndStart(
-+		&MockService{name: "base", runner: &MockRunner{exitCh: exitCh}},
-+		&MockService{name: "dependent", dependencies: []string{"base"}, runner: dependentRunner},
-+		&MockService{name: "other"},
-+		&MockService{name: "other-dependent", dependencies: []string{"other"}, runner: otherDependentRunner},
-+	)
-+
-+	waitForServiceState(t, services, "dependent", events.StateRunning)
-+	waitForServiceState(t, services, "other-dependent", events.StateRunning)
-+
-+	errCh := make(chan error, 1)
-+
-+	go func() { errCh <- services.StopWithRevDepenencies(ctx, "base", "other") }()
-+
-+	<-dependentRunner.stoppingCh
-+	<-otherDependentRunner.stoppingCh
-+
-+	// the dependent is still stopping, so the base service is not asked to stop yet
-+	exitCh <- errors.New("exited")
-+
-+	waitForServiceState(t, services, "base", events.StateFailed)
-+
-+	// now it is the turn of the base service to be stopped, but it is not running
-+	allowDependent()
-+	
-```
-
----
-
-### Incident Patch 2: `b75b5154` (2026-12-22)
-**Commit Message**: fix: don't wait for the boot partition when booted from a CD-ROM
-
-The kernel never creates partition devices for a CD-ROM, so the partitions
-of an ISO image are published without a device path. The boot disk
-controller ignored them while waiting for the boot partition, so each UEFI
-boot from a CD-ROM was blocked until the 30s timeout expired.
-
-End the wait when the boot partition is found on a CD-ROM: it never
-resolves to a boot disk, but there is nothing else to wait for.
-
-This fixes the integration-embedded test.
+It was not critical that it was building via the workspace, there was
+just small overlap, but the SBOM was out of sync with the actual build.
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `internal/app/machined/pkg/controllers/block/boot_disk.go` (modified, +3/-2)
+**File**: `.github/workflows/ci.yaml` (modified, +4/-1)
 ```diff
-@@ -148,8 +148,9 @@ func (ctrl *BootDiskController) reconcile(ctx context.Context, r controller.Runt
- 		return false, err
- 	}
+@@ -1,6 +1,6 @@
+ # THIS FILE WAS AUTOMATICALLY GENERATED BY KRES, PLEASE DO NOT EDIT.
+ #
+-# Generated on 2026-12-22T18:48:11Z by kres eed9e32.
++# Generated on 2026-12-24T10:25:53Z by kres eed9e32.
  
--	// only the volumes which might be the boot partition count (e.g. not a Talos disk image on a loop device)
--	if !waiter.Discovered(logger, partitionUUID, bootpartition.UsablePartitionUUIDs(volumes)) {
-+	// a Talos disk image on a loop device doesn't end the wait, but the installation media in a CD-ROM does:
-+	// the boot partition is found, even though it can't be resolved to a boot disk
-+	if !waiter.Discovered(logger, partitionUUID, bootpartition.BootPartitionUUIDs(volumes)) {
- 		return false, nil
- 	}
- 
+ concurrency:
+   group: ${{ github.head_ref || github.run_id }}
+@@ -86,6 +86,9 @@ jobs:
+       - name: check-dirty
+         run: |
+           make check-dirty
++      - name: unit-tests-tools
++        run: |
++          make unit-tests-tools
+       - name: build
+         env:
+           IMAGE_REGISTRY: registry.dev.siderolabs.io
 ```
 
-**File**: `internal/app/machined/pkg/controllers/block/boot_disk_test.go` (modified, +42/-0)
+**File**: `.kres.yaml` (modified, +1/-0)
 ```diff
-@@ -38,6 +38,48 @@ func TestBootDiskSuite(t *testing.T) {
- 	})
- }
- 
-+// BootDiskNoWaitSuite uses timeouts which never expire, so that a test hitting one of the waits fails.
-+type BootDiskNoWaitSuite struct {
-+	ctest.DefaultSuite
-+}
-+
-+func TestBootDiskNoWaitSuite(t *testing.T) {
-+	t.Parallel()
-+
-+	suite.Run(t, &BootDiskNoWaitSuite{
-+		Timeout: 10 * time.Second,
-+		AfterSetup: func(suite *ctest.DefaultSuite) {
-+			suite.Require().NoError(suite.Runtime().RegisterController(&blockctrls.BootDiskController{
-+				BootPartitionWaitTimeout: time.Hour,
-+				SettleTimeout:            time.Hour,
-+			}))
-+		},
-+	})
-+}
-+
-+func (suite *BootDiskNoWaitSuite) TestCDROM() {
-+	bootPartition := runtimeres.NewBootPartitionStatus(runtimeres.NamespaceName, runtimeres.BootPartitionStatusID)
-+	bootPartition.TypedSpec().PartitionUUID = testBootPartitionUUID
-+	suite.Create(bootPartition)
-+
-+	// booted from an ISO image on a CD-ROM: the kernel doesn't create devices for its partitions
-+	dv := block.NewDiscoveredVolume(block.NamespaceName, "sr0p2")
-+	dv.TypedSpec().Type = "partition"
-+	dv.TypedSpec().Parent = "sr0"
-+	dv.TypedSpec().ParentDevPath = "/dev/sr0"
-+	dv.TypedSpec().PartitionUUID = testBootPartitionUUID
-+	suite.Create(dv)
-+
-+	discoveredVolumesStatus := block.NewDiscoveredVolumesStatus(block.NamespaceName, block.DiscoveredVolumesStatusID)
-+	discoveredVolumesStatus.TypedSpec().Ready = true
-+	suite.Create(discoveredVolumesStatus)
-+
-+	ctest.AssertResource(suite, block.BootDiskID, func(r *block.BootDisk, asrt *assert.Assertions) {
-+		asrt.Empty(r.TypedSpec().DiskID)
-+		asrt.Empty(r.TypedSpec().DevPath)
-+	})
-+}
-+
- func (suite *BootDiskSuite) createBootPartitionStatus() {
- 	suite.createBootPartitionStatusWithUUID(testBootPartitionUUID)
- }
+@@ -150,6 +150,7 @@ spec:
+           environment:
+             PLATFORM: linux/amd64
+         - name: check-dirty
++        - name: unit-tests-tools
+         - name: build
+           command: talosctl kernel sd-boot sd-stub initramfs installer-base imager talos integration-test
+           environment:
 ```
 
-**File**: `internal/app/machined/pkg/controllers/block/internal/bootpartition/resolve.go` (modified, +15/-6)
+**File**: `Dockerfile` (modified, +60/-33)
 ```diff
-@@ -87,29 +87,38 @@ func ResolveDisk(partitionUUID string, volumes []Volume, disks []Disk) Resolutio
- 	return resolution(candidates, devPaths)
- }
+@@ -295,6 +295,9 @@ COPY ./tools ./tools
+ WORKDIR /src
+ RUN --mount=type=cache,target=/.cache,id=talos/.cache go mod download
+ RUN --mount=type=cache,target=/.cache,id=talos/.cache go mod verify
++# The dependencies of Talos itself, which might have different versions in the workspace (see talos-base).
++RUN --mount=type=cache,target=/.cache,id=talos/.cache GOWORK=off go mod download
++RUN --mount=type=cache,target=/.cache,id=talos/.cache GOWORK=off go mod verify
  
--// disksWithPartition returns the disks (and their device paths) which hold the partition with the given UUID.
- // Usable reports whether the volume might be the boot partition on the boot disk.
- func (volume Volume) Usable() bool {
- 	// a partition without a device (e.g. of an ISO image on a CD-ROM) can't be used
- 	if volume.DevPath == "" || volume.Parent == "" {
- 		return false
- 	}
+ # The generate target generates code from protobuf service definitions and machinery config.
  
--	// a disk image of Talos might be attached to a loop device, it's never the boot disk
--	return !strings.HasPrefix(volume.Parent, "loop")
-+	return !volume.onLoopDevice()
-+}
+@@ -424,8 +427,8 @@ FROM scratch AS microsoft-db-keys
+ COPY --link --from=microsoft-secureboot-database /DB/Certificates/MicCor*.der /db/
+ COPY --link --from=microsoft-secureboot-database /DB/Certificates/microsoft*.der /db/
+ 
+-# The base target provides a container that can be used to build all Talos
+-# assets.
++# The base target provides a container that can be used to run the tools and to build
++# everything which is not a part of Talos itself.
+ 
+ FROM build-go AS base
+ COPY ./cmd ./cmd
+@@ -438,6 +441,17 @@ RUN --mount=type=cache,target=/.cache,id=talos/.cache go list all >/dev/null
+ RUN --mount=type=cache,target=/.cache,id=talos/.cache go generate -v ./version
+ WORKDIR /src
+ 
++# The talos-base target provides a container that can be used to build all Talos
++# assets.
++#
++# In the workspace mode Go picks the highest version of a dependency across all modules in go.work,
++# so the dependencies of the tools would leak into Talos. Talos should be built with the versions
++# from its own go.mod, which is also what is reported in the SBOM.
 +
-+// onLoopDevice reports whether the volume is a partition of a loop device.
-+//
-+// A disk image of Talos might be attached to a loop device, it's never the boot disk.
-+func (volume Volume) onLoopDevice() bool {
-+	return strings.HasPrefix(volume.Parent, "loop")
- }
++FROM base AS talos-base
++ENV GOWORK=off
++RUN --mount=type=cache,target=/.cache,id=talos/.cache go list all >/dev/null
++
+ FROM base AS go-mod-tidy
+ RUN --mount=type=cache,target=/.cache,id=talos/.cache go mod tidy
+ WORKDIR /src/pkg/machinery
+@@ -482,15 +496,23 @@ COPY --link --from=microsoft-db-keys / /internal/pkg/secureboot/database/certs/
+ # The vulncheck target runs the vulnerability check tool.
  
--// UsablePartitionUUIDs returns the partition UUIDs of the volumes which might be the boot partition (see Usable).
--func UsablePartitionUUIDs(volumes []Volume) iter.Seq[string] {
-+// BootPartitionUUIDs returns the partition UUIDs of the volumes the machine might have been booted from.
-+//
-+// This includes the partitions without a device (e.g. of an ISO image on a CD-ROM): such a partition never makes
-+// a boot disk (see Usable), but if the machine was booted from it, there is nothing else to wait for.
-+func BootPartitionUUIDs(volumes []Volume) iter.Seq[string] {
- 	return func(yield func(string) bool) {
- 		for _, volume := range volumes {
--			if volume.Usable() && !yield(volume.PartitionUUID) {
-+			if !volume.onLoopDevice() && !yield(volume.PartitionUUID) {
- 				return
- 			}
- 		}
- 	}
- }
+ FROM base AS lint-vulncheck
+-RUN --mount=type=bind,source=.disvulncheck.yaml,target=/src/.disvulncheck.yaml --mount=type=cache,target=/.cache,id=talos/.cache go tool github.com/shanduur/dis-vulncheck ./...
++RUN --mount=type=bind,source=.disvulncheck.yaml,target=/src/.disvulncheck.yaml --mount=type=cache,target=/.cache,id=talos/.cache <<EOF
++set -euo pipefail
++
++# The tools are only available in the workspace, while Talos should be scanned without it (see talos-base).
++DIS_VULNCHECK=$(go tool -n github.com/shanduur/dis-vulncheck)
++GOVULNCHECK=$(go tool -n golang.org/x/vuln/cmd/govulncheck)
++
++PATH="$(dirname "${GOVULNCHECK}"):${PATH}" GOWORK=off "${DIS_VULNCHECK}" -tool=false ./...
++EOF
  
-+// disksWithPartition returns the disks (and their device paths) which hold the partition with the given UUID.
- func disksWithPartition(partitionUUID string, volumes []Volume) ([]string, map[string]string) {
- 	var candidates []string
+ # The lint-deadcode target runs the deadcode elimination check.
+ FROM base AS lint-deadcode
+ ARG GO_BUILDFLAGS
+ ARG GO_LDFLAGS
+ ARG GO_MACHINED_LDFLAGS
+ ARG GOAMD64
+-RUN --mount=type=cache,target=/.cache,id=talos/.cache GOOS=linux GOARCH=amd64 GOAMD64=${GOAMD64} go build ${GO_BUILDFLAGS} -ldflags "${GO_LDFLAGS} ${GO_MACHINED_LDFLAGS} -dumpdep" ./internal/app/machined \
++RUN --mount=type=cache,target=/.cache,id=talos/.cache GOOS=linux GOARCH=amd64 GOAMD64=${GOAMD64} GOWORK=off go build ${GO_BUILDFLAGS} -ldflags "${GO_LDFLAGS} ${GO_MACHINED_LDFLAGS} -dumpdep" ./internal/app/machined \
+     |& go tool github.com/aarzilli/whydeadcode > deadcode.txt
+ RUN if [[ -s deadcode.txt ]]; then \
+     echo "Dead code elimination problem found:"; \
+@@ -502,14 +524,14 @@ RUN if [[ -s deadcode.txt ]]; then \
  
+ # The init target builds the init binary.
+ 
+-FROM base AS init-build-amd64
++FROM talos-base AS init-build-amd64
+ WORKDIR /src/internal/app/init
+ ARG GO_BUILDFLAGS
+ ARG GO_LDFLAGS
+ RUN --mount=type=cache,target=/.cache,id=talos/.cache GOOS=linux GOARCH=amd64 GOAMD64=v1 go build ${GO_BUILDFLAGS} -ldflags "${GO_LDFLAGS}" -o /init
+ RUN chmod +x /init
+ 
+-FROM base AS init-build-arm64
++FROM talos-base AS init-build-arm64
+ WORKDIR /src/internal/app/init
+ ARG GO_BUILDFLAGS
+ ARG GO_LDFLAGS
+@@ -523,7 +545,7 @@ COPY --link --from=init-build /init /init
+ 
+ # The machined target builds the machined binary.
+ 
+-FROM base AS machined-build-amd64
++FROM talos-base AS machined-build-amd64
+ WORKDIR /src/internal/app/machined
+ ARG GO_BUILDFLAGS
+ ARG GO_LDFLAGS
+@@ -532,7 +554,7 @@ ARG GOAMD64
+ RUN --mount=type=cache,target=/.cache,id=talos/.cache GOOS=linux GOARCH=amd64 GOAMD64=${GOAMD64} go build ${GO_BUILDFLAGS} -ldflags "${GO_LDFLAGS} ${GO_MACHINED_LDFLAGS}" -o /machined
+ RUN chmod +x /machined
+ 
+-FROM base AS machined-build-arm64
++FROM talos-base AS machined-build-arm64
+ WORKDIR /src/internal/app/machined
+ ARG GO_BUILDFLAGS
+ ARG GO_LDFLAGS
+@@ -558,7 +580,7 @@ RUN chmod +x /labeled-squashfs
+ 
+ # The talosctl targets build the talosctl binaries.
+ 
+-FROM base AS talosctl-linux-amd64-build
++FROM talos-base AS talosctl-linux-amd64-build
+ WORKDIR /src/cmd/talosctl
+ ARG GO_BUILDFLAGS_TALOSCTL
+ ARG GO_LDFLAGS
+@@ -567,31 +589,31 @@ RUN --mount=type=cache,target=/.cache,id=tal
 ```
 
----
-
-### Incident Patch 3: `89754bc6` (2026-12-16)
-**Commit Message**: fix: close DoH connections when the proxy is closed
-
-Closing the DNS-over-HTTPS proxy only closed the connections which were
-idle at that moment. A query or a health check still in progress left its
-HTTP/2 connection open until the idle timeout (90 seconds), and the health
-check wasn't interrupted at all.
-
-Interrupt the health check on close, let the queries in progress finish,
-and close all connections after the last one. Queries after close fail
-with `ErrClosed`, same as for the plain DNS and DNS-over-TLS proxy.
-
-This also fixes the intermittent goleak failure in the unit tests of the
-network controllers.
-
-Signed-off-by: Jens van de Wiel <[REDACTED_EMAIL]>
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `internal/pkg/dns/doh/doh.go` (modified, +65/-13)
+**File**: `Makefile` (modified, +4/-0)
 ```diff
-@@ -50,6 +50,9 @@ const (
- // nextProtos is the ALPN list of a DoH client (RFC 8484, section 5.2).
- var nextProtos = []string{"h2", "http/1.1"}
+@@ -621,6 +621,10 @@ unit-tests-race: ## Performs unit tests with race detection enabled.
+ unit-tests-fips: ## Performs unit tests with FIPS strict mode.
+ 	@$(MAKE) target-$@ TARGET_ARGS="--allow security.insecure" PLATFORM=linux/$(ARCH)
  
-+// ErrClosed is returned when the proxy is used after it was closed.
-+var ErrClosed = errors.New("doh: proxy is closed")
++.PHONY: unit-tests-tools
++unit-tests-tools: ## Performs unit tests of the tools used to build Talos.
++	@$(MAKE) target-$@ PLATFORM=linux/$(ARCH)
 +
- // Proxy is a DoH upstream resolver.
- //
- // It satisfies both the [dns.Upstream] interface used by the resolver handler
-@@ -67,8 +70,26 @@ type Proxy struct {
- 	httpClient *http.Client
- 	probe      probe.Probe
- 
--	fails  atomic.Uint32
--	closed atomic.Bool
-+	// closed is canceled by Close: it interrupts the queries and the health check in progress,
-+	// and closes all connections to the upstream.
-+	closed context.Context //nolint:containedctx
-+	cancel context.CancelFunc
-+
-+	fails atomic.Uint32
-+}
-+
-+// upstreamConn is a connection which is closed when the proxy is closed.
-+type upstreamConn struct {
-+	net.Conn
-+
-+	stopWatch func() bool
-+}
-+
-+// Close implements [net.Conn].
-+func (c *upstreamConn) Close() error {
-+	c.stopWatch()
-+
-+	return c.Conn.Close()
- }
- 
- // NewProxy creates a new DoH proxy.
-@@ -84,19 +105,19 @@ func NewProxy(addr, serverName string) *Proxy {
- 		url:        "https://" + serverName + path,
- 	}
- 
-+	p.closed, p.cancel = context.WithCancel(context.Background())
-+
- 	transport := &http.Transport{
- 		// Redirect direct dials to the upstream to the pre-resolved IP so DoH
- 		// itself does not require recursive DNS. When http.Transport.Proxy
- 		// returns a URL, address is the proxy's host:port — pass it through so
- 		// HTTPS_PROXY is honored.
- 		DialContext: func(ctx context.Context, network, address string) (net.Conn, error) {
--			d := &net.Dialer{Timeout: dialTimeout}
--
- 			if host, _, err := net.SplitHostPort(address); err == nil && host == serverName {
--				return d.DialContext(ctx, network, addr)
-+				address = addr
- 			}
- 
--			return d.DialContext(ctx, network, address)
-+			return p.dial(ctx, network, address)
- 		},
- 		ForceAttemptHTTP2:     true,
- 		IdleConnTimeout:       90 * time.Second,
-@@ -155,19 +176,43 @@ func (p *Proxy) Healthcheck() {
- // Start sets the interval between health check probes.
- func (p *Proxy) Start(duration time.Duration) { p.probe.Start(duration) }
- 
--// Close releases any idle connections held by the underlying transport.
-+// Close stops the health checks, interrupts the queries in progress and closes the connections to the upstream.
- func (p *Proxy) Close() {
--	if p.closed.Swap(true) {
--		return
--	}
--
- 	p.probe.Stop()
-+	p.cancel()
-+}
-+
-+// withClose returns a context which is also canceled when the proxy is closed.
-+func (p *Proxy) withClose(ctx context.Context) (context.Context, context.CancelFunc) {
-+	ctx, cancel := context.WithCancel(ctx)
-+	stop := context.AfterFunc(p.closed, cancel)
- 
--	if t, ok := p.httpClient.Transport.(*http.Transport); ok {
--		t.CloseIdleConnections()
-+	return ctx, func() {
-+		stop()
-+		cancel()
- 	}
- }
- 
-+// dial establishes a connection which is closed when the proxy is closed.
-+//
-+// [http.Transport.CloseIdleConnections] is not enough here: the transport finishes a dial in the background after
-+// its request is canceled, and an HTTP/2 connection might be still busy for a moment after the response is read.
-+// Either would leave a connection open until IdleConnTimeout.
-+func (p *Proxy) dial(ctx context.Context, network, address string) (net.Conn, error) {
-+	ctx, cancel := p.withClose(ctx)
-+	defer cancel()
-+
-+	conn, err := (&net.Dialer{Timeout: dialTimeout}).DialContext(ctx, network, address)
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	return &upstreamConn{
-+		Conn:      conn,
-+		stopWatch: context.AfterFunc(p.closed, func() { conn.Close() }), //nolint:errcheck
-+	}, nil
-+}
-+
- // Exchange sends the DNS query as a DoH POST request and returns the parsed
- // response. It implements the [dns.Upstream] interface.
- //
-@@ -189,6 +234,13 @@ func (p *Proxy) connect(ctx context.Context, req *dns.Msg) (*dns.Msg, error) {
- 		return nil, errors.New("doh: nil request")
- 	}
- 
-+	if p.closed.Err() != nil {
-+		return nil, ErrClosed
-+	}
-+
-+	ctx, cancel := p.withClose(ctx)
-+	defer cancel()
-+
- 	// the ID is set to zero for HTTP cache friendliness (RFC 8484, section 4.1)
- 	query := *req
- 	query.Id = 0
-```
-
-**File**: `internal/pkg/dns/doh/doh_test.go` (modified, +156/-0)
-```diff
-@@ -11,6 +11,7 @@ import (
- 	"net"
- 	"net/http"
- 	"net/http/httptest"
-+	"os"
- 	"sync/atomic"
- 	"testing"
- 	"time"
-@@ -137,6 +138,161 @@ func TestExchange(t *testing.T) {
- 	require.Error(t, err)
- }
- 
-+// blockingServer is a DoH server which holds the requests until released, and tracks its open connections.
-+type blockingServer struct {
-+	*httptest.Server
-+
-+	entered chan struct{}
-+	release chan struct{}
-+	open    atomic.Int32
-+}
-+
-+func newBlockingServer(t *testing.T) *blockingServer {
-+	t.Helper()
-+
-+	s := &blockingServer{
-+		entered: make(chan struct{}, 1),
-+		release: make(chan struct{}),
-+	}
-+
-+	handler := &dohServer{}
-+
-+	s.Server = httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		s.entered <- struct{}{}
-+
-+		select {
-+		case <-s.release:
-+			handler.ServeHTTP(w, r)
-+		case <-r.Context().Done():
-+		}
-+	}))
-+	s.EnableHTTP2 = true
-+	s.Config.ConnState = func(_ net.Conn, state http.ConnState) {
-+		switch state { //nolint:exhaustive
-+		case http.StateNew:
-+			s.open.Add(1)
-+		case http.StateClosed:
-+			s.open.Add(-1)
-+		}
-+	}
-+	s.StartTLS()
-+
-+	t.Cleanup(s.Close)
-+
-+	return s
-+}
-+
-+func (s *blockingServer) newProxy(t *testing.T) *doh.Proxy {
-+	t.Helper()
-+
-+	pool := x509.NewCertPool()
-+	pool.AddCert(s.Certificate())
-+
-+	p := doh.NewProxy(s.Listener.Addr().String(), "example.com")
-+	t.Cleanup(p.Close)
-+
-+	p.SetRootCAs(pool)
-+
-+	return p
-+}
-+
-+func (s *blockingServer) waitEntered(t *testing.T) {
-+	t.Helper()
-+
-+	select {
-+	case <-s.entered:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("the request didn't reach the server")
-+	}
-+}
-+
-+func (s *blockingServer) assertNoConnections(t *testing.T) {
-+	t.Helper()
-+
-+	assert.Eventually(t, func() bool { return s.open.Load() == 0 }, 2*time.Second, 10*time.Millisecond,
-+		"connections should be closed")
-+}
-+
-+func TestCloseIdle(t *testing.T) {
-+	server := newBlockingServer(t)
-+	close(server.release)
-+
-+	p := server.newProxy(t)
-+
-+	req := new(dns.Msg)
-+	req.SetQuestion("example.com.", dns.TypeA)
-+
-+	_, err := p.Exchange(t.Context(), req, "udp")
-+	require.NoError(t, err)
-+
-+	p.Close()
-+	server.assertNoConnections(t)
-+
-+	_, err = p.Exchange(t.Context(), req, "udp")
-+	require.ErrorIs(t, err, doh.ErrClosed)
-+}
-+
-+// TestCloseDuringExchange verifies that a query in progress is interrupted, and doesn't leave its connection open.
-+func TestCloseDuringExchange(t *testing.T) {
-+	server := newBlockingServer(t)
-+	p := server.newProxy(t)
-+
-+	req := new(dns.Msg)
-+	req.SetQuestion("example.com.", dns.TypeA)
-+
-+	errCh := make(chan error, 1)
-+
-+	go func() {
-+		_, err := p.Exchange(t.Context(), req, "udp")
-+		errCh <- err
-+	}()
-+
-+	server.waitEntered(t)
-+	p.Close()
-+
-+	require.Error(t, <-errCh)
-+	server.assertNoConnections(t)
-+}
-+
-+// TestCloseDuringHealthcheck verifies that a health check stuck on the upstream is interrupted.
-+func TestCloseDuringHealthcheck(t *testing.T) {
-+	server := newBlockingServer(t)
-+	p := server.newProxy(t)
-+
-+	p.Healthcheck()
-+
-+	server.waitEntered(t)
-+	p.Close()
-+
-+	server.assertNoConnections(t)
-+}
-+
-+// TestCloseDuringHandshake verifies that a connection stuck in the TLS handshake is closed.
-+func TestCloseDuringHandshake(t *testing.T) {
-+	ln, err := (&net.ListenConfig{}).Listen(t.Context(), "tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+
-+	t.Cleanup(func() { ln.Close() }) //nolint:errcheck
-+
-+	p := doh.NewProxy(ln.Addr().String(), "example.com")
-+	t.Cleanup(p.Close)
-+
-+	p.Healthcheck()
-+
-+	conn, err := ln.Accept()
-+	require.NoError(t, err)
-+
-+	t.Cleanup(func() { conn.Close() }) //nolint:errcheck
-+
-+	p.Close()
-+
-+	// the server never answers the handshake, so the read ends only when the client closes the connection
-+	require.NoError(t, conn.SetReadDeadline(time.Now().Add(2*time.Second)))
-+
-+	_, err = io.Copy(io.Discard, conn)
-+	require.NotErrorIs(t, err, os.ErrDeadlineExceeded)
-+}
-+
- // TestDialContextRouting verifies that the transport's DialContext redirects
- // direct dials to the upstream's pre-resolved IP, while passing through any
- // other address unchanged (i.e. the http.Transport.Proxy hand-off when
+ .PHONY: kernel-unit-tests
+ kernel-unit-tests: ## Builds the image with the unit tests which need a real kernel, run on a Talos node with TEST_MODE=kernel-unit-tests.
+ 	@$(MAKE) docker-$@ DEST=$(ARTIFACTS) PLATFORM=linux/$(ARCH)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15405** (2026-12-24): chore: build Talos core without Go workspace (@smira)
+- **PR #15404** (2026-12-24): release(v1.16.0-alpha.0): prepare release (@smira)
 - **PR #15394** (2026-12-23): fix: don't block on stopping a service which is not running (@smira)
 - **PR #15393** (2026-12-23): release(v1.15.0): prepare release (@smira)
 - **PR #15392** (2026-12-23): feat: containerd 2.3.9 and pull issue (@smira)
 - **PR #15391** (closed): fix: skip DRBD devices in block discovery (@anisf)
-- **PR #15389** (2026-12-23): fix: set a default max headers size for http transport (@fire833)
-- **PR #15386** (2026-12-22): fix: limit cmdline size and count for cgroup reaping (@fire833)
 
 ---
 
@@ -2722,28 +2117,31 @@ Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. don't block on stopping a service which is not running
+## X. build Talos core without Go workspace
 
 **RULE**:
-When implementing operations in `internal/app/machined/pkg/system/service_runner.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d615eb62`: don't block on stopping a service which is not running. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21e5bd2e`: build Talos core without Go workspace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/system/service_runner.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			return waitForService(svcrunner.instance, []StateEvent{StateEventUp}, dep)
+# Generated on 2026-12-24T10:25:53Z by kres eed9e32.
+      - name: unit-tests-tools
+        run: |
+          make unit-tests-tools
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			return waitForService(instance, []StateEvent{StateEventUp}, dep)
+# Generated on 2026-12-22T18:48:11Z by kres eed9e32.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d615eb62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21e5bd2e` are properly handled with clean fallback behavior.

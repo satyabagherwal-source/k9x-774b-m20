@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T02:20:46.956Z",
+  "last_updated": "2026-12-25T02:34:05.282Z",
   "total_records": 4755,
   "domains": {
     "A": {
@@ -15460,8 +15460,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "73373afd024b94cf5e4703da4fef54ddcd3de5a5d9f8979c6730cc6a8d13accc",
-      "created_at": "2026-12-23T21:15:56.557Z"
+      "content_hash": "51054678c56f33b0fa8d25366f6f22ad0495d29036608dce455886a16a011239",
+      "created_at": "2026-12-25T02:33:57.667Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -21396,8 +21396,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-research-knowledge-intelligence-openbmb-minicpm-v-4-.md",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "content_hash": "d10f8d03a92ae579d036c39a99ce2360f27cf44582af4630ab0830e1e60cb944",
-      "created_at": "2026-12-20T03:43:18.647Z"
+      "content_hash": "dbee3fac9c620f60a7338aa3f0b2ffee52c929f5aac2843820a6e4f73ba8127d",
+      "created_at": "2026-12-25T02:33:46.737Z"
     },
     "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants",
@@ -21474,8 +21474,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-learnings-research-knowledge-intelligence-hf-openbmb.md",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
-      "content_hash": "da72b59031fbee6e384180d4cc56a9f22710ecd140b1dd838be84cd2b5764adc",
-      "created_at": "2026-12-20T03:43:31.296Z"
+      "content_hash": "d84887f49f42c3420f99472a77410ca9649ca0cb060579ff7e71f69fc6a64464",
+      "created_at": "2026-12-25T02:34:03.480Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -36053,8 +36053,8 @@
       "title": "Technical Construction Intelligence: SimonSchubert/LinuxCommandLibrary Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-technical-construction-intelligence-simonschub.md",
       "repository": "SimonSchubert/LinuxCommandLibrary",
-      "content_hash": "feb151800d6aa66426bb47634edf7ff8fcb68c984399288b6a35ce3c797cf993",
-      "created_at": "2026-12-17T20:12:45.373Z"
+      "content_hash": "0fac85570d98f0852b9242d855476e87c6e544015758388e71cf3eb86a81e8c1",
+      "created_at": "2026-12-25T02:33:54.681Z"
     },
     "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-learnings-",
@@ -36062,8 +36062,8 @@
       "title": "Technical Construction Intelligence: simonschubert-linuxcommandlibrary-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-learnings-technical-construction-intelligence-.md",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
-      "content_hash": "b4922143b9ea98d3c77e15e9e0ca1e3154ce2bb5b964d44e34c41d71876de6e7",
-      "created_at": "2026-12-17T20:12:57.373Z"
+      "content_hash": "5066ee04d6546be40b089e5f11e26e7cc7452ea68af4b93c7329a5e8ec7bf5a6",
+      "created_at": "2026-12-25T02:34:05.282Z"
     },
     "domain_intelligence-design-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-biomejs-biome-core-invariants",
@@ -83988,8 +83988,8 @@
       "title": "Design Intelligence: Veirt/weathr Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-veirt-weathr-design-intelligence-veirt-weathr-core-invariants.md",
       "repository": "Veirt/weathr",
-      "content_hash": "1ae3c766fb19acc50265f0d03d75493b1f3cf4cfb7dff3250ccc3e00651af5b5",
-      "created_at": "2026-12-22T16:55:43.853Z"
+      "content_hash": "5a3792e9edc131b8b81aaecd06005866ee6265d5b5178fa9b1eeca6b64543c95",
+      "created_at": "2026-12-25T02:33:50.171Z"
     },
     "domain_intelligence-design-intelligence-veirt-weathr-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-veirt-weathr-learnings-core-invariants",
@@ -83997,8 +83997,8 @@
       "title": "Design Intelligence: veirt-weathr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-veirt-weathr-learnings-design-intelligence-veirt-weathr-learnings-core-invariant.md",
       "repository": "veirt-weathr-learnings",
-      "content_hash": "c56e1cf3e0983d099c2914dc89ea9c8251f936b740c1bb587f93d6d81abdfce9",
-      "created_at": "2026-12-22T16:56:05.860Z"
+      "content_hash": "0789c7c5d14aa5e6ab03c395efac429f785e04be9cad9dcb891f002578eaac0b",
+      "created_at": "2026-12-25T02:34:02.351Z"
     },
     "domain_intelligence-quality-verification-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-burner22-numbat-core-invariants",

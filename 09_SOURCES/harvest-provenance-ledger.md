@@ -21762,3 +21762,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-25T02:20:24.574Z |
 | `learn-github-mrkai77-loop` | `https://github.com/mrkai77/Loop` | `432ffb2b` | Multi-dimensional audit evidence | 2026-12-25T02:20:32.219Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `314c4e3a` | Multi-dimensional audit evidence | 2026-12-25T02:20:38.010Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-25T02:33:46.332Z |
+| `learn-github-veirt-weathr` | `https://github.com/Veirt/weathr` | `9c897b28` | Multi-dimensional audit evidence | 2026-12-25T02:33:49.372Z |
+| `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `e5978581` | Multi-dimensional audit evidence | 2026-12-25T02:33:53.920Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `21e5bd2e` | Multi-dimensional audit evidence | 2026-12-25T02:33:56.890Z |

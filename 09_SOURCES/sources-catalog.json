@@ -1375,8 +1375,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-1b",
     "license": "Open-Source",
-    "contentHash": "0df7f284f809e19222865620efc64b124f090901dfa5b20e06ddd3c123e314f4",
-    "lastHarvestedAt": "2026-12-20T03:43:18.096Z",
+    "contentHash": "6c411a969c91260fdac4545017798bd88d5cf062fa8f21324faaa1f6b4f97c18",
+    "lastHarvestedAt": "2026-12-25T02:33:46.332Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b"
   },
   "ccfos-nightingale": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "76108ac9",
+    "sourceVersion": "21e5bd2e",
     "license": "MPL-2.0",
-    "contentHash": "bcc634f50291f46f8f2a541aaac35a45a240b382cda15472721f1fbc8abd9e99",
-    "lastHarvestedAt": "2026-12-23T21:15:55.558Z",
+    "contentHash": "91aad18b15eb41b2c61c7df620ce0d6f66a8811abb7d508486e9a812442bac60",
+    "lastHarvestedAt": "2026-12-25T02:33:56.890Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -7563,10 +7563,10 @@
     "repository": "Veirt/weathr",
     "platform": "github",
     "sourceUrl": "https://github.com/Veirt/weathr",
-    "sourceVersion": "65f0b15a",
+    "sourceVersion": "9c897b28",
     "license": "GPL-3.0",
-    "contentHash": "8288f3ef2f77c1c164f2705cbe7dd4c1d087d499de5f2f7b82a6db3fc8a2e748",
-    "lastHarvestedAt": "2026-12-22T16:55:42.849Z",
+    "contentHash": "c17672cd802b406ad048359bd8c0454d2157821e669ac849baad33fcfe71cbce",
+    "lastHarvestedAt": "2026-12-25T02:33:49.372Z",
     "learningId": "learn-github-veirt-weathr"
   },
   "louiscad-splitties": {
@@ -7773,10 +7773,10 @@
     "repository": "SimonSchubert/LinuxCommandLibrary",
     "platform": "github",
     "sourceUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-    "sourceVersion": "1924380e",
+    "sourceVersion": "e5978581",
     "license": "Apache-2.0",
-    "contentHash": "0c4826cf8f111064a30024cbf3d211edf298894a22f8c934579cce879e4365f7",
-    "lastHarvestedAt": "2026-12-17T20:12:44.451Z",
+    "contentHash": "bc21c6eb345529dd78cc0fc590b8fec38125e8a42a1bd2146f20c4d700c7ca9d",
+    "lastHarvestedAt": "2026-12-25T02:33:53.920Z",
     "learningId": "learn-github-simonschubert-linuxcommandlibrary"
   },
   "zed-industries-zed": {

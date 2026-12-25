@@ -21729,3 +21729,7 @@
 | `CYCLE-20261225-5B3S` | `2026-12-25T02:20:24.568Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`eaa88d58...`) |
 | `CYCLE-20261225-5H05` | `2026-12-25T02:20:32.213Z` | `mrkai77/Loop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15844` | Yes (`2f8cdac9...`) |
 | `CYCLE-20261225-5LH0` | `2026-12-25T02:20:38.004Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15845` | Yes (`7e0f2065...`) |
+| `CYCLE-20261225-MHQT` | `2026-12-25T02:33:46.325Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`6c411a96...`) |
+| `CYCLE-20261225-MK3A` | `2026-12-25T02:33:49.366Z` | `Veirt/weathr` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15846` | Yes (`c17672cd...`) |
+| `CYCLE-20261225-MNLL` | `2026-12-25T02:33:53.913Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15847` | Yes (`bc21c6eb...`) |
+| `CYCLE-20261225-MPW3` | `2026-12-25T02:33:56.883Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15848` | Yes (`91aad18b...`) |
