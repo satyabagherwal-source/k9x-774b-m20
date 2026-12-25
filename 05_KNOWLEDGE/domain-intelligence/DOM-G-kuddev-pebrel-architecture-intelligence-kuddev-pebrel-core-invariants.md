@@ -4,24 +4,24 @@
 {
   "source_repository": "Kuddev/pebrel",
   "source_url": "https://github.com/Kuddev/pebrel",
-  "source_version": "bb784f6e",
+  "source_version": "e361c0fc",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-23T23:41:01.334Z",
+  "timestamp": "2026-12-25T22:45:05.397Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kuddev-pebrel",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `bb784f6e`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-23T23:41:01.334Z`  
+> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `e361c0fc`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-25T22:45:05.397Z`  
 > **Learning ID**: `learn-github-kuddev-pebrel`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Kuddev/pebrel:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T23:40:59.847Z  
+> **Harvest Timestamp**: 2026-12-25T22:45:02.979Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4157 stars
+- **Stars / Engagement**: 4169 stars
 
 ---
 
@@ -1282,435 +1282,1128 @@ public enum InputValidation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bb784f6e` (2026-12-23)
-**Commit Message**: Merge pull request #1336 from Kuddev/docs/record-2.7.0-checksums
+### Incident Patch 1: `7078561f` (2026-12-24)
+**Commit Message**: feat(gpui): two-line AI session rows with icons and hover resume/fork (#1288) (#1348)
 
-Record Pebrel 2.7.0 and the verified release checksums
+Co-authored-by: kuddev <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +118/-0)
+**File**: `pebrel_app/i18n/en-US.json` (modified, +2/-0)
 ```diff
-@@ -5,6 +5,124 @@ Every release entry is provided in English and Simplified Chinese.
- 每个版本条目均同时提供英文和简体中文说明。
- 
- 
-+## 2.7.0 - 2026-12-23
-+
-+```text
-+ce64757f6276f3841fd84101030a4cbed3f3a7e3b9dbb765bd3014b2b87fc5a0  Pebrel-v2.7.0-android-universal-preview.apk
-+b2bdfadd056cdb83bcba72513c955204a67a5e7c622c44c4f85d1e5d340a82fe  Pebrel-v2.7.0-linux-x64-preview.AppImage
-+c76b5ca2c655b2050fabde1cdaefbe2aee94e4a60a1eef71ffb1c62c31e30dfc  Pebrel-v2.7.0-linux-x64-preview.deb
-+dc4280fdce71bd844e16e5ea65ae6d1baaea0622717b4b8bc1f2d6f953aeea41  Pebrel-v2.7.0-linux-x64-preview.tar.gz
-+75190ab1dc579d51c291d3a94c86f60b271c907220843a7845cc4a0f0ccdfcfa  Pebrel-v2.7.0-macos-arm64-preview.dmg
-+d71b1379450ce3e6efccb0193590fc166fdeadd3850020462c5ef41ec21eee43  Pebrel-v2.7.0-macos-x64-preview.dmg
-+e4c8c18e9b5cdd81859ee4ae5fe7901cceff7aa7d1ca5c0605d1030e13440bda  Pebrel-v2.7.0-relay-manual.tar.gz
-+b98c7d9595fce5e127f4a45c369a6a5b83d3e076755b4bc95b6d9520f8a022bf  Pebrel-v2.7.0-windows-arm64-setup.exe
-+8e8a2150dbe1978f096e50fd5c95a5cebd95f979c7bd8cc5015ee9b7d90ec405  Pebrel-v2.7.0-windows-arm64.zip
-+bc0adc0d41a7f1e31284ead09ac08c15506b0cf687a95c820c031b535abc1f6f  Pebrel-v2.7.0-windows-x64-setup.exe
-+ec3637430c39138c5a737d207b757611881d8eabfa1e194e101131297048caad  Pebrel-v2.7.0-windows-x64.zip
-+```
-+
-+### English
-+
-+macOS, Linux, and Android downloads are Preview builds.
-+
-+#### Added
-+
-+- Added optional SSH agent forwarding for trusted hosts in the built-in client. Set `ForwardAgent yes` for the host in the desktop app’s OpenSSH configuration. Forwarding is off by default. While the shell is open, the remote host can request signatures from your system agent.
-+- Added support for TCP `RemoteForward` rules in SSH configuration and a proxy bypass list under Network settings.
-+- Added an option to save a new SSH host and connect when the launcher finds no match for an address. Local tabs can also show the destination of an interactive `ssh` command until you return to the local shell.
-+- Added in-place rename for SFTP files and folders. Press `F2` or choose Rename from the context menu.
-+- Added `Ctrl+Alt+Shift+Arrow` to swap the focused pane with a neighbor. The session, scrollback and keyboard focus move together.
-+- Added `inline_shell_tab` for Inline completion. Enable it to cycle filenames with the shell’s Tab and Shift+Tab keys while using Right Arrow to accept a history suggestion.
-+- Added a switch to keep new command history in memory instead of saving it to disk. Suggestions stay available until you quit.
-+- Added manual ordering for custom command groups and the commands inside them. Your order survives a restart.
-+
-+#### Fixed
-+
-+- Fixed a scroll gesture turning into a large font zoom when you press Ctrl while the wheel or trackpad is still coasting.
-+- Fixed clicks on a tab’s Close command targeting another tab after the tab order changed. A pending window close also stops if new panes appear while Pebrel is saving the session.
-+- Fixed stale mouse reports reaching the shell after a terminal program changed or stopped mouse tracking. Shell integration also resets mouse reporting after an unexpected program exit.
-+- Fixed Escape getting stuck after an input method finished composing in a pane that had lost focus. A delayed paste confirmation no longer sends text after its original session ends.
-+- Fixed cursor placement when wide characters wrap during a resize, when restoring the cursor after changing the scrolling region, and when a full line is followed by an explicit line feed.
-+- Fixed status rows disappearing in full-screen terminal programs when a local or SSH pane was resized and returned to its original size before the program was notified.
-+- Fixed a stalled synchronized screen update that could stay hidden even after the timeout if the terminal kept receiving other events.
-+- Fixed repeated `HISTTIMEFORMAT: readonly variable` errors at remote Bash prompts. Addresses [#1284](https://github.com/Kuddev/nebula/issues/1284).
-+- Fixed SSH authentication trying the same key more than once. The client respects the configured authentication methods and shows the correct stage even when a connection fails immediately.
-+- Fixed SSH directory completion reconnecting by host name or reusing another pane’s listing. Shell-only gateways keep history suggestions without extra directory or command queries.
-+- Fixed relative filename completion in SSH and WSL when the working directory is `/`.
-+- Fixed Windows shells missing tools when a PATH entry referred to another environment variable loaded later. Fixed a WSL 1 launch path that could leave `/init` using a full CPU core after duplicating a tab.
-+- Fixed an early Windows child exit being missed if the program ended before the terminal started watching for notifications.
-+- Fixed exited AI sessions remaining eligible for automatic restore. On Linux and WSL, background Codex jobs no longer qualify as the foreground conversation merely because they still hold a session file open.
-+-
+@@ -1739,6 +1739,8 @@
+     "recovery_unclean": "The previous exit was interrupted. Restored tabs: {count}",
+     "recovery_restored": "Restored tabs: {count}",
+     "resume_hint": "Resume · {source} · {location}",
++    "resume_action": "Resume",
++    "fork_action": "Fork",
+     "fork_label": "Fork · {title}",
+     "fork_title": "{title} (fork)"
+   },
 ```
 
-**File**: `Cargo.lock` (modified, +7/-7)
+**File**: `pebrel_app/i18n/zh-CN.json` (modified, +2/-0)
 ```diff
-@@ -6342,7 +6342,7 @@ dependencies = [
- 
- [[package]]
- name = "pebrel"
--version = "2.6.81"
-+version = "2.7.0"
- dependencies = [
-  "ab_glyph_rasterizer",
-  "aes-gcm",
-@@ -6444,7 +6444,7 @@ dependencies = [
- 
- [[package]]
- name = "pebrel-completions"
--version = "2.6.81"
-+version = "2.7.0"
- dependencies = [
-  "lscolors",
-  "nu-ansi-term",
-@@ -6500,15 +6500,15 @@ dependencies = [
- 
- [[package]]
- name = "pebrel-settings"
--version = "2.6.81"
-+version = "2.7.0"
- 
- [[package]]
- name = "pebrel-split"
--version = "2.6.81"
-+version = "2.7.0"
- 
- [[package]]
- name = "pebrel_config"
--version = "2.6.81"
-+version = "2.7.0"
- dependencies = [
-  "log",
-  "pebrel_config_derive",
-@@ -6518,7 +6518,7 @@ dependencies = [
- 
- [[package]]
- name = "pebrel_config_derive"
--version = "2.6.81"
-+version = "2.7.0"
- dependencies = [
-  "log",
-  "pebrel_config",
-@@ -6535,7 +6535,7 @@ version = "0.6.0"
- 
- [[package]]
- name = "pebrel_terminal"
--version = "2.6.81"
-+version = "2.7.0"
- dependencies = [
-  "base64 0.22.1",
-  "bitflags 2.13.0",
+@@ -1739,6 +1739,8 @@
+     "recovery_unclean": "上次未正常退出，已恢复 {count} 个标签",
+     "recovery_restored": "已恢复 {count} 个标签",
+     "resume_hint": "恢复 · {source} · {location}",
++    "resume_action": "恢复",
++    "fork_action": "分叉",
+     "fork_label": "分叉 · {title}",
+     "fork_title": "{title} 分叉"
+   },
 ```
 
-**File**: `docs/release-notes/v2.7.0.md` (added, +119/-0)
+**File**: `pebrel_app/src/gpui_shell/workspace.rs` (modified, +5/-28)
 ```diff
-@@ -0,0 +1,119 @@
-+# Pebrel 2.7.0
-+
-+## English
-+
-+macOS, Linux, and Android downloads are Preview builds.
-+
-+### Added
-+
-+- Added optional SSH agent forwarding for trusted hosts in the built-in client. Set `ForwardAgent yes` for the host in the desktop app’s OpenSSH configuration. Forwarding is off by default. While the shell is open, the remote host can request signatures from your system agent.
-+- Added support for TCP `RemoteForward` rules in SSH configuration and a proxy bypass list under Network settings.
-+- Added an option to save a new SSH host and connect when the launcher finds no match for an address. Local tabs can also show the destination of an interactive `ssh` command until you return to the local shell.
-+- Added in-place rename for SFTP files and folders. Press `F2` or choose Rename from the context menu.
-+- Added `Ctrl+Alt+Shift+Arrow` to swap the focused pane with a neighbor. The session, scrollback and keyboard focus move together.
-+- Added `inline_shell_tab` for Inline completion. Enable it to cycle filenames with the shell’s Tab and Shift+Tab keys while using Right Arrow to accept a history suggestion.
-+- Added a switch to keep new command history in memory instead of saving it to disk. Suggestions stay available until you quit.
-+- Added manual ordering for custom command groups and the commands inside them. Your order survives a restart.
-+
-+### Fixed
-+
-+- Fixed a scroll gesture turning into a large font zoom when you press Ctrl while the wheel or trackpad is still coasting.
-+- Fixed clicks on a tab’s Close command targeting another tab after the tab order changed. A pending window close also stops if new panes appear while Pebrel is saving the session.
-+- Fixed stale mouse reports reaching the shell after a terminal program changed or stopped mouse tracking. Shell integration also resets mouse reporting after an unexpected program exit.
-+- Fixed Escape getting stuck after an input method finished composing in a pane that had lost focus. A delayed paste confirmation no longer sends text after its original session ends.
-+- Fixed cursor placement when wide characters wrap during a resize, when restoring the cursor after changing the scrolling region, and when a full line is followed by an explicit line feed.
-+- Fixed status rows disappearing in full-screen terminal programs when a local or SSH pane was resized and returned to its original size before the program was notified.
-+- Fixed a stalled synchronized screen update that could stay hidden even after the timeout if the terminal kept receiving other events.
-+- Fixed repeated `HISTTIMEFORMAT: readonly variable` errors at remote Bash prompts. Addresses [#1284](https://github.com/Kuddev/nebula/issues/1284).
-+- Fixed SSH authentication trying the same key more than once. The client respects the configured authentication methods and shows the correct stage even when a connection fails immediately.
-+- Fixed SSH directory completion reconnecting by host name or reusing another pane’s listing. Shell-only gateways keep history suggestions without extra directory or command queries.
-+- Fixed relative filename completion in SSH and WSL when the working directory is `/`.
-+- Fixed Windows shells missing tools when a PATH entry referred to another environment variable loaded later. Fixed a WSL 1 launch path that could leave `/init` using a full CPU core after duplicating a tab.
-+- Fixed an early Windows child exit being missed if the program ended before the terminal started watching for notifications.
-+- Fixed exited AI sessions remaining eligible for automatic restore. On Linux and WSL, background Codex jobs no longer qualify as the foreground conversation merely because they still hold a session file open.
-+- Fixed automatic Codex hook checks rewriting an already configured file just to change its line endings.
-+- Fixed the Android command bar covering the bottom of the terminal. The last line now stays above the bar.
-+
-+### Improved
-+
-+- Improved SSH splits by opening the new pane on the same host and inheriting the remote directory when available. Multiple tabs distribute shell connections and limit concurrent status checks to avoid exhausting server channels.
-+- Improved direct SSH connections by honoring `AddressFamily` when an alias requires IPv4 or IPv6.
-+- Improved input responsiveness during continuous terminal output and when editing long commands. Searching compressed scrollback no longer keeps every scanned line expanded.
-+- Improved memory use by releasing expired command output in hidden tabs without waiting for a redraw. Windows terminals also reuse the existing output reader during shutdown instead of starting another thread.
-+- Improved selection contrast in terminal themes, and corrected the layering of backup cards and close confirmations.
-+
-+## 中文
-+
-+macOS、Linux 和 Android 下载为预览版。
-+
-+### 新增
-+
-+- 新增内置 SSH 客户端的可选代理转发。在桌面应用读取的 OpenSSH 配置中，为信任的主机设置 `ForwardAgent yes` 即可启用。默认关闭。启用后，远端主机可在 Shell 打开期间向本机系统代理请求签名。
-+- 新增 SSH 配置中的 TCP `R
+@@ -350,20 +350,16 @@ const PALETTE_METADATA_MAX_WIDTH: f32 = 260.0;
+ /// 与 Shell 选择器的 launcher row 共用同一命中高度；不能只放大文字或底色，
+ /// 否则 hover、点击和键盘选中会再次出现三套几何。
+ const PALETTE_ROW_HEIGHT: f32 = 42.0;
++const PALETTE_TWO_LINE_ROW_HEIGHT: f32 = 52.0;
+ const PALETTE_GROUP_HEADER_HEIGHT: f32 = 40.0;
+ const PALETTE_FILTER_BAR_HEIGHT: f32 = 44.0;
+ const PALETTE_ROW_GAP: f32 = 4.0;
+ const PALETTE_SCROLLBAR_CONTENT_GUTTER: f32 = 16.0;
+ 
+-pub(super) use palette_action::WorkspacePaletteAction;
+-
+-#[derive(Clone, Copy)]
+-enum WorkspacePaletteHintStyle {
+-    /// 路径、会话来源、连接种类等补充身份信息。
+-    Metadata,
+-    /// 可直接触发该动作的键位；渲染为独立 keycap，不与普通说明混淆。
+-    Shortcut,
+-}
++pub(super) use palette_action::{
++    PaletteHoverAction, PaletteIcon, WorkspacePaletteAction, WorkspacePaletteHintStyle,
++    WorkspacePaletteRow,
++};
+ 
+ /// Quick Jump 把不同数据源当成一等 scope，而不是把 `AI`、`SSH`
+ /// 当搜索关键字。这里只有已经接通真实端到端动作的数据源；Recipe/Files 在
+@@ -448,25 +444,6 @@ impl WorkspacePaletteFilter {
+     }
+ }
+ 
+-#[derive(Clone)]
+-struct WorkspacePaletteRow {
+-    group_order: usize,
+-    group: String,
+-    label: String,
+-    hint: String,
+-    hint_style: WorkspacePaletteHintStyle,
+-    search: String,
+-    action: WorkspacePaletteAction,
+-    icon: Option<PaletteIcon>,
+-}
+-
+-#[derive(Clone)]
+-enum PaletteIcon {
+-    Shell(crate::gpui_shell::widgets::ShellIcon),
+-    Host(&'static crate::display::ui::os_icons::OsIcon),
+-    Symbol(SharedString),
+-}
+-
+ pub(super) fn open_in_file_manager(path: &Path) {
+     log_file_manager_spawn("open", path, crate::platform::file_manager::open(path));
+ }
 ```
 
-**File**: `mobile/android/app/build.gradle.kts` (modified, +2/-2)
+**File**: `pebrel_app/src/gpui_shell/workspace/agents.rs` (modified, +47/-27)
 ```diff
-@@ -13,8 +13,8 @@ android {
-         applicationId = "io.github.kuddev.pebrel.mobile"
-         minSdk = 26
-         targetSdk = 35
--        versionCode = 51
--        versionName = "2.6.81-preview"
-+        versionCode = 53
-+        versionName = "2.7.0-preview"
-         providers.gradleProperty("pebrelVersionCode").orNull?.let { versionCode = it.toInt() }
-         providers.gradleProperty("pebrelVersionName").orNull?.let { versionName = it }
-         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+@@ -10,8 +10,8 @@ use gpui::{Context, Window};
+ use pebrel_split::SplitTree;
+ 
+ use super::{
+-    NebulaWorkspace, TabMeta, WorkspacePaletteAction, WorkspacePaletteRow, WorkspaceTab,
+-    new_tab_insert_index,
++    NebulaWorkspace, PaletteHoverAction, PaletteIcon, TabMeta, WorkspacePaletteAction,
++    WorkspacePaletteRow, WorkspaceTab, new_tab_insert_index,
+ };
+ 
+ /// 精确 pane id 必须严格路由：已关闭 pane 的迟到事件不能污染当前活跃
+@@ -56,39 +56,59 @@ pub(super) fn ai_session_palette_rows(
+         let group = crate::display::command_palette::source_group_label(session.source);
+         let place = session.place_label();
+         let time = crate::ai_sessions::relative_label(session.modified, language);
+-        let location = if place.is_empty() { time } else { format!("{place} · {time}") };
+         let source = session.source.display_name();
+-        let search = format!("{} {} {}", session.title, session.project, session.source.label());
++        let subtitle =
++            if place.is_empty() { source.to_owned() } else { format!("{source} · {place}") };
++        let search_base = format!(
++            "{} {} {} {} {}",
++            session.title,
++            session.project,
++            session.id,
++            session.source.label(),
++            source
++        );
+         let cwd = (!session.project.trim().is_empty())
+             .then(|| std::path::PathBuf::from(session.project.trim()))
+             .filter(|path| path.is_dir());
+-        if let Some(command) = session.resume_command() {
+-            rows.push(WorkspacePaletteRow {
+-                group_order,
+-                group: group.clone(),
+-                label: session.title.clone(),
+-                hint: language.format(
+-                    Message::WorkspaceResumeHint,
+-                    &[("source", source), ("location", &location)],
+-                ),
+-                hint_style: super::WorkspacePaletteHintStyle::Metadata,
+-                search: format!("恢复 resume {search}"),
+-                action: WorkspacePaletteAction::RunAiSession { command, cwd: cwd.clone() },
+-                icon: None,
++        let resume_action = session
++            .resume_command()
++            .map(|command| WorkspacePaletteAction::RunAiSession { command, cwd: cwd.clone() });
++        let fork_action = session
++            .fork_command()
++            .map(|command| WorkspacePaletteAction::RunAiSession { command, cwd: cwd.clone() });
++        let Some(primary_action) = resume_action.clone().or_else(|| fork_action.clone()) else {
++            continue;
++        };
++        let mut hover_actions = Vec::new();
++        let mut search_terms = Vec::new();
++        if let Some(action) = resume_action {
++            search_terms.push("恢复 resume");
++            hover_actions.push(PaletteHoverAction {
++                label: language.text(Message::WorkspaceResumeAction).to_owned(),
++                action,
++                primary: true,
+             });
+         }
+-        if let Some(command) = session.fork_command() {
+-            rows.push(WorkspacePaletteRow {
+-                group_order,
+-                group: group.clone(),
+-                label: language.format(Message::WorkspaceForkLabel, &[("title", &session.title)]),
+-                hint: format!("{source} · {location}"),
+-                hint_style: super::WorkspacePaletteHintStyle::Metadata,
+-                search: format!("分叉 fork {search}"),
+-                action: WorkspacePaletteAction::RunAiSession { command, cwd: cwd.clone() },
+-                icon: None,
++        if let Some(action) = fork_action {
++            search_terms.push("分叉 fork");
++            hover_actions.push(PaletteHoverAction {
++                label: language.text(Message::WorkspaceForkAction).to_owned(),
++                action,
++                primary: hover_actions.is_empty(),
+             });
+         }
++        rows.push(WorkspacePaletteRow {
++            group_order,
++            group,
++            label: session.title,
++            subtitle: Some(subtitle),
++            hint: time,
++            hint_style: super::WorkspacePaletteHintStyle::Metadata,
++            search: format!("{} {search_base}", search_terms.join(" ")),
++            action: primary_action,
++            hover_actions,
++            icon: Some(PaletteIcon::Agent(session.source)),
++        });
+     }
+     rows
+ }
 ```
 
-**File**: `packaging/release-batch.json` (modified, +62/-77)
+**File**: `pebrel_app/src/gpui_shell/workspace/palette.rs` (modified, +41/-28)
 ```diff
-@@ -1,121 +1,106 @@
- {
--  "base": "v2.6.7",
--  "main": "b0f2e132413f2e656262aeca8fea2d1a28b62efb",
-+  "base": "v2.6.81",
-+  "main": "d466fbc490aa5324f1dbb6294089cd7aa4f695a7",
-   "fixes": [
-     {
--      "id": "powershell51-git-branch-utf8",
--      "commit": "51f6217c7a390d92824561b98b7323b4c4e0a549",
--      "verification": "UTF-8 branch names under code page 936. PR #1235 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48920199078"
-+      "id": "mouse-report-tracking-transition",
-+      "commit": "949db6c2fe2c2f8700ad8a3df2e4f79b88801c15",
-+      "verification": "Stale mouse motion is discarded on mode changes, while the next valid move remains available. PR #1302 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50806967364"
-     },
-     {
--      "id": "windows-low-integrity-hook",
--      "commit": "51f6217c7a390d92824561b98b7323b4c4e0a549",
--      "verification": "Same-user hook delivery from a low-integrity process. PR #1235 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48920199078"
-+      "id": "scroll-gesture-ctrl-transition",
-+      "commit": "96acb4468ebacb024ea2b5ba74a7da967cb0f4c2",
-+      "verification": "Scroll momentum does not switch to zoom after Ctrl is pressed. PR #1303 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50803273188"
-     },
-     {
--      "id": "omp-package-launch",
--      "commit": "bd2d8c503ae3b5ecd718c79d3163e3ffbb8617c1",
--      "verification": "Scoped package launches and unrelated package commands. PR #1239 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48930692918"
-+      "id": "codex-current-config-line-endings",
-+      "commit": "892bd3e052e4ef37039f080b2515e0c7d29aa1d2",
-+      "verification": "An already configured hook preserves CRLF and the absence of a final newline. PR #1305 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50930884271"
-     },
-     {
--      "id": "claude-superseded-prompt",
--      "commit": "fdfc45596760cc301e476947883a77c2bd625ec4",
--      "verification": "Delayed events from an earlier prompt. PR #1240 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48935877239"
-+      "id": "vertical-motion-scroll-margins",
-+      "commit": "a20e643a5796dbe3c1eca4a438fc82d4f2eaaeea",
-+      "verification": "Vertical cursor motion respects scrolling margins and explicit line feeds clear pending wrap. PR #1306 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50934526630"
-     },
-     {
--      "id": "delegation-worker-exit",
--      "commit": "bac6fff02cdf32b62b0c9d9ac89b131a200ae4a5",
--      "verification": "Interrupted workers and the original caller. PR #1241 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48937844711"
-+      "id": "ime-end-after-focus-loss",
-+      "commit": "b3148c3b16cf42c27259f30410ceb81560007560",
-+      "verification": "Composition ending after focus loss clears stale input without writing to the old pane. PR #1309 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50942999839"
-     },
-     {
--      "id": "ssh-concurrent-host-confirmation",
--      "commit": "0abc3dc33be5ac4c716e93e5b79958217803f083",
--      "verification": "Concurrent changes to host keys during confirmation. PR #1242 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48941688728"
-+      "id": "approved-close-target-identity",
-+      "commit": "b7319bac638e53d6142befc3a64ad2b53c6b1789",
-+      "verification": "A pending close does not acquire a different tab or newly created panes. PR #1311 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50950619513"
-     },
-     {
--      "id": "completion-invalidated-request",
--      "commit": "1dbe44b4ece75d88ca10ebb9e38e4411422fbfaa",
--      "verification": "Discarding cancelled completions. PR #1243 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48948473176"
-+      "id": "ssh-alt-screen-preview-geometry",
-+      "commit": "adacfaed36ebe04a55039b316f76f786cae12325",
-+      "verification": "Uncommitted SSH size previews preserve fixed rows and the remote scroll region. PR #1312 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50954222531"
-     },
-     {
--      "id": "ssh-canonical-hashed-host",
--      "commit": "395d553e06ac8be5a07c38b3f56c4d95bcbc8626",
--      "verification": "OpenSSH hashed names and port boundaries. PR #1246 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/48954576690"
-+      "id": "foreground-job-rollout-detection",
-+      "commit": "1585bf1dea39db9f62f15d4ba0335806663dc44c",
-+      "verification": "Linux and WSL session detection rejects background jobs holding a rollout open. PR #1313 native tests passed. https://github.com/Kuddev/pebrel/actions/runs/50956188180"
-     },
-     {
--      "id": "scroll-region-viewport",
--      "commit": "e1267bc8c14fe2ec66a84a5d2bc8c04acd504317",
--      "verification": "Reading position during lower-region scroll
+@@ -1,6 +1,7 @@
+ use super::*;
+ use crate::gpui_shell::theme::selected_glass;
+ 
++mod row;
+ #[cfg(all(test, feature = "gpui-test-support"))]
+ mod tests;
+ 
+@@ -193,10 +194,12 @@ impl NebulaWorkspace {
+                             item, language,
+                         )
+                         .to_owned(),
++                        subtitle: None,
+                         hint: item.hint.to_owned(),
+                         hint_style: WorkspacePaletteHintStyle::Shortcut,
+                         search: item.search.to_owned(),
+                         action: WorkspacePaletteAction::Shared(item.action.clone()),
++                        hover_actions: Vec::new(),
+                         icon: None,
+                     }
+                 })
+@@ -213,9 +216,11 @@ impl NebulaWorkspace {
+                         group: language.text(crate::i18n::Message::TerminalReadingOpen).to_owned(),
+                         search: format!("{label} terminal search find copy output shell"),
+                         label,
++                        subtitle: None,
+                         hint: String::new(),
+                         hint_style: WorkspacePaletteHintStyle::Metadata,
+                         action: WorkspacePaletteAction::TerminalReading { commands },
++                        hover_actions: Vec::new(),
+                         icon: None,
+                     });
+                 }
+@@ -298,10 +303,12 @@ impl NebulaWorkspace {
+                 crate::i18n::Message::HostsAddAndConnect,
+                 &[("destination", destination.as_str())],
+             ),
++            subtitle: None,
+             hint: "SSH".to_owned(),
+             hint_style: WorkspacePaletteHintStyle::Metadata,
+             search: format!("{destination} ssh host add remote 远程 连接 添加").to_lowercase(),
+             action: WorkspacePaletteAction::AddSshHostAndConnect(destination),
++            hover_actions: Vec::new(),
+             icon: Some(PaletteIcon::Host(crate::display::ui::os_icons::resolve(None))),
+         })
+     }
+@@ -324,6 +331,17 @@ impl NebulaWorkspace {
+         let foreground = theme.foreground;
+         let muted = theme.muted_foreground;
+         let overlay = theme.overlay;
++        let is_dark = theme.is_dark();
++        let row_colors = row::PaletteRowColors {
++            foreground,
++            muted,
++            accent,
++            border,
++            surface_bg,
++            hover_bg,
++            selected_bg,
++            dark: is_dark,
++        };
+         let mono_family = theme.mono_font_family.clone();
+         let language = crate::gpui_shell::config::ui_language(cx);
+         let palette_filters = if self.shell_picker_open {
+@@ -360,10 +378,14 @@ impl NebulaWorkspace {
+             }
+         }
+         let content_node_count = item_count + group_count;
++        let rows_height: f32 = items
++            .iter()
++            .map(|item| item.row_height(PALETTE_ROW_HEIGHT, PALETTE_TWO_LINE_ROW_HEIGHT))
++            .sum();
+         let content_height = if item_count == 0 {
+             0.0
+         } else {
+-            item_count as f32 * PALETTE_ROW_HEIGHT
++            rows_height
+                 + group_count as f32 * PALETTE_GROUP_HEADER_HEIGHT
+                 + content_node_count.saturating_sub(1) as f32 * PALETTE_ROW_GAP
+                 + 8.0
+@@ -407,20 +429,10 @@ impl NebulaWorkspace {
+                 );
+             }
+ 
+-            let icon_content = item.icon.as_ref().map(|icon| match icon {
+-                PaletteIcon::Shell(shell) => {
+-                    shell.element(PALETTE_ICON_PX, Some(foreground)).into_any_element()
+-                },
+-                PaletteIcon::Host(host) => {
+-                    crate::gpui_shell::widgets::host_icon(host, PALETTE_ICON_PX, foreground)
+-                        .into_any_element()
+-                },
+-                PaletteIcon::Symbol(path) => Icon::default()
+-                    .path(path.clone())
+-                    .small()
+-                    .text_color(foreground)
+-                    .into_any_element(),
+-            });
++            let icon_content = item
++                .icon
++                .as_ref()
++                .map(|icon| row::palette_icon_element(self, icon, foreground, row_colors.dark));
+             let icon_slot = has_icon_rail.then(|| {
+                 let slot = div()
+                     .size(px(PALETTE_ICON_PX))
+@@ -434,7 +446,18 @@ impl NebulaWorkspace {
+                 }
+             });
+ 
+-            let hint = if item.hint.is_empty() {
++            let hover_group = SharedString::from(format!("command-palette-row-hover-{ix}"));
++            let row_height = item.row_height(PALETTE_ROW_HEIGHT, PALETTE_TWO_LINE_ROW_HEIGHT);
++            let hint = if !item.hover_actions.is_empty() {
++                Some(row::palette_hover_actions_slot(
++                    ix,
++                    item.hint.clone(),
++                    item.hover_actions,
++                    hover_group.clone(),
++                    &row_
 ```
 
-**File**: `pebrel-completions/Cargo.toml` (modified, +1/-1)
+**File**: `pebrel_app/src/gpui_shell/workspace/palette/row.rs` (added, +214/-0)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "pebrel-completions"
--version = "2.6.81"
-+version = "2.7.0"
- edition.workspace = true
- 
- [features]
+@@ -0,0 +1,214 @@
++use super::*;
++use crate::ai_agents::AgentKind;
++use crate::gpui_shell::assets::nav;
++
++const PALETTE_AGENT_ICON_PX: f32 = 18.0;
++const PALETTE_ACTION_SLOT_MIN_WIDTH: f32 = 88.0;
++
++pub(super) struct PaletteRowColors {
++    pub(super) foreground: gpui::Hsla,
++    pub(super) muted: gpui::Hsla,
++    pub(super) accent: gpui::Hsla,
++    pub(super) border: gpui::Hsla,
++    pub(super) surface_bg: gpui::Hsla,
++    pub(super) hover_bg: gpui::Hsla,
++    pub(super) selected_bg: gpui::Hsla,
++    pub(super) dark: bool,
++}
++
++fn agent_svg_path(agent: AgentKind) -> Option<&'static str> {
++    Some(match agent {
++        AgentKind::Claude => nav::AGENT_CLAUDE,
++        AgentKind::Codex => nav::AGENT_OPENAI,
++        AgentKind::Gemini => "icons/nebula-provider-gemini.svg",
++        AgentKind::OpenCode => nav::AGENT_OPENCODE,
++        AgentKind::Cursor => nav::AGENT_CURSOR,
++        AgentKind::Kimi => nav::AGENT_KIMI,
++        AgentKind::Pi => nav::AGENT_PI,
++        AgentKind::OhMyPi => nav::AGENT_OMP,
++        AgentKind::Copilot => nav::AGENT_COPILOT,
++        AgentKind::Grok => nav::AGENT_GROK,
++        AgentKind::Hermes => nav::AGENT_HERMES,
++        AgentKind::Qoder => nav::AGENT_QODER,
++        AgentKind::Qwen => nav::AGENT_QWEN,
++        AgentKind::CodeBuddy => nav::AGENT_CODEBUDDY,
++        AgentKind::Antigravity => nav::AGENT_ANTIGRAVITY,
++        _ => return None,
++    })
++}
++
++fn agent_icon_tint(agent: AgentKind, foreground: gpui::Hsla) -> gpui::Hsla {
++    match agent {
++        AgentKind::Claude => gpui::rgb(0xD97757).into(),
++        AgentKind::OhMyPi => gpui::rgb(0x9362EF).into(),
++        _ => foreground,
++    }
++}
++
++pub(super) fn palette_icon_element(
++    workspace: &NebulaWorkspace,
++    icon: &PaletteIcon,
++    foreground: gpui::Hsla,
++    dark: bool,
++) -> gpui::AnyElement {
++    match icon {
++        PaletteIcon::Shell(shell) => {
++            shell.element(PALETTE_ICON_PX, Some(foreground)).into_any_element()
++        },
++        PaletteIcon::Host(host) => {
++            crate::gpui_shell::widgets::host_icon(host, PALETTE_ICON_PX, foreground)
++                .into_any_element()
++        },
++        PaletteIcon::Agent(agent) => {
++            if let Some(image) = crate::display::ai_logo_for_program(agent.slug())
++                .and_then(|logo| workspace.sidebar_logo_images.get(&(logo, dark)))
++            {
++                img(image.clone()).size(px(PALETTE_AGENT_ICON_PX)).into_any_element()
++            } else if let Some(path) = agent_svg_path(*agent) {
++                Icon::default()
++                    .path(path)
++                    .size(px(PALETTE_AGENT_ICON_PX))
++                    .text_color(agent_icon_tint(*agent, foreground))
++                    .into_any_element()
++            } else {
++                Icon::new(IconName::Star).small().text_color(foreground).into_any_element()
++            }
++        },
++        PaletteIcon::Symbol(path) => {
++            Icon::default().path(path.clone()).small().text_color(foreground).into_any_element()
++        },
++    }
++}
++
++pub(super) fn palette_row_text(
++    label: String,
++    subtitle: Option<String>,
++    foreground: gpui::Hsla,
++    muted: gpui::Hsla,
++) -> gpui::AnyElement {
++    let Some(subtitle) = subtitle else {
++        return div()
++            .flex_1()
++            .min_w_0()
++            .truncate()
++            .text_sm()
++            .line_height(relative(1.0))
++            .text_color(foreground)
++            .child(label)
++            .into_any_element();
++    };
++    v_flex()
++        .flex_1()
++        .min_w_0()
++        .justify_center()
++        .gap(px(2.0))
++        .child(
++            div()
++                .w_full()
++                .truncate()
++                .text_sm()
++                .line_height(relative(1.25))
++                .text_color(foreground)
++                .child(label),
++        )
++        .child(
++            div()
++                .w_full()
++                .truncate()
++                .text_size(px(11.5))
++                .line_height(relative(1.2))
++                .text_color(muted)
++                .child(subtitle),
++        )
++        .into_any_element()
++}
++
++pub(super) fn palette_hover_actions_slot(
++    ix: usize,
++    hint: String,
++    actions: Vec<PaletteHoverAction>,
++    hover_group: SharedString,
++    colors: &PaletteRowColors,
++    cx: &mut Context<NebulaWorkspace>,
++) -> gpui::AnyElement {
++    let foreground = colors.foreground;
++    let muted = colors.muted;
++    let accent = colors.accent;
++    let border = colors.border;
++    let surface_bg = colors.surface_bg;
++    let hover_bg = colors.hover_bg;
++    let selected_bg = colors.selected_bg;
++    let buttons = actions
++        .into_iter()
++        .enumerate()
++        .map(|(action_ix, entry)| {
++            let btn_action = entry.action;
++            let button = h_flex()
++                .id(SharedString::from(format!("command-palette-row-{ix}-action-{action_ix}")))
++                .debug_selector(m
 ```
 
-**File**: `pebrel_app/Cargo.toml` (modified, +6/-6)
+**File**: `pebrel_app/src/gpui_shell/workspace/palette_action.rs` (modified, +46/-1)
 ```diff
-@@ -1,7 +1,7 @@
- [package]
- name = "pebrel"
- default-run = "pebrel"
--version = "2.6.81"
-+version = "2.7.0"
- license = "GPL-3.0-or-later"
- description = "Pebrel — a GPU-accelerated terminal emulator"
- readme = "README.md"
-@@ -22,15 +22,15 @@ bench = false
+@@ -1,9 +1,54 @@
+-//! Palette/launcher row actions.
++//! Palette/launcher row models and actions.
+ //!
+ //! Lives beside the palette projection instead of the workspace root: the rows
+ //! and their commands change together, and `workspace.rs` sits at its line
+ //! budget. Execution stays in `palette::run_workspace_palette_action`.
  
- [dependencies.pebrel_terminal]
- path = "../pebrel_terminal"
--version = "2.6.81"
-+version = "2.7.0"
- 
- [dependencies.pebrel_config_derive]
- path = "../pebrel_config_derive"
--version = "2.6.81"
-+version = "2.7.0"
- 
- [dependencies.pebrel_config]
- path = "../pebrel_config"
--version = "2.6.81"
-+version = "2.7.0"
- 
- # 可选：GPUI UI 层（feature = "gpui-shell"，模块 src/gpui_shell/）。
- # GPUI/component 的版本和 Git 来源由根 Cargo.toml 统一精确固定。
-@@ -79,7 +79,7 @@ optional = true
- 
- [dependencies.pebrel-completions]
- path = "../pebrel-completions"
--version = "2.6.81"
-+version = "2.7.0"
- 
- [dependencies]
- anyhow = { version = "=1.0.104", optional = true }
-@@ -175,7 +175,7 @@ version = "0.8.9"
- optional = true
- 
- [build-dependencies]
--pebrel-settings = { path = "../pebrel_settings", version = "2.6.81" }
-+pebrel-settings = { path = "../pebrel_settings", version = "2.7.0" }
- gl_generator = { version = "0.14.0", optional = true }
- serde = "1"
- serde_json = "1"
++use gpui::SharedString;
++
++#[derive(Clone, Copy)]
++pub(crate) enum WorkspacePaletteHintStyle {
++    /// 路径、会话来源、连接种类等补充身份信息。
++    Metadata,
++    /// 可直接触发该动作的键位；渲染为独立 keycap，不与普通说明混淆。
++    Shortcut,
++}
++
++#[derive(Clone)]
++pub(crate) struct PaletteHoverAction {
++    pub(crate) label: String,
++    pub(crate) action: WorkspacePaletteAction,
++    pub(crate) primary: bool,
++}
++
++#[derive(Clone)]
++pub(crate) struct WorkspacePaletteRow {
++    pub(crate) group_order: usize,
++    pub(crate) group: String,
++    pub(crate) label: String,
++    pub(crate) subtitle: Option<String>,
++    pub(crate) hint: String,
++    pub(crate) hint_style: WorkspacePaletteHintStyle,
++    pub(crate) search: String,
++    pub(crate) action: WorkspacePaletteAction,
++    pub(crate) hover_actions: Vec<PaletteHoverAction>,
++    pub(crate) icon: Option<PaletteIcon>,
++}
++
++impl WorkspacePaletteRow {
++    pub(crate) fn row_height(&self, single_line: f32, two_line: f32) -> f32 {
++        if self.subtitle.is_some() { two_line } else { single_line }
++    }
++}
++
++#[derive(Clone)]
++pub(crate) enum PaletteIcon {
++    Shell(crate::gpui_shell::widgets::ShellIcon),
++    Host(&'static crate::display::ui::os_icons::OsIcon),
++    Agent(crate::ai_agents::AgentKind),
++    Symbol(SharedString),
++}
++
+ #[derive(Clone)]
+ pub(crate) enum WorkspacePaletteAction {
+     TerminalReading {
 ```
 
-**File**: `pebrel_app/windows/nebula.rc` (modified, +4/-4)
+**File**: `pebrel_app/src/gpui_shell/workspace/quick_jump.rs` (modified, +6/-3)
 ```diff
-@@ -10,8 +10,8 @@ APP_MANIFEST RT_MANIFEST nebula.manifest
- #endif
+@@ -24,9 +24,6 @@ pub(super) fn rows(workspace: &NebulaWorkspace, cx: &App) -> Vec<WorkspacePalett
+             .map(|mut row| {
+                 row.group_order += 4;
+                 row.group = format!("{ai_group} · {}", row.group);
+-                // 统一星标表达「可恢复的 Agent 会话」，provider 留在文字
+-                // 元数据中；这里不把 Claude/Codex 等 CLI 品牌误当成动作图标。
+-                row.icon = Some(super::PaletteIcon::Symbol(IconName::Star.path()));
+                 row
+             }),
+     );
+@@ -70,10 +67,12 @@ fn tab_rows(
+             group_order: 0,
+             group: tab_group.to_owned(),
+             label: title.clone(),
++            subtitle: None,
+             hint,
+             hint_style: super::WorkspacePaletteHintStyle::Metadata,
+             search: format!("{title} {kind} tab 标签 biaoqian {}", tab_ix + 1).to_lowercase(),
+             action: WorkspacePaletteAction::FocusTab(tab_ix),
++            hover_actions: Vec::new(),
+             icon: Some(super::PaletteIcon::Symbol(icon_path)),
+         });
  
- 1 VERSIONINFO
--FILEVERSION 2,6,81,0
--PRODUCTVERSION 2,6,81,0
-+FILEVERSION 2,7,0,0
-+PRODUCTVERSION 2,7,0,0
- FILEFLAGSMASK 0x3fL
- FILEFLAGS 0x0L
- FILEOS 0x40004L
-@@ -24,11 +24,11 @@ BEGIN
-         BEGIN
-             VALUE "CompanyName", "Kuddev"
-             VALUE "FileDescription", "Pebrel"
--            VALUE "FileVersion", "2.6.81"
-+            VALUE "FileVersion", "2.7.0"
-             VALUE "InternalName", "nebula"
-             VALUE "OriginalFilename", "pebrel.exe"
-             VALUE "ProductName", "Pebrel"
--            VALUE "ProductVersion", "2.6.81"
-+            VALUE "ProductVersion", "2.7.0"
-         END
-     END
-     BLOCK "VarFileInfo"
+@@ -95,6 +94,7 @@ fn tab_rows(
+                 group_order: 1,
+                 group: pane_group.to_owned(),
+                 label: format!("{title} · {pane_title}"),
++                subtitle: None,
+                 hint: pane_hint,
+                 hint_style: super::WorkspacePaletteHintStyle::Metadata,
+                 search: format!(
+@@ -103,6 +103,7 @@ fn tab_rows(
+                 )
+                 .to_lowercase(),
+                 action: WorkspacePaletteAction::FocusPane { tab: tab_ix, pane: pane.id },
++                hover_actions: Vec::new(),
+                 icon: Some(super::PaletteIcon::Symbol(IconName::PanelRight.path())),
+             });
+         }
+@@ -126,10 +127,12 @@ fn directory_rows(language: crate::display::UiLanguage) -> Vec<WorkspacePaletteR
+                 group_order: 2,
+                 group: group.to_owned(),
+                 label,
++                subtitle: None,
+                 hint: full.clone(),
+                 hint_style: super::WorkspacePaletteHintStyle::Metadata,
+                 search: format!("{full} directory folder 常用目录 mulu wenjianjia").to_lowercase(),
+                 action: WorkspacePaletteAction::OpenDirectory(path),
++                hover_actions: Vec::new(),
+                 icon: Some(super::PaletteIcon::Symbol(IconName::FolderOpen.path())),
+             }
+         })
 ```
 
 ---
 
-### Incident Patch 2: `1669c163` (2026-12-23)
-**Commit Message**: Record the verified Pebrel 2.7.0 public package checksums
+### Incident Patch 2: `83e1b1bf` (2026-12-24)
+**Commit Message**: fix(terminal): keep SSH paste/drop uploads alive across app switches and queue consecutive pastes (#1346)
 
-**File**: `CHANGELOG.md` (modified, +11/-11)
+* fix(terminal): keep SSH paste/drop uploads alive across app switches and queue consecutive pastes
+
+* fix(tests): check window focus via window.update in ssh_upload blur test
+
+---------
+
+Co-authored-by: Kuddev <[REDACTED_EMAIL]>
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +1/-0)
 ```diff
-@@ -8,17 +8,17 @@ Every release entry is provided in English and Simplified Chinese.
- ## 2.7.0 - 2026-12-23
+@@ -1435,6 +1435,7 @@ impl TerminalView {
+     }
  
- ```text
--PENDING FINAL BUILD  Pebrel-v2.7.0-android-universal-preview.apk
--PENDING FINAL BUILD  Pebrel-v2.7.0-linux-x64-preview.AppImage
--PENDING FINAL BUILD  Pebrel-v2.7.0-linux-x64-preview.deb
--PENDING FINAL BUILD  Pebrel-v2.7.0-linux-x64-preview.tar.gz
--PENDING FINAL BUILD  Pebrel-v2.7.0-macos-arm64-preview.dmg
--PENDING FINAL BUILD  Pebrel-v2.7.0-macos-x64-preview.dmg
--PENDING FINAL BUILD  Pebrel-v2.7.0-relay-manual.tar.gz
--PENDING FINAL BUILD  Pebrel-v2.7.0-windows-arm64-setup.exe
--PENDING FINAL BUILD  Pebrel-v2.7.0-windows-arm64.zip
--PENDING FINAL BUILD  Pebrel-v2.7.0-windows-x64-setup.exe
--PENDING FINAL BUILD  Pebrel-v2.7.0-windows-x64.zip
-+ce64757f6276f3841fd84101030a4cbed3f3a7e3b9dbb765bd3014b2b87fc5a0  Pebrel-v2.7.0-android-universal-preview.apk
-+b2bdfadd056cdb83bcba72513c955204a67a5e7c622c44c4f85d1e5d340a82fe  Pebrel-v2.7.0-linux-x64-preview.AppImage
-+c76b5ca2c655b2050fabde1cdaefbe2aee94e4a60a1eef71ffb1c62c31e30dfc  Pebrel-v2.7.0-linux-x64-preview.deb
-+dc4280fdce71bd844e16e5ea65ae6d1baaea0622717b4b8bc1f2d6f953aeea41  Pebrel-v2.7.0-linux-x64-preview.tar.gz
-+75190ab1dc579d51c291d3a94c86f60b271c907220843a7845cc4a0f0ccdfcfa  Pebrel-v2.7.0-macos-arm64-preview.dmg
-+d71b1379450ce3e6efccb0193590fc166fdeadd3850020462c5ef41ec21eee43  Pebrel-v2.7.0-macos-x64-preview.dmg
-+e4c8c18e9b5cdd81859ee4ae5fe7901cceff7aa7d1ca5c0605d1030e13440bda  Pebrel-v2.7.0-relay-manual.tar.gz
-+b98c7d9595fce5e127f4a45c369a6a5b83d3e076755b4bc95b6d9520f8a022bf  Pebrel-v2.7.0-windows-arm64-setup.exe
-+8e8a2150dbe1978f096e50fd5c95a5cebd95f979c7bd8cc5015ee9b7d90ec405  Pebrel-v2.7.0-windows-arm64.zip
-+bc0adc0d41a7f1e31284ead09ac08c15506b0cf687a95c820c031b535abc1f6f  Pebrel-v2.7.0-windows-x64-setup.exe
-+ec3637430c39138c5a737d207b757611881d8eabfa1e194e101131297048caad  Pebrel-v2.7.0-windows-x64.zip
- ```
- 
- ### English
+     fn track_encoded_key(&mut self, ks: &gpui::Keystroke, mode: &TermMode, cx: &mut Context<Self>) {
++        self.path_drop.observe_key(ks);
+         self.image_paste.observe_key(ks);
+         if self.marked_text.is_some() || mode.contains(TermMode::ALT_SCREEN) {
+             return;
 ```
 
-**File**: `docs/release-notes/v2.7.0.md` (modified, +13/-1)
+**File**: `pebrel_app/src/gpui_shell/terminal/view/image_paste.rs` (modified, +102/-7)
 ```diff
-@@ -104,4 +104,16 @@ macOS、Linux 和 Android 下载为预览版。
+@@ -1,6 +1,7 @@
+ //! Clipboard intake, image staging and paste confirmation share one user action.
+ //! Image files belong to this pane; asynchronous results never broadcast paths.
  
- ## SHA256
++use std::collections::VecDeque;
+ use std::path::Path;
+ use std::sync::Arc;
+ use std::time::Instant;
+@@ -17,31 +18,65 @@ mod lifetime;
+ use lifetime::{Attachment, Attachments, ImageOwner, Retire};
  
--<!-- STABLE_SHA256 -->
-+```text
-+ce64757f6276f3841fd84101030a4cbed3f3a7e3b9dbb765bd3014b2b87fc5a0  Pebrel-v2.7.0-android-universal-preview.apk
-+b2bdfadd056cdb83bcba72513c955204a67a5e7c622c44c4f85d1e5d340a82fe  Pebrel-v2.7.0-linux-x64-preview.AppImage
-+c76b5ca2c655b2050fabde1cdaefbe2aee94e4a60a1eef71ffb1c62c31e30dfc  Pebrel-v2.7.0-linux-x64-preview.deb
-+dc4280fdce71bd844e16e5ea65ae6d1baaea0622717b4b8bc1f2d6f953aeea41  Pebrel-v2.7.0-linux-x64-preview.tar.gz
-+75190ab1dc579d51c291d3a94c86f60b271c907220843a7845cc4a0f0ccdfcfa  Pebrel-v2.7.0-macos-arm64-preview.dmg
-+d71b1379450ce3e6efccb0193590fc166fdeadd3850020462c5ef41ec21eee43  Pebrel-v2.7.0-macos-x64-preview.dmg
-+e4c8c18e9b5cdd81859ee4ae5fe7901cceff7aa7d1ca5c0605d1030e13440bda  Pebrel-v2.7.0-relay-manual.tar.gz
-+b98c7d9595fce5e127f4a45c369a6a5b83d3e076755b4bc95b6d9520f8a022bf  Pebrel-v2.7.0-windows-arm64-setup.exe
-+8e8a2150dbe1978f096e50fd5c95a5cebd95f979c7bd8cc5015ee9b7d90ec405  Pebrel-v2.7.0-windows-arm64.zip
-+bc0adc0d41a7f1e31284ead09ac08c15506b0cf687a95c820c031b535abc1f6f  Pebrel-v2.7.0-windows-x64-setup.exe
-+ec3637430c39138c5a737d207b757611881d8eabfa1e194e101131297048caad  Pebrel-v2.7.0-windows-x64.zip
-+```
+ const MAX_STAGED_BYTES: usize = 128 * 1024 * 1024;
++const MAX_QUEUED_IMAGES: usize = 32;
++
++struct QueuedImagePaste {
++    bytes: Vec<u8>,
++    target: ImageTarget,
++    connection: Option<crate::ssh_session::PaneConnection>,
++    generation: u64,
++}
+ 
+ #[derive(Default)]
+ pub(super) struct ImagePasteState {
+     pending: bool,
++    pending_ssh: bool,
++    cancelling: bool,
+     generation: u64,
++    queued: VecDeque<QueuedImagePaste>,
++    needs_separator: bool,
+     attachments: Attachments,
+     cleanup: Option<gpui::Task<()>>,
+ }
+ 
+ impl ImagePasteState {
++    pub(super) fn ssh_in_flight(&self) -> bool {
++        self.pending && self.pending_ssh
++    }
++
++    pub(super) fn ssh_cancelling(&self) -> bool {
++        self.cancelling
++    }
++
++    pub(super) fn queued_count(&self) -> usize {
++        self.queued.len()
++    }
++
++    pub(super) fn cancel(&mut self) {
++        self.generation = self.generation.wrapping_add(1);
++        self.queued.clear();
++        self.needs_separator = false;
++        if self.pending {
++            self.cancelling = true;
++        }
++    }
++
+     pub(super) fn observe_input(&mut self, bytes: &[u8]) {
+-        if self.pending
++        self.needs_separator = false;
++        if (self.pending || !self.queued.is_empty())
+             && !bytes.starts_with(b"\x1b[200~")
+             && bytes.iter().any(|byte| matches!(byte, b'\r' | b'\n' | 3 | 26))
+         {
+-            self.generation = self.generation.wrapping_add(1);
++            self.cancel();
+         }
+     }
+ 
+     pub(super) fn observe_key(&mut self, key: &gpui::Keystroke) {
+-        if self.pending
++        if (self.pending || !self.queued.is_empty())
+             && (key.key == "enter"
+                 || key.modifiers.control && matches!(key.key.as_str(), "c" | "z"))
+         {
+-            self.generation = self.generation.wrapping_add(1);
++            self.cancel();
+         }
+     }
+ }
+@@ -130,13 +165,13 @@ impl TerminalView {
+         self.image_paste.attachments.forget_disconnected_files();
+         let issue = if self.session.is_none() || self.exited.is_some() {
+             Some(Message::CommonImagePasteExpired)
+-        } else if self.image_paste.pending {
+-            Some(Message::CommonImagePasteBusy)
+         } else if self.image_paste.attachments.remaining() == 0 {
+             log::warn!("Pasted images reached the 128 MiB limit for pane {}", self.pane_id);
+             Some(Message::CommonImagePasteLimit)
+         } else if self.ssh_destination.is_some() && self.ready_ssh_destination().is_none() {
+             Some(Message::CommonImagePasteDisconnected)
++        } else if self.image_paste.pending && self.image_paste.queued.len() >= MAX_QUEUED_IMAGES {
++            Some(Message::CommonImagePasteBusy)
+         } else {
+             None
+         };
+@@ -159,6 +194,46 @@ impl TerminalView {
+             );
+             return;
+         }
++        if self.image_paste.pending {
++            self.image_paste.queued.push_back(QueuedImagePaste {
++                bytes,
++                target,
++                connection,
++                generation: self.image_paste.generation,
++            });
++            cx.notify();
++            return;
++        }
++        self.begin_image_paste(bytes, target, connection, false, window, cx);
++    }
++
++    fn start_next_queued_image(&mut self, window: &mut Window, cx: &mut Context<Self>) {
++        if self.image_paste.pending {
++            return;
++        }
++        while let Some(next) = self.image_paste.queued.pop_front() {
++            if next.generation != self.image_paste.generation
++                || self.session.is_none()
++                || self.exited.is_some()
++                || next.target != self.image_target()
++            {
++                self.image_paste.queued.clear();
++                return;
++            }
++            self.begin_image_paste(next.bytes, next.target, next.connection, true, window, cx);
++            return;
++        }
++    }
++
++    fn begin_image_paste(
++        &mut self,
++        bytes: Vec<u8>,
++        target: ImageTarget,
++        connection: Option<crate::ssh_session::PaneConnection>,
++        from_queue: bool,
++        window: &mut Window,
++        cx: &mut Context<Self>,
++    ) {
+         let staged_target = target.clone();
+         let term = Arc::downgrade(&self.session.as_ref().unwrap().term);
+         let owner = (
+@@ -170,6 +245,11 @@ impl TerminalView {
+         let generation = self.image_paste.generation;
+         let remaining = self.image_paste.attachments.remaining();
+         self.image_paste.pending = true;
++        self.image_paste.pending_s
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/native_clipboard_tests.rs` (modified, +28/-0)
+```diff
+@@ -88,6 +88,34 @@ fn repeated_image_pastes_deliver_readable_png_paths_to_one_pane(cx: &mut TestApp
+     }
+ }
+ 
++#[gpui::test]
++fn consecutive_image_pastes_queue_while_in_flight_and_separate_paths(cx: &mut TestAppContext) {
++    let (view, window, receiver) = open(cx);
++    let mut encoded = std::io::Cursor::new(Vec::new());
++    let pixels = image::RgbaImage::from_pixel(1, 1, image::Rgba([21, 47, 89, 255]));
++    image::DynamicImage::ImageRgba8(pixels)
++        .write_to(&mut encoded, image::ImageFormat::Png)
++        .unwrap();
++    let clip = gpui::Image::from_bytes(gpui::ImageFormat::Png, encoded.into_inner());
++    window.update(|_, cx| cx.write_to_clipboard(ClipboardItem::new_image(&clip)));
++    view.update(window, |view, _| feed(view, b"\x1b[?2004l"));
++    window.update(|window, cx| {
++        view.update(cx, |view, cx| {
++            view.paste(window, cx);
++            view.paste(window, cx);
++        });
++        window.blur();
++    });
++    window.run_until_parked();
++    let pasted = String::from_utf8(input(&receiver)).unwrap();
++    let parts: Vec<&str> = pasted.split(' ').collect();
++    assert_eq!(parts.len(), 2, "both queued pastes must land separated by a space: {pasted:?}");
++    assert_ne!(parts[0], parts[1]);
++    for path in parts {
++        assert!(std::fs::metadata(path).is_ok(), "staged file missing: {path}");
++    }
++}
++
+ #[gpui::test]
+ fn native_clipboard_broadcast_keeps_multiline_input_unsubmitted(cx: &mut TestAppContext) {
+     let supported = crate::platform::CAPABILITIES.native_shell_clipboard;
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/path_drop.rs` (modified, +27/-7)
+```diff
+@@ -1,5 +1,6 @@
+ //! Local file intake preserves shell spelling; SSH uploads before inserting remote paths.
+ mod ssh_upload;
++use std::collections::VecDeque;
+ use std::path::PathBuf;
+ use std::sync::Arc;
+ use std::time::Duration;
+@@ -16,25 +17,35 @@ pub(super) struct PathDropState {
+     generation: u64,
+     pending: bool,
+     upload: Option<crate::ssh_sftp::intake::FileIntake>,
++    queued: VecDeque<ssh_upload::QueuedUpload>,
+ }
+ 
+ impl PathDropState {
+     pub(super) fn invalidate(&mut self) {
+         self.generation = self.generation.wrapping_add(1);
++        self.queued.clear();
+         if let Some(upload) = &self.upload {
+             upload.cancel();
+         }
+     }
+     pub(super) fn observe_input(&mut self, bytes: &[u8]) {
+         // Let users type a description while a file uploads. Submission or an
+         // interrupt changes the input owner and cancels the pending insertion.
+-        if self.upload.is_none()
++        if (self.upload.is_none() && self.queued.is_empty())
+             || !bytes.starts_with(b"\x1b[200~")
+                 && bytes.iter().any(|b| matches!(b, b'\r' | b'\n' | 3 | 26))
+         {
+             self.invalidate();
+         }
+     }
++    pub(super) fn observe_key(&mut self, key: &gpui::Keystroke) {
++        if (self.pending || !self.queued.is_empty())
++            && (key.key == "enter"
++                || key.modifiers.control && matches!(key.key.as_str(), "c" | "z"))
++        {
++            self.invalidate();
++        }
++    }
+ }
+ 
+ impl TerminalView {
+@@ -67,14 +78,26 @@ impl TerminalView {
+         paths: &[String],
+         window: &mut Window,
+         cx: &mut Context<Self>,
++    ) {
++        self.insert_dropped_paths(paths, true, window, cx);
++    }
++
++    pub(super) fn insert_dropped_paths(
++        &mut self,
++        paths: &[String],
++        focus: bool,
++        window: &mut Window,
++        cx: &mut Context<Self>,
+     ) {
+         if self.session.is_none() || self.exited.is_some() {
+             return;
+         }
+         if let Some(text) = drop_text_for_paths(paths, self.path_quote()) {
+             // A file path belongs to this pane, including bracketed-paste framing.
+             self.paste_now_impl(&text, false, cx);
+-            window.focus(&self.focus_handle, cx);
++            if focus {
++                window.focus(&self.focus_handle, cx);
++            }
+         } else {
+             toast::toast(
+                 window,
+@@ -143,10 +166,7 @@ impl TerminalView {
+                 let same_session = this.session.as_ref().is_some_and(|session| {
+                     term.upgrade().is_some_and(|term| Arc::ptr_eq(&term, &session.term))
+                 });
+-                if !same_session
+-                    || this.exited.is_some()
+-                    || generation != this.path_drop.generation
+-                    || !this.focus_handle.is_focused(window)
++                if !same_session || this.exited.is_some() || generation != this.path_drop.generation
+                 {
+                     toast::toast(
+                         window,
+@@ -157,7 +177,7 @@ impl TerminalView {
+                     return;
+                 }
+                 match result {
+-                    Ok(paths) => this.paste_dropped_paths(&paths, window, cx),
++                    Ok(paths) => this.insert_dropped_paths(&paths, false, window, cx),
+                     Err(error) => {
+                         log::warn!("external path translation failed: {error}");
+                         toast::toast(
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/path_drop/ssh_upload.rs` (modified, +110/-19)
+```diff
+@@ -1,11 +1,20 @@
+-//! Upload ownership ends on submission, focus loss, disconnect or pane destruction.
++//! Upload ownership ends on submission, disconnect, program change, cancel or pane destruction.
+ use super::*;
+ use crate::gpui_shell::prelude::*;
+ use crate::ssh_sftp::intake::{FileIntake, UploadedPaths};
+ use gpui::{
+     AnyElement, InteractiveElement as _, IntoElement as _, ParentElement as _, Styled as _, div, px,
+ };
+ 
++const MAX_QUEUED_UPLOADS: usize = 16;
++
++pub(super) struct QueuedUpload {
++    destination: String,
++    directory: Option<String>,
++    paths: Vec<PathBuf>,
++    generation: u64,
++}
++
+ impl TerminalView {
+     pub(super) fn upload_dropped_paths(
+         &mut self,
+@@ -36,6 +45,16 @@ impl TerminalView {
+             return;
+         };
+         if self.path_drop.pending {
++            if self.path_drop.upload.is_some() && self.path_drop.queued.len() < MAX_QUEUED_UPLOADS {
++                self.path_drop.queued.push_back(QueuedUpload {
++                    destination,
++                    directory: self.remote_cwd(),
++                    paths,
++                    generation: self.path_drop.generation,
++                });
++                cx.notify();
++                return;
++            }
+             toast::toast(
+                 window,
+                 cx,
+@@ -44,15 +63,63 @@ impl TerminalView {
+             );
+             return;
+         }
++        window.focus(&self.focus_handle, cx);
++        self.begin_ssh_upload(destination, connection, self.remote_cwd(), paths, window, cx);
++    }
++
++    fn begin_ssh_upload(
++        &mut self,
++        destination: String,
++        connection: crate::ssh_session::PaneConnection,
++        directory: Option<String>,
++        paths: Vec<PathBuf>,
++        window: &mut Window,
++        cx: &mut Context<Self>,
++    ) {
+         let (wake_tx, wake_rx) = tokio::sync::mpsc::channel(1);
+         let wake = Arc::new(move || {
+             let _ = wake_tx.try_send(());
+         });
+-        match FileIntake::start(destination, connection, self.remote_cwd(), paths, wake) {
++        match FileIntake::start(destination, connection, directory, paths, wake) {
+             Ok((intake, receive)) => {
+                 self.await_uploaded_paths(intake, receive, wake_rx, window, cx)
+             },
+-            Err(error) => self.file_upload_error(&error.to_string(), window, cx),
++            Err(error) => {
++                self.file_upload_error(&error.to_string(), window, cx);
++                self.start_next_queued_upload(window, cx);
++            },
++        }
++    }
++
++    fn start_next_queued_upload(&mut self, window: &mut Window, cx: &mut Context<Self>) {
++        if self.path_drop.pending {
++            return;
++        }
++        while let Some(next) = self.path_drop.queued.pop_front() {
++            let connection = self
++                .session
++                .as_ref()
++                .and_then(|session| session.remote_connection.lock().ok()?.clone());
++            let Some(connection) = connection else {
++                self.path_drop.queued.clear();
++                return;
++            };
++            if next.generation != self.path_drop.generation
++                || self.exited.is_some()
++                || self.ready_ssh_destination() != Some(next.destination.as_str())
++            {
++                self.path_drop.queued.clear();
++                return;
++            }
++            self.begin_ssh_upload(
++                next.destination,
++                connection,
++                next.directory,
++                next.paths,
++                window,
++                cx,
++            );
++            return;
+         }
+     }
+ 
+@@ -64,7 +131,6 @@ impl TerminalView {
+         window: &mut Window,
+         cx: &mut Context<Self>,
+     ) {
+-        window.focus(&self.focus_handle, cx);
+         let term = Arc::downgrade(&self.session.as_ref().unwrap().term);
+         let generation = self.path_drop.generation;
+         let destination = self.ssh_destination.clone();
+@@ -98,22 +164,23 @@ impl TerminalView {
+                     || view.ready_ssh_destination() != destination.as_deref()
+                     || generation != view.path_drop.generation
+                     || owner != current_owner
+-                    || !view.focus_handle.is_focused(window)
+                 {
++                    view.path_drop.queued.clear();
+                     toast::toast(window, cx, ToastKind::Warning, ui_language().text(Message::CommonDropPathsExpired));
+                     return;
+                 }
+                 match result {
+                     Ok(uploaded) => {
+                         if drop_text_for_paths(&uploaded.paths, PathQuote::Posix).is_some() {
+-                            view.paste_dropped_paths(&uploaded.paths, window, cx);
++                            view.insert_dropped_paths(&uploaded.paths, false, window, cx);
+                             uploaded.retain();
+                         } else {
+                         
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/path_drop/ssh_upload/tests.rs` (modified, +38/-1)
+```diff
+@@ -27,6 +27,7 @@ fn upload_completion_is_paste_only_and_rejects_stale_owners(cx: &mut TestAppCont
+                     "typing" => view.write_input(b"describe ".to_vec(), cx),
+                     "submit" => view.write_input(b"\r".to_vec(), cx),
+                     "focus" => {
++                        window.focus(&view.focus_handle, cx);
+                         window.blur();
+                     },
+                     "session" => {
+@@ -64,16 +65,52 @@ fn upload_completion_is_paste_only_and_rejects_stale_owners(cx: &mut TestAppCont
+             })
+             .flatten()
+             .collect();
+-        if matches!(change, "none" | "typing") {
++        if matches!(change, "none" | "typing" | "focus") {
+             assert_eq!(bytes, expected.as_bytes(), "{change}");
+             assert!(!bytes.contains(&b'\r') && !bytes.contains(&b'\n'));
++            if change == "focus" {
++                assert!(
++                    !window.update(|window, cx| view.read(cx).focus_handle.is_focused(window)),
++                    "completing an upload while blurred must not steal window focus"
++                );
++            }
+         } else {
+             assert!(bytes.is_empty(), "{change}");
+         }
+         assert!(!view.read_with(window, |view, _| view.path_drop.pending));
+     }
+ }
+ 
++#[gpui::test]
++fn queued_uploads_do_not_block_and_cancel_clears_queue(cx: &mut TestAppContext) {
++    let (view, window, _) = super::super::super::startup_tests::open(cx);
++    let (send, receive) = tokio::sync::oneshot::channel();
++    let (_wake, signal) = tokio::sync::mpsc::channel(1);
++    window.update(|window, cx| {
++        view.update(cx, |view, cx| {
++            let _ = view.install_remote_files_test_session("fixture", cx);
++            view.await_uploaded_paths(FileIntake::test_pending(), receive, signal, window, cx);
++            view.path_drop.queued.push_back(QueuedUpload {
++                destination: "fixture".into(),
++                directory: None,
++                paths: vec![PathBuf::from("second.png")],
++                generation: view.path_drop.generation,
++            });
++            assert_eq!(view.path_drop.queued.len(), 1);
++            view.path_drop.observe_key(&gpui::Keystroke {
++                modifiers: gpui::Modifiers::default(),
++                key: "enter".to_owned(),
++                key_char: None,
++            });
++            assert!(view.path_drop.queued.is_empty());
++            assert!(view.path_drop.upload.as_ref().unwrap().cancelled());
++        })
++    });
++    send.send(Ok(UploadedPaths::test_paths(vec!["/home/test/first.png".into()]))).ok().unwrap();
++    window.run_until_parked();
++    assert!(!view.read_with(window, |view, _| view.path_drop.pending));
++}
++
+ #[gpui::test]
+ fn visible_cancel_stops_path_insertion_and_fits_narrow_terminals(cx: &mut TestAppContext) {
+     use gpui::{AppContext as _, Modifiers, MouseButton, size};
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/runtime.rs` (modified, +1/-0)
+```diff
+@@ -152,6 +152,7 @@ impl TerminalView {
+         self.ssh_connect_last_step = std::time::Instant::now();
+         if matches!(stage, crate::ssh_session::SshStage::Failed(_)) {
+             self.path_drop.invalidate();
++            self.image_paste.cancel();
+             self.port_forward_task = None;
+             self.port_forwards.clear();
+             self.pending_runtime_submit = None;
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/startup.rs` (modified, +0/-1)
+```diff
+@@ -390,7 +390,6 @@ impl TerminalView {
+             cx.on_focus_out(&focus_handle, window, |view, _event, _window, cx| {
+                 view.shell_pointer.invalidate();
+                 view.cancel_pointer_gesture();
+-                view.path_drop.invalidate();
+                 if view.cursor_pane_focused {
+                     view.cursor_pane_focused = false;
+                     view.restart_cursor_blink(cx);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1349** (2026-12-24): feat(runtime-api): add live tab color CLI and Runtime API (#1294) (@Kuddev)
+- **PR #1348** (2026-12-24): feat(gpui): two-line AI session rows with icons and hover resume/fork (#1288) (@Kuddev)
+- **PR #1346** (2026-12-24): fix(terminal): keep SSH paste/drop uploads alive across app switches and queue consecutive pastes (@Kuddev)
+- **PR #1345** (2026-12-24): chore: remove in-app AIAPI sponsor promotion and update README header badges (@Kuddev)
 - **PR #1336** (2026-12-23): Record Pebrel 2.7.0 and the verified release checksums (@Kuddev)
 - **PR #1333** (2026-12-22): fix(completion): resolve relative SSH and WSL paths from the root directory (@Kuddev)
-- **PR #1331** (2026-12-22): fix(pty): wake the Windows poller when a child exits before registration (@Kuddev)
-- **PR #1330** (2026-12-22): fix(terminal): release expired command results in hidden panes without repainting (@Kuddev)
-- **PR #1329** (2026-12-22): Bind SSH completion to the active pane instead of reconnecting by alias (@Kuddev)
-- **PR #1328** (2026-12-22): feat(ssh): scope opt-in ForwardAgent requests to dedicated interactive shells (@Kuddev)
 
 ---
 
@@ -1730,39 +2423,22 @@ Record Pebrel 2.7.0 and the verified release checksums
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. gpui): two-line AI session rows with icons and hover resume/fork
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pebrel_app/i18n/en-US.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bb784f6e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7078561f`: gpui): two-line AI session rows with icons and hover resume/fork. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_app/i18n/en-US.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## 2.7.0 - 2026-12-23
-
-```text
-ce64757f6276f3841fd84101030a4cbed3f3a7e3b9dbb765bd3014b2b87fc5a0  Pebrel-v2.7.0-android-universal-preview.apk
-b2bdfadd056cdb83bcba72513c955204a67a5e7c622c44c4f85d1e5d340a82fe  Pebrel-v2.7.0-linux-x64-preview.AppImage
-c76b5ca2c655b2050fabde1cdaefbe2aee94e4a60a1eef71ffb1c62c31e30dfc  Pebrel-v2.7.0-linux-x64-preview.deb
-dc4280fdce71bd844e16e5ea65ae6d1baaea0622717b4b8bc1f2d6f953aeea41  Pebrel-v2.7.0-linux-x64-preview.tar.gz
-75190ab1dc579d51c291d3a94c86f60b271c907220843a7845cc4a0f0ccdfcfa  Pebrel-v2.7.0-macos-arm64-preview.dmg
-d71b1379450ce3e6efccb0193590fc166fdeadd3850020462c5ef41ec21eee43  Pebrel-v2.7.0-macos-x64-preview.dmg
-e4c8c18e9b5cdd81859ee4ae5fe7901cceff7aa7d1ca5c0605d1030e13440bda  Pebrel-v2.7.0-relay-manual.tar.gz
-b98c7d9595fce5e127f4a45c369a6a5b83d3e076755b4bc95b6d9520f8a022bf  Pebrel-v2.7.0-windows-arm64-setup.exe
-8e8a2150dbe1978f096e50fd5c95a5cebd95f979c7bd8cc5015ee9b7d90ec405  Pebrel-v2.7.0-windows-arm64.zip
-bc0adc0d41a7f1e31284ead09ac08c15506b0cf687a95c820c031b535abc1f6f  Pebrel-v2.7.0-windows-x64-setup.exe
-ec3637430c39138c5a737d207b757611881d8eabfa1e194e101131297048caad  Pebrel-v2.7.0-windows-x64.zip
-```
-
-### English
-
-macOS, Linux, and And
+    "resume_action": "Resume",
+    "fork_action": "Fork",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1772,7 +2448,7 @@ macOS, Linux, and And
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bb784f6e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7078561f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

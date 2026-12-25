@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source**: github ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
-> **Source Version**: `951a6a66`  
+> **Source Version**: `f224fcc3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T15:15:42.005Z  
+> **Timestamp**: 2026-12-25T22:45:11.120Z  
 > **Learning ID**: `learn-github-octodns-octodns`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T15:15:42.000Z  
+> **Harvest Timestamp**: 2026-12-25T22:45:11.116Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Tools for managing DNS across multiple providers
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 3798 stars
+- **Stars / Engagement**: 3799 stars
 
 ---
 
@@ -754,8 +754,197 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `828b99f5` (2026-12-23)
-**Commit Message**: Fix AutoArpa adding geo and dynamic pool values to the record's own values
+### Incident Patch 1: `f224fcc3` (2026-12-25)
+**Commit Message**: Merge pull request #1517 from octodns/update-requirements
+
+Update requirements.txt
+
+**File**: `.changelog/0b09148e2cc143159a0ff7cac74eabc9.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++type: none
++---
++Update requirements
+```
+
+**File**: `requirements.txt` (modified, +24/-23)
+```diff
+@@ -4,27 +4,28 @@ alabaster==1.0.0
+ anyio==4.16.0
+ anysqlite==0.0.5
+ attrs==26.1.0
+-babel==2.18.0
++babel==2.19.0
+ backports-tarfile==1.2.0; python_version=='3.11'
+-black==26.10.1
++black==26.12.0
+ build==1.6.1
+-certifi==2026.10.23
++certifi==2026.11.20
+ cffi==2.1.1
+ changelet==0.6.1
+-charset-normalizer==3.5.2
++charset-normalizer==3.5.3
+ click==8.5.1
+ comrak==0.0.16
+-coverage==7.17.3
+-cryptography==50.0.2
++coverage==7.18.0
++cryptography==51.0.1
+ dnspython==2.9.2
+-docutils==0.22.4
++docutils==0.22.4; python_version=='3.11' or python_version=='3.12'
++docutils==0.23.2; python_version=='3.13' or python_version=='3.14' or python_version=='3.15'
+ fqdn==1.6.0
+ h11==0.16.0
+-hishel==2.0.0
+-httpcore2==2.16.0
+-httpx2==2.16.0
++hishel==2.1.0
++httpcore2==2.18.1
++httpx2==2.18.1
+ id==1.6.1
+-idna==3.20
++idna==3.22
+ imagesize==2.0.1
+ importlib-metadata==10.2.0; python_version=='3.11'
+ iniconfig==2.3.1
+@@ -38,22 +39,22 @@ jsonschema==4.26.0
+ jsonschema-specifications==2025.9.1
+ keyring==25.7.0
+ lazy-importer==0.1.0; python_version=='3.11'
+-markdown-it-py==4.3.0
++markdown-it-py==4.4.0
+ markupsafe==3.0.4
+-mdit-py-plugins==0.7.0
++mdit-py-plugins==0.8.0
+ mdurl==0.1.2
+ more-itertools==11.2.1
+ msgpack==1.2.4
+ mypy-extensions==1.2.0
+-myst-parser==5.2.0
++myst-parser==5.2.1
+ natsort==8.4.0
+-nh3==0.3.7
+-packaging==26.3
++nh3==0.3.8
++packaging==26.4
+ pathspec==1.1.1
+-platformdirs==4.14.5
++platformdirs==4.16.0
+ pluggy==1.7.0
+ pprintpp==0.4.0
+-proviso==0.4.0
++proviso==0.5.0
+ pycountry==26.2.16
+ pycountry-convert==0.7.2
+ pycparser==3.12
+@@ -66,7 +67,7 @@ pytest-mock==3.17.0
+ pytest-socket==0.8.1
+ python-dateutil==4.0.0
+ pytokens==0.4.1
+-pyyaml==6.0.3
++pyyaml==6.0.5
+ readme-renderer==46.0
+ referencing==0.37.0
+ repoze-lru==0.8
+@@ -78,14 +79,14 @@ rich==15.0.0
+ roman-numerals==4.1.0
+ rpds-py==2026.9.1
+ secretstorage==3.5.0
+-semver==3.1.1
++semver==3.2.2
+ setuptools==84.2.1
+-snowballstemmer==3.1.1
++snowballstemmer==3.2.1
+ sphinx==9.0.4; python_version=='3.11'
+ sphinx==9.1.1; python_version=='3.12'
+ sphinx==9.2.0; python_version=='3.13' or python_version=='3.14' or python_version=='3.15'
+ sphinx-copybutton==0.5.2
+-sphinx-rtd-theme==3.1.0
++sphinx-rtd-theme==3.1.1
+ sphinxcontrib-applehelp==2.0.0
+ sphinxcontrib-devhelp==2.0.0
+ sphinxcontrib-htmlhelp==2.1.0
+@@ -99,6 +100,6 @@ twine==7.0.0
+ typing-extensions==4.16.0
+ tzdata==2026.6
+ unearth==0.19.0
+-urllib3==2.8.0
++urllib3==2.8.1
+ wheel==0.48.0
+ zipp==4.1.2; python_version=='3.11'
+```
+
+---
+
+### Incident Patch 2: `d09cc5dc` (2026-12-25)
+**Commit Message**: Update requirements, pick up docutils 0.23.2 where sphinx allows it
+
+**File**: `requirements.txt` (modified, +9/-8)
+```diff
+@@ -17,7 +17,8 @@ comrak==0.0.16
+ coverage==7.18.0
+ cryptography==51.0.1
+ dnspython==2.9.2
+-docutils==0.22.4
++docutils==0.22.4; python_version=='3.11' or python_version=='3.12'
++docutils==0.23.2; python_version=='3.13' or python_version=='3.14' or python_version=='3.15'
+ fqdn==1.6.0
+ h11==0.16.0
+ hishel==2.1.0
+@@ -38,22 +39,22 @@ jsonschema==4.26.0
+ jsonschema-specifications==2025.9.1
+ keyring==25.7.0
+ lazy-importer==0.1.0; python_version=='3.11'
+-markdown-it-py==4.3.0
++markdown-it-py==4.4.0
+ markupsafe==3.0.4
+-mdit-py-plugins==0.7.0
++mdit-py-plugins==0.8.0
+ mdurl==0.1.2
+ more-itertools==11.2.1
+ msgpack==1.2.4
+ mypy-extensions==1.2.0
+-myst-parser==5.2.0
++myst-parser==5.2.1
+ natsort==8.4.0
+ nh3==0.3.8
+ packaging==26.4
+ pathspec==1.1.1
+-platformdirs==4.15.1
++platformdirs==4.16.0
+ pluggy==1.7.0
+ pprintpp==0.4.0
+-proviso==0.4.0
++proviso==0.5.0
+ pycountry==26.2.16
+ pycountry-convert==0.7.2
+ pycparser==3.12
+@@ -78,14 +79,14 @@ rich==15.0.0
+ roman-numerals==4.1.0
+ rpds-py==2026.9.1
+ secretstorage==3.5.0
+-semver==3.2.1
++semver==3.2.2
+ setuptools==84.2.1
+ snowballstemmer==3.2.1
+ sphinx==9.0.4; python_version=='3.11'
+ sphinx==9.1.1; python_version=='3.12'
+ sphinx==9.2.0; python_version=='3.13' or python_version=='3.14' or python_version=='3.15'
+ sphinx-copybutton==0.5.2
+-sphinx-rtd-theme==3.1.0
++sphinx-rtd-theme==3.1.1
+ sphinxcontrib-applehelp==2.0.0
+ sphinxcontrib-devhelp==2.0.0
+ sphinxcontrib-htmlhelp==2.1.0
+```
+
+---
+
+### Incident Patch 3: `16ac4024` (2026-12-25)
+**Commit Message**: Merge remote-tracking branch 'origin/main' into update-requirements
 
 **File**: `.changelog/26ace3692bd7432bb30256eb0538624f.md` (added, +4/-0)
 ```diff
@@ -766,47 +955,6 @@ Observed empirical fixes and code patches:
 +Fix `AutoArpa` adding geo and dynamic pool values to the record's own `values`
 ```
 
-**File**: `octodns/processor/arpa.py` (modified, +2/-1)
-```diff
-@@ -43,7 +43,8 @@ def process_source_zone(self, desired, sources, lenient=False):
-             if record._type in ('A', 'AAAA') and (
-                 record.name != '*' or self.wildcard_replacement is not None
-             ):
--                ips = record.values
-+                # copy, the record's own values must not change
-+                ips = list(record.values)
-                 if record.geo:
-                     for geo in record.geo.values():
-                         ips += geo.values
-```
-
-**File**: `tests/test_octodns_processor_arpa.py` (modified, +4/-0)
-```diff
-@@ -130,6 +130,8 @@ def test_geo(self):
-             },
-             aa._records,
-         )
-+        # the geo values must not end up in the record's own values
-+        self.assertEqual(['1.2.3.4', '1.2.3.5'], record.values)
- 
-     def test_dynamic(self):
-         zone = Zone('unit.tests.', [])
-@@ -180,6 +182,8 @@ def test_dynamic(self):
-                 aa._records[f'{zone}'], 999
-             )
-             self.assertEqual([(3600, 'dynamic.unit.tests.')], unique_values)
-+        # the pool values must not end up in the record's own values
-+        self.assertEqual(['1.2.3.4', '1.2.3.5'], record.values)
- 
-     def test_multiple_names(self):
-         zone = Zone('unit.tests.', [])
-```
-
----
-
-### Incident Patch 2: `4a76473e` (2026-12-22)
-**Commit Message**: Fix `cname-target-resolvable-in-zone`, `mx-target-resolvable-in-zone` and `srv-target-resolvable-in-zone` reporting targets covered by a wildcard record as missing
-
 **File**: `.changelog/466752901c0f46e09789b6ce702a7e96.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
@@ -816,252 +964,67 @@ Observed empirical fixes and code patches:
 +Fix `cname-target-resolvable-in-zone`, `mx-target-resolvable-in-zone` and `srv-target-resolvable-in-zone` reporting targets covered by a wildcard record as missing
 ```
 
-**File**: `octodns/zone/cname.py` (modified, +2/-2)
+**File**: `.changelog/53bd9d5f3c2a4787adf4c2f66d37dcbe.md` (added, +4/-0)
 ```diff
-@@ -3,7 +3,7 @@
- #
- 
- from .base import Zone
--from .validator import ValidationReason, ZoneValidator
-+from .validator import ValidationReason, ZoneValidator, target_exists
- 
- 
- class CnameCoexistenceValidator(ZoneValidator):
-@@ -111,7 +111,7 @@ def validate(self, zone):
-                 target = str(record.value)
-                 if zone.owns('A', target):
-                     hostname = zone.hostname_from_fqdn(target)
--                    if not zone.get(hostname):
-+                    if not target_exists(zone, hostname, record):
-                         reasons.append(
-                             ValidationReason(
-                                 f'{record._type} record "{record.decoded_fqdn}" points to in-zone target "{target}" that does not exist',
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix alias zones being planned with another zone's `processors` and `lenient` setting instead of their source zone's
 ```
 
-**File**: `octodns/zone/mail.py` (modified, +2/-2)
+**File**: `.changelog/5762461913d24d19bd6f473519391ccb.md` (added, +4/-0)
 ```diff
-@@ -7,7 +7,7 @@
- from re import error as re_error
- 
- from .base import Zone
--from .validator import ValidationReason, ZoneValidator
-+from .validator import ValidationReason, ZoneValidator, target_exists
- 
- 
- class MailZoneValidator(ZoneValidator):
-@@ -548,7 +548,7 @@ def validate(self, zone):
-                     target = value.exchange
-                     if zone.owns('A', target):
-                         hostname = zone.hostname_from_fqdn(target)
--                        if not zone.get(hostname):
-+                        if not target_exists(zone, hostname, record):
-                             reasons.append(
-                                 ValidationReason(
-                                     f'MX record "{record.decoded_fqdn}" points to in-zone target "{target}" that does not exist',
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix empty TXT and SPF values being left out of `record.data`, `Record.copy()`, and YAML dumps
 ```
 
-**File**: `octodns/zone/srv.py` (modified, +2/-2)
+**File**: `.changelog/62c5a27ebdca4412b75a9d104c54e0e4.md` (added, +4/-0)
 ```diff
-@@ -3,7 +3,7 @@
- #
- 
- from .base import Zone
--from .validator import ValidationReason, ZoneValidator
-+from .validator import ValidationReason, ZoneValidator, target_exists
- 
- 
- class SrvTargetNotCnameZoneValidator(ZoneValidator):
-@@ -55,7 +55,7 @@ def validate(self, zone):
-                     target = value.target
-                     if zone.owns('A', target):
-                         hostname = zone.hostname_from_fqdn(target)
--                        if not zone.get(hostname):
-+                        if not target_exists(zone, hostname, record):
-                             reasons.append(
-                                 ValidationReason(
-                                     f'SRV record "{record.decoded_fqdn}" points to in-zone target "{target}" that does not exist',
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix alias zones running their source zone's processors twice, which broke `OwnershipProcessor` and `AcmeManagingProcessor`. Processors now run once on an alias, over the source zone's records as populated
 ```
 
-**File**: `octodns/zone/validator.py` (modified, +30/-0)
+**File**: `.changelog/aabd501a2e7c40ac92ba6133a992a067.md` (added, +4/-0)
 ```diff
-@@ -14,6 +14,36 @@
- ValidationReason
- 
- 
-+def target_exists(zone, hostname, record):
-+    '''
-+    Whether the target of ``record`` has records in ``zone``, either its own or
-+    those of the wildcard that covers it. The only wildcard that can cover a
-+    name is the one immediately below its closest existing ancestor, and a name
-+    with records below it exists, so no wildcard covers it. ``record`` doesn't
-+    count when it is at that wildcard, otherwise it would cover its own missing
-+    target.
-+
-+    Reference: https://datatracker.ietf.org/doc/html/rfc4592#section-3.3.1
-+
-+    :param zone: The Zone to search.
-+    :param hostname: Target name relative to the zone (``''`` for the apex).
-+    :param record: The record that points to the target.
-+    :returns: bool
-+    '''
-+    if zone.get(hostname):
-+        return True
-+
-+    names = {r.name for r in zone.records}
-+    while hostname and not any(
-+        n == hostname or n.endswith(f'.{hostname}') for n in names
-+    ):
-+        hostname = hostname.partition('.')[2]
-+        wildcard = f'*.{hostname}' if hostname else '*'
-+        if zone.get(wildcard) - {record}:
-+            return True
-+    return False
-+
-+
- class ZoneValidatorRegistry:
-     log = getLogger('Zone')
- 
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix TXT and SPF values losing literal wrapping quotes when records are copied, merged, templated, or dumped to YAML
 ```
 
-**File**: `tests/test_octodns_zone_validators_cname.py` (modified, +39/-0)
+**File**: `.changelog/b256827cda8d46eea4229ca8c457440a.md` (added, +4/-0)
 ```diff
-@@ -380,6 +380,45 @@ def test_alias_target_resolvable_in_zone(self):
-         self.assertIn('that does not exist', str(reasons[0]))
-         self.assertEqual({alias_bad}, reasons[0].records)
- 
-+    def test_target_covered_by_wildcard(self):
-+        v = CnameTargetResolvableInZoneZoneValidator('test')
-+
-+        def missing(target, *names):
-+            zone = _make_zone('unit.tests.')
-+            for name in names:
-+                zone.add_record(
-+                    _add_record(zone, name, {'type': 'A', 'value': '1.2.3.4'})
-+                )
-+            cname = _add_record(
-+                zone, 'www', {'type': 'CNAME', 'value': f'{target}.unit.tests.'}
-+            )
-+            zone.add_record(cname)
-+            return len(v.validate(zone))
-+
-+        # covered by the wildcard at the apex, at any depth
-+        self.assertEqual(0, missing('app', '*'))
-+        self.assertEqual(0, missing('app.eu', '*'))
-+        # covered by a wildcard further down
-+        self.assertEqual(0, missing('app.eu', '*.eu'))
-+        # that wildcard covers neither its parent nor other names
-+        self.assertEqual(1, missing('eu', '*.eu'))
-+        self.assertEqual(1, missing('app.us', '*.eu'))
-+        # eu exists, so the wildcard at the apex doesn't cover names below it
-+        self.assertEqual(1, missing('app.eu', '*', 'eu'))
-+        # app exists since it has a name below it, so it isn't covered
-+        self.assertEqual(1, missing('app', '*', 'db.app'))
-+
-+    def test_wildcard_does_not_cover_its_own_target(self):
-+        v = CnameTargetResolvableInZoneZoneValidator('test')
-+        for name, target in (('*', 'app'), ('*.eu', 'app.eu')):
-+            zone = _make_zone('unit.tests.')
-+            cname = _add_record(
-+                zone, name, {'type': 'CNAME', 'value': f'{target}.unit.tests.'}
-+            )
-+            zone.add_record(cname)
-+            # the target would resolve to the wildcard, and so to itself
-+            self.assertEqual(1, len(v.validate(zone)))
-+
-     def test_mixed_cname_alias(self):
-         v = CnameTargetResolvableInZoneZoneValidator('test')
-         zone = _make_zone('unit.tests.')
+@@ -0,0 +1,4 @@
++---
++type: minor
++---
++Add `openpgpkey-value-not-empty` strict validator that rejects empty values in OPENPGPKEY records
 ```
 
-**File**: `tests/test_octodns_zone_validators_mail.py` (modified, +37/-0)
+**File**: `.changelog/de86c9664653446d8fdddfd32a52d907.md` (added, +4/-0)
 ```diff
-@@ -1284,6 +1284,43 @@ def test_mx_target_resolvable_multiple_targets(self):
-         records_found = {r for reason in reasons for r in reason.records}
-         self.assertEqual({mx}, records_found)
- 
-+    def test_mx_target_covered_by_wildcard(self):
-+        v = MxTargetResolvableInZoneZoneValidator('test')
-+        zone = _make_zone('unit.tests.')
-+        mx = _add_record(
-+            zone,
-+            '',
-+            {
-+                'type': 'MX',
-+                'value': {'preference': 10, 'exchange': 'mail.unit.tests.'},
-+            },
-+        )
-+        zone.add_record(mx)
-+        self.assertEqual(1, len(v.validate(zone)))
-+
-+        a = _add_record(zone, '*', {'type': 'A', 'value': '1.2.3.4'})
-+        zone.add_record(a)
-+        self.assertEqual([], v.validate(zone))
-+
-+    def test_mx_at_wildcard_does_not_cover_its_own_target(self):
-+        v = MxTargetResolvableInZoneZoneValidator('test')
-+        zone = _make_zone('unit.tests.')
-+        mx = _add_record(
-+            zone,
-+            '*',
-+            {
-+                'type': 'MX',
-+                'value': {'preference': 10, 'exchange': 'mail.unit.tests.'},
-+            },
-+        )
-+        zone.add_record(mx)
-+        self.assertEqual(1, len(v.validate(zone)))
-+
-+        # another record at the wildcard does cover it
-+        a = _add_record(zone, '*', {'type': 'A', 'value': '1.2.3.4'})
-+        zone.add_record(a)
-+        self.assertEqual([], v.validate(zone))
-+
- 
- class TestRequiresCompleteZoneMailZoneValidator(TestCase):
-     def test_requires_complete_zone(self):
-```
-
-**File**: `tests/test_octodns_zone_validators_srv.py` (modified, +23/-0)
-```diff
-@@ -292,6 +292,29 @@ def test_srv_target_resolvable_multiple_targets(self):
-         records_found = {r for reason in reasons for r in reason.records}
-         self.assertEqual({srv1, srv2}, records_found)
- 
-+    def test_srv_target_covered_by_wildcard(self):
-+        v = SrvTargetResolvableInZoneZoneValidator('test')
-+        zone = _make_zone('unit.tests.')
-+        srv = _add_record(
-+            zone,
-+            '_sip._tcp',
-+            {
-+                'type': 'SRV',
-+                'value': {
-+                    'priority': 10,
-+                    'weight': 60,
-+                    'port': 5060,
-+                    'target': 'sip.unit.tests.',
-+                },
-+            },
-+        )
-+        zone.add_record(srv)
-+        self.assertEqual(1, len(v.validate(zone)))
-+
-+        a = _add_record(zone, '*', {'type': 'A', 'value': '1.2.3.4'})
-+        zone.add_record(a)
-+        self.assertEqual([], v.validate(zone))
-+
- 
- class TestRequiresCompleteZoneSrvTargetResolvableInZoneZoneValidator(TestCase):
-     def test_requires_complete_zone(self):
+@@ -0,0 +1,4 @@
++---
++type: patch
++---
++Fix `TtlClampProcessor` modifying records in place rather than replacing them with clamped copies
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1519** (2026-12-24): Fix AutoArpa adding geo and dynamic pool values to the record's own values (@Bungic)
-- **PR #1518** (2026-12-24): Don't report targets covered by a wildcard record as missing (@pacocartones)
-- **PR #1516** (2026-12-17): Skip missing-record zone validators in octodns-validate for partially populated zones (@ross)
-- **PR #1514** (2026-12-17): Add sub-zone-delegation best-practice zone validator (@ross)
-- **PR #1513** (2026-12-17): Add ns-delegation-occlusion and ds-at-delegation strict zone validators (@ross)
-- **PR #1509** (2026-12-13): Fix test_ds failing when run on its own (@ross)
+- **PR #1530** (2026-12-25): Add `openpgpkey-value-not-empty` strict validator (@ross)
+- **PR #1525** (2026-12-25): Fix TXT and SPF values losing literal wrapping quotes (@ross)
+- **PR #1524** (2026-12-25): Fix empty TXT and SPF values being left out of record.data (@ross)
+- **PR #1523** (2026-12-25): Fix TtlClampProcessor modifying records in place (@ross)
+- **PR #1522** (2026-12-25): Run processors once on alias zones, over the source zone's populated records (@ross)
+- **PR #1521** (2026-12-25): Fix alias zones being planned with another zone's processors and lenient setting (@Bungic)
 
 ---
 
@@ -1081,31 +1044,73 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. AutoArpa adding geo and dynamic pool values to the record's own values
+## X. Empirical Invariant Guard in requirements.txt
 
 **RULE**:
-When implementing operations in `.changelog/26ace3692bd7432bb30256eb0538624f.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `requirements.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `828b99f5`: AutoArpa adding geo and dynamic pool values to the record's own values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f224fcc3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/26ace3692bd7432bb30256eb0538624f.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `requirements.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
----
-type: patch
----
-Fix `AutoArpa` adding geo and dynamic pool values to the record's own `values`
+babel==2.19.0
+black==26.12.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+coverage==7.18.0
+cryptography==51.0.1
+docutils==0.22.4; python_version=='3.11' or python_version=='3.12'
+docutils==0.23.2; python_version=='3.13' or python_version=='3.14' or python_version=='3.15'
+hishel==2.1.0
+httpcore2==2.18.1
+httpx2==2.18.1
+idna==3.22
+markdown-it-py==4.4.0
+mdit-py-plugins==0.8.0
+myst-parser==5.2.1
+nh3==0.3.8
+packaging==26.4
+platformdirs==4.16.0
+proviso==0.5.0
+pyyaml==6.0.5
+semver==3.2.2
+snowballstemmer==3.2.1
+sphinx-rtd-theme==3.1.1
+urllib3==2.8.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+babel==2.18.0
+black==26.10.1
+certifi==2026.10.23
+charset-normalizer==3.5.2
+coverage==7.17.3
+cryptography==50.0.2
+docutils==0.22.4
+hishel==2.0.0
+httpcore2==2.16.0
+httpx2==2.16.0
+idna==3.20
+markdown-it-py==4.3.0
+mdit-py-plugins==0.7.0
+myst-parser==5.2.0
+nh3==0.3.7
+packaging==26.3
+platformdirs==4.14.5
+proviso==0.4.0
+pyyaml==6.0.3
+semver==3.1.1
+snowballstemmer==3.1.1
+sphinx-rtd-theme==3.1.0
+urllib3==2.8.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `828b99f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f224fcc3` are properly handled with clean fallback behavior.

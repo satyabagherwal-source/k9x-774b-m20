@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T22:31:53.561Z",
+  "last_updated": "2026-12-25T22:45:22.133Z",
   "total_records": 4808,
   "domains": {
     "A": {
@@ -22247,8 +22247,8 @@
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "c635ca92092f965e244be06b2c39a90d809b14bffc2c2309061d3a1fcef5a4e7",
-      "created_at": "2026-12-23T23:41:01.678Z"
+      "content_hash": "57601968aeee299b5355db3df2a67b1add99e9d4b17609b1e18028088df4aeb5",
+      "created_at": "2026-12-25T22:45:05.768Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -22256,8 +22256,8 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-learnings-architecture-intelligence-kuddev-pebrel-learnings-core-i.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "9f072bdbaaec7fada8efa080e292d661cdb8ef3b6fa37d6692aa19b43e59bc10",
-      "created_at": "2026-12-23T23:41:22.772Z"
+      "content_hash": "1abd6b475444a9398e8793f1728b790d0c4518fd6409e015c7b2876e3aca1f2c",
+      "created_at": "2026-12-25T22:45:18.320Z"
     },
     "DOM-D-F3C53CD9": {
       "record_id": "DOM-D-F3C53CD9",
@@ -25979,8 +25979,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c2d7b8ddf8d006a4a43e3c44e88686755edc1759b567007d1942ed8f2022dc41",
-      "created_at": "2026-12-25T22:31:51.323Z"
+      "content_hash": "03e580b3b4ac207ff554d4e9d1a776dcddb0418c046256f1e23176d9f3472ab4",
+      "created_at": "2026-12-25T22:45:22.133Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -35155,8 +35155,8 @@
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "repository": "octodns/octodns",
-      "content_hash": "685269499d04578e19b62cbd3a4a913f6f1ee8faf37bac12d5ab879ab3fd2404",
-      "created_at": "2026-12-24T15:15:44.677Z"
+      "content_hash": "f36ec4db000879578d78153ca3d20f84a593de7cdac6d4c43141593e534c13d2",
+      "created_at": "2026-12-25T22:45:13.808Z"
     },
     "DOM-D-9B951EAF": {
       "record_id": "DOM-D-9B951EAF",
@@ -37660,8 +37660,8 @@
       "title": "Technical Construction Intelligence: octodns-octodns-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-learnings-technical-construction-intelligence-octodns-octodns-le.md",
       "repository": "octodns-octodns-learnings",
-      "content_hash": "8655db0dcc1b8f1fbfeac8d0ccf620b4a3a9acf10e09c909e3270a77494f345b",
-      "created_at": "2026-12-24T15:16:01.006Z"
+      "content_hash": "0fd2332d9828c6c13ee59faf26ebd1af7f36b8063f4ca16fc69182323929594a",
+      "created_at": "2026-12-25T22:45:20.009Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants",

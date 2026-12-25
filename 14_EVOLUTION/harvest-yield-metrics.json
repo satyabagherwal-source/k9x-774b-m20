@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T22:31:43.754Z",
-  "total_cycles_completed": 20540,
-  "total_learnings_persisted": 20540,
-  "total_rules_promoted": 17271,
+  "last_updated": "2026-12-25T22:45:13.081Z",
+  "total_cycles_completed": 20542,
+  "total_learnings_persisted": 20542,
+  "total_rules_promoted": 17273,
   "history": [
-    {
-      "timestamp": "2026-12-24T21:43:39.182Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T21:56:36.778Z",
-      "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-      "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T21:56:38.266Z",
       "repository": "domcyrus/rustnet",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T22:31:43.754Z",
       "repository": "sfu-db/connector-x",
       "learningId": "learn-github-sfu-db-connector-x",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T22:45:05.001Z",
+      "repository": "Kuddev/pebrel",
+      "learningId": "learn-github-kuddev-pebrel",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T22:45:13.081Z",
+      "repository": "octodns/octodns",
+      "learningId": "learn-github-octodns-octodns",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

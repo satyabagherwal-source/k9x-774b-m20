@@ -21926,3 +21926,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `57f23e48` | Multi-dimensional audit evidence | 2026-12-25T22:06:16.533Z |
 | `learn-github-crawlcove-hreflang-checker` | `https://github.com/CrawlCove/crawlcove-hreflang-checker` | `7bb01787` | Multi-dimensional audit evidence | 2026-12-25T22:17:52.950Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `97817fca` | Multi-dimensional audit evidence | 2026-12-25T22:31:43.747Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `e361c0fc` | Multi-dimensional audit evidence | 2026-12-25T22:45:04.994Z |
+| `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `f224fcc3` | Multi-dimensional audit evidence | 2026-12-25T22:45:13.074Z |

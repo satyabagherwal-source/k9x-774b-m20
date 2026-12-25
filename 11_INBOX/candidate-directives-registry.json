@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T22:31:53.204Z",
+  "last_updated": "2026-12-25T22:45:21.763Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187870,11 +187870,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-F8A8",
+      "id": "CD-WLWI",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-F8A8-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WLWI-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -191229,6 +191229,57 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C3C6F5-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-W99W",
+      "directive_title": "two-line AI session rows with icons and hover resume/fork",
+      "source_repo": "Kuddev/pebrel",
+      "source_commit": "e361c0fc",
+      "staged_file": "11_INBOX/candidate-directives/CD-W99W-two-line-ai-session-rows-with-icons-and-hover-resume-fork.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-WK9O",
+      "directive_title": "Empirical Invariant Guard in requirements.txt",
+      "source_repo": "octodns-octodns-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WK9O-empirical-invariant-guard-in-requirements-txt.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-WIZ2",
+      "directive_title": "gpui): two-line AI session rows with icons and hover resume/fork",
+      "source_repo": "kuddev-pebrel-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WIZ2-gpui-two-line-ai-session-rows-with-icons-and-hover-resume-fork.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-42BBA4",
+      "directive_title": "Empirical Invariant Guard in requirements.txt",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "octodns-octodns",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-42BBA4-empirical-invariant-guard-in-requirement.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-A7BA37",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A7BA37-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-25"
     }
   ]

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T22:31:47.648Z",
-    "lastVerified": "2026-12-25T22:31:47.648Z",
+    "lastChecked": "2026-12-25T22:45:16.949Z",
+    "lastVerified": "2026-12-25T22:45:16.949Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -202,8 +202,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T21:52:51.987Z",
-    "lastVerified": "2026-12-25T21:52:51.987Z",
+    "lastChecked": "2026-12-25T22:45:14.944Z",
+    "lastVerified": "2026-12-25T22:45:14.944Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1715,8 +1715,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-25T13:51:42.090Z",
-    "lastVerified": "2026-12-25T13:51:42.090Z",
+    "lastChecked": "2026-12-25T22:45:09.624Z",
+    "lastVerified": "2026-12-25T22:45:09.624Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -2273,14 +2273,14 @@
     "officialUrl": "https://github.com/Kuddev/pebrel",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T23:40:59.847Z",
-    "lastVerified": "2026-12-23T23:40:59.847Z",
+    "lastChecked": "2026-12-25T22:45:02.979Z",
+    "lastVerified": "2026-12-25T22:45:02.979Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "ae377861fa1cf6f95679107f41dbcd592bdd2ffd37d9ba80eea9e090ddb0da8f",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "221fc14f18818d5554657fd800dde7536a00c8c17d2eb0778bd6742c99044aba",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4886,9 +4886,9 @@
   "sqlpage-sqlpage": {
     "name": "SQLPage",
     "officialUrl": "https://github.com/sqlpage/SQLPage",
-    "lastChecked": "2026-12-24T11:44:40.829Z",
+    "lastChecked": "2026-12-25T22:45:12.114Z",
     "revisionIdentifier": "193aef90",
-    "lastVerified": "2026-12-24T11:44:40.829Z"
+    "lastVerified": "2026-12-25T22:45:12.114Z"
   },
   "smol-rs-smol": {
     "name": "smol",
@@ -5462,14 +5462,14 @@
     "officialUrl": "https://github.com/octodns/octodns",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-24T15:15:42.000Z",
-    "lastVerified": "2026-12-24T15:15:42.000Z",
+    "lastChecked": "2026-12-25T22:45:11.116Z",
+    "lastVerified": "2026-12-25T22:45:11.116Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-octodns-octodns",
-    "contentHash": "8c31be0179318de909ed44a9673fba86e993e2610b5b140752c0afb5df8fbc02",
+    "contentHash": "1a9ca570a67acfee7219e22dc40bbb45991050b9637ae96361f78ae2b96f17ee",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 8,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9756,5 +9756,19 @@
     "lastChecked": "2026-12-25T22:31:29.507Z",
     "revisionIdentifier": "b1edfdf3",
     "lastVerified": "2026-12-25T22:31:29.507Z"
+  },
+  "raghav453-multilipi-hreflang-generator": {
+    "name": "multilipi-hreflang-generator",
+    "officialUrl": "https://github.com/raghav453/multilipi-hreflang-generator",
+    "lastChecked": "2026-12-25T22:45:02.155Z",
+    "revisionIdentifier": "ca4d146c",
+    "lastVerified": "2026-12-25T22:45:02.155Z"
+  },
+  "rickclephas-kmp-nativecoroutines": {
+    "name": "KMP-NativeCoroutines",
+    "officialUrl": "https://github.com/rickclephas/KMP-NativeCoroutines",
+    "lastChecked": "2026-12-25T22:45:04.609Z",
+    "revisionIdentifier": "fb166e0b",
+    "lastVerified": "2026-12-25T22:45:04.609Z"
   }
 }

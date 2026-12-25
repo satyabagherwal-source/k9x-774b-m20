@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-RBE3",
-    "timestamp": "2026-12-23T16:33:59.403Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "f00eae0e9176c3521758aac63e46c0bbe1429e90353ecc407e6b6ecbe99bf625",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-JIOX",
-    "timestamp": "2026-12-23T16:55:55.233Z",
-    "repository": "sentence-transformers/all-MiniLM-L6-v2",
-    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-    "contentHash": "9bb1e2fb2eb514664b20682c0efd1aed412e92a464927aa514230245b473f1db",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-0BY1",
     "timestamp": "2026-12-23T17:08:59.641Z",
     "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -7490,6 +7460,36 @@
     "repository": "sfu-db/connector-x",
     "learningId": "learn-github-sfu-db-connector-x",
     "contentHash": "bd46ce8b64a0c8cbbf03ce0ebd0bdad74fa9bf9b311c965158eb907f6f4a7871",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-W8YJ",
+    "timestamp": "2026-12-25T22:45:04.987Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "221fc14f18818d5554657fd800dde7536a00c8c17d2eb0778bd6742c99044aba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-WF6Z",
+    "timestamp": "2026-12-25T22:45:13.067Z",
+    "repository": "octodns/octodns",
+    "learningId": "learn-github-octodns-octodns",
+    "contentHash": "1a9ca570a67acfee7219e22dc40bbb45991050b9637ae96361f78ae2b96f17ee",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
