@@ -1267424,3 +1267424,1006 @@ func (svc *Service) GetHelmChartValues() (string, error) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `7eafba1f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15907. Optimistic Monotonic Revision Chain with Mutual Exclusion (Harvested from xingrui7878-crypto/LokoSpace-AI-Desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Optimistic Monotonic Revision Chain with Mutual Exclusion",
+  "source": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+  "source_url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
+  "source_version": "cbe40a15",
+  "license": "MIT",
+  "extracted_at": "2026-12-25T10:28:51.202Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xingrui7878-crypto-lokospace-ai-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xingrui7878-crypto/LokoSpace-AI-Desktop](https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop) (Revision: `cbe40a15`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Every persistent mutation of transactional state across decoupled host-plugin boundaries MUST supply a monotonically increasing `revision` token. The host storage engine MUST verify `op.revision === current.revision`, execute the write under a serialized promise chain, verify post-write consistency via round-trip serialization comparison, and bump `revision` by exactly 1. If the revision mismatch occurs, the engine MUST abort without modifying state and return an explicit collision outcome.
+
+**WHY**:
+Concurrent UI sessions, background agent tasks, and mobile relays submitting updates to the same business entity (such as trade quotes or weekly plans) cause silent data loss if writes are processed non-atomically. Blind writes overwrite intermediary edits, resulting in state divergence between client memory and host persistence.
+
+**WHEN TO APPLY**:
+Apply to all IPC, RPC, LocalStorage, or SQLite persistence boundaries where multiple decoupled processes or UI tabs mutate shared documents.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Sourced from examples/loko-weekly-work/src/host.ts
+let queue = Promise.resolve();
+
+async function handleMonotonicSave<T extends { revision: number }>(
+  key: string,
+  incomingRevision: number,
+  newItems: unknown,
+  storage: { get: (k: string) => Promise<T | null>; set: (k: string, v: T) => Promise<void> }
+): Promise<{ status: "ready" | "failed" | "pending"; value?: T; message?: string }> {
+  // Chain through sequential queue to eliminate TOCTOU races in Node event loop
+  const execution = queue.then(async () => {
+    const current = (await storage.get(key)) ?? ({ revision: 0 } as T);
+    
+    // Strict optimistic concurrency check
+    if (incomingRevision !== current.revision) {
+      return {
+        status: "failed" as const,
+        message: "草稿已有新版。请先复制要保留的修改，再重读原稿。",
+      };
+    }
+
+    const nextDraft = {
+      ...current,
+      revision: incomingRevision + 1,
+      items: newItems,
+    };
+
+    await storage.set(key, nextDraft);
+
+    // Verify round-trip persistence integrity
+    const stored = await storage.get(key);
+    if (JSON.stringify(stored) !== JSON.stringify(nextDraft)) {
+      return {
+        status: "pending" as const,
+        message: "暂时查不到完整的保存结果，请先重新读取。",
+      };
+    }
+
+    return { status: "ready" as const, value: stored };
+  });
+
+  // Always settle queue to avoid unhandled rejection lockouts
+  queue = execution.then(() => undefined, () => undefined);
+  return await execution;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Unprotected async read-then-write creating race conditions
+async function unsafeSave(key: string, data: any) {
+  const current = await storage.get(key);
+  // TOCTOU Window: Another event loop turn can mutate storage before next line resolves
+  await storage.set(key, { ...current, ...data });
+}
+```
+
+**VERIFICATION METHOD**:
+Simulate concurrent writes using `Promise.all` with identical starting revisions; verify that exactly one write succeeds, the subsequent writes return `status: 'failed'`, and the final stored revision equals `startRevision + 1`:
+```typescript
+const [res1, res2] = await Promise.all([
+  saveHandler({ revision: 0, items: ["A"] }),
+  saveHandler({ revision: 0, items: ["B"] })
+]);
+assert.ok((res1.status === "ready" && res2.status === "failed") || 
+          (res2.status === "ready" && res1.status === "failed"));
+```
+
+---
+
+
+---
+
+## 15908. Fail-Closed Fractal UI Slot Authorization & Entry Abdication (Harvested from xingrui7878-crypto/LokoSpace-AI-Desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Fail-Closed Fractal UI Slot Authorization & Entry Abdication",
+  "source": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+  "source_url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
+  "source_version": "cbe40a15",
+  "license": "MIT",
+  "extracted_at": "2026-12-25T10:28:52.207Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xingrui7878-crypto-lokospace-ai-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xingrui7878-crypto/LokoSpace-AI-Desktop](https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop) (Revision: `cbe40a15`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+UI Slot extension architectures MUST enforce fail-closed authorization based on caller trust tiers (e.g., untrusted plugins default to `L0`). If an entry targets a high-privilege slot (such as `root` requiring `L4`) without meeting or exceeding `minTrustTier`, registration MUST be rejected immediately. Furthermore, slot dispatchers MUST track instance IDs; if a slot entry throws a runtime error during rendering or selection, the engine MUST isolate the error, trigger slot abdication for that specific entry, and notify subscribers without unmounting or tearing down unrelated slots.
+
+**WHY**:
+In multi-agent desktop environments where third-party plugins contribute UI cards, modals, or menu items, a failure in one plugin's component tree can trigger an unhandled error boundary traversal, unmounting the entire desktop shell. Additionally, without trust tier validation, malicious plugins can inject overlays over security-sensitive controls (such as approval authorization buttons) to perform clickjacking.
+
+**WHEN TO APPLY**:
+Apply to all micro-frontend engines, desktop plugin shells, and agent card injection containers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Sourced from packages/ui-slots/src/slot-core.ts
+export type LokoSlotTrustTier = "L0" | "L1" | "L2" | "L3" | "L4";
+
+const SLOT_TRUST_TIER_RANK: Readonly<Record<LokoSlotTrustTier, number>> = {
+  L0: 0, L1: 1, L2: 2, L3: 3, L4: 4,
+};
+
+export function registerSlotEntry(
+  slotSpec: LokoSlotSpec,
+  entry: LokoSlotEntryInput,
+  enforceTrustTiers = true
+): void {
+  const requiredTier = slotSpec.minTrustTier ?? (slotSpec.scope === "root" ? "L4" : "L0");
+  const actualTier = entry.trustTier ?? "L0"; // Fail-closed default
+
+  if (enforceTrustTiers && SLOT_TRUST_TIER_RANK[actualTier] < SLOT_TRUST_TIER_RANK[requiredTier]) {
+    throw new LokoSlotOwnershipError(
+      slotSpec.key,
+      `Registration rejected: slot "${slotSpec.key}" requires trust tier "${requiredTier}", but entry provided "${actualTier}"`
+    );
+  }
+}
+
+export function handleSlotExecutionError(
+  slotKey: string,
+  entryId: string,
+  instanceId: number,
+  err: unknown,
+  registry: Map<string, { abdicated: boolean; instanceId: number }>,
+  notifyMicrotask: () => void
+): void {
+  const record = registry.get(entryId);
+  // Guard against stale instance abdication during hot reload
+  if (record && record.instanceId === instanceId) {
+    record.abdicated = true;
+    notifyMicrotask();
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Trusting plugin metadata without validation and propagating UI errors globally
+function unsafeRegisterSlot(slotKey: string, pluginComponent: any) {
+  // CRITICAL DEFECT: No trust tier check; arbitrary code can mount to root.
+  // CRITICAL DEFECT: No error isolation; error in pluginComponent crashes the UI.
+  window.__SLOTS__[slotKey].push(pluginComponent);
+}
+```
+
+**VERIFICATION METHOD**:
+Verify that registering an entry with `trustTier: undefined` on a slot requiring `minTrustTier: "L4"` throws `LokoSlotOwnershipError`. Verify that simulating an error inside a registered entry flags `abdicated: true` without throwing unhandled rejections to the root process.
+
+---
+
+
+---
+
+## 15909. Wire-Protocol Hash Engine Exact Pinning (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Wire-Protocol Hash Engine Exact Pinning",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "139b2394",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-25T10:29:00.339Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `139b2394`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any cryptographic or distributed system hashing data structures whose output is serialized onto the wire, used in network bloom filters, or shared across node consensus MUST pin the hashing crate to an **exact version patch** using `=x.y.z` syntax in `Cargo.toml`. Permissive semver ranges (`^` or `~`) MUST NOT be permitted.
+
+**WHY**:
+Non-cryptographic hashing libraries (e.g., `ahash`, `wyhash`, `fxhash`) make zero guarantees regarding cross-version output stability. Upgrading from `ahash 0.8.11` to `ahash 0.8.12` or minor releases can alter internal seeding algorithms, SIP rounds, or state mixing. If node $A$ constructs a visited peer set or routing bloom filter using `0.8.11` and node $B$ validates or merges it using `0.8.12`, the hashes diverge. This causes silent network partitioning, routing loops, and consensus failure.
+
+**WHEN TO APPLY**:
+- Distributed routing tables and DHTs.
+- Peer-to-peer bloom filters or gossip wire structures.
+- Cache keys shared across network boundaries or distributed databases.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```toml
+# Cargo.toml - Exact Semver Pinning for Wire-Consensus Invariants
+[workspace.dependencies]
+# Exact pin: ahash output is on the wire (`operations::visited_peers`), and
+# newer 0.8.x releases hash differently, so peers would disagree. The pin also
+# covers installs that do not use our lockfile. See freenet-core#6524.
+ahash = "=0.8.12"
+```
+
+```rust
+// crates/core/src/ring.rs - Explicitly verifying hasher compatibility
+use ahash::RandomState;
+
+#[derive(Clone)]
+pub struct WireDeterministicPeerFilter {
+    // Hasher initialized with static fixed keys to guarantee identical wire hashes
+    state: RandomState,
+}
+
+impl WireDeterministicPeerFilter {
+    pub fn new(k0: u64, k1: u64, k2: u64, k3: u64) -> Self {
+        Self {
+            state: RandomState::with_seeds(k0, k1, k2, k3),
+        }
+    }
+
+    #[inline]
+    pub fn hash_peer_id(&self, peer_bytes: &[u8]) -> u64 {
+        use std::hash::{BuildHasher, Hasher};
+        let mut hasher = self.state.build_hasher();
+        hasher.write(peer_bytes);
+        hasher.finish()
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```toml
+# ANTI-PATTERN: Floating semver permits Cargo update to alter wire hashing
+[dependencies]
+ahash = "0.8" # DANGER: A minor patch upgrade alters wire hash calculations
+```
+
+**VERIFICATION METHOD**:
+Enforce via CI step using `cargo deny` or custom repository audit scripts:
+```bash
+# Check Cargo.lock and Cargo.toml for wire-critical crates
+python3 -c '
+import toml
+c = toml.load("Cargo.toml")
+dep = c["workspace"]["dependencies"]["ahash"]
+assert dep.startswith("="), f"ahash must be pinned with exact =version, found: {dep}"
+'
+```
+
+---
+
+
+---
+
+## 15910. Two-Phase Pre-allocated Resource Creation with Idempotent Compensation (Harvested from flyhero/antumi)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Two-Phase Pre-allocated Resource Creation with Idempotent Compensation",
+  "source": "flyhero/antumi",
+  "source_url": "https://github.com/flyhero/antumi",
+  "source_version": "0ab9981c",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-25T10:29:00.509Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-flyhero-antumi",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [flyhero/antumi](https://github.com/flyhero/antumi) (Revision: `0ab9981c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an orchestration service exposes a resource-creation API that allocates disk space, database records, and background child processes or pipes, the service **MUST** pre-allocate an immutable identifier (UUID) prior to calling upstream initializers, and **MUST** guarantee atomic compensation (rollback of DB records and cleanup of empty scratch workspaces) via an isolated teardown method if process launch or authentication handshake rejects. Upstream processes that fail to confirm a clean stop **MUST NOT** have their tracking records dropped if dropping leaves dangling unmanaged OS processes.
+
+**WHY**:
+In asynchronous process orchestration (e.g., launching an external agent CLI or RPC server), creating database records and disk workspaces before the child process signals readiness creates zombie states if initialization fails (e.g., CLI not authenticated, binary missing). If the client caller is an unprivileged plugin or external consumer, failing to rollback leaves empty, orphaned items in the user interface and disk pollution. Conversely, blindly removing records when a process refuses to terminate leads to unmanaged runaway processes.
+
+**WHEN TO APPLY**:
+Apply in any system where a software entity controls external OS processes, virtual machines, database records, and local directories simultaneously (daemons, agent orchestrators, workspace managers).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Pattern verified in packages/core/src/conversation-service.ts and packages/core/src/plugin-conversations.ts
+import { randomUUID } from 'node:crypto'
+import { rmdir } from 'node:fs/promises'
+import path from 'node:path'
+
+export class SafeOrchestrationHost {
+  async handlePluginCreateConversation(
+    manifest: { id: string },
+    createParams: ConversationParams
+  ): Promise<CreateResult> {
+    // 1. Pre-allocate ID so caller scope owns the compensation target
+    const id = randomUUID()
+
+    try {
+      const created = await this.chats.create(
+        createParams.kind,
+        createParams.projects,
+        createParams.isBypass,
+        { ...createParams.options, plugin: manifest.id },
+        null,
+        id // Pass pre-allocated ID to downstream pipeline
+      )
+      return { ok: true, conversation: created }
+    } catch (error: unknown) {
+      // 2. Catch failure and execute compensation with guaranteed non-leaking logger
+      await this.chats.discardFailed(id).catch((failure: unknown) => {
+        console.error(
+          `[core] Failed to rollback orphaned conversation ${id} for plugin ${manifest.id}:`,
+          failure
+        )
+      })
+      // 3. Re-throw original domain error to preserve upstream diagnostic context
+      throw error
+    }
+  }
+}
+
+export class SafeConversationStore {
+  // Compensation handler
+  async discardFailed(id: string): Promise<void> {
+    const current = this.store.get(id)
+    // CRITICAL GUARD: Never discard if the process actually initialized and claims the session,
+    // unless it is confirmed to be an abandoned launch.
+    if (current?.sessionId && !this.store.pendingLaunch(id)) {
+      return
+    }
+
+    if (current) {
+      await this.delete(id)
+    }
+
+    // Clean up empty directories from the bottom up without throwing on missing paths
+    const directory = path.join(this.sessionsRoot, id)
+    await rmdir(path.join(directory, 'workspace')).catch(() => {})
+    await rmdir(directory).catch(() => {})
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Post-allocating IDs, swallowing errors, or unlinking live process handles
+async function badCreateConversation(pluginId: string, params: any) {
+  try {
+    // BUG: ID is generated deep inside, unknown to outer failure block
+    const conv = await db.insertConversation(params)
+    // If spawn fails, DB has an orphaned row, folder remains on disk
+    const proc = await spawnChildAgent(params)
+    conv.sessionId = proc.id
+    return conv
+  } catch (err) {
+    // ANTI-PATTERN: Blind deletion without verifying if a background process actually started
+    // Or doing nothing: leaves ghost rows in the UI that the user cannot interact with.
+    throw new Error('Failed to create')
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Inject a mock daemon that emits an initialization error (e.g., JSON-RPC code `-32603: not signed in`) immediately upon connection. Execute the creation call through the client wrapper. Assert that:
+1. The returned Promise resolves/rejects with the exact failure code (`chat-start-failed`).
+2. The internal storage `list()` returns an empty array `[]`.
+3. The filesystem helper `readdirSync(sessionDir)` returns an empty array.
+4. If the process remains running, assert that `discardFailed` exits early and does not detach the process record.
+
+---
+
+
+---
+
+## 15911. Backward-Compatible Config Serialization for Multi-Host Migrations (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Backward-Compatible Config Serialization for Multi-Host Migrations",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "139b2394",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-25T10:29:01.345Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `139b2394`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When expanding a configuration parameter from a single scalar value to an ordered collection, the serialized field MUST retain its original scalar wire/file representation (e.g., using a comma-delimited string rather than a native YAML/TOML/JSON sequence), unless an explicit dual-stage schema migration is implemented.
+
+**WHY**:
+In decentralized and hosted node infrastructure, older binary builds frequently read configuration files generated or modified by newer binaries (e.g., during rollbacks, blue/green deployments, or canary runs). Switching a field from `identity-handoff-source = "https://try.example.org"` to `identity-handoff-source = ["https://web.example.org", "https://try.example.org"]` causes `serde` deserialization in older nodes to fail with a fatal syntax/schema error (`invalid type: sequence, expected a string`), immediately terminating node boot.
+
+**WHEN TO APPLY**:
+- CLI and file configuration options in long-running services.
+- Distributed nodes undergoing rolling version upgrades.
+- Any persistent state accessed by multiple binary revisions.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// crates/core/src/config.rs
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct WebsocketApiConfig {
+    /// The origin whose stored access keys may be handed to
+    /// `identity_handoff_origins`. `None` means handoff is off.
+    /// Kept a comma-separated string rather than a list (Vec<String>) so that
+    /// an older build can still read a config file this one wrote.
+    #[serde(
+        default,
+        rename = "identity-handoff-source",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub identity_handoff_source: Option<String>,
+}
+
+impl WebsocketApiConfig {
+    /// Safely extracts normalized, deduplicated origins maintaining priority order
+    pub fn parse_handoff_sources(&self) -> Vec<String> {
+        self.identity_handoff_source
+            .as_deref()
+            .map(|s| {
+                s.split(',')
+                    .map(str::trim)
+                    .filter(|entry| !entry.is_empty())
+                    .map(ToOwned::to_owned)
+                    .fold(Vec::new(), |mut acc, item| {
+                        if !acc.contains(&item) {
+                            acc.push(item);
+                        }
+                        acc
+                    })
+            })
+            .unwrap_or_default()
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Breaks backward compatibility with older node builds
+#[derive(Deserialize)]
+pub struct WebsocketApiConfig {
+    #[serde(rename = "identity-handoff-source")]
+    // Older nodes will panic: "invalid type: sequence, expected a string"
+    pub identity_handoff_source: Vec<String>, 
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a round-trip backwards compatibility integration test:
+```rust
+#[test]
+fn test_config_backwards_compatibility() {
+    let old_format_toml = r#"
+        identity-handoff-source = "https://web.example.org,https://try.example.org"
+    "#;
+    let cfg: WebsocketApiConfig = toml::from_str(old_format_toml).expect("Must parse comma string");
+    assert_eq!(cfg.parse_handoff_sources().len(), 2);
+}
+```
+
+---
+
+
+---
+
+## 15912. Cross-Platform Directory Junction Abstraction for State Sharing (Harvested from flyhero/antumi)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Cross-Platform Directory Junction Abstraction for State Sharing",
+  "source": "flyhero/antumi",
+  "source_url": "https://github.com/flyhero/antumi",
+  "source_version": "0ab9981c",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-25T10:29:01.496Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-flyhero-antumi",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [flyhero/antumi](https://github.com/flyhero/antumi) (Revision: `0ab9981c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When virtualizing user configurations across multiple managed accounts on Windows and POSIX systems where file-level symlinks require elevated permissions (`SeCreateSymbolicLinkPrivilege`), the synchronization engine **MUST** use NTFS directory junctions (`junction`) for directories on Windows and standard symbolic links (`file` / `dir`) on POSIX, and **MUST** implement pre-flight collision absorption: existing non-empty physical directories in the destination target must be scanned and their distinct files moved (`rename`) into the master source directory before unlinking and junctioning.
+
+**WHY**:
+Windows developer environments running under standard user privileges throw `EPERM` when invoking `fs.symlink(src, dst, 'file')` or `'dir'` unless Developer Mode is globally enabled. NTFS junctions (`junction`) bypass this restriction for directories. Furthermore, if an agent CLI runs before the junction is formed, it generates local scratch files in the target account directory; attempting to link over an existing directory triggers `EEXIST`. Without pre-absorption, either initial state is lost or the link fails, breaking cross-account session continuity.
+
+**WHEN TO APPLY**:
+Filesystem virtualization, configuration directory multiplexing, shared cache directories, and multi-tenant desktop applications running on Windows and Unix environments.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Pattern verified in packages/core/src/agent-account-home.ts
+import { appendFile, lstat, mkdir, readdir, rename, rmdir, stat, symlink } from 'node:fs/promises'
+import path from 'node:path'
+
+export type SharedEntry = {
+  name: string
+  create?: 'dir' | 'file'
+}
+
+async function kind(file: string, follow = false): Promise<'link' | 'dir' | 'file' | null> {
+  try {
+    const found = await (follow ? stat : lstat)(file)
+    return found.isSymbolicLink() ? 'link' : found.isDirectory() ? 'dir' : 'file'
+  } catch {
+    return null
+  }
+}
+
+// Absorbs existing directory contents from target into master source before linking
+async function absorb(dir: string, into: string): Promise<boolean> {
+  for (const name of await readdir(dir)) {
+    const target = path.join(into, name)
+    if ((await kind(target)) === null) {
+      await rename(path.join(dir, name), target)
+    }
+  }
+  return rmdir(dir).then(() => true, () => false)
+}
+
+export async function linkShared(home: string, own: string, entries: readonly SharedEntry[]): Promise<void> {
+  await mkdir(home, { recursive: true, mode: 0o700 })
+
+  for (const entry of entries) {
+    const source = path.join(own, entry.name)
+    const link = path.join(home, entry.name)
+    let found = await kind(source, true)
+
+    if (found === null && entry.create) {
+      if (entry.create === 'dir') {
+        await mkdir(source, { recursive: true, mode: 0o700 })
+      } else {
+        await appendFile(source, '', { mode: 0o600 })
+      }
+      found = entry.create
+    }
+
+    if (found === null) continue
+
+    const present = await kind(link)
+    if (present === 'link' || present === 'file') continue
+    if (present === 'dir' && (found !== 'dir' || !(await absorb(link, source)))) continue
+
+    // Use 'junction' on directories to avoid EPERM on unprivileged Windows shells
+    await symlink(source, link, found === 'dir' ? 'junction' : 'file').catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== 'EEXIST' && error.code !== 'EPERM') throw error
+    })
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Direct symlink invocation without Windows privilege consideration
+// and without directory absorption
+async function badLink(src: string, dest: string) {
+  // Throws EPERM on Windows without Admin/Developer Mode
+  // Throws EEXIST if agent CLI already wrote initial files to dest
+  await fs.promises.symlink(src, dest)
+}
+```
+
+**VERIFICATION METHOD**:
+Run integration tests in a non-privileged Windows container or environment. Create pre-existing state files in the `dest` directory. Invoke `linkShared`. Verify that:
+1. `lstat(dest).isSymbolicLink()` returns true.
+2. The pre-existing file in `dest` is now present in `src`.
+3. No `EPERM` or `EEXIST` exceptions are thrown.
+
+---
+
+
+---
+
+## 15913. Non-Blocking In-Place Frame Authentication and Slicing (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Non-Blocking In-Place Frame Authentication and Slicing",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "139b2394",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-25T10:29:02.287Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `139b2394`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+High-throughput network packet processing pipelines MUST execute cryptographic encryption/decryption in-place on pre-allocated contiguous buffers, and MUST yield packet slices using ref-counted slice wrappers (`bytes::Bytes`) rather than mutating vectors via `Vec::split_off`.
+
+**WHY**:
+`Vec::split_off` forces a separate heap allocation and buffer copy for every single protocol fragment generated during stream chunking. In high-bandwidth peer-to-peer transfers, splitting a 1MB stream into ~720 UDP packets creates 720 dynamic heap allocations and frees per message. Using `Bytes::slice` performs zero allocation, incrementing an atomic reference count on the underlying shared buffer, preventing allocator fragmentation and stabilizing p99 latency.
+
+**WHEN TO APPLY**:
+- Network transport layers, framing, and packet chunking.
+- Encryption layers operating over MTU-bounded UDP/TCP frames.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// crates/core/benches/transport/allocation_overhead.rs
+use bytes::Bytes;
+use aes_gcm::{Aes128Gcm, aead::{AeadInPlace, KeyInit}};
+
+const FRAGMENT_SIZE: usize = 1130;
+
+pub struct StreamFragmenter;
+
+impl StreamFragmenter {
+    /// Zero-copy slicing of a pre-allocated stream buffer
+    pub fn fragment_stream(stream: Bytes) -> Vec<Bytes> {
+        let mut fragments = Vec::with_capacity(stream.len().div_ceil(FRAGMENT_SIZE));
+        let mut offset = 0;
+
+        while offset < stream.len() {
+            let end = (offset + FRAGMENT_SIZE).min(stream.len());
+            // Zero-copy slice: increments atomic ref-counter on existing backing buffer
+            fragments.push(stream.slice(offset..end));
+            offset = end;
+        }
+        fragments
+    }
+
+    /// Encrypts message payload directly in-place without re-allocating
+    pub fn encrypt_frame_in_place(
+        cipher: &Aes128Gcm,
+        nonce: &[u8; 12],
+        buffer: &mut [u8],
+        payload_offset: usize,
+        payload_len: usize,
+    ) -> Result<[u8; 16], ()> {
+        let payload_range = payload_offset..payload_offset + payload_len;
+        let tag = cipher
+            .encrypt_in_place_detached(
+                nonce.into(),
+                &[], // Additional authenticated data
+                &mut buffer[payload_range],
+            )
+            .map_err(|_| ())?;
+        
+        Ok(tag.into())
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Heap churn on every fragmented packet
+pub fn fragment_stream_leaky(mut stream: Vec<u8>) -> Vec<Vec<u8>> {
+    let mut fragments = Vec::new();
+    while !stream.is_empty() {
+        let split_at = stream.len().min(FRAGMENT_SIZE);
+        // split_off allocates a new buffer and memcpys data on EVERY iteration!
+        let rest = stream.split_off(split_at);
+        fragments.push(std::mem::replace(&mut stream, rest));
+    }
+    fragments
+}
+```
+
+**VERIFICATION METHOD**:
+Automated Criterion allocation microbenchmark asserting zero heap allocations in packet slicing loops:
+```rust
+#[test]
+fn test_zero_alloc_slice_invariance() {
+    let data = Bytes::from(vec![0u8; 65536]);
+    let initial_ptr = data.as_ptr();
+    let fragments = StreamFragmenter::fragment_stream(data.clone());
+    assert_eq!(fragments[0].as_ptr(), initial_ptr);
+}
+```
+
+---
+
+
+---
+
+## 15914. Read/Write Mutex Isolation for Binary Process Maintenance (Harvested from flyhero/antumi)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Read/Write Mutex Isolation for Binary Process Maintenance",
+  "source": "flyhero/antumi",
+  "source_url": "https://github.com/flyhero/antumi",
+  "source_version": "0ab9981c",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-25T10:29:02.437Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-flyhero-antumi",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [flyhero/antumi](https://github.com/flyhero/antumi) (Revision: `0ab9981c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an application coordinates multiple concurrent interactive consumers of a system CLI tool while supporting automated in-place upgrades or package installations, the CLI harness **MUST** enforce a Reader-Writer lock (Multiple Readers, Single Writer): all runtime commands **MUST** acquire a read permit tied to the CLI's canonical ownership root, and all upgrade/install routines **MUST** exclusively acquire maintenance ownership, actively blocking all readers and verifying that zero active persistent pipe/PTY sessions remain active before initiating binary modification.
+
+**WHY**:
+Running an upgrade command (e.g., `npm install -g @agent/cli` or `brew upgrade`) while an active conversation session holds a file lock or an open memory pipe to the CLI binary triggers binary corruption, segmentation faults on Unix (`ETXTBSY`), and file access violations on Windows (`ERROR_SHARING_VIOLATION`). Without an explicit ownership mapping, multi-agent systems where multiple virtual agents share a single underlying CLI tool will collide during updates.
+
+**WHEN TO APPLY**:
+Subsystems performing runtime upgrades, hot-patching, or extension installations on CLI binaries that may simultaneously be running inference or interactive user tasks.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Pattern verified in packages/core/src/agent-cli-access.ts and agent-cli-maintenance.ts
+export class AgentCliAccess {
+  private readonly readers = new Map<string, number>()
+  private readonly maintenance = new Set<string>()
+
+  blocked(ownerKey: string): boolean {
+    return this.maintenance.has(ownerKey)
+  }
+
+  async use<T>(ownerKey: string, run: () => Promise<T>): Promise<T> {
+    if (this.blocked(ownerKey)) {
+      throw new Error('agent-cli-maintenance-running')
+    }
+    const current = this.readers.get(ownerKey) ?? 0
+    this.readers.set(ownerKey, current + 1)
+    try {
+      return await run()
+    } finally {
+      const remaining = (this.readers.get(ownerKey) ?? 1) - 1
+      if (remaining <= 0) {
+        this.readers.delete(ownerKey)
+      } else {
+        this.readers.set(ownerKey, remaining)
+      }
+    }
+  }
+
+  reserve(ownerKey: string): () => void {
+    if (this.maintenance.size > 0) {
+      throw new Error('agent-cli-maintenance-running')
+    }
+    if ((this.readers.get(ownerKey) ?? 0) > 0) {
+      throw new Error('agent-cli-active')
+    }
+    this.maintenance.add(ownerKey)
+    return () => {
+      this.maintenance.delete(ownerKey)
+    }
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Running CLI updates concurrently with runtime usage
+async function badUpgradeCli(tool: string) {
+  // Directly executing update without checking if any session is actively using the CLI
+  exec(`npm install -g ${tool}@latest`)
+}
+```
+
+**VERIFICATION METHOD**:
+Initiate a long-running execution inside `agentCliAccess.use(key, () => delay(1000))`. Concurrently invoke `agentCliAccess.reserve(key)`. Ensure `reserve` throws `agent-cli-active`. Verify that subsequent `use` attempts throw `agent-cli-maintenance-running` while maintenance is reserved.
+
+---

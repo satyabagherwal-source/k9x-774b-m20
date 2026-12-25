@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-25T10:01:40.655Z",
+  "updated_at": "2026-12-25T10:30:36.787Z",
   "statistics": {
-    "total_nodes": 1222,
-    "total_edges": 427,
+    "total_nodes": 1224,
+    "total_edges": 428,
     "domain_distribution": {
-      "D": 579,
+      "D": 580,
       "M": 1,
-      "H": 332,
+      "H": 333,
       "J": 42,
       "K": 110,
       "L": 34,
@@ -24,7 +24,7 @@
     "relation_distribution": {
       "CONSTRAINED_BY_ARCHITECTURE": 413,
       "VERIFIED_BY_TEST": 10,
-      "STYLED_BY_DESIGN": 4
+      "STYLED_BY_DESIGN": 5
     }
   },
   "nodes": {
@@ -27239,6 +27239,51 @@
       ],
       "created_at": "2026-12-25T10:01:40.655Z",
       "updated_at": "2026-12-25T10:01:40.655Z"
+    },
+    "DOM-H-FE5E306A": {
+      "id": "DOM-H-FE5E306A",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "<=================>: Host UI Shell React 19  Native DOM",
+      "summary": "Host UI Shell (React 19 / Native DOM) -> Host UI Shell (React 19 / Native DOM)",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://xingrui7878-crypto-lokospace-ai-desktop/xingrui7878-crypto-lokospace-ai-desktop-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xingrui7878-crypto-lokospace-ai-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "F"
+      ],
+      "created_at": "2026-12-25T10:29:44.745Z",
+      "updated_at": "2026-12-25T10:29:44.745Z"
+    },
+    "DOM-D-8BD82FC5": {
+      "id": "DOM-D-8BD82FC5",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Cross-Origin Storage Partition Stranding via Single-Source Key Handoff (BUG-HANDOFF-6945)",
+      "summary": "Rigid 1-to-1 origin association in `IdentityHandoff` struct (`source: Origin`). Lack of support for multiple fallback authority sources, mis -> Identity migration across partitioned browser contexts MUST support ordered, multi-source fallbacks. Queries to sources must execute concurr",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://freenet-freenet-core/freenet-freenet-core-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T10:29:53.796Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (freenet-freenet-core)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-25T10:30:36.787Z",
+      "updated_at": "2026-12-25T10:30:36.787Z"
     }
   },
   "edges": [
@@ -31511,6 +31556,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-4F933CC0 [D] with Domain G",
       "created_at": "2026-12-25T10:01:40.655Z"
+    },
+    {
+      "id": "EDGE-74AE89891DB0",
+      "sourceId": "DOM-H-FE5E306A",
+      "targetId": "NODE-F-domain-bridge-f",
+      "relationType": "STYLED_BY_DESIGN",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-FE5E306A [H] with Domain F",
+      "created_at": "2026-12-25T10:29:44.745Z"
     }
   ]
 }

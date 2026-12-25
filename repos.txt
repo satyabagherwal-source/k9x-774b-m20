@@ -6216,3 +6216,9 @@ https://github.com/WASasquatch/was-node-suite-comfyui
 # --- Automatically Discovered by AI Scout Engine [2026-12-25T08:32:55.799Z] ---
 # [HUGGINGFACE-AI-MODELS] ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF (4430 score) - Verified Hugging Face Model: ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF (
 https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-25T10:27:47.079Z] ---
+# [AI-AGENTS] xingrui7878-crypto/LokoSpace-AI-Desktop (1040 score) - Multi-agent AI desktop & Agent Harness for enterprise FDE. Bring Claude Code, Co
+https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop
+# [AI-AGENTS] flyhero/antumi (1118 score) - 多Agent工作台，额度看得见、用完不断档、多个Agent相互协作，多任务并行开发。| Multi-agent workbench for Claude Cod
+https://github.com/flyhero/antumi

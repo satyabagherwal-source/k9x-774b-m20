@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T10:00:16.491Z",
+  "last_updated": "2026-12-25T10:29:03.641Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "7e0f20653aef8b1b35462fd3cdf0e8efaf6ad128435c425bd4b6eefb686f8466",
-      "verified_at": "2026-12-25T02:20:38.023Z",
+      "content_hash": "a3afac3c782c53fd46b317de8ccc389e17eb7649c18f3570d9bce8941cd0056b",
+      "verified_at": "2026-12-25T10:29:03.506Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T02:20:38.023Z"
+      "last_updated": "2026-12-25T10:29:03.506Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -23474,6 +23474,36 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-25T08:35:56.301Z"
+    },
+    "xingrui7878-crypto/LokoSpace-AI-Desktop": {
+      "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-xingrui7878-crypto-lokospace-ai-desktop",
+      "content_hash": "d954a1c042d8cf59c96f810f8bd0f63c3f061dd42b38594c9067d44d88eb70cb",
+      "verified_at": "2026-12-25T10:28:53.503Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-25T10:28:53.503Z"
+    },
+    "flyhero/antumi": {
+      "repository": "flyhero/antumi",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-flyhero-antumi",
+      "content_hash": "f2e74d3c19cf42333f3d12e2bc0988ba3e2f9ad42d0113cf67b92cab495ed539",
+      "verified_at": "2026-12-25T10:29:03.640Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-25T10:29:03.640Z"
     }
   },
   "repos": {

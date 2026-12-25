@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T10:01:44.933Z",
+  "last_updated": "2026-12-25T10:30:40.146Z",
   "directives": [
     {
       "id": "CD-001",
@@ -189562,6 +189562,114 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-MM7S",
+      "directive_title": "Hard-Ceiling Multi-Layer Configuration Invariant",
+      "source_repo": "xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MM7S-hard-ceiling-multi-layer-configuration-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"< Admin < Policy), higher-rank layers MUST be immutable against lower-rank mutation. Once a record or field is marked as governed by the ceiling policy (`lockedByPolicy = true`), any subsequent patch document from a lower rank targeting that record or its children MUST be rejected with a diagnostic warning and MUST NOT alter target state, regardless of processing sequence or document insertion order.\n\n**WHY**:\nAllowing lower-precedence configurations to override, unset, or partially merge into enterprise policy-locked records opens severe privilege escalation vulnerabilities. Furthermore, if configurations are processed in arbitrary document receipt order rather than canonical rank-sorted order, race conditions yield non-deterministic runtime security baselines.\n\n**WHEN TO APPLY**:\nApply to all layered configuration systems, policy engines, dynamic feature flagging systems, and plugin override pipelines where enterprise administrative constraints must strictly supersede end-user customizations.\n\n**VERIFIED IMPLEMENTATION PATTERN**:\n```typescript\n// Sourced from packages/kernel/src/patch-engine.ts\nexport type LokoPatchLayerKind = \"base\" | \"surface\" | \"bundle\" | \"profile\" | \"policy\";\n\nconst LAYER_RANK: Record<LokoPatchLayerKind, number>\"",
+      "date_staged": "2026-12-25",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-MM7T",
+      "directive_title": "Optimistic Monotonic Revision Chain with Mutual Exclusion",
+      "source_repo": "xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MM7T-optimistic-monotonic-revision-chain-with-mutual-exclusion.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MM7U",
+      "directive_title": "Fail-Closed Fractal UI Slot Authorization & Entry Abdication",
+      "source_repo": "xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MM7U-fail-closed-fractal-ui-slot-authorization-entry-abdication.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NRFD",
+      "directive_title": "Backward-Compatible Config Serialization for Multi-Host Migrations",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NRFD-backward-compatible-config-serialization-for-multi-host-migrations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MQBT",
+      "directive_title": "Two-Phase Pre-allocated Resource Creation with Idempotent Compensation",
+      "source_repo": "flyhero-antumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MQBT-two-phase-pre-allocated-resource-creation-with-idempotent-compensation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-LQ3Z",
+      "directive_title": "Backward-Compatible Config Serialization for Multi-Host Migrations",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "139b2394",
+      "staged_file": "11_INBOX/candidate-directives/CD-LQ3Z-backward-compatible-config-serialization-for-multi-host-migrations.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MQBU",
+      "directive_title": "Cross-Platform Directory Junction Abstraction for State Sharing",
+      "source_repo": "flyhero-antumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MQBU-cross-platform-directory-junction-abstraction-for-state-sharing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NRFE",
+      "directive_title": "Non-Blocking In-Place Frame Authentication and Slicing",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NRFE-non-blocking-in-place-frame-authentication-and-slicing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MQBV",
+      "directive_title": "Read/Write Mutex Isolation for Binary Process Maintenance",
+      "source_repo": "flyhero-antumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MQBV-read-write-mutex-isolation-for-binary-process-maintenance.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-5A2F9C",
+      "directive_title": "Orphaned Ghost Conversations from Unauthenticated Plugin Initialization (BUG-ANTUMI-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "flyhero-antumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5A2F9C-orphaned-ghost-conversations-from-unauth.md",
+      "staged_date": "2026-12-25"
     }
   ]
 }

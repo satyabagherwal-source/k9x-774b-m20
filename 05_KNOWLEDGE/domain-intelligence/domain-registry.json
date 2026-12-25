@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T10:01:45.410Z",
-  "total_records": 4773,
+  "last_updated": "2026-12-25T10:30:40.679Z",
+  "total_records": 4779,
   "domains": {
     "A": {
       "total": 61,
@@ -146,7 +146,7 @@
       ]
     },
     "D": {
-      "total": 1533,
+      "total": 1534,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1680,7 +1680,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-neutrino-2-learnings-core-inv",
         "DOM-D-0FC863A1",
         "DOM-D-3A574945",
-        "DOM-D-4F933CC0"
+        "DOM-D-4F933CC0",
+        "DOM-D-8BD82FC5"
       ]
     },
     "E": {
@@ -2638,7 +2639,7 @@
       ]
     },
     "H": {
-      "total": 1302,
+      "total": 1307,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3941,7 +3942,12 @@
         "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco",
         "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-",
         "DOM-H-B4DE403F",
-        "DOM-H-39958CF9"
+        "DOM-H-39958CF9",
+        "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-core",
+        "domain_intelligence-technical-construction-intelligence-flyhero-antumi-core-invariants",
+        "DOM-H-FE5E306A",
+        "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-lear",
+        "domain_intelligence-technical-construction-intelligence-flyhero-antumi-learnings-core-invariants"
       ]
     },
     "I": {
@@ -12217,8 +12223,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "7703d4ccb253309762753210383052d25310bff14994345ee8f91fe69e0c4388",
-      "created_at": "2026-12-25T02:20:46.956Z"
+      "content_hash": "1a2b6bd79f0cfa6375bac7192d551940289ecf08578db296d84042262c403378",
+      "created_at": "2026-12-25T10:30:40.679Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -86783,6 +86789,118 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-25T10:01:40.605Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-core": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-core",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: xingrui7878-crypto/LokoSpace-AI-Desktop Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xingrui7878-crypto-lokospace-ai-desktop-technical-construction-intelligence-xing.md",
+      "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "content_hash": "1b57a448dc77cd002972374542fda1b0a75e2152777ac76f8a715e2bf368523f",
+      "created_at": "2026-12-25T10:28:55.555Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-flyhero-antumi-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-flyhero-antumi-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: flyhero/antumi Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flyhero-antumi-technical-construction-intelligence-flyhero-antumi-core-invariant.md",
+      "repository": "flyhero/antumi",
+      "content_hash": "ce0e99b3554d19e861abc0a339b7e22b3a3adba9dbfdde537007856f5a561acd",
+      "created_at": "2026-12-25T10:29:05.658Z"
+    },
+    "DOM-H-FE5E306A": {
+      "record_id": "DOM-H-FE5E306A",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "F",
+          "id": "design",
+          "name": "Design Intelligence"
+        }
+      ],
+      "title": "<=================>: Host UI Shell React 19  Native DOM",
+      "content": "Host UI Shell (React 19 / Native DOM)",
+      "content_hash": "12bbe36596cf52acce0348cfdbf36665cbb113cfde4b50f6f288b2f728c2ede7",
+      "summary": "Host UI Shell (React 19 / Native DOM) -> Host UI Shell (React 19 / Native DOM)",
+      "provenance": {
+        "source_uri": "project://xingrui7878-crypto-lokospace-ai-desktop/xingrui7878-crypto-lokospace-ai-desktop-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xingrui7878-crypto-lokospace-ai-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of xingrui7878-crypto-lokospace-ai-desktop"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "F"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T10:29:44.632Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-lear": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-lear",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: xingrui7878-crypto-lokospace-ai-desktop-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xingrui7878-crypto-lokospace-ai-desktop-learnings-technical-construction-intelli.md",
+      "repository": "xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "content_hash": "875e6c832417e9d92e965aa18690ea5869bd1bcb3adbff72b91f3d97c4e14e14",
+      "created_at": "2026-12-25T10:29:47.216Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-flyhero-antumi-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-flyhero-antumi-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: flyhero-antumi-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flyhero-antumi-learnings-technical-construction-intelligence-flyhero-antumi-lear.md",
+      "repository": "flyhero-antumi-learnings",
+      "content_hash": "ff784ace99bcf02cf5c3529f7a49a74782038d34589908db4e2beef5d5171950",
+      "created_at": "2026-12-25T10:29:52.474Z"
+    },
+    "DOM-D-8BD82FC5": {
+      "record_id": "DOM-D-8BD82FC5",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "Cross-Origin Storage Partition Stranding via Single-Source Key Handoff (BUG-HANDOFF-6945)",
+      "content": "Identity migration across partitioned browser contexts MUST support ordered, multi-source fallbacks. Queries to sources must execute concurrently while preserving deterministic resolution priority.",
+      "content_hash": "18b703f0a153ee89cbe1d53f1375ec82d1629f3e76aef831d534f0b8d65697b6",
+      "summary": "Rigid 1-to-1 origin association in `IdentityHandoff` struct (`source: Origin`). Lack of support for multiple fallback authority sources, mis -> Identity migration across partitioned browser contexts MUST support ordered, multi-source fallbacks. Queries to sources must execute concurr",
+      "provenance": {
+        "source_uri": "project://freenet-freenet-core/freenet-freenet-core-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T10:29:53.796Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (freenet-freenet-core)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `139b2394`, PR #6945, Issue #6945."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T10:30:36.697Z"
     }
   }
 }

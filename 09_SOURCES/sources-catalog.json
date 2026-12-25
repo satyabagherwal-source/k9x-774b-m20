@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "314c4e3a",
+    "sourceVersion": "139b2394",
     "license": "NOASSERTION",
-    "contentHash": "7e0f20653aef8b1b35462fd3cdf0e8efaf6ad128435c425bd4b6eefb686f8466",
-    "lastHarvestedAt": "2026-12-25T02:20:38.010Z",
+    "contentHash": "a3afac3c782c53fd46b317de8ccc389e17eb7649c18f3570d9bce8941cd0056b",
+    "lastHarvestedAt": "2026-12-25T10:29:03.495Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -15508,5 +15508,25 @@
     "contentHash": "96f9bc77ff9b4c7035f1b7bb99b339314d300b7fb61cd7c5fedba075b29f0b46",
     "lastHarvestedAt": "2026-12-25T08:35:56.287Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf"
+  },
+  "xingrui7878-crypto-lokospace-ai-desktop": {
+    "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+    "platform": "github",
+    "sourceUrl": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
+    "sourceVersion": "cbe40a15",
+    "license": "MIT",
+    "contentHash": "d954a1c042d8cf59c96f810f8bd0f63c3f061dd42b38594c9067d44d88eb70cb",
+    "lastHarvestedAt": "2026-12-25T10:28:53.371Z",
+    "learningId": "learn-github-xingrui7878-crypto-lokospace-ai-desktop"
+  },
+  "flyhero-antumi": {
+    "repository": "flyhero/antumi",
+    "platform": "github",
+    "sourceUrl": "https://github.com/flyhero/antumi",
+    "sourceVersion": "0ab9981c",
+    "license": "AGPL-3.0",
+    "contentHash": "f2e74d3c19cf42333f3d12e2bc0988ba3e2f9ad42d0113cf67b92cab495ed539",
+    "lastHarvestedAt": "2026-12-25T10:29:03.628Z",
+    "learningId": "learn-github-flyhero-antumi"
   }
 }

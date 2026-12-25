@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T10:00:16.487Z",
-  "total_cycles_completed": 20469,
-  "total_learnings_persisted": 20469,
-  "total_rules_promoted": 17203,
+  "last_updated": "2026-12-25T10:29:03.636Z",
+  "total_cycles_completed": 20472,
+  "total_learnings_persisted": 20472,
+  "total_rules_promoted": 17212,
   "history": [
-    {
-      "timestamp": "2026-12-24T15:15:51.057Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T15:30:30.716Z",
-      "repository": "FermionResearch/Neutrino-2",
-      "learningId": "learn-huggingface-fermionresearch-neutrino-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T15:30:33.513Z",
-      "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-      "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T15:57:07.884Z",
       "repository": "FacebookAI/xlm-roberta-base",
@@ -1403,6 +1382,27 @@
       "repository": "koderover/zadig",
       "learningId": "learn-github-koderover-zadig",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T10:28:53.499Z",
+      "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "learningId": "learn-github-xingrui7878-crypto-lokospace-ai-desktop",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T10:29:03.502Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T10:29:03.636Z",
+      "repository": "flyhero/antumi",
+      "learningId": "learn-github-flyhero-antumi",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

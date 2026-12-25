@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T10:01:45.862Z",
-  "total_verified_learnings": 9408,
+  "last_updated": "2026-12-25T10:30:42.732Z",
+  "total_verified_learnings": 9410,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40870,
+  "total_items": 40897,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "7703d4ccb253309762753210383052d25310bff14994345ee8f91fe69e0c4388",
+      "content_hash": "1a2b6bd79f0cfa6375bac7192d551940289ecf08578db296d84042262c403378",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T02:20:46.956Z"
+      "persisted_at": "2026-12-25T10:30:40.679Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "278f8105b9fc20a3fb9b85094462ce5ddbb93cd8187d8b4883cbad068012a142",
+      "content_hash": "fb77c2d221f37796df05489492060452efe126b15a3a1776202f56ad730253ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T02:20:47.393Z"
+      "persisted_at": "2026-12-25T10:30:42.732Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -300842,9 +300842,9 @@
       "title": "Agent Contract: freenet-freenet-core-learnings Autonomous Specialist Persona",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7414b9bb0df3a59096298781d609c5d96b1b7f472d5dc6737ffa1cacfa228bb",
+      "content_hash": "7246bc029b506d7c8c7a2da7706b936074e228d1897ea0519a87b41471a850b4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T20:35:50.854Z"
+      "persisted_at": "2026-12-25T10:30:41.208Z"
     },
     "candidate_directive-react-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-react-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -575510,6 +575510,402 @@
       "content_hash": "f9c4cef798c1a8f81aa150ea3819d77fb637c81e81b17422ff84e41964e056bd",
       "domain_letter": "H",
       "persisted_at": "2026-12-25T10:01:44.933Z"
+    },
+    "learn-github-xingrui7878-crypto-lokospace-ai-desktop": {
+      "learning_id": "learn-github-xingrui7878-crypto-lokospace-ai-desktop",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "slug": "xingrui7878-crypto-lokospace-ai-desktop",
+      "platform": "github",
+      "source_url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "source_version": "cbe40a15",
+      "content_hash": "d954a1c042d8cf59c96f810f8bd0f63c3f061dd42b38594c9067d44d88eb70cb",
+      "dossier_path": "07_PROJECT_LEARNING/xingrui7878-crypto-lokospace-ai-desktop-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/xingrui7878-crypto-lokospace-ai-desktop-learnings.md",
+      "promoted_rules": [
+        {
+          "number": null,
+          "title": "Hard-Ceiling Multi-Layer Configuration Invariant",
+          "status": "WITHHELD_REJECT"
+        },
+        {
+          "number": 15907,
+          "title": "Optimistic Monotonic Revision Chain with Mutual Exclusion",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15908,
+          "title": "Fail-Closed Fractal UI Slot Authorization & Entry Abdication",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-25T10:28:52.737Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15907": {
+      "learning_id": "rule-15907",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15907,
+      "title": "Optimistic Monotonic Revision Chain with Mutual Exclusion",
+      "source_url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "source_version": "cbe40a15",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T10:28:52.737Z"
+    },
+    "rule-15908": {
+      "learning_id": "rule-15908",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15908,
+      "title": "Fail-Closed Fractal UI Slot Authorization & Entry Abdication",
+      "source_url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "source_version": "cbe40a15",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T10:28:52.737Z"
+    },
+    "candidate_directive-hard-ceiling-multi-layer-configuration-invariant": {
+      "item_id": "candidate_directive-hard-ceiling-multi-layer-configuration-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MM7S-hard-ceiling-multi-layer-configuration-invariant.md",
+      "title": "Hard-Ceiling Multi-Layer Configuration Invariant",
+      "repository": "xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "728d3111cc792eaae62678d66a3a4e737b46ecea0ff0a477971ce975452099d4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T10:29:45.595Z"
+    },
+    "candidate_directive-optimistic-monotonic-revision-chain-with-mutual-exclusion": {
+      "item_id": "candidate_directive-optimistic-monotonic-revision-chain-with-mutual-exclusion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MM7T-optimistic-monotonic-revision-chain-with-mutual-exclusion.md",
+      "title": "Optimistic Monotonic Revision Chain with Mutual Exclusion",
+      "repository": "xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "966489861797764a6a1b46a8158375c8aa8348998317a36cde76969ccfa80a67",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:29:46.102Z"
+    },
+    "candidate_directive-fail-closed-fractal-ui-slot-authorization-entry-abdication": {
+      "item_id": "candidate_directive-fail-closed-fractal-ui-slot-authorization-entry-abdication",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MM7U-fail-closed-fractal-ui-slot-authorization-entry-abdication.md",
+      "title": "Fail-Closed Fractal UI Slot Authorization & Entry Abdication",
+      "repository": "xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "24ff952a441b529f76d3bee35907580de84e5532c0b7f2adcfb67a6d02140822",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:29:46.671Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-core": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xingrui7878-crypto-lokospace-ai-desktop-technical-construction-intelligence-xing.md",
+      "title": "Technical Construction Intelligence: xingrui7878-crypto/LokoSpace-AI-Desktop Core Invariants",
+      "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "source_version": "cbe40a15",
+      "content_hash": "1b57a448dc77cd002972374542fda1b0a75e2152777ac76f8a715e2bf368523f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:28:55.555Z"
+    },
+    "agent_contract-agent-contract-xingrui7878-crypto-lokospace-ai-desktop-autonomous-specialist-per": {
+      "item_id": "agent_contract-agent-contract-xingrui7878-crypto-lokospace-ai-desktop-autonomous-specialist-per",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/xingrui7878-crypto-lokospace-ai-desktop-agent-contract-xingrui7878-crypto-lokosp.md",
+      "title": "Agent Contract: xingrui7878-crypto/LokoSpace-AI-Desktop Autonomous Specialist Persona",
+      "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "source_version": "cbe40a15",
+      "content_hash": "9feac8f9da5dee506f9835b9427463d4804843e9a2fefdaccc2137fe0b7364ad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:28:56.013Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-xingrui7878-crypto-lokospace-a": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xingrui7878-crypto-lokospace-a",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/xingrui7878-crypto-lokospace-ai-desktop-learnings-verification-protocol-empirica.md",
+      "title": "Verification Protocol: Empirical Defect Shield for xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "repository": "xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bb03d0c79cce892682e638c7f1fe4bf3226fbcb9e65b33c548f158933370ca83",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T10:29:49.508Z"
+    },
+    "learn-github-flyhero-antumi": {
+      "learning_id": "learn-github-flyhero-antumi",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "flyhero/antumi",
+      "repository": "flyhero/antumi",
+      "slug": "flyhero-antumi",
+      "platform": "github",
+      "source_url": "https://github.com/flyhero/antumi",
+      "source_version": "0ab9981c",
+      "content_hash": "f2e74d3c19cf42333f3d12e2bc0988ba3e2f9ad42d0113cf67b92cab495ed539",
+      "dossier_path": "07_PROJECT_LEARNING/flyhero-antumi-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/flyhero-antumi-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15910,
+          "title": "Two-Phase Pre-allocated Resource Creation with Idempotent Compensation",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15912,
+          "title": "Cross-Platform Directory Junction Abstraction for State Sharing",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15914,
+          "title": "Read/Write Mutex Isolation for Binary Process Maintenance",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-25T10:29:03.098Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15910": {
+      "learning_id": "rule-15910",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15910,
+      "title": "Two-Phase Pre-allocated Resource Creation with Idempotent Compensation",
+      "source_url": "https://github.com/flyhero/antumi",
+      "source_version": "0ab9981c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T10:29:03.098Z"
+    },
+    "rule-15912": {
+      "learning_id": "rule-15912",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15912,
+      "title": "Cross-Platform Directory Junction Abstraction for State Sharing",
+      "source_url": "https://github.com/flyhero/antumi",
+      "source_version": "0ab9981c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T10:29:03.098Z"
+    },
+    "rule-15914": {
+      "learning_id": "rule-15914",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15914,
+      "title": "Read/Write Mutex Isolation for Binary Process Maintenance",
+      "source_url": "https://github.com/flyhero/antumi",
+      "source_version": "0ab9981c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T10:29:03.098Z"
+    },
+    "candidate_directive-two-phase-pre-allocated-resource-creation-with-idempotent-compensation": {
+      "item_id": "candidate_directive-two-phase-pre-allocated-resource-creation-with-idempotent-compensation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MQBT-two-phase-pre-allocated-resource-creation-with-idempotent-compensation.md",
+      "title": "Two-Phase Pre-allocated Resource Creation with Idempotent Compensation",
+      "repository": "flyhero-antumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43f4b39348a1e3d818b2cae343dbc624d9cf06c72f8004a5b215d834422a25eb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:29:50.923Z"
+    },
+    "candidate_directive-cross-platform-directory-junction-abstraction-for-state-sharing": {
+      "item_id": "candidate_directive-cross-platform-directory-junction-abstraction-for-state-sharing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MQBU-cross-platform-directory-junction-abstraction-for-state-sharing.md",
+      "title": "Cross-Platform Directory Junction Abstraction for State Sharing",
+      "repository": "flyhero-antumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8131d83e21297130f03ab3305e66a1c20b6a17b37e0bd5440110da2656fd2fa5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T10:29:51.400Z"
+    },
+    "candidate_directive-read-write-mutex-isolation-for-binary-process-maintenance": {
+      "item_id": "candidate_directive-read-write-mutex-isolation-for-binary-process-maintenance",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MQBV-read-write-mutex-isolation-for-binary-process-maintenance.md",
+      "title": "Read/Write Mutex Isolation for Binary Process Maintenance",
+      "repository": "flyhero-antumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "711c883097a7517c5d1781485bb7c99a8aeef5851f405e637e4b3806ba4985e4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T10:29:51.937Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-flyhero-antumi-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-flyhero-antumi-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flyhero-antumi-technical-construction-intelligence-flyhero-antumi-core-invariant.md",
+      "title": "Technical Construction Intelligence: flyhero/antumi Core Invariants",
+      "repository": "flyhero/antumi",
+      "source_version": "0ab9981c",
+      "content_hash": "ce0e99b3554d19e861abc0a339b7e22b3a3adba9dbfdde537007856f5a561acd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:29:05.658Z"
+    },
+    "agent_contract-agent-contract-flyhero-antumi-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-flyhero-antumi-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/flyhero-antumi-agent-contract-flyhero-antumi-autonomous-specialist-persona.md",
+      "title": "Agent Contract: flyhero/antumi Autonomous Specialist Persona",
+      "repository": "flyhero/antumi",
+      "source_version": "0ab9981c",
+      "content_hash": "42ccae937184bad81f5966f2a0423d4793645ac83398ea806d47a5d894db4f77",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:29:06.216Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-flyhero-antumi": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flyhero-antumi",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/flyhero-antumi-verification-protocol-empirical-defect-shield-for-flyhero-antumi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for flyhero/antumi",
+      "repository": "flyhero/antumi",
+      "source_version": "0ab9981c",
+      "content_hash": "c6275767a7a8dcca7f39dd4b393e7da710499e536505ff19bbb81f98c507b8d9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T10:29:06.637Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-lear": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-lear",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xingrui7878-crypto-lokospace-ai-desktop-learnings-technical-construction-intelli.md",
+      "title": "Technical Construction Intelligence: xingrui7878-crypto-lokospace-ai-desktop-learnings Core Invariants",
+      "repository": "xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "875e6c832417e9d92e965aa18690ea5869bd1bcb3adbff72b91f3d97c4e14e14",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:29:47.216Z"
+    },
+    "agent_contract-agent-contract-xingrui7878-crypto-lokospace-ai-desktop-learnings-autonomous-spec": {
+      "item_id": "agent_contract-agent-contract-xingrui7878-crypto-lokospace-ai-desktop-learnings-autonomous-spec",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/xingrui7878-crypto-lokospace-ai-desktop-learnings-agent-contract-xingrui7878-cry.md",
+      "title": "Agent Contract: xingrui7878-crypto-lokospace-ai-desktop-learnings Autonomous Specialist Persona",
+      "repository": "xingrui7878-crypto-lokospace-ai-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "60a4daceb37d592b0dc94d368ac680728658061ed699ca9b7a201160e1eb08f5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:29:49.020Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-flyhero-antumi-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-flyhero-antumi-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flyhero-antumi-learnings-technical-construction-intelligence-flyhero-antumi-lear.md",
+      "title": "Technical Construction Intelligence: flyhero-antumi-learnings Core Invariants",
+      "repository": "flyhero-antumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff784ace99bcf02cf5c3529f7a49a74782038d34589908db4e2beef5d5171950",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:29:52.474Z"
+    },
+    "agent_contract-agent-contract-flyhero-antumi-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-flyhero-antumi-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/flyhero-antumi-learnings-agent-contract-flyhero-antumi-learnings-autonomous-spec.md",
+      "title": "Agent Contract: flyhero-antumi-learnings Autonomous Specialist Persona",
+      "repository": "flyhero-antumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6eedfd4c3386a2eea0fe0a8a8e37b70702af2df93d2790b0757fe14ace3ca724",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:29:52.948Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-flyhero-antumi-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flyhero-antumi-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/flyhero-antumi-learnings-verification-protocol-empirical-defect-shield-for-flyhe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for flyhero-antumi-learnings",
+      "repository": "flyhero-antumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c6b104346b3ad1272354018548c6d1ee55a57b30604150714fea12975d521a98",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T10:29:53.358Z"
+    },
+    "candidate_directive-wire-protocol-hash-engine-exact-pinning": {
+      "item_id": "candidate_directive-wire-protocol-hash-engine-exact-pinning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NRFD-wire-protocol-hash-engine-exact-pinning.md",
+      "title": "Wire-Protocol Hash Engine Exact Pinning",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9dfc2337d5cf822ab20f8160cc6f267c6742596955f5110a2fcbfc3290b7c9fd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:30:39.003Z"
+    },
+    "candidate_directive-backward-compatible-config-serialization-for-multi-host-migrations": {
+      "item_id": "candidate_directive-backward-compatible-config-serialization-for-multi-host-migrations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NRFD-backward-compatible-config-serialization-for-multi-host-migrations.md",
+      "title": "Backward-Compatible Config Serialization for Multi-Host Migrations",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7914ccd15ba1ef5e6b3132af38e94463117d63cdd025915647681606bbfc0b76",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:30:39.546Z"
+    },
+    "candidate_directive-non-blocking-in-place-frame-authentication-and-slicing": {
+      "item_id": "candidate_directive-non-blocking-in-place-frame-authentication-and-slicing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NRFE-non-blocking-in-place-frame-authentication-and-slicing.md",
+      "title": "Non-Blocking In-Place Frame Authentication and Slicing",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c21a4903c18d3a96a9810675ca01e19318cc5a22fb49f901d3291a1664dd5a1e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T10:30:40.146Z"
     }
   },
   "ai-builder-brain": {

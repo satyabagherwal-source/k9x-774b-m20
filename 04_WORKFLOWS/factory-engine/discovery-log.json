@@ -25015,5 +25015,35 @@
     "downloads": 745952,
     "qualityScore": 4430,
     "discoveredAt": "2026-12-25T08:30:48.082Z"
+  },
+  {
+    "name": "LokoSpace-AI-Desktop",
+    "fullName": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+    "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Multi-agent AI desktop & Agent Harness for enterprise FDE. Bring Claude Code, Codex and DeepSeek Harness into one group chat with SOP approvals, MCP and an AI plugin marketplace. On-premises deployment. 企业级 FDE 落地、多智能体群聊、AI 业务插件开发与商业化、私有化部署、端侧算力盒子、FDE 学习实训。",
+    "stars": 1473,
+    "forks": 179,
+    "openIssues": 0,
+    "language": "TypeScript",
+    "qualityScore": 1040,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-25T10:24:27.510Z"
+  },
+  {
+    "name": "antumi",
+    "fullName": "flyhero/antumi",
+    "url": "https://github.com/flyhero/antumi",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "多Agent工作台，额度看得见、用完不断档、多个Agent相互协作，多任务并行开发。| Multi-agent workbench for Claude Code, Codex, Cursor and more. See your quota, keep working when it runs out, run tasks in parallel, let agents delegate.",
+    "stars": 1424,
+    "forks": 214,
+    "openIssues": 46,
+    "language": "TypeScript",
+    "qualityScore": 1118,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-25T10:24:27.510Z"
   }
 ]

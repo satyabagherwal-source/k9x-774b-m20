@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-Q1GO",
-    "timestamp": "2026-12-23T10:01:05.256Z",
-    "repository": "pierridotite/mobile-agent-testers",
-    "learningId": "learn-github-pierridotite-mobile-agent-testers",
-    "contentHash": "7bade37b5efe8adeb2150579829bd5655b37b76851996c3608218b43fc95d7d9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-8BTM",
-    "timestamp": "2026-12-23T10:15:18.490Z",
-    "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-    "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-    "contentHash": "6996d7265ff4a13854e4e2367dbad8730d8295abf0eebcb495fae7a4813230b3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-8EHO",
-    "timestamp": "2026-12-23T10:15:21.948Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "dfcb2b25891d4915f21a94cda77ebfb444b7b5297e4a62a0a7c483984e1b3f43",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-8J1V",
     "timestamp": "2026-12-23T10:15:27.859Z",
     "repository": "react/react-native",
@@ -7492,6 +7447,51 @@
     "contentHash": "2ded0a8251e3cb548a3e532c03316452f877413539def8042e151f3b78c25d44",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-LHX2",
+    "timestamp": "2026-12-25T10:28:53.366Z",
+    "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+    "learningId": "learn-github-xingrui7878-crypto-lokospace-ai-desktop",
+    "contentHash": "d954a1c042d8cf59c96f810f8bd0f63c3f061dd42b38594c9067d44d88eb70cb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-LPQ9",
+    "timestamp": "2026-12-25T10:29:03.489Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "a3afac3c782c53fd46b317de8ccc389e17eb7649c18f3570d9bce8941cd0056b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-LPTZ",
+    "timestamp": "2026-12-25T10:29:03.623Z",
+    "repository": "flyhero/antumi",
+    "learningId": "learn-github-flyhero-antumi",
+    "contentHash": "f2e74d3c19cf42333f3d12e2bc0988ba3e2f9ad42d0113cf67b92cab495ed539",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

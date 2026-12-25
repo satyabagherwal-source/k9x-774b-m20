@@ -21844,3 +21844,8 @@ Every entry in this ledger must capture:
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `7eafba1f` | Multi-dimensional audit evidence | 2026-12-25T10:00:16.480Z |
 | `learn-dom-h-39958cf9` | `project://lottie-react-native-lottie-react-native` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md` | 2026-12-25T10:00:54.836Z |
 | `learn-dom-d-4f933cc0` | `project://lottie-react-native-lottie-react-native` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lottie-react-native-lottie-react-native-learnings.md` | 2026-12-25T10:01:40.660Z |
+| `learn-github-xingrui7878-crypto-lokospace-ai-desktop` | `https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop` | `cbe40a15` | Multi-dimensional audit evidence | 2026-12-25T10:28:53.371Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `139b2394` | Multi-dimensional audit evidence | 2026-12-25T10:29:03.495Z |
+| `learn-github-flyhero-antumi` | `https://github.com/flyhero/antumi` | `0ab9981c` | Multi-dimensional audit evidence | 2026-12-25T10:29:03.628Z |
+| `learn-dom-h-fe5e306a` | `project://xingrui7878-crypto-lokospace-ai-desktop` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingrui7878-crypto-lokospace-ai-desktop-learnings.md` | 2026-12-25T10:29:44.750Z |
+| `learn-dom-d-8bd82fc5` | `project://freenet-freenet-core` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md` | 2026-12-25T10:30:36.793Z |
