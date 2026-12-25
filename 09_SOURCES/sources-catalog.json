@@ -1565,8 +1565,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
     "sourceVersion": "hf-meta-models-muse-spark-open-816b-a42b",
     "license": "Open-Source",
-    "contentHash": "93d0346a636f043feb863fd6a91ac8e06e34e9703c56dbd3970ff1a8cb31b961",
-    "lastHarvestedAt": "2026-12-20T06:09:25.936Z",
+    "contentHash": "e7d80f033231bca31314057761a50a5e4d67ef7c7a378e3acc6a8c831dd1098b",
+    "lastHarvestedAt": "2026-12-25T04:42:48.592Z",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b"
   },
   "hf-black-forest-labs-flux-3-image-klein-comfy": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "a241f8b7",
+    "sourceVersion": "09801af6",
     "license": "MIT",
-    "contentHash": "27fe9790746c9495b6bad9541861d3af5b4b72a1062d8de902043ab298b2360e",
-    "lastHarvestedAt": "2026-12-22T19:24:04.945Z",
+    "contentHash": "8780280777f42aaa9c0b99c9791534ed730bdff02e281bfcf28fbcf9e60d5c24",
+    "lastHarvestedAt": "2026-12-25T04:42:50.868Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {

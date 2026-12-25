@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T04:29:35.581Z",
+  "last_updated": "2026-12-25T04:43:05.214Z",
   "total_records": 4760,
   "domains": {
     "A": {
@@ -19642,8 +19642,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "254327879fd41596b5164e53da14af2448d8d52e8773df730ac18926e92b18dc",
-      "created_at": "2026-12-22T19:24:06.130Z"
+      "content_hash": "e5880bd46b560ee2c9414bb340e3cbdd3b57b82a1b39dd7ba55df7fef4aee217",
+      "created_at": "2026-12-25T04:42:51.757Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -19660,8 +19660,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "14b25395fedafb5b8428e854ee04e4cceb93c0af9490600a3f421a512cbc7231",
-      "created_at": "2026-12-22T19:24:19.250Z"
+      "content_hash": "4b96ae860cc7faca61b5792ec620b8726ebadaf1a9f94ea1d110f17ea597470e",
+      "created_at": "2026-12-25T04:43:01.402Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -22097,8 +22097,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-research-knowledge-intelligence-meta-mo.md",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-      "content_hash": "4e578267a14a5e8a07c1f8efa537e83b2a1469dca9bacf5208357573bb2415ea",
-      "created_at": "2026-12-20T06:09:26.395Z"
+      "content_hash": "50b4814f155d86bae025f98c8fab6dde622197b8358ecd567d706ca646b69bef",
+      "created_at": "2026-12-25T04:42:49.086Z"
     },
     "domain_intelligence-architecture-intelligence-nativescript-nativescript-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nativescript-nativescript-core-invariants",
@@ -22163,8 +22163,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-learnings-research-knowledge-intelligen.md",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
-      "content_hash": "e72d8a5a00d314725a38f4460f874612ffcd8132955598a0c93272be1a56f00d",
-      "created_at": "2026-12-20T06:09:46.383Z"
+      "content_hash": "1f106c35f3f63e664c5630e5c6f5de5a982d9ce726a03db9de9f52dd3c48cd07",
+      "created_at": "2026-12-25T04:43:02.832Z"
     },
     "domain_intelligence-architecture-intelligence-nativescript-nativescript-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nativescript-nativescript-learnings-core-invariants",
@@ -25931,8 +25931,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "fea4a757f633035d8050ae3992ab1f2dfdab597bb39d72f8f2c0e0b13f9c9e75",
-      "created_at": "2026-12-25T03:47:21.417Z"
+      "content_hash": "9a8ee947b9cf4b00c1ab354ace55fe16c7a417326fab07ccb7885751c3e26d09",
+      "created_at": "2026-12-25T04:43:05.214Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

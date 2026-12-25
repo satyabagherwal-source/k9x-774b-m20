@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T19:24:18.556Z",
+  "timestamp": "2026-12-25T04:43:00.679Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pola-rs-polars-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pola-rs-polars-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T19:24:18.556Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T04:43:00.679Z`  
 > **Learning ID**: `LEARN-EVO-pola-rs-polars-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source**: github ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
-> **Source Version**: `a241f8b7`  
+> **Source Version**: `09801af6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T19:24:02.529Z  
+> **Timestamp**: 2026-12-25T04:42:48.619Z  
 > **Learning ID**: `learn-github-pola-rs-polars`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T19:24:02.520Z  
+> **Harvest Timestamp**: 2026-12-25T04:42:48.612Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40848 stars
+- **Stars / Engagement**: 40897 stars
 
 ---
 
@@ -1722,11 +1722,11 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #31762** (2026-12-24): **Streaming `over` uses quadratic memory with `implode(maintain_order=False)`**
+  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import resource  import polars as pl  maintain_order = False  # with True, the peak memory increases by only ~15 MiB n, groups = 40_000, 10  lf = pl.LazyFrame({"x": pl.repeat(1.0, n, eager=True)}).with_columns(g=pl.int_range(n) % groups) query = lf.select(pl.col("x").implode(maintain_order=maintain_order).list.sum().over("g"))  before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss query.collect(engine="streaming") after = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss print(pl.__version__, (after - before) // 1024, "MiB") ```   ### Log output  ```shell  ```  ### Issue description  Increase of the peak memory for a column of 40,000 `Float64` values (0.3 MB), on Linux with 16 threads:  | Polars | `maintain_order=True` | `maintain_order=False` | |---|---:|---:| | 1.39.3 | 13 MiB | 13 MiB | | 1.40.0 | 13 MiB | ~2,900 MiB | | 1.44.2 | 12 MiB | ~3,000 MiB | | 2.2.0 | 15 MiB | 1,242 MiB |  Doubling `n` in the example roughly quadruples the increase (Polars 2.2.0, `maintain_order=False`):  | `n` | 10,000 | 20,000 | 40,000 | 80,000 | |---|---:|---:|---:|---:| | Increase | 93 MiB | 324 MiB | 1,241 MiB | 4,908 MiB |  Parallelism is not the cause: on 2.2.0, the increase is practically the same with `POLARS_MAX_THREADS=1`.  Only the streaming engine is affec
+
 - **Issue #31713** (2026-12-22): **Float32/Float16 group_by sum loses a large part of the total in large groups**
   *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import numpy as np import polars as pl  print("polars", pl.__version__, "threads", pl.thread_pool_size()) rng = np.random.default_rng(0) columns = {     "float32 ones": np.ones(20_000_000, np.float32),     "float32 prices": np.round(rng.uniform(1, 100, 10_000_000), 2).astype(np.float32),     "float16 ones": np.ones(5_000, np.float16), } for name, x in columns.items():     df = pl.DataFrame({"g": np.zeros(len(x), np.int32), "x": x})     print(         f"{name:14s}  exact {x.astype(np.float64).sum():.1f}"         f"  Series.sum() {df['x'].sum():.1f}"         f"  group_by sum {df.group_by('g').agg(pl.col('x').sum()).item(0, 'x'):.1f}"     ) ```  Run as `for t in 1 2 8; do POLARS_MAX_THREADS=$t python repro.py; done`:  ``` polars 2.2.0 threads 1 float32 ones    exact 20000000.0  Series.sum() 20000000.0  group_by sum 16777216.0 float32 prices  exact 504928879.5  Series.sum() 504928896.0  group_by sum 504284896.0 float16 ones    exact 5000.0  Series.sum() 5000.0  group_by sum 2048.0 polars 2.2.0 threads 2 float32 ones    exact 20000000.0  Series.sum() 20000000.0  group_by sum 20000000.0 float32 prices  exact 504928879.5  Series.sum() 504928896.0  group_by sum 504373696.0 float16 ones    exact 5000.0  Series.sum() 5000.0  group_by sum 4096.0 polars 2.2.0 threads
-
-- **Issue #31695** (2026-12-18): **Dynamic partition overwrite keeps old rows of uuid identity partitions**
-  *Symptoms*: ### Reproducible example  ```python import tempfile import uuid  import polars as pl from pyiceberg.catalog.sql import SqlCatalog from pyiceberg.partitioning import PartitionField, PartitionSpec from pyiceberg.schema import Schema from pyiceberg.transforms import IdentityTransform from pyiceberg.types import LongType, NestedField, UUIDType  d = tempfile.mkdtemp() catalog = SqlCatalog("c", uri=f"sqlite:///{d}/c.db", warehouse=f"file://{d}") catalog.create_namespace("ns") table = catalog.create_table(     "ns.t",     Schema(NestedField(1, "u", UUIDType()), NestedField(2, "id", LongType())),     partition_spec=PartitionSpec(PartitionField(1, 1000, IdentityTransform(), "u")), ) u1, u2 = uuid.UUID(int=1).bytes, uuid.UUID(int=2).bytes pl.LazyFrame({"u": [u1, u2], "id": [1, 7]}).sink_iceberg(table, mode="append") pl.LazyFrame({"u": [u1], "id": [2]}).sink_iceberg(     table, mode="overwrite", partition_overwrite="dynamic" ) print(sorted(pl.scan_iceberg(table).collect()["id"]))  # [1, 2, 7], expected [2, 7] ```  ### Issue description  A dynamic partition overwrite of a table partitioned by `identity` on a `uuid` column keeps the old rows of the written partition. The overwrite succeeds without an error.  The cause is upstream. PyIceberg 0.12.0 reads `uuid` partition values from manifests as `uuid.UUID`, while its literals hold the 16 bytes, so its partition filter never matches. PyIceberg's own `table.scan(row_filter=EqualTo("u", ...))` plans no files either. This is fixed in apache/i
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1743,1150 +1743,408 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a241f8b7` (2026-12-22)
-**Commit Message**: fix: Raise on temporal values beyond `chrono` range (#31423)
+### Incident Patch 1: `ae8db3fc` (2026-12-24)
+**Commit Message**: fix: Prevent deadlock when using a LazyFrame while another thread plans it (#31821)
 
-**File**: `crates/polars-core/src/fmt.rs` (modified, +5/-1)
+**File**: `crates/polars-python/src/lazyframe/general.rs` (modified, +16/-7)
 ```diff
-@@ -1192,8 +1192,12 @@ impl Display for AnyValue<'_> {
-             AnyValue::StringOwned(v) => write!(f, "{}", format_args!("\"{v}\"")),
-             AnyValue::Binary(d) => format_blob(f, d),
-             AnyValue::BinaryOwned(d) => format_blob(f, d),
-+            // (dates beyond chrono's range have no calendar form, so show the raw days)
-             #[cfg(feature = "dtype-date")]
--            AnyValue::Date(v) => write!(f, "{}", date32_to_date(*v)),
-+            AnyValue::Date(v) => match date32_to_date_opt(*v) {
-+                Some(date) => write!(f, "{date}"),
-+                None => write!(f, "{v}d"),
-+            },
-             #[cfg(feature = "dtype-datetime")]
-             AnyValue::Datetime(v, tu, tz) => fmt_datetime(f, *v, *tu, *tz),
-             #[cfg(feature = "dtype-datetime")]
-```
-
-**File**: `crates/polars-python/src/conversion/any_value.rs` (modified, +4/-8)
-```diff
-@@ -19,7 +19,6 @@ use polars_core::series::union_variant_of_kind;
- use polars_core::utils::any_values_to_supertype_and_n_dtypes;
- #[cfg(feature = "dtype-map")]
- use polars_core::utils::polars_arrow::array::{MAP_KEY_NAME, MAP_VALUE_NAME};
--use polars_core::utils::polars_arrow::temporal_conversions::date32_to_date;
- use polars_utils::aliases::PlFixedStateQuality;
- use pyo3::exceptions::{PyOverflowError, PyTypeError, PyValueError};
- use pyo3::prelude::*;
-@@ -33,7 +32,8 @@ use pyo3::types::{
- use pyo3::{IntoPyObjectExt, PyTypeCheck, intern};
- 
- use super::datetime::{
--    datetime_to_py_object, elapsed_offset_to_timedelta, nanos_since_midnight_to_naivetime,
-+    datetime_to_py_object, days_to_naive_date, elapsed_offset_to_timedelta,
-+    nanos_since_midnight_to_naivetime,
- };
- use super::{ObjectValue, Wrap, struct_dict};
- use crate::error::PyPolarsErr;
-@@ -99,19 +99,15 @@ pub(crate) fn any_value_into_py_object<'py>(
-         AnyValue::CategoricalOwned(cat, map) | AnyValue::EnumOwned(cat, map) => unsafe {
-             map.cat_to_str_unchecked(cat).into_bound_py_any(py)
-         },
--        AnyValue::Date(v) => {
--            let date = date32_to_date(v);
--            date.into_bound_py_any(py)
--        },
-+        AnyValue::Date(v) => days_to_naive_date(v)?.into_bound_py_any(py),
-         AnyValue::Datetime(v, time_unit, time_zone) => {
-             datetime_to_py_object(py, v, time_unit, time_zone)
-         },
-         AnyValue::DatetimeOwned(v, time_unit, time_zone) => {
-             datetime_to_py_object(py, v, time_unit, time_zone.as_ref().map(AsRef::as_ref))
-         },
-         AnyValue::Duration(v, time_unit) => {
--            let time_delta = elapsed_offset_to_timedelta(v, time_unit);
--            time_delta.into_bound_py_any(py)
-+            elapsed_offset_to_timedelta(v, time_unit)?.into_bound_py_any(py)
-         },
-         AnyValue::Time(v) => nanos_since_midnight_to_naivetime(v).into_bound_py_any(py),
-         AnyValue::Array(v, _) | AnyValue::List(v) => PySeries::new(v).to_list(py),
-```
-
-**File**: `crates/polars-python/src/conversion/chunked_array.rs` (modified, +20/-15)
-```diff
-@@ -1,18 +1,30 @@
- use chrono::NaiveTime;
- use polars_compute::decimal::DecimalFmtBuffer;
--use polars_core::utils::polars_arrow::temporal_conversions::date32_to_date;
- use pyo3::BoundObject;
- use pyo3::prelude::*;
- use pyo3::types::{PyBytes, PyList, PyNone};
- 
- use super::datetime::{
--    datetime_to_py_object, elapsed_offset_to_timedelta, nanos_since_midnight_to_naivetime,
-+    datetime_to_py_object, days_to_naive_date, elapsed_offset_to_timedelta,
-+    nanos_since_midnight_to_naivetime,
- };
- use super::struct_dict;
- use crate::interned;
- use crate::prelude::*;
- use crate::py_modules::pl_utils;
- 
-+struct Fallible<T>(PyResult<T>);
-+
-+impl<'py, T: IntoPyObject<'py>> IntoPyObject<'py> for Fallible<T> {
-+    type Target = T::Target;
-+    type Output = T::Output;
-+    type Error = PyErr;
-+
-+    fn into_pyobject(self, py: Python<'py>) -> PyResult<Self::Output> {
-+        self.0?.into_pyobject(py).map_err(Into::into)
-+    }
-+}
-+
- impl<'py> IntoPyObject<'py> for &Wrap<&StringChunked> {
-     type Target = PyList;
-     type Output = Bound<'py, Self::Target>;
-@@ -70,7 +82,7 @@ impl<'py> IntoPyObject<'py> for &Wrap<&DurationChunked> {
-             .0
-             .physical()
-             .iter()
--            .map(|opt_v| opt_v.map(|v| elapsed_offset_to_timedelta(v, time_unit)));
-+            .map(|opt_v| opt_v.map(|v| Fallible(elapsed_offset_to_timedelta(v, time_unit))));
-         PyList::new(py, iter)
+@@ -581,19 +581,23 @@ impl PyLazyFrame {
      }
- }
-@@ -83,17 +95,10 @@ impl<'py> IntoPyObject<'py> for &Wrap<&DatetimeChunked> {
-     fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-         let time_zone = self.0.time_zone().as_ref();
-         let time_unit = self.0.time_unit();
--        let objects = self
--            .0
--            .physical()
--            .iter()
--            .map(|opt_v| {
--                opt_v
--                    .map(|v| datetime_to_py_object(py, v, time_unit, time_zone))
--                    .transpose()
--            })
--            .collect::<PyResult<Vec<_>>>()?;
--        PyList::new(py, objects)
-+        let iter = self.0.physical().iter().map(|opt_v| {
-+            opt_v.map(|v| Fallible(datetime_to_py_object(py, v, time_unit, time_zone)))
-+        });
-+        PyList::new(py, iter)
+ 
+     fn describe_plan(&self, py: Python) -> PyResult<String> {
+-        py.enter_polars(|| self.ldf.read().describe_plan())
++        let ldf = self.ldf.read().clone();
++        py.enter_polars(|| ldf.describe_plan())
      }
- }
  
-@@ -126,7 +131,7 @@ impl<'py> IntoPyObject<'py> for &Wrap<&DateChunked> {
-             .0
-             .physical()
-             .iter()
--            .map(|opt_v| opt_v.map(date32_to_date));
-+            .map(|opt_v| opt_v.map(|v| Fallible(days_to_naive_date(v))));
-         PyList::new(py, iter)
+     fn describe_optimized_plan(&self, py: Python) -> PyResult<String> {
+-        py.enter_polars(|| self.ldf.read().describe_optimized_plan())
++        let ldf = self.ldf.read().clone();
++        py.enter_polars(|| ldf.describe_optimized_plan())
      }
- }
-```
-
-**File**: `crates/polars-python/src/conversion/datetime.rs` (modified, +82/-41)
-```diff
-@@ -2,71 +2,112 @@
  
- use std::str::FromStr;
- 
--use chrono::{DateTime, Datelike, FixedOffset, NaiveDateTime, NaiveTime, TimeDelta, TimeZone as _};
-+use chrono::{Datelike, FixedOffset, NaiveDate, NaiveTime, TimeDelta, TimeZone as _};
- use chrono_tz::Tz;
- use polars::datatypes::TimeUnit;
- use polars_core::datatypes::TimeZone;
-+use polars_core::utils::polars_arrow::temporal_conversions::date32_to_date_opt;
-+use pyo3::exceptions::{PyOverflowError, PyValueError};
- use pyo3::types::PyAnyMethods;
--use pyo3::{Bound, IntoPyObjectExt, PyAny, PyResult, Python, intern};
-+use pyo3::{Bound, IntoPyObject, IntoPyObjectExt, PyAny, PyErr, PyResult, Python, intern};
- 
- use crate::error::PyPolarsErr;
- use crate::py_modules::pl_utils;
- 
--pub fn elapsed_offset_to_timedelta(elapsed: i64, time_unit: TimeUnit) -> TimeDelta {
--    let (in_second, nano_multiplier) = match time_unit {
--        TimeUnit::Nanoseconds => (1_000_000_000, 1),
--        TimeUnit::Microseconds => (1_000_000, 1_000),
--        TimeUnit::Milliseconds => (1_000, 1_000_000),
--    };
--    let mut elapsed_sec = elapsed / in_second;
--    let mut elapsed_nanos = nano_multiplier * (elapsed % in_second);
--    if elapsed_nanos < 0 {
--        // TimeDelta expects nanos to always be positive.
--        elapsed_sec -= 1;
--        elapsed_nanos += 1_000_000_000;
-+/// Convert a duration to a [`TimeDelta`], raising `OverflowError` for `i64::MIN` milliseconds
-+/// (`TimeDelta`'s range is ±`i64::MAX` ms).
-+pub fn elapsed_offset_to_timedelta(elapsed: i64, time_unit: TimeUnit) -> PyResult<TimeDelta> {
-+    match time_unit {
-+        TimeUnit::Nanoseconds => Some(TimeDelta::nanoseconds(elapsed)),
-+        TimeUnit::Microseconds => Some(TimeDelta::microseconds(elapsed)),
-+        TimeUnit::Milliseconds => TimeDelta::try_milliseconds(elapsed),
+     fn describe_plan_tree(&self, py: Python) -> PyResult<String> {
+-        py.enter_polars(|| self.ldf.read().describe_plan_tree())
++        let ldf = self.ldf.read().clone();
++        py.enter_polars(|| ldf.describe_plan_tree())
      }
--    TimeDelta::new(elapsed_sec, elapsed_nanos as u32).unwrap()
-+    .ok_or_else(|| {
-+        PyOverflowError::new_err(format!(
-+            "duration out of range: {elapsed}{}",
-+            time_unit.to_ascii()
-+        ))
-+    })
-+}
-+
-+/// Whether a date or (local) datetime is within Python's range (years 1-9999).
-+fn in_python_range(value: &impl Datelike) -> bool {
-+    (1..=9999).contains(&value.year())
- }
  
--/// Convert time-units-since-epoch to a more structured object.
--pub fn timestamp_to_naive_datetime(since_epoch: i64, time_unit: TimeUnit) -> NaiveDateTime {
--    DateTime::UNIX_EPOCH.naive_utc() + elapsed_offset_to_timedelta(since_epoch, time_unit)
-+fn datetime_out_of_range(since_epoch: i64, time_unit: TimeUnit) -> PyErr {
-+    PyValueError::new_err(format!(
-+        "datetime out of range: {since_epoch}{}",
-+        time_unit.to_ascii()
-+    ))
-+}
-+
-+/// Convert days-since-epoch to a date, raising `ValueError` beyond Python's range.
-+pub fn days_to_naive_date(days: i32) -> PyResult<NaiveDate> {
-+    date32_to_date_opt(days)
-+        .filter(in_python_range)
-+        .ok_or_else(|| PyValueError::new_err(format!("date out of range: {days}d")))
- }
+     fn describe_optimized_plan_tree(&self, py: Python) -> PyResult<String> {
+-        py.enter_polars(|| self.ldf.read().describe_optimized_plan_tree())
++        let ldf = self.ldf.read().clone();
++        py.enter_polars(|| ldf.describe_optimized_plan_tree())
+     }
  
- /// Convert nanoseconds-since-midnight to a more structured object.
- pub fn nanos_since_midnight_to_naivetime(nanos_since_midnight: i64) -> NaiveTime {
--    NaiveTime::from_hms_opt(0, 0, 0).unwrap()
--        + elapsed_offset_to_timedelta(nanos_since_midnight, TimeUnit::Nanoseconds)
-+    NaiveTime::MIN + TimeDelta::nanoseconds(nanos_since_midnight)
-+}
-+
-+fn local_datetime_to_py<'py>(
-+    py: Python<'py>,
-+    dt: impl Datelike + IntoPyObject<'py>,
-+    v: i64,
-+    tu: TimeUnit,
-+) -> PyResult<Bound<'py, PyAny>> {
-+    if !in_python_range(&dt) {
-+        return Err(datetime_out_of_range(v, tu));
-+    }
-+    dt.into_bound_py_any(py)
- }
+     /// Optimize and return retained `(source index, row group count)` pairs for tests,
+@@ -630,12 +634,14 @@ impl PyLazyFrame {
+     }
  
-+/// Convert a timestamp to a Python `datetime`, checking the year in local time.
- pub fn datetime_to_py_object<'py>(
-     py: Python<'py>,
-     v: i64,
-     tu: TimeUnit,
-     tz: Option<&TimeZone>,
- ) -> PyResult<Bound<'py, PyAny>> {
--    if let Some(time_zone) = tz {
--        if let Ok(tz) = Tz::from_str(time_zone) {
--            let utc_datetime = DateTime::UNIX_EPOCH + elapsed_offset_to_timedelta(v, tu);
--            if utc_datetime.year() >= 2100 {
--                // chrono-tz does not support dates after 2100
--                // https://github.com/chronotope/chrono-tz/issues/135
--                pl_utils(py)
--                    .bind(py)
--                    .getattr(intern!(py, "to_py_datetime"))?
--                    .call1((v, tu.to_ascii(), time_zone.as_str()))
--            } else {
--                let datetime = utc_datetime.with_timezone(&tz);
--                datetime.into_bound_py_any(py)
--            }
--        } else if let Ok(tz) = FixedOffset::from_str(time_zone) {
--            let naive_datetime = timestamp_to_naive_datetime(v, tu);
--            let datetime = tz.from_utc_datetime(&naive_datetime);
--            datetime.into_bound_py_any(py)
--        } else {
--            Err(PyPolarsErr::Other(format!("Could not parse timezone: {time_zone}")).into())
-+    let utc = tu
-+        .timestamp_to_datetime_opt(v)
-+        .ok_or_else
+     fn to_dot(&self, py: Python<'_>, optimized: bool) -> PyResult<String> {
+-        py.enter_polars(|| self.ldf.read().to_dot(optimized))
++        let ldf = self.ldf.read().clone();
++        py.enter_polars(|| ldf.to_dot(optimized))
+     }
+ 
+     #[cfg(feature = "streaming")]
+     fn to_dot_streaming_phys(&self, py: Python, optimized: bool) -> PyResult<String> {
+-        py.enter_polars(|| self.ldf.read().to_dot_streaming_phys(optimized))
++        let ldf = self.ldf.read().clone();
++        py.enter_polars(|| ldf.to_dot_streaming_phys(optimized))
+     }
+ 
+     fn sort(
+@@ -1642,7 +1648,10 @@ impl PyLazyFrame {
+     }
+ 
+     fn collect_schema<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+-        let schema = py.enter_polars(|| self.ldf.write().collect_schema())?;
++        // Planning can call into Python, so don't hold the lock while waiting for the GIL.
++        let mut ldf = self.ldf.read().clone();
++        let schema = py.enter_polars(|| ldf.collect_schema())?;
++        *self.ldf.write() = ldf;
+ 
+         let schema_dict = PyDict::new(py);
+         schema.iter_fields().for_each(|fld| {
 ```
 
-**File**: `py-polars/src/polars/_utils/convert.py` (modified, +6/-1)
+**File**: `crates/polars-python/src/lazyframe/serde.rs` (modified, +4/-10)
 ```diff
-@@ -159,7 +159,12 @@ def to_py_datetime(
-     if time_zone is None:
-         return EPOCH + td
-     else:
--        dt = EPOCH_UTC + td
-+        try:
-+            dt = EPOCH_UTC + td
-+        except OverflowError:
-+            # a UTC date just beyond year 9999 can still be in range locally
-+            dt = EPOCH_UTC + (td - timedelta(days=1))
-+            return _localize_datetime(dt, time_zone) + timedelta(days=1)
-         return _localize_datetime(dt, time_zone)
+@@ -15,24 +15,18 @@ impl PyLazyFrame {
+     fn serialize_binary(&self, py: Python<'_>, py_f: Py<PyAny>) -> PyResult<()> {
+         let file = get_file_like(py_f, true)?;
+         let writer = BufWriter::new(file);
+-        py.enter_polars(|| {
+-            self.ldf
+-                .read()
+-                .logical_plan
+-                .serialize_versioned(writer, Default::default())
+-        })
++        let plan = self.ldf.read().logical_plan.clone();
++        py.enter_polars(|| plan.serialize_versioned(writer, Default::default()))
+     }
  
- 
+     /// Serialize into a JSON string.
+     #[cfg(feature = "json")]
+     fn serialize_json(&self, py: Python<'_>, py_f: Py<PyAny>) -> PyResult<()> {
+         let file = get_file_like(py_f, true)?;
+         let mut writer = BufWriter::new(file);
++        let plan = self.ldf.read().logical_plan.clone();
+         py.enter_polars(|| {
+-            self.ldf
+-                .read()
+-                .logical_plan
+-                .serialize_json_into(&mut writer)
++            plan.serialize_json_into(&mut writer)
+                 .map_err(|err| ComputeError::new_err(err.to_string()))
+         })
+     }
 ```
 
-**File**: `py-polars/tests/unit/datatypes/test_temporal.py` (modified, +104/-0)
+**File**: `crates/polars-python/src/lazyframe/visit.rs` (modified, +2/-4)
 ```diff
-@@ -2699,3 +2699,107 @@ def test_string_to_temporal_cast_unsupported() -> None:
-         InvalidOperationError, match=r"^casting from string to time is not supported\."
-     ):
-         pl.Series(["10:30:45"]).cast(pl.Time)
-+
-+
-+@pytest.mark.parametrize(
-+    ("value", "dtype", "exception"),
-+    [
-+        # beyond chrono's range, or at its minimum with a negative offset
-+        (2**31 - 1, pl.Date, ValueError),
-+        (-(2**31), pl.Date, ValueError),
-+        (2**62, pl.Datetime("ms"), ValueError),
-+        (-(2**62), pl.Datetime("ms", "UTC"), ValueError),
-+        (-8334601228800000, pl.Datetime("ms", "America/New_York"), ValueError),
-+        # outside years 1-9999 in UTC
-+        (-719163, pl.Date, ValueError),
-+        (2932897, pl.Date, ValueError),
-+        (253402300800000, pl.Datetime("ms"), ValueError),
-+        (253402300800000, pl.Datetime("ms", "Asia/Kolkata"), ValueError),
-+        # outside years 1-9999 only after applying the offset
-+        (253402297200000, pl.Datetime("ms", "Asia/Kolkata"), ValueError),
-+        (-62135596800000, pl.Datetime("ms", "America/New_York"), ValueError),
-+        # the minimum i64 is one millisecond below chrono's TimeDelta range
-+        (-(2**63), pl.Duration("ms"), OverflowError),
-+    ],
-+)
-+def test_temporal_out_of_range_raises_on_conversion(
-+    value: int, dtype: PolarsDataType, exception: type[Exception]
-+) -> None:
-+    s = pl.Series([None, 0, value]).cast(dtype)
-+    with pytest.raises(exception, match="out of range"):
-+        s.to_list()
-+    with pytest.raises(exception, match="out of range"):
-+        s[-1]
-+
-+
-+@pytest.mark.parametrize(
-+    ("value", "dtype", "expected"),
-+    [
-+        (-719162, pl.Date, "0001-01-01"),
-+        (2932896, pl.Date, "9999-12-31"),
-+        (-62135596800000, pl.Datetime("ms"), "0001-01-01T00:00:00"),
-+        (253402300799999, pl.Datetime("ms"), "9999-12-31T23:59:59.999000"),
-+        (-62135596800000, pl.Datetime("ms", "UTC"), "0001-01-01T00:00:00+00:00"),
-+        # the corresponding UTC years are 0 and 10000
-+        (-62135600400000, pl.Datetime("ms", "Etc/GMT-1"), "0001-01-01T00:00:00+01:00"),
-+        (253402300800000, pl.Datetime("ms", "Etc/GMT+1"), "9999-12-31T23:00:00-01:00"),
-+        (
-+            253402280999999,
-+            pl.Datetime("ms", "Asia/Kolkata"),
-+            "9999-12-31T23:59:59.999000+05:30",
-+        ),
-+        (
-+            -62135578800000,
-+            pl.Datetime("ms", "America/New_York"),
-+            "0001-01-01T00:03:58-04:56:02",
-+        ),
-+    ],
-+)
-+def test_temporal_at_python_range_limits_converts(
-+    value: int, dtype: PolarsDataType, expected: str
-+) -> None:
-+    s = pl.Series([None, value]).cast(dtype)
-+    null, result = s.to_list()
-+    assert null is None
-+    assert result.isoformat() == s[-1].isoformat() == expected
-+
-+
-+@pytest.mark.parametrize(
-+    ("time_zone", "valid_iso", "invalid"),
-+    [
-+        # chrono and python year limits at each fixed offset
-+        (
-+            "+05:30",
-+            "9999-12-31T23:59:59.999+05:30",
-+            [2**62, 8210266876799999, 253402297200000],
-+        ),
-+        (
-+            "-05:30",
-+            "0001-01-01T00:00-05:30",
-+            [-(2**62), -8334601228800000, -62135596800000],
-+        ),
-+    ],
-+)
-+def test_fixed_offset_datetime_out_of_range_raises_on_conversion(
-+    time_zone: str,
-+    valid_iso: str,
-+    invalid: list[int],
-+    plmonkeypatch: PlMonkeyPatch,
-+) -> None:
-+    # fixed offsets have no `Etc/GMT` form, so are only accepted from Arrow when set
-+    plmonkeypatch.setenv("POLARS_IGNORE_TIMEZONE_PARSE_ERROR", "1")
-+    valid = datetime.fromisoformat(valid_iso)
-+    valid_ms = (valid - datetime(1970, 1, 1, tzinfo=UTC)) // timedelta(milliseconds=1)
-+    s = pl.Series(pa.array([valid_ms, *invalid], pa.timestamp("ms", tz=time_zone)))
-+    assert s[0] == valid
-+    assert s[0].utcoffset() == valid.utcoffset()
-+    for idx in range(1, len(s)):
-+        with pytest.raises(ValueError, match="out of range"):
-+            s[idx]
-+    with pytest.raises(ValueError, match="out of range"):
-+        s.to_list()
-+
-+
-+def test_date_beyond_chrono_range_repr() -> None:
-+    s = pl.Series([-(2**31), 0, 2**31 - 1]).cast(pl.Date)
-+    assert "\t-2147483648d\n\t1970-01-01\n\t2147483647d\n" in repr(s)
-```
-
-**File**: `py-polars/tests/unit/series/test_item.py` (modified, +1/-3)
-```diff
-@@ -1,7 +1,6 @@
- from __future__ import annotations
- 
- import datetime
--import sys
- 
- import pytest
- 
-@@ -41,8 +40,7 @@ def test_df_item_out_of_bounds(index: int, s: pl.Series) -> None:
-         s.item(index)
- 
- 
--@pytest.mark.skipif(sys.version_info < (3, 14, 0), reason="Version specific error")
- def test_series_item_out_of_range_date() -> None:
-     s = pl.Series([datetime.date(9999, 12, 31)]).dt.offset_by("1d")
--    with pytest.raises(ValueError, match="year must be in"):
-+    with pytest.raises(ValueError, match="date out of range"):
-         s.item()
-```
-
-**File**: `py-polars/tests/unit/series/test_to_list.py` (modified, +1/-1)
-```diff
-@@ -26,5 +26,5 @@ def test_to_list(s: pl.Series) -> None:
- 
- def test_series_to_list_out_of_range_datetime() -> None:
-     s = pl.Series([datetime.datetime(9999, 12, 31)]).dt.offset_by("1d")
--    with pytest.raises(ValueError, match="year"):
-+    with pytest.raises(ValueError, match="datetime out of range"):
-         s.to_list()
+@@ -239,10 +239,8 @@ impl PyLazyFrame {
+         let mut expr_arena = Arena::with_capacity(16);
+         // The visitor serves the GPU engine (cudf-polars), so optimize for it: e.g. without
+         // struct-field pruning, as it ignores the field selection of scans.
+-        let root = self
+-            .ldf
+-            .read()
+-            .clone()
++        let ldf = self.ldf.read().clone();
++        let root = ldf
+             .with_gpu(true)
+             .optimize(&mut lp_arena, &mut expr_arena)
+             .map_err(PyPolarsErr::from)?;
 ```
 
 ---
 
-### Incident Patch 2: `751b09c2` (2026-12-22)
-**Commit Message**: fix: Sum all floats as f64 in group_by (#31747)
+### Incident Patch 2: `5b8a09ba` (2026-12-24)
+**Commit Message**: fix: Cancel all tasks in TaskScope when a task destructor panics (#31822)
 
-**File**: `crates/polars-expr/src/reduce/sum.rs` (modified, +88/-31)
+**File**: `crates/polars-async/src/executor/mod.rs` (modified, +7/-4)
 ```diff
-@@ -1,14 +1,13 @@
- use std::borrow::Cow;
- 
--use num_traits::{NumCast, Zero};
-+use num_traits::{AsPrimitive, Zero};
- use polars_arrow::array::PrimitiveArray;
- #[cfg(feature = "dtype-decimal")]
- use polars_compute::decimal::{DEC128_MAX_PREC, dec128_fits};
- use polars_compute::float_sum::FloatSum;
- use polars_core::error::constants::LENGTH_LIMIT_MSG;
- use polars_core::prelude::sum_output_dtype;
--use polars_core::with_match_physical_numeric_polars_type;
--use polars_utils::float::IsFloat;
-+use polars_core::with_match_physical_integer_polars_type;
- use polars_utils::index::{idxsize_to_u64, idxsize_try_from};
- 
- use super::*;
-@@ -35,8 +34,24 @@ pub fn new_sum_reduction(
- 
-     Ok(match dtype {
-         Boolean => new_reduction(dtype, BoolSumReducer, null_on_empty),
--        _ if dtype.is_primitive_numeric() => {
--            with_match_physical_numeric_polars_type!(dtype.to_physical(), |$T| {
-+        #[cfg(feature = "dtype-f16")]
-+        Float16 => new_reduction(
-+            dtype,
-+            FloatSumReducer::<Float16Type>(PhantomData),
-+            null_on_empty,
-+        ),
-+        Float32 => new_reduction(
-+            dtype,
-+            FloatSumReducer::<Float32Type>(PhantomData),
-+            null_on_empty,
-+        ),
-+        Float64 => new_reduction(
-+            dtype,
-+            FloatSumReducer::<Float64Type>(PhantomData),
-+            null_on_empty,
-+        ),
-+        _ if dtype.is_integer() => {
-+            with_match_physical_integer_polars_type!(dtype.to_physical(), |$T| {
-                 new_reduction(dtype, NumSumReducer::<$T>(PhantomData), null_on_empty)
-             })
-         },
-@@ -71,8 +86,7 @@ impl<T> Clone for NumSumReducer<T> {
- impl<T> Reducer for NumSumReducer<T>
- where
-     T: PolarsNumericType,
--    <T as PolarsNumericType>::Native: SumCast + FloatSum<f64>,
--    ChunkedArray<T>: ChunkAgg<T::Native>,
-+    <T as PolarsNumericType>::Native: SumCast,
- {
-     type Dtype = T;
-     type Value = <T::Native as SumCast>::Sum;
-@@ -98,37 +112,85 @@ where
-     }
- 
-     fn reduce_ca(&self, v: &mut Self::Value, ca: &ChunkedArray<Self::Dtype>, _seq_id: u64) {
--        if T::Native::is_float() {
--            *v += ChunkAgg::sum(ca).map(Into::into).unwrap_or(Zero::zero());
--        } else {
--            for arr in ca.downcast_iter() {
--                if arr.has_nulls() {
--                    for x in arr.iter() {
--                        *v += x.copied().map(Into::into).unwrap_or(Zero::zero());
--                    }
--                } else {
--                    for x in arr.values_iter().copied() {
--                        *v += x.into();
--                    }
-+        for arr in ca.downcast_iter() {
-+            if arr.has_nulls() {
-+                for x in arr.iter() {
-+                    *v += x.copied().map(Into::into).unwrap_or(Zero::zero());
-+                }
-+            } else {
-+                for x in arr.values_iter().copied() {
-+                    *v += x.into();
-                 }
-             }
-         }
-     }
- 
-+    fn finish(
-+        &self,
-+        v: Vec<Self::Value>,
-+        m: Option<Bitmap>,
-+        dtype: &DataType,
-+    ) -> PolarsResult<Series> {
-+        let arr = Box::new(PrimitiveArray::from_vec(v).with_validity(m));
-+        Ok(unsafe {
-+            Series::from_chunks_and_dtype_unchecked(
-+                PlSmallStr::EMPTY,
-+                vec![arr],
-+                &sum_output_dtype(dtype),
-+            )
-+        })
-+    }
-+}
-+
-+/// Sums float values in f64, rounding to the input type on `finish()`.
-+struct FloatSumReducer<T>(PhantomData<T>);
-+impl<T> Clone for FloatSumReducer<T> {
-+    fn clone(&self) -> Self {
-+        Self(PhantomData)
-+    }
-+}
-+
-+impl<T> Reducer for FloatSumReducer<T>
-+where
-+    T: PolarsNumericType,
-+    T::Native: FloatSum<f64> + AsPrimitive<f64>,
-+    f64: AsPrimitive<T::Native>,
-+    ChunkedArray<T>: ChunkAgg<T::Native>,
-+{
-+    type Dtype = T;
-+    type Value = f64;
-+    const ORDER_INDEPENDENT: bool = true;
-+
-+    #[inline(always)]
-+    fn init(&self) -> Self::Value {
-+        0.0
-+    }
-+
-+    #[inline(always)]
-+    fn combine(&self, a: &mut Self::Value, b: &Self::Value) {
-+        *a += *b;
-+    }
-+
-+    #[inline(always)]
-+    fn reduce_one(&self, a: &mut Self::Value, b: Option<T::Native>, _seq_id: u64) {
-+        *a += b.map_or(0.0, |x| x.as_());
-+    }
-+
-+    fn reduce_ca(&self, v: &mut Self::Value, ca: &ChunkedArray<Self::Dtype>, _seq_id: u64) {
-+        *v += ChunkAgg::_sum_as_f64(ca);
-+    }
-+
-     #[inline(always)]
-     unsafe fn reduce_range(
-         &self,
-         v: &mut Self::Value,
-         arr: &PrimitiveArray<T::Native>,
-         start: usize,
-         len: usize,
--        seq_id: u64,
-+        _seq_id: u64,
-     ) -> bool {
--        if !T::Native::is_f64() {
--            return unsafe { reduce_range_per_row(self, v, arr, start, len, seq_id) };
+@@ -480,10 +480,13 @@ pub struct TaskScope<'scope, 'env: 'scope> {
+ impl<'scope> TaskScope<'scope, '_> {
+     // Not Drop because that extends lifetimes.
+     fn destroy(&self) {
+-        // Make sure all tasks are cancelled.
+-        for (_, t) in self.cancel_handles.lock().drain() {
+-            t.cancel();
 -        }
-         let (sum, num_valid) = unsafe { float_sum_range(arr, start, len) };
--        *v += <Self::Value as NumCast>::from(sum).unwrap();
-+       
-```
-
-**File**: `py-polars/tests/unit/operations/test_group_by.py` (modified, +21/-0)
-```diff
-@@ -4063,3 +4063,24 @@ def test_group_by_keys_without_input_columns_31324() -> None:
-     assert_frame_equal(
-         q.collect(), pl.DataFrame(schema={"k": pl.Int64, "x": pl.List(pl.Int32)})
-     )
-+
-+
-+@pytest.mark.parametrize(
-+    ("dtype", "start"),
-+    [(pl.Float16, 2048.0), (pl.Float32, 2.0**24), (pl.Float64, 2.0**24)],
-+)
-+def test_group_by_sum_float_31713(dtype: PolarsDataType, start: float) -> None:
-+    # In Float16/Float32, adding 1.0 to `start` one at a time rounds back down.
-+    df = pl.DataFrame(
-+        {
-+            "g": [0] * 1001 + [1, 1],
-+            "x": [start] + [1.0] * 1000 + [None, 2.0],
-+        },
-+        schema={"g": pl.Int32, "x": dtype},
-+    )
-+    out = df.group_by("g").agg(pl.col("x").sum()).sort("g")
-+    expected = pl.DataFrame(
-+        {"g": [0, 1], "x": [start + 1000.0, 2.0]},
-+        schema={"g": pl.Int32, "x": dtype},
-+    )
-+    assert_frame_equal(out, expected)
++        // Make sure all tasks are cancelled. If cancelling one panics the guard cancels
++        // the rest while unwinding, where another panic aborts the process.
++        let mut cancel_handles = self.cancel_handles.lock();
++        let mut remaining = DropGuard::new(cancel_handles.drain(), |remaining| {
++            remaining.for_each(|(_, t)| t.cancel())
++        });
++        remaining.by_ref().for_each(|(_, t)| t.cancel());
+     }
+ 
+     fn clear_completed_tasks(&self) {
 ```
 
 ---
 
-### Incident Patch 3: `8e76965a` (2026-12-22)
-**Commit Message**: fix: Support SQL subqueries that read the outer row through nested derived tables or set operations, and nested subquery filters with unqualified outer names (#31385)
+### Incident Patch 3: `cc3b436e` (2026-12-24)
+**Commit Message**: fix(python): Don't use Iceberg file statistics of another column after a name is reused (#31712)
 
-**File**: `crates/polars-sql/src/clause_scope.rs` (added, +187/-0)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,187 @@
-+//! The clause of a query block that a visitor is in, which decides the names in scope:
+@@ -3922,6 +3922,7 @@ dependencies = [
+  "polars-utils",
+  "serde",
+  "serde_json",
++ "serde_stacker",
+  "tokio",
+ ]
+ 
+```
+
+**File**: `crates/polars-iceberg-host/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -28,7 +28,8 @@ flate2 = { workspace = true, features = ["zlib-rs"] }
+ object_store = { workspace = true }
+ parking_lot = { workspace = true }
+ serde = { workspace = true }
+-serde_json = { workspace = true }
++serde_json = { workspace = true, features = ["unbounded_depth"] }
++serde_stacker = { workspace = true }
+ tokio = { workspace = true, features = ["sync"] }
+ 
+ [dev-dependencies]
+```
+
+**File**: `crates/polars-iceberg-host/src/lib.rs` (modified, +2/-0)
+```diff
+@@ -11,6 +11,7 @@ mod filter;
+ mod host;
+ pub mod metadata_cache;
+ mod name_mapping;
++mod reused_name;
+ mod table;
+ mod v1;
+ mod v2;
+@@ -25,6 +26,7 @@ pub use self::filter::pruning_filter;
+ pub use self::host::MetadataFile;
+ use self::metadata_cache::ScopedMetadataCache;
+ pub use self::name_mapping::{FieldNames, NameMapping};
++pub use self::reused_name::{ReusedNames, find_reused_names};
+ pub use self::table::open_table;
+ pub use self::v2::files_for_testing;
+ 
+```
+
+**File**: `crates/polars-iceberg-host/src/name_mapping.rs` (modified, +5/-5)
+```diff
+@@ -56,7 +56,7 @@ const NAME_MAPPING: &str = "schema.name-mapping.default";
+ const MAX_FIELD_ID: u32 = i32::MAX as u32 - 200;
+ 
+ /// A struct that is a JSON object: a derived `Deserialize` also reads an array of the fields.
+-struct Object<T>(T);
++pub(crate) struct Object<T>(pub(crate) T);
+ 
+ impl<'de, T: Deserialize<'de>> Deserialize<'de> for Object<T> {
+     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+@@ -94,12 +94,12 @@ struct Properties {
+ 
+ #[derive(Deserialize)]
+ #[serde(rename_all = "kebab-case")]
+-struct MappedField {
++pub(crate) struct MappedField {
+     /// PyIceberg reads both spellings.
+     #[serde(alias = "field_id")]
+-    field_id: Option<u32>,
+-    names: Vec<String>,
+-    fields: Option<Vec<Object<MappedField>>>,
++    pub(crate) field_id: Option<u32>,
++    pub(crate) names: Vec<String>,
++    pub(crate) fields: Option<Vec<Object<MappedField>>>,
+ }
+ 
+ /// The content of a metadata file, which can be gzip-compressed.
+```
+
+**File**: `crates/polars-iceberg-host/src/reused_name.rs` (added, +233/-0)
+```diff
+@@ -0,0 +1,233 @@
++//! Workaround for reused column names (#30689).
 +//!
-+//! - A FROM item reads the FROM items before it.
-+//! - The expressions of a PIVOT or UNPIVOT read only its own columns, and ORDER BY of a set
-+//!   operation reads only the columns of its result.
-+//! - WHERE and join conditions read the columns of the FROM items.
-+//! - A SELECT item also reads the aliases of SELECT items.
-+//! - HAVING also reads SELECT items that are a column or field.
-+//! - ORDER BY, GROUP BY, DISTINCT ON, QUALIFY and WINDOW read SELECT items by any name they
-+//!   have, also one that only the planner gives them.
-+use polars_core::prelude::PlHashMap;
-+use sqlparser::ast::{Expr as SQLExpr, OrderBy, Select, TableFactor, TableWithJoins, Visit};
++//! **Why:** files without field IDs are read by name, with the name mapping of the table. If a
++//! column gets the name that another one had, the mapping moves the name to it
++//! (apache/iceberg-python#4318, and Iceberg Java does the same). The rows of older files then belong
++//! to the new column, but their statistics and partition values still belong to the old one.
++//! Filters lose rows, and min, max and null count are wrong.
++//!
++//! **Where:** only if a name was reused and files were registered instead of written as Iceberg:
++//! - known: `add_files` of PyIceberg;
++//! - assumed from their source: `add_files`, `migrate` and `snapshot` of Spark, `migrate` of Trino.
++//!
++//! Files written as Iceberg have field IDs and are right. The metadata does not tell which files
++//! have them, so such columns are slower to filter there too, if the table has a name mapping.
++//!
++//! **Not found:** names in a mapping edited by hand, or whose old schemas were all removed.
++//!
++//! **Remove** once the metadata tells which files have no field IDs, or once tables with a moved
++//! name need no support. A fix of the mapping is not enough: existing tables keep theirs.
++use std::fmt;
 +
-+use crate::macros::root_exprs;
++use polars_utils::aliases::{InitHashMaps, PlHashMap, PlHashSet};
++use serde::Deserialize;
++use serde::de::IgnoredAny;
 +
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+pub(crate) enum Clause {
-+    /// A FROM item.
-+    From,
-+    /// The expressions of a PIVOT or UNPIVOT, not its input table, ORDER BY of a set
-+    /// operation, or a join condition in a join whose alias renames its columns.
-+    OwnColumns,
-+    /// WHERE or a join condition.
-+    Condition,
-+    /// A SELECT item.
-+    Item,
-+    GroupBy,
-+    Having,
-+    /// A clause that reads the SELECT items by any name.
-+    ReadsItems,
++use crate::name_mapping::{MappedField, Object};
++
++/// Set to `1` to use the statistics of tables with a [`ReusedName`].
++const ALLOW_VAR: &str = "POLARS_ICEBERG_ALLOW_REUSED_NAMES";
++
++/// A name that the name mapping assigns to another field than a schema of the table.
++#[derive(Debug, PartialEq)]
++pub struct ReusedName {
++    name: String,
++    mapped_id: i64,
++    schema_id: i64,
 +}
 +
-+/// A clause, and the range of the FROM items it reads.
-+#[derive(Clone, Copy)]
-+pub(crate) struct ClauseScope {
-+    pub(crate) clause: Clause,
-+    pub(crate) start: usize,
-+    pub(crate) end: usize,
-+}
++/// At least one.
++#[derive(Debug, PartialEq)]
++pub struct ReusedNames(Vec<ReusedName>);
 +
-+/// The clauses of a query block, or of the query blocks of a set operation. A visitor calls
-+/// [`Self::at_factor`] and [`Self::at_expr`] on every FROM item and expression it enters.
-+pub(crate) struct Clauses {
-+    factors: PlHashMap<*const TableFactor, ClauseScope>,
-+    /// The outermost expressions of each clause.
-+    exprs: PlHashMap<*const SQLExpr, ClauseScope>,
-+    pub(crate) current: ClauseScope,
-+}
-+
-+impl Clauses {
-+    /// The clauses of query blocks that together have `count` FROM items.
-+    pub(crate) fn new(count: usize) -> Self {
-+        Self {
-+            factors: PlHashMap::default(),
-+            exprs: PlHashMap::default(),
-+            current: ClauseScope {
-+                clause: Clause::Item,
-+                start: 0,
-+                end: count,
-+            },
-+        }
-+    }
-+
-+    /// Adds the clauses of `select`, whose FROM items are `start..end`. `factors` has each FROM
-+    /// item with the end of the range it reads.
-+    pub(crate) fn add_select<'a>(
-+        &mut self,
-+        select: &Select,
-+        start: usize,
-+        end: usize,
-+        factors: impl IntoIterator<Item = (usize, &'a TableFactor)>,
-+    ) {
-+        for (end, factor) in factors {
-+            let scope = ClauseScope {
-+                clause: Clause::From,
-+                start,
-+                end,
-+            };
-+            self.factors.insert(std::ptr::from_ref(factor), scope);
-+            self.add_pivots(
-+                factor,
-+                ClauseScope {
-+                    clause: Clause::OwnColumns,
-+                    ..scope
-+                },
-+            );
-+        }
-+        let scope = |clause| ClauseScope { clause, start, end };
-+        for tbl in &select.from {
-+            self.add_join_conditions(tbl, scope(Clause::Condition));
-+        }
-+        self.add(&select.selection, scope(Clause::Condition));
-+        self.add(&select.projection, scope(Clause::Item));
-+        let reads_items = scope(Clause::ReadsItems);
-+        self.add(&select.distinct, reads_items);
-+        self.add(&select.group_by, scope(Clause::GroupBy));
-+        self.add(&select.having, scope(Clause::Having));
-+        self.add(&select.qualify, reads_items);
-+        self.add(&select.named_window, reads_items);
-+    }
-+
-+    /// Adds the ORDER BY of the query block, or of the set operation.
-+    pub(crate) fn add_order_by(&mut self, order_by: &OrderBy, is_set_operation: bool) {
-+        let scope = ClauseScope {
-+            clause: if is_set_operation {
-+                Clause::OwnColumns
-+            } else {
-+                Clause::ReadsItems
-+            },
-+            ..self.current
-+        };
-+        self.add(order_by, scope);
-+    }
-+
-+    fn add_join_conditions(&mut self, tbl: &TableWithJoins, scope: ClauseScope) {
-+        for join in &tbl.joins {
-+            self.add(&join.join_operator, scope);
-+        }
-+        for factor in std::iter::once(&tbl.relation).chain(tbl.joins.iter().map(|j| &j.relation)) {
-+            if let TableFactor::NestedJoin {
-+                table_with_joins,
-+                alias,
-+            } = factor
-+            {
-+                // The FROM items only have the columns that the alias names.
-+                let renames = alias
-+                    .as_ref()
-+                    .is_some_and(|alias| !alias.columns.is_empty());
-+                let clause = if renames {
-+                    Clause::OwnColumns
-+                } else {
-+                    s
-```
-
-**File**: `crates/polars-sql/src/context.rs` (modified, +29/-3)
-```diff
-@@ -2704,6 +2704,19 @@ impl SQLContext {
-         }
-     }
- 
-+    /// Whether `name` names a relation of the FROM being planned, one before the relation
-+    /// `before` if that is given.
-+    pub(crate) fn is_active_relation(&self, name: &str, before: Option<&Ident>) -> bool {
-+        let qualifier = [Ident::new(name)];
-+        self.active_relations
++impl ReusedNames {
++    /// The fields whose statistics and partition values can be those of another column.
++    pub fn field_ids(&self) -> impl Iterator<Item = i64> {
++        self.0
 +            .iter()
-+            .filter(|relation| !relation.hidden)
-+            .take_while(|relation| {
-+                before.is_none_or(|before| relation.parts().last() != Some(&before.value))
-+            })
-+            .any(|relation| relation.named_by(&qualifier, false))
++            .flat_map(|name| [name.mapped_id, name.schema_id])
 +    }
-+
-     /// Make the relations of `from` the ones a qualified column may name.
-     pub(crate) fn set_active_relations(&mut self, from: &[TableWithJoins]) {
-         self.active_relations = declared_relations(from, &self.catalog_spellings);
-@@ -10014,7 +10027,7 @@ fn item_aliases(
- }
- 
- /// The `RENAME` items of a wildcard.
--fn rename_items(options: &WildcardAdditionalOptions) -> &[IdentWithAlias] {
-+pub(crate) fn rename_items(options: &WildcardAdditionalOptions) -> &[IdentWithAlias] {
-     match &options.opt_rename {
-         Some(RenameSelectItem::Single(rename)) => std::slice::from_ref(rename),
-         Some(RenameSelectItem::Multiple(renames)) => renames,
-@@ -10051,17 +10064,26 @@ fn qualifier_names(relation: &str, qualifier: &str) -> bool {
- /// A relation's name in scope, in the parts `FROM` wrote: an alias or a quoted `"a.b"` is one
- /// part, `tpch.lineitem` two. A catalog table, whose name is rewritten to its full name, is also
- /// known by the name written for it at that place.
--#[derive(Clone, Debug, PartialEq)]
-+#[derive(Clone, Debug)]
- pub(crate) struct RelationName {
-     parts: Vec<String>,
-     written: Option<Vec<String>>,
-+    /// Whether the alias of a join in parentheses hides the relation in SQL.
-+    hidden: bool,
 +}
 +
-+impl PartialEq for RelationName {
-+    fn eq(&self, other: &Self) -> bool {
-+        self.parts == other.parts && self.written == other.written
++impl fmt::Display for ReusedNames {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        let ReusedName {
++            name,
++            mapped_id,
++            schema_id,
++        } = &self.0[0];
++        write!(
++            f,
++            "the table's name mapping assigns the name '{name}' to field {mapped_id}, but one of \
++            its schemas to field {schema_id}: their file statistics can be those of another column \
++            (#30689)\n\
++            hint: check that the columns hold the right values, rewrite all data files, and \
++            remove the table property 'schema.name-mapping.default' once no snapshot or branch \
++            you keep needs it. To avoid this, don't reuse the name of a renamed or dropped column\n\
++            hint: set {ALLOW_VAR}=1 to use the statistics if you know that they are right, such \
++            as after a rewrite"
++        )
 +    }
- }
- 
- impl RelationName {
-     pub(crate) fn new(parts: Vec<String>) -> Self {
-         Self {
-             parts,
-             written: None,
-+            hidden: false,
-         }
-     }
- 
-@@ -10350,7 +10372,11 @@ pub(crate) fn factor_relations<'a>(
-             names.extend(
-                 children
-                     .into_iter()
--                    .filter(|child| Some(child) != name.as_ref()),
-+                    .filter(|child| Some(child) != name.as_ref())
-+                    .map(|child| RelationName {
-+                        hidden: child.hidden || name.is_some(),
-+                        ..child
-+                    }),
-             );
-         }
-     }
++}
++
++/// The reused names that can affect a field of `read_schema`. `schemas` are all of the table. `None`
++/// also if the JSON can't be read, and if the environment allows reused names.
++pub fn find_reused_names<'a>(
++    mapping: &str,
++    schemas: impl IntoIterator<Item = &'a str>,
++    read_schema: &str,
++) -> Option<ReusedNames> {
++    if std::env::var(ALLOW_VAR).is_ok_and(|v| v == "1") {
++        return None;
++    }
++    let mapping: Vec<Object<MappedField>> = parse(mapping)?;
++    let mut mapped = PlHashMap::new();
++    add_names(&mapping, None, &mut mapped);
++    let read_schema: Type = parse(read_schema)?;
++    let mut read_names = PlHashMap::new();
++    add_field_names(&read_schema, &mut read_names);
++    let schemas: Vec<Type> = schemas.into_iter().filter_map(parse).collect();
++    let mut names = PlHashMap::new();
++    schemas.iter().for_each(|s| add_field_names(s, &mut names));
++    // A file has statistics for `id`, and for `mapped_id` if that had another name before.
++    let affects = |id: i64, mapped_id: i64| {
++        read_names.contains_key(&id)
++            || read_names.contains_key(&mapped_id)
++                && names.get(&mapped_id).is_some_and(|names| names.len() > 1)
++    };
++    let mut out = vec![];
++    for schema in &schemas {
++        find_in_type(schema, None, &mapped, &affects, &mut out);
++    }
++    (!out.is_empty()).then_some(ReusedNames(out))
++}
++
++/// Without the recursion limit of `serde_json`, which nested columns can exceed.
++fn parse<'de, T: Deserialize<'de>>(json: &'de str) -> Option<T> {
++    let mut deserializer = serde_json::Deserializer::from_str(json);
++    deserializer.disable_recursion_limit();
++    T::deserialize(serde_stacker::Deserializer::new(&mut deserializer)).ok()
++}
++
++/// Field IDs by the ID of the parent, `None` for a column, and the name.
++type MappedIds<'a> = PlHashMap<(Option<i64>, &'a str), i64>;
++
++fn add_names<'a>(f
 ```
 
-**File**: `crates/polars-sql/src/lateral.rs` (modified, +1056/-181)
+**File**: `crates/polars-python/src/c_api/mod.rs` (modified, +5/-0)
 ```diff
-@@ -29,22 +29,26 @@ use polars_utils::format_pl_smallstr;
- use sqlparser::ast::{
-     BinaryOperator as SQLBinaryOperator, Distinct, Expr as SQLExpr, FunctionArg, FunctionArgExpr,
-     GroupByExpr, Ident, Join, JoinConstraint, JoinOperator, LimitClause, ObjectName, OrderBy,
--    OrderByKind, Query, SelectItem, SelectItemQualifiedWildcardKind, SetExpr, TableAlias,
--    TableAliasColumnDef, TableFactor, TableFunctionArgs, TableWithJoins, Value as SQLValue,
--    ValueWithSpan, Visitor, VisitorMut,
-+    OrderByKind, Query, Select, SelectItem, SelectItemQualifiedWildcardKind, SetExpr,
-+    SetQuantifier, TableAlias, TableAliasColumnDef, TableFactor, TableFunctionArgs, TableWithJoins,
-+    Value as SQLValue, ValueWithSpan, Visitor, VisitorMut, WildcardAdditionalOptions,
- };
- 
-+use crate::clause_scope::{Clause, ClauseScope, Clauses};
- use crate::context::{RelationName, match_qualifier, relation_name};
- use crate::functions::PolarsSQLFunctions;
- use crate::group_context::ValueOverNoRows;
- use crate::positional_join::is_positional_join;
- use crate::sql_visitors::{expr_contains_subquery, is_column_selector};
- use crate::subquery::{
--    NestedScopes, literal_count, literal_row_range, row_indexed_once, strip_nested,
-+    NestedScopes, clause_names, column_item_name, derived_column_names, literal_count,
-+    literal_row_range, row_indexed_once, strip_nested, table_factors,
- };
- use crate::subquery_group_by::{is_aggregate_call, is_count_star};
- use crate::subquery_outer_select::calls_query_function;
--use crate::subquery_pull_up::{has_aggregate, select_values, sql_function};
-+use crate::subquery_pull_up::{
-+    builtin_aggregate_call, calls_unknown_function, has_aggregate, select_values, sql_function,
-+};
- use crate::table_functions::PolarsTableFunctions;
- use crate::{SQLContext, col, dyn_visit, unique_column_name};
- 
-@@ -58,64 +62,254 @@ pub(crate) struct LateralJoin {
-     pub(crate) keys: [PlSmallStr; 2],
- }
- 
-+/// A query block of the derived table: its relations, their columns, its SELECT aliases, and
-+/// whether it is an aggregate without GROUP BY.
-+struct LateralBlock {
-+    names: Vec<RelationName>,
-+    schema: Schema,
-+    aliases: Vec<Ident>,
-+    /// The names of SELECT items that ORDER BY, GROUP BY or HAVING read, and those they read
-+    /// as the first part of a qualified name.
-+    item_names: Vec<Ident>,
-+    item_roots: Vec<Ident>,
-+    /// Those of `item_names` that each clause reads as the item. It reads the others as an
-+    /// outer column.
-+    order_by_names: Vec<Ident>,
-+    group_by_names: Vec<Ident>,
-+    having_names: Vec<Ident>,
-+    /// The number of `names` and of `schema` columns of the first `i` FROM items, for each `i`.
-+    preceding: Vec<(usize, usize)>,
-+    empty_group: bool,
-+}
-+
-+/// The query blocks of a query body, or `None` if one of its parts is not a query block.
-+fn query_blocks(body: &SetExpr) -> Option<Vec<&Select>> {
-+    match body {
-+        SetExpr::Select(select) => Some(vec![select]),
-+        // The domain id is the last column of each query block, so the blocks must be
-+        // combined by position.
-+        SetExpr::SetOperation {
-+            set_quantifier:
-+                SetQuantifier::ByName | SetQuantifier::AllByName | SetQuantifier::DistinctByName,
-+            ..
-+        } => None,
-+        SetExpr::SetOperation { left, right, .. } => {
-+            let mut selects = query_blocks(left)?;
-+            selects.extend(query_blocks(right)?);
-+            Some(selects)
-+        },
-+        _ => None,
-+    }
-+}
-+
-+/// [`query_blocks`], mutable, also for a set operation by name.
-+fn query_blocks_mut(body: &mut SetExpr) -> Option<Vec<&mut Select>> {
-+    match body {
-+        SetExpr::Select(select) => Some(vec![select]),
-+        SetExpr::SetOperation { left, right, .. } => {
-+            let mut selects = query_blocks_mut(left)?;
-+            selects.extend(query_blocks_mut(right)?);
-+            Some(selects)
-+        },
-+        _ => None,
-+    }
-+}
-+
- /// The columns of the relations of the derived table, whose names bind to them first.
- struct Inner<'a> {
-     names: &'a [RelationName],
-+    /// The first `column_count` columns of `schema`.
-     schema: &'a Schema,
-+    column_count: usize,
-     aliases: &'a [Ident],
-+    item_names: &'a [Ident],
-+    item_roots: &'a [Ident],
-+    /// Whether every name is one of the derived table.
-+    only_own: bool,
- }
- 
--impl Inner<'_> {
-+impl<'a> Inner<'a> {
-+    /// The names in scope in a clause of the query block.
-+    fn at(block: &'a LateralBlock, scope: ClauseScope) -> Self {
-+        let (name_count, column_count) = block.preceding[scope.end];
-+        let (aliases, item_names, item_roots): (&[_], &[_], &[_]) = match scope.clause {
-+            Clause::From | Clause::OwnColumns | Clause::Condition => (&[], &[], &[]),
-+            Clause::Item => (&block.aliases, &[], &[]),
-+            Clause::GroupBy => (&block.aliases, &block.group_by_names, &block.item_roots),
-+            Clause::Having => (&block.alia
+@@ -343,6 +343,11 @@ pub fn _polars_runtime(py: Python, m: &Bound<PyModule>) -> PyResult<()> {
+     ))
+     .unwrap();
+     #[cfg(all(feature = "cloud", feature = "parquet"))]
++    m.add_wrapped(wrap_pyfunction!(
++        crate::io::iceberg_plugin::_iceberg_reused_name
++    ))
++    .unwrap();
++    #[cfg(all(feature = "cloud", feature = "parquet"))]
+     m.add_class::<crate::io::iceberg_plugin::PyIcebergMetadataFileCache>()
+         .unwrap();
+     #[cfg(all(feature = "cloud", feature = "parquet"))]
 ```
 
-**File**: `crates/polars-sql/src/lib.rs` (modified, +1/-0)
+**File**: `crates/polars-python/src/io/iceberg_plugin/mod.rs` (modified, +12/-0)
 ```diff
-@@ -3,6 +3,7 @@
- #![deny(missing_docs)]
- mod action;
- mod catalog;
-+mod clause_scope;
- mod context;
- mod copy;
- mod datetime_template;
-```
-
-**File**: `crates/polars-sql/src/macros.rs` (modified, +1/-1)
-```diff
-@@ -1448,7 +1448,7 @@ fn table_names(table: &TableWithJoins, names: &mut Vec<RelationName>) {
+@@ -118,6 +118,18 @@ pub fn _iceberg_plugin_files_for_testing(
+     Ok(files.into())
  }
  
- /// The outermost expressions of `node`.
--fn root_exprs<T: Visit>(node: &T) -> Vec<*const SQLExpr> {
-+pub(crate) fn root_exprs<T: Visit>(node: &T) -> Vec<*const SQLExpr> {
-     struct Roots {
-         depth: usize,
-         roots: Vec<*const SQLExpr>,
++/// Workaround for reused column names (#30689): the IDs of the affected fields, and why.
++#[pyfunction]
++pub fn _iceberg_reused_name(
++    mapping: &str,
++    schemas: Vec<String>,
++    read_schema: &str,
++) -> Option<(Vec<i64>, String)> {
++    let schemas = schemas.iter().map(|s| s.as_str());
++    polars_iceberg_host::find_reused_names(mapping, schemas, read_schema)
++        .map(|reused| (reused.field_ids().collect(), reused.to_string()))
++}
++
+ /// As `polars_iceberg_host::LineageColumns`.
+ #[derive(Clone, Copy, FromPyObject)]
+ #[pyo3(from_item_all)]
 ```
 
-**File**: `crates/polars-sql/src/subquery.rs` (modified, +475/-59)
+**File**: `py-polars/src/polars/_plr.pyi` (modified, +3/-0)
 ```diff
-@@ -3,7 +3,7 @@
- //! Subquery shapes the rewrites can't soundly express return `None` so the
- //! caller falls back to the generic filter path.
- use std::borrow::Cow;
--use std::ops::ControlFlow;
-+use std::ops::{ControlFlow, Range};
+@@ -2583,6 +2583,9 @@ def _iceberg_plugin_files_for_testing(
+     row_filter: str | None,
+     filter_columns: pylist[str] | None,
+ ) -> PyDataFrame: ...
++def _iceberg_reused_name(
++    mapping: str, schemas: pylist[str], read_schema: str
++) -> tuple[pylist[int], str] | None: ...
  
- use polars_core::prelude::*;
- use polars_core::utils::try_get_supertype;
-@@ -20,17 +20,19 @@ use polars_utils::aliases::PlHashSet;
- use polars_utils::arena::Arena;
- use polars_utils::format_pl_smallstr;
- use sqlparser::ast::{
--    BinaryOperator as SQLBinaryOperator, Distinct, Expr as SQLExpr, Fetch, GroupByExpr, Ident,
--    LimitClause, NamedWindowDefinition, NamedWindowExpr, OrderByKind, Query, Select, SelectItem,
--    SetExpr, TableFactor, TableWithJoins, UnaryOperator as SQLUnaryOperator, Value as SQLValue,
--    ValueWithSpan, VisitMut, Visitor, VisitorMut, WindowSpec, WindowType,
-+    AccessExpr, BinaryOperator as SQLBinaryOperator, Distinct, Expr as SQLExpr, Fetch, GroupByExpr,
-+    Ident, LimitClause, NamedWindowDefinition, NamedWindowExpr, OrderBy, OrderByKind, Query,
-+    Select, SelectItem, SelectItemQualifiedWildcardKind, SetExpr, TableFactor, TableWithJoins,
-+    UnaryOperator as SQLUnaryOperator, Value as SQLValue, ValueWithSpan, VisitMut, Visitor,
-+    VisitorMut, WildcardAdditionalOptions, WindowSpec, WindowType,
- };
- 
- use crate::catalog::CatalogSpellings;
-+use crate::clause_scope::{Clause, Clauses};
- use crate::context::{
-     CORRELATED_COL_PREFIX, FilterMode, RelationName, TableInfo, combine_conditions,
-     declared_relations, flatten_and_conditions, get_table_name, join_idents, match_qualifier,
--    relation_name,
-+    relation_name, rename_items,
- };
- use crate::dyn_visit::{self, visit_expressions, visit_expressions_mut};
- use crate::functions::PolarsSQLFunctions;
-@@ -881,9 +883,7 @@ impl SQLContext {
-         let Some(selection) = selection else {
-             return Ok(Some(unchanged(inner_lf)));
-         };
--        if !expr_contains_subquery(selection)
--            || !is_correlated_subquery(subquery, self.catalog_spellings())
--        {
-+        if !expr_contains_subquery(selection) {
-             return Ok(Some(unchanged(inner_lf)));
-         }
-         let factored = factored_selection(selection);
-@@ -903,7 +903,10 @@ impl SQLContext {
-                 rest.push(conj);
-             }
-         }
--        if with_subquery.is_empty() {
-+        // An unqualified outer column correlates the subquery as well.
-+        if with_subquery.is_empty()
-+            || (rest.is_empty() && !is_correlated_subquery(subquery, self.catalog_spellings()))
-+        {
-             return Ok(Some(unchanged(inner_lf)));
-         }
- 
-@@ -3602,7 +3605,7 @@ fn block_selects(query: &Query) -> Vec<&Select> {
- }
- 
- /// The FROM items of `tbl`, the items of its nested joins included.
--fn table_factors<'a>(tbl: &'a TableWithJoins, factors: &mut Vec<&'a TableFactor>) {
-+pub(crate) fn table_factors<'a>(tbl: &'a TableWithJoins, factors: &mut Vec<&'a TableFactor>) {
-     for factor in std::iter::once(&tbl.relation).chain(tbl.joins.iter().map(|j| &j.relation)) {
-         factors.push(factor);
-         if let TableFactor::NestedJoin {
-@@ -3615,33 +3618,161 @@ fn table_factors<'a>(tbl: &'a TableWithJoins, factors: &mut Vec<&'a TableFactor>
- }
- 
- /// The relations the query blocks of a nested query declare, without those of the queries
--/// nested in it, and their struct columns, found when first asked for.
-+/// nested in it, and the names of its SELECT items.
- struct BlockScope {
--    names: Vec<RelationName>,
-+    clauses: Clauses,
-     /// The query blocks without their projection and WHERE.
-     from_clauses: Vec<Select>,
-+    /// The relation each FROM item declares.
-+    names: Vec<Option<RelationName>>,
-+    items: BlockItems,
-     /// Whether the query, or a nested query around it, has CTEs. A CTE may hide the table
-     /// of a name, so the columns are not known.
-     has_ctes: bool,
--    struct_columns: Option<Option<PlHashSet<PlSmallStr>>>,
-+    /// The columns of each FROM item, and those after their joins, found when first asked
-+    /// for. `None` if they are not known.
-+    factor_columns: Vec<Option<Option<BlockColumns>>>,
-+    joined_columns: Option<Option<BlockColumns>>,
-+}
-+
-+/// The columns of a FROM item, and those that may be struct columns.
-+#[derive(Default)]
-+struct BlockColumns {
-+    all: PlHashSet<PlSmallStr>,
-+    structs: PlHashSet<PlSmallStr>,
-+}
-+
-+impl BlockColumns {
-+    fn add(&mut self, schema: &Schema) {
-+        for (name, dtype) in schema.iter() {
-+            self.all.insert(name.clone());
-+            if matches!(dtype, DataType::Struct(_)) {
-+                self.structs.insert(name.clone());
-+            }
-+        }
-+    }
-+
-+    fn contains(&self, name: &str, is_struct: bool) -> bool {
-+        if is_struct {
-+            self.structs.contains(name)
-+        } else {
-+            self.all.contains(name)
-+        }
-+    }
-+}
-+
-+/// The names that the SELECT items of a [`BlockScope`] have or may have.
-+#[derive(Default)]
-+struct BlockItems {
-+
-```
-
-**File**: `crates/polars-sql/src/subquery_outer_select.rs` (modified, +6/-0)
-```diff
-@@ -570,7 +570,13 @@ impl Visitor for OuterReads<'_> {
-         ControlFlow::Continue(())
-     }
- 
-+    fn pre_visit_table_factor(&mut self, factor: &TableFactor) -> ControlFlow<()> {
-+        self.nested.at_factor(factor);
-+        ControlFlow::Continue(())
-+    }
-+
-     fn pre_visit_expr(&mut self, expr: &SQLExpr) -> ControlFlow<()> {
-+        self.nested.at_expr(expr);
-         let outer = match expr {
-             SQLExpr::Identifier(ident) => {
-                 !self.nested.is_nested() && !self.schema.contains(&ident.value)
-```
-
-**File**: `crates/polars-sql/src/subquery_pull_up.rs` (modified, +8/-0)
-```diff
-@@ -1500,6 +1500,14 @@ pub(crate) fn builtin_aggregate_call(
-     first_aggregate_call(ctx, node, |f| f.is_ok_and(|f| f.is_builtin_aggregate()))
- }
- 
-+/// Whether `node` calls a user-defined or unknown function outside of its subqueries.
-+pub(crate) fn calls_unknown_function(ctx: &SQLContext, node: &(impl Visit + ?Sized)) -> bool {
-+    first_aggregate_call(ctx, node, |f| {
-+        matches!(f, Ok(PolarsSQLFunctions::Udf(_)) | Err(_))
-+    })
-+    .is_some()
-+}
-+
- /// Whether `node` calls an aggregate outside of its subqueries. A function that isn't
- /// known counts as one.
- pub(crate) fn has_aggregate(ctx: &SQLContext, node: &(impl Visit + ?Sized)) -> bool {
+ class PyIcebergMetadataFileCache:
+     def __init__(self, max_bytes: int) -> None: ...
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31761** (2026-12-22): ci: Use latest tagged versions when deploying (@carnarez)
-- **PR #31759** (2026-12-22): perf: Shift and gather all groups in one pass, and use this for SQL window frames (@ritchie46)
-- **PR #31758** (2026-12-22): perf: Speed up str.extract for patterns that match to the end of the string (@ritchie46)
-- **PR #31757** (2026-12-22): docs(python): Update PostHog hosts, version switcher and remove Plausible in the published docs (@carnarez)
-- **PR #31754** (2026-12-22): chore: Update PostHog hosts and remove Plausible (@carnarez)
-- **PR #31753** (2026-12-22): perf: Collect `DELTA_BINARY_PACKED` values in bulk (@alexander-beedie)
+- **PR #31824** (2026-12-24): feat(rust): Expose the Python object of a `DslResolver` (@Jesse-Bakker)
+- **PR #31822** (2026-12-24): fix: Cancel all tasks in TaskScope when a task destructor panics (@orlp)
+- **PR #31821** (2026-12-24): fix: Prevent deadlock when using a LazyFrame while another thread plans it (@orlp)
+- **PR #31819** (closed): test: Start no program in the AWS profile tests of SQL (@kdn36)
+- **PR #31817** (2026-12-24): perf: Keep up to 64 object stores in an LRU cache (@kdn36)
+- **PR #31812** (2026-12-24): fix: Prevent `index_of` from registering missing `Categorical` values (@alexander-beedie)
 
 ---
 
@@ -2906,35 +2164,52 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Raise on temporal values beyond `chrono` range
+## X. Prevent deadlock when using a LazyFrame while another thread plans it
 
 **RULE**:
-When implementing operations in `crates/polars-core/src/fmt.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-python/src/lazyframe/general.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a241f8b7`: Raise on temporal values beyond `chrono` range. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ae8db3fc`: Prevent deadlock when using a LazyFrame while another thread plans it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-core/src/fmt.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-python/src/lazyframe/general.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // (dates beyond chrono's range have no calendar form, so show the raw days)
-            AnyValue::Date(v) => match date32_to_date_opt(*v) {
-                Some(date) => write!(f, "{date}"),
-                None => write!(f, "{v}d"),
-            },
+        let ldf = self.ldf.read().clone();
+        py.enter_polars(|| ldf.describe_plan())
+        let ldf = self.ldf.read().clone();
+        py.enter_polars(|| ldf.describe_optimized_plan())
+        let ldf = self.ldf.read().clone();
+        py.enter_polars(|| ldf.describe_plan_tree())
+        let ldf = self.ldf.read().clone();
+        py.enter_polars(|| ldf.describe_optimized_plan_tree())
+        let ldf = self.ldf.read().clone();
+        py.enter_polars(|| ldf.to_dot(optimized))
+        let ldf = self.ldf.read().clone();
+        py.enter_polars(|| ldf.to_dot_streaming_phys(optimized))
+        // Planning can call into Python, so don't hold the lock while waiting for the GIL.
+        let mut ldf = self.ldf.read().clone();
+        let schema = py.enter_polars(|| ldf.collect_schema())?;
+        *self.ldf.write() = ldf;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            AnyValue::Date(v) => write!(f, "{}", date32_to_date(*v)),
+        py.enter_polars(|| self.ldf.read().describe_plan())
+        py.enter_polars(|| self.ldf.read().describe_optimized_plan())
+        py.enter_polars(|| self.ldf.read().describe_plan_tree())
+        py.enter_polars(|| self.ldf.read().describe_optimized_plan_tree())
+        py.enter_polars(|| self.ldf.read().to_dot(optimized))
+        py.enter_polars(|| self.ldf.read().to_dot_streaming_phys(optimized))
+        let schema = py.enter_polars(|| self.ldf.write().collect_schema())?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a241f8b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ae8db3fc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

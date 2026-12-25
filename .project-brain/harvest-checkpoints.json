@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T04:29:19.087Z",
+  "last_updated": "2026-12-25T04:42:50.880Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2421,14 +2421,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "93d0346a636f043feb863fd6a91ac8e06e34e9703c56dbd3970ff1a8cb31b961",
-      "verified_at": "2026-12-20T06:09:25.955Z",
+      "content_hash": "e7d80f033231bca31314057761a50a5e4d67ef7c7a378e3acc6a8c831dd1098b",
+      "verified_at": "2026-12-25T04:42:48.604Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T06:09:25.955Z"
+      "last_updated": "2026-12-25T04:42:48.604Z"
     },
     "black-forest-labs/flux-3-image-klein-comfy": {
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "27fe9790746c9495b6bad9541861d3af5b4b72a1062d8de902043ab298b2360e",
-      "verified_at": "2026-12-22T19:24:04.957Z",
+      "content_hash": "8780280777f42aaa9c0b99c9791534ed730bdff02e281bfcf28fbcf9e60d5c24",
+      "verified_at": "2026-12-25T04:42:50.879Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T19:24:04.957Z"
+      "last_updated": "2026-12-25T04:42:50.879Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",

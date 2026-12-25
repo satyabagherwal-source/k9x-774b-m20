@@ -21793,3 +21793,5 @@ Every entry in this ledger must capture:
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `f4d77ace` | Multi-dimensional audit evidence | 2026-12-25T04:15:43.521Z |
 | `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-25T04:29:18.503Z |
 | `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `26bb5c78` | Multi-dimensional audit evidence | 2026-12-25T04:29:18.948Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-25T04:42:48.592Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `09801af6` | Multi-dimensional audit evidence | 2026-12-25T04:42:50.868Z |

@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T03:47:13.869Z",
+    "lastChecked": "2026-12-25T04:42:59.813Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T03:47:13.869Z"
+    "lastVerified": "2026-12-25T04:42:59.813Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T04:29:29.716Z",
-    "lastVerified": "2026-12-25T04:29:29.716Z",
+    "lastChecked": "2026-12-25T04:42:59.822Z",
+    "lastVerified": "2026-12-25T04:42:59.822Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1452,9 +1452,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-23T20:47:16.407Z",
+    "lastChecked": "2026-12-25T04:42:57.316Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-23T20:47:16.407Z"
+    "lastVerified": "2026-12-25T04:42:57.316Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -1799,8 +1799,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T21:56:43.233Z",
-    "lastVerified": "2026-12-24T21:56:43.233Z",
+    "lastChecked": "2026-12-25T04:42:55.040Z",
+    "lastVerified": "2026-12-25T04:42:55.040Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2229,9 +2229,9 @@
   "goodrain-rainbond": {
     "name": "rainbond",
     "officialUrl": "https://github.com/goodrain/rainbond",
-    "lastChecked": "2026-12-23T23:41:03.961Z",
+    "lastChecked": "2026-12-25T04:42:52.739Z",
     "revisionIdentifier": "ff3302e3",
-    "lastVerified": "2026-12-23T23:41:03.961Z"
+    "lastVerified": "2026-12-25T04:42:52.739Z"
   },
   "crate-crate": {
     "name": "crate/crate",
@@ -8131,5 +8131,46 @@
     "lastChecked": "2026-12-25T04:29:19.929Z",
     "revisionIdentifier": "e184b284",
     "lastVerified": "2026-12-25T04:29:19.929Z"
+  },
+  "pola-rs-polars": {
+    "name": "pola-rs/polars",
+    "officialUrl": "https://github.com/pola-rs/polars",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T04:42:48.612Z",
+    "lastVerified": "2026-12-25T04:42:48.612Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "8780280777f42aaa9c0b99c9791534ed730bdff02e281bfcf28fbcf9e60d5c24",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-meta-models-muse-spark-open-816b-a42b": {
+    "name": "meta-models/Muse-Spark-Open-816B-A42B",
+    "officialUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T04:42:47.366Z",
+    "lastVerified": "2026-12-25T04:42:47.366Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+    "contentHash": "e7d80f033231bca31314057761a50a5e4d67ef7c7a378e3acc6a8c831dd1098b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "swiftuix-swiftuix": {
+    "name": "SwiftUIX",
+    "officialUrl": "https://github.com/SwiftUIX/SwiftUIX",
+    "lastChecked": "2026-12-25T04:42:50.057Z",
+    "revisionIdentifier": "3a99044b",
+    "lastVerified": "2026-12-25T04:42:50.057Z"
   }
 }

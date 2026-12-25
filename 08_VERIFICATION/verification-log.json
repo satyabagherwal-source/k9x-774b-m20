@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-PTPO",
-    "timestamp": "2026-12-23T05:20:59.052Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "8c0d5294e867364c96c1f2b4e266f49858266a95ef27c8e9bbe44ae772edbfcf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-PXON",
-    "timestamp": "2026-12-23T05:21:04.199Z",
-    "repository": "tickernelz/opencode-mem",
-    "learningId": "learn-github-tickernelz-opencode-mem",
-    "contentHash": "c5238eea9d0fb27d824f2de75f33ae21d1b5d6d52e827721264d04425ae17d21",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-86N7",
     "timestamp": "2026-12-23T05:35:15.619Z",
     "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
@@ -7492,6 +7462,36 @@
     "contentHash": "c6d8f4e3a71aa717f8b71c48951bf426ef875d4bad970b3ed26c7cc002d37317",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-8FPK",
+    "timestamp": "2026-12-25T04:42:48.584Z",
+    "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+    "contentHash": "e7d80f033231bca31314057761a50a5e4d67ef7c7a378e3acc6a8c831dd1098b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-8HGS",
+    "timestamp": "2026-12-25T04:42:50.860Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "8780280777f42aaa9c0b99c9791534ed730bdff02e281bfcf28fbcf9e60d5c24",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
