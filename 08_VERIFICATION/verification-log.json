@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-G9UA",
-    "timestamp": "2026-12-23T15:57:24.562Z",
-    "repository": "react/react-native",
-    "learningId": "learn-github-react-react-native",
-    "contentHash": "e42a3e967012e253f2ef3ab8a26a42dbf173fa03474737a2a47c0b09baf76ca4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-GCDL",
     "timestamp": "2026-12-23T15:57:27.849Z",
     "repository": "gravitl/netmaker",
@@ -7490,6 +7475,21 @@
     "repository": "slatedb/slatedb",
     "learningId": "learn-github-slatedb-slatedb",
     "contentHash": "c985c6515cfce91a7f410f83a12e6edb739131fba57c6012457a939c01e7a760",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-J958",
+    "timestamp": "2026-12-25T21:38:59.468Z",
+    "repository": "rainbow-me/rainbow",
+    "learningId": "learn-github-rainbow-me-rainbow",
+    "contentHash": "3212894deeb61b4aff5963fa4e9b2fdb53a0d2605515990919d1b635c110b85c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

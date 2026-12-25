@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T21:22:18.077Z",
-    "lastVerified": "2026-12-25T21:22:18.077Z",
+    "lastChecked": "2026-12-25T21:39:03.922Z",
+    "lastVerified": "2026-12-25T21:39:03.922Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -131,9 +131,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-25T20:33:21.075Z",
+    "lastChecked": "2026-12-25T21:39:01.678Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-25T20:33:21.075Z"
+    "lastVerified": "2026-12-25T21:39:01.678Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1362,9 +1362,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-25T11:41:20.683Z",
+    "lastChecked": "2026-12-25T21:38:56.593Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-25T11:41:20.683Z"
+    "lastVerified": "2026-12-25T21:38:56.593Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -1904,9 +1904,9 @@
   "unhappychoice-gitlogue": {
     "name": "gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
-    "lastChecked": "2026-12-23T22:24:25.629Z",
+    "lastChecked": "2026-12-25T21:38:46.391Z",
     "revisionIdentifier": "40b4dcea",
-    "lastVerified": "2026-12-23T22:24:25.629Z"
+    "lastVerified": "2026-12-25T21:38:46.391Z"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -4557,9 +4557,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-24T09:36:40.376Z",
+    "lastChecked": "2026-12-25T21:38:58.941Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-24T09:36:40.376Z"
+    "lastVerified": "2026-12-25T21:38:58.941Z"
   },
   "hf-stabilityai-stable-diffusion-3-medium": {
     "name": "stabilityai/stable-diffusion-3-medium",
@@ -5143,9 +5143,9 @@
   "aquasecurity-tfsec": {
     "name": "tfsec",
     "officialUrl": "https://github.com/aquasecurity/tfsec",
-    "lastChecked": "2026-12-24T13:48:47.707Z",
+    "lastChecked": "2026-12-25T21:38:53.874Z",
     "revisionIdentifier": "b692c20b",
-    "lastVerified": "2026-12-24T13:48:47.707Z"
+    "lastVerified": "2026-12-25T21:38:53.874Z"
   },
   "apple-foundationdb": {
     "name": "apple/foundationdb",
@@ -9664,5 +9664,29 @@
     "lastChecked": "2026-12-25T21:22:00.644Z",
     "revisionIdentifier": "c637ad7d",
     "lastVerified": "2026-12-25T21:22:00.644Z"
+  },
+  "adobe-structured-data-validator": {
+    "name": "structured-data-validator",
+    "officialUrl": "https://github.com/adobe/structured-data-validator",
+    "lastChecked": "2026-12-25T21:38:48.885Z",
+    "revisionIdentifier": "6918b526",
+    "lastVerified": "2026-12-25T21:38:48.885Z"
+  },
+  "rainbow-me-rainbow": {
+    "name": "rainbow-me/rainbow",
+    "officialUrl": "https://github.com/rainbow-me/rainbow",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-25T21:38:57.195Z",
+    "lastVerified": "2026-12-25T21:38:57.195Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rainbow-me-rainbow",
+    "contentHash": "3212894deeb61b4aff5963fa4e9b2fdb53a0d2605515990919d1b635c110b85c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

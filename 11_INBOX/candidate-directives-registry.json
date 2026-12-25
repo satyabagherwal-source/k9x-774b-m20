@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T21:22:26.509Z",
+  "last_updated": "2026-12-25T21:39:13.911Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-78AT",
+      "id": "CD-JI7Q",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-78AT-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JI7Q-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -185870,11 +185870,11 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-RSBB",
+      "id": "CD-JKAE",
       "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RSBB-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JKAE-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -191037,6 +191037,46 @@
       "source_repo": "slatedb-slatedb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6AA595-update-vouched-list.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-J9IM",
+      "directive_title": "normalize token IDs",
+      "source_repo": "rainbow-me/rainbow",
+      "source_commit": "15d81a07",
+      "staged_file": "11_INBOX/candidate-directives/CD-J9IM-normalize-token-ids.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-JG3D",
+      "directive_title": "assets): normalize token IDs",
+      "source_repo": "rainbow-me-rainbow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JG3D-assets-normalize-token-ids.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-E2D0B9",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E2D0B9-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-35E0FC",
+      "directive_title": "agent): avoid panicking design-system timer outside tokio time driver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-35E0FC-agent-avoid-panicking-design-system-time.md",
       "staged_date": "2026-12-25"
     }
   ]

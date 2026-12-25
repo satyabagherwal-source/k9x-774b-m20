@@ -21888,3 +21888,4 @@
 | `CYCLE-20261225-XG6L` | `2026-12-25T21:22:02.157Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15963` | Yes (`2d350746...`) |
 | `CYCLE-20261225-XMML` | `2026-12-25T21:22:10.509Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15964` | Yes (`9771e84e...`) |
 | `CYCLE-20261225-XPF1` | `2026-12-25T21:22:14.125Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11145` | Yes (`c985c651...`) |
+| `CYCLE-20261225-J958` | `2026-12-25T21:38:59.468Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15965` | Yes (`3212894d...`) |

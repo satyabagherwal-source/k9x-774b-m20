@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T21:22:26.867Z",
+  "last_updated": "2026-12-25T21:39:14.466Z",
   "total_records": 4808,
   "domains": {
     "A": {
@@ -25712,8 +25712,8 @@
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "repository": "rainbow-me/rainbow",
-      "content_hash": "b0247f1f1127ece0d026e5ccccfc51eedc3b7049fe81e85636077ac6935d6639",
-      "created_at": "2026-12-21T22:36:51.826Z"
+      "content_hash": "a508193a892b988d95e4b355aa3676ca9e3d89bed5ce037bd4b52a202c69d3f8",
+      "created_at": "2026-12-25T21:39:00.409Z"
     },
     "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-learnings-core-invariants",
@@ -25721,8 +25721,8 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-learnings-architecture-intelligence-rainbow-me-rainbow-learni.md",
       "repository": "rainbow-me-rainbow-learnings",
-      "content_hash": "760f3d1227e32ec8c8dde8e9efa6f5a00e9e37aef4069512ea581b8591be6801",
-      "created_at": "2026-12-21T22:37:08.059Z"
+      "content_hash": "3c8a1699a226e005c89238d7e810d1e44d975d20156dd9a3afab5f63d3bd8d1c",
+      "created_at": "2026-12-25T21:39:08.960Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-core-invariants",
@@ -81215,8 +81215,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "1095ea8279ec9c354617bfd7c649f6608334a2c01d73c47e3bde2641faf7d9d9",
-      "created_at": "2026-12-25T19:09:40.936Z"
+      "content_hash": "01e01b7687e3d756aa4f4b83a69fd28ad899beadd2a1109e2edf5507e28fb171",
+      "created_at": "2026-12-25T21:39:11.728Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -85904,8 +85904,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e77041bae015e4c1f062d3c8616e5ee47b902517e3976bda5614e5a32147bd76",
-      "created_at": "2026-12-25T20:49:38.823Z"
+      "content_hash": "e0829710f6e91e2b289311dad0ad8b431956a373c05e4b1c65382978de8f9645",
+      "created_at": "2026-12-25T21:39:14.466Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

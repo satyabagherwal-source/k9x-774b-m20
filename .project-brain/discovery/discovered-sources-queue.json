@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T21:22:26.017Z",
+  "updated_at": "2026-12-25T21:39:07.829Z",
   "stats": {
-    "total_discovered": 22829,
-    "approved_pending_harvest": 21713,
+    "total_discovered": 22842,
+    "approved_pending_harvest": 21722,
     "harvested_count": 0,
-    "rejected_count": 1116,
+    "rejected_count": 1120,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21656,
-      "OFFICIAL_DOCUMENTATION": 690,
+      "COMMUNITY_AND_EXPERT": 21668,
+      "OFFICIAL_DOCUMENTATION": 691,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 182,
@@ -494458,6 +494458,264 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
         "fileName": "slatedb-slatedb-learnings.md"
+      }
+    },
+    "SRC-FEC79DBB56DC": {
+      "id": "SRC-FEC79DBB56DC",
+      "url": "https://socket.dev/dashboard/org/rainbow-me/diff-scan/a4b5bec2-d853-42f1-9089-f12e98a01587?tab=dependencies&dependency_item_key=15705786772",
+      "title": "https://socket.dev/dashboard/org/rainbow-me/diff-scan/a4b5bec2-d853-42f1-9089-f12e98a01587?tab=dependencies&dependency_item_key=15705786772",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T21:39:04.527Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-4FEA845FD312": {
+      "id": "SRC-4FEA845FD312",
+      "url": "https://docs.cubic.dev/ai-review/ultrareview",
+      "title": "https://docs.cubic.dev/ai-review/ultrareview",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T21:39:04.911Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-8C830FB2840F": {
+      "id": "SRC-8C830FB2840F",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fivan%2Fcubic-narrow-auto-approval%2Fee08f623c7ba0f2971fb14d21930d75e6cc6a882.app.zip&platform=ios&destination=simulator",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fivan%2Fcubic-narrow-auto-approval%2Fee08f623c7ba0f2971fb14d21930d75e6cc6a882.app.zip&platform=ios&destination=simulator",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-25T21:39:05.255Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-3538923DC6D1": {
+      "id": "SRC-3538923DC6D1",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fivan%2Fcubic-narrow-auto-approval%2Fee08f623c7ba0f2971fb14d21930d75e6cc6a882.ipa&platform=ios&destination=device",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fivan%2Fcubic-narrow-auto-approval%2Fee08f623c7ba0f2971fb14d21930d75e6cc6a882.ipa&platform=ios&destination=device",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-25T21:39:05.498Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-9DFC6B1FC42B": {
+      "id": "SRC-9DFC6B1FC42B",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fivan%2Fcubic-narrow-auto-approval%2F330941711b5264a723fa8fe0fe9c0778ed78830b.app.zip&platform=ios&destination=simulator",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fivan%2Fcubic-narrow-auto-approval%2F330941711b5264a723fa8fe0fe9c0778ed78830b.app.zip&platform=ios&destination=simulator",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-25T21:39:05.796Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-81BB0AB6D01A": {
+      "id": "SRC-81BB0AB6D01A",
+      "url": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fivan%2Fcubic-narrow-auto-approval%2F330941711b5264a723fa8fe0fe9c0778ed78830b.ipa&platform=ios&destination=device",
+      "title": "http://localhost:29070/install/http?url=https%3A%2F%2Fapp-team.p.rainbow.me%2Fivan%2Fcubic-narrow-auto-approval%2F330941711b5264a723fa8fe0fe9c0778ed78830b.ipa&platform=ios&destination=device",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-25T21:39:06.039Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-BEF2D5E95E0F": {
+      "id": "SRC-BEF2D5E95E0F",
+      "url": "https://linear.app/rainbow/project/solana-on-mobile-be689bd81353",
+      "title": "https://linear.app/rainbow/project/solana-on-mobile-be689bd81353",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T21:39:06.277Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-8A65D6EB05B0": {
+      "id": "SRC-8A65D6EB05B0",
+      "url": "https://linear.app/rainbow/issue/APP-4286",
+      "title": "https://linear.app/rainbow/issue/APP-4286",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T21:39:06.502Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-128895CCB54F": {
+      "id": "SRC-128895CCB54F",
+      "url": "https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3XB3",
+      "title": "https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3XB3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T21:39:06.803Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-C25BCA22E7B5": {
+      "id": "SRC-C25BCA22E7B5",
+      "url": "https://rnbwapp.com/example?source=test",
+      "title": "https://rnbwapp.com/example?source=test",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T21:39:07.037Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-1794924E769E": {
+      "id": "SRC-1794924E769E",
+      "url": "https://dapp.example/callback",
+      "title": "https://dapp.example/callback",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T21:39:07.267Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-DE3228B6141A": {
+      "id": "SRC-DE3228B6141A",
+      "url": "https://dapp.example/",
+      "title": "https://dapp.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T21:39:07.508Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-B43A1EDF9091": {
+      "id": "SRC-B43A1EDF9091",
+      "url": "https://dapp.example/icon.png",
+      "title": "https://dapp.example/icon.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T21:39:07.828Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
       }
     }
   }

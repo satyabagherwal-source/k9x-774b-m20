@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T22:37:07.388Z",
+  "timestamp": "2026-12-25T21:39:08.268Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rainbow-me-rainbow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rainbow-me-rainbow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T22:37:07.388Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T21:39:08.268Z`  
 > **Learning ID**: `LEARN-EVO-rainbow-me-rainbow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rainbow-me-rainbow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source**: github ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
-> **Source Version**: `cac28b27`  
+> **Source Version**: `15d81a07`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T22:36:48.653Z  
+> **Timestamp**: 2026-12-25T21:38:57.330Z  
 > **Learning ID**: `learn-github-rainbow-me-rainbow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T22:36:48.480Z  
+> **Harvest Timestamp**: 2026-12-25T21:38:57.195Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🌈‒ the Ethereum wallet that lives in your pocket 
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4401 stars
+- **Stars / Engagement**: 4402 stars
 
 ---
 
@@ -648,14 +648,17 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8006** (2026-12-19): **fix(assets): normalize token IDs and tolerate incomplete metadata**
-  *Symptoms*: **Review continues in [#8009](https://github.com/rainbow-me/rainbow/pull/8009).** This PR was marked indirectly merged during a stack reorder; its code was not merged into `develop`. The replacement preserves this layer's diff. This discussion is retained for review history.  Current review order: [#7960](https://github.com/rainbow-me/rainbow/pull/7960) → [#7987](https://github.com/rainbow-me/rainbow/pull/7987) → [#8009](https://github.com/rainbow-me/rainbow/pull/8009) → [#8010](https://github.com/rainbow-me/rainbow/pull/8010) → [#8011](https://github.com/rainbow-me/rainbow/pull/8011) → [#8012](https://github.com/rainbow-me/rainbow/pull/8012) → [#8013](https://github.com/rainbow-me/rainbow/pull/8013) → [#8014](https://github.com/rainbow-me/rainbow/pull/8014) → [#8015](https://github.com/rainbow-me/rainbow/pull/8015) → [#8008](https://github.com/rainbow-me/rainbow/pull/8008).  ---  Checksummed EVM addresses could produce mixed-case token IDs and miss lowercase balance-store entries. Normalize EVM IDs in the shared constructor, route direct search/position builders through it, and canonicalize Discover's legacy RPC imports with `getAddress(...).toLowerCase()`, including unprefixed inputs. Preserve Solana address casing and native identities. Market cards reuse their pricing token ID for color lookup.  The existing EVM color lookup now reads the authoritative holding instead of the legacy converter, which dropped fallback-only colors. The hook can use a holding's fallback after 
-
-- **Issue #8003** (2026-12-17): **fix(assets): normalize token identities and preserve fallback colors**
-  *Symptoms*: Replaced by #8006, which contains these fixes on #7987 before #7984.  GitHub automatically marked this PR merged into the presentation branch during stack reordering because its new head became an ancestor of its former base. Nothing was merged into develop. Continue review at #8006.  Current order: #7987 → #8006 → #7984 → #7985 → #7961 → #7963 → #7975 → #7977.
+- **Issue #8024** (2026-12-23): **fix: update eth-sig-util and check typed data field formats**
+  *Symptoms*: ## What changed (plus any additional context for devs)  Updates `@metamask/eth-sig-util` from 7.0.2 to 7.0.3 and fixes how Rainbow checks typed data from dapps.  Rainbow now checks that `bool` fields contain JSON booleans and `address` fields contain a `0x` prefix followed by 40 hex digits. The same rules apply to the message and domain, including nested structs and arrays.  ## What to test  - A valid typed message with nested recipients and boolean flags should open the confirmation sheet. - Rainbow should reject a request with a malformed boolean or address before the sheet opens.
   **Post-Mortem & Fix Analysis**:
-  > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/jin/normalize-token-ids/4852f6e3882f3ce563c157439597bd581c0d022d.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/jin/normalize-token-ids/4852f6e3882f3ce563c157439597bd581c0d022d.ipa&platform=ios&destination=device) for 4852f6e3882f3ce563c157439597bd581c0d022d
-  > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/jin/normalize-token-ids/5bf25d42ea406d6278b3bce07172da2faadf5b94.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/jin/normalize-token-ids/5bf25d42ea406d6278b3bce07172da2faadf5b94.ipa&platform=ios&destination=device) for 5bf25d42ea406d6278b3bce07172da2faadf5b94
+  > **Review the following changes in direct dependencies.** Learn more about [Socket for GitHub](https://socket.dev?utm_medium=gh).  <table> <thead> <tr> <th>Diff</th> <th width="200px">Package</th> <th align="left" width="100px">Supply Chain<br/>Security</th> <th align="left" width="100px">Vulnerability</th> <th align="left" width="100px">Quality</th> <th align="left" width="100px">Maintenance</th> <th align="left" width="100px">License</th> </tr> </thead> <tbody> <tr><td align="center"><a href="https://socket.dev/dashboard/org/rainbow-me/diff-scan/a4b5bec2-d853-42f1-9089-f12e98a01587?tab=dependencies&dependency_item_key=15705786772"><img src="https://github-app-statics.socket.dev/diff-updated.svg" title="Updated" alt="Updated" width="20" height="20"></a></td><td><a href="https://socket.dev/dashboard/org/rainbow-me/diff-scan/a4b5bec2-d853-42f1-9089-f12e98a01587?tab=dependencies&dependency_item_key=15705786772">npm/​@​metamask/​eth-sig-util@​7.0.2 ⏵ 7.0.3</a></td><td align="left"><a href=
+  > Running [**ultrareview**](https://docs.cubic.dev/ai-review/ultrareview?utm_source=github) automatically — This adds recursive validation of dapp-supplied EIP-712 typed data before signing; a subtle bug here could let malformed bool/address values reach the signer or reject legitimate requests, so it deserves a deeper security-focused review.. I'll post findings when complete.
+
+- **Issue #8023** (2026-12-23): **chore(ci): narrow Cubic auto-approval blocks to critical paths**
+  *Symptoms*: ## What changed (plus any additional context for devs)  One changed file matching a path in `auto_approve_rules.exclude` blocks Cubic's auto-approval for the whole PR, whatever the approval prompt decides. The list covered whole feature folders, so harmless changes waited for a human: test-only edits (#8022), a duplicate log warning (#8020), an icon in the send flow (#7996).  Of the 79 non-bot PRs merged since October 31, 37 touch a path on the old list and 15 touch one on the new list. The prompt still sends PRs to a human on its own.  **Path blocks: 146 → 75 globs.** Only paths where almost any edit is dangerous stay blocked: - Native code, patches, lockfiles, build/CI/release config, env and secrets, `cubic.yaml` and `AGENTS.md` stay. iOS icons, image assets, stickers and `RainbowTests` are removed. - 81 app-code globs become 14 exact files that handle key material: derivation, keychain access, signing wallets, backups and encryption.  **Transaction, gas, dapp-request, WalletConnect, deep link, Cash, storage-migration and analytics SDK code no longer has a path block.** The prompt's High list alone decides whether those changes need a human.  **Prompt: judge behavior, not location.** - High means the diff changes the runtime behavior of a High item. Tests, logging without sensitive data, copy, styling, icons and verifiable refactors are approvable even in High areas. - High now names whether a simulation result, warning or approval step appears, and which links, sessions a
+  **Post-Mortem & Fix Analysis**:
+  > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/ivan/cubic-narrow-auto-approval/ee08f623c7ba0f2971fb14d21930d75e6cc6a882.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/ivan/cubic-narrow-auto-approval/ee08f623c7ba0f2971fb14d21930d75e6cc6a882.ipa&platform=ios&destination=device) for ee08f623c7ba0f2971fb14d21930d75e6cc6a882
+  > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/ivan/cubic-narrow-auto-approval/330941711b5264a723fa8fe0fe9c0778ed78830b.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/ivan/cubic-narrow-auto-approval/330941711b5264a723fa8fe0fe9c0778ed78830b.ipa&platform=ios&destination=device) for 330941711b5264a723fa8fe0fe9c0778ed78830b
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -672,289 +675,1310 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cac28b27` (2026-12-21)
-**Commit Message**: fix(perps): don't fetch Hyperliquid account data without a wallet address (#7992)
+### Incident Patch 1: `15d81a07` (2026-12-23)
+**Commit Message**: fix(assets): normalize token IDs (#8009)
 
-Fixes Sentry
-[RAINBOW-WALLET-3ZHT](https://rainbow-me.sentry.io/issues/7483505790/)
-and
-[RAINBOW-WALLET-3ZHS](https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3ZHS),
-plus the same-cause siblings
-[RAINBOW-WALLET-3XE7](https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3XE7)
-and
-[RAINBOW-WALLET-3Z2G](https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3Z2G)
+> **Review context:** Before reviewing, read the **Solana follow-up**
+milestone in [Solana on
+Mobile](https://linear.app/rainbow/project/solana-on-mobile-be689bd81353).
+Its tickets document work intentionally deferred beyond the initial
+release. Check findings against that scope; still flag new regressions
+or impact not covered by those tickets.
+
+Checksummed EVM addresses could produce mixed-case token IDs and miss
+lowercase balance-store entries. Normalize EVM IDs in the shared
+constructor, route direct search/position builders through it, and
+canonicalize Discover's legacy RPC imports, including unprefixed inputs.
+Preserve Solana address casing and native identities.
+
+EVM color lookup reads the authoritative holding and retains
+fallback-only colors after icon-derived colors. Discover market cards
+reuse their pricing token ID for color lookup, so owned tokens use their
+holding colors, including fallback-only colors. Missing network metadata
+and truncated token links no longer trigger strict ID construction;
+valid addresses still use canonical normalization.
+
+Transaction parsing uses the gateway's corrected `assetCode` mapping. To
+preserve 
+
+**File**: `src/__swaps__/screens/Swap/providers/SyncSwapStateAndSharedValues.native.test.tsx` (added, +97/-0)
+```diff
+@@ -0,0 +1,97 @@
++import React, { act } from 'react';
++
++import { createBaseStore } from '@storesjs/stores';
++import { type ReactNativeType } from 'react-native/types_generated/Libraries/Renderer/shims/ReactNativeTypes.d';
++import { afterEach, beforeEach, expect, it, vi } from 'vitest';
++
++import { useBackendNetworksStore } from '@/features/network/stores/backendNetworksStore';
++import { ChainId } from '@/features/network/types/backendNetworks';
++
++import { SyncSwapStateAndSharedValues, useSyncedSwapQuoteStore } from './SyncSwapStateAndSharedValues';
++
++const mocks = vi.hoisted(() => ({
++  fetch: vi.fn(),
++  getLegacyUserAsset: vi.fn(() => null),
++  hasEnoughFundsForGas: { value: undefined as boolean | undefined },
++}));
++const assets = createBaseStore(() => ({ getLegacyUserAsset: mocks.getLegacyUserAsset, getStatus: () => false }));
++vi.mock('@/state/assets/userAssets', () => ({ useUserAssetsStore: (selector: Parameters<typeof assets>[0]) => assets(selector) }));
++vi.mock('@/state/swaps/swapsStore', () => ({ useSwapsStore: { getState: () => ({ preferredNetwork: ChainId.base }) } }));
++vi.mock('../navigateToSwaps', () => ({ getSwapsNavigationParams: () => ({ inputAsset: undefined }) }));
++vi.mock('./swap-provider', () => ({
++  useSwapContext: () => ({
++    SwapInputController: { updateMaxSwappableAmount: vi.fn() },
++    hasEnoughFundsForGas: mocks.hasEnoughFundsForGas,
++    internalSelectedInputAsset: { value: undefined },
++    quote: { value: null },
++  }),
++}));
++vi.mock('./SyncSwapRewardsEstimate', () => ({ SyncSwapRewardsEstimate: () => null }));
++vi.mock('@/features/gas/hooks/useSelectedGas', () => ({ useSelectedGas: () => undefined }));
++vi.mock('../hooks/useSwapEstimatedGasLimit', () => ({ useSwapEstimatedGasLimit: () => undefined }));
++vi.mock('@/state/swaps/sponsoredSwapStore', () => ({ useIsSponsoredSwap: () => false }));
++vi.mock('@/state/internal/hooks/useStoreSharedValue', () => ({ useStoreSharedValue: () => ({ value: false }) }));
++vi.mock('@/analytics', () => ({ analytics: { track: vi.fn() } }));
++vi.mock('@/env', () => ({ IS_TEST: false, RPC_PROXY_API_KEY: 'test', IS_DEV: false, IS_PROD: false }));
++vi.mock('@/features/network/api/fetchBackendNetworks', () => ({ fetchBackendNetworks: mocks.fetch }));
++vi.mock('@/features/solana/constants/networkAssets', () => ({ SOLANA_NETWORK_COLOR: { light: '#000100', dark: '#373737' } }));
++vi.mock('@/state/connectedToAnvil', () => ({ useConnectedToAnvilStore: { getState: () => ({ connectedToAnvil: false }) } }));
++vi.mock('react-native-reanimated', async () => {
++  const { convertToRGBA, isColor } = await vi.importActual<Pick<typeof import('react-native-reanimated'), 'convertToRGBA' | 'isColor'>>(
++    'react-native-reanimated/lib/module/Colors'
++  );
++  const { useRef } = await vi.importActual<typeof import('react')>('react');
++  return {
++    convertToRGBA,
++    isColor,
++    useAnimatedReaction: vi.fn(),
++    useSharedValue: <T,>(value: T) => useRef({ value }).current,
++    runOnJS: (fn: unknown) => fn,
++    runOnUI: (fn: unknown) => fn,
++  };
++});
++
++const renderer = await vi.importActual<ReactNativeType>('react-native/Libraries/Renderer/implementations/ReactNativeRenderer-dev');
++const networks = useBackendNetworksStore.getState().backendNetworks;
++const withoutBase = networks.filter(network => network.id !== String(ChainId.base));
++const baseNativeId = '0x0000000000000000000000000000000000000000_8453';
++function render() {
++  act(() => renderer.render(<SyncSwapStateAndSharedValues />, 132, undefined, undefined));
++}
++async function refresh(next: typeof networks) {
++  mocks.fetch.mockResolvedValue({ networks: next });
++  await act(async () => {
++    await useBackendNetworksStore.getState().fetch(undefined, { staleTime: 0 });
++  });
++}
++
++beforeEach(() => {
++  mocks.fetch.mockReset();
++  mocks.getLegacyUserAsset.mockClear();
++  mocks.hasEnoughFundsForGas.value = undefined;
++  useBackendNetworksStore.setState({ backendNetworks: networks });
++  useSyncedSwapQuoteStore.setState({ assetToSell: undefined, chainId: undefined, quote: null });
++});
++afterEach(() => {
++  act(() => renderer.unmountComponentAtNode(132));
++  useBackendNetworksStore.setState({ backendNetworks: networks });
++});
++
++it('opens with a removed preferred network and no input asset without claiming enough gas', async () => {
++  await refresh(withoutBase);
++  render();
++  expect(mocks.getLegacyUserAsset).not.toHaveBeenCalled();
++  expect(mocks.hasEnoughFundsForGas.value).toBe(false);
++});
++
++it('tracks network removal and restoration while mounted without constructing a missing-address ID', async () => {
++  render();
++  expect(mocks.getLegacyUserAsset).toHaveBeenLastCalledWith(baseNativeId);
++  mocks.getLegacyUserAsset.mockClear();
++
++  await refresh(withoutBase);
++  expect(mocks.getLegacyUserAsset).not.toHaveBeenCalled();
++
++  await refresh(networks);
++  expect(mocks.getLegacyUserAsset).toHaveBeenLastCalledWith(baseNativeId);
++});
+```
+
+**File**: `src/__swaps__/screens/Swap/providers/SyncSwapStateAndSharedValues.tsx` (modified, +7/-2)
+```diff
+@@ -165,10 +165,15 @@ function SyncGasStateToSharedValues() {
+   const { assetToSell = initialInfo.assetToSell, chainId = initialInfo.chainId, quote } = useSyncedSwapQuoteStore();
+   const gasSettings = useSelectedGas(chainId);
+ 
+-  const nativeCurrencyUniqueId = useBackendNetworksStore(state => getUniqueId(state.getChainsNativeAsset()[chainId]?.address, chainId));
++  const nativeCurrencyUniqueId = useBackendNetworksStore(state => {
++    const nativeAddress = state.getChainsNativeAsset()[chainId]?.address;
++    return nativeAddress ? getUniqueId(nativeAddress, chainId) : undefined;
++  });
+ 
+   const isLoadingNativeNetworkAsset = useUserAssetsStore(state => state.getStatus('isInitialLoad'));
+-  const userNativeNetworkAsset = useUserAssetsStore(state => state.getLegacyUserAsset(nativeCurrencyUniqueId));
++  const userNativeNetworkAsset = useUserAssetsStore(state =>
++    nativeCurrencyUniqueId ? state.getLegacyUserAsset(nativeCurrencyUniqueId) : null
++  );
+ 
+   const estimatedGasLimit = useSwapEstimatedGasLimit({ chainId, assetToSell, quote });
+ 
+```
+
+**File**: `src/__swaps__/screens/Swap/resources/search/searchV2.test.ts` (modified, +36/-0)
+```diff
+@@ -18,6 +18,17 @@ vi.mock('@/state/swaps/swapsStore', async () => {
+   return { useSwapsStore: createBaseStore(() => ({ selectedOutputChainId: 1 })) };
+ });
+ vi.mock('@/handlers/web3', () => ({ getProvider: vi.fn() }));
++const contractCalls = vi.hoisted(() => vi.fn());
++vi.mock('@ethersproject/contracts', () => ({
++  Contract: class {
++    constructor(address: string) {
++      contractCalls(address);
++    }
++    name = async () => 'USD Coin';
++    symbol = async () => 'USDC';
++    decimals = async () => 6;
++  },
++}));
+ 
+ const searchTokens = vi.mocked(fetchTokenSearch);
+ 
+@@ -139,3 +150,28 @@ describe('discoverSearchQueryFunction', () => {
+     expect(legacyFetch).toHaveBeenCalled();
+   });
+ });
++
++it.each(['0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', 'a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48'])(
++  'normalizes the legacy RPC fallback address and ID for %s',
++  async query => {
++    contractCalls.mockClear();
++    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ data: [] }), { status: 200 })));
++    try {
++      const results = await discoverSearchQueryFunction({ query, chainIds: CHAIN_IDS, tokenSearchV2: false }, null);
++      expect(contractCalls).toHaveBeenCalledExactlyOnceWith('0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48');
++      expect(results.lowLiquidityAssets).toMatchObject([
++        {
++          address: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
++          uniqueId: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48_1',
++          mainnetAddress: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
++          chainId: ChainId.mainnet,
++          symbol: 'USDC',
++          decimals: 6,
++          isVerified: false,
++        },
++      ]);
++    } finally {
++      vi.unstubAllGlobals();
++    }
++  }
++);
+```
+
+**File**: `src/__swaps__/screens/Swap/resources/search/searchV2.ts` (modified, +3/-7)
+```diff
+@@ -451,15 +451,11 @@ export const NAME_SYMBOL_SEARCH_KEYS: TokenSearchAssetKey[] = ['name', 'symbol']
+ 
+ const getImportedAsset = async (searchQuery: string, chainId: number = ChainId.mainnet): Promise<SearchAsset[]> => {
+   if (isAddress(searchQuery)) {
++    const address = getAddress(searchQuery).toLowerCase();
+     const provider = getProvider({ chainId });
+-    const tokenContract = new Contract(searchQuery, erc20ABI, provider);
++    const tokenContract = new Contract(address, erc20ABI, provider);
+     try {
+-      const [name, symbol, decimals, address] = await Promise.all([
+-        tokenContract.name(),
+-        tokenContract.symbol(),
+-        tokenContract.decimals(),
+-        getAddress(searchQuery),
+-      ]);
++      const [name, symbol, decimals] = await Promise.all([tokenContract.name(), tokenContract.symbol(), tokenContract.decimals()]);
+       const uniqueId = getUniqueId(address, chainId);
+ 
+       return [
+```
+
+**File**: `src/__swaps__/screens/Swap/resources/search/utils.test.ts` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++import { expect, it, vi } from 'vitest';
++
++import { type SearchAsset } from '@/__swaps__/types/search';
++import { ChainId } from '@/features/network/types/backendNetworks';
++
++import { parseTokenSearchAcrossNetworks, parseTokenSearchResults } from './utils';
++
++vi.mock('@/features/network/stores/backendNetworksStore', () => ({
++  useBackendNetworksStore: { getState: () => ({ getChainsNativeAsset: () => ({ 1: { address: 'eth' }, 8453: { address: 'eth' } }) }) },
++}));
++
++const asset: SearchAsset = {
++  address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
++  chainId: ChainId.base,
++  decimals: 6,
++  name: 'USD Coin',
++  symbol: 'USDC',
++  uniqueId: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913_8453',
++  highLiquidity: true,
++  isRainbowCurated: true,
++  isVerified: true,
++  networks: {
++    [ChainId.mainnet]: { address: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', decimals: 6 },
++    [ChainId.base]: { address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', decimals: 6 },
++  },
++};
++
++it('normalizes IDs in every legacy search projection without rewriting source metadata', () => {
++  expect(parseTokenSearchResults([asset], ChainId.base)[0].uniqueId).toBe(`${asset.address.toLowerCase()}_8453`);
++  expect(parseTokenSearchResults([asset])[0].uniqueId).toBe(`${asset.address.toLowerCase()}_8453`);
++  expect(parseTokenSearchAcrossNetworks([asset])[0].uniqueId).toBe(`${asset.networks[ChainId.mainnet]?.address.toLowerCase()}_1`);
++  expect(asset.address).toBe('0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913');
++});
+```
+
+**File**: `src/__swaps__/screens/Swap/resources/search/utils.ts` (modified, +4/-3)
+```diff
+@@ -2,6 +2,7 @@ import { uniqBy } from 'lodash';
+ import { type Address } from 'viem';
+ 
+ import { type SearchAsset } from '@/__swaps__/types/search';
++import { getUniqueId } from '@/entities/assetId';
+ import { ChainId } from '@/features/network/types/backendNetworks';
+ import { isNativeAsset } from '@/handlers/assets';
+ 
+@@ -14,7 +15,7 @@ export function parseTokenSearchResults(assets: SearchAsset[], chainId?: ChainId
+       const mainnetInfo = assetNetworks[ChainId.mainnet];
+       const networkInfo = assetNetworks[chainId];
+       const address = networkInfo ? networkInfo.address : asset.address;
+-      const uniqueId = `${address}_${chainId}`;
++      const uniqueId = getUniqueId(address, chainId);
+ 
+       results.push({
+         ...asset,
+@@ -31,7 +32,7 @@ export function parseTokenSearchResults(assets: SearchAsset[], chainId?: ChainId
+       const mainnetInfo = asset.networks[ChainId.mainnet];
+       const address = asset.address;
+       const chainId = asset.chainId;
+-      const uniqueId = `${address}_${chainId}`;
++      const uniqueId = getUniqueId(address, chainId);
+ 
+       results.push({
+         ...asset,
+@@ -56,7 +57,7 @@ export function parseTokenSearchAcrossNetworks(assets: SearchAsset[]): SearchAss
+     const chainId = mainnetInfo ? ChainId.mainnet : firstNetworkChainId;
+     const address = mainnetInfo ? mainnetInfo.address : firstNetworkInfo?.address || asset.address;
+     const decimals = mainnetInfo ? mainnetInfo.decimals : firstNetworkInfo?.decimals || asset.decimals;
+-    const uniqueId = `${address}_${chainId}`;
++    const uniqueId = getUniqueId(address, chainId);
+ 
+     return {
+       ...asset,
+```
+
+**File**: `src/__swaps__/utils/assets.test.ts` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++import { beforeEach, expect, it, vi } from 'vitest';
++
++import { type RainbowToken } from '@/entities/tokens';
++import { ChainId } from '@/features/network/types/backendNetworks';
++
++import { transformRainbowTokenToParsedSearchAsset } from './assets';
++
++const state = vi.hoisted(() => ({ assets: new Map() }));
++vi.mock('@/state/assets/userAssets', () => ({ useUserAssetsStore: { getState: () => ({ userAssets: state.assets }) } }));
++vi.mock('@/features/network/stores/backendNetworksStore', () => ({
++  useBackendNetworksStore: {
++    getState: () => ({ getChainsName: () => ({ 8453: 'base' }), getChainsIdByName: () => ({ base: 8453 }) }),
++  },
++}));
++vi.mock('@/handlers/assets', () => ({ isNativeAsset: (address: string) => address === 'eth' }));
++
++const token: RainbowToken = {
++  address: 'eth',
++  chainId: ChainId.base,
++  network: 'base',
++  uniqueId: 'eth_8453',
++  name: 'Ethereum',
++  symbol: 'ETH',
++  decimals: 18,
++  networks: { [ChainId.base]: { address: 'eth', decimals: 18 } },
++};
++
++beforeEach(() => state.assets.clear());
++
++it('finds an owned EVM balance when source metadata has a checksummed address', () => {
++  const address = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
++  const uniqueId = `${address.toLowerCase()}_8453`;
++  const balance = { amount: '2', display: '2 USDC' };
++  state.assets.set(uniqueId, { balance, native: { balance: { amount: '2', display: '$2.00' } } });
++  expect(transformRainbowTokenToParsedSearchAsset({ ...token, address })).toMatchObject({ uniqueId, balance, address });
++});
+```
+
+**File**: `src/__swaps__/utils/assets.ts` (modified, +2/-1)
+```diff
+@@ -11,6 +11,7 @@ import {
+   type ZerionAssetPrice,
+ } from '@/__swaps__/types/assets';
+ import { type SearchAsset } from '@/__swaps__/types/search';
++import { getUniqueId } from '@/entities/assetId';
+ import type { RainbowToken } from '@/entities/tokens';
+ import type { SupportedCurrencyKey } from '@/features/currency/supportedCurrencies';
+ import { convertAmountAndPriceToNativeDisplay, convertAmountToNativeDisplayWorklet } from '@/features/currency/utils/nativeDisplay';
+@@ -262,7 +263,7 @@ export function transformRainbowTokenToParsedSearchAsset(asset: RainbowToken): P
+   const chainsIdByName = useBackendNetworksStore.getState().getChainsIdByName();
+   const chainsName = useBackendNetworksStore.getState().getChainsName();
+   const chainId = asset.chainId || chainsIdByName[asset.network];
+-  const uniqueId = `${asset.address}_${chainId}`;
++  const uniqueId = getUniqueId(asset.address, chainId);
+   const userAsset = useUserAssetsStore.getState().userAssets.get(uniqueId);
+ 
+   return parseSearchAsset({
+```
+
+---
+
+### Incident Patch 2: `9d3b8afc` (2026-12-23)
+**Commit Message**: fix(deeplinks): avoid a second warning for failed Branch sessions (APP-4286) (#8020)
+
+Fixes [APP-4286](https://linear.app/rainbow/issue/APP-4286)
 
 ## What changed (plus any additional context for devs)
 
-The Hyperliquid SDK rejects requests whose `user` is not a hex address
-(`ValiError: Invalid format … received ""`). The perps account store
-kept sending such requests. The wallet's `accountAddress` is `''` until
-wallets load and an account is selected. The Hyperliquid clients were
-built with that empty string, and the account, open orders, and trades
-query stores fetched anyway. Each fetch fires `userAbstraction`,
-`spotClearinghouseState`, and `clearinghouseState` together, so the four
-Sentry issues are this one failure, grouped by whichever request
-rejected first. Nothing reached Hyperliquid: the SDK's client-side
-request validation throws first.
+Branch can report a session error with empty parameters and no URI.
+Rainbow classified the error, then sent a separate missing-payload
+warning to Sentry. Even known network failures could trigger that
+warning.
 
-Now:
-- `useHyperliquidClients` exposes `addr
+The listener now warns about a missing payload only when Branch gives no
+error to explain it. Known network failures stay at debug level, and
+unexpected errors still produce one warning. This addresses the error
+case within
+[RAINBOW-WALLET-3XB3](https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3XB3).
+Empty callbacks without an error can still reach this group.
 
-**File**: `src/features/perps/services/index.ts` (modified, +13/-2)
+## What to test
+
+- Deliver an empty Branch callback with a known network error, an
+unexpected error, then no error. Expect no warning, the original error
+warning, then the missing-payload warning, respectively.
+- Deliver a session error with empty parameters and a usable URI.
+Rainbow should open that URI once.
+
+**File**: `src/utils/branch.test.ts` (added, +65/-0)
 ```diff
-@@ -1,13 +1,20 @@
- import { createDerivedStore } from '@storesjs/stores';
-+import { isAddress } from 'viem';
- 
-+import { RainbowError } from '@/logger';
- import { useWalletsStore } from '@/state/wallets/walletsStore';
- 
- import { HyperliquidAccountClient } from './hyperliquid-account-client';
- import { HyperliquidExchangeClient } from './hyperliquid-exchange-client';
- 
-+const NO_ACCOUNT = Object.freeze({ accountClient: null, address: null, exchangeClient: null });
-+
- export const useHyperliquidClients = createDerivedStore(
-   $ => {
-     const address = $(useWalletsStore).accountAddress;
-+    // accountAddress is '' until a wallet is loaded and an account is selected
-+    if (!isAddress(address, { strict: false })) return NO_ACCOUNT;
-+
-     const accountClient = new HyperliquidAccountClient(address);
- 
-     return {
-@@ -20,9 +27,13 @@ export const useHyperliquidClients = createDerivedStore(
- );
- 
- export function getHyperliquidAccountClient(): HyperliquidAccountClient {
--  return useHyperliquidClients.getState().accountClient;
-+  const { accountClient } = useHyperliquidClients.getState();
-+  if (!accountClient) throw new RainbowError('[HyperliquidClients] No account address');
-+  return accountClient;
- }
- 
- export function getHyperliquidExchangeClient(): HyperliquidExchangeClient {
--  return useHyperliquidClients.getState().exchangeClient;
-+  const { exchangeClient } = useHyperliquidClients.getState();
-+  if (!exchangeClient) throw new RainbowError('[HyperliquidClients] No account address');
-+  return exchangeClient;
- }
-```
-
-**File**: `src/features/perps/stores/hlOpenOrdersStore.ts` (modified, +5/-6)
-```diff
-@@ -2,13 +2,12 @@ import { type FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
- import { createQueryStore, createStoreActions } from '@storesjs/stores';
- import { type Address } from 'viem';
- 
-+import { useHyperliquidClients } from '@/features/perps/services';
- import { infoClient } from '@/features/perps/services/hyperliquid-info-client';
- import { hyperliquidDexActions } from '@/features/perps/stores/hyperliquidDexStore';
- import { type OrderSide } from '@/features/perps/types';
- import { convertSide } from '@/features/perps/utils';
- import { time } from '@/framework/core/utils/time';
--import { RainbowError } from '@/logger';
--import { useWalletsStore } from '@/state/wallets/walletsStore';
- 
- type FrontendOpenOrder = FrontendOpenOrdersResponse[number];
- 
-@@ -44,8 +43,8 @@ type HlOpenOrdersStore = HlOpenOrdersStoreState;
- async function fetchHlOpenOrders(
-   { address }: HlOpenOrdersParams,
-   abortController: AbortController | null
--): Promise<FetchHlOpenOrdersResponse> {
--  if (!address) throw new RainbowError('[HlOpenOrdersStore] Address is required');
-+): Promise<FetchHlOpenOrdersResponse | null> {
-+  if (!address) return null;
- 
-   const dexIds = hyperliquidDexActions.getDexIds();
- 
-@@ -83,12 +82,12 @@ async function fetchHlOpenOrders(
-   };
- }
- 
--export const useHlOpenOrdersStore = createQueryStore<FetchHlOpenOrdersResponse, HlOpenOrdersParams, HlOpenOrdersStore>(
-+export const useHlOpenOrdersStore = createQueryStore<FetchHlOpenOrdersResponse | null, HlOpenOrdersParams, HlOpenOrdersStore>(
-   {
-     fetcher: fetchHlOpenOrders,
-     cacheTime: time.days(1),
-     params: {
--      address: $ => $(useWalletsStore).accountAddress,
-+      address: $ => $(useHyperliquidClients).address,
-     },
-     staleTime: time.minutes(1),
-   },
-```
-
-**File**: `src/features/perps/stores/hlTradesStore.ts` (modified, +4/-5)
-```diff
-@@ -6,13 +6,12 @@ import { decodeLeverageFromCloid } from '@/features/perps/utils/hyperliquidCloid
- import { subWorklet } from '@/framework/core/safeMath';
- import { time } from '@/framework/core/utils/time';
- import * as i18n from '@/languages';
--import { RainbowError } from '@/logger';
- 
- import { TradeExecutionType, TriggerOrderType, type HistoricalOrder, type HlTrade, type UserFill } from '../types';
- import { convertSide } from '../utils';
- 
- type HlTradesParams = {
--  address: Address | string | null;
-+  address: Address | null;
- };
- 
- type FetchHlTradesResponse = {
-@@ -38,7 +37,7 @@ type HlTradesStoreActions = {
-   getTradesBySymbol: () => Record<string, HlTrade[]> | undefined;
- };
- 
--export const useHlTradesStore = createQueryStore<FetchHlTradesResponse, HlTradesParams, HlTradesStoreActions>(
-+export const useHlTradesStore = createQueryStore<FetchHlTradesResponse | null, HlTradesParams, HlTradesStoreActions>(
-   {
-     fetcher: fetchHlTrades,
-     cacheTime: time.days(1),
-@@ -69,8 +68,8 @@ export const useHlTradesStore = createQueryStore<FetchHlTradesResponse, HlTrades
- 
- export const hlTradesStoreActions = createStoreActions(useHlTradesStore);
- 
--async function fetchHlTrades({ address }: HlTradesParams, abortController: AbortController | null): Promise<FetchHlTradesResponse> {
--  if (!address) throw new RainbowError('[HlTradesStore] Address is required');
-+async function fetchHlTrades({ address }: HlTradesParams, abortController: AbortController | null): Promise<FetchHlTradesResponse | null> {
-+  if (!address) return null;
- 
-   // Both of these return the 2,000 most recent objects. `getFilledOrders` could support pagination, but `getHistoricalOrders` cannot.
-   const [historicalOrders, filledOrders] = await Promise.all([
-```
-
-**File**: `src/features/perps/stores/hyperliquidAccountStore.ts` (modified, +5/-4)
-```diff
-@@ -23,7 +23,7 @@ type HyperliquidAccountActions = {
- };
- 
- type HyperliquidAccountParams = {
--  address: Address;
-+  address: Address | null;
- };
- 
- type FetchHyperliquidAccountResponse = {
-@@ -39,7 +39,7 @@ export const PERPS_EMPTY_ACCOUNT_DATA = Object.freeze({
- });
- 
- export const useHyperliquidAccountStore = createQueryStore<
--  FetchHyperliquidAccountResponse,
-+  FetchHyperliquidAccountResponse | null,
-   HyperliquidAccountParams,
-   HyperliquidAccountActions
- >(
-@@ -87,9 +87,10 @@ async function refetchHyperliquidStores(): Promise<void> {
- }
- 
- async function fetchHyperliquidAccount(
--  _: HyperliquidAccountParams,
-+  { address }: HyperliquidAccountParams,
-   abortController: AbortController | null
--): Promise<FetchHyperliquidAccountResponse> {
-+): Promise<FetchHyperliquidAccountResponse | null> {
-+  if (!address) return null;
-   const { balance, positions, value } = await getHyperliquidAccountClient().getPerpAccount(abortController?.signal);
-   return {
-     balance,
-```
-
-**File**: `src/features/perps/stores/perpsAccountStores.test.ts` (added, +83/-0)
-```diff
-@@ -0,0 +1,83 @@
-+import { createBaseStore } from '@storesjs/stores';
-+import { type Address } from 'viem';
+@@ -0,0 +1,65 @@
 +import { beforeEach, describe, expect, it, vi } from 'vitest';
 +
-+const wallets = vi.hoisted(() => ({ store: undefined as unknown as ReturnType<typeof createWalletsStore> }));
-+const infoClient = vi.hoisted(() => ({
-+  clearinghouseState: vi.fn(),
-+  frontendOpenOrders: vi.fn(),
-+  historicalOrders: vi.fn(),
-+  spotClearinghouseState: vi.fn(),
-+  userAbstraction: vi.fn(),
-+  userFills: vi.fn(),
++import { logger } from '@/logger';
++
++import { branchListener } from './branch';
++
++type BranchEvent = { error: string | null; params: Record<string, unknown>; uri: string | null };
++
++const { subscribe } = vi.hoisted(() => ({
++  subscribe: vi.fn<(callback: (event: BranchEvent) => void) => () => void>(() => () => undefined),
 +}));
 +
-+vi.mock('@/state/wallets/walletsStore', () => ({
-+  checkIfReadOnlyWallet: () => false,
-+  get useWalletsStore() {
-+    return wallets.store;
-+  },
++vi.mock('react-native-branch', () => ({ default: { subscribe } }));
++vi.mock('@/analytics', () => ({ analytics: {} }));
++vi.mock('@/env', () => ({ IS_TEST: false }));
++vi.mock('@/logger', () => ({
++  logger: { debug: vi.fn(), warn: vi.fn(), DebugContext: {} },
 +}));
-+vi.mock('@/features/perps/constants', () => ({}));
-+vi.mock('@/features/perps/services/hyperliquid-info-client', () => ({ infoClient }));
-+vi.mock('@/features/perps/stores/hyperliquidDexStore', () => ({
-+  hyperliquidDexActions: { fetch: vi.fn(), getDexIds: () => [''] },
-+}));
-+vi.mock('@/features/perps/stores/hyperliquidMarketsStore', () => ({ hyperliquidMarketsActions: {} }));
-+vi.mock('@/features/wallet/data/loadWallet', () => ({ loadWallet: vi.fn() }));
++vi.mock('@/storage', () => ({ device: { get: () => true } }));
 +
-+const ADDRESS: Address = '0x0000000000000000000000000000000000000001';
++const MISSING_PAYLOAD_WARNING = '[branchListener]: received no params or URI when handling event';
 +
-+function createWalletsStore(accountAddress: string) {
-+  return createBaseStore(() => ({ accountAddress: accountAddress as Address }));
++async function emit(event: BranchEvent) {
++  const handleOpenLinkingURL = vi.fn<(url: string) => void>();
++  await branchListener(handleOpenLinkingURL);
++  subscribe.mock.calls[0][0](event);
++  return handleOpenLinkingURL;
 +}
 +
-+async function loadStores() {
-+  vi.resetModules();
-+  const [{ useHyperliquidAccountStore }, { useHlOpenOrdersStore }, { useHlTradesStore }] = await Promise.all([
-+    import('./hyperliquidAccountStore'),
-+    import('./hlOpenOrdersStore'),
-+    import('./hlTradesStore'),
-+  ]);
-+  return {
-+    account: useHyperliquidAccountStore,
-+    openOrders: useHlOpenOrdersStore,
-+    trades: useHlTradesStore,
-+  };
-+}
-+
-+type StoreName = keyof Awaited<ReturnType<typeof loadStores>>;
-+
-+const cases: { store: StoreName; requests: (keyof typeof infoClient)[] }[] = [
-+  { store: 'account', requests: ['userAbstraction', 'spotClearinghouseState', 'clearinghouseState'] },
-+  { store: 'openOrders', requests: ['frontendOpenOrders'] },
-+  { store: 'trades', requests: ['historicalOrders', 'userFills'] },
-+];
-+
-+describe('perps account stores', () => {
++describe('branchListener', () => {
 +  beforeEach(() => {
-+    Object.values(infoClient).forEach(fn => fn.mockReset());
-+    infoClient.userAbstraction.mockResolvedValue('default');
-+    infoClient.spotClearinghouseState.mockResolvedValue({ balances: [] });
-+    infoClient.clearinghouseState.mockResolvedValue({ assetPositions: [], marginSummary: { accountValue: '0' }, withdrawable: '0' });
-+    infoClient.frontendOpenOrders.mockResolvedValue([]);
-+    infoClient.historicalOrders.mockResolvedValue([]);
-+    infoClient.userFills.mockResolvedValue([]);
++    vi.clearAllMocks();
 +  });
 +
-+  it.each(cases)('$store store sends no Hyperliquid request before a wallet address is loaded', async ({ store }) => {
-+    wallets.store = createWalletsStore('');
-+    const stores = await loadStores();
++  it.each([
++    {
++      name: 'does not warn for a known network error',
++      error: 'Trouble reaching the Branch servers, please try again shortly.',
++      warnings: [],
++    },
++    {
++      name: 'warns only about the error when it is unknown',
++      error: 'Unexpected session failure',
++      warnings: [['[branchListener]: error when handling event', { error: 'Unexpected session failure' }]],
++    },
++    {
++      name: 'warns about the missing payload when there is no error',
++      error: null,
++      warnings: [[MISSING_PAYLOAD_WARNING, { params: {}, uri: null }]],
++    },
++  ])('$name', async ({ error, warnings }) => {
++    const handleOpenLinkingURL = await emit({ error, params: {}, uri: null });
 +
-+    await expect(stores[store].getState().fetch(undefined, { force: true, throwOnError: true })).resolves.toBeNull();
-+    Object.values(infoClient).forEach(fn => expect(fn).not.toHaveBeenCalled());
++    expect(vi.mocked(logger.warn).mock.calls).toEqual(warnings);
++    expect(handleOpenLinkingURL).not.toHaveBeenCalled();
 +  });
 +
-+  it.each(cases)('$store store requests the selected wallet address', async ({ store, requests }) => {
-+    wallets.store = createWalletsStore(ADDRESS);
-+    const stores = await loadStores();
++  it('opens the URI when the session fails with empty params', async () => {
++    const uri = 'https://rnbwapp.com/example?source=test';
 +
-+    await expect(stores[store].getState().fetch(undefined, { force: true, throwOnError: true })).resolves.not.toBeNull();
-+    requests.forEach(request => expect(infoClient[request].mock.calls[0]?.[0]).toMatchObject({ user: ADDRESS }));
++    const handleOpenLinkingURL = await emit({ error: 'Unexpected session failure', params: {}, uri });
++
++    expect(handleOpenLinkingURL.mock.calls).toEqual([[uri]]);
 +  });
 +});
 ```
 
+**File**: `src/utils/branch.ts` (modified, +6/-4)
+```diff
+@@ -37,10 +37,12 @@ export const branchListener = async (handleOpenLinkingURL: (url: string) => void
+       handleOpenLinkingURL(uri);
+     } else if (isEmpty(params)) {
+       // We got absolutely nothing to work with.
+-      logger.warn(`[branchListener]: received no params or URI when handling event`, {
+-        params,
+-        uri,
+-      });
++      if (!error) {
++        logger.warn(`[branchListener]: received no params or URI when handling event`, {
++          params,
++          uri,
++        });
++      }
+     } else if (params['+non_branch_link']) {
+       const nonBranchUrl = params['+non_branch_link'];
+ 
+```
+
+---
+
+### Incident Patch 3: `453b33fc` (2026-12-23)
+**Commit Message**: fix: validate dapp request params before the signing sheet opens (#8016)
+
+Fixes: tracked internally
+
+## What changed (plus any additional context for devs)
+
+Dapp requests are now checked at intake, before the signing sheet opens.
+A request that fails the checks is rejected with an "invalid params"
+error to the dapp.
+
+- **One shared rule set** in `requestPayload.ts`, used by all three
+intake paths, the signing sheet and `buildTransaction`:
+- `isHexAddress`: a `0x` address, all-lowercase, all-uppercase or with a
+valid checksum.
+- Messages (`getSigningMessage`): the params pair the message with the
+signing account. Typed data must have what the signer reads (fields for
+its primary type and an object `message`).
+- Transactions (`readDappTransaction`): `from` (if present) is the
+signing account, `to` is a `0x` address or empty, `data` is even-length
+hex, `input` (if present) equals `data`, and `value` is a non-negative
+integer the signer can serialise.
+- **WalletConnect** (`onSessionRequest.ts`, `rpcParams.ts`): the
+request's account must be one the session approved on that chain. This
+check runs before any wallet lookup. Invalid requests get a -32602
+response and the existing error she
+
+**File**: `src/features/dapp-request/screens/SignTransactionSheet.tsx` (modified, +8/-1)
+```diff
+@@ -58,7 +58,7 @@ import { useTransactionSubmission } from '../hooks/useSubmitTransaction';
+ import { useTransactionSetup } from '../hooks/useTransactionSetup';
+ import { RequestSource, type RequestData } from '../types';
+ import { isMessageMethod, PERSONAL_SIGN, SEND_TRANSACTION } from '../utils/requestMethods';
+-import { getDisplayMessage, getSigningMessage, getTransferRecipient } from '../utils/requestPayload';
++import { getDisplayMessage, getSigningMessage, getTransferRecipient, isValidSigningRequest } from '../utils/requestPayload';
+ 
+ type SignTransactionSheetParams = {
+   transactionDetails: RequestData;
+@@ -475,7 +475,14 @@ function SigningRequest() {
+     source,
+   });
+ 
++  // Intake rejects invalid requests; this keeps the sheet from signing one that got past it.
++  const isValidRequest = useMemo(
++    () => isValidSigningRequest(transactionDetails.payload.method, transactionDetails.payload.params, addressToUse),
++    [addressToUse, transactionDetails.payload]
++  );
++
+   const canPressConfirm =
++    isValidRequest &&
+     !isAuthorizing &&
+     (isMessageRequest || isBalanceEnough === false || (isBalanceEnough === true && !!selectedGasFee.gasFee?.estimatedFee));
+ 
+```
+
+**File**: `src/features/dapp-request/utils/requestNavigationHandlers.test.ts` (added, +414/-0)
+```diff
+@@ -0,0 +1,414 @@
++import {
++  type EthereumAction,
++  type EthereumRequestAction,
++  type HandshakeAction,
++  type RequestAction,
++  type RequestMessage,
++} from '@coinbase/mobile-wallet-protocol-host';
++import { getIcapAddress } from '@ethersproject/address';
++import { getAddress } from 'viem';
++import { beforeEach, describe, expect, test, vi, type Mock } from 'vitest';
++
++import { RequestSource, type RequestData } from '@/features/dapp-request/types';
++import { useBackendNetworksStore } from '@/features/network/stores/backendNetworksStore';
++import { ChainId } from '@/features/network/types/backendNetworks';
++import walletTypes from '@/helpers/walletTypes';
++import Navigation from '@/navigation/Navigation';
++import Routes from '@/navigation/routesNames';
++import { getAccountAddress, getIsReadOnlyWallet, getWalletWithAccount } from '@/state/wallets/walletsStore';
++
++import { handleDappBrowserRequest, handleMobileWalletProtocolRequest } from './requestNavigationHandlers';
++
++vi.mock('@coinbase/mobile-wallet-protocol-host', () => import('@coinbase/mobile-wallet-protocol-host/src/action/action'));
++vi.mock('@/components/toasts/WalletConnectToast', () => ({
++  hideWalletConnectToast: vi.fn(),
++}));
++vi.mock('@/config/debug', () => ({
++  enableActionsOnReadOnlyWallet: false,
++}));
++vi.mock('@/features/network/stores/backendNetworksStore', () => ({
++  useBackendNetworksStore: { getState: vi.fn() },
++}));
++vi.mock('@/features/wallet-connect/handlers/handleSessionRequestResponse', () => ({
++  handleSessionRequestResponse: vi.fn(),
++}));
++vi.mock('@/features/wallet-connect/stores/walletConnectRequestsStore', () => ({
++  removeWalletConnectRequest: vi.fn(),
++}));
++vi.mock('@/features/wallet/utils/watchingAlert', () => ({
++  watchingAlert: vi.fn(),
++}));
++vi.mock('@/handlers/imgix', () => ({
++  maybeSignUri: vi.fn(),
++}));
++vi.mock('@/logger', () => ({
++  RainbowError: class RainbowError extends Error {},
++  logger: {
++    debug: vi.fn(),
++    error: vi.fn(),
++    warn: vi.fn(),
++  },
++}));
++vi.mock('@/navigation/Navigation', () => ({
++  default: { handleAction: vi.fn(), replace: vi.fn() },
++  getActiveRoute: vi.fn(),
++}));
++vi.mock('@/state/wallets/walletsStore', () => ({
++  getAccountAddress: vi.fn(),
++  getIsReadOnlyWallet: vi.fn(),
++  getWalletWithAccount: vi.fn(),
++}));
++
++const defaultAccount = getAddress('0x7a250d5630b4cf539739df2c5dacb4c659f2488d');
++const ownedAccount = getAddress('0xd8da6bf26964af9d7eed9e03e53415d37aa96045');
++const otherAccount = getAddress('0xab5801a7d398351b8be11c439e05c5b3259aec9b');
++const nonHexAccount = getIcapAddress(ownedAccount);
++
++const mockGetAccountAddress = getAccountAddress as Mock;
++const mockGetIsReadOnlyWallet = getIsReadOnlyWallet as Mock;
++const mockGetWalletWithAccount = getWalletWithAccount as Mock;
++const mockHandleAction = Navigation.handleAction as Mock;
++
++const approveAction = vi.fn<(action: RequestAction, result: { value: string }) => Promise<boolean>>();
++const rejectAction = vi.fn<(action: RequestAction, error: { message: string; code: number }) => Promise<boolean>>();
++
++beforeEach(() => {
++  vi.resetAllMocks();
++
++  mockGetAccountAddress.mockReturnValue(defaultAccount);
++  mockGetIsReadOnlyWallet.mockReturnValue(false);
++  // Like the real store: a wallet only for accounts the app holds, compared without case.
++  mockGetWalletWithAccount.mockImplementation((address: unknown) =>
++    [defaultAccount, ownedAccount].some(owned => owned.toLowerCase() === String(address).toLowerCase())
++      ? { type: walletTypes.mnemonic }
++      : undefined
++  );
++  approveAction.mockResolvedValue(true);
++  rejectAction.mockResolvedValue(false);
++});
++
++function ethereumAction(action: EthereumAction, { optional = false, id = 1 } = {}): EthereumRequestAction {
++  return { ...action, id, kind: 'request', optional };
++}
++
++function sendTransactionAction(params: Partial<Extract<EthereumAction, { method: 'eth_sendTransaction' }>['params']> = {}) {
++  return ethereumAction({
++    method: 'eth_sendTransaction',
++    params: {
++      fromAddress: ownedAccount,
++      toAddress: otherAccount,
++      weiValue: '0',
++      data: '0x',
++      nonce: 0,
++      gasPriceInWei: null,
++      maxFeePerGas: null,
++      maxPriorityFeePerGas: null,
++      gasLimit: null,
++      chainId: '1',
++      ...params,
++    },
++  });
++}
++
++// A request on an established session: the handshake happened in an earlier message.
++function handleRequest(...actions: EthereumRequestAction[]) {
++  const request: RequestMessage = {
++    uuid: 'request-uuid',
++    version: '1',
++    sender: 'sender',
++    callbackUrl: 'https://dapp.example/callback',
++    account: { chain: 'eth', networkId: ChainId.mainnet, address: defaultAccount },
++    actions,
++  };
++  return handleMobileWalletProtocolRequest({
++    request,
++    session: null,
++    fetchClientAppMetadata: vi.fn(),
++    isClientAppVerified: vi.fn(),
++    approveHandshake: vi.fn(),
++    rejectHandshake: vi.fn(),
++    approveAction,
++    rejectAction,
++  });
++}
++
+
+```
+
+**File**: `src/features/dapp-request/utils/requestNavigationHandlers.ts` (modified, +97/-28)
+```diff
+@@ -10,7 +10,7 @@ import {
+ } from '@coinbase/mobile-wallet-protocol-host';
+ import { BigNumber } from '@ethersproject/bignumber';
+ import { noop } from 'lodash';
+-import { toHex, type Address } from 'viem';
++import { getAddress, toHex, type Address } from 'viem';
+ 
+ import { hideWalletConnectToast } from '@/components/toasts/WalletConnectToast';
+ import { enableActionsOnReadOnlyWallet } from '@/config/debug';
+@@ -34,6 +34,7 @@ import { getAccountAddress, getIsReadOnlyWallet, getWalletWithAccount } from '@/
+ 
+ import { RequestSource, type RequestData } from '../types';
+ import { isSigningMethod, SEND_TRANSACTION } from './requestMethods';
++import { isValidSigningRequest } from './requestPayload';
+ 
+ // Mobile Wallet Protocol
+ 
+@@ -102,6 +103,9 @@ export const handleMobileWalletProtocolRequest = async ({
+     return Promise.reject(new Error(MobileWalletProtocolUserErrors.READ_ONLY_WALLET));
+   }
+ 
++  // The network actions of this batch sign on: the request's, or the one an approved handshake or switch moved to.
++  let batchChainId: number = request.account?.networkId ?? ChainId.mainnet;
++
+   const handleAction = async (currentIndex: number): Promise<boolean> => {
+     const action = request.actions[currentIndex];
+     logger.debug(`Handling action: ${action.kind}`);
+@@ -142,6 +146,8 @@ export const handleMobileWalletProtocolRequest = async ({
+             chainIdToUse = chainId;
+ 
+             if (approved) {
++              // Later actions of this batch sign on the network the user approved.
++              batchChainId = chainId;
+               logger.debug(`Handshake approved for ${action.appId}`);
+               const success = await approveHandshake(dappMetadata);
+               resolve(success);
+@@ -175,11 +181,10 @@ export const handleMobileWalletProtocolRequest = async ({
+ 
+       if (!supportedMobileWalletProtocolActions.includes(action.method)) {
+         logger.error(new RainbowError(`[handleMobileWalletProtocolRequest]: Unsupported action type ${action.method}`));
+-        await rejectAction(action, {
++        return rejectAction(action, {
+           message: 'Unsupported action type',
+           code: 4001,
+         });
+-        return false;
+       }
+ 
+       if (action.method === 'wallet_switchEthereumChain') {
+@@ -188,13 +193,13 @@ export const handleMobileWalletProtocolRequest = async ({
+           .getSupportedMainnetChainIds()
+           .includes(BigNumber.from(action.params.chainId).toNumber());
+         if (!isSupportedChain) {
+-          await rejectAction(action, {
++          return rejectAction(action, {
+             message: 'Unsupported chain',
+             code: 4001,
+           });
+-          return false;
+         }
+ 
++        batchChainId = BigNumber.from(action.params.chainId).toNumber();
+         await approveAction(action, { value: 'null' });
+         return true;
+       }
+@@ -204,47 +209,78 @@ export const handleMobileWalletProtocolRequest = async ({
+         params: constructEthereumActionPayload(action),
+       };
+ 
+-      const address = ('address' in action.params && action.params.address) || request.account?.address || accountAddress;
++      const requestedAddress =
++        action.method === 'eth_sendTransaction'
++          ? action.params.fromAddress
++          : 'address' in action.params
++            ? action.params.address
++            : undefined;
++      const signingChainId = batchChainId;
++      let address: Address;
++      try {
++        // A transaction declares its chain; the sheet signs on the batch's network, so the two must agree.
++        if (action.method === 'eth_sendTransaction' && !isDeclaredChain(action.params.chainId, signingChainId)) {
++          throw new InvalidSigningRequestError();
++        }
++        address = await assertSigningRequest(
++          payload.method,
++          payload.params,
++          requestedAddress ?? request.account?.address ?? accountAddress
++        );
++      } catch (error) {
++        const isInvalidParams = error instanceof InvalidSigningRequestError;
++        if (!isInvalidParams) logger.warn(`[handleMobileWalletProtocolRequest]: no signing wallet for ${action.method}`);
++        // rejectAction decides whether the rest of the batch continues (optional actions).
++        return rejectAction(
++          action,
++          isInvalidParams
++            ? { message: 'Invalid request params', code: -32602 }
++            : { message: 'No signing wallet for this address', code: 4100 }
++        );
++      }
++
+       const signingRequest: RequestData = {
+         dappName: session?.dappName ?? session?.dappId ?? '',
+         dappUrl: session?.dappURL ?? '',
+         imageUrl: session?.dappImageURL ?? '',
+         address,
+-        chainId: request.account?.networkId ?? ChainId.mainnet,
++        chainId: signingChainId,
+         payload,
+       };
+ 
+-      return new Promise((resolve, reject) => {
+-        const onSuccess = async (result: string) => {
++      return new Promise(resolve => {
++        // A failed response ends the
+```
+
+**File**: `src/features/dapp-request/utils/requestPayload.test.ts` (modified, +168/-3)
+```diff
+@@ -1,8 +1,27 @@
+-import { encodeFunctionData, erc20Abi, zeroAddress } from 'viem';
++import { getIcapAddress } from '@ethersproject/address';
++import { encodeFunctionData, erc20Abi, getAddress, zeroAddress } from 'viem';
+ import { expect, it } from 'vitest';
+ 
+-import { isSigningMethod, PERSONAL_SIGN } from './requestMethods';
+-import { getDisplayMessage, getSigningMessage, getSimulationTransaction, getTransferRecipient } from './requestPayload';
++import { isSigningMethod, PERSONAL_SIGN, SEND_TRANSACTION } from './requestMethods';
++import {
++  getDisplayMessage,
++  getSigningMessage,
++  getSimulationTransaction,
++  getTransferRecipient,
++  isHexAddress,
++  isValidSigningRequest,
++  isValidTransactionRecipient,
++} from './requestPayload';
++
++const account = '0x1111111111111111111111111111111111111111';
++const nonHexAccount = getIcapAddress(account);
++const typedDataObject = {
++  domain: { name: 'Example', chainId: 1 },
++  primaryType: 'Mail',
++  types: { EIP712Domain: [{ name: 'name', type: 'string' }], Mail: [{ name: 'contents', type: 'string' }] },
++  message: { contents: 'hello' },
++};
++const typedData = JSON.stringify(typedDataObject);
+ 
+ it('previews the same personal message the wallet signs, even when it looks like an address', () => {
+   const addressLike = '0xabCDEFabcdefABcdefabCDEfabCdefabCDEFAbcd';
+@@ -43,3 +62,149 @@ it('records the recipient of a direct transfer, not the spender in an approval w
+   expect(getTransferRecipient(encodeFunctionData({ abi: erc20Abi, functionName: 'transfer', args }))).toBe(recipient);
+   expect(getTransferRecipient(encodeFunctionData({ abi: erc20Abi, functionName: 'approve', args }))).toBeUndefined();
+ });
++
++it('only pairs typed data with a 0x hex signing account', () => {
++  for (const method of ['eth_signTypedData', 'eth_signTypedData_v4']) {
++    for (const params of [
++      [nonHexAccount, typedData],
++      [typedData, nonHexAccount],
++    ]) {
++      expect(getSigningMessage(method, params, account)).toBeUndefined();
++      expect(isValidSigningRequest(method, params, account)).toBe(false);
++    }
++    expect(isValidSigningRequest(method, [nonHexAccount, typedData], nonHexAccount)).toBe(false);
++    expect(isValidSigningRequest(method, [account, typedData], account)).toBe(true);
++    const lettered = getAddress('0xabcdefabcdefabcdefabcdefabcdefabcdefabcd');
++    expect(lettered.toLowerCase()).not.toBe(lettered);
++    expect(isValidSigningRequest(method, [lettered.toLowerCase(), typedData], lettered)).toBe(true);
++  }
++});
++
++it('accepts only messages paired with a hex signing account', () => {
++  expect(isValidSigningRequest(PERSONAL_SIGN, ['0x6869', account], account)).toBe(true);
++  expect(isValidSigningRequest(PERSONAL_SIGN, ['0x6869', nonHexAccount], account)).toBe(false);
++  expect(isValidSigningRequest(PERSONAL_SIGN, ['0x6869'], account)).toBe(true);
++  expect(isValidSigningRequest(PERSONAL_SIGN, [], account)).toBe(false);
++  expect(isValidSigningRequest('eth_sign', ['0x6869', account], account)).toBe(false);
++  // Dapps control params: anything but an array is refused, never iterated.
++  expect(isValidSigningRequest(PERSONAL_SIGN, { 0: '0x6869', 1: account }, account)).toBe(false);
++  expect(isValidSigningRequest(PERSONAL_SIGN, 'a', account)).toBe(false);
++  expect(isValidSigningRequest(SEND_TRANSACTION, { 0: { to: zeroAddress } }, account)).toBe(false);
++});
++
++it('accepts 0x addresses only in the forms the signer takes as is', () => {
++  const checksummed = getAddress('0xabcdefabcdefabcdefabcdefabcdefabcdefabcd');
++  const last = checksummed[41];
++  const badChecksum = `${checksummed.slice(0, 41)}${last === last.toLowerCase() ? last.toUpperCase() : last.toLowerCase()}`;
++  expect(isHexAddress(checksummed)).toBe(true);
++  expect(isHexAddress(checksummed.toLowerCase())).toBe(true);
++  expect(isHexAddress(`0x${checksummed.slice(2).toUpperCase()}`)).toBe(true);
++  expect(isHexAddress(badChecksum)).toBe(false);
++  expect(isHexAddress(checksummed.slice(2))).toBe(false);
++  expect(isHexAddress(`0X${checksummed.slice(2)}`)).toBe(false);
++  expect(isHexAddress(nonHexAccount)).toBe(false);
++  expect(isHexAddress(['0x'])).toBe(false);
++});
++
++it('requires a 0x hex transaction recipient', () => {
++  const send = (transaction: unknown) => isValidSigningRequest(SEND_TRANSACTION, [transaction], account);
++
++  expect(send({ from: account, to: zeroAddress, value: '0x1' })).toBe(true);
++  expect(send({ from: account, data: '0x6080' })).toBe(true);
++  expect(send({ from: account, to: nonHexAccount })).toBe(false);
++  expect(send({ from: account, to: 'vitalik.eth' })).toBe(false);
++  expect(send({ from: account, to: '' })).toBe(false);
++  expect(send(undefined)).toBe(false);
++  expect(send([zeroAddress])).toBe(false);
++  expect(isValidSigningRequest('eth_signTransaction', [{ to: nonHexAccount }], account)).toBe(false);
++
++  expect(send({ from: account, to: [zeroAddress] })).toBe(false);
++  expect(isValidTransactionRecipient(null)).toBe(true);
++  expect(isValidTransacti
+```
+
+**File**: `src/features/dapp-request/utils/requestPayload.ts` (modified, +122/-25)
+```diff
+@@ -1,19 +1,36 @@
+ import { toUtf8String } from '@ethersproject/strings';
+-import { decodeFunctionData, erc20Abi, getAbiItem, isAddress, isHex, size, sliceHex, type Address, type Hex } from 'viem';
++import { SignTypedDataVersion, TypedDataUtils } from '@metamask/eth-sig-util';
++import { decodeFunctionData, erc20Abi, getAbiItem, hexToNumber, isAddress, isHex, size, sliceHex, type Address, type Hex } from 'viem';
+ 
+ import type { SimulationTransaction } from '@/features/simulation/types';
+ import { getPersonalSignPayload } from '@/features/wallet/core/personalMessage';
++import { isRecordLike } from '@/types/guards';
++import { sanitizeTypedData } from '@/utils/signingUtils';
+ 
+-import { isSignTypedData, PERSONAL_SIGN } from './requestMethods';
++import { isMessageMethod, isSigningMethod, isSignTypedData, PERSONAL_SIGN } from './requestMethods';
+ 
+ const ERC20_TRANSFER_ABI = [getAbiItem({ abi: erc20Abi, name: 'transfer' })] as const;
+ 
++const HEX_ADDRESS = /^0x[0-9a-fA-F]{40}$/;
++const QUANTITY = /^(0x[0-9a-fA-F]+|\d+)$/;
++
++/**
++ * A 0x address in a form the signer accepts as is: all lowercase, all uppercase or a valid checksum.
++ * Libraries also accept other forms and resolve them, which would sign for an address the sheet never showed.
++ */
++export function isHexAddress(value: unknown): value is Address {
++  if (typeof value !== 'string' || !HEX_ADDRESS.test(value)) return false;
++  const digits = value.slice(2);
++  return digits === digits.toLowerCase() || digits === digits.toUpperCase() || isAddress(value);
++}
++
+ /**
+  * Selects the message paired with the signing account, even when the message itself
+  * looks like an address. Typed data arriving as JSON objects uses the same JSON for display and signing.
+  */
+-export function getSigningMessage(method: string, params: readonly unknown[] | undefined, account: string): string | undefined {
+-  const [first, second] = params ?? [];
++export function getSigningMessage(method: string, params: unknown, account: string): string | undefined {
++  if (!Array.isArray(params)) return undefined;
++  const [first, second] = params;
+   const signer = account.toLowerCase();
+   const accountFirst = typeof first === 'string' && first.toLowerCase() === signer;
+   if (!accountFirst && second !== undefined && (typeof second !== 'string' || second.toLowerCase() !== signer)) return undefined;
+@@ -25,6 +42,62 @@ export function getSigningMessage(method: string, params: readonly unknown[] | u
+   return undefined;
+ }
+ 
++/**
++ * A recipient must be a 0x address: the signer would resolve any other form to an
++ * address the sheet never showed. A missing recipient deploys a contract.
++ */
++export function isValidTransactionRecipient(to: unknown): to is Address | null | undefined {
++  return to == null || isHexAddress(to);
++}
++
++type DappTransaction = { to: Address | null | undefined; data: Hex; value: bigint };
++
++/**
++ * Reads a dapp transaction with the rules shared by intake, the preview and the signer, and throws when
++ * it cannot be shown as it would be signed. An input alias must agree with data: the signer does not use
++ * input as a substitute for calldata.
++ */
++export function readDappTransaction(transaction: unknown, account: string): DappTransaction {
++  if (!isRecordLike(transaction) || Array.isArray(transaction)) throw new Error('Missing transaction');
++
++  const { from, to, input, type } = transaction;
++  const data = transaction.data === '' ? '0x' : (transaction.data ?? '0x');
++  const value = transaction.value ?? 0;
++
++  if (from != null && (!isHexAddress(from) || from.toLowerCase() !== account.toLowerCase())) {
++    throw new Error('Transaction sender does not match the signing account');
++  }
++  if (!isValidTransactionRecipient(to)) throw new Error('Invalid transaction recipient');
++  if (!isCalldata(data)) throw new Error('Invalid transaction calldata');
++  if (input != null && (!isCalldata(input) || input.toLowerCase() !== data.toLowerCase())) {
++    throw new Error('Transaction input does not match data');
++  }
++  if (!isQuantity(value)) throw new Error('Invalid transaction value');
++  if (!isTransactionType(type)) throw new Error('Unsupported transaction type');
++
++  return { to, data, value: BigInt(value) };
++}
++
++/**
++ * Checks a dapp request before the signing sheet opens. The account must be a 0x address, a message
++ * must not name any other account (one without an account is signed by the session account), and a
++ * transaction must follow the rules of readDappTransaction.
++ */
++export function isValidSigningRequest(method: string, params: unknown, account: string): boolean {
++  if (!isSigningMethod(method) || !isHexAddress(account) || !Array.isArray(params)) return false;
++  if (isMessageMethod(method)) {
++    const message = getSigningMessage(method, params, account);
++    return message !== undefined && (!isSignTypedData(method) || isSignableTypedData(message));
++  }
++
++  try {
++    readDappTransaction(params[0], account);
++    return true;
++  } catch {
+
+```
+
+**File**: `src/features/wallet-connect/handlers/onSessionRequest.test.ts` (added, +212/-0)
+```diff
+@@ -0,0 +1,212 @@
++import { getIcapAddress } from '@ethersproject/address';
++import type { SignClientTypes } from '@walletconnect/types';
++import { getAddress } from 'viem';
++import { beforeEach, describe, expect, test, vi, type Mock } from 'vitest';
++
++import { handleWalletConnectRequest } from '@/features/dapp-request/utils/requestNavigationHandlers';
++import WalletTypes from '@/helpers/walletTypes';
++import { getWalletWithAccount } from '@/state/wallets/walletsStore';
++
++import { showErrorSheet } from '../components/showErrorSheet';
++import { getWalletKitClient } from '../services/client';
++import { addNewWalletConnectRequest } from '../stores/walletConnectRequestsStore';
++import { onSessionRequest } from './onSessionRequest';
++
++vi.mock('@/analytics', () => ({
++  analytics: {
++    event: { wcRequestFailed: 'wcRequestFailed', wcShowingSigningRequest: 'wcShowingSigningRequest' },
++    track: vi.fn(),
++  },
++}));
++vi.mock('@/logger', () => ({
++  RainbowError: class RainbowError extends Error {},
++  logger: {
++    DebugContext: { walletconnect: 'walletconnect' },
++    debug: vi.fn(),
++    error: vi.fn(),
++    warn: vi.fn(),
++  },
++}));
++vi.mock('@/features/dapp-request/utils/requestNavigationHandlers', () => ({
++  handleWalletConnectRequest: vi.fn(),
++}));
++vi.mock('@/features/dapp/resources/dapp', () => ({
++  getCachedDappMetadata: vi.fn(),
++}));
++vi.mock('@/handlers/imgix', () => ({
++  maybeSignUri: vi.fn(),
++}));
++vi.mock('@/navigation/Navigation', () => ({
++  default: { handleAction: vi.fn() },
++}));
++vi.mock('@/state/wallets/walletsStore', () => ({
++  getWalletWithAccount: vi.fn(),
++}));
++vi.mock('../components/showErrorSheet', () => ({
++  showErrorSheet: vi.fn(),
++}));
++vi.mock('../services/client', () => ({
++  getWalletKitClient: vi.fn(),
++}));
++vi.mock('../services/pair', () => ({
++  maybeGoBackAndClearHasPendingRedirect: vi.fn(),
++  setHasPendingDeeplinkPendingRedirect: vi.fn(),
++}));
++vi.mock('../stores/walletConnectRequestsStore', () => ({
++  addNewWalletConnectRequest: vi.fn(),
++}));
++
++const INVALID_PARAMS = -32602;
++
++const sessionAccount = getAddress('0x5b38da6a701c568545dcfcb03fcb875f56beddc4');
++const otherOwnedAccount = getAddress('0xab8483f64d9c6d1ecf9b849ae677dd3315835cb2');
++const nonHexAccount = getIcapAddress(sessionAccount);
++const recipient = getAddress('0x4b20993bc481177ec7e8f571cecae8a9e22c02db');
++
++const typedData = {
++  domain: { name: 'Example', chainId: 1 },
++  message: { contents: 'hello' },
++  primaryType: 'Mail',
++  types: { EIP712Domain: [{ name: 'name', type: 'string' }], Mail: [{ name: 'contents', type: 'string' }] },
++};
++
++const session = {
++  topic: 't',
++  namespaces: { eip155: { accounts: [`eip155:1:${sessionAccount.toLowerCase()}`] } },
++  peer: { metadata: { url: 'https://dapp.example', name: 'Example Dapp', icons: ['https://dapp.example/icon.png'] } },
++};
++
++const mockAddNewWalletConnectRequest = addNewWalletConnectRequest as Mock;
++const mockGetActiveSessions = vi.fn();
++const mockGetWalletKitClient = getWalletKitClient as Mock;
++const mockGetWalletWithAccount = getWalletWithAccount as Mock;
++const mockHandleWalletConnectRequest = handleWalletConnectRequest as Mock;
++const mockRespondSessionRequest = vi.fn();
++const mockShowErrorSheet = showErrorSheet as Mock;
++
++beforeEach(() => {
++  vi.resetAllMocks();
++
++  mockGetActiveSessions.mockReturnValue({ t: session });
++  mockRespondSessionRequest.mockResolvedValue(undefined);
++  mockGetWalletKitClient.mockResolvedValue({
++    getActiveSessions: mockGetActiveSessions,
++    respondSessionRequest: mockRespondSessionRequest,
++  });
++  mockAddNewWalletConnectRequest.mockReturnValue(true);
++  mockGetWalletWithAccount.mockReturnValue({ type: WalletTypes.mnemonic });
++});
++
++describe('onSessionRequest', () => {
++  test.each([
++    ['account first', [nonHexAccount, typedData]],
++    ['account second', [typedData, nonHexAccount]],
++  ])('rejects typed data naming a non-hex account (%s)', async (_, params) => {
++    await onSessionRequest(buildEvent('eth_signTypedData_v4', params));
++
++    expectRejectedAsInvalidParams();
++    expect(mockShowErrorSheet).toHaveBeenCalledTimes(1);
++    expect(mockHandleWalletConnectRequest).not.toHaveBeenCalled();
++    expect(mockGetWalletWithAccount).not.toHaveBeenCalled();
++  });
++
++  test('rejects a message signed by an owned account the session did not approve, without looking up its wallet', async () => {
++    mockGetWalletWithAccount.mockImplementation(address => (address === otherOwnedAccount ? { type: WalletTypes.mnemonic } : undefined));
++
++    await onSessionRequest(buildEvent('personal_sign', ['0x68656c6c6f', otherOwnedAccount]));
++
++    expectRejectedAsInvalidParams();
++    expect(mockGetWalletWithAccount).not.toHaveBeenCalled();
++    expect(mockHandleWalletConnectRequest).not.toHaveBeenCalled();
++  });
++
++  test('rejects typed data that is not a JSON object, without opening the signing request', async () => {
++    await onSessionRequest(buildEvent('eth_signTypedData_v4', [sessionAc
+```
+
+**File**: `src/features/wallet-connect/handlers/onSessionRequest.ts` (modified, +53/-61)
+```diff
+@@ -6,24 +6,28 @@ import type { SignClientTypes } from '@walletconnect/types';
+ import { analytics } from '@/analytics';
+ import { isSigningMethod } from '@/features/dapp-request/utils/requestMethods';
+ import { handleWalletConnectRequest } from '@/features/dapp-request/utils/requestNavigationHandlers';
++import { isValidSigningRequest } from '@/features/dapp-request/utils/requestPayload';
+ import { getCachedDappMetadata } from '@/features/dapp/resources/dapp';
+ import { maybeSignUri } from '@/handlers/imgix';
+ import WalletTypes from '@/helpers/walletTypes';
+ import * as i18n from '@/languages';
+ import { logger, RainbowError } from '@/logger';
+ import Navigation from '@/navigation/Navigation';
+ import Routes from '@/navigation/routesNames';
+-import { getWallets, getWalletWithAccount } from '@/state/wallets/walletsStore';
++import { getWalletWithAccount } from '@/state/wallets/walletsStore';
+ 
+ import { showErrorSheet } from '../components/showErrorSheet';
+ import { getWalletKitClient } from '../services/client';
+ import { maybeGoBackAndClearHasPendingRedirect, setHasPendingDeeplinkPendingRedirect } from '../services/pair';
+ import { addNewWalletConnectRequest } from '../stores/walletConnectRequestsStore';
+ import { RPCMethod, type WalletconnectRequestData, type WalletconnectResultType } from '../types';
+-import { isSupportedMethod, isSupportedSigningMethod, parseRPCParams } from '../utils/rpcParams';
++import { getSessionRequestAccount, isSupportedMethod, isSupportedSigningMethod } from '../utils/rpcParams';
+ 
+ const T = i18n.l.walletconnect;
+ 
++// JSON-RPC 2.0 "Invalid params"
++const INVALID_PARAMS = -32602;
++
+ // For WC v2
+ export async function onSessionRequest(event: SignClientTypes.EventArguments['session_request']) {
+   setHasPendingDeeplinkPendingRedirect(true);
+@@ -53,57 +57,63 @@ export async function onSessionRequest(event: SignClientTypes.EventArguments['se
+     return;
+   }
+ 
++  const rejectInvalidRequest = async (reason: string) => {
++    // Dapp input, not an app failure: kept out of error reporting.
++    logger.warn(`[walletConnect]: session_request exited, ${reason}`, { method });
++    analytics.track(analytics.event.wcRequestFailed, { type: 'session_request', reason: `session_request exited, ${reason}` });
++
++    try {
++      await client.respondSessionRequest({
++        topic,
++        response: { id, jsonrpc: '2.0', error: { code: INVALID_PARAMS, message: 'Invalid params' } },
++      });
++    } catch (e) {
++      logger.warn(`[walletConnect]: error rejecting session_request`, { method });
++    }
++
++    showErrorSheet({
++      title: i18n.t(T.errors.generic_title),
++      body: i18n.t(T.errors.request_invalid),
++      sheetHeight: 270,
++      onClose: maybeGoBackAndClearHasPendingRedirect,
++    });
++  };
++
+   if (isSupportedMethod(method) && isSigningMethod(method)) {
+-    const { address, message } = parseRPCParams({
+-      method,
+-      params,
++    const session = Object.values(client.getActiveSessions() || {}).find(s => {
++      return s.topic === topic;
+     });
+-    if (!address) {
+-      logger.error(new RainbowError('[walletConnect]: No Address in the RPC Params'));
+-      return;
+-    }
+ 
+-    const allWallets = getWallets();
++    // mostly a TS guard, pry won't happen
++    if (!session) {
++      logger.error(new RainbowError(`[walletConnect]: session_request topic was not found`));
+ 
+-    logger.debug(
+-      `[walletConnect]: session_request method is supported`,
+-      { method, params, address, message },
+-      logger.DebugContext.walletconnect
+-    );
++      analytics.track(analytics.event.wcRequestFailed, { type: 'session_request', reason: 'session_request topic was not found' });
+ 
+-    if (isSupportedSigningMethod(method)) {
+-      logger.debug(`[walletConnect]: validating session_request signing method`);
++      await client.respondSessionRequest({
++        topic,
++        response: formatJsonRpcError(id, `Session not found`),
++      });
+ 
+-      if (!address || !message) {
+-        logger.error(new RainbowError(`[walletConnect]: session_request exited, signing request had no address and/or messsage`), {
+-          address,
+-          message,
+-        });
++      return;
++    }
+ 
+-        analytics.track(analytics.event.wcRequestFailed, {
+-          type: 'session_request',
+-          reason: 'session_request exited, signing request had no address and/or messsage',
+-        });
++    // Checked before any wallet lookup, so the answer never depends on accounts outside this session.
++    const address = getSessionRequestAccount(method, params, event.params.chainId, session.namespaces.eip155?.accounts ?? []);
++    if (!address) {
++      await rejectInvalidRequest('no account of this session in the RPC params');
++      return;
++    }
+ 
+-        await client.respondSessionRequest({
+-          topic,
+-          response: formatJsonRpcError(id, `Invalid RPC params`),
+-        });
++    if (!isValidSigningRequest(method, params, address)) {
++      await rejectInvalidRequest('param
+```
+
+**File**: `src/features/wallet-connect/utils/rpcParams.test.ts` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++import { getIcapAddress } from '@ethersproject/address';
++import { getAddress } from 'viem';
++import { expect, it } from 'vitest';
++
++import { RPCMethod } from '../types';
++import { getSessionRequestAccount } from './rpcParams';
++
++const account = getAddress('0xabcdefabcdefabcdefabcdefabcdefabcdefabcd');
++const otherAccount = getAddress('0x2222222222222222222222222222222222222222');
++const nonHexAccount = getIcapAddress(account);
++const typedData = JSON.stringify({ primaryType: 'Permit' });
++const chain = 'eip155:1';
++const sessionAccounts = [`${chain}:${account.toLowerCase()}`, `eip155:10:${otherAccount}`];
++
++// Dapps control these params, so the tests send shapes the declared types rule out.
++const find = (method: RPCMethod, params: unknown, chainId = chain) => getSessionRequestAccount(method, params, chainId, sessionAccounts);
++
++it('finds the session account in either parameter order and checksums it', () => {
++  expect(find(RPCMethod.PersonalSign, ['0x6869', account.toLowerCase()])).toBe(account);
++  expect(find(RPCMethod.PersonalSign, [account, '0x6869'])).toBe(account);
++  expect(find(RPCMethod.SignTypedDataV4, [account, typedData])).toBe(account);
++  expect(find(RPCMethod.SignTypedDataV4, [account, { primaryType: 'Permit' }])).toBe(account);
++  expect(find(RPCMethod.SignTypedData, [typedData, account])).toBe(account);
++  expect(find(RPCMethod.SendTransaction, [{ from: account, to: otherAccount }])).toBe(account);
++});
++
++it('only accepts 0x addresses the session approved on the request chain', () => {
++  for (const method of [RPCMethod.SignTypedData, RPCMethod.SignTypedDataV4]) {
++    expect(find(method, [nonHexAccount, typedData])).toBeUndefined();
++    expect(find(method, [typedData, nonHexAccount])).toBeUndefined();
++  }
++  expect(find(RPCMethod.PersonalSign, ['0x6869', nonHexAccount])).toBeUndefined();
++  expect(find(RPCMethod.PersonalSign, ['0x6869', account.slice(2)])).toBeUndefined();
++  expect(find(RPCMethod.SendTransaction, [{ from: nonHexAccount }])).toBeUndefined();
++  // Approved, but only on another chain.
++  expect(find(RPCMethod.PersonalSign, ['0x6869', otherAccount])).toBeUndefined();
++  expect(find(RPCMethod.PersonalSign, ['0x6869', otherAccount], 'eip155:10')).toBe(otherAccount);
++  // A mixed-case address with a wrong checksum is not the account.
++  const badChecksum = `0x${account.slice(2, 41)}${account[41] === 'd' ? 'D' : 'd'}`;
++  expect(find(RPCMethod.PersonalSign, ['0x6869', badChecksum])).toBeUndefined();
++});
++
++it('returns undefined for malformed params instead of throwing', () => {
++  expect(find(RPCMethod.SendTransaction, [])).toBeUndefined();
++  expect(find(RPCMethod.SendTransaction, [account])).toBeUndefined();
++  expect(find(RPCMethod.PersonalSign, { 0: '0x6869', 1: account })).toBeUndefined();
++  expect(find(RPCMethod.PersonalSign, undefined)).toBeUndefined();
++});
+```
+
 #### Recent Merged Pull Requests:
-- **PR #8006** (2026-12-19): fix(assets): normalize token IDs and tolerate incomplete metadata (@jinchung)
-- **PR #8003** (2026-12-17): fix(assets): normalize token identities and preserve fallback colors (@jinchung)
-- **PR #8002** (2026-12-16): fix(perps): let wallets with a perps balance open positions without onchain funds (APP-4022) (@i1skn)
-- **PR #8001** (2026-12-18): APP-4155: Authorize Coinflow Apple Pay purchases on iOS (@i1skn)
-- **PR #7999** (2026-12-15): feat(token-sheet): show the underlying company's description on tokenized stocks (@i1skn)
-- **PR #7998** (2026-12-15): fix(send): show the icon on the last token in the send asset list (@i1skn)
+- **PR #8024** (2026-12-23): fix: update eth-sig-util and check typed data field formats (@i1skn)
+- **PR #8023** (2026-12-23): chore(ci): narrow Cubic auto-approval blocks to critical paths (@i1skn)
+- **PR #8022** (2026-12-23): test: match the MWP SDK in dapp request tests and cover Permit2 typed data (@i1skn)
+- **PR #8020** (2026-12-23): fix(deeplinks): avoid a second warning for failed Branch sessions (APP-4286) (@i1skn)
+- **PR #8019** (2026-12-22): Bump iOS and Android to v2.0.52 (@jinchung)
+- **PR #8016** (2026-12-23): fix: validate dapp request params before the signing sheet opens (@martinbechtle)
 
 ---
 
@@ -974,44 +1998,51 @@ Now:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. perps): don't fetch Hyperliquid account data without a wallet address
+## X. assets): normalize token IDs
 
 **RULE**:
-When implementing operations in `src/features/perps/services/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/__swaps__/screens/Swap/providers/SyncSwapStateAndSharedValues.native.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cac28b27`: perps): don't fetch Hyperliquid account data without a wallet address. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `15d81a07`: assets): normalize token IDs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/features/perps/services/index.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__swaps__/screens/Swap/providers/SyncSwapStateAndSharedValues.native.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { isAddress } from 'viem';
-import { RainbowError } from '@/logger';
-const NO_ACCOUNT = Object.freeze({ accountClient: null, address: null, exchangeClient: null });
+import React, { act } from 'react';
 
-    // accountAddress is '' until a wallet is loaded and an account is selected
-    if (!isAddress(address, { strict: false })) return NO_ACCOUNT;
+import { createBaseStore } from '@storesjs/stores';
+import { type ReactNativeType } from 'react-native/types_generated/Libraries/Renderer/shims/ReactNativeTypes.d';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
-  const { accountClient } = useHyperliquidClients.getState();
-  if (!accountClient) throw new RainbowError('[HyperliquidClients] No account address');
-  return accountClient;
-  const { exchangeClient } = useHyperliquidClients.getState();
-  if (!exchangeClient) throw new RainbowError('[HyperliquidClients] No account address');
-  return exchangeClient;
+import { useBackendNetworksStore } from '@/features/network/stores/backendNetworksStore';
+import { ChainId } from '@/features/network/types/backendNetworks';
+
+import { SyncSwapStateAndSharedValues, useSyncedSwapQuoteStore } from './SyncSwapStateAndSharedValues';
+
+const mocks = vi.hoisted(() => ({
+  fetch: vi.fn(),
+  getLegacyUserAsset: vi.fn(() => null),
+  hasEnoughFundsForGas: { value: undefined as boolean | undefined },
+}));
+const assets = createBaseStore(() => ({ getLegacyUserAsset: mocks.getLegacyUserAsset, getStatus: () => false }));
+vi.mock('@/state/assets/userAssets', () => ({ useUserAssetsStore: (selector: Parameters<typeof assets>[0]) => assets(selector) }));
+vi.mock('@/state/swaps/swapsStore', () => ({ useSwapsStore: { getState: () => ({ preferredNetwork: ChainId.base }) } }));
+vi.mock('../navigateToSwaps', () => ({ getSwapsNavigationParams: () => ({ inputAsset: undefined }) }));
+vi.mock('./swap-provider', () 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  return useHyperliquidClients.getState().accountClient;
-  return useHyperliquidClients.getState().exchangeClient;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cac28b27` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `15d81a07` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
