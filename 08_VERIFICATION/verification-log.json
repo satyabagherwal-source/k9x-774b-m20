@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-616Y",
-    "timestamp": "2026-12-23T11:37:30.250Z",
-    "repository": "appwrite/appwrite",
-    "learningId": "learn-github-appwrite-appwrite",
-    "contentHash": "5b00d3d94abfea722b7e8ac0e110c030292912e6ab58de9ef8c7e1a8ffa29d02",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-XB2N",
     "timestamp": "2026-12-23T11:58:42.767Z",
     "repository": "weaviate/weaviate",
@@ -7490,6 +7475,21 @@
     "repository": "beautifulrem/tdl-next",
     "learningId": "learn-github-beautifulrem-tdl-next",
     "contentHash": "edb9bda9139acb9f9f9341d7e46ad74a3a5efbfa6cafd24f66dd19a619a5f392",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-2NWV",
+    "timestamp": "2026-12-25T13:02:12.367Z",
+    "repository": "patrickdevivo/askgit",
+    "learningId": "learn-github-patrickdevivo-askgit",
+    "contentHash": "7e886e37f9545cca502c8d4afd236ae7f629cbae2af4674f3700c25cc515d643",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

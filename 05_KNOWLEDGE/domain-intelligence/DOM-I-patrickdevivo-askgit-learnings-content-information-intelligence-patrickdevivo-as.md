@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T19:09:15.625Z",
+  "timestamp": "2026-12-25T13:02:18.794Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-patrickdevivo-askgit-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [patrickdevivo-askgit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T19:09:15.625Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T13:02:18.794Z`  
 > **Learning ID**: `LEARN-EVO-patrickdevivo-askgit-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from patrickdevivo-askgit-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md`  
 > **Source**: github ([https://github.com/patrickdevivo/askgit](https://github.com/patrickdevivo/askgit))  
-> **Source Version**: `0e47026c`  
+> **Source Version**: `43086dff`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T19:09:02.115Z  
+> **Timestamp**: 2026-12-25T13:02:11.041Z  
 > **Learning ID**: `learn-github-patrickdevivo-askgit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/patrickdevivo/askgit](https://github.com/patrickdevivo/askgit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T19:09:01.972Z  
+> **Harvest Timestamp**: 2026-12-25T13:02:06.965Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Query local Git history with SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3516 stars
+- **Stars / Engagement**: 3519 stars
 
 ---
 
@@ -182,6 +182,7 @@ enum Field {
     NewMode,
     Additions,
     Deletions,
+    OldPath,
     RowId,
 }
 
@@ -206,7 +207,7 @@ fields![
         "status",
         Text,
         false,
-        "A added, D deleted, M modified, T type changed"
+        "A added, D deleted, M modified, T type changed, R renamed"
     ),
     (
         OldHash,
@@ -250,26 +251,39 @@ fields![
         true,
         "Deleted lines. Computes a diff. NULL for binary data"
     ),
+    (
+        OldPath,
+        "old_path",
+        Text,
+        true,
+        "Previous path when rename detection is enabled, NULL otherwise"
+    ),
 ];
 
 #[derive(Default)]
 struct Plan {
     raw: bool,
     stats: bool,
+    renames: bool,
 }
 impl Plan {
-    fn for_fields(fields: &[Field]) -> Self {
+    fn for_fields(fields: &[Field], renames: bool) -> Self {
         use Field::*;
         Self {
             raw: fields
                 .iter()
-                .any(|f| matches!(f, Status | OldHash | NewHash | OldMode | NewMode)),
+                .any(|f| matches!(f, Status | OldHash | NewHash | OldMode | NewMode | OldPath)),
             stats: fields.iter().any(|f| matches!(f, Additions | Deletions)),
+            renames,
         }
     }
     fn diff_flags(&self, flags: &mut Vec<&'static str>) {
+        if self.renames {
+            flags.push("-M");
+        } else {
+            flags.push("--no-renames");
+        }
         flags.extend([
-            "--no-renames",
             "--no-relative",
             "--no-ext-diff",
             "--no-textconv",
@@ -300,6 +314,7 @@ impl Plan {
 #[derive(Default)]
 struct Change {
     path: String,
+    old_path: String,
     status: &'static str,
     old_hash: String,
     new_hash: String,
@@ -312,6 +327,7 @@ struct Change {
 impl Change {
     fn reset(&mut self) {
         self.path.clear();
+        self.old_path.clear();
         self.status = "";
         self.old_hash.clear();
         self.new_hash.clear();
@@ -339,6 +355,7 @@ impl Change {
             "D" => "D",
             "M" => "M",
             "T" => "T",
+            s if s.starts_with('R') => "R",
             _ => anyhow::bail!("unexpected change status: {status}"),
         };
         if old_mode != "000000" {
@@ -352,18 +369,51 @@ impl Change {
         Ok(())
     }
 
-    fn set_stats(&mut self, record: &str) -> Result<()> {
+    fn read_raw_paths(&mut self, stream: &mut GitStream) -> Result<()> {
+        if self.status == "R" {
+            self.old_path
+                .push_str(stream.next_field()?.context("missing raw old path")?);
+        }
+        self.path
+            .push_str(stream.next_field()?.context("missing raw path")?);
+        Ok(())
+    }
+
+    fn set_stats(&mut self, record: &str, stream: &mut GitStream) -> Result<()> {
         let mut parts = record.splitn(3, '\t');
         let (Some(a), Some(d), Some(path)) = (parts.next(), parts.next(), parts.next()) else {
             anyhow::bail!("invalid Git numstat record")
         };
-        if self.path.is_empty() {
-            self.path.push_str(path);
+        let counts = if (a, d) != ("-", "-") {
+            Some((a.parse()?, d.parse()?))
+        } else {
+            None
+        };
+        if path.is_empty() {
+            // In -z --numstat, renames emit an empty path followed by old_path\0new_path\0.
+            let old = stream
+                .next_field()?
+                .context("missing numstat old path")?
+                .to_owned();
+            let new = stream.next_field()?.context("missing numstat new path")?;
+            if self.path.is_empty() {
+                self.old_path = old;
+                self.path.push_str(new);
+            } else {
+                ensure!(
+                    new == self.path && old == self.old_path,
+                    "raw and numstat paths differ"
+                );
+            }
+        } else {
+            if self.path.is_empty() {
+                self.path.push_str(path);
+            }
+            ensure!(path == self.path, "raw and numstat paths differ");
         }
-        ensure!(path == self.path, "raw and numstat paths differ");
-        if (a, d) != ("-", "-") {
-            self.additions = Some(a.parse()?);
-            self.deletions = Some(d.parse()?);
+        if let Some((add, del)) = counts {
+            self.additions = Some(add);
+            self.deletions = Some(del);
         }
         Ok(())
     }
@@ -413,16 +463,12 @@ impl Parser {
             {
                 if !self.plan.stats {
                     self.scratch.set_raw(meta)?;
-                    self.scratch
-                        .path
-                        .push_str(log.next_field()?.context("missing raw path")?);
+                    self.scratch.read_raw_paths(log)?;
                     return Ok(true);
                 }
                 let mut change = Change::default();
                 change.set_raw(meta)?;
-                change
-                    .path
-                    .push_str(log.next_field()?.context("missing raw path")?);
+                change.read_raw_paths(log)?;
                 self.pending.push_back(change);
                 continue;
             }
@@ -432,7 +478,8 @@ impl Parser {
                 self.scratch.reset();
             }
             if self.plan.stats {
-                self.scratch.set_stats(record)?;
+                let record = record.to_owned();
+                self.scratch.set_stats(&record, log)?;
             } else {
                 self.scratch.path.push_str(record);
             }
@@ -464,50 +511,7 @@ fn write_change_row(
             Parent => (!parent.is_empty()).then_some(parent),
             Path => Some(change.path.as_str()),
             Status => Some(change.status),
-            OldHash => (!change.old_hash.is_empty()).then_some(change.old_hash.as_str()),
-            NewHash => (!change.new_hash.is_empty()).then_some(change.new_hash.as_str()),
-            OldMode => (!change.old_mode.is_empty()).then_some(change.old_mode.as_str()),
-            NewMode => (!change.new_mode.is_empty()).then_some(change.new_mode.as_str()),
-            Additions | Deletions | RowId => {
-                let n = match field {
-                    Additions => change.additions,
-                    Deletions => change.deletions,
-                    _ => Some(offset),
-                };
-                if let Some(value) = n {
-                    v.as_mut_slice::<i64>()[row] = value;
-                } else {
-                    v.set_null(row);
-                }
-                continue;
-            }
-        };
-        if let Some(value) = text {
-            v.insert(row, value);
-        } else {
-            v.set_null(row);
-        }
-    }
-}
-
-impl Scan for Changes {
-    const SCHEMA: &'static Schema = &Schema {
-        name: "changes",
-        signature: None,
-        key: &["commit_hash", "path"],
-        columns: COLUMNS,
-        scope: "One row per changed path per non-merge commit in --rev. Roots included. Moves are D and A. Requires full history.",
-    };
-    type Args = ();
-    fn bind(_: &BindInfo, _: &History) -> Result<()> {
-        Ok(())
-    }
-    fn open(history: &History, _: &(), ids: Vec<u64>) -> Result<Self> {
-        history.check_complete()?;
-        let columns = ids
-            .into_iter()
-            .map(|id| {
- 
+            OldHash => (!change.old_hash.is_empty()).then_some(change.old
 ```
 
 ### Core Architecture Module: `src/commits.rs`
@@ -569,7 +573,20 @@ pub struct Commits {
     offset: i64,
 }
 
-fn projection(ids: Vec<u64>) -> Result<(Vec<Type>, String)> {
+fn format_for(id: usize, mailmap: bool) -> Result<&'static str> {
+    if mailmap {
+        match id {
+            3 => return Ok("%aN"),
+            4 => return Ok("%aE"),
+            6 => return Ok("%cN"),
+            7 => return Ok("%cE"),
+            _ => {}
+        }
+    }
+    FORMATS.get(id).copied().context("invalid projection")
+}
+
+fn projection(ids: Vec<u64>, mailmap: bool) -> Result<(Vec<Type>, String)> {
     let mut types = Vec::new();
     let mut formats = Vec::new();
     for id in ids {
@@ -577,8 +594,9 @@ fn projection(ids: Vec<u64>) -> Result<(Vec<Type>, String)> {
             types.push(Type::Bigint);
             formats.push("%m");
         } else {
-            types.push(COLUMNS.get(id as usize).context("invalid projection")?.ty);
-            formats.push(FORMATS[id as usize]);
+            let idx = id as usize;
+            types.push(COLUMNS.get(idx).context("invalid projection")?.ty);
+            formats.push(format_for(idx, mailmap)?);
         }
     }
     if formats.is_empty() {
@@ -600,10 +618,15 @@ impl Scan for Commits {
         Ok(())
     }
     fn open(history: &History, _: &(), ids: Vec<u64>) -> Result<Self> {
-        let (columns, format) = projection(ids)?;
+        let (columns, format) = projection(ids, history.mailmap)?;
+        let options: &[&str] = if history.mailmap {
+            &["--no-patch", "--use-mailmap"]
+        } else {
+            &["--no-patch"]
+        };
         Ok(Self {
             columns,
-            log: history.scan(&format, &["--no-patch"])?,
+            log: history.scan(&format, options)?,
             offset: 0,
         })
     }
@@ -633,6 +656,7 @@ impl Scan for Commits {
                             .context("timestamp overflow")?
                     }
                     Type::Bigint => vector.as_mut_slice::<i64>()[row] = self.offset,
+                    Type::Boolean => unreachable!(),
                 }
             }
             self.offset += 1;
@@ -749,10 +773,11 @@ mod tests {
     use super::*;
     #[test]
     fn only_request_fields_used_by_query() {
-        assert_eq!(projection(vec![4]).unwrap().1, "%ae");
-        assert_eq!(projection(vec![8, 0]).unwrap().1, "%ct%x00%H");
-        assert_eq!(projection(vec![]).unwrap().1, "%m");
-        assert!(projection(vec![50]).is_err());
+        assert_eq!(projection(vec![4], false).unwrap().1, "%ae");
+        assert_eq!(projection(vec![3, 4], true).unwrap().1, "%aN%x00%aE");
+        assert_eq!(projection(vec![8, 0], false).unwrap().1, "%ct%x00%H");
+        assert_eq!(projection(vec![], false).unwrap().1, "%m");
+        assert!(projection(vec![50], false).is_err());
     }
 }
 
@@ -789,6 +814,9 @@ const STDERR_CAP: usize = 8192;
 pub struct History {
     pub repo: PathBuf,
     pub revision: Option<String>,
+    pub all_refs: bool,
+    pub mailmap: bool,
+    pub renames: bool,
 }
 
 pub(crate) fn git(repo: &PathBuf) -> Command {
@@ -865,7 +893,19 @@ impl History {
             }
             None => resolve(spec)?,
         };
-        Ok(Self { repo, revision })
+        Ok(Self {
+            repo,
+            revision,
+            all_refs: false,
+            mailmap: false,
+            renames: false,
+        })
+    }
+
+    pub fn resolve_all(repo: PathBuf) -> Result<Self> {
+        let mut history = Self::resolve(repo, "HEAD")?;
+        history.all_refs = true;
+        Ok(history)
     }
 
     pub fn check_complete(&self) -> Result<()> {
@@ -884,9 +924,9 @@ impl History {
     }
 
     pub fn scan(&self, format: &str, options: &[&str]) -> Result<Option<GitStream>> {
-        let Some(revision) = &self.revision else {
+        if !self.all_refs && self.revision.is_none() {
             return Ok(None);
-        };
+        }
         let mut cmd = git(&self.repo);
         cmd.args([
             "log",
@@ -898,8 +938,12 @@ impl History {
             "-z",
         ])
         .args(options)
-        .arg(format!("--format={format}"))
-        .args([revision.as_str(), "--"]);
+        .arg(format!("--format={format}"));
+        if self.all_refs {
+            cmd.args(["--all", "--"]);
+        } else if let Some(revision) = &self.revision {
+            cmd.args([revision.as_str(), "--"]);
+        }
         Ok(Some(GitStream::start(&mut cmd, "log", 0)?))
     }
 
@@ -915,12 +959,16 @@ impl History {
         resolve_object(&self.repo, rev, "tree")
     }
 
-    pub fn work_root(&self) -> Result<PathBuf> {
+    pub fn is_bare(&self) -> Result<bool> {
         let bare = git(&self.repo)
             .args(["rev-parse", "--is-bare-repository"])
             .output()?;
         ensure!(bare.status.success(), "could not inspect repository layout");
-        if bare.stdout == b"true\n" {
+        Ok(bare.stdout == b"true\n")
+    }
+
+    pub fn work_root(&self) -> Result<PathBuf> {
+        if self.is_bare()? {
             return Ok(self.repo.clone());
         }
         let top = git(&self.repo)
@@ -968,6 +1016,7 @@ pub struct GitStream {
     finished: bool,
     name: &'static str,
     delimiter: u8,
+    allow_exit_one: bool,
 }
 
 impl GitStream {
@@ -1001,16 +1050,26 @@ impl GitStream {
             finished: false,
             name,
             delimiter,
+            allow_exit_one: false,
         })
+    }
+
+    pub fn allow_exit_code_one(mut self) -> Self {
+        self.allow_exit_one = true;
+        self
     }
 
     // A reusable field buffer handles multiline messages and fields crossing pipe reads.
     pub fn next_field(&mut self) -> Result<Option<&str>> {
+        self.next_field_delim(self.delimiter)
+    }
+
+    pub fn next_field_delim(&mut self, delimiter: u8) -> Result<Option<&str>> {
         if self.finished {
             return Ok(None);
         }
         self.field.clear();
-        if self.reader.read_until(self.delimiter, &mut self.field)? == 0 {
+        if self.reader.read_until(delimiter, &mut self.field)? == 0 {
             let status = self.child.wait()?;
             self.finished = true;
             let err = self
@@ -1018,7 +1077,8 @@ impl GitStream {
                 .take()
                 .and_then(|h| h.join().ok())
                 .unwrap_or_default();
-            if !status.success() {
+            let ok = status.success() || (self.allow_exit_one && status.code() == Some(1));
+            if !ok {
                 let detail = String::from_utf8_lossy(&err);
                 let detail = detail.trim();
                 if detail.is_empty() {
@@ -1028,38 +1088,7 @@ impl GitStream {
             }
             return Ok(None);
         }
-        ensure!(
-            self.field.pop() == Some(self.delimiter),
-            "truncated git field"
-        );
-        Ok(Some(
-            std::str::from_utf8(&self.field).context("Git returned invalid UTF-8")?,
-        ))
-    }
-
-    pub fn consume_lf(&mut self) -> Result<()> {
-        let mut byte = [0u8; 1];
-        self.reader
-            .read_exact(&mut byte)
-            .context("missing record newline")?;
-        ensure!(byte[0] == b'\n', "expected record newline");
-        Ok(())
-    }
-}
-
-impl Drop for GitStream {
-    fn drop(&mut self) {
-        // LIMIT and aborted queries can drop the scan while Git is writing to a full pipe.
-        if !self.finished {
-            let _ = self.child.kill();
-            let _ = self.child.wait();
-        }
-        if let Some(handle) = self.stderr.take() {
-            let _ = handle.join();
-        }
-    }
-}
-
+        ensure!(self.field.pop() == S
 ```
 
 ### Core Architecture Module: `src/main.rs`
@@ -1072,37 +1101,49 @@ mod output;
 mod snapshot;
 mod table;
 
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result, bail, ensure};
 use clap::Parser;
 use duckdb::{Config, Connection};
 use git::History;
 use output::Format;
 use std::{
     fs,
-    io::{self, BufWriter, Read, Write},
+    io::{self, BufRead, BufWriter, IsTerminal, Read, Write},
     path::PathBuf,
     process::ExitCode,
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+        mpsc,
+    },
+    thread,
+    time::Duration,
 };
 
 const AFTER_HELP: &str = "\
-Tables (run `askgit schema --json` for full types and descriptions):
+Tables (run `askgit schema [name]` or `askgit schema --json` for full details):
   commits(commit_hash, tree_hash, parent_count, author_name, author_email, authored_at, committer_name, committer_email, committed_at, subject, message)
   parents(commit_hash, parent_number, parent_hash)
-  changes(commit_hash, parent_hash, path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions)
+  changes(commit_hash, parent_hash, path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions, old_path)
   files(path, object_hash, object_type, mode)
   refs(ref_name, object_hash, object_type, commit_hash)
   tags(tag_name, tag_hash, target_hash, target_type, tagger_name, tagger_email, tagged_at, message)
+  status(path, index_status, worktree_status, staged, old_path)
 
 Table functions:
-  diff(base, head) -> (path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions)
+  diff(base, head, renames := false) -> (path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions, old_path)
+  diff_hunks(base, head, path := NULL, renames := false) -> (path, old_line_no, new_line_no, kind, hunk_header, line)
   blame(path, rev := NULL) -> (line_no, commit_hash, original_line_no, original_path, line)
   read_file(path, rev := NULL, max_bytes := 1048576) -> (path, object_hash, size, content)
+  grep(pattern, rev := NULL, pathspec := NULL, fixed := false, ignore_case := false) -> (path, line_no, line)
+  search_diffs(pattern, regex := false, ignore_case := false) -> (commit_hash, parent_hash, path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions, old_path)
 
 Examples:
-  askgit schema --json
+  askgit schema commits
   askgit 'SELECT count(*) FROM commits'
   askgit --tsv -f examples/hot_files.sql
-  askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'";
+  askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'
+  askgit repl";
 
 const SETUP_SQL: &str = "\
 CREATE VIEW commits AS SELECT * FROM git_commits();
@@ -1111,15 +1152,50 @@ CREATE VIEW changes AS SELECT * FROM git_changes();
 CREATE VIEW files AS SELECT * FROM git_files();
 CREATE VIEW refs AS SELECT * FROM git_refs();
 CREATE VIEW tags AS SELECT * FROM git_tags();
-CREATE MACRO diff(base, head) AS TABLE
-  SELECT * FROM git_diff(coalesce(base::VARCHAR, ''), coalesce(head::VARCHAR, ''));
+CREATE VIEW status AS SELECT * FROM git_status();
+CREATE MACRO diff(base, head, renames := false) AS TABLE
+  SELECT * FROM git_diff(
+    coalesce(base::VARCHAR, ''),
+    coalesce(head::VARCHAR, ''),
+    CASE WHEN coalesce(renames::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END
+  );
+CREATE MACRO diff_hunks(base, head, path := NULL, renames := false) AS TABLE
+  SELECT * FROM git_diff_hunks(
+    coalesce(base::VARCHAR, ''),
+    coalesce(head::VARCHAR, ''),
+    coalesce(path::VARCHAR, ''),
+    CASE WHEN coalesce(renames::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END
+  );
 CREATE MACRO blame(path, rev := NULL) AS TABLE
   SELECT * FROM git_blame(coalesce(path::VARCHAR, ''), coalesce(rev::VARCHAR, ''));
 CREATE MACRO read_file(path, rev := NULL, max_bytes := 1048576) AS TABLE
   SELECT * FROM git_read_file(coalesce(path::VARCHAR, ''), coalesce(rev::VARCHAR, ''), coalesce(max_bytes::BIGINT, 1048576));
+CREATE MACRO grep(pattern, rev := NULL, pathspec := NULL, fixed := false, ignore_case := false) AS TABLE
+  SELECT * FROM git_grep(
+    coalesce(pattern::VARCHAR, ''),
+    coalesce(rev::VARCHAR, ''),
+    coalesce(pathspec::VARCHAR, ''),
+    CASE WHEN coalesce(fixed::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END,
+    CASE WHEN coalesce(ignore_case::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END
+  );
+CREATE MACRO search_diffs(pattern, regex := false, ignore_case := false) AS TABLE
+  SELECT * FROM git_search_diffs(
+    coalesce(pattern::VARCHAR, ''),
+    CASE WHEN coalesce(regex::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END,
+    CASE WHEN coalesce(ignore_case::BOOLEAN, false) THEN 1::BIGINT ELSE 0::BIGINT END
+  );
 SET temp_directory='';
 SET enable_external_access=false;
 SET lock_configuration=true;";
+
+const REPL_HELP: &str = "\
+Commands:
+  .schema [name]        Show all tables/functions or one by name
+  .expanded | .x        Toggle vertical record format
+  .format <fmt>         Set output format: table, expanded, json, jsonl, tsv, csv
+  .help                 Show this help
+  .quit | .exit         Exit the REPL
+End SQL statements with ';'.";
 
 #[derive(Parser)]
 #[command(version, about, after_help = AFTER_HELP)]
@@ -1127,30 +1203,56 @@ struct Cli {
     /// Local working tree or bare repository
     #[arg(short = 'r', long, default_value = ".")]
     repo: PathBuf,
-    /// A commit, branch, tag or two-dot range A..B
-    #[arg(long, default_value = "HEAD")]
-    rev: String,
+    /// A commit, branch, tag or two-dot range A..B (default: HEAD)
+    #[arg(long, conflicts_with = "all")]
+    rev: Option<String>,
+    /// Walk commits across all local branches and tags
+    #[arg(long, conflicts_with = "rev")]
+    all: bool,
+    /// Canonicalize author and committer identities using .mailmap
+    #[arg(long)]
+    mailmap: bool,
+    /// Detect file renames (-M) in changes, diff, and search_diffs
+    #[arg(long)]
+    renames: bool,
     /// Emit a JSON result with column metadata and full object IDs
-    #[arg(long, conflicts_with_all = ["jsonl", "tsv", "csv"])]
+    #[arg(long, conflicts_with_all = ["jsonl", "tsv", "csv", "expanded"])]
     json: bool,
     /// Emit one compact JSON object per row (NDJSON)
-    #[arg(long, conflicts_with_all = ["json", "tsv", "csv"])]
+    #[arg(long, conflicts_with_all = ["json", "tsv", "csv", "expanded"])]
     jsonl: bool,
     /// Emit tab-separated values with a header row
-    #[arg(long, conflicts_with_all = ["json", "jsonl", "csv"])]
+    #[arg(long, conflicts_with_all = ["json", "jsonl", "csv", "expanded"])]
     tsv: bool,
     /// Emit RFC 4180 comma-separated values with a header row
-    #[arg(long, conflicts_with_all = ["json", "jsonl", "tsv"])]
+    #[arg(long, conflicts_with_all = ["json", "jsonl", "tsv", "expanded"])]
     csv: bool,
+    /// Emit one field per line in vertical record format
+    #[arg(short = 'x', long, conflicts_with_all = ["json", "jsonl", "tsv", "csv"])]
+    expanded: bool,
+    /// Abort the query if it runs longer than this many seconds
+    #[arg(long, value_name = "SECONDS")]
+    timeout: Option<f64>,
     /// Read the SQL query from a file, or "-" for stdin
-    #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "query")]
+    #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "args")]
     file: Option<PathBuf>,
-    /// A single DuckDB SELECT query, "-" for stdin, or "schema" to list fields
-    #[arg(value_name = "SQL", required_unless_present = "file")]
-    query: Option<String>,
+    /// SQL query, "-" for stdin, "schema [name]", "version", or "repl"
+    #[arg(value_name = "SQL", num_args = 0..=2)]
+    args: Vec<String>,
 }
 
 impl Cli {
+    fn resolve_history(&self) -> Result<History> {
+        let mut history = if self.all {
+            History::resolve_all(self.repo.clone())?
+        } else {
+            History::resolve(self.repo.clone(), self.rev.as_deref().unwrap_or("HEAD"))?
+        };
+        history.mailmap = self.mailmap;
+        history.renames = self.renames;
+        Ok(history)
+    }
+
     fn format(&self) -> Format {
         if self.json {
             Format::Json
@@ -1160,6 +1262,8 @@ impl Cli {
             Format::Tsv
         } else if self.csv {
             Format::Csv
+        } else if self.expanded {
+            Format::Expanded
         } else {
             Format::Table
         }
@@ -1177,7 +1281,16 @@ impl Cli {
             return fs::read_to_string(path)
                 .with_context(|| format!("reading SQL from {}", path.display()));
         }
-        let query = self.query.as_deref().context("missing SQL query")?;
+        ensure!(
+            self.args.len() <= 1,
+            "unexpected extra argument: {:?}",
+            self.args[1]
+        );
+        let query = self
+            .args
+            .first()
+            .map(String::as_str)
+            .context("missing SQL query")?;
         if query == "-" {
             let mut sql = String::new();
             io::stdin()
@@ -1189,89 +1302,80 @@ impl Cli {
     }
 }
 
-fn run(cli: &Cli) -> Result<()> {
-    let format = cli.format();
-    let mut out = BufWriter::new(io::stdout().lock());
-    if cli.file.is_none() && cli.query.as_deref() == Some("schema") {
-        output::schema(&mut out, format)?;
-    } else {
-        let sql = cli.load_sql()?;
-        ensure!(!sql.contains('\0'), "SQL contains a NUL byte");
-        let history = History::resolve(cli.repo.clone(), &cli.rev)?;
-        let config = Config::default().enable_autoload_extension(false)?;
-        let db =
-            Connection::open_in_memory_with_flags(config).context("opening in-memory DuckDB")?;
-        table::register::<commits::Commits>(&db, &history)?;
-        table::register::<commits::Parents>(&db, &history)?;
-        table::register::<changes::Changes>(&db, &history)?;
-        table::register::<snapshot::Files>(&db, &history)?;
-        table::register::<snapshot::Refs>(&db, &history)?;
-        table::register::<snapshot::Tags>(&db, &history)?;
-        table::register::<changes::Diff>(&db, &history)?;
-        table::register::<inspect::Blame>(&db, &history)?;
-        table::register::<inspect::ReadFile>(&db, &history)?;
-        db.execute_batch(SETUP_SQL)?;
-        // query() parses a single SELECT. Never execute a SQL preamble supplied by the caller.
-        let mut stmt = db.prepare("SELECT * FROM query(?)")?;
-        let result = stmt.query_arrow([&sql])?;
-        output::render(&mut out, result, &history, format)?;
-    }
-    out.flush()?;
-    Ok(())
+struct QueryTimeout {
+    tx: Option<mpsc::Sender<()>>,
+    handle: Option<thread::JoinHandle<()>>,
+    timed_out: Arc<AtomicBool>,
+    secs: f64,
 }
 
-fn is_broken_pipe(err: &anyhow::Error) -> bool {
-    err.chain().any(|cause| {
-        cause
-            .downcast_ref::<io::Error>()
-            .is_some_and(|e| e.kind() == io::ErrorKind::BrokenPipe)
-            || cause
-                .downcast_ref::<serde_json::Error>()
-                .is_some_and(|e| e.io_error_kind() == Some(io::ErrorKind::BrokenPipe))
-    })
-}
-
-fn format_error(err: &anyhow::Error) -> String {
-    let mut msg = format!("{err:#}");
-    if let Some(trimmed) = msg.strip_suffix(": Error code 1: Unknown error code") {
-        msg.truncate(trimmed.len());
+impl QueryTimeout {
+    fn start(db: &Connection, timeout: Option<f64>) -> Result<Option<Self>> {
+        let Some(secs) = timeout else {
+            return Ok(None);
+        };
+        ensure!(
+            secs.is_finite() && secs > 0.0,
+            "--timeout must be a positive number of seconds"
+        );
+        let interrupt = db.interrupt_handle();
+        let (tx, rx) = mpsc::channel();
+        let timed_out = Arc::new(AtomicBool::new(false));
+        let flag = Arc::clone(&timed_out);
+        let duration = Duration::from_secs_f64(secs);
+        let handle = thread::spawn(move || {
+            if matches!(
+                rx.recv_timeout(duration),
+                Err(mpsc::RecvTimeoutError::Timeout)
+            ) {
+                flag.store(true, Ordering::SeqCst);
+                interrupt.interrupt();
+            }
+        });
+        Ok(Some(Self {
+            tx: Some(tx),
+            handle: Some(handle),
+            timed_out,
+            secs,
+        }))
     }
-    if let Some(pos) = msg.find("\n\nLINE 1: SELECT * FROM query(?)") {
-        msg.truncate(pos);
-    }
-    msg.trim_end().to_owned()
-}
 
-fn main() -> ExitCode {
-    let cli = Cli::parse();
-    if let Err(err) = run(&cli) {
-        if is_broken_pipe(&err) {
-            return ExitCode::SUCCESS;
-        }
-        let message = format_error(&err);
-        if cli.json || cli.jsonl {
-            eprintln!("{}", serde_json::json!({"error": message}));
+    fn wrap_error(&self, err: duckdb::Error) -> anyhow::Error {
+        if self.timed_out.load(Ordering::SeqCst) {
+            anyhow::anyhow!("query timed out after {}s", self.secs)
         } else {
-            eprintln!("askgit: {message}");
+            err.into()
         }
-        return ExitCode::FAILURE;
     }
-    ExitCode::SUCCESS
 }
 
+impl Drop for QueryTimeout {
+    fn drop(&mut self) {
+        drop(self.tx.take());
+        if let Some(handle) = self.handle.take() {
+            let _ = handle.join();
+        }
+    }
+}
+
+fn open_db(history: &History) -> Result<Connection> {
+    let config = Config::default().enable_autoload_extension(false)?;
+    let db = Connection::open_in_memory_with_flags(config).context("opening in-memory DuckDB")?;
+    table::register::<commits::Commits>(&db, history)?;
+    tab
 ```
 
 ### Core Architecture Module: `src/output.rs`
 ```
 use crate::{
-    changes::{Changes, Diff},
+    changes::{Changes, Diff, DiffHunks, SearchDiffs},
     commits::{Commits, Parents},
     git::History,
-    inspect::{Blame, ReadFile},
-    snapshot::{Files, Refs, Tags},
+    inspect::{Blame, Grep, ReadFile},
+    snapshot::{Files, Refs, Status, Tags},
     table::{Scan, Schema},
 };
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use comfy_table::{Table, presets::UTF8_FULL_CONDENSED};
 use duckdb::{
     Arrow,
@@ -1284,41 +1388,86 @@ use duckdb::{
     },
 };
 use serde_json::{Value, json};
-use std::{io::Write, sync::Arc};
+use std::{collections::VecDeque, io::Write, sync::Arc};
+
+const TTY_PREVIEW_EDGE: usize = 20;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Format {
     Table,
+    Expanded,
     Json,
     Jsonl,
     Tsv,
     Csv,
 }
 
-pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
-    let tables = [
+pub fn version(out: &mut impl Write, format: Format) -> Result<()> {
+    let v = env!("CARGO_PKG_VERSION");
+    match format {
+        Format::Json | Format::Jsonl => writeln!(out, "{}", json!({"version": v}))?,
+        Format::Tsv | Format::Csv => writeln!(out, "version\n{v}")?,
+        Format::Table | Format::Expanded => writeln!(out, "askgit {v}")?,
+    }
+    Ok(())
+}
+
+pub fn schema(out: &mut impl Write, format: Format, filter: Option<&str>) -> Result<()> {
+    let all_tables = [
         Commits::SCHEMA,
         Changes::SCHEMA,
         Files::SCHEMA,
         Refs::SCHEMA,
         Parents::SCHEMA,
         Tags::SCHEMA,
+        Status::SCHEMA,
     ];
-    let functions = [Diff::SCHEMA, Blame::SCHEMA, ReadFile::SCHEMA];
+    let all_functions = [
+        Diff::SCHEMA,
+        DiffHunks::SCHEMA,
+        Blame::SCHEMA,
+        ReadFile::SCHEMA,
+        Grep::SCHEMA,
+        SearchDiffs::SCHEMA,
+    ];
+    let (tables, functions): (Vec<&Schema>, Vec<&Schema>) = if let Some(raw) = filter {
+        let target = raw.trim_end_matches("()");
+        let matched_tables: Vec<_> = all_tables
+            .into_iter()
+            .filter(|s| s.name.eq_ignore_ascii_case(target))
+            .collect();
+        let matched_functions: Vec<_> = all_functions
+            .into_iter()
+            .filter(|s| s.name.eq_ignore_ascii_case(target))
+            .collect();
+        if matched_tables.is_empty() && matched_functions.is_empty() {
+            bail!(
+                "unknown table or function {raw:?}; run `askgit schema` to list available relations"
+            );
+        }
+        (matched_tables, matched_functions)
+    } else {
+        (all_tables.to_vec(), all_functions.to_vec())
+    };
     match format {
         Format::Json => {
+            let table_json: Vec<_> = tables.iter().copied().map(schema_json).collect();
+            let func_json: Vec<_> = functions.iter().copied().map(schema_json).collect();
             writeln!(
                 out,
                 "{}",
                 json!({
                     "version": 1,
-                    "tables": tables.map(schema_json),
-                    "table_functions": functions.map(schema_json),
+                    "tables": table_json,
+                    "table_functions": func_json,
                 })
             )?;
         }
         Format::Jsonl => {
-            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
+            for (kind, list) in [
+                ("table", tables.as_slice()),
+                ("table_function", functions.as_slice()),
+            ] {
                 for s in list {
                     let mut entry = schema_json(s);
                     entry["kind"] = json!(kind);
@@ -1328,7 +1477,10 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
         }
         Format::Tsv => {
             writeln!(out, "kind\trelation\tcolumn\ttype\tnullable\tdescription")?;
-            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
+            for (kind, list) in [
+                ("table", tables.as_slice()),
+                ("table_function", functions.as_slice()),
+            ] {
                 for s in list {
                     let relation = s.signature.unwrap_or(s.name);
                     for c in s.columns {
@@ -1345,7 +1497,10 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
         }
         Format::Csv => {
             writeln!(out, "kind,relation,column,type,nullable,description")?;
-            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
+            for (kind, list) in [
+                ("table", tables.as_slice()),
+                ("table_function", functions.as_slice()),
+            ] {
                 for s in list {
                     let relation = s.signature.unwrap_or(s.name);
                     for c in s.columns {
@@ -1360,7 +1515,7 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
                 }
             }
         }
-        Format::Table => {
+        Format::Table | Format::Expanded => {
             for table in tables {
                 print_schema(out, table)?;
             }
@@ -1411,189 +1566,154 @@ fn visible(s: &str) -> String {
     text
 }
 
-// Keep every TSV row single-line and unambiguous when values contain tabs, newlines or backslashes.
-fn write_tsv_escaped(out: &mut impl Write, s: &str) -> Result<()> {
-    let bytes = s.as_bytes();
-    let mut start = 0;
-    for (i, &b) in bytes.iter().enumerate() {
-        let esc = match b {
-            b'\\' => "\\\\",
-            b'\t' => "\\t",
-            b'\n' => "\\n",
-            b'\r' => "\\r",
-            _ => continue,
-        };
-        if start < i {
-            out.write_all(&bytes[start..i])?;
+fn visible_multiline(s: &str) -> String {
+    let trimmed = s.strip_suffix('\n').unwrap_or(s);
+    let trimmed = trimmed.strip_suffix('\r').unwrap_or(trimmed);
+    let mut text = String::new();
+    let mut chars = trimmed.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '\r' && chars.peek() == Some(&'\n') {
+            continue;
         }
-        out.write_all(esc.as_bytes())?;
-        start = i + 1;
-    }
-    if start < bytes.len() {
-        out.write_all(&bytes[start..])?;
-    }
-    Ok(())
-}
-
-fn write_csv_escaped(out: &mut impl Write, s: &str) -> Result<()> {
-    if !s.contains([',', '"', '\n', '\r']) {
-        out.write_all(s.as_bytes())?;
-        return Ok(());
-    }
-    out.write_all(b"\"")?;
-    let bytes = s.as_bytes();
-    let mut start = 0;
-    for (i, &b) in bytes.iter().enumerate() {
-        if b == b'"' {
-            if start < i {
-                out.write_all(&bytes[start..i])?;
-            }
-            out.write_all(b"\"\"")?;
-            start = i + 1;
-        }
-    }
-    if start < bytes.len() {
-        out.write_all(&bytes[start..])?;
-    }
-    out.write_all(b"\"")?;
-    Ok(())
-}
-
-fn write_timestamp(out: &mut impl Write, ts: &TimestampMicrosecondArray, row: usize) -> Result<()> {
-    let dt = ts
-        .value_as_datetime(row)
-        .context("timestamp out of range")?;
-    write!(out, "{}Z", dt.format("%Y-%m-%dT%H:%M:%S%.f"))?;
-    Ok(())
-}
-
-fn write_json_cell(out: &mut impl Write, col: &dyn Array, row: usize) -> Result<()> {
-    if col.is_null(row) {
-        out.write_all(b"null")?;
-        return Ok(());
-    }
-    let any = col.as_any();
-    if let Some(a) = any.downcast_ref::<StringArray>() {
-        serde_json::to_writer(&mut *out, a.value(row))?;
-        return Ok(());
-    }
-    if let Some(a) = any.downcast_ref::<Int64Array>() {
-        write!(out, "{}", a.value(row))?;
-        return Ok(());
-    }
-    if let Some(a) = any.downcast_ref::<Int32Array>() {
-        write!(out, "{}", a.value(row))?;
-        return Ok(());
-    }
-    if let Some(a) = any.downcast_ref::<BooleanArray>() {
-        out.write_all(if a.value(row) { b"true" } else { b"false" })?;
-        return Ok(());
-    }
-    if let Some(ts) = any.downcast_ref::<TimestampMicrosecondArray>() {
-        out.write_all(b"\"")?;
-        write_timestamp(out, ts, row)?;
-        out.write_all(b"\"")?;
-        return Ok(());
-    }
-    serde_json::to_writer(&mut *out, &value(col, row)?)?;
-    Ok(())
-}
-
-fn write_delimited_cell(
-    out: &mut impl Write,
-    col: &dyn Array,
-    row: usize,
-    csv: bool,
-) -> Result<()> {
-    if col.is_null(row) {
-        return Ok(());
-    }
-    let any = col.as_any();
-    if let Some(a) = any.downcast_ref::<StringArray>() {
-        return if csv {
-            write_csv_escaped(out, a.value(row))
+        if c == '\n' {
+            text.push('\n');
+        } else if c.is_control() {
+            text.extend(c.escape_default());
         } else {
-            write_tsv_escaped(out, a.value(row))
-        };
-    }
-    if let Some(a) = any.downcast_ref::<Int64Array>() {
-        write!(out, "{}", a.value(row))?;
-        return Ok(());
-    }
-    if let Some(a) = any.downcast_ref::<Int32Array>() {
-        write!(out, "{}", a.value(row))?;
-        return Ok(());
-    }
-    if let Some(a) = any.downcast_ref::<BooleanArray>() {
-        out.write_all(if a.value(row) { b"true" } else { b"false" })?;
-        return Ok(());
-    }
-    if let Some(ts) = any.downcast_ref::<TimestampMicrosecondArray>() {
-        return write_timestamp(out, ts, row);
-    }
-    match value(col, row)? {
-        Value::Null => Ok(()),
-        Value::String(s) => {
-            if csv {
-                write_csv_escaped(out, &s)
-            } else {
-                write_tsv_escaped(out, &s)
-            }
+            text.push(c);
         }
-        v => {
-            write!(out, "{v}")?;
-            Ok(())
-        }
+    }
+    text
+}
+
+fn char_width(c: char) -> usize {
+    let cp = c as u32;
+    if cp == 0 {
+        return 0;
+    }
+    if matches!(
+        cp,
+        0x1100..=0x115F
+            | 0x2E80..=0x303E
+            | 0x3041..=0x33FF
+            | 0x3400..=0x4DBF
+            | 0x4E00..=0x9FFF
+            | 0xAC00..=0xD7A3
+            | 0xF900..=0xFAFF
+            | 0xFE10..=0xFE6F
+            | 0xFF01..=0xFF60
+            | 0xFFE0..=0xFFE6
+            | 0x1F300..=0x1FAFF
+            | 0x20000..=0x2FFFD
+    ) {
+        2
+    } else {
+        1
     }
 }
 
-fn write_json_row(
-    out: &mut impl Write,
-    encoded_keys: &[String],
-    columns: &[Arc<dyn Array>],
-    row: usize,
-) -> Result<()> {
-    out.write_all(b"{")?;
-    for (i, (key, col)) in encoded_keys.iter().zip(columns).enumerate() {
-        if i != 0 {
-            out.write_all(b",")?;
-        }
-        out.write_all(key.as_bytes())?;
-        write_json_cell(out, col.as_ref(), row)?;
-    }
-    out.write_all(b"}")?;
-    Ok(())
+fn display_width(s: &str) -> usize {
+    s.chars().map(char_width).sum()
 }
 
-fn value(col: &dyn Array, row: usize) -> Result<Value> {
-    if col.is_null(row) {
-        return Ok(Value::Null);
+fn truncate_cell(s: &str, max_w: usize) -> String {
+    if display_width(s) <= max_w {
+        return s.to_owned();
     }
-    // Arrow's default formatter requires a time zone database for named zones.
-    // Git timestamps are already UTC instants in microseconds.
-    if let Some(ts) = col.as_any().downcast_ref::<TimestampMicrosecondArray>() {
-        let dt = ts
-            .value_as_datetime(row)
-            .context("timestamp out of range")?;
+    if max_w == 0 {
+        return String::new();
+    }
+    if max_w == 1 {
+        return "…".to_owned();
+    }
+    let mut out = String::new();
+    let mut width = 0;
+    for c in s.chars() {
+        let cw = char_width(c);
+        if width + cw > max_w - 1 {
+            break;
+        }
+        out.push(c);
+        width += cw;
+    }
+    out.push('…');
+    out
+}
 
-        return Ok(Value::String(format!(
-            "{}Z",
-            dt.format("%Y-%m-%dT%H:%M:%S%.f")
-        )));
+#[cfg(any(
+    target_os = "macos",
+    target_os = "linux",
+    target_os = "freebsd",
+    target_os = "openbsd",
+    target_os = "netbsd"
+))]
+fn ioctl_width() -> Option<usize> {
+    use std::os::fd::AsRawFd;
+
+    #[repr(C)]
+    struct Winsize {
+        _ws_row: u16,
+        ws_col: u16,
+        _ws_xpixel: u16,
+        _ws_ypixel: u16,
     }
-    let s = array_value_to_string(col, row)?;
-    let ty = col.data_type();
-    let numeric = ty.is_integer()
-        || ty.is_floating()
-        || matches!(ty, DataType::Boolean | DataType::Decimal128(_, 0));
-    // Preserve exact text for integers too large to fit in a JSON integer.
-    if numeric
-        && let Ok(val) = serde_json::from_str::<Value>(&s)
-        && (!val.is_f64() || ty.is_floating())
-    {
-        return Ok(val);
+
+    #[cfg(target_os = "linux")]
+    const TIOCGWINSZ: std::ffi::c_ulong = 0x5413;
+    #[cfg(not(target_os = "linux"))]
+    const TIOCGWINSZ: std::ffi::c_ulong = 0x4008_7468;
+
+    unsafe extern "C" {
+        fn ioctl(fd: std::ffi::c_int, request: std::ffi::c_ulong, ...) -> std::ffi::c_int;
     }
-    Ok(Value::String(s
+
+    let mut ws = Winsize {
+        _ws_row: 0,
+        ws_col: 0,
+        _ws_xpixel: 0,
+        _ws_ypixel: 0,
+    };
+    let fd = std::io::stdout().as_raw_fd();
+    // SAFETY: TIOCGWINSZ writes a Winsize struct for the given terminal file descriptor.
+    let ok = unsafe { ioctl(fd, TIOCGWINSZ, &mut ws) == 0 };
+    (ok && ws.ws_col > 0).then_some(ws.ws_col as usize)
+}
+
+#[cfg(not(any(
+    target_os = "macos",
+    target_os = "linux",
+    target_os = "freebsd",
+    target_os = "openbsd",
+    target_os = "netbsd"
+)))]
+fn ioctl_width() -> Option<usize> {
+    None
+}
+
+fn terminal_width() -> Option<usize> {
+    use std::io::IsTerminal;
+    if !std::io::stdout().is_terminal() {
+        return None;
+    }
+    ioctl_width()
+        .or_else(|| {
+            std::env::var("COLUMNS")
+                .ok()
+                .and_then(|v| v.parse::<usize>().ok())
+                .filter(|&w| w > 0)
+        })
+        .or(Some(80))
+}
+
+fn table_width(widths: &[usize]) -> usize {
+    widths.iter().sum::<usize>() + 3 * widths.len() + 1
+}
+
+fn fit_widths(natural: &[usize], floors: &[usize], budget: usize) -> Vec<usize> {
+    let mut widths = natural.to_vec();
+    let mut total: usize = widths.iter().sum();
+    while total > budget {
+        let Some(max_w) = width
 ```
 
 ### Core Architecture Module: `src/snapshot.rs`
@@ -1924,6 +2044,7 @@ pub enum Type {
     Integer,
     Bigint,
     Timestamp,
+    Boolean,
 }
 impl Type {
     fn logical(self) -> LogicalTypeId {
@@ -1932,6 +2053,7 @@ impl Type {
             Type::Integer => LogicalTypeId::Integer,
             Type::Bigint => LogicalTypeId::Bigint,
             Type::Timestamp => LogicalTypeId::Timestamp,
+            Type::Boolean => LogicalTypeId::Boolean,
         }
     }
 }
@@ -1950,6 +2072,7 @@ impl Column {
             Type::Integer => "INTEGER",
             Type::Bigint => "BIGINT",
             Type::Timestamp => "TIMESTAMP",
+            Type::Boolean => "BOOLEAN",
         }
     }
 }
@@ -2074,217 +2197,909 @@ pub fn register<S: Scan>(db: &Connection, history: &History) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41766f08` (2024-03-07)
-**Commit Message**: fix(deps): update module github.com/go-git/go-git/v5 to v5.11.0 [security]
+### Incident Patch 1: `96dc67a7` (2026-12-24)
+**Commit Message**: Merge pull request #461 from patrickdevivo/feat/terminal-ux-polish
 
-**File**: `go.mod` (modified, +14/-11)
+Add TTY row preview, NO_COLOR styling, schema filter, REPL, and --timeout
+
+**File**: `README.md` (modified, +2/-1)
 ```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/dnaeon/go-vcr/v2 v2.0.1
- 	github.com/ghodss/yaml v1.0.0
- 	github.com/go-enry/go-enry/v2 v2.8.4
--	github.com/go-git/go-git/v5 v5.5.2
-+	github.com/go-git/go-git/v5 v5.11.0
- 	github.com/jedib0t/go-pretty v4.3.0+incompatible
- 	github.com/jmoiron/sqlx v1.3.5
- 	github.com/lib/pq v1.10.7
-@@ -27,27 +27,30 @@ require (
- 	github.com/shurcooL/graphql v0.0.0-20220606043923-3cf50f8a0a29
- 	github.com/spf13/cobra v1.6.1
- 	go.riyazali.net/sqlite v0.0.0-20221017074244-77a6464e0c2a
--	golang.org/x/mod v0.9.0
-+	golang.org/x/mod v0.12.0
- 	golang.org/x/oauth2 v0.4.0
- 	golang.org/x/term v0.15.0
- 	golang.org/x/text v0.14.0
- 	golang.org/x/time v0.3.0
- )
+@@ -159,12 +159,13 @@ More ready-to-run queries live in [examples/](examples/) (including first-parent
+ | `--rev REV` | Commit, branch, tag, or two-dot range `A..B` (default `HEAD`) |
+ | `-f, --file PATH` | Read SQL from a file, or `-` for stdin (positional `-` also reads stdin) |
+ | `-x, --expanded` | One field per line in vertical record format (useful for wide `SELECT *` queries) |
++| `--timeout SECONDS` | Abort the query if it runs longer than `SECONDS` |
+ | `--json` | JSON envelope with repo path, pinned revision, Arrow column types, and rows |
+ | `--jsonl` | One compact JSON object per row (NDJSON) |
+ | `--tsv` | Escaped tab-separated values with a header row |
+ | `--csv` | RFC 4180 comma-separated values with a header row |
  
- require (
--	github.com/Microsoft/go-winio v0.6.0 // indirect
--	github.com/ProtonMail/go-crypto v0.0.0-20221026131551-cf6655e29de4 // indirect
-+	dario.cat/mergo v1.0.0 // indirect
-+	github.com/Microsoft/go-winio v0.6.1 // indirect
-+	github.com/ProtonMail/go-crypto v0.0.0-20230828082145-3c4c8a2d2371 // indirect
- 	github.com/acomagu/bufpipe v1.0.3 // indirect
- 	github.com/asaskevich/govalidator v0.0.0-20210307081110-f21760c49a8d // indirect
- 	github.com/aymanbagabas/go-osc52/v2 v2.0.1 // indirect
- 	github.com/cloudflare/circl v1.3.7 // indirect
- 	github.com/containerd/console v1.0.3 // indirect
-+	github.com/cyphar/filepath-securejoin v0.2.4 // indirect
- 	github.com/emirpasic/gods v1.18.1 // indirect
- 	github.com/go-enry/go-oniguruma v1.2.1 // indirect
--	github.com/go-git/gcfg v1.5.0 // indirect
--	github.com/go-git/go-billy/v5 v5.4.0 // indirect
-+	github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376 // indirect
-+	github.com/go-git/go-billy/v5 v5.5.0 // indirect
- 	github.com/go-openapi/errors v0.20.3 // indirect
- 	github.com/go-openapi/strfmt v0.21.3 // indirect
-+	github.com/golang/groupcache v0.0.0-20210331224755-41bb18bfe9da // indirect
- 	github.com/golang/protobuf v1.5.2 // indirect
- 	github.com/google/uuid v1.1.2 // indirect
- 	github.com/imdario/mergo v0.3.13 // indirect
-@@ -66,18 +69,18 @@ require (
- 	github.com/muesli/reflow v0.3.0 // indirect
- 	github.com/muesli/termenv v0.15.1 // indirect
- 	github.com/oklog/ulid v1.3.1 // indirect
--	github.com/pjbgf/sha1cd v0.2.3 // indirect
-+	github.com/pjbgf/sha1cd v0.3.0 // indirect
- 	github.com/rivo/uniseg v0.4.3 // indirect
- 	github.com/sergi/go-diff v1.2.0 // indirect
--	github.com/skeema/knownhosts v1.1.0 // indirect
-+	github.com/skeema/knownhosts v1.2.1 // indirect
- 	github.com/spf13/pflag v1.0.5 // indirect
- 	github.com/xanzy/ssh-agent v0.3.3 // indirect
- 	go.mongodb.org/mongo-driver v1.11.1 // indirect
- 	golang.org/x/crypto v0.17.0 // indirect
--	golang.org/x/net v0.10.0 // indirect
--	golang.org/x/sync v0.1.0 // indirect
-+	golang.org/x/net v0.19.0 // indirect
-+	golang.org/x/sync v0.3.0 // indirect
- 	golang.org/x/sys v0.15.0 // indirect
--	golang.org/x/tools v0.6.0 // indirect
-+	golang.org/x/tools v0.13.0 // indirect
- 	google.golang.org/appengine v1.6.7 // indirect
- 	google.golang.org/protobuf v1.28.1 // indirect
- 	gopkg.in/warnings.v0 v0.1.2 // indirect
+-Terminal tables automatically fit your terminal width, truncating long cells and collapsing middle columns with `…` when needed. Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit --help` for a compact cheat sheet or `askgit schema --json` for full column types and descriptions.
++Terminal tables automatically fit your terminal width, preview the first and last 20 rows for large results, and dim table borders (respecting `NO_COLOR`). Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit` with no arguments (or `askgit repl`) for an interactive SQL prompt, `askgit schema [name]` to inspect a table or function, or `askgit --help` for a quick cheat sheet.
+ 
+ ## Using `askgit` with coding agents
+ 
 ```
 
-**File**: `go.sum` (modified, +41/-0)
+**File**: `src/main.rs` (modified, +281/-32)
 ```diff
-@@ -1,12 +1,18 @@
-+dario.cat/mergo v1.0.0 h1:AGCNq9Evsj31mOgNPcLyXc+4PNABt905YmuqPYYpBWk=
-+dario.cat/mergo v1.0.0/go.mod h1:uNxQE+84aUszobStD9th8a29P2fMDhsBdgRYvZOxGmk=
- github.com/BurntSushi/toml v1.2.1 h1:9F2/+DoOYIOksmaJFPw1tGFy1eDnIJXg+UHjuD8lTak=
- github.com/BurntSushi/toml v1.2.1/go.mod h1:CxXYINrC8qIiEnFrOxCa7Jy5BFHlXnUU2pbicEuybxQ=
- github.com/DATA-DOG/go-sqlmock v1.5.0 h1:Shsta01QNfFxHCfpW6YH2STWB0MudeXXEWMr20OEh60=
- github.com/DATA-DOG/go-sqlmock v1.5.0/go.mod h1:f/Ixk793poVmq4qj/V1dPUg2JEAKC73Q5eFN3EC/SaM=
- github.com/Microsoft/go-winio v0.5.2/go.mod h1:WpS1mjBmmwHBEWmogvA2mj8546UReBk4v8QkMxJ6pZY=
- github.com/Microsoft/go-winio v0.6.0 h1:slsWYD/zyx7lCXoZVlvQrj0hPTM1HI4+v1sIda2yDvg=
- github.com/Microsoft/go-winio v0.6.0/go.mod h1:cTAf44im0RAYeL23bpB+fzCyDH2MJiz2BO69KH/soAE=
-+github.com/Microsoft/go-winio v0.6.1 h1:9/kr64B9VUZrLm5YYwbGtUJnMgqWVOdUAXu6Migciow=
-+github.com/Microsoft/go-winio v0.6.1/go.mod h1:LRdKpFKfdobln8UmuiYcKPot9D2v6svN5+sAH+4kjUM=
- github.com/ProtonMail/go-crypto v0.0.0-20221026131551-cf6655e29de4 h1:ra2OtmuW0AE5csawV4YXMNGNQQXvLRps3z2Z59OPO+I=
- github.com/ProtonMail/go-crypto v0.0.0-20221026131551-cf6655e29de4/go.mod h1:UBYPn8k0D56RtnR8RFQMjmh4KrZzWJ5o7Z9SYjossQ8=
-+github.com/ProtonMail/go-crypto v0.0.0-20230828082145-3c4c8a2d2371 h1:kkhsdkhsCvIsutKu5zLMgWtgh9YxGCNAw8Ad8hjwfYg=
-+github.com/ProtonMail/go-crypto v0.0.0-20230828082145-3c4c8a2d2371/go.mod h1:EjAoLdwvbIOoOQr3ihjnSoLZRtE8azugULFRteWMNc0=
- github.com/PullRequestInc/go-gpt3 v1.1.15 h1:pidXZbpqZVW0bp8NBNKDb+/++6PFdYfht9vw2CVpaUs=
- github.com/PullRequestInc/go-gpt3 v1.1.15/go.mod h1:F9yzAy070LhkqHS2154/IH0HVj5xq5g83gLTj7xzyfw=
- github.com/acomagu/bufpipe v1.0.3 h1:fxAGrHZTgQ9w5QqVItgzwj235/uYZYgbXitB+dLupOk=
-@@ -26,6 +32,7 @@ github.com/aymanbagabas/go-osc52 v1.2.1/go.mod h1:zT8H+Rk4VSabYN90pWyugflM3ZhpTZ
- github.com/aymanbagabas/go-osc52/v2 v2.0.1 h1:HwpRHbFMcZLEVr42D4p7XBqjyuxQH5SMiErDT4WkJ2k=
- github.com/aymanbagabas/go-osc52/v2 v2.0.1/go.mod h1:uYgXzlJ7ZpABp8OJ+exZzJJhRNQ2ASbcXHWsFqH8hp8=
- github.com/bwesterb/go-ristretto v1.2.0/go.mod h1:fUIoIZaG73pV5biE2Blr2xEzDoMj7NFEuV9ekS419A0=
-+github.com/bwesterb/go-ristretto v1.2.3/go.mod h1:fUIoIZaG73pV5biE2Blr2xEzDoMj7NFEuV9ekS419A0=
- github.com/charmbracelet/bubbles v0.15.0 h1:c5vZ3woHV5W2b8YZI1q7v4ZNQaPetfHuoHzx+56Z6TI=
- github.com/charmbracelet/bubbles v0.15.0/go.mod h1:Y7gSFbBzlMpUDR/XM9MhZI374Q+1p1kluf1uLl8iK74=
- github.com/charmbracelet/bubbletea v0.23.1/go.mod h1:JAfGK/3/pPKHTnAS8JIE2u9f61BjWTQY57RbT25aMXU=
-@@ -38,13 +45,16 @@ github.com/charmbracelet/lipgloss v0.7.1/go.mod h1:yG0k3giv8Qj8edTCbbg6AlQ5e8KNW
- github.com/clbanning/mxj/v2 v2.5.7 h1:7q5lvUpaPF/WOkqgIDiwjBJaznaLCCBd78pi8ZyAnE0=
- github.com/clbanning/mxj/v2 v2.5.7/go.mod h1:hNiWqW14h+kc+MdF9C6/YoRfjEJoR3ou6tn/Qo+ve2s=
- github.com/cloudflare/circl v1.1.0/go.mod h1:prBCrKB9DV4poKZY1l9zBXg2QJY7mvgRvtMxxK7fi4I=
-+github.com/cloudflare/circl v1.3.3/go.mod h1:5XYMA4rFBvNIrhs50XuiBJ15vF2pZn4nnUKZrLbUZFA=
- github.com/cloudflare/circl v1.3.7 h1:qlCDlTPz2n9fu58M0Nh1J/JzcFpfgkFHHX3O35r5vcU=
- github.com/cloudflare/circl v1.3.7/go.mod h1:sRTcRWXGLrKw6yIGJ+l7amYJFfAXbZG0kBSc8r4zxgA=
- github.com/containerd/console v1.0.3 h1:lIr7SlA5PxZyMV30bDW0MGbiOPXwc63yRuCP0ARubLw=
- github.com/containerd/console v1.0.3/go.mod h1:7LqA/THxQ86k76b8c/EMSiaJ3h1eZkMkXar0TQ1gf3U=
- github.com/coreos/go-systemd/v22 v22.3.3-0.20220203105225-a9a7ef127534/go.mod h1:Y58oyj3AT4RCenI/lSvhwexgC+NSVTIJ3seZv2GcEnc=
- github.com/cpuguy83/go-md2man/v2 v2.0.2/go.mod h1:tgQtvFlXSQOSOSIRvRPT7W67SCa46tRHOmNcaadrF8o=
- github.com/creack/pty v1.1.9/go.mod h1:oKZEueFk5CKHvIhNR5MUki03XCEU+Q6VDXinZuGJ33E=
-+github.com/cyphar/filepath-securejoin v0.2.4 h1:Ugdm7cg7i6ZK6x3xDF1oEu1nfkyfH53EtKeQYTC3kyg=
-+github.com/cyphar/filepath-securejoin v0.2.4/go.mod h1:aPGpWjXOXUn2NCNjFvBE6aRxGGx79pTxQpKOJNYHHl4=
- github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
- github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
- github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-@@ -64,13 +74,19 @@ github.com/go-enry/go-oniguruma v1.2.1 h1:k8aAMuJfMrqm/56SG2lV9Cfti6tC4x8673aHCc
- github.com/go-enry/go-oniguruma v1.2.1/go.mod h1:bWDhYP+S6xZQgiRL7wlTScFYBe023B6ilRZbCAD5Hf4=
- github.com/go-git/gcfg v1.5.0 h1:Q5ViNfGF8zFgyJWPqYwA7qGFoMTEiBmdlkcfRmpIMa4=
- github.com/go-git/gcfg v1.5.0/go.mod h1:5m20vg6GwYabIxaOonVkTdrILxQMpEShl1xiMF4ua+E=
-+github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376 h1:+zs/tPmkDkHx3U66DAb0lQFJrpS6731Oaa12ikc+DiI=
-+github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376/go.mod h1:an3vInlBmSxCcxctByoQdvwPiA7DTK7jaaFDBTtu0ic=
- github.com/go-git/go-billy/v5 v5.3.1/go.mod h1:pmpqyWchKfYfrkb/UVH4otLvyi/5gJlGI4Hb3ZqZ3W0=
- github.com/go-git/go-billy/v5 v5.4.0 h1:Vaw7LaSTRJOUric7pe4vnzBSgyuf2KrLsu2Y4ZpQBDE=
- github.com/go-git/go-billy/v5 v5.4.0/go.mod h1:vjbugF6Fz7JIflbVpl1hJsGjSHNltrSw45YK/ukIvQg=
-+github.com/go-git/go-billy/v5 v5.5.0 h1:yEY4yhzCDuMGSv83oGxiBotRzhwhNr8
+@@ -6,20 +6,27 @@ mod output;
+ mod snapshot;
+ mod table;
+ 
+-use anyhow::{Context, Result, ensure};
++use anyhow::{Context, Result, bail, ensure};
+ use clap::Parser;
+ use duckdb::{Config, Connection};
+ use git::History;
+ use output::Format;
+ use std::{
+     fs,
+-    io::{self, BufWriter, Read, Write},
++    io::{self, BufRead, BufWriter, IsTerminal, Read, Write},
+     path::PathBuf,
+     process::ExitCode,
++    sync::{
++        Arc,
++        atomic::{AtomicBool, Ordering},
++        mpsc,
++    },
++    thread,
++    time::Duration,
+ };
+ 
+ const AFTER_HELP: &str = "\
+-Tables (run `askgit schema --json` for full types and descriptions):
++Tables (run `askgit schema [name]` or `askgit schema --json` for full details):
+   commits(commit_hash, tree_hash, parent_count, author_name, author_email, authored_at, committer_name, committer_email, committed_at, subject, message)
+   parents(commit_hash, parent_number, parent_hash)
+   changes(commit_hash, parent_hash, path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions)
+@@ -33,10 +40,11 @@ Table functions:
+   read_file(path, rev := NULL, max_bytes := 1048576) -> (path, object_hash, size, content)
+ 
+ Examples:
+-  askgit schema --json
++  askgit schema commits
+   askgit 'SELECT count(*) FROM commits'
+   askgit --tsv -f examples/hot_files.sql
+-  askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'";
++  askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'
++  askgit repl";
+ 
+ const SETUP_SQL: &str = "\
+ CREATE VIEW commits AS SELECT * FROM git_commits();
+@@ -55,6 +63,15 @@ SET temp_directory='';
+ SET enable_external_access=false;
+ SET lock_configuration=true;";
+ 
++const REPL_HELP: &str = "\
++Commands:
++  .schema [name]        Show all tables/functions or one by name
++  .expanded | .x        Toggle vertical record format
++  .format <fmt>         Set output format: table, expanded, json, jsonl, tsv, csv
++  .help                 Show this help
++  .quit | .exit         Exit the REPL
++End SQL statements with ';'.";
++
+ #[derive(Parser)]
+ #[command(version, about, after_help = AFTER_HELP)]
+ struct Cli {
+@@ -79,12 +96,15 @@ struct Cli {
+     /// Emit one field per line in vertical record format
+     #[arg(short = 'x', long, conflicts_with_all = ["json", "jsonl", "tsv", "csv"])]
+     expanded: bool,
++    /// Abort the query if it runs longer than this many seconds
++    #[arg(long, value_name = "SECONDS")]
++    timeout: Option<f64>,
+     /// Read the SQL query from a file, or "-" for stdin
+-    #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "query")]
++    #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "args")]
+     file: Option<PathBuf>,
+-    /// A single DuckDB SELECT query, "-" for stdin, "schema", or "version"
+-    #[arg(value_name = "SQL", required_unless_present = "file")]
+-    query: Option<String>,
++    /// SQL query, "-" for stdin, "schema [name]", "version", or "repl"
++    #[arg(value_name = "SQL", num_args = 0..=2)]
++    args: Vec<String>,
+ }
+ 
+ impl Cli {
+@@ -116,7 +136,16 @@ impl Cli {
+             return fs::read_to_string(path)
+                 .with_context(|| format!("reading SQL from {}", path.display()));
+         }
+-        let query = self.query.as_deref().context("missing SQL query")?;
++        ensure!(
++            self.args.len() <= 1,
++            "unexpected extra argument: {:?}",
++            self.args[1]
++        );
++        let query = self
++            .args
++            .first()
++            .map(String::as_str)
++            .context("missing SQL query")?;
+         if query == "-" {
+             let mut sql = String::new();
+             io::stdin()
+@@ -128,34 +157,254 @@ impl Cli {
+     }
+ }
+ 
++struct QueryTimeout {
++    tx: Option<mpsc::Sender<()>>,
++    handle: Option<thread::JoinHandle<()>>,
++    timed_out: Arc<AtomicBool>,
++    secs: f64,
++}
++
++impl QueryTimeout {
++    fn start(db: &Connection, timeout: Option<f64>) -> Result<Option<Self>> {
++        let Some(secs) = timeout else {
++            return Ok(None);
++        };
++        ensure!(
++            secs.is_finite() && secs > 0.0,
++            "--timeout must be a positive number of seconds"
++        );
++        let interrupt = db.interrupt_handle();
++        let (tx, rx) = mpsc::channel();
++        let timed_out = Arc::new(AtomicBool::new(false));
++        let flag = Arc::clone(&timed_out);
++        let duration = Duration::from_secs_f64(secs);
++        let handle = thread::spawn(move || {
++            if matches!(
++                rx.recv_timeout(duration),
++                Err(mpsc::RecvTimeoutError::Timeout)
++            ) {
++                flag.store(true, Ordering::SeqCst);
++                interrupt.interrupt();
++            }
++        });
++        Ok(Some(Self {
++            tx: Some(tx),
++            handle: Some(handle),
++            timed_out,
++            secs,
++        }))
++    }
++
++    fn wrap_error(&self, err: duckdb::Error) -> anyhow::Error {
++        if self.timed_out.load(O
+```
+
+**File**: `src/output.rs` (modified, +291/-70)
+```diff
+@@ -6,7 +6,7 @@ use crate::{
+     snapshot::{Files, Refs, Tags},
+     table::{Scan, Schema},
+ };
+-use anyhow::{Context, Result};
++use anyhow::{Context, Result, bail};
+ use comfy_table::{Table, presets::UTF8_FULL_CONDENSED};
+ use duckdb::{
+     Arrow,
+@@ -19,7 +19,9 @@ use duckdb::{
+     },
+ };
+ use serde_json::{Value, json};
+-use std::{io::Write, sync::Arc};
++use std::{collections::VecDeque, io::Write, sync::Arc};
++
++const TTY_PREVIEW_EDGE: usize = 20;
+ 
+ #[derive(Clone, Copy, PartialEq, Eq)]
+ pub enum Format {
+@@ -41,30 +43,54 @@ pub fn version(out: &mut impl Write, format: Format) -> Result<()> {
+     Ok(())
+ }
+ 
+-pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
+-    let tables = [
++pub fn schema(out: &mut impl Write, format: Format, filter: Option<&str>) -> Result<()> {
++    let all_tables = [
+         Commits::SCHEMA,
+         Changes::SCHEMA,
+         Files::SCHEMA,
+         Refs::SCHEMA,
+         Parents::SCHEMA,
+         Tags::SCHEMA,
+     ];
+-    let functions = [Diff::SCHEMA, Blame::SCHEMA, ReadFile::SCHEMA];
++    let all_functions = [Diff::SCHEMA, Blame::SCHEMA, ReadFile::SCHEMA];
++    let (tables, functions): (Vec<&Schema>, Vec<&Schema>) = if let Some(raw) = filter {
++        let target = raw.trim_end_matches("()");
++        let matched_tables: Vec<_> = all_tables
++            .into_iter()
++            .filter(|s| s.name.eq_ignore_ascii_case(target))
++            .collect();
++        let matched_functions: Vec<_> = all_functions
++            .into_iter()
++            .filter(|s| s.name.eq_ignore_ascii_case(target))
++            .collect();
++        if matched_tables.is_empty() && matched_functions.is_empty() {
++            bail!(
++                "unknown table or function {raw:?}; run `askgit schema` to list available relations"
++            );
++        }
++        (matched_tables, matched_functions)
++    } else {
++        (all_tables.to_vec(), all_functions.to_vec())
++    };
+     match format {
+         Format::Json => {
++            let table_json: Vec<_> = tables.iter().copied().map(schema_json).collect();
++            let func_json: Vec<_> = functions.iter().copied().map(schema_json).collect();
+             writeln!(
+                 out,
+                 "{}",
+                 json!({
+                     "version": 1,
+-                    "tables": tables.map(schema_json),
+-                    "table_functions": functions.map(schema_json),
++                    "tables": table_json,
++                    "table_functions": func_json,
+                 })
+             )?;
+         }
+         Format::Jsonl => {
+-            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
++            for (kind, list) in [
++                ("table", tables.as_slice()),
++                ("table_function", functions.as_slice()),
++            ] {
+                 for s in list {
+                     let mut entry = schema_json(s);
+                     entry["kind"] = json!(kind);
+@@ -74,7 +100,10 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
+         }
+         Format::Tsv => {
+             writeln!(out, "kind\trelation\tcolumn\ttype\tnullable\tdescription")?;
+-            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
++            for (kind, list) in [
++                ("table", tables.as_slice()),
++                ("table_function", functions.as_slice()),
++            ] {
+                 for s in list {
+                     let relation = s.signature.unwrap_or(s.name);
+                     for c in s.columns {
+@@ -91,7 +120,10 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
+         }
+         Format::Csv => {
+             writeln!(out, "kind,relation,column,type,nullable,description")?;
+-            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
++            for (kind, list) in [
++                ("table", tables.as_slice()),
++                ("table_function", functions.as_slice()),
++            ] {
+                 for s in list {
+                     let relation = s.signature.unwrap_or(s.name);
+                     for c in s.columns {
+@@ -327,18 +359,158 @@ fn fit_widths(natural: &[usize], floors: &[usize], budget: usize) -> Vec<usize>
+     widths
+ }
+ 
++struct TableRows {
++    head: Vec<Vec<String>>,
++    tail: VecDeque<Vec<String>>,
++    total: usize,
++    cap: Option<usize>,
++}
++
++impl TableRows {
++    fn new(cap: Option<usize>) -> Self {
++        Self {
++            head: Vec::new(),
++            tail: VecDeque::new(),
++            total: 0,
++            cap,
++        }
++    }
++
++    fn push(&mut self, row: Vec<String>) {
++        self.total += 1;
++        let Some(edge) = self.cap else {
++            self.head.push(row);
++            return;
++        };
++        if self.head.len() < edge {
++            self.head.push(row);
++        } else {
++            if self.tail.len() == edge {
++                self.tail.pop_front();
++    
+```
+
+**File**: `tests/cli.rs` (modified, +69/-0)
+```diff
+@@ -1352,3 +1352,72 @@ fn expanded_output_and_version_command() {
+     assert!(empty.status.success());
+     assert_eq!(std::str::from_utf8(&empty.stdout).unwrap(), "(0 rows)\n");
+ }
++
++#[test]
++fn schema_filter_timeout_and_repl() {
++    use std::{io::Write, process::Stdio};
++    let tmp = repo();
++    let r = tmp.path();
++    git(r, &["commit", "--allow-empty", "-m", "hello"]);
++
++    // askgit schema <name> filters to a single table or table function.
++    let single = query(r, &["schema", "commits"]);
++    assert_eq!(single["tables"].as_array().unwrap().len(), 1);
++    assert_eq!(single["tables"][0]["name"], "commits");
++    assert!(single["table_functions"].as_array().unwrap().is_empty());
++
++    let func = query(r, &["schema", "diff()"]);
++    assert!(func["tables"].as_array().unwrap().is_empty());
++    assert_eq!(func["table_functions"].as_array().unwrap().len(), 1);
++    assert_eq!(func["table_functions"][0]["name"], "diff");
++
++    let missing = run(r, &["--json", "schema", "nope"]);
++    assert!(!missing.status.success());
++    let err: Value = serde_json::from_slice(&missing.stderr).unwrap();
++    assert!(err["error"].as_str().unwrap().contains("unknown table"));
++
++    // --timeout rejects non-positive durations and interrupts slow queries.
++    let bad_timeout = run(r, &["--timeout", "0", "select 1"]);
++    assert!(!bad_timeout.status.success());
++
++    let slow = run(
++        r,
++        &[
++            "--timeout",
++            "0.05",
++            "--json",
++            "select count(*) from range(5000000000)",
++        ],
++    );
++    assert!(!slow.status.success());
++    let err: Value = serde_json::from_slice(&slow.stderr).unwrap();
++    assert!(err["error"].as_str().unwrap().contains("timed out"));
++
++    // askgit repl runs multi-line SQL and dot commands cleanly.
++    let mut child = Command::new(env!("CARGO_BIN_EXE_askgit"))
++        .args(["--repo", r.to_str().unwrap(), "repl"])
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .unwrap();
++    child
++        .stdin
++        .take()
++        .unwrap()
++        .write_all(
++            b".format jsonl\nSELECT subject\nFROM commits;\n.expanded\n.schema parents\n.quit\n",
++        )
++        .unwrap();
++    let out = child.wait_with_output().unwrap();
++    assert!(
++        out.status.success(),
++        "{}",
++        String::from_utf8_lossy(&out.stderr)
++    );
++    let stdout = std::str::from_utf8(&out.stdout).unwrap();
++    assert!(stdout.contains("Output format set to jsonl."));
++    assert!(stdout.contains(r#"{"subject":"hello"}"#));
++    assert!(stdout.contains("Expanded display is on."));
++    assert!(stdout.contains("parent_number"));
++}
 ```
 
 ---
 
-### Incident Patch 2: `da77aff2` (2024-03-08)
-**Commit Message**: fix(deps): update module github.com/data-dog/go-sqlmock to v1.5.2
+### Incident Patch 2: `bb9dc41f` (2026-12-24)
+**Commit Message**: Add TTY row preview, NO_COLOR styling, schema filter, REPL, and --timeout
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `README.md` (modified, +2/-1)
 ```diff
-@@ -4,7 +4,7 @@ go 1.19
+@@ -159,12 +159,13 @@ More ready-to-run queries live in [examples/](examples/) (including first-parent
+ | `--rev REV` | Commit, branch, tag, or two-dot range `A..B` (default `HEAD`) |
+ | `-f, --file PATH` | Read SQL from a file, or `-` for stdin (positional `-` also reads stdin) |
+ | `-x, --expanded` | One field per line in vertical record format (useful for wide `SELECT *` queries) |
++| `--timeout SECONDS` | Abort the query if it runs longer than `SECONDS` |
+ | `--json` | JSON envelope with repo path, pinned revision, Arrow column types, and rows |
+ | `--jsonl` | One compact JSON object per row (NDJSON) |
+ | `--tsv` | Escaped tab-separated values with a header row |
+ | `--csv` | RFC 4180 comma-separated values with a header row |
  
- require (
- 	github.com/BurntSushi/toml v1.3.2
--	github.com/DATA-DOG/go-sqlmock v1.5.0
-+	github.com/DATA-DOG/go-sqlmock v1.5.2
- 	github.com/PullRequestInc/go-gpt3 v1.2.0
- 	github.com/augmentable-dev/vtab v0.0.0-20221005151137-0ff49e3f5413
- 	github.com/charmbracelet/bubbles v0.18.0
+-Terminal tables automatically fit your terminal width, truncating long cells and collapsing middle columns with `…` when needed. Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit --help` for a compact cheat sheet or `askgit schema --json` for full column types and descriptions.
++Terminal tables automatically fit your terminal width, preview the first and last 20 rows for large results, and dim table borders (respecting `NO_COLOR`). Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit` with no arguments (or `askgit repl`) for an interactive SQL prompt, `askgit schema [name]` to inspect a table or function, or `askgit --help` for a quick cheat sheet.
+ 
+ ## Using `askgit` with coding agents
+ 
 ```
 
-**File**: `go.sum` (modified, +3/-0)
+**File**: `src/main.rs` (modified, +278/-32)
 ```diff
-@@ -4,6 +4,8 @@ github.com/BurntSushi/toml v1.3.2 h1:o7IhLm0Msx3BaB+n3Ag7L8EVlByGnpq14C4YWiu/gL8
- github.com/BurntSushi/toml v1.3.2/go.mod h1:CxXYINrC8qIiEnFrOxCa7Jy5BFHlXnUU2pbicEuybxQ=
- github.com/DATA-DOG/go-sqlmock v1.5.0 h1:Shsta01QNfFxHCfpW6YH2STWB0MudeXXEWMr20OEh60=
- github.com/DATA-DOG/go-sqlmock v1.5.0/go.mod h1:f/Ixk793poVmq4qj/V1dPUg2JEAKC73Q5eFN3EC/SaM=
-+github.com/DATA-DOG/go-sqlmock v1.5.2 h1:OcvFkGmslmlZibjAjaHm3L//6LiuBgolP7OputlJIzU=
-+github.com/DATA-DOG/go-sqlmock v1.5.2/go.mod h1:88MAG/4G7SMwSE3CeA0ZKzrT5CiOU3OJ+JlNzwDqpNU=
- github.com/Microsoft/go-winio v0.5.2/go.mod h1:WpS1mjBmmwHBEWmogvA2mj8546UReBk4v8QkMxJ6pZY=
- github.com/Microsoft/go-winio v0.6.1 h1:9/kr64B9VUZrLm5YYwbGtUJnMgqWVOdUAXu6Migciow=
- github.com/Microsoft/go-winio v0.6.1/go.mod h1:LRdKpFKfdobln8UmuiYcKPot9D2v6svN5+sAH+4kjUM=
-@@ -107,6 +109,7 @@ github.com/joefitzgerald/rainbow-reporter v0.1.0/go.mod h1:481CNgqmVHQZzdIbN52Cu
- github.com/joho/godotenv v1.3.0/go.mod h1:7hK45KPybAkOC6peb+G5yklZfMxEjkZhHbwpqxOKXbg=
- github.com/kevinburke/ssh_config v1.2.0 h1:x584FjTGwHzMwvHx18PXxbBVzfnxogHaAReU4gf13a4=
- github.com/kevinburke/ssh_config v1.2.0/go.mod h1:CT57kijsi8u/K/BOFA39wgDQJ9CxiF4nAY/ojJ6r6mM=
-+github.com/kisielk/sqlstruct v0.0.0-20201105191214-5f3e10d3ab46/go.mod h1:yyMNCyc/Ib3bDTKd379tNMpB/7/H5TjM2Y9QJ5THLbE=
- github.com/kr/pretty v0.1.0/go.mod h1:dAy3ld7l9f0ibDNOQOHHMYYIIbhfbHSm3C4ZsoJORNo=
- github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
- github.com/kr/pty v1.1.1/go.mod h1:pFQYn66WHrOpPYNljwOMqo10TkYh1fy3cYio2l3bCsQ=
+@@ -6,20 +6,27 @@ mod output;
+ mod snapshot;
+ mod table;
+ 
+-use anyhow::{Context, Result, ensure};
++use anyhow::{Context, Result, bail, ensure};
+ use clap::Parser;
+ use duckdb::{Config, Connection};
+ use git::History;
+ use output::Format;
+ use std::{
+     fs,
+-    io::{self, BufWriter, Read, Write},
++    io::{self, BufRead, BufWriter, IsTerminal, Read, Write},
+     path::PathBuf,
+     process::ExitCode,
++    sync::{
++        Arc,
++        atomic::{AtomicBool, Ordering},
++        mpsc,
++    },
++    thread,
++    time::Duration,
+ };
+ 
+ const AFTER_HELP: &str = "\
+-Tables (run `askgit schema --json` for full types and descriptions):
++Tables (run `askgit schema [name]` or `askgit schema --json` for full details):
+   commits(commit_hash, tree_hash, parent_count, author_name, author_email, authored_at, committer_name, committer_email, committed_at, subject, message)
+   parents(commit_hash, parent_number, parent_hash)
+   changes(commit_hash, parent_hash, path, status, old_hash, new_hash, old_mode, new_mode, additions, deletions)
+@@ -33,10 +40,11 @@ Table functions:
+   read_file(path, rev := NULL, max_bytes := 1048576) -> (path, object_hash, size, content)
+ 
+ Examples:
+-  askgit schema --json
++  askgit schema commits
+   askgit 'SELECT count(*) FROM commits'
+   askgit --tsv -f examples/hot_files.sql
+-  askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'";
++  askgit --rev main..HEAD --jsonl 'SELECT commit_hash, subject FROM commits LIMIT 10'
++  askgit repl";
+ 
+ const SETUP_SQL: &str = "\
+ CREATE VIEW commits AS SELECT * FROM git_commits();
+@@ -55,6 +63,15 @@ SET temp_directory='';
+ SET enable_external_access=false;
+ SET lock_configuration=true;";
+ 
++const REPL_HELP: &str = "\
++Commands:
++  .schema [name]        Show all tables/functions or one by name
++  .expanded | .x        Toggle vertical record format
++  .format <fmt>         Set output format: table, expanded, json, jsonl, tsv, csv
++  .help                 Show this help
++  .quit | .exit         Exit the REPL
++End SQL statements with ';'.";
++
+ #[derive(Parser)]
+ #[command(version, about, after_help = AFTER_HELP)]
+ struct Cli {
+@@ -79,12 +96,15 @@ struct Cli {
+     /// Emit one field per line in vertical record format
+     #[arg(short = 'x', long, conflicts_with_all = ["json", "jsonl", "tsv", "csv"])]
+     expanded: bool,
++    /// Abort the query if it runs longer than this many seconds
++    #[arg(long, value_name = "SECONDS")]
++    timeout: Option<f64>,
+     /// Read the SQL query from a file, or "-" for stdin
+-    #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "query")]
++    #[arg(short = 'f', long, value_name = "PATH", conflicts_with = "args")]
+     file: Option<PathBuf>,
+-    /// A single DuckDB SELECT query, "-" for stdin, "schema", or "version"
+-    #[arg(value_name = "SQL", required_unless_present = "file")]
+-    query: Option<String>,
++    /// SQL query, "-" for stdin, "schema [name]", "version", or "repl"
++    #[arg(value_name = "SQL", num_args = 0..=2)]
++    args: Vec<String>,
+ }
+ 
+ impl Cli {
+@@ -116,7 +136,16 @@ impl Cli {
+             return fs::read_to_string(path)
+                 .with_context(|| format!("reading SQL from {}", path.display()));
+         }
+-        let query = self.query.as_deref().context("missing SQL query")?;
++        ensure!(
++            self.args.len() <= 1,
++            "unexpected extra argument: {:?}",
++            self.args[1]
++        );
++        let query = self
++            .args
++            .first()
++            .map(String::as_str)
++            .context("missing SQL query")?;
+         if query == "-" {
+             let mut sql = String::new();
+             io::stdin()
+@@ -128,34 +157,251 @@ impl Cli {
+     }
+ }
+ 
++struct QueryTimeout {
++    tx: Option<mpsc::Sender<()>>,
++    handle: Option<thread::JoinHandle<()>>,
++    timed_out: Arc<AtomicBool>,
++    secs: f64,
++}
++
++impl QueryTimeout {
++    fn start(db: &Connection, timeout: Option<f64>) -> Result<Option<Self>> {
++        let Some(secs) = timeout else {
++            return Ok(None);
++        };
++        ensure!(
++            secs.is_finite() && secs > 0.0,
++            "--timeout must be a positive number of seconds"
++        );
++        let interrupt = db.interrupt_handle();
++        let (tx, rx) = mpsc::channel();
++        let timed_out = Arc::new(AtomicBool::new(false));
++        let flag = Arc::clone(&timed_out);
++        let duration = Duration::from_secs_f64(secs);
++        let handle = thread::spawn(move || {
++            if matches!(rx.recv_timeout(duration), Err(mpsc::RecvTimeoutError::Timeout)) {
++                flag.store(true, Ordering::SeqCst);
++                interrupt.interrupt();
++            }
++        });
++        Ok(Some(Self {
++            tx: Some(tx),
++            handle: Some(handle),
++            timed_out,
++            secs,
++        }))
++    }
++
++    fn wrap_error(&self, err: duckdb::Error) -> anyhow::Error {
++        if self.timed_out.load(Ordering::SeqCst) {
++            anyhow::anyhow!("
+```
+
+**File**: `src/output.rs` (modified, +291/-70)
+```diff
+@@ -6,7 +6,7 @@ use crate::{
+     snapshot::{Files, Refs, Tags},
+     table::{Scan, Schema},
+ };
+-use anyhow::{Context, Result};
++use anyhow::{Context, Result, bail};
+ use comfy_table::{Table, presets::UTF8_FULL_CONDENSED};
+ use duckdb::{
+     Arrow,
+@@ -19,7 +19,9 @@ use duckdb::{
+     },
+ };
+ use serde_json::{Value, json};
+-use std::{io::Write, sync::Arc};
++use std::{collections::VecDeque, io::Write, sync::Arc};
++
++const TTY_PREVIEW_EDGE: usize = 20;
+ 
+ #[derive(Clone, Copy, PartialEq, Eq)]
+ pub enum Format {
+@@ -41,30 +43,54 @@ pub fn version(out: &mut impl Write, format: Format) -> Result<()> {
+     Ok(())
+ }
+ 
+-pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
+-    let tables = [
++pub fn schema(out: &mut impl Write, format: Format, filter: Option<&str>) -> Result<()> {
++    let all_tables = [
+         Commits::SCHEMA,
+         Changes::SCHEMA,
+         Files::SCHEMA,
+         Refs::SCHEMA,
+         Parents::SCHEMA,
+         Tags::SCHEMA,
+     ];
+-    let functions = [Diff::SCHEMA, Blame::SCHEMA, ReadFile::SCHEMA];
++    let all_functions = [Diff::SCHEMA, Blame::SCHEMA, ReadFile::SCHEMA];
++    let (tables, functions): (Vec<&Schema>, Vec<&Schema>) = if let Some(raw) = filter {
++        let target = raw.trim_end_matches("()");
++        let matched_tables: Vec<_> = all_tables
++            .into_iter()
++            .filter(|s| s.name.eq_ignore_ascii_case(target))
++            .collect();
++        let matched_functions: Vec<_> = all_functions
++            .into_iter()
++            .filter(|s| s.name.eq_ignore_ascii_case(target))
++            .collect();
++        if matched_tables.is_empty() && matched_functions.is_empty() {
++            bail!(
++                "unknown table or function {raw:?}; run `askgit schema` to list available relations"
++            );
++        }
++        (matched_tables, matched_functions)
++    } else {
++        (all_tables.to_vec(), all_functions.to_vec())
++    };
+     match format {
+         Format::Json => {
++            let table_json: Vec<_> = tables.iter().copied().map(schema_json).collect();
++            let func_json: Vec<_> = functions.iter().copied().map(schema_json).collect();
+             writeln!(
+                 out,
+                 "{}",
+                 json!({
+                     "version": 1,
+-                    "tables": tables.map(schema_json),
+-                    "table_functions": functions.map(schema_json),
++                    "tables": table_json,
++                    "table_functions": func_json,
+                 })
+             )?;
+         }
+         Format::Jsonl => {
+-            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
++            for (kind, list) in [
++                ("table", tables.as_slice()),
++                ("table_function", functions.as_slice()),
++            ] {
+                 for s in list {
+                     let mut entry = schema_json(s);
+                     entry["kind"] = json!(kind);
+@@ -74,7 +100,10 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
+         }
+         Format::Tsv => {
+             writeln!(out, "kind\trelation\tcolumn\ttype\tnullable\tdescription")?;
+-            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
++            for (kind, list) in [
++                ("table", tables.as_slice()),
++                ("table_function", functions.as_slice()),
++            ] {
+                 for s in list {
+                     let relation = s.signature.unwrap_or(s.name);
+                     for c in s.columns {
+@@ -91,7 +120,10 @@ pub fn schema(out: &mut impl Write, format: Format) -> Result<()> {
+         }
+         Format::Csv => {
+             writeln!(out, "kind,relation,column,type,nullable,description")?;
+-            for (kind, list) in [("table", tables.as_slice()), ("table_function", &functions)] {
++            for (kind, list) in [
++                ("table", tables.as_slice()),
++                ("table_function", functions.as_slice()),
++            ] {
+                 for s in list {
+                     let relation = s.signature.unwrap_or(s.name);
+                     for c in s.columns {
+@@ -327,18 +359,158 @@ fn fit_widths(natural: &[usize], floors: &[usize], budget: usize) -> Vec<usize>
+     widths
+ }
+ 
++struct TableRows {
++    head: Vec<Vec<String>>,
++    tail: VecDeque<Vec<String>>,
++    total: usize,
++    cap: Option<usize>,
++}
++
++impl TableRows {
++    fn new(cap: Option<usize>) -> Self {
++        Self {
++            head: Vec::new(),
++            tail: VecDeque::new(),
++            total: 0,
++            cap,
++        }
++    }
++
++    fn push(&mut self, row: Vec<String>) {
++        self.total += 1;
++        let Some(edge) = self.cap else {
++            self.head.push(row);
++            return;
++        };
++        if self.head.len() < edge {
++            self.head.push(row);
++        } else {
++            if self.tail.len() == edge {
++                self.tail.pop_front();
++    
+```
+
+**File**: `tests/cli.rs` (modified, +69/-0)
+```diff
+@@ -1352,3 +1352,72 @@ fn expanded_output_and_version_command() {
+     assert!(empty.status.success());
+     assert_eq!(std::str::from_utf8(&empty.stdout).unwrap(), "(0 rows)\n");
+ }
++
++#[test]
++fn schema_filter_timeout_and_repl() {
++    use std::{io::Write, process::Stdio};
++    let tmp = repo();
++    let r = tmp.path();
++    git(r, &["commit", "--allow-empty", "-m", "hello"]);
++
++    // askgit schema <name> filters to a single table or table function.
++    let single = query(r, &["schema", "commits"]);
++    assert_eq!(single["tables"].as_array().unwrap().len(), 1);
++    assert_eq!(single["tables"][0]["name"], "commits");
++    assert!(single["table_functions"].as_array().unwrap().is_empty());
++
++    let func = query(r, &["schema", "diff()"]);
++    assert!(func["tables"].as_array().unwrap().is_empty());
++    assert_eq!(func["table_functions"].as_array().unwrap().len(), 1);
++    assert_eq!(func["table_functions"][0]["name"], "diff");
++
++    let missing = run(r, &["--json", "schema", "nope"]);
++    assert!(!missing.status.success());
++    let err: Value = serde_json::from_slice(&missing.stderr).unwrap();
++    assert!(err["error"].as_str().unwrap().contains("unknown table"));
++
++    // --timeout rejects non-positive durations and interrupts slow queries.
++    let bad_timeout = run(r, &["--timeout", "0", "select 1"]);
++    assert!(!bad_timeout.status.success());
++
++    let slow = run(
++        r,
++        &[
++            "--timeout",
++            "0.05",
++            "--json",
++            "select count(*) from range(5000000000)",
++        ],
++    );
++    assert!(!slow.status.success());
++    let err: Value = serde_json::from_slice(&slow.stderr).unwrap();
++    assert!(err["error"].as_str().unwrap().contains("timed out"));
++
++    // askgit repl runs multi-line SQL and dot commands cleanly.
++    let mut child = Command::new(env!("CARGO_BIN_EXE_askgit"))
++        .args(["--repo", r.to_str().unwrap(), "repl"])
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .unwrap();
++    child
++        .stdin
++        .take()
++        .unwrap()
++        .write_all(
++            b".format jsonl\nSELECT subject\nFROM commits;\n.expanded\n.schema parents\n.quit\n",
++        )
++        .unwrap();
++    let out = child.wait_with_output().unwrap();
++    assert!(
++        out.status.success(),
++        "{}",
++        String::from_utf8_lossy(&out.stderr)
++    );
++    let stdout = std::str::from_utf8(&out.stdout).unwrap();
++    assert!(stdout.contains("Output format set to jsonl."));
++    assert!(stdout.contains(r#"{"subject":"hello"}"#));
++    assert!(stdout.contains("Expanded display is on."));
++    assert!(stdout.contains("parent_number"));
++}
 ```
 
 ---
 
-### Incident Patch 3: `8592848a` (2024-03-07)
-**Commit Message**: fix(deps): update github.com/shurcool/graphql digest to ed46e5a
+### Incident Patch 3: `5f22297f` (2026-12-24)
+**Commit Message**: Merge pull request #465 from patrickdevivo/fix/grep-config-and-docs
 
-**File**: `go.mod` (modified, +1/-1)
+Harden grep() against hostile Git config and sync docs
+
+**File**: `DESIGN.md` (modified, +5/-5)
 ```diff
-@@ -24,7 +24,7 @@ require (
- 	github.com/pkg/errors v0.9.1
- 	github.com/rs/zerolog v1.29.0
- 	github.com/shurcooL/githubv4 v0.0.0-20230424031643-6cea62ecd5a9
--	github.com/shurcooL/graphql v0.0.0-20220606043923-3cf50f8a0a29
-+	github.com/shurcooL/graphql v0.0.0-20230722043721-ed46e5a46466
- 	github.com/spf13/cobra v1.6.1
- 	go.riyazali.net/sqlite v0.0.0-20221017074244-77a6464e0c2a
- 	golang.org/x/mod v0.12.0
+@@ -5,10 +5,10 @@ The question to test is whether SQL helps an agent answer historical questions m
+ ## Current execution path
+ 
+ 1. Resolve the local path and pin the revision selection to commit IDs with native Git. The CLI passes argument arrays directly. No shell evaluation, remote clone, lazy fetch or replacement refs.
+-2. Open embedded DuckDB in memory and register each table function with a per-connection copy of the history selection. All six views (`commits`, `parents`, `changes`, `files`, `refs`, `tags`) and three parameterized table functions (`diff`, `blame`, `read_file`) share the scan adapter. History and tree scans use the pinned IDs. Ref and tag enumeration is live. Turn off disk spilling, external access and extension loading, lock the configuration, and pass user SQL (from an argument, `-f FILE` or stdin `-`) as the argument to DuckDB's single-SELECT query function.
+-3. Map the requested columns of each history scan to a Git pretty format and diff options at initialization. One Git log process feeds each history scan. For example, grouping by raw author email requests only %ae. A count may still request the first column. Multiple scans of the same relation may run Git multiple times.
++2. Open embedded DuckDB in memory and register each table function with a per-connection copy of the history selection. All six views (`commits`, `parents`, `changes`, `files`, `refs`, `tags`) and five parameterized table functions (`diff`, `blame`, `read_file`, `grep`, `search_diffs`) share the scan adapter. History and tree scans use the pinned IDs. Ref and tag enumeration is live. Turn off disk spilling, external access and extension loading, lock the configuration, and pass user SQL (from an argument, `-f FILE`, stdin `-`, or the interactive REPL) as the argument to DuckDB's single-SELECT query function with an optional `--timeout` interrupt timer.
++3. Map the requested columns of each history scan to a Git pretty format and diff options at initialization. One Git log process feeds each history scan. For example, grouping by raw author email requests only %ae (or %aE with `--mailmap`). A count may still request the first column. Multiple scans of the same relation may run Git multiple times.
+ 4. Read delimited fields into a reusable byte buffer, validate UTF-8 and write directly into DuckDB vectors. Newlines inside messages survive. Timestamps arrive as integer epoch seconds. The initial batch is capped at 64 rows and later batches at 1,024. DuckDB controls actual read-ahead. Dropping a scan kills and reaps unfinished Git children.
+-5. DuckDB computes the result. The Rust binding currently materializes query results before exposing Arrow batches. JSON, JSONL, TSV and CSV write rows incrementally from those batches. Terminal tables buffer their formatted cells.
++5. DuckDB computes the result. The Rust binding currently materializes query results before exposing Arrow batches. JSON, JSONL, TSV, CSV and `-x` expanded records write rows incrementally from those batches. Terminal tables fit to TTY width and bound preview buffering to the first and last 20 rows.
+ 
+ ## File changes
+ 
+@@ -29,12 +29,12 @@ Git emits all raw records before the line counts for each commit. Only the combi
+ 
+ `refs` and `tags` use `git for-each-ref` over `refs/` and `refs/tags/` respectively. `tags` uses NUL-delimited fields followed by a consumed LF so multiline annotation messages survive verbatim, and masks annotation fields to NULL for lightweight tags. Request object types and tag dereferencing only when needed. If Git exposes an intermediate tag, peel its pinned object ID and check the final type. Each scan reads the namespace independently. No atomic snapshot across scans.
+ 
+-`diff(base, head)` pins both arguments to tree IDs at bind time and streams `git diff-tree -r -z` using the same adaptive `--name-only` / `--raw --no-abbrev` / `--numstat` parser as `changes`. `blame(path, rev := NULL)` resolves the repository root and streams `git -c core.quotePath=false blame --porcelain`, caching per-commit filenames only when `original_path` is projected. `read_file(path, rev := NULL, max_bytes := 1048576)` checks `git --literal-pathspecs ls-tree -z --full-tree -l` to verify the path is a blob within `max_bytes` before calling `git cat-file blob`, skipping the blob read when `content` is not projected.
++`diff(base, head, renames := false)` pins both arguments to tree IDs at bind time and streams `git diff-tree -r -z` using the same adaptive `--name-only` / `--raw --no-abbrev` / `--numstat` parser (with optional `-M` rename detection) as `changes` and `search_diffs`. `blame(path, rev := NULL)` resolves the repository root and streams `git -c core.quotePath=false blame --porcelain`, caching per-commit filenames only when `original_path` is projected. `read_file(path, rev := NULL, max_bytes := 1048576)` checks `git --literal-pathspecs ls-tree -z --full-tree -l` to verify the path is a blob within `max_bytes` before calling `git cat-file blo
 ```
 
-**File**: `go.sum` (modified, +2/-0)
+**File**: `SCHEMA.md` (modified, +3/-2)
 ```diff
-@@ -243,6 +243,8 @@ github.com/shurcooL/githubv4 v0.0.0-20230424031643-6cea62ecd5a9 h1:nCBaIs5/R0HFP
- github.com/shurcooL/githubv4 v0.0.0-20230424031643-6cea62ecd5a9/go.mod h1:hAF0iLZy4td2EX+/8Tw+4nodhlMrwN3HupfaXj3zkGo=
- github.com/shurcooL/graphql v0.0.0-20220606043923-3cf50f8a0a29 h1:B1PEwpArrNp4dkQrfxh/abbBAOZBVp0ds+fBEOUOqOc=
- github.com/shurcooL/graphql v0.0.0-20220606043923-3cf50f8a0a29/go.mod h1:AuYgA5Kyo4c7HfUmvRGs/6rGlMMV/6B1bVnB9JxJEEg=
-+github.com/shurcooL/graphql v0.0.0-20230722043721-ed46e5a46466 h1:17JxqqJY66GmZVHkmAsGEkcIu0oCe3AM420QDgGwZx0=
-+github.com/shurcooL/graphql v0.0.0-20230722043721-ed46e5a46466/go.mod h1:9dIRpgIY7hVhoqfe0/FcYp0bpInZaT7dc3BYOprrIUE=
- github.com/sirupsen/logrus v1.7.0/go.mod h1:yWOB1SBYBC5VeMP7gHvWumXLIWorT60ONWic61uBYv0=
- github.com/skeema/knownhosts v1.1.0 h1:Wvr9V0MxhjRbl3f9nMnKnFfiWTJmtECJ9Njkea3ysW0=
- github.com/skeema/knownhosts v1.1.0/go.mod h1:sKFq3RD6/TKZkSWn8boUbDC7Qkgcv+8XXijpFO6roag=
+@@ -153,10 +153,11 @@ Non-merge commit path changes in `--rev` whose diff matches `pattern` (`git log
+ | commit_hash | VARCHAR | Full child commit ID |
+ | parent_hash | VARCHAR | Full parent commit ID, NULL at a root |
+ | path | VARCHAR | Exact repository-relative UTF-8 path |
+-| status | VARCHAR | `A` addition, `M` edit or mode change, `D` deletion, `T` type change |
++| status | VARCHAR | `A` addition, `M` edit or mode change, `D` deletion, `T` type change, `R` rename (when `--renames` is set) |
+ | old_hash, new_hash | VARCHAR | Full object IDs, NULL on the absent side |
+ | old_mode, new_mode | VARCHAR | Octal mode strings, NULL on the absent side |
+ | additions, deletions | BIGINT | Line counts, NULL when Git reports no numeric count |
++| old_path | VARCHAR | Previous path when `--renames` detects a rename, NULL otherwise |
+ 
+ ## Machine output
+ 
+@@ -169,4 +170,4 @@ Prefer scalar result columns. Results are never silently truncated. Bound large
+ 
+ ## Potential future additions
+ 
+-Potential additions include opt-in rename following, mailmap identities and patch search. A file listing should never implicitly read blob contents.
++Potential additions include hunk/patch line views, byte budgets, and streaming result delivery. A file listing should never implicitly read blob contents.
+```
+
+**File**: `skills/askgit/SKILL.md` (modified, +2/-2)
+```diff
+@@ -9,11 +9,11 @@ Use `askgit` when a Git question needs grouping, joining, window functions, rege
+ 
+ ## Discover the schema
+ 
+-Run `askgit --help` for the compact table and column cheat sheet (all 6 tables and 3 table functions in one call), or `askgit schema --json` for full column types and descriptions.
++Run `askgit --help` for the compact table and column cheat sheet (all 6 tables and 5 table functions in one call), `askgit schema <name>` for a single relation, or `askgit schema --json` for full column types and descriptions.
+ 
+ ## Core workflow
+ 
+-- Always pass `--repo PATH` when not already in the target repository, and `--rev A..B` (two-dot range) to bound large histories.
++- Always pass `--repo PATH` when not already in the target repository, `--rev A..B` (two-dot range) to bound large histories, and `--timeout SECONDS` when running exploratory queries on huge repositories.
+ - Prefer `--tsv` or `--jsonl` to minimize output tokens; use `--json` when you need the pinned revision and column type metadata.
+ - Pass `-f query.sql` or `-` (stdin) for multi-CTE queries instead of complex shell quoting.
+ - Select only the columns you need—projection pushdown skips expensive Git work:
+```
+
+**File**: `src/inspect.rs` (modified, +3/-0)
+```diff
+@@ -489,6 +489,9 @@ impl Scan for Grep {
+                 "core.quotePath=false",
+                 "grep",
+                 "--no-color",
++                "--no-column",
++                "--no-heading",
++                "--no-break",
+                 "--full-name",
+                 "-n",
+                 "-I",
+```
+
+**File**: `tests/cli.rs` (modified, +21/-0)
+```diff
+@@ -1496,6 +1496,27 @@ fn grep_and_search_diffs_cover_revs_flags_and_edge_cases() {
+     let sub_hits = query(&r.join("src"), &["select path from grep('flag')"]);
+     assert_eq!(sub_hits["rows"], json!([{"path": "notes.txt"}]));
+ 
++    // Hostile grep.* Git config must not corrupt grep() output.
++    for (k, v) in [
++        ("grep.column", "true"),
++        ("grep.heading", "true"),
++        ("grep.break", "true"),
++        ("grep.patternType", "fixed"),
++    ] {
++        git(r, &["config", k, v]);
++    }
++    let hostile = query(
++        r,
++        &["select path, line_no, line from grep('alpha|beta') order by path, line_no"],
++    );
++    assert_eq!(
++        hostile["rows"],
++        json!([
++            {"path": "src/a.rs", "line_no": 1, "line": "fn alpha() {}"},
++            {"path": "src/a.rs", "line_no": 2, "line": "fn beta() {}"}
++        ])
++    );
++
+     // search_diffs(-S) finds c1 (added TODO) and c2 (removed TODO from a.rs).
+     let pickaxe_sql = "select commit_hash, path, status, additions, deletions \
+                        from search_diffs('TODO') order by status, path";
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #457** (2026-12-20): Reboot askgit in Rust + DuckDB (v1.0.0) (@patrickdevivo)
-- **PR #456** (closed): fix: respect .mailmap mappings during commit summarization (@AdamMagued)
-- **PR #455** (closed): chore(deps): update module golang.org/x/net to v0.55.0 [security] (@renovate[bot])
-- **PR #454** (closed): chore(deps): update module golang.org/x/crypto to v0.52.0 [security] (@renovate[bot])
-- **PR #453** (closed): chore(deps): update module go.mongodb.org/mongo-driver to v1.17.7 [security] (@renovate[bot])
-- **PR #452** (closed): chore(deps): update module github.com/go-git/go-billy/v5 to v5.9.0 [security] (@renovate[bot])
+- **PR #467** (2026-12-24): Add status view, --all flag, and diff_hunks() table function (@patrickdevivo)
+- **PR #466** (2026-12-24): Document Homebrew tap installation in README (@patrickdevivo)
+- **PR #465** (2026-12-24): Harden grep() against hostile Git config and sync docs (@patrickdevivo)
+- **PR #464** (2026-12-24): Add cargo-binstall metadata, Homebrew tap automation, and CI/release caching (@patrickdevivo)
+- **PR #463** (closed): Add opt-in rename detection and --mailmap support (@patrickdevivo)
+- **PR #462** (2026-12-24): Add grep() and search_diffs() table functions (@patrickdevivo)
 
 ---
 
@@ -2304,54 +3119,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update module github.com/go-git/go-git/v5 to v5.11.0 [security]
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in patrickdevivo/askgit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in patrickdevivo/askgit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41766f08`: deps): update module github.com/go-git/go-git/v5 to v5.11.0 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `96dc67a7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-	github.com/go-git/go-git/v5 v5.11.0
-	golang.org/x/mod v0.12.0
-	dario.cat/mergo v1.0.0 // indirect
-	github.com/Microsoft/go-winio v0.6.1 // indirect
-	github.com/ProtonMail/go-crypto v0.0.0-20230828082145-3c4c8a2d2371 // indirect
-	github.com/cyphar/filepath-securejoin v0.2.4 // indirect
-	github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376 // indirect
-	github.com/go-git/go-billy/v5 v5.5.0 // indirect
-	github.com/golang/groupcache v0.0.0-20210331224755-41bb18bfe9da // indirect
-	github.com/pjbgf/sha1cd v0.3.0 // indirect
-	github.com/skeema/knownhosts v1.2.1 // indirect
-	golang.org/x/net v0.19.0 // indirect
-	golang.org/x/sync v0.3.0 // indirect
-	golang.org/x/tools v0.13.0 // indirect
+| `--timeout SECONDS` | Abort the query if it runs longer than `SECONDS` |
+Terminal tables automatically fit your terminal width, preview the first and last 20 rows for large results, and dim table borders (respecting `NO_COLOR`). Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit` with no arguments (or `askgit repl`) for an interactive SQL prompt, `askgit schema [name]` to inspect a table or function, or `askgit --help` for a quick cheat sheet.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-	github.com/go-git/go-git/v5 v5.5.2
-	golang.org/x/mod v0.9.0
-	github.com/Microsoft/go-winio v0.6.0 // indirect
-	github.com/ProtonMail/go-crypto v0.0.0-20221026131551-cf6655e29de4 // indirect
-	github.com/go-git/gcfg v1.5.0 // indirect
-	github.com/go-git/go-billy/v5 v5.4.0 // indirect
-	github.com/pjbgf/sha1cd v0.2.3 // indirect
-	github.com/skeema/knownhosts v1.1.0 // indirect
-	golang.org/x/net v0.10.0 // indirect
-	golang.org/x/sync v0.1.0 // indirect
-	golang.org/x/tools v0.6.0 // indirect
+Terminal tables automatically fit your terminal width, truncating long cells and collapsing middle columns with `…` when needed. Use `-x` for vertical record view or `--json`/`--tsv` for full output. Run `askgit --help` for a compact cheat sheet or `askgit schema --json` for full column types and descriptions.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41766f08` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `96dc67a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

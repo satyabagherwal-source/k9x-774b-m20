@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T12:37:41.209Z",
-  "total_cycles_completed": 20484,
-  "total_learnings_persisted": 20484,
-  "total_rules_promoted": 17222,
+  "last_updated": "2026-12-25T13:02:12.378Z",
+  "total_cycles_completed": 20485,
+  "total_learnings_persisted": 20485,
+  "total_rules_promoted": 17223,
   "history": [
-    {
-      "timestamp": "2026-12-24T17:16:07.156Z",
-      "repository": "intfloat/multilingual-e5-small",
-      "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T17:16:09.261Z",
       "repository": "kubearmor/KubeArmor",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-25T12:37:41.209Z",
       "repository": "beautifulrem/tdl-next",
       "learningId": "learn-github-beautifulrem-tdl-next",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T13:02:12.378Z",
+      "repository": "patrickdevivo/askgit",
+      "learningId": "learn-github-patrickdevivo-askgit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

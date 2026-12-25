@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T12:37:53.007Z",
+  "last_updated": "2026-12-25T13:02:24.106Z",
   "total_verified_learnings": 9411,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4b3405515594954c8118cc92da24711f32a5d8120d1ca287cb19dcada9e1d6b",
+      "content_hash": "63d9d6538aab2292e6a177ded44bdb796edff88a868c35141843c584b976172b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T07:02:45.079Z"
+      "persisted_at": "2026-12-25T13:02:23.729Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "263a7fa65ab80979ff7f675288a85b340d882e6074c75c5656bc4f7ed4ed76db",
+      "content_hash": "c10c61db5347342236aa584b8d756a3c69b099bc5c4ee6d99de399f1d753f3a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T07:02:45.392Z"
+      "persisted_at": "2026-12-25T13:02:24.106Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2e3aaff7c88b250a9ec449f75055ec0fc46c21fc6bffc536027ff9ff0fd4f89",
+      "content_hash": "ccb87de6fe86e5a34e486fedc4c973353162d211e6bd67c66aa9e0a586533e3a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T10:55:10.961Z"
+      "persisted_at": "2026-12-25T13:02:21.998Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -262564,26 +262564,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/meilisearch/meilisearch",
-      "source_version": "0c7f8f47",
+      "source_url": "https://github.com/patrickdevivo/askgit",
+      "source_version": "43086dff",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-22T00:41:25.195Z"
+      "verified_at": "2026-12-25T13:02:11.890Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-APV3-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2T0Q-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "meilisearch-meilisearch-learnings",
+      "repository": "patrickdevivo-askgit-learnings",
       "source_version": "HEAD",
-      "content_hash": "deed0b7a45ca2e7caab1bf4a02914e6b5c692c94408abf930ac8cf274174f234",
+      "content_hash": "0a8ba5ed64e53d5d95acf9e70d79cde0aa8f9c929ad2646407732b0f81d0e41b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T00:41:37.647Z"
+      "persisted_at": "2026-12-25T13:02:18.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -549330,8 +549330,8 @@
       "slug": "patrickdevivo-askgit",
       "platform": "github",
       "source_url": "https://github.com/patrickdevivo/askgit",
-      "source_version": "0f7fedaa",
-      "content_hash": "379ff9c9d749dfa021bcf53b76fd46efd6fcce9d7cc4dbcc9c14489b5a3ab07f",
+      "source_version": "43086dff",
+      "content_hash": "7e886e37f9545cca502c8d4afd236ae7f629cbae2af4674f3700c25cc515d643",
       "dossier_path": "07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
       "promoted_rules": [
@@ -549339,6 +549339,11 @@
           "number": null,
           "title": "Environment Isolation Invariant for Host VCS Invocations",
           "status": "WITHHELD_REJECT"
+        },
+        {
+          "number": 7277,
+          "title": "Empirical Invariant Guard in README.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 15165,
@@ -549361,7 +549366,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T11:13:41.638Z",
+      "verified_at": "2026-12-25T13:02:11.890Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -549403,10 +549408,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-patrickdevivo-askgit-content-information-intelligence-patrickdevivo-askgit-core-.md",
       "title": "Content & Information Intelligence: patrickdevivo/askgit Core Invariants",
       "repository": "patrickdevivo/askgit",
-      "source_version": "0e47026c",
-      "content_hash": "803f613b6d2dd38087c11b45cf668158b43540ade1e09e06e70e0bdd7439a387",
+      "source_version": "43086dff",
+      "content_hash": "a3b68e08acce4de3ce8a6992f7c2a11861a5d31c074e7163d1582e2503c404dc",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T19:09:05.481Z"
+      "persisted_at": "2026-12-25T13:02:13.226Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit",
@@ -549415,10 +549420,10 @@
       "relative_path": "08_VERIFICATION/patrickdevivo-askgit-verification-protocol-empirical-defect-shield-for-patrickde.md",
       "title": "Verification Protocol: Empirical Defect Shield for patrickdevivo/askgit",
       "repository": "patrickdevivo/askgit",
-      "source_version": "0f7fedaa",
-      "content_hash": "fea25d6b64d3c794026e0288815e0712f8d8ed5ae361f5ed26914d481ed1a7bf",
+      "source_version": "43086dff",
+      "content_hash": "e17077cdc0718d424b15745060a15f2aae62feef24dab0eee81ed7d5eed6e674",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T11:13:44.769Z"
+      "persisted_at": "2026-12-25T13:02:13.541Z"
     },
     "candidate_directive-deps-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security": {
       "item_id": "candidate_directive-deps-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security",
@@ -549440,9 +549445,9 @@
       "title": "Content & Information Intelligence: patrickdevivo-askgit-learnings Core Invariants",
       "repository": "patrickdevivo-askgit-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec1cd2d24f9db73ffa8e8b5254135885ca6a9fcc3c0ee47176ae83076420d21d",
+      "content_hash": "5c62c1b6e0e061ecff6188de6c3417352a6f45655ae69ed94785852d4b273ece",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T19:09:16.382Z"
+      "persisted_at": "2026-12-25T13:02:19.402Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit-learnings",
@@ -549452,9 +549457,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for patrickdevivo-askgit-learnings",
       "repository": "patrickdevivo-askgit-learnings",
       "source_version": "HEAD",
-      "content_hash": "05febf3b81a586690fd8d622898da2d94ffcef3fdd682200d2b321b7742c7e9c",
+      "content_hash": "1e9cd066cc021b2a49137a871ad4497191ad55d292e66e902a478dc7416e4e9b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T11:15:57.149Z"
+      "persisted_at": "2026-12-25T13:02:19.775Z"
     },
     "rule-15166": {
       "learning_id": "rule-15166",
@@ -567005,13 +567010,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8E76-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2WDG-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8c00bcb11b46e5947e5e0ff48791b9621a0ce0e0aebb4bb3e70dbf7850053ad",
+      "content_hash": "8baf3356f8bdff7dee790c1672c5e68bea4e350af7392645e8899f8ffe89dd0d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T07:02:44.706Z"
+      "persisted_at": "2026-12-25T13:02:23.333Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -569476,13 +569481,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JAHX-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2UP5-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "edd2a9ffdf2c7fd87ed54f23809f48ebd3a5bf48b802e6b46f99eecc550ad116",
+      "content_hash": "e276c67800c20eae52c47dcde9f31518b1315e209af3113fe1691cead54e63a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T10:55:10.054Z"
+      "persisted_at": "2026-12-25T13:02:21.162Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569492,9 +569497,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2eebeab6bb74addc18faecad45e6a3037264df993ef2e3e850fda9cd397e9520",
+      "content_hash": "487ece4f1012a6b7b6408aecc3e379ba0a11371f450a521ca87bee72a3e9f1f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T10:55:10.543Z"
+      "persisted_at": "2026-12-25T13:02:21.591Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",

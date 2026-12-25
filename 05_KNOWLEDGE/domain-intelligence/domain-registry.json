@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T12:37:52.274Z",
+  "last_updated": "2026-12-25T13:02:23.729Z",
   "total_records": 4785,
   "domains": {
     "A": {
@@ -10600,8 +10600,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d4b3405515594954c8118cc92da24711f32a5d8120d1ca287cb19dcada9e1d6b",
-      "created_at": "2026-12-25T07:02:45.079Z"
+      "content_hash": "63d9d6538aab2292e6a177ded44bdb796edff88a868c35141843c584b976172b",
+      "created_at": "2026-12-25T13:02:23.729Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -81855,8 +81855,8 @@
       "title": "Content & Information Intelligence: patrickdevivo/askgit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-patrickdevivo-askgit-content-information-intelligence-patrickdevivo-askgit-core-.md",
       "repository": "patrickdevivo/askgit",
-      "content_hash": "803f613b6d2dd38087c11b45cf668158b43540ade1e09e06e70e0bdd7439a387",
-      "created_at": "2026-12-20T19:09:05.481Z"
+      "content_hash": "a3b68e08acce4de3ce8a6992f7c2a11861a5d31c074e7163d1582e2503c404dc",
+      "created_at": "2026-12-25T13:02:13.226Z"
     },
     "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants",
@@ -81864,8 +81864,8 @@
       "title": "Content & Information Intelligence: patrickdevivo-askgit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-patrickdevivo-askgit-learnings-content-information-intelligence-patrickdevivo-as.md",
       "repository": "patrickdevivo-askgit-learnings",
-      "content_hash": "ec1cd2d24f9db73ffa8e8b5254135885ca6a9fcc3c0ee47176ae83076420d21d",
-      "created_at": "2026-12-20T19:09:16.382Z"
+      "content_hash": "5c62c1b6e0e061ecff6188de6c3417352a6f45655ae69ed94785852d4b273ece",
+      "created_at": "2026-12-25T13:02:19.402Z"
     },
     "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants",
@@ -85881,8 +85881,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2eebeab6bb74addc18faecad45e6a3037264df993ef2e3e850fda9cd397e9520",
-      "created_at": "2026-12-25T10:55:10.543Z"
+      "content_hash": "487ece4f1012a6b7b6408aecc3e379ba0a11371f450a521ca87bee72a3e9f1f7",
+      "created_at": "2026-12-25T13:02:21.591Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

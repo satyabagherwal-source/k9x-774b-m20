@@ -21863,3 +21863,4 @@ Every entry in this ledger must capture:
 | `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `73563f72` | Multi-dimensional audit evidence | 2026-12-25T12:11:38.379Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `26eedeb4` | Multi-dimensional audit evidence | 2026-12-25T12:32:55.376Z |
 | `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `3fa997f1` | Multi-dimensional audit evidence | 2026-12-25T12:37:41.203Z |
+| `learn-github-patrickdevivo-askgit` | `https://github.com/patrickdevivo/askgit` | `43086dff` | Multi-dimensional audit evidence | 2026-12-25T13:02:12.371Z |

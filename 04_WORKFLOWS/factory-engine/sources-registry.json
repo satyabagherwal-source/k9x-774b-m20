@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T11:16:29.450Z",
+    "lastChecked": "2026-12-25T13:02:17.683Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T11:16:29.450Z"
+    "lastVerified": "2026-12-25T13:02:17.683Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T12:37:45.324Z",
-    "lastVerified": "2026-12-25T12:37:45.324Z",
+    "lastChecked": "2026-12-25T13:02:17.692Z",
+    "lastVerified": "2026-12-25T13:02:17.692Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1496,9 +1496,9 @@
   "zama-ai-tfhe-rs": {
     "name": "tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
-    "lastChecked": "2026-12-25T03:47:09.064Z",
+    "lastChecked": "2026-12-25T13:02:12.935Z",
     "revisionIdentifier": "de9af10f",
-    "lastVerified": "2026-12-25T03:47:09.064Z"
+    "lastVerified": "2026-12-25T13:02:12.935Z"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -3014,9 +3014,9 @@
   "neuron-core-neuron-ai": {
     "name": "neuron-ai",
     "officialUrl": "https://github.com/neuron-core/neuron-ai",
-    "lastChecked": "2026-12-24T02:53:06.787Z",
+    "lastChecked": "2026-12-25T13:02:15.364Z",
     "revisionIdentifier": "0d6a0201",
-    "lastVerified": "2026-12-24T02:53:06.787Z"
+    "lastVerified": "2026-12-25T13:02:15.364Z"
   },
   "imsnif-bandwhich": {
     "name": "bandwhich",
@@ -3652,12 +3652,12 @@
     "lastVerified": "2026-12-24T05:29:00.279Z"
   },
   "krakend-krakend-ce": {
-    "name": "krakend/krakend-ce",
+    "name": "krakend-ce",
     "officialUrl": "https://github.com/krakend/krakend-ce",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T05:29:06.476Z",
-    "lastVerified": "2026-12-24T05:29:06.476Z",
+    "lastChecked": "2026-12-25T13:02:10.157Z",
+    "lastVerified": "2026-12-25T13:02:10.157Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-krakend-krakend-ce",
@@ -3666,7 +3666,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1f5e0954"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -9070,5 +9071,36 @@
     "lastChecked": "2026-12-25T12:32:38.600Z",
     "revisionIdentifier": "69e998da",
     "lastVerified": "2026-12-25T12:32:38.600Z"
+  },
+  "patrickdevivo-askgit": {
+    "name": "patrickdevivo/askgit",
+    "officialUrl": "https://github.com/patrickdevivo/askgit",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T13:02:06.965Z",
+    "lastVerified": "2026-12-25T13:02:06.965Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-patrickdevivo-askgit",
+    "contentHash": "7e886e37f9545cca502c8d4afd236ae7f629cbae2af4674f3700c25cc515d643",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "luzikov-codex-seo-skill": {
+    "name": "codex-seo-skill",
+    "officialUrl": "https://github.com/Luzikov/codex-seo-skill",
+    "lastChecked": "2026-12-25T13:02:05.194Z",
+    "revisionIdentifier": "cdbf66bf55",
+    "lastVerified": "2026-12-25T13:02:05.194Z"
+  },
+  "zacharee-bifrost": {
+    "name": "Bifrost",
+    "officialUrl": "https://github.com/zacharee/Bifrost",
+    "lastChecked": "2026-12-25T13:02:07.692Z",
+    "revisionIdentifier": "78cbd052",
+    "lastVerified": "2026-12-25T13:02:07.692Z"
   }
 }
