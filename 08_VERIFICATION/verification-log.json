@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-8RDQ",
-    "timestamp": "2026-12-23T05:07:42.878Z",
-    "repository": "Open-Source-Legal/OpenContracts",
-    "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "e5b9463c4268da8933eb10170459f7acc92a615ba4fe00110ed0c9ec789e7811",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-PLMY",
-    "timestamp": "2026-12-23T05:20:48.586Z",
-    "repository": "meituan-longcat/LongCat-2.5",
-    "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
-    "contentHash": "c8be7668574e256e1ea1c6818ab4fed2c3334cb6133c0d7c396c3057d6276bfc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-PMW8",
     "timestamp": "2026-12-23T05:20:50.217Z",
     "repository": "metalbear-co/mirrord",
@@ -7490,6 +7460,36 @@
     "repository": "t8y2/dbx",
     "learningId": "learn-github-t8y2-dbx",
     "contentHash": "3da91a90566355f01968d214a9bd0d3c7c341840b5b785aebc61aa16f88fda43",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-9JCG",
+    "timestamp": "2026-12-25T04:15:40.336Z",
+    "repository": "black-forest-labs/flux-3-image-klein",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
+    "contentHash": "c88110d17761d3273ce36a3e926b6d324d568fc3c37c64c3fb3442c4684abf80",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-9LSR",
+    "timestamp": "2026-12-25T04:15:43.515Z",
+    "repository": "oven-sh/bun",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "7cab9c0ccff15c0ebd67bf437fd418c614f3f4761afbca080d71cd1aff77061b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

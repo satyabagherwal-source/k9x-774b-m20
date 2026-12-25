@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T04:00:58.174Z",
-  "total_cycles_completed": 20421,
-  "total_learnings_persisted": 20421,
-  "total_rules_promoted": 17157,
+  "last_updated": "2026-12-25T04:15:43.529Z",
+  "total_cycles_completed": 20423,
+  "total_learnings_persisted": 20423,
+  "total_rules_promoted": 17158,
   "history": [
-    {
-      "timestamp": "2026-12-24T10:14:21.506Z",
-      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T10:37:45.665Z",
-      "repository": "embassy-rs/embassy",
-      "learningId": "learn-github-embassy-rs-embassy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T10:37:50.621Z",
       "repository": "react/metro",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T04:00:58.174Z",
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T04:15:40.348Z",
+      "repository": "black-forest-labs/flux-3-image-klein",
+      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T04:15:43.529Z",
+      "repository": "oven-sh/bun",
+      "learningId": "learn-github-oven-sh-bun",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

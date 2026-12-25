@@ -4,22 +4,22 @@
 {
   "source_repository": "oven-sh/bun",
   "source_url": "https://github.com/oven-sh/bun",
-  "source_version": "bf196100",
+  "source_version": "f4d77ace",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-21T00:40:46.676Z",
+  "timestamp": "2026-12-25T04:15:44.014Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oven-sh-bun",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `bf196100`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-21T00:40:46.676Z`  
+> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `f4d77ace`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-25T04:15:44.014Z`  
 > **Learning ID**: `learn-github-oven-sh-bun`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `oven-sh/bun` (Commit: `bf196100`)
+- **Target Repository**: `oven-sh/bun` (Commit: `f4d77ace`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T00:40:44.334Z  
+> **Harvest Timestamp**: 2026-12-25T04:15:41.501Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97467 stars
+- **Stars / Engagement**: 97518 stars
 
 ---
 
@@ -984,11 +984,12 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #51230** (2026-12-19): **aws4 S3 part-upload signing: calls 2,001 to 12,000 use 10.25 µs of CPU each on Bun 1.5.0, 7.75 µs on Bun 1.4.5 (1.32 times) and 9.01 µs on Node 26.15.1**
-  *Symptoms*: ### What version of Bun is running?  1.5.0+9749a871a  ### What platform is your computer?  Linux 7.2.12 x86_64  ### What steps can reproduce the bug?  1. `mkdir repro && cd repro && bun add aws4@1.13.2` 2. Save this as `repro-put.mjs`:  ```js // usage: <node|bun> repro-put.mjs // aws4@1.13.2 signs 12,000 GET requests, then 12,000 multipart-upload PUT requests (a query string and a 1 KiB body hash). // Prints CPU per call (user + system, whole process) in calls 2,001 to 12,000 of each phase, and the share outside the main thread. import { createHash } from 'node:crypto'; import { appendFileSync, readFileSync } from 'node:fs'; import { createRequire } from 'node:module';  const aws4 = createRequire(import.meta.url)('aws4'); const CREDS = { accessKeyId: 'AKIAIOSFODNN7EXAMPLE', secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY' }; const sha = (s) => createHash('sha256').update(s).digest('hex'); const host = 'examplebucket.s3.amazonaws.com'; const body = 'x'.repeat(1024); const get = () =>   aws4.sign(     { host, path: '/2022/05/media/upload/photo-131.webp', method: 'GET', headers: { 'X-Amz-Content-Sha256': sha('') }, service: 's3', region: 'us-east-1' },     CREDS,   ).headers.Authorization; const put = () =>   aws4.sign(     {       host,       path: '/big/file.bin?partNumber=7&uploadId=VXBsb2FkIElEIGZvciA2aWWpbmcncyBteS1tb3ZpZS5tMnRzIHVwbG9hZA',       method: 'PUT',       headers: { 'Content-Type': 'application/octet-stream', 'X-Amz-Content-Sha256': sha(body) },      
+- **Issue #51676** (2026-12-23): **Vite 8 dev server crashes with \Cannot find package 'vite-module-runner:import-meta-resolve'\ because \
+ode:module.register\ is a silent no-op**
+  *Symptoms*: ### What version of Bun is running? 1.5.0+9749a871a  ### What platform is your computer? Microsoft Windows NT 10.0.26200.0 x64  ### What steps can reproduce the bug? Vite 8's bundled config/module runner (`src/module-runner/importMetaResolver.ts`) feature-detects Node's module loader hooks to rewrite `import.meta.resolve()` calls inside bundled `vite.config.ts` / plugins:  ```js if (module.registerHooks) {   module.registerHooks({ resolve: customizationHookResolve });   isHookRegistered = true;   return importMetaResolveWithCustomHook; } if (!module.register) return; try {   const hookModuleContent = `data:text/javascript,${encodeURI(customizationHooksModule)}`;   module.register(hookModuleContent); } catch (e) { ... } ```  Because `node:module`'s `Module.register` is exposed in Bun 1.5.0 as a silent no-op (`function register() { [native code] }` returning `undefined` without throwing or registering the hook), Vite's feature check thinks hook registration succeeded and emits `import.meta.resolve(vite-module-runner:import-meta-resolve/v1/...)`, which then throws `ERR_MODULE_NOT_FOUND` on any Vite 8 plugin/config that calls `import.meta.resolve(...)` during `vite dev`.  #### Minimal standalone reproduction (`repro.mjs`) ```js const mod = process.getBuiltinModule(node:module).Module; const ns = vite-module-runner:import-meta-resolve/v1/; const hookCode = ` export async function resolve(specifier, context, nextResolve) {   if (specifier.startsWith(${JSON.stringify(ns)})) {     co
 
-- **Issue #51217** (2026-12-19): **aws4 request signing: calls 2,001 to 12,000 use 9.19 µs of CPU each on Bun 1.5.0, 6.83 µs on Node 26.15.1 (1.35 times)**
-  *Symptoms*: ### What version of Bun is running?  1.5.0+9749a871a  ### What platform is your computer?  Linux 7.2.12 x86_64  ### What steps can reproduce the bug?  1. `mkdir repro && cd repro && bun add aws4@1.13.2` 2. Save this as `repro.mjs`:  ```js // usage: <node|bun> repro.mjs import { createHash } from 'node:crypto'; import { appendFileSync, readFileSync } from 'node:fs'; import { createRequire } from 'node:module';  const aws4 = createRequire(import.meta.url)('aws4'); const CREDS = { accessKeyId: 'AKIAIOSFODNN7EXAMPLE', secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY' }; const sha = (s) => createHash('sha256').update(s).digest('hex'); const url = new URL('https://examplebucket.s3.amazonaws.com/2022/05/media/upload/facebook-131__m4qhsQzwMdHCoc6UnBOYv.webp'); const sign = () =>   aws4.sign(     { host: url.host, path: url.pathname + url.search, method: 'GET', headers: { 'X-Amz-Content-Sha256': sha('') }, service: 's3', region: 'us-east-1' },     CREDS,   ).headers.Authorization;  const mainNs = () => Number(readFileSync('/proc/thread-self/schedstat', 'utf8').split(' ')[0]); const t0 = process.hrtime.bigint(), c0 = process.cpuUsage(), m0 = mainNs(); const at = []; let done = 0; for (const target of [2000, 12000, 25000, 50000, 100000, 200000, 210000]) {   for (; done < target; done++) sign();   const c = process.cpuUsage(c0);   at.push({ calls: done, wallMs: Number(process.hrtime.bigint() - t0) / 1e6, cpuMs: (c.user + c.system) / 1e3, mainMs: (mainNs() - m0) / 1e6 }); } // µ
+- **Issue #51559** (2026-12-22): **bun test: importOriginal() of a builtin that a preload already imported throws ENOENT**
+  *Symptoms*: ### What version of Bun is running?  1.5.0+9749a871a  ### What platform is your computer?  Linux 7.0.0 x86_64  ### What steps can reproduce the bug?  ```ts // preload.ts import 'node:fs' ```  ```ts // fs.test.ts import { expect, it, vi } from 'vitest'  vi.mock('node:fs', async importOriginal => ({   ...(await importOriginal<typeof import('node:fs')>()),   cpSync: vi.fn(), }))  it('mocks a builtin with its original exports', async () => {   const fs = await import('node:fs')   expect(vi.isMockFunction(fs.cpSync)).toBe(true) }) ```  ```sh bun test --preload ./preload.ts ./fs.test.ts ```  ### What is the expected behavior?  The test passes, as it does without the preload (`bun test ./fs.test.ts`): `importOriginal()` gives the builtin's real exports.  ### What do you see instead?  ``` error: Could not read "node:fs": No such file or directory (ENOENT) (fail) mocks a builtin with its original exports ```  The same happens with `--isolate`, and for `node:os`.  ### Additional information  It needs a builtin that is already loaded through a static ESM import. These preloads pass:  - one that imports only a different builtin - one that uses `require('node:fs')` - one that uses `process.getBuiltinModule('node:fs')`  A factory that doesn't call `importOriginal()` also passes.  Related pull requests and issues:  - #48305 describes this error and has a fix with tests. It was closed as stale without a review, and it notes that no issue exists. This is that issue. - #48702 has the same setu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1005,620 +1006,404 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74abad88` (2026-12-19)
-**Commit Message**: Fix regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check` and `bun:sqlite` (#51246)
+### Incident Patch 1: `c2267564` (2026-12-23)
+**Commit Message**: node:vm: Fix regressions in import() and error stacks (#51618)
 
 ### What does this PR do?
 
-Fixes regressions from Bun 1.4.
+Fixes unreleased `node:vm` regressions from #51478.
 
-This branch also contains #51159, #51157 and #51143, so that CI runs on
-all four together. Those three are merged first, one by one. After that,
-only the changes below are left here.
+With `microtaskMode: "afterEvaluate"`:
 
-**Module resolution: a file that was just written**
+- A caught `import()` failure no longer ends the process, and an
+uncaught one is reported without another evaluation. JSC wraps the
+loader's promise in a second one, which adopted it only at the next
+evaluation. These contexts now replace `LinkTimeConstant::importModule`
+to skip that wrapper.
+- A module that imports its importer no longer gets a `ReferenceError`.
+Its `import()` continues at the next evaluation, as in 1.5.0 and Node.
+- A replaced `Promise.prototype.then` or a plain `Promise` subclass no
+longer stalls `import()`.
 
-A program that wrote a file and loaded it with `import()` or `require()`
-right away could get "Cannot find module". It happened with `bun --hot`
-and `bun --watch`, and when several Workers wrote and loaded files in
-the same folder. A second try found the file. Bun 1.4 had this too, but
-it was rare.
+In every mode, the import, syntax and link errors that `node:vm` creates
+get a `stack` even without frames. Call sites get a `CallSite`
+constructor, as in Node.
 
-Bun keeps a list of the files in each folder. When a lookup fails, Bun
-throws the list of that folder away and looks again, but only if there
-was a list to throw away. If another thread had just done the same, for
-example the one that watches files for `--hot`, the lookup failed for
-good. Now a failed lookup is also repeated if any thread has thrown a
-list away since it began. The entry points of `Bun.build()` and the
-bundler's lookups with a file watcher get the same fix. Lookups cost
+Not addressed:
 
-**File**: `packages/bun-uws/src/AsyncSocket.h` (modified, +2/-1)
+- With `afterEvaluate`, a module's `import()` outside an evaluation
+still waits for the next one if the callback's result overrides
+`then()`. A rejection before that can count as unhandled.
+- Other errors without frames still have no `stack`.
+- #51478's slowdowns.
+
+### How did you verify your code work
+
+**File**: `src/jsc/bindings/CallSite.cpp` (modified, +10/-0)
 ```diff
-@@ -435,7 +435,8 @@ struct AsyncSocket {
-             }
-             ASSERT(optionally || result.first == length);
-             if (tail.length() && result.first == length) {
--                result.second |= write(tail.data(), tail.length()).second;
-+                /* This write flushes what src left buffered, so it alone says whether the socket still has to drain. */
-+                result.second = write(tail.data(), tail.length()).second;
-             }
-             return result;
-         }
-```
-
-**File**: `packages/bun-uws/src/HttpResponse.h` (modified, +7/-14)
-```diff
-@@ -819,32 +819,25 @@ struct HttpResponse : public AsyncSocket<SSL> {
-         // Special handling for extremely large data (greater than UINT_MAX bytes)
-         // most clients expect a max of UINT_MAX, so we need to split the write into multiple writes
-         if (length > UINT_MAX) {
--            bool has_failed = false;
-             size_t total_written = 0;
-             // Process full-sized chunks until remaining data is less than UINT_MAX
-             while (length > UINT_MAX) {
-                 size_t written = 0;
--                // Write a UINT_MAX-sized chunk and check for failure
-+                // Write a UINT_MAX-sized chunk
-                 // even after failure we continue writing because the data will be buffered
--                if(!this->write(data.substr(0, UINT_MAX), &written)) {
--                    has_failed = true;
--                }
-+                this->write(data.substr(0, UINT_MAX), &written);
-                 total_written += written;
-                 length -= UINT_MAX;
-                 data = data.substr(UINT_MAX);
-             }
--            // Handle the final chunk (less than UINT_MAX bytes)
--            if (length > 0) {
--                size_t written = 0;
--                if(!this->write(data, &written, isLast)) {
--                    has_failed = true;
--                }
--                total_written += written;
--            }
-+            // Handle the final chunk (1 to UINT_MAX bytes). It flushes what the others left buffered, so it alone says whether the socket still has to drain.
-+            size_t written = 0;
-+            const bool ok = this->write(data, &written, isLast);
-+            total_written += written;
-             if (writtenPtr) {
-                 *writtenPtr = total_written;
-             }
--            return !has_failed;
-+            return ok;
-         }
+@@ -22,12 +22,22 @@ namespace Zig {
  
+ const JSC::ClassInfo CallSite::s_info = { "CallSite"_s, &Base::s_info, nullptr, nullptr, CREATE_METHOD_TABLE(CallSite) };
  
-```
-
-**File**: `src/bundler/bundle_v2.rs` (modified, +6/-1)
-```diff
-@@ -6327,6 +6327,7 @@ pub mod bv2_impl {
-                 }
- 
-                 let mut had_busted_dir_cache = false;
-+                let bust_count = _resolver::Resolver::dir_cache_bust_count();
-                 let resolve_result: _resolver::Result<'a> = 'inner: loop {
-                     // The module that an onResolve callback named stands in for the resolver's answer.
-                     let resolved = match &mut ctx.plugin_answer {
-@@ -6381,7 +6382,11 @@ pub mod bv2_impl {
-                                                 import_record.kind,
-                                             );
-                                         // Only re-query if we previously had something cached.
--                                        if busted || has_new_package {
-+                                        if busted
-+                                            || has_new_package
-+                                            || _resolver::Resolver::dir_cache_bust_count()
-+                                                != bust_count
-+                                        {
-                                             had_busted_dir_cache = true;
-                                             continue 'inner;
-                                         }
-```
-
-**File**: `src/bundler/resolve_for_plugin.rs` (modified, +4/-1)
-```diff
-@@ -42,11 +42,14 @@ impl BundleV2<'_> {
-         };
-         let resolve_dir = bun_paths::Path::resolve(&[top_level_dir, resolve_dir]);
-         let mut resolve = |path: &[u8]| {
-+            let bust_count = Resolver::dir_cache_bust_count();
-             let mut result = resolver.resolve_with_framework(&resolve_dir, path, kind);
-             // As in `resolve_import_records`: the file can be newer than the cached listing of its directory.
-             if result.is_err() && self.bun_watcher.is_some() {
-                 let importer = bun_paths::Path::from_parts(&[&resolve_dir, b"importer"]);
--                if resolver.bust_dir_cache_from_specifier(&importer, path, kind) {
-+                if resolver.bust_dir_cache_from_specifier(&importer, path, kind)
-+                    || Resolver::dir_cache_bust_count() != bust_count
-+                {
-                     result = resolver.resolve_with_framework(&resolve_dir, path, kind);
-                 }
-             }
-```
-
-**File**: `src/bundler/transpiler.rs` (modified, +2/-1)
-```diff
-@@ -320,6 +320,7 @@ impl<'a> Transpiler<'a> {
-         entry_point: &'e [u8],
-         dot_slash: &'e OnceCell<Vec<u8>>,
-     ) -> crate::Result<resolver::Result<'e>> {
-+        let bust_count = Resolver::dir_cache_bust_count();
-         match self._resolve_entry_point(entry_point, dot_slash) {
-             Ok(r) => self.reject_unbundleable_entry_point(r, entry_point),
-             Err(err) => {
-@@ -338,7 +339,7 @@ impl<'a> Transpiler<'a> {
-                 }
- 
-                 // Only re-query if we previously had something cached.
--                if busted {
-+                if busted || Resolver::dir_cache_bust_count() != bust_count {
-                     if let Ok(result) = self._resolve_entry_point(entry_point, dot_slash) {
-                         return self.reject_unbundleable_entry_point(result, entry_point);
-                     }
-```
-
-**File**: `src/codegen/builtins/host/features-bun.builtins.ts` (modified, +1/-0)
-```diff
-@@ -278,6 +278,7 @@ export default b.declarations(
-     ...nativeBindings("Cpp", "JSSQLStatement.cpp", "createJSSQLStatementConstructor"),
-   ),
-   extendAll(["Sqlite"], "bun:sqlite"),
-+  extendAll(["Sqlite", "Buffer"], ...nativeBindings("Bindgen", "node_fs_binding.bind.ts", "findEmbeddedFile")),
- 
-   extendAll(
-     ["Sql", "X509", ...tlsSocketFeatures, "Int32Array", "Float32Array"],
-```
-
-**File**: `src/js/bun/sqlite.ts` (modified, +10/-19)
-```diff
-@@ -346,22 +346,10 @@ class Statement<ReturnType = unknown, ParamsType extends SQLQueryBindings[] = an
- 
- const cachedCount = Symbol.for("Bun.Database.cache.count");
- 
--// SQLite opens paths of the disk alone. The binding of node:fs reads what an executable holds.
--function readEmbeddedDatabase(filename: string) {
--  if (!Bun.isStandaloneExecutable) return;
--  let bytes: Buffer;
--  try {
--    bytes = require("internal/fs/binding").readFileSync(filename);
--  } catch {
--    return;
--  }
--  // A database in write-ahead mode needs a file beside it. Its last checkpoint is a database of the older mode.
--  if (bytes.length > 19) {
--    if (bytes[18] === 2) bytes[18] = 1;
--    if (bytes[19] === 2) bytes[19] = 1;
--  }
--  return bytes;
--}
-+const findEmbeddedFile: (path: string) => Buffer | string | undefined = $bindgen(
-+  "node_fs_binding.bind.ts",
-+  "findEmbeddedFile",
-+);
- 
- class Database implements SqliteTypes.Database {
-   declare exec: Database["run"];
-@@ -434,9 +422,12 @@ class Database implements SqliteTypes.Database {
-     try {
-       this.#handle = SQL.open(anonymous ? ":memory:" : filename, flags);
-     } catch (error) {
--      const bytes = (flags & constants.SQLITE_OPEN_READONLY) !== 0 ? readEmbeddedDatabase(filename) : undefined;
--      if (bytes === undefined) throw error;
--      this.#handle = SQL.deserialize(bytes, constants.SQLITE_DESERIALIZE_READONLY);
-+      const isReadOnly = (flags & constants.SQLITE_OPEN_READONLY) !== 0;
-+      // SQLite opens paths of the disk alone.
-+      const file = isReadOnly ? findEmbeddedFile(filename) : undefined;
-+      if (file === undefined) throw error;
-+      this.#handle =
-+        typeof file === "string" ? SQL.open(file, flags) : SQL.deserialize(file, constants.SQLITE_DESERIALIZE_READONLY);
-     }
-     this.filename = filename;
-   }
-```
-
-**File**: `src/jsc/VirtualMachine.rs` (modified, +5/-1)
-```diff
-@@ -4536,6 +4536,7 @@ impl VirtualMachine {
-                     false => t.resolver.bust_dir_cache(dir),
-                 })
-         };
-+        let bust_count = bun_resolver::Resolver::dir_cache_bust_count();
-         let result: bun_resolver::Result = loop {
-             let import_kind = match system {
-                 ModuleSystem::Esm => bun_ast::ImportKind::Stmt,
-@@ -4638,7 +4639,10 @@ impl VirtualMachine {
-                         (self.transpiler).with_mut(|t| t.resolver.bust_dir_cache_of_new_target());
- 
-                     // Only re-query if we previously had something cached.
--                    if busted || busted_target {
-+                    let was_busted = busted
-+                        || busted_target
-+                        || bun_resolver::Resolver::dir_cache_bust_count() != bust_count;
-+                    if was_busted {
-                         continue;
-                     }
-                     return Err(crate::CrateError::ModuleNotFound);
-```
-
----
-
-### Incident Patch 2: `acb5cf57` (2026-12-19)
-**Commit Message**: bun check and bun lint: load the whole project when files are named, and fixes for --aot and files that are rewritten in place (#51157)
-
-* With file names, `bun check` and `bun lint` load all files of the project, as `bun check` did in Bun 1.4.5. They could report a name, a property or a module as missing, and `bun lint --fix` could take away a type assertion or an `await` that is needed. The check of one file takes 94 MB more memory in a project of 1,927 files that mostly don't import each other, and 11 MB less for TypeScript's sources. For one file in each of ten projects, one of them with 5,000 files, `bun lint --type-aware` takes 0.35 s instead of 0.05 s.
-* bun check: lists that are filled by many calls in a loop, and nested `infer` types, no longer take twice as long for each call or level. The types are the same with several threads, and with --incremental in more cases.
-* bun lint: `--fix` skips six kinds of fixes where they would change what the program does, and every fix that would leave a type error. `no-useless-rename` keeps the `type` of `export { type A as A }`. `--infer-globals` finds the globals behind a `/// <reference` with a tab or in capitals. `--type-aware` no 
-
-**File**: `docs/bundler/fullstack.mdx` (modified, +7/-4)
-```diff
-@@ -559,7 +559,7 @@ Bun lazily resolves and loads each plugin and uses them to bundle your routes.
- 
- ## Inline Environment Variables
- 
--Bun can replace `process.env.*` references in your frontend JavaScript and TypeScript with their values at build time. Configure the `env` option in your `bunfig.toml`:
-+Bun can replace `process.env.*` and `import.meta.env.*` references in your frontend JavaScript and TypeScript with their values at build time. Configure the `env` option in your `bunfig.toml`:
- 
- ```toml title="bunfig.toml" icon="settings"
- [serve.static]
-@@ -569,11 +569,14 @@ env = "PUBLIC_*"  # only inline env vars starting with PUBLIC_ (recommended)
- ```
- 
- <Note>
--  Bun only replaces literal `process.env.FOO` references, not `import.meta.env` or indirect access like `const env =
-+  Bun only replaces literal `process.env.FOO` and `import.meta.env.FOO` references, not indirect access like `const env =
-   process.env; env.FOO`.
- 
--If an environment variable is not set, you may see runtime errors like `ReferenceError: process
--  is not defined` in the browser.
-+If an environment variable is not set, `import.meta.env.FOO` is `undefined`, and `process.env.FOO` can throw an error like
-+`ReferenceError: process is not defined` in the browser.
++static JSC_DECLARE_HOST_FUNCTION(callSiteConstructor);
++JSC_DEFINE_HOST_FUNCTION(callSiteConstructor, (JSC::JSGlobalObject * globalObject, JSC::CallFrame*))
++{
++    auto scope = DECLARE_THROW_SCOPE(globalObject->vm());
++    return JSC::throwVMError(globalObject, scope, "Not supported"_s);
++}
 +
-+A `define` for `import.meta.env` wins over `env`. A `define` for `process.env.FOO` also keeps the variable out of
-+`import.meta.env.FOO`, and one for all of `process.env` keeps every variable out of `import.meta.env`.
- 
- </Note>
- 
-```
-
-**File**: `docs/bundler/html-static.mdx` (modified, +6/-3)
-```diff
-@@ -276,11 +276,14 @@ env = "PUBLIC_*"  # only inline env vars starting with PUBLIC_ (recommended)
- ```
- 
- <Note>
--  Inlining only works with literal `process.env.FOO` references, not `import.meta.env` or indirect access like `const env =
--  process.env; env.FOO`.
-+  Inlining only works with literal `process.env.FOO` references, not indirect access like `const env = process.env;
-+  env.FOO`. The dev server also inlines `import.meta.env.FOO`, but `bun build` doesn't.
- 
- If an environment variable is not set, you may see runtime errors like `ReferenceError: process
--  is not defined` in the browser.
-+  is not defined` in the browser. In the dev server, `import.meta.env.FOO` is `undefined` then.
-+
-+A `define` for `import.meta.env` wins over `env`. A `define` for `process.env.FOO` also keeps the variable out of
-+`import.meta.env.FOO`, and one for all of `process.env` keeps every variable out of `import.meta.env`.
- 
- </Note>
- 
-```
-
-**File**: `docs/compiler/compatibility.mdx` (modified, +2/-1)
-```diff
-@@ -433,6 +433,7 @@ These differences are rare, and most of them come without a warning.
- | `?raw` and `?url` imports                                       | Use `with { type: "text" }` or `with { type: "file" }`                                     |
- | `console.*` diagnostics channels for the global `console`       | Replace the methods of `console`, or log through `new console.Console()`                   |
- | More than 32 GB of objects in one thread                        | Build with `--aot-huge-heap`                                                               |
-+| An expression that `bun run` reads differently (`TS100310`)     | Put the expression in parentheses, or write it differently                                 |
- | A program past a compiler limit (`TS100057`, `TS100202`)        | Pass `--no-aot`                                                                            |
- 
- ## Build warnings
-@@ -445,7 +446,7 @@ A warning doesn't stop the build, but the line it points at may fail at runtime.
- | `TS100064`                         | An import path isn't a constant                                                                      | [Check that the file is included](#dynamic-imports)                                                                                          |
- | `TS100080`                         | Code hooks the module loader                                                                         | [Remove the hook](#loader-hooks-and-the-module-cache)                                                                                        |
- | `TS100082`                         | The build can't tell which file a Worker starts from                                                 | Pass the file as another entry point                                                                                                         |
--| `TS100087`                         | A path from `import.meta` goes too far above the root                                                | Start the path from `__dirname`                                                                                                              |
-+| `TS100087`                         | A path from `import.meta` goes too far above the root                                                | Pass the `--root` that the warning names                                                                                                     |
- | `TS100089`                         | A dynamic path may name data files that aren't included                                              | Add the folder or the extension to the path                                                                                                  |
- | `TS100091`, `TS100092`, `TS100093` | Code changes `require.cache`, or passes it along                                                     | [Remove the change](#loader-hooks-and-the-module-cache)                                                                                      |
- | `TS100098`, `TS100172`             | Code reads a file that isn't embedded, or passes its path along                                      | Embed it with `--asset`                                                                                                                      |
-```
-
-**File**: `docs/lint/index.mdx` (modified, +1/-3)
-```diff
-@@ -62,9 +62,7 @@ Many rules can fix what they report. `--fix` applies those fixes and writes the
- bun lint --fix
- ```
- 
--As with ESLint, a few of these fixes can change what your program does, so review the changes. For example, `no-var` turns `var` into `let` even if a callback assigns the variable before the line that declares it, and then that assignment throws.
--
--Some other fixes that can alter behavior or drop a comment aren't applied by `--fix`, even if ESLint or oxlint do so. The problem is still reported, but only `--fix-suggestions` or `--fix-dangerously` applies the fix. Each rule's page says which flag it needs.
-+`--fix` is for changes that keep what your program does and keep your comments. Where a rule's fix is known to alter behavior or drop a comment, the problem is still reported, but only `--fix-suggestions` or `--fix-dangerously` applies the fix, even if ESLint or oxlint apply it with `--fix`. Each rule's page says which flag it needs.
- 
- ## Default rules
- 
-```
-
-**File**: `docs/lint/rules/eslint/no-extra-boolean-cast.mdx` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ deprecated: false
- 
- The test of an `if`, a loop or a `? :`, the operand of `!`, and the argument of `Boolean()` are already converted to a boolean. Writing `!!value` or `Boolean(value)` there converts twice and gives the same result.
- 
--`--fix` removes the cast. In a TypeScript file, it leaves the test of an `if` or a `? :` alone if the file shows that the value is a function, a promise or an enum member. TypeScript rejects `if (callback)` when `callback` is always defined, and `if (!!callback)` is how people tell it they mean it. `--fix-dangerously` removes those casts too.
-+`--fix` removes the cast. In a TypeScript file, it leaves the test of an `if` or a `? :` alone if the file shows that the value is a function, a promise or an enum member. A global that the file calls somewhere counts as a function. TypeScript rejects `if (callback)` when `callback` is always defined, and `if (!!callback)` is how people tell it they mean it. `--fix-dangerously` removes those casts too.
- 
- This rule is on by default.
- 
-```
-
-**File**: `docs/lint/rules/eslint/no-useless-rename.mdx` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ deprecated: false
- 
- `import { user as user }` and `const { id: id } = user` rename something to the name it already has. The short form means the same thing.
- 
--`--fix` removes the rename.
-+`--fix` removes the rename. It keeps the `type` in `import { type User as User }`, which ESLint's fix drops.
- 
- {/* Generated by src/codegen/lint-rule-docs.ts. Do not edit this section. */}
- 
-```
-
-**File**: `docs/lint/rules/eslint/no-var.mdx` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ deprecated: false
- 
- A `var` belongs to the whole function, not to the block it's written in, and you can read it before the line that declares it. `let` and `const` are scoped to their block and can't be used before they're declared, which turns a class of silent bugs into errors.
- 
--`--fix` rewrites `var` to `let` where that can't change what the code does.
-+`--fix` rewrites `var` to `let` where that can't change what the code does. It leaves a `var` alone if something can use the variable before the line that declares it, where a `var` is `undefined` and a `let` throws. That includes a function that uses the variable and is called, or passed on as a callback, before that line.
- 
- This rule is on by default in TypeScript files.
- 
-```
-
-**File**: `docs/lint/rules/node/no-exports-assign.mdx` (modified, +1/-1)
-```diff
-@@ -16,7 +16,7 @@ In a CommonJS file, `exports` is a local variable that starts out as `module.exp
- 
- An assignment that sets `module.exports` in the same statement is allowed, because both then hold the same value.
- 
--`--fix` rewrites `exports = ..` to `module.exports = ..`.
-+`--fix-dangerously` rewrites `exports = ..` to `module.exports = ..`. That changes what the module exports, so `--fix` leaves it alone.
- 
- {/* Generated by src/codegen/lint-rule-docs.ts. Do not edit this section. */}
- 
-```
-
----
-
-### Incident Patch 3: `bf196100` (2026-12-20)
-**Commit Message**: Fix regressions since Bun 1.5.0 in module.require(), bundled CommonJS files, mocks, test coverage and file slices (#51352)
-
-### What does this PR do?
-
-Fixes seven regressions that came to main after Bun 1.5.0. None of them is in a release:
-
-1. `bun run` and `bun test` ignored a `module.require` that a file sets itself.
-2. `require()` of a mocked module returned only what the mock's factory names, even if the factory passes the original's exports on as `default`.
-3. `bun test --coverage` reported lines of a CommonJS file as not run if the file ran a second time.
-4. `module.exports.default` was the exports object itself in some bundles.
-5. `Bun.file(path).slice(-n).size` was wrong after the file had changed.
-6. The stream of a `Bun.file()` ended too early if the program had called `exists()`, the file then grew, and the program asked for `size` before it made the stream.
-7. On Linux, `Bun.write()` of a slice of a file wrote every byte on file systems such as XFS, where Bun 1.5.0 lets both files share the blocks. A slice of 190 MB took 0.3 to 0.6 seconds, and takes 0.03 seconds again.
-
-For 3, a part of #51157 is taken back.
-
-It also fixes three things that Bun 1.5.0 has too:
-
-- `bun i
-
-**File**: `src/js_parser/commonjs_variables.rs` (modified, +26/-23)
-```diff
-@@ -97,37 +97,40 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
-             harmless > linked
-         };
-         let is_hidden = !has_only_harmless(false);
--        let require_hidden_from =
--            if !is_hidden || !self.options.bundle || self.reassignments.assigns_module_require {
--                Loc::EMPTY
--            } else if has_only_harmless(true) {
--                Loc { start: i32::MAX }
--            } else {
--                let keeps_module = |stmt: &&Stmt| match stmt.data {
--                    StmtData::SLocal(local) => local.decls.iter().all(|it| match it.binding.data {
--                        BData::BIdentifier(id) if is_module(id.r#ref) => {
--                            (it.value).is_none_or(|value| self.evaluates_to_module(value, true))
--                        }
--                        BData::BIdentifier(_) => true,
--                        _ => false,
--                    }),
--                    StmtData::SExpr(_)
--                    | StmtData::SFunction(_)
--                    | StmtData::SClass(_)
--                    | StmtData::SComment(_)
--                    | StmtData::SDirective(_)
--                    | StmtData::SEmpty(_) => true,
-+        let require_hidden_from = if !is_hidden || self.reassignments.assigns_module_require {
-+            Loc::EMPTY
-+        } else if has_only_harmless(true) {
-+            Loc { start: i32::MAX }
-+        } else {
-+            let keeps_module = |stmt: &&Stmt| match stmt.data {
-+                StmtData::SLocal(local) => local.decls.iter().all(|it| match it.binding.data {
-+                    BData::BIdentifier(id) if is_module(id.r#ref) => {
-+                        (it.value).is_none_or(|value| self.evaluates_to_module(value, true))
-+                    }
-+                    BData::BIdentifier(_) => true,
-                     _ => false,
--                };
--                let end = stmts.iter().take_while(keeps_module).count();
--                stmts.get(end).map_or(Loc::EMPTY, |it| it.loc)
-+                }),
-+                StmtData::SExpr(_)
-+                | StmtData::SFunction(_)
-+                | StmtData::SClass(_)
-+                | StmtData::SComment(_)
-+                | StmtData::SDirective(_)
-+                | StmtData::SEmpty(_) => true,
-+                _ => false,
-             };
-+            let end = stmts.iter().take_while(keeps_module).count();
-+            stmts.get(end).map_or(Loc::EMPTY, |it| it.loc)
-+        };
-         self.is_module_hidden = is_hidden;
-         self.module_require_hidden_from = require_hidden_from;
-     }
- 
-     /// Whether the `module.require` at this place is not that of the CommonJS wrapper, or may not be.
-     pub(crate) fn is_module_require_hidden(&self, loc: Loc) -> bool {
-+        // Where the file runs, `module` has a `require`, and the file can have set another one.
-+        if !self.options.bundle {
-+            return self.is_module_initialized;
-+        }
-         let end = self.module_require_hidden_from.start;
-         // "module.require('x'); var module = {}"
-         let runs_before = loc.start < end
-```
-
-**File**: `src/jsc/RuntimeTranspilerCache.rs` (modified, +2/-1)
-```diff
-@@ -110,7 +110,8 @@ bun_core::declare_scope!(cache, visible);
- /// `var arguments` is printed in a function with a block function of that name beside parameters that are not simple.
- /// Version 70: A block-level function stays in its block next to an enum or an unreachable `let` of its name.
- /// Version 71: Of an unreachable `let` that stays for that, only the name is printed.
--const EXPECTED_VERSION: u32 = 71;
-+/// Version 72: `module.require()` is printed as it is written in a file that gives its own `module` a value.
-+const EXPECTED_VERSION: u32 = 72;
- 
- /// Source files smaller than this are not written to / read from the on-disk
- /// transpiler cache. Originally 50 KiB, which excluded almost every file in a
-```
-
-**File**: `src/jsc/bindings/BunPlugin.cpp` (modified, +14/-1)
-```diff
-@@ -3344,7 +3344,8 @@ bool JSModuleMock::defineOwnProperty(JSObject* object, JSC::JSGlobalObject* glob
+ void initCallSiteClassStructure(JSC::LazyClassStructure::Initializer& init)
+ {
+     auto* prototype = CallSitePrototype::create(init.vm, CallSitePrototype::createStructure(init.vm, init.global, init.global->objectPrototype()), init.global);
+     auto* structure = CallSite::createStructure(init.vm, init.global, prototype);
++    auto* constructor = JSC::JSFunction::create(init.vm, init.global, 0, "CallSite"_s, callSiteConstructor, JSC::ImplementationVisibility::Public, JSC::NoIntrinsic, callSiteConstructor);
++    constructor->putDirect(init.vm, init.vm.propertyNames->prototype, prototype, JSC::PropertyAttribute::DontEnum | JSC::PropertyAttribute::DontDelete | JSC::PropertyAttribute::ReadOnly);
+     init.setPrototype(prototype);
+     init.setStructure(structure);
++    init.setConstructor(constructor);
  }
  
- // Whether `defaultValue`, from the factory's object, is the `default` of the module itself, as in `{ ...require("./module"), name: mock }`. Loads nothing:
--// a factory that has the original's `default` has loaded it. False if `module.exports` is a function, as its callers need a function and the object isn't one.
-+// a factory that has the original's `default` has loaded it. False if `module.exports` is a function, as its callers need a function and the object isn't one,
-+// and if the object lacks something that `default` has, as in `{ __esModule: true, default: fs, existsSync: mock }`.
- __attribute__((minsize)) static bool hasDefaultOfOriginal(Zig::GlobalObject* globalObject, JSModuleMock* mock, JSValue defaultValue)
- {
-     auto& vm = JSC::getVM(globalObject);
-@@ -3367,6 +3368,18 @@ __attribute__((minsize)) static bool hasDefaultOfOriginal(Zig::GlobalObject* glo
-     if (!hasOtherExport)
-         return false;
+ static JSC::JSFunction* calleeFunction(JSC::JSCell* callee)
+```
+
+**File**: `src/jsc/bindings/ErrorCode.cpp` (modified, +4/-1)
+```diff
+@@ -30,6 +30,7 @@
+ #include <atomic>
+ #include "ErrorCode.h"
+ #include "ErrorStackTrace.h"
++#include "FormatStackTraceForJS.h"
+ #include "KeyObject.h"
  
-+    if (JSObject* defaultObject = defaultValue.getObject(); defaultObject && !defaultObject->isCallable()) {
-+        JSC::PropertyNameArrayBuilder namesOfDefault(vm, PropertyNameMode::Strings, PrivateSymbolMode::Exclude);
-+        defaultObject->getPropertyNames(globalObject, namesOfDefault, DontEnumPropertiesMode::Include);
-+        RETURN_IF_EXCEPTION(scope, false);
-+        for (auto& name : namesOfDefault) {
-+            bool isInResult = name == vm.propertyNames->__esModule || result->hasProperty(globalObject, name);
-+            RETURN_IF_EXCEPTION(scope, false);
-+            if (!isInResult)
-+                return false;
+ namespace WTF {
+@@ -279,7 +280,9 @@ JSObject* createErrorInRealm(JSC::JSGlobalObject* realm, ErrorCode code, const S
+ {
+     if (message.isNull()) [[unlikely]]
+         return JSC::createOutOfMemoryError(realm);
+-    return createError(realm->vm(), realm, code, JSValue(jsString(realm->vm(), message)));
++    auto* error = createError(realm->vm(), realm, code, JSValue(jsString(realm->vm(), message)));
++    ensureErrorHasStack(realm->vm(), error);
++    return error;
+ }
+ 
+ WTF::String MessageBuilder::finish(JSC::JSGlobalObject* globalObject, JSC::ThrowScope& scope)
+```
+
+**File**: `src/jsc/bindings/FormatStackTraceForJS.cpp` (modified, +14/-0)
+```diff
+@@ -50,6 +50,20 @@ static WTF::String stackTraceHeaderOnly(const WTF::String& name, const WTF::Stri
+     return header;
+ }
+ 
++void ensureErrorHasStack(JSC::VM& vm, JSC::JSValue error)
++{
++    auto* instance = dynamicDowncast<ErrorInstance>(error);
++    if (!instance || instance->hasMaterializedErrorInfo() || !instance->realm()->stackTraceLimit())
++        return;
++    if (auto* frames = instance->stackTrace(); frames && !frames->isEmpty())
++        return;
++    JSValue messageValue = instance->getDirect(vm, vm.propertyNames->message);
++    WTF::String message;
++    if (messageValue && messageValue.isString())
++        message = asString(messageValue)->tryGetValue();
++    instance->putDirect(vm, vm.propertyNames->stack, jsString(vm, stackTraceHeaderOnly(errorTypeName(instance->errorType()), message)), JSC::PropertyAttribute::DontEnum | 0);
++}
++
+ // What the header does with a throw from the error's `name` (a getter, a Symbol, a toString): V8
+ // propagates it to a caller of the default Error.prepareStackTrace, and describes it in the header of
+ // the error.stack a prepareStackTrace callback sees.
+```
+
+**File**: `src/jsc/bindings/FormatStackTraceForJS.h` (modified, +3/-0)
+```diff
+@@ -70,6 +70,9 @@ WTF::String formatStackTrace(
+     WTF::Vector<JSC::StackFrame>& stackTrace,
+     JSC::JSObject* errorInstance);
+ 
++// JSC gives an error without frames no `stack`, where V8 gives it the header. For an error that native code just made. Runs no JS.
++void ensureErrorHasStack(JSC::VM& vm, JSC::JSValue error);
++
+ // JSC Host Functions - Error constructor methods
+ JSC_DECLARE_HOST_FUNCTION(errorConstructorFuncCaptureStackTrace);
+ JSC_DECLARE_HOST_FUNCTION(errorConstructorFuncAppendStackTrace);
+```
+
+**File**: `src/jsc/bindings/NodeVM.cpp` (modified, +107/-19)
+```diff
+@@ -7,6 +7,7 @@
+ #include "JavaScriptCore/ExecutableInfo.h"
+ #include "JavaScriptCore/WriteBarrierInlines.h"
+ #include "ErrorCode.h"
++#include "FormatStackTraceForJS.h"
+ #include <JavaScriptCore/SourceOrigin.h>
+ #include <JavaScriptCore/SourceProvider.h>
+ 
+@@ -26,6 +27,9 @@
+ #include "wtf/text/ExternalStringImpl.h"
+ 
+ #include "JavaScriptCore/FunctionPrototype.h"
++#include "JavaScriptCore/JSModuleLoader.h"
++#include "JavaScriptCore/JSPromisePrototype.h"
++#include "JavaScriptCore/LinkTimeConstant.h"
+ #include "JavaScriptCore/FunctionConstructor.h"
+ #include "JavaScriptCore/HeapAnalyzer.h"
+ 
+@@ -458,6 +462,17 @@ static bool isVMModule(JSGlobalObject* globalObject, JSObject* object)
+     return found;
+ }
+ 
++// True also if that `then` was replaced. Node's `await` skips it too, except for a subclass.
++static bool inheritsThenOfMainRealm(JSGlobalObject* globalObject, JSPromise* promise)
++{
++    VM& vm = globalObject->vm();
++    auto scope = DECLARE_THROW_SCOPE(vm);
++    PropertySlot slot(promise, PropertySlot::InternalMethodType::VMInquiry, &vm);
++    bool found = promise->getPropertySlot(globalObject, vm.propertyNames->then, slot);
++    RETURN_IF_EXCEPTION(scope, false);
++    return found && !slot.isTaintedByOpaqueObject() && slot.slotBase() == defaultGlobalObject(globalObject)->promisePrototype();
++}
++
+ // What to do with a result that is neither a vm.Module nor a namespace. Node always rejects.
+ enum class NonModuleResult : uint8_t {
+     Reject,
+@@ -524,6 +539,51 @@ static JSC::EncodedJSValue finishImport(JSGlobalObject* globalObject, JSValue re
+     return {};
+ }
+ 
++static JSPromise* finishImportInAfterEvaluateContext(NodeVMGlobalObject* context, JSPromise* promise, bool referrerIsModule, bool isSourcePhase, NonModuleResult nonModuleResult)
++{
++    VM& vm = context->vm();
++    auto* mainRealm = defaultGlobalObject(context);
++    auto* importPromise = JSPromise::create(vm, context->promiseStructure());
++
++    auto finishOnce = [promise, importPromise, isSourcePhase, nonModuleResult, didRun = false](JSGlobalObject* context, CallFrame*) mutable -> JSC::EncodedJSValue {
++        VM& vm = context->vm();
++        auto scope = DECLARE_THROW_SCOPE(vm);
++        if (std::exchange(didRun, true))
++            return JSValue::encode(jsUndefined());
++        if (promise->status() == JSPromise::Status::Rejected) {
++            scope.release();
++            importPromise->reject(vm, promise->result());
++            return JSValue::encode(jsUndefined());
 +        }
++        JSValue result = JSValue::decode(finishImport(context, promise->result(), isSourcePhase, nonModuleResult));
++        if (scope.exception()) [[unlikely]] {
++            importPromise->rejectWithCaughtException(vm, scope);
++            return JSValue::encode(jsUndefined());
++        }
++        scope.release();
++        importPromise->resolve(context, vm, result);
++        return JSValue::encode(jsUndefined());
++    };
++    auto* finish = JSNativeStdFunction::create(vm, context, 0, {}, WTF::move(finishOnce), promise, importPromise);
++
++    if (!referrerIsModule) {
++        // The context's queue comes first during an evaluation, and the main queue outside one.
++        promise->performPromiseThenExported(vm, context, finish, finish, jsUndefined());
++        promise->performPromiseThenExported(vm, mainRealm, finish, finish, jsUndefined());
++        return importPromise;
 +    }
 +
-     String specifier = mock->specifier->value(globalObject);
-     RETURN_IF_EXCEPTION(scope, false);
- 
-```
-
-**File**: `src/jsc/bindings/JSCommonJSModule.cpp` (modified, +0/-10)
-```diff
-@@ -456,15 +456,6 @@ bool hasRunAsCommonJS(Zig::GlobalObject* globalObject, JSModuleLoader* loader, c
-     return module && module->hasBegunToRun;
- }
- 
--bool hasFileRunAsCommonJS(Zig::GlobalObject* globalObject, const WTF::String& path)
--{
--    auto& vm = JSC::getVM(globalObject);
--    auto scope = DECLARE_TOP_EXCEPTION_SCOPE(vm);
--    auto* module = findInRequireMap(globalObject, globalObject->moduleLoader(), Identifier::fromString(vm, path));
--    scope.assertNoExceptionExceptTermination();
--    return module && module->hasBegunToRun;
--}
--
- bool isRunningAsCommonJS(Zig::GlobalObject* globalObject, JSModuleLoader* loader, const Identifier& key)
++    // The context's queue runs between the modules of a graph, before an importer has run. The main queue runs after them.
++    auto subscribe = [promise, finish](JSGlobalObject* context, CallFrame*) -> JSC::EncodedJSValue {
++        promise->performPromiseThenExported(context->vm(), defaultGlobalObject(context), finish, finish, jsUndefined());
++        return JSValue::encode(jsUndefined());
++    };
++    auto* ready = JSPromise::create(vm, mainRealm->promiseStructure());
++    ready->fulfill(vm, jsUndefined());
++    ready->performPromiseThenExported(vm, mainRealm, JSNativeStdFunction::create(vm, context, 0, {}, WTF::move(subscribe), promise, finish), jsUndefined(), jsUndefined());
++    return importPromise;
++}
++
+ static JSPromise* importModuleInner(JSGlobalObject* globalObject, JSString* moduleName, RefPtr<JSC::ScriptFetchParameters> parameters, const SourceOrigin& sourceOrigin, JSValue dynamicImportCallback, JSValue owner, JSC::ModulePhase phase)
  {
-     auto scope = DECLARE_THROW_SCOPE(JSC::getVM(globalObject));
-@@ -2026,7 +2017,6 @@ static JSC::SourceCode commonJSModuleSyntheticSourceCode(const SourceOrigin& sou
-                 if (runsAnew) [[unlikely]] {
-                     JSString* filename = keyValue.toString(globalObject);
-                     RETURN_IF_EXCEPTION(scope, nullptr);
--                    Zig::addCodeCoverageSourceID(vm, *provider);
-                     auto* moduleObject = createModuleObjectForImport(globalObject, graph.get(), entry, filename, filename, provider.releaseNonNull());
-                     RETURN_IF_EXCEPTION(scope, nullptr);
-                     moduleObject->ignoreESModuleAnnotation = ignoreESModuleAnnotation;
-```
-
-**File**: `src/jsc/bindings/JSCommonJSModule.h` (modified, +0/-2)
-```diff
-@@ -259,8 +259,6 @@ inline bool hasCommonJSExtension(WTF::StringView path)
- // A .cjs or .cts file without exports is an ES module where it is imported, because its text decides. This says whether a require() has
- // run the file before: then the import has nothing to run again.
- bool hasRunAsCommonJS(Zig::GlobalObject*, JSC::JSModuleLoader*, const JSC::Identifier& key);
--// The same for a file with any extension, in the require cache of the global object.
--bool hasFileRunAsCommonJS(Zig::GlobalObject*, const WTF::String& path);
- bool isRunningAsCommonJS(Zig::GlobalObject*, JSC::JSModuleLoader*, const JSC::Identifier& key);
+     VM& vm = globalObject->vm();
+@@ -558,12 +618,17 @@ static JSPromise* importModuleInner(JSGlobalObject* globalObject, JSString* modu
+     if (!isSourcePhase && !referrerIsModule)
+         nonModuleResult = promise ? NonModuleResult::Use : NonModuleResult::PreferNamespaceProperty;
  
- class RequireResolveFunctionPrototype final : public JSC::JSNonFinalObject {
+-    if (!promise || !promise->isThenFastAndNonObservable()) {
++    bool isOrdinaryPromise = promise && (promise->isThenFastAndNonObservable() || inheritsThenOfMainRealm(globalObject, promise));
++    RETURN_IF_EXCEPTION(scope, nullptr);
++    if (!isOrdinaryPromise) {
+         promise = JSPromise::create(vm, globalObject->promiseStructure());
+         pro
 ```
 
-**File**: `src/jsc/bindings/ModuleLoader.cpp` (modified, +7/-0)
+**File**: `src/jsc/bindings/NodeVMSourceTextModule.cpp` (modified, +9/-2)
 ```diff
-@@ -746,6 +746,13 @@ JSValue loadedBuiltinModule(Zig::GlobalObject* globalObject, const BunString& sp
-     if (!Bun__resolveAndFetchBuiltinModule(&specifier, &res))
-         return {};
-     auto tag = res.result.value.tag;
-+    // As in resolveAndFetchBuiltinModule(): the registry doesn't have these.
-+    if (tag == SyntheticModuleType::BunObject)
-+        return globalObject->bunObject();
-+    if (tag == SyntheticModuleType::NodeModule)
-+        return globalObject->m_nodeModuleConstructor.getInitializedOnMainThread(globalObject);
-+    if (tag == SyntheticModuleType::NodeProcess)
-+        return globalObject->processObject();
-     if (!(tag & SyntheticModuleType::InternalModuleRegistryFlag))
-         return {};
-     constexpr auto mask = (SyntheticModuleType::InternalModuleRegistryFlag - 1);
-```
-
-**File**: `src/jsc/bindings/ZigSourceProvider.cpp` (modified, +0/-4)
-```diff
-@@ -129,10 +129,6 @@ Ref<SourceProvider> SourceProvider::create(
-     if (isCodeCoverageEnabled && !isBuiltin) {
-         BunString sourceURLBunString = Bun::toString(sourceURLString);
-         shouldGenerateCodeCoverage = BunTest__shouldGenerateCodeCoverage(&sourceURLBunString);
--        // An import() of a CommonJS file that has run makes a text that never runs. It isn't always the same text, and then it would
--        // take the place of the one that ran.
--        if (shouldGenerateCodeCoverage && sourceType == JSC::SourceProviderSourceType::Program && Bun::hasFileRunAsCommonJS(globalObject, sourceURLString))
--            shouldGenerateCodeCoverage = false;
+@@ -4,6 +4,7 @@
+ #include "NodeVMSyntheticModule.h"
+ 
+ #include "ErrorCode.h"
++#include "FormatStackTraceForJS.h"
+ #include "JSDOMExceptionHandling.h"
+ 
+ #include "wtf/HashSet.h"
+@@ -123,7 +124,10 @@ NodeVMSourceTextModule* NodeVMSourceTextModule::create(VM& vm, JSGlobalObject* g
+ 
+     // A syntax error wins over rejected cachedData, as in Node.
+     ModuleProgramExecutable* executable = ModuleProgramExecutable::tryCreate(realm, ptr->sourceCode());
+-    RETURN_IF_EXCEPTION(scope, {});
++    if (auto* exception = scope.exception()) [[unlikely]] {
++        ensureErrorHasStack(vm, exception->value());
++        return nullptr;
++    }
+     if (!executable) {
+         throwSyntaxError(globalObject, scope, "Failed to create cached executable"_s);
+         return nullptr;
+@@ -166,7 +170,9 @@ JSModuleRecord* NodeVMSourceTextModule::analyzeSourceText(JSGlobalObject* global
+         parserError);
+ 
+     if (parserError.isValid()) {
+-        throwException(globalObject, scope, parserError.toErrorObject(realm, m_sourceCode));
++        JSObject* error = parserError.toErrorObject(realm, m_sourceCode);
++        ensureErrorHasStack(vm, error);
++        throwException(globalObject, scope, error);
+         return nullptr;
      }
  
-     const auto getSourceOrigin = [&]() -> SourceOrigin {
+@@ -607,6 +613,7 @@ JSValue NodeVMSourceTextModule::instantiate(JSGlobalObject* globalObject)
+             return {};
+         replaceUnlinkedRecords(callerGlobalObject);
+         RETURN_IF_EXCEPTION(scope, {});
++        ensureErrorHasStack(vm, exception->value());
+         scope.throwException(globalObject, exception);
+         return {};
+     }
 ```
 
-**File**: `src/runtime.js` (modified, +0/-2)
+**File**: `test/js/node/v8/capture-stack-trace.test.js` (modified, +12/-0)
 ```diff
-@@ -419,6 +419,4 @@ export var __exportCjs = /* @__PURE__ */ (target, getters, setters) => {
-       enumerable: true,
-       configurable: true,
-     });
--  // The linker binds `ns.default` to `module.exports`. Code that gets the namespace as a value reads it here.
--  if (!getters.default) __defProp(target, "default", { value: target, writable: true, configurable: true });
- };
+@@ -2609,3 +2609,15 @@ test.concurrent("a stack taken while a CommonJS module loads names the frame of
+   });
+   expect(exitCode).toBe(0);
+ });
++
++test("a call site has a CallSite constructor that cannot be called", () => {
++  Error.prepareStackTrace = (_, sites) => sites;
++  const [site] = new Error().stack;
++  Error.prepareStackTrace = origPrepareStackTrace;
++
++  const CallSite = site.constructor;
++  expect({ name: CallSite.name, length: CallSite.length }).toEqual({ name: "CallSite", length: 0 });
++  expect(CallSite.prototype).toBe(Object.getPrototypeOf(site));
++  expect(() => CallSite()).toThrow(new Error("Not supported"));
++  expect(() => new CallSite()).toThrow(new Error("Not supported"));
++});
+```
+
+**File**: `test/js/node/vm/vm.test.ts` (modified, +282/-0)
+```diff
+@@ -4055,6 +4055,14 @@ describe.each([
+     expect(check(getSites(context))).toEqual({ array: true, site: true, method: true, json: true, error: true });
+   });
+ 
++  test("the constructor of a call site is the CallSite of its context", () => {
++    const context = contextWithCallSites();
++    const site = runInContext("new Error().stack[0]", context);
++    expect(site.constructor.prototype).toBe(Object.getPrototypeOf(site));
++    expect(site.constructor).toBeInstanceOf(runInContext("Function", context));
++    expect(() => new site.constructor()).toThrow(runInContext("Error", context));
++  });
++
+   test("each context has one CallSite prototype of its own", () => {
+     const [first, second] = [contextWithCallSites(), contextWithCallSites()];
+     runInContext("Object.getPrototypeOf(new Error().stack[0]).added = 1;", first);
+@@ -4196,6 +4204,13 @@ describe.each<[string, (code: string, context: object, importModuleDynamically:
+     expect(await run('import("dep")', context, () => new Lazy(() => {}))).toBe(module.namespace);
+   });
+ 
++  test("calls the replaced then() of another context", async () => {
++    const lazy = runInNewContext("Promise.prototype.then = resolve => resolve(value); Promise.resolve();", {
++      value: pathNamespace,
++    });
++    expect(await run('import("dep")', createContext({}), () => lazy)).toBe(pathNamespace);
++  });
++
+   test("reads an overridden namespace getter", async () => {
+     const context = createContext({});
+     const module = Object.defineProperty(synthetic(context), "namespace", { get: () => pathNamespace });
+@@ -4231,6 +4246,273 @@ test.each<[string, (code: string, importModuleDynamically: any) => unknown]>([
+   expect(await run('import("dep")', async () => wrapper)).toBe(wrapper);
+ });
+ 
++test.concurrent("a failed import() in an afterEvaluate context is unhandled only if nothing catches it", async () => {
++  const code = `
++    const vm = require("node:vm");
++    const text = error => error.code ?? error.message;
++    process.on("unhandledRejection", error => console.log("unhandled", text(error)));
++    for (const importModuleDynamically of [
++      undefined,
++      () => { throw new Error("throws"); },
++      async () => { throw new Error("rejected"); },
++      async () => { await null; throw new Error("rejects"); },
++      async () => { await null; },
++    ]) {
++      const context = vm.createContext({ caught: error => console.log("caught", text(error)) }, { microtaskMode: "afterEvaluate" });
++      const imports = '[() => import("dep").catch(e => caught(e)), () => import.source("dep").catch(e => caught(e)), () => import("dep"), () => import.source("dep")]';
++      for (const run of vm.runInContext(imports, context, { importModuleDynamically })) {
++        run();
++        await new Promise(setImmediate);
++        console.log("evaluation");
++        vm.runInContext("", context);
++        await new Promise(setImmediate);
++      }
++    }
++  `;
++  await using proc = Bun.spawn({ cmd: [bunExe(), "-e", code], env: bunEnv, stderr: "pipe" });
++  const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
++  const expected = [
++    "ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING",
++    "throws",
++    "rejected",
++    "rejects",
++    "ERR_VM_MODULE_NOT_MODULE",
++  ].map(
++    text =>
++      `evaluation\ncaught ${text}\nevaluation\ncaught ${text}\nunhandled ${text}\nevaluation\nunhandled ${text}\nevaluation\n`,
++  );
++  expect({ stdout, stderr, exitCode }).toEqual({ stdout: expected.join(""), stderr: "", exitCode: 0 });
++});
++
++test.concurrent("a module's failed import() is reported without another evaluation of its context", async () => {
++  const code = `
++    const vm = require("node:vm");
++    process.on("unhandledRejection", error => console.log(error.code ?? error.message));
++    for (const importModuleDynamically of [
++      () => {},
++      async () => { await null; throw new Error("rejects"); },
++      () => ({ then: (_, reject) => reject(new Error("thenable")) }),
++      vm.runInNewContext('async () => { await null; throw new Error("other context"); }'),
++    ]) {
++      const context = vm.createContext({}, { microtaskMode: "afterEvaluate" });
++      const module = new vm.SourceTextModule('import("dep");', { context, importModuleDynamically });
++      await module.link(() => {});
++      await module.evaluate();
++      await new Promise(setImmediate);
++    }
++  `;
++  await using proc = Bun.spawn({ cmd: [bunExe(), "-e", code], env: bunEnv, stderr: "pipe" });
++  const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
++  expect({ stdout, stderr, exitCode }).toEqual({
++    stdout: "ERR_VM_MODULE_NOT_MODULE\nrejects\nthenable\nother context\n",
++    stderr: "",
++    exitCode: 0,
++  });
++});
++
++test.each([false, true])("imports in an afterEvaluate context settle in order (pending: %p)", async pending => {
++  const context = createContext({}, { microtaskMode: "afterEvaluate" });
++  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #51408** (closed): Fix loose primitive comparison in deep equality (@mydd7)
-- **PR #51405** (closed): image: keep the requested width when only one side is given (@mydd7)
-- **PR #51352** (2026-12-20): Fix regressions since Bun 1.5.0 in module.require(), bundled CommonJS files, mocks, test coverage and file slices (@Jarred-Sumner)
-- **PR #51323** (closed): bundler: assign class fields when tsconfig target is below ES2022 (@sosukesuzuki)
-- **PR #51322** (closed): js_parser: drop static fields without a value where tsc does (@sosukesuzuki)
-- **PR #51314** (closed): js_parser: let a class refer to the class its decorator returns (@sosukesuzuki)
+- **PR #51618** (2026-12-23): node:vm: Fix regressions in import() and error stacks (@sosukesuzuki)
+- **PR #51616** (2026-12-23): Bun.CryptoHasher: Faster hashing of small inputs (@alii)
+- **PR #51609** (2026-12-23): FileSystemRouter: Read each folder once in reload() (@alii)
+- **PR #51598** (2026-12-23): Faster base64 writes, URL setters and stream readers (@alii)
+- **PR #51592** (2026-12-22): init, create: Don't wipe your files or hide a failure (@alii)
+- **PR #51586** (closed): test: Format the test folder with bun fmt (@alii)
 
 ---
 
@@ -1638,32 +1423,40 @@ It also fixes three things that Bun 1.5.0 has too:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check`
+## X. node:vm: Fix regressions in import() and error stacks
 
 **RULE**:
-When implementing operations in `packages/bun-uws/src/AsyncSocket.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/jsc/bindings/CallSite.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74abad88`: regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check` and `bun:sqlite`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c2267564`: node:vm: Fix regressions in import() and error stacks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/bun-uws/src/AsyncSocket.h`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/jsc/bindings/CallSite.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                /* This write flushes what src left buffered, so it alone says whether the socket still has to drain. */
-                result.second = write(tail.data(), tail.length()).second;
+static JSC_DECLARE_HOST_FUNCTION(callSiteConstructor);
+JSC_DEFINE_HOST_FUNCTION(callSiteConstructor, (JSC::JSGlobalObject * globalObject, JSC::CallFrame*))
+{
+    auto scope = DECLARE_THROW_SCOPE(globalObject->vm());
+    return JSC::throwVMError(globalObject, scope, "Not supported"_s);
+}
+
+    auto* constructor = JSC::JSFunction::create(init.vm, init.global, 0, "CallSite"_s, callSiteConstructor, JSC::ImplementationVisibility::Public, JSC::NoIntrinsic, callSiteConstructor);
+    constructor->putDirect(init.vm, init.vm.propertyNames->prototype, prototype, JSC::PropertyAttribute::DontEnum | JSC::PropertyAttribute::DontDelete | JSC::PropertyAttribute::ReadOnly);
+    init.setConstructor(constructor);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                result.second |= write(tail.data(), tail.length()).second;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74abad88` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c2267564` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

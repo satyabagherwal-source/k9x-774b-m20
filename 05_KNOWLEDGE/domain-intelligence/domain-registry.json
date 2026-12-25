@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T04:01:48.223Z",
+  "last_updated": "2026-12-25T04:15:56.971Z",
   "total_records": 4760,
   "domains": {
     "A": {
@@ -10575,8 +10575,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d4ff061e1d1c8478789cdda93151ec778f09682fac9122e79e21df41bdede444",
-      "created_at": "2026-12-25T00:39:16.312Z"
+      "content_hash": "968880141397c09c31206e28ac07458fe6d2004923766bf77af83380e0f6bba1",
+      "created_at": "2026-12-25T04:15:56.971Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -19408,8 +19408,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "3754099b1ddf4092edf3c540593b41c9a26299695b0adede0903f7f9580d314f",
-      "created_at": "2026-12-22T18:48:33.314Z"
+      "content_hash": "eeafc6187cc5bfc039a309b0e7fe249f59d44095e17ea33e07a8dbe68d26348d",
+      "created_at": "2026-12-25T04:15:44.483Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -19468,8 +19468,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "6e47bdf11d38e71411adc1678cd8d0ca184f411bc26a38afad589b979910c2d7",
-      "created_at": "2026-12-22T18:49:21.421Z"
+      "content_hash": "fc195a5e0c0761a8ae2d1553f1bfb19418f9c5576547f27800adbea1c220ceb6",
+      "created_at": "2026-12-25T04:15:52.986Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",
@@ -21932,8 +21932,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-research-knowledge-intelligence-black-fo.md",
       "repository": "black-forest-labs/flux-3-image-klein",
-      "content_hash": "bbc07669736d4f2ec58ae23af93eedba8fd12d11a944bca47a24938f96038a1d",
-      "created_at": "2026-12-20T05:41:21.257Z"
+      "content_hash": "1e7dec9e535b684570235d80ca7fb73cefaa90da9bf6327ce393c486b2e4f302",
+      "created_at": "2026-12-25T04:15:40.834Z"
     },
     "domain_intelligence-architecture-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tw93-mole-core-invariants",
@@ -22001,8 +22001,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
-      "content_hash": "f37a71347e5fedf15d6e8d97fe533b4378c1d1041d113d0b9412d1aad4dadfb4",
-      "created_at": "2026-12-20T05:41:36.248Z"
+      "content_hash": "18cf527437f37c26da94482b35151b71806322abe795d25661349b41c61f4f52",
+      "created_at": "2026-12-25T04:15:54.808Z"
     },
     "domain_intelligence-architecture-intelligence-tw93-mole-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tw93-mole-learnings-core-invariants",

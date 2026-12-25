@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T04:01:48.694Z",
+  "last_updated": "2026-12-25T04:15:57.412Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40752,
+  "total_items": 40755,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4ff061e1d1c8478789cdda93151ec778f09682fac9122e79e21df41bdede444",
+      "content_hash": "968880141397c09c31206e28ac07458fe6d2004923766bf77af83380e0f6bba1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T00:39:16.312Z"
+      "persisted_at": "2026-12-25T04:15:56.971Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbcfa14d2fc05c00927d80a01e23846abec4bc73458ce9ee87f4cd43d321ab1c",
+      "content_hash": "9d28f84bedc0d171de6d73c8bfc48f6343963e71007331948886d2922ba97ef9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T00:39:16.724Z"
+      "persisted_at": "2026-12-25T04:15:57.412Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -246788,8 +246788,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "eb769f9e",
-      "content_hash": "4ca8158c514eccb0f3d11746439749f30b28ed7f67e9c255468ef08ec6d9da01",
+      "source_version": "f4d77ace",
+      "content_hash": "7cab9c0ccff15c0ebd67bf437fd418c614f3f4761afbca080d71cd1aff77061b",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -246917,6 +246917,11 @@
           "number": 15192,
           "title": "regressions from 1.4 in module resolution, `node:http`, `bun build`, `bun check`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15862,
+          "title": "vm: Fix regressions in import() and error stacks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246924,7 +246929,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:48:32.527Z",
+      "verified_at": "2026-12-25T04:15:42.981Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246940,10 +246945,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "eb769f9e",
-      "content_hash": "3754099b1ddf4092edf3c540593b41c9a26299695b0adede0903f7f9580d314f",
+      "source_version": "f4d77ace",
+      "content_hash": "eeafc6187cc5bfc039a309b0e7fe249f59d44095e17ea33e07a8dbe68d26348d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:48:33.314Z"
+      "persisted_at": "2026-12-25T04:15:44.483Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun",
@@ -246952,10 +246957,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "eb769f9e",
-      "content_hash": "6fa349805ee3f69be84723b0cff7f5d0f55fa5294fe48ab2d6bb3122c01745c1",
+      "source_version": "f4d77ace",
+      "content_hash": "8b68700138786050584e9b74dd91eec301a9580f5654fc715e52b03d6c2112c0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:48:33.638Z"
+      "persisted_at": "2026-12-25T04:15:45.044Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -247020,9 +247025,9 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e47bdf11d38e71411adc1678cd8d0ca184f411bc26a38afad589b979910c2d7",
+      "content_hash": "fc195a5e0c0761a8ae2d1553f1bfb19418f9c5576547f27800adbea1c220ceb6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:49:21.421Z"
+      "persisted_at": "2026-12-25T04:15:52.986Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings",
@@ -247032,9 +247037,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "70d8436b06be3331a0a8985e64c0b88d432e22e2b9b34c526818cafd7a835c6c",
+      "content_hash": "8257f2a842f1828c86cada37c123cb347c39f10bdd7752bde5df395adbf642f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:49:21.840Z"
+      "persisted_at": "2026-12-25T04:15:53.429Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -259622,7 +259627,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
       "source_version": "hf-black-forest-labs-flux-3-image-klein",
-      "content_hash": "4188d4d8b5a04840d779106d6154dabc93a7669c806acf33b5f265f6750af754",
+      "content_hash": "c88110d17761d3273ce36a3e926b6d324d568fc3c37c64c3fb3442c4684abf80",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md",
       "promoted_rules": [
@@ -259647,7 +259652,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T05:41:20.289Z",
+      "verified_at": "2026-12-25T04:15:39.835Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259664,9 +259669,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein Core Invariants",
       "repository": "black-forest-labs/flux-3-image-klein",
       "source_version": "hf-black-forest-labs-flux-3-image-klein",
-      "content_hash": "bbc07669736d4f2ec58ae23af93eedba8fd12d11a944bca47a24938f96038a1d",
+      "content_hash": "1e7dec9e535b684570235d80ca7fb73cefaa90da9bf6327ce393c486b2e4f302",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T05:41:21.257Z"
+      "persisted_at": "2026-12-25T04:15:40.834Z"
     },
     "learn-github-tw93-mole": {
       "learning_id": "learn-github-tw93-mole",
@@ -260070,9 +260075,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
       "source_version": "HEAD",
-      "content_hash": "f37a71347e5fedf15d6e8d97fe533b4378c1d1041d113d0b9412d1aad4dadfb4",
+      "content_hash": "18cf527437f37c26da94482b35151b71806322abe795d25661349b41c61f4f52",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T05:41:36.248Z"
+      "persisted_at": "2026-12-25T04:15:54.808Z"
     },
     "candidate_directive-clean-bound-container-cache-enumeration": {
       "item_id": "candidate_directive-clean-bound-container-cache-enumeration",
@@ -278624,10 +278629,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "bf196100",
-      "content_hash": "e755a1c2bc3eed71dafd3c0b7bc4aa16d9c0e7555892d3784121bd4354f5ca43",
+      "source_version": "f4d77ace",
+      "content_hash": "484d9545bccd701a74c7d9134f86edb62aabcf2686ef9186d74d6b83dd3f7d77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:40:47.594Z"
+      "persisted_at": "2026-12-25T04:15:45.443Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -278649,9 +278654,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d47353fc60e598651f51882519ed46ac5b93d4a7b8e162cfb57b7d4744966b2",
+      "content_hash": "8c41955e1817c0abfa4b19d503a23ed1e25d4721c25f473535133643470aa87f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:41:00.205Z"
+      "persisted_at": "2026-12-25T04:15:53.839Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -566745,13 +566750,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J8FL-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9VRS-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7a37e1c7b539b315bd5970e97ff4a3a050533368f58b4391c535453f34b32fe",
+      "content_hash": "7f95917af06db00795f92f1cda96042617c02f10fa0c476fd758c85cbb290d2b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T00:39:15.826Z"
+      "persisted_at": "2026-12-25T04:15:56.440Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -573765,6 +573770,44 @@
       "content_hash": "723f3c6484aec6af2576257e45fde12044e3df2e81c897239241c781a44c48e8",
       "domain_letter": "H",
       "persisted_at": "2026-12-25T04:01:42.408Z"
+    },
+    "rule-15862": {
+      "learning_id": "rule-15862",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15862,
+      "title": "vm: Fix regressions in import() and error stacks",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "f4d77ace",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T04:15:42.981Z"
+    },
+    "candidate_directive-vm-fix-regressions-in-import-and-error-stacks": {
+      "item_id": "candidate_directive-vm-fix-regressions-in-import-and-error-stacks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9M6L-vm-fix-regressions-in-import-and-error-stacks.md",
+      "title": "vm: Fix regressions in import() and error stacks",
+      "repository": "oven-sh/bun",
+      "source_version": "f4d77ace",
+      "content_hash": "c5bd11b78eca1784105f337850abb0237cc1a725dc4c0deb804e159c60aee321",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T04:15:44.015Z"
+    },
+    "candidate_directive-node-vm-fix-regressions-in-import-and-error-stacks": {
+      "item_id": "candidate_directive-node-vm-fix-regressions-in-import-and-error-stacks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9SQ9-node-vm-fix-regressions-in-import-and-error-stacks.md",
+      "title": "node:vm: Fix regressions in import() and error stacks",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "29704239424d1bdfde0fa33696e7950ce7d3b56aa938020329d1c609c9be6061",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T04:15:52.498Z"
     }
   },
   "ai-builder-brain": {

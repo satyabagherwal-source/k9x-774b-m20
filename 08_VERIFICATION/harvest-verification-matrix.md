@@ -21756,3 +21756,5 @@
 | `CYCLE-20261225-QH1M` | `2026-12-25T04:00:50.890Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15860` | Yes (`7da31bfe...`) |
 | `CYCLE-20261225-QMNL` | `2026-12-25T04:00:58.161Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15861` | Yes (`3da91a90...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T04:01:40.341Z` | `tokio-rs-tokio` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-EC602C09` [Domain H] | Yes (`88395c3a...`) |
+| `CYCLE-20261225-9JCG` | `2026-12-25T04:15:40.336Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`c88110d1...`) |
+| `CYCLE-20261225-9LSR` | `2026-12-25T04:15:43.515Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15862` | Yes (`7cab9c0c...`) |

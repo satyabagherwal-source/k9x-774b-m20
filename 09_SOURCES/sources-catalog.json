@@ -1545,8 +1545,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein",
     "license": "Open-Source",
-    "contentHash": "4188d4d8b5a04840d779106d6154dabc93a7669c806acf33b5f265f6750af754",
-    "lastHarvestedAt": "2026-12-20T05:41:20.824Z",
+    "contentHash": "c88110d17761d3273ce36a3e926b6d324d568fc3c37c64c3fb3442c4684abf80",
+    "lastHarvestedAt": "2026-12-25T04:15:40.341Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein"
   },
   "hf-pyannote-speaker-diarization-community-1": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "eb769f9e",
+    "sourceVersion": "f4d77ace",
     "license": "NOASSERTION",
-    "contentHash": "4ca8158c514eccb0f3d11746439749f30b28ed7f67e9c255468ef08ec6d9da01",
-    "lastHarvestedAt": "2026-12-22T18:48:32.932Z",
+    "contentHash": "7cab9c0ccff15c0ebd67bf437fd418c614f3f4761afbca080d71cd1aff77061b",
+    "lastHarvestedAt": "2026-12-25T04:15:43.521Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {

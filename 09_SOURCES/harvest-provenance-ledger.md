@@ -21789,3 +21789,5 @@ Every entry in this ledger must capture:
 | `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `997b277c` | Multi-dimensional audit evidence | 2026-12-25T04:00:50.896Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `b793d2ae` | Multi-dimensional audit evidence | 2026-12-25T04:00:58.167Z |
 | `learn-dom-h-ec602c09` | `project://tokio-rs-tokio` | `1aa0232a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md` | 2026-12-25T04:01:40.341Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-25T04:15:40.341Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `f4d77ace` | Multi-dimensional audit evidence | 2026-12-25T04:15:43.521Z |
