@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T09:36:59.901Z",
+  "last_updated": "2026-12-25T10:01:44.933Z",
   "directives": [
     {
       "id": "CD-001",
@@ -189487,6 +189487,81 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EC9A47-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-KT0B",
+      "directive_title": "Keep crew on the ship and fit their hands and feet to the rendered surfaces",
+      "source_repo": "indexable-inc-blaze-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KT0B-keep-crew-on-the-ship-and-fit-their-hands-and-feet-to-the-rendered-surfaces.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MINC",
+      "directive_title": "Pre-Source Property Pipeline Ordering Invariant",
+      "source_repo": "lottie-react-native-lottie-react-native-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MINC-pre-source-property-pipeline-ordering-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MIND",
+      "directive_title": "Window Detachment Guard for Deferred Native Animations",
+      "source_repo": "lottie-react-native-lottie-react-native-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MIND-window-detachment-guard-for-deferred-native-animations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-H9D6",
+      "directive_title": "Window Detachment Guard for Deferred Native Animations",
+      "source_repo": "lottie-react-native/lottie-react-native",
+      "source_commit": "5450bcfc",
+      "staged_file": "11_INBOX/candidate-directives/CD-H9D6-window-detachment-guard-for-deferred-native-animations.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KPH4",
+      "directive_title": "resolve recorded images with chart defaults",
+      "source_repo": "koderover/zadig",
+      "source_commit": "7eafba1f",
+      "staged_file": "11_INBOX/candidate-directives/CD-KPH4-resolve-recorded-images-with-chart-defaults.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-749398",
+      "directive_title": "Keep crew on the ship and fit their hands and feet to the rendered surfaces",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "indexable-inc-blaze",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-749398-keep-crew-on-the-ship-and-fit-their-hand.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-MLES",
+      "directive_title": "helm): resolve recorded images with chart defaults",
+      "source_repo": "koderover-zadig-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MLES-helm-resolve-recorded-images-with-chart-defaults.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
     }
   ]
 }

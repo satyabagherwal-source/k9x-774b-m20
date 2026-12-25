@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T09:35:59.937Z",
+  "last_updated": "2026-12-25T10:00:16.491Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5571,14 +5571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-koderover-zadig",
-      "content_hash": "cfedff7eed3607bd111ae45bea55b17a74ef5c92ae90d151710abc9b2216d2ea",
-      "verified_at": "2026-12-24T03:48:24.351Z",
+      "content_hash": "2ded0a8251e3cb548a3e532c03316452f877413539def8042e151f3b78c25d44",
+      "verified_at": "2026-12-25T10:00:16.491Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T03:48:24.351Z"
+      "last_updated": "2026-12-25T10:00:16.491Z"
     },
     "trufflesecurity/trufflehog": {
       "repository": "trufflesecurity/trufflehog",
@@ -12186,14 +12186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
-      "content_hash": "ad63c1279115e630a1d36bfe575860669902b5c7b2aba1a368ad2bcc1efb4402",
-      "verified_at": "2026-12-11T05:30:33.619Z",
+      "content_hash": "cda75a07a589987912ca24dd1432a8bfdfbc2bbe839fb243de45f2d7a89e34a4",
+      "verified_at": "2026-12-25T09:57:35.650Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:30:33.619Z"
+      "last_updated": "2026-12-25T09:57:35.650Z"
     },
     "react-native-maps/react-native-maps": {
       "repository": "react-native-maps/react-native-maps",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "af719d4960014ce0f936c11f4808655c3edffdbd86dff44bda3c72789d1cd1e9",
-      "verified_at": "2026-12-22T23:40:38.066Z",
+      "content_hash": "e7151f601d6ef98a5eac7f85c263e2e896fc2f9366465200e49752b1bae67586",
+      "verified_at": "2026-12-25T09:55:16.307Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T23:40:38.066Z"
+      "last_updated": "2026-12-25T09:55:16.307Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",

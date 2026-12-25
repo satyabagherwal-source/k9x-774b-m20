@@ -3633,10 +3633,10 @@
     "repository": "koderover/zadig",
     "platform": "github",
     "sourceUrl": "https://github.com/koderover/zadig",
-    "sourceVersion": "363ef76d",
+    "sourceVersion": "7eafba1f",
     "license": "NOASSERTION",
-    "contentHash": "cfedff7eed3607bd111ae45bea55b17a74ef5c92ae90d151710abc9b2216d2ea",
-    "lastHarvestedAt": "2026-12-24T03:48:24.339Z",
+    "contentHash": "2ded0a8251e3cb548a3e532c03316452f877413539def8042e151f3b78c25d44",
+    "lastHarvestedAt": "2026-12-25T10:00:16.480Z",
     "learningId": "learn-github-koderover-zadig"
   },
   "trufflesecurity-trufflehog": {
@@ -8103,10 +8103,10 @@
     "repository": "lottie-react-native/lottie-react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/lottie-react-native/lottie-react-native",
-    "sourceVersion": "5288b64e",
+    "sourceVersion": "5450bcfc",
     "license": "Apache-2.0",
-    "contentHash": "ad63c1279115e630a1d36bfe575860669902b5c7b2aba1a368ad2bcc1efb4402",
-    "lastHarvestedAt": "2026-12-11T05:30:33.610Z",
+    "contentHash": "cda75a07a589987912ca24dd1432a8bfdfbc2bbe839fb243de45f2d7a89e34a4",
+    "lastHarvestedAt": "2026-12-25T09:57:35.640Z",
     "learningId": "learn-github-lottie-react-native-lottie-react-native"
   },
   "react-native-maps-react-native-maps": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "b62f24d6",
+    "sourceVersion": "9483d7e4",
     "license": "Apache-2.0",
-    "contentHash": "af719d4960014ce0f936c11f4808655c3edffdbd86dff44bda3c72789d1cd1e9",
-    "lastHarvestedAt": "2026-12-22T23:40:38.053Z",
+    "contentHash": "e7151f601d6ef98a5eac7f85c263e2e896fc2f9366465200e49752b1bae67586",
+    "lastHarvestedAt": "2026-12-25T09:55:16.297Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {

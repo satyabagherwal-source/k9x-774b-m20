@@ -4,22 +4,22 @@
 {
   "source_repository": "indexable-inc/blaze",
   "source_url": "https://github.com/indexable-inc/blaze",
-  "source_version": "b62f24d6",
+  "source_version": "9483d7e4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T23:40:38.609Z",
+  "timestamp": "2026-12-25T09:55:16.703Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-indexable-inc-blaze",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [indexable-inc/blaze](https://github.com/indexable-inc/blaze) (Revision: `b62f24d6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T23:40:38.609Z`  
+> **Provenance**: Harvested from [indexable-inc/blaze](https://github.com/indexable-inc/blaze) (Revision: `9483d7e4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T09:55:16.703Z`  
 > **Learning ID**: `learn-github-indexable-inc-blaze`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `indexable-inc/blaze` (Commit: `b62f24d6`)
+- **Target Repository**: `indexable-inc/blaze` (Commit: `9483d7e4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,24 +28,24 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T23:40:35.629Z  
+> **Harvest Timestamp**: 2026-12-25T09:55:06.729Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `indexable-inc/blaze`
-- **Description**: Incremental rust builds up to 92x faster than cargo/rustc. Backed by Y Combinator (F26).
+- **Description**: A programming system for machines that write code. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3460 stars
+- **Discovered Manifests / Configurations**: README.md
+- **Stars / Engagement**: 3486 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `compiler/src/ladder/packages/concurrent_queue.rs`
@@ -399,6 +399,8 @@ fn main() {
 
 extern char **environ;
 extern int sandbox_init_with_parameters(const char *, unsigned long long, const char **, char **);
+extern int sandbox_check(pid_t, const char *, int, ...);
+extern const int SANDBOX_CHECK_NO_REPORT;
 
 // The system limits the processes of a user, not of a guest, and other work of this user starts some too. So the
 // limit leaves room for that work, and the supervisor counts the guest's own. A guest whose probe could not start
@@ -407,6 +409,8 @@ enum { ROOM = 256, NEAR = 64, OWN = 16 };
 
 // What the person's own programs keep.
 #define SPARE (4ull << 30)
+
+enum { RUN_NAME = 64 };
 
 // The driver gives them as "CPU,FILE,WALL,ALL,MEMORY", because this file is in the key of every answer and a run
 // that ended well ends the same under any other limit. FILES is here, because a guest that cannot open one more
@@ -419,11 +423,8 @@ static int bounded(const char *text, struct bounds *b) {
     return sscanf(text, "%llu,%llu,%llu,%llu,%llu%n", &b->cpu, &b->file, &b->wall, &b->all, &b->memory, &end) == 5 && !text[end];
 }
 
-// Without a buffer the system only estimates the space needed.
-static int processes(uint32_t kind, uint32_t id) {
-    static pid_t pids[32768];
-    return proc_listpids(kind, id, pids, sizeof(pids)) / (int)sizeof(pid_t);
-}
+static pid_t pids[32768];
+static int processes(void) { return proc_listpids(PROC_UID_ONLY, getuid(), pids, sizeof(pids)) / (int)sizeof(pid_t); }
 
 static int limit(int kind, rlim_t value) {
     struct rlimit bounds = {value, value};
@@ -463,6 +464,7 @@ static int guest(int argc, char **argv, const struct bounds *b) {
         if (first + 1 < argc && !strcmp(argv[first], "+library")) {
             library = argv[first+1];
             first += 2;
+            if (first < argc && !strcmp(argv[first], "+tools")) return 64;
         }
         if (first + 2 < argc && !strcmp(argv[first], "+tools")) {
             shims = argv[first+1];
@@ -472,8 +474,9 @@ static int guest(int argc, char **argv, const struct bounds *b) {
     }
     // Never NULL: the profile names every parameter's path only where it is granted.
     const char *none = argv[1];
-    enum { FIXED = 16 };
-    char ask[4096];
+    enum { FIXED = 18 };
+    char ask[4096], run[RUN_NAME];
+    if (!getenv("RUN") || snprintf(run, sizeof(run), "%s", getenv("RUN")) >= (int)sizeof(run) || unsetenv("RUN")) return 65;
     if (snprintf(ask, sizeof(ask), "%s/ask", private ? private : none) >= (int)sizeof(ask)) return 64;
     // Every root is an argument, so no fixed number bounds them. The guest is replaced before it could free this.
     enum { ROOT = 64, RULES = 4096 };
@@ -482,13 +485,15 @@ static int guest(int argc, char **argv, const struct bounds *b) {
     char (*names)[16] = calloc(argc, sizeof(*names)), *profile = malloc(room);
     if (!params || !names || !profile) return 65;
     const char *fixed[FIXED] = {"IMAGE", argv[1], "SOURCE", argv[2], "OUT", argv[3], "LIBRARY", library,
-        "SHIMS", shims ? shims : none, "PRIVATE", private ? private : none, "CACHE", store ? store : none, "ASK", ask};
+        "SHIMS", shims ? shims : none, "PRIVATE", private ? private : none, "CACHE", store ? store : none, "ASK", ask, "RUN", run};
     memcpy(params, fixed, sizeof(fixed));
     strcpy(profile,
         "(version 1)(deny default)"
         "(allow file-read* (subpath (param \"SOURCE\")) (subpath (param \"OUT\")) (literal (param \"IMAGE\")))"
         "(allow file-map-executable (literal (param \"IMAGE\")))"
-        "(allow file-write* (subpath (param \"OUT\")))");
+        "(allow file-write* (subpath (param \"OUT\")))"
+        // Nothing has this name. It marks the processes of this run: see `ours`.
+        "(allow mach-lookup (global-name (param \"RUN\")))");
     // Both programs start confined: exec keeps the profile, and a fork cannot
     // reach any other executable. The loader needs its own files and nothing else.
     if (program) strcat(profile,
@@ -500,6 +505,12 @@ static int guest(int argc, char **argv, const struct bounds *b) {
     if (shims || tool) strcat(profile, "(allow process-fork)");
     if (shims) strcat(profile,
         "(allow process-exec file-read* file-map-executable (subpath (param \"SHIMS\")))"
+        // What the script compiled there. The system resolves the path before it asks, and the program keeps this
+        // profile. A program with the rights of another user is none of the script's.
+        "(allow process-exec (subpath (param \"OUT\")))"
+        "(deny process-exec (require-all (subpath (param \"OUT\")) (require-any (file-mode #o4000) (file-mode #o2000))))"
+        // libsodium's own tests open them. getentropy, which no profile refuses, gives the same bytes without a file.
+        "(allow file-read* (literal \"/dev/urandom\") (literal \"/dev/random\"))"
         "(allow file-read* (subpath (param \"PRIVATE\")))"
         "(allow file-write* (require-all (subpath (param \"ASK\")) (vnode-type REGULAR-FILE)))");
     // Zig looks its own path up, which reads the attributes of every parent.
@@ -519,6 +530,9 @@ static int guest(int argc, char **argv, const struct bounds *b) {
         if (n < 0 || (size_t)n >= room-pos) return 64;
         pos += n;
     }
+    // The last rule that fits decides, so this one stands after all that allow writing.
+    int denied = snprintf(profile+pos, room-pos, "(deny file-write-setugid)");
+    if (denied < 0 || (size_t)denied >= room-pos) return 64;
     // The guest shall not see this variable, with or without tools.
     const char *most = getenv("MOST");
     if (!most || ((shims || tool) && limit(RLIMIT_NPROC, atoi(most))) || unsetenv("MOST")) return 65;
@@ -561,55 +575,22 @@ static int guest(int argc, char **argv, const struct bounds *b) {
 
 #include <dirent.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <signal.h>
 #include <spawn.h>
 #include <sys/event.h>
 #include <sys/sysctl.h>
 #include <sys/wait.h>
 #include <time.h>
+#include <mach/mach_time.h>
 
-static uint64_t resident(pid_t group) {
-    static pid_t pids[4096];
-    int count = proc_listpids(PROC_PGRP_ONLY, group, pids, sizeof(pids)) / (int)sizeof(pid_t);
-    uint64_t sum = 0;
-    struct proc_taskinfo info;
-    for (int i = 0; i < count; i++)
-        if (proc_pidinfo(pids[i], PROC_PIDTASKINFO, 0, &info, sizeof(info)) == sizeof(info)) sum += info.pti_resident_size;
-    return sum;
-}
-
-// Of this Mac, as the system counts it before it stops programs. All of it if the system does not say.
-static uint64_t available(void) {
-    int level;
-    uint64_t all;
-    size_t n = sizeof(level), m = sizeof(all);
-    if (sysctlbyname("kern.memorystatus_level", &level, &n, NULL, 0) || sysctlbyname("hw.memsize", &all, &m, NULL, 0)) return UINT64_MAX;
-    return all / 100 * level;
-}
-
-// The driver takes a request away once its answer is there. A half-written one has no such name yet.
-static int asking(const char *ask) {
-    DIR *dir = opendir(ask);
-    if (!dir) return 0;
-    int found = 0;
-    for (struct dirent *e; !found && (e = readdir(dir));) found = e->d_namlen > 5 && !strcmp(e->d_name + e->d_namlen - 5, ".json");
-    closedir(dir);
-    return found;
-}
-
-static volatile sig_atomic_t stopped;
-static void stop(int signal) { (void)signal; stopped = 1; }
-
-// Never rely on timers or descriptors controlled by the guest.
-static int supervise(pid_t pid, int most, int tool, const struct bounds *b, const char *ask, int *gone) {
-    int queue = kqueue();
-    if (queue < 0) return 71;
-    struct kevent ev;
-    EV_SET(&ev, pid, EVFILT_PROC, EV_ADD | EV_ONESHOT, NOTE_EXIT, 0, NULL);
-    if (kevent(queue, &ev, 1, NULL, 0, NULL) < 0 && errno != ESRCH) return 71;
-    const uint64_t start = clock_gettime_nsec_np(CLOCK_MONOTONIC);
-    uint64_t before = start, waited = 0;
-    int crowded =
+// A process can leave its group and its parent, but never its profile, and that has the name of the run. A process
+// without a profile may look up every name, so the second question tells it apart. -1: it is ending.
+static int ours(pid_t pid, const char *run) {
+    enum { GLOBAL_NAME = 2 };
+    int named = sandbox_check(pid, "mach-lookup", GLOBAL_NAME | SANDBOX_CHECK_NO_REPORT, run);
+    if (named) return named < 0 ? -1 : 0;
+    int all = sandbox_check(pid, "mach-lookup", GLOBAL_NAME | SANDBOX_CHECK_NO_REPORT, "blaz
 ```
 
 
@@ -618,11 +599,11 @@ static int supervise(pid_t pid, int most, int tool, const struct bounds *b, cons
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3781** (2026-12-21): **blaze release v0.20261203.1 has no build for Linux on x86-64**
-  *Symptoms*: ### What happened  I try to install this for Ubuntu and I got this error.  ```bash curl -fsSL https://ix.dev/blaze | sh error: blaze release v0.20261203.1 has no build for Linux on x86-64.   Its files: https://github.com/indexable-inc/blaze/releases/tag/v0.20261203.1  ```  ### How to reproduce  ```shell I try to install this for Ubuntu and I got this error.   curl -fsSL https://ix.dev/blaze | sh error: blaze release v0.20261203.1 has no build for Linux on x86-64.   Its files: https://github.com/indexable-inc/blaze/releases/tag/v0.20261203.1 ```  ### blaze version  .  ### Platform  Ubuntu 24  ### Output  ```text  ```
+- **Issue #5227** (2026-12-23): **compiler/: build scripts can't assemble .S files on Linux x86-64 (zig: posix_spawn failed)**
+  *Symptoms*: With #4973 fixed, C build scripts now run on Linux x86-64, but assembling a `.S` file (assembly that goes through the C preprocessor) fails. A plain `.s` file with the same contents works.  ```toml [package] name = "s" version = "0.1.0" edition = "2021"  [build-dependencies] cc = "=1.11.1" ```  ```rust // build.rs fn main() {     cc::Build::new().file("src/seven.S").compile("seven"); } ```  ```asm # src/seven.S .text .globl seven .type seven, @function seven:     mov $7, %eax     ret ```  `main.rs` declares `fn seven() -> i32` and prints it.  ``` $ blaze run not checked: this crate needs the output of its build script, which was refused: s-0.1.0: HostGuestFailed: error occurred in cc-rs: command did not execute successfully (status code exit status: 1): "cc" ... ```  The build script log (`~/.blaze/corpus/host/<id>/out-*.log`) has:  ``` zig: error: unable to execute command: posix_spawn failed: No such file or directory ```  Renaming it to `seven.s` (and the path in `build.rs`), `blaze run` prints `7`.  This is what still stops `ring` (14 `.S` files) and `zstd-sys` (`huf_decompress_amd64.S`), and through them `rustls` and `zstd-safe`.  Tried at `806af73` on Linux x86-64 (CachyOS), built with `zig build -Doptimize=ReleaseFast` and `zig build user`. The library tarball for this commit 404s, so it was built with `zig build release -- library library.patch` and placed in `~/.blaze/library/<digest>/library`.
 
-- **Issue #3348** (2026-12-21): **`blaze check` passes a crate whose error is behind a non-default feature (no `--features` on any subcommand)**
-  *Symptoms*: ### What happened  No subcommand takes `--features`, `--all-features` or `--no-default-features`: `blaze check --help`, `blaze test --help` and `blaze build --help` list none, and the ask is built with the empty feature set unconditionally —  ```rust // crates/blaze-cli/src/graph.rs:663 let ask = Ask { roots, features: Vec::new_in(heap.alloc()), all_features: false, no_default_features: false, tests }; ```  So only the default feature set is ever resolved. Code behind a non-default feature is never compiled and an error in it is invisible: `blaze check` exits 0 on a crate `cargo check --features pg` rejects.  Two consequences in practice:  1. A crate whose whole implementation sits behind a feature checks as an empty shell. Ours: `vire-metastore` puts everything behind `postgres = [...]`, and `vire-serve` has `default = []` with the real store behind `metastore-store` / `seaorm-store`. A green `blaze check` for those crates means very little. 2. `blaze test` skips such targets quietly: `note[target-skipped] ... required feature capnp is not enabled`.  `docs/plan/design/units.md` says the unit machine computes the feature fixpoint and the cfg per unit, so I expected the selection to be reachable from the command line; if that is deliberate for now, a loud note when a workspace declares features that are off would already keep a green check honest (a check that cannot see a feature's code should not read as "0 errors").   ### How to reproduce  ```shell mkdir -p /tmp/featprobe/s
+- **Issue #5014** (2026-12-23): **Incremental build keeps stale build.rs output after a deleted sibling file is recreated on macOS**
+  *Symptoms*: ### What happened  A workspace member's build script reads a file in a sibling member and handles NotFound. Blaze picks up a same-length edit and deletion. After recreating the file, three successful builds still produce programs that print `absent`. Each build writes to a new output path. This reproduces with the stock release and no wrapper.  ### How to reproduce  Run in a shell with the Blaze toolchain ready for offline builds. The script works in a new temporary directory.  ```sh set -eu cd "$(mktemp -d)" mkdir -p app/src data/src target printf '[workspace]\nmembers=["app","data"]\nresolver="2"\n' > Cargo.toml for p in app data; do   printf '[package]\nname="%s"\nversion="0.1.0"\nedition="2021"\n' "$p" > "$p/Cargo.toml" done : > data/src/lib.rs cat > app/build.rs <<'RS' fn main() {     let text = match std::fs::read_to_string("../data/input.txt") {         Ok(s) => s,         Err(e) if e.kind() == std::io::ErrorKind::NotFound => "absent".to_string(),         Err(e) => panic!("{}", e),     };     println!("cargo:rustc-env=RESULT={}", text); } RS echo 'fn main(){println!("{}",env!("RESULT"));}' > app/src/main.rs cargo generate-lockfile --offline build() {   blaze build --offline --package app --bin app --output "target/bin$1"   "target/bin$1" } printf first > data/input.txt build 0 build 1 printf other > data/input.txt build 2 rm data/input.txt build 3 printf again > data/input.txt build 4 build 5 printf third > data/input.txt build 6 ```  ### Output  | Steps | Expected | A
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -639,760 +620,1060 @@ static int supervise(pid_t pid, int most, int tool, const struct bounds *b, cons
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c2a8ec9a` (2026-12-22)
-**Commit Message**: Answer an unchanged build from a record
+### Incident Patch 1: `8ab45294` (2026-12-25)
+**Commit Message**: Keep crew on the ship and fit their hands and feet to the rendered surfaces
 
-`blaze build` and `blaze run` lowered, compiled and linked the program again
-when nothing had changed. They now leave a record like a check's, with the
-programs that they wrote. Hello-world: 33 M instructions, before 1,130 M.
+* Brace a working hand against its load during a flash
 
-Any other byte of a source counts, not only its tokens: a program has the
-lines of its panics. A program that somebody changed or removed is made again.
-There is no record with `-o`, or where a build script asks for an archive or a
-library of the system, as nobody notes those files.
+(cherry picked from commit 9b947b7404742fe1a8f444a9f08f9f18cc24a19e)
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+* Seat both hands on ship-space hauling lines, rocking pumps and deck tools
 
-**File**: `compiler/src/project/commands.zig` (modified, +41/-11)
+(cherry picked from commit c87d09294d42a66f83caa448208f87e0c59fb8cc)
+
+* Open the lower gunports onto lined recesses and carriage cheeks
+
+(cherry picked from commit 57207598e55d38851dd4d8fcec842158aed2040e)
+
+* Fit rounded cloth layers and buckled restraints to the cabin berth
+
+(cherry picked from commit c3b4da3b8711439d04e8bbf9e9fda2eb455869fc)
+
+* Drape sailors’ shirts under local wind while pinning seams and retaining each cut
+
+(cherry picked from commit fa348308619e4150db30e6505159ca5fdcccad75)
+
+* Keep sleeves clear at full extension and route crossed reaches before the face
+
+(cherry picked from commit 150328d34abfbcd1e521b0c0f46836f39229a16c)
+
+* Keep clear-side and brow grips fixed through the neck constraint
+
+(cherry picked from commit 4502208aae76b4f30190c531650dcee4a2d8a12b)
+
+* Tag liner strips by mesh so the rail cut never removes cask staves
+
+(cherry picked from commit 248e19d18e317d19ecdead3e49e3432
+
+**File**: `packages/cad-mesh/src/geom.bl` (modified, +34/-0)
 ```diff
-@@ -58,13 +58,24 @@ fn threads() !u32 {
+@@ -9,6 +9,8 @@
+ 
+ #![blaze::limit(io)]
+ 
++use blaze_math::{Aabb3, Vec3};
++
+ /// A stored point or direction.
+ pub type P3 = [f32; 3];
+ /// A point or direction being computed with.
+@@ -230,6 +232,35 @@ pub struct Aabb {
+ impl Aabb {
+     pub const EMPTY: Aabb = Aabb { min: [f32::INFINITY; 3], max: [f32::NEG_INFINITY; 3] };
+ 
++    /// Widen the stored extrema exactly, including the empty box.
++    pub fn as_box(&self) -> Aabb3 {
++        Aabb3::new(Vec3::from_array(wide(self.min)), Vec3::from_array(wide(self.max)))
++    }
++
++    /// Tight bounds of a draw range in an interleaved vertex buffer.
++    /// The first three lanes of each row are XYZ in metres. Attributes
++    /// after them never contribute. Empty ranges, missing coordinates
++    /// and nonfinite positions have no finite bounds.
++    pub fn vertices<const N: usize>(rows: &[[f32; N]]) -> Option<Aabb3> {
++        let mut bounds = Self::EMPTY;
++        for row in rows {
++            let &[x, y, z, ..] = row.as_slice() else { return None };
++            if !x.is_finite() || !y.is_finite() || !z.is_finite() {
++                return None;
++            }
++            bounds.include([x, y, z]);
++        }
++        if bounds.is_empty() { None } else { Some(bounds.as_box()) }
++    }
++
++    /// Bound corresponding vertices moving linearly between two poses.
++    /// Every coordinate reaches its extrema at an endpoint. For a curved
++    /// trajectory (e.g. a hinge), include the intermediate extrema too.
++    pub fn swept<const N: usize>(start: &[[f32; N]], end: &[[f32; N]]) -> Option<Aabb3> {
++        if start.len() != end.len() { return None; }
++        Some(Self::vertices(start)?.union(&Self::vertices(end)?))
++    }
++
+     /// The box grown to hold `p`.
+     #[inline]
+     pub fn include(&mut self, p: P3) {
+@@ -278,6 +309,9 @@ impl Aabb {
+     }
  }
  
- /// What a command takes from earlier checks of the package.
--pub const From = enum {
-+pub const From = union(enum) {
-     /// `error.Unchanged` when an earlier one found nothing and all is as it was then.
-     kept,
-     /// Nothing, and it leaves nothing. The library and the published packages still come from their images.
-     fresh,
-     /// The verdicts on whole crates.
-     verdicts,
-+    /// These, and `error.Unchanged` when an earlier build wrote the same programs and all is as it was then.
-+    built: *Built,
-+};
++#[cfg(test)]
++mod bounds;
 +
-+const Built = struct {
-+    /// All that decides which programs there are, apart from the package.
-+    what: S,
-+    /// Set with `error.Unchanged`.
-+    dir: S = "",
-+    alone: bool = false,
-+    programs: []const S = &.{},
- };
+ /// A 3x3 matrix as rows.
+ pub type M3 = [[f64; 3]; 3];
  
- fn load(a: A, io: Io, shared: ?*Library, given: S, target: Target, workers: *pool.WorkPool, w: *Io.Writer, from: From, tests: bool) !Loaded {
-@@ -90,21 +101,33 @@ fn load(a: A, io: Io, shared: ?*Library, given: S, target: Target, workers: *poo
-     var settling: ?Settling = null;
-     const witness = try a.create(files.Witness);
-     witness.* = .{ .a = a, .io = io };
--    if (from == .kept and !builtin.is_test) {
-+    const what: ?S = switch (from) {
-+        .kept => "",
-+        .built => |b| b.what,
-+        .fresh, .verdicts => null,
-+    };
-+    if (what) |build_of| if (!builtin.is_test) {
-         const home = try userHome();
-         const corpus = try files.corpus(a);
-         const below: library_names.Place = try .of(a, io, home, try session.pinned(a), options, try @import("replay.zig").identity(a, io, corpus));
-         const record = try a.create(Settled);
--        record.* = .of(io, home, below.key, try @import("../store/artifact_cache.zig").compilerId(io), &ready, dir, file);
-+        record.* = .of(io, home, below.key, try @import("../store/artifact_cache.zig").compilerId(io), &ready, dir, file, build_of);
-         const compared: ?Settled.Compared = switch (try record.holds(a, corpus, ready.sources, .{ .pool = workers })) {
--            .yes => return error.Unchanged,
-+            .yes => {
-+                if (from == .built) {
-+                    from.built.dir = dir;
-+                    from.built.alone = file != null;
-+                    from.built.programs = record.programs;
-+                }
-+                return error.Unchanged;
-+            },
-             .no => null,
-             .edited => |x| x,
-         };
-         // Macros read it.
-         for (ready.plan.units) |u| if (file == null) try witness.note(try std.fs.path.join(a, &.{ u.package.dir, "Cargo.toml" }));
-         settling = .{ .record = record, .compared = compared, .witness = witness };
--    }
-+    };
-     // Tests write packages that need no library.
-     if (!builtin.is_test and shared == null) {
-         lib = (if (scripts) |*s| (if (target == Target.host) s.making.loaded else null) else null) orelse blk: {
-@@ -119,11 +142,11 @@ fn load(a: A, io: Io, shared: ?*Library, given: S, target: Target, workers: *poo
-     var above = o;
-     if (all) |l| {
-         above.kept = .{ .library = l, .published = cache.src_dir };
--        if (settling) |s| {
-+        if (from == .kept) if (settling) |s| {
-             const image = try a.create(ProgramImage);
-             image.* = .{ .key = s.record.key, .compared = s.compared, .witness = witness };
-             above.program = image;
--        }
-+        };
-     }
-     var p = try ready.open(a, all, io, above, if (settling != null) witness else null);
-     errdefer p.release();
-@@ -182,7 +205,7 @@ pub fn check(io: Io, dir: S, from: From, w: *Io.Writer) !u8 {
-     try report.write(a, w, l.dir, l.name, l.report);
-     const lacks = try l.package.without(a);
-     try report.without(w, lacks);
--    if (l.report.status() == 0 and lacks.len == 0) if (l.settling) |s| s.record.keep(a, l.library.?.uses, s.witness, try l.package.made(a)) catch |err| try w.print("the next check reads all of this again, because its record is not written: {t}\n", .{err});
-+    if (l.report.status() == 0 and lacks.len == 0) if (l.settling) |s| s.record.keep(a, l.library.?.uses, s.witness, try l.package.made(a), null) catch |err| try w.print("the next check reads all of this again, because its record is not written: {t}\n", .{err});
-     if (l.report.status() == 0 and lacks.len == 0) if (l.program) |p| {
-         try w.flush();
-         var front = l.package.front;
-@@ -319,7 +342,10 @@ fn store(o: BuildOptions) !S {
- /// `home` holds the machine code of earlier builds. Without `lib`, for this machine, it loads the library.
- pub fn make(a: A, io: Io, home: S, lib: ?*Library, o: BuildOptions, workers: *pool.WorkPool, w: *Io.Writer) !Made {
-     const target = o.target orelse Target.host orelse return error.GapNativeTarget;
--    const l = load(a, io, lib, o.dir, target, workers, w, .verdicts, o.tests) catch |err| {
-+    var built: Built = .{ .what = try std.fmt.allocPrint(a, "{t} {} {s}", .{ target, o.tests, o.b
 ```
 
-**File**: `compiler/src/project/program_image.zig` (modified, +2/-2)
+**File**: `packages/cad-mesh/src/geom/bounds.bl` (added, +47/-0)
 ```diff
-@@ -292,7 +292,7 @@ const Rig = struct {
-         var options: project.Options = .{ .dir = app, .goal = .targets, .backing = t.allocator, .pool = rig.pool, .kept = .{ .library = &l, .published = cache.src_dir } };
-         const ready: project.Ready = try .of(mem, &cache, null, options);
-         var witness: files.Witness = .{ .a = mem, .io = t.io };
--        var record: Settled = .of(t.io, rig.root, @splat(0), @splat(0), &ready, app, null);
-+        var record: Settled = .of(t.io, rig.root, @splat(0), @splat(0), &ready, app, null, "");
-         const compared: ?Settled.Compared = if (keeping) switch (try record.holds(mem, rig.root, ready.sources, .{ .pool = rig.pool })) {
-             .no, .yes => null,
-             .edited => |x| x,
-@@ -317,7 +317,7 @@ const Rig = struct {
-         if (keeping) {
-             if (report.status() == 0) {
-                 var front = p.front;
--                try record.keep(mem, l.uses, &witness, try p.made(mem));
-+                try record.keep(mem, l.uses, &witness, try p.made(mem), null);
-                 try program.keep(mem, t.allocator, &l, &front, db, &report, rig.lanes);
-             }
-             _ = try l.keep(t.allocator);
-```
-
-**File**: `compiler/src/project/settled.zig` (modified, +68/-13)
-```diff
-@@ -32,7 +32,7 @@ const Head = extern struct {
- const Row = extern struct {
-     is: Identity,
-     tokens: [32]u8,
--    /// 0 where nothing was, 1 for a file, 2 when `tokens` stands for it.
-+    /// 0 where nothing was, 1 for a file, 2 when `tokens` stands for it, 3 for a program that a build wrote.
-     kind: u64,
- };
- 
-@@ -44,17 +44,19 @@ pub const Settled = struct {
-     /// What the record said of each file, for the tokens of those that `keep` finds unchanged. It does not say what
-     /// changed: only `Held` does.
-     known: std.StringHashMapUnmanaged(Row) = .empty,
-+    /// What `holds` found that a build wrote.
-+    programs: []const S = &.{},
- 
-     /// `base` is the key of the library's names, and `by` the compiler. Files and what the library's own scripts left are
--    /// not part of the key, but in the record.
--    pub fn of(io: Io, home: S, base: [32]u8, by: [32]u8, ready: *const project.Ready, dir: S, file: ?S) Settled {
-+    /// not part of the key, but in the record. `build` says what was built, and is empty for a check.
-+    pub fn of(io: Io, home: S, base: [32]u8, by: [32]u8, ready: *const project.Ready, dir: S, file: ?S, build: S) Settled {
-         const plan = &ready.plan;
-         var name = Hash.init(.{});
--        for ([_]S{ dir, file orelse "" }) |s| text(&name, s);
-+        for ([_]S{ dir, file orelse "", build }) |s| text(&name, s);
-         var first: [32]u8 = undefined;
-         name.final(&first);
-         var h = Hash.init(.{});
--        for ([_]S{ "settled check 3", &base, &by, &first, if (plan.printed) |p| p.dir else "" }) |s| text(&h, s);
-+        for ([_]S{ "settled check 4", &base, &by, &first, if (plan.printed) |p| p.dir else "" }) |s| text(&h, s);
-         for (ready.keys, plan.needed) |*key, needed| text(&h, if (needed) key else "");
-         // What a macro answers follows from its program, its tokens and the files that the record has.
-         if (plan.macros) |m| for ([_]?*const @TypeOf(m.*){ m, if (m.own) |own| own.macros else null }) |given| {
-@@ -117,7 +119,12 @@ pub const Settled = struct {
-             again = true;
-             if (row.row.kind != 2) return .no;
-         };
--        if (!again) return .yes;
-+        if (!again) {
-+            var programs: std.ArrayList(S) = .empty;
-+            for (rows) |row| if (row.row.kind == 3) try programs.append(a, row.file);
-+            s.programs = programs.items;
-+            return .yes;
+@@ -0,0 +1,47 @@
++use super::{Aabb, Aabb3, Vec3};
++
++#[test]
++fn interleaved_bounds_follow_only_the_drawn_positions() {
++    let rows = [
++        [80.0, 90.0, 100.0, 0.0],
++        [2.5, -1.0, 4.0, f32::NAN],
++        [1.0, 0.5, 4.0, 1000.0],
++        [1.5, -2.0, 4.0, -1000.0],
++    ];
++    let bounds = Aabb::vertices(&rows[1..]).unwrap();
++    assert_eq!(bounds.lo, Vec3::new(1.0, -2.0, 4.0));
++    assert_eq!(bounds.hi, Vec3::new(2.5, 0.5, 4.0));
++    assert_eq!(Aabb::EMPTY.as_box(), Aabb3::EMPTY);
++    let p = [0.1_f32, -0.2, 0.3];
++    let point = Vec3::from_array(super::wide(p));
++    assert_eq!(Aabb::vertices(&[p]), Some(Aabb3::new(point, point)));
++}
++
++#[test]
++fn a_linear_segment_sweep_contains_every_intermediate_endpoint() {
++    let start = [[-1.0, 3.0, 2.0], [0.0, 1.0, 5.0]];
++    let end = [[2.0, -1.0, 3.0], [-2.0, 2.0, 4.0]];
++    let swept = Aabb::swept(&start, &end).unwrap();
++    assert_eq!(swept.lo, Vec3::new(-2.0, -1.0, 2.0));
++    assert_eq!(swept.hi, Vec3::new(2.0, 3.0, 5.0));
++    for (a, b) in start.into_iter().zip(end) {
++        let p = Vec3::from_array(super::wide(a));
++        let q = Vec3::from_array(super::wide(b));
++        for i in 0..=16 {
++            assert!(swept.contains(p + (q - p) * (i as f64 / 16.0)));
 +        }
-         var edited: std.StringHashMapUnmanaged(void) = .empty;
-         for (rows, looks) |*row, x| if (x.changed) {
-             var witness: files.Witness = .{ .a = a, .io = s.io };
-@@ -159,13 +166,14 @@ pub const Settled = struct {
-         return out;
++    }
++    assert_eq!(Aabb::swept(&start, &start), Aabb::vertices(&start));
++}
++
++#[test]
++fn malformed_draws_never_yield_a_partial_box() {
++    let valid = [[0.0_f32; 3]];
++    assert!(Aabb::vertices::<3>(&[]).is_none());
++    assert!(Aabb::vertices(&[[0.0; 2]]).is_none());
++    assert!(Aabb::swept(&valid, &[[0.0; 3]; 2]).is_none());
++    for invalid in [[f32::NAN, 0.0, 0.0], [0.0, f32::INFINITY, 0.0], [0.0, 0.0, f32::NEG_INFINITY]] {
++        assert!(Aabb::vertices(&[valid[0], invalid]).is_none());
++        assert!(Aabb::swept(&valid, &[invalid]).is_none());
++    }
++}
+```
+
+**File**: `packages/figure/src/arm.bl` (modified, +1/-1)
+```diff
+@@ -92,7 +92,7 @@ fn solve(p:crate::Proportions, sh:Vec3, front:Vec3, sign:f64, head:Vec3, target:
+     // 14 to 145 degrees of flexion. Leave a little bend even at full
+     // extension so the elbow cannot invert when the grip moves away.
+     if p.arms<=0.0 { return (world(shoulder),world(shoulder)); }
+-    let mut reach = (palm-shoulder).length().clamp(0.194*p.arms,0.633*p.arms);
++    let mut reach = (palm-shoulder).length().clamp(0.194*p.arms,p.reach());
+     let upper = 0.305*p.arms;
+     let lower = 0.333*p.arms;
+     let make = |r:f64| Hinge::new(shoulder,palm,upper,lower,r);
+```
+
+**File**: `packages/figure/src/hair.bl` (modified, +109/-36)
+```diff
+@@ -87,10 +87,14 @@ impl<F:FnMut(Part)> Cut<'_,F> {
      }
  
--    /// Only for a check that found and skipped nothing.
--    pub fn keep(s: *const Settled, a: A, uses: Uses, w: *const files.Witness, crates: []const *const Crate) !void {
-+    /// Only for a check that found and skipped nothing. With `built`, the programs of a build, the tokens of a file stand
-+    /// for nothing: a program has the lines of its panics.
-+    pub fn keep(s: *const Settled, a: A, uses: Uses, w: *const files.Witness, crates: []const *const Crate, built: ?[]const S) !void {
-         if (w.unsure) return;
--        const shapes = try plain(a, crates);
-+        const shapes = if (built == null) try plain(a, crates) else std.StringHashMapUnmanaged(?S).empty;
-         var out: std.ArrayList(u8) = .empty;
-         const library = try std.json.Stringify.valueAlloc(a, uses, .{});
--        try out.appendSlice(a, std.mem.asBytes(&Head{ .key = s.key, .count = w.files.count(), .uses = library.len }));
-+        try out.appendSlice(a, std.mem.asBytes(&Head{ .key = s.key, .count = w.files.count() + if (built) |b| b.len else 0, .uses = library.len }));
-         try out.appendSlice(a, library);
-         for (w.files.keys(), w.files.values()) |file, is| {
-             try out.appendSlice(a, file);
-@@ -184,6 +192,14 @@ pub const Settled = struct {
-             }
-             try out.appendSlice(a, std.mem.asBytes(&row));
-         }
-+        if (built) |b| for (b) |file| {
-+            try out.appendSlice(a, file);
-+            try out.append(a, 0);
-+            var row = std.mem.zeroes(Row);
-+            row.is = .of(try Io.Dir.cwd().statFile(s.io, file, .{}));
-+            row.kind = 3;
-+            try out.appendSlice(a, std.mem.asBytes(&row));
-+        };
-         out.items[0..32].* = sum(out.items[32..]);
-         try publication.write(s.io, Io.Dir.cwd(), try s.path(a), &.{out.items}, .{ .kind = .private, .make_path = true });
+     fn fibre(mut self, a:Vec3, b:Vec3, r:f64, s:f64, tone:f64) {
+-        let color = self.color.map(|v| (v*tone).min(1.0));
+         // Loose layers lie against the head. Keep the rounder section
+         // of the tied braid, brows and beard.
+         let flat = if self.free { 0.55 } else { 0.68 };
++        self.section(a,b,r,s,tone,flat);
++    }
++
++    fn section(mut self, a:Vec3, b:Vec3, r:f64, s:f64, tone:f64, flat:f64) {
++        let color = self.color.map(|v| (v*tone).min(1.0));
+         self.model.limb(self.head+a,self.head+b,r*self.scale,s*self.scale,color,a+b,flat,Material::Hair);
      }
-@@ -252,17 +268,17 @@ test "rust.check a package is settled until a file that its check read or missed
-         var witness: files.Witness = .{ .a = a, .io = t.io };
-         var opened = try before.open(a, null, t.io, o, &witness);
-         opened.release();
--        var record: Settled = .of(t.io, root, @splat(0), @splat(0), &before, dir, null);
-+        var record: Settled = .of(t.io, root, @splat(0), @splat(0), &before,
+ 
+@@ -99,51 +103,65 @@ impl<F:FnMut(Part)> Cut<'_,F> {
+         self.lock(crest,tip,r,r*0.44,tone);
+     }
+ 
++    // Run the undercoat from the chin back towards the ear. The shader
++    // bows and pinches the tips of the visible locks. A round section
++    // underneath follows the projecting jaw through those narrow ends.
++    fn jaw(mut self, sign:i16) {
++        let chin = self.offset([56,11*sign,-87]);
++        let cheek = self.offset([31,54*sign,-65]);
++        self.section(chin,cheek,30.0,17.0,0.86,1.0);
++    }
++
+     fn frame(mut self, beard:Beard) {
+         let pointed = beard==Beard::Pointed;
+         for s in [-1,1] {
+             // Brows, temple, hair behind the ear and two overlapping
+             // tufts at the nape. Keep the cheek clear above the beard.
+             self.lock([98,16*s,22+s],[81,52*s,23],4.9,1.3,0.84);
+-            self.lock([37,72*s,39],[27,69*s,-27],29.0,13.0,0.89);
+-            self.lock([-32,62*s,34],[-56,59*s,-51],46.0,21.0,1.08);
+-            self.lock([-82,37*s,35],[-85,32*s,-69],47.0,22.0,0.86);
++            self.lock([39,74*s,49],[24,72*s,-33],32.0,13.0,0.94);
++            self.lock([-22,75*s,54],[-42,62*s,-48],42.0,15.0,1.10);
++            self.lock([-79,41*s,44],[-83,33*s,-65],44.0,16.0,0.86);
+ 
+             if beard!=Beard::None {
+-                self.lock([88,7*s,-33],[74,41*s,-43],8.3,2.8,0.94);
++                self.lock([87,2*s,-34],[73,44*s,-41],8.7,2.3,1.05);
+             }
+             if beard==Beard::Moustache {
+-                self.lock([75,34*s,-40],[76,59*s,-28],4.0,1.2,1.05);
++                self.lock([75,34*s,-37],[76,59*s,-27],3.8,1.2,1.10);
+             } else if beard!=Beard::None {
+-                // A continuous dark jaw under the brighter cheek tufts.
+-                self.lock([9,62*s,-25],[23,49*s,-65],22.0,25.0,0.81);
+-                self.lock([29,65*s,-20],[47,44*s,-68],19.0,25.0,0.97);
+-                self.lock([32,43*s,-63],[49,8*s,-84],30.0,28.0,0.76);
+-                let end = if pointed { [53,15*s,-123] } else { [54,12*s,-89] };
+-                self.lock([60,42*s,-55],end,18.0,20.0,1.02);
++                // The sideburn fans across the cheek and rolls under
++                // the jaw. Its inner edge grows into the chin tuft.
++                self.lock([23,69*s,-17],[31,51*s,-74],22.0,10.0,0.94);
++                self.lock([40,63*s,-30],[57,42*s,-81],26.0,11.0,1.06);
++                self.jaw(s);
++                let end = if pointed { [51,9*s,-124] } else { [67,17*s,-98] };
++                self.lock([70,42*s,-48],end,22.0,11.0,1.13);
+             }
+         }
+         if pointed {
+-            self.lock([66,0,-87],[67,-4,-145],28.0,8.0,0.94);
++            self.lock([70,0,-70],[59,-4,-143],23.0,5.0,1.08);
+         } else if beard==Beard::Short {
+-            self.lock([68,-11,-82],[68,11,-82],23.0,23.0,0.98);
++            self.lock([75,0,-70],[64,0,-104],21.0,10.0,1.11);
+         }
+     }
+ 
+     // Overlapping diagonal rows fan out from the part and tuck back
+     // above the ears. Keep the grain running across the whole crown.
+     fn swept(mut self) {
+-        self.lock([61,36,66],[28,88,38],36.0,10.0,0.89);
+-        self.lock([48,61,99],[-93,68,52],38.0,15.0,1.09);
+-        self.lock([87,23,77],[74,-52,38],22.0,5.0,1.21);
+-        self.lock([78,24,91],[53,-77,47],35.0,11.0,1.06);
+-        self.lock([54,44,114],[2,-84,61],43.0,15.0,1.24);
+-        self.lock([20,48,130],[-36,-81,84],47.0,17.0,1.11);
+-        self.lock([-17,46,137],[-72,-74,81],43.0,15.0,1.24);
+-        self.lock([-48,38,127],[-106,-47,56],41.0,15.0,1.07);
+-        self.lock([-72,19,102],[-116,41,23],36.0,10.0,1.16);
+-        self.lock([32,-70,60],[-86,-60,7],39.0,11.0,1.03);
+-        self.lock([22,70,60],[-87,60,12],38.0,12.0,0.98);
++        // The near side curves back in layers over the cap. Bed the tips
++        // in the temple and nape so the wind cannot expose the wall behind.
++        self.lock([65,49,75],[4,85,27],32.0,5.0,1.11);
++        self.lock([43,72,106],[-74,68,34],41.0,8.0,1.28);
++        self.lock([23,70,140],[-92,46,60],39.0,8.0,1.14);
++        self.lock([36,87,61],[-65,68,13],34.0,7.0,1.05);
++        // A long forelock runs into the hairline. Stagger the ridges,
++        // with the longest sweep crossing the crown towards the other ear.
++        self.lock([88,27,70],[72,-51,38],23
+```
+
+**File**: `packages/figure/src/lib.bl` (modified, +25/-11)
+```diff
+@@ -9,13 +9,15 @@ mod shape;
+ mod hair;
+ mod drape;
+ pub use drape::Drape;
+-pub use shape::parts;
++pub use shape::{parts,ANKLE,SHOE};
+ pub use hair::{Groom,HairPose};
+ 
+ /// Linear RGB.
+ pub type Color = [f64;3];
+ /// Standing height in metres of the reference skeleton without a hat.
+ pub const HEIGHT: f64 = 1.66;
++/// Distance from the pelvis to the shoulder line along the reference spine.
++pub const SHOULDER_HEIGHT: f64 = 0.44;
+ pub const BASE: usize = 19;
+ // Basic body, coat, close-up parts, the fullest hairstyle and tailoring.
+ pub const MAX_PARTS: usize = BASE+2+28+hair::MAX+shape::TAILORING;
+@@ -33,6 +35,9 @@ impl Default for Proportions {
+ impl Proportions {
+     /// Half the distance between shoulder pivots in reference metres.
+     pub fn shoulder(self) -> f64 { 0.203*self.shoulders }
++
++    /// Longest shoulder-to-palm reach in reference metres with the elbow bent.
++    pub fn reach(self) -> f64 { 0.633*self.arms }
+ }
+ 
+ #[derive(Clone,Copy,Debug,PartialEq)]
+@@ -77,18 +82,19 @@ impl Default for Clothing {
+ /// Hip height and sole/palm targets in reference metres. Angles in radians.
+ /// A nonzero tangent gives the grip axis. Supply the radius of a narrow
+ /// cylinder in reference metres to wrap the fingers around its far side.
+-/// A zero radius leaves the broad rail grip unchanged. Unreachable targets are
+-/// limited at the joint. Use the returned attachments to fit accessories.
++/// For a broad rail (zero radius), opening runs from curled (0) to
++/// extended (1) about the same tangent. Leave the tangent zero to follow
++/// the forearm. Use the returned attachments for reach-limited targets.
+ #[derive(Clone,Copy,Debug,PartialEq)]
+ pub type Pose(hip:f64, lean:f64, yaw:f64, feet:[math::Vec3;2], hands:[math::Vec3;2], tangent:[math::Vec3;2],
+-    grip_radius:[f64;2])
++    grip_radius:[f64;2], opening:[f32;2])
+ 
+ impl Default for Pose {
+     fn default() -> Self {
+         Self { hip:0.90, lean:0.0, yaw:0.0,
+             feet:[math::Vec3::new(0.0,0.10,0.0),math::Vec3::new(0.0,-0.10,0.0)],
+             hands:[math::Vec3::new(0.04,0.25,0.80),math::Vec3::new(0.04,-0.25,0.80)],
+-            tangent:[math::Vec3::ZERO;2], grip_radius:[0.0;2] }
++            tangent:[math::Vec3::ZERO;2], grip_radius:[0.0;2], opening:[0.0;2] }
+     }
+ }
+ 
+@@ -98,7 +104,7 @@ pub type Attachments(head:math::Vec3, neck:math::Vec3, hands:[math::Vec3;2], fee
+ 
+ #[derive(Clone,Copy,Debug,PartialEq)]
+ pub type Material {
+-    Plain | Band | Face | Skin | Palm | Finger | Thumb | Curl | Hair | Trousers | Shoe | Metal |
++    Plain | Band | Face | Skin | Nose | NasalWing | Ear | Palm | Finger | Thumb | Curl | Hair | Trousers | Shoe | Metal |
+     Tricorn | Fold | Shirt(f64) | Sleeve(f64)
+ }
+ 
+@@ -109,7 +115,8 @@ impl Material {
+     fn code(self) -> f64 {
+         match self {
+             Self::Plain => 0.0, Self::Band => -1.0, Self::Face => -2.0,
+-            Self::Skin => -3.0, Self::Palm => -3.25, Self::Finger => -3.5, Self::Thumb => -3.75,
++            Self::Skin => -3.0, Self::Nose => -3.0625, Self::NasalWing => -3.09375, Self::Ear => -3.125,
++            Self::Palm => -3.25, Self::Finger => -3.5, Self::Thumb => -3.75,
+             Self::Curl => -4.0, Self::Hair => -5.0, Self::Trousers => -6.0,
+             Self::Shoe => -7.0, Self::Metal => -8.0, Self::Tricorn => -9.0,
+             Self::Fold => -10.0, Self::Shirt(n) => -11.0-n, Self::Sleeve(n) => n,
+@@ -119,10 +126,17 @@ impl Material {
+ 
+ /// End centres a and b with respective radii r and s, in metres.
+ /// The radius along the projected side direction is multiplied by flat.
+-/// A palm runs from the hand anchor to the knuckles. Its side points
+-/// dorsally. A finger or thumb curves towards its side at the tip.
+-/// For a curl the endpoints lie on opposite sides of a cylinder and
+-/// the tapered finger sweeps a half turn towards `side`.
++/// The nose runs from bridge to tip with side pointing toward the left
++/// ear. Each wing runs forward from the cheek with side toward the crown.
++/// An ear runs from the lobe to the upper rim. Its side points outward.
++/// A palm runs from the hand anchor to the knuckles. The projected
++/// side points dorsally. Its axial component is the cylinder radius
++/// divided by r, zero for an open hand or broad grip. The heel
++/// radius r includes this hollow. Subtract it for the hand width.
++/// A finger or thumb curves towards its side at the tip.
++/// For a curl the endpoints describe a full diameter across the pads
++/// and cylinder. Sweep from a towards `side` through `side.length()`
++/// radians, at most a half turn. A short finger ends before b.
+ #[derive(Clone,Copy,Debug,Default,PartialEq)]
+ pub type Part(a:math::Vec3, b:math::Vec3, r:f64, s:f64, color:Color,
+     side:math::Vec3, flat:f64, kind:Material)
+```
+
+**File**: `packages/figure/src/shape.bl` (modified, +509/-99)
+```diff
+@@ -6,9 +6,23 @@ const LEFT: Vec3 = Vec3::new(0.0,1.0,0.0);
+ const AHEAD: Vec3 = Vec3::new(1.0,0.0,0.0);
+ const UP: Vec3 = Vec3::new(0.0,0.0,1.0);
+ const LEATHER: Color = [0.048,0.022,0.013];
++const DARK: Color = [0.027,0.016,0.010];
+ const BRASS: Color = [0.75,0.39,0.08];
++
++/// Height of the ankle above the sole target in reference metres.
++pub const ANKLE: f64 = 0.08;
++/// Upper and outsole relative to the solved ankle in reference metres.
++/// Scale endpoints and radii by Body::scale(). The distant view omits
++/// the outsole but contact uses both layers at every viewing distance.
++pub const SHOE: [Part;2] = [
++    Part { a:Vec3::new(-0.014,0.0,-0.026),b:Vec3::new(0.136,0.0,-0.042),
++        r:0.058,s:0.054,color:LEATHER,side:UP,flat:0.59,kind:Material::Shoe },
++    Part { a:Vec3::new(-0.023,0.0,-0.064),b:Vec3::new(0.137,0.0,-0.064),
++        r:0.059,s:0.056,color:DARK,side:UP,flat:0.22,kind:Material::Shoe },
++];
++
+ // Shirt front, two scarf tails and the second half of the yoke.
+-// Each side adds collar, elbow, knee, lapel, facing, strap, buttons and cuff.
++// Each side adds collar, elbow, knee, lapel, facing, armhole, buttons and cuff.
+ pub const TAILORING: usize = 4+2*9;
+ 
+ fn unit(v: Vec3) -> Vec3 { v.normalized().unwrap_or(Vec3::ZERO) }
+@@ -48,28 +62,80 @@ impl Hinge {
+     fn at(self, pole:Vec3) -> Vec3 { self.center+unit(self.plane(pole))*self.radius }
+ }
+ 
+-fn bend(root: Vec3, target: Vec3, upper: f64, lower: f64, pole: Vec3) -> (Vec3,Vec3) {
++const KNEE: f64 = 0.073;
++
++fn leg(root: Vec3, target: Vec3, scale: f64, sign: f64) -> (Vec3,Vec3) {
++    let upper = 0.425*scale;
++    let lower = 0.420*scale;
+     let reach = (target-root).length().max(0.05).min(upper+lower-0.005);
+     if reach<=0.0 { return (root,root); }
+     let hinge = Hinge::new(root,target,upper,lower,reach);
+-    (hinge.at(pole),hinge.end)
++    // A raised trailing heel can swivel the knee through the other leg.
++    // Clip the bend circle against the body's midplane, leaving room
++    // for the trouser seam. Only the knee moves, never the planted foot.
++    let pole = Vec3::new(1.0,sign*0.12,0.15);
++    let projected = hinge.plane(pole);
++    let knee = hinge.at(if projected.dot(projected)<1e-16 { UP } else { pole });
++    (hinge.clear(knee,LEFT*sign,KNEE-knee.y*sign),hinge.end)
+ }
+ 
+ 
++// Index to little finger: distance from the midline, knuckle projection,
++// length, pad radius and resting curl, in reference metres.
++const DIGITS: [(f64,f64,f64,f64,f64);4] = [
++    (0.030,0.005,0.065,0.0108,0.013),
++    (0.009,0.009,0.071,0.0112,0.019),
++    (-0.011,0.005,0.066,0.0103,0.024),
++    (-0.029,-0.005,0.051,0.0090,0.026),
++];
++
++impl Body {
++    /// Distance along a gripped cylinder from the hand anchor to the
++    /// outermost finger pad, in metres. Leave this much straight shaft
++    /// on both sides of the anchor before a bend or a fitting.
++    pub fn grip_extent(self) -> f64 {
++        let mut extent = 0.0f64;
++        for (offset,_,_,radius,_) in DIGITS { extent = extent.max(offset.abs()+radius); }
++        extent*self.scale()
++    }
++}
++
+ /// The palm, thumb and all four fingers share a frame. A tangent supplied by
+ /// the pose runs along the object in hand. Otherwise let the arm hang loose.
+ #[derive(Clone,Copy,Default)]
+-type Hand(palm:Vec3, arm:Vec3, span:Vec3, fingers:Vec3, normal:Vec3, closed:bool, radius:f64)
++type Hand(palm:Vec3, arm:Vec3, span:Vec3, fingers:Vec3, normal:Vec3, guided:bool, radius:f64, opening:f64)
++
++const PAD:f64 = 0.010;
+ 
+ impl Hand {
++    // A closed grip anchors the centre of the shaft. Set each wrist
++    // surface back along its normal. Measuring along the forearm loses
++    // clearance as the forearm turns parallel to the shaft.
++    fn wrist(self, depth:f64) -> Vec3 {
++        if self.radius>0.0 { self.palm-self.normal*(self.radius+depth) }
++        else { self.palm-self.arm*0.043 }
++    }
++
+     // Keep the heel of the palm on the target while the knuckles rotate
+     // along the rail. The four fingers can then close beside a spoke.
+     fn knuckles(self, side:f64) -> Vec3 {
+         if self.radius>0.0 { self.palm+self.fingers*(self.radius+0.009)-self.normal*0.006 }
+-        else if self.closed { self.palm+self.fingers*0.031-self.span*(side*0.060) }
++        else if self.guided { self.palm+self.fingers*0.031-self.span*(side*0.060) }
+         else { self.palm+self.fingers*0.032 }
+     }
+ 
++    fn flex(self) -> (Vec3,Vec3) {
++        let (sn,cs) = math::sin_cos(self.opening*1.97);
++        (self.normal*cs+self.fingers*sn,self.normal*sn-self.fingers*cs)
++    }
++
++    fn guided_digit(self, side:f64, index:f64, direction:Vec3) -> (Vec3,Vec3) {
++        let length = 0.076-0.006*index.abs();
++        let base = self.knuckles(side)+self.span*(index*0.021);
++        let base = base+self.fingers*0.020-self.span*(side*0.010);
++        (base,base+direction*length-self.span*(side*0.011))
++    }
++
+     fn new(palm:Vec3, elbow:Vec3, tangent:Vec3, side:f64, radius:f64) -> Self {
+         let arm 
+```
+
+**File**: `packages/math/src/lib.bl` (modified, +2/-0)
+```diff
+@@ -67,6 +67,7 @@ mod interval;
+ mod real;
+ mod revolve;
+ mod single;
++mod sweep;
+ mod turns;
+ 
+ #[cfg(test)]
+@@ -84,6 +85,7 @@ pub use interval::{Interval, IntervalError, IntervalPlant};
+ pub use real::Real;
+ pub use revolve::{revolution_vertices, revolve};
+ pub use single::*;
++pub use sweep::Sweep;
+ pub use turns::{NotQuarterable, TurnUnit, sin_cos_turns};
+ 
+ /// The least f64 above `x` (`inf` stays, NaN stays, `-0` and `+0` both go to the least
+```
+
+**File**: `packages/math/src/sweep.bl` (added, +165/-0)
+```diff
+@@ -0,0 +1,165 @@
++//! Continuous contact in the horizontal plane. A moving obstacle can
++//! be held still by subtracting its displacement from the disc's.
++use crate::{Aabb3,Vec2};
++
++/// First contact along a displacement, or the shortest escape from overlap.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct Sweep {
++    /// Fraction of the displacement in [0, 1].
++    pub time: f64,
++    /// Unit vector pointing out of the obstacle.
++    pub normal: Vec2,
++    /// Distance to push along the normal before sliding. Zero on entry.
++    pub depth: f64,
++}
++
++impl Sweep {
++    /// Remaining displacement after moving to contact. Retain separating
++    /// motion and remove only the component directed into the surface.
++    pub fn slide(self, delta: Vec2) -> Vec2 {
++        (delta-self.normal*delta.dot(self.normal).min(0.0))*(1.0-self.time)
++    }
++}
++
++impl Aabb3 {
++    /// Sweep a disc from `start` to `start + delta` against this box's XY
++    /// projection. Check vertical overlap separately. A point box and the
++    /// sum of the radii give disc against disc. Radius zero sweeps a point.
++    /// Tangent travel is free. Existing penetration returns time zero even
++    /// at rest. Reject empty boxes and negative or nonfinite radii.
++    pub fn sweep_disc(&self, start: Vec2, delta: Vec2, radius: f64) -> Option<Sweep> {
++        let lo = self.lo;
++        let hi = self.hi;
++        let end = start+delta;
++        if self.is_empty() || !radius.is_finite() || radius<0.0 ||
++            !start.x.is_finite() || !start.y.is_finite() || !end.x.is_finite() || !end.y.is_finite() ||
++            start.x.max(end.x)<lo.x-radius || start.x.min(end.x)>hi.x+radius ||
++            start.y.max(end.y)<lo.y-radius || start.y.min(end.y)>hi.y+radius { return None; }
++
++        let x = Vec2::new(1.0,0.0);
++        let y = Vec2::new(0.0,1.0);
++        let nearest = Vec2::new(start.x.clamp(lo.x,hi.x),start.y.clamp(lo.y,hi.y));
++        let offset = start-nearest;
++        if offset==Vec2::ZERO {
++            // At equal depth, prefer the way the caller is already moving.
++            let mut depth = start.x-lo.x;
++            let mut normal = -x;
++            for (gap,n) in [(hi.x-start.x,x),(start.y-lo.y,-y),(hi.y-start.y,y)] {
++                if gap<depth || (gap==depth && n.dot(delta)>normal.dot(delta)) {
++                    depth = gap;
++                    normal = n;
++                }
++            }
++            depth += radius;
++            if depth.is_finite() && (depth>0.0 || normal.dot(delta)<0.0) {
++                return Some(Sweep { time:0.0, normal, depth });
++            }
++            return None;
++        }
++        let distance = offset.length();
++        // Subtracting world coordinates can leave the previous contact
++        // one or two ulps inside. Do not trap an outward or tangent step.
++        let slack = 4.0*f64::EPSILON*radius.max(start.x.abs()).max(start.y.abs());
++        if distance<=radius {
++            let normal = offset*(1.0/distance);
++            if radius-distance>slack || normal.dot(delta)<0.0 {
++                return Some(Sweep { time:0.0, normal, depth:radius-distance });
++            }
++            return None;
++        }
++        // The offset boundary consists of four finite faces and four
++        // quarter circles. Only an inward crossing can enter this convex set.
++        for (p,v,a,b,q,w,c,d,n) in [
++            (start.x,delta.x,lo.x,hi.x,start.y,delta.y,lo.y,hi.y,x),
++            (start.y,delta.y,lo.y,hi.y,start.x,delta.x,lo.x,hi.x,y),
++        ] {
++            if v==0.0 { continue; }
++            let (wall,normal) = if v>0.0 { (a-radius,-n) } else { (b+radius,n) };
++            let time = (wall-p)/v;
++            if time<0.0 || time>1.0 { continue; }
++            let along = q+w*time;
++            if (along>c && along<d) || (along==c && (radius>0.0 || w>0.0)) ||
++                (along==d && (radius>0.0 || w<0.0)) {
++                return Some(Sweep { time, normal, depth:0.0 });
++            }
++        }
++        if radius==0.0 { return None; }
++        let speed = delta.length();
++        if speed==0.0 { return None; }
++        let dir = delta*(1.0/speed);
++        for (a,sx) in [(lo.x,-1.0),(hi.x,1.0)] {
++            for (b,sy) in [(lo.y,-1.0),(hi.y,1.0)] {
++                let m = start-Vec2::new(a,b);
++                let along = -m.dot(dir);
++                let across = dir.cross(m);
++                if along<=0.0 || across.abs()>=radius { continue; }
++                // Resolve the near root in the ray frame. The conjugate
++                // form avoids subtracting two close lengths near contact.
++                let half = crate::sqrt((radius-across.abs())*(radius+across.abs()));
++                let time = (m.dot(m)-radius*radius).max(0.0)/(along+half)/speed;
++                if time>1.0 { continue; }
++                let outward = Vec2::new(-dir.y,dir.x)*across-dir*half;
++                if sx*outward.x>=0.0 && sy*outward.y>=0.0 {
++                    return 
 ```
 
 ---
 
-### Incident Patch 2: `96533f3c` (2026-12-22)
-**Commit Message**: Fix the four tests that fail in CI on Linux and macOS (#4834)
+### Incident Patch 2: `d59062be` (2026-12-25)
+**Commit Message**: Build the formatter again: keep every map entry, and read a constant's body for its effects
 
-Fixes the four tests that fail in CI on #4833. This draft exists to run
-them on Linux; the commits are meant to be merged into
-`rust/tests-1223`.
+* Keep every entry that a node of the ordered map is given
 
-- **A program that uses std (Linux):** the audit that test builds run
-over drops reported two leaks that are not there. It counted a reference
-on the way to an assigned place as something to drop, and it remembered
-ruled-out variants only for the first 32 of an enum. The same failure
-shows on macOS once the std source is given to the test.
-- **Reading directories (Linux):** the test assumed a file system that
-ignores case. The directory shortcut itself is off on Linux.
-- **x86-64 halves (Linux x86_64):** the test binary did not export its
-symbols to `dlsym`.
-- **Macro in rustc (macOS):** the runner lacks the pinned toolchain. The
-test now skips by name and says which toolchain it needs.
+push_kv and insert_kv dropped the key and the value where the node had no
+slot for them, and the entry was lost without a word. They index now: the
+same bound check, and a broken invariant stops.
 
-Checked on an arm64 Mac: `zig build check`, the std program test, and
-the flow and oracle tests. Linux and Windows have not run yet.
+The layout of a manifest kept vectors that must be used up in maps that
+drop what they hold. Its Drop emptied them first, which nothing could
+check. They own their allocator now and end with the map.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+* Read a constant's body to see which functions a generic one holds
 
-**File**: `AGENTS.md` (modified, +3/-2)
+A generic function that uses a table of functions, as an allocator handle
+does, was charged with every effect once its caller's closure had one. So
+no callback of toml's with_parsed could read a file. The body of the
+constant now says what it holds: the functions of the caller's type are the
+caller's.
+
+* Find a promoted constant where its body keeps it
+
+A stored body leaves its promoted constants out, so a table behind a
+reference was read past the end. The test uses such a table now.
+
+* Take the formatter off the list of programs that cannot be built
+
+Its program is built 
+
+**File**: `compiler/design/effects.md` (modified, +5/-3)
 ```diff
-@@ -40,10 +40,11 @@ Future agents inherit your tools, not your effort. Spend now so that they do not
- | `export PATH=<checkout>/tools/bin:$PATH` | `zig` that queues heavy builds machine-wide: four test builds (`HEAVY=n`), three `ladder` builds, one optimised build (`-Doptimize`) at a time |
- | `tools/join.sh BRANCH...` | merge branches one at a time, all tests after each; one that breaks a test is left out and named |
- | `KEEP=60 tools/bin/zig-trim DIR` | delete the oldest Zig cache entries of a `compiler/` checkout; do this when the disk is short, `du` counts shared blocks twice |
--| `tools/join-check.sh LEDGER` | before a join of branches is pushed: check on 4 systems, all tests, 60 most used crates + a sample of 100 against the last full score |
-+| `tools/join-check.sh LEDGER` | before a join of branches is pushed: check on 4 systems, all tests, 300 most used crates through borrow checking, 60 + a sample of 100 to code, against the last full score |
- | `tools/round.sh OUT` | one scoring round over all merged branches: every stage, library + top 300 (`ALL=1`: 5,000); after the first only crates that failed and a tenth of the rest (`FULL=1` before a landing: all), ok/gap/wrong per function, blockers with places; rustc's must-fail tests; exit 1 when a function was lost or a refused program is now accepted |
- | `tools/commands.sh OUT [A-B]` | `blaze check` and `build` on the crates of those ranks: where they differ from the score (`LEDGER=F`: from that one); time and instructions cold, warm, after an edit |
- | `blaze-ladder ~/.blaze/ui/*/tests/ui[/DIR or /FILE.rs] --rung=reject` | rustc's own programs that must not compile: refused with the same code and line, or ACCEPTED (unsound, each listed). Run it on the directory of the check you change: 5-25 s |
-+| `blaze-ladder --rung=tests [--only=heck,strsim \| --ranks=A-B] [--since=LEDGER]` | the crates' own `#[test]` functions, built by us and by rustc, run confined and compared test by test; one crate: `blaze test DIR` |
- | `tools/fast.sh ladder --score --rung=flow` | after an edit: borrow-check all 300 crates and list what got worse since the last such run; any rung but `code` |
- | `blaze-ladder --plan LEDGER` (`OUT/plan` of a round) | which causes to fix together, best first, for the most crates that compile whole; read it to pick work |
- | `blaze-ladder --slow LEDGER` (`OUT/slow`) | crates and functions with the most instructions, crates with the most memory |
-@@ -82,7 +83,7 @@ Future agents inherit your tools, not your effort. Spend now so that they do not
- - Codegen or kernels: + `zig build test-bench`. OS, install, release: + ReleaseFast.
- - CI: every PR, macOS + Linux + Windows. Draft PR = how to test a system you lack. Diff failures against `main`.
- - Rust code: `blaze`, never `cargo`; `rustc` only as an oracle. Native `blaze check`: exit 0 = checked, 1 = program errors, 2 = incomplete. [Focused runs](.agents/skills/blaze/SKILL.md#focus-a-run).
--- Mac: heavy builds go through the queue in `tools/bin/zig`; on battery it and the scripts wait for power (`tools/bin/mains`; use CI). Never wait idle on a build.
-+- Mac: one heavy process per worker (build, tests or score), scores `--jobs=4` at most. `tools/bin/zig` queues builds; it and the scripts wait for mains power and a third of memory spare (`tools/bin/mains`; call it before a built ladder; on battery use CI). Never wait idle on a build.
+@@ -76,9 +76,11 @@ skips a call must take `given` for anything. The value behind the pointer can
+ change between two calls, and the row of its maker is somewhere else.
  
- ## Code
+ A constant or a static that holds a function counts for whoever uses it, since
+-the compiler made it. A pointer made of plain bits by `transmute` counts as
+-anything there. A cast of the memory around a pointer is not seen, and has
+-`state` only. A call through a `pure fn` has no effect.
++the compiler made it. In a generic definition the body of the constant says
++which functions those are, so what the caller's type puts in a table stays the
++caller's. A pointer made of plain bits by `transmute` counts as anything there.
++A cast of the memory around a pointer is not seen, and has `state` only. A call
++through a `pure fn` has no effect.
  
+ Each instance keeps one row of all that it does, which its callers see. Read
+ the [definition](/compiler/src/rust/mono/effects/own.zig) only where that row goes
 ```
 
-**File**: `agents/know.md` (modified, +1/-1)
+**File**: `compiler/src/rust/mono/effects/reach.zig` (modified, +42/-2)
 ```diff
-@@ -147,6 +147,6 @@ Run `blaze know --check` after renaming tests.
- ## A new type in the library database must be one that an image can hold
- about: compiler/src/rust, compiler/src/project/library_image.zig
- holds: compiler/src/project/library_image.zig has `pub const Root = struct {`
--Builds save the library session as one mapped file (`~/.blaze/store/library`). `anyopaque`, functions and untagged
-+Builds save the library session as one mapped file (`~/.blaze/store/images-1`). `anyopaque`, functions and untagged
- unions do not compile there: see the head of `store/heap_image.zig`. Pointers into a value need `pointed`.
- Count new kinds of saved answers in `Table.bodies`, or no build writes them.
-```
-
-**File**: `compiler/build.zig` (modified, +4/-0)
-```diff
-@@ -79,6 +79,8 @@ fn buildBlaze(b: *std.Build) void {
-         const beside = b.addInstallArtifact(macros, .{ .dest_dir = .{ .override = .bin } });
-         tools.dependOn(&beside.step);
-         user_step.dependOn(&beside.step);
-+        // A changed bridge needs a new library but no script again, so a score brings its own.
-+        score_step.dependOn(&beside.step);
-         // Loaded into each script, so it holds nothing but its own four functions.
-         const parents = b.addLibrary(.{ .name = "blaze-host-parents", .linkage = .dynamic, .root_module = b.createModule(.{ .target = target, .optimize = .fast, .link_libc = true, .strip = true }) });
-         parents.root_module.addCSourceFile(.{ .file = b.path("src/rust/host/parents.c") });
-@@ -162,6 +164,8 @@ fn buildBlaze(b: *std.Build) void {
-             .test_runner = .{ .path = b.path("test_runner.zig"), .mode = .simple },
-         });
-         binary.stack_size = stack_bytes;
-+        // Compiled code calls routines that a test exports, and finds them with dlsym. ELF hides them from it otherwise.
-+        binary.rdynamic = true;
-         const runner = b.addRunArtifact(binary);
-         if (correctness) b.step("test-link", "Link the correctness suite without running it").dependOn(&binary.step);
-         runner.has_side_effects = true;
-```
-
-**File**: `compiler/lists.zig` (modified, +18/-1)
-```diff
-@@ -8,6 +8,8 @@
- //! - A `blaze_*` stub has its code in file-scope `asm`, which Zig's own code generator for x86-64
- //!   leaves out without a word. Only the ARM stubs in `arm_stubs` may be written so; any other is a
- //!   `callconv(.naked)` function, whose name cannot exist without its code.
-+//! And nothing starts rustup, whose `rustc` loads a missing toolchain from the network: `toolchain` in
-+//! `src/ladder/oracle.zig` and `tools/pinned-rustc` give the pinned one by path.
- const std = @import("std");
- const Names = std.array_hash_map.String(void);
+@@ -570,6 +570,10 @@ const One = struct {
+     /// What the call of it chose.
+     passed: Choice = .none,
+     filter: ?flow.Filter = null,
++    /// Those whose bodies were read.
++    constants: Map(struct { def: Def, args: T, promoted: ?u32 }, void) = .empty,
++
++    const most_constants = 64;
  
-@@ -32,11 +34,16 @@ pub fn main(init: std.process.Init) !void {
-     var misplaced = false;
-     var walk = try dir.walk(a);
-     while (try walk.next(io)) |file| {
--        if (file.kind != .file or !std.mem.endsWith(u8, file.basename, ".zig")) continue;
-+        if (file.kind != .file) continue;
-+        const script = std.mem.endsWith(u8, file.basename, ".py") or std.mem.endsWith(u8, file.basename, ".sh");
-+        if (script) misplaced = rustup(file.path, try dir.readFileAlloc(io, file.path, a, .unlimited)) or misplaced;
-+        if (!std.mem.endsWith(u8, file.basename, ".zig")) continue;
-         const path = try a.dupe(u8, file.path);
-         std.mem.replaceScalar(u8, path, '\\', '/');
-         const text = try dir.readFileAlloc(io, file.path, a, .unlimited);
-         misplaced = try externs(a, path, text) or misplaced;
-+        // It keeps the words for the keys of its answers, and starts the program by path.
-+        if (!std.mem.eql(u8, path, "ladder/oracle.zig")) misplaced = rustup(path, text) or misplaced;
-         if (std.mem.startsWith(u8, path, "rust/")) try raised(a, &gaps, text);
-         const bench = for (benches) |prefix| {
-             if (std.mem.startsWith(u8, path, prefix)) break true;
-@@ -51,6 +58,16 @@ pub fn main(init: std.process.Init) !void {
-     if (misplaced) std.process.exit(1);
- }
+     fn unknown(o: *One) void {
+         o.own.rows.perhaps = all;
+@@ -1131,13 +1135,14 @@ const One = struct {
+             }
+         }
  
-+/// True when a command in the file starts with a name that is rustup's.
-+fn rustup(path: []const u8, text: []const u8) bool {
-+    for ([_][]const u8{ "&.{ \"rustc\"", "[\"rustc\"", "rustc +nightly", "&.{ \"rustdoc\"", "[\"rustdoc\"", "&.{ \"cargo\"", "[\"cargo\"", "&.{ \"rustup\"", "[\"rustup\"" }) |start| {
-+        if (std.mem.find(u8, text, start) == null) continue;
-+        std.debug.print("lists: src/{s} starts rustup with `{s}`: use tools/pinned-rustc, or `toolchain` of ladder/oracle.zig\n", .{ path, start });
+-        /// Nobody evaluates it here, so one that can hold a function may hold any.
++        /// Nobody evaluates it here. One that can hold a function holds those that its body makes, or may hold any.
+         pub fn constant(c: Calls, k: g.Constant) !void {
+             const o = c.one;
+             if (k.value == .bytes or k.value == .assembly or c.ts().tag(k.ty) == .fn_def) return;
+             const t = try c.whole(k.ty) orelse return o.unknown();
+             var seen: Map(T, void) = .empty;
+-            if (try o.holds(t, &seen)) o.unknown();
++            if (!try o.holds(t, &seen)) return;
++            if (k.value != .item or !try o.evaluated(k.value.item, c.args)) o.unknown();
+         }
+ 
+         pub fn drop(c: Calls, body: *const g.Body, x: @FieldType(g.Terminator, "drop")) !void {
+@@ -1185,6 +1190,41 @@ const One = struct {
+         };
+     }
+ 
++    /// Counts what the body of a constant does and makes as this function's own. False if nobody can say which body.
++    fn evaluated(o: *One, item: @FieldType(@FieldType(g.Constant, "value"), "item"), args: T) anyerror!bool {
++        const q = o.e.q;
++        var def = item.def;
++        var own = try o.instance(item.args, args);
++        if (q.kind(def) == .closure) return false;
++        // A promoted one belongs to the body that names it, which is chosen already.
++        if (item.promoted == null) {
++            if (q.parent(def)) |parent| {
++                if (q.kind(parent) == .trait) {
++                    const from = o.solver.provider(def, own) catch |err|
++                        return if (err == error.OutOfMemory) err else false;
++                    const found = from orelse return false;
++                    def = found.def;
++                    own = found.args;
++                }
++            }
++        }
++        const slot = try o.constants.getOrPut(o.a, .{ .def = def, .args = own, .promoted = item.promoted });
++        if (slot.found_existing) return true;
++        if (o.constants.count() > most_constants) return false;
++        const family = switch ((try flows.stored.graph(q, def, false)).*) {
++            .family => |family| family,
++            .fault, .refused => return false,
++        };
++        const kept = if (item.promoted) |n| blk: {
++            if (n >= family.body.promoted.len) return false;
++            break :blk family.body.promoted[n];
++        } else &family.body;
++        const body = try kept.body(o.a);
++        var values: choice.Body = .{ .a = o.a, .ts = o.e.ts, .body = &body };
++        try flow.scanFiltered(o.a, &body, Calls{ .one = o, .args = own, .values = &values }, null);
 +        return true;
 +    }
-+    return false;
-+}
 +
- /// True when the file declares an `extern` function or variable that belongs elsewhere.
- fn externs(a: std.mem.Allocator, path: []const u8, text: []const u8) !bool {
-     if (std.mem.eql(u8, path, "fast/os_fast.zig") or std.mem.find(u8, text, "extern") == null) return false;
+     fn instance(o: *One, t: T, args: T) !T {
+         var out = if (args == T.no_args) t else try types.fold.substErase(o.e.ts, t, args);
+         // What an associated type is can hide one again.
 ```
 
-**File**: `compiler/src/all_tests.zig` (modified, +10/-0)
+**File**: `compiler/src/rust/tests/effects_own.zig` (modified, +24/-0)
 ```diff
-@@ -62,6 +62,7 @@ comptime {
-     _ = @import("fast/chase_lev.zig");
-     _ = @import("fast/general.zig");
-     _ = @import("fast/meter.zig");
-+    _ = @import("fast/shape.zig");
-     _ = @import("fast/squeeze.zig");
-     _ = @import("fast/sync.zig");
-     _ = @import("fast/system_exports.zig");
-@@ -92,6 +93,7 @@ comptime {
-     _ = @import("ladder/names.zig");
-     _ = @import("ladder/oracle.zig");
-     _ = @import("ladder/outputs.zig");
-+    _ = @import("ladder/own_tests.zig");
-     _ = @import("ladder/packages.zig");
-     _ = @import("ladder/parts.zig");
-     _ = @import("ladder/plan.zig");
-@@ -111,8 +113,10 @@ comptime {
-     _ = @import("project/dependencies.zig");
-     _ = @import("project/files.zig");
-     _ = @import("project/host_program.zig");
-+    _ = @import("project/image_room.zig");
-     _ = @import("project/library_image.zig");
-     _ = @import("project/library_names.zig");
-+    _ = @import("project/program_image.zig");
-     _ = @import("project/replay.zig");
-     _ = @import("project/report.zig");
-     _ = @import("project/scripts.zig");
-@@ -186,9 +190,11 @@ comptime {
-     _ = @import("rust/items/generics.zig");
-     _ = @import("rust/items/index.zig");
-     _ = @import("rust/items/lower.zig");
-+    _ = @import("rust/items/processor.zig");
-     _ = @import("rust/items/tests.zig");
-     _ = @import("rust/layout/mod.zig");
-     _ = @import("rust/layout/query.zig");
-+    _ = @import("rust/layout/shapes.zig");
-     _ = @import("rust/layout/variants.zig");
-     _ = @import("rust/layout/widths.zig");
-     _ = @import("rust/map.zig");
-@@ -205,6 +211,7 @@ comptime {
-     _ = @import("rust/names/builtin/derive.zig");
-     _ = @import("rust/names/builtin/extra.zig");
-     _ = @import("rust/names/builtin/generics.zig");
-+    _ = @import("rust/names/builtin/harness.zig");
-     _ = @import("rust/names/builtin/input.zig");
-     _ = @import("rust/names/builtin/scope.zig");
-     _ = @import("rust/names/builtin/special.zig");
-@@ -275,6 +282,7 @@ comptime {
-     _ = @import("rust/tests/effects.zig");
-     _ = @import("rust/tests/flow.zig");
-     _ = @import("rust/tests/flow/adjust.zig");
-+    _ = @import("rust/tests/flow/constant.zig");
-     _ = @import("rust/tests/flow/drops.zig");
-     _ = @import("rust/tests/flow/facts.zig");
-     _ = @import("rust/tests/flow/format.zig");
-@@ -295,6 +303,7 @@ comptime {
-     _ = @import("rust/tests/mono/coerce.zig");
-     _ = @import("rust/tests/mono/coroutine.zig");
-     _ = @import("rust/tests/mono/dispatch.zig");
-+    _ = @import("rust/tests/mono/intel.zig");
-     _ = @import("rust/tests/mono/intrinsics.zig");
-     _ = @import("rust/tests/mono/record.zig");
-     _ = @import("rust/tests/mono/vectors.zig");
-@@ -318,6 +327,7 @@ comptime {
-     _ = @import("rust/types/cache.zig");
-     _ = @import("rust/types/fold.zig");
-     _ = @import("rust/types/infer.zig");
-+    _ = @import("rust/types/learned.zig");
-     _ = @import("rust/types/match.zig");
-     _ = @import("rust/types/reads.zig");
-     _ = @import("rust/types/relate.zig");
-```
-
-**File**: `compiler/src/fast/meter.zig` (modified, +8/-4)
-```diff
-@@ -14,14 +14,18 @@ fn read(scope: Scope) ?u64 {
-             var out: [2]u64 = undefined;
-             break :blk if (counters.thread_selfcounts(counters.cpi, &out, @sizeOf(@TypeOf(out))) == 0) out[0] else 0;
+@@ -28,6 +28,11 @@ const header = "#![feature(specialization)]\n" ++
+     \\impl Step for Loud { fn step(&self)->i32 { reads() } }
+     \\
+ ;
++const tables =
++    "unsafe impl Frozen for Table {} trait Say { fn say()->i32; } impl Say for i32 { fn say()->i32 { 4 } } impl Say for Loud { fn say()->i32 { reads() } } " ++
++    "struct Table { run:fn()->i32 } trait Entries { const TABLE:&'static Table; const OWN:&'static Table; } " ++
++    "fn noisy<T>()->i32 { reads() } " ++
++    "impl<T:Say> Entries for T { const TABLE:&'static Table=&Table{run:T::say}; const OWN:&'static Table=&Table{run:noisy::<T>}; } ";
+ const entry = "#[unsafe(no_mangle)] pub extern \"C\" fn main()->i32 ";
+ const Expected = union(enum) { row: effect.Row, fault: S };
+ const Case = struct { S, Expected };
+@@ -582,6 +587,25 @@ test "rust.ext_effects a call through a pointer is given, and whoever made the p
+                 "/ {given,state} { (T.run)() }",
+             .{ .fault = "Forbidden effect io in main -> reads -> read" },
          },
--        .process => blk: {
--            var out: counters.Usage = undefined;
--            break :blk if (counters.proc_pid_rusage(std.c.getpid(), 4, &out) == 0) out.instructions else 0;
--        },
-+        .process => return retired(std.c.getpid()),
-     };
-     return if (n == 0) null else n;
- }
- 
-+/// By all threads of a process of this user since it began. Null where the system has no counter.
-+pub fn retired(pid: c_int) ?u64 {
-+    if (os != .macos) return null;
-+    var out: counters.Usage = undefined;
-+    return if (counters.proc_pid_rusage(pid, 4, &out) != 0 or out.instructions == 0) null else out.instructions;
-+}
-+
- pub const Meter = struct {
-     scope: Scope,
-     from: ?u64,
++        // One that depends on a type parameter is read in its body: what the caller chose is still the caller's.
++        .{
++            tables ++
++                "fn f<T:Say,F:Fn()->i32>(f:F)->i32 / {given} { (<T as Entries>::TABLE.run)() ^ f() } " ++
++                entry ++ "/ {given,io} { f::<i32,_>(||reads()) }",
++            .{ .row = given | io },
++        },
++        .{
++            tables ++
++                "fn f<T:Say,F:Fn()->i32>(f:F)->i32 / {given} { (<T as Entries>::TABLE.run)() ^ f() } " ++
++                entry ++ "/ {given,io} { f::<Loud,_>(||3) }",
++            .{ .row = given | io },
++        },
++        .{
++            tables ++
++                "fn f<T:Say,F:Fn()->i32>(f:F)->i32 / {given} { (<T as Entries>::OWN.run)() ^ f() } " ++
++                entry ++ "/ {given,io} { f::<i32,_>(||3) }",
++            .{ .fault = "Forbidden effect io in f -> noisy -> reads -> read" },
++        },
+         // Nobody made this one.
+         .{
+             "#[rustc_intrinsic] const unsafe(transmute) fn transmute<T,U>(x:T)->U; " ++
 ```
 
-**File**: `compiler/src/fast/shape.zig` (added, +90/-0)
+**File**: `compiler/tools/release/main.zig` (modified, +2/-3)
 ```diff
-@@ -0,0 +1,90 @@
-+//! What decides the bytes of values that one program writes and another reads: names, sizes, places and variants, through
-+//! everything that a type reaches. Never the name of a type: Zig numbers those without one, differently in each program.
-+const std = @import("std");
-+
-+/// Of `T` alone. What its fields hold is told by their size and kind.
-+pub fn one(comptime T: type) u64 {
-+    return comptime blk: {
-+        @setEvalBranchQuota(1_000_000);
-+        const info = @typeInfo(T);
-+        var h = std.hash.Wyhash.init(@sizeOf(T));
-+        h.update(@tagName(info));
-+        switch (info) {
-+            .@"struct", .@"union" => for (std.meta.fieldNames(T)) |name| {
-+                const F = @FieldType(T, name);
-+                h.update(name);
-+                h.update(@tagName(@typeInfo(F)));
-+                const place = if (info == .@"struct" and info.@"struct".layout != .@"packed" and !isComptime(T, name)) @offsetOf(T, name) else 0;
-+                h.update(std.mem.asBytes(&[2]u64{ if (isComptime(T, name)) 0 else @sizeOf(F), place }));
-+            },
-+            .@"enum" => |e| for (e.field_names) |name| h.update(name),
-+            else => {},
-+        }
-+        break :blk h.final();
-+    };
-+}
-+
-+fn isComptime(comptime T: type, comptime name: []const u8) bool {
-+    const info = @typeInfo(T);
-+    return info == .@"struct" and info.@"struct".field_attrs[std.meta.fieldIndex(T, name).?].@"comptime";
-+}
-+
-+/// Of all that `roots` reach. Name what they reach only through `*anyopaque` or bytes too.
-+pub fn all(comptime roots: []const type) u64 {
-+    return comptime blk: {
-+        @setEvalBranchQuota(100_000_000);
-+        var seen: []const type = roots;
-+        var h = std.hash.Wyhash.init(0);
-+        var i: usize = 0;
-+        while (i < seen.len) : (i += 1) {
-+            const T = seen[i];
-+            h.update(std.mem.asBytes(&one(T)));
-+            for (below(T)) |C| {
-+                const at = for (seen, 0..) |x, k| {
-+                    if (x == C) break k;
-+                } else add: {
-+                    seen = seen ++ &[1]type{C};
-+                    break :add seen.len - 1;
-+                };
-+                h.update(std.mem.asBytes(&@as(u64, at)));
-+            }
-+        }
-+        break :blk h.final();
-+    };
-+}
-+
-+fn below(comptime T: type) []const type {
-+    return comptime blk: {
-+        var out: []const type = &.{};
-+        switch (@typeInfo(T)) {
-+            .pointer => |p| if (@typeInfo(p.child) != .@"fn" and @typeInfo(p.child) != .@"opaque") {
-+                out = &.{p.child};
-+            },
-+            .optional => |x| out = &.{x.child},
-+            .array => |x| out = &.{x.child},
-+            .@"struct", .@"union" => for (std.meta.fieldNames(T)) |name| {
-+                if (!isComptime(T, name)) out = out ++ &[1]type{@FieldType(T, name)};
-+            },
-+            else => {},
-+        }
-+        break :blk out;
-+    };
-+}
-+
-+test "fast.shape is the same in every program and changes with what a type reaches" {
-+    // Two of one shape stand for one type in two programs: they differ only in what Zig calls them.
-+    const x = struct { path: []const union(enum) { deref, field: u32 } };
-+    const y = struct { path: []const union(enum) { deref, field: u32 } };
-+    try std.testing.expect(!std.mem.eql(u8, @typeName(@FieldType(x, "path")), @typeName(@FieldType(y, "path"))));
-+    try std.testing.expectEqual(all(&.{x}), all(&.{y}));
-+    try std.testing.expectEqual(one(x), one(struct { path: []const u8 }));
-+    for ([_]u64{
-+        all(&.{struct { path: []const u8 }}),
-+        all(&.{struct { path: []const union(enum) { deref, field: u64 } }}),
-+        all(&.{struct { path: []const union(enum) { deref, other: u32 } }}),
-+        all(&.{struct { path: []const union(enum) { field: u32, deref } }}),
-+        all(&.{ x, u8 }),
-+    }) |other| try std.testing.expect(all(&.{x}) != other);
-+    const Ring = struct { next: ?*const @This(), n: u32 };
-+    try std.testing.expect(all(&.{Ring}) != 0);
-+}
+@@ -746,10 +746,9 @@ fn withProgram(a: A, io: Io, packages: S) ![]const S {
+ const waiting = [_][2]S{
+     .{ "bfind", "a pointer inside the formatting of a panic counts as state" },
+     .{ "bgit", "slices made inside derived formatting count as state" },
+-    .{ "fmt", "or_insert of own's BTreeMap drops a value that has to be used up" },
+     .{ "gpu", "casts of pointers inside iterators count as state" },
+-    .{ "shell", "sorting values that have to be used up" },
+-    .{ "site-gen", "free_in of own's IndexedVec drops values that have to be used up" },
++    .{ "shell", "core sorts, and own ends vectors of triples, without using up what has to be" },
++    .{ "site-gen", "casts and slices count as state, and the end of a capability as alloc, in limited functions" },
+ };
+ 
+ fn whyNot(name: S) ?S {
 ```
 
-**File**: `compiler/src/fast/squeeze.zig` (modified, +71/-53)
+**File**: `packages/manifest/src/layout/mod.bl` (modified, +21/-34)
 ```diff
-@@ -1,7 +1,9 @@
- //! Lists of small tagged values without the room that their largest variant would need, for what is written once and
- //! then only read from its start to its end. A value is its tags and the fields of its variants, byte after byte. The
--//! types say how to read, so nothing in the bytes does. What a value points at follows it.
-+//! types say how to read, so nothing in the bytes does. What a value points at follows it. Most numbers are small, and
-+//! such a one is a single byte.
- const std = @import("std");
-+const shape = @import("shape.zig");
- const A = std.mem.Allocator;
+@@ -60,7 +60,7 @@ mod tests;
+ use core::fmt;
  
- /// Whether a field is a byte where it has its default: most places have no path.
-@@ -40,40 +42,22 @@ fn points(comptime T: type) bool {
- }
+ use blaze_own::cap::{BrandedVec, Vec as CapVec};
+-use blaze_own::{Alloc, BTreeMap, BrandedAlloc, DropWith, LinearGuard, String, Vec, replace_linear, take_option};
++use blaze_own::{Alloc, BTreeMap, BrandedAlloc, DropWith, LinearGuard, String, Vec, replace_linear};
+ use edition::{NoEdition, PackageEdition};
  
- /// Checked builds put this before each list and each value behind a pointer, so that a reader which is out of step stops
--/// there and says at which type.
--const marked = std.debug.runtime_safety;
--/// Of the shape and never the name: Zig numbers the types without one, and another program with the same sources, which
--/// reads the same store, has other numbers.
-+/// there.
-+pub const marked = std.debug.runtime_safety;
- fn mark(comptime T: type) u32 {
--    return comptime blk: {
--        @setEvalBranchQuota(100_000);
--        const info = @typeInfo(T);
--        var h = std.hash.Wyhash.init(@sizeOf(T));
--        h.update(@tagName(info));
--        switch (info) {
--            .@"struct", .@"union" => for (std.meta.fieldNames(T)) |name| {
--                const F = @FieldType(T, name);
--                h.update(name);
--                h.update(@tagName(@typeInfo(F)));
--                h.update(&.{ @truncate(@sizeOf(F)), @truncate(@sizeOf(F) >> 8) });
--            },
--            .@"enum" => for (std.meta.fieldNames(T)) |name| h.update(name),
--            else => {},
+ use raw::{Raw, RawBuild, RawDep, RawEdition, RawMeta, RawPackage, RawTarget, RawVersion, RawWorkspace};
+@@ -499,7 +499,7 @@ pub struct Layout<'a> {
+     /// Path to its index in `manifests`.
+     by_path: BTreeMap<Text<'a>, u32, Alloc<'a>>,
+     /// Directory to its entries, sorted by name (`None`: no such directory).
+-    listings: BTreeMap<Text<'a>, Option<CapVec<(Text<'a>, bool)>>, Alloc<'a>>,
++    listings: BTreeMap<Text<'a>, Option<Vec<(Text<'a>, bool), Alloc<'a>>>, Alloc<'a>>,
+     /// Listing answers are infallible. Report malformed entries on the next pass.
+     invalid_listing: bool,
+     /// Whether the members' integration tests, examples and benches are read
+@@ -514,13 +514,7 @@ pub struct Layout<'a> {
+ impl Drop for Layout<'_> {
+     #[blaze::consumes]
+     fn drop(&mut self) {
+-        let alloc = self.alloc;
+-        replace_linear(&mut self.manifests, CapVec::new()).drop_with(alloc);
+-        with alloc = alloc {
+-            for entries in self.listings.values_mut() {
+-                take_option(entries).drop_with(alloc);
+-            }
 -        }
--        break :blk @truncate(h.final());
--    };
-+    return @truncate(shape.one(T));
++        replace_linear(&mut self.manifests, CapVec::new()).drop_with(self.alloc);
+     }
  }
  
--test "fast.squeeze the mark of a type is the same in every program" {
--    // Two of one shape stand for one type in two programs: they differ only in what Zig calls them.
--    const x = struct { path: []const union(enum) { deref, field: u32 } };
--    const y = struct { path: []const union(enum) { deref, field: u32 } };
--    const X = std.meta.Elem(@FieldType(x, "path"));
--    const Y = std.meta.Elem(@FieldType(y, "path"));
--    try std.testing.expect(!std.mem.eql(u8, @typeName(X), @typeName(Y)));
--    try std.testing.expectEqual(mark(X), mark(Y));
--    for ([_]u32{ mark(union(enum) { deref, field: u64 }), mark(union(enum) { deref, other: u32 }), mark(u32), mark(struct { u32 }) }) |other| try std.testing.expect(mark(X) != other);
-+/// Whether a number of this type is written by its size. A type whose numbers are large says so with `scattered`.
-+fn counted(comptime T: type) bool {
-+    return switch (@typeInfo(T)) {
-+        .int => |x| x.signedness == .unsigned and x.bits > 16,
-+        .@"enum" => |x| @bitSizeOf(x.tag_type) > 16 and !@hasDecl(T, "scattered"),
-+        else => false,
-+    };
- }
-+/// A byte below these is the number. After them it follows in two bytes, or whole.
-+const Long = enum(u8) { half = 254, whole = 255 };
- 
- /// Whether `By`, a pointer or `void`, gives a `T` another number.
- fn moves(comptime By: type, comptime T: type) bool {
-@@ -144,8 +128,8 @@ pub fn WriterBy(comptime By: type) type {
-                     for (std.meta.fieldNames(T)) |name| n = @max(n, most(@FieldType(T, name)));
-                     break :largest @sizeOf(std.meta.Tag(T)) + n;
-                 },
--                .bool, .int, .@"enum" => @sizeOf(T),
--                .pointer => |p| if (p.size == .slice) @sizeOf(u32) else 0,
-+                .bool, .int, .@"enum" => @sizeOf(T) + @as(usize, @intFromBool(counted(T))),
-+                .pointer => |p| if (p.size == .slice) most(u32) else 0,
-                 else => @compileError("no list of " ++ @typeName(T) ++ " can be squeezed"),
-             };
-         }
-@@ -156,13 +140,26 @@ pub fn WriterBy(comptime By: type) type {
-             at.* += @sizeOf(T);
-         }
- 
-+        inline fn count(at: *[*]u8, comptime T: type, v: T) void {
-+            if (v < @backingInt(Long.half)) return put(at, u8, @intCast(v));
-+            if (v <= std.math.maxInt(u16)) {
-+                put(at, u8, @backingInt(Long.half));
-+                return put(at, u16, @intCast(v));
-+            }
-+            put(at, u8, @backingInt(Long.whole));
-+            put(at, T, v);
+@@ -598,34 +592,27 @@ impl<'a> Layout<'a> {
+             self.invalid_listing = true;
+             return;
+         };
+-        let alloc = self.alloc;
+-        with alloc = alloc {
+-            let slot = self.listings.entry(dir).or_insert(None);
+-            let Some(entries) = entries else {
+-                take_option(slot).drop_with(alloc);
+-                return;
+-            };
+-            let mut out = LinearGuard::new(
+-                CapVec::with_capacity(entries.len().min(crate::MAX_INITIAL_CAPACITY)),
+-                |rows: CapVec<(Text<'a>, bool)>| rows.drop_with(alloc),
+-            );
+-            for entry in entries {
+-                // Every inferred target and glob appends a name as one component.
+-                if matches!(entry.name, "" | "." | "..") || entry.name.contains('/') || !relative_path(entry.name) {
+-                    self.invalid_listing = true;
+-                    break;
+-                }
+-                out.push((String::from_str_in(entry.name, self.alloc), entry.is_dir));
+-            }
+-            // glob reads a directory's entries in name order; so do members and binaries here.
+-            out.as_mut_slice().sort_unstable();
+-            // Repeated entries must not multiply the frontier at every glob component.
+-            out.dedup_with(drop);
+-            if out.windows(2).any(|pair| matches!(pair, [a, b] if a.0 == b.0)) {
++        let Some(entries) = entries else {
++            self.listings.insert(dir, None);
++            return;
++        };
++        let mut out = Vec::with_capacity_in(entries.len().min(crate::MAX_INITIAL_CAPACITY), self.alloc);
++        for entry in entries {
++            // Every inferred target and glob appends a name as one component.
++            if matches!(entry.name, "" | "." | "..") || entry.name.contains('/') || !relative_path(entry.name) {
+                 self.invalid_listing = true;
++                break;
+             }
+-            replace_linear(slot, Some(LinearGuard::dismiss(out))).drop_with(alloc);
++            out.push((String::from_str_in(entry.name, self.alloc), entry.is_dir));
 +        }
-+
-         inline fn value(w: *const W, at: *[*]u8, comptime T: type, v: *const T) void {
-             if (comptime moves(By, T)) return put(at, T, w.by.out(T, v.*));
-             switch (@typeInfo(T)) {
-                 .void => {},
--                .bool, .int => put(at, T, v.*),
--                .pointer => |p| if (p.size == .slice) put(at, u32, @intCast(v.len)),
--                .@"enum" => put(at, @Int(.unsigned, @sizeOf(T) * 8), @backingInt(v.*)),
-+                .bool, .int => if (comptime counted(T)) count(at
++        // glob reads a directory's entries in name order; so do members and binaries here.
++        out.sort_unstable();
++        // Repeated entries must not multiply the frontier at every glob component.
++        out.dedup();
++        if out.windows(2).any(|pair| matches!(pair, [a, b] if a.0 == b.0)) {
++            self.invalid_listing = true;
+         }
++        self.listings.insert(dir, Some(out));
+     }
+ 
+     fn answer(&self, id: ManifestId) -> Option<&Answer<'a>> {
+```
+
+**File**: `packages/manifest/src/layout/raw.bl` (modified, +2/-9)
+```diff
+@@ -43,7 +43,7 @@ pub(super) struct RawWorkspace<'a> {
+     prefixes: BTreeMap<Text<'a>, bool, Alloc<'a>>,
+     /// Glob suffixes indexed by their literal directory. Each ends with an additional
+     /// `/**` so a match on a directory can cover its subtree without rescanning every parent.
+-    globs: BTreeMap<Text<'a>, CapVec<(Text<'a>, Span)>, Alloc<'a>>,
++    globs: BTreeMap<Text<'a>, Vec<(Text<'a>, Span), Alloc<'a>>, Alloc<'a>>,
+     /// `workspace.package.edition`, read.
+     pub edition: Option<PackageEdition>,
+     /// Sorted by key once for every inherited edge.
+@@ -62,11 +62,6 @@ impl Drop for RawWorkspace<'_> {
+     fn drop(&mut self) {
+         let alloc = *self.globs.allocator();
+         take_option(&mut self.members).drop_with(alloc);
+-        with alloc = alloc {
+-            for patterns in self.globs.values_mut() {
+-                replace_linear(patterns, CapVec::new()).drop_with(alloc);
+-            }
+-        }
+         replace_linear(&mut self.dependencies, CapVec::new()).drop_with(alloc);
+     }
+ }
+@@ -582,9 +577,7 @@ impl<'s, 'a> Reader<'s, 'a> {
+                     exclusion_pattern(pattern, at)?;
+                     let mut subtree = String::from_str_in(pattern, self.alloc);
+                     subtree.push_str("/**");
+-                    with alloc = self.alloc {
+-                        workspace.globs.entry(base).or_insert_with(CapVec::new).push((subtree, at));
+-                    }
++                    workspace.globs.entry(base).or_insert_with(|| Vec::new_in(self.alloc)).push((subtree, at));
+                 } else {
+                     workspace.prefixes.insert(path, false);
+                 }
+```
+
+**File**: `packages/own/src/btree.bl` (modified, +9/-12)
+```diff
+@@ -276,24 +276,21 @@ impl<K, V> Leaf<K, V> {
+     #[inline]
+     fn push_kv(&mut self, key: K, val: V) {
+         let n = self.len();
+-        debug_assert!(n < CAPACITY);
+-        if let (Some(k), Some(v)) = (self.keys.get_mut(n), self.vals.get_mut(n)) {
+-            OutRef::from_uninit(k).write(key);
+-            OutRef::from_uninit(v).write(val);
+-            self.set_len(n + 1);
+-        }
++        let (k, v) = (&mut self.keys[n], &mut self.vals[n]);
++        OutRef::from_uninit(k).write(key);
++        OutRef::from_uninit(v).write(val);
++        self.set_len(n + 1);
+     }
+ 
+     /// Inserts `(key, val)` at `idx` of a non-full node, shifting `idx..len` right by one.
+     #[inline]
+     fn insert_kv(&mut self, idx: usize, key: K, val: V) {
+         let n = self.len();
+-        debug_assert!(n < CAPACITY && idx <= n);
+-        if let (Some(ks), Some(vs)) = (self.keys.get_mut(idx..=n), self.vals.get_mut(idx..=n)) {
+-            push_front(ks, key);
+-            push_front(vs, val);
+-            self.set_len(n + 1);
+-        }
++        // Both runs are taken before anything moves, so a node is never left half changed.
++        let (ks, vs) = (&mut self.keys[idx..=n], &mut self.vals[idx..=n]);
++        push_front(ks, key);
++        push_front(vs, val);
++        self.set_len(n + 1);
+     }
+ 
+     /// Removes and returns the entry at `idx`, shifting `idx + 1..len` left by one.
 ```
 
 ---
 
-### Incident Patch 3: `0b18c30b` (2026-12-22)
-**Commit Message**: Merge commit 'b25f447af1' into rust/ci-linux-1223
+### Incident Patch 3: `b2b13cde` (2026-12-25)
+**Commit Message**: Rebuild a Metal archive when it lacks the requested pipeline
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `tools/join-check.sh` (modified, +54/-25)
+**File**: `compiler/src/codegen/gpu/archive_cache.zig` (modified, +74/-26)
 ```diff
-@@ -1,51 +1,80 @@
- #!/usr/bin/env bash
- # What a join of branches must pass before it is pushed. About 15 minutes on a busy Mac; a full round comes later.
- # Usage: tools/join-check.sh LEDGER [OUT]     LEDGER: the last full score. JOBS=4 threads.
-+#        tools/join-check.sh --judge LEDGER OUT     only compares the ledgers in OUT again, with the ladder built there.
-+# The end repeats every part, the failed ones first. Exit 1 when any failed. In a pipe, set pipefail or lose that.
- # 1. `zig build check` for four systems. 2. Both halves of the test suite. 3. A program that an unoptimised and an
- # optimised compiler build in turn (tools/two-modes.sh). 4. Compared with LEDGER, where every function that it had and
- # this checkout lost is named: the 300 most used crates through the borrow checker, and to machine code the 60 most used
- # and the 100 of tools/sample100.txt. A smaller choice once missed a refused nom and a crash.
- set -euo pipefail
--{ [ $# -ge 1 ] && [ -f "$1" ]; } || { sed -n '2,8p' "$0" >&2; exit 2; }
-+judge=; [ "${1:-}" != --judge ] || { judge=1; shift; [ -d "${2:-}" ] || { echo "join-check: --judge LEDGER OUT" >&2; exit 2; }; }
-+{ [ $# -ge 1 ] && [ -f "$1" ]; } || { sed -n '2,10p' "$0" >&2; exit 2; }
- here=$(cd "$(dirname "$0")/.." && pwd)
- base=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
--out=${2:-/tmp/blaze-join-check}; rm -rf "$out"; mkdir -p "$out"; out=$(cd "$out" && pwd)
-+out=${2:-/tmp/blaze-join-check}; [ "$judge" ] || rm -rf "$out"; mkdir -p "$out"; out=$(cd "$out" && pwd)
- export PATH="$here/tools/bin:$HOME/.local/zig:$PATH" ZIG_SLOT=1
- cd "$here/compiler"
- if rg -n '^(<<<<<<<|>>>>>>>)' src; then echo "join-check: a conflict marker is left" >&2; exit 1; fi
--bad=0
-+# What each part printed last, for the end. A part that failed long before the last line was once overread.
-+passed=() failed=() lost=0
-+part() { # ok|FAIL TEXT
-+    echo "$1   $2"
-+    if [ "$1" = ok ]; then passed+=("$2"); else failed+=("$2"); fi
+@@ -56,6 +56,15 @@ fn url(r: Runtime, path: msl.Str) !Obj {
+ 
+ const Loaded = struct { state: Obj, hit: bool };
+ 
++fn archivePath(a: Allocator, r: Runtime, dev: Obj, source: Bytes, name: Bytes, root: Bytes) ![:0]u8 {
++    const device = r.utf8(r.send(Obj, dev, "name", .{}));
++    const info = r.send(Obj, r.class("NSProcessInfo") orelse return error.NoProcessInfo, "processInfo", .{});
++    const version = r.utf8(r.send(Obj, info, "operatingSystemVersionString", .{}));
++    const target = hash(&(hash("metal-aarch64") ++ hash(version)));
++    const key = blobKey(source, name, &target, device);
++    return fmt.allocPrintSentinel(a, "{s}/{s}.metallib", .{ root, fmt.bytesToHex(key.valId(), .lower) }, 0);
 +}
-+finish() {
-+    echo; echo "join-check: ${#failed[@]} failed, ${#passed[@]} ok, $lost functions lost; details: $out"
-+    [ ${#failed[@]} = 0 ] || printf 'FAIL %s\n' "${failed[@]}"
-+    [ ${#passed[@]} = 0 ] || printf 'ok   %s\n' "${passed[@]}"
-+    [ ${#failed[@]} = 0 ] || exit 1
-+    exit 0
++
+ fn load(a: Allocator, io: Io, r: Runtime, dev: Obj, source: Bytes, name: Bytes, root: Bytes) !Loaded {
+     if (std.mem.indexOfScalar(u8, source, 0) != null or std.mem.indexOfScalar(u8, name, 0) != null) {
+         return error.InvalidMetalSource;
+@@ -86,49 +95,70 @@ fn load(a: Allocator, io: Io, r: Runtime, dev: Obj, source: Bytes, name: Bytes,
+             return r.failure(err);
+         return .{ .state = state, .hit = false };
+     }
+-    const device = r.utf8(r.send(Obj, dev, "name", .{}));
+-    const info = r.send(Obj, r.class("NSProcessInfo") orelse return error.NoProcessInfo, "processInfo", .{});
+-    const version = r.utf8(r.send(Obj, info, "operatingSystemVersionString", .{}));
+-    const target = hash(&(hash("metal-aarch64") ++ hash(version)));
+-    const key = blobKey(source, name, &target, device);
+-    const path = try fmt.allocPrintSentinel(a, "{s}/{s}.metallib", .{ root, fmt.bytesToHex(key.valId(), .lower) }, 0);
++    const path = try archivePath(a, r, dev, source, name, root);
+     defer a.free(path);
+-    const hit = if (Io.Dir.cwd().statFile(io, path, .{ .follow_symlinks = false })) |stat| blk: {
++    const exists = if (Io.Dir.cwd().statFile(io, path, .{ .follow_symlinks = false })) |stat| blk: {
+         if (stat.kind != .file or stat.size == 0) return error.InvalidArchive;
+         break :blk true;
+     } else |stat_err| switch (stat_err) {
+         error.FileNotFound => false,
+         else => return stat_err,
+     };
++    if (exists) {
++        const prior = try openArchive(r, dev, path.ptr);
++        defer r.release(prior);
++        if (try pipelineState(r, dev, compute, prior, .probe)) |state| return .{ .state = state, .hit = true };
++    }
++    // A readable archive can lack this pipeline. Rebuild in a fresh archive
++    // and publish only after Metal accepts the pipeline for this device.
++    const archive = try openArchive(r, dev, null);
++    defer r.release(archive);
++    if (!r.send(bool, archive, "addComputePipelineFunctionsWithDescriptor:error:", .{ compute, &err })) {
++        return r.failure(err);
++    }
++    const state = try pipelineState(r, dev, compute, archive, .compile);
++    errdefer r.release(state);
++    var nonce: [16]u8 = undefined;
++    io.random(&nonce);
++    const tmp = try fmt.allocPrintSentinel(a, "{s}/{s}.tmp", .{ root, fmt.bytesToHex(nonce, .lower) }, 0);
++    defer a.free(tmp);
++    errdefer Io.Dir.cwd().deleteFile(io, tmp) catch |e| std.log.warn("archive cleanup: {s}", .{@errorName(e)});
++    if (!r.send(bool, archive, "serializeToURL:error:", .{ try url(r, tmp.ptr), &err })) return r.failure(err);
++    try Io.Dir.renameAbsolute(tmp, path, io);
++    return .{ .state = state, .hit = false };
 +}
- stage() { # NAME PID...
--    local name=$1 failed=0 p; shift
--    for p in "$@"; do wait "$p" || failed=1; done
--    if [ $failed = 0 ]; then echo "ok   $name"; else echo "FAIL $name"; bad=1; fi
-+    local name=$1 verdict=ok p; shift
-+    for p in "$@"; do wait "$p" || verdict=FAIL; done
-+    part $verdict "$name"
++
++fn openArchive(r: Runtime, dev: Obj, path: ?msl.Str) !Obj {
+     const descriptor = try new(r, "MTLBinaryArchiveDescriptor");
+     defer r.release(descriptor);
+-    if (hit) r.send(void, descriptor, "setUrl:", .{try url(r, path.ptr)});
+-    const archive = r.send(?Obj, dev, "newBinaryArchiveWithDescriptor:error:", .{ descriptor, &err }) orelse
++    if (path) |p| r.send(void, descriptor, "setUrl:", .{try url(r, p)});
++    var err: ?Obj = null;
++    return r.send(?Obj, dev, "newBinaryArchiveWithDescriptor:error:", .{ descriptor, &err }) orelse
+         return r.failure(err);
+-    defer r.release(archive);
 +}
-+score() { # NAME RUNG ARGS...
-+    local name=$1 rung=$2 verdict=ok sum n; shift 2
-+    if [ ! "$judge" ]; then
-+        mains
-+        "$ladder" "$@" --rung="$rung" --ledger="$out/$name.ledger" --jobs="${JOBS:-4}" </dev/null > "$out/$name" 2>&1 || true
-+    fi
-+    [ -f "$out/$name.ledger" ] || { tail -5 "$out/$name" || true; part FAIL "$name: no ledger"; return; }
-+    "$ladder" --compare-part "$base" "$out/$name.ledger" > "$out/$name.worse" 2>&1 || verdict=FAIL
-+    [ $verdict = ok ] || rg '^(LOST|UNLOADED)' -A3 "$out/$name.worse" | cut -c1-200 | sed -n '1,30p' || true
-+    sum=$(tail -1 "$out/$name.worse")
-+    n=$(sed -n 's/^compare: \([0-9]*\) lost.*/\1/p' <<< "$sum")
-+    # A comparison that did not end says nothing about losses.
-+    [ -n "$n" ] || verdict=FAIL
-+    lost=$((lost + ${n:-0}))
-+    part $verdict "$name: $sum"
-+}
-+scores() {
-+    # A crate that waits for the output of a build script is named and judged as far as it goes.
-+    score most flow --score --ranks=1-300 --without-outputs
-+    score sample code --score --crates="$here/tools/sample100.txt" --without-outputs
-+    score top code --score --ranks=1-60 --without-outputs
- }
-+ladder=$out/build/bin/blaze-ladder
-+if [ "$judge" ]; then scores; finish; fi
-+# Without it "a program that uses std runs" skips on a Mac, and two failures of it once reached CI.
-+std=$(rg -No '"library", "([0-9a-f]{64})"' -r '$1' src/rust/front.zig) || { echo "join-check: src/rust/front.zig names no library" >&2; exit 1; }
-+export BLAZE_STD="${BLAZE_STD:-$HOME/.blaze/library/$std/library}"
-+[ -f "$BLAZE_STD/std/src/lib.rs" ] || { echo "join-check: no standard library in $BLAZE_STD" >&2; exit 1; }
- pids=()
- for t in native x86_64-linux aarch64-linux x86_64-windows; do zig build check -Dtarget=$t > "$out/check-$t" 2>&1 & pids+=($!); done
- stage "check on four systems" "${pids[@]}"
--[ $bad = 0 ] || { rg -I 'error:' "$out"/check-* | sort -u | head -20; exit 1; }
-+[ ${#failed[@]} = 0 ] || { rg -I 'error:' "$out"/check-* | sort -u | head -20 || true; finish; }
- # tools/fast.sh translates its tests, so what needs the sandbox or the Mac's own code runs in a native build.
- (cd "$here"; tools/fast.sh test gate) > "$out/fast" 2>&1 & fast=$!
- native=(); for f in codegen rust.ext_comptime rust.mono rust.code rust.host project. fast. ir. link; do native+=("-Dfilter=$f"); done
- zig build test "${native[@]}" > "$out/native" 2>&1 & tests=$
+ 
+-    if (!hit) {
+-        if (!r.send(bool, archive, "addComputePipelineFunctionsWithDescriptor:error:", .{ compute, &err })) {
+-            return r.failure(err);
+-        }
+-        var nonce: [16]u8 = undefined;
+-        io.random(&nonce);
+-        const tmp = try fmt.allocPrintSentinel(a, "{s}/{s}.tmp", .{ root, fmt.bytesToHex(nonce, .lower) }, 0);
+-        defer a.free(tmp);
+-        errdefer Io.Dir.cwd().deleteFile(io, tmp) catch |e| std.log.warn("archive cleanup: {s}", .{@errorName(e)});
+-        if (!r.send(bool, archive, "serializeToURL:error:", .{ try url(r, tmp.ptr), &err })) return r.failure(err);
+-        try Io.Dir.renameAbsolute(tmp, path, io);
+-    }
++fn pipelineState(
++    r: Runtime,
++    dev: Obj,
++    compute: Obj,
++    archive: Obj,
++    comptime mode: enum { probe, compile },
++) !(if (mode == .probe) ?Obj else Obj) {
+     const list = r.send(Obj, r.class("NSArray") orelse return error.NoNSArray, "arrayWithObject:", .{archive});
+     r
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4835** (2026-12-22): Say what the installer gives today, and what does not work (@andrewgazelka)
-- **PR #4834** (2026-12-22): Fix the four tests that fail in CI on Linux and macOS (@andrewgazelka)
-- **PR #4833** (2026-12-22): Join the new front end's branches, and keep refused macro programs in the sandbox (@andrewgazelka)
-- **PR #4832** (2026-12-22): Check items in half the work, and run real crates' own tests against rustc (@andrewgazelka)
-- **PR #4831** (2026-12-22): Record what a verdict rests on, keep checked bodies of dependencies, and refuse less valid Rust (@andrewgazelka)
-- **PR #4830** (2026-12-22): Report earlier faults on every rung, and hash block states once (@andrewgazelka)
+- **PR #5725** (2026-12-25): Let git blame skip the formatting of the Blaze files (@andrewgazelka)
+- **PR #5724** (2026-12-25): Format every Blaze file with blaze-fmt (@andrewgazelka)
+- **PR #5723** (2026-12-25): Let the page break the lines of its route example where it likes (@andrewgazelka)
+- **PR #5722** (2026-12-25): Seat ship rigging and keep hands and boots in contact through motion (@andrewgazelka)
+- **PR #5721** (2026-12-25): CAD: keep thin walls and small holes, and write parts in fewer words (@andrewgazelka)
+- **PR #5719** (2026-12-25): Rebuild a Metal archive when it lacks the requested pipeline (@andrewgazelka)
 
 ---
 
@@ -1412,69 +1693,57 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Answer an unchanged build from a record
+## X. Keep crew on the ship and fit their hands and feet to the rendered surfaces
 
 **RULE**:
-When implementing operations in `compiler/src/project/commands.zig`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/cad-mesh/src/geom.bl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c2a8ec9a`: Answer an unchanged build from a record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8ab45294`: Keep crew on the ship and fit their hands and feet to the rendered surfaces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `compiler/src/project/commands.zig`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/cad-mesh/src/geom.bl`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub const From = union(enum) {
-    /// These, and `error.Unchanged` when an earlier build wrote the same programs and all is as it was then.
-    built: *Built,
-};
+use blaze_math::{Aabb3, Vec3};
 
-const Built = struct {
-    /// All that decides which programs there are, apart from the package.
-    what: S,
-    /// Set with `error.Unchanged`.
-    dir: S = "",
-    alone: bool = false,
-    programs: []const S = &.{},
-    const what: ?S = switch (from) {
-        .kept => "",
-        .built => |b| b.what,
-        .fresh, .verdicts => null,
-    };
-    if (what) |build_of| if (!builtin.is_test) {
-        record.* = .of(io, home, below.key, try @import("../store/artifact_cache.zig").compilerId(io), &ready, dir, file, build_of);
-            .yes => {
-                if (from == .built) {
-                    from.built.dir = dir;
-                    from.built.alone = file != null;
-                    from.built.programs = record.programs;
-                }
-                return error.Unchanged;
-            },
-    };
-        if (from == .kept) if (settling) |s| {
-        };
-    if (l.report.status() == 0 and lacks.len == 0) if (l.settling) |s| s.record.keep(a, l.library.?.uses, s.witness, try l.package.made(a), null) catch
+    /// Widen the stored extrema exactly, including the empty box.
+    pub fn as_box(&self) -> Aabb3 {
+        Aabb3::new(Vec3::from_array(wide(self.min)), Vec3::from_array(wide(self.max)))
+    }
+
+    /// Tight bounds of a draw range in an interleaved vertex buffer.
+    /// The first three lanes of each row are XYZ in metres. Attributes
+    /// after them never contribute. Empty ranges, missing coordinates
+    /// and nonfinite positions have no finite bounds.
+    pub fn vertices<const N: usize>(rows: &[[f32; N]]) -> Option<Aabb3> {
+        let mut bounds = Self::EMPTY;
+        for row in rows {
+            let &[x, y, z, ..] = row.as_slice() else { return None };
+            if !x.is_finite() || !y.is_finite() || !z.is_finite() {
+                return None;
+            }
+            bounds.include([x, y, z]);
+        }
+        if bounds.is_empty() { None } else { Some(bounds.as_box()) }
+    }
+
+    /// Bound corresponding vertices moving linearly between two poses.
+    /// Every coordinate reaches its extrema at an endpoint. For a curved
+    /// trajectory (e.g. a hinge), include the intermediate extrema too.
+    pub fn swept<const N: usize>(start: 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-pub const From = enum {
-    if (from == .kept and !builtin.is_test) {
-        record.* = .of(io, home, below.key, try @import("../store/artifact_cache.zig").compilerId(io), &ready, dir, file);
-            .yes => return error.Unchanged,
-    }
-        if (settling) |s| {
-        }
-    if (l.report.status() == 0 and lacks.len == 0) if (l.settling) |s| s.record.keep(a, l.library.?.uses, s.witness, try l.package.made(a)) catch |err| try w.print("the next check reads all of this again, because its record is not written: {t}\n", .{err});
-    const l = load(a, io, lib, o.dir, target, workers, w, .verdicts, o.tests) catch |err| {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c2a8ec9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8ab45294` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

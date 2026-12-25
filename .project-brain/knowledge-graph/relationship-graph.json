@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-25T09:36:52.497Z",
+  "updated_at": "2026-12-25T10:01:40.655Z",
   "statistics": {
-    "total_nodes": 1220,
-    "total_edges": 426,
+    "total_nodes": 1222,
+    "total_edges": 427,
     "domain_distribution": {
-      "D": 578,
+      "D": 579,
       "M": 1,
-      "H": 331,
+      "H": 332,
       "J": 42,
       "K": 110,
       "L": 34,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 412,
+      "CONSTRAINED_BY_ARCHITECTURE": 413,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
@@ -27194,6 +27194,51 @@
       ],
       "created_at": "2026-12-25T09:36:52.497Z",
       "updated_at": "2026-12-25T09:36:52.497Z"
+    },
+    "DOM-H-39958CF9": {
+      "id": "DOM-H-39958CF9",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "DotLottie Embedded Asset Eviction on iOS Fabric (BUG-RN-LOTTIE-01)",
+      "summary": "In React Native Fabric, `updateProps` iterates through prop diffs. The `.lottie` loader is synchronous when assets are cached locally. When  -> Rendering modes must always precede source assignments in wrapper update pipelines.",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://lottie-react-native-lottie-react-native/lottie-react-native-lottie-react-native-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T10:00:22.748Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lottie-react-native-lottie-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-25T10:00:54.831Z",
+      "updated_at": "2026-12-25T10:00:54.831Z"
+    },
+    "DOM-D-4F933CC0": {
+      "id": "DOM-D-4F933CC0",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "AGP Built-in Kotlin Failure to Discover Fabric Architecture Sources (BUG-RN-LOTTIE-02)",
+      "summary": "AGP’s built-in Kotlin integration treats `java.srcDirs` and `kotlin.srcDirs` as distinct source collections. Adding `src/newarch` and `src/o -> Gradle source set injections in mixed Java/Kotlin projects must explicitly mutate both language source arrays.",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://lottie-react-native-lottie-react-native/lottie-react-native-lottie-react-native-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T10:00:22.748Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lottie-react-native-lottie-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-25T10:01:40.655Z",
+      "updated_at": "2026-12-25T10:01:40.655Z"
     }
   },
   "edges": [
@@ -31456,6 +31501,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-EC602C09 [H] with Domain G",
       "created_at": "2026-12-25T04:01:40.335Z"
+    },
+    {
+      "id": "EDGE-6BBA2AF336A0",
+      "sourceId": "DOM-D-4F933CC0",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-4F933CC0 [D] with Domain G",
+      "created_at": "2026-12-25T10:01:40.655Z"
     }
   ]
 }

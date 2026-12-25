@@ -21806,3 +21806,8 @@
 | `CYCLE-20261225-OYQ7` | `2026-12-25T09:35:35.887Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15896, Rule 15897, Rule 15898` | Yes (`868b17e2...`) |
 | `CYCLE-20261225-PH9N` | `2026-12-25T09:35:59.915Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15899, Rule 15900, Rule 15901` | Yes (`520868d7...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T09:36:52.505Z` | `peerdb-io-peerdb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3A574945` [Domain D] | Yes (`a17f76d8...`) |
+| `CYCLE-20261225-E9J9` | `2026-12-25T09:55:16.293Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15902` | Yes (`e7151f60...`) |
+| `CYCLE-20261225-H91V` | `2026-12-25T09:57:35.635Z` | `lottie-react-native/lottie-react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15903, Rule 15904, Rule 15905` | Yes (`cda75a07...`) |
+| `CYCLE-20261225-KP5L` | `2026-12-25T10:00:16.473Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15906` | Yes (`2ded0a82...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T10:00:54.836Z` | `lottie-react-native-lottie-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-39958CF9` [Domain H] | Yes (`2d523ef0...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T10:01:40.660Z` | `lottie-react-native-lottie-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-4F933CC0` [Domain D] | Yes (`8e32dbd1...`) |

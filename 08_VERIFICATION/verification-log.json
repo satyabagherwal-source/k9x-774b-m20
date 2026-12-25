@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-F7VF",
-    "timestamp": "2026-12-23T09:52:40.347Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "505214c09b6a8c17bfe61f034ac1f29f5adc484109cc75596b3714f95d29f102",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-FBQL",
-    "timestamp": "2026-12-23T09:52:45.357Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "820882c141d1df2d4f327f716b5a7bfa1a245f63475d2e21fe79bd2ef119c8e5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-LG10",
-    "timestamp": "2026-12-23T09:57:30.852Z",
-    "repository": "n4ze3m/tiny-voca",
-    "learningId": "learn-huggingface-n4ze3m-tiny-voca",
-    "contentHash": "13edf4251ff0fd61fe5241b6b964b0c1ba90f04b420886c9680be267879141d8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-Q1GO",
     "timestamp": "2026-12-23T10:01:05.256Z",
     "repository": "pierridotite/mobile-agent-testers",
@@ -7492,6 +7447,51 @@
     "contentHash": "520868d7023da235b529b36806ef4ad8be5222d4b844dd91403af7975c2a1eba",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-E9J9",
+    "timestamp": "2026-12-25T09:55:16.293Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "e7151f601d6ef98a5eac7f85c263e2e896fc2f9366465200e49752b1bae67586",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-H91V",
+    "timestamp": "2026-12-25T09:57:35.635Z",
+    "repository": "lottie-react-native/lottie-react-native",
+    "learningId": "learn-github-lottie-react-native-lottie-react-native",
+    "contentHash": "cda75a07a589987912ca24dd1432a8bfdfbc2bbe839fb243de45f2d7a89e34a4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-KP5L",
+    "timestamp": "2026-12-25T10:00:16.473Z",
+    "repository": "koderover/zadig",
+    "learningId": "learn-github-koderover-zadig",
+    "contentHash": "2ded0a8251e3cb548a3e532c03316452f877413539def8042e151f3b78c25d44",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

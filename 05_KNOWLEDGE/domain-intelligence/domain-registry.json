@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T09:37:00.412Z",
-  "total_records": 4771,
+  "last_updated": "2026-12-25T10:01:45.410Z",
+  "total_records": 4773,
   "domains": {
     "A": {
       "total": 61,
@@ -146,7 +146,7 @@
       ]
     },
     "D": {
-      "total": 1532,
+      "total": 1533,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1679,7 +1679,8 @@
         "DOM-D-63BEDD90",
         "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-neutrino-2-learnings-core-inv",
         "DOM-D-0FC863A1",
-        "DOM-D-3A574945"
+        "DOM-D-3A574945",
+        "DOM-D-4F933CC0"
       ]
     },
     "E": {
@@ -2637,7 +2638,7 @@
       ]
     },
     "H": {
-      "total": 1301,
+      "total": 1302,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3939,7 +3940,8 @@
         "DOM-H-EC602C09",
         "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco",
         "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-",
-        "DOM-H-B4DE403F"
+        "DOM-H-B4DE403F",
+        "DOM-H-39958CF9"
       ]
     },
     "I": {
@@ -24446,8 +24448,8 @@
       "title": "Technical Construction Intelligence: lottie-react-native/lottie-react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lottie-react-native-lottie-react-native-technical-construction-intelligence-lott.md",
       "repository": "lottie-react-native/lottie-react-native",
-      "content_hash": "5dfa0322efdf103989a2742821782cedb08dd22c8c42dc850483caeb3097f23d",
-      "created_at": "2026-12-11T05:30:34.200Z"
+      "content_hash": "9f1a82410a2c6f4a6d6436e1c1e1fab1c9232e5af1debb9ad23a740a2269766a",
+      "created_at": "2026-12-25T09:57:37.322Z"
     },
     "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-core-invariants",
@@ -24515,8 +24517,8 @@
       "title": "Technical Construction Intelligence: lottie-react-native-lottie-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lottie-react-native-lottie-react-native-learnings-technical-construction-intelli.md",
       "repository": "lottie-react-native-lottie-react-native-learnings",
-      "content_hash": "0c2025a0d2a5f02534453eebee81af0c4db3755171eb4e18c335b057337505fe",
-      "created_at": "2026-12-11T05:31:16.884Z"
+      "content_hash": "2a7eacc9b04c40ce98d75dae80e075fd2215b30462d45baa51b9d652773035a8",
+      "created_at": "2026-12-25T10:01:42.835Z"
     },
     "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-goodrain-rainbond-learnings-core-invariants",
@@ -28405,8 +28407,8 @@
       "title": "Technical Construction Intelligence: koderover/zadig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-technical-construction-intelligence-koderover-zadig-core-invaria.md",
       "repository": "koderover/zadig",
-      "content_hash": "3467c29d35704b4e4ca8fb072c909ea7cf53400e158b509bd4f0cf83667f7ce5",
-      "created_at": "2026-12-18T04:03:55.673Z"
+      "content_hash": "08a74647e0c68a9aec81b10313ec3b20820f1a259548a8d344bbfaa6f24647c0",
+      "created_at": "2026-12-25T10:00:17.332Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants",
@@ -28432,8 +28434,8 @@
       "title": "Technical Construction Intelligence: koderover-zadig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-learnings-technical-construction-intelligence-koderover-zadig-le.md",
       "repository": "koderover-zadig-learnings",
-      "content_hash": "724476d20c329b193ed7f0cdb5632172e813c888c4d1d0b5f8c028dcaac75edc",
-      "created_at": "2026-12-18T04:04:09.330Z"
+      "content_hash": "f3ff33b99146fdd1ff2e02a2e0b9ee513457ed26f91dc6cfafa157ed1df31737",
+      "created_at": "2026-12-25T10:01:45.410Z"
     },
     "domain_intelligence-technical-construction-intelligence-vitejs-vite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vitejs-vite-core-invariants",
@@ -84268,8 +84270,8 @@
       "title": "Technical Construction Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-technical-construction-intelligence-indexable-inc-blaze-core.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "491664f625f8d3c4ec58bb57b3380642ba884d9aaa1aeb0f0e82f0ce02211a82",
-      "created_at": "2026-12-22T23:40:39.091Z"
+      "content_hash": "55761598f597c5f2303f7b4c53b682f48487bdf5279b02a64d009bfe1bceaaa2",
+      "created_at": "2026-12-25T09:55:17.090Z"
     },
     "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant",
@@ -84277,8 +84279,8 @@
       "title": "Technical Construction Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-learnings-technical-construction-intelligence-indexable-inc-.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "35821dbc79b40812980620d277d269bd06a487ae063bd99e6a27d77c8eb384fe",
-      "created_at": "2026-12-22T23:40:55.655Z"
+      "content_hash": "401b25e5cbfdb4643d4994a2c4b002d214edb67cef20f18e39ffba4c1718d0ff",
+      "created_at": "2026-12-25T10:00:21.918Z"
     },
     "DOM-H-1AA7F0F5": {
       "record_id": "DOM-H-1AA7F0F5",
@@ -86705,6 +86707,82 @@
       "confidence": 0.9,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-25T09:36:52.408Z"
+    },
+    "DOM-H-39958CF9": {
+      "record_id": "DOM-H-39958CF9",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "DotLottie Embedded Asset Eviction on iOS Fabric (BUG-RN-LOTTIE-01)",
+      "content": "Rendering modes must always precede source assignments in wrapper update pipelines.",
+      "content_hash": "2d523ef01c75043845d28d0efdcd3b82ab2c0796f05eecccc06d6b1f532a3d0e",
+      "summary": "In React Native Fabric, `updateProps` iterates through prop diffs. The `.lottie` loader is synchronous when assets are cached locally. When  -> Rendering modes must always precede source assignments in wrapper update pipelines.",
+      "provenance": {
+        "source_uri": "project://lottie-react-native-lottie-react-native/lottie-react-native-lottie-react-native-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T10:00:22.748Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lottie-react-native-lottie-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `396d0e79`, PR #1507."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T10:00:54.759Z"
+    },
+    "DOM-D-4F933CC0": {
+      "record_id": "DOM-D-4F933CC0",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "AGP Built-in Kotlin Failure to Discover Fabric Architecture Sources (BUG-RN-LOTTIE-02)",
+      "content": "Gradle source set injections in mixed Java/Kotlin projects must explicitly mutate both language source arrays.",
+      "content_hash": "8e32dbd1fc3cfed15aefacd4fd2839e78a6eba94b12e28037980af694739ddf7",
+      "summary": "AGP’s built-in Kotlin integration treats `java.srcDirs` and `kotlin.srcDirs` as distinct source collections. Adding `src/newarch` and `src/o -> Gradle source set injections in mixed Java/Kotlin projects must explicitly mutate both language source arrays.",
+      "provenance": {
+        "source_uri": "project://lottie-react-native-lottie-react-native/lottie-react-native-lottie-react-native-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T10:00:22.748Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lottie-react-native-lottie-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `020d19df`, PR #1502."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T10:01:40.605Z"
     }
   }
 }

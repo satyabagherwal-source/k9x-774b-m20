@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T09:37:01.649Z",
+  "last_updated": "2026-12-25T10:01:46.280Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-25T07:02:43.751Z",
@@ -783,7 +783,7 @@
       "staged_for_review": 1
     },
     "koderover-zadig-learnings.md": {
-      "processed_at": "2026-12-18T04:04:07.826Z",
+      "processed_at": "2026-12-25T10:01:43.801Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3033,8 +3033,8 @@
       "staged_for_review": 0
     },
     "lottie-react-native-lottie-react-native-learnings.md": {
-      "processed_at": "2026-12-11T05:31:15.867Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-25T10:01:40.660Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "goodrain-rainbond-learnings.md": {
@@ -3833,7 +3833,7 @@
       "staged_for_review": 1
     },
     "indexable-inc-blaze-learnings.md": {
-      "processed_at": "2026-12-22T23:40:53.997Z",
+      "processed_at": "2026-12-25T10:00:20.960Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5318,7 +5318,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13677,
-  "total_canonical_promoted": 1204,
-  "total_staged_for_review": 10081
+  "total_dossiers_evaluated": 13680,
+  "total_canonical_promoted": 1206,
+  "total_staged_for_review": 10083
 }

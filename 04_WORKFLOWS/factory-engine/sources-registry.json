@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T09:36:05.666Z",
-    "lastVerified": "2026-12-25T09:36:05.666Z",
+    "lastChecked": "2026-12-25T10:00:20.637Z",
+    "lastVerified": "2026-12-25T10:00:20.637Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -121,9 +121,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-25T08:00:00.227Z",
+    "lastChecked": "2026-12-25T09:55:18.033Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-25T08:00:00.227Z"
+    "lastVerified": "2026-12-25T09:55:18.033Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1011,8 +1011,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T02:06:30.391Z",
-    "lastVerified": "2026-12-25T02:06:30.391Z",
+    "lastChecked": "2026-12-25T09:55:13.076Z",
+    "lastVerified": "2026-12-25T09:55:13.076Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2629,9 +2629,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-24T01:11:02.803Z",
+    "lastChecked": "2026-12-25T09:55:15.300Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-24T01:11:02.803Z"
+    "lastVerified": "2026-12-25T09:55:15.300Z"
   },
   "orange-opensource-hurl": {
     "name": "hurl",
@@ -3259,14 +3259,14 @@
     "officialUrl": "https://github.com/koderover/zadig",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T03:48:21.722Z",
-    "lastVerified": "2026-12-24T03:48:21.722Z",
+    "lastChecked": "2026-12-25T09:55:13.705Z",
+    "lastVerified": "2026-12-25T09:55:13.705Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-koderover-zadig",
-    "contentHash": "cfedff7eed3607bd111ae45bea55b17a74ef5c92ae90d151710abc9b2216d2ea",
+    "contentHash": "2ded0a8251e3cb548a3e532c03316452f877413539def8042e151f3b78c25d44",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8801,5 +8801,46 @@
     "lastChecked": "2026-12-25T09:34:02.530Z",
     "revisionIdentifier": "df0b2641",
     "lastVerified": "2026-12-25T09:34:02.530Z"
+  },
+  "indexable-inc-blaze": {
+    "name": "indexable-inc/blaze",
+    "officialUrl": "https://github.com/indexable-inc/blaze",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T09:55:06.729Z",
+    "lastVerified": "2026-12-25T09:55:06.729Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "e7151f601d6ef98a5eac7f85c263e2e896fc2f9366465200e49752b1bae67586",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "serpapi-google-search-results-python": {
+    "name": "google-search-results-python",
+    "officialUrl": "https://github.com/serpapi/google-search-results-python",
+    "lastChecked": "2026-12-25T09:55:05.374Z",
+    "revisionIdentifier": "cbd94525",
+    "lastVerified": "2026-12-25T09:55:05.374Z"
+  },
+  "lottie-react-native-lottie-react-native": {
+    "name": "lottie-react-native/lottie-react-native",
+    "officialUrl": "https://github.com/lottie-react-native/lottie-react-native",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-25T09:55:11.516Z",
+    "lastVerified": "2026-12-25T09:55:11.516Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-lottie-react-native-lottie-react-native",
+    "contentHash": "cda75a07a589987912ca24dd1432a8bfdfbc2bbe839fb243de45f2d7a89e34a4",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }
