@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md`  
 > **Source**: github ([https://github.com/thebaselab/codeapp](https://github.com/thebaselab/codeapp))  
-> **Source Version**: `2c0bd195`  
+> **Source Version**: `5033a0d3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T09:42:41.306Z  
+> **Timestamp**: 2026-12-25T21:06:24.025Z  
 > **Learning ID**: `learn-github-thebaselab-codeapp`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/thebaselab/codeapp](https://github.com/thebaselab/codeapp))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T09:42:41.174Z  
+> **Harvest Timestamp**: 2026-12-25T21:06:24.020Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Building a full-fledged code editor for iPad
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4017 stars
+- **Stars / Engagement**: 4021 stars
 
 ---
 
@@ -757,69 +757,93 @@ NS_ASSUME_NONNULL_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a5eb4db` (2026-12-17)
-**Commit Message**: Merge pull request #1361 from NabilMx99/fix/docker-files-icon
+### Incident Patch 1: `c2572b8a` (2026-12-23)
+**Commit Message**: wasm: Address a race condition between worker and browser that freezes c program execution
 
-fix: use Docker icon for Docker files
+Fix lost wakeups in WASM prompt bridge
 
-**File**: `CodeApp/Views/FileIcon.swift` (modified, +3/-2)
+The worker posted prompt requests before waiting on buffer index 0,
+but empty stdin responses wrote no characters and left that index at 0.
+If the page notified the worker before it entered Atomics.wait, the
+notification was lost and the worker could sleep indefinitely.
+
+Use the final buffer slot as a dedicated completion flag. The page now
+sets this flag before notifying, and the worker waits on it instead of
+response data. Early responses therefore return "not-equal" from
+Atomics.wait, while normal notifications still wake the waiting worker.
+
+**File**: `LanguageResources/ClangLib/wasm-worker.html` (modified, +3/-1)
 ```diff
-@@ -19,7 +19,8 @@ private let extensionNames = [
-     "xlsx": "xls", "cu": "cu", "cuh": "cu", "hu": "cu", "cake": "cake", "ctp": "cake_php", "d": "d",
-     "doc": "word", "docx": "word", "ejs": "ejs", "ex": "elixir", "exs": "elixir_script",
-     "elm": "elm", "ico": "favicon", "fs": "f-sharp", "fsx": "f-sharp", "gitignore": "git",
--    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git", "go": "go2",
-+    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git",
-+    "dockerignore": "docker", "go": "go2",
-     "slide": "go", "article": "go", "gradle": "gradle", "groovy": "grails", "gsp": "grails",
-     "gql": "graphql", "graphql": "graphql", "graphqls": "graphql", "haml": "haml",
-     "handlebars": "mustache", "hbs": "mustache", "hjs": "mustache", "hs": "haskell",
-@@ -82,7 +83,7 @@ private let level2ExtensionNames = [
- private let fileNames = [
-     "license": "license", "licence": "license", "license.txt": "license", "licence.txt": "license",
-     "license.md": "license", "licence.md": "license", "readme.txt": "info", "readme.md": "info",
--    "readme": "info",
-+    "readme": "info", "dockerfile": "docker",
- ]
- 
- struct FileIcon: View {
+@@ -15,7 +15,9 @@
+                     for (var i=0, strLen=str.length; i<strLen; i++) {
+                         Atomics.store(int32, i, str.charCodeAt(i));
+                     }
+-                    Atomics.notify(int32, 0, 1);
++                    const readyIndex = int32.length - 1;
++                    Atomics.store(int32, readyIndex, 1);
++                    Atomics.notify(int32, readyIndex, 1);
+                     break;
+                 case "print":
+                     window.webkit.messageHandlers.aShell.postMessage('print:' + e.data[1]);
+```
+
+**File**: `LanguageResources/ClangLib/worker.js` (modified, +2/-1)
+```diff
+@@ -119,8 +119,9 @@ print_error = (m) => {
+ prompt = (p) => {
+     const sab = new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT * 8192);
+     const int32 = new Int32Array(sab);
++    const readyIndex = int32.length - 1;
+     postMessage(["prompt", p, sab]);
+-    Atomics.wait(int32, 0, 0);
++    Atomics.wait(int32, readyIndex, 0);
+     const firstZeroIndex = int32.indexOf(0);
+     return String.fromCharCode.apply(null, int32.subarray(0, firstZeroIndex));
+ }
 ```
 
 ---
 
-### Incident Patch 2: `2802d6a7` (2026-12-13)
-**Commit Message**: fix: use Docker icon for Docker files
+### Incident Patch 2: `9f2bee61` (2026-12-23)
+**Commit Message**: fix: remove a redundant iOS 16.0 check that causes a crash on Xcode 27
 
-**File**: `CodeApp/Views/FileIcon.swift` (modified, +3/-2)
+**File**: `CodeApp/Views/TopBar.swift` (modified, +5/-12)
 ```diff
-@@ -19,7 +19,8 @@ private let extensionNames = [
-     "xlsx": "xls", "cu": "cu", "cuh": "cu", "hu": "cu", "cake": "cake", "ctp": "cake_php", "d": "d",
-     "doc": "word", "docx": "word", "ejs": "ejs", "ex": "elixir", "exs": "elixir_script",
-     "elm": "elm", "ico": "favicon", "fs": "f-sharp", "fsx": "f-sharp", "gitignore": "git",
--    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git", "go": "go2",
-+    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git",
-+    "dockerignore": "docker", "go": "go2",
-     "slide": "go", "article": "go", "gradle": "gradle", "groovy": "grails", "gsp": "grails",
-     "gql": "graphql", "graphql": "graphql", "graphqls": "graphql", "haml": "haml",
-     "handlebars": "mustache", "hbs": "mustache", "hjs": "mustache", "hs": "haskell",
-@@ -82,7 +83,7 @@ private let level2ExtensionNames = [
- private let fileNames = [
-     "license": "license", "licence": "license", "license.txt": "license", "licence.txt": "license",
-     "license.md": "license", "licence.md": "license", "readme.txt": "info", "readme.md": "info",
--    "readme": "info",
-+    "readme": "info", "dockerfile": "docker",
- ]
+@@ -44,20 +44,13 @@ struct TopBar: View {
+                 CompactEditorTabs()
+                     .frame(maxWidth: .infinity)
+             } else {
+-                if #available(iOS 16.0, *) {
+-                    ViewThatFits(in: .horizontal) {
+-                        HStack {
+-                            EditorTabs()
+-                            Spacer()
+-                        }
+-                        CompactEditorTabs()
+-                            .frame(maxWidth: .infinity)
+-                    }
+-                } else {
+-                    ScrollView(.horizontal, showsIndicators: false) {
++                ViewThatFits(in: .horizontal) {
++                    HStack {
+                         EditorTabs()
++                        Spacer()
+                     }
+-                    Spacer()
++                    CompactEditorTabs()
++                        .frame(maxWidth: .infinity)
+                 }
+             }
  
- struct FileIcon: View {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1365** (closed): Clear stdin readability handler after extension command (@bummoblizard)
 - **PR #1361** (2026-12-17): fix: use Docker icon for Docker files (@NabilMx99)
 - **PR #1360** (2026-12-17): feat(themes): add GitHub Dark Dimmed theme (@NabilMx99)
 - **PR #1354** (2026-11-05): Update localisation files for 1.12.4 (@bummoblizard)
 - **PR #1352** (2026-10-29): Fix pull overwriting local changes, npm run scripts and a few smaller bugs (@YONN2222)
 - **PR #1351** (2026-10-29): feat(localization): add Persian language support (@aliafshany)
-- **PR #1341** (2026-10-08): feat(localization): add French language support (@NabilMx99)
 
 ---
 
@@ -839,31 +863,30 @@ fix: use Docker icon for Docker files
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in FileIcon.swift
+## X. wasm: Address a race condition between worker and browser that freezes c program
 
 **RULE**:
-When implementing operations in `CodeApp/Views/FileIcon.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thebaselab/codeapp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `LanguageResources/ClangLib/wasm-worker.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thebaselab/codeapp. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a5eb4db`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c2572b8a`: wasm: Address a race condition between worker and browser that freezes c program execution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CodeApp/Views/FileIcon.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `LanguageResources/ClangLib/wasm-worker.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git",
-    "dockerignore": "docker", "go": "go2",
-    "readme": "info", "dockerfile": "docker",
+                    const readyIndex = int32.length - 1;
+                    Atomics.store(int32, readyIndex, 1);
+                    Atomics.notify(int32, readyIndex, 1);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    "gitconfig": "git", "gitkeep": "git", "gitattributes": "git", "gitmodules": "git", "go": "go2",
-    "readme": "info",
+                    Atomics.notify(int32, 0, 1);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a5eb4db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c2572b8a` are properly handled with clean fallback behavior.

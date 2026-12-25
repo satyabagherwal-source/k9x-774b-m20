@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T20:49:27.221Z",
+  "last_updated": "2026-12-25T21:06:34.735Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "36487af6452cb894d655f0ff7a9a4f8a9bb024c7e2bac84af2af6171890ba5c9",
-      "verified_at": "2026-12-25T20:00:20.770Z",
+      "content_hash": "c6d6d010e58e341046a28886a87c7ec272aafd72b2b99a176ddcc156734db036",
+      "verified_at": "2026-12-25T21:06:34.734Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T20:00:20.770Z"
+      "last_updated": "2026-12-25T21:06:34.735Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -12681,14 +12681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-thebaselab-codeapp",
-      "content_hash": "3a37f8d73c6185c3f8f59c948389d38d720953c38de178dedf13429f9e5ed51e",
-      "verified_at": "2026-12-18T09:42:43.394Z",
+      "content_hash": "29efdd3d834c1f0fd03120d095739e7cf105d1bc1184b8864f8a17c3148d1658",
+      "verified_at": "2026-12-25T21:06:26.107Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T09:42:43.394Z"
+      "last_updated": "2026-12-25T21:06:26.107Z"
     },
     "callstack/react-native-builder-bob": {
       "repository": "callstack/react-native-builder-bob",
@@ -23534,6 +23534,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-25T19:09:19.694Z"
+    },
+    "inclusionAI/Ling-3.3-flash": {
+      "repository": "inclusionAI/Ling-3.3-flash",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-inclusionai-ling-3-3-flash",
+      "content_hash": "e2044406de717d4396ecedffa21096df2a7d5ff555b5c3047edd16c17e1377e7",
+      "verified_at": "2026-12-25T21:06:14.972Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-25T21:06:14.972Z"
     }
   },
   "repos": {

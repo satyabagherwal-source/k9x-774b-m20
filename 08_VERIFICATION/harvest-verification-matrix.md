@@ -21880,3 +21880,8 @@
 | `CYCLE-20261225-6U11` | `2026-12-25T20:33:20.773Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15960` | Yes (`dea34afd...`) |
 | `CYCLE-20261225-RHDJ` | `2026-12-25T20:49:24.151Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13897` | Yes (`2f3e3f54...`) |
 | `CYCLE-20261225-RJQB` | `2026-12-25T20:49:27.203Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15961` | Yes (`62162a78...`) |
+| `CYCLE-20261225-D5BG` | `2026-12-25T21:06:14.956Z` | `inclusionAI/Ling-3.3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ling-3.3-flash-learnings.md` | Yes (`e2044406...`) |
+| `CYCLE-20261225-DDWP` | `2026-12-25T21:06:26.089Z` | `thebaselab/codeapp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15962` | Yes (`29efdd3d...`) |
+| `CYCLE-20261225-DKKE` | `2026-12-25T21:06:34.718Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`c6d6d010...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T21:07:14.772Z` | `hf-inclusionai-ling-3.3-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-75EE8316` [Domain D] | Yes (`8e6e74c4...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T21:08:04.476Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-AA1D7943` [Domain D] | Yes (`a9bf3017...`) |

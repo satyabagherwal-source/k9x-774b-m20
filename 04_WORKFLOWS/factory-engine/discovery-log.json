@@ -25072,5 +25072,17 @@
     "qualityScore": 1335,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-25T19:07:12.339Z"
+  },
+  {
+    "name": "inclusionAI/Ling-3.3-flash",
+    "fullName": "inclusionAI/Ling-3.3-flash",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: inclusionAI/Ling-3.3-flash (166 likes, 0 downloads)",
+    "likes": 166,
+    "downloads": 0,
+    "qualityScore": 1660,
+    "discoveredAt": "2026-12-25T21:03:59.857Z"
   }
 ]

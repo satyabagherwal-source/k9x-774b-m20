@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T20:49:39.601Z",
+  "last_updated": "2026-12-25T21:08:08.326Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-25T20:18:11.648Z",
@@ -773,9 +773,9 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-25T20:00:57.676Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-25T21:08:04.476Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "tableproapp-tablepro-learnings.md": {
       "processed_at": "2026-12-25T07:30:57.793Z",
@@ -5038,7 +5038,7 @@
       "staged_for_review": 1
     },
     "thebaselab-codeapp-learnings.md": {
-      "processed_at": "2026-12-18T09:46:23.347Z",
+      "processed_at": "2026-12-25T21:07:16.204Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5341,9 +5341,14 @@
       "processed_at": "2026-12-25T20:18:08.415Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-inclusionai-ling-3.3-flash-learnings.md": {
+      "processed_at": "2026-12-25T21:07:14.773Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13767,
-  "total_canonical_promoted": 1215,
-  "total_staged_for_review": 10162
+  "total_dossiers_evaluated": 13770,
+  "total_canonical_promoted": 1217,
+  "total_staged_for_review": 10163
 }

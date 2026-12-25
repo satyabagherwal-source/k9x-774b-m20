@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-UZJZ",
-    "timestamp": "2026-12-23T15:40:51.455Z",
-    "repository": "zai-org/GLM-5.4",
-    "learningId": "learn-huggingface-zai-org-glm-5-4",
-    "contentHash": "5448137fcdafe5ecd57a13b0e7a8166b5f9aa430a38709a211ea12b429cd34af",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-V1P6",
-    "timestamp": "2026-12-23T15:40:54.234Z",
-    "repository": "thejagstudio/tessera-small",
-    "learningId": "learn-huggingface-thejagstudio-tessera-small",
-    "contentHash": "c9ed1143bc1b8751d68f8bf8a21ae8d9eeedb05e1d27fd4237aba03e8d97a37d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-V7BN",
-    "timestamp": "2026-12-23T15:41:01.523Z",
-    "repository": "pubkey/rxdb",
-    "learningId": "learn-github-pubkey-rxdb",
-    "contentHash": "685a6132be126b49bda1ef605e88ca36a6ba5dd3dd7cda84eead46f1f1d445be",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-V9C4",
     "timestamp": "2026-12-23T15:41:04.132Z",
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
@@ -7492,6 +7447,51 @@
     "contentHash": "62162a78da29c090b3f924e4c591400ae431b389e0eda723c1f8ce6a188ac8b1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-D5BG",
+    "timestamp": "2026-12-25T21:06:14.956Z",
+    "repository": "inclusionAI/Ling-3.3-flash",
+    "learningId": "learn-huggingface-inclusionai-ling-3-3-flash",
+    "contentHash": "e2044406de717d4396ecedffa21096df2a7d5ff555b5c3047edd16c17e1377e7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-DDWP",
+    "timestamp": "2026-12-25T21:06:26.089Z",
+    "repository": "thebaselab/codeapp",
+    "learningId": "learn-github-thebaselab-codeapp",
+    "contentHash": "29efdd3d834c1f0fd03120d095739e7cf105d1bc1184b8864f8a17c3148d1658",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-DKKE",
+    "timestamp": "2026-12-25T21:06:34.718Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "c6d6d010e58e341046a28886a87c7ec272aafd72b2b99a176ddcc156734db036",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

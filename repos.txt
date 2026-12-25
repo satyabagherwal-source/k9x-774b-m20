@@ -6230,3 +6230,7 @@ https://huggingface.co/neuphonic/neutts-mini-1
 # --- Automatically Discovered by AI Scout Engine [2026-12-25T19:09:08.177Z] ---
 # [MOBILE-CROSS-PLATFORM] komako-workshop/stringers (1335 score) - The open-source indie mobile app stack for AI agents: 300+ iOS UI styles, 100 60
 https://github.com/komako-workshop/stringers
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-25T21:06:07.922Z] ---
+# [HUGGINGFACE-AI-MODELS] inclusionAI/Ling-3.3-flash (1660 score) - Verified Hugging Face Model: inclusionAI/Ling-3.3-flash (166 likes, 0 downloads)
+https://huggingface.co/inclusionAI/Ling-3.3-flash

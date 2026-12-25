@@ -21913,3 +21913,8 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `3d527731` | Multi-dimensional audit evidence | 2026-12-25T20:33:20.779Z |
 | `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `abaf2cee` | Multi-dimensional audit evidence | 2026-12-25T20:49:24.157Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `46f022e2` | Multi-dimensional audit evidence | 2026-12-25T20:49:27.209Z |
+| `learn-huggingface-inclusionai-ling-3-3-flash` | `https://huggingface.co/inclusionAI/Ling-3.3-flash` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-25T21:06:14.962Z |
+| `learn-github-thebaselab-codeapp` | `https://github.com/thebaselab/codeapp` | `5033a0d3` | Multi-dimensional audit evidence | 2026-12-25T21:06:26.095Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f484be46` | Multi-dimensional audit evidence | 2026-12-25T21:06:34.724Z |
+| `learn-dom-d-75ee8316` | `project://hf-inclusionai-ling-3.3-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-inclusionai-ling-3.3-flash-learnings.md` | 2026-12-25T21:07:14.772Z |
+| `learn-dom-d-aa1d7943` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-25T21:08:04.476Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T20:49:38.823Z",
-  "total_records": 4802,
+  "last_updated": "2026-12-25T21:08:07.323Z",
+  "total_records": 4808,
   "domains": {
     "A": {
       "total": 61,
@@ -150,7 +150,7 @@
       ]
     },
     "D": {
-      "total": 1539,
+      "total": 1543,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1690,7 +1690,11 @@
         "DOM-D-74A027B7",
         "domain_intelligence-research-knowledge-intelligence-hf-neuphonic-neutts-mini-1-learnings-core-invari",
         "DOM-D-FFC8E21A",
-        "DOM-D-EB17919D"
+        "DOM-D-EB17919D",
+        "domain_intelligence-research-knowledge-intelligence-inclusionai-ling-3-3-flash-core-invariants",
+        "DOM-D-75EE8316",
+        "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-3-flash-learnings-core-inv",
+        "DOM-D-AA1D7943"
       ]
     },
     "E": {
@@ -1935,7 +1939,7 @@
       ]
     },
     "G": {
-      "total": 712,
+      "total": 714,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2648,7 +2652,9 @@
         "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-core-invariants",
         "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-mimblewimble-grin-core-invariants",
-        "domain_intelligence-architecture-intelligence-mimblewimble-grin-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-mimblewimble-grin-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-thebaselab-codeapp-core-invariants",
+        "domain_intelligence-architecture-intelligence-thebaselab-codeapp-learnings-core-invariants"
       ]
     },
     "H": {
@@ -18565,8 +18571,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "ec874a10ba3eeb0485712792d7d74b04eb23dfdaa9436e1ed1d82e26455ed193",
-      "created_at": "2026-12-25T20:00:21.539Z"
+      "content_hash": "ec71debfa1ea2226e52eae4040af4631285474974689c24c4db9e8185600a398",
+      "created_at": "2026-12-25T21:06:35.185Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18625,8 +18631,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "986cee0e9a96daae533ec0425b1e5d96b763e5f6415342ed6d7e9a76ca70295a",
-      "created_at": "2026-12-25T20:01:01.464Z"
+      "content_hash": "1c87da5d4b43528c8ed2e9de526bee18807b8ca597e7aa2840104f5cd456f9de",
+      "created_at": "2026-12-25T21:08:07.323Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -87360,6 +87366,126 @@
       "repository": "mimblewimble-grin-learnings",
       "content_hash": "1935b5883077df40a19a91bd19399095d4314b3dd56d21a88f87cd152d69f9f2",
       "created_at": "2026-12-25T20:18:10.990Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-inclusionai-ling-3-3-flash-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ling-3-3-flash-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: inclusionAI/Ling-3.3-flash Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ling-3-3-flash-research-knowledge-intelligence-inclusionai-ling-3.md",
+      "repository": "inclusionAI/Ling-3.3-flash",
+      "content_hash": "82449210102419b2fcb37f39ef8229c528e54af17a5e24d01d8150693fcf9044",
+      "created_at": "2026-12-25T21:06:15.444Z"
+    },
+    "domain_intelligence-architecture-intelligence-thebaselab-codeapp-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-thebaselab-codeapp-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: thebaselab/codeapp Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thebaselab-codeapp-architecture-intelligence-thebaselab-codeapp-core-invariants.md",
+      "repository": "thebaselab/codeapp",
+      "content_hash": "803ce3517a050964c125c6dea0cb589605dbbb79def485d39dd0e32aecd7dd93",
+      "created_at": "2026-12-25T21:06:27.080Z"
+    },
+    "DOM-D-75EE8316": {
+      "record_id": "DOM-D-75EE8316",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): inclusionAI/Ling-3.3-flash",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-inclusionai-ling-3.3-flash-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/inclusionAI/Ling-3.3-flash](https://huggingface.co/inclusionAI/Ling-3.3-flash))  \n> **Source Version**: `hf-inclusion`  \n> **License**: Open-Source",
+      "content_hash": "8e6e74c4a76dec30034960c004ab5d16750388961f60ff03b5e647119c678b7c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-inclusionai-ling-3.3-flash-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-inclusionai-ling-3.3-flash-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "provenance": {
+        "source_uri": "project://hf-inclusionai-ling-3.3-flash/hf-inclusionai-ling-3.3-flash-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T21:06:38.771Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-inclusionai-ling-3.3-flash)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-inclusionai-ling-3.3-flash"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T21:07:14.671Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-3-flash-learnings-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-3-flash-learnings-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-inclusionai-ling-3.3-flash-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ling-3-3-flash-learnings-research-knowledge-intelligence-hf-inclu.md",
+      "repository": "hf-inclusionai-ling-3.3-flash-learnings",
+      "content_hash": "6f563fa3503b788d4e7f8f6c7fdc327d82415f9b67cc08da80eb3ec1f5934581",
+      "created_at": "2026-12-25T21:07:15.631Z"
+    },
+    "domain_intelligence-architecture-intelligence-thebaselab-codeapp-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-thebaselab-codeapp-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: thebaselab-codeapp-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thebaselab-codeapp-learnings-architecture-intelligence-thebaselab-codeapp-learni.md",
+      "repository": "thebaselab-codeapp-learnings",
+      "content_hash": "ddd6a3673ce5d521be2303f1abfabcf3f20203d157d536de8921a7181e0263fd",
+      "created_at": "2026-12-25T21:07:19.544Z"
+    },
+    "DOM-D-AA1D7943": {
+      "record_id": "DOM-D-AA1D7943",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  \n> **Source Version**: `f484be46`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "a9bf30174559cdd2720a7475f4cd6a20b092827124d396cf825c5706eeda21eb",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-25T21:07:20.459Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nucleoidai-nucleoid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T21:08:04.381Z"
     }
   }
 }

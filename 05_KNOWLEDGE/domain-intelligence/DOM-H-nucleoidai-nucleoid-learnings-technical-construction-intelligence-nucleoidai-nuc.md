@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T20:01:00.904Z",
+  "timestamp": "2026-12-25T21:08:07.132Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T20:01:00.904Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T21:08:07.132Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `46752a2a`  
+> **Source Version**: `f484be46`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T20:00:19.048Z  
+> **Timestamp**: 2026-12-25T21:06:33.643Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T20:00:19.044Z  
+> **Harvest Timestamp**: 2026-12-25T21:06:33.639Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -889,411 +889,18 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `275283fc` (2026-12-25)
-**Commit Message**: Add a retry loop to the agentic ARC solver, and a switch for it
+### Incident Patch 1: `f484be46` (2026-12-25)
+**Commit Message**: Resume NUC 258 Error Traces
 
-When something fails in Nucleoid, on the training pairs or on the test
-input, the agent now tries up to three different sets of instances before
-it writes a different declaration. After three different declarations in
-training, the closest one comes back. A synthesized pair that fails is
-skipped, never repeated, and at least one has to pass before the rules run
-over the test input, unless every training pair has been skipped. The
-workbench keeps the loop, so it is the same with OpenCode, Pi and Qwen
-Code.
+Renews the claim of the continuous /nuc-proposal cycle that allocated this
+NUC in a430ab4e (2026-12-25T03:37:35-05:00) and is still preparing it: the
+allocation is 12 hours old, the renewal point. No other session has claimed
+the NUC, so the cycle keeps working against its pinned revision a430ab4e.
 
---loop and --no-loop, or workbench.loop, switch it, and the ARC Benchmark
-form offers the same choice as "Retry loop". It is on by default. Without
-it the agent reads solver-without-loop.md, and the solver works as it did
-before.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8g9YxG1fGvAZ9HtL5s
 
-Checked without a model: the same 5,293 calls went to the workbench without
-the loop and to the solver from before it, and every answer had the same
-text. Whole runs of a scripted model matched too, with each harness. The
-choices of the form were followed on this machine down to the settings that
-the solver gets, but GitHub has not run the workflow yet.
 
-Paid runs show no gain in solved pu
-
-**File**: `.claude/agents/arc-improver.agent.md` (modified, +14/-4)
-```diff
-@@ -23,12 +23,18 @@ a finding to start from. Otherwise the evidence decides.
-      training pairs. Then figure out the objects of each pair and run the
-      rules over them.
-   2. **Synthesize.** Move and turn copies of the training objects, and draw
--     what the rules make of them. This stays optional, and a copy that fails
--     never stops a run.
-+     what the rules make of them. At least one training pair's copies have to
-+     pass before the rules run over the test input. A pair that fails is
-+     skipped, never tried again, and never stops a run.
-   3. **Predict.** Figure out the objects of the test input, run the rules over
-      them, draw each object and compose the drawings.
-   4. **Score.** This is the first use of the expected output.
- 
-+  In `agentic`, [the loop](../../arc/agentic/README.md#the-loop) between these
-+  parts is the user's decision too: when a training pair or the test input
-+  fails in Nucleoid, up to three different sets of instances follow, and then a
-+  different declaration.
-+
-   Improve how `agentic` carries out these parts. Report an idea that needs
-   another algorithm, such as a model that writes the answer grid, a search
-   over programs or a vote among predictions.
-@@ -54,8 +60,12 @@ Paths start from `arc/agentic/`.
- 
- - It is in `agent/agents/solver.md` (the working steps, the rules, and `steps`,
-   the model requests of one turn), in `src/conductor/harness.ts` (the turns,
--  the time limit and the message that sends the agent on), and in `remaining`
--  and `status` of `src/workbench/progress.ts`.
-+  the time limit and the message that sends the agent on), in
-+  `src/workbench/loop.ts` (the order of the steps, `remaining` and `status`),
-+  and in `src/workbench/attempts.ts` (the failed tries).
-+- `--no-loop` runs a puzzle [without the loop](../../arc/agentic/README.md#without-the-loop),
-+  with the instructions in `solver-without-loop.md`. A change to a part that both
-+  files share goes into both.
- - Look for a call repeated unchanged, the same refusal twice, a turn that ends
-   at the step limit, a step the agent skips and a submission over open checks.
- - A higher limit does not fix a loop that goes in circles.
-```
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +2/-1)
-```diff
-@@ -123,7 +123,8 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
-   concatenate labels, raw source, Markdown, or pseudo-JSON around them.
- - An agent cannot work from JSON alone. These exceptions, and no others, are
-   prose:
--  - the agent's instructions, `arc/agentic/agent/agents/solver.md`;
-+  - the agent's instructions, `arc/agentic/agent/agents/solver.md`, or
-+    `solver-without-loop.md` beside it for a run with `--no-loop`;
-   - the descriptions of the workbench's tools and of their arguments;
-   - what the harness that runs the agent writes itself: its note about the run,
-     such as the model's name, the date and the working directory, and its own
-```
-
-**File**: `.github/workflows/arc.yml` (modified, +16/-2)
-```diff
-@@ -1,5 +1,5 @@
- name: ARC Benchmark
--run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0}', inputs.conductor) || '' }}
-+run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0} {1}', inputs.conductor, inputs.loop) || '' }}
- 
- on:
-   workflow_dispatch:
-@@ -19,13 +19,21 @@ on:
-           - opencode
-           - pi
-           - qwen-code
-+      loop:
-+        description: Retry loop (agentic only)
-+        type: choice
-+        default: with loop
-+        options:
-+          - with loop
-+          - without loop
- 
- permissions:
-   contents: read
- 
- env:
-   ARC_VERSION: ${{ inputs.version }}
-   ARC_CONDUCTOR: ${{ inputs.version == 'agentic' && inputs.conductor || '' }}
-+  ARC_LOOP: ${{ inputs.version == 'agentic' && inputs.loop || '' }}
-   ARC_CONCURRENCY: "5"
-   ARC_PUZZLES: >-
-     3aa6fb7a
-@@ -176,8 +184,14 @@ jobs:
-           mkdir -p reports
-           started_at=$SECONDS
-           exit_code=0
-+          loop_option=
-+          case "$ARC_LOOP" in
-+            'with loop') loop_option=--loop ;;
-+            'without loop') loop_option=--no-loop ;;
-+          esac
-           timeout --signal=TERM --kill-after=30s 30m bun --no-env-file run "$ARC_VERSION" "$PUZZLE_ID" \
-             ${ARC_CONDUCTOR:+--conductor "$ARC_CONDUCTOR"} \
-+            ${loop_option:+"$loop_option"} \
-             > "reports/$PUZZLE_ID.log" 2>&1 || exit_code=$?
-           duration=$(( SECONDS - started_at ))
-           printf '%s\t%s\n' "$exit_code" "$duration" > "reports/$PUZZLE_ID.tsv"
-@@ -212,7 +226,7 @@ jobs:
-           fail_count=0
-           not_run_count=0
-           {
--            echo "## ARC Benchmark $ARC_VERSION${ARC_CONDUCTOR:+ $ARC_CONDUCTOR}"
-+            echo "## ARC Benchmark $ARC_VERSION${ARC_CONDUCTOR:+ $ARC_CONDUCTOR}${ARC_LOOP:+ $ARC_LOOP}"
-             echo
-             echo 'PASS means an exact grid match. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
-             echo
-```
-
-**File**: `arc/README.md` (modified, +50/-12)
-```diff
-@@ -21,7 +21,9 @@ or in the process environment. Existing process variables take precedence.
- 
- OpenCode runs the agent of `agentic`. With `--conductor pi` or
- `--conductor qwen-code`, Pi or Qwen Code runs it instead, under the
--[same settings](agentic/README.md#conductors).
-+[same settings](agentic/README.md#conductors). `--no-loop` runs it
-+[without the loop](agentic/README.md#without-the-loop) that decides what follows
-+a failure.
- 
- The ARC agents run `agentic` without asking for approval and without a limit on
- number or cost. They never run `static` on a puzzle. Both rules are in the
-@@ -210,13 +212,17 @@ automated ARC tests.
- The `version` input picks the solver that runs the listed puzzles: `agentic`,
- the default, or `static`. The `conductor` input, **Agent harness** in the form,
- picks the [harness](agentic/README.md#conductors) of `agentic`: `opencode`, the
--default, `pi` or `qwen-code`. The run's name and the heading of its table name
--both. A run of `static` ignores the harness. From the command line, these start
--a run of the agentic solver with OpenCode and one with Pi:
-+default, `pi` or `qwen-code`. The `loop` input, **Retry loop** in the form, runs
-+`agentic` `with loop`, the default, or `without loop`, which passes
-+[`--no-loop`](agentic/README.md#without-the-loop). The run's name and the heading
-+of its table name all three. A run of `static` ignores the harness and the loop.
-+From the command line, these start a run of the agentic solver with OpenCode, one
-+with Pi, and one with OpenCode and without the loop:
- 
- ```powershell
- gh workflow run arc.yml
- gh workflow run arc.yml -f conductor=pi
-+gh workflow run arc.yml -f "loop=without loop"
- ```
- 
- The agentic solver allows a run one hour, so the workflow's thirty minutes end
-@@ -4017,7 +4023,8 @@ We've found that using an intermediate, ubiquitous language is highly effective
- ### Process Flow
- 
- The reference solver goes through fixed stages. In the agentic solver, an
--agent chooses the order of its workbench calls. Both use `data/training`,
-+agent chooses its workbench calls, and the workbench keeps the order of the
-+steps and counts how often each fails. Both use `data/training`,
- `dataset/`, `arc.ebnf` and the same Nucleoid executable. The expected test
- grid is for scoring, not an input to a solver step.
- 
-@@ -4219,7 +4226,7 @@ flowchart LR
-         subgraph CALL["One MCP request"]
-             direction LR
-             srv["MCP SERVER<br/><b>WorkbenchServer</b><br/>127.0.0.1, path /mcp, only<br/>with the token. tools/list:<br/>the tools and their schemas"]
--            disp["CODE · <b>Workbench.call</b><br/>One call at a time. Checks the tool's name, its JSON arguments and whether its step is possible now. Counts repeats"]
-+            disp["CODE · <b>Workbench.call</b><br/>One call at a time. Checks the tool's name, its JSON arguments and whether its step is open now. Counts repeats"]
-             srv --> disp
-         end
-         subgraph TOOLS["The tool runs"]
-@@ -4228,12 +4235,27 @@ flowchart LR
-             tnuc[["NUCLEOID<br/><b>define</b>: class, rules<br/><b>instances</b>:<br/>input states<br/><b>execute</b>:<br/>output states<br/><b>synthesize</b>: copies"]]
-             tsub["CODE<br/><b>render</b>: one drawing<br/><b>submit</b>: every step<br/>done, no open check<br/>or override. Merges,<br/>frames and freezes<br/>the prediction"]
-         end
-+        subgraph LOOP["The loop · loop.ts, attempts.ts · left out with --no-loop"]
-+            direction TB
-+            learn["CODE · <b>1 · Training pairs</b><br/>instances, execute. After an error of Nucleoid or a wrong state: up to 3 different sets of instances"]
-+            redo["CODE · <b>define</b><br/>A different declaration, in training at most 3: the tries start again"]
-+            back["CODE · <b>The closest one</b><br/>The declaration with the fewest wrong states is in force again"]
-+            copy["CODE · <b>2 · Synthesized pair</b><br/>synthesize, render. At least 1 must pass. A failed one is skipped for good, another is next"]
-+            predict["CODE · <b>3 · Test input</b><br/>instances, execute, render. After an error of Nucleoid: up to 3 different sets of instances"]
-+            last["CODE · <b>4 · submit</b>"]
-+            learn --> copy --> predict --> last
-+            learn -.->|"all sets<br/>failed"| redo
-+            predict -.->|"all sets<br/>failed"| redo
-+            redo --> learn
-+            redo -.->|"3 failed in<br/>training"| back
-+            back --> copy
-+        end
-         subgraph ANSWER["One JSON answer"]
-             direction TB
-             yes["CODE · <b>ok: true</b><br/>Result, open checks, remaining steps"]
--            no["CODE · <b>ok: false</b><br/>Refused: error, issues. Nothing changes"]
-+            no["CODE · <b>ok: false</b><br/>Refused: error, issues. At most it uses up a try, skips a synthesized pair or ends the loop"]
-         end
--        CALL --> TOOLS --> ANSWER
-+        CALL --> TOOLS --> LOOP --> ANSWER
-     end
-```
-
-**File**: `arc/agentic/README.md` (modified, +255/-78)
-```diff
-@@ -14,14 +14,16 @@ by [Qwen Code](https://github.com/QwenLM/qwen-code):
-   test objects as their output states describe them, and the program
-   composes the prediction.
- 
--Between learning and predicting, the agent can also **synthesize**: the
-+Between learning and predicting, the agent also **synthesizes**: the
- workbench moves and turns the objects of a training pair, and the agent
--applies its world model to those copies as it will to the test input.
-+applies its world model to those copies as it will to the test input. At
-+least one such pair has to pass.
- 
- The program no longer calls a model. It offers a **workbench**: eleven tools
- that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
- The agent decides which tool to use next, reads what does not agree with the
--puzzle yet, and goes back as far as it needs to.
-+puzzle yet, and goes back as far as it needs to. The workbench keeps
-+[the loop](#the-loop): the order of the steps, and how often each may fail.
- 
- ```
-  arc.ts ─► flow ─► conductor ─► coding agent ─► model
-@@ -62,13 +64,14 @@ harness runs the agent; `conductor.use` in `arc.config.json` holds
- | `bun --no-env-file run lint`                        | Checks with ESLint and Prettier                       |
- | `bun --no-env-file run format`                      | Formats with Prettier                                 |
- 
--| Option                    | Meaning                                                           |
--| ------------------------- | ----------------------------------------------------------------- |
--| `--config <file>`         | Another configuration file than `arc.config.json`                 |
--| `--conductor <name>`      | Another harness: `opencode`, `pi` or `qwen-code`                  |
--| `--model <provider/name>` | Another model, as the harness's file in `agent/` names it         |
--| `--agent <name>`          | Another agent file from `agent/agents/`                           |
--| `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them |
-+| Option                    | Meaning                                                                                        |
-+| ------------------------- | ---------------------------------------------------------------------------------------------- |
-+| `--config <file>`         | Another configuration file than `arc.config.json`                                              |
-+| `--conductor <name>`      | Another harness: `opencode`, `pi` or `qwen-code`                                               |
-+| `--model <provider/name>` | Another model, as the harness's file in `agent/` names it                                      |
-+| `--agent <name>`          | Another agent file from `agent/agents/`                                                        |
-+| `--loop`, `--no-loop`     | With [the loop](#the-loop) or [without it](#without-the-loop), whatever the configuration says |
-+| `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them                              |
- 
- The solver exits with the number of cells in which the result differs from
- the expected output, at most 255, so `0` is an exact match. A run that fails
-@@ -147,13 +150,15 @@ tools as `arc_<tool>`, and in Qwen Code as `mcp__arc__<tool>`.
- 
- An accepted call answers `{"ok": true, …}`. Where it applies, the answer lists
- `checks`, what does not agree with the puzzle yet, and `remaining`, the
--operations that still have work. `remaining` is data, not an order: the agent
--decides. A submission does not wait for an operation marked `optional`.
-+operations that come next in [the loop](#the-loop). Nothing waits for an
-+operation marked `optional`.
- 
- A refused call answers `{"ok": false, "error": …, "issues": [{"code", "path",
--"expected"?, "actual"?}]}` and changes nothing. When Nucleoid is what failed,
--the answer also carries its `diagnostic` and the `program` it ran, so the line
--and column of the diagnostic can be read.
-+"expected"?, "actual"?}]}` and leaves the world model and the objects as they
-+were, unless it ends [the loop](#the-loop). When Nucleoid is what failed, the
-+answer also carries its `diagnostic` and the `program` it ran, so the line and
-+column of the diagnostic can be read. A refusal that comes from the loop or uses
-+up a try carries `remaining` too.
- 
- ### Examples
- 
-@@ -198,6 +203,108 @@ dataset: in the rules, the implementations and the states. So the kind of
- - **The files** keep their codes. The run log holds every answer with the
-   names of its run.
- 
-+### The loop
-+
-+The work goes through four steps, the same with every harness: the training
-+pairs, a synthesized pair, the test input and the submission. The workbench
-+keeps their order and counts what fails. A step that is not open yet is refused
-+as `incomplete`, and its issues name what is missing.
-+
-+| Step               | It is done when                                                | When it
-```
-
-**File**: `arc/agentic/agent/agents/solver-without-loop.md` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+---
-+description: Solves one ARC puzzle at the Nucleoid workbench
-+mode: primary
-+steps: 60
-+permissions:
-+  - action: "*"
-+    resource: "*"
-+    effect: deny
-+  - action: "arc_*"
-+    resource: "*"
-+    effect: allow
-+---
-+
-+You solve one ARC puzzle. You do not write the answer grid yourself: you build a small world model in Nucleoid, a declarative logic language, and the workbench applies it. Your only tools are the `arc_*` tools of that workbench, and you decide which one to use next.
-+
-+## Messages and answers
-+
-+Each message you receive is one JSON document. `{"operation":"solve",...}` gives you the puzzle. `{"operation":"continue",...}` means you stopped before submitting: read its `status` and go on from there.
-+
-+Every tool takes JSON and answers with one JSON document:
-+
-+- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`. A submission does not wait for an operation marked `optional`.
-+- `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again. The same call gets the same refusal, so change it before you repeat it.
-+
-+`arc_status` tells you at any time what is done, what remains and which checks are open.
-+
-+## How to work
-+
-+Work from the whole to the parts.
-+
-+1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair. `arc_components` separates a grid into connected components and measures them, when that helps you see the objects.
-+
-+2. **Find the related solved puzzles.** `arc_examples` lists solved puzzles. The `changes` of each count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. `input_size` and `output_size` show whether the grid keeps its size.
-+   - Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need, and another the relation between objects that decides it.
-+   - Read the world model of each one you chose, with its `id` and `view: "model"`. That is its class and its rules, and it shows whether the example is really related.
-+   - Read the two or three closest ones in full, without `view`. They show how objects are named and constructed, and the conventions the workbench expects.
-+   - Come back for more whenever you need it: when you do not know how to write a rule, when calls keep being refused, or when the rules do not reproduce a pair. Look in the list for an example that does what you are trying to do, and read it before you go on.
-+
-+   Leave the examples that are not related unread. `arc_grammar` returns the grammar of the code.
-+
-+3. **Generalize.** `arc_define` sets the world model:
-+   - `class_declaration` is the class `Object`. Its constructor takes what describes one object.
-+   - `declarations` are declarative rules over `$Object`. They hold for every object and turn its input state into its output state. State the transformation once, for all objects: no rule names an instance, and no object is treated by its place in a list.
-+   - `output_canvas` frames the output. The objects are laid on a canvas that starts as large as the input and grows where an object reaches past it. `EXACT` keeps that canvas as it is; `FIT` crops it to what is drawn.
-+
-+4. **Figure out the instances.** For each training pair, `arc_instances` with `scope: "train"` sets the pair's objects. Each object has
-+   - `input_instance_matrix`: its cells in the input, as a matrix of the input's size with `0` everywhere else;
-+   - `output_instance_matrix`: its cells in the output, with `0` everywhere else, and all `0` when the object leaves the output;
-+   - `implementation`: one Nucleoid statement that constructs it, `<name> is Object(...)`, under a name of its own.
-+
-+   Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells. A `color` given as a number must be the one color of those cells. Every nonzero cell of an output matrix must be the output grid's own cell, unless a later object of the call covers it.
-+
-+5. **Apply the rules.** `ar
-```
-
-**File**: `arc/agentic/agent/agents/solver.md` (modified, +10/-4)
-```diff
-@@ -50,16 +50,22 @@ Work from the whole to the parts.
- 
-    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells. A `color` given as a number must be the one color of those cells. Every nonzero cell of an output matrix must be the output grid's own cell, unless a later object of the call covers it.
- 
--5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
-+5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. `state_mismatch` at `orientation` says that an object's cells turn by another angle than its `orientation` does: `expected` lists the orientations that fit, counted clockwise. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are.
-+
-+   A pair has failed when Nucleoid refuses its objects or their run, or when an output state disagrees. `remaining` then says what to change:
-+   - `arc_instances`: set different instances for that pair, and execute again. Take other objects, other cells for them, another `kind` or another statement. `tries_left` counts how many different sets the pair still takes under this declaration. Where the entry says `"afterwards": "define"`, `arc_define` is refused as `instances_first` until a failed pair has no tries left. That is no judgement on the declaration you sent, which has not run yet: send it again when `remaining` names `arc_define`. Where the entry says `"or": "define"`, you may define a different declaration instead.
-+   - `arc_define`: a pair has no tries left, so define a different declaration. `declarations_left` counts how many more you may define. The instances stay, and every pair gets its tries again. Execute the training pairs again.
-+
-+   What has failed is refused when you send it again. When the different declarations are used up as well, the answer carries `kept`: the world model that came closest, which is in force again. Go on with it.
- 
- 6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
-    - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
--   - The answer returns the copies' output states. No expected output stands beside them, so judge them yourself: is this what the transformation does to such an object? An error from Nucleoid, or a state you did not expect, shows that the rules rely on something that only holds in the training pairs. Correct the world model, execute the training pairs again, and hand the copies' statements in again.
-+   - The answer returns the copies' output states. No expected output stands beside them.
-    - Draw each copy that is marked `drawn` with `arc_render`, under its `instance_name`, as you will draw the test objects. The answer says whether the drawing is `validated`: once placed, it has the place, size, 
-```
-
-**File**: `arc/agentic/arc.config.json` (modified, +6/-2)
-```diff
-@@ -24,7 +24,7 @@
-   "conductor": {
-     "use": "opencode",
-     "options": {
--      "agent": "solver",
-+      "agent": null,
-       "model": "openrouter/qwen/qwen4-35b-a3b",
-       "config": "agent",
-       "home": null,
-@@ -49,9 +49,13 @@
-       "status"
-     ],
-     "gate": "override",
-+    "loop": true,
-+    "retries": 3,
-+    "instances_first": true,
-     "repeats": 5,
-     "synthesis": {
--      "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
-+      "routines": [{ "x": 1, "y": 1, "rotation": 90 }],
-+      "minimum": 1
-     }
-   }
- }
-```
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -1315,53 +922,6 @@ Paid runs show no gain in solved pu
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Add a retry loop to the agentic ARC solver, and a switch for it
-
-**RULE**:
-When implementing operations in `.claude/agents/arc-improver.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `275283fc`: Add a retry loop to the agentic ARC solver, and a switch for it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-improver.agent.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-     what the rules make of them. At least one training pair's copies have to
-     pass before the rules run over the test input. A pair that fails is
-     skipped, never tried again, and never stops a run.
-  In `agentic`, [the loop](../../arc/agentic/README.md#the-loop) between these
-  parts is the user's decision too: when a training pair or the test input
-  fails in Nucleoid, up to three different sets of instances follow, and then a
-  different declaration.
-
-  the time limit and the message that sends the agent on), in
-  `src/workbench/loop.ts` (the order of the steps, `remaining` and `status`),
-  and in `src/workbench/attempts.ts` (the failed tries).
-- `--no-loop` runs a puzzle [without the loop](../../arc/agentic/README.md#without-the-loop),
-  with the instructions in `solver-without-loop.md`. A change to a part that both
-  files share goes into both.
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-     what the rules make of them. This stays optional, and a copy that fails
-     never stops a run.
-  the time limit and the message that sends the agent on), and in `remaining`
-  and `status` of `src/workbench/progress.ts`.
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `275283fc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

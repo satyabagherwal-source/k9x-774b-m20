@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "46752a2a",
+    "sourceVersion": "f484be46",
     "license": "Apache-2.0",
-    "contentHash": "36487af6452cb894d655f0ff7a9a4f8a9bb024c7e2bac84af2af6171890ba5c9",
-    "lastHarvestedAt": "2026-12-25T20:00:20.761Z",
+    "contentHash": "c6d6d010e58e341046a28886a87c7ec272aafd72b2b99a176ddcc156734db036",
+    "lastHarvestedAt": "2026-12-25T21:06:34.724Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -8423,10 +8423,10 @@
     "repository": "thebaselab/codeapp",
     "platform": "github",
     "sourceUrl": "https://github.com/thebaselab/codeapp",
-    "sourceVersion": "2c0bd195",
+    "sourceVersion": "5033a0d3",
     "license": "MIT",
-    "contentHash": "3a37f8d73c6185c3f8f59c948389d38d720953c38de178dedf13429f9e5ed51e",
-    "lastHarvestedAt": "2026-12-18T09:42:43.382Z",
+    "contentHash": "29efdd3d834c1f0fd03120d095739e7cf105d1bc1184b8864f8a17c3148d1658",
+    "lastHarvestedAt": "2026-12-25T21:06:26.095Z",
     "learningId": "learn-github-thebaselab-codeapp"
   },
   "callstack-react-native-builder-bob": {
@@ -15548,5 +15548,15 @@
     "contentHash": "352c0649b52b311c5b0de0b0a40aed223330163cde1f2f7b6b5dd74244a7f34b",
     "lastHarvestedAt": "2026-12-25T19:09:19.683Z",
     "learningId": "learn-github-komako-workshop-stringers"
+  },
+  "hf-inclusionai-ling-3.3-flash": {
+    "repository": "inclusionAI/Ling-3.3-flash",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    "sourceVersion": "hf-inclusionai-ling-3.3-flash",
+    "license": "Open-Source",
+    "contentHash": "e2044406de717d4396ecedffa21096df2a7d5ff555b5c3047edd16c17e1377e7",
+    "lastHarvestedAt": "2026-12-25T21:06:14.962Z",
+    "learningId": "learn-huggingface-inclusionai-ling-3-3-flash"
   }
 }
