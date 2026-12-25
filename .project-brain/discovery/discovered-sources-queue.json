@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T05:30:11.122Z",
+  "updated_at": "2026-12-25T06:05:02.115Z",
   "stats": {
-    "total_discovered": 22680,
-    "approved_pending_harvest": 21567,
+    "total_discovered": 22682,
+    "approved_pending_harvest": 21568,
     "harvested_count": 0,
-    "rejected_count": 1113,
+    "rejected_count": 1114,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21511,
+      "COMMUNITY_AND_EXPERT": 21513,
       "OFFICIAL_DOCUMENTATION": 689,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -491201,6 +491201,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
         "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-942E12056850": {
+      "id": "SRC-942E12056850",
+      "url": "https://proxy.example.com:8443/",
+      "title": "https://proxy.example.com:8443/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T06:05:01.643Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
+        "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-8FADD0B2884B": {
+      "id": "SRC-8FADD0B2884B",
+      "url": "http://127.0.0.1:99999",
+      "title": "http://127.0.0.1:99999",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-25T06:05:02.114Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
+        "fileName": "tw93-pake-learnings.md"
       }
     }
   }

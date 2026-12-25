@@ -21807,3 +21807,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-25T05:47:40.459Z |
 | `learn-github-nguyenphutrong-quotio` | `https://github.com/nguyenphutrong/quotio` | `a45d8e9f` | Multi-dimensional audit evidence | 2026-12-25T05:47:42.468Z |
 | `learn-dom-d-0fc863a1` | `project://nguyenphutrong-quotio` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md` | 2026-12-25T05:48:32.416Z |
+| `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-25T06:04:49.735Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `b2f943ec` | Multi-dimensional audit evidence | 2026-12-25T06:04:52.910Z |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T05:47:42.476Z",
-  "total_cycles_completed": 20438,
-  "total_learnings_persisted": 20438,
-  "total_rules_promoted": 17164,
+  "last_updated": "2026-12-25T06:04:52.919Z",
+  "total_cycles_completed": 20440,
+  "total_learnings_persisted": 20440,
+  "total_rules_promoted": 17165,
   "history": [
-    {
-      "timestamp": "2026-12-24T12:09:00.309Z",
-      "repository": "baidu/Unlimited-OCR",
-      "learningId": "learn-huggingface-baidu-unlimited-ocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T12:09:13.604Z",
-      "repository": "meshery/meshery",
-      "learningId": "learn-github-meshery-meshery",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T12:32:53.218Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1389,20 @@
       "repository": "nguyenphutrong/quotio",
       "learningId": "learn-github-nguyenphutrong-quotio",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T06:04:49.744Z",
+      "repository": "OpenMOSS-Team/MOSS-Image-SFT",
+      "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T06:04:52.919Z",
+      "repository": "tw93/Pake",
+      "learningId": "learn-github-tw93-pake",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

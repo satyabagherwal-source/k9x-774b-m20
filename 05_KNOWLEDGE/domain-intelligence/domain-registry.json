@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T05:48:37.531Z",
+  "last_updated": "2026-12-25T06:05:08.648Z",
   "total_records": 4761,
   "domains": {
     "A": {
@@ -20114,8 +20114,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "5f0e271d957dd4ade171b5feddbbf5526510b86c50196d3d9acf1645d6297d81",
-      "created_at": "2026-12-22T20:43:48.059Z"
+      "content_hash": "0e895702921a4f86cb62ca077e3eb3de05cf908ee4d0c83ac72b07db3ff8b3f5",
+      "created_at": "2026-12-25T06:04:53.973Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -20132,8 +20132,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "0ae71dba68dbd9a05141ae7a717553f683ebabe8552bcfc125eaa8b8d6ee97e0",
-      "created_at": "2026-12-22T20:43:59.201Z"
+      "content_hash": "93efdd98ef4c26e70821c0b62f2ca3332f36ae5c78a3db8a39ab805f04db5118",
+      "created_at": "2026-12-25T06:05:03.311Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -22512,8 +22512,8 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-SFT Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-research-knowledge-intelligence-openmoss-team-mo.md",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "content_hash": "1147a249be897940b0f7d4abda057401cf1631426c92397dc4d3a58782d5419e",
-      "created_at": "2026-12-20T07:18:38.610Z"
+      "content_hash": "8f77682805a2e1575674c84874e437a7fcb5a8fd29062b8f8d04feca6f7d7cce",
+      "created_at": "2026-12-25T06:04:50.255Z"
     },
     "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -22572,8 +22572,8 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-sft-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openmoss-team-moss-image-sft-learnings",
-      "content_hash": "959ce86504f091cd016dc19d2ba6a7a6792c499fd39c96674945288bfc8a0bf0",
-      "created_at": "2026-12-20T07:18:51.043Z"
+      "content_hash": "61a4298ba2ca6009a352154e2948747332fccf6b784ce9b65aea748aa9c9cb7d",
+      "created_at": "2026-12-25T06:05:05.381Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari",
@@ -85857,8 +85857,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "301a4c74bf39ddffa61a7381064212df3354f68f519edbda6ef247d52ab7143f",
-      "created_at": "2026-12-25T05:48:37.531Z"
+      "content_hash": "239f262c3bb9f06366cd3ab16fa3272583a615d85ebac9ae7d212a2d2dca9d48",
+      "created_at": "2026-12-25T06:05:08.648Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

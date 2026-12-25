@@ -1685,8 +1685,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
     "sourceVersion": "hf-openmoss-team-moss-image-sft",
     "license": "Open-Source",
-    "contentHash": "0ca2e54482f364b686bbbc23fe5f1accbe36cedb21ee9d8165d195fa5758a627",
-    "lastHarvestedAt": "2026-12-20T07:18:38.095Z",
+    "contentHash": "7a868c6296136c7dad141b5700b9b5363fcfdef989d87b5d803618d454b3eb9a",
+    "lastHarvestedAt": "2026-12-25T06:04:49.735Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-sft"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "3764ce32",
+    "sourceVersion": "b2f943ec",
     "license": "GPL-3.0",
-    "contentHash": "dcaf3fbffeb89d6df137524721f5e36748dd79fd0923fb6561d9d9a4d814f463",
-    "lastHarvestedAt": "2026-12-22T20:43:47.135Z",
+    "contentHash": "4e6281921c5f5bc3611eebe3d5e65220444a6e9965ddc81e3a31c5f1bf2828f1",
+    "lastHarvestedAt": "2026-12-25T06:04:52.910Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {

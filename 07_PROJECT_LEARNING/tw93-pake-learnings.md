@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `3764ce32`  
+> **Source Version**: `b2f943ec`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T20:43:44.974Z  
+> **Timestamp**: 2026-12-25T06:04:50.297Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T20:43:44.968Z  
+> **Harvest Timestamp**: 2026-12-25T06:04:50.289Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64657 stars
+- **Stars / Engagement**: 64729 stars
 
 ---
 
@@ -937,186 +937,132 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33afddb4` (2026-12-22)
-**Commit Message**: fix(runtime): mark files the app downloads as coming from the internet
+### Incident Patch 1: `b2f943ec` (2026-12-24)
+**Commit Message**: fix: reject invalid --proxy-url before build (#1477)
 
-download_file wrote the bytes itself and left no mark, so Gatekeeper on
-macOS and SmartScreen and Protected View on Windows never checked a file
-saved from an app, which a browser's download always gets. The finished
-file now takes the quarantine property on macOS and the Internet zone
-stream on Windows. No address is recorded, since a link can carry a
-secret, and a volume that cannot hold the mark keeps the download.
+Validate --proxy-url and config proxyUrl in CLI input validation before starting the build, requiring a parseable http, https, or socks5 URL with a host and throwing INVALID_INPUT otherwise.
 
-Verified: cargo test --lib (197, 207 with runtime-template), clippy on
-macOS and cargo-xwin x64, vitest 1059. The Windows test runs in CI.
-
-**File**: `src-tauri/Cargo.toml` (modified, +1/-0)
+**File**: `bin/cli.ts` (modified, +2/-0)
 ```diff
-@@ -66,6 +66,7 @@ objc2-app-kit = { version = "0.3", features = [
- ] }
- objc2-foundation = { version = "0.3", features = [
-   "NSArray",
-+  "NSDictionary",
-   "NSEnumerator",
-   "NSError",
-   "NSGeometry",
+@@ -18,6 +18,7 @@ import {
+   validateDownloadDirInput,
+   validateInjectInput,
+   validateInternalUrlRegexInput,
++  validateProxyUrlInput,
+ } from './utils/validate';
+ import {
+   ERROR_EXIT_CODES,
+@@ -134,6 +135,7 @@ program.action(async (urlArg: string, options: PakeCliOptions) => {
+ 
+     validateDownloadDirInput(options.downloadDir);
+     validateInternalUrlRegexInput(options.internalUrlRegex);
++    validateProxyUrlInput(options.proxyUrl);
+     options.inject = validateInjectInput(options.inject);
+ 
+     if (!url) {
 ```
 
-**File**: `src-tauri/src/app/invoke.rs` (modified, +113/-1)
+**File**: `bin/utils/validate.ts` (modified, +17/-0)
 ```diff
-@@ -1173,6 +1173,52 @@ async fn create_unique_file(path: &str) -> std::io::Result<(tokio::fs::File, Str
-     ))
+@@ -87,6 +87,23 @@ export function validateInternalUrlRegexInput(value: string): string {
+   return value;
  }
  
-+/// Flush the last write, then mark the file as downloaded, as a browser does,
-+/// so the system checks it before it is first opened. A volume that cannot hold
-+/// the mark (FAT, exFAT on Windows) keeps the download.
-+async fn finish_download(file: &mut tokio::fs::File, path: &str) -> std::io::Result<()> {
-+    file.flush().await?;
-+    #[cfg(any(target_os = "macos", target_os = "windows"))]
-+    if let Err(error) = mark_downloaded(path) {
-+        eprintln!("[Pake] Failed to mark {path} as downloaded: {error}");
-+    }
-+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
-+    let _ = path;
-+    Ok(())
++const PROXY_PROTOCOLS = new Set(['http:', 'https:', 'socks5:']);
++
++// The app skips a proxy URL it cannot parse without a word, so a missing
++// scheme would ship an app that connects directly. "localhost:7890" does parse,
++// with "localhost:" as its scheme, so the scheme and host are checked too.
++export function validateProxyUrlInput(value: string): string {
++  if (value === '') return value;
++  const url = URL.canParse(value) ? new URL(value) : null;
++  if (!url || !PROXY_PROTOCOLS.has(url.protocol) || !url.hostname) {
++    throw new PakeError('Invalid proxy URL.', {
++      code: 'INVALID_INPUT',
++      hint: 'Pass a full URL with its scheme to --proxy-url, such as http://127.0.0.1:7890 or socks5://127.0.0.1:7891.',
++    });
++  }
++  return value;
 +}
 +
-+/// Sets `com.apple.quarantine` for Gatekeeper. Launch Services fills in the
-+/// flags, time, agent and event id; the address is left out.
-+#[cfg(target_os = "macos")]
-+fn mark_downloaded(path: &str) -> Result<(), String> {
-+    use objc2_foundation::{
-+        ns_string, NSDictionary, NSString, NSURLQuarantinePropertiesKey, NSURL,
-+    };
-+
-+    objc2::rc::autoreleasepool(|_| {
-+        // The values of kLSQuarantineTypeKey and kLSQuarantineTypeWebDownload.
-+        let properties = NSDictionary::from_slices(
-+            &[ns_string!("LSQuarantineType")],
-+            &[ns_string!("LSQuarantineTypeWebDownload")],
-+        );
-+        let url = NSURL::fileURLWithPath(&NSString::from_str(path));
-+        unsafe {
-+            url.setResourceValue_forKey_error(Some(&properties), NSURLQuarantinePropertiesKey)
-+        }
-+        .map_err(|error| error.localizedDescription().to_string())
-+    })
-+}
-+
-+/// Writes the Internet zone stream SmartScreen and Office read. The address is
-+/// left out, since a download link can carry a secret.
-+#[cfg(target_os = "windows")]
-+fn mark_downloaded(path: &str) -> std::io::Result<()> {
-+    std::fs::write(
-+        format!("{path}:Zone.Identifier"),
-+        "[ZoneTransfer]\r\nZoneId=3\r\n",
-+    )
-+}
-+
- #[command]
- pub async fn download_file(
-     window: WebviewWindow,
-@@ -1266,7 +1312,7 @@ pub async fn download_file(
-                         .await
-                         .map_err(|e| (true, format!("Failed to write chunk: {e}")))?;
-                 }
--                file.flush()
-+                finish_download(&mut file, &file_path)
-                     .await
-                     .map_err(|e| (true, format!("Failed to finish writing file: {e}")))
-             }
-@@ -1556,6 +1602,72 @@ mod tests {
-         std::fs::remove_dir_all(&dir).unwrap();
-     }
+ const INJECT_EXTENSIONS = new Set(['.css', '.js']);
  
-+    /// Saves a file the way `download_file` does and returns its path.
-+    #[cfg(any(target_os = "macos", target_os = "windows"))]
-+    fn save_download(dir: &std::path::Path, remove_before_finish: bool) -> String {
-+        std::fs::create_dir_all(dir).unwrap();
-+        let target = dir.join("installer.bin");
-+        tokio::runtime::Builder::new_current_thread()
-+            .enable_all()
-+            .build()
-+            .unwrap()
-+            .block_on(async {
-+                let (mut file, path) = create_unique_file(target.to_str().unwrap()).await.unwrap();
-+                file.write_all(b"payload").await.unwrap();
-+                if remove_before_finish {
-+                    std::fs::remove_file(&path).unwrap();
-+                }
-+                finish_download(&mut file, &path).await.unwrap();
-+                path
-+            })
-+    }
-+
-+    #[cfg(target_os = "macos")]
-+    #[test]
-+    fn finished_download_is_quarantined() {
-+        let dir = std::env::temp_dir().join(format!("pake-quarantine-{}", std::process::id()));
-+        let path = save_download(&dir, false);
-+        let output = std::process::Command::new("/usr/bin/xattr")
-+            .args(["-p", "com.apple.quarantine", &path])
-+            .output()
-+            .unwrap();
-+        let content = std::fs::read(&path).unwrap();
-+        std::fs::remove_dir_all(&dir).unwrap();
-+
-+        assert_eq!(content, b"payload");
-+        assert!(output.status.success(), "no quarantine attribute");
-+        // flags;time;agent;event id, where flag 1 means downloaded.
-+        let mark = String::from_utf8(output.stdout).unwrap();
-+        let fields: Vec<_> = mark.trim().split(';').collect();
-+        assert_eq!(fields.len(), 4, "{mark}");
-+        assert_eq!(u32::from_str_radix(fields[0], 16).unwrap() & 1, 1, "{mark}");
-+        assert!(u64::from_str_radix(fields[1], 16).unwrap() > 0, "{mark}");
-+        assert_eq!(fields[3].len(), 36, "{mark}");
-+    }
-+
-+    #[cfg(target_os = "macos")]
-+    #[test]
-+    fn download_that_cannot_be_marked_still_finishes() {
-+        let dir = std::env::temp_dir().join(format!("pake-unmarked-{}", std::process::id()));
-+        // The file is gone, so marking fails; save_download unwraps the result.
-+        let path = save_download(&dir, true);
-+        assert!(mark_downloaded(&path).is_err());
-+        std::fs::remove_dir_all(&dir).unwrap();
-+    }
-+
-+    #[cfg(target_os = "win
+ // Shared by --inject and the config "inject" field, so a bad file fails before
 ```
 
-**File**: `tests/unit/download-http-status.test.ts` (modified, +8/-1)
+**File**: `dist/cli.js` (modified, +17/-0)
 ```diff
-@@ -104,11 +104,18 @@ describe('download HTTP status handling', () => {
- 
-   it('waits for the final asynchronous disk write before reporting success', () => {
-     const downloadFn = downloadFunction();
--    const flush = downloadFn.search(/file\.flush\(\)\s*\.await/);
-+    const flush = downloadFn.indexOf('finish_download(&mut file, &file_path)');
-     expect(flush).toBeGreaterThan(downloadFn.indexOf('file.write_all(&chunk)'));
-     expect(flush).toBeLessThan(downloadFn.indexOf('show_download_finished('));
-     expect(downloadFn.slice(flush, flush + 200)).toMatch(
-       /\.map_err\(\|e\| \(true,/,
-     );
-+    const helper = invokeSource.slice(
-+      invokeSource.indexOf('async fn finish_download('),
-+      invokeSource.indexOf('fn mark_downloaded('),
+@@ -1071,6 +1071,22 @@ function validateInternalUrlRegexInput(value) {
+     }
+     return value;
+ }
++const PROXY_PROTOCOLS = new Set(['http:', 'https:', 'socks5:']);
++// The app skips a proxy URL it cannot parse without a word, so a missing
++// scheme would ship an app that connects directly. "localhost:7890" does parse,
++// with "localhost:" as its scheme, so the scheme and host are checked too.
++function validateProxyUrlInput(value) {
++    if (value === '')
++        return value;
++    const url = URL.canParse(value) ? new URL(value) : null;
++    if (!url || !PROXY_PROTOCOLS.has(url.protocol) || !url.hostname) {
++        throw new PakeError('Invalid proxy URL.', {
++            code: 'INVALID_INPUT',
++            hint: 'Pass a full URL with its scheme to --proxy-url, such as http://127.0.0.1:7890 or socks5://127.0.0.1:7891.',
++        });
++    }
++    return value;
++}
+ const INJECT_EXTENSIONS = new Set(['.css', '.js']);
+ // Shared by --inject and the config "inject" field, so a bad file fails before
+ // anything is built. The flag has split its value on commas already; a config
+@@ -4423,6 +4439,7 @@ program.action(async (urlArg, options) => {
+         }
+         validateDownloadDirInput(options.downloadDir);
+         validateInternalUrlRegexInput(options.internalUrlRegex);
++        validateProxyUrlInput(options.proxyUrl);
+         options.inject = validateInjectInput(options.inject);
+         if (!url) {
+             if (jsonMode) {
+```
+
+**File**: `tests/unit/validate-proxy-url-input.test.ts` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++import { describe, expect, it } from 'vitest';
++import { validateProxyUrlInput } from '@/utils/validate';
++
++describe('validateProxyUrlInput', () => {
++  it.each([
++    '',
++    'http://127.0.0.1:7890',
++    'https://proxy.example.com:8443',
++    'socks5://127.0.0.1:7891',
++    'http://[::1]:7890',
++  ])('accepts "%s"', (value) => {
++    expect(validateProxyUrlInput(value)).toBe(value);
++  });
++
++  it.each([
++    ['an IP address without a scheme', '127.0.0.1:7890'],
++    ['a hostname read as a scheme', 'localhost:7890'],
++    ['an unsupported scheme', 'ftp://127.0.0.1:21'],
++    ['a missing host', 'socks5://'],
++    ['an out-of-range port', 'http://127.0.0.1:99999'],
++  ])('rejects %s', (_reason, value) => {
++    expect(() => validateProxyUrlInput(value)).toThrow(
++      expect.objectContaining({ code: 'INVALID_INPUT' }),
 +    );
-+    expect(helper).toMatch(
-+      /file\.flush\(\)\.await\?;[\s\S]*mark_downloaded\(path\)/,
-+    );
-   });
- });
++  });
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1477** (2026-12-24): fix: reject an invalid --proxy-url before the build (@iinaveedahmed)
 - **PR #1473** (closed): 111 (@lixiao0618)
 - **PR #1472** (2026-12-17): Reduce Rust symbol exports in macOS CLI release builds (@uniQta)
 - **PR #1471** (2026-12-16): Reduce the embedded macOS default icon when unused (@uniQta)
 - **PR #1470** (2026-12-16): Fix custom tray icon packaging on macOS (@uniQta)
 - **PR #1469** (closed): docs: add Hungarian README (@robot2006)
-- **PR #1466** (2026-12-14): fix(cli): build every format in an arm64 --targets list (@NotAFlightRisk)
 
 ---
 
@@ -1136,21 +1082,22 @@ macOS and cargo-xwin x64, vitest 1059. The Windows test runs in CI.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtime): mark files the app downloads as coming from the internet
+## X. reject invalid --proxy-url before build
 
 **RULE**:
-When implementing operations in `src-tauri/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bin/cli.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33afddb4`: runtime): mark files the app downloads as coming from the internet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2f943ec`: reject invalid --proxy-url before build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/cli.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "NSDictionary",
+  validateProxyUrlInput,
+    validateProxyUrlInput(options.proxyUrl);
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1160,4 +1107,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33afddb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2f943ec` are properly handled with clean fallback behavior.

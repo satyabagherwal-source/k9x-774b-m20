@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T05:47:42.481Z",
+  "last_updated": "2026-12-25T06:04:52.924Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2661,14 +2661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openmoss-team-moss-image-sft",
-      "content_hash": "0ca2e54482f364b686bbbc23fe5f1accbe36cedb21ee9d8165d195fa5758a627",
-      "verified_at": "2026-12-20T07:18:38.118Z",
+      "content_hash": "7a868c6296136c7dad141b5700b9b5363fcfdef989d87b5d803618d454b3eb9a",
+      "verified_at": "2026-12-25T06:04:49.748Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T07:18:38.118Z"
+      "last_updated": "2026-12-25T06:04:49.748Z"
     },
     "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -2691,14 +2691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-pake",
-      "content_hash": "dcaf3fbffeb89d6df137524721f5e36748dd79fd0923fb6561d9d9a4d814f463",
-      "verified_at": "2026-12-22T20:43:47.147Z",
+      "content_hash": "4e6281921c5f5bc3611eebe3d5e65220444a6e9965ddc81e3a31c5f1bf2828f1",
+      "verified_at": "2026-12-25T06:04:52.923Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T20:43:47.147Z"
+      "last_updated": "2026-12-25T06:04:52.923Z"
     },
     "datalab-to/indra-ocr": {
       "repository": "datalab-to/indra-ocr",

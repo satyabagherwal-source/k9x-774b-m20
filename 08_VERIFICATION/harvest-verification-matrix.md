@@ -21774,3 +21774,5 @@
 | `CYCLE-20261225-JUP1` | `2026-12-25T05:47:40.453Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`24a537a1...`) |
 | `CYCLE-20261225-JW8U` | `2026-12-25T05:47:42.462Z` | `nguyenphutrong/quotio` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md` | Yes (`711c3740...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T05:48:32.416Z` | `nguyenphutrong-quotio` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0FC863A1` [Domain D] | Yes (`89dccc8c...`) |
+| `CYCLE-20261225-5WW0` | `2026-12-25T06:04:49.728Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`7a868c62...`) |
+| `CYCLE-20261225-5ZC7` | `2026-12-25T06:04:52.903Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15869` | Yes (`4e628192...`) |
