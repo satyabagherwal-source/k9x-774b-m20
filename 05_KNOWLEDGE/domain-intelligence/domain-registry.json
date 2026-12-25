@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T14:07:31.240Z",
+  "last_updated": "2026-12-25T14:42:24.272Z",
   "total_records": 4789,
   "domains": {
     "A": {
@@ -10604,8 +10604,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "7efbe0c97a478d82bddfbdb919638c98f0dcada08ada85436fdd8127a1571a5d",
-      "created_at": "2026-12-25T13:24:14.991Z"
+      "content_hash": "c6b5b19c8910f831aa1c67780907f9cc26b95684d92236a5f1b78f5b420eeb3d",
+      "created_at": "2026-12-25T14:42:24.272Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -77887,8 +77887,8 @@
       "title": "Technical Construction Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sxyazi-yazi-technical-construction-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "5c177a66a0a00651aa9bfe97387e372c02493240355494a63b952f2fc134b034",
-      "created_at": "2026-12-17T22:30:29.335Z"
+      "content_hash": "0ab2f19eec8fc7fad5e05d3fddff88525d3de6d9327fd8b3b30f6fb352717dad",
+      "created_at": "2026-12-25T14:42:10.947Z"
     },
     "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -77896,8 +77896,8 @@
       "title": "Technical Construction Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sxyazi-yazi-learnings-technical-construction-intelligence-sxyazi-yazi-learnings-.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "82f4d497c987dc63a51561602026edfe556e602afd3d41054a109bd6456d98be",
-      "created_at": "2026-12-17T22:30:46.501Z"
+      "content_hash": "4c2b5fcab0dbb1c5015b2d8e36a2b1e9bb32ffaef4bd60285a77839f75236b1e",
+      "created_at": "2026-12-25T14:42:20.236Z"
     },
     "domain_intelligence-quality-verification-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lapce-lapce-core-invariants",
@@ -85885,8 +85885,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "487ece4f1012a6b7b6408aecc3e379ba0a11371f450a521ca87bee72a3e9f1f7",
-      "created_at": "2026-12-25T13:02:21.591Z"
+      "content_hash": "f7c7982abfc724b348b470900e4d2b4a17435065222abfffea6fcd8a14f9ff06",
+      "created_at": "2026-12-25T14:42:22.284Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

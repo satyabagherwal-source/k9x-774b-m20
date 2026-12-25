@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-OFAY",
-    "timestamp": "2026-12-23T12:47:47.578Z",
-    "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-    "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
-    "contentHash": "c39e4d79732e7b027a7e00efcabb478024b41dc010cf59e0623e60c1ce6d493a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-OK0Y",
     "timestamp": "2026-12-23T12:47:53.698Z",
     "repository": "dkhamsing/open-source-ios-apps",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "49e2ed717315c4aec5de983243f6e64290a37d0a44848ec62e486dd8d6c3a23b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-N7V0",
+    "timestamp": "2026-12-25T14:42:10.188Z",
+    "repository": "sxyazi/yazi",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "f95ae1cedd78828f7ff0fb3a1dcd09367d9410fc1f7e15ee81895b2302669d62",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T14:07:32.754Z",
+  "last_updated": "2026-12-25T14:42:24.586Z",
   "total_verified_learnings": 9411,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40944,
+  "total_items": 40946,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7efbe0c97a478d82bddfbdb919638c98f0dcada08ada85436fdd8127a1571a5d",
+      "content_hash": "c6b5b19c8910f831aa1c67780907f9cc26b95684d92236a5f1b78f5b420eeb3d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T13:24:14.991Z"
+      "persisted_at": "2026-12-25T14:42:24.272Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "88265f49aa10cca981c4ab892500f2e0ee570a13bee38bb77afd3fd248b8abb8",
+      "content_hash": "a93ed82051f3d1563e53b2cc11fa4744163f029759e46cb96aca331b5adc294e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T13:24:15.400Z"
+      "persisted_at": "2026-12-25T14:42:24.586Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccb87de6fe86e5a34e486fedc4c973353162d211e6bd67c66aa9e0a586533e3a",
+      "content_hash": "67f321b46fe1fe39513c9c7a49ae87b86c7ca7ad9a6065bc1be7f9704687e3a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T13:02:21.998Z"
+      "persisted_at": "2026-12-25T14:42:22.610Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -349682,8 +349682,8 @@
       "slug": "sxyazi-yazi",
       "platform": "github",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "cc02615c",
-      "content_hash": "265763d2ea8b5e1df40f3eb130c8e66a9a74cac1f2631033a6fa370e09b42be8",
+      "source_version": "1c46bfbb",
+      "content_hash": "f95ae1cedd78828f7ff0fb3a1dcd09367d9410fc1f7e15ee81895b2302669d62",
       "dossier_path": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "promoted_rules": [
@@ -349751,6 +349751,11 @@
           "number": 15238,
           "title": "allow circular renames in bulk rename",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15932,
+          "title": "new `ya url` subcommand and configurable `--cwd-file`/`--chooser-file` formats",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -349758,7 +349763,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T06:42:23.820Z",
+      "verified_at": "2026-12-25T14:42:09.721Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -349812,10 +349817,10 @@
       "relative_path": "08_VERIFICATION/sxyazi-yazi-verification-protocol-empirical-defect-shield-for-sxyazi-yazi.md",
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi/yazi",
       "repository": "sxyazi/yazi",
-      "source_version": "cc02615c",
-      "content_hash": "9b31f0b577a7120701e11d794aae518e96350f555e5ade3bd5c8937c598a2224",
+      "source_version": "1c46bfbb",
+      "content_hash": "d46c7e4a2d0d95a668f35c9ce5f998740bc3fb3e4622cab40f366362f6b04814",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:42:26.269Z"
+      "persisted_at": "2026-12-25T14:42:11.279Z"
     },
     "candidate_directive-add-issue-discovery-source-section-to-bug-report-template": {
       "item_id": "candidate_directive-add-issue-discovery-source-section-to-bug-report-template",
@@ -349875,9 +349880,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi-yazi-learnings",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "757950ab1e4cfa0a2cfef18e343ce87b792ac8e80d72fbe422505f8da178ef17",
+      "content_hash": "95d2923c2cbfe780a2b49403ac40a7e568a8c6fe7334240dba8ae1ecd68b8246",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:42:42.380Z"
+      "persisted_at": "2026-12-25T14:42:20.552Z"
     },
     "rule-9979": {
       "learning_id": "rule-9979",
@@ -531473,10 +531478,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sxyazi-yazi-technical-construction-intelligence-sxyazi-yazi-core-invariants.md",
       "title": "Technical Construction Intelligence: sxyazi/yazi Core Invariants",
       "repository": "sxyazi/yazi",
-      "source_version": "2e93ed7c",
-      "content_hash": "5c177a66a0a00651aa9bfe97387e372c02493240355494a63b952f2fc134b034",
+      "source_version": "1c46bfbb",
+      "content_hash": "0ab2f19eec8fc7fad5e05d3fddff88525d3de6d9327fd8b3b30f6fb352717dad",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T22:30:29.335Z"
+      "persisted_at": "2026-12-25T14:42:10.947Z"
     },
     "rule-14682": {
       "learning_id": "rule-14682",
@@ -531538,9 +531543,9 @@
       "title": "Technical Construction Intelligence: sxyazi-yazi-learnings Core Invariants",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "82f4d497c987dc63a51561602026edfe556e602afd3d41054a109bd6456d98be",
+      "content_hash": "4c2b5fcab0dbb1c5015b2d8e36a2b1e9bb32ffaef4bd60285a77839f75236b1e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T22:30:46.501Z"
+      "persisted_at": "2026-12-25T14:42:20.236Z"
     },
     "rule-14684": {
       "learning_id": "rule-14684",
@@ -567046,13 +567051,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-V032-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NIFS-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "efec546602233db12ecc51e6cccddc48b9894349229236c2887ab06901b37094",
+      "content_hash": "e8df29bbfa06af95ff76f13ed2509c3bde1ab682beca6a9f9db1e2d4eeff1529",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T13:24:14.510Z"
+      "persisted_at": "2026-12-25T14:42:23.896Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -569517,13 +569522,13 @@
       "item_id": "candidate_directive-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2UP5-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NGX7-agent-avoid-panicking-design-system-timer-outside-tokio-time-driver.md",
       "title": "agent): avoid panicking design-system timer outside tokio time driver",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e276c67800c20eae52c47dcde9f31518b1315e209af3113fe1691cead54e63a4",
+      "content_hash": "dccbba8430c47ce4a5c6d2024ebba7be220379ae97fea21105a3e69862df4963",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T13:02:21.162Z"
+      "persisted_at": "2026-12-25T14:42:21.932Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -569533,9 +569538,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "487ece4f1012a6b7b6408aecc3e379ba0a11371f450a521ca87bee72a3e9f1f7",
+      "content_hash": "f7c7982abfc724b348b470900e4d2b4a17435065222abfffea6fcd8a14f9ff06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T13:02:21.591Z"
+      "persisted_at": "2026-12-25T14:42:22.284Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -576610,6 +576615,32 @@
       "content_hash": "95a9557add8bffa6a44bf2ceeefba3e710a81a9391816d6f4a9884a5234e758b",
       "domain_letter": "D",
       "persisted_at": "2026-12-25T14:06:52.306Z"
+    },
+    "rule-15932": {
+      "learning_id": "rule-15932",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15932,
+      "title": "new `ya url` subcommand and configurable `--cwd-file`/`--chooser-file` formats",
+      "source_url": "https://github.com/sxyazi/yazi",
+      "source_version": "1c46bfbb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T14:42:09.721Z"
+    },
+    "candidate_directive-new-ya-url-subcommand-and-configurable-cwd-file-chooser-file-formats": {
+      "item_id": "candidate_directive-new-ya-url-subcommand-and-configurable-cwd-file-chooser-file-formats",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NFBR-new-ya-url-subcommand-and-configurable-cwd-file-chooser-file-formats.md",
+      "title": "new `ya url` subcommand and configurable `--cwd-file`/`--chooser-file` formats",
+      "repository": "sxyazi-yazi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a85e9a967631f551eed8257c99ae5c7daf824cdd38edad693bc12ae69c027eb0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T14:42:19.864Z"
     }
   },
   "ai-builder-brain": {

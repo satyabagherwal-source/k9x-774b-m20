@@ -21841,3 +21841,4 @@
 | `CYCLE-20261225-DRJ6` | `2026-12-25T14:06:49.506Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15930` | Yes (`703a5f8a...`) |
 | `CYCLE-20261225-DTEE` | `2026-12-25T14:06:51.926Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15931` | Yes (`49e2ed71...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T14:07:29.380Z` | `doobidoo-mcp-memory-service` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-20BC4867` [Domain H] | Yes (`bc758008...`) |
+| `CYCLE-20261225-N7V0` | `2026-12-25T14:42:10.188Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15932` | Yes (`f95ae1ce...`) |

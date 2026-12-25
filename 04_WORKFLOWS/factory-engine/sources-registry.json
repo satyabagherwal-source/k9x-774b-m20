@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-25T13:02:17.683Z",
+    "lastChecked": "2026-12-25T14:42:18.986Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-25T13:02:17.683Z"
+    "lastVerified": "2026-12-25T14:42:18.986Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T14:06:56.021Z",
-    "lastVerified": "2026-12-25T14:06:56.021Z",
+    "lastChecked": "2026-12-25T14:42:18.994Z",
+    "lastVerified": "2026-12-25T14:42:18.994Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -136,11 +136,21 @@
     "lastVerified": "2026-12-25T13:24:00.208Z"
   },
   "sxyazi-yazi": {
-    "name": "yazi",
+    "name": "sxyazi/yazi",
     "officialUrl": "https://github.com/sxyazi/yazi",
-    "lastChecked": "2026-12-23T16:12:21.409Z",
-    "revisionIdentifier": "cc02615c",
-    "lastVerified": "2026-12-23T16:12:21.409Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-25T14:42:08.111Z",
+    "lastVerified": "2026-12-25T14:42:08.111Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "f95ae1cedd78828f7ff0fb3a1dcd09367d9410fc1f7e15ee81895b2302669d62",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-edge0-audio8-asr-infinite": {
     "name": "Edge0/Audio8-ASR-Infinite",
@@ -1828,8 +1838,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-25T04:42:55.040Z",
-    "lastVerified": "2026-12-25T04:42:55.040Z",
+    "lastChecked": "2026-12-25T14:42:14.245Z",
+    "lastVerified": "2026-12-25T14:42:14.245Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -3292,12 +3302,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "seekstorm-seekstorm": {
-    "name": "SeekStorm/SeekStorm",
+    "name": "SeekStorm",
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T03:48:27.080Z",
-    "lastVerified": "2026-12-24T03:48:27.080Z",
+    "lastChecked": "2026-12-25T14:42:16.513Z",
+    "lastVerified": "2026-12-25T14:42:16.513Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seekstorm-seekstorm",
@@ -3306,7 +3316,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cd224fa2"
   },
   "sigoden-aichat": {
     "name": "aichat",
@@ -3830,9 +3841,9 @@
   "go-eagle-eagle": {
     "name": "eagle",
     "officialUrl": "https://github.com/go-eagle/eagle",
-    "lastChecked": "2026-12-24T06:18:04.296Z",
+    "lastChecked": "2026-12-25T14:42:11.911Z",
     "revisionIdentifier": "b1301b09",
-    "lastVerified": "2026-12-24T06:18:04.296Z"
+    "lastVerified": "2026-12-25T14:42:11.911Z"
   },
   "materializeinc-materialize": {
     "name": "MaterializeInc/materialize",
@@ -9208,5 +9219,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "turbopress-x-seo-auditing-software": {
+    "name": "seo-auditing-software",
+    "officialUrl": "https://github.com/TurboPress-X/seo-auditing-software",
+    "lastChecked": "2026-12-25T14:42:06.428Z",
+    "revisionIdentifier": "68d4a606db",
+    "lastVerified": "2026-12-25T14:42:06.428Z"
+  },
+  "ivanvorobei-swiftui": {
+    "name": "SwiftUI",
+    "officialUrl": "https://github.com/ivanvorobei/SwiftUI",
+    "lastChecked": "2026-12-25T14:42:09.062Z",
+    "revisionIdentifier": "b6cfb6d0",
+    "lastVerified": "2026-12-25T14:42:09.062Z"
   }
 }

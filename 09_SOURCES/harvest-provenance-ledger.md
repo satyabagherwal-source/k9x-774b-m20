@@ -21874,3 +21874,4 @@ Every entry in this ledger must capture:
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `7676803b` | Multi-dimensional audit evidence | 2026-12-25T14:06:49.512Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7890617a` | Multi-dimensional audit evidence | 2026-12-25T14:06:51.933Z |
 | `learn-dom-h-20bc4867` | `project://doobidoo-mcp-memory-service` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md` | 2026-12-25T14:07:29.380Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `1c46bfbb` | Multi-dimensional audit evidence | 2026-12-25T14:42:10.195Z |

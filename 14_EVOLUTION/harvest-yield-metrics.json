@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T14:06:51.939Z",
-  "total_cycles_completed": 20493,
-  "total_learnings_persisted": 20493,
-  "total_rules_promoted": 17231,
+  "last_updated": "2026-12-25T14:42:10.201Z",
+  "total_cycles_completed": 20494,
+  "total_learnings_persisted": 20494,
+  "total_rules_promoted": 17232,
   "history": [
-    {
-      "timestamp": "2026-12-24T18:02:53.748Z",
-      "repository": "yvgude/lean-ctx",
-      "learningId": "learn-github-yvgude-lean-ctx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T18:03:00.939Z",
       "repository": "lysine-dev/okio",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-25T14:06:51.939Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T14:42:10.201Z",
+      "repository": "sxyazi/yazi",
+      "learningId": "learn-github-sxyazi-yazi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
