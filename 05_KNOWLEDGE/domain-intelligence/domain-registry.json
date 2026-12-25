@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T11:44:59.685Z",
+  "last_updated": "2026-12-25T12:11:50.245Z",
   "total_records": 4785,
   "domains": {
     "A": {
@@ -25956,8 +25956,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "48ddb2659cda28a528af1466edf8691075c2272879bd9dfbf202bcc620275857",
-      "created_at": "2026-12-25T11:44:57.040Z"
+      "content_hash": "9978f27608648aa8509e592624493053591e87c6df954073018f8e495f7ce9de",
+      "created_at": "2026-12-25T12:11:50.245Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -63989,8 +63989,8 @@
       "title": "Architecture Intelligence: igorescodro/alkaa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-architecture-intelligence-igorescodro-alkaa-core-invariants.md",
       "repository": "igorescodro/alkaa",
-      "content_hash": "8abb46625097cb36fc148911f1b0fdf978011952520b8dd0904f7422dc5cd05a",
-      "created_at": "2026-12-21T16:11:45.556Z"
+      "content_hash": "e0a9ea5560af8c2f0ed66282a842577556f904e73ec1aa7ab73d6939f8c8fadc",
+      "created_at": "2026-12-25T12:11:39.287Z"
     },
     "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants",
@@ -64007,8 +64007,8 @@
       "title": "Architecture Intelligence: igorescodro-alkaa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-learnings-architecture-intelligence-igorescodro-alkaa-learning.md",
       "repository": "igorescodro-alkaa-learnings",
-      "content_hash": "4d87392954b6b7b63081434a8965f527b79c8ace42bfce7dbade9aee9aaf0916",
-      "created_at": "2026-12-21T16:12:03.726Z"
+      "content_hash": "353fb6e1ada2cd899fc5ba6fdbe214af3f61105530e3bdcfea520317f79881e1",
+      "created_at": "2026-12-25T12:11:44.255Z"
     },
     "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants",
@@ -82107,8 +82107,8 @@
       "title": "Architecture Intelligence: vasu-devs/JustHireMe Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vasu-devs-justhireme-architecture-intelligence-vasu-devs-justhireme-core-invaria.md",
       "repository": "vasu-devs/JustHireMe",
-      "content_hash": "45a23ffd7a7f97038c9ae3359a112994f5e50a530e3d40807e32c3f064530468",
-      "created_at": "2026-12-21T04:20:51.912Z"
+      "content_hash": "0b839b1b3ce7adfb054b2b028891053d944e72dfbd94318a9e54bc50e9fdb78e",
+      "created_at": "2026-12-25T12:11:15.000Z"
     },
     "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vasu-devs-justhireme-learnings-core-invariants",
@@ -82116,8 +82116,8 @@
       "title": "Architecture Intelligence: vasu-devs-justhireme-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vasu-devs-justhireme-learnings-architecture-intelligence-vasu-devs-justhireme-le.md",
       "repository": "vasu-devs-justhireme-learnings",
-      "content_hash": "915eab70d40d8740279cb45d9e88112c4323cce75ffbebb156c660eff35564bc",
-      "created_at": "2026-12-21T04:20:58.110Z"
+      "content_hash": "5fc6b29145c287a50126f01392b494f91bf5226f4fb0333ec03737e5d419c19a",
+      "created_at": "2026-12-25T12:11:47.550Z"
     },
     "DOM-K-B1F6D4CF": {
       "record_id": "DOM-K-B1F6D4CF",

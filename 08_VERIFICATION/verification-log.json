@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-E4BE",
-    "timestamp": "2026-12-23T11:15:47.930Z",
-    "repository": "topoteretes/cognee",
-    "learningId": "learn-github-topoteretes-cognee",
-    "contentHash": "ba33eb1f5fda82f5977140e69921b6a6810ab150628405d92f611df74a456b59",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-E5WW",
-    "timestamp": "2026-12-23T11:15:50.000Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3ebb867b3c3de7f632f75bc576b102441f63cc7afb61c9cba45e28d0da64282b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-K7WF",
     "timestamp": "2026-12-23T11:20:32.511Z",
     "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
@@ -7492,6 +7462,36 @@
     "contentHash": "19ee29d9c7c6ccef35081ece35963d98af04cd2f53ac6014d8ef76c2ba6676e6",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-942R",
+    "timestamp": "2026-12-25T12:11:14.019Z",
+    "repository": "vasu-devs/JustHireMe",
+    "learningId": "learn-github-vasu-devs-justhireme",
+    "contentHash": "b87995b29e32fcc760d11fcbee5bd2f6c655696ed7ac6ab6b309a9c22b914ce0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-9MVA",
+    "timestamp": "2026-12-25T12:11:38.374Z",
+    "repository": "igorescodro/alkaa",
+    "learningId": "learn-github-igorescodro-alkaa",
+    "contentHash": "52c8aefd535aaddb52ffa008c72e726fd569d79d1ed1c32f23f7428ba61d0fa3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -21859,3 +21859,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-74a027b7` | `project://hf-neuphonic-neutts-mini-1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-neuphonic-neutts-mini-1-learnings.md` | 2026-12-25T11:17:21.450Z |
 | `learn-github-mohamedrejeb-calf` | `https://github.com/MohamedRejeb/Calf` | `12f1f084` | Multi-dimensional audit evidence | 2026-12-25T11:44:16.820Z |
 | `learn-dom-i-067e2bc6` | `project://mohamedrejeb-calf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md` | 2026-12-25T11:44:51.926Z |
+| `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `7383e160` | Multi-dimensional audit evidence | 2026-12-25T12:11:14.024Z |
+| `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `73563f72` | Multi-dimensional audit evidence | 2026-12-25T12:11:38.379Z |

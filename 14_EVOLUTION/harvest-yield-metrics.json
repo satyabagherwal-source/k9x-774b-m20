@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T11:44:16.827Z",
-  "total_cycles_completed": 20480,
-  "total_learnings_persisted": 20480,
-  "total_rules_promoted": 17218,
+  "last_updated": "2026-12-25T12:11:38.387Z",
+  "total_cycles_completed": 20482,
+  "total_learnings_persisted": 20482,
+  "total_rules_promoted": 17220,
   "history": [
-    {
-      "timestamp": "2026-12-24T16:26:41.804Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T16:40:47.999Z",
-      "repository": "nomic-ai/nomic-embed-text-v1.5",
-      "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T16:40:49.546Z",
       "repository": "nezhahq/nezha",
@@ -1403,6 +1389,20 @@
       "repository": "MohamedRejeb/Calf",
       "learningId": "learn-github-mohamedrejeb-calf",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T12:11:14.032Z",
+      "repository": "vasu-devs/JustHireMe",
+      "learningId": "learn-github-vasu-devs-justhireme",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T12:11:38.387Z",
+      "repository": "igorescodro/alkaa",
+      "learningId": "learn-github-igorescodro-alkaa",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

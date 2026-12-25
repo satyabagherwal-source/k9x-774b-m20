@@ -21826,3 +21826,5 @@
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T11:17:21.450Z` | `hf-neuphonic-neutts-mini-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-74A027B7` [Domain D] | Yes (`566a43f2...`) |
 | `CYCLE-20261225-AG8E` | `2026-12-25T11:44:16.814Z` | `MohamedRejeb/Calf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15919, Rule 15920` | Yes (`19ee29d9...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T11:44:51.926Z` | `mohamedrejeb-calf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-067E2BC6` [Domain I] | Yes (`a1b15f13...`) |
+| `CYCLE-20261225-942R` | `2026-12-25T12:11:14.019Z` | `vasu-devs/JustHireMe` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15921` | Yes (`b87995b2...`) |
+| `CYCLE-20261225-9MVA` | `2026-12-25T12:11:38.374Z` | `igorescodro/alkaa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15922` | Yes (`52c8aefd...`) |

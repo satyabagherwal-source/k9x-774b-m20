@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T11:44:59.296Z",
+  "last_updated": "2026-12-25T12:11:49.740Z",
   "directives": [
     {
       "id": "CD-001",
@@ -187870,11 +187870,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-BAZ3",
+      "id": "CD-9VMZ",
       "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BAZ3-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9VMZ-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",
@@ -189822,6 +189822,55 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-110005-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-9TKO",
+      "directive_title": "Add funding.json for FLOSS/fund",
+      "source_repo": "vasu-devs-justhireme-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9TKO-add-funding-json-for-floss-fund.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9R1E",
+      "directive_title": "🪜 Add overview header UI and localized date provider",
+      "source_repo": "igorescodro-alkaa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9R1E-add-overview-header-ui-and-localized-date-provider.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-810A15",
+      "directive_title": "🪜 Add overview header UI and localized date provider",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "igorescodro-alkaa",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-810A15--add-overview-header-ui-and-localized-da.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-5C20A2",
+      "directive_title": "Add funding.json for FLOSS/fund",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vasu-devs-justhireme",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5C20A2-add-funding-json-for-floss-fund.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-REV-5A7D8A",
+      "directive_title": "index): skip password-protected PDFs and unsupported security handlers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5A7D8A-index-skip-password-protected-pdfs-and-u.md",
       "staged_date": "2026-12-25"
     }
   ]

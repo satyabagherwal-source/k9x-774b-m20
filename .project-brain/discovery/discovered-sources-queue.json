@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T11:17:28.414Z",
+  "updated_at": "2026-12-25T12:11:46.500Z",
   "stats": {
-    "total_discovered": 22700,
-    "approved_pending_harvest": 21586,
+    "total_discovered": 22702,
+    "approved_pending_harvest": 21588,
     "harvested_count": 0,
     "rejected_count": 1114,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21531,
+      "COMMUNITY_AND_EXPERT": 21532,
       "OFFICIAL_DOCUMENTATION": 689,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
-      "SECURITY_ADVISORIES": 179,
+      "SECURITY_ADVISORIES": 180,
       "LEGAL_AND_REGULATORY": 6,
       "RESEARCH_AND_ACADEMIA": 17
     }
@@ -491634,6 +491634,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md",
         "fileName": "gitliveapp-firebase-kotlin-sdk-learnings.md"
+      }
+    },
+    "SRC-B07D62FFE24C": {
+      "id": "SRC-B07D62FFE24C",
+      "url": "https://github.com/vasu-devs",
+      "title": "https://github.com/vasu-devs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T12:11:46.220Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-62E65F6068FE": {
+      "id": "SRC-62E65F6068FE",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137940",
+      "title": "Vulnerability Advisory CVE-2026-137940",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T12:11:46.500Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
       }
     }
   }
