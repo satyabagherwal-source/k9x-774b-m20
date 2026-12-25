@@ -21851,3 +21851,6 @@
 | `CYCLE-20261225-IWPP` | `2026-12-25T16:58:47.197Z` | `Automattic/harper` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/automattic-harper-learnings.md` | Yes (`2e598d67...`) |
 | `CYCLE-20261225-J26I` | `2026-12-25T16:58:54.282Z` | `clastix/kamaji` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/clastix-kamaji-learnings.md` | Yes (`8261536c...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T16:59:39.689Z` | `automattic-harper` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FFC8E21A` [Domain D] | Yes (`dd2617fc...`) |
+| `CYCLE-20261225-8Y0H` | `2026-12-25T17:19:01.937Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15938` | Yes (`64c1db90...`) |
+| `CYCLE-20261225-979O` | `2026-12-25T17:19:13.932Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15939` | Yes (`e4cff5f6...`) |
+| `CYCLE-20261225-99DZ` | `2026-12-25T17:19:16.679Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15940` | Yes (`b80d955d...`) |

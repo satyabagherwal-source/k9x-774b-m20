@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T16:58:58.806Z",
-    "lastVerified": "2026-12-25T16:58:58.806Z",
+    "lastChecked": "2026-12-25T17:19:21.073Z",
+    "lastVerified": "2026-12-25T17:19:21.073Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -186,9 +186,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-25T06:19:10.633Z",
+    "lastChecked": "2026-12-25T17:19:03.092Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2026-12-25T06:19:10.633Z"
+    "lastVerified": "2026-12-25T17:19:03.092Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -202,14 +202,14 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T15:29:04.463Z",
-    "lastVerified": "2026-12-25T15:29:04.463Z",
+    "lastChecked": "2026-12-25T17:19:14.223Z",
+    "lastVerified": "2026-12-25T17:19:14.223Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "c999ea61fd57caa3ce78e6fa11886e37fcb0f79f8642149edb6968c67bac898c",
+    "contentHash": "b80d955dac418b3a83f3ea963022a7c066cc968b320266c5a93aa05ba806b9ee",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -753,14 +753,14 @@
     "officialUrl": "https://github.com/max-sixty/worktrunk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T18:31:44.390Z",
-    "lastVerified": "2026-12-23T18:31:44.390Z",
+    "lastChecked": "2026-12-25T17:18:59.399Z",
+    "lastVerified": "2026-12-25T17:18:59.399Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "a2654d38e55341ea05129f7fa7dc8be00ec1a6b7a9bd46c973d8e92a3e03467f",
+    "contentHash": "64c1db909d2dbfcbd0313deca7e7badecb57c414e3932436b9b9ca8cb184171f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3648,12 +3648,12 @@
     "officialUrl": "https://github.com/pixeltable/pixeltable",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-24T05:16:51.484Z",
-    "lastVerified": "2026-12-24T05:16:51.484Z",
+    "lastChecked": "2026-12-25T17:19:11.689Z",
+    "lastVerified": "2026-12-25T17:19:11.689Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "27533a0e1dae0793f446249e647e2517087235e0119f38d2eb70ee95e26e5603",
+    "contentHash": "e4cff5f66547bbe43ae743833fae5aecae71b7ecb5871ff5b04eac827bc2dbe5",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -4180,9 +4180,9 @@
   "nitrictech-nitric": {
     "name": "nitric",
     "officialUrl": "https://github.com/nitrictech/nitric",
-    "lastChecked": "2026-12-24T07:44:09.512Z",
+    "lastChecked": "2026-12-25T17:19:00.430Z",
     "revisionIdentifier": "f70d26d0",
-    "lastVerified": "2026-12-24T07:44:09.512Z"
+    "lastVerified": "2026-12-25T17:19:00.430Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -9332,5 +9332,19 @@
     "lastChecked": "2026-12-25T16:58:45.041Z",
     "revisionIdentifier": "a67a3e2a",
     "lastVerified": "2026-12-25T16:58:45.041Z"
+  },
+  "crawlseo-crawlseo": {
+    "name": "crawlseo",
+    "officialUrl": "https://github.com/crawlseo/crawlseo",
+    "lastChecked": "2026-12-25T17:18:55.562Z",
+    "revisionIdentifier": "7f069489",
+    "lastVerified": "2026-12-25T17:18:55.562Z"
+  },
+  "sventiigi-whatsnewkit": {
+    "name": "WhatsNewKit",
+    "officialUrl": "https://github.com/SvenTiigi/WhatsNewKit",
+    "lastChecked": "2026-12-25T17:18:57.853Z",
+    "revisionIdentifier": "6157c77e",
+    "lastVerified": "2026-12-25T17:18:57.853Z"
   }
 }

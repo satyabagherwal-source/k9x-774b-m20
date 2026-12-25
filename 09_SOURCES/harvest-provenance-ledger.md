@@ -21884,3 +21884,6 @@ Every entry in this ledger must capture:
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `48ca7da7` | Multi-dimensional audit evidence | 2026-12-25T16:58:47.207Z |
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `3380ff94` | Multi-dimensional audit evidence | 2026-12-25T16:58:54.289Z |
 | `learn-dom-d-ffc8e21a` | `project://automattic-harper` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md` | 2026-12-25T16:59:39.689Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `164ab645` | Multi-dimensional audit evidence | 2026-12-25T17:19:01.943Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `d6003e19` | Multi-dimensional audit evidence | 2026-12-25T17:19:13.939Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `3d863757` | Multi-dimensional audit evidence | 2026-12-25T17:19:16.685Z |

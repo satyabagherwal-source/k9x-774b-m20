@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "9ba9c1e4",
+    "sourceVersion": "164ab645",
     "license": "Apache-2.0",
-    "contentHash": "a2654d38e55341ea05129f7fa7dc8be00ec1a6b7a9bd46c973d8e92a3e03467f",
-    "lastHarvestedAt": "2026-12-23T18:31:46.248Z",
+    "contentHash": "64c1db909d2dbfcbd0313deca7e7badecb57c414e3932436b9b9ca8cb184171f",
+    "lastHarvestedAt": "2026-12-25T17:19:01.943Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "d5c873ef",
+    "sourceVersion": "3d863757",
     "license": "NOASSERTION",
-    "contentHash": "c999ea61fd57caa3ce78e6fa11886e37fcb0f79f8642149edb6968c67bac898c",
-    "lastHarvestedAt": "2026-12-25T15:29:06.252Z",
+    "contentHash": "b80d955dac418b3a83f3ea963022a7c066cc968b320266c5a93aa05ba806b9ee",
+    "lastHarvestedAt": "2026-12-25T17:19:16.685Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "8aba56be",
+    "sourceVersion": "d6003e19",
     "license": "Apache-2.0",
-    "contentHash": "27533a0e1dae0793f446249e647e2517087235e0119f38d2eb70ee95e26e5603",
-    "lastHarvestedAt": "2026-12-24T05:16:53.437Z",
+    "contentHash": "e4cff5f66547bbe43ae743833fae5aecae71b7ecb5871ff5b04eac827bc2dbe5",
+    "lastHarvestedAt": "2026-12-25T17:19:13.939Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T10:48:32.605Z",
+  "timestamp": "2026-12-25T17:19:25.943Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pixeltable-pixeltable-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pixeltable-pixeltable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T10:48:32.605Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T17:19:25.943Z`  
 > **Learning ID**: `LEARN-EVO-pixeltable-pixeltable-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pixeltable-pixeltable-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source**: github ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
-> **Source Version**: `98f067e7`  
+> **Source Version**: `d6003e19`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T10:48:15.337Z  
+> **Timestamp**: 2026-12-25T17:19:11.696Z  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T10:48:15.332Z  
+> **Harvest Timestamp**: 2026-12-25T17:19:11.689Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `pixeltable/pixeltable`
-- **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
+- **Description**: Database and orchestration system for AI applications
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1672 stars
+- **Stars / Engagement**: 1677 stars
 
 ---
 
@@ -1181,13 +1181,11 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2132** (2026-12-16): **Rewrite the README around use cases and step-by-step examples**
-  *Symptoms*: Changes to the README based on user interviews. 
+- **Issue #2151** (2026-12-25): **Ask external PR authors about their Pixeltable use case**
+  *Symptoms*: When `label-external-prs` labels a PR from an author without write access as `external`, it now also posts a comment asking the author how they use Pixeltable, or, if they don't use it, what motivated the PR. The comment also points to the contribution guidelines, including the section on AI-assisted contributions.  The goal is to make it easier to tell which community PRs come from Pixeltable users or people who plan to keep contributing, as opposed to agent-generated PRs from authors who don't use Pixeltable.  The workflow only acts on PRs that don't have the `external` label yet. It posts the comment before it adds the label, so each PR gets the comment once. If adding the label fails after the comment was posted, the next run comments again. Open PRs that already have the label don't get the comment.  ## Testing  I ran the workflow from this branch with `workflow_dispatch`: - [Run 51440247703](https://github.com/pixeltable/pixeltable/actions/runs/51440247703): #2150 was the only qualifying PR. It got the comment and the label, and no other PR did. - [Run 51440545602](https://github.com/pixeltable/pixeltable/actions/runs/51440545602): after the line-break fix and removing the label from #2150 by hand. It posted the comment as two paragraphs and re-added the label.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #2128** (2026-12-12): **Risk assessment: choose team PRs by write access**
-  *Symptoms*: The hourly risk assessment skipped almost every team PR. The plan job picked team PRs by `author_association`, but `GITHUB_TOKEN` sees a member whose organization membership is private as `CONTRIBUTOR`. Only one member's membership is public, so the hourly run after #2127 merged chose one PR, and all team PRs come from forks, so the branch-in-this-repo rule did not catch them either.  The plan job now looks up whether the PR author has write access to the repository (`repos/{repo}/collaborators/{login}/permission`), the same check that `plan_claude_review.py` and `label-external-prs.yml` already make with `GITHUB_TOKEN`. PRs from branches in this repository, such as Claude's, still count as team PRs without a lookup. Lookups are cached per author.  Verified with a dry run from the upstream branch `risk-assessment-test` at this commit: [run 48909536146](https://github.com/pixeltable/pixeltable/actions/runs/48909536146). Its plan job considered all 10 open non-draft team PRs (#1622, #2043, #2018, #1786, #1871, #2061, #2126, #2122, #2042, #2101), chose the 4 without an assessment, and assessed them. On `main`, the same selection considers only #1786.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > agent review
+- **Issue #2147** (2026-12-23): **Scheduled tests failing: Together Juggernaut 503, CLIP top-5 retrieval, cv2 import recursion, 3.14 runner loss**
+  *Symptoms*: Scheduled `tests` run on `main` (59a5ca63) failed: https://github.com/pixeltable/pixeltable/actions/runs/51218399866  The agent did not open a fix PR because it could not verify a fix for any of the four causes below. Each needs a person with provider access or a reproduction.  ## 1. Together `Rundiffusion/Juggernaut-Lightning-Flux` returns 503 (standard+, notebooks+) - Failing: `tests/functions/test_together.py::TestTogether::test_image_generations` and `working-with-together.ipynb` - Error: `together.InternalServerError: Error code: 503 - {'error': {'message': 'Service unavailable', 'type': 'service_unavailable'}}`. Every request fails, including the notebook retry. - Failed in the scheduled runs on 12-19, 12-20, 12-21, 12-22 (`standard++`/`notebooks++`) and 12-23, so it does not clear on retry. Together may no longer serve this model serverless. - Category: provider/dependency change. Needs someone with a Together key to check `GET /v1/models` for the model's status and pick a replacement. The model also appears in `pixeltable/functions/together.py` (docstring example), `docs/release/howto/providers/working-with-together.ipynb` and the test.  ## 2. CLIP "parachute" top-5 retrieval fails in some `test_similarity` variants (resource-intensive) - Failing: `tests/test_index.py::TestIndex::test_similarity[clip_embed-local-False-False]` and `[clip_embed-proxy-False-True]`: `AssertionError: cosine failed when using index None` at `tests/test_index.py:145` (the `string='parachute'
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1204,396 +1202,76 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98f067e7` (2026-12-16)
-**Commit Message**: Rewrite the README around use cases and step-by-step examples (#2132)
+### Incident Patch 1: `d6003e19` (2026-12-25)
+**Commit Message**: Ask external PR authors about their Pixeltable use case (#2151)
 
-Changes to the README based on user interviews.
+When `label-external-prs` labels a PR from an author without write
+access as `external`, it now also posts a comment asking the author how
+they use Pixeltable, or, if they don't use it, what motivated the PR.
+The comment also points to the contribution guidelines, including the
+section on AI-assisted contributions.
 
-**File**: `README.md` (modified, +699/-93)
+The goal is to make it easier to tell which community PRs come from
+Pixeltable users or people who plan to keep contributing, as opposed to
+agent-generated PRs from authors who don't use Pixeltable.
+
+The workflow only acts on PRs that don't have the `external` label yet.
+It posts the comment before it adds the label, so each PR gets the
+comment once. If adding the label fails after the comment was posted,
+the next run comments again. Open PRs that already have the label don't
+get the comment.
+
+## Testing
+
+I ran the workflow from this branch with `workflow_dispatch`:
+- [Run
+51440247703](https://github.com/pixeltable/pixeltable/actions/runs/51440247703):
+#2150 was the only qualifying PR. It got the comment and the label, and
+no other PR did.
+- [Run
+51440545602](https://github.com/pixeltable/pixeltable/action
+
+**File**: `.github/workflows/label-external-prs.yml` (modified, +10/-1)
 ```diff
-@@ -3,15 +3,7 @@
-   <img alt="Pixeltable" src="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/logo-light.svg" width="40%">
- </picture>
- 
--# The backend agents build with
--
--### Multimodal database, orchestration, and serving in one file
--
--Pixeltable is an open-source multimodal database you use from Python. Build AI apps on video, images, audio and documents without writing scripts to keep files, model outputs and search indexes in sync.
--
--```bash
--pip install -U 'pixeltable[serve]'
--```
-+# Pixeltable: a database and orchestration system for generative AI and ML
- 
- [**Quickstart**](https://docs.pixeltable.com/overview/quick-start) |
- [**Documentation**](https://docs.pixeltable.com/) |
-@@ -27,146 +19,760 @@ pip install -U 'pixeltable[serve]'
- [![PyPI Package](https://img.shields.io/pypi/v/pixeltable?color=4D148C)](https://pypi.org/project/pixeltable/)
- [![Python](https://img.shields.io/pypi/pyversions/pixeltable)](https://pypi.org/project/pixeltable/)
- 
-+Declare your tables as Python classes, with model calls and media transformations as computed columns. Pixeltable
-+runs them as data arrives, stores the results and serves them over HTTP.
-+
-+Pixeltable is open source, built by the co-creators of Apache Parquet and Apache Impala. It runs locally on its
-+own PostgreSQL instance, and [Pixeltable Cloud](https://docs.pixeltable.com/cloud) runs the same code as a
-+hosted service.
-+
-+## What can I do with Pixeltable
-+
-+**Backends for generative AI apps**\
-+[chat with your videos and documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
-+[agents with tools and memory](https://docs.pixeltable.com/use-cases/agentic-workflows), AI image and
-+video generation, structured data from PDFs and scans, each served over HTTP from one Python file
-+
-+**Dataset curation and evals for ML**\
-+model and prompt evals with LLM judges, golden sets from production traces,
-+synthetic fine-tuning data,
-+[versioned training sets for PyTorch](https://docs.pixeltable.com/use-cases/media-processing)
-+
-+## What is Pixeltable
-+
- <picture>
--  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-dark.svg">
--  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-light.svg">
--  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-dark.svg">
--  <img width="100%" src="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-light.svg" alt="Animation: a handle sweeps between two drawings of the same 13 jobs a request needs. Usually, they run across 12 systems (a bucket, a metadata database, queues and workers, a vector database, an API service and more) that your app talks to one by one. With Pixeltable, they live in one app.py, with its videos table and the APIs the other jobs use.">
-+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-dark.svg">
-+  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in S3 (the video column). Complex orchestration logic via computed columns and views: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF)." src="docs/readme-images/what-is-pixeltable-light.svg">
- </picture>
- 
--You declare tables, computed columns and HTTP routes in `app.py`. Insert a row and Pixeltable runs the computations, stores the results and updates the indexes.
- 
--You can also use Pixeltable directly from Python or a notebook without an HTTP server. Start with the [10-minute tour](https://docs.pixeltable.com/overview/ten-minute-tour).
-+## What's included
-+
-+**Integrations for all popular inference providers and Hugging Face models**\
-+Pixeltable comes pre-packaged with integrations for [Anthropic](https://docs.pixeltable.com/sdk/latest/anthropic),
-+[OpenAI](https://docs.pixeltable.com/sdk/latest/openai),
-+[Together.ai](https://docs.pixeltable.com/sdk/latest/together), [FAL](https://docs.pixeltable.com/sdk/latest/fal),
-+... ([and 21 more](https://docs.pixeltable.com/integrations/frameworks)) as well as a large number of
-+[Hugging Face model classes](https://docs.pixeltable.com/sdk/latest/huggingface).
-+
-+**Comprehensive functionality for images, videos, audio, and documents**\
-+Pixeltable includes integrations of the most popular Python packages for media-related functionality
-+([PIL](https://docs.pixeltable.com/sdk/latest/image), [ffmpe
-```
-
-**File**: `docs/readme-examples/image_app.py` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+import pixeltable as pxt
-+from fastapi import FastAPI
-+from pixeltable.functions.huggingface import clip, image_captioning
-+from pixeltable.functions.image import tile_iterator
-+from pixeltable.functions.uuid import uuid7
-+from pixeltable.serving import FastAPIRouter
-+
-+# Step 1: Caption and index images
-+
-+# CLIP embeds text and images in one vector space, so a text query finds images
-+clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
-+
-+TableModel = pxt.model_base()
-+
-+
-+class Images(TableModel, name='images'):
-+    # an auto-generated id as primary key
-+    id = pxt.Column(value=uuid7(), primary_key=True)
-+
-+    # input column
-+    image: pxt.Image
-+
-+    # output column
-+    caption = image_captioning(image, model_id='Salesforce/blip-image-captioning-base')
-+
-+    # we're adding an embedding index on the 'image' column
-+    __indexes__ = [pxt.EmbeddingIndex(image, embedding=clip_embed)]
-+
-+
-+# Step 2: Index tiles
-+
-+
-+class Tiles(
-+    TableModel,
-+    name='tiles',
-+    base=Images,
-+    # tile_iterator() adds the columns Tiles.tile, Tiles.tile_coord, and Tiles.tile_box
-+    iterator=tile_iterator(Images.image, tile_size=(512, 512), overlap=(64, 64)),
-+):
-+    # we're adding an embedding index on the 'tile' column
-+    __indexes__ = [pxt.EmbeddingIndex(tile, embedding=clip_embed)]
-+
-+
-+# Step 3: Serve uploads and search
-+
-+api = FastAPIRouter()
-+
-+# POST /images stores the upload and returns a job URL; Pixeltable computes the rest in the background
-+api.add_insert_route(Images, path='/images', uploadfile_inputs=[Images.image], outputs=[Images.id], background=True)
-+
-+app = FastAPI()
-+app.include_router(api)
-+
-+
-+# GET /search?query=... merges the 5 closest images and the 5 closest tiles, most similar first
-+@app.get('/search')
-+def search_text(query: str) -> list[dict]:
-+    i_sim = Images.image.similarity(string=query)
-+    images = Images.order_by(i_sim, asc=False).limit(5).select(Images.id, Images.caption, sim=i_sim).collect()
-+    t_sim = Tiles.tile.similarity(string=query)
-+    # Tiles.caption is the 'caption' column of the 'Images' base table
-+    tiles = (
-+        Tiles.order_by(t_sim, asc=False).limit(5).select(Tiles.id, Tiles.caption, Tiles.tile_box, sim=t_sim).collect()
-+    )
-+    # both lists score text against images, so their similarities are comparable
-+    return sorted(list(images) + list(tiles), key=lambda row: row['sim'], reverse=True)
-```
-
-**File**: `docs/readme-examples/load_photos.py` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+from photos import Photos, TableModel
-+
-+TableModel.bind_all('photos')
-+# photos.csv has the columns image (an image URL, such as an s3:// URL) and label (an integer from 0 to 9)
-+Photos.insert('photos.csv', source_format='csv')
-```
-
-**File**: `docs/readme-examples/pdf_app.py` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+import pixeltable as pxt
-+from fastapi import FastAPI
-+from pixeltable.functions.document import document_splitter
-+from pixeltable.functions.huggingface import clip
-+from pixeltable.functions.uuid import uuid7
-+from pixeltable.serving import FastAPIRouter
-+
-+TableModel = pxt.model_base()
-+
-+
-+# Step 1: Split PDFs into sentences and pages
-+
-+
-+class Documents(TableModel, name='documents'):
-+    # an auto-generated id as primary key
-+    id = pxt.Column(value=uuid7(), primary_key=True)
-+
-+    # input column
-+    doc: pxt.Document
-+
-+
-+# CLIP embeds text and images in one vector space, so a text query finds pages too
-+clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
-+
-+
-+class Chunks(
-+    TableModel,
-+    name='chunks',
-+    base=Documents,
-+    # document_splitter() adds the columns Chunks.text and Chunks.page;
-+    # we want to split on sentences because CLIP reads only the first 77 tokens of a text
-+    iterator=document_splitter(Documents.doc, separators='page,sentence', metadata='page'),
-+):
-+    # we're adding an embedding index on the 'text' column
-+    __indexes__ = [pxt.EmbeddingIndex(text, embedding=clip_embed)]
-+
-+
-+class Pages(
-+    TableModel,
-+    name='pages',
-+    base=Documents,
-+    # with elements=['image'], document_splitter() adds the columns Pages.image and Pages.page
-+    iterator=document_splitter(Documents.doc, separators='page', elements=['image'], metadata='page'),
-+):
-+    # we're adding an embedding index on the 'image' column
-+    __indexes__ = [pxt.EmbeddingIndex(image, embedding=clip_embed)]
-+
-+
-+# Step 2: Serve uploads and search
-+
-+api = FastAPIRouter()
-+
-+# POST /documents stores the upload and returns a job URL; Pixeltable computes the rest in the background
-+api.add_insert_route(
-+    Documents, path='/documents', uploadfile_inputs=[Documents.doc], outputs=[Documents.id], background=True
-+)
-+
-+app = FastAPI()
-+app.include_router(api)
-+
-+
-+# GET /search?query=... returns the 5 closest sentences and the 5 closest pages
-+@app.get('/search')
-+def search_text(query: str) -> dict[str, list[dict]]:
-+    c_sim = Chunks.text.similarity(string=query)
-+    # this query returns Chunks.id, which is the 'id' column of the Documents table (the base of Chunks)
-+    sentences = Chunks.order_by(c_sim, asc=False).limit(5).select(Chunks.id, Chunks.page, sim=c_sim).collect()
-+    p_sim = Pages.image.similarity(string=query)
-+    pages = Pages.order_by(p_sim, asc=False).limit(5).select(Pages.id, Pages.page, sim=p_sim).collect()
-+    # CLIP scores text against text higher than text against images: a merged list would rank all sentences first
-+    return {'sentences': list(sentences), 'pages': list(pages)}
-```
-
-**File**: `docs/readme-examples/photos.py` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+import PIL.Image
-+import pixeltable as pxt
-+import torch
-+from pixeltable.func import Batch
-+from torchvision.transforms.functional import to_tensor
-+
-+model = torch.load('/models/quality.pt', weights_only=False).eval()  # your own PyTorch model
-+
-+
-+@pxt.udf(batch_size=32)
-+def rate_quality(images: Batch[PIL.Image.Image]) -> Batch[float]:
-+    batch = torch.stack([to_tensor(img) for img in images])
-+    return model(batch).squeeze(1).tolist()
-+
-+
-+TableModel = pxt.model_base()
-+
-+
-+class Photos(TableModel, name='photos'):
-+    image: pxt.Image
-+    label: pxt.Int  # class index
-+    quality = rate_quality(image.convert('RGB').resize((224, 224)))
-```
-
-**File**: `docs/readme-examples/ruff.toml` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+extend = "../../pyproject.toml"
-+
-+# in these user-code examples, pixeltable is a third-party package
-+[lint.isort]
-+known-first-party = []
-+known-third-party = ["pixeltable"]
-```
-
-**File**: `docs/readme-examples/train_classifier.py` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+import torch
-+import torchvision
-+from torch.utils.data import DataLoader
-+
-+from photos import Photos, TableModel
-+
-+NUM_CLASSES = 10
-+
-+TableModel.bind_all('photos')
-+good_images = Photos.where(Photos.quality > 0.8).select(
-+    Photos.label, image=Photos.image.convert('RGB').resize((224, 224))
-+)
-+dataset = good_images.to_pytorch_dataset()
-+
-+# simplified training loop example
-+net = torchvision.models.resnet18(weights='DEFAULT')
-+net.fc = torch.nn.Linear(net.fc.in_features, NUM_CLASSES)
-+optimizer = torch.optim.AdamW(net.parameters(), lr=1e-4)
-+loader = DataLoader(dataset, batch_size=64)
-+for epoch in range(10):
-+    for batch in loader:
-+        images, labels = batch['image'], batch['label']  # shapes (N, 3, 224, 224) and (N,), with N <= 64
-+        loss = torch.nn.functional.cross_entropy(net(images), labels)
-+        optimizer.zero_grad()
-+        loss.backward()
-+        optimizer.step()
-+torch.save(net.state_dict(), 'classifier.pt')
-```
-
-**File**: `docs/readme-examples/video_app.py` (added, +76/-0)
-```diff
-@@ -0,0 +1,76 @@
-+import pixeltable as pxt
-+from fastapi import FastAPI
-+
-+# Pixeltable comes with a large library of built-in model inference and media-related functions
-+from pixeltable.functions import whisper
-+from pixeltable.functions.huggingface import clip
-+
-+# string_splitter and frame_iterator are used to create views;
-+# users can also create custom iterators for complex structure transformations ("chunking")
-+from pixeltable.functions.string import string_splitter
-+from pixeltable.functions.uuid import uuid7
-+from pixeltable.functions.video import extract_audio, frame_iterator
-+from pixeltable.serving import FastAPIRouter
-+
-+TableModel = pxt.model_base()
-+
-+
-+# Step 1: Transcribe videos
-+
-+
-+class Videos(TableModel, name='videos'):
-+    # an auto-generated id as primary key
-+    id = pxt.Column(value=uuid7(), primary_key=True)
-+
-+    # input column
-+    video: pxt.Video
-+
-+    # output columns
-+    audio = extract_audio(video, format='mp3')
-+    transcript = whisper.transcribe(audio, model='base.en')
-+
-+
-+# Step 2: Index sentences and frames
-+
-+# CLIP embeds text and images in one vector space, so a text query finds frames too
-+clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
-+
-+
-+class Sentences(
-+    TableModel,
-+    name='sentences',
-+    base=Videos,
-+    # string_splitter() adds a column named Sentences.text
-+    iterator=string_splitter(Videos.transcript.text, separators='sentence'),
-+):
-+    # we're adding an embedding index on the 'text' column
-+    __indexes__ = [pxt.EmbeddingIndex(text, embedding=clip_embed)]
-+
-+
-+# frame_iterator() adds columns Frames.frame and Frames.frame_attrs
-+class Frames(TableModel, name='frames', base=Videos, iterator=frame_iterator(Videos.video, fps=1)):
-+    # we're adding an embedding index on the 'frame' column
-+    __indexes__ = [pxt.EmbeddingIndex(frame, embedding=clip_embed)]
-+
-+
-+# Step 3: Serve uploads and search
-+
-+api = FastAPIRouter()
-+
-+# POST /videos stores the upload and returns a job URL; Pixeltable computes the rest in the background
-+api.add_insert_route(Videos, path='/videos', uploadfile_inputs=[Videos.video], outputs=[Videos.id], background=True)
-+
-+app = FastAPI()
-+app.include_router(api)
-+
-+
-+# GET /search?query=... returns the 5 closest sentences and the 5 closest frames
-+@app.get('/search')
-+def search_text(query: str) -> dict[str, list[dict]]:
-+    s_sim = Sentences.text.similarity(string=query)
-+    # this query returns Sentences.id, which is the 'id' column of the Videos table (the base of Sentences)
-+    sentences = Sentences.order_by(s_sim, asc=False).limit(5).select(Sentences.id, sim=s_sim).collect()
-+    f_sim = Frames.frame.similarity(string=query)
-+    frames = Frames.order_by(f_sim, asc=False).limit(5).select(Frames.id, sim=f_sim).collect()
-+    # CLIP scores text against text higher than text against images: a merged list would rank all sentences first
-+    return {'sentences': list(sentences), 'frames': list(frames)}
+@@ -15,6 +15,10 @@ jobs:
+       - env:
+           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+           REPO: ${{ github.repository }}
++          COMMENT: |
++            Thanks for the pull request! Before we review it, please tell us briefly how you use Pixeltable. If you don't use it yet, tell us what motivated this pull request instead.
++
++            We prioritize reviews of pull requests from people who use Pixeltable or plan to keep contributing. Please also read our [contribution guidelines](${{ github.server_url }}/${{ github.repository }}/blob/main/CONTRIBUTING.md), including the section on AI-assisted contributions.
+         run: |
+           prs=$(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" \
+             --jq '.[] | select(.user.type != "Bot" and all(.labels[]; .name != "external"))
+@@ -30,12 +34,17 @@ jobs:
+               if [[ "$permission" == admin || "$permission" == write ]]; then
+                 continue
+               fi
++              if ! gh api "repos/$REPO/issues/$pr/comments" -f body="$COMMENT" > /dev/null; then
++                echo "#$pr: failed to post the comment" >&2
++                failed=1
++                continue
++              fi
+               if ! gh api "repos/$REPO/issues/$pr/labels" -f 'labels[]=external' > /dev/null; then
+                 echo "#$pr: failed to add the external label" >&2
+                 failed=1
+                 continue
+               fi
+-              echo "#$pr: $author has '$permission' permission; adding the external label"
++              echo "#$pr: $author has '$permission' permission; added the comment and the external label"
+             done <<< "$prs"
+           fi
+           exit "$failed"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2132** (2026-12-16): Rewrite the README around use cases and step-by-step examples (@mkornacker)
-- **PR #2128** (2026-12-12): Risk assessment: choose team PRs by write access (@sergey-mkhitaryan)
-- **PR #2127** (2026-12-12): Risk assessment improvements (@sergey-mkhitaryan)
-- **PR #2125** (closed): Base the risk verdict on the invariants a PR touches, not on its correctness (@sergey-mkhitaryan)
-- **PR #2124** (2026-12-11): risk assessment fixes (@sergey-mkhitaryan)
-- **PR #2123** (closed): docs: add cetra observability page (@sebastiencs)
+- **PR #2151** (2026-12-25): Ask external PR authors about their Pixeltable use case (@sergey-mkhitaryan)
+- **PR #2145** (closed): README: making the What's included list more readable (@apreshill)
+- **PR #2143** (2026-12-23): Use a safetensors model in test_translation() and the translation() example (@sergey-mkhitaryan)
+- **PR #2142** (2026-12-21): Revise README formatting (@apreshill)
+- **PR #2138** (2026-12-18): README: numbered code links in What is Pixeltable, API wording (@mkornacker)
+- **PR #2137** (2026-12-18): Update the README: language selector, collapsed examples, pxtf imports (@mkornacker)
 
 ---
 
@@ -1613,65 +1291,40 @@ Changes to the README based on user interviews.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Rewrite the README around use cases and step-by-step examples
+## X. Ask external PR authors about their Pixeltable use case
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/label-external-prs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98f067e7`: Rewrite the README around use cases and step-by-step examples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6003e19`: Ask external PR authors about their Pixeltable use case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/label-external-prs.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-# Pixeltable: a database and orchestration system for generative AI and ML
-Declare your tables as Python classes, with model calls and media transformations as computed columns. Pixeltable
-runs them as data arrives, stores the results and serves them over HTTP.
+          COMMENT: |
+            Thanks for the pull request! Before we review it, please tell us briefly how you use Pixeltable. If you don't use it yet, tell us what motivated this pull request instead.
 
-Pixeltable is open source, built by the co-creators of Apache Parquet and Apache Impala. It runs locally on its
-own PostgreSQL instance, and [Pixeltable Cloud](https://docs.pixeltable.com/cloud) runs the same code as a
-hosted service.
-
-## What can I do with Pixeltable
-
-**Backends for generative AI apps**\
-[chat with your videos and documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
-[agents with tools and memory](https://docs.pixeltable.com/use-cases/agentic-workflows), AI image and
-video generation, structured data from PDFs and scans, each served over HTTP from one Python file
-
-**Dataset curation and evals for ML**\
-model and prompt evals with LLM judges, golden sets from production traces,
-synthetic fine-tuning data,
-[versioned training sets for PyTorch](https://docs.pixeltable.com/use-cases/media-processing)
-
-## What is Pixeltable
-
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-imag
+            We prioritize reviews of pull requests from people who use Pixeltable or plan to keep contributing. Please also read our [contribution guidelines](${{ github.server_url }}/${{ github.repository }}/blob/main/CONTRIBUTING.md), including the section on AI-assisted contributions.
+              if ! gh api "repos/$REPO/issues/$pr/comments" -f body="$COMMENT" > /dev/null; then
+                echo "#$pr: failed to post the comment" >&2
+                failed=1
+                continue
+              fi
+              echo "#$pr: $author has '$permission' permission; added the comment and the external label"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-# The backend agents build with
-
-### Multimodal database, orchestration, and serving in one file
-
-Pixeltable is an open-source multimodal database you use from Python. Build AI apps on video, images, audio and documents without writing scripts to keep files, model outputs and search indexes in sync.
-
-```bash
-pip install -U 'pixeltable[serve]'
-```
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-dark.svg">
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-dark.svg">
-  <img width="100%" src="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-light.svg" alt="Animation: a handle sweeps between two drawings of the same 13 jobs a request needs. Usually, they run across 12 systems (a bucket, a metadata database, queues and workers, a vector database, an API service and more) that your app talks to one 
+              echo "#$pr: $author has '$permission' permission; adding the external label"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98f067e7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6003e19` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

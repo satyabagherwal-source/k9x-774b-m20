@@ -4,22 +4,22 @@
 {
   "source_repository": "pixeltable/pixeltable",
   "source_url": "https://github.com/pixeltable/pixeltable",
-  "source_version": "8aba56be",
+  "source_version": "d6003e19",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T05:16:53.828Z",
+  "timestamp": "2026-12-25T17:19:14.498Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pixeltable-pixeltable",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `8aba56be`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T05:16:53.828Z`  
+> **Provenance**: Harvested from [pixeltable/pixeltable](https://github.com/pixeltable/pixeltable) (Revision: `d6003e19`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T17:19:14.498Z`  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pixeltable/pixeltable` (Commit: `8aba56be`)
+- **Target Repository**: `pixeltable/pixeltable` (Commit: `d6003e19`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T05:16:51.484Z  
+> **Harvest Timestamp**: 2026-12-25T17:19:11.689Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1164,11 +1164,11 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2151** (2026-12-25): **Ask external PR authors about their Pixeltable use case**
+  *Symptoms*: When `label-external-prs` labels a PR from an author without write access as `external`, it now also posts a comment asking the author how they use Pixeltable, or, if they don't use it, what motivated the PR. The comment also points to the contribution guidelines, including the section on AI-assisted contributions.  The goal is to make it easier to tell which community PRs come from Pixeltable users or people who plan to keep contributing, as opposed to agent-generated PRs from authors who don't use Pixeltable.  The workflow only acts on PRs that don't have the `external` label yet. It posts the comment before it adds the label, so each PR gets the comment once. If adding the label fails after the comment was posted, the next run comments again. Open PRs that already have the label don't get the comment.  ## Testing  I ran the workflow from this branch with `workflow_dispatch`: - [Run 51440247703](https://github.com/pixeltable/pixeltable/actions/runs/51440247703): #2150 was the only qualifying PR. It got the comment and the label, and no other PR did. - [Run 51440545602](https://github.com/pixeltable/pixeltable/actions/runs/51440545602): after the line-break fix and removing the label from #2150 by hand. It posted the comment as two paragraphs and re-added the label.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+
 - **Issue #2147** (2026-12-23): **Scheduled tests failing: Together Juggernaut 503, CLIP top-5 retrieval, cv2 import recursion, 3.14 runner loss**
   *Symptoms*: Scheduled `tests` run on `main` (59a5ca63) failed: https://github.com/pixeltable/pixeltable/actions/runs/51218399866  The agent did not open a fix PR because it could not verify a fix for any of the four causes below. Each needs a person with provider access or a reproduction.  ## 1. Together `Rundiffusion/Juggernaut-Lightning-Flux` returns 503 (standard+, notebooks+) - Failing: `tests/functions/test_together.py::TestTogether::test_image_generations` and `working-with-together.ipynb` - Error: `together.InternalServerError: Error code: 503 - {'error': {'message': 'Service unavailable', 'type': 'service_unavailable'}}`. Every request fails, including the notebook retry. - Failed in the scheduled runs on 12-19, 12-20, 12-21, 12-22 (`standard++`/`notebooks++`) and 12-23, so it does not clear on retry. Together may no longer serve this model serverless. - Category: provider/dependency change. Needs someone with a Together key to check `GET /v1/models` for the model's status and pick a replacement. The model also appears in `pixeltable/functions/together.py` (docstring example), `docs/release/howto/providers/working-with-together.ipynb` and the test.  ## 2. CLIP "parachute" top-5 retrieval fails in some `test_similarity` variants (resource-intensive) - Failing: `tests/test_index.py::TestIndex::test_similarity[clip_embed-local-False-False]` and `[clip_embed-proxy-False-True]`: `AssertionError: cosine failed when using index None` at `tests/test_index.py:145` (the `string='parachute'
-
-- **Issue #2145** (2026-12-22): **README: making the What's included list more readable**
-  *Symptoms*: Re-formatted the README's "What's included" section  - Turned the paragraphs and nested bullets into five bullets - Added a bullet on error recovery  README only.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1185,392 +1185,76 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8aba56be` (2026-12-23)
-**Commit Message**: [PXT-1596] Forward console output from the proxy daemon to the client (#2061)
+### Incident Patch 1: `d6003e19` (2026-12-25)
+**Commit Message**: Ask external PR authors about their Pixeltable use case (#2151)
 
-## Problem
+When `label-external-prs` labels a PR from an author without write
+access as `external`, it now also posts a comment asking the author how
+they use Pixeltable, or, if they don't use it, what motivated the PR.
+The comment also points to the contribution guidelines, including the
+section on AI-assisted contributions.
 
-On a hosted table, any console message logged by code the daemon runs
-goes to the daemon's log instead of the user's terminal. A local
-`create_dir()`, `insert()` or `add_computed_column()` prints a summary;
-the same call against `pxt://` prints nothing (only `create_table()`'s
-message shows, because the client logs it itself).
+The goal is to make it easier to tell which community PRs come from
+Pixeltable users or people who plan to keep contributing, as opposed to
+agent-generated PRs from authors who don't use Pixeltable.
 
-#2049 (PXT-1596) fixes this for inserts only, by printing the insert
-summary on the client. Review there pointed out that a per-method fix
-doesn't scale. This PR forwards the console output instead, so every
-operation behaves like its local version, including messages added
-later.
+The workflow only acts on PRs that don't have the `external` label yet.
+It posts the comment before it adds the label, so each PR gets the
+comment once. If adding the label fails after the comment was posted,
+the next run comments again. Open PRs that already have the label don't
+get the comment.
 
-## Change
+## Testing
 
-- `ConsoleLogger.log()` logs as before, and also appends `(level, msg)`
-to the current thread's `Runtime.console_messages`, if it is set.
-`info()`, `warning()` and `debug()` all go through `log()`, so the
-existing `console_logger` call sites are unchanged.
-- `proxy_dispatch.handle()` sets `console_messages` to an empty list for
-the duration of a request, resets it in a `finally`, and returns the
-messages in the response's new `console_out` field. Every response
-carries them, inclu
+I ran the workflow from this branch with `workflow_dispatch`:
+- [Run
+51440247703](https://github.com/pixeltable/pixeltable/actions/runs/51440247703):
+#2150 was the only qualifying PR. It got the comment and the label, and
+no other PR did.
+- [Run
+51440545602](https://github.com/pixeltable/pixeltable/action
 
-**File**: `pixeltable/runtime.py` (modified, +11/-0)
+**File**: `.github/workflows/label-external-prs.yml` (modified, +10/-1)
 ```diff
-@@ -72,6 +72,9 @@ class Runtime:
-     # garbage-collected.
-     plan_cache: WeakKeyDictionary[Query, ExecPlan]
- 
-+    # (level, message) of the console messages logged while handling the current proxy request; None outside of one
-+    console_messages: list[tuple[int, str]] | None
+@@ -15,6 +15,10 @@ jobs:
+       - env:
+           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+           REPO: ${{ github.repository }}
++          COMMENT: |
++            Thanks for the pull request! Before we review it, please tell us briefly how you use Pixeltable. If you don't use it yet, tell us what motivated this pull request instead.
 +
-     def __init__(self) -> None:
-         # Catalogs are created lazily to avoid circular initialization:
-         # Catalog.__init__() calls _init_store() which needs begin_xact() which calls get_runtime().
-@@ -87,6 +90,7 @@ def __init__(self) -> None:
-         self.context_inherited = False
-         self.fault_manager = fault_injection.create_fault_manager()
-         self.plan_cache = WeakKeyDictionary()
-+        self.console_messages = None
- 
-     def copy_db_context(self, other: Runtime) -> None:
-         """Copy the db-related state from another Runtime instance."""
-@@ -99,6 +103,8 @@ def copy_db_context(self, other: Runtime) -> None:
-         self._progress = other._progress
-         self.context_inherited = True
-         self.fault_manager = other.fault_manager
-+        # share console_messages, so that console messages logged on this thread reach the proxy client, too
-+        self.console_messages = other.console_messages
- 
-     @property
-     def in_xact(self) -> bool:
-@@ -393,6 +399,11 @@ def get_runtime() -> Runtime:
-     return runtime
- 
- 
-+def get_runtime_if_exists() -> Runtime | None:
-+    """Get the current thread's Runtime instance, or None if the thread has none."""
-+    return getattr(_thread_local, 'runtime', None)
-+
-+
- def close_threadpool_runtimes(executor: concurrent.futures.ThreadPoolExecutor, n_workers: int) -> None:
-     """Close the Runtime of every worker thread of the given executor, which was created with n_workers.
- 
-```
-
-**File**: `pixeltable/service/proxy_client.py` (modified, +6/-1)
-```diff
-@@ -38,6 +38,7 @@
- from pixeltable.catalog.catalog import Catalog, ProhibitedWriteError
- from pixeltable.catalog.path import Path as CatalogPath
- from pixeltable.catalog.update_status import UpdateStatus
-+from pixeltable.env import Env
- from pixeltable.row import RowBatch
- from pixeltable.utils.cloud_utils import (
-     MAX_PRESIGNED_URL_KEYS,
-@@ -647,7 +648,11 @@ def _post(
-         )
-         body = encode_body(request.model_dump_json().encode(), parts)
-         response_head, response_parts = decode_body(self._transport.post(body))
--        return json.loads(response_head), response_parts
-+        response: ProxyResponse = json.loads(response_head)
-+        # print the daemon's console messages for this request, as a local call would
-+        for level, msg in response.get('console_out', []):
-+            Env.get().console_logger.log(level, msg)
-+        return response, response_parts
- 
-     def send(
-         self,
-```
-
-**File**: `pixeltable/service/proxy_dispatch.py` (modified, +31/-10)
-```diff
-@@ -40,7 +40,7 @@
- from pixeltable.utils.object_stores import ObjectOps, home_bucket_uri
- 
- from . import proxy_protocol
--from .proxy_protocol import PROTOCOL_VERSION, ProxyRequest, protocol_mismatch_message
-+from .proxy_protocol import PROTOCOL_VERSION, ProxyRequest, ProxyResponse, protocol_mismatch_message
- 
- _logger = logging.getLogger(__name__)
- 
-@@ -51,7 +51,20 @@
- 
- 
- def handle(request_json: str, request_parts: list[bytes], *, include_error_detail: bool = False) -> bytes:
--    """Entry point for an incoming proxy request; always returns an encoded response body."""
-+    """Entry point for an incoming proxy request; always returns an encoded response body.
-+
-+    The response contains the console messages logged while handling the request.
-+    """
-+    runtime = get_runtime()
-+    assert runtime.console_messages is None
-+    runtime.console_messages = []
-+    try:
-+        return _handle(request_json, request_parts, include_error_detail=include_error_detail)
-+    finally:
-+        runtime.console_messages = None
-+
-+
-+def _handle(request_json: str, request_parts: list[bytes], *, include_error_detail: bool) -> bytes:
-     request = ProxyRequest.model_validate_json(request_json)
-     request._binary_parts = request_parts
-     path_label = request.path_key.get('tbl_key', request.path_key) if request.path_key else ''
-@@ -85,7 +98,7 @@ def handle(request_json: str, request_parts: list[bytes], *, include_error_detai
-             error_dict['server_protocol_version'] = PROTOCOL_VERSION
-             _logger.info('%s.%s error (%.2fs)', request.class_name, request.method, time.monotonic() - t0)
-             error = mismatch
--            return proxy_protocol.encode_response({'error': error_dict})
-+            return _encode_response({'error': error_dict})
-         with Catalog.freeze() if request.catalog_frozen else contextlib.nullcontext():
-             return _dispatch(request, key, path_label, t0)
- 
-@@ -99,12 +112,12 @@ def handle(request_json: str, request_parts: list[bytes], *, include_error_detai
-         error_dict['message'] = _restore_upload_names(error_dict['message'], request._uploaded_names)
-         if 'cause' in error_dict:
-             error_dict['cause'] = _restore_upload_names(error_dict['cause'], request._uploaded_names)
--        return proxy_protocol.encode_response({'error': error_dict})
-+        return _encode_response({'error': error_dict})
- 
-     except ProhibitedWriteError as e:
-         error = e
-         _logger.info('%s.%s prohibited write (%.2fs)', request.class_name, request.method, time.monotonic() - t0)
--        return proxy_protocol.encode_response({'prohibited_write': True})
-+        return _encode_response({'prohibited_write': True})
- 
-     except Exception as e:
-         error = e
-@@ -125,7 +138,7 @@ def handle(request_json: str, request_parts: list[bytes], *, include_error_detai
-         error_dict = err.to_dict()
-         if include_error_detail:
-             error_dict['detail'] = tb
--        return proxy_protocol.encode_response({'error': error_dict})
-+        return _encode_response({'error': error_dict})
- 
-     finally:
-         telemetry.span_end(rpc_span, exc=error)
-@@ -140,6 +153,13 @@ def handle(request_json: str, request_parts: list[bytes], *, include_error_detai
-                 pass
- 
- 
-+def _encode_response(response: ProxyResponse) -> bytes:
-+    """Encode response, adding the console messages collected for the current request."""
-+    messages = get_runtime().console_messages
-+    assert messages is not None
-+    return proxy_protocol.encode_response({**response, 'console_out': messages})
-+
-+
- def _dispatch(request: ProxyRequest, key: tuple[str, str], path_label: Any, t0: float) -> bytes:
-     """Run the handler for key and return the encoded response body."""
-     table_handler = _TABLE_HANDLERS.get(key)
-@@ -156,19 +176,19 @@ def _dispatch(request: ProxyRequest, key: tuple[str, str], path_label: Any, t0:
-                 md = cat.read_md_for_export(tbl)
-             if snapshot_key != _current_key(md):
-                 # return the current md and is_stale_md=True so the client refreshes and retries
--                return proxy_protocol.encode_response({'current_md': md, 'is_stale_md': True})
-+                return _encode_response({'current_md': md, 'is_stale_md': True})
- 
-         _prefetch_remote_parts(request)
-         result = _convert_result(key, table_handler(request, tbl))
-         if not is_mutation:
-             # a read leaves the schema unchanged, so the client's md stays valid; no need to send it back
--            return proxy_protocol.encode_response({'result': result})
-+            return _encode_response({'result': result})
- 
-         # a mutation bumps the table version; return the new md so the client's path refreshes
-         with cat.begin_md_read_xact():
-             md = cat.read_md_for_export(tbl)
-         _logger.debug('%s.%s %s (%.2fs)', request.class_name, request.method, path_label, time.monotonic() - t0)
--        return proxy_protoc
-```
-
-**File**: `pixeltable/service/proxy_protocol.py` (modified, +6/-0)
-```diff
-@@ -439,6 +439,8 @@ class ProxyResponse(TypedDict, total=False):
- 
-     is_stale_md: bool  # True if the request's snapshot_path_key was behind the current schema version
- 
-+    console_out: list[tuple[int, str]]  # (level, message) of the server's console messages for the request
-+
- 
- def _ref_fields(ref: int | str | ArchiveMember) -> dict[str, Any]:
-     """The tag fields that reference a binary part."""
-@@ -957,6 +959,7 @@ def response_body(
-     current_md_json: bytes = b'null',
-     is_stale_md: bool = False,
-     prohibited_write: bool = False,
-+    console_out_json: bytes = b'[]',
- ) -> bytes:
-     """The wire body for a response whose fields are already encoded.
- 
-@@ -973,6 +976,8 @@ def response_body(
-     head += b'true' if is_stale_md else b'false'
-     head += b',"prohibited_write":'
-     head += b'true' if prohibited_write else b'false'
-+    head += b',"console_out":'
-+    head += console_out_json
-     head += b'}'
-     return encode_body(bytes(head), parts)
- 
-@@ -990,6 +995,7 @@ def encode_response(response: ProxyResponse) -> bytes:
-         current_md_json=current_md_json,
-         is_stale_md=response.get('is_stale_md', False),
-         prohibited_write=response.get('prohibited_write', False),
-+        console_out_json=_dumps(response.get('console_out', [])).encode(),
-     )
- 
- 
-```
-
-**File**: `pixeltable/utils/console_output.py` (modified, +13/-1)
-```diff
-@@ -1,5 +1,5 @@
- import logging
--from typing import TextIO
-+from typing import Any, TextIO
- 
- from pixeltable import exceptions as excs
- 
-@@ -42,5 +42,17 @@ def filter(self, record: logging.LogRecord) -> bool:
- 
- 
- class ConsoleLogger(logging.LoggerAdapter):
-+    """Logger for user-visible messages. Also appends each message to the thread's Runtime.console_messages, if set."""
-+
-     def __init__(self, logger: logging.Logger):
-         super().__init__(logger, extra={'user_visible': True})
-+
-+    def log(self, level: int, msg: object, *args: Any, **kwargs: Any) -> None:
-+        from pixeltable.runtime import get_runtime_if_exists
-+
-+        runtime = get_runtime_if_exists()
-+        if runtime is not None and runtime.console_messages is not None:
-+            runtime.console_messages.append((level, str(msg)))
-+        # report the caller's location rather than this method's
-+        kwargs['stacklevel'] = kwargs.get('stacklevel', 1) + 1
-+        super().log(level, msg, *args, **kwargs)
-```
-
-**File**: `tests/test_proxy_daemon.py` (modified, +32/-1)
-```diff
-@@ -12,6 +12,8 @@
- import shutil
- import socket
- import ssl
-+import subprocess
-+import sys
- import tarfile
- import threading
- import time
-@@ -48,7 +50,7 @@
- from pixeltable.utils.local_store import TempStore
- from pixeltable.utils.object_stores import FileDestination, ObjectOps, StorageTarget
- 
--from .utils import bystander_process, pxt_raises, reload_env
-+from .utils import DatabaseRoot, bystander_process, pxt_raises, reload_env
- 
- _KEY = Credential('api_key', 'key', 'the PIXELTABLE_API_KEY environment variable')
- 
-@@ -132,6 +134,35 @@ def handle_request(self, request: httpx.Request) -> httpx.Response:
- 
- 
- class TestProxyDaemon:
-+    @pytest.mark.db_roots(
-+        'local', 'proxy', reason='a hosted database runs a released daemon, which may not forward console output yet'
-+    )
-+    def test_console_output(self, db_root: DatabaseRoot) -> None:
-+        """An operation on a hosted table prints the same console messages as on a local one."""
-+        p = db_root.make_catalog_path
-+        code = f"""
-+import pixeltable as pxt
-+
-+pxt.create_dir({p('console')!r})
-+t = pxt.create_table({p('console/t')!r}, {{'c': pxt.Int}})
-+t.insert([{{'c': 1}}, {{'c': 2}}])
-+t.add_computed_column(d=t.c + 1)
-+"""
-+        # CI turns console output off with PIXELTABLE_VERBOSITY=0
-+        env = {**os.environ, 'PIXELTABLE_VERBOSITY': '1'}
-+        r = subprocess.run(
-+            [sys.executable, '-c', code], env=env, capture_output=True, text=True, check=False, timeout=300
-+        )
-+        assert r.returncode == 0, r.stderr
-+        expected = (
-+            r"Created directory 'console'\.\n"
-+            r"Created table 't'\.\n"
-+            r'Inserted 2 rows with 0 errors in .*\n'
-+            r'Added 2 column values with 0 errors in .*\n'
-+        )
-+        # a new local process also prints that it connected to its database
-+        assert re.search(expected, r.stdout), r.stdout
-+
-     @staticmethod
-     def _media_args(tmp_path: pathlib.Path) -> dict[str, Any]:
-         """A rows payload with one of each binary-bearing value type."""
-```
-
----
-
-### Incident Patch 2: `78601f60` (2026-12-23)
-**Commit Message**: Use a safetensors model in test_translation() and the translation() example (#2143)
-
-`test_translation` has failed in the scheduled `pip-install-tests` runs
-since 12-18 ([latest
-run](https://github.com/pixeltable/pixeltable/actions/runs/50714178602/job/156491350305))
-with:
-
-```
-UnpicklingError: Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format ...
-```
-
-`Helsinki-NLP/opus-mt-en-fr` only ships a `pytorch_model.bin` in torch's
-legacy (pre-1.6) format, and the repo has no `model.safetensors`.
-transformers 5 loads `.bin` checkpoints with
-`torch.load(weights_only=True)`. torch 2.16 no longer accepts that
-format with `weights_only=True`, while torch 2.15 did. The runs that
-passed used torch 2.15.0 and the failing ones use torch 2.16.0.
-transformers was 5.27.1 in both.
-
-This PR switches the test and the `translation()` docstring example to
-`Helsinki-NLP/opus-mt-tc-big-en-fr`. It is the same Marian architecture,
-translates English to French with a single target language and ships
-`model.safetensors`. The download grows from about 300 MB to about 460
-MB.
-
-Verified locally with the CI versions (torch 2.16.0, transformers
-5.27.1): `test_translation` fails wit
-
-**File**: `pixeltable/functions/huggingface.py` (modified, +1/-1)
-```diff
-@@ -1592,7 +1592,7 @@ def translation(
-         >>> tbl.add_computed_column(
-         ...     french_text=translation(
-         ...         tbl.english_text,
--        ...         model_id='Helsinki-NLP/opus-mt-en-fr',
-+        ...         model_id='Helsinki-NLP/opus-mt-tc-big-en-fr',
-         ...         src_lang='en',
-         ...         target_lang='fr',
-         ...     )
-```
-
-**File**: `tests/functions/test_huggingface.py` (modified, +1/-1)
-```diff
-@@ -561,7 +561,7 @@ def test_translation(self, uses_db: None) -> None:
-         english_text = 'Hello, how are you?'
- 
-         # Test with Helsinki-NLP translation model
--        t.add_computed_column(french=translation(t.text, model_id='Helsinki-NLP/opus-mt-en-fr'))
-+        t.add_computed_column(french=translation(t.text, model_id='Helsinki-NLP/opus-mt-tc-big-en-fr'))
- 
-         validate_update_status(t.insert(text=english_text), expected_rows=1)
-         result = t.select(t.french).collect()[0]
++            We prioritize reviews of pull requests from people who use Pixeltable or plan to keep contributing. Please also read our [contribution guidelines](${{ github.server_url }}/${{ github.repository }}/blob/main/CONTRIBUTING.md), including the section on AI-assisted contributions.
+         run: |
+           prs=$(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" \
+             --jq '.[] | select(.user.type != "Bot" and all(.labels[]; .name != "external"))
+@@ -30,12 +34,17 @@ jobs:
+               if [[ "$permission" == admin || "$permission" == write ]]; then
+                 continue
+               fi
++              if ! gh api "repos/$REPO/issues/$pr/comments" -f body="$COMMENT" > /dev/null; then
++                echo "#$pr: failed to post the comment" >&2
++                failed=1
++                continue
++              fi
+               if ! gh api "repos/$REPO/issues/$pr/labels" -f 'labels[]=external' > /dev/null; then
+                 echo "#$pr: failed to add the external label" >&2
+                 failed=1
+                 continue
+               fi
+-              echo "#$pr: $author has '$permission' permission; adding the external label"
++              echo "#$pr: $author has '$permission' permission; added the comment and the external label"
+             done <<< "$prs"
+           fi
+           exit "$failed"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2151** (2026-12-25): Ask external PR authors about their Pixeltable use case (@sergey-mkhitaryan)
 - **PR #2145** (closed): README: making the What's included list more readable (@apreshill)
 - **PR #2143** (2026-12-23): Use a safetensors model in test_translation() and the translation() example (@sergey-mkhitaryan)
 - **PR #2142** (2026-12-21): Revise README formatting (@apreshill)
 - **PR #2138** (2026-12-18): README: numbered code links in What is Pixeltable, API wording (@mkornacker)
 - **PR #2137** (2026-12-18): Update the README: language selector, collapsed examples, pxtf imports (@mkornacker)
-- **PR #2135** (2026-12-21): Remove stale mentions of replicas (@sergey-mkhitaryan)
 
 ---
 
@@ -1590,41 +1274,40 @@ Verified locally with the CI versions (torch 2.16.0, transformers
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PXT-1596] Forward console output from the proxy daemon to the client
+## X. Ask external PR authors about their Pixeltable use case
 
 **RULE**:
-When implementing operations in `pixeltable/runtime.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/label-external-prs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8aba56be`: [PXT-1596] Forward console output from the proxy daemon to the client. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6003e19`: Ask external PR authors about their Pixeltable use case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/runtime.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/label-external-prs.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    # (level, message) of the console messages logged while handling the current proxy request; None outside of one
-    console_messages: list[tuple[int, str]] | None
+          COMMENT: |
+            Thanks for the pull request! Before we review it, please tell us briefly how you use Pixeltable. If you don't use it yet, tell us what motivated this pull request instead.
 
-        self.console_messages = None
-        # share console_messages, so that console messages logged on this thread reach the proxy client, too
-        self.console_messages = other.console_messages
-def get_runtime_if_exists() -> Runtime | None:
-    """Get the current thread's Runtime instance, or None if the thread has none."""
-    return getattr(_thread_local, 'runtime', None)
-
-
+            We prioritize reviews of pull requests from people who use Pixeltable or plan to keep contributing. Please also read our [contribution guidelines](${{ github.server_url }}/${{ github.repository }}/blob/main/CONTRIBUTING.md), including the section on AI-assisted contributions.
+              if ! gh api "repos/$REPO/issues/$pr/comments" -f body="$COMMENT" > /dev/null; then
+                echo "#$pr: failed to post the comment" >&2
+                failed=1
+                continue
+              fi
+              echo "#$pr: $author has '$permission' permission; added the comment and the external label"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+              echo "#$pr: $author has '$permission' permission; adding the external label"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8aba56be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6003e19` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

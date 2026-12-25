@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-1GW4",
-    "timestamp": "2026-12-23T13:25:55.780Z",
-    "repository": "k3s-io/k3s",
-    "learningId": "learn-github-k3s-io-k3s",
-    "contentHash": "0dbd12b43becbe3a4d0c05c6340b549c0a05f0cd3bf5345b39fd516fa28f1f98",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-1L8B",
-    "timestamp": "2026-12-23T13:26:01.403Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "142ea954303a53da6315be72553e229efe5886939d7f7b6353fec4748b9d5c64",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-OT54",
-    "timestamp": "2026-12-23T13:44:04.744Z",
-    "repository": "tencent/Hy4-flash",
-    "learningId": "learn-huggingface-tencent-hy4-flash",
-    "contentHash": "8a34ca25c093cdf31c3642de0c87985c9412fb7c37de41d99922dd84d56f44cb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-P011",
     "timestamp": "2026-12-23T13:44:13.669Z",
     "repository": "mattermost/mattermost",
@@ -7492,6 +7447,51 @@
     "contentHash": "8261536c7b65dbc40c7e2e52324d8cfea3fe30950a28cdf946cd1a0aa8dad565",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-8Y0H",
+    "timestamp": "2026-12-25T17:19:01.937Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "64c1db909d2dbfcbd0313deca7e7badecb57c414e3932436b9b9ca8cb184171f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-979O",
+    "timestamp": "2026-12-25T17:19:13.932Z",
+    "repository": "pixeltable/pixeltable",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "e4cff5f66547bbe43ae743833fae5aecae71b7ecb5871ff5b04eac827bc2dbe5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-99DZ",
+    "timestamp": "2026-12-25T17:19:16.679Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "b80d955dac418b3a83f3ea963022a7c066cc968b320266c5a93aa05ba806b9ee",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T16:58:54.467Z",
+  "last_updated": "2026-12-25T17:19:16.698Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "a2654d38e55341ea05129f7fa7dc8be00ec1a6b7a9bd46c973d8e92a3e03467f",
-      "verified_at": "2026-12-23T18:31:46.258Z",
+      "content_hash": "64c1db909d2dbfcbd0313deca7e7badecb57c414e3932436b9b9ca8cb184171f",
+      "verified_at": "2026-12-25T17:19:01.956Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T18:31:46.258Z"
+      "last_updated": "2026-12-25T17:19:01.956Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "c999ea61fd57caa3ce78e6fa11886e37fcb0f79f8642149edb6968c67bac898c",
-      "verified_at": "2026-12-25T15:29:06.261Z",
+      "content_hash": "b80d955dac418b3a83f3ea963022a7c066cc968b320266c5a93aa05ba806b9ee",
+      "verified_at": "2026-12-25T17:19:16.697Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T15:29:06.261Z"
+      "last_updated": "2026-12-25T17:19:16.697Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "27533a0e1dae0793f446249e647e2517087235e0119f38d2eb70ee95e26e5603",
-      "verified_at": "2026-12-24T05:16:53.447Z",
+      "content_hash": "e4cff5f66547bbe43ae743833fae5aecae71b7ecb5871ff5b04eac827bc2dbe5",
+      "verified_at": "2026-12-25T17:19:13.951Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T05:16:53.447Z"
+      "last_updated": "2026-12-25T17:19:13.951Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",

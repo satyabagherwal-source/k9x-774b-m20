@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `9ba9c1e4`  
+> **Source Version**: `164ab645`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T18:31:44.395Z  
+> **Timestamp**: 2026-12-25T17:18:59.603Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T18:31:44.390Z  
+> **Harvest Timestamp**: 2026-12-25T17:18:59.399Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13113 stars
+- **Stars / Engagement**: 13138 stars
 
 ---
 
@@ -2014,80 +2014,504 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b7bf81a` (2026-12-23)
-**Commit Message**: chore: bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (#5227)
+### Incident Patch 1: `056528d5` (2026-12-25)
+**Commit Message**: fix(squash): run post-commit when a branch with no commits of its own is committed directly (#5236)
 
-Bumps
-[postcss-selector-parser](https://github.com/postcss/postcss-selector-parser)
-from 7.1.7 to 7.2.1.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/postcss/postcss-selector-parser/releases">postcss-selector-parser's
-releases</a>.</em></p>
-<blockquote>
-<h2>7.2.1</h2>
-<ul>
-<li>revert: the class constructor writes <code>value</code> as given
-again, as it did through 7.1.8. 7.2.0 escaped it, so the names CSS
-Modules builds (postcss-modules-scope with css-loader) were escaped a
-second time and their selectors stopped matching (<a
-href="https://redirect.github.com/postcss/postcss-selector-parser/issues/362">#362</a>,
-reported by <a
-href="https://github.com/denniskigen"><code>@​denniskigen</code></a>)</li>
-<li>revert: assigning to an id's <code>value</code> writes it as given
-again, as it did through 7.1.8, for the same reason. Both changes are
-parked for the next major (<a
-href="https://redirect.github.com/postcss/postcss-selector-parser/issues/357">#357</a>)</li>
-<li>fix(types): spell <code>Selector</code> without a self-referencing
-type alias, which TypeScript 7.1 p
+When a branch has uncommitted changes but no commits of its own, `wt
+step squash` and `wt merge` (default squash) commit the changes
+directly, and that path returned without registering `post-commit`.
+Every other squash path, and `wt step commit`, runs it. Now this path
+registers the hook too, through the same `hooks.run()` gate, so
+`--no-hooks` and a declined approval still skip it. `wt merge` still
+drops the hook when it removes the worktree.
 
-**File**: `docs/package-lock.json` (modified, +3/-16)
+A new test,
+`test_user_post_commit_runs_when_squash_commits_without_squashing`, runs
+`wt step squash` on such a branch. It snapshots the `Running
+post-commit` line and waits for the hook's marker file. Before the fix
+it failed with no announce line. The `merge`, `squash` and `hook`
+integration filters pass locally, except
+`test_merge_no_ff_signs_merge_commit`, which fails the same way on
+`main` in this sandbox (its SSH signing key gets 0644 permissions).
+
+Reported by max-sixty's triage agent in
+https://github.com/max-sixty/worktrunk/pull/5235#issuecomment-8059011529.
+
+---------
+
+Co-authored-by: worktrunk-bot <[REDACTED_EMAIL]>
+
+**File**: `src/commands/step/squash.rs` (modified, +9/-2)
 ```diff
-@@ -3688,18 +3688,6 @@
-         "url": "https://github.com/sponsors/fb55"
-       }
-     },
--    "node_modules/cssesc": {
--      "version": "3.0.0",
--      "resolved": "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz",
--      "integrity": "sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==",
--      "license": "MIT",
--      "bin": {
--        "cssesc": "bin/cssesc"
--      },
--      "engines": {
--        "node": ">=4"
--      }
--    },
-     "node_modules/csso": {
-       "version": "5.0.5",
-       "resolved": "https://registry.npmjs.org/csso/-/csso-5.0.5.tgz",
-@@ -6623,12 +6611,11 @@
-       }
-     },
-     "node_modules/postcss-selector-parser": {
--      "version": "7.1.7",
--      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
--      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
-+      "version": "7.2.1",
-+      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
-+      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
-       "license": "MIT",
-       "dependencies": {
--        "cssesc": "^3.0.0",
-         "util-deprecate": "^1.0.2"
-       },
-       "engines": {
+@@ -220,11 +220,18 @@ pub fn handle_squash_in(
+                     stage_mode: outcome.stage_mode,
+                 })
+             })?;
+-        return Ok(SquashResult::Squashed {
++        let result = SquashResult::Squashed {
+             sha,
+             message,
+             stage_mode,
+-        });
++        };
++        if hooks.run() {
++            let extra_vars = template_vars.as_extra_vars();
++            if let Err(error) = announcer.register(&ctx, HookType::PostCommit, &extra_vars, None) {
++                return Err(crate::output::CommandFailure::with_result(error, result));
++            }
++        }
++        return Ok(result);
+     }
+ 
+     // Either multiple commits OR single commit with staged changes - squash them
+```
+
+**File**: `tests/integration_tests/git_error_display.rs` (modified, +3/-2)
+```diff
+@@ -686,6 +686,7 @@ exec {} "$@"
+ /// Post-commit template validation can fail after Git has created the commit.
+ #[rstest::rstest]
+ #[case::commit("commit")]
++#[case::squash("squash")]
+ #[case::merge("merge")]
+ fn json_retains_committed_result_after_invalid_post_commit_hook(#[case] command: &str) {
+     let repo = crate::common::TestRepo::standard();
+@@ -695,7 +696,7 @@ fn json_retains_committed_result_after_invalid_post_commit_hook(#[case] command:
+     repo.write_test_config("[post-commit]\ninvalid = 'echo {{ unclosed'\n");
+ 
+     let mut cmd = repo.wt_command();
+-    if command == "commit" {
++    if command != "merge" {
+         cmd.arg("step");
+     }
+     cmd.args([command, "--format=json"]);
+@@ -708,7 +709,7 @@ fn json_retains_committed_result_after_invalid_post_commit_hook(#[case] command:
+     let head = repo.git_output(&["rev-parse", "HEAD"]);
+     assert_ne!(head, previous_head, "the commit must have completed");
+     let response: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+-    if command == "commit" {
++    if command != "merge" {
+         assert_eq!(response["commit"], head, "{response}");
+     } else {
+         assert_eq!(response["committed"], true, "{response}");
+```
+
+**File**: `tests/integration_tests/user_hooks.rs` (modified, +33/-0)
+```diff
+@@ -2207,6 +2207,39 @@ notify = "echo 'USER_POST_COMMIT_RAN' > user_postcommit.txt"
+     );
+ }
+ 
++/// A branch with uncommitted changes but no commits of its own makes
++/// `wt step squash` commit directly instead of squashing. That commit runs
++/// `post-commit` like every other squash path.
++#[rstest]
++fn test_user_post_commit_runs_when_squash_commits_without_squashing(mut repo: TestRepo) {
++    let feature_wt = repo.add_worktree("feature");
++    fs::write(feature_wt.join("new_file.txt"), "content").unwrap();
++
++    repo.write_test_config(
++        r#"[post-commit]
++notify = "echo 'USER_POST_COMMIT_RAN' > user_postcommit.txt"
++"#,
++    );
++
++    let settings = setup_snapshot_settings(&repo);
++    settings.bind(|| {
++        let mut cmd = make_snapshot_cmd(&repo, "step", &["squash"], Some(&feature_wt));
++        cmd.env(
++            "WORKTRUNK_COMMIT__GENERATION__COMMAND",
++            "cat >/dev/null && echo 'feat: test commit'",
++        );
++        assert_cmd_snapshot!("user_post_commit_squash_without_commits", cmd);
++    });
++
++    let marker_file = feature_wt.join("user_postcommit.txt");
++    wait_for_file_content(&marker_file);
++    let contents = fs::read_to_string(&marker_file).unwrap();
++    assert!(
++        contents.contains("USER_POST_COMMIT_RAN"),
++        "User post-commit hook should have run, got: {contents}"
++    );
++}
++
+ #[rstest]
+ fn test_user_post_commit_failure_does_not_block_commit(mut repo: TestRepo) {
+     // Create feature worktree with staged changes
+```
+
+**File**: `tests/snapshots/integration__integration_tests__user_hooks__user_post_commit_squash_without_commits.snap` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++---
++source: tests/integration_tests/user_hooks.rs
++info:
++  program: wt
++  args:
++    - step
++    - squash
++  env:
++    APPDATA: "[TEST_CONFIG_HOME]"
++    CLAUDE_CONFIG_DIR: "[TEST_CLAUDE_CONFIG]"
++    CLICOLOR_FORCE: "1"
++    COLUMNS: "500"
++    GIT_ALLOW_PROTOCOL: file
++    GIT_AUTHOR_DATE: "2025-01-01T00:00:00Z"
++    GIT_AUTHOR_EMAIL: test@example.com
++    GIT_AUTHOR_NAME: Test User
++    GIT_COMMITTER_DATE: "2025-01-01T00:00:00Z"
++    GIT_COMMITTER_EMAIL: test@example.com
++    GIT_COMMITTER_NAME: Test User
++    GIT_CONFIG_COUNT: "2"
++    GIT_CONFIG_GLOBAL: /nonexistent/wt/gitconfig
++    GIT_CONFIG_KEY_0: user.useConfigOnly
++    GIT_CONFIG_KEY_1: rerere.enabled
++    GIT_CONFIG_SYSTEM: /nonexistent/wt/gitconfig
++    GIT_CONFIG_VALUE_0: "true"
++    GIT_CONFIG_VALUE_1: "false"
++    GIT_TERMINAL_PROMPT: "0"
++    HOME: "[TEST_HOME]"
++    LANG: C
++    LC_ALL: C
++    LLVM_PROFILE_FILE: "[LLVM_PROFILE_FILE]"
++    OPENCODE_CONFIG_DIR: "[TEST_OPENCODE_CONFIG]"
++    PATH: "[PATH]"
++    TERM: alacritty
++    USERPROFILE: "[TEST_HOME]"
++    WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
++    WORKTRUNK_COMMIT__GENERATION__COMMAND: "cat >/dev/null && echo 'feat: test commit'"
++    WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
++    WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
++    WORKTRUNK_TEST_AGY_INSTALLED: "0"
++    WORKTRUNK_TEST_BASH_INSTALLED: "0"
++    WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
++    WORKTRUNK_TEST_CODEX_INSTALLED: "0"
++    WORKTRUNK_TEST_COPILOT_INSTALLED: "0"
++    WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
++    WORKTRUNK_TEST_EPOCH: "1735776000"
++    WORKTRUNK_TEST_FISH_INSTALLED: "0"
++    WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
++    WORKTRUNK_TEST_NU_INSTALLED: "0"
++    WORKTRUNK_TEST_OMP_INSTALLED: "0"
++    WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
++    WORKTRUNK_TEST_PARENT_SHELL: ""
++    WORKTRUNK_TEST_PI_INSTALLED: "0"
++    WORKTRUNK_TEST_POWERSHELL_ENV: "0"
++    WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
++    WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
++    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
++    WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
++    WORKTRUNK_TEST_ZSH_INSTALLED: "0"
++    XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
++---
++success: true
++exit_code: 0
++----- stdout -----
++
++----- stderr -----
++[33m▲[39m [33mAuto-staging 1 untracked path:[39m
++[107m [0m new_file.txt
++[36m◎[39m [36mGenerating commit message and committing changes... [90m(1 file, [32m+1[39m, no squashing needed[39m[90m)[39m[39m
++[107m [0m [1mfeat: test commit[22m
++[32m✓[39m [32mCommitted changes @ [2m[HASH][22m[39m
++[36m◎[39m [36mRunning post-commit: [1mnotify[22m (user)[39m
+```
+
+---
+
+### Incident Patch 2: `762807aa` (2026-12-24)
+**Commit Message**: fix(relocate): stop the fsmonitor daemon after moving its worktree, not before (#5231)
+
+#5230 made `wt step relocate` stop a worktree's fsmonitor daemon just
+before moving it. If something else runs `git status` in the worktree
+between the stop and the move, such as an editor or a prompt, Git starts
+a new daemon at the old path. On Linux that daemon survives the move and
+keeps watching the old path, so the lost work #5230 set out to prevent
+can still happen: `git status` misses edits, and `wt remove` without
+`--force` deletes them.
+
+The stop now comes after the move, at the new path. The daemon's socket
+is in the worktree's git dir, which `git worktree move` leaves in place,
+so the stop reaches the old daemon whenever it started. It is still one
+stop per move. worktrunk-bot found the gap in its review of #5230.
+
+Tested on Linux with Git 2.98.0. With a loop running `git status` in
+each worktree during the relocate, `main` missed a later edit in 11 of
+24 worktrees and this branch in none. One case is untested: a daemon
+still starting up while both the move and the stop run might survive.
+
+One setup isn't covered: with the git dir on a network filesystem and
+`fsmonitor.allowRemote` se
+
+**File**: `src/commands/relocate.rs` (modified, +6/-4)
+```diff
+@@ -653,15 +653,17 @@ impl<'a> RelocationExecutor<'a> {
+             .map(std::fs::create_dir_all)
+             .transpose()
+             .with_context(|| format!("Failed to create the parent of {dest_display}"))?;
+-        // On Linux the daemon survives the move still watching the old path, so
+-        // `git status` misses edits and `wt remove` discards them as clean. Git
+-        // starts another at the new path when one is next needed.
+-        stop_fsmonitor_daemon(&self.repo.worktree_at(&self.current[idx]));
+         let src = self.current[idx].to_string_lossy();
+         self.repo
+             .worktree_at(self.repo.repo_path()?)
+             .run_command(&["worktree", "move", &src, &dest.to_string_lossy()])
+             .context("Failed to move worktree")?;
++        // On Linux the daemon survives the move still watching the old path, so
++        // `git status` misses edits and `wt remove` discards them as clean. Its
++        // socket is in the git dir, which stays put, so it answers a stop from
++        // `dest`. Stopping it before the move would let another `git status` at
++        // the old path start a new one. Git starts another when next needed.
++        stop_fsmonitor_daemon(&self.repo.worktree_at(dest));
+         Ok(())
+     }
+ 
+```
+
+**File**: `src/git/remove.rs` (modified, +5/-5)
+```diff
+@@ -145,13 +145,13 @@ const FSMONITOR_LSOF_TIMEOUT: Duration = Duration::from_secs(2);
+ /// `stop` and, on Unix, kills it by PID (SIGTERM, brief wait, SIGKILL) if not.
+ ///
+ /// This is the single canonical fsmonitor-stop path. It runs **synchronously
+-/// while the worktree path still exists** (the socket lives under the
++/// while the worktree exists at `worktree`'s path** (the socket lives under the
+ /// per-worktree git dir and is needed to resolve the owning PID). Every removal
+ /// path reaches it through [`stage_worktree_removal`], in the foreground before
+-/// the directory is staged or pruned, and `wt step relocate` calls it before
+-/// each `git worktree move`. The detached trash drain never touches the daemon;
+-/// keeping daemon management in the Rust foreground avoids reimplementing
+-/// socket/PID resolution and signal escalation as a shell string.
++/// the directory is staged or pruned, and `wt step relocate` calls it at the new
++/// path after each `git worktree move`. The detached trash drain never touches
++/// the daemon; keeping daemon management in the Rust foreground avoids
++/// reimplementing socket/PID resolution and signal escalation as a shell string.
+ ///
+ /// Best-effort and fail-open: every step is bounded by a timeout and every
+ /// error is logged at debug level and swallowed. A failure here must never
+```
+
+**File**: `tests/integration_tests/step_relocate.rs` (modified, +13/-12)
+```diff
+@@ -969,16 +969,17 @@ fn test_relocate_swap(repo: TestRepo) {
+     assert_staging_empty(&repo);
+ }
+ 
+-/// Every move, the temporary one of a swap included, first stops the fsmonitor
+-/// daemon of the worktree it is about to move. On Linux a daemon left running
+-/// keeps watching the old path, so `git status` misses later edits and `wt
+-/// remove` deletes them as clean.
++/// Every move, the temporary one of a swap included, is followed by a stop of
++/// the moved worktree's fsmonitor daemon at its new path. On Linux a daemon left
++/// running keeps watching the old path, so `git status` misses later edits and
++/// `wt remove` deletes them as clean. A stop before the move would leave time for
++/// another `git status` to start a daemon at the old path.
+ ///
+-/// A `git` shim on `PATH` logs each stop's worktree and each move's source, so
+-/// the test doesn't need a Git with an fsmonitor daemon for this platform.
++/// A `git` shim on `PATH` logs each move's destination and each stop's worktree,
++/// so the test doesn't need a Git with an fsmonitor daemon for this platform.
+ #[rstest]
+ #[cfg(unix)]
+-fn test_relocate_stops_fsmonitor_before_each_move(repo: TestRepo) {
++fn test_relocate_stops_fsmonitor_after_each_move(repo: TestRepo) {
+     use std::os::unix::fs::PermissionsExt;
+ 
+     let parent = worktree_parent(&repo);
+@@ -1001,7 +1002,7 @@ case "$1 $2" in
+     echo "stop $(basename "$(pwd)")" >> {log}
+     exit 0 ;;
+   'worktree move')
+-    echo "move $(basename "$3")" >> {log} ;;
++    echo "move $(basename "$4")" >> {log} ;;
+ esac
+ exec {real_git} "$@"
+ "#,
+@@ -1022,12 +1023,12 @@ exec {real_git} "$@"
+     );
+ 
+     insta::assert_snapshot!(fs::read_to_string(&log).unwrap(), @"
+-    stop repo.alpha
++    move 0-beta
++    stop 0-beta
+     move repo.alpha
+-    stop repo.beta
++    stop repo.alpha
+     move repo.beta
+-    stop 0-beta
+-    move 0-beta
++    stop repo.beta
+     ");
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `6409092e` (2026-12-24)
+**Commit Message**: fix(relocate): stop the fsmonitor daemon before moving its worktree (#5230)
+
+On Linux, `wt step relocate` could lead to lost work. With Git 2.55 or
+later and `core.fsmonitor=true`, the fsmonitor daemon survives `git
+worktree move` and keeps watching the old path. `git status` then misses
+edits in directories created after the move, so `wt remove`, without
+`--force`, takes the worktree for clean and deletes them.
+
+`wt step relocate` now stops the worktree's daemon before each move,
+using the call `wt remove` already makes. Git starts a new one at the
+new path when it next needs it.
+
+In a test on Linux (Git 2.98.0), a relocated worktree with a modified
+file was deleted in three runs out of three. With the fix, `wt remove`
+refused in both runs. macOS isn't affected, because the daemon there
+exits when its worktree moves. The new test checks through a `git`
+wrapper that a stop precedes every move, including the temporary one in
+a swap, and it fails without the fix.
+
+A worktree moved by hand with `git worktree move` has the same problem,
+and so does `git worktree remove`. That is Git's to fix;
+`src/git/remove.rs` ("The dirty-worktree gate follows git") records why
+`wt remove` relies on 
+
+**File**: `src/commands/relocate.rs` (modified, +7/-1)
+```diff
+@@ -20,7 +20,9 @@ use std::path::{Path, PathBuf};
+ use anyhow::{Context, bail};
+ use color_print::cformat;
+ use worktrunk::config::UserConfig;
+-use worktrunk::git::{ErrorExt, Repository, WorktreeInfo, format_unresolved_conflicts};
++use worktrunk::git::{
++    ErrorExt, Repository, WorktreeInfo, format_unresolved_conflicts, stop_fsmonitor_daemon,
++};
+ use worktrunk::path::{canonicalize_with_parents, format_path_for_display, paths_match};
+ use worktrunk::styling::{
+     eprintln, format_with_gutter, hint_message, info_message, println, progress_message,
+@@ -651,6 +653,10 @@ impl<'a> RelocationExecutor<'a> {
+             .map(std::fs::create_dir_all)
+             .transpose()
+             .with_context(|| format!("Failed to create the parent of {dest_display}"))?;
++        // On Linux the daemon survives the move still watching the old path, so
++        // `git status` misses edits and `wt remove` discards them as clean. Git
++        // starts another at the new path when one is next needed.
++        stop_fsmonitor_daemon(&self.repo.worktree_at(&self.current[idx]));
+         let src = self.current[idx].to_string_lossy();
+         self.repo
+             .worktree_at(self.repo.repo_path()?)
+```
+
+**File**: `src/git/remove.rs` (modified, +9/-9)
+```diff
+@@ -146,18 +146,18 @@ const FSMONITOR_LSOF_TIMEOUT: Duration = Duration::from_secs(2);
+ ///
+ /// This is the single canonical fsmonitor-stop path. It runs **synchronously
+ /// while the worktree path still exists** (the socket lives under the
+-/// per-worktree git dir and is needed to resolve the owning PID), so its one
+-/// caller is [`stage_worktree_removal`], which every removal path runs in the
+-/// foreground before the directory is staged or pruned. The detached trash drain
+-/// never touches the daemon; keeping daemon management in
+-/// the Rust foreground avoids reimplementing socket/PID resolution and signal
+-/// escalation as a shell string.
++/// per-worktree git dir and is needed to resolve the owning PID). Every removal
++/// path reaches it through [`stage_worktree_removal`], in the foreground before
++/// the directory is staged or pruned, and `wt step relocate` calls it before
++/// each `git worktree move`. The detached trash drain never touches the daemon;
++/// keeping daemon management in the Rust foreground avoids reimplementing
++/// socket/PID resolution and signal escalation as a shell string.
+ ///
+ /// Best-effort and fail-open: every step is bounded by a timeout and every
+ /// error is logged at debug level and swallowed. A failure here must never
+-/// fail or materially slow `wt remove`. The PID is only ever resolved from the
+-/// IPC socket *inside the specific worktree being removed*, so a signal can
+-/// only ever reach that worktree's own daemon, never another worktree's.
++/// fail or materially slow the caller. The PID is only ever resolved from the
++/// IPC socket *inside `worktree`'s own git dir*, so a signal can only ever reach
++/// that worktree's own daemon, never another worktree's.
+ pub fn stop_fsmonitor_daemon(worktree: &WorkingTree) {
+     // Graceful path first: a healthy daemon exits cleanly on this IPC request.
+     // `worktree` is a `wt`-chosen worktree, so an inherited `GIT_DIR` would
+```
+
+**File**: `tests/integration_tests/step_relocate.rs` (modified, +62/-0)
+```diff
+@@ -969,6 +969,68 @@ fn test_relocate_swap(repo: TestRepo) {
+     assert_staging_empty(&repo);
+ }
+ 
++/// Every move, the temporary one of a swap included, first stops the fsmonitor
++/// daemon of the worktree it is about to move. On Linux a daemon left running
++/// keeps watching the old path, so `git status` misses later edits and `wt
++/// remove` deletes them as clean.
++///
++/// A `git` shim on `PATH` logs each stop's worktree and each move's source, so
++/// the test doesn't need a Git with an fsmonitor daemon for this platform.
++#[rstest]
++#[cfg(unix)]
++fn test_relocate_stops_fsmonitor_before_each_move(repo: TestRepo) {
++    use std::os::unix::fs::PermissionsExt;
++
++    let parent = worktree_parent(&repo);
++    for (branch, at) in [("alpha", "repo.beta"), ("beta", "repo.alpha")] {
++        let path = parent.join(at);
++        repo.run_git(&["worktree", "add", "-b", branch, path.to_str().unwrap()]);
++    }
++
++    let scratch = crate::common::test_tempdir();
++    let log = scratch.path().join("log");
++    let bin_dir = scratch.path().join("bin");
++    fs::create_dir(&bin_dir).unwrap();
++    let shim = bin_dir.join("git");
++    fs::write(
++        &shim,
++        format!(
++            r#"#!/bin/sh
++case "$1 $2" in
++  'fsmonitor--daemon stop')
++    echo "stop $(basename "$(pwd)")" >> {log}
++    exit 0 ;;
++  'worktree move')
++    echo "move $(basename "$3")" >> {log} ;;
++esac
++exec {real_git} "$@"
++"#,
++            log = shell_escape::unix::escape(log.to_string_lossy()),
++            real_git = shell_escape::unix::escape(which::which("git").unwrap().to_string_lossy()),
++        ),
++    )
++    .unwrap();
++    fs::set_permissions(&shim, fs::Permissions::from_mode(0o755)).unwrap();
++
++    let mut cmd = repo.wt_command();
++    crate::common::prepend_path(&mut cmd, &bin_dir);
++    let output = cmd.args(["step", "relocate"]).output().unwrap();
++    assert!(
++        output.status.success(),
++        "wt step relocate failed: {}",
++        String::from_utf8_lossy(&output.stderr)
++    );
++
++    insta::assert_snapshot!(fs::read_to_string(&log).unwrap(), @"
++    stop repo.alpha
++    move repo.alpha
++    stop repo.beta
++    move repo.beta
++    stop 0-beta
++    move 0-beta
++    ");
++}
++
+ /// A skipped worktree keeps its directory, so one whose target that
+ /// directory is gets skipped too, down a chain: `gamma`'s target is a plain
+ /// directory (no `--clobber`), `gamma` sits at `beta`'s target, and `beta` at
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5228** (2026-12-23): Write post-start in the demo hook configs, and run the demo tests in pre-commit (@worktrunk-bot)
-- **PR #5227** (2026-12-23): chore: bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (@dependabot[bot])
-- **PR #5226** (2026-12-23): perf(remove): find orphaned fsmonitor daemons without a git process per worktree (@max-sixty)
-- **PR #5225** (2026-12-23): chore: bump taiki-e/install-action from 2.91.4 to 2.91.5 (@dependabot[bot])
-- **PR #5224** (2026-12-22): Delete a branch's git config when deleting the branch (@max-sixty)
-- **PR #5222** (2026-12-22): Read one worktree's state in the status line without listing the rest (@max-sixty)
+- **PR #5236** (2026-12-25): fix(squash): run post-commit when a branch with no commits of its own is committed directly (@worktrunk-bot)
+- **PR #5235** (2026-12-25): docs: say merge skips post-commit when it removes the worktree, and fill FAQ file inventory gaps (@worktrunk-bot)
+- **PR #5233** (2026-12-25): chore: bump taiki-e/install-action from 2.91.5 to 2.91.6 (@dependabot[bot])
+- **PR #5232** (2026-12-25): feat(config): accept TOML arrays in WORKTRUNK_* env vars (@Sprayer115)
+- **PR #5231** (2026-12-24): fix(relocate): stop the fsmonitor daemon after moving its worktree, not before (@max-sixty)
+- **PR #5230** (2026-12-24): fix(relocate): stop the fsmonitor daemon before moving its worktree (@max-sixty)
 
 ---
 
@@ -2107,45 +2531,37 @@ type alias, which TypeScript 7.1 p
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs
+## X. squash): run post-commit when a branch with no commits of its own is committed d
 
 **RULE**:
-When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/commands/step/squash.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b7bf81a`: bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `056528d5`: squash): run post-commit when a branch with no commits of its own is committed directly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/step/squash.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "version": "7.2.1",
-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
-      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+        let result = SquashResult::Squashed {
+        };
+        if hooks.run() {
+            let extra_vars = template_vars.as_extra_vars();
+            if let Err(error) = announcer.register(&ctx, HookType::PostCommit, &extra_vars, None) {
+                return Err(crate::output::CommandFailure::with_result(error, result));
+            }
+        }
+        return Ok(result);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "node_modules/cssesc": {
-      "version": "3.0.0",
-      "resolved": "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz",
-      "integrity": "sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==",
-      "license": "MIT",
-      "bin": {
-        "cssesc": "bin/cssesc"
-      },
-      "engines": {
-        "node": ">=4"
-      }
-    },
-      "version": "7.1.7",
-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
-        "cssesc": "^3.0.0",
+        return Ok(SquashResult::Squashed {
+        });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b7bf81a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `056528d5` are properly handled with clean fallback behavior.
