@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T07:14:17.522Z",
-  "total_cycles_completed": 20452,
-  "total_learnings_persisted": 20452,
-  "total_rules_promoted": 17173,
+  "last_updated": "2026-12-25T07:30:53.604Z",
+  "total_cycles_completed": 20453,
+  "total_learnings_persisted": 20453,
+  "total_rules_promoted": 17174,
   "history": [
-    {
-      "timestamp": "2026-12-24T14:14:21.116Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T14:14:21.195Z",
       "repository": "arangodb/arangodb",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-25T07:14:17.522Z",
       "repository": "CaviraOSS/LongMemory",
       "learningId": "learn-github-caviraoss-longmemory",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T07:30:53.604Z",
+      "repository": "TableProApp/TablePro",
+      "learningId": "learn-github-tableproapp-tablepro",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

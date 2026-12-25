@@ -4,24 +4,24 @@
 {
   "source_repository": "TableProApp/TablePro",
   "source_url": "https://github.com/TableProApp/TablePro",
-  "source_version": "eab9885b",
+  "source_version": "7fe45f34",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-14T18:03:26.056Z",
+  "timestamp": "2026-12-25T07:30:53.992Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tableproapp-tablepro",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `eab9885b`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-14T18:03:26.056Z`  
+> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `7fe45f34`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-25T07:30:53.992Z`  
 > **Learning ID**: `learn-github-tableproapp-tablepro`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from TableProApp/TablePro:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:03:23.457Z  
+> **Harvest Timestamp**: 2026-12-25T07:30:51.566Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `TableProApp/TablePro`
-- **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
+- **Description**: Free, open-source native database client for macOS, Windows, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6637 stars
+- **Stars / Engagement**: 6679 stars
 
 ---
 
@@ -560,7 +560,7 @@ let package = Package(
         ),
         .target(
             name: "TableProGoogleCloud",
-            dependencies: ["TableProSQLQuoting"],
+            dependencies: ["TableProHTTP", "TableProSQLQuoting", "TableProWireIO"],
             path: "Sources/TableProGoogleCloud"
         ),
         .target(
@@ -568,8 +568,7 @@ let package = Package(
             dependencies: ["TableProGoogleCloud", "TableProSQLQuoting"],
             path: "Sources/TableProSpannerCore"
         ),
-        .target(
-            name: "TablePr
+        .
 ```
 
 ### Core Architecture Module: `apple/Packages/TableProCore/Sources/CSQLite/include/sqlite3.h`
@@ -1037,6 +1036,7 @@ struct sqlite3_api_routines {
 #include "sqlite3.h"
 
 int tablepro_sqlite3_set_extension_loading(sqlite3 *db, int enabled, int *isEnabled);
+int tablepro_sqlite3_set_defensive(sqlite3 *db, int enabled, int *isEnabled);
 
 #endif
 
@@ -1048,6 +1048,10 @@ int tablepro_sqlite3_set_extension_loading(sqlite3 *db, int enabled, int *isEnab
 
 int tablepro_sqlite3_set_extension_loading(sqlite3 *db, int enabled, int *isEnabled) {
     return sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION, enabled ? 1 : 0, isEnabled);
+}
+
+int tablepro_sqlite3_set_defensive(sqlite3 *db, int enabled, int *isEnabled) {
+    return sqlite3_db_config(db, SQLITE_DBCONFIG_DEFENSIVE, enabled, isEnabled);
 }
 
 ```
@@ -1810,11 +1814,11 @@ public enum MongoVocabulary {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5004** (2026-12-13): **Oracle 11.2.0.1 always fails with ORA-01017 (11.2.0.4 and other clients work)**
-  *Symptoms*: ### What happened?  Connecting to an Oracle 11g 11.2.0.1.0 server always fails with ORA-01017: invalid username/password; logon denied — on Test Connection and on connect.  The credentials are correct. Same host / port / service / password:  | Client | Result | |---|---| | Navicat Premium 16 | connects | | python-oracledb 26.2 thick (OCI 23.1) | connects → 11.2.0.1.0 | | python-oracledb thin | DPY-3010 (expected, 12.1+ baseline) | | TablePro | ORA-01017 |  Account: <account>, ACCOUNT_STATUS=OPEN, PASSWORD_VERSIONS="10G 11G".  On the wire (local TCP proxy, plaintext TNS, no network encryption) TablePro sends the complete 11g O5LOGON exchange: server AUTH_SESSKEY 48B + AUTH_VFR_DATA 10B, client AUTH_SESSKEY 48B + AUTH_PASSWORD 32B, SESSION_CLIENT_DRIVER_NAME="oracle-nio thn : 1.0.0". Same field set and sizes as the working OCI client. The server parses the whole request (it replies with SESSKEY/VFR_DATA and a final 22-byte packet), then rejects AUTH_PASSWORD.  So the 11g path is implemented; the verifier response is what 11.2.0.1 refuses.  Version matrix: 11.2.0.4 logs in fine (#4629) · 11.2.0.1 always ORA-01017.  Suggestion: if 11.2.0.1 is meant to be supported, revisit the AUTH_PASSWORD derivation for the pre-11.2.0.2 O5LOGON variant. If it is out of scope, fail explicitly ("Oracle 11.2.0.1 is not supported") instead of ORA-01017, which sends users hunting for a password that is correct.  Docs: README says 12.1+, plugin UI says "11.1 and later". They should agree.  ### Steps 
+- **Issue #5503** (2026-12-24): **iOS: a second table opened after a relaunch loads forever**
+  *Symptoms*: On iPhone, a table opened after the app restored a connection can load forever. The spinner flickers and the app keeps one core busy.  **Steps** (sample database, iOS 27.1 simulator, main at a4413a2ed)  1. Open the sample database, then quit the app and launch it again. It comes back to the table list. 2. Open a table, for example Invoice. It loads. 3. Go back and open another one, for example Album.  Album shows the spinner and never its rows, at 85 to 100% CPU. It keeps going until you go back. Cards and Grid both do it. The steps failed in every run of the repro.  **What the debugger shows**  - `DataBrowserView` appears, starts `viewModel.load(isInitial: true)`, disappears (`onDisappear` runs `viewModel.cancel()`), and appears again, about as fast as it can. - Each round publishes and withdraws the Data menu through `SceneMenuState.table`. `SceneRootView.body` reads it, so `ConnectionListView` and its `NavigationSplitView` rebuild twice a round. - That is not the cause. The loop goes on with those reads moved out of `SceneRootView.body`, and also with `publishTable` skipped in the debugger. - `ScenePresenter.compactColumn` and `columnVisibility` setters and `showDetail()` were not hit during the loop.  The cause is not known. What takes the pushed detail off screen is the next thing to find.  It was seen on one simulator, an iPhone with two displays. No other device was tried.  Found while working on #5430, which does not cause it: main without that change does the same. 
 
-- **Issue #4933** (2026-12-09): **Pg Up and Pg Down don't work on the resultset table**
-  *Symptoms*: ### What happened?  Pressing Page Up or Page Down while focused on the table does nothing.  ### Steps to reproduce  Run a query Move to the result table Press page down  ### Expected behavior  _No response_  ### Database type  _No response_  ### Database server version  _No response_  ### TablePro version  every version  ### Platform  macOS  ### OS version & hardware  _No response_  ### Installed from (Linux)  _No response_  ### Debugging information (Linux)  ```text  ```  ### Screenshots / Logs  _No response_
+- **Issue #5452** (2026-12-23): **Windows: text built in code follows the app's theme**
+  *Symptoms*: From the December 2026 UI review. Each line says what the app does today and what should change. Confirm a line in the current code before fixing it.  - [ ] **Dialogs and panes built in code** (WN2). With Settings > Theme set to Dark on a light Windows, or the reverse, secondary text is drawn in the other theme's colour and nearly disappears. **Change:** Use the existing text styles (`SecondaryCaptionTextBlockStyle` and its siblings), as the import dialog does. Add a check that fails on a brush read this way.  Nothing here removes a capability. A change people will notice needs a changelog fragment and a paired docs pull request. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1831,757 +1835,923 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45878cbe` (2026-12-14)
-**Commit Message**: test(linux): fix the terminal's two app tests that failed in CI (#5015)
+### Incident Patch 1: `aa884cfd` (2026-12-24)
+**Commit Message**: fix(macos): changing tabs keeps the sort, and the inspector has no white band (#5554)
 
-**File**: `linux/crates/app/src/services/terminal/launch.rs` (modified, +4/-2)
+**File**: `.claude/rules/design.md` (modified, +1/-1)
 ```diff
-@@ -527,11 +527,13 @@ mod tests {
+@@ -23,7 +23,7 @@ Use the control AppKit or SwiftUI already has, the way Apple documents it, in th
  
-     #[test]
-     fn the_roots_folder_goes_when_its_holder_does() {
--        let root = tempfile::tempdir().expect("a folder");
-+        // A folder the root makes itself, as the app's is, since a temporary folder's mode follows the umask.
-+        let parent = tempfile::tempdir().expect("a folder");
-+        let root = parent.path().join("terminal");
-         let mut tls = TlsConfig::disabled();
-         tls.mode = TlsMode::VerifyFull;
- 
--        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, root.path()).expect("the roots");
-+        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, &root).expect("the roots");
- 
-         let Some(roots) = roots else {
-             // A machine with no system store gives no bundle, and plan_cli refuses the mode then.
+ - **Glass belongs to controls and navigation**: toolbars, sidebars, inspectors, floating bars. Content such as the grid, the editor, lists and forms sits on the window's background. Don't put glass on content or on other glass.
+ - **Take glass from the system** (`.buttonStyle(.glass)`, `glassEffect` in a `GlassEffectContainer`, `NSGlassEffectView`). Don't imitate it with a blur.
+-- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there.
++- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there. In an inspector, pass `blendsIntoItem`, or the bar is a white band across its material.
+ - **A window or sheet takes its content's size**: `sizingOptions = .preferredContentSize`, or `.presentationSizing(.fitted)` for a SwiftUI sheet. A sheet that loads content after it opens needs a minimum height that fits it.
+ - **A hosting controller inside a split item, a cell or a sized container sets `sizingOptions = []`.** Otherwise its content's minimum width locks the window's dividers.
+ - **A split item's `holdingPriority` stays below 490**, or its divider can't be dragged. Use `.splitPaneHolding`.
 ```
 
-**File**: `linux/crates/app/src/ui/workspace/tests/terminal.rs` (modified, +4/-2)
+**File**: `apple/AGENTS.md` (modified, +1/-0)
 ```diff
-@@ -16,8 +16,10 @@ fn a_new_terminal_tab_takes_the_keyboard_from_the_sidebar_search() {
-         .set_terminal_enabled(true)
-         .expect("the terminal on");
-     let workspace = test.workspace();
--    let search = shell_of(&workspace).imp().table_search.get();
--    wait_until(WAIT, || search.is_mapped()).expect("the sidebar on screen");
-+    let shell = shell_of(&workspace);
-+    shell.imp().table_search_bar.set_search_mode(true);
-+    let search = shell.imp().table_search.get();
-+    wait_until(WAIT, || search.is_mapped()).expect("the sidebar's search on screen");
-     search.grab_focus();
-     let focused = || test.window.root().and_then(|root| root.focus());
-     assert!(focused().is_some_and(|focus| focus.is_ancestor(&search) || focus == *search.upcast_ref::<gtk4::Widget>()));
+@@ -52,6 +52,7 @@ Don't pass `SWIFT_VERSION=`, or turn on parallel testing or retries. Don't run `
+ - **Nothing in the Mac app may depend on the `TableProPluginKit` package**: `.claude/rules/plugin-system.md`.
+ - **A `switch` over `DatabaseType` keeps a `default`.** Plugins add their own types.
+ - **Don't write `ForEach($items)` over an `@Observable` list that can shrink.** It crashes. Use `ForEach(items)` with a binding you make yourself.
++- **Use `onValueChange(of:)` when the action reads a value the view was given.** The one-parameter `onChange(of:)`, all macOS 13 has, still sees the value from before the change.
+ - **Log with `Logger(subsystem: "com.TablePro", category: ...)`**, not `print()`.
+ 
+ ## Every change
+```
+
+**File**: `apple/TablePro/Core/Plugins/PluginManager+Registration.swift` (modified, +25/-4)
+```diff
+@@ -401,15 +401,32 @@ extension PluginManager {
+     }
+ 
+     func tableEntityName(for databaseType: DatabaseType) -> String {
+-        PluginMetadataRegistry.shared.snapshot(for: databaseType)?
+-            .schema.tableEntityName ?? "Tables"
++        Self.localizedEntityName(PluginMetadataRegistry.shared.snapshot(for: databaseType)?
++            .schema.tableEntityName ?? "Tables")
+     }
+ 
+     func containerEntityName(for databaseType: DatabaseType) -> String {
++        Self.localizedEntityName(declaredContainerEntityName(for: databaseType))
++    }
++
++    func declaredContainerEntityName(for databaseType: DatabaseType) -> String {
+         PluginMetadataRegistry.shared.snapshot(for: databaseType)?
+             .schema.containerEntityName ?? "Database"
+     }
+ 
++    // A plugin declares its names in English. The everyday words follow the app's language; an engine's own term,
++    // such as Keyspace, stays as its documentation writes it.
++    static func localizedEntityName(_ declared: String) -> String {
++        switch declared {
++        case "Tables":    return String(localized: "Tables")
++        case "Database":  return String(localized: "Database")
++        case "Databases": return String(localized: "Databases")
++        case "Schema":    return String(localized: "Schema")
++        case "Schemas":   return String(localized: "Schemas")
++        default:          return declared
++        }
++    }
++
+     func defaultUnixSocketPath(for databaseType: DatabaseType) -> String? {
+         PluginMetadataRegistry.shared.snapshot(for: databaseType)?
+             .connection.defaultUnixSocketPath
+@@ -421,16 +438,20 @@ extension PluginManager {
+     }
+ 
+     func containerEntityNamePlural(for databaseType: DatabaseType) -> String {
+-        containerEntityName(for: databaseType) + "s"
++        Self.localizedEntityName(declaredContainerEntityName(for: databaseType) + "s")
+     }
+ 
+     func schemaEntityName(for databaseType: DatabaseType) -> String {
++        Self.localizedEntityName(declaredSchemaEntityName(for: databaseType))
++    }
++
++    private func declaredSchemaEntityName(for databaseType: DatabaseType) -> String {
+         PluginMetadataRegistry.shared.snapshot(for: databaseType)?
+             .schema.schemaEntityName ?? "Schema"
+     }
+ 
+     func schemaEntityNamePlural(for databaseType: DatabaseType) -> String {
+-        schemaEntityName(for: databaseType) + "s"
++        Self.localizedEntityName(declaredSchemaEntityName(for: databaseType) + "s")
+     }
+ 
+     func supportsCascadeDrop(for databaseType: DatabaseType) -> Bool {
+```
+
+**File**: `apple/TablePro/Core/Windows/Shell/MainSplitViewController.swift` (modified, +1/-1)
+```diff
+@@ -295,7 +295,7 @@ internal final class MainSplitViewController: NSSplitViewController {
+ 
+         inspectorPaneHost = WorkspacePaneHost()
+         inspectorPaneHost.installBackdrop(SplitItemBackdrop.makeView())
+-        inspectorSplitItem = SplitItemTopBar(content: inspectorPaneHost, bar: trailingPaneBar) {
++        inspectorSplitItem = SplitItemTopBar(content: inspectorPaneHost, bar: trailingPaneBar, blendsIntoItem: true) {
+             NSSplitViewItem(inspectorWithViewController: $0)
+         }.item
+         inspectorSplitItem.canCollapse = true
+```
+
+**File**: `apple/TablePro/Extensions/View+OnValueChange.swift` (modified, +13/-2)
+```diff
+@@ -8,6 +8,9 @@ import SwiftUI
+ internal extension View {
+     /// The two-value `onChange(of:_:)` is macOS 14. This keeps the previous value in local
+     /// state so the single-value form can still report what it was.
++    ///
++    /// Use it too when the action reads a value the view was given: the single-value form runs the
++    /// closure from before the change.
+     func onValueChange<Value: Equatable>(
+         of value: Value,
+         _ action: @escaping (Value, Value) -> Void
+@@ -47,17 +50,25 @@ private struct PairedValueChangeModifier<Value: Equatable>: ViewModifier {
+     /// Seeded on the first appearance only. A pane re-attached after a workspace switch runs
+     /// `onAppear` before the change it missed while detached, so a reseed would swallow that change.
+     @State private var previous: Value?
++    @State private var latest = LatestAction<Value>()
+ 
+     func body(content: Content) -> some View {
+-        content
++        latest.run = action
++        return content
+             .onAppear {
+                 if previous == nil { previous = value }
+             }
+             .onChange(of: value) { current in
+                 let old = previous ?? current
+                 previous = current
+                 guard old != current else { return }
+-                action(old, current)
++                latest.run(old, current)
+             }
+     }
+ }
++
++/// The one-parameter `onChange` runs the closure from before the change, so an action reading a value its view was given
++/// sees the old one. The change is delivered after the body has run again, by when this holds the new closure.
++private final class LatestAction<Value> {
++    var run: (Value, Value) -> Void = { _, _ in }
++}
+```
+
+**File**: `apple/TablePro/Views/AIChat/AIChatPanelView.swift` (modified, +1/-1)
+```diff
+@@ -63,7 +63,7 @@ struct AIChatPanelView: View {
+             viewModel.connection = connection
+             viewModel.trackTableMentions()
+         }
+-        .onChange(of: connection.id) { _ in
++        .onValueChange(of: connection.id) { _, _ in
+             viewModel.connection = connection
+         }
+         .task(id: ModelListTrigger(
+```
+
+**File**: `apple/TablePro/Views/Compare/CompareTableScopeEditor.swift` (modified, +3/-3)
+```diff
+@@ -92,13 +92,13 @@ internal struct CompareTableScopeEditor: View {
+         .padding(.vertical, 8)
+         .disabled(!session.canChangeSetup)
+         .onAppear(perform: prepare)
+-        .onChange(of: plan.id) { _ in
++        .onValueChange(of: plan.id) { _, _ in
+             commitSourceFilter()
+             commitTargetFilter()
+             prepare()
+         }
+-        .onChange(of: plan.scope.sourceFilter) { _ in syncDraftsFromScope() }
+-        .onChange(of: plan.scope.targetFilter) { _ in syncDraftsFromScope() }
++        .onValueChange(of: plan.scope.sourceFilter) { _, _ in syncDraftsFromScope() }
++        .onValueChange(of: plan.scope.targetFilter) { _, _ in syncDraftsFromScope() }
+         .onValueChange(of: focusedField) { previous, current in
+             if previous == sourceFieldIdentity, current != sourceFieldIdentity {
+                 commitSourceFilter()
+```
+
+**File**: `apple/TablePro/Views/Components/DesignSystem/ChoiceTiles.swift` (modified, +3/-1)
+```diff
+@@ -77,7 +77,9 @@ struct ChoiceTileButton: View {
+                 Image(systemName: symbol)
+                     .frame(width: 20)
+             }
+-            .frame(maxWidth: .infinity, alignment: .leading)
++            // The system button trims its side margins once its label would rather be wider than it is, so a tile with a
++            // wrapped detail started 7 pt before its neighbors. A small ideal width keeps the margins equal.
++            .frame(minWidth: 0, idealWidth: 200, maxWidth: .infinity, alignment: .leading)
+         }
+         .toggleStyle(.button)
+         .buttonBorderShape(.roundedRectangle)
 ```
 
 ---
 
-### Incident Patch 2: `6256ceb6` (2026-12-14)
-**Commit Message**: fix(linux): close the terminal follow-ups' review findings (#5020)
+### Incident Patch 2: `4a2a9897` (2026-12-24)
+**Commit Message**: fix(macos): the footer leaves unsaved rows out of its range, and Generate Rows shows its whole preview (#5569)
 
-**File**: `apple/changelog.d/5020.added.md` (added, +1/-0)
+**File**: `apple/TablePro/Core/Coordinators/FindCoordinator.swift` (modified, +1/-1)
 ```diff
-@@ -0,0 +1 @@
-+Shortcut presets now set the New Terminal Tab key when the app they come from has one.
-```
-
-**File**: `linux/changelog.d/5020.added.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+Shortcut presets now set the New Terminal Tab key when the app they come from has one.
-```
-
-**File**: `linux/crates/app/src/ui/terminal/tests.rs` (modified, +2/-1)
-```diff
-@@ -268,7 +268,8 @@ fn every_accessible_text_method_answers_through_gtk() {
-         &shown.tab,
-         sh("printf 'echo hello_world\\n\\346\\227\\245 b\\n'; sleep 30"),
-     );
--    wait_until(WAIT, || screen_text(&shown.tab).contains("hello_world")).expect("the output");
-+    // Each line can arrive in a read of its own, and the test reads both.
-+    wait_until(WAIT, || screen_text(&shown.tab).contains("\u{65e5} b")).expect("the output");
-     let view = shown.tab.view();
-     let session = view.session().expect("a session");
-     assert_eq!(session.select_all(), Ok(true));
-```
-
-**File**: `linux/crates/app/src/ui/terminal/view/bidi.rs` (modified, +38/-3)
-```diff
-@@ -38,11 +38,29 @@ pub(crate) fn logical(order: Option<&VisualOrder>, visual: u16) -> u16 {
-     order.map_or(visual, |order| order.logical_of(visual))
- }
- 
--// The text that can open a right-to-left run: strong right-to-left letters and marks, and the explicit right-to-left
--// embedding, override and isolates.
-+// The text that can open a right-to-left run: strong right-to-left letters and marks, Arabic numbers, which read
-+// right to left in groups even with no letter beside them, and the explicit right-to-left embedding, override and
-+// isolates.
- fn starts_rtl(character: char) -> bool {
-     pango::unichar_direction(character) == pango::Direction::Rtl
-         || matches!(character, '\u{202b}' | '\u{202e}' | '\u{2067}' | '\u{2068}')
-+        || arabic_number(character)
-+}
-+
-+// Unicode's bidirectional class AN.
-+fn arabic_number(character: char) -> bool {
-+    matches!(
-+        u32::from(character),
-+        0x0600..=0x0605
-+            | 0x0660..=0x0669
-+            | 0x066B..=0x066C
-+            | 0x06DD
-+            | 0x0890..=0x0891
-+            | 0x08E2
-+            | 0x10D30..=0x10D39
-+            | 0x10D40..=0x10D49
-+            | 0x10E60..=0x10E7E
-+    )
- }
- 
- // A cell's run in the text handed to Pango: its first byte, its logical column and the columns it covers.
-@@ -195,7 +213,7 @@ mod tests {
-             terminal.write(b"\x1b[?1049h");
-         }
-         terminal.write(bytes);
--        let mut view = RenderView::new(&mut terminal).expect("a render view");
-+        let mut view = RenderView::new(&terminal).expect("a render view");
-         let frame = view.fetch(&mut terminal).expect("a frame");
-         let context = gtk4::prelude::WidgetExt::pango_context(&gtk4::Label::new(None));
-         visual_order(&context, frame, 0)
-@@ -233,6 +251,23 @@ mod tests {
-         }
+@@ -49,7 +49,7 @@ final class FindCoordinator {
+               tab.filterState.filters.isEmpty else { return false }
+         let rows = parent.tabSessionRegistry.tableRows(for: tabID)
+         // The server searches a cut value whole, where the page holds only its first characters.
+-        let pageIsPartial = tab.pagination.hasUnloadedRows(loadedRowCount: rows.rows.count) || rows.hasUnloadedValues
++        let pageIsPartial = tab.pagination.hasUnloadedRows(loadedRowCount: rows.fetchedRowCount) || rows.hasUnloadedValues
+         return pageIsPartial && !serverSearchableColumns(in: rows).isEmpty
      }
  
-+    #[gtk4::test]
-+    fn two_arabic_numbers_swap_and_keep_their_digits_in_order() {
-+        let order = order_of("\u{661}\u{662} \u{663}\u{664}".as_bytes(), false).expect("a reordered row");
-+
-+        assert_eq!(drawn(&order), [3, 4, 2, 0, 1, 5, 6, 7, 8, 9, 10, 11]);
-+    }
-+
-+    #[test]
-+    fn arabic_numbers_are_the_unicode_an_class() {
-+        for character in ['\u{660}', '\u{669}', '\u{6dd}', '\u{10d40}', '\u{10d49}', '\u{10e60}'] {
-+            assert!(arabic_number(character), "{character:?}");
-+        }
-+        for character in ['0', '\u{6f0}', 'a', '\u{5d0}'] {
-+            assert!(!arabic_number(character), "{character:?}");
-+        }
-+    }
-+
-     #[gtk4::test]
-     fn the_alternate_screen_stays_logical() {
-         assert_eq!(order_of("\u{5d0}\u{5d1}\u{5d2}".as_bytes(), true), None);
 ```
 
-**File**: `linux/crates/app/src/ui/terminal/view/box_table.rs` (modified, +134/-132)
+**File**: `apple/TablePro/Core/Coordinators/PaginationCoordinator.swift` (modified, +1/-1)
 ```diff
-@@ -3,137 +3,139 @@
+@@ -24,7 +24,7 @@ final class PaginationCoordinator: ObservableObject {
  
- use super::builtin::{BoxGlyph, Corner, Diagonal, dash, lines};
- 
-+// U+2500 to U+257F, in order.
-+const BOX_GLYPHS: [BoxGlyph; 128] = [
-+    lines(0, 1, 0, 1),                     // U+2500
-+    lines(0, 2, 0, 2),                     // U+2501
-+    lines(1, 0, 1, 0),                     // U+2502
-+    lines(2, 0, 2, 0),                     // U+2503
-+    dash(false, 3, 1),                     // U+2504
-+    dash(false, 3, 2),                     // U+2505
-+    dash(true, 3, 1),                      // U+2506
-+    dash(true, 3, 2),                      // U+2507
-+    dash(false, 4, 1),                     // U+2508
-+    dash(false, 4, 2),                     // U+2509
-+    dash(true, 4, 1),                      // U+250A
-+    dash(true, 4, 2),                      // U+250B
-+    lines(0, 1, 1, 0),                     // U+250C
-+    lines(0, 2, 1, 0),                     // U+250D
-+    lines(0, 1, 2, 0),                     // U+250E
-+    lines(0, 2, 2, 0),                     // U+250F
-+    lines(0, 0, 1, 1),                     // U+2510
-+    lines(0, 0, 1, 2),                     // U+2511
-+    lines(0, 0, 2, 1),                     // U+2512
-+    lines(0, 0, 2, 2),                     // U+2513
-+    lines(1, 1, 0, 0),                     // U+2514
-+    lines(1, 2, 0, 0),                     // U+2515
-+    lines(2, 1, 0, 0),                     // U+2516
-+    lines(2, 2, 0, 0),                     // U+2517
-+    lines(1, 0, 0, 1),                     // U+2518
-+    lines(1, 0, 0, 2),                     // U+2519
-+    lines(2, 0, 0, 1),                     // U+251A
-+    lines(2, 0, 0, 2),                     // U+251B
-+    lines(1, 1, 1, 0),                     // U+251C
-+    lines(1, 2, 1, 0),                     // U+251D
-+    lines(2, 1, 1, 0),                     // U+251E
-+    lines(1, 1, 2, 0),                     // U+251F
-+    lines(2, 1, 2, 0),                     // U+2520
-+    lines(2, 2, 1, 0),                     // U+2521
-+    lines(1, 2, 2, 0),                     // U+2522
-+    lines(2, 2, 2, 0),                     // U+2523
-+    lines(1, 0, 1, 1),                     // U+2524
-+    lines(1, 0, 1, 2),                     // U+2525
-+    lines(2, 0, 1, 1),                     // U+2526
-+    lines(1, 0, 2, 1),                     // U+2527
-+    lines(2, 0, 2, 1),                     // U+2528
-+    lines(2, 0, 1, 2),                     // U+2529
-+    lines(1, 0, 2, 2),                     // U+252A
-+    lines(2, 0, 2, 2),                     // U+252B
-+    lines(0, 1, 1, 1),                     // U+252C
-+    lines(0, 1, 1, 2),                     // U+252D
-+    lines(0, 2, 1, 1),                     // U+252E
-+    lines(0, 2, 1, 2),                     // U+252F
-+    lines(0, 1, 2, 1),                     // U+2530
-+    lines(0, 1, 2, 2),                     // U+2531
-+    lines(0, 2, 2, 1),                     // U+2532
-+    lines(0, 2, 2, 2),                     // U+2533
-+    lines(1, 1, 0, 1),                     // U+2534
-+    lines(1, 1, 0, 2),                     // U+2535
-+    lines(1, 2, 0, 1),                     // U+2536
-+    lines(1, 2, 0, 2),                     // U+2537
-+    lines(2, 1, 0, 1),                     // U+2538
-+    lines(2, 1, 0, 2),                     // U+2539
-+    lines(2, 2, 0, 1),                     // U+253A
-+    lines(2, 2, 0, 2),                     // U+253B
-+    lines(1, 1, 1, 1),                     // U+253C
-+    lines(1, 1, 1, 2),                     // U+253D
-+    lines(1, 2, 1, 1),                     // U+253E
-+    lines(1, 2, 1, 2),                     // U+253F
-+    lines(2, 1, 1, 1),                     // U+2540
-+    lines(1, 1, 2, 1),                     // U+2541
-+    lines(2, 1, 2, 1),                     // U+2542
-+    lines(2, 1, 1, 2),                     // U+2543
-+    lines(2, 2, 1, 1),                     // U+2544
-+    lines(1, 1, 2, 2),                     // U+2545
-+    lines(1, 2, 2, 1),                     // U+2546
-+    lines(2, 2, 1, 2),                     // U+2547
-+    lines(1, 2, 2, 2),                     // U+2548
-+    lines(2, 1, 2, 2),                     // U+2549
-+    lines(2, 2, 2, 1),                     // U+254A
-+    lines(2, 2, 2, 2),                     // U+254B
-+    dash(false, 2, 1),                     // U+254C
-+    dash(false, 2, 2),                     // U+254D
-+    dash(true, 2, 1),                      // U+254E
-+    dash(true, 2, 2),                      // U+254F
-+    lines(0, 3, 0, 3),                     // U+2550
-+    lines(3, 0, 3, 0),                     // U+2551
-+    lines(0, 3, 1, 0),                     // U+2552
-+    lines(0, 1, 3, 0),                     // U+2553
-+    lines(0, 3, 3, 0),                     // U+2554
-+    lines(0, 0, 1, 3),                     // U+2555
-+    lines(0, 0, 3, 1),                     // U+2556
-+    lines(0, 0, 3, 3),                     // U+2557
-+    lines(1, 3, 0, 0),                     // U+2558
-+    lines(3, 1, 0, 0),            
+     func goToNextPage() {
+         guard canSeek, let (tab, _) = parent.tabManager.selectedTabAndIndex, tab.tabType == .table else { return }
+-        let loadedRowCount = parent.tabSessionRegistry.tableRows(for: tab.id).rows.count
++        let loadedRowCount = parent.tabSessionRegistry.tableRows(for: tab.id).fetchedRowCount
+         guard tab.pagination.canGoToNextPage(loadedRowCount: loadedRowCount) else { return }
+         paginateAfterConfirmation(tabId: tab.id, move: .next) { $0.goToNextPage(loadedRowCount: loadedRowCount) }
+     }
 ```
 
-**File**: `linux/crates/app/src/ui/terminal/view/builtin.rs` (modified, +89/-21)
+**File**: `apple/TablePro/Models/Query/Result/ResultStatusModel.swift` (modified, +6/-5)
 ```diff
-@@ -64,24 +64,11 @@ struct Pen<'a> {
-     snapshot: &'a gtk::Snapshot,
-     color: gdk::RGBA,
-     scale: f64,
-+    // A stroke reaches half its width past its path, so it is clipped to its cell, which the next cell's text owns.
-+    cell: graphene::Rect,
- }
- 
- impl Pen<'_> {
--    // To whole device pixels, so two cells' shapes meet on the same pixel.
--    fn snap(&self, value: f64) -> f64 {
--        (value * self.scale).round() / self.scale
--    }
--
--    fn fill(&self, left: f64, top: f64, right: f64, bottom: f64) {
--        let (left, top, right, bottom) = (self.snap(left), self.snap(top), self.snap(right), self.snap(bottom));
--        if right > left && bottom > top {
--            self.snapshot.append_color(
--                &self.color,
--                &graphene::Rect::new(left as f32, top as f32, (right - left) as f32, (bottom - top) as f32),
--            );
--        }
--    }
--
-     // A rectangle already in device pixels.
-     fn fill_px(&self, left: f64, top: f64, right: f64, bottom: f64) {
-         if right > left && bottom > top {
-@@ -99,8 +86,10 @@ impl Pen<'_> {
+@@ -192,9 +192,9 @@ struct ResultStatusModel: Equatable {
+         }
+         guard snapshot.tabType == .table else { return false }
+         if pagination.hasExactRowCount, let total = pagination.totalRowCount {
+-            return total > snapshot.rowCount
++            return total > snapshot.fetchedRowCount
+         }
+-        return pagination.hasPreviousPage || pagination.canGoToNextPage(loadedRowCount: snapshot.rowCount)
++        return pagination.hasPreviousPage || pagination.canGoToNextPage(loadedRowCount: snapshot.fetchedRowCount)
      }
  
-     fn stroke(&self, path: &gsk::PathBuilder, width: f64) {
-+        self.snapshot.push_clip(&self.cell);
-         self.snapshot
-             .append_stroke(&path.to_path(), &gsk::Stroke::new(width as f32), &self.color);
-+        self.snapshot.pop();
-     }
- 
-     fn fill_path(&self, path: &gsk::PathBuilder) {
-@@ -114,6 +103,7 @@ pub(super) fn draw(snapshot: &gtk::Snapshot, scalar: u32, cell: Cell, color: gdk
-         snapshot,
-         color,
-         scale: metrics.scale,
-+        cell: graphene::Rect::new(cell.left as f32, 0.0, cell.width as f32, cell.height as f32),
-     };
-     match box_glyph(scalar) {
-         Some(glyph) => draw_box(&pen, glyph, cell, metrics),
-@@ -165,7 +155,11 @@ fn draw_box(pen: &Pen<'_>, glyph: BoxGlyph, cell: Cell, metrics: CellMetrics) {
+     private static func resolveReadout(snapshot: StatusBarSnapshot, selectedRowCount: Int) -> ResultStatusReadout {
+@@ -220,11 +220,12 @@ struct ResultStatusModel: Equatable {
+             return .partialLoad(displayed)
          }
-         BoxGlyph::Arc(corner) => {
-             let right_edge = cell.left + cell.width;
--            let radius = cell.width.min(cell.height) / 2.0;
-+            // The stroke's middle sits on a pixel, a little off the cell's, and the curve keeps inside the cell.
-+            let radius = (center_x - cell.left)
-+                .min(right_edge - center_x)
-+                .min(center_y)
-+                .min(cell.height - center_y);
-             let (from_y, to_x) = match corner {
-                 Corner::DownRight => (cell.height, right_edge),
-                 Corner::DownLeft => (cell.height, cell.left),
-@@ -325,9 +319,23 @@ fn quadrants(scalar: u32) -> [bool; 4] {
  
- fn draw_block(pen: &Pen<'_>, scalar: u32, cell: Cell, metrics: CellMetrics) {
-     let (left, width, height) = (cell.left, cell.width, cell.height);
--    // Fractions of the cell, left to right and top to bottom.
--    let fill =
--        |x0: f64, y0: f64, x1: f64, y1: f64| pen.fill(left + x0 * width, y0 * height, left + x1 * width, y1 * height);
-+    let px = |logical: f64| (logical * pen.scale).round();
-+    let (x0, cell_width, cell_height) = (px(left), px(width), px(height));
-+    // Fractions of the cell, left to right and top to bottom, in device pixels. A block too thin for one keeps a pixel
-+    // on the side of the cell it belongs to, so it never draws nothing.
-+    let fill = |from_x: f64, from_y: f64, to_x: f64, to_y: f64| {
-+        let keep = |from: f64, to: f64, length: f64| {
-+            let (start, end) = ((from * length).round(), (to * length).round());
-+            match (end > start, to >= 1.0) {
-+                (true, _) => (start, end),
-+                (false, true) => (end - 1.0, end),
-+                (false, false) => (start, start + 1.0),
-+            }
-+        };
-+        let (x_start, x_end) = keep(from_x, to_x, cell_width);
-+        let (y_start, y_end) = keep(from_y, to_y, cell_height);
-+        pen.fill_px(x0 + x_start, y_start, x0 + x_end, y_end);
-+    };
-     let eighths = |count: u32| f64::from(count) / 8.0;
-     match scalar {
-         0x2580 => fill(0.0, 0.0, 1.0, 0.5),
-@@ -341,8 +349,9 @@ fn draw_block(pen: &Pen<'_>, scalar: u32, cell: Cell, metrics: CellMetrics) {
-                 snapshot: pen.snapshot,
-                 color: shade,
-                 scale: pen.scale,
-+                cell: pen.cell,
-             };
--            shaded.fill(left, 0.0, left + width, height);
-+            shaded.fill_px(x0, 0.0, x0 + cell_width, cell_height);
-         }
-         0x2594 => fill(0.0, 0.0, 1.0, eighths(1)),
-         0x2595 => fill(1.0 - eighths(1), 0.0, 1.0, 1.0),
-@@ -376,7 +385,7 @@ fn draw_block(pen: &Pen<'_>, scalar: u32, cell: Cell, metrics: CellMetrics) {
-                 path.close();
-                 pen.fill_path(&path);
-             } else {
--                pen.stroke(&path, pen.snap(metrics.line).max(1.0 / pen.scale));
-+                pen.stroke(&path, px(metrics.line).max(1.0) / pen.scale);
+-        if snapshot.tabType == .table {
++        // With nothing fetched, only unsaved rows are on screen and there is no range to name.
++        if snapshot.tabType == .table, snapshot.fetchedRowCount > 0 {
+             if let total = pagination.totalRowCount, total > 0 {
+                 return .range(
+                     start: pagination.rangeStart,
+-                    end: pagination.rangeEnd(loadedRowCount: snapshot.rowCount),
++                    end: pagination.rangeEnd(loadedRowCount: snapshot.fetchedRowCount),
+                     total: total,
+                     isEstimate: pagination.isApproximateRowCount
+                 )
+@@ -233,7 +234,7 @@ struct ResultStatusModel: Equatable {
+             if snapshot.isPagedWithUnknownTotal || pagination.isCountPending {
+                 return .rangeOfUnknownTotal(
+                     start: pagination.rangeStart,
+-                    end: pagination.rangeEnd(loadedRowCount: snapshot.rowCount)
++                    end: pagination.rangeEnd(loadedRowCount: snapshot.fetchedRowCount)
+                 )
              }
          }
-         _ => {}
-@@ -509,6 +518,65 @@ mod tests {
-         );
-     }
- 
-+    #[gtk4::test]
-+    fn an_eighth_block_keeps_a
 ```
 
-**File**: `linux/crates/app/src/ui/terminal/view/imp.rs` (modified, +28/-25)
+**File**: `apple/TablePro/Models/Query/Result/StatusBarSnapshot.swift` (modified, +6/-0)
 ```diff
-@@ -711,28 +711,25 @@ impl TerminalView {
-         self.schedule_refresh();
-     }
- 
--    // Built from the grid itself, so the mouse encoder counts the view's columns and rows: the view's own size
--    // rounded to device pixels at a fractional scale can hold one cell fewer.
-     pub(super) fn surface(&self) -> SurfaceSize {
-+        let view = self.obj();
-         let scale = self.scale();
-         let (cell_width_px, cell_height_px) = self.metrics.get().device_px(scale);
--        let (cols, rows) = self.grid.get();
--        let padding = (PADDING * scale).round().max(0.0) as u32;
-+        let px = |logical: i32| (f64::from(logical) * scale).round().max(0.0) as u32;
-         SurfaceSize {
--            width_px: padding * 2 + cell_width_px.saturating_mul(u32::from(cols)),
--            height_px: padding * 2 + cell_height_px.saturating_mul(u32::from(rows)),
-+            width_px: px(view.width()),
-+            height_px: px(view.height()),
-             cell_width_px,
-             cell_height_px,
--            padding_top_px: padding,
--            padding_bottom_px: padding,
--            padding_left_px: padding,
--            padding_right_px: padding,
-+            padding_top_px: px(PADDING as i32),
-+            padding_bottom_px: px(PADDING as i32),
-+            padding_left_px: px(PADDING as i32),
-+            padding_right_px: px(PADDING as i32),
-         }
-     }
- 
--    // In the encoder's device pixels: from the padding `surface` gives it, at the distance the point is from the
--    // grid as drawn, so it finds the cell the view shows. The program reads logical columns, so a point over a
--    // reordered row moves to its logical cell.
-+    // The program reads logical columns, so a point over a cell of a reordered row moves to that cell's logical
-+    // place; any other point, one past the grid's edge included, is reported as it is.
-     pub(super) fn mouse_event(
-         &self,
-         action: MouseAction,
-@@ -742,25 +739,37 @@ impl TerminalView {
-         state: gdk::ModifierType,
-     ) -> MouseEvent {
-         let scale = self.scale();
--        let padding = (PADDING * scale).round();
--        let px = |logical: f64| (padding + (logical - PADDING) * scale).max(0.0) as f32;
-         MouseEvent {
-             action,
-             button,
-             mods: super::keys::mods_of(state, self.right.get()),
--            x_px: px(self.logical_x(x, y)),
--            y_px: px(y),
-+            x_px: (self.logical_x(x, y) * scale) as f32,
-+            y_px: (y * scale) as f32,
-         }
-     }
- 
-+    fn on_grid(&self, x: f64, y: f64) -> bool {
-+        let metrics = self.metrics.get();
-+        let (cols, rows) = self.grid.get();
-+        x >= PADDING
-+            && y >= PADDING
-+            && x < PADDING + metrics.width * f64::from(cols)
-+            && y < PADDING + metrics.height * f64::from(rows)
-+    }
-+
-     fn logical_x(&self, x: f64, y: f64) -> f64 {
-+        if !self.on_grid(x, y) {
-+            return x;
-+        }
-         let drawn = self.drawn_cell_at(x, y);
-         let scene = self.scene.borrow();
-         let Some(order) = scene.order(drawn.y) else {
-             return x;
-         };
-         let width = self.metrics.get().width;
--        let within = (x - PADDING - f64::from(drawn.x) * width).clamp(0.0, width);
-+        // Short of the cell's far edge, which is the next logical cell's near one.
-+        let inside = (width - 1.0 / self.scale()).max(0.0);
-+        let within = (x - PADDING - f64::from(drawn.x) * width).clamp(0.0, inside);
-         PADDING + f64::from(order.logical_of(drawn.x)) * width + within
-     }
- 
-@@ -826,13 +835,7 @@ impl TerminalView {
-     }
- 
-     fn link_id_at(&self, x: f64, y: f64) -> u32 {
--        let metrics = self.metrics.get();
--        let (cols, rows) = self.grid.get();
--        let inside = x >= PADDING
--            && y >= PADDING
--            && x < PADDING + metrics.width * f64::from(cols)
--            && y < PADDING + metrics.height * f64::from(rows);
--        if !inside {
-+        if !self.on_grid(x, y) {
-             return 0;
-         }
-         let cell = self.cell_at(x, y);
+@@ -12,6 +12,9 @@ struct StatusBarSnapshot: Equatable {
+     let hasColumns: Bool
+     /// Rows held in the loaded page buffer.
+     let rowCount: Int
++    /// Rows of the page that came from the server. Kept apart from `rowCount` because a row waiting for Save is in no
++    /// total: counting it gave "1-11 of 10 rows".
++    let fetchedRowCount: Int
+     /// Rows the grid is actually showing, which a per-column value filter narrows without re-querying.
+     ///
+     /// Kept apart from `rowCount` because selection indices are display positions: counting a
+@@ -34,6 +37,7 @@ struct StatusBarSnapshot: Equatable {
+         hasRows: Bool,
+         hasColumns: Bool,
+         rowCount: Int,
++        fetchedRowCount: Int? = nil,
+         displayRowCount: Int? = nil,
+         isValueFiltered: Bool = false,
+         hasTableName: Bool,
+@@ -48,6 +52,7 @@ struct StatusBarSnapshot: Equatable {
+         self.hasRows = hasRows
+         self.hasColumns = hasColumns
+         self.rowCount = rowCount
++        self.fetchedRowCount = fetchedRowCount ?? rowCount
+         self.displayRowCount = displayRowCount ?? rowCount
+         self.isValueFiltered = isValueFiltered
+         self.hasTableName = hasTableName
+@@ -83,6 +88,7 @@ struct StatusBarSnapshot: Equatable {
+             hasRows: !(tableRows?.rows.isEmpty ?? true),
+             hasColumns: !(tableRows?.columns.isEmpty ?? true),
+             rowCount: loaded,
++            fetchedRowCount: tableRows?.fetchedRowCount,
+             displayRowCount: displayed,
+             isValueFiltered: displayed != loaded,
+             hasTableName: tab?.tableContext.tableName != nil,
 ```
 
-**File**: `linux/crates/app/src/ui/terminal/view/input.rs` (modified, +17/-4)
+**File**: `apple/TablePro/Models/Query/Tab/TableRows.swift` (modified, +2/-0)
 ```diff
-@@ -65,7 +65,7 @@ pub(super) fn install(view: &TerminalView) {
-     let weak = view.downgrade();
-     keys.connect_modifiers(move |_, state| {
-         if let Some(view) = weak.upgrade() {
--            view.imp().control.set(state.contains(gdk::ModifierType::CONTROL_MASK));
-+            view.imp().control.set(link_modifiers(state));
-             view.imp().track_pointer();
-         }
-         glib::Propagation::Proceed
-@@ -356,10 +356,14 @@ pub(super) fn shown_address(uri: &str) -> String {
-     shown
- }
+@@ -8,6 +8,8 @@ import TableProPluginKit
  
-+// Ctrl alone, which the hand pointer shows and a click acts on.
-+fn link_modifiers(state: gdk::ModifierType) -> bool {
-+    state & SHORTCUT_MODS == gdk::ModifierType::CONTROL_MASK
-+}
-+
- // Ctrl and a primary click open the link under it, whatever the program does with the mouse.
- fn opens_link(view: &TerminalView, number: u32, state: gdk::ModifierType, x: f64, y: f64) -> Option<String> {
--    let held = state & SHORTCUT_MODS;
--    (number == 1 && held == gdk::ModifierType::CONTROL_MASK)
-+    (number == 1 && link_modifiers(state))
-         .then(|| view.imp().link_at(x, y))
-         .flatten()
- }
-@@ -472,12 +476,21 @@ fn install_motion(view: &TerminalView) {
-         };
-         view.imp().pointer.set(Some((x, y)));
-         let state = controller.current_event_state();
--        view.imp().control.set(state.contains(gdk::ModifierType::CONTROL_MASK));
-+        view.imp().control.set(link_modifiers(state));
-         view.imp().track_pointer();
-         if program_takes_mouse(&view, state) {
-             send_mouse(&view, MouseAction::Motion, view.imp().held.get(), x, y, state);
+ struct TableRows: Sendable {
+     var rows: ContiguousArray<Row>
++    // The rows that came from the server: a row waiting for Save is in `rows` but on no page.
++    var fetchedRowCount: Int { rows.count - overlay.insertedCount }
+     private var positions: RowPositions
+     private var sparse = SparseRowState()
+     // The fetched values held columnar in the core store (ADR 0063), original (pre-mask): masks and edits apply at
+```
+
+**File**: `apple/TablePro/Views/Main/Child/DataTabGridAdapter.swift` (modified, +1/-1)
+```diff
+@@ -62,7 +62,7 @@ final class DataTabGridAdapter: DataGridDataSource, DataGridActions {
+     // A cut value holds only its first characters, so a find over it covers part of the page, as over a page of more.
+     var gridHasUnloadedRows: Bool {
+         guard let tab else { return false }
+-        return tab.pagination.hasUnloadedRows(loadedRowCount: gridRows.rows.count) || gridRows.hasUnloadedValues
++        return tab.pagination.hasUnloadedRows(loadedRowCount: gridRows.fetchedRowCount) || gridRows.hasUnloadedValues
+     }
+ 
+     var gridHighlightRules: [HighlightRule] {
+```
+
+**File**: `apple/TablePro/Views/Results/ResultStatusBar.swift` (modified, +1/-1)
+```diff
+@@ -172,7 +172,7 @@ struct ResultStatusBar: View {
+     private var paginationControls: some View {
+         PaginationControlsView(
+             pagination: snapshot.pagination,
+-            loadedRowCount: snapshot.rowCount,
++            loadedRowCount: snapshot.fetchedRowCount,
+             tabId: snapshot.tabId,
+             showsPageNavigation: model.controls.showsPageNavigation,
+             maximumPageSize: snapshot.paginationCapability.maximumRows,
+```
+
+**File**: `apple/TablePro/Views/RowGeneration/GenerateRowsConfigureView.swift` (modified, +5/-4)
+```diff
+@@ -11,8 +11,7 @@ internal struct GenerateRowsConfigureView: View {
+     internal var body: some View {
+         VStack(spacing: 0) {
+             runSettings
+-                .padding(.horizontal, 20)
+-                .padding(.vertical, 12)
++                .padding(.bottom, 12)
+             Divider()
+             HStack(spacing: 0) {
+                 GenerateRowsColumnList(session: session)
+@@ -33,7 +32,8 @@ internal struct GenerateRowsConfigureView: View {
+             .frame(maxHeight: .infinity)
+             Divider()
+             GenerateRowsPreviewView(session: session)
+-                .frame(minHeight: 120, idealHeight: 170)
++                .frame(minHeight: 120, idealHeight: GenerateRowsPreviewView.fittingHeight)
++                .frame(maxHeight: GenerateRowsPreviewView.fittingHeight)
          }
-     });
-+    // A view shown under a still pointer, as after a tab switch from the keyboard, gets an enter and no motion.
-+    let weak = view.downgrade();
-+    motion.connect_enter(move |controller, x, y| {
-+        if let Some(view) = weak.upgrade() {
-+            view.imp().pointer.set(Some((x, y)));
-+            view.imp().control.set(link_modifiers(controller.current_event_state()));
-+            view.imp().track_pointer();
-+        }
-+    });
-     let weak = view.downgrade();
-     motion.connect_leave(move |_| {
-         if let Some(view) = weak.upgrade() {
+     }
+ 
+@@ -69,7 +69,8 @@ internal struct GenerateRowsConfigureView: View {
+             Text(String(localized: "The same seed and settings give the same rows."))
+                 .font(.callout)
+                 .foregroundStyle(.secondary)
+-                .lineLimit(1)
++                .lineLimit(2)
++                .fixedSize(horizontal: false, vertical: true)
+             Spacer(minLength: 0)
+         }
+     }
 ```
 
 ---
 
-### Incident Patch 3: `b8ac0b25` (2026-12-14)
-**Commit Message**: feat(linux): open terminal links, draw right-to-left rows and box glyphs, and open a row's client from the tree (#5019)
+### Incident Patch 3: `227059a4` (2026-12-24)
+**Commit Message**: fix(macos): the database chooser works from the keyboard and goes back (#5568)
 
-**File**: `apple/TablePro/Views/Terminal/TerminalBoxTable.swift` (modified, +2/-2)
+**File**: `apple/TablePro/Extensions/NSPopover+EmptyFocus.swift` (added, +35/-0)
 ```diff
-@@ -1,5 +1,5 @@
--// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/font/sprite/draw/box.zig. Do
--// not edit.
-+// Generated by scripts/ghostty-vt/generate-tables.py from libghostty-vt's src/font/sprite/draw/box.zig. Do not
-+// edit.
- 
- let terminalBoxGlyphs: [UInt32: TerminalBoxGlyph] = [
-     0x2500: .lines(up: 0, right: 1, down: 0, left: 1),
-```
-
-**File**: `apple/TablePro/Views/Terminal/TerminalKeyMap.swift` (modified, +2/-2)
-```diff
-@@ -1,5 +1,5 @@
--// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/input/keycodes.zig (mac
--// column) and key/event.h. Do not edit.
-+// Generated by scripts/ghostty-vt/generate-tables.py from libghostty-vt's src/input/keycodes.zig (mac column)
-+// and key/event.h. Do not edit.
- 
- // A Mac virtual key code to its GhosttyKey value, the W3C UI Events `code` TerminalKeyEvent.key takes.
- let terminalKeyCodes: [UInt16: UInt32] = [
-```
-
-**File**: `apple/scripts/terminal/generate-tables.py` (removed, +0/-107)
-```diff
-@@ -1,107 +0,0 @@
--#!/usr/bin/env python3
--"""Writes the terminal view's key map and box-drawing table from libghostty-vt's source.
--
--Usage: generate-tables.py <libghostty-vt source folder> <key/event.h>
--
--The source folder is the libghostty-vt tarball core/crates/ghostty-vt-sys/ghostty-vt.lock pins, unpacked; event.h is in
--the prefix scripts/ghostty-vt/build-prefix.sh builds, under include/ghostty/vt/key. Run it after the lock moves to
--another release and commit what it writes.
--"""
--
--from __future__ import annotations
--
--import re
--import sys
--from pathlib import Path
--
--VIEWS = Path(__file__).resolve().parents[2] / "TablePro" / "Views" / "Terminal"
--WEIGHTS = {"light": 1, "heavy": 2, "double": 3}
--
--
--def key_map(source: Path, header: Path) -> str:
--    zig = (source / "src/input/keycodes.zig").read_text(encoding="utf-8")
--    values = dict(re.findall(r"^\s+(GHOSTTY_KEY_[A-Z0-9_]+) = (\d+),", header.read_text(encoding="utf-8"), re.M))
--    names = dict(re.findall(r'\.\{\s*"([A-Za-z0-9]+)",\s*\.([a-z0-9_]+)\s*\}', zig))
--    rows = re.findall(
--        r'\.\{\s*0x[0-9a-fA-F]+,\s*0x[0-9a-fA-F]+,\s*0x[0-9a-fA-F]+,\s*0x[0-9a-fA-F]+,\s*0x([0-9a-fA-F]+),\s*"([A-Za-z0-9]*)"\s*\}',
--        zig,
--    )
--    entries, missing = [], []
--    for mac, code in rows:
--        keycode = int(mac, 16)
--        if keycode == 0xFFFF or not code:
--            continue
--        name = names.get(code)
--        if not name:
--            missing.append(code)
--            continue
--        name = name[4:] if name.startswith("key_") and len(name) == 5 else name
--        constant = "GHOSTTY_KEY_" + name.upper()
--        if constant not in values:
--            missing.append(f"{code} ({constant})")
--            continue
--        entries.append((keycode, int(values[constant]), code))
--    sys.stderr.write(f"key map: {len(entries)} entries; no C value for {', '.join(missing) or 'none'}\n")
--    lines = [
--        "// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/input/keycodes.zig (mac",
--        "// column) and key/event.h. Do not edit.",
--        "",
--        "// A Mac virtual key code to its GhosttyKey value, the W3C UI Events `code` TerminalKeyEvent.key takes.",
--        "let terminalKeyCodes: [UInt16: UInt32] = [",
--    ]
--    lines += [f"    0x{keycode:02X}: {value}, // {code}" for keycode, value, code in sorted(entries)]
--    lines.append("]")
--    return "\n".join(lines) + "\n"
--
--
--def box_table(source: Path) -> str:
--    zig = (source / "src/font/sprite/draw/box.zig").read_text(encoding="utf-8")
--    pattern = (
--        r"0x(25[0-7][0-9a-fA-F])\s*=>\s*(linesChar\([^)]*\{([^}]*)\}\)|dash(Horizontal|Vertical)\(\s*metrics,\s*canvas,"
--        r"\s*(\d),\s*Thickness\.(\w+)|try arc\(metrics, canvas, \.(\w+), \.(\w+)\)|(\w+Diagonal\w*)\()"
--    )
--    glyphs = {}
--    for match in re.finditer(pattern, zig):
--        point = int(match.group(1), 16)
--        if match.group(3) is not None:
--            arms = dict(re.findall(r"\.(\w+)\s*=\s*\.(\w+)", match.group(3)))
--            up, right, down, left = (WEIGHTS.get(arms.get(side), 0) for side in ("up", "right", "down", "left"))
--            glyphs[point] = f".lines(up: {up}, right: {right}, down: {down}, left: {left})"
--        elif match.group(4):
--            vertical = "true" if match.group(4) == "Vertical" else "false"
--            glyphs[point] = f".dash(vertical: {vertical}, count: {match.group(5)}, weight: {WEIGHTS[match.group(6)]})"
--        elif match.group(7):
--            glyphs[point] = f".arc(.{match.group(7)})"
--        elif match.group(9):
--            kind = match.group(9)
--            if "Cross" in kind:
--                glyphs[point] = ".diagonal(.cross)"
--            elif "UpperRight" in kind:
--                glyphs[point] = ".diagonal(.upperRightToLowerLeft)"
--            else:
--                glyphs[point] = ".diagonal(.upperLeftToLowerRight)"
--    missing = [f"U+{point:04X}" for point in range(0x2500, 0x2580) if point not in glyphs]
--    sys.stderr.write(f"box table: {len(glyphs)} entries; missing {', '.join(missing) or 'none'}\n")
--    lines = [
--        "// Generated by apple/scripts/terminal/generate-tables.py from libghostty-vt's src/font/sprite/draw/box.zig. Do",
--        "// not edit.",
--        "",
--        "let terminalBoxGlyphs: [UInt32: TerminalBoxGlyph] = [",
--    ]
--    lines += [f"    0x{point:04X}: {glyph}," for point, glyph in sorted(glyphs.items())]
--    lines.append("]")
--    return "\n".join(lines) + "\n"
--
--
--def main() -> int:
--    if len(sys.argv) != 3:
--        sys.stderr.write(__doc__)
--        return 2
--    source, header = Path(sys.argv[1]), Path(sys.argv[2])
--    (VIEWS / "TerminalKeyMap.swift").write_text(key_map(source, header), encoding="utf-8")
--    (VIEWS / "TerminalBoxTable.swift").write_text(box_table(source), encoding="utf-8")
--    return 0
--
--
--if __name__ == "__main__":
--    sys.exit(main())
-```
-
-**File**: `core/crates/core/keymaps.json` (modified, +2/-1)
-```diff
-@@ -95,7 +95,8 @@
-         { "action": "toggleHistory", "key": "ctrl+alt+e", "mac": "alt+cmd+e" },
-         { "action": "showSettings", "key": "ctrl+alt+s", "mac": "cmd+," },
-         { "action": "cancelQuery", "key": "ctrl+f2", "mac": "cmd+f2" },
--        { "action": "commitTransaction", "key": "ctrl+shift+alt+enter", "mac": "shift+alt+cmd+enter" }
-+        { "action": "commitTransaction", "key": "ctrl+shift+alt+enter", "mac": "shift+alt+cmd+enter" },
-+        { "action": "newTerminalTab", "key": "alt+f12" }
-       ]
-     },
-     {
-```
-
-**File**: `core/crates/core/src/keymap/context.rs` (modified, +2/-1)
-```diff
-@@ -39,7 +39,8 @@ impl KeymapAction {
-             | Self::ToggleHistory
-             | Self::CommitTransaction
-             | Self::DiscardChanges
--            | Self::ShowSettings => CommandContext::Global,
-+            | Self::ShowSettings
-+            | Self::NewTerminalTab => CommandContext::Global,
-         }
-     }
- }
-```
-
-**File**: `core/crates/core/src/keymap/mod.rs` (modified, +4/-1)
-```diff
-@@ -50,10 +50,11 @@ pub enum KeymapAction {
-     CommitTransaction,
-     DiscardChanges,
-     ShowSettings,
-+    NewTerminalTab,
- }
- 
- impl KeymapAction {
--    pub const ALL: [Self; 24] = [
-+    pub const ALL: [Self; 25] = [
-         Self::ExecuteQuery,
-         Self::ExecuteAllStatements,
-         Self::ExplainQuery,
-@@ -78,6 +79,7 @@ impl KeymapAction {
-         Self::CommitTransaction,
-         Self::DiscardChanges,
-         Self::ShowSettings,
-+        Self::NewTerminalTab,
-     ];
- 
-     pub fn as_str(self) -> &'static str {
-@@ -106,6 +108,7 @@ impl KeymapAction {
-             Self::CommitTransaction => "commitTransaction",
-             Self::DiscardChanges => "discardChanges",
-             Self::ShowSettings => "showSettings",
-+            Self::NewTerminalTab => "newTerminalTab",
-         }
-     }
- 
-```
-
-**File**: `core/crates/core/tests/keymaps.rs` (modified, +15/-0)
-```diff
-@@ -237,6 +237,21 @@ fn the_decided_rows_are_in_the_file() {
-             "{id}"
-         );
-     }
-+    // A source with a key of its own for a terminal gives the same chord everywhere.
-+    let mut terminal_keys = Vec::new();
-+    for summary in keymap::presets().expect("the bundled presets") {
-+        for platform in summary.platforms.iter().copied() {
-+            if let Some(found) = chord(&summary.id, platform, KeymapAction::NewTerminalTab) {
-+                terminal_keys.push((summary.id.clone(), found));
+@@ -0,0 +1,35 @@
++//
++//  NSPopover+EmptyFocus.swift
++//  TablePro
++//
++
++import AppKit
++
++internal extension NSPopover {
++    /// Leaves the keyboard focus of `window` empty when the popover closes. For a window where nothing had the focus
++    /// before the popover was shown: showing it already moves the focus, so ask first.
++    ///
++    /// A closing popover gives the focus back to what had it. When nothing did, AppKit takes the window's next key
++    /// view, which can be a toolbar's search field: that then opens to its full width and pushes other items into the
++    /// overflow menu. It happens inside the close, before a click that closed the popover is delivered, so a click in
++    /// the window keeps the focus it is about to set.
++    @MainActor
++    func leavesFocusEmpty(in window: NSWindow) -> any NSObjectProtocol {
++        NotificationCenter.default.addObserver(
++            forName: NSPopover.willCloseNotification,
++            object: self,
++            queue: .main
++        ) { [weak window] _ in
++            MainActor.assumeIsolated {
++                guard !Self.isClick(NSApp.currentEvent, in: window) else { return }
++                DispatchQueue.main.async { _ = window?.makeFirstResponder(nil) }
 +            }
 +        }
 +    }
-+    assert_eq!(terminal_keys.len(), 3, "{terminal_keys:?}");
-+    assert!(
-+        terminal_keys
-+            .iter()
-+            .all(|(id, found)| *id == terminal_keys[0].0 && found == "alt+f12")
-+    );
-     // DBeaver's macOS Control chords stay Control.
-     assert_eq!(
-         chord("dbeaver", Platform::MacOs, KeymapAction::FormatQuery).as_deref(),
++
++    @MainActor
++    private static func isClick(_ event: NSEvent?, in window: NSWindow?) -> Bool {
++        guard let event, let window, event.window === window else { return false }
++        return [.leftMouseDown, .rightMouseDown, .otherMouseDown].contains(event.type)
++    }
++}
 ```
 
-**File**: `linux/changelog.d/5019.added.md` (added, +1/-0)
+**File**: `apple/TablePro/Resources/Localizable.xcstrings` (modified, +1/-1)
+```diff
+@@ -339763,7 +339763,7 @@
+         "tr" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Read-Only"
++            "value" : "Salt Okunur"
+           }
+         },
+         "vi" : {
+```
+
+**File**: `apple/TablePro/Views/Compare/CompareEndpointToolbarController.swift` (modified, +10/-7)
+```diff
+@@ -20,7 +20,7 @@ internal final class CompareEndpointToolbarController: NSObject {
+ 
+     private var identifiers: [DatabaseEndpointSide: NSToolbarItem.Identifier] = [:]
+     private var popover: NSPopover?
+-    private var closeObserver: (any NSObjectProtocol)?
++    private var closeObservers: [any NSObjectProtocol] = []
+ 
+     internal init(
+         session: CompareSyncSession,
+@@ -106,18 +106,23 @@ internal final class CompareEndpointToolbarController: NSObject {
+             dismiss()
+             return
+         }
++        let window = windowProvider()
++        let focusWasEmpty = window?.firstResponder === window
+         guard let shown = showChooser(for: side) else { return }
+         popover = shown
++        if let window, focusWasEmpty {
++            closeObservers.append(shown.leavesFocusEmpty(in: window))
++        }
+         /// AppKit closes a transient popover by itself and reports it nowhere else. Without this
+         /// the controller holds a closed popover, and through it the SwiftUI tree and every
+         /// database list the chooser loaded, until the next presentation.
+-        closeObserver = NotificationCenter.default.addObserver(
++        closeObservers.append(NotificationCenter.default.addObserver(
+             forName: NSPopover.didCloseNotification,
+             object: shown,
+             queue: .main
+         ) { [weak self] _ in
+             MainActor.assumeIsolated { self?.forgetPopover() }
+-        }
++        })
+     }
+ 
+     private func showChooser(for side: DatabaseEndpointSide) -> NSPopover? {
+@@ -167,10 +172,8 @@ internal final class CompareEndpointToolbarController: NSObject {
+     }
+ 
+     private func forgetPopover() {
+-        if let closeObserver {
+-            NotificationCenter.default.removeObserver(closeObserver)
+-        }
+-        closeObserver = nil
++        closeObservers.forEach { NotificationCenter.default.removeObserver($0) }
++        closeObservers = []
+         popover = nil
+     }
+ 
+```
+
+**File**: `apple/TablePro/Views/Components/DatabaseEndpointPicker.swift` (modified, +198/-169)
+```diff
+@@ -49,6 +49,8 @@ internal enum DatabaseEndpointSide: Hashable {
+     }
+ }
+ 
++// The search field keeps the focus and drives the list, as in the app's other choosers, so every level can be used
++// from the keyboard. The levels are drawn here rather than in a NavigationStack, which shows no back button in a popover.
+ internal struct DatabaseEndpointPicker: View {
+     internal let side: DatabaseEndpointSide
+     internal let current: DatabaseEndpoint?
+@@ -61,14 +63,14 @@ internal struct DatabaseEndpointPicker: View {
+     @State private var path: [DatabaseEndpointRoute] = []
+     @State private var connections: [DatabaseConnection] = []
+     @State private var filter = ""
++    @State private var highlighted: DatabaseEndpointPickerRow.ID?
+ 
+     internal var body: some View {
+-        NavigationStack(path: $path) {
+-            connectionList
+-                .navigationTitle(side.title)
+-                .navigationDestination(for: DatabaseEndpointRoute.self) { route in
+-                    destination(route)
+-                }
++        VStack(spacing: 0) {
++            if let route = path.last {
++                levelHeader(title(of: route))
++            }
++            level
+         }
+         .frame(width: Self.contentSize.width, height: Self.contentSize.height)
+         .onAppear { connections = ConnectionScope.shared.connections }
+@@ -77,127 +79,113 @@ internal struct DatabaseEndpointPicker: View {
+             connections = ConnectionScope.shared.connections
+             let kept = DatabaseEndpointRoute.path(path, listing: Set(connections.map(\.id)))
+             if kept != path {
+-                path = kept
++                show(kept)
+             }
+         }
+-        /// Each level filters its own list, so moving between them starts clean rather than
+-        /// arriving at a database list already narrowed by a connection's name.
+-        .onChange(of: path) { _ in filter = "" }
++        .task(id: path) { await loadLevel() }
+     }
+ 
+-    // MARK: - Search
++    // MARK: - Levels
+ 
+-    /// A server answers with hundreds of databases and the picker is 320 points wide, so scrolling
+-    /// is not a way to find one. `NSSearchField` rather than a text field: it brings the clear
+-    /// button and it takes Escape itself, so clearing a filter never closes the popover.
+-    private func searchable(_ list: some View, prompt: String) -> some View {
+-        VStack(spacing: 0) {
+-            NativeSearchField(
+-                text: $filter,
+-                placeholder: prompt,
+-                controlSize: .small,
+-                accessibilityIdentifier: "database-endpoint-search"
+-            )
+-            .padding(.horizontal, 10)
+-            .padding(.vertical, 6)
+-            Divider()
+-            list
+-        }
++    /// Each level filters its own list, so moving between them starts clean rather than arriving at a database list
++    /// already narrowed by a connection's name.
++    private func show(_ newPath: [DatabaseEndpointRoute], highlighting row: DatabaseEndpointPickerRow.ID? = nil) {
++        path = newPath
++        filter = ""
++        highlighted = row
+     }
+ 
+-    private func matches(_ value: String) -> Bool {
+-        let query = filter.trimmingCharacters(in: .whitespacesAndNewlines)
+-        guard !query.isEmpty else { return true }
+-        return value.localizedCaseInsensitiveContains(query)
++    // Back lands on the row that opened the level just left.
++    private func goBack() {
++        show(Array(path.dropLast()), highlighting: path.last?.rowID)
+     }
+ 
+-    private var noMatchesPane: some View {
+-        UnavailableStateView {
+-            Label("No Matches", systemImage: "magnifyingglass")
+-        } description: {
+-            Text("Nothing here matches the search.")
+-        }
++    private func connection(_ id: UUID) -> DatabaseConnection? {
++        connections.first { $0.id == id }
+     }
+ 
+-    // MARK: - Connections
+-
+-    private var connectionList: some View {
+-        Group {
+-            if connections.isEmpty {
+-                UnavailableStateView {
+-                    Label("No Saved Connections", systemImage: "externaldrive.badge.questionmark")
+-                } description: {
+-                    Text("Add a connection first.")
+-                }
+-            } else {
+-                searchable(matchingConnectionList, prompt: String(localized: "Search Connections"))
+-            }
++    private func title(of route: DatabaseEndpointRoute) -> String {
++        switch route {
++        case let .databases(connectionId):
++            return connection(connectionId)?.name ?? ""
++        case let .schemas(endpoint, _):
++            return endpoint.databaseLabel
+         }
+     }
+ 
+-    @ViewBuilder
+-    private var matchingConnectionList: some View {
+-        let matching = connections.filter { matches($0.name) }
+-        if matching.isEmpty {
+-            noMatchesPane
+-        } else {
+-            List(matching) { connection in
+-                connectionRow
+```
+
+**File**: `apple/TablePro/Views/Components/DatabaseEndpointPickerRow.swift` (added, +118/-0)
+```diff
+@@ -0,0 +1,118 @@
++//
++//  DatabaseEndpointPickerRow.swift
++//  TablePro
++//
++
++import Foundation
++
++// One line of the endpoint chooser at any level, and what choosing it does.
++internal struct DatabaseEndpointPickerRow: Identifiable {
++    internal enum Choice {
++        case open(DatabaseEndpointRoute)
++        case pick(DatabaseEndpoint)
++    }
++
++    internal let id: String
++    internal let title: String
++    internal let help: String
++    internal var connection: DatabaseConnection?
++    // Why it can't be chosen; nil when it can.
++    internal var reason: String?
++    internal let choice: Choice
++
++    internal var isEnabled: Bool { reason == nil }
++
++    internal func isPick(of endpoint: DatabaseEndpoint?) -> Bool {
++        guard case let .pick(own) = choice, let endpoint else { return false }
++        return own.id == endpoint.id
++    }
++
++    // Whether the endpoint is this row or lies under it.
++    private func leads(to endpoint: DatabaseEndpoint) -> Bool {
++        switch choice {
++        case .open(.databases(let connectionId)):
++            return connectionId == endpoint.connectionId
++        case .open(.schemas(let own, _)):
++            return own.connectionId == endpoint.connectionId && own.database == endpoint.database
++        case .pick:
++            return isPick(of: endpoint)
++        }
++    }
++}
++
++@MainActor
++internal extension DatabaseEndpointPickerRow {
++    static func connections(
++        _ connections: [DatabaseConnection],
++        side: DatabaseEndpointSide
++    ) -> [DatabaseEndpointPickerRow] {
++        connections.map { connection in
++            let reason = side == .target
++                ? DatabaseEndpoint.from(connection: connection).ineligibleAsTargetReason
++                : nil
++            return DatabaseEndpointPickerRow(
++                id: connection.id.uuidString,
++                title: connection.name,
++                help: reason ?? connection.name,
++                connection: connection,
++                reason: reason,
++                choice: .open(.databases(connection.id))
++            )
++        }
++    }
++
++    // A connection that lists no databases, such as one to a file, has itself to choose.
++    static func databases(
++        _ names: [String],
++        of connection: DatabaseConnection,
++        opensSchemas: Bool
++    ) -> [DatabaseEndpointPickerRow] {
++        let base = DatabaseEndpoint.from(connection: connection)
++        guard !names.isEmpty else {
++            return [picking(base, title: base.databaseLabel.isEmpty ? connection.name : base.databaseLabel)]
++        }
++        return names.map { name in
++            let endpoint = base.withDatabase(name, label: DatabaseEndpoint.label(for: name, type: connection.type))
++            guard opensSchemas else { return picking(endpoint, title: endpoint.databaseLabel) }
++            return DatabaseEndpointPickerRow(
++                id: endpoint.id,
++                title: endpoint.databaseLabel,
++                help: endpoint.fullDescription,
++                choice: .open(.schemas(endpoint, connection.id))
++            )
++        }
++    }
++
++    static func schemas(_ names: [String], of endpoint: DatabaseEndpoint) -> [DatabaseEndpointPickerRow] {
++        names.map { picking(endpoint.withSchema($0), title: $0) }
++    }
++
++    private static func picking(_ endpoint: DatabaseEndpoint, title: String) -> DatabaseEndpointPickerRow {
++        DatabaseEndpointPickerRow(id: endpoint.id, title: title, help: endpoint.fullDescription, choice: .pick(endpoint))
++    }
++
++    static func matching(_ rows: [DatabaseEndpointPickerRow], query: String) -> [DatabaseEndpointPickerRow] {
++        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !query.isEmpty else { return rows }
++        return rows.filter { $0.title.localizedCaseInsensitiveContains(query) }
++    }
++
++    // The row Return takes: the one moved to, or else the one already chosen, or else the first that can be.
++    static func highlight(
++        _ id: ID?,
++        in rows: [DatabaseEndpointPickerRow],
++        current: DatabaseEndpoint?
++    ) -> ID? {
++        let choices = rows.filter(\.isEnabled)
++        if let id, choices.contains(where: { $0.id == id }) { return id }
++        if let current, let row = choices.first(where: { $0.leads(to: current) }) { return row.id }
++        return choices.first?.id
++    }
++
++    // Steps over the rows that can't be chosen, and stops at either end.
++    static func moved(from id: ID?, by offset: Int, in rows: [DatabaseEndpointPickerRow]) -> ID? {
++        let choices = rows.filter(\.isEnabled)
++        guard let index = choices.firstIndex(where: { $0.id == id }) else { return choices.first?.id }
++        return choices[min(max(index + offset, 0), choices.count - 1)].id
++    }
++}
+```
+
+**File**: `apple/TableProTests/Extensions/NSPopoverEmptyFocusTests.swift` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++//
++//  NSPopoverEmptyFocusTests.swift
++//  TableProTests
++//
++
++import AppKit
++@testable import TablePro
++import TableProTestSupport
++import Testing
++
++@MainActor
++struct NSPopoverEmptyFocusTests {
++    private final class SearchToolbar: NSObject, NSToolbarDelegate {
++        private let search = NSToolbarItem.Identifier("search")
++
++        func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [search] }
++        func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [search] }
++
++        func toolbar(
++            _ toolbar: NSToolbar,
++            itemForItemIdentifier identifier: NSToolbarItem.Identifier,
++            willBeInsertedIntoToolbar flag: Bool
++        ) -> NSToolbarItem? {
++            NSSearchToolbarItem(itemIdentifier: identifier)
++        }
++    }
++
++    @Test("Closing a popover over a window without focus doesn't put the cursor in the toolbar's search field")
++    func closingLeavesTheFocusEmpty() async throws {
++        let items = SearchToolbar()
++        let window = SecondaryWindowShell.makeWindow(
++            identifier: "popover-focus-test",
++            size: NSSize(width: 700, height: 400),
++            minSize: NSSize(width: 300, height: 200)
++        )
++        window.isReleasedWhenClosed = false
++        let toolbar = NSToolbar(identifier: "popover-focus-test")
++        toolbar.delegate = items
++        window.toolbar = toolbar
++        window.orderFront(nil)
++        defer { window.close() }
++        window.makeFirstResponder(nil)
++
++        let popover = NSPopover()
++        popover.animates = false
++        let content = NSViewController()
++        let field = NSTextField(frame: NSRect(x: 10, y: 10, width: 160, height: 24))
++        content.view = NSView(frame: NSRect(x: 0, y: 0, width: 180, height: 60))
++        content.view.addSubview(field)
++        popover.contentViewController = content
++        let observer = popover.leavesFocusEmpty(in: window)
++        defer { NotificationCenter.default.removeObserver(observer) }
++
++        let anchor = try #require(window.contentView)
++        popover.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .minY)
++        field.window?.makeFirstResponder(field)
++        popover.close()
++
++        // The focus is given back on the next turn of the main queue.
++        await withCheckedContinuation { done in
++            DispatchQueue.main.async { done.resume() }
++        }
++        #expect(window.firstResponder === window)
++    }
++}
+```
+
+**File**: `apple/TableProTests/Views/Components/DatabaseEndpointPickerRowTests.swift` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++//
++//  DatabaseEndpointPickerRowTests.swift
++//  TableProTests
++//
++
++import Foundation
++@testable import TablePro
++import Testing
++
++@MainActor
++struct DatabaseEndpointPickerRowTests {
++    private func connection(_ name: String, safeMode: SafeModeLevel = .silent) -> DatabaseConnection {
++        var connection = DatabaseConnection(name: name, type: .postgresql)
++        connection.safeModeLevel = safeMode
++        return connection
++    }
++
++    private func names(_ rows: [DatabaseEndpointPickerRow]) -> [String] { rows.map(\.title) }
++
++    @Test("Return takes the first row that matches the search")
++    func returnTakesTheFirstMatch() {
++        let rows = DatabaseEndpointPickerRow.connections([connection("Orders"), connection("Music")], side: .source)
++        let matching = DatabaseEndpointPickerRow.matching(rows, query: " mus ")
++        #expect(names(matching) == ["Music"])
++        #expect(DatabaseEndpointPickerRow.highlight(nil, in: matching, current: nil) == matching.first?.id)
++    }
++
++    @Test("The arrows step over a connection that can't be a target, and stop at the ends")
++    func arrowsSkipWhatCannotBeChosen() {
++        let rows = DatabaseEndpointPickerRow.connections(
++            [connection("A"), connection("Locked", safeMode: .readOnly), connection("B")],
++            side: .target
++        )
++        #expect(rows.map(\.isEnabled) == [true, false, true])
++        let first = DatabaseEndpointPickerRow.highlight(nil, in: rows, current: nil)
++        #expect(first == rows[0].id)
++        let second = DatabaseEndpointPickerRow.moved(from: first, by: 1, in: rows)
++        #expect(second == rows[2].id)
++        #expect(DatabaseEndpointPickerRow.moved(from: second, by: 1, in: rows) == rows[2].id)
++        #expect(DatabaseEndpointPickerRow.moved(from: first, by: -1, in: rows) == rows[0].id)
++    }
++
++    @Test("A read-only connection can still be read from")
++    func readOnlyIsASource() {
++        let rows = DatabaseEndpointPickerRow.connections([connection("Locked", safeMode: .readOnly)], side: .source)
++        #expect(rows.first?.isEnabled == true)
++    }
++
++    @Test("Nothing is highlighted when nothing can be chosen")
++    func nothingToHighlight() {
++        let rows = DatabaseEndpointPickerRow.connections([connection("Locked", safeMode: .readOnly)], side: .target)
++        #expect(DatabaseEndpointPickerRow.highlight(nil, in: rows, current: nil) == nil)
++        #expect(DatabaseEndpointPickerRow.moved(from: nil, by: 1, in: rows) == nil)
++        #expect(DatabaseEndpointPickerRow.moved(from: nil, by: 1, in: []) == nil)
++    }
++
++    @Test("Opening the chooser again starts on what was chosen, at every level")
++    func startsOnTheCurrentChoice() {
++        let shop = connection("Shop")
++        let current = DatabaseEndpoint.from(connection: shop).withDatabase("orders").withSchema("audit")
++
++        let connections = DatabaseEndpointPickerRow.connections([connection("Music"), shop], side: .source)
++        #expect(DatabaseEndpointPickerRow.highlight(nil, in: connections, current: current) == connections[1].id)
++
++        let databases = DatabaseEndpointPickerRow.databases(["app", "orders"], of: shop, opensSchemas: true)
++        #expect(DatabaseEndpointPickerRow.highlight(nil, in: databases, current: current) == databases[1].id)
++
++        let schemas = DatabaseEndpointPickerRow.schemas(["public", "audit"], of: current)
++        #expect(DatabaseEndpointPickerRow.highlight(nil, in: schemas, current: current) == schemas[1].id)
++        #expect(schemas.map { $0.isPick(of: current) } == [false, true])
++    }
++
++    @Test("Going back lands on the row that opened the level")
++    func backLandsOnTheRowThatOpened() {
++        let shop = connection("Shop")
++        let connections = DatabaseEndpointPickerRow.connections([connection("Music"), shop], side: .source)
++        #expect(DatabaseEndpointRoute.databases(shop.id).rowID == connections[1].id)
++
++        let databases = DatabaseEndpointPickerRow.databases(["app", "orders"], of: shop, opensSchemas: true)
++        guard case .open(let route) = databases[1].choice else {
++            Issue.record("a database with schemas should open them")
++            return
++        }
++        #expect(route.rowID == databases[1].id)
++    }
++
++    @Test("A connection that lists no databases has itself to choose")
++    func noDatabasesLeavesTheConnection() {
++        let rows = DatabaseEndpointPickerRow.databases([], of: connection("Shop"), opensSchemas: true)
++        #expect(rows.count == 1)
++        guard case .pick = rows.first?.choice else {
++            Issue.record("the only row should pick the connection's own database")
++            return
++        }
++    }
++}
+```
+
+**File**: `apple/changelog.d/5568.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+Terminal tabs open links with Ctrl+click, and a connection's sidebar menu opens its command-line client.
++Choosing a database in Compare & Sync and Copy To works from the keyboard, and has a Back button.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5023** (2026-12-14): docs(core): ADR 0126's sealed-password note names 0.90, since the presets shipped in 0.91.0 (@datlechin)
-- **PR #5022** (2026-12-14): chore(release): v0.91.0 (@datlechin)
-- **PR #5021** (2026-12-14): chore(release): v0.91.0 (@datlechin)
-- **PR #5020** (2026-12-14): fix(linux): close the terminal follow-ups' review findings (@datlechin)
-- **PR #5019** (2026-12-14): feat(linux): open terminal links, draw right-to-left rows and box glyphs, and open a row's client from the tree (@datlechin)
-- **PR #5017** (2026-12-14): chore(release): v0.91.0 (@datlechin)
+- **PR #5572** (2026-12-25): chore(release): move release/0.93 to main 7fe45f3450 for v0.93.0-beta.3 (@datlechin)
+- **PR #5571** (2026-12-25): chore(release): v0.92.1 (@datlechin)
+- **PR #5570** (2026-12-25): test(windows): four tests wait for the app instead of racing it (@datlechin)
+- **PR #5569** (2026-12-24): fix(macos): the footer leaves unsaved rows out of its range, and Generate Rows shows its whole preview (@datlechin)
+- **PR #5568** (2026-12-24): fix(macos): the database chooser works from the keyboard and goes back (@datlechin)
+- **PR #5567** (2026-12-24): fix(macos): Compare & Sync opens at its own size (@datlechin)
 
 ---
 
@@ -2601,35 +2771,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(linux): fix the terminal's two app tests that failed in CI
+## X. macos): changing tabs keeps the sort, and the inspector has no white band
 
 **RULE**:
-When implementing operations in `linux/crates/app/src/services/terminal/launch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45878cbe`: test(linux): fix the terminal's two app tests that failed in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa884cfd`: macos): changing tabs keeps the sort, and the inspector has no white band. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `linux/crates/app/src/services/terminal/launch.rs`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/design.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        // A folder the root makes itself, as the app's is, since a temporary folder's mode follows the umask.
-        let parent = tempfile::tempdir().expect("a folder");
-        let root = parent.path().join("terminal");
-        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, &root).expect("the roots");
+- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there. In an inspector, pass `blendsIntoItem`, or the bar is a white band across its material.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        let root = tempfile::tempdir().expect("a folder");
-        let roots = trusted_roots(&target(TlsMode::VerifyFull), &tls, root.path()).expect("the roots");
+- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45878cbe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa884cfd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -21821,3 +21821,4 @@ Every entry in this ledger must capture:
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `742fd81c` | Multi-dimensional audit evidence | 2026-12-25T07:14:07.659Z |
 | `learn-github-melnixdev-seo-crawl-audit` | `https://github.com/MelnixDev/seo-crawl-audit` | `16f6cc85` | Multi-dimensional audit evidence | 2026-12-25T07:14:08.082Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `5b9f21de` | Multi-dimensional audit evidence | 2026-12-25T07:14:17.517Z |
+| `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `7fe45f34` | Multi-dimensional audit evidence | 2026-12-25T07:30:53.597Z |

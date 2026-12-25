@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-RYHO",
-    "timestamp": "2026-12-23T07:42:36.636Z",
-    "repository": "ShayanAbbas1/dbdelve",
-    "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "744a6a0f5f0f90bf0479898715493d61fc781c9b3532720556e43b570fbe3a83",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-9Z1Y",
     "timestamp": "2026-12-23T07:56:37.174Z",
     "repository": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
@@ -7490,6 +7475,21 @@
     "repository": "CaviraOSS/LongMemory",
     "learningId": "learn-github-caviraoss-longmemory",
     "contentHash": "1fc3f36ff7f0c95f212961bfebbad708ae21554f8dd0a318685a8425a43cd57a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-8LCM",
+    "timestamp": "2026-12-25T07:30:53.590Z",
+    "repository": "TableProApp/TablePro",
+    "learningId": "learn-github-tableproapp-tablepro",
+    "contentHash": "32e19a9eff8b971b24573f7e78000332df99200089c08e2ec3d620e3cde955e2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

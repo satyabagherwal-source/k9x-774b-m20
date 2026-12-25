@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T07:14:26.548Z",
+  "last_updated": "2026-12-25T07:31:03.165Z",
   "total_records": 4761,
   "domains": {
     "A": {
@@ -17552,8 +17552,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "dd2fb600904fcaf99f5e6a7ab036577180c77d7a564be25a6bb6e28bf56519e8",
-      "created_at": "2026-12-24T07:01:43.329Z"
+      "content_hash": "e5a767108524065e0cf8703360c6351cc13b31b40120ac36428aa6de250283b8",
+      "created_at": "2026-12-25T07:31:03.165Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -24157,8 +24157,8 @@
       "title": "Architecture Intelligence: TableProApp/TablePro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-architecture-intelligence-tableproapp-tablepro-core-invaria.md",
       "repository": "TableProApp/TablePro",
-      "content_hash": "fd7303381a7ca07bc573e8f990d81aca1a36dcb8efa79aa2ad5e889938b7b81d",
-      "created_at": "2026-12-14T18:03:26.461Z"
+      "content_hash": "70900ea4a6b88f5c89640ad2c449d768abe15ec38ca084aa80004aac3e132788",
+      "created_at": "2026-12-25T07:30:54.378Z"
     },
     "DOM-D-3B7C0B67": {
       "record_id": "DOM-D-3B7C0B67",
@@ -24217,8 +24217,8 @@
       "title": "Architecture Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-learnings-architecture-intelligence-tableproapp-tablepro-le.md",
       "repository": "tableproapp-tablepro-learnings",
-      "content_hash": "1dfcd5d11ef551c6c72e21ab0a1e8677a132d44376d209ccacd65711bb2f304b",
-      "created_at": "2026-12-14T18:03:32.885Z"
+      "content_hash": "f62995f86c8484963816c450a85eba1b4d8a642c0f0016412158c8698f83b10b",
+      "created_at": "2026-12-25T07:30:58.811Z"
     },
     "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants",
@@ -25932,8 +25932,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c5e6b4c6b13b2fa570ac414963db0974fbfa2621f532b863d2b24c4a243c6d1b",
-      "created_at": "2026-12-25T06:49:20.313Z"
+      "content_hash": "6f000e1471818bf82b5d981ef946fa905e1f974c83ad4a9c45d8b049f3aefe8d",
+      "created_at": "2026-12-25T07:31:00.916Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

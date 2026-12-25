@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T07:14:21.391Z",
-    "lastVerified": "2026-12-25T07:14:21.391Z",
+    "lastChecked": "2026-12-25T07:30:57.508Z",
+    "lastVerified": "2026-12-25T07:30:57.508Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -272,8 +272,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T06:37:45.583Z",
-    "lastVerified": "2026-12-25T06:37:45.583Z",
+    "lastChecked": "2026-12-25T07:30:54.541Z",
+    "lastVerified": "2026-12-25T07:30:54.541Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -565,9 +565,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-25T00:39:08.198Z",
+    "lastChecked": "2026-12-25T07:30:49.390Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-25T00:39:08.198Z"
+    "lastVerified": "2026-12-25T07:30:49.390Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -2254,12 +2254,12 @@
     "lastVerified": "2026-12-25T04:42:52.739Z"
   },
   "crate-crate": {
-    "name": "crate/crate",
+    "name": "crate",
     "officialUrl": "https://github.com/crate/crate",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-23T23:41:12.357Z",
-    "lastVerified": "2026-12-23T23:41:12.357Z",
+    "lastChecked": "2026-12-25T07:30:51.963Z",
+    "lastVerified": "2026-12-25T07:30:51.963Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-crate",
@@ -2268,7 +2268,8 @@
     "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "44a2af87"
   },
   "zeronsh-zeron": {
     "name": "zeron",
@@ -2877,9 +2878,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-24T02:20:46.949Z",
+    "lastChecked": "2026-12-25T07:30:46.863Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-24T02:20:46.949Z"
+    "lastVerified": "2026-12-25T07:30:46.863Z"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -8585,5 +8586,36 @@
     "lastChecked": "2026-12-25T07:14:04.844Z",
     "revisionIdentifier": "42687669",
     "lastVerified": "2026-12-25T07:14:04.844Z"
+  },
+  "folkbench-folkbench": {
+    "name": "folkbench",
+    "officialUrl": "https://github.com/Folkbench/folkbench",
+    "lastChecked": "2026-12-25T07:30:39.224Z",
+    "revisionIdentifier": "9474530f",
+    "lastVerified": "2026-12-25T07:30:39.224Z"
+  },
+  "istifano-seo-auditor": {
+    "name": "seo-auditor",
+    "officialUrl": "https://github.com/ISTIFANO/seo-auditor",
+    "lastChecked": "2026-12-25T07:30:41.852Z",
+    "revisionIdentifier": "87ba51e6",
+    "lastVerified": "2026-12-25T07:30:41.852Z"
+  },
+  "tableproapp-tablepro": {
+    "name": "TableProApp/TablePro",
+    "officialUrl": "https://github.com/TableProApp/TablePro",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-25T07:30:51.566Z",
+    "lastVerified": "2026-12-25T07:30:51.566Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tableproapp-tablepro",
+    "contentHash": "32e19a9eff8b971b24573f7e78000332df99200089c08e2ec3d620e3cde955e2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

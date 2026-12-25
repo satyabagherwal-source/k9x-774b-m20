@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source**: github ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
-> **Source Version**: `9929fc96`  
+> **Source Version**: `7fe45f34`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T13:00:08.759Z  
+> **Timestamp**: 2026-12-25T07:30:51.696Z  
 > **Learning ID**: `learn-github-tableproapp-tablepro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,17 +17,17 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T13:00:08.753Z  
+> **Harvest Timestamp**: 2026-12-25T07:30:51.566Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `TableProApp/TablePro`
-- **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
+- **Description**: Free, open-source native database client for macOS, Windows, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6664 stars
+- **Stars / Engagement**: 6679 stars
 
 ---
 
@@ -546,7 +546,7 @@ let package = Package(
         ),
         .target(
             name: "TableProGoogleCloud",
-            dependencies: ["TableProSQLQuoting"],
+            dependencies: ["TableProHTTP", "TableProSQLQuoting", "TableProWireIO"],
             path: "Sources/TableProGoogleCloud"
         ),
         .target(
@@ -554,8 +554,7 @@ let package = Package(
             dependencies: ["TableProGoogleCloud", "TableProSQLQuoting"],
             path: "Sources/TableProSpannerCore"
         ),
-        .target(
-            name: "TablePr
+        .
 ```
 
 ### Core Architecture Module: `apple/Packages/TableProCore/Sources/CSQLite/include/sqlite3.h`
@@ -1801,11 +1800,11 @@ public enum MongoVocabulary {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5191** (2026-12-21): **Linux: resident peak test fails when other tests in the binary free memory**
-  *Symptoms*: Follow-up to #5189.  **What fails.** `conformance::resident_peak::tests::a_reset_peak_counts_only_what_came_after` (`core/crates/test-support/src/conformance/resident_peak.rs:77`) failed in the Flatpak Devel (x86_64) job of run 50731662354: `11210752 bytes for 24 MiB held`, under its 12 MiB bar. The test reads the process's resident peak while the other tests in the same binary allocate and free, so the growth it sees depends on what runs beside it.  **Fix.** Measure in a process of its own (a child process or a test binary with one test), or assert on a quantity the neighbouring tests cannot move, such as the peak staying below 96 MiB after the reset. 
+- **Issue #5503** (2026-12-24): **iOS: a second table opened after a relaunch loads forever**
+  *Symptoms*: On iPhone, a table opened after the app restored a connection can load forever. The spinner flickers and the app keeps one core busy.  **Steps** (sample database, iOS 27.1 simulator, main at a4413a2ed)  1. Open the sample database, then quit the app and launch it again. It comes back to the table list. 2. Open a table, for example Invoice. It loads. 3. Go back and open another one, for example Album.  Album shows the spinner and never its rows, at 85 to 100% CPU. It keeps going until you go back. Cards and Grid both do it. The steps failed in every run of the repro.  **What the debugger shows**  - `DataBrowserView` appears, starts `viewModel.load(isInitial: true)`, disappears (`onDisappear` runs `viewModel.cancel()`), and appears again, about as fast as it can. - Each round publishes and withdraws the Data menu through `SceneMenuState.table`. `SceneRootView.body` reads it, so `ConnectionListView` and its `NavigationSplitView` rebuild twice a round. - That is not the cause. The loop goes on with those reads moved out of `SceneRootView.body`, and also with `publishTable` skipped in the debugger. - `ScenePresenter.compactColumn` and `columnVisibility` setters and `showDetail()` were not hit during the loop.  The cause is not known. What takes the pushed detail off screen is the next thing to find.  It was seen on one simulator, an iPhone with two displays. No other device was tried.  Found while working on #5430, which does not cause it: main without that change does the same. 
 
-- **Issue #5185** (2026-12-21): **Windows: TerminalTests type into PowerShell before its prompt and time out on a slow runner**
-  *Symptoms*: Follow-up to #5159.  **What fails.** `TablePro.Interop.Tests.TerminalTests.ADragKeepsItsStartThroughAScroll` timed out after 30 s on Windows (x64) in run 50722921373: the screen held only the `PowerShell 7.6.11` banner, no prompt and none of the 40 lines the test typed. #5159 changes no terminal code.  **Where.** `windows/tests/TablePro.Interop.Tests/TerminalTests.cs:222`. `TerminalProbe.OpenShellAsync` returns once the session opens, and the test types at once, before PowerShell has drawn its prompt, so input sent while the shell starts can be lost on a slow runner.  **Fix.** Have the probe wait for the shell's first prompt before a test types, and use that in every `TerminalTests` case that types into a fresh shell. 
+- **Issue #5452** (2026-12-23): **Windows: text built in code follows the app's theme**
+  *Symptoms*: From the December 2026 UI review. Each line says what the app does today and what should change. Confirm a line in the current code before fixing it.  - [ ] **Dialogs and panes built in code** (WN2). With Settings > Theme set to Dark on a light Windows, or the reverse, secondary text is drawn in the other theme's colour and nearly disappears. **Change:** Use the existing text styles (`SecondaryCaptionTextBlockStyle` and its siblings), as the import dialog does. Add a check that fails on a brush read this way.  Nothing here removes a capability. A change people will notice needs a changelog fragment and a paired docs pull request. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1822,706 +1821,923 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1bdab9d3` (2026-12-20)
-**Commit Message**: fix: grade statements as each engine runs them, confine DuckDB files and enforce certificate checks
+### Incident Patch 1: `aa884cfd` (2026-12-24)
+**Commit Message**: fix(macos): changing tabs keeps the sort, and the inspector has no white band (#5554)
 
-- fix(sql): read quotes, numbers, comments and names as each engine lexes them
-- fix(core): lex numbers, quotes and names in the gate as each server does
-- fix(sql): classify external statements as each engine runs them
-- fix(core): read a lone ClickHouse dollar as its own token
-- test(sql): give the cut statement gate test a database its scope can hold
-- fix(sql): read function calls, fragments and raw filters as the engine lexes them
-- test(sql): send the external path only statements the gate lets through
-- ci: run the iOS suite when the outside-reach names change
-- fix(safe-mode): read Cypher by scalar as Neo4j lexes it and grade APOC routines
-- fix(safe-mode): tier Elasticsearch requests on the route and body the driver sends
-- fix(redis): grade index drops, module scripts and NUL command names as Redis runs them
-- fix(safe-mode): count turning off a DynamoDB stream or changing its key as destructive
-- fix(plugin-mssql): bracket-quote the database name db-lib switches to
-- docs(linux): name the Redis commands Safe Mode Off confirms
-- fix(core-ssh): refuse a percent sign in a ju
-
-**File**: `.github/workflows/ci-lint.yml` (modified, +4/-0)
+**File**: `.claude/rules/design.md` (modified, +1/-1)
 ```diff
-@@ -185,6 +185,10 @@ jobs:
-       - name: Check PostgreSQL SQL calls built-ins through pg_catalog
-         run: python3 apple/scripts/ci/check-postgresql-qualified-calls.py
+@@ -23,7 +23,7 @@ Use the control AppKit or SwiftUI already has, the way Apple documents it, in th
  
-+      # A DuckDB file's macro answers for a built-in the drivers' own SQL calls by its bare name.
-+      - name: Check the DuckDB drivers call built-ins through system.main
-+        run: python3 scripts/ci/check-duckdb-qualified-calls.py
-+
-       - name: Check the statement classifiers read words through the grammar's tokens
-         run: python3 apple/scripts/ci/check-classifier-text-matching.py
+ - **Glass belongs to controls and navigation**: toolbars, sidebars, inspectors, floating bars. Content such as the grid, the editor, lists and forms sits on the window's background. Don't put glass on content or on other glass.
+ - **Take glass from the system** (`.buttonStyle(.glass)`, `glassEffect` in a `GlassEffectContainer`, `NSGlassEffectView`). Don't imitate it with a blur.
+-- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there.
++- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there. In an inspector, pass `blendsIntoItem`, or the bar is a white band across its material.
+ - **A window or sheet takes its content's size**: `sizingOptions = .preferredContentSize`, or `.presentationSizing(.fitted)` for a SwiftUI sheet. A sheet that loads content after it opens needs a minimum height that fits it.
+ - **A hosting controller inside a split item, a cell or a sized container sets `sizingOptions = []`.** Otherwise its content's minimum width locks the window's dividers.
+ - **A split item's `holdingPriority` stays below 490**, or its divider can't be dragged. Use `.splitPaneHolding`.
+```
+
+**File**: `apple/AGENTS.md` (modified, +1/-0)
+```diff
+@@ -52,6 +52,7 @@ Don't pass `SWIFT_VERSION=`, or turn on parallel testing or retries. Don't run `
+ - **Nothing in the Mac app may depend on the `TableProPluginKit` package**: `.claude/rules/plugin-system.md`.
+ - **A `switch` over `DatabaseType` keeps a `default`.** Plugins add their own types.
+ - **Don't write `ForEach($items)` over an `@Observable` list that can shrink.** It crashes. Use `ForEach(items)` with a binding you make yourself.
++- **Use `onValueChange(of:)` when the action reads a value the view was given.** The one-parameter `onChange(of:)`, all macOS 13 has, still sees the value from before the change.
+ - **Log with `Logger(subsystem: "com.TablePro", category: ...)`**, not `print()`.
  
+ ## Every change
 ```
 
-**File**: `apple/Native/HanaBridge/internal/hana/tls.go` (modified, +4/-0)
+**File**: `apple/TablePro/Core/Plugins/PluginManager+Registration.swift` (modified, +25/-4)
 ```diff
-@@ -50,6 +50,10 @@ func buildTLSConfig(config connectionConfig, host string) (*tls.Config, *bridgeE
- 	case tlsModePreferred, tlsModeRequired:
- 		settings.InsecureSkipVerify = true
- 	case tlsModeVerifyCA:
-+		// A nil pool means the system roots, and this mode checks no name: any public certificate would pass.
-+		if roots == nil {
-+			return nil, configurationError("caCertificate")
-+		}
- 		settings.InsecureSkipVerify = true
- 		settings.VerifyConnection = peerChainVerifier(roots, "")
- 	case tlsModeVerifyIdentity:
-```
-
-**File**: `apple/Native/HanaBridge/internal/hana/tls_test.go` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+package hana
-+
-+import "testing"
-+
-+func TestVerifyCAWithoutCACertificateIsRefused(t *testing.T) {
-+	for _, path := range []string{"", "   "} {
-+		config := connectionConfig{
-+			Host: "hana.corp.example", Port: 443, Username: "SYSTEM", TLSMode: tlsModeVerifyCA, CACertificatePath: path,
-+		}
-+		settings, failure := buildTLSConfig(config, config.hostName())
-+		if failure == nil || settings != nil {
-+			t.Fatalf("Verify CA with CA path %q was accepted", path)
-+		}
-+		if failure.Kind != kindConfiguration || failure.Message != "caCertificate" {
-+			t.Fatalf("Verify CA with CA path %q failed as %+v", path, failure)
-+		}
-+	}
-+}
-+
-+func TestVerifyIdentityWithoutCACertificateChecksTheSystemRoots(t *testing.T) {
-+	config := connectionConfig{Host: "hana.corp.example", Port: 443, Username: "SYSTEM", TLSMode: tlsModeVerifyIdentity}
-+	settings, failure := buildTLSConfig(config, config.hostName())
-+	if failure != nil {
-+		t.Fatalf("Verify Identity without a CA certificate failed: %+v", failure)
-+	}
-+	if settings.InsecureSkipVerify || settings.RootCAs != nil || settings.ServerName != "hana.corp.example" {
-+		t.Fatalf("Verify Identity does not check the system roots and the host: %+v", settings)
-+	}
-+}
-```
-
-**File**: `apple/Packages/TableProCore/Package.swift` (modified, +1/-1)
-```diff
-@@ -613,7 +613,7 @@ let package = Package(
-         ),
-         .testTarget(
-             name: "TableProPluginKitTests",
--            dependencies: ["TableProPluginKit", "TableProSQLQuoting"],
-+            dependencies: ["TableProPluginKit", "TableProSQLQuoting", "TableProTLSTestFixtures"],
-             path: "Tests/TableProPluginKitTests"
-         ),
-         .testTarget(
-```
-
-**File**: `apple/Packages/TableProCore/Sources/CSQLite/include/tablepro_sqlite3.h` (modified, +1/-0)
-```diff
-@@ -4,5 +4,6 @@
- #include "sqlite3.h"
+@@ -401,15 +401,32 @@ extension PluginManager {
+     }
  
- int tablepro_sqlite3_set_extension_loading(sqlite3 *db, int enabled, int *isEnabled);
-+int tablepro_sqlite3_set_defensive(sqlite3 *db, int enabled, int *isEnabled);
+     func tableEntityName(for databaseType: DatabaseType) -> String {
+-        PluginMetadataRegistry.shared.snapshot(for: databaseType)?
+-            .schema.tableEntityName ?? "Tables"
++        Self.localizedEntityName(PluginMetadataRegistry.shared.snapshot(for: databaseType)?
++            .schema.tableEntityName ?? "Tables")
+     }
  
- #endif
+     func containerEntityName(for databaseType: DatabaseType) -> String {
++        Self.localizedEntityName(declaredContainerEntityName(for: databaseType))
++    }
++
++    func declaredContainerEntityName(for databaseType: DatabaseType) -> String {
+         PluginMetadataRegistry.shared.snapshot(for: databaseType)?
+             .schema.containerEntityName ?? "Database"
+     }
+ 
++    // A plugin declares its names in English. The everyday words follow the app's language; an engine's own term,
++    // such as Keyspace, stays as its documentation writes it.
++    static func localizedEntityName(_ declared: String) -> String {
++        switch declared {
++        case "Tables":    return String(localized: "Tables")
++        case "Database":  return String(localized: "Database")
++        case "Databases": return String(localized: "Databases")
++        case "Schema":    return String(localized: "Schema")
++        case "Schemas":   return String(localized: "Schemas")
++        default:          return declared
++        }
++    }
++
+     func defaultUnixSocketPath(for databaseType: DatabaseType) -> String? {
+         PluginMetadataRegistry.shared.snapshot(for: databaseType)?
+             .connection.defaultUnixSocketPath
+@@ -421,16 +438,20 @@ extension PluginManager {
+     }
+ 
+     func containerEntityNamePlural(for databaseType: DatabaseType) -> String {
+-        containerEntityName(for: databaseType) + "s"
++        Self.localizedEntityName(declaredContainerEntityName(for: databaseType) + "s")
+     }
+ 
+     func schemaEntityName(for databaseType: DatabaseType) -> String {
++        Self.localizedEntityName(declaredSchemaEntityName(for: databaseType))
++    }
++
++    private func declaredSchemaEntityName(for databaseType: DatabaseType) -> String {
+         PluginMetadataRegistry.shared.snapshot(for: databaseType)?
+             .schema.schemaEntityName ?? "Schema"
+     }
+ 
+     func schemaEntityNamePlural(for databaseType: DatabaseType) -> String {
+-        schemaEntityName(for: databaseType) + "s"
++        Self.localizedEntityName(declaredSchemaEntityName(for: databaseType) + "s")
+     }
+ 
+     func supportsCascadeDrop(for databaseType: DatabaseType) -> Bool {
 ```
 
-**File**: `apple/Packages/TableProCore/Sources/CSQLite/tablepro_sqlite3.c` (modified, +4/-0)
+**File**: `apple/TablePro/Core/Windows/Shell/MainSplitViewController.swift` (modified, +1/-1)
 ```diff
-@@ -3,3 +3,7 @@
- int tablepro_sqlite3_set_extension_loading(sqlite3 *db, int enabled, int *isEnabled) {
-     return sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION, enabled ? 1 : 0, isEnabled);
+@@ -295,7 +295,7 @@ internal final class MainSplitViewController: NSSplitViewController {
+ 
+         inspectorPaneHost = WorkspacePaneHost()
+         inspectorPaneHost.installBackdrop(SplitItemBackdrop.makeView())
+-        inspectorSplitItem = SplitItemTopBar(content: inspectorPaneHost, bar: trailingPaneBar) {
++        inspectorSplitItem = SplitItemTopBar(content: inspectorPaneHost, bar: trailingPaneBar, blendsIntoItem: true) {
+             NSSplitViewItem(inspectorWithViewController: $0)
+         }.item
+         inspectorSplitItem.canCollapse = true
+```
+
+**File**: `apple/TablePro/Extensions/View+OnValueChange.swift` (modified, +13/-2)
+```diff
+@@ -8,6 +8,9 @@ import SwiftUI
+ internal extension View {
+     /// The two-value `onChange(of:_:)` is macOS 14. This keeps the previous value in local
+     /// state so the single-value form can still report what it was.
++    ///
++    /// Use it too when the action reads a value the view was given: the single-value form runs the
++    /// closure from before the change.
+     func onValueChange<Value: Equatable>(
+         of value: Value,
+         _ action: @escaping (Value, Value) -> Void
+@@ -47,17 +50,25 @@ private struct PairedValueChangeModifier<Value: Equatable>: ViewModifier {
+     /// Seeded on the first appearance only. A pane re-attached after a workspace switch runs
+     /// `onAppear` before the change it missed while detached, so a reseed would swallow that change.
+     @State private var previous: Value?
++    @State private var latest = LatestAction<Value>()
+ 
+     func body(content: Content) -> some View {
+-        content
++        latest.run = action
++        return content
+             .onAppear {
+                 if previous == nil { previous = value }
+             }
+             .onChange(of: value) { current in
+                 let old = previous ?? current
+                 previous = current
+                 guard old != current else { return }
+-                action(old, current)
++                latest.run(old, current)
+             }
+     }
  }
 +
-+int tablepro_sqlite3_set_defensive(sqlite3 *db, int enabled, int *isEnabled) {
-+    return sqlite3_db_config(db, SQLITE_DBCONFIG_DEFENSIVE, enabled, isEnabled);
++/// The one-parameter `onChange` runs the closure from before the change, so an action reading a value its view was given
++/// sees the old one. The change is delivered after the body has run again, by when this holds the new closure.
++private final class LatestAction<Value> {
++    var run: (Value, Value) -> Void = { _, _ in }
 +}
 ```
 
-**File**: `apple/Packages/TableProCore/Sources/TableProCassandraCore/CassandraContactPoints.swift` (added, +20/-0)
+**File**: `apple/TablePro/Views/AIChat/AIChatPanelView.swift` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,20 @@
+@@ -63,7 +63,7 @@ struct AIChatPanelView: View {
+             viewModel.connection = connection
+             viewModel.trackTableMentions()
+         }
+-        .onChange(of: connection.id) { _ in
++        .onValueChange(of: connection.id) { _, _ in
+             viewModel.connection = connection
+         }
+         .task(id: ModelListTrigger(
+```
+
+**File**: `apple/TablePro/Views/Compare/CompareTableScopeEditor.swift` (modified, +3/-3)
+```diff
+@@ -92,13 +92,13 @@ internal struct CompareTableScopeEditor: View {
+         .padding(.vertical, 8)
+         .disabled(!session.canChangeSetup)
+         .onAppear(perform: prepare)
+-        .onChange(of: plan.id) { _ in
++        .onValueChange(of: plan.id) { _, _ in
+             commitSourceFilter()
+             commitTargetFilter()
+             prepare()
+         }
+-        .onChange(of: plan.scope.sourceFilter) { _ in syncDraftsFromScope() }
+-        .onChange(of: plan.scope.targetFilter) { _ in syncDraftsFromScope() }
++        .onValueChange(of: plan.scope.sourceFilter) { _, _ in syncDraftsFromScope() }
++        .onValueChange(of: plan.scope.targetFilter) { _, _ in syncDraftsFromScope() }
+         .onValueChange(of: focusedField) { previous, current in
+             if previous == sourceFieldIdentity, current != sourceFieldIdentity {
+                 commitSourceFilter()
+```
+
+**File**: `apple/TablePro/Views/Components/DesignSystem/ChoiceTiles.swift` (modified, +3/-1)
+```diff
+@@ -77,7 +77,9 @@ struct ChoiceTileButton: View {
+                 Image(systemName: symbol)
+                     .frame(width: 20)
+             }
+-            .frame(maxWidth: .infinity, alignment: .leading)
++            // The system button trims its side margins once its label would rather be wider than it is, so a tile with a
++            // wrapped detail started 7 pt before its neighbors. A small ideal width keeps the margins equal.
++            .frame(minWidth: 0, idealWidth: 200, maxWidth: .infinity, alignment: .leading)
+         }
+         .toggleStyle(.button)
+         .buttonBorderShape(.roundedRectangle)
+```
+
+---
+
+### Incident Patch 2: `4a2a9897` (2026-12-24)
+**Commit Message**: fix(macos): the footer leaves unsaved rows out of its range, and Generate Rows shows its whole preview (#5569)
+
+**File**: `apple/TablePro/Core/Coordinators/FindCoordinator.swift` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ final class FindCoordinator {
+               tab.filterState.filters.isEmpty else { return false }
+         let rows = parent.tabSessionRegistry.tableRows(for: tabID)
+         // The server searches a cut value whole, where the page holds only its first characters.
+-        let pageIsPartial = tab.pagination.hasUnloadedRows(loadedRowCount: rows.rows.count) || rows.hasUnloadedValues
++        let pageIsPartial = tab.pagination.hasUnloadedRows(loadedRowCount: rows.fetchedRowCount) || rows.hasUnloadedValues
+         return pageIsPartial && !serverSearchableColumns(in: rows).isEmpty
+     }
+ 
+```
+
+**File**: `apple/TablePro/Core/Coordinators/PaginationCoordinator.swift` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ final class PaginationCoordinator: ObservableObject {
+ 
+     func goToNextPage() {
+         guard canSeek, let (tab, _) = parent.tabManager.selectedTabAndIndex, tab.tabType == .table else { return }
+-        let loadedRowCount = parent.tabSessionRegistry.tableRows(for: tab.id).rows.count
++        let loadedRowCount = parent.tabSessionRegistry.tableRows(for: tab.id).fetchedRowCount
+         guard tab.pagination.canGoToNextPage(loadedRowCount: loadedRowCount) else { return }
+         paginateAfterConfirmation(tabId: tab.id, move: .next) { $0.goToNextPage(loadedRowCount: loadedRowCount) }
+     }
+```
+
+**File**: `apple/TablePro/Models/Query/Result/ResultStatusModel.swift` (modified, +6/-5)
+```diff
+@@ -192,9 +192,9 @@ struct ResultStatusModel: Equatable {
+         }
+         guard snapshot.tabType == .table else { return false }
+         if pagination.hasExactRowCount, let total = pagination.totalRowCount {
+-            return total > snapshot.rowCount
++            return total > snapshot.fetchedRowCount
+         }
+-        return pagination.hasPreviousPage || pagination.canGoToNextPage(loadedRowCount: snapshot.rowCount)
++        return pagination.hasPreviousPage || pagination.canGoToNextPage(loadedRowCount: snapshot.fetchedRowCount)
+     }
+ 
+     private static func resolveReadout(snapshot: StatusBarSnapshot, selectedRowCount: Int) -> ResultStatusReadout {
+@@ -220,11 +220,12 @@ struct ResultStatusModel: Equatable {
+             return .partialLoad(displayed)
+         }
+ 
+-        if snapshot.tabType == .table {
++        // With nothing fetched, only unsaved rows are on screen and there is no range to name.
++        if snapshot.tabType == .table, snapshot.fetchedRowCount > 0 {
+             if let total = pagination.totalRowCount, total > 0 {
+                 return .range(
+                     start: pagination.rangeStart,
+-                    end: pagination.rangeEnd(loadedRowCount: snapshot.rowCount),
++                    end: pagination.rangeEnd(loadedRowCount: snapshot.fetchedRowCount),
+                     total: total,
+                     isEstimate: pagination.isApproximateRowCount
+                 )
+@@ -233,7 +234,7 @@ struct ResultStatusModel: Equatable {
+             if snapshot.isPagedWithUnknownTotal || pagination.isCountPending {
+                 return .rangeOfUnknownTotal(
+                     start: pagination.rangeStart,
+-                    end: pagination.rangeEnd(loadedRowCount: snapshot.rowCount)
++                    end: pagination.rangeEnd(loadedRowCount: snapshot.fetchedRowCount)
+                 )
+             }
+         }
+```
+
+**File**: `apple/TablePro/Models/Query/Result/StatusBarSnapshot.swift` (modified, +6/-0)
+```diff
+@@ -12,6 +12,9 @@ struct StatusBarSnapshot: Equatable {
+     let hasColumns: Bool
+     /// Rows held in the loaded page buffer.
+     let rowCount: Int
++    /// Rows of the page that came from the server. Kept apart from `rowCount` because a row waiting for Save is in no
++    /// total: counting it gave "1-11 of 10 rows".
++    let fetchedRowCount: Int
+     /// Rows the grid is actually showing, which a per-column value filter narrows without re-querying.
+     ///
+     /// Kept apart from `rowCount` because selection indices are display positions: counting a
+@@ -34,6 +37,7 @@ struct StatusBarSnapshot: Equatable {
+         hasRows: Bool,
+         hasColumns: Bool,
+         rowCount: Int,
++        fetchedRowCount: Int? = nil,
+         displayRowCount: Int? = nil,
+         isValueFiltered: Bool = false,
+         hasTableName: Bool,
+@@ -48,6 +52,7 @@ struct StatusBarSnapshot: Equatable {
+         self.hasRows = hasRows
+         self.hasColumns = hasColumns
+         self.rowCount = rowCount
++        self.fetchedRowCount = fetchedRowCount ?? rowCount
+         self.displayRowCount = displayRowCount ?? rowCount
+         self.isValueFiltered = isValueFiltered
+         self.hasTableName = hasTableName
+@@ -83,6 +88,7 @@ struct StatusBarSnapshot: Equatable {
+             hasRows: !(tableRows?.rows.isEmpty ?? true),
+             hasColumns: !(tableRows?.columns.isEmpty ?? true),
+             rowCount: loaded,
++            fetchedRowCount: tableRows?.fetchedRowCount,
+             displayRowCount: displayed,
+             isValueFiltered: displayed != loaded,
+             hasTableName: tab?.tableContext.tableName != nil,
+```
+
+**File**: `apple/TablePro/Models/Query/Tab/TableRows.swift` (modified, +2/-0)
+```diff
+@@ -8,6 +8,8 @@ import TableProPluginKit
+ 
+ struct TableRows: Sendable {
+     var rows: ContiguousArray<Row>
++    // The rows that came from the server: a row waiting for Save is in `rows` but on no page.
++    var fetchedRowCount: Int { rows.count - overlay.insertedCount }
+     private var positions: RowPositions
+     private var sparse = SparseRowState()
+     // The fetched values held columnar in the core store (ADR 0063), original (pre-mask): masks and edits apply at
+```
+
+**File**: `apple/TablePro/Views/Main/Child/DataTabGridAdapter.swift` (modified, +1/-1)
+```diff
+@@ -62,7 +62,7 @@ final class DataTabGridAdapter: DataGridDataSource, DataGridActions {
+     // A cut value holds only its first characters, so a find over it covers part of the page, as over a page of more.
+     var gridHasUnloadedRows: Bool {
+         guard let tab else { return false }
+-        return tab.pagination.hasUnloadedRows(loadedRowCount: gridRows.rows.count) || gridRows.hasUnloadedValues
++        return tab.pagination.hasUnloadedRows(loadedRowCount: gridRows.fetchedRowCount) || gridRows.hasUnloadedValues
+     }
+ 
+     var gridHighlightRules: [HighlightRule] {
+```
+
+**File**: `apple/TablePro/Views/Results/ResultStatusBar.swift` (modified, +1/-1)
+```diff
+@@ -172,7 +172,7 @@ struct ResultStatusBar: View {
+     private var paginationControls: some View {
+         PaginationControlsView(
+             pagination: snapshot.pagination,
+-            loadedRowCount: snapshot.rowCount,
++            loadedRowCount: snapshot.fetchedRowCount,
+             tabId: snapshot.tabId,
+             showsPageNavigation: model.controls.showsPageNavigation,
+             maximumPageSize: snapshot.paginationCapability.maximumRows,
+```
+
+**File**: `apple/TablePro/Views/RowGeneration/GenerateRowsConfigureView.swift` (modified, +5/-4)
+```diff
+@@ -11,8 +11,7 @@ internal struct GenerateRowsConfigureView: View {
+     internal var body: some View {
+         VStack(spacing: 0) {
+             runSettings
+-                .padding(.horizontal, 20)
+-                .padding(.vertical, 12)
++                .padding(.bottom, 12)
+             Divider()
+             HStack(spacing: 0) {
+                 GenerateRowsColumnList(session: session)
+@@ -33,7 +32,8 @@ internal struct GenerateRowsConfigureView: View {
+             .frame(maxHeight: .infinity)
+             Divider()
+             GenerateRowsPreviewView(session: session)
+-                .frame(minHeight: 120, idealHeight: 170)
++                .frame(minHeight: 120, idealHeight: GenerateRowsPreviewView.fittingHeight)
++                .frame(maxHeight: GenerateRowsPreviewView.fittingHeight)
+         }
+     }
+ 
+@@ -69,7 +69,8 @@ internal struct GenerateRowsConfigureView: View {
+             Text(String(localized: "The same seed and settings give the same rows."))
+                 .font(.callout)
+                 .foregroundStyle(.secondary)
+-                .lineLimit(1)
++                .lineLimit(2)
++                .fixedSize(horizontal: false, vertical: true)
+             Spacer(minLength: 0)
+         }
+     }
+```
+
+---
+
+### Incident Patch 3: `227059a4` (2026-12-24)
+**Commit Message**: fix(macos): the database chooser works from the keyboard and goes back (#5568)
+
+**File**: `apple/TablePro/Extensions/NSPopover+EmptyFocus.swift` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++//
++//  NSPopover+EmptyFocus.swift
++//  TablePro
++//
++
++import AppKit
++
++internal extension NSPopover {
++    /// Leaves the keyboard focus of `window` empty when the popover closes. For a window where nothing had the focus
++    /// before the popover was shown: showing it already moves the focus, so ask first.
++    ///
++    /// A closing popover gives the focus back to what had it. When nothing did, AppKit takes the window's next key
++    /// view, which can be a toolbar's search field: that then opens to its full width and pushes other items into the
++    /// overflow menu. It happens inside the close, before a click that closed the popover is delivered, so a click in
++    /// the window keeps the focus it is about to set.
++    @MainActor
++    func leavesFocusEmpty(in window: NSWindow) -> any NSObjectProtocol {
++        NotificationCenter.default.addObserver(
++            forName: NSPopover.willCloseNotification,
++            object: self,
++            queue: .main
++        ) { [weak window] _ in
++            MainActor.assumeIsolated {
++                guard !Self.isClick(NSApp.currentEvent, in: window) else { return }
++                DispatchQueue.main.async { _ = window?.makeFirstResponder(nil) }
++            }
++        }
++    }
++
++    @MainActor
++    private static func isClick(_ event: NSEvent?, in window: NSWindow?) -> Bool {
++        guard let event, let window, event.window === window else { return false }
++        return [.leftMouseDown, .rightMouseDown, .otherMouseDown].contains(event.type)
++    }
++}
+```
+
+**File**: `apple/TablePro/Resources/Localizable.xcstrings` (modified, +1/-1)
+```diff
+@@ -339763,7 +339763,7 @@
+         "tr" : {
+           "stringUnit" : {
+             "state" : "translated",
+-            "value" : "Read-Only"
++            "value" : "Salt Okunur"
+           }
+         },
+         "vi" : {
+```
+
+**File**: `apple/TablePro/Views/Compare/CompareEndpointToolbarController.swift` (modified, +10/-7)
+```diff
+@@ -20,7 +20,7 @@ internal final class CompareEndpointToolbarController: NSObject {
+ 
+     private var identifiers: [DatabaseEndpointSide: NSToolbarItem.Identifier] = [:]
+     private var popover: NSPopover?
+-    private var closeObserver: (any NSObjectProtocol)?
++    private var closeObservers: [any NSObjectProtocol] = []
+ 
+     internal init(
+         session: CompareSyncSession,
+@@ -106,18 +106,23 @@ internal final class CompareEndpointToolbarController: NSObject {
+             dismiss()
+             return
+         }
++        let window = windowProvider()
++        let focusWasEmpty = window?.firstResponder === window
+         guard let shown = showChooser(for: side) else { return }
+         popover = shown
++        if let window, focusWasEmpty {
++            closeObservers.append(shown.leavesFocusEmpty(in: window))
++        }
+         /// AppKit closes a transient popover by itself and reports it nowhere else. Without this
+         /// the controller holds a closed popover, and through it the SwiftUI tree and every
+         /// database list the chooser loaded, until the next presentation.
+-        closeObserver = NotificationCenter.default.addObserver(
++        closeObservers.append(NotificationCenter.default.addObserver(
+             forName: NSPopover.didCloseNotification,
+             object: shown,
+             queue: .main
+         ) { [weak self] _ in
+             MainActor.assumeIsolated { self?.forgetPopover() }
+-        }
++        })
+     }
+ 
+     private func showChooser(for side: DatabaseEndpointSide) -> NSPopover? {
+@@ -167,10 +172,8 @@ internal final class CompareEndpointToolbarController: NSObject {
+     }
+ 
+     private func forgetPopover() {
+-        if let closeObserver {
+-            NotificationCenter.default.removeObserver(closeObserver)
+-        }
+-        closeObserver = nil
++        closeObservers.forEach { NotificationCenter.default.removeObserver($0) }
++        closeObservers = []
+         popover = nil
+     }
+ 
+```
+
+**File**: `apple/TablePro/Views/Components/DatabaseEndpointPicker.swift` (modified, +198/-169)
+```diff
+@@ -49,6 +49,8 @@ internal enum DatabaseEndpointSide: Hashable {
+     }
+ }
+ 
++// The search field keeps the focus and drives the list, as in the app's other choosers, so every level can be used
++// from the keyboard. The levels are drawn here rather than in a NavigationStack, which shows no back button in a popover.
+ internal struct DatabaseEndpointPicker: View {
+     internal let side: DatabaseEndpointSide
+     internal let current: DatabaseEndpoint?
+@@ -61,14 +63,14 @@ internal struct DatabaseEndpointPicker: View {
+     @State private var path: [DatabaseEndpointRoute] = []
+     @State private var connections: [DatabaseConnection] = []
+     @State private var filter = ""
++    @State private var highlighted: DatabaseEndpointPickerRow.ID?
+ 
+     internal var body: some View {
+-        NavigationStack(path: $path) {
+-            connectionList
+-                .navigationTitle(side.title)
+-                .navigationDestination(for: DatabaseEndpointRoute.self) { route in
+-                    destination(route)
+-                }
++        VStack(spacing: 0) {
++            if let route = path.last {
++                levelHeader(title(of: route))
++            }
++            level
+         }
+         .frame(width: Self.contentSize.width, height: Self.contentSize.height)
+         .onAppear { connections = ConnectionScope.shared.connections }
+@@ -77,127 +79,113 @@ internal struct DatabaseEndpointPicker: View {
+             connections = ConnectionScope.shared.connections
+             let kept = DatabaseEndpointRoute.path(path, listing: Set(connections.map(\.id)))
+             if kept != path {
+-                path = kept
++                show(kept)
+             }
+         }
+-        /// Each level filters its own list, so moving between them starts clean rather than
+-        /// arriving at a database list already narrowed by a connection's name.
+-        .onChange(of: path) { _ in filter = "" }
++        .task(id: path) { await loadLevel() }
+     }
+ 
+-    // MARK: - Search
++    // MARK: - Levels
+ 
+-    /// A server answers with hundreds of databases and the picker is 320 points wide, so scrolling
+-    /// is not a way to find one. `NSSearchField` rather than a text field: it brings the clear
+-    /// button and it takes Escape itself, so clearing a filter never closes the popover.
+-    private func searchable(_ list: some View, prompt: String) -> some View {
+-        VStack(spacing: 0) {
+-            NativeSearchField(
+-                text: $filter,
+-                placeholder: prompt,
+-                controlSize: .small,
+-                accessibilityIdentifier: "database-endpoint-search"
+-            )
+-            .padding(.horizontal, 10)
+-            .padding(.vertical, 6)
+-            Divider()
+-            list
+-        }
++    /// Each level filters its own list, so moving between them starts clean rather than arriving at a database list
++    /// already narrowed by a connection's name.
++    private func show(_ newPath: [DatabaseEndpointRoute], highlighting row: DatabaseEndpointPickerRow.ID? = nil) {
++        path = newPath
++        filter = ""
++        highlighted = row
+     }
+ 
+-    private func matches(_ value: String) -> Bool {
+-        let query = filter.trimmingCharacters(in: .whitespacesAndNewlines)
+-        guard !query.isEmpty else { return true }
+-        return value.localizedCaseInsensitiveContains(query)
++    // Back lands on the row that opened the level just left.
++    private func goBack() {
++        show(Array(path.dropLast()), highlighting: path.last?.rowID)
+     }
+ 
+-    private var noMatchesPane: some View {
+-        UnavailableStateView {
+-            Label("No Matches", systemImage: "magnifyingglass")
+-        } description: {
+-            Text("Nothing here matches the search.")
+-        }
++    private func connection(_ id: UUID) -> DatabaseConnection? {
++        connections.first { $0.id == id }
+     }
+ 
+-    // MARK: - Connections
+-
+-    private var connectionList: some View {
+-        Group {
+-            if connections.isEmpty {
+-                UnavailableStateView {
+-                    Label("No Saved Connections", systemImage: "externaldrive.badge.questionmark")
+-                } description: {
+-                    Text("Add a connection first.")
+-                }
+-            } else {
+-                searchable(matchingConnectionList, prompt: String(localized: "Search Connections"))
+-            }
++    private func title(of route: DatabaseEndpointRoute) -> String {
++        switch route {
++        case let .databases(connectionId):
++            return connection(connectionId)?.name ?? ""
++        case let .schemas(endpoint, _):
++            return endpoint.databaseLabel
+         }
+     }
+ 
+-    @ViewBuilder
+-    private var matchingConnectionList: some View {
+-        let matching = connections.filter { matches($0.name) }
+-        if matching.isEmpty {
+-            noMatchesPane
+-        } else {
+-            List(matching) { connection in
+-                connectionRow
+```
+
+**File**: `apple/TablePro/Views/Components/DatabaseEndpointPickerRow.swift` (added, +118/-0)
+```diff
+@@ -0,0 +1,118 @@
++//
++//  DatabaseEndpointPickerRow.swift
++//  TablePro
++//
++
 +import Foundation
 +
-+public enum CassandraContactPoints {
-+    // The ASCII white space the C driver trims from each entry. Any other padding leaves it a name to resolve.
-+    private static let padding = CharacterSet(charactersIn: " \t\n\r\u{0B}\u{0C}")
-+
-+    // The C driver's identity check matches the certificate against the address it dialed, never a name, so a contact
-+    // point given by name trusts whichever address DNS returns for it.
-+    public static func firstHostName(in contactPoints: String) -> String? {
-+        contactPoints.split(separator: ",", omittingEmptySubsequences: false).lazy
-+            .map { $0.trimmingCharacters(in: padding) }
-+            .first { !$0.isEmpty && !isIPAddress($0) }
++// One line of the endpoint chooser at any level, and what choosing it does.
++internal struct DatabaseEndpointPickerRow: Identifiable {
++    internal enum Choice {
++        case open(DatabaseEndpointRoute)
++        case pick(DatabaseEndpoint)
 +    }
 +
-+    private static func isIPAddress(_ name: String) -> Bool {
-+        var ipv4 = in_addr()
-+        var ipv6 = in6_addr()
-+        return inet_pton(AF_INET, name, &ipv4) == 1 || inet_pton(AF_INET6, name, &ipv6) == 1
++    internal let id: String
++    internal let title: String
++    internal let help: String
++    internal var connection: DatabaseConnection?
++    // Why it can't be chosen; nil when it can.
++    internal var reason: String?
++    internal let choice: Choice
++
++    internal var isEnabled: Bool { reason == nil }
++
++    internal func isPick(of endpoint: DatabaseEndpoint?) -> Bool {
++        guard case let .pick(own) = choice, let endpoint else { return false }
++        return own.id == endpoint.id
++    }
++
++    // Whether the endpoint is this row or lies under it.
++    private func leads(to endpoint: DatabaseEndpoint) -> Bool {
++        switch choice {
++        case .open(.databases(let connectionId)):
++            return connectionId == endpoint.connectionId
++        case .open(.schemas(let own, _)):
++            return own.connectionId == endpoint.connectionId && own.database == endpoint.database
++        case .pick:
++            return isPick(of: endpoint)
++        }
++    }
++}
++
++@MainActor
++internal extension DatabaseEndpointPickerRow {
++    static func connections(
++        _ connections: [DatabaseConnection],
++        side: DatabaseEndpointSide
++    ) -> [DatabaseEndpointPickerRow] {
++        connections.map { connection in
++            let reason = side == .target
++                ? DatabaseEndpoint.from(connection: connection).ineligibleAsTargetReason
++                : nil
++            return DatabaseEndpointPickerRow(
++                id: connection.id.uuidString,
++                title: connection.name,
++                help: reason ?? connection.name,
++                connection: connection,
++                reason: reason,
++                choice: .open(.databases(connection.id))
++            )
++        }
++    }
++
++    // A connection that lists no databases, such as one to a file, has itself to choose.
++    static func databases(
++        _ names: [String],
++        of connection: DatabaseConnection,
++        opensSchemas: Bool
++    ) -> [DatabaseEndpointPickerRow] {
++        let base = DatabaseEndpoint.from(connection: connection)
++        guard !names.isEmpty else {
++            return [picking(base, title: base.databaseLabel.isEmpty ? connection.name : base.databaseLabel)]
++        }
++        return names.map { name in
++            let endpoint = base.withDatabase(name, label: DatabaseEndpoint.label(for: name, type: connection.type))
++            guard opensSchemas else { return picking(endpoint, title: endpoint.databaseLabel) }
++            return DatabaseEndpointPickerRow(
++                id: endpoint.id,
++                title: endpoint.databaseLabel,
++                help: endpoint.fullDescription,
++                choice: .open(.schemas(endpoint, connection.id))
++            )
++        }
++    }
++
++    static func schemas(_ names: [String], of endpoint: DatabaseEndpoint) -> [DatabaseEndpointPickerRow] {
++        names.map { picking(endpoint.withSchema($0), title: $0) }
++    }
++
++    private static func picking(_ endpoint: DatabaseEndpoint, title: String) -> DatabaseEndpointPickerRow {
++        DatabaseEndpointPickerRow(id: endpoint.id, title: title, help: endpoint.fullDescription, choice: .pick(endpoint))
++    }
++
++    static func matching(_ rows: [DatabaseEndpointPickerRow], query: String) -> [DatabaseEndpointPickerRow] {
++        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !query.isEmpty else { return rows }
++        return rows.filter { $0.title.localizedCaseInsensitiveContains(query) }
++    }
++
++    // The row Return takes: the one moved to, or else the one already chosen, or else the first that can be.
++    static func highlight(
++        _ id: ID?,
++        in rows: [DatabaseEndpointPickerRow],
++        current: DatabaseEndpoint?
++    ) -> ID? {
++        let choices = rows.filter(\.isEnabled)
++        if let id, choices.contains(where: { $0.id == id }) { return id }
++        if let current, let row = choices.first(where: { $0.leads(to: current) }) { return row.id }
++        return choices.first?.id
++    }
++
++    // Steps over the rows that can't be chosen, and stops at either end.
++    static func moved(from id: ID?, by offset: Int, in rows: [DatabaseEndpointPickerRow]) -> ID? {
++        let choices = rows.filter(\.isEnabled)
++        guard let index = choices.firstIndex(where: { $0.id == id }) else { return choices.first?.id }
++        return choices[min(max(index + offset, 0), choices.count - 1)].id
 +    }
 +}
 ```
 
-**File**: `apple/Packages/TableProCore/Sources/TableProConnectionLibrary/ConnectionFieldTrust.swift` (modified, +1/-0)
+**File**: `apple/TableProTests/Extensions/NSPopoverEmptyFocusTests.swift` (added, +65/-0)
 ```diff
-@@ -301,6 +301,7 @@ public enum ConnectionFieldCatalog {
-         "wvApiKey": .secret,
- 
-         "beancountRunLedgerPlugins": .ownDevices,
-+        "duckdbAllowFileAccess": .ownDevices,
-         "postDisconnectScript": .ownDevices,
-         "preConnectScript": .ownDevices,
-         "promptForPassword": .ownDevices,
-```
-
----
-
-### Incident Patch 2: `606e953a` (2026-12-19)
-**Commit Message**: fix(windows): fix UI regressions from phase merge (#5128)
-
-**File**: `windows/src/TablePro.App/MainWindow.xaml` (modified, +18/-2)
-```diff
-@@ -27,7 +27,13 @@
-                 VerticalAlignment="Stretch">
-                 <TabView.TabStripHeader>
-                     <Grid Background="Transparent" Padding="8,0,0,0" VerticalAlignment="Center">
--                        <Image Source="ms-appx:///Assets/AppIcon.png" Width="16" Height="16" />
-+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-+                            <Image Source="ms-appx:///Assets/AppIcon.png" Width="16" Height="16" />
-+                            <TextBlock
-+                                x:Name="TitleBarConnectionName"
-+                                VerticalAlignment="Center"
-+                                Style="{StaticResource CaptionTextBlockStyle}" />
-+                        </StackPanel>
-                     </Grid>
-                 </TabView.TabStripHeader>
-                 <TabView.TabStripFooter>
-@@ -40,7 +46,7 @@
-                                 Width="40"
-                                 Height="32"
-                                 Padding="0"
--                                Margin="0,0,12,0"
-+                                Margin="0,0,4,0"
-                                 Style="{StaticResource SubtleButtonStyle}"
-                                 AutomationProperties.AutomationId="WorkspaceSupportButton"
-                                 Click="OnSupportButton"
-@@ -51,6 +57,16 @@
-                     </Grid>
-                 </TabView.TabStripFooter>
-             </TabView>
+@@ -0,0 +1,65 @@
++//
++//  NSPopoverEmptyFocusTests.swift
++//  TableProTests
++//
 +
-+            <Grid x:Name="TitleBarPlain" Background="Transparent" Visibility="Collapsed">
-+                <StackPanel Orientation="Horizontal" Spacing="8" Padding="12,0" VerticalAlignment="Center">
-+                    <Image Source="ms-appx:///Assets/AppIcon.png" Width="16" Height="16" />
-+                    <TextBlock
-+                        x:Name="TitleBarAppName"
-+                        VerticalAlignment="Center"
-+                        Style="{StaticResource CaptionTextBlockStyle}" />
-+                </StackPanel>
-+            </Grid>
-         </Grid>
- 
-         <MenuBar x:Name="AppMenuBar" Grid.Row="1" AutomationProperties.AutomationId="AppMenuBar" AutomationProperties.LandmarkType="Navigation">
-```
-
-**File**: `windows/src/TablePro.App/MainWindow.xaml.cs` (modified, +34/-2)
-```diff
-@@ -866,7 +866,8 @@ private void Prepare()
-         _presenter.PreferredMinimumHeight = (int)(480 * scale);
-         AppWindow.SetPresenter(_presenter);
-         ExtendsContentIntoTitleBar = true;
--        SetTitleBar(DragRegion);
-+        SetTitleBar(TitleBarGrid);
-+        UpdateCaptionPadding();
-         EngineIcons.Tint(SupportHeart, "pink");
-         TitleBarGrid.SizeChanged += (_, args) =>
-         {
-@@ -1315,10 +1316,17 @@ private void Show(OpenConnection open)
-         open.View.ApplyPaneWidth();
-         SetContent(open.View);
-         ShowName(open);
-+        TitleBarTabs.Visibility = Visibility.Visible;
-+        TitleBarPlain.Visibility = Visibility.Collapsed;
-+        TitleBarConnectionName.Text = open.Title;
-         if (open.State == ConnectionState.NotConnected)
-         {
-             _ = open.ConnectAsync();
-         }
-+        else if (!open.View.HasTabs)
-+        {
-+            open.View.NewQueryTab();
-+        }
- 
-         UpdateCommands();
-         SessionChanged();
-@@ -1328,6 +1336,9 @@ private void Show(UIElement page)
-     {
-         SetContent(page);
-         Title = ReferenceEquals(page, _home) ? ProjectSubtitle() : Strings.Get("AppDisplayName");
-+        TitleBarTabs.Visibility = Visibility.Collapsed;
-+        TitleBarPlain.Visibility = Visibility.Visible;
-+        TitleBarAppName.Text = Title;
-         ShowCue(null);
-         UpdateCommands();
-     }
-@@ -1369,6 +1380,14 @@ private void ShowCue(OpenConnection? open)
-         ShowTitleBarEnd();
-     }
- 
-+    private void UpdateCaptionPadding()
-+    {
-+        var scale = WindowInterop.Scale(this);
-+        var rightInset = AppWindow.TitleBar.RightInset;
-+        var padding = rightInset > 0 ? rightInset / scale : 138;
-+        DragRegion.Padding = new Thickness(0, 0, padding, 0);
-+    }
++import AppKit
++@testable import TablePro
++import TableProTestSupport
++import Testing
 +
-     private void ShowTitleBarEnd()
-     {
-         SupportButton.Visibility = _cue is not null
-@@ -1727,7 +1746,20 @@ private void OnRailSelectionChanged(NavigationView sender, NavigationViewSelecti
-         }
-     }
- 
--    private void OnTitleBarAddTab(TabView sender, object args) => Workspace?.NewQueryTab();
-+    private void OnTitleBarAddTab(TabView sender, object args)
-+    {
-+        if (Workspace is { } workspace)
-+        {
-+            workspace.NewQueryTab();
-+            return;
-+        }
++@MainActor
++struct NSPopoverEmptyFocusTests {
++    private final class SearchToolbar: NSObject, NSToolbarDelegate {
++        private let search = NSToolbarItem.Identifier("search")
 +
-+        if (_front is { } front)
-+        {
-+            Select(front);
-+            front.View.NewQueryTab();
-+        }
-+    }
- 
- #pragma warning disable CA1822 // XAML event handler
-     private void OnTitleBarTabCloseRequested(TabView sender, TabViewTabCloseRequestedEventArgs args)
-```
-
-**File**: `windows/src/TablePro.App/Views/QueryTabView.xaml` (modified, +3/-1)
-```diff
-@@ -105,7 +105,9 @@
-                 <AppBarButton.Icon><FontIcon Glyph="&#xE1D3;" /></AppBarButton.Icon>
-             </AppBarButton>
-             <AppBarButton x:Uid="RunButton" x:Name="RunButton" AutomationProperties.AutomationId="RunButton" Icon="Play" Click="OnRun" />
--            <AppBarButton x:Uid="StopButton" x:Name="StopButton" AutomationProperties.AutomationId="StopButton" Icon="Stop" IsEnabled="False" Click="OnStop" />
-+            <AppBarButton x:Uid="StopButton" x:Name="StopButton" AutomationProperties.AutomationId="StopButton" IsEnabled="False" Click="OnStop">
-+                <AppBarButton.Icon><FontIcon Glyph="&#xE15B;" /></AppBarButton.Icon>
-+            </AppBarButton>
-             <!-- Shown while the result's rows edit, as a table tab's; Ctrl+S in the grid saves them. -->
-             <AppBarSeparator x:Name="EditSeparator" Visibility="Collapsed" />
-             <AppBarButton x:Uid="SaveChangesButton" x:Name="SaveChangesButton" AutomationProperties.AutomationId="ResultSaveChangesButton" Icon="Save" IsEnabled="False" Click="OnSaveChanges" Visibility="Collapsed" />
-```
-
-**File**: `windows/src/TablePro.App/Views/WorkspaceView.xaml` (modified, +31/-39)
-```diff
-@@ -11,12 +11,7 @@
-             <VisualStateGroup x:Name="LayoutStates">
-                 <VisualState x:Name="LargeLayout" />
-                 <VisualState x:Name="MediumLayout" />
--                <VisualState x:Name="NarrowLayout">
--                    <VisualState.Setters>
--                        <Setter Target="ObjectsPane.Visibility" Value="Collapsed" />
--                        <Setter Target="ObjectsSplitter.Visibility" Value="Collapsed" />
--                    </VisualState.Setters>
--                </VisualState>
-+                <VisualState x:Name="NarrowLayout" />
-             </VisualStateGroup>
-         </VisualStateManager.VisualStateGroups>
- 
-@@ -85,39 +80,19 @@
-                     <RowDefinition Height="*" />
-                 </Grid.RowDefinitions>
- 
--                <Grid Margin="8,8,8,0">
--                    <Grid.ColumnDefinitions>
--                        <ColumnDefinition Width="*" />
--                        <ColumnDefinition Width="Auto" />
--                    </Grid.ColumnDefinitions>
--
--                    <!-- The database the pane browses; its menu is read from the server each time it opens. -->
--                    <DropDownButton
--                        x:Name="DatabaseButton"
--                        HorizontalAlignment="Stretch"
--                        HorizontalContentAlignment="Left"
--                        AutomationProperties.AutomationId="DatabaseButton"
--                        Click="OnDatabaseButtonClick"
--                        Visibility="Collapsed">
--                        <StackPanel Orientation="Horizontal" Spacing="8">
--                            <FontIcon FontSize="14" Glyph="&#xE1D3;" />
--                            <TextBlock x:Name="DatabaseButtonText" TextTrimming="CharacterEllipsis" />
--                        </StackPanel>
--                    </DropDownButton>
--
--                    <Button
--                        x:Name="SidebarToggleButton"
--                        x:Uid="SidebarToggleButton"
--                        Grid.Column="1"
--                        Width="32"
--                        Height="32"
--                        Padding="0"
--                        AutomationProperties.AutomationId="SidebarToggleButton"
--                        Click="OnSidebarToggle"
--                        Style="{StaticResource SubtleButtonStyle}">
--                        <FontIcon x:Name="SidebarToggleIcon" FontSize="12" Glyph="&#xE89F;" />
--                    </Button>
--                </Grid>
-+                <DropDownButton
-+                    x:Name="DatabaseButton"
-+                    Margin="8,8,8,0"
-+                    HorizontalAlignment="Stretch"
-+                    HorizontalContentAlignment="Left"
-+                    AutomationProperties.AutomationId="DatabaseButton"
-+                    Click="OnDatabaseButtonClick"
-+                    Visibility="Collapsed">
-+                    <StackPanel Orientation="Horizontal" Spacing="8">
-+                        <FontIcon FontSize="14" Glyph="&#xE1D3;" />
-+                        <TextBlock x:Name="DatabaseButtonText" TextTrimming="CharacterEllipsis" />
-+                    </StackPanel>
-+                </DropDownButton>
- 
-                 <BreadcrumbBar
-                     x:Name="ObjectBreadcrumb"
-@@ -344,6 +319,23 @@
-                     <TranslateTransform X="-7" />
-                 </toolkit:GridSplitter.RenderTransform>
-             </toolkit:GridSplitter>
++        func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [search] }
++        func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [search] }
 +
-+            <Button
-+                x:Name="SidebarToggleButton"
-+                x:Uid="SidebarToggleButton"
-+                Grid.Column="1"
-+                Width="32"
-+                Height="32"
-+                Padding="0"
-+                HorizontalAlignment="Left"
-+                VerticalAlignment="Top"
-+                Margin="4,4,0,0"
-+                Canvas.ZIndex="1"
-+                AutomationProperties.AutomationId="SidebarToggleButton"
-+                Click="OnSidebarToggle"
-+                Style="{StaticResource SubtleButtonStyle}">
-+                <FontIcon x:Name="SidebarToggleIcon" FontSize="12" Glyph="&#xE89F;" />
-+            </Button>
-         </Grid>
-     </Grid>
- </UserControl>
-```
-
-**File**: `windows/src/TablePro.App/Views/WorkspaceView.xaml.cs` (modified, +29/-10)
-```diff
-@@ -195,6 +195,8 @@ internal void BindTabs(TabView sharedTabs)
- 
-     public bool ObjectsVisible => ObjectsPane.Visibility == Visibility.Visible;
- 
-+    internal bool HasTabs => _tabManager.Count > 0;
-+
-     public bool CanReopenTab => _session is not null && _tabManager.ClosedCount > 0;
- 
-     internal void ShowActiveTabContent()
-@@ -765,19 +767,27 @@ public void CloseActiveTab()
- 
-     public void ToggleObjects()
-     {
--        if (_layoutSize == LayoutSize.Narrow)
--        {
--            return;
--        }
--
-         var show = !ObjectsVisible;
-         ObjectsPane.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-         ObjectsSplitter.Visibility = ObjectsPane.Visibility;
--        ObjectsColumn.MinWidth = show ? ObjectPane.MinWidth : 0;
--        var width = _layoutSize == LayoutSize.Medium
--            ? ObjectPane.ClampCompact(_workbench.ObjectPaneWidth)
--            : _workbench.ObjectPaneWidth;
--        ObjectsColumn.Width = show ? new GridLength(width) : new GridLength(0);
-+
-+        if (show)
-+        {
-+            ObjectsColumn.MaxWidth = _layoutSize == LayoutSize.Large
-+                ? ObjectPane.MaxWidth
-+                : ObjectPane.CompactMaxWidth;
-+            ObjectsColumn.MinWidth = ObjectPane.MinWidth;
-+            var width = _layoutSize == LayoutSize.Large
-+                ? _workbench.ObjectPaneWidth
-+                : ObjectPane.ClampCompact(_workbench.ObjectPaneWidth);
-+            ObjectsColumn.Width = new GridLength(width);
-+        }
-+        else
-+        {
-+            ObjectsColumn.MinWidth = 0;
-+            ObjectsColumn.Width = new GridLength(0);
-+        }
-+
-         SidebarToggleIcon.Glyph = show ? "\uE89F" : "\uE8A0";
-     }
- 
-@@ -1935,16 +1945,22 @@ private void OnRootSizeChanged(object sender, SizeChangedEventArgs e)
-         switch (size)
-         {
-             case LayoutSize.Narrow:
-+                ObjectsPane.Visibility = Visibility.Collapsed;
-+                ObjectsSplitter.Visibility = Visibility.Collapsed;
-                 ObjectsColumn.MinWidth = 0;
-                 ObjectsColumn.MaxWidth = 0;
-+                SidebarToggleIcon.Glyph = "\uE8A0";
-                 break;
-             case LayoutSize.Medium:
-                 ObjectsColumn.MaxWidth = ObjectPane.CompactMaxWidth;
-                 ObjectsColumn.MinWidth = ObjectPane.MinWidth;
-                 if (WorkspaceGrid.Visibility == Visibility.Visible && _objectsVisibleBeforeNarrow)
-                 {
-+                    ObjectsPane.Visibility = Visibility.Visible;
-+                    ObjectsSplitter.Visibility = Visibility.Visible;
-                     ObjectsColumn.Width = new GridLength(
-                         ObjectPane.ClampCompact(_workbench.ObjectPaneWidth));
-+                    SidebarToggleIcon.Glyph = "\uE89F";
-                 }
- 
-                 break;
-@@ -1953,7 +1969,10 @@ private void OnRootSizeChanged(object sender, SizeChangedEventArgs e)
-                 ObjectsColumn.MinWidth = ObjectPane.MinWidth;
-                 if (WorkspaceGrid.Visibility == Visibility.Visible && _objectsVisibleBeforeNarrow)
-                 {
-+                    ObjectsPane.Visibility = Visibility.Visible;
-+                    ObjectsSplitter.Visibility = Visibility.Visible;
-                     ObjectsColumn.Width = new GridLength(_workbench.ObjectPaneWidth);
-+                    SidebarToggleIcon.Glyph = "\uE89F";
-                 }
- 
-                 break;
-```
-
----
-
-### Incident Patch 3: `23fe4bd2` (2026-12-21)
-**Commit Message**: fix(core): give no DuckDB file access for a file on the SSH host (#5154)
-
-Co-authored-by: Ngo Quoc Dat <[REDACTED_EMAIL]>
-
-**File**: `core/crates/ffi/src/library.rs` (modified, +67/-0)
-```diff
-@@ -1804,4 +1804,71 @@ mod tests {
-             ]
-         );
-     }
-+
-+    struct NoDeletes;
-+
-+    impl SecretDeleter for NoDeletes {
-+        fn delete_secrets(&self, _: SecretOwner) -> Result<SecretDeletionTag, tablepro_core::credentials::SecretError> {
-+            Ok(SecretDeletionTag::Deleted)
++        func toolbar(
++            _ toolbar: NSToolbar,
++            itemForItemIdentifier identifier: NSToolbarItem.Identifier,
++            willBeInsertedIntoToolbar flag: Bool
++        ) -> NSToolbarItem? {
++            NSSearchToolbarItem(itemIdentifier: identifier)
 +        }
 +    }
 +
-+    fn library_over(store: ConnectionStore, runtime: &tokio::runtime::Runtime) -> ConnectionLibrary {
-+        ConnectionLibrary::new(
-+            store,
-+            Arc::new(tablepro_test_support::FakeSecretVault::new()),
-+            Arc::new(NoDeletes),
-+            Tasks::new(runtime.handle().clone()),
-+            Arc::default(),
++    @Test("Closing a popover over a window without focus doesn't put the cursor in the toolbar's search field")
++    func closingLeavesTheFocusEmpty() async throws {
++        let items = SearchToolbar()
++        let window = SecondaryWindowShell.makeWindow(
++            identifier: "popover-focus-test",
++            size: NSSize(width: 700, height: 400),
++            minSize: NSSize(width: 300, height: 200)
 +        )
-+    }
++        window.isReleasedWhenClosed = false
++        let toolbar = NSToolbar(identifier: "popover-focus-test")
++        toolbar.delegate = items
++        window.toolbar = toolbar
++        window.orderFront(nil)
++        defer { window.close() }
++        window.makeFirstResponder(nil)
 +
-+    fn mac_duckdb(database: &str, mode: Option<&str>, mac_file: &str) -> SavedConnection {
-+        let mut saved = blank(Uuid::new_v4());
-+        saved.name = "sales".to_owned();
-+        saved.driver_id = "duckdb".to_owned();
-+        saved.database = database.to_owned();
-+        let fields = &mut saved.details.additional_fields;
-+        fields.insert("duckdbFilePath".to_owned(), mac_file.to_owned());
-+        if let Some(mode) = mode {
-+            fields.insert("duckdbMode".to_owned(), mode.to_owned());
++        let popover = NSPopover()
++        popover.animates = false
++        let content = NSViewController()
++        let field = NSTextField(frame: NSRect(x: 10, y: 10, width: 160, height: 24))
++        content.view = NSView(frame: NSRect(x: 0, y: 0, width: 180, height: 60))
++        content.view.addSubview(field)
++        popover.contentViewController = content
++        let observer = popover.leavesFocusEmpty(in: window)
++        defer { NotificationCenter.default.removeObserver(observer) }
++
++        let anchor = try #require(window.contentView)
++        popover.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .minY)
++        field.window?.makeFirstResponder(field)
++        popover.close()
++
++        // The focus is given back on the next turn of the main queue.
++        await withCheckedContinuation { done in
++            DispatchQueue.main.async { done.resume() }
 +        }
-+        saved
++        #expect(window.firstResponder === window)
 +    }
-+
-+    fn runtime_and_store() -> (tokio::runtime::Runtime, tempfile::TempDir, ConnectionStore) {
-+        let runtime = tokio::runtime::Builder::new_current_thread()
-+            .enable_all()
-+            .build()
-+            .unwrap();
-+        let dir = tempfile::tempdir().unwrap();
-+        let paths = tablepro_storage::StoragePaths::under(dir.path(), "tablepro", "app.tablepro.TablePro");
-+        let store = ConnectionStore::new(&paths);
-+        (runtime, dir, store)
-+    }
-+
-+    #[test]
-+    fn allow_file_access_matches_effective_duckdb_file_path() {
-+        let (runtime, _dir, store) = runtime_and_store();
-+        let saved = mac_duckdb("/home/me/old.duckdb", Some("local"), "/Users/me/sales.duckdb");
-+        let id = saved.id.to_string();
-+        store.upsert_blocking(saved).unwrap();
-+        let library = library_over(store, &runtime);
-+
-+        runtime.block_on(async move {
-+            let wrong = library
-+                .allow_file_access(id.clone(), "/home/me/old.duckdb".to_owned())
-+                .await
-+                .unwrap();
-+            assert_eq!(wrong, None);
-+
-+            let allowed = library
-+                .allow_file_access(id, "/Users/me/sales.duckdb".to_owned())
-+                .await
-+                .unwrap()
-+                .unwrap();
-+            assert_eq!(allowed.database, "/Users/me/sales.duckdb");
-+            assert_eq!(allowed.allows_file_access, Some(true));
-+        });
-+    }
- }
-```
-
-**File**: `core/crates/session/src/connect/resolve_saved.rs` (modified, +52/-0)
-```diff
-@@ -590,6 +590,58 @@ mod tests {
-         }
-     }
- 
-+    // Read through the store, as an app reads it: the record's own `database` stays beside the Mac's file it opens.
-+    #[test]
-+    fn a_local_duckdb_connection_from_the_mac_opens_the_mac_s_file() {
-+        let mut drivers = DriverRegistry::new();
-+        drivers.register(Arc::new(
-+            FakeDriver::connecting(&FakeDriver::FILE_CAPABILITIES, ConnectionScript::default()).with_id("duckdb"),
-+        ));
-+        let root = tempfile::tempdir().unwrap();
-+        let store = tablepro_storage::ConnectionStore::new(&tablepro_storage::StoragePaths::under(
-+            root.path(),
-+            "tablepro-test",
-+            "app.tablepro.Test",
-+        ));
-+        let recorded = root.path().join("old.duckdb").display().to_string();
-+        let mac_file = root.path().join("sales.duckdb").display().to_string();
-+
-+        for (database, mode) in [
-+            ("", None),
-+            (recorded.as_str(), Some("")),
-+            (recorded.as_str(), Some("local")),
-+        ] {
-+            let mut duckdb = saved(None);
-+            duckdb.driver_id = "duckdb".to_owned();
-+            duckdb.database = database.to_owned();
-+            let fields = &mut duckdb.details.additional_fields;
-+            fields.insert("duckdbFilePath".to_owned(), mac_file.clone());
-+            if let Some(mode) = mode {
-+                fields.insert("duckdbMode".to_owned(), mode.to_owned());
-+            }
-+            store.upsert_blocking(duckdb.clone()).unwrap();
-+            let loaded = store
-+                .load_blocking()
-+                .unwrap()
-+                .iter()
-+                .find(|held| held.id == duckdb.id)
-+                .cloned()
-+                .unwrap();
-+
-+            let request = saved_request(&loaded, &drivers).unwrap();
-+
-+            let RequestTarget::File(endpoint) = request.target else {
-+                panic!("a file driver resolved to a network target");
-+            };
-+            assert_eq!(
-+                endpoint.path().to_str(),
-+                Some(mac_file.as_str()),
-+                "{database:?} {mode:?}"
-+            );
-+            assert_eq!(loaded.recorded_database(), database, "{mode:?}");
-+        }
-+    }
-+
-     #[test]
-     fn kerberos_logs_in_as_the_desktop_user() {
-         let mut kerberos = saved(None);
-```
-
-**File**: `core/crates/storage/src/connections/mod.rs` (modified, +2/-0)
-```diff
-@@ -1017,6 +1017,8 @@ impl ConnectionStore {
-         let opens = |saved: &SavedConnection| {
-             offers_file_access(&saved.driver_id)
-                 && !saved.opens_elsewhere()
-+                // The path names a file on the SSH host, which no app on the core opens.
-+                && !saved.ssh.as_ref().is_some_and(SavedSshConfig::opens_remote_file)
-                 && !file.is_empty()
-                 && saved.database == file
-         };
-```
-
-**File**: `core/crates/storage/src/connections/store_tests.rs` (modified, +31/-0)
-```diff
-@@ -2354,6 +2354,37 @@ fn file_access_is_given_only_while_the_connection_still_opens_the_file_asked_abo
-     assert!(file_access_of(&store, sales.id));
- }
- 
-+#[test]
-+fn file_access_is_not_given_while_the_connection_opens_its_file_on_the_ssh_host() {
-+    let root = TempDir::new().expect("tempdir");
-+    let store = store(&root);
-+    let mut sales = duckdb("sales");
-+    let mut ssh = SavedSshConfig::new("db.example.com", SavedSshAuth::Agent);
-+    ssh.remote_file.path = Some(sales.database.clone());
-+    sales.ssh = Some(ssh);
-+    store.upsert_blocking(sales.clone()).expect("upsert");
-+    let before = store.load_blocking().expect("load");
-+
-+    let on_the_host = store.allow_file_access_blocking(sales.id, &sales.database);
-+
-+    assert_eq!(on_the_host.expect("a file on the SSH host"), None);
-+    assert_eq!(store.load_blocking().expect("load"), before);
-+
-+    store
-+        .update_blocking(sales.id, |saved| {
-+            if let Some(ssh) = saved.ssh.as_mut() {
-+                ssh.enabled = false;
-+            }
-+        })
-+        .expect("the edit");
-+    let tunnel_off = store
-+        .allow_file_access_blocking(sales.id, &sales.database)
-+        .expect("allow")
-+        .expect("the local file");
-+
-+    assert!(tunnel_off.allows_file_access());
 +}
+```
+
+**File**: `apple/TableProTests/Views/Components/DatabaseEndpointPickerRowTests.swift` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++//
++//  DatabaseEndpointPickerRowTests.swift
++//  TableProTests
++//
 +
- #[test]
- fn a_duckdb_connection_imported_into_a_new_list_starts_without_file_access() {
-     let root = TempDir::new().expect("tempdir");
++import Foundation
++@testable import TablePro
++import Testing
++
++@MainActor
++struct DatabaseEndpointPickerRowTests {
++    private func connection(_ name: String, safeMode: SafeModeLevel = .silent) -> DatabaseConnection {
++        var connection = DatabaseConnection(name: name, type: .postgresql)
++        connection.safeModeLevel = safeMode
++        return connection
++    }
++
++    private func names(_ rows: [DatabaseEndpointPickerRow]) -> [String] { rows.map(\.title) }
++
++    @Test("Return takes the first row that matches the search")
++    func returnTakesTheFirstMatch() {
++        let rows = DatabaseEndpointPickerRow.connections([connection("Orders"), connection("Music")], side: .source)
++        let matching = DatabaseEndpointPickerRow.matching(rows, query: " mus ")
++        #expect(names(matching) == ["Music"])
++        #expect(DatabaseEndpointPickerRow.highlight(nil, in: matching, current: nil) == matching.first?.id)
++    }
++
++    @Test("The arrows step over a connection that can't be a target, and stop at the ends")
++    func arrowsSkipWhatCannotBeChosen() {
++        let rows = DatabaseEndpointPickerRow.connections(
++            [connection("A"), connection("Locked", safeMode: .readOnly), connection("B")],
++            side: .target
++        )
++        #expect(rows.map(\.isEnabled) == [true, false, true])
++        let first = DatabaseEndpointPickerRow.highlight(nil, in: rows, current: nil)
++        #expect(first == rows[0].id)
++        let second = DatabaseEndpointPickerRow.moved(from: first, by: 1, in: rows)
++        #expect(second == rows[2].id)
++        #expect(DatabaseEndpointPickerRow.moved(from: second, by: 1, in: rows) == rows[2].id)
++        #expect(DatabaseEndpointPickerRow.moved(from: first, by: -1, in: rows) == rows[0].id)
++    }
++
++    @Test("A read-only connection can still be read from")
++    func readOnlyIsASource() {
++        let rows = DatabaseEndpointPickerRow.connections([connection("Locked", safeMode: .readOnly)], side: .source)
++        #expect(rows.first?.isEnabled == true)
++    }
++
++    @Test("Nothing is highlighted when nothing can be chosen")
++    func nothingToHighlight() {
++        let rows = DatabaseEndpointPickerRow.connections([connection("Locked", safeMode: .readOnly)], side: .target)
++        #expect(DatabaseEndpointPickerRow.highlight(nil, in: rows, current: nil) == nil)
++        #expect(DatabaseEndpointPickerRow.moved(from: nil, by: 1, in: rows) == nil)
++        #expect(DatabaseEndpointPickerRow.moved(from: nil, by: 1, in: []) == nil)
++    }
++
++    @Test("Opening the chooser again starts on what was chosen, at every level")
++    func startsOnTheCurrentChoice() {
++        let shop = connection("Shop")
++        let current = DatabaseEndpoint.from(connection: shop).withDatabase("orders").withSchema("audit")
++
++        let connections = DatabaseEndpointPickerRow.connections([connection("Music"), shop], side: .source)
++        #expect(DatabaseEndpointPickerRow.highlight(nil, in: connections, current: current) == connections[1].id)
++
++        let databases = DatabaseEndpointPickerRow.databases(["app", "orders"], of: shop, opensSchemas: true)
++        #expect(DatabaseEndpointPickerRow.highlight(nil, in: databases, current: current) == databases[1].id)
++
++        let schemas = DatabaseEndpointPickerRow.schemas(["public", "audit"], of: current)
++        #expect(DatabaseEndpointPickerRow.highlight(nil, in: schemas, current: current) == schemas[1].id)
++        #expect(schemas.map { $0.isPick(of: current) } == [false, true])
++    }
++
++    @Test("Going back lands on the row that opened the level")
++    func backLandsOnTheRowThatOpened() {
++        let shop = connection("Shop")
++        let connections = DatabaseEndpointPickerRow.connections([connection("Music"), shop], side: .source)
++        #expect(DatabaseEndpointRoute.databases(shop.id).rowID == connections[1].id)
++
++        let databases = DatabaseEndpointPickerRow.databases(["app", "orders"], of: shop, opensSchemas: true)
++        guard case .open(let route) = databases[1].choice else {
++            Issue.record("a database with schemas should open them")
++            return
++        }
++        #expect(route.rowID == databases[1].id)
++    }
++
++    @Test("A connection that lists no databases has itself to choose")
++    func noDatabasesLeavesTheConnection() {
++        let rows = DatabaseEndpointPickerRow.databases([], of: connection("Shop"), opensSchemas: true)
++        #expect(rows.count == 1)
++        guard case .pick = rows.first?.choice else {
++            Issue.record("the only row should pick the connection's own database")
++            return
++        }
++    }
++}
 ```
 
-**File**: `linux/changelog.d/5154.fixed.md` (added, +1/-0)
+**File**: `apple/changelog.d/5568.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+The Allow File Access prompt could give access to a DuckDB connection whose file is on an SSH host.
-```
-
-**File**: `windows/changelog.d/5154.fixed.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+The Allow File Access prompt could give access to a DuckDB connection whose file is on an SSH host.
++Choosing a database in Compare & Sync and Copy To works from the keyboard, and has a Back button.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5192** (2026-12-21): test(core): measure the resident peak in a process of its own (@ADAMAMZAR)
-- **PR #5184** (2026-12-21): chore(release): v0.92.0 (@datlechin)
-- **PR #5159** (2026-12-21): fix: copy identity columns, export each object under its schema, recheck Users & Roles, tie file access to one file (@datlechin)
-- **PR #5155** (2026-12-21): fix(windows): tab strip focus, settings card Invoke and the editing hold after Cancel (@datlechin)
-- **PR #5154** (2026-12-21): fix(core): give no DuckDB file access for a file on the SSH host (@err0rgod)
-- **PR #5153** (2026-12-21): feat(core-completion): suggest data types in column definitions (@err0rgod)
+- **PR #5572** (2026-12-25): chore(release): move release/0.93 to main 7fe45f3450 for v0.93.0-beta.3 (@datlechin)
+- **PR #5571** (2026-12-25): chore(release): v0.92.1 (@datlechin)
+- **PR #5570** (2026-12-25): test(windows): four tests wait for the app instead of racing it (@datlechin)
+- **PR #5569** (2026-12-24): fix(macos): the footer leaves unsaved rows out of its range, and Generate Rows shows its whole preview (@datlechin)
+- **PR #5568** (2026-12-24): fix(macos): the database chooser works from the keyboard and goes back (@datlechin)
+- **PR #5567** (2026-12-24): fix(macos): Compare & Sync opens at its own size (@datlechin)
 
 ---
 
@@ -2541,31 +2757,28 @@ Co-authored-by: Ngo Quoc Dat <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grade statements as each engine runs them, confine DuckDB files and enforce cert
+## X. macos): changing tabs keeps the sort, and the inspector has no white band
 
 **RULE**:
-When implementing operations in `.github/workflows/ci-lint.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1bdab9d3`: grade statements as each engine runs them, confine DuckDB files and enforce certificate checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa884cfd`: macos): changing tabs keeps the sort, and the inspector has no white band. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-lint.yml`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/design.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-      # A DuckDB file's macro answers for a built-in the drivers' own SQL calls by its bare name.
-      - name: Check the DuckDB drivers call built-ins through system.main
-        run: python3 scripts/ci/check-duckdb-qualified-calls.py
-
+- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there. In an inspector, pass `blendsIntoItem`, or the bar is a white band across its material.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- **A bar over scrolling content goes in `SplitItemTopBar`**, and only on the window's own split view. On a nested split view AppKit draws an opaque band behind it, so stack the bar above the content there.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1bdab9d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa884cfd` are properly handled with clean fallback behavior.
