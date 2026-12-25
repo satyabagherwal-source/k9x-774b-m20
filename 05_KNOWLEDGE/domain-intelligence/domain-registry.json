@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T02:06:47.148Z",
+  "last_updated": "2026-12-25T02:20:46.956Z",
   "total_records": 4755,
   "domains": {
     "A": {
@@ -12121,8 +12121,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "79879ccecbffc18974e4eacaa3dfbb6decf8afa2db54af140c6e26c2501e1e8d",
-      "created_at": "2026-12-24T19:24:06.777Z"
+      "content_hash": "3e21cfe62caea38ce3ca89cd5f3ccea65e3526c73c06beb8c7c6c9c1b3f85b43",
+      "created_at": "2026-12-25T02:20:38.944Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12199,8 +12199,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "e3261019b433138c355d814c3e3dcee397608b9a909d8777cab923946ffe84f4",
-      "created_at": "2026-12-24T19:24:15.866Z"
+      "content_hash": "7703d4ccb253309762753210383052d25310bff14994345ee8f91fe69e0c4388",
+      "created_at": "2026-12-25T02:20:46.956Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -21327,8 +21327,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-research-knowledge-intelligence-openbmb-minicpm.md",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
-      "content_hash": "72ecfdc660d7d3ccbd31504650c29fa7b92656072400762fd2a99dae4c2d0e7f",
-      "created_at": "2026-12-20T03:26:48.158Z"
+      "content_hash": "ae570a54633f63f6a618e2005ef501e1a0a15ddccc84fc2a34fb75c6133e3b44",
+      "created_at": "2026-12-25T02:20:25.073Z"
     },
     "DOM-D-C5F6E511": {
       "record_id": "DOM-D-C5F6E511",
@@ -21378,8 +21378,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-learnings",
-      "content_hash": "3e95f3a15060a1b02aec9404e6d910f83933cfccc8b080b1cf57fe9ec7ddc6fc",
-      "created_at": "2026-12-20T03:26:59.660Z"
+      "content_hash": "a309113c17045926fdfab4f3b523d79dafdd65b2e367056db7c55efb1b49f093",
+      "created_at": "2026-12-25T02:20:43.344Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",
@@ -23004,8 +23004,8 @@
       "title": "Architecture Intelligence: mrkai77/Loop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mrkai77-loop-architecture-intelligence-mrkai77-loop-core-invariants.md",
       "repository": "mrkai77/Loop",
-      "content_hash": "0143926d45908bc5da550cde509d175031b12bb483b0aa693ac0b980fa8e176b",
-      "created_at": "2026-11-15T07:41:53.998Z"
+      "content_hash": "363e09effdd2212e30bda0ec478f7753ce4d7876a9721a538e0307ac60be538b",
+      "created_at": "2026-12-25T02:20:33.234Z"
     },
     "domain_intelligence-human-need-intelligence-gravitl-netmaker-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-gravitl-netmaker-core-invariants",
@@ -23073,8 +23073,8 @@
       "title": "Architecture Intelligence: mrkai77-loop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mrkai77-loop-learnings-architecture-intelligence-mrkai77-loop-learnings-core-inv.md",
       "repository": "mrkai77-loop-learnings",
-      "content_hash": "5abd0f0f8fac079c0e009599a70787c127b29f30be8496cf1a6071bd6469be8f",
-      "created_at": "2026-11-15T07:42:32.842Z"
+      "content_hash": "dfcb1b645ba8cf4f19c231a0f8713506e9eff8652b57562ba63443623c5b3812",
+      "created_at": "2026-12-25T02:20:45.010Z"
     },
     "domain_intelligence-content-information-intelligence-gravitl-netmaker-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-gravitl-netmaker-learnings-core-invariants",

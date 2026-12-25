@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T02:06:38.770Z",
+  "last_updated": "2026-12-25T02:20:38.024Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2126,14 +2126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
-      "content_hash": "909bc63301b266f2b7eddb67c79cc29ef103d0872976e1c0ed8a7b75a13ed2b8",
-      "verified_at": "2026-12-20T03:26:47.712Z",
+      "content_hash": "eaa88d58f7d6d0fbd876b45a396142107498f4111494deb8a375bf3bc8e7d41e",
+      "verified_at": "2026-12-25T02:20:24.585Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T03:26:47.712Z"
+      "last_updated": "2026-12-25T02:20:24.585Z"
     },
     "openbmb/MiniCPM-V-4.7-1B": {
       "repository": "openbmb/MiniCPM-V-4.7-1B",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "066a0e287a4ee99c2e228875c4caa30f4ead32ec624145f2b9b8f4305f5301c8",
-      "verified_at": "2026-12-24T19:24:05.718Z",
+      "content_hash": "7e0f20653aef8b1b35462fd3cdf0e8efaf6ad128435c425bd4b6eefb686f8466",
+      "verified_at": "2026-12-25T02:20:38.023Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T19:24:05.718Z"
+      "last_updated": "2026-12-25T02:20:38.023Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -11676,14 +11676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mrkai77-loop",
-      "content_hash": "a47227db08487f9bc2f672f89f18a12fa37cd6062499b5b7bd7d9e376530eeca",
-      "verified_at": "2026-12-21T06:07:14.154Z",
+      "content_hash": "2f8cdac92d53bbdbd594bf6f083dd5c917cb50f5b3955c9baea7b2a883d3f1b3",
+      "verified_at": "2026-12-25T02:20:32.231Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T06:07:14.154Z"
+      "last_updated": "2026-12-25T02:20:32.231Z"
     },
     "tokio-rs/tokio": {
       "repository": "tokio-rs/tokio",

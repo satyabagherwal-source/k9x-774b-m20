@@ -21726,3 +21726,6 @@
 | `CYCLE-20261225-NAKF` | `2026-12-25T02:06:24.063Z` | `autotrust/AutoTrust-Decider-Pro-35B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md` | Yes (`6bcbe361...`) |
 | `CYCLE-20261225-NG2F` | `2026-12-25T02:06:31.191Z` | `pointfreeco/swift-composable-architecture` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15842` | Yes (`f20aca37...`) |
 | `CYCLE-20261225-NLWH` | `2026-12-25T02:06:38.753Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15843` | Yes (`3df37939...`) |
+| `CYCLE-20261225-5B3S` | `2026-12-25T02:20:24.568Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`eaa88d58...`) |
+| `CYCLE-20261225-5H05` | `2026-12-25T02:20:32.213Z` | `mrkai77/Loop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15844` | Yes (`2f8cdac9...`) |
+| `CYCLE-20261225-5LH0` | `2026-12-25T02:20:38.004Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15845` | Yes (`7e0f2065...`) |

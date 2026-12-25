@@ -1365,8 +1365,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "909bc63301b266f2b7eddb67c79cc29ef103d0872976e1c0ed8a7b75a13ed2b8",
-    "lastHarvestedAt": "2026-12-20T03:26:47.691Z",
+    "contentHash": "eaa88d58f7d6d0fbd876b45a396142107498f4111494deb8a375bf3bc8e7d41e",
+    "lastHarvestedAt": "2026-12-25T02:20:24.574Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b"
   },
   "hf-openbmb-minicpm-v-4.7-1b": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "f04072a1",
+    "sourceVersion": "314c4e3a",
     "license": "NOASSERTION",
-    "contentHash": "066a0e287a4ee99c2e228875c4caa30f4ead32ec624145f2b9b8f4305f5301c8",
-    "lastHarvestedAt": "2026-12-24T19:24:05.705Z",
+    "contentHash": "7e0f20653aef8b1b35462fd3cdf0e8efaf6ad128435c425bd4b6eefb686f8466",
+    "lastHarvestedAt": "2026-12-25T02:20:38.010Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7753,10 +7753,10 @@
     "repository": "mrkai77/Loop",
     "platform": "github",
     "sourceUrl": "https://github.com/mrkai77/Loop",
-    "sourceVersion": "cadd2b07",
+    "sourceVersion": "432ffb2b",
     "license": "GPL-3.0",
-    "contentHash": "a47227db08487f9bc2f672f89f18a12fa37cd6062499b5b7bd7d9e376530eeca",
-    "lastHarvestedAt": "2026-12-21T06:07:14.144Z",
+    "contentHash": "2f8cdac92d53bbdbd594bf6f083dd5c917cb50f5b3955c9baea7b2a883d3f1b3",
+    "lastHarvestedAt": "2026-12-25T02:20:32.219Z",
     "learningId": "learn-github-mrkai77-loop"
   },
   "tokio-rs-tokio": {

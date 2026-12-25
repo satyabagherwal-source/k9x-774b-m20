@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T02:06:46.802Z",
+  "last_updated": "2026-12-25T02:20:46.483Z",
   "directives": [
     {
       "id": "CD-001",
@@ -188274,6 +188274,48 @@
       "source_repo": "topoteretes-cognee-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-NS41-improve-batch-conflict-review-clo-2276.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5QHU",
+      "directive_title": "🐞 Fix translocated installations failing to update + harden updater",
+      "source_repo": "mrkai77-loop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5QHU-fix-translocated-installations-failing-to-update-harden-updater.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-25",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-5LU8",
+      "directive_title": "readable buttons in dark prompts, two-row stale header",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "314c4e3a",
+      "staged_file": "11_INBOX/candidate-directives/CD-5LU8-readable-buttons-in-dark-prompts-two-row-stale-header.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-25",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-BF83E6",
+      "directive_title": "🐞 Fix translocated installations failing to update + harden updater",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mrkai77-loop",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BF83E6--fix-translocated-installations-failing-.md",
+      "staged_date": "2026-12-25"
+    },
+    {
+      "id": "CD-5S0I",
+      "directive_title": "dashboard): readable buttons in dark prompts, two-row stale header",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5S0I-dashboard-readable-buttons-in-dark-prompts-two-row-stale-header.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-25",

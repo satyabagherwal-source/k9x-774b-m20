@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T02:06:47.460Z",
+  "last_updated": "2026-12-25T02:20:47.393Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40705,
+  "total_items": 40710,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "f04072a1",
-      "content_hash": "79879ccecbffc18974e4eacaa3dfbb6decf8afa2db54af140c6e26c2501e1e8d",
+      "source_version": "314c4e3a",
+      "content_hash": "3e21cfe62caea38ce3ca89cd5f3ccea65e3526c73c06beb8c7c6c9c1b3f85b43",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T19:24:06.777Z"
+      "persisted_at": "2026-12-25T02:20:38.944Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "f04072a1",
-      "content_hash": "cb18acad85cf43dd9e5d72dbe546d406dc45ce0dfc119dd86a12d5acd9b0bb6b",
+      "source_version": "314c4e3a",
+      "content_hash": "a2819450793e21ce4b93259597a17dc94f45be7587620e9d0f16e1c840a2770b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T19:24:07.207Z"
+      "persisted_at": "2026-12-25T02:20:39.419Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3261019b433138c355d814c3e3dcee397608b9a909d8777cab923946ffe84f4",
+      "content_hash": "7703d4ccb253309762753210383052d25310bff14994345ee8f91fe69e0c4388",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T19:24:15.866Z"
+      "persisted_at": "2026-12-25T02:20:46.956Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "13472772d201034b5be1450c2b463a883bbbbc7b62f3ccee0530ffb25c8f1c57",
+      "content_hash": "278f8105b9fc20a3fb9b85094462ce5ddbb93cd8187d8b4883cbad068012a142",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T19:24:16.281Z"
+      "persisted_at": "2026-12-25T02:20:47.393Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -225695,8 +225695,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "f04072a1",
-      "content_hash": "066a0e287a4ee99c2e228875c4caa30f4ead32ec624145f2b9b8f4305f5301c8",
+      "source_version": "314c4e3a",
+      "content_hash": "7e0f20653aef8b1b35462fd3cdf0e8efaf6ad128435c425bd4b6eefb686f8466",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226319,6 +226319,11 @@
           "number": 15793,
           "title": "sync main to 0.2.181 after release",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15845,
+          "title": "readable buttons in dark prompts, two-row stale header",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226326,7 +226331,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T19:24:05.078Z",
+      "verified_at": "2026-12-25T02:20:37.424Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256766,7 +256771,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b",
-      "content_hash": "909bc63301b266f2b7eddb67c79cc29ef103d0872976e1c0ed8a7b75a13ed2b8",
+      "content_hash": "eaa88d58f7d6d0fbd876b45a396142107498f4111494deb8a375bf3bc8e7d41e",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md",
       "promoted_rules": [],
@@ -256775,7 +256780,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T03:26:47.155Z",
+      "verified_at": "2026-12-25T02:20:24.066Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256792,9 +256797,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b",
-      "content_hash": "72ecfdc660d7d3ccbd31504650c29fa7b92656072400762fd2a99dae4c2d0e7f",
+      "content_hash": "ae570a54633f63f6a618e2005ef501e1a0a15ddccc84fc2a34fb75c6133e3b44",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T03:26:48.158Z"
+      "persisted_at": "2026-12-25T02:20:25.073Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-35b-a3b-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-35b-a3b-learnings-core-",
@@ -256804,9 +256809,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e95f3a15060a1b02aec9404e6d910f83933cfccc8b080b1cf57fe9ec7ddc6fc",
+      "content_hash": "a309113c17045926fdfab4f3b523d79dafdd65b2e367056db7c55efb1b49f093",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T03:26:59.660Z"
+      "persisted_at": "2026-12-25T02:20:43.344Z"
     },
     "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",
@@ -263312,8 +263317,8 @@
       "slug": "mrkai77-loop",
       "platform": "github",
       "source_url": "https://github.com/mrkai77/Loop",
-      "source_version": "cadd2b07",
-      "content_hash": "a47227db08487f9bc2f672f89f18a12fa37cd6062499b5b7bd7d9e376530eeca",
+      "source_version": "432ffb2b",
+      "content_hash": "2f8cdac92d53bbdbd594bf6f083dd5c917cb50f5b3955c9baea7b2a883d3f1b3",
       "dossier_path": "07_PROJECT_LEARNING/mrkai77-loop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mrkai77-loop-learnings.md",
       "promoted_rules": [
@@ -263351,6 +263356,11 @@
           "number": 15235,
           "title": "✨ Run the CLI from Loop's own binary, and add loop launch",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15844,
+          "title": "🐞 Fix translocated installations failing to update + harden updater",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263358,7 +263368,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T06:07:13.737Z",
+      "verified_at": "2026-12-25T02:20:31.631Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263400,10 +263410,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mrkai77-loop-architecture-intelligence-mrkai77-loop-core-invariants.md",
       "title": "Architecture Intelligence: mrkai77/Loop Core Invariants",
       "repository": "mrkai77/Loop",
-      "source_version": "e8560f45",
-      "content_hash": "0143926d45908bc5da550cde509d175031b12bb483b0aa693ac0b980fa8e176b",
+      "source_version": "432ffb2b",
+      "content_hash": "363e09effdd2212e30bda0ec478f7753ce4d7876a9721a538e0307ac60be538b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-15T07:41:53.998Z"
+      "persisted_at": "2026-12-25T02:20:33.234Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mrkai77-loop": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mrkai77-loop",
@@ -263412,10 +263422,10 @@
       "relative_path": "08_VERIFICATION/mrkai77-loop-verification-protocol-empirical-defect-shield-for-mrkai77-loop.md",
       "title": "Verification Protocol: Empirical Defect Shield for mrkai77/Loop",
       "repository": "mrkai77/Loop",
-      "source_version": "cadd2b07",
-      "content_hash": "3099d0615d4d771bbb41b100afcad4bd298ad19148f98ef92a7e20bdc58a9f51",
+      "source_version": "432ffb2b",
+      "content_hash": "194a9f98e5c3226b17b4c0bb5c3576f7ad5a49911e58e7c710d0c5c5413cdba6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:07:15.221Z"
+      "persisted_at": "2026-12-25T02:20:33.707Z"
     },
     "learn-github-gravitl-netmaker": {
       "learning_id": "learn-github-gravitl-netmaker",
@@ -263605,9 +263615,9 @@
       "title": "Architecture Intelligence: mrkai77-loop-learnings Core Invariants",
       "repository": "mrkai77-loop-learnings",
       "source_version": "HEAD",
-      "content_hash": "5abd0f0f8fac079c0e009599a70787c127b29f30be8496cf1a6071bd6469be8f",
+      "content_hash": "dfcb1b645ba8cf4f19c231a0f8713506e9eff8652b57562ba63443623c5b3812",
       "domain_letter": "G",
-      "persisted_at": "2026-11-15T07:42:32.842Z"
+      "persisted_at": "2026-12-25T02:20:45.010Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mrkai77-loop-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mrkai77-loop-learnings",
@@ -263617,9 +263627,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mrkai77-loop-learnings",
       "repository": "mrkai77-loop-learnings",
       "source_version": "HEAD",
-      "content_hash": "af404c716c77867f4476d2aa66fe1171268df3ade69543bc03cd4c29da92dbc7",
+      "content_hash": "505b417429a87db0961d2a50e3192a7a90e88c01aa3b1ed40ec800bfdecc62c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:07:28.062Z"
+      "persisted_at": "2026-12-25T02:20:45.445Z"
     },
     "candidate_directive-nm-356-enable-ce-user-acl-policies-with-all-users-and-per-user-sources": {
       "item_id": "candidate_directive-nm-356-enable-ce-user-acl-policies-with-all-users-and-per-user-sources",
@@ -573065,6 +573075,70 @@
       "content_hash": "da697e7ab3d391412903d883641b4d15b9fe35dd56aced198f696f1bc218b7be",
       "domain_letter": "H",
       "persisted_at": "2026-12-25T02:06:46.802Z"
+    },
+    "rule-15844": {
+      "learning_id": "rule-15844",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15844,
+      "title": "🐞 Fix translocated installations failing to update + harden updater",
+      "source_url": "https://github.com/mrkai77/Loop",
+      "source_version": "432ffb2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T02:20:31.631Z"
+    },
+    "candidate_directive-fix-translocated-installations-failing-to-update-harden-updater": {
+      "item_id": "candidate_directive-fix-translocated-installations-failing-to-update-harden-updater",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5QHU-fix-translocated-installations-failing-to-update-harden-updater.md",
+      "title": "🐞 Fix translocated installations failing to update + harden updater",
+      "repository": "mrkai77-loop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8bde4e8b46240a29fb704f8f6756f9f96584b78dcbc21e23045bd3fa4aeaafe6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T02:20:44.515Z"
+    },
+    "rule-15845": {
+      "learning_id": "rule-15845",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15845,
+      "title": "readable buttons in dark prompts, two-row stale header",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "314c4e3a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T02:20:37.424Z"
+    },
+    "candidate_directive-readable-buttons-in-dark-prompts-two-row-stale-header": {
+      "item_id": "candidate_directive-readable-buttons-in-dark-prompts-two-row-stale-header",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5LU8-readable-buttons-in-dark-prompts-two-row-stale-header.md",
+      "title": "readable buttons in dark prompts, two-row stale header",
+      "repository": "freenet/freenet-core",
+      "source_version": "314c4e3a",
+      "content_hash": "f5dc3657f5c41d37093acca30fa7f3cae13f1ed1656bc1206ab3b3874a42ca14",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T02:20:38.482Z"
+    },
+    "candidate_directive-dashboard-readable-buttons-in-dark-prompts-two-row-stale-header": {
+      "item_id": "candidate_directive-dashboard-readable-buttons-in-dark-prompts-two-row-stale-header",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5S0I-dashboard-readable-buttons-in-dark-prompts-two-row-stale-header.md",
+      "title": "dashboard): readable buttons in dark prompts, two-row stale header",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f1f91ca770f3d6b4939b5e89bdeca1f03a3e1779b1d0fad366dcb4c533569eb8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T02:20:46.483Z"
     }
   },
   "ai-builder-brain": {

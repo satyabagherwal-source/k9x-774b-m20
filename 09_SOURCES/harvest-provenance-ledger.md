@@ -21759,3 +21759,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-25T02:06:24.070Z |
 | `learn-github-pointfreeco-swift-composable-architecture` | `https://github.com/pointfreeco/swift-composable-architecture` | `e8f70e57` | Multi-dimensional audit evidence | 2026-12-25T02:06:31.198Z |
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `8cbd05c2` | Multi-dimensional audit evidence | 2026-12-25T02:06:38.760Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-25T02:20:24.574Z |
+| `learn-github-mrkai77-loop` | `https://github.com/mrkai77/Loop` | `432ffb2b` | Multi-dimensional audit evidence | 2026-12-25T02:20:32.219Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `314c4e3a` | Multi-dimensional audit evidence | 2026-12-25T02:20:38.010Z |

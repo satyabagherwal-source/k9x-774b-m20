@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T02:06:47.735Z",
+  "last_updated": "2026-12-25T02:20:47.799Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-25T00:39:14.608Z",
@@ -553,7 +553,7 @@
       "staged_for_review": 1
     },
     "mrkai77-loop-learnings.md": {
-      "processed_at": "2026-12-21T06:07:26.957Z",
+      "processed_at": "2026-12-25T02:20:43.872Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -603,7 +603,7 @@
       "staged_for_review": 1
     },
     "freenet-freenet-core-learnings.md": {
-      "processed_at": "2026-12-24T19:24:14.666Z",
+      "processed_at": "2026-12-25T02:20:45.917Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2813,7 +2813,7 @@
       "staged_for_review": 0
     },
     "hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md": {
-      "processed_at": "2026-12-20T03:26:59.142Z",
+      "processed_at": "2026-12-25T02:20:42.781Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5313,7 +5313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13596,
+  "total_dossiers_evaluated": 13599,
   "total_canonical_promoted": 1198,
-  "total_staged_for_review": 10025
+  "total_staged_for_review": 10027
 }
