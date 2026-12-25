@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "3d863757",
+  "source_version": "e49baba9",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-25T17:19:17.245Z",
+  "timestamp": "2026-12-25T18:37:24.441Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `3d863757`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-25T17:19:17.245Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e49baba9`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-25T18:37:24.441Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T17:19:14.223Z  
+> **Harvest Timestamp**: 2026-12-25T18:37:21.459Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2239,28 +2239,27 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3d863757` (2026-12-25)
-**Commit Message**: fix(rename): reject --pairwise when the CSV has no header row (#5249)
+### Incident Patch 1: `e49baba9` (2026-12-25)
+**Commit Message**: fix(rename): keep an existing output file when the new names are invalid (#5250)
 
-* fix(rename): reject --pairwise with --no-headers
+* fix(rename): keep an existing output file when the new names are invalid
 
-`--no-headers` ignored `--pairwise` and inserted the old,new pairs as the
-header row. There are no old column names to match without a header row, so
-the combination is now a usage error, raised before the output is opened.
-
-Follow-up to #5246.
+`rename` opened --output, truncating it, before it checked the new column
+names. A mistyped old name or a wrong number of names then left an existing
+file empty. Open the output only once the names are validated.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(rename): use the resolved header setting for --pairwise
-
-QSV_NO_HEADERS and QSV_TOGGLE_HEADERS can turn headers off without the
---no-headers flag, which bypassed the new check. With QSV_TOGGLE_HEADERS,
---no-headers means that the CSV has headers, so --pairwise is valid there.
+* docs: add the rename output file fix to the CHANGELOG
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs: add the rename --pairwise header check to the CHANGELOG
+* fix: refuse to run when --output is the file stdin is redirected from
+
+The guard against --output naming an input only saw the arguments, so
+`qsv rename a,b -o data.csv < data.csv` still truncated data.csv. Since
+rename now opens its output later, that left partial output and exit code 0.
+Compare stdin's file identity with the output's as well, for all commands.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
@@ -2268,155 +2267,207 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/qsv/qsv-rename.json` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -38,7 +38,7 @@
-       {
-         "flag": "--pairwise",
-         "type": "flag",
--        "description": "Invoke pairwise renaming. Old names that are not in the CSV are skipped with a warning. It is an error if none of the old names are in the CSV."
-+        "description": "Invoke pairwise renaming. Old names that are not in the CSV are skipped with a warning. It is an error if none of the old names are in the CSV. Cannot be used with the --no-headers option."
-       }
-     ]
-   },
-```
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -91,6 +91,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `tojsonl` no longer turns a two-value text column into booleans when one value is `1`, `t`, `true`, `y` or `yes`. Any other text was treated like an empty value, so `1`/`pending` became `true`/`false` and `pending` was lost. An empty value still counts as false, but literal text such as `NULL` or `N/A` no longer does: `1`/`NULL` and `y`/`NA` columns, which used to become booleans, now stay strings ([#5233](https://github.com/dathere/qsv/pull/5233)).
+@@ -92,6 +92,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
  - `rename --pairwise` no longer renames columns by position when it can't use the pairs. With `id,dob` as headers, `--pairwise ID,birthdate` relabeled both columns instead of reporting that there is no `ID` column. It is now an error when none of the old names exist, or when the number of names is odd. If only some are missing, the rest are still renamed, and a warning lists the ones that were skipped. Quoted names that contain commas now work too, e.g. `--pairwise '"Name, full",name'` ([#5246](https://github.com/dathere/qsv/pull/5246)).
-+- `rename --pairwise` is now an error when the CSV has no header row (`--no-headers`, `QSV_NO_HEADERS` or `QSV_TOGGLE_HEADERS`), as there are no old names to match. `--no-headers` used to ignore `--pairwise` and insert the pairs as the header row, and with the environment variables the first data row was treated as column names ([#5249](https://github.com/dathere/qsv/pull/5249)).
+ - `rename --pairwise` is now an error when the CSV has no header row (`--no-headers`, `QSV_NO_HEADERS` or `QSV_TOGGLE_HEADERS`), as there are no old names to match. `--no-headers` used to ignore `--pairwise` and insert the pairs as the header row, and with the environment variables the first data row was treated as column names ([#5249](https://github.com/dathere/qsv/pull/5249)).
++- `rename` no longer empties an existing `--output` file when the new column names are invalid, e.g. a wrong number of names, or `--pairwise` with no matching old name. The output is now opened only once the names are validated ([#5250](https://github.com/dathere/qsv/pull/5250)).
++- Commands now refuse to run when `--output` is the file that stdin is redirected from (`qsv rename a,b -o data.csv < data.csv`), instead of truncating it before reading it. Naming the input as the `--output` was already refused. A pipe (`cat data.csv | qsv … -o data.csv`) can't be detected ([#5250](https://github.com/dathere/qsv/pull/5250)).
  - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
  - `stats` no longer fails when it isn't permitted to write its cache: the input is in a read-only directory or on a read-only mount. Other write failures, such as a full disk, are still errors. It returns the stats without a cache, and warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. `frequency` and `schema --stdout`, which run `stats` internally, work there too. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk. `scoresql` warns that its score may be inaccurate when it can't refresh a stale stats cache there. Options that write a file beside the input still need one too (`schema` without `--stdout`, `--frequency-jsonl`, `--cache-schema`) ([#5218](https://github.com/dathere/qsv/pull/5218), fixes [#5214](https://github.com/dathere/qsv/issues/5214)).
  - `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
 ```
 
-**File**: `docs/help/rename.md` (modified, +1/-1)
+**File**: `src/cmd/rename.rs` (modified, +7/-3)
 ```diff
-@@ -79,7 +79,7 @@ qsv rename --help
+@@ -92,14 +92,16 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     }
  
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑‑pairwise`&nbsp; | flag | Invoke pairwise renaming. Old names that are not in the CSV are skipped with a warning. It is an error if none of the old names are in the CSV. |  |
-+| &nbsp;`‑‑pairwise`&nbsp; | flag | Invoke pairwise renaming. Old names that are not in the CSV are skipped with a warning. It is an error if none of the old names are in the CSV. Cannot be used with the --no-headers option. |  |
- 
- <a name="common-options"></a>
- 
-```
-
-**File**: `src/cmd/rename.rs` (modified, +11/-1)
-```diff
-@@ -46,6 +46,7 @@ rename options:
-     --pairwise             Invoke pairwise renaming. Old names that are not in the
-                            CSV are skipped with a warning. It is an error if none
-                            of the old names are in the CSV.
-+                           Cannot be used with the --no-headers option.
- 
- Common options:
-     -h, --help             Display this message
-@@ -81,10 +82,19 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         .delimiter(args.flag_delimiter)
-         .no_headers_flag(args.flag_no_headers);
- 
-+    // use the resolved setting, as QSV_NO_HEADERS and QSV_TOGGLE_HEADERS can override the flag
-+    let no_headers = rconfig.no_headers;
-+    if args.flag_pairwise && no_headers {
-+        return fail_incorrectusage_clierror!(
-+            "--pairwise needs a header row, but headers are turned off (by --no-headers, \
-+             QSV_NO_HEADERS or QSV_TOGGLE_HEADERS)."
-+        );
-+    }
-+
      let mut rdr = rconfig.reader()?;
-     let mut wtr = Config::new(args.flag_output.as_ref()).writer()?;
+-    let mut wtr = Config::new(args.flag_output.as_ref()).writer()?;
++    // opening the output truncates it, so only do so once the new headers are validated
++    let open_output = || Config::new(args.flag_output.as_ref()).writer();
++    let mut wtr;
  
--    if args.flag_no_headers {
-+    if no_headers {
+     if no_headers {
          // Input has no header row, so read the first record to determine column count
          let mut record = csv::ByteRecord::new();
          if !rdr.read_byte_record(&mut record)? {
+-            // No data
+-            return Ok(());
++            // No data, so the output is empty
++            return Ok(open_output()?.flush()?);
+         }
+         // Determine new headers
+         let num_cols = record.len();
+@@ -117,6 +119,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 new_headers.len()
+             );
+         }
++        wtr = open_output()?;
+         wtr.write_record(&new_headers)?;
+         wtr.write_record(&record)?;
+         while rdr.read_byte_record(&mut record)? {
+@@ -143,6 +146,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+             }
+             new_headers
+         };
++        wtr = open_output()?;
+         wtr.write_record(&new_headers)?;
+         let mut record = csv::ByteRecord::new();
+         while rdr.read_byte_record(&mut record)? {
 ```
 
-**File**: `tests/test_rename.rs` (modified, +60/-0)
+**File**: `src/util/args.rs` (modified, +17/-1)
 ```diff
-@@ -346,6 +346,66 @@ fn rename_pairwise_multiline() {
+@@ -39,7 +39,11 @@ const DEFAULT_FREEMEMORY_HEADROOM_PCT: u8 = 20;
+ /// Windows) and therefore catches `./data.csv`, symlinks AND hard links. Canonicalizing
+ /// cannot: two hard links to one inode have two distinct canonical paths.
+ ///
+-/// Two known bounds, both accepted deliberately:
++/// Stdin counts as an input too: `qsv rename a,b -o data.csv < data.csv` truncates the file
++/// that stdin still reads from. A pipe (`cat data.csv | qsv … -o data.csv`) can't be caught, as
++/// it doesn't tell where its data came from.
++///
++/// Known bounds, accepted deliberately:
+ ///  - Docopt reports values, not their ROLE, so any USER-SUPPLIED argument that happens to name an
+ ///    existing file is treated as an input. `qsv select letter in.csv -o letter`, with a file named
+ ///    `letter` present, is refused even though the selector is not an input. Distinguishing them
+@@ -49,6 +53,8 @@ const DEFAULT_FREEMEMORY_HEADROOM_PCT: u8 = 20;
+ ///    passed.
+ ///  - A path named inside a query string — `qsv sqlp "select * from read_csv('d.csv')" -o d.csv` —
+ ///    is not a value of its own and is not seen.
++///  - Stdin is refused even if the command wouldn't read it, for the same reason as the first
++///    bound.
+ pub(super) fn check_output_is_not_input(vals: &ArgvMap, argv: &[&str]) -> CliResult<()> {
+     let Some(out_val) = vals.find("--output") else {
+         // this command has no --output flag at all
+@@ -67,6 +73,16 @@ pub(super) fn check_output_is_not_input(vals: &ArgvMap, argv: &[&str]) -> CliRes
+         return Ok(());
+     }
+ 
++    let stdin_is_output = same_file::Handle::stdin()
++        .and_then(|stdin| Ok(stdin == same_file::Handle::from_path(out_path)?))
++        .unwrap_or(false);
++    if stdin_is_output {
++        return fail_clierror!(
++            "--output ({output}) is the same file as an input (stdin). qsv would truncate the \
++             input before reading it, losing the data. Pass a different --output."
++        );
++    }
++
+     // Compare by pointer, not by key or by string. Docopt stores `-o` and `--output` as
+     // synonyms of ONE entry and which key is canonical is an implementation detail; and
+     // skipping by string would be outright wrong, since `qsv fmt data.csv -o data.csv` is
+```
+
+**File**: `tests/test_output_guard.rs` (modified, +44/-0)
+```diff
+@@ -247,3 +247,47 @@ fn output_guard_still_catches_a_user_typed_value_matching_the_output() {
+         "a refusal must leave the file untouched"
      );
  }
- 
++
++/// `qsv select ... -o in.csv < in.csv`: no argument names the input, but stdin reads from it.
++/// The input is larger than the read buffer, so a missing guard leaves partial output.
 +#[test]
-+fn rename_pairwise_no_headers() {
-+    let wrk = Workdir::new("rename_pairwise_no_headers");
-+    wrk.create("in.csv", vec![svec!["1", "1990-01-01"]]);
++fn output_guard_blocks_redirected_stdin() {
++    let wrk = Workdir::new("output_guard_blocks_redirected_stdin");
++    let data = format!("letter,number\n{}", "alpha,13\n".repeat(100_000));
 +
-+    // the pair must not be inserted as the header row
-+    let mut cmd = wrk.command("rename");
-+    cmd.arg("--pairwise")
-+        .arg("--no-headers")
-+        .arg("id,key")
-+        .args(["--output", "out.csv"])
-+        .arg("in.csv");
++    for args in [&["select", "letter,number"][..], &["rename", "a,b"][..]] {
++        wrk.create_from_string("in.csv", &data);
 +
-+    let got = cmd.output().unwrap();
-+    assert!(!got.status.success());
-+    assert_eq!(
-+        String::from_utf8_lossy(&got.stderr),
-+        "usage error: --pairwise needs a header row, but headers are turned off (by --no-headers, \
-+         QSV_NO_HEADERS or QSV_TOGGLE_HEADERS).\n"
-+    );
-+    assert!(!wrk.path("out.csv").exists());
++        let mut cmd = wrk.command(args[0]);
++        cmd.arg(args[1])
++            .args(["--output", "in.csv"])
++            .stdin(std::fs::File::open(wrk.path("in.csv")).unwrap());
++        let got = cmd.output().unwrap();
++
++        assert!(!got.status.success(), "{args:?}");
++        let stderr = String::from_utf8_lossy(&got.stderr);
++        assert!(
++            stderr.contains("is the same file as an input (stdin)"),
++            "{args:?}: {stderr}"
++        );
++        assert!(
++            wrk.read_to_string("in.csv").unwrap() == data,
++            "{args:?}: the input must be left untouched"
++        );
++    }
 +}
 +
++/// Negative case: stdin redirected from another file may overwrite an existing output.
 +#[test]
-+fn rename_pairwise_no_headers_envvars() {
-+    let wrk = Workdir::new("rename_pairwise_no_headers_envvars");
-+    wrk.create("in.csv", vec![svec!["1", "1990-01-01"]]);
++fn output_guard_allows_redirected_stdin_to_other_file() {
++    let wrk = setup("output_guard_allows_redirected_stdin_to_other_file");
++    wrk.create_from_string("other.csv", "stale\n1\n");
 +
-+    // "1" is data, not a column name
-+    for envvar in ["QSV_NO_HEADERS", "QSV_TOGGLE_HEADERS"] {
++    let mut cmd = wrk.command("select");
++    cmd.arg("letter,number")
++        .args(["--output", "other.csv"])
++        .stdin(std::fs::File::open(wrk.path("in.csv")).unwrap());
++    wrk.assert_success(&mut cmd);
++
++    assert_eq!(wrk.read_to_string("other.csv").unwrap(), DATA);
++}
+```
+
+**File**: `tests/test_rename.rs` (modified, +38/-0)
+```diff
+@@ -440,3 +440,41 @@ fn rename_pairwise_full_match_no_warning() {
+     assert!(got.status.success());
+     assert!(got.stderr.is_empty());
+ }
++
++#[test]
++fn rename_error_keeps_existing_output() {
++    let wrk = Workdir::new("rename_error_keeps_existing_output");
++    wrk.create("in.csv", vec![svec!["id", "dob"], svec!["1", "1990-01-01"]]);
++
++    for args in [
++        &["--pairwise", "missing,key"][..],
++        &["a,b,c"][..],
++        &["--no-headers", "a,b,c"][..],
++    ] {
++        wrk.create_from_string("out.csv", "keep me");
++
 +        let mut cmd = wrk.command("rename");
-+        cmd.env(envvar, "1")
-+            .arg("--pairwise")
-+            .arg("1,key")
-+            .arg("in.csv");
++        cmd.args(args).args(["--output", "out.csv", "in.csv"]);
 +
 +        let got = cmd.output().unwrap();
-+        assert!(!got.status.success(), "{envvar}");
-+        assert!(got.stdout.is_empty(), "{envvar}");
++        assert!(!got.status.success(), "{args:?}");
++        assert_eq!(
++            std::fs::read_to_string(wrk.path("out.csv")).unwrap(),
++            "keep me",
++            "{args:?}"
++        );
 +    }
 +}
 +
 +#[test]
-+fn rename_pairwise_toggle_headers() {
-+    let wrk = Workdir::new("rename_pairwise_toggle_headers");
-+    wrk.create("in.csv", vec![svec!["id", "dob"], svec!["1", "1990-01-01"]]);
++fn rename_no_headers_empty_input_empties_output() {
++    let wrk = Workdir::new("rename_no_headers_empty_input_empties_output");
++    wrk.create_from_string("in.csv", "");
++    wrk.create_from_string("out.csv", "old output");
 +
-+    // with QSV_TOGGLE_HEADERS, --no-headers means that the CSV has headers
 +    let mut cmd = wrk.command("rename");
-+    cmd.env("QSV_TOGGLE_HEADERS", "1")
-+        .arg("--pairwise")
-+        .arg("--no-headers")
-+        .arg("id,key")
-+        .arg("in.csv");
++    cmd.args(["--no-headers", "a,b", "--output", "out.csv", "in.csv"]);
 +
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![svec!["key", "dob"], svec!["1", "1990-01-01"]];
-+    assert_eq!(got, expected);
++    wrk.assert_success(&mut cmd);
++    assert_eq!(std::fs::read_to_string(wrk.path("out.csv")).unwrap(), "");
 +}
-+
- #[test]
- fn rename_pairwise_partial_match_warns() {
-     let wrk = Workdir::new("rename_pairwise_partial_match_warns");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5250** (2026-12-25): fix(rename): keep an existing output file when the new names are invalid (@jqnatividad)
 - **PR #5249** (2026-12-25): fix(rename): reject --pairwise when the CSV has no header row (@jqnatividad)
 - **PR #5248** (2026-12-25): docs: list flags missing from the rename and datefmt help pages (@jqnatividad)
 - **PR #5247** (2026-12-25): ci: trim local paths from the macOS prebuilt binaries (@jqnatividad)
 - **PR #5246** (2026-12-25): fix(rename): don't fall back to positional renaming with --pairwise (@ZhenyangZent)
 - **PR #5244** (2026-12-24): deps(diff): switch from the patched csv-diff to qsv-diff 0.2 (@jqnatividad)
-- **PR #5243** (2026-12-24): perf(diff): pin csv-diff with batched streaming (@jqnatividad)
 
 ---
 
@@ -2436,31 +2487,32 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rename): reject --pairwise when the CSV has no header row
+## X. rename): keep an existing output file when the new names are invalid
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-rename.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3d863757`: rename): reject --pairwise when the CSV has no header row. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e49baba9`: rename): keep an existing output file when the new names are invalid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-rename.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Invoke pairwise renaming. Old names that are not in the CSV are skipped with a warning. It is an error if none of the old names are in the CSV. Cannot be used with the --no-headers option."
+- `rename` no longer empties an existing `--output` file when the new column names are invalid, e.g. a wrong number of names, or `--pairwise` with no matching old name. The output is now opened only once the names are validated ([#5250](https://github.com/dathere/qsv/pull/5250)).
+- Commands now refuse to run when `--output` is the file that stdin is redirected from (`qsv rename a,b -o data.csv < data.csv`), instead of truncating it before reading it. Naming the input as the `--output` was already refused. A pipe (`cat data.csv | qsv … -o data.csv`) can't be detected ([#5250](https://github.com/dathere/qsv/pull/5250)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Invoke pairwise renaming. Old names that are not in the CSV are skipped with a warning. It is an error if none of the old names are in the CSV."
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3d863757` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e49baba9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

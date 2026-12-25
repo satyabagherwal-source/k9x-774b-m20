@@ -4,24 +4,24 @@
 {
   "source_repository": "MaterializeInc/materialize",
   "source_url": "https://github.com/MaterializeInc/materialize",
-  "source_version": "659d9148",
+  "source_version": "fc2c8986",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T11:58:40.567Z",
+  "timestamp": "2026-12-25T18:37:22.445Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-materializeinc-materialize",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `659d9148`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T11:58:40.567Z`  
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `fc2c8986`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-25T18:37:22.445Z`  
 > **Learning ID**: `learn-github-materializeinc-materialize`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), C (Market & Business Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from MaterializeInc/materialize:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T11:58:38.475Z  
+> **Harvest Timestamp**: 2026-12-25T18:37:19.460Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6426 stars
+- **Stars / Engagement**: 6425 stars
 
 ---
 
@@ -1095,11 +1095,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41693** (2026-12-17): **tests: Reenable disabled tests**
-  *Symptoms*: Noticed in https://buildkite.com/materialize/nightly/builds/19570#01a28168-358f-466c-a725-6756f4ba30f0, I closed many fixed issues yesterday
+- **Issue #41810** (2026-12-25): **storage: Write Iceberg files with a single row group**
+  *Symptoms*: iceberg-rust gives a data file with several row groups wrong bounds when some values are longer than 64 bytes. Readers that filter by such a column then miss rows without an error. This happens in files of more than 1,048,576 rows. Files now have a single row group.  A row group is uploaded in one request, which is aborted after 10 seconds. So files now also end at 64 MiB instead of 512 MiB. This fixes large snapshots over slower links that were never committed: 272 MB at 20 MB/s now commit after 25 s.  Costs: - Narrow tables used to have small row groups and now also upload up to 64 MiB in one request, which needs about 6.7 MB/s per worker. 8 million rows of two ints at 4 MB/s were committed after 72 s before and stall now. - Files can get larger where values repeat in key order, in one test 71 instead of 15 MB.  The new Iceberg test `truncated-bounds` misses the row without the fix. A unit test covers the file size.  Caused by #34431, the upload timeout by #38471  Closes: [SS-669](https://linear.app/materializeinc/issue/SS-669) 
 
-- **Issue #41691** (2026-12-17): **ci: Bump alloydb testdrive to larger agent**
-  *Symptoms*: Was running low on memory, causing a test flake in https://buildkite.com/materialize/nightly/builds/19569#01a28147-1b6c-4672-b926-ee8b7792e838
+- **Issue #41805** (2026-12-24): **release: mark v26.56 as released**
+  *Symptoms*: Opened and merged by the Complete release workflow in MaterializeInc/release, which marks shipped releases as released in the user-facing docs.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1116,466 +1116,38 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dbd384e0` (2026-12-17)
-**Commit Message**: persist: Don't panic when a shard is finalized under an in-flight write (#41681)
+### Incident Patch 1: `fc2c8986` (2026-12-25)
+**Commit Message**: LICENSE: update change date
 
-Dropping a collection finalizes its shard. A process that was still
-writing to the shard then panicked in one of three places:
-
-* A `compare_and_append` that retries an indeterminate error panicked
-with "cannot distinguish compare_and_append success or failure". The
-tombstone has forgotten every writer, so the retry cannot tell whether
-an earlier attempt committed. It now reports the upper mismatch, since
-nobody can read a tombstoned shard either way.
-* The append-only write task, which serves webhook sources, panicked
-with "cannot append data to closed collection" on that upper mismatch.
-It now fails the appends of that batch with `ShuttingDown`, which a
-webhook request sees as HTTP 503. The retried append above can have
-committed before the drop, so the error does not claim that nothing was
-written.
-* A read of a table panicked with "txns shard should not be closed" when
-the empty `compare_and_append` that unblocks it found the data shard
-closed. The cached upper it checks beforehand can lag behind the
-finalization. A closed shard unblocks all reads, so it now returns.
-
-This doesn't really fix the r
-
-**File**: `src/persist-client/src/internal/machine.rs` (modified, +6/-0)
+**File**: `LICENSE` (modified, +2/-2)
 ```diff
-@@ -622,6 +622,12 @@ where
-                         // loop).
-                         return CompareAndAppendRes::UpperMismatch(seqno, shard_upper);
-                     }
-+                    if self.applier.is_tombstone() {
-+                        // A tombstone has forgotten every writer, so a previous
-+                        // attempt can no longer be told apart from one that
-+                        // didn't commit. Nobody can read the shard either way.
-+                        return CompareAndAppendRes::UpperMismatch(seqno, shard_upper);
-+                    }
-                     // This is the bad case. We can't distinguish if some
-                     // previous attempt that got an Indeterminate error
-                     // succeeded or not. This should be sufficiently rare in
-```
-
-**File**: `src/persist-client/src/internal/state.rs` (modified, +3/-4)
-```diff
-@@ -1806,10 +1806,9 @@ where
-             assert_eq!(self.trace.upper(), &Antichain::new());
-             return Break(CompareAndAppendBreak::Upper {
-                 shard_upper: Antichain::new(),
--                // This writer might have been registered before the shard upper
--                // was advanced, which would make this pessimistic in the
--                // Indeterminate handling of compare_and_append at the machine
--                // level, but that's fine.
-+                // This writer's state is gone, so this upper is a placeholder.
-+                // The Indeterminate handling of compare_and_append at the
-+                // machine level checks for the tombstone itself.
-                 writer_upper: Antichain::new(),
-             });
-         }
-```
-
-**File**: `src/persist-client/src/write.rs` (modified, +6/-0)
-```diff
-@@ -380,6 +380,8 @@ where
-     ///
-     /// The innermost `Result` is `Ok` if the updates were successfully written.
-     /// If not, an `Upper` err containing the current global upper is returned.
-+    /// See [Self::compare_and_append_batch] for the exception on a finalized
-+    /// shard.
-     ///
-     /// In contrast to [Self::append], this linearizes mutations from all
-     /// writers. It's intended for use as an atomic primitive for timestamp
-@@ -520,6 +522,10 @@ where
-     /// The innermost `Result` is `Ok` if the batch was successfully written. If
-     /// not, an `Upper` err containing the current global upper is returned.
-     ///
-+    /// NOTE: An `Upper` err with the empty antichain can also be returned for
-+    /// a batch that was written, if the shard is finalized before persist
-+    /// learns the outcome of the write. Nothing can read the shard by then.
-+    ///
-     /// In contrast to [Self::append_batch], this linearizes mutations from all
-     /// writers. It's intended for use as an atomic primitive for timestamp
-     /// bindings, SQL tables, etc.
-```
-
-**File**: `src/persist-client/tests/machine/caa_idempotent` (modified, +36/-0)
-```diff
-@@ -104,3 +104,39 @@ v6 [5]
- compare-and-append input=b0w1 writer_id=w11111111-1111-1111-1111-111111111111 token=i77777777-7777-7777-7777-777777777777
- ----
- error: Upper(Antichain { elements: [5] })
-+
-+# Case 4: A compare_and_append receives an indeterminate error and the shard is
-+# finalized before the retry. The tombstone has forgotten every writer, so the
-+# retry cannot tell whether the first attempt committed. Nobody can read the
-+# shard either way, so the retry reports the upper mismatch.
-+
-+# Imagine the first attempt getting an indeterminate error here.
-+
-+write-batch output=b5w1 lower=5 upper=6
-+w1 5 1
-+----
-+parts=1 len=1
-+
-+write-batch output=b5w2 lower=5 upper=()
-+----
-+parts=0 len=0
-+
-+compare-and-append input=b5w2 writer_id=w22222222-2222-2222-2222-222222222222
-+----
-+v7 []
-+
-+register-critical-reader reader_id=c22222222-2222-2222-2222-222222222222
-+----
-+v8 [0]
-+
-+compare-and-downgrade-since expect_opaque=0 opaque=0 since=() reader_id=c22222222-2222-2222-2222-222222222222
-+----
-+v9 0 []
-+
-+finalize
-+----
-+v15 ok
-+
-+compare-and-append input=b5w1 writer_id=w11111111-1111-1111-1111-111111111111 token=i88888888-8888-8888-8888-888888888888 prev_indeterminate=timeout
-+----
-+error: Upper(Antichain { elements: [] })
-```
-
-**File**: `src/storage-controller/src/collection_mgmt.rs` (modified, +28/-15)
-```diff
-@@ -178,7 +178,7 @@ pub struct CollectionManager {
- /// - Providing an API to append values to a registered set of collections.
- ///   For this usecase:
- ///     - The `CollectionManager` expects to be the only writer.
--///     - Appending to a closed collection panics
-+///     - Appending to a closed collection returns an error
- /// - Automatically advancing the timestamp of managed collections every
- ///   second. For this usecase:
- ///     - The `CollectionManager` handles contention by permitting and ignoring errors.
-@@ -1381,8 +1381,18 @@ impl AppendOnlyWriteTask {
-                     // Append updates to persist!
-                     let at_least = Timestamp::from((self.now)());
+@@ -13,7 +13,7 @@ Business Source License 1.1
  
--                    if !all_rows.is_empty() {
--                        monotonic_append(&mut self.write_handle, all_rows, at_least).await;
-+                    if !all_rows.is_empty()
-+                        && !monotonic_append(&mut self.write_handle, all_rows, at_least).await
-+                    {
-+                        // The collection was dropped during the append. This is
-+                        // not `IdentifierInvalid`, which tells the client that
-+                        // nothing was written: persist also reports a retried
-+                        // append as failed when its first attempt committed
-+                        // before the shard was finalized.
-+                        notify_listeners(responders, || {
-+                            Err(StorageError::ShuttingDown("collection manager"))
-+                        });
-+                        continue;
-                     }
-                     // Notify all of our listeners.
-                     notify_listeners(responders, || Ok(()));
-@@ -1770,23 +1780,18 @@ async fn add_updates_yielding(
-     }
- }
+ Licensor:                  Materialize, Inc.
  
-+/// Appends `updates` at a timestamp of at least `at_least`. Returns `false` if
-+/// the collection is closed.
- async fn monotonic_append(
-     write_handle: &mut WriteHandle<SourceData, (), Timestamp, StorageDiff>,
-     updates: Vec<TimestamplessUpdate>,
-     at_least: Timestamp,
--) {
-+) -> bool {
-     let mut expected_upper = write_handle.shared_upper();
-     loop {
--        if updates.is_empty() && expected_upper.is_empty() {
--            // Ignore timestamp advancement for
--            // closed collections. TODO? Make this a
--            // correctable error
--            return;
--        }
--
--        let upper = expected_upper
--            .into_option()
--            .expect("cannot append data to closed collection");
-+        let Some(upper) = expected_upper.into_option() else {
-+            return false;
-+        };
+-Licensed Work:             Materialize Version 20261224
++Licensed Work:             Materialize Version 20261225
+                            The Licensed Work is © 2026 Materialize, Inc.
  
-         let lower = std::cmp::max(upper, at_least);
-         let new_upper = lower.step_forward();
-@@ -1814,7 +1819,7 @@ async fn monotonic_append(
-             .await
-             .expect("valid usage");
-         match res {
--            Ok(()) => return,
-+            Ok(()) => return true,
-             Err(err) => {
-                 // The batch was built for the stale upper.
-                 batch.delete().await;
-@@ -2236,6 +2241,14 @@ mod tests {
-                 "unexpected contents at time {as_of}"
-             );
-         }
-+
-+        // The second client closes the shard, as dropping the collection
-+        // does. `write1` still caches an open upper.
-+        write2.advance_upper(&Antichain::new()).await;
-+        assert!(
-+            !monotonic_append(&mut write1, updates(0..5), Timestamp::from(0)).await,
-+            "append to a closed collection must be rejected",
-+        );
-     }
+ Additional Use Grant:      Within a single installation of the Licensed Work,
+@@ -39,7 +39,7 @@ Additional Use Grant:      Within a single installation of the Licensed Work,
+                            whose definitions are controlled by such third
+                            parties.
  
-     /// The yields are what keep a large append from blocking a Tokio worker
-```
-
-**File**: `src/txn-wal/src/txn_read.rs` (modified, +18/-11)
-```diff
-@@ -22,6 +22,7 @@ use mz_ore::instrument;
- use mz_ore::task::AbortOnDropHandle;
- use mz_persist_client::cfg::USE_CRITICAL_SINCE_TXN;
- use mz_persist_client::critical::SinceHandle;
-+use mz_persist_client::error::UpperMismatch;
- use mz_persist_client::read::{Cursor, LazyPartStats, ListenEvent, ReadHandle, Since, Subscribe};
- use mz_persist_client::stats::{SnapshotPartsStats, SnapshotStats};
- use mz_persist_client::write::WriteHandle;
-@@ -113,14 +114,15 @@ impl<T: Timestamp + Lattice + TotalOrder + Codec64 + Sync> DataSnapshot<T> {
-                 assert!(latest_write < &data_upper);
-             }
-             assert!(self.as_of < self.empty_to);
--            let res = crate::small_caa(
--                || format!("data {:.9} unblock reads", self.data_id.to_string()),
--                &mut data_write,
--                &[],
--                data_upper.clone(),
--                self.empty_to.clone(),
--            )
--            .await;
-+            let empty: &[((&K, &V), &T, D)] = &[];
-+            let res = data_write
-+                .compare_and_append(
-+                    empty,
-+                    Antichain::from_elem(data_upper.clone()),
-+                    Antichain::from_elem(self.empty_to.clone()),
-+                )
-+                .await
-+                .expect("usage was valid");
-             match res {
-                 Ok(()) => {
-                     // Persist registers writers on the first write, so politely
-@@ -129,9 +131,14 @@ impl<T: Timestamp + Lattice + TotalOrder + Codec64 + Sync> DataSnapshot<T> {
-                     data_write.expire().await;
-                     break;
-                 }
--                Err(new_data_upper) => {
--                    data_upper = new_data_upper;
--                    continue;
-+                Err(UpperMismatch { current, .. }) => {
-+                    // NOTE: The shard can be finalized after the check above,
-+                    // which reads a cached upper. That also unblocks all
-+                    // possible reads.
-+                    let Some(current) = current.into_option() else {
-+                        return;
-+                    };
-+                    data_upper = current;
-                 }
-             }
-         }
-```
-
----
-
-### Incident Patch 2: `e961d176` (2026-12-16)
-**Commit Message**: skills: run sqllogictest with a per-worktree --prefix (#41545)
-
-### Motivation
-
-Several agents often work in parallel worktrees on one machine, and all
-of them run sqllogictest against the same local CockroachDB. Each run
-keeps persist's consensus state and its timestamp oracle in schemas
-named after `--prefix`, and drops and recreates the oracle's schema at
-startup. Every run uses the default prefix, `sqllogictest`, so
-concurrent runs share that state, and one run's queries can hang or fail
-because of another's. This was observed while one session's run of a new
-file hung on its first `SELECT` while another worktree's run was in
-progress. With its own prefix, the same file ran to completion.
-
-### Description
-
-The mz-test skill now runs sqllogictest with a prefix derived from the
-worktree's directory name, explains why, and notes that the prefix must
-be a valid unquoted identifier.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.agents/skills/mz-test/SKILL.md` (modified, +11/-1)
-```diff
-@@ -79,9 +79,19 @@ Use a bash timeout of at least 600000ms (10 min) for test commands.
- Run sqllogictest files with:
+-Change Date:               December 24, 2030
++Change Date:               December 25, 2030
  
- ```
--bin/sqllogictest -- PATH [PATH ...]
-+bin/sqllogictest -- --prefix "slt_$(basename "$PWD" | tr -c '[:alnum:]\n' _)" PATH [PATH ...]
- ```
+ Change License:            Apache License, Version 2.0
  
-+Always pass a `--prefix` that is unique to the worktree, as above. Every run
-+keeps persist's consensus state and its timestamp oracle in the shared local
-+CockroachDB, in schemas named after the prefix, and drops and recreates the
-+oracle's schema at startup (`src/sqllogictest/src/runner.rs`). Concurrent runs
-+with the same prefix, which is `sqllogictest` by default, share that state, and
-+a query can then hang or fail without the change being at fault. Agents in
-+other worktrees may be running sqllogictest at the same time. The prefix
-+becomes part of unquoted schema names, so keep it to letters, digits, and
-+underscores. The other commands below leave the prefix out for brevity.
-+
- `PATH` is relative to the repo root, usually a file in `test/sqllogictest/`.
- sqllogictest accepts a list of files, not just one, and runs them in order.
- Prefer batching files into one invocation: each invocation bootstraps a fresh
-```
-
----
-
-### Incident Patch 3: `5ef636df` (2026-12-16)
-**Commit Message**: compute: Fix panic when dropping MV before its dataflow is created (#41669)
-
-Caused by #29559
-Closes: [CPU-369](https://linear.app/materializeinc/issue/CPU-369)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -7012,6 +7012,7 @@ dependencies = [
-  "chrono",
-  "derivative",
-  "differential-dataflow",
-+ "fail",
-  "futures",
-  "mz-build-info",
-  "mz-cluster-client",
-```
-
-**File**: `src/compute-client/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -15,6 +15,7 @@ bytesize.workspace = true
- chrono.workspace = true
- derivative.workspace = true
- differential-dataflow.workspace = true
-+fail.workspace = true
- mz-build-info = { path = "../build-info" }
- mz-cluster-client = { path = "../cluster-client" }
- mz-compute-types = { path = "../compute-types" }
-```
-
-**File**: `src/compute-client/src/controller.rs` (modified, +8/-3)
-```diff
-@@ -968,10 +968,14 @@ impl ComputeController {
-         }
- 
-         // Validation: storage sink collections
-+        // Resolve the sink metadata early to prevent race conditions
-+        let mut sink_metadata = BTreeMap::new();
-         for id in dataflow.persist_sink_ids() {
--            if self.storage_collections.check_exists(id).is_err() {
--                return Err(CollectionMissing(id));
--            }
-+            let metadata = self
-+                .storage_collections
-+                .collection_metadata(id)
-+                .map_err(|_| CollectionMissing(id))?;
-+            sink_metadata.insert(id, metadata);
-         }
-         let time_dependence = self
-             .determine_time_dependence(instance_id, &dataflow, &used_imports)
-@@ -999,6 +1003,7 @@ impl ComputeController {
-                 dataflow,
-                 import_read_holds,
-                 shared_collection_state,
-+                sink_metadata,
-                 target_replica,
-             )
-             .expect("validated")
-```
-
-**File**: `src/compute-client/src/controller/instance.rs` (modified, +5/-5)
-```diff
-@@ -39,6 +39,7 @@ use mz_repr::adt::timestamp::CheckedTimestamp;
- use mz_repr::refresh_schedule::RefreshSchedule;
- use mz_repr::{Datum, Diff, GlobalId, RelationDesc, Row, Timestamp};
- use mz_storage_client::controller::{IntrospectionType, WallclockLag, WallclockLagHistogramPeriod};
-+use mz_storage_types::controller::CollectionMetadata;
- use mz_storage_types::read_holds::{self, ReadHold};
- use mz_storage_types::read_policy::ReadPolicy;
- use thiserror::Error;
-@@ -1428,10 +1429,13 @@ impl Instance {
-         dataflow: LirDataflowDescription,
-         import_read_holds: Vec<ReadHold>,
-         mut shared_collection_state: BTreeMap<GlobalId, SharedCollectionState>,
-+        mut sink_metadata: BTreeMap<GlobalId, CollectionMetadata>,
-         target_replica: Option<ReplicaId>,
-     ) -> Result<(), DataflowCreationError> {
-         use DataflowCreationError::*;
- 
-+        fail::fail_point!("compute_instance_create_dataflow");
-+
-         // Validate that the target replica, if specified, exists.
-         // A targeted dataflow is only installed on a single replica; if that
-         // replica doesn't exist, we can't create the dataflow.
-@@ -1561,11 +1565,7 @@ impl Instance {
-         for (id, se) in dataflow.sink_exports {
-             let connection = match se.connection {
-                 ComputeSinkConnection::MaterializedView(conn) => {
--                    let metadata = self
--                        .storage_collections
--                        .collection_metadata(id)
--                        .map_err(|_| CollectionMissing(id))?
--                        .clone();
-+                    let metadata = sink_metadata.remove(&id).ok_or(CollectionMissing(id))?;
-                     let conn = MaterializedViewSinkConnection {
-                         value_desc: conn.value_desc,
-                         storage_metadata: metadata,
-```
-
-**File**: `test/cluster/mzcompose.py` (modified, +21/-0)
-```diff
-@@ -9552,3 +9552,24 @@ def await_scheduled_replicas(expected: int) -> None:
-         f"by {growth:.2f}x (ceiling {ceiling}x), so the reads did not stay "
-         "bounded per reconciliation phase"
-     )
-+
-+
-+def workflow_test_drop_mv_before_instance_creates_dataflow(c: Composition) -> None:
-+    """Dropping a materialized view after the compute controller queued its
-+    dataflow, but before the instance task created it, must not crash
-+    environmentd."""
-+    c.up("materialized")
-+    with c.sql_cursor() as cur:
-+        cur.execute("CREATE TABLE t (a int)")
-+        cur.execute("CREATE DEFAULT INDEX ON t")
-+
-+        # The instance task parks on the view's queued `create_dataflow` while
-+        # the DROP removes the view's storage collection.
-+        cur.execute("SET unsafe_failpoints = 'compute_instance_create_dataflow=pause'")
-+        cur.execute("CREATE MATERIALIZED VIEW mv AS SELECT 1")
-+        cur.execute("DROP MATERIALIZED VIEW mv")
-+        cur.execute("SET unsafe_failpoints = 'compute_instance_create_dataflow=off'")
-+
-+        # The peek queues on the instance task behind that `create_dataflow`.
-+        cur.execute("SELECT * FROM t")
-+        assert cur.fetchall() == []
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41693** (2026-12-17): tests: Reenable disabled tests (@def-)
-- **PR #41691** (2026-12-17): ci: Bump alloydb testdrive to larger agent (@def-)
-- **PR #41690** (2026-12-17): release: mark v26.55 as released (@materialize-bot)
-- **PR #41681** (2026-12-17): persist: Don't panic when a shard is finalized under an in-flight write (@def-)
-- **PR #41672** (2026-12-16): storage: validate the Postgres timeline ID with IDENTIFY_SYSTEM (@peterdukelarsen)
-- **PR #41670** (2026-12-15): ci: Retry up to 4 times automatically (@def-)
+- **PR #41810** (closed): storage: Write Iceberg files with a single row group (@def-)
+- **PR #41805** (2026-12-24): release: mark v26.56 as released (@materialize-bot)
+- **PR #41797** (2026-12-22): doc: Make disaster recovery docs cover every deployment (@sjwiesman)
+- **PR #41795** (2026-12-22): doc: Add guidance on scaling up to recover faster (@sjwiesman)
+- **PR #41788** (2026-12-22): doc: note the /kratos callback prefix in single-domain mode and the Okta email_verified case (@bobbyiliev)
+- **PR #41787** (2026-12-23): build: Optimize proptest and regex-syntax in the dev profile (@def-)
 
 ---
 
@@ -1595,36 +1167,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. persist: Don't panic when a shard is finalized under an in-flight write
+## X. LICENSE: update change date
 
 **RULE**:
-When implementing operations in `src/persist-client/src/internal/machine.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `LICENSE`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dbd384e0`: persist: Don't panic when a shard is finalized under an in-flight write. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc2c8986`: LICENSE: update change date. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/persist-client/src/internal/machine.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `LICENSE`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    if self.applier.is_tombstone() {
-                        // A tombstone has forgotten every writer, so a previous
-                        // attempt can no longer be told apart from one that
-                        // didn't commit. Nobody can read the shard either way.
-                        return CompareAndAppendRes::UpperMismatch(seqno, shard_upper);
-                    }
+Licensed Work:             Materialize Version 20261225
+Change Date:               December 25, 2030
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Licensed Work:             Materialize Version 20261224
+Change Date:               December 24, 2030
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dbd384e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc2c8986` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T18:16:29.430Z",
+  "last_updated": "2026-12-25T18:37:39.176Z",
   "total_verified_learnings": 9411,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40976,
+  "total_items": 40984,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "3d863757",
-      "content_hash": "066789abbaa23266cb5792a1b6fb048446aed5ee93c7cfa98757905a44c775d5",
+      "source_version": "e49baba9",
+      "content_hash": "c8cef5f4abffe7a7459b7d34e9a26b94e01f4355c2054f978259321bbc01a7a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T17:19:18.128Z"
+      "persisted_at": "2026-12-25T18:37:25.434Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "1232f564536d6076bc976d810a8e8fdbf507c4e51bab63b9b60be00b33ad6e0a",
+      "content_hash": "8f31edb710ab5bd96952dc2469a9d94562472de5d151b1d9cba2798b90579d73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T17:19:31.890Z"
+      "persisted_at": "2026-12-25T18:37:39.176Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -227142,10 +227142,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "3d863757",
-      "content_hash": "2ac321271e00a21d216f7edbcfdef55b6db51b0114d3c7f87d93842b6a330db3",
+      "source_version": "e49baba9",
+      "content_hash": "1cf833091abd5199362f9e3ae6f6cd8481fecc01af410eecede17e168261b2f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T17:19:17.713Z"
+      "persisted_at": "2026-12-25T18:37:24.926Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227215,9 +227215,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c964220cb51fbed506e22ae7ba5af994fbd50d5b79a4978acc8d22fadfcad6b",
+      "content_hash": "a3bcb172e7a5da0f51374236aaac7207fdeeeb94807a44f7d402f04f4536073e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T17:19:31.478Z"
+      "persisted_at": "2026-12-25T18:37:38.748Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -235858,8 +235858,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "aab9bc53",
-      "content_hash": "e98035de623085cb75449f8b6d3c6322448c46ca2de00c5dc62fededa1ae85b3",
+      "source_version": "fc2c8986",
+      "content_hash": "b084e1bbb1674a5a500940c5e9183478a2e095391a1ee64413aceea90e318ea6",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -236062,6 +236062,11 @@
           "number": 15723,
           "title": "fix persistcli force-compaction panics (PER-13)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15944,
+          "title": "update change date",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236069,7 +236074,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T06:18:15.438Z",
+      "verified_at": "2026-12-25T18:37:21.243Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236111,10 +236116,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "659d9148",
-      "content_hash": "eca2617e8d1fe6ba162baa553bbd2744500ce2981b9712f0c06878f60519c692",
+      "source_version": "fc2c8986",
+      "content_hash": "20940c947cd71c9142fdff47f2ebb7f007a15c0e476a16acccf162787afb13a1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:58:40.888Z"
+      "persisted_at": "2026-12-25T18:37:22.945Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona",
@@ -236123,10 +236128,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "aab9bc53",
-      "content_hash": "cedf4be4ee8805c34b6d7ebf999d1d62a26dd3616f2cc8525316590e8b266df7",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-24T06:18:17.379Z"
+      "source_version": "fc2c8986",
+      "content_hash": "2b766515f974ef26b25eb8717adb9857e9a551041464dd63d4eea40f52776bf8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T18:37:23.378Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -236135,10 +236140,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "aab9bc53",
-      "content_hash": "18a34005c558cd2ad73947cff5d2de6965a3650a67e90e3fd476a92a784d4931",
+      "source_version": "fc2c8986",
+      "content_hash": "2e9001df2039882b26a2b3e7c27d1e1f0c6709f77f8f236f3de592f8b3db813d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T06:18:17.844Z"
+      "persisted_at": "2026-12-25T18:37:23.769Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -250629,8 +250634,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "9d934e0d",
-      "content_hash": "f2e0672af84be1d6d5cad1f2dfc724a0fc893b83f1deef186d6eabf7812e3ceb",
+      "source_version": "b2f6600b",
+      "content_hash": "a59a6a8d39de5156983b8c2ae8713ec5e2f3611923716a1a2c74c66d60659279",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -250778,6 +250783,11 @@
           "number": 15735,
           "title": "associate vulnerabilities with SPDX components on rescan",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15943,
+          "title": "fall back to the binary version for apk packages without an origin",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250785,7 +250795,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T09:09:32.157Z",
+      "verified_at": "2026-12-25T18:37:15.808Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250827,10 +250837,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "9d934e0d",
-      "content_hash": "cde6b5cdae1272e74383ae6a614ff84097c07c1bf625f9dd0141e0d07bbd5602",
+      "source_version": "b2f6600b",
+      "content_hash": "ea05304e22cf820dd60ea1514a52504668d0f17310a4f9937fdbf937f68619c4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T09:09:33.368Z"
+      "persisted_at": "2026-12-25T18:37:17.347Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -250839,10 +250849,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "9d934e0d",
-      "content_hash": "5234124d52b1a9c3452955045601ef8fad7398ecf23dc0ca5bf76258dbb2796e",
+      "source_version": "b2f6600b",
+      "content_hash": "08b67d8f7a4d4fdf3cc54a8a95e5d7e67aeccd6aee767ab70b7b820e04656127",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T09:09:33.651Z"
+      "persisted_at": "2026-12-25T18:37:17.895Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -250938,9 +250948,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ae1abd89cd198e2cd57cd19d9f655aa9106c098daa21880df15771daa055c56",
+      "content_hash": "3dcafdb2cb106474078b8d542a33fa70cecf397066644be8cf00d22002c59962",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T09:09:42.194Z"
+      "persisted_at": "2026-12-25T18:37:31.281Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -250950,9 +250960,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce22208db775d166b48ebe65d49714b562c07ddff373d3b5b92b56c4d541cf2d",
+      "content_hash": "a8984a7008a036fd827efd643f345f811f58489cbc773f63d10d85073dd9267a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T09:09:42.469Z"
+      "persisted_at": "2026-12-25T18:37:31.704Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -270465,9 +270475,9 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfb4a717d45cf5376fc42c24b51a041fc0cfb07e122a89a5aa599f84fb593adf",
+      "content_hash": "fdc4713624b56f8e5edf5879b6f00b11358e7014514a1b9c4c601fb0006ccc01",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:58:46.680Z"
+      "persisted_at": "2026-12-25T18:37:33.813Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-learnings-autonomous-specialist-person": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-learnings-autonomous-specialist-person",
@@ -270477,9 +270487,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "57de1ddd2a79b3982c29ebca10413753353bc1b57402dbb64354fa2d9d4c3446",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-24T06:18:25.842Z"
+      "content_hash": "45942b5586a91305c1bc4faaede22f79be971ea3793390368bf61016eb5ea38a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T18:37:34.239Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -270489,9 +270499,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "837fe96e317fd22819deb74a779209d1e3da865cb68dced3409084bc72ee35da",
+      "content_hash": "cff8918c63d9b994bd646f464699168a6b6969ebf60391739d7873583a873844",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T06:18:26.213Z"
+      "persisted_at": "2026-12-25T18:37:34.602Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -577071,6 +577081,106 @@
       "content_hash": "285b13fe35e669d70cc45e06576a09118869a838c1aedd1d39cefbb78c260ff9",
       "domain_letter": "K",
       "persisted_at": "2026-12-25T17:36:39.264Z"
+    },
+    "rule-15943": {
+      "learning_id": "rule-15943",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15943,
+      "title": "fall back to the binary version for apk packages without an origin",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "b2f6600b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T18:37:15.808Z"
+    },
+    "candidate_directive-fall-back-to-the-binary-version-for-apk-packages-without-an-origin": {
+      "item_id": "candidate_directive-fall-back-to-the-binary-version-for-apk-packages-without-an-origin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1KN2-fall-back-to-the-binary-version-for-apk-packages-without-an-origin.md",
+      "title": "fall back to the binary version for apk packages without an origin",
+      "repository": "aquasecurity/trivy",
+      "source_version": "b2f6600b",
+      "content_hash": "2019bc74b6b103fe50e533abd96d6d212a05d40cecdf81de137034543952e8e0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T18:37:16.863Z"
+    },
+    "rule-15944": {
+      "learning_id": "rule-15944",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15944,
+      "title": "update change date",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "fc2c8986",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T18:37:21.243Z"
+    },
+    "candidate_directive-update-change-date": {
+      "item_id": "candidate_directive-update-change-date",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1OY5-update-change-date.md",
+      "title": "update change date",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "fc2c8986",
+      "content_hash": "0ab8b617cb74f343b1f14f11008c28f19f18a2807a448d339a820c82736e84f8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T18:37:22.446Z"
+    },
+    "candidate_directive-keep-an-existing-output-file-when-the-new-names-are-invalid": {
+      "item_id": "candidate_directive-keep-an-existing-output-file-when-the-new-names-are-invalid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1QHK-keep-an-existing-output-file-when-the-new-names-are-invalid.md",
+      "title": "keep an existing output file when the new names are invalid",
+      "repository": "dathere/qsv",
+      "source_version": "e49baba9",
+      "content_hash": "68a032bf774810e1ad631aed00faa01e64c73cbe62c1afe9ef5ecaf5b02714ad",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T18:37:24.442Z"
+    },
+    "candidate_directive-alpine-fall-back-to-the-binary-version-for-apk-packages-without-an-origin": {
+      "item_id": "candidate_directive-alpine-fall-back-to-the-binary-version-for-apk-packages-without-an-origin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1VEA-alpine-fall-back-to-the-binary-version-for-apk-packages-without-an-origin.md",
+      "title": "alpine): fall back to the binary version for apk packages without an origin",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0bdfe1b788e098adaf56268aebd60147c25c941610337fc43c4f046eb3cdb129",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T18:37:30.806Z"
+    },
+    "candidate_directive-license-update-change-date": {
+      "item_id": "candidate_directive-license-update-change-date",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1XCL-license-update-change-date.md",
+      "title": "LICENSE: update change date",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d92342f703f74a2a0b38db239d4700357a4b82c4da6c2f6e2e6d5d8370733021",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T18:37:33.333Z"
+    },
+    "candidate_directive-rename-keep-an-existing-output-file-when-the-new-names-are-invalid": {
+      "item_id": "candidate_directive-rename-keep-an-existing-output-file-when-the-new-names-are-invalid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2160-rename-keep-an-existing-output-file-when-the-new-names-are-invalid.md",
+      "title": "rename): keep an existing output file when the new names are invalid",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "023c4468be7b5bb6eb5cb32d573dbd2649f767b1142f4f8dedd09c9ea9a5b728",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T18:37:38.281Z"
     }
   },
   "ai-builder-brain": {

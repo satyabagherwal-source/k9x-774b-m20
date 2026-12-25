@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T18:16:28.996Z",
+  "last_updated": "2026-12-25T18:37:38.748Z",
   "total_records": 4792,
   "domains": {
     "A": {
@@ -14849,8 +14849,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "2ac321271e00a21d216f7edbcfdef55b6db51b0114d3c7f87d93842b6a330db3",
-      "created_at": "2026-12-25T17:19:17.713Z"
+      "content_hash": "1cf833091abd5199362f9e3ae6f6cd8481fecc01af410eecede17e168261b2f4",
+      "created_at": "2026-12-25T18:37:24.926Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14918,8 +14918,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "5c964220cb51fbed506e22ae7ba5af994fbd50d5b79a4978acc8d22fadfcad6b",
-      "created_at": "2026-12-25T17:19:31.478Z"
+      "content_hash": "a3bcb172e7a5da0f51374236aaac7207fdeeeb94807a44f7d402f04f4536073e",
+      "created_at": "2026-12-25T18:37:38.748Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -16857,8 +16857,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "eca2617e8d1fe6ba162baa553bbd2744500ce2981b9712f0c06878f60519c692",
-      "created_at": "2026-12-17T11:58:40.888Z"
+      "content_hash": "20940c947cd71c9142fdff47f2ebb7f007a15c0e476a16acccf162787afb13a1",
+      "created_at": "2026-12-25T18:37:22.945Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -20154,8 +20154,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "cde6b5cdae1272e74383ae6a614ff84097c07c1bf625f9dd0141e0d07bbd5602",
-      "created_at": "2026-12-24T09:09:33.368Z"
+      "content_hash": "ea05304e22cf820dd60ea1514a52504668d0f17310a4f9937fdbf937f68619c4",
+      "created_at": "2026-12-25T18:37:17.347Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -20181,8 +20181,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "8ae1abd89cd198e2cd57cd19d9f655aa9106c098daa21880df15771daa055c56",
-      "created_at": "2026-12-24T09:09:42.194Z"
+      "content_hash": "3dcafdb2cb106474078b8d542a33fa70cecf397066644be8cf00d22002c59962",
+      "created_at": "2026-12-25T18:37:31.281Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -24842,8 +24842,8 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-learnings-architecture-intelligence-materializeinc-ma.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "dfb4a717d45cf5376fc42c24b51a041fc0cfb07e122a89a5aa599f84fb593adf",
-      "created_at": "2026-12-17T11:58:46.680Z"
+      "content_hash": "fdc4713624b56f8e5edf5879b6f00b11358e7014514a1b9c4c601fb0006ccc01",
+      "created_at": "2026-12-25T18:37:33.813Z"
     },
     "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants",

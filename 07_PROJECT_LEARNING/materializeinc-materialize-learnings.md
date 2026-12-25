@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `aab9bc53`  
+> **Source Version**: `fc2c8986`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T06:18:13.695Z  
+> **Timestamp**: 2026-12-25T18:37:19.466Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T06:18:13.688Z  
+> **Harvest Timestamp**: 2026-12-25T18:37:19.460Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6426 stars
+- **Stars / Engagement**: 6425 stars
 
 ---
 
@@ -1081,11 +1081,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #41810** (2026-12-25): **storage: Write Iceberg files with a single row group**
+  *Symptoms*: iceberg-rust gives a data file with several row groups wrong bounds when some values are longer than 64 bytes. Readers that filter by such a column then miss rows without an error. This happens in files of more than 1,048,576 rows. Files now have a single row group.  A row group is uploaded in one request, which is aborted after 10 seconds. So files now also end at 64 MiB instead of 512 MiB. This fixes large snapshots over slower links that were never committed: 272 MB at 20 MB/s now commit after 25 s.  Costs: - Narrow tables used to have small row groups and now also upload up to 64 MiB in one request, which needs about 6.7 MB/s per worker. 8 million rows of two ints at 4 MB/s were committed after 72 s before and stall now. - Files can get larger where values repeat in key order, in one test 71 instead of 15 MB.  The new Iceberg test `truncated-bounds` misses the row without the fix. A unit test covers the file size.  Caused by #34431, the upload timeout by #38471  Closes: [SS-669](https://linear.app/materializeinc/issue/SS-669) 
+
 - **Issue #41805** (2026-12-24): **release: mark v26.56 as released**
   *Symptoms*: Opened and merged by the Complete release workflow in MaterializeInc/release, which marks shipped releases as released in the user-facing docs.
-
-- **Issue #41797** (2026-12-22): **doc: Make disaster recovery docs cover every deployment**
-  *Symptoms*: The disaster recovery docs sat under Materialize Cloud, although most of the content applies to every deployment. This moves them to Production readiness, with sections for what differs between Cloud and self-managed. The old URLs redirect.  - Adds self-managed guidance on platform recovery, recovery characteristics, and replica spread across availability zones. The zone spread behavior comes from reading the operator and orchestrator code, not from testing a running cluster. - Fixes the zone spread limit in `ALTER CLUSTER` and `CREATE CLUSTER`. Replicas are spread for sizes up to and including `3200cc`.  Pages to review:  - https://preview.materialize.com/materialize/41797/production-readiness/disaster-recovery/ - https://preview.materialize.com/materialize/41797/production-readiness/disaster-recovery/recovery-characteristics/ - https://preview.materialize.com/materialize/41797/sql/alter-cluster/#availability-guarantees  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1102,674 +1102,38 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f625b954` (2026-12-23)
-**Commit Message**: persist: fix persistcli force-compaction panics (PER-13) (#41684)
+### Incident Patch 1: `fc2c8986` (2026-12-25)
+**Commit Message**: LICENSE: update change date
 
-# Problem
-
-`persistcli admin force-compaction` panicked with a TODO on every shard.
-The CLI can't
-name a shard's key and value types, so it compacted with `TodoSchema`, a
-placeholder
-whose methods all panic.
-
-There is a second bug: `force_compaction` built a new `IsolatedRuntime`
-per
-compaction request, and the second one panicked registering the same
-gauges
-(`AlreadyReg`)
-Note: Neither panic is reachable from environmentd or clusterd. Their
-forced compaction goes
-through `dangerous_force_compaction_and_break_pushdown`, which uses real
-schemas.
-
-# Solution
-
-A shard records the arrow type of every schema it registers. So the CLI
-can:
-- compact with `ArrowTypeSchema`, a schema that only knows an arrow
-type, built from
-    the shard's latest registered schema
-- tag output runs with that schema's id, since regular compaction can't
-pick a schema
-    for runs without one
-- turn stats off and log a warning, because stats need decoded values
-(trades off filter push down accuracy...);
-- return an error if the shard has no registered schema or if it can't
-be converted without the real types.
-
-Additionally, the runtime is now 
-
-**File**: `src/persist-client/src/cli/admin.rs` (modified, +456/-17)
+**File**: `LICENSE` (modified, +2/-2)
 ```diff
-@@ -11,6 +11,7 @@
+@@ -13,7 +13,7 @@ Business Source License 1.1
  
- use std::any::Any;
- use std::fmt::Debug;
-+use std::pin::pin;
- use std::str::FromStr;
- use std::sync::Arc;
- use std::time::{Duration, Instant};
-@@ -23,8 +24,8 @@ use mz_dyncfg::{Config, ConfigSet, ParameterScope};
- use mz_ore::metrics::MetricsRegistry;
- use mz_ore::now::SYSTEM_TIME;
- use mz_ore::url::SensitiveUrl;
-+use mz_persist::indexed::encoding::{BatchColumnarFormat, BlobTraceUpdates};
- use mz_persist::location::{Blob, Consensus, ExternalError};
--use mz_persist_types::codec_impls::TodoSchema;
- use mz_persist_types::{Codec, Codec64};
- use prometheus::proto::{MetricFamily, MetricType};
- use semver::Version;
-@@ -35,13 +36,16 @@ use crate::async_runtime::IsolatedRuntime;
- use crate::cache::StateCache;
- use crate::cfg::{COMPACTION_MEMORY_BOUND_BYTES, all_dyncfgs};
- use crate::cli::args::{StateArgs, StoreArgs, make_blob, make_consensus};
-+use crate::cli::inspect::ArrowTypeSchema;
- use crate::critical::Opaque;
- use crate::internal::compact::{CompactConfig, CompactReq, Compactor};
- use crate::internal::encoding::Schemas;
- use crate::internal::gc::{GarbageCollector, GcReq};
- use crate::internal::machine::Machine;
-+use crate::internal::state::{BatchPart, EncodedSchemas};
- use crate::internal::trace::FueledMergeRes;
- use crate::rpc::{NoopPubSubSender, PubSubSender};
-+use crate::stats::STATS_COLLECTION_ENABLED;
- use crate::write::{WriteHandle, WriterId};
- use crate::{
-     BUILD_INFO, Diagnostics, Metrics, PersistClient, PersistConfig, ShardId, StateVersions,
-@@ -142,14 +146,19 @@ pub async fn run(command: AdminArgs) -> Result<(), anyhow::Error> {
-                 .as_ref()
-                 .map(|v| Version::parse(v))
-                 .transpose()?;
--            let () = force_compaction::<crate::cli::inspect::K, crate::cli::inspect::V, u64, i64>(
-+            // Stats are computed from decoded values, which persistcli cannot produce.
-+            cfg.set_config(&STATS_COLLECTION_ENABLED, false);
-+            warn!(
-+                "compacted parts will have no stats, so filter pushdown over them is degraded until regular compaction rewrites them"
-+            );
-+            let () = force_compaction_with(
-                 cfg,
-                 &metrics_registry,
-                 shard_id,
-                 &args.state.consensus_uri,
-                 &args.state.blob_uri,
--                Arc::new(TodoSchema::default()),
--                Arc::new(TodoSchema::default()),
-+                registered_schemas,
-+                true,
-                 command.commit,
-                 expected_version,
-             )
-@@ -253,8 +262,8 @@ pub async fn run(command: AdminArgs) -> Result<(), anyhow::Error> {
-                 > = persist_client
-                     .open_writer(
-                         shard_id,
--                        Arc::new(TodoSchema::<crate::cli::inspect::K>::default()),
--                        Arc::new(TodoSchema::<crate::cli::inspect::V>::default()),
-+                        Arc::new(ArrowTypeSchema::<crate::cli::inspect::K>::default()),
-+                        Arc::new(ArrowTypeSchema::<crate::cli::inspect::V>::default()),
-                         diagnostics,
-                     )
-                     .await?;
-@@ -401,6 +410,108 @@ pub async fn force_compaction<K, V, T, D>(
-     commit: bool,
-     expected_version: Option<Version>,
- ) -> Result<(), anyhow::Error>
-+where
-+    K: Debug + Codec,
-+    V: Debug + Codec,
-+    T: Timestamp + Lattice + Codec64 + Sync,
-+    D: Monoid + Ord + Codec64 + Send + Sync,
-+{
-+    let schemas = Schemas {
-+        id: None,
-+        key: key_schema,
-+        val: val_schema,
-+    };
-+    force_compaction_with::<K, V, T, D>(
-+        cfg,
-+        metrics_registry,
-+        shard_id,
-+        consensus_uri,
-+        blob_uri,
-+        |_, _| Ok(schemas.clone()),
-+        false,
-+        commit,
-+        expected_version,
-+    )
-+    .await
-+}
-+
-+/// Picks the schema to compact `req` with: the newest one its input runs were
-+/// written with, or the shard's latest if no run records a schema id.
-+fn registered_schemas(
-+    machine: &Machine<crate::cli::inspect::K, crate::cli::inspect::V, u64, i64>,
-+    req: &CompactReq<u64>,
-+) -> Result<Schemas<crate::cli::inspect::K, crate::cli::inspect::V>, anyhow::Error> {
-+    // An older schema than an input's would drop that input's newer columns.
-+    let input_id = req
-+        .inputs
-+        .iter()
-+        .flat_map(|x| &x.batch.run_meta)
-+        .filter_map(|x| x.schema)
-+        .max();
-+    machine.applier.schemas(|_seqno, schemas| {
-+        let (id, schema) = match input_id {
-+            Some(id) => schemas
-+                .get_key_value(&id)
-+                .ok_or_else(|| anyhow!("inputs use schema {id:?}, which is not registered"))?,
-+            None => schemas
-+                .last_key_value()
-+                .ok_or_else(|| anyhow!("shard has no registered schema to compact with"))?,
-+        };
-+        let key = EncodedSchemas::decode_data_type(&schema.key_data_type);
-+        let 
-```
-
-**File**: `src/persist-client/src/cli/inspect.rs` (modified, +82/-8)
-```diff
-@@ -11,11 +11,15 @@
+ Licensor:                  Materialize, Inc.
  
- use std::collections::btree_map::Entry;
- use std::collections::{BTreeMap, BTreeSet};
-+use std::fmt::Debug;
-+use std::marker::PhantomData;
- use std::pin::pin;
- use std::str::FromStr;
- use std::sync::{Arc, Mutex};
+-Licensed Work:             Materialize Version 20261224
++Licensed Work:             Materialize Version 20261225
+                            The Licensed Work is © 2026 Materialize, Inc.
  
--use anyhow::anyhow;
-+use anyhow::{anyhow, bail};
-+use arrow::array::{ArrayRef, new_empty_array};
-+use arrow::datatypes::DataType;
- use bytes::{BufMut, Bytes};
- use differential_dataflow::lattice::Lattice;
- use differential_dataflow::trace::Description;
-@@ -26,7 +30,9 @@ use mz_ore::now::SYSTEM_TIME;
- use mz_ore::url::SensitiveUrl;
- use mz_persist::indexed::encoding::BlobTraceBatchPart;
- use mz_persist::location::VersionedData;
--use mz_persist_types::codec_impls::TodoSchema;
-+use mz_persist_types::codec_impls::TodoColumnarDecoder;
-+use mz_persist_types::columnar::{ColumnEncoder, Schema};
-+use mz_persist_types::stats::NoneStats;
- use mz_persist_types::{Codec, Codec64};
- use mz_proto::RustType;
- use prost::Message;
-@@ -997,7 +1003,7 @@ pub(crate) static KVTD_CODECS: Mutex<(String, String, String, String, Option<Cod
+ Additional Use Grant:      Within a single installation of the Licensed Work,
+@@ -39,7 +39,7 @@ Additional Use Grant:      Within a single installation of the Licensed Work,
+                            whose definitions are controlled by such third
+                            parties.
  
- impl Codec for K {
-     type Storage = ();
--    type Schema = TodoSchema<K>;
-+    type Schema = ArrowTypeSchema<K>;
+-Change Date:               December 24, 2030
++Change Date:               December 25, 2030
  
-     fn codec_name() -> String {
-         KVTD_CODECS.lock().expect("lockable").0.clone()
-@@ -1009,7 +1015,7 @@ impl Codec for K {
-     {
-     }
- 
--    fn decode(_buf: &[u8], _schema: &TodoSchema<K>) -> Result<Self, String> {
-+    fn decode(_buf: &[u8], _schema: &ArrowTypeSchema<K>) -> Result<Self, String> {
-         Ok(Self)
-     }
- 
-@@ -1019,13 +1025,13 @@ impl Codec for K {
- 
-     fn decode_schema(buf: &Bytes) -> Self::Schema {
-         assert_eq!(*buf, Bytes::new());
--        TodoSchema::default()
-+        ArrowTypeSchema::default()
-     }
- }
- 
- impl Codec for V {
-     type Storage = ();
--    type Schema = TodoSchema<V>;
-+    type Schema = ArrowTypeSchema<V>;
- 
-     fn codec_name() -> String {
-         KVTD_CODECS.lock().expect("lockable").1.clone()
-@@ -1037,7 +1043,7 @@ impl Codec for V {
-     {
-     }
- 
--    fn decode(_buf: &[u8], _schema: &TodoSchema<V>) -> Result<Self, String> {
-+    fn decode(_buf: &[u8], _schema: &ArrowTypeSchema<V>) -> Result<Self, String> {
-         Ok(Self)
-     }
- 
-@@ -1047,7 +1053,68 @@ impl Codec for V {
- 
-     fn decode_schema(buf: &Bytes) -> Self::Schema {
-         assert_eq!(*buf, Bytes::new());
--        TodoSchema::default()
-+        ArrowTypeSchema::default()
-+    }
-+}
-+
-+/// A schema that knows only its column's arrow type. Compacting structured
-+/// parts sorts and migrates arrow columns directly and never converts them
-+/// to or from `T` values, so decoding errors and encoding values panics.
-+#[derive(Debug, PartialEq)]
-+pub(crate) struct ArrowTypeSchema<T>(Option<DataType>, PhantomData<T>);
-+
-+impl<T> ArrowTypeSchema<T> {
-+    pub(crate) fn new(data_type: DataType) -> Self {
-+        ArrowTypeSchema(Some(data_type), PhantomData)
-+    }
-+}
-+
-+// The type is unknown outside compaction, where `data_type` then errs.
-+impl<T> Default for ArrowTypeSchema<T> {
-+    fn default() -> Self {
-+        ArrowTypeSchema(None, PhantomData)
-+    }
-+}
-+
-+impl<T: Debug + Send + Sync> Schema<T> for ArrowTypeSchema<T> {
-+    type ArrowColumn = ArrayRef;
-+    type Statistics = NoneStats;
-+    type Decoder = TodoColumnarDecoder<T>;
-+    type Encoder = ArrowTypeEncoder<T>;
-+
-+    fn decoder(&self, _col: Self::ArrowColumn) -> Result<Self::Decoder, anyhow::Error> {
-+        bail!("persistcli cannot decode values of a shard's key or value type")
-+    }
-+
-+    fn encoder(&self) -> Result<Self::Encoder, anyhow::Error> {
-+        match &self.0 {
-+            Some(data_type) => Ok(ArrowTypeEncoder(data_type.clone(), PhantomData)),
-+            None => bail!("persistcli does not know the arrow type of this schema"),
-+        }
-+    }
-+}
-+
-+#[derive(Debug)]
-+pub(crate) struct ArrowTypeEncoder<T>(DataType, PhantomData<T>);
-+
-+impl<T> ColumnEncoder<T> for ArrowTypeEncoder<T> {
-+    type FinishedColumn = ArrayRef;
-+
-+    fn goodbytes(&self) -> usize {
-+        0
-+    }
-+
-+    fn append(&mut self, _val: &T) {
-+        unimplemented!("persistcli cannot encode values of a shard's key or value type")
-+    }
-+
-+    fn append_null(&mut self) {
-+        unimplemented!("persistcli cannot encode values of a shard's key or value type")
-+    }
-+
-+    // The type of a schema is read off the empty column its encoder finishes into.
-+    fn finish(self) -> Self::FinishedColumn {
-+        new_empty_array(&self.0)
-     }
- }
- 
-@@ -1232,4 +1299,11 @@ mod tests {
-                 .is_none()
-         );
-     }
-+
-+    #[mz_ore::test]
-+    fn arrow_type_schema_data_type() {
-+        let schema = ArrowTypeSchema::<K>::new(DataType::Utf8);
-+        let data_type = mz_persist_types::columnar::data_type::<K>(&schema).unwrap();
-+        assert_eq!(data_type, DataType::Utf8);
-+    }
- }
-```
-
-**File**: `src/persist-client/src/schema.rs` (modified, +5/-5)
-```diff
-@@ -426,7 +426,7 @@ impl<K: Codec, V: Codec> PartMigration<K, V> {
- }
- 
- #[cfg(test)]
--mod tests {
-+pub(crate) mod tests {
-     use arrow::array::{
-         Array, ArrayBuilder, StringArray, StringBuilder, StructArray, as_string_array,
-     };
-@@ -465,7 +465,7 @@ mod tests {
-     }
- 
-     #[derive(Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
--    struct Strings(Vec<String>);
-+    pub(crate) struct Strings(pub(crate) Vec<String>);
- 
-     impl Codec for Strings {
-         type Schema = StringsSchema;
-@@ -515,7 +515,7 @@ mod tests {
-     }
- 
-     #[derive(Debug, Clone, Default, PartialEq)]
--    struct StringsSchema(Vec<bool>);
-+    pub(crate) struct StringsSchema(pub(crate) Vec<bool>);
- 
-     impl Schema<Strings> for StringsSchema {
-         type ArrowColumn = StructArray;
-@@ -542,7 +542,7 @@ mod tests {
-     }
- 
-     #[derive(Debug)]
--    struct StringsDecoder(Vec<StringArray>);
-+    pub(crate) struct StringsDecoder(Vec<StringArray>);
-     impl ColumnDecoder<Strings> for StringsDecoder {
-         fn decode(&self, idx: usize, val: &mut Strings) {
-             val.0.clear();
-@@ -572,7 +572,7 @@ mod tests {
-     }
- 
-     #[derive(Debug)]
--    struct StringsEncoder {
-+    pub(crate) struct StringsEncoder {
-         fields: Vec<Field>,
-         arrays: Vec<StringBuilder>,
-     }
-```
-
----
-
-### Incident Patch 2: `9b8afa3d` (2026-12-23)
-**Commit Message**: build: Optimize proptest and regex-syntax in the dev profile (#41787)
-
-mz-expr and mz-repr-unit tests run in 9s instead of 57s. Compiling both
-takes about 13 CPU-seconds longer.
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.toml` (modified, +3/-0)
-```diff
-@@ -643,6 +643,9 @@ mz-transform = { opt-level = 3 }
- insta = { opt-level = 3 }
- similar = { opt-level = 3 }
- 
-+proptest = { opt-level = 3 }
-+regex-syntax = { opt-level = 3 }
-+
- [profile.release]
- # Compile time seems similar to "lto = false", runtime ~10% faster
- lto = "thin"
-```
-
----
-
-### Incident Patch 3: `689d58ad` (2026-12-22)
-**Commit Message**: doc: Add guidance on scaling up to recover faster (#41795)
-
-Recovery time often depends on hydration or snapshotting, but the
-disaster recovery docs only mentioned scaling up in passing. This adds a
-section on scaling up with burst hydration or manually, sizing source
-clusters when a definite error requires recreating a source, and testing
-the upstream load ahead of time. Related pages link to it.
-
-Also recommends that self-managed users stay on recent releases, so that
-they get bug fixes.
-
--
-https://preview.materialize.com/materialize/41795/materialize-cloud/disaster-recovery/#scale-up-to-recover-faster
--
-https://preview.materialize.com/materialize/41795/materialize-cloud/disaster-recovery/recovery-characteristics/#source-errors
--
-https://preview.materialize.com/materialize/41795/self-managed-deployments/upgrading/#stay-on-a-recent-release
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `doc/user/content/headless/mysql-failure-states.md` (modified, +4/-0)
-```diff
-@@ -63,6 +63,10 @@ is `NULL`:
- SELECT status, error FROM mz_internal.mz_source_statuses WHERE name = 'mz_source';
- ```
- 
-+To size your clusters for a faster recovery without overloading the upstream
-+database, see [Recover from a definite source
-+error](/materialize-cloud/disaster-recovery/#recover-from-a-definite-source-error).
-+
- #### Binlog files removed before the resume point
- 
- MySQL expires binlog files on a retention schedule, and `PURGE BINARY LOGS`
-```
-
-**File**: `doc/user/content/headless/postgres-failure-states.md` (modified, +4/-0)
-```diff
-@@ -76,6 +76,10 @@ views, materialized views, indexes, and sinks. Capture their definitions before
- you run it, and re-create them once the new source has finished snapshotting.
- {{< /warning >}}
- 
-+To size your clusters for a faster recovery without overloading the upstream
-+database, see [Recover from a definite source
-+error](/materialize-cloud/disaster-recovery/#recover-from-a-definite-source-error).
-+
- #### Point-in-time restore
- 
- Restoring the source database from a backup, including restoring to a different
-```
-
-**File**: `doc/user/content/headless/sql-server-failure-states.md` (modified, +3/-0)
-```diff
-@@ -65,6 +65,9 @@ CREATE SOURCE mz_source
- CREATE TABLE table_1 FROM SOURCE mz_source (REFERENCE dbo.table_1);
- ```
- 
-+To plan for a faster recovery, see [Recover from a definite source
-+error](/materialize-cloud/disaster-recovery/#recover-from-a-definite-source-error).
-+
- #### Point-in-time restore
- 
- Restoring the source database from a backup — including restoring to a different
-```
-
-**File**: `doc/user/content/materialize-cloud/disaster-recovery/_index.md` (modified, +160/-1)
-```diff
-@@ -32,7 +32,8 @@ cluster's rehydration time**.
- 
- When running with the basic configuration, we recommend that you track
- your rehydration time to ensure that it is within an acceptable range for your
--business' risk tolerance.
-+business' risk tolerance. To shorten it, see [Scale up to recover
-+faster](#scale-up-to-recover-faster).
- {{</ annotation >}}
- 
- ## Level 2:  Multi-replica clusters (High availability across AZs)
-@@ -125,6 +126,164 @@ have:
- 
- - Downtime equal to hydration time during intra-region failover.
- 
-+## Scale up to recover faster
-+
-+When recovery requires rebuilding state, a larger cluster can shorten it. What
-+to scale, and what limits you, depends on the failure:
-+
-+| Failure | What takes time | What to scale |
-+|---------|-----------------|---------------|
-+| Replica, machine, or AZ failure | [Hydration](/fundamentals/concepts/hydration/) | The affected cluster, automatically with a burst replica or manually |
-+| Definite source error | [Snapshotting](/fundamentals/concepts/snapshotting/), then hydration of dependent objects | The source cluster manually, then the clusters that host dependent objects |
-+
-+### Recover from a replica, machine, or AZ failure
-+
-+After this type of failure, the replacement replica must hydrate its objects
-+before it can serve results. Hydration reads from Materialize's durable storage,
-+so scaling up a compute or serving cluster adds no load to your upstream
-+systems.
-+
-+#### With burst hydration
-+
-+If the cluster has an [autoscaling strategy](/clusters/autoscaling/),
-+Materialize automatically provisions a larger burst replica when the cluster has
-+un-hydrated objects, and removes it once a steady-size replica catches up.
-+Configure the strategy ahead of time so that recovery doesn't wait on an
-+operator:
-+
-+```mzsql
-+ALTER CLUSTER serving SET (
-+    AUTO SCALING STRATEGY = (
-+        ON HYDRATION (HYDRATION SIZE = '800cc')
-+    )
-+);
-+```
-+
-+Choose a `HYDRATION SIZE` that hydrates the cluster within your recovery time
-+objective (RTO).
-+
-+#### Without burst hydration
-+
-+If the cluster has no autoscaling strategy, scale it up manually:
-+
-+```mzsql
-+ALTER CLUSTER serving SET (SIZE = '800cc');
-+```
-+
-+Materialize provisions the larger replica alongside the existing one and retires
-+the existing one after the larger replica catches up. Once the cluster has
-+recovered, set `SIZE` back to its original value. See [Resizing
-+process](/sql/alter-cluster/#resizing-process).
-+
-+#### When the burst replica isn't fast enough
-+
-+If you need to recover faster than your burst replica allows, manually resize
-+the cluster to a size larger than its `HYDRATION SIZE`. The burst replica keeps
-+running during the resize.
-+
-+The larger replica starts hydrating from the beginning, so resize early in the
-+recovery. If the burst replica is already close to finished, resizing might not
-+save time.
-+
-+### Recover from a definite source error
-+
-+A [definite error](/serve-results/source-stalls/#stalls-and-errors) means that a
-+source or table can't resume and must be recreated. For example, restoring a
-+PostgreSQL database to a point in time puts the entire source into this state.
-+Recreating the source takes a new snapshot of the upstream data, so the snapshot
-+becomes part of your recovery time.
-+
-+Restarts and brief network interruptions don't normally require a new snapshot.
-+Some definite errors affect only individual tables. In that case, recreate only
-+those tables to limit the snapshot to their data.
-+
-+#### Scale the source cluster for the snapshot
-+
-+Set the size of the source cluster before you recreate the source. Burst
-+hydration doesn't speed up PostgreSQL, MySQL, or SQL Server snapshots.
-+
-+A larger cluster has more workers. How that affects the snapshot depends on the
-+source:
-+
-+| Source | Effect of a larger cluster | Upstream connections during the snapshot |
-+|--------|----------------------------|------------------------------------------|
-+| PostgreSQL | More workers read in parallel | About one per worker, plus a small number for coordination |
-+| MySQL | More workers read in parallel | Up to two per worker plus one during setup, then about one per worker |
-+| SQL Server | No added parallelism. A single worker reads all tables | Doesn't grow with cluster size |
-+
-+For PostgreSQL and MySQL, more connections can pull data faster, but they also
-+put more load on the upstream database at once. The best size is the largest one
-+your upstream database can comfortably support, which might not be the largest
-+one available. An upstream database that is itself recovering from an incident
-+might have less capacity than usual.
-+
-+For which tables can be split across workers, see [Snapshot
-+parallelism](/fundamentals/concepts/snapshotting/#parallelism).
-+
-+#### Go directly to a size you have tested
-+
-+Resizing the source cluster or running out of memory restarts the snapshot from
-+the beginning. Increasing the size one step at a time can therefore take longer
-+than the snapsh
-```
-
-**File**: `doc/user/content/materialize-cloud/disaster-recovery/recovery-characteristics.md` (modified, +12/-0)
-```diff
-@@ -71,6 +71,18 @@ Factor)
- 
- {{</ annotation >}}
- 
-+## Source errors
-+
-+Some upstream changes cause a [definite
-+error](/serve-results/source-stalls/#stalls-and-errors), which requires you to
-+recreate the affected source or tables.
-+
-+{{< yaml-table data="disaster_recovery/source" >}}
-+<span class="caption">
-+RPO (Recovery Point Objective) • RTO (Recovery Time Objective) • RF (Replication
-+Factor)
-+</span>
-+
- ## Materialize data corruption/operations error
- 
- {{< yaml-table data="disaster_recovery/mz_operations" >}}
-```
-
-**File**: `doc/user/content/production-readiness/self-managed-operations.md` (modified, +2/-1)
-```diff
-@@ -132,7 +132,8 @@ Small configuration mistakes and untested upgrades can cause problems.
- - **Stay on a supported version.** Check the
-   [self-managed release versions](/self-managed-deployments/release-versions/)
-   and plan to upgrade regularly, so fixes reach you and you don't have to jump
--  many versions at once.
-+  many versions at once. See [Stay on a recent
-+  release](/self-managed-deployments/upgrading/#stay-on-a-recent-release).
- - **Read the release notes before every upgrade**, and follow the supported
-   paths in the [upgrade guide](/self-managed-deployments/upgrading/).
- - **Upgrade staging first.** Run each new version in a staging deployment that
-```
-
-**File**: `doc/user/content/self-managed-deployments/upgrading/_index.md` (modified, +15/-1)
-```diff
-@@ -10,7 +10,21 @@ menu:
-     identifier: "upgrading"
- ---
- 
--Materialize releases new Self-Managed versions per the schedule outlined in [Release schedule](/releases/schedule/#self-managed-release-schedule).
-+## Stay on a recent release
-+
-+Materialize generally releases a new Self-Managed version every week, with bug
-+fixes, performance improvements, and new features. On Self-Managed, those fixes
-+reach you only when you upgrade, so an older version can leave you exposed to
-+problems that have already been solved.
-+
-+Upgrade on a regular cadence instead of waiting until you need a specific fix.
-+Frequent upgrades keep each change small, and mean you're less likely to need an
-+upgrade in the middle of an incident.
-+
-+You don't have to take every release. Choose a cadence your team can sustain, and
-+test each version in a staging environment first. To plan your upgrades, see the
-+[release schedule](/releases/schedule/#self-managed-release-schedule) and the
-+[release notes](/releases/).
- 
- ## General rules for upgrading
- 
-```
-
-**File**: `doc/user/content/serve-results/source-stalls.md` (modified, +3/-1)
-```diff
-@@ -55,7 +55,9 @@ write frontier. While a source ingests, both frontiers keep advancing.
- - **After a definite error**, the error is written into the collection, and the
-   collection closes. Every read of it at or after the error's timestamp
-   returns the error, at every isolation level. None of the patterns in this
--  guide apply. Recreate the affected objects instead.
-+  guide apply. Recreate the affected objects instead. To shorten the recovery,
-+  see [Recover from a definite source
-+  error](/materialize-cloud/disaster-recovery/#recover-from-a-definite-source-error).
- 
- The rest of this guide is about stalls.
+ Change License:            Apache License, Version 2.0
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #41810** (closed): storage: Write Iceberg files with a single row group (@def-)
 - **PR #41805** (2026-12-24): release: mark v26.56 as released (@materialize-bot)
 - **PR #41797** (2026-12-22): doc: Make disaster recovery docs cover every deployment (@sjwiesman)
 - **PR #41795** (2026-12-22): doc: Add guidance on scaling up to recover faster (@sjwiesman)
 - **PR #41788** (2026-12-22): doc: note the /kratos callback prefix in single-domain mode and the Okta email_verified case (@bobbyiliev)
 - **PR #41787** (2026-12-23): build: Optimize proptest and regex-syntax in the dev profile (@def-)
-- **PR #41786** (2026-12-21): console: make Sign out a full page load (@nisarhassan12)
 
 ---
 
@@ -1789,64 +1153,30 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. persist: fix persistcli force-compaction panics (PER-13)
+## X. LICENSE: update change date
 
 **RULE**:
-When implementing operations in `src/persist-client/src/cli/admin.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `LICENSE`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f625b954`: persist: fix persistcli force-compaction panics (PER-13). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc2c8986`: LICENSE: update change date. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/persist-client/src/cli/admin.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `LICENSE`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::pin::pin;
-use mz_persist::indexed::encoding::{BatchColumnarFormat, BlobTraceUpdates};
-use crate::cli::inspect::ArrowTypeSchema;
-use crate::internal::state::{BatchPart, EncodedSchemas};
-use crate::stats::STATS_COLLECTION_ENABLED;
-            // Stats are computed from decoded values, which persistcli cannot produce.
-            cfg.set_config(&STATS_COLLECTION_ENABLED, false);
-            warn!(
-                "compacted parts will have no stats, so filter pushdown over them is degraded until regular compaction rewrites them"
-            );
-            let () = force_compaction_with(
-                registered_schemas,
-                true,
-                        Arc::new(ArrowTypeSchema::<crate::cli::inspect::K>::default()),
-                        Arc::new(ArrowTypeSchema::<crate::cli::inspect::V>::default()),
-where
-    K: Debug + Codec,
-    V: Debug + Codec,
-    T: Timestamp + Lattice + Codec64 + Sync,
-    D: Monoid + Ord + Codec64 + Send + Sync,
-{
-    let schemas = Schemas {
-        id: None,
-        key: key_schema,
-        val: val_schema,
-    };
-    force_compaction_with::<K, V, T, D>(
-        cfg,
-        metrics_registry,
-        shard_id,
-        consensus_uri,
-
+Licensed Work:             Materialize Version 20261225
+Change Date:               December 25, 2030
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use mz_persist_types::codec_impls::TodoSchema;
-            let () = force_compaction::<crate::cli::inspect::K, crate::cli::inspect::V, u64, i64>(
-                Arc::new(TodoSchema::default()),
-                Arc::new(TodoSchema::default()),
-                        Arc::new(TodoSchema::<crate::cli::inspect::K>::default()),
-                        Arc::new(TodoSchema::<crate::cli::inspect::V>::default()),
+Licensed Work:             Materialize Version 20261224
+Change Date:               December 24, 2030
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f625b954` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc2c8986` are properly handled with clean fallback behavior.

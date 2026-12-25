@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T18:16:11.366Z",
+  "last_updated": "2026-12-25T18:37:23.883Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "b80d955dac418b3a83f3ea963022a7c066cc968b320266c5a93aa05ba806b9ee",
-      "verified_at": "2026-12-25T17:19:16.697Z",
+      "content_hash": "ab1e5d0005103a279302442d65650bb74f930d2a451ac0c995e2914abd70ce69",
+      "verified_at": "2026-12-25T18:37:23.881Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T17:19:16.697Z"
+      "last_updated": "2026-12-25T18:37:23.881Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "e98035de623085cb75449f8b6d3c6322448c46ca2de00c5dc62fededa1ae85b3",
-      "verified_at": "2026-12-24T06:18:15.955Z",
+      "content_hash": "b084e1bbb1674a5a500940c5e9183478a2e095391a1ee64413aceea90e318ea6",
+      "verified_at": "2026-12-25T18:37:21.872Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T06:18:15.955Z"
+      "last_updated": "2026-12-25T18:37:21.872Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "f2e0672af84be1d6d5cad1f2dfc724a0fc893b83f1deef186d6eabf7812e3ceb",
-      "verified_at": "2026-12-24T09:09:32.636Z",
+      "content_hash": "a59a6a8d39de5156983b8c2ae8713ec5e2f3611923716a1a2c74c66d60659279",
+      "verified_at": "2026-12-25T18:37:16.336Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T09:09:32.636Z"
+      "last_updated": "2026-12-25T18:37:16.336Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",

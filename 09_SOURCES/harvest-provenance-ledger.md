@@ -21890,3 +21890,6 @@ Every entry in this ledger must capture:
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `1eab1415` | Multi-dimensional audit evidence | 2026-12-25T17:36:31.451Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8205b3c6` | Multi-dimensional audit evidence | 2026-12-25T17:36:33.582Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `fe0ba833` | Multi-dimensional audit evidence | 2026-12-25T18:16:11.351Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `b2f6600b` | Multi-dimensional audit evidence | 2026-12-25T18:37:16.323Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `fc2c8986` | Multi-dimensional audit evidence | 2026-12-25T18:37:21.860Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e49baba9` | Multi-dimensional audit evidence | 2026-12-25T18:37:23.867Z |

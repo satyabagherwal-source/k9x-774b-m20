@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "3d863757",
+    "sourceVersion": "e49baba9",
     "license": "NOASSERTION",
-    "contentHash": "b80d955dac418b3a83f3ea963022a7c066cc968b320266c5a93aa05ba806b9ee",
-    "lastHarvestedAt": "2026-12-25T17:19:16.685Z",
+    "contentHash": "ab1e5d0005103a279302442d65650bb74f930d2a451ac0c995e2914abd70ce69",
+    "lastHarvestedAt": "2026-12-25T18:37:23.867Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "aab9bc53",
+    "sourceVersion": "fc2c8986",
     "license": "NOASSERTION",
-    "contentHash": "e98035de623085cb75449f8b6d3c6322448c46ca2de00c5dc62fededa1ae85b3",
-    "lastHarvestedAt": "2026-12-24T06:18:15.942Z",
+    "contentHash": "b084e1bbb1674a5a500940c5e9183478a2e095391a1ee64413aceea90e318ea6",
+    "lastHarvestedAt": "2026-12-25T18:37:21.860Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "9d934e0d",
+    "sourceVersion": "b2f6600b",
     "license": "Apache-2.0",
-    "contentHash": "f2e0672af84be1d6d5cad1f2dfc724a0fc893b83f1deef186d6eabf7812e3ceb",
-    "lastHarvestedAt": "2026-12-24T09:09:32.627Z",
+    "contentHash": "a59a6a8d39de5156983b8c2ae8713ec5e2f3611923716a1a2c74c66d60659279",
+    "lastHarvestedAt": "2026-12-25T18:37:16.323Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T18:16:20.869Z",
-    "lastVerified": "2026-12-25T18:16:20.869Z",
+    "lastChecked": "2026-12-25T18:37:28.348Z",
+    "lastVerified": "2026-12-25T18:37:28.348Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -202,12 +202,12 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T17:19:14.223Z",
-    "lastVerified": "2026-12-25T17:19:14.223Z",
+    "lastChecked": "2026-12-25T18:37:21.459Z",
+    "lastVerified": "2026-12-25T18:37:21.459Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "b80d955dac418b3a83f3ea963022a7c066cc968b320266c5a93aa05ba806b9ee",
+    "contentHash": "ab1e5d0005103a279302442d65650bb74f930d2a451ac0c995e2914abd70ce69",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -521,9 +521,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-25T07:14:10.134Z",
+    "lastChecked": "2026-12-25T18:37:12.523Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-25T07:14:10.134Z"
+    "lastVerified": "2026-12-25T18:37:12.523Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -1065,9 +1065,9 @@
   "sharkdp-fd": {
     "name": "fd",
     "officialUrl": "https://github.com/sharkdp/fd",
-    "lastChecked": "2026-12-23T19:28:52.134Z",
+    "lastChecked": "2026-12-25T18:37:02.516Z",
     "revisionIdentifier": "d5e53849",
-    "lastVerified": "2026-12-23T19:28:52.134Z"
+    "lastVerified": "2026-12-25T18:37:02.516Z"
   },
   "hf-qwen-qwen-image-2.1": {
     "name": "Qwen/Qwen-Image-2.1",
@@ -3871,14 +3871,14 @@
     "officialUrl": "https://github.com/MaterializeInc/materialize",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-24T06:18:13.688Z",
-    "lastVerified": "2026-12-24T06:18:13.688Z",
+    "lastChecked": "2026-12-25T18:37:19.460Z",
+    "lastVerified": "2026-12-25T18:37:19.460Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "e98035de623085cb75449f8b6d3c6322448c46ca2de00c5dc62fededa1ae85b3",
+    "contentHash": "b084e1bbb1674a5a500940c5e9183478a2e095391a1ee64413aceea90e318ea6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4415,14 +4415,14 @@
     "officialUrl": "https://github.com/aquasecurity/trivy",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-24T09:09:06.027Z",
-    "lastVerified": "2026-12-24T09:09:06.027Z",
+    "lastChecked": "2026-12-25T18:37:13.863Z",
+    "lastVerified": "2026-12-25T18:37:13.863Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "f2e0672af84be1d6d5cad1f2dfc724a0fc893b83f1deef186d6eabf7812e3ceb",
+    "contentHash": "a59a6a8d39de5156983b8c2ae8713ec5e2f3611923716a1a2c74c66d60659279",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9391,5 +9391,19 @@
     "lastChecked": "2026-12-25T18:16:10.865Z",
     "revisionIdentifier": "b0b6be06",
     "lastVerified": "2026-12-25T18:16:10.865Z"
+  },
+  "logiover-website-seo-audit-crawler": {
+    "name": "website-seo-audit-crawler",
+    "officialUrl": "https://github.com/logiover/website-seo-audit-crawler",
+    "lastChecked": "2026-12-25T18:37:05.023Z",
+    "revisionIdentifier": "9b22241e56",
+    "lastVerified": "2026-12-25T18:37:05.023Z"
+  },
+  "leetcode-mafia-cheetah": {
+    "name": "cheetah",
+    "officialUrl": "https://github.com/leetcode-mafia/cheetah",
+    "lastChecked": "2026-12-25T18:37:07.554Z",
+    "revisionIdentifier": "e66db5be",
+    "lastVerified": "2026-12-25T18:37:07.554Z"
   }
 }
