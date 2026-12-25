@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T20:01:02.274Z",
-  "total_verified_learnings": 9413,
+  "last_updated": "2026-12-25T20:18:13.252Z",
+  "total_verified_learnings": 9414,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41022,
+  "total_items": 41031,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "29265fac7ab4f7994a62249e44461c72dfb6618ca813ad0e137b3ac0bef836ee",
+      "content_hash": "cd7de597b21d580a9eb48e61a4a78a830d412efc7344424c40282caa94bc2d97",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T19:33:45.628Z"
+      "persisted_at": "2026-12-25T20:18:12.936Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "74947b886aba0678fdc4adc52b9833878f92ddb4a06ed3eb0648f8e61421eeae",
+      "content_hash": "e7212ac1fb7f21688e7c48ca5ca59f965d6d8b989e03dba5a72fd322e8e24abe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T19:33:45.935Z"
+      "persisted_at": "2026-12-25T20:18:13.252Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -341474,8 +341474,8 @@
       "slug": "watchexec-watchexec",
       "platform": "github",
       "source_url": "https://github.com/watchexec/watchexec",
-      "source_version": "779c9f69",
-      "content_hash": "e33883f7d1b2b08312a15d6ce95732d81c192aa1acc002ad91e7ba4b27ba59d9",
+      "source_version": "cb832a5b",
+      "content_hash": "969eb278be07a8c115731c5422956d73882b8a114e9014fd23114de9eb870915",
       "dossier_path": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "promoted_rules": [
@@ -341508,6 +341508,11 @@
           "number": 14391,
           "title": "convert stopped and continued Unix statuses",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15957,
+          "title": "docs(cli): show how to filter directory events",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -341515,7 +341520,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:43:17.555Z",
+      "verified_at": "2026-12-25T20:17:51.385Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -341557,10 +341562,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "repository": "watchexec/watchexec",
-      "source_version": "779c9f69",
-      "content_hash": "97418a8dda035882fda1f9d6ce6f9e97821515a8d0402601721832d7af9ac99b",
+      "source_version": "cb832a5b",
+      "content_hash": "2017d6b90f945aa5d32b22a6f3f8ba81b2e86998326b31e74f2d5d5f4c436e53",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T10:43:18.524Z"
+      "persisted_at": "2026-12-25T20:17:52.672Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec",
@@ -341569,10 +341574,10 @@
       "relative_path": "08_VERIFICATION/watchexec-watchexec-verification-protocol-empirical-defect-shield-for-watchexec-.md",
       "title": "Verification Protocol: Empirical Defect Shield for watchexec/watchexec",
       "repository": "watchexec/watchexec",
-      "source_version": "779c9f69",
-      "content_hash": "5cfc9ad186a83275a1b7a3b187740d4b5c68ff6bc6621529c28bc678587c5143",
+      "source_version": "cb832a5b",
+      "content_hash": "f769c911110ddc4852fd220de2e232b748612b45e5d1bd668779897b1bb9fcd8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:43:18.843Z"
+      "persisted_at": "2026-12-25T20:17:53.004Z"
     },
     "rule-9789": {
       "learning_id": "rule-9789",
@@ -341672,9 +341677,9 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "831aba6509a0dff82468061336545f72d780f07aaedd5b5c356fd1b7940f4e9d",
+      "content_hash": "1cef2b27d3e0ef701fc873b4e5dc8dda9ba2106777621742ac3c20059f7e29b3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T10:43:35.261Z"
+      "persisted_at": "2026-12-25T20:18:07.749Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings",
@@ -341684,9 +341689,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for watchexec-watchexec-learnings",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f8186023dbd5158908411e4c9b1fa05c79f006a3773bcb2ed3ef6868a07a3bc",
+      "content_hash": "80030082052be343ce9a2f25a9c0f200607e0713308585a5644e469f7e9e8384",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:43:35.527Z"
+      "persisted_at": "2026-12-25T20:18:08.069Z"
     },
     "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app": {
       "item_id": "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app",
@@ -567151,13 +567156,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2761-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ND9A-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d38ea5b9df4d06a07f1b88eaf557264d85783c3f797f81616dc293f6acd9f549",
+      "content_hash": "a44d53d00e5d9cbd0bbc4da3083e4001c96677ff7341a068b62a2f3894afb122",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T19:33:45.289Z"
+      "persisted_at": "2026-12-25T20:18:12.575Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",
@@ -577739,6 +577744,139 @@
       "content_hash": "76373ee449684f9c9aaa90fa7c4c164e3da398094b64b330369c15ae78940773",
       "domain_letter": "K",
       "persisted_at": "2026-12-25T20:00:57.211Z"
+    },
+    "rule-15957": {
+      "learning_id": "rule-15957",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15957,
+      "title": "docs(cli): show how to filter directory events",
+      "source_url": "https://github.com/watchexec/watchexec",
+      "source_version": "cb832a5b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T20:17:51.385Z"
+    },
+    "candidate_directive-docs-cli-show-how-to-filter-directory-events": {
+      "item_id": "candidate_directive-docs-cli-show-how-to-filter-directory-events",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N99B-docs-cli-show-how-to-filter-directory-events.md",
+      "title": "docs(cli): show how to filter directory events",
+      "repository": "watchexec-watchexec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2987c8299333c4fd266f3924250c1bcc03dcfc831629dfa6aa20830f5f4504b7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T20:18:07.392Z"
+    },
+    "learn-github-mimblewimble-grin": {
+      "learning_id": "learn-github-mimblewimble-grin",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "mimblewimble/grin",
+      "repository": "mimblewimble/grin",
+      "slug": "mimblewimble-grin",
+      "platform": "github",
+      "source_url": "https://github.com/mimblewimble/grin",
+      "source_version": "f3cb6f80",
+      "content_hash": "300d05e1a6688b9a74cb5e4a43d45bb9c4ab351834871fff3c1e273e30958a37",
+      "dossier_path": "07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15958,
+          "title": "Update security contacts",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-25T20:18:01.649Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15958": {
+      "learning_id": "rule-15958",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15958,
+      "title": "Update security contacts",
+      "source_url": "https://github.com/mimblewimble/grin",
+      "source_version": "f3cb6f80",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T20:18:01.649Z"
+    },
+    "candidate_directive-update-security-contacts": {
+      "item_id": "candidate_directive-update-security-contacts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NBRJ-update-security-contacts.md",
+      "title": "Update security contacts",
+      "repository": "mimblewimble-grin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ebc48086ff24b65f779ce8ab4b615454c754bc425ae38ec6d1728612166e9af0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T20:18:10.640Z"
+    },
+    "domain_intelligence-architecture-intelligence-mimblewimble-grin-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mimblewimble-grin-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mimblewimble-grin-architecture-intelligence-mimblewimble-grin-core-invariants.md",
+      "title": "Architecture Intelligence: mimblewimble/grin Core Invariants",
+      "repository": "mimblewimble/grin",
+      "source_version": "f3cb6f80",
+      "content_hash": "f44adb8b7ce2b447b472861c4879f2354f6cb0fbf357b95345820b35767870f2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T20:18:02.883Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mimblewimble-grin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mimblewimble-grin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mimblewimble-grin-verification-protocol-empirical-defect-shield-for-mimblewimble.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mimblewimble/grin",
+      "repository": "mimblewimble/grin",
+      "source_version": "f3cb6f80",
+      "content_hash": "ce5d6560e9e0bbe69a017d87a8c325b0bae8bf1457420fbc7cf898a3030d68df",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T20:18:03.198Z"
+    },
+    "domain_intelligence-architecture-intelligence-mimblewimble-grin-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mimblewimble-grin-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mimblewimble-grin-learnings-architecture-intelligence-mimblewimble-grin-learning.md",
+      "title": "Architecture Intelligence: mimblewimble-grin-learnings Core Invariants",
+      "repository": "mimblewimble-grin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1935b5883077df40a19a91bd19399095d4314b3dd56d21a88f87cd152d69f9f2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T20:18:10.990Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mimblewimble-grin-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mimblewimble-grin-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mimblewimble-grin-learnings-verification-protocol-empirical-defect-shield-for-mi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mimblewimble-grin-learnings",
+      "repository": "mimblewimble-grin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "41681fc4d9bd0439207ec68a836ae2298bfacfdcaf8a7e960d70972010fd0e06",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T20:18:11.306Z"
     }
   },
   "ai-builder-brain": {

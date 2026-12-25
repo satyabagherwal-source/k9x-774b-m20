@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T20:00:20.771Z",
+  "last_updated": "2026-12-25T20:18:02.139Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4266,14 +4266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mimblewimble-grin",
-      "content_hash": "45bb49d0d206e492e17dbda2be718de17d85d03b513ff76c34e665d9e66a2db5",
-      "verified_at": "2026-10-18T22:04:23.343Z",
+      "content_hash": "300d05e1a6688b9a74cb5e4a43d45bb9c4ab351834871fff3c1e273e30958a37",
+      "verified_at": "2026-12-25T20:18:02.139Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-18T22:04:23.343Z"
+      "last_updated": "2026-12-25T20:18:02.139Z"
     },
     "xerj-org/xerj": {
       "repository": "xerj-org/xerj",
@@ -4371,14 +4371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-watchexec-watchexec",
-      "content_hash": "e33883f7d1b2b08312a15d6ce95732d81c192aa1acc002ad91e7ba4b27ba59d9",
-      "verified_at": "2026-12-16T10:43:17.911Z",
+      "content_hash": "969eb278be07a8c115731c5422956d73882b8a114e9014fd23114de9eb870915",
+      "verified_at": "2026-12-25T20:17:51.880Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:43:17.911Z"
+      "last_updated": "2026-12-25T20:17:51.880Z"
     },
     "streetwriters/notesnook": {
       "repository": "streetwriters/notesnook",

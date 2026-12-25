@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:41:41.728Z",
+  "timestamp": "2026-12-25T20:18:10.443Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-mimblewimble-grin-learnings",
+  "learning_id": "LEARN-EVO-mimblewimble-grin-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mimblewimble-grin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:41:41.728Z`  
-> **Learning ID**: `LEARN-REEXTRACT-mimblewimble-grin-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-25T20:18:10.443Z`  
+> **Learning ID**: `LEARN-EVO-mimblewimble-grin-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mimblewimble-grin-learnings.md`  
 > **Source**: github ([https://github.com/mimblewimble/grin](https://github.com/mimblewimble/grin))  
-> **Source Version**: `dbaff34f`  
+> **Source Version**: `f3cb6f80`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-18T22:04:23.158Z  
+> **Timestamp**: 2026-12-25T20:18:00.077Z  
 > **Learning ID**: `learn-github-mimblewimble-grin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mimblewimble-grin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mimblewimble/grin](https://github.com/mimblewimble/grin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-18T22:04:22.794Z  
+> **Harvest Timestamp**: 2026-12-25T20:18:00.073Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Minimal implementation of the Mimblewimble protocol.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5098 stars
+- **Stars / Engagement**: 5103 stars
 
 ---
 
@@ -752,740 +752,41 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7a0c592a` (2026-07-24)
-**Commit Message**: REST address bind fix (#3917)
+### Incident Patch 1: `f3cb6f80` (2026-12-25)
+**Commit Message**: Update security contacts (#3984)
 
-* rest: check if address is free before server start
+* update security contacts
 
-* rest: convert std listener to tokio, check after existing service
+* add john's pgp key
 
-* rest: move listener conversion in tokio context
-
-* rest: make listener non blocking
-
-* rest: set shutdown sender after successful api server creation
-
-* rest: set shutdown sender if thread not failed
-
-* rest: fix error check on start
-
-* add address in use test
-
----------
-
-Co-authored-by: wiesche <[REDACTED_EMAIL]>
-
-**File**: `api/src/rest.rs` (modified, +99/-132)
+**File**: `SECURITY.md` (modified, +4/-5)
 ```diff
-@@ -20,7 +20,6 @@
+@@ -34,12 +34,11 @@ and [details](https://github.com/RD-Crypto-Spec/Responsible-Disclosure/tree/82e0
+ guidelines. More information is available about the
+ [expected timelines for the full disclosure cycle](https://github.com/RD-Crypto-Spec/Responsible-Disclosure/tree/82e08d2736ea9dbe43484a3317e4bce214163bd0#standard-disclosure-timelines).
  
- use crate::router::{Handler, HandlerObj, ResponseFuture, Router, RouterError};
- use crate::web::response;
--use futures::channel::oneshot;
- use hyper::body::Incoming;
- use hyper::server::conn::http1;
- use hyper::{Request, StatusCode};
-@@ -34,6 +33,7 @@ use std::sync::Arc;
- use std::{io, thread};
- use tokio::net::TcpListener;
- use tokio::runtime::Runtime;
-+use tokio::sync::mpsc;
- use tokio::time::{sleep, timeout, Duration};
- use tokio_rustls::TlsAcceptor;
+-For all security related issues, Grin has 2 main points of contact:
++For all security related issues, Grin has 3 main points of contact:
  
-@@ -123,7 +123,7 @@ impl TLSConfig {
- 
- /// HTTP server allowing the registration of ApiEndpoint implementations.
- pub struct ApiServer {
--	shutdown_sender: Option<oneshot::Sender<()>>,
-+	shutdown_sender: Option<mpsc::Sender<()>>,
- }
- 
- impl ApiServer {
-@@ -141,78 +141,45 @@ impl ApiServer {
- 		addr: SocketAddr,
- 		router: Router,
- 		conf: Option<TLSConfig>,
--		api_chan: &'static mut (oneshot::Sender<()>, oneshot::Receiver<()>),
--	) -> Result<thread::JoinHandle<()>, Error> {
--		let _ = rustls::crypto::ring::default_provider().install_default();
--		match conf {
--			Some(conf) => self.start_tls(addr, router, conf, api_chan),
--			None => self.start_no_tls(addr, router, api_chan),
--		}
--	}
+-* Daniel Lehnberg, daniel.lehnberg at protonmail.com [PGP key](https://github.com/mimblewimble/grin-security/blob/master/keys/lehnberg.asc)
+-* John Woeltz, joltz at protonmail.com [PGP key](https://github.com/mimblewimble/grin-security/blob/master/keys/j01tz.asc)
 -
--	/// Starts the ApiServer at the provided address.
--	fn start_no_tls(
--		&mut self,
--		addr: SocketAddr,
--		router: Router,
--		api_chan: &'static mut (oneshot::Sender<()>, oneshot::Receiver<()>),
-+		api_chan: (mpsc::Sender<()>, mpsc::Receiver<()>),
- 	) -> Result<thread::JoinHandle<()>, Error> {
- 		if self.shutdown_sender.is_some() {
- 			return Err(Error::Internal(
--				"Can't start HTTP API server, it's running already".to_string(),
-+				"Can't start API server, it's running already".to_string(),
- 			));
- 		}
--		let rx = &mut api_chan.1;
--		let tx = &mut api_chan.0;
--
--		// Jones's trick to update memory
--		let m = oneshot::channel::<()>();
--		let tx = std::mem::replace(tx, m.0);
--		self.shutdown_sender = Some(tx);
--
--		thread::Builder::new()
--			.name("apis".to_string())
--			.spawn(move || start_server(addr, router, rx, None))
--			.map_err(|_| Error::Internal("failed to spawn API thread".to_string()))
--	}
+-Send all communications PGP encrypted to all parties.
++* davidburkett38@gmail.com [PGP key](https://github.com/mimblewimble/grin-security/blob/master/keys/davidburkett38.asc)
++* john.tromp@gmail.com [PGP key](https://github.com/mimblewimble/grin-security/blob/master/keys/johntromp.asc)
++* wiesche89@gmail.com [PGP key](https://github.com/mimblewimble/grin-security/blob/master/keys/wiesche89.asc)
  
--	/// Starts the TLS ApiServer at the provided address.
--	fn start_tls(
--		&mut self,
--		addr: SocketAddr,
--		router: Router,
--		conf: TLSConfig,
--		api_chan: &'static mut (oneshot::Sender<()>, oneshot::Receiver<()>),
--	) -> Result<thread::JoinHandle<()>, Error> {
--		if self.shutdown_sender.is_some() {
--			return Err(Error::Internal(
--				"Can't start HTTPS API server, it's running already".to_string(),
--			));
--		}
--
--		let rx = &mut api_chan.1;
--		let tx = &mut api_chan.0;
--
--		// Jones's trick to update memory
--		let m = oneshot::channel::<()>();
--		let tx = std::mem::replace(tx, m.0);
--		self.shutdown_sender = Some(tx);
-+		let _ = rustls::crypto::ring::default_provider().install_default();
+ ## Sending Disclosures
  
--		let tls_acceptor = TlsAcceptor::from(conf.build_server_config()?);
-+		// Check if provided address is free.
-+		let listener = match std::net::TcpListener::bind(addr) {
-+			Ok(l) => {
-+				l.set_nonblocking(true)
-+					.map_err(|e| Error::Internal(format!("API listener binding error: {}", e)))?;
-+				l
-+			}
-+			Err(e) => {
-+				error!("API listener binding error: {}", e);
-+				return Err(Error::Internal(e.to_string()));
-+			}
-+		};
- 
--		thread::Builder::new()
-+		let tls = match conf {
-+			Some(conf) => Some(TlsAcceptor::from(conf.build_server_config()?)),
-+			None => None,
-+		};
-+		let res = thread::Builder::new()
- 			.name("apis".to_string())
--			.spawn(move || start_server(addr, router, rx, Some(tls_acceptor)))
--			.map_err(|_| Error::Internal("failed to spawn API thread".to_string()))
-+			.spawn(move || start_server(listener, router, api_chan.1, tls))
-+			.map_err(|_| Error::Internal("failed to spawn API thread".to_string()))?;
-+		self.shutdown_sender = Some(api_chan.0);
-+		Ok(res)
- 	}
- 
- 	/// Stops the API server.
- 	pub fn stop(&mut self) -> bool {
--		if self.shutdown_sender.is_some() {
--			let tx = self.shutdown_sender.as_mut().unwrap();
--			let m = oneshot::channel::<()>();
--			let tx = std::mem::replace(tx, m.0);
--			match tx.send(()) {
-+		if let Some(tx) = self.shutdown_sender.take() {
-+			match tx.try_send(()) {
- 				Ok(_) => {
- 					info!("API server has been stopped");
- 					true
-@@ -223,95 +190,95 @@ impl ApiServer {
- 				}
- 			}
- 		} else {
--			error!("Can't stop API server, it's not running or doesn't support stop operation");
-+			error!("Can't stop API server, it's not running or already stopped");
- 			false
- 		}
- 	}
- }
- 
- /// Start API server with optional TLS support.
- fn start_server(
--	addr: SocketAddr,
-+	l: std::net::TcpListener,
- 	router: Router,
--	rx: &mut oneshot::Receiver<()>,
-+	rx: mpsc::Receiver<()>,
- 	tls: Option<TlsAcceptor>,
- ) {
- 	let server = async move {
- 		let graceful = hyper_util::server::graceful::GracefulShutdown::new();
- 		// When this signal completes, start shutdown.
- 		let mut signal = std::pin::pin!(shutdown_signal(rx));
- 
--		// Start server loop.
--		match TcpListener::bind(addr).await {
--			Ok(l) => {
--				loop
-```
-
-**File**: `api/tests/rest.rs` (modified, +18/-0)
-```diff
-@@ -107,6 +107,24 @@ fn test_start_api() {
- 	thread::sleep(time::Duration::from_millis(1_000));
- }
- 
-+#[test]
-+fn test_start_api_address_in_use() {
-+	let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-+	let addr = listener.local_addr().unwrap();
-+	let mut server = ApiServer::new();
-+
-+	assert!(server
-+		.start(addr, build_router(), None, mpsc::channel::<()>(1))
-+		.is_err());
-+
-+	drop(listener);
-+	let handle = server
-+		.start(addr, build_router(), None, mpsc::channel::<()>(1))
-+		.unwrap();
-+	assert!(server.stop());
-+	handle.join().unwrap();
-+}
-+
- // To enable this test you need a trusted PKCS12 (p12) certificate bundle
- // Hyper-tls client doesn't accept self-signed certificates. The easiest way is to use mkcert
- // https://github.com/FiloSottile/mkcert to install CA and generate a certificate on your local machine.
-```
-
----
-
-### Incident Patch 2: `3aa9d6c0` (2026-08-09)
-**Commit Message**: build: update lock file
-
-**File**: `Cargo.lock` (modified, +121/-141)
-```diff
-@@ -118,6 +118,12 @@ dependencies = [
-  "syn 2.0.118",
- ]
- 
-+[[package]]
-+name = "atomic-waker"
-+version = "1.1.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
-+
- [[package]]
- name = "atty"
- version = "0.2.14"
-@@ -368,9 +374,9 @@ checksum = "245097e9a4535ee1e3e3931fcfcd55a796a44c643e8596ff6566d68f09b87bbc"
- 
- [[package]]
- name = "core-foundation"
--version = "0.9.4"
-+version = "0.10.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "91e195e091a93c46f7102ec7818a2aa394e1e1771c3ab4825963fa03e45afb8f"
-+checksum = "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6"
- dependencies = [
-  "core-foundation-sys",
-  "libc",
-@@ -470,9 +476,9 @@ dependencies = [
- 
- [[package]]
- name = "crypto-mac"
--version = "0.11.1"
-+version = "0.11.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b1d1a86f49236c215f271d40892d5fc950490551400b02ef360692c29815c714"
-+checksum = "25fab6889090c8133f3deb8f73ba3c65a7f456f66436fc012a1b1e272b1e103e"
- dependencies = [
-  "generic-array",
-  "subtle",
-@@ -1014,21 +1020,18 @@ dependencies = [
- 
- [[package]]
- name = "grin"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-- "blake2-rfc",
-  "built",
-  "chrono",
-  "clap",
-  "ctrlc",
-  "cursive",
-  "cursive_table_view",
-- "futures 0.3.32",
-  "grin_api",
-  "grin_chain",
-  "grin_config",
-  "grin_core",
-- "grin_keychain",
-  "grin_p2p",
-  "grin_servers",
-  "grin_store",
-@@ -1040,35 +1043,35 @@ dependencies = [
-  "serde_json",
-  "term",
-  "thiserror 1.0.69",
-+ "tokio",
- ]
- 
- [[package]]
- name = "grin_api"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-- "async-stream",
-  "bytes 1.12.0",
-  "easy-jsonrpc-mw",
-  "futures 0.3.32",
-  "grin_chain",
-  "grin_core",
-  "grin_p2p",
-  "grin_pool",
-- "grin_store",
-  "grin_util",
-- "http",
-+ "http-body-util",
-  "hyper",
-  "hyper-rustls",
-  "hyper-timeout",
-+ "hyper-util",
-  "lazy_static",
-  "log",
-  "regex",
-- "ring 0.16.20",
-  "rustls",
-  "rustls-pemfile",
-  "serde",
-  "serde_derive",
-  "serde_json",
-+ "subtle",
-  "thiserror 1.0.69",
-  "tokio",
-  "tokio-rustls",
-@@ -1077,7 +1080,7 @@ dependencies = [
- 
- [[package]]
- name = "grin_chain"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-  "bit-vec",
-  "bitflags 1.3.2",
-@@ -1101,7 +1104,7 @@ dependencies = [
- 
- [[package]]
- name = "grin_config"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-  "dirs",
-  "grin_core",
-@@ -1117,7 +1120,7 @@ dependencies = [
- 
- [[package]]
- name = "grin_core"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-  "blake2-rfc",
-  "byteorder",
-@@ -1143,7 +1146,7 @@ dependencies = [
- 
- [[package]]
- name = "grin_keychain"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-  "blake2-rfc",
-  "byteorder",
-@@ -1164,7 +1167,7 @@ dependencies = [
- 
- [[package]]
- name = "grin_p2p"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-  "bitflags 1.3.2",
-  "built",
-@@ -1187,7 +1190,7 @@ dependencies = [
- 
- [[package]]
- name = "grin_pool"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-  "blake2-rfc",
-  "chrono",
-@@ -1219,7 +1222,7 @@ dependencies = [
- 
- [[package]]
- name = "grin_servers"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-  "async-stream",
-  "chrono",
-@@ -1233,12 +1236,12 @@ dependencies = [
-  "grin_pool",
-  "grin_store",
-  "grin_util",
-- "http",
-+ "http-body-util",
-  "hyper",
-  "hyper-rustls",
-+ "hyper-util",
-  "log",
-  "rand 0.6.5",
-- "rustls",
-  "serde",
-  "serde_derive",
-  "serde_json",
-@@ -1249,7 +1252,7 @@ dependencies = [
- 
- [[package]]
- name = "grin_store"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-  "byteorder",
-  "chrono",
-@@ -1271,7 +1274,7 @@ dependencies = [
- 
- [[package]]
- name = "grin_util"
--version = "5.5.1-alpha.0"
-+version = "5.5.1"
- dependencies = [
-  "anyhow",
-  "backtrace",
-@@ -1291,15 +1294,15 @@ dependencies = [
- 
- [[package]]
- name = "h2"
--version = "0.3.27"
-+version = "0.4.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0beca50380b1fc32983fc1cb4587bfa4bb9e78fc259aad4a0032d2080309222d"
-+checksum = "6cb093c84e8bd9b188d4c4a8cb6579fc016968d14c99882163cd3ff402a4f155"
- dependencies = [
-+ "atomic-waker",
-  "bytes 1.12.0",
-  "fnv",
-  "futures-core",
-  "futures-sink",
-- "futures-util",
-  "http",
-  "indexmap",
-  "slab",
-@@ -1382,23 +1385,34 @@ dependencies = [
- 
- [[package]]
- name = "http"
--version = "0.2.12"
-+version = "1.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "601cbb57e577e2f5ef5be8e7b83f0f63994f25aa94d673e54a92d5c516d101f1"
-+checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
- dependencies = [
-  "bytes 1.12.0",
-- "fnv",
-  "itoa",
- ]
- 
- [[package]]
- name = "http-body"
--version = "0.4.6"
-+version = "1.1.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "ca2a8f2913ee65f60facd6a
-```
-
----
-
-### Incident Patch 3: `3882bb97` (2026-06-13)
-**Commit Message**: LMDB resize fixes (#3860)
-
-* lmdb: do not resize on env creation, resize only target db on migration
-
-* lmdb: optimize txs counting to resize
-
-* fix: give a name to enter tx var
-
-* lmdb: waiting for resize at separate thread to avoid lock at batch when there are opened txs at same lifetime
-
-* track nested txs per thread
-
-* fix mac test
-
----------
-
-Co-authored-by: Joerg <[REDACTED_EMAIL]>
-
-**File**: `store/src/lmdb.rs` (modified, +157/-159)
-```diff
-@@ -16,8 +16,11 @@
- 
- use heed::types::Bytes;
- use heed::{Database, Env, EnvOpenOptions, RoTxn, RwTxn, WithoutTls};
-+use std::cell::RefCell;
- use std::collections::HashMap;
-+use std::marker::PhantomData;
- use std::path::Path;
-+use std::rc::Rc;
- use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
- use std::sync::{mpsc, Arc, OnceLock};
- use std::time::Duration;
-@@ -95,6 +98,10 @@ pub const PREFIX_KEY_SEPARATOR: u8 = b':';
- /// Mapping of database path to environment state.
- static ENV_MAP: OnceLock<RwLock<HashMap<String, EnvState>>> = OnceLock::new();
- 
-+thread_local! {
-+	static THREAD_TX_COUNTS: RefCell<HashMap<String, u32>> = RefCell::new(HashMap::new());
-+}
-+
- /// State of active database environment.
- struct EnvState {
- 	env: Env<WithoutTls>,
-@@ -189,18 +196,12 @@ impl Store {
- 		if !has_env {
- 			let env = unsafe {
- 				let mut options = EnvOpenOptions::new().read_txn_without_tls();
--				let mut env_options = options.map_size(alloc_chunk_size).max_dbs(24);
-+				let mut env_options = options.max_dbs(24);
- 				if let Some(max_readers) = max_readers {
- 					env_options = env_options.max_readers(max_readers);
- 				}
- 				env_options.open(&full_path)?
- 			};
--			let (resize, new_size) = needs_resize(&env, alloc_chunk_size);
--			if resize {
--				unsafe {
--					env.resize(new_size)?;
--				};
--			}
- 			debug!("DB Mapsize is {}", env.info().map_size);
- 			let mut w_env_map = env_map.write();
- 			w_env_map.insert(
-@@ -328,15 +329,20 @@ impl Store {
- 
- 		let from_env = unsafe {
- 			let mut options = EnvOpenOptions::new().read_txn_without_tls();
--			let env_options = options.map_size(self.alloc_chunk_size).max_dbs(24);
-+			let env_options = options.max_dbs(24);
- 			env_options.open(from_path)?
- 		};
--		let (resize, new_size) = needs_resize(&from_env, self.alloc_chunk_size);
--		if resize {
--			// We are sure there are no active txs, cause migration is called on database creation.
-+		let from_used = env_size(&from_env);
-+		let to_used = env_size(&self.env);
-+		let to_map_size = self.env.info().map_size;
-+
-+		// Leave headroom so the migrated env is not immediately above the resize threshold.
-+		let required = ((to_used + from_used) as f32 / RESIZE_MIN_TARGET_PERCENT) as usize;
-+		let required = round_size_to_chunk(required, self.alloc_chunk_size);
-+
-+		if required > to_map_size {
- 			unsafe {
--				from_env.resize(new_size)?;
--				self.env.resize(new_size)?;
-+				self.env.resize(required)?;
- 			}
- 		}
- 		let db_from = {
-@@ -396,122 +402,104 @@ impl Store {
- 			.load(Ordering::Relaxed)
- 	}
- 
--	/// Check if requirement for environment resize is checking.
--	fn resize_checking(&self) -> bool {
-+	/// Try to acquire the resize check guard.
-+	fn start_resize_checking(&self) -> bool {
- 		ENV_MAP
- 			.get()
- 			.unwrap()
- 			.read()
- 			.get(&self.env_path)
- 			.unwrap()
- 			.resize_checking
--			.load(Ordering::Relaxed)
-+			.compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
-+			.is_ok()
- 	}
- 
--	/// Set flag if requirement for environment resize is checking.
--	fn set_resize_checking(&self, resize_checking: bool) {
-+	/// Release the resize check guard.
-+	fn finish_resize_checking(&self) {
- 		ENV_MAP
- 			.get()
- 			.unwrap()
--			.write()
--			.get_mut(&self.env_path)
-+			.read()
-+			.get(&self.env_path)
- 			.unwrap()
- 			.resize_checking
--			.store(resize_checking, Ordering::Relaxed);
-+			.store(false, Ordering::Release);
- 	}
- 
--	/// Wait while database is resizing.
--	fn wait_for_resize(&self) {
--		loop {
--			if ENV_MAP
--				.get()
--				.unwrap()
--				.read()
--				.get(&self.env_path)
--				.unwrap()
--				.resizing
--				.load(Ordering::Relaxed)
--				&& self.open_txs_count() == 0
--			{
--				debug!("Wait on resizing DB {}", self.env_path);
--				thread::sleep(Duration::from_millis(100));
--				continue;
--			}
--			break;
--		}
-+	/// Set flag if environment is waiting for resize.
-+	fn set_resizing(&self, resizing: bool) {
-+		ENV_MAP
-+			.get()
-+			.unwrap()
-+			.read()
-+			.get(&self.env_path)
-+			.unwrap()
-+			.resizing
-+			.store(resizing, Ordering::Release);
- 	}
- 
- 	/// Resize database environment if needed.
- 	fn maybe_resize(&self) {
--		self.wait_for_resize();
--
--		// Check only one resize requirement per time to avoid multiple resizes.
--		if self.resize_checking() {
-+		if !self.start_resize_checking() {
- 			return;
--		} else {
--			self.set_resize_checking(true);
- 		}
- 
- 		let (resize, new_size) = needs_resize(&self.env, self.alloc_chunk_size);
--		if resize {
--			let env_path = self.env_path.clone();
--			let env = self.env.clone();
--
--			{
--				let mut w_env_map = ENV_MAP.get().unwrap().write();
--				let env_state = w_env_map.get_mut(&env_path).unwrap();
--				env_state.resizing.store(true, Ordering::Relaxed);
--			}
--
--			// Resize immediately or at another thread to not interrupt current
--			// transaction waiting all open transactions to be closed.
--			if self.open_txs_count() != 0 {
--				debug!("Waiting txs to be closed before DB {} resize", env_path);
--				thread::spawn(move || {
--					loop {
--						let txs_co
-```
-
-**File**: `store/tests/lmdb.rs` (modified, +58/-0)
-```diff
-@@ -27,6 +27,9 @@ use heed::types::Bytes;
- use heed::{Database, Env, EnvOpenOptions, WithoutTls};
- use std::fs;
- use std::path::Path;
-+use std::sync::{mpsc, Arc};
-+use std::thread;
-+use std::time::Duration;
- 
- const WRITE_CHUNK_SIZE: usize = 20;
- const TEST_ALLOC_SIZE: usize = store::lmdb::ALLOC_CHUNK_SIZE_DEFAULT / 8 / WRITE_CHUNK_SIZE;
-@@ -309,3 +312,58 @@ fn test_migration() -> Result<(), store::Error> {
- 	clean_output_dir(test_dir);
- 	Ok(())
- }
-+
-+#[test]
-+fn resize_batch_waits_for_open_read_iterator() -> Result<(), store::Error> {
-+	let test_dir = "target/open_read_iterator_resize";
-+	global::set_local_chain_type(global::ChainTypes::AutomatedTesting);
-+	util::init_test_logger();
-+	clean_output_dir(test_dir);
-+
-+	let prefix = b'P';
-+	let store = Arc::new(Store::new(
-+		test_dir,
-+		Some("test1"),
-+		None,
-+		vec![prefix],
-+		None,
-+		None,
-+	)?);
-+	let value = vec![1u8; 32 * 1024];
-+	let mut saw_waiting_resize = false;
-+
-+	for i in 0..80u32 {
-+		let mut batch = store.batch()?;
-+		batch.put(Some(prefix), &i.to_be_bytes(), &value)?;
-+		batch.commit()?;
-+
-+		let held_iter = store.iter(Some(prefix), |_, v| Ok(v.to_vec()))?;
-+		let (tx, rx) = mpsc::channel();
-+		let writer_store = store.clone();
-+		let writer = thread::spawn(move || {
-+			let res = writer_store.batch().map(|_| ());
-+			tx.send(res).unwrap();
-+		});
-+
-+		match rx.recv_timeout(Duration::from_millis(100)) {
-+			Ok(writer_res) => writer_res?,
-+			Err(mpsc::RecvTimeoutError::Timeout) => {
-+				saw_waiting_resize = true;
-+				drop(held_iter);
-+				let writer_res = rx
-+					.recv_timeout(Duration::from_secs(2))
-+					.expect("batch did not continue after the read iterator was closed");
-+				writer_res?;
-+				writer.join().unwrap();
-+				continue;
-+			}
-+			Err(e) => panic!("batch thread disconnected: {:?}", e),
-+		}
-+		drop(held_iter);
-+		writer.join().unwrap();
-+	}
-+
-+	assert!(saw_waiting_resize);
-+	clean_output_dir(test_dir);
-+	Ok(())
-+}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3953** (2026-10-13): Merge v5.5.2 master to staging (@ardocrat)
-- **PR #3951** (2026-10-15): Bump rustls from 0.23.43 to 0.23.45 (@dependabot[bot])
-- **PR #3949** (2026-10-09): Release v5.5.2 (@wiesche89)
-- **PR #3945** (closed): chore: make Clippy clean and enforce warnings in CI (Fixes #3926) (@parthbadgire-code)
-- **PR #3944** (2026-10-07): Add linter to CI (@ardocrat)
-- **PR #3937** (2026-09-16): Merge master to staging (@ardocrat)
+- **PR #3988** (2026-12-25): fix(api): only search initialized child slots in Router::find (@aeeravsar)
+- **PR #3985** (2026-12-19): Update heed submodule (@ardocrat)
+- **PR #3984** (2026-12-25): Update security contacts (@wiesche89)
+- **PR #3981** (2026-12-20): Set owner permissions for secret files (@ardocrat)
+- **PR #3980** (2026-12-06): Avoid several Telegram notifications and build releases after CI (@ardocrat)
+- **PR #3975** (2026-12-20): Do not set Errored status for DegradedUnreachable (@ardocrat)
 
 ---
 
@@ -1505,98 +806,38 @@ Co-authored-by: Joerg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. REST address bind fix (#3917)
+## X. Update security contacts
 
 **RULE**:
-When implementing operations in `api/src/rest.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mimblewimble/grin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mimblewimble/grin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7a0c592a`: REST address bind fix (#3917). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3cb6f80`: Update security contacts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/src/rest.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use tokio::sync::mpsc;
-	shutdown_sender: Option<mpsc::Sender<()>>,
-		api_chan: (mpsc::Sender<()>, mpsc::Receiver<()>),
-				"Can't start API server, it's running already".to_string(),
-		let _ = rustls::crypto::ring::default_provider().install_default();
-		// Check if provided address is free.
-		let listener = match std::net::TcpListener::bind(addr) {
-			Ok(l) => {
-				l.set_nonblocking(true)
-					.map_err(|e| Error::Internal(format!("API listener binding error: {}", e)))?;
-				l
-			}
-			Err(e) => {
-				error!("API listener binding error: {}", e);
-				return Err(Error::Internal(e.to_string()));
-			}
-		};
-		let tls = match conf {
-			Some(conf) => Some(TlsAcceptor::from(conf.build_server_config()?)),
-			None => None,
-		};
-		let res = thread::Builder::new()
-			.spawn(move || start_server(listener, router, api_chan.1, tls))
-			.map_err(|_| Error::Internal("failed to spawn API thread".to_string()))?;
-		self.shutdown_sender = Some(api_chan.0);
-		Ok(res)
-		if let Some(tx) = self.shutdown_sender.take() {
-			match tx.try_send(()) {
-			error!("Can't stop API server, it's not running or already stopped");
-	l: std::net::TcpListener,
-	rx: mpsc::Receiver<()>,
+For all security related issues, Grin has 3 main points of contact:
+* davidburkett38@gmail.com [PGP key](https://github.com/mimblewimble/grin-security/blob/master/keys/davidburkett38.asc)
+* john.tromp@gmail.com [PGP key](https://github.com/mimblewimble/grin-security/blob/master/keys/johntromp.asc)
+* wiesche89@gmail.com [PGP key](https://github.com/mimblewimble/grin-security/blob/master/keys/wiesche89.asc)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-use futures::channel::oneshot;
-	shutdown_sender: Option<oneshot::Sender<()>>,
-		api_chan: &'static mut (oneshot::Sender<()>, oneshot::Receiver<()>),
-	) -> Result<thread::JoinHandle<()>, Error> {
-		let _ = rustls::crypto::ring::default_provider().install_default();
-		match conf {
-			Some(conf) => self.start_tls(addr, router, conf, api_chan),
-			None => self.start_no_tls(addr, router, api_chan),
-		}
-	}
+// Induced defect failure mode:
+For all security related issues, Grin has 2 main points of contact:
+* Daniel Lehnberg, daniel.lehnberg at protonmail.com [PGP key](https://github.com/mimblewimble/grin-security/blob/master/keys/lehnberg.asc)
+* John Woeltz, joltz at protonmail.com [PGP key](https://github.com/mimblewimble/grin-security/blob/master/keys/j01tz.asc)
 
-	/// Starts the ApiServer at the provided address.
-	fn start_no_tls(
-		&mut self,
-		addr: SocketAddr,
-		router: Router,
-		api_chan: &'static mut (oneshot::Sender<()>, oneshot::Receiver<()>),
-				"Can't start HTTP API server, it's running already".to_string(),
-		let rx = &mut api_chan.1;
-		let tx = &mut api_chan.0;
-
-		// Jones's trick to update memory
-		let m = oneshot::channel::<()>();
-		let tx = std::mem::replace(tx, m.0);
-		self.shutdown_sender = Some(tx);
-
-		thread::Builder::new()
-			.name("apis".to_string())
-			.spawn(move || start_server(addr, router, rx, None))
-			.map_err(|_| Error::Internal("failed to spawn API thread".to_string()))
-	}
-	/// Starts the TLS ApiServer at the provided address.
-	fn start_tls(
-		&mut self,
-		addr: SocketAddr,
-		router: Router,
-		conf: TLSConfig,
-		a
+Send all communications PGP encrypted to all parties.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7a0c592a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3cb6f80` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -21874,3 +21874,5 @@
 | `CYCLE-20261225-074P` | `2026-12-25T20:00:11.545Z` | `touchlab/xcode-kotlin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15955` | Yes (`0b464dde...`) |
 | `CYCLE-20261225-0E8L` | `2026-12-25T20:00:20.757Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15956` | Yes (`36487af6...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T20:00:51.730Z` | `cachix-devenv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-27D8CCA3` [Domain K] | Yes (`983da3eb...`) |
+| `CYCLE-20261225-MX9Y` | `2026-12-25T20:17:51.863Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15957` | Yes (`969eb278...`) |
+| `CYCLE-20261225-N56Z` | `2026-12-25T20:18:02.123Z` | `mimblewimble/grin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15958` | Yes (`300d05e1...`) |

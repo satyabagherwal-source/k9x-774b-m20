@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T20:00:20.767Z",
-  "total_cycles_completed": 20523,
-  "total_learnings_persisted": 20523,
-  "total_rules_promoted": 17258,
+  "last_updated": "2026-12-25T20:18:02.136Z",
+  "total_cycles_completed": 20525,
+  "total_learnings_persisted": 20525,
+  "total_rules_promoted": 17260,
   "history": [
-    {
-      "timestamp": "2026-12-24T20:13:39.717Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T20:25:00.596Z",
-      "repository": "jialinyyzz/humanizer",
-      "learningId": "learn-huggingface-jialinyyzz-humanizer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T20:25:11.432Z",
       "repository": "k3s-io/k3s",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T20:00:20.767Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T20:17:51.877Z",
+      "repository": "watchexec/watchexec",
+      "learningId": "learn-github-watchexec-watchexec",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T20:18:02.136Z",
+      "repository": "mimblewimble/grin",
+      "learningId": "learn-github-mimblewimble-grin",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

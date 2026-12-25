@@ -21907,3 +21907,5 @@ Every entry in this ledger must capture:
 | `learn-github-touchlab-xcode-kotlin` | `https://github.com/touchlab/xcode-kotlin` | `0a30967a` | Multi-dimensional audit evidence | 2026-12-25T20:00:11.550Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `46752a2a` | Multi-dimensional audit evidence | 2026-12-25T20:00:20.761Z |
 | `learn-dom-k-27d8cca3` | `project://cachix-devenv` | `2653c61e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md` | 2026-12-25T20:00:51.730Z |
+| `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `cb832a5b` | Multi-dimensional audit evidence | 2026-12-25T20:17:51.869Z |
+| `learn-github-mimblewimble-grin` | `https://github.com/mimblewimble/grin` | `f3cb6f80` | Multi-dimensional audit evidence | 2026-12-25T20:18:02.129Z |

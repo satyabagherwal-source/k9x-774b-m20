@@ -2753,10 +2753,10 @@
     "repository": "mimblewimble/grin",
     "platform": "github",
     "sourceUrl": "https://github.com/mimblewimble/grin",
-    "sourceVersion": "dbaff34f",
+    "sourceVersion": "f3cb6f80",
     "license": "Apache-2.0",
-    "contentHash": "45bb49d0d206e492e17dbda2be718de17d85d03b513ff76c34e665d9e66a2db5",
-    "lastHarvestedAt": "2026-10-18T22:04:23.340Z",
+    "contentHash": "300d05e1a6688b9a74cb5e4a43d45bb9c4ab351834871fff3c1e273e30958a37",
+    "lastHarvestedAt": "2026-12-25T20:18:02.129Z",
     "learningId": "learn-github-mimblewimble-grin"
   },
   "xerj-org-xerj": {
@@ -2823,10 +2823,10 @@
     "repository": "watchexec/watchexec",
     "platform": "github",
     "sourceUrl": "https://github.com/watchexec/watchexec",
-    "sourceVersion": "779c9f69",
+    "sourceVersion": "cb832a5b",
     "license": "Apache-2.0",
-    "contentHash": "e33883f7d1b2b08312a15d6ce95732d81c192aa1acc002ad91e7ba4b27ba59d9",
-    "lastHarvestedAt": "2026-12-16T10:43:17.902Z",
+    "contentHash": "969eb278be07a8c115731c5422956d73882b8a114e9014fd23114de9eb870915",
+    "lastHarvestedAt": "2026-12-25T20:17:51.869Z",
     "learningId": "learn-github-watchexec-watchexec"
   },
   "streetwriters-notesnook": {

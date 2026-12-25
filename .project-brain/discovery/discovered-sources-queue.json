@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T20:01:00.501Z",
+  "updated_at": "2026-12-25T20:18:10.174Z",
   "stats": {
-    "total_discovered": 22804,
-    "approved_pending_harvest": 21688,
+    "total_discovered": 22814,
+    "approved_pending_harvest": 21698,
     "harvested_count": 0,
     "rejected_count": 1116,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21631,
+      "COMMUNITY_AND_EXPERT": 21641,
       "OFFICIAL_DOCUMENTATION": 690,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -493908,6 +493908,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
         "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-07EA7EE2DA84": {
+      "id": "SRC-07EA7EE2DA84",
+      "url": "https://github.com/watchexec/watchexec/releases/latest",
+      "title": "https://github.com/watchexec/watchexec/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:18:06.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
+        "fileName": "watchexec-watchexec-learnings.md"
+      }
+    },
+    "SRC-188308BBF52E": {
+      "id": "SRC-188308BBF52E",
+      "url": "https://github.com/mimblewimble/grin",
+      "title": "https://github.com/mimblewimble/grin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:18:08.501Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+        "fileName": "mimblewimble-grin-learnings.md"
+      }
+    },
+    "SRC-141C7876382A": {
+      "id": "SRC-141C7876382A",
+      "url": "https://github.com/mimblewimble/grin/issues/3516",
+      "title": "https://github.com/mimblewimble/grin/issues/3516",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:18:08.819Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+        "fileName": "mimblewimble-grin-learnings.md"
+      }
+    },
+    "SRC-4382492700A0": {
+      "id": "SRC-4382492700A0",
+      "url": "https://github.com/RD-Crypto-Spec/Responsible-Disclosure/tree/82e0",
+      "title": "https://github.com/RD-Crypto-Spec/Responsible-Disclosure/tree/82e0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:18:09.003Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+        "fileName": "mimblewimble-grin-learnings.md"
+      }
+    },
+    "SRC-11FE8A95F914": {
+      "id": "SRC-11FE8A95F914",
+      "url": "https://github.com/RD-Crypto-Spec/Responsible-Disclosure/tree/82e08d2736ea9dbe43484a3317e4bce214163bd0",
+      "title": "https://github.com/RD-Crypto-Spec/Responsible-Disclosure/tree/82e08d2736ea9dbe43484a3317e4bce214163bd0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:18:09.184Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+        "fileName": "mimblewimble-grin-learnings.md"
+      }
+    },
+    "SRC-E7EE09E310AC": {
+      "id": "SRC-E7EE09E310AC",
+      "url": "https://github.com/mimblewimble/grin-security/blob/master/keys/lehnberg.asc",
+      "title": "https://github.com/mimblewimble/grin-security/blob/master/keys/lehnberg.asc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:18:09.393Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+        "fileName": "mimblewimble-grin-learnings.md"
+      }
+    },
+    "SRC-2FC251E3DC7E": {
+      "id": "SRC-2FC251E3DC7E",
+      "url": "https://github.com/mimblewimble/grin-security/blob/master/keys/j01tz.asc",
+      "title": "https://github.com/mimblewimble/grin-security/blob/master/keys/j01tz.asc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:18:09.591Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+        "fileName": "mimblewimble-grin-learnings.md"
+      }
+    },
+    "SRC-BE7A4E4F6909": {
+      "id": "SRC-BE7A4E4F6909",
+      "url": "https://github.com/mimblewimble/grin-security/blob/master/keys/davidburkett38.asc",
+      "title": "https://github.com/mimblewimble/grin-security/blob/master/keys/davidburkett38.asc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:18:09.774Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+        "fileName": "mimblewimble-grin-learnings.md"
+      }
+    },
+    "SRC-F45970026965": {
+      "id": "SRC-F45970026965",
+      "url": "https://github.com/mimblewimble/grin-security/blob/master/keys/johntromp.asc",
+      "title": "https://github.com/mimblewimble/grin-security/blob/master/keys/johntromp.asc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:18:09.983Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+        "fileName": "mimblewimble-grin-learnings.md"
+      }
+    },
+    "SRC-3D71E186E600": {
+      "id": "SRC-3D71E186E600",
+      "url": "https://github.com/mimblewimble/grin-security/blob/master/keys/wiesche89.asc",
+      "title": "https://github.com/mimblewimble/grin-security/blob/master/keys/wiesche89.asc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T20:18:10.174Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mimblewimble-grin-learnings.md",
+        "fileName": "mimblewimble-grin-learnings.md"
       }
     }
   }

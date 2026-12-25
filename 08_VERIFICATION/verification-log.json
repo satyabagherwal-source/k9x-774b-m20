@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-C8RH",
-    "timestamp": "2026-12-23T14:58:17.309Z",
-    "repository": "alibaba/zvec",
-    "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "451fe0522f4b6231db9fadcfb5640bd751cc93c28ea291f1719f4a51f282595a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-CB31",
-    "timestamp": "2026-12-23T14:58:20.317Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "87fd76425a30972cddc5a537a39af56d687f7ad6ffdfeed24789fad2d3a2eda6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-RBA5",
     "timestamp": "2026-12-23T15:10:00.413Z",
     "repository": "Reson8/Rumble-2-Flash",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "36487af6452cb894d655f0ff7a9a4f8a9bb024c7e2bac84af2af6171890ba5c9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-MX9Y",
+    "timestamp": "2026-12-25T20:17:51.863Z",
+    "repository": "watchexec/watchexec",
+    "learningId": "learn-github-watchexec-watchexec",
+    "contentHash": "969eb278be07a8c115731c5422956d73882b8a114e9014fd23114de9eb870915",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-N56Z",
+    "timestamp": "2026-12-25T20:18:02.123Z",
+    "repository": "mimblewimble/grin",
+    "learningId": "learn-github-mimblewimble-grin",
+    "contentHash": "300d05e1a6688b9a74cb5e4a43d45bb9c4ab351834871fff3c1e273e30958a37",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

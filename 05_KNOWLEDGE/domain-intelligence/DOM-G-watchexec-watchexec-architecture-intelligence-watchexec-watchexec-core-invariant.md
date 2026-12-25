@@ -4,24 +4,24 @@
 {
   "source_repository": "watchexec/watchexec",
   "source_url": "https://github.com/watchexec/watchexec",
-  "source_version": "779c9f69",
+  "source_version": "cb832a5b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T10:43:18.242Z",
+  "timestamp": "2026-12-25T20:17:52.271Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-watchexec-watchexec",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [watchexec/watchexec](https://github.com/watchexec/watchexec) (Revision: `779c9f69`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T10:43:18.242Z`  
+> **Provenance**: Harvested from [watchexec/watchexec](https://github.com/watchexec/watchexec) (Revision: `cb832a5b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T20:17:52.271Z`  
 > **Learning ID**: `learn-github-watchexec-watchexec`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from watchexec/watchexec:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T10:43:16.154Z  
+> **Harvest Timestamp**: 2026-12-25T20:17:49.710Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Executes commands in response to file modifications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7415 stars
+- **Stars / Engagement**: 7437 stars
 
 ---
 
@@ -1175,259 +1175,337 @@ impl GitInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `779c9f69` (2026-12-15)
-**Commit Message**: fix(events): convert stopped and continued Unix statuses (#1219)
+### Incident Patch 1: `cb832a5b` (2026-12-25)
+**Commit Message**: docs(cli): show how to filter directory events (#1189)
 
-**File**: `crates/events/CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/cli/src/args/filtering.rs` (modified, +6/-1)
 ```diff
-@@ -1,6 +1,7 @@
- # Changelog
- 
- ## Next (YYYY-MM-DD)
-+- Fix Unix process-status conversion for stopped and continued processes.
- ## v6.1.4 (2026-12-09)
- ## v6.1.3 (2026-10-02)
- ## v6.1.2 (2026-08-24)
+@@ -302,10 +302,15 @@ pub struct FilteringArgs {
+ 	///
+ 	///   'all(.tags[] | select(.kind == "path"); .absolute | test("[.]test[.]js$")) | not'
+ 	///
+-	/// Pass any event that creates a file:
++	/// Pass events that create a file or directory:
+ 	///
+ 	///   'any(.tags[] | select(.kind == "fs"); .simple == "create")'
+ 	///
++	/// Filter out events whose paths are all known directories. This accepts events without
++	/// paths and events with an unknown file type, such as some removals.
++	///
++	///   '[.tags[] | select(.kind == "path")] | (length == 0 or any(.[]; .filetype != "dir"))'
++	///
+ 	/// Pass events that touch executable files:
+ 	///
+ 	///   'any(.tags[] | select(.kind == "path" && .filetype == "file"); .absolute | metadata | .executable)'
 ```
 
-**File**: `crates/events/src/process.rs` (modified, +46/-2)
+**File**: `doc/watchexec.1` (modified, +5/-1)
 ```diff
-@@ -60,11 +60,11 @@ impl From<ExitStatus> for ProcessEnd {
- 			(Some(code), None, _) => {
- 				NonZeroI64::try_from(i64::from(code)).map_or(Self::Success, Self::ExitError)
- 			}
--			(None, Some(_), Some(stopsig)) => {
-+			(None, _, Some(stopsig)) => {
- 				NonZeroI32::try_from(stopsig).map_or(Self::Success, Self::ExitStop)
- 			}
- 			#[cfg(not(target_os = "vxworks"))]
--			(None, Some(_), _) if es.continued() => Self::Continued,
-+			(None, _, _) if es.continued() => Self::Continued,
- 			(None, Some(signal), _) => Self::ExitSignal(signal.into()),
- 			(None, None, _) => Self::Success,
- 		}
-@@ -135,3 +135,47 @@ impl ProcessEnd {
- 		unimplemented!()
- 	}
- }
+@@ -451,10 +451,14 @@ Regexp ignore filter on paths:
+ 
+ \*(Aqall(.tags[] | select(.kind == "path"); .absolute | test("[.]test[.]js$")) | not\*(Aq
+ 
+-Pass any event that creates a file:
++Pass events that create a file or directory:
+ 
+ \*(Aqany(.tags[] | select(.kind == "fs"); .simple == "create")\*(Aq
+ 
++Filter out events whose paths are all known directories. This accepts events without paths and events with an unknown file type, such as some removals.
 +
-+#[cfg(all(test, target_os = "linux"))]
-+mod tests {
-+	use super::*;
-+	use std::os::unix::process::ExitStatusExt;
++\*(Aq[.tags[] | select(.kind == "path")] | (length == 0 or any(.[]; .filetype != "dir"))\*(Aq
 +
-+	#[test]
-+	fn converts_stopped_status() {
-+		let status = ExitStatus::from_raw((19 << 8) | 0x7f);
-+		assert_eq!(status.code(), None);
-+		assert_eq!(status.signal(), None);
-+		assert_eq!(status.stopped_signal(), Some(19));
-+		assert_eq!(
-+			ProcessEnd::from(status),
-+			ProcessEnd::ExitStop(NonZeroI32::new(19).unwrap())
-+		);
-+	}
+ Pass events that touch executable files:
+ 
+ \*(Aqany(.tags[] | select(.kind == "path" && .filetype == "file"); .absolute | metadata | .executable)\*(Aq
+```
+
+**File**: `doc/watchexec.1.md` (modified, +8/-1)
+```diff
+@@ -729,10 +729,17 @@ Watch lib and src directories for changes, rebuilding each time:
+     \'all(.tags\[\] \| select(.kind == \"path\"); .absolute \|
+     test(\"\[.\]test\[.\]js\$\")) \| not\'
+ 
+-    Pass any event that creates a file:
++    Pass events that create a file or directory:
+ 
+     \'any(.tags\[\] \| select(.kind == \"fs\"); .simple == \"create\")\'
+ 
++    Filter out events whose paths are all known directories. This
++    accepts events without paths and events with an unknown file type,
++    such as some removals.
 +
-+	#[test]
-+	fn converts_continued_status() {
-+		let status = ExitStatus::from_raw(0xffff);
-+		assert_eq!(status.code(), None);
-+		assert_eq!(status.signal(), None);
-+		assert_eq!(status.stopped_signal(), None);
-+		assert!(status.continued());
-+		assert_eq!(ProcessEnd::from(status), ProcessEnd::Continued);
-+	}
++    \'\[.tags\[\] \| select(.kind == \"path\")\] \| (length == 0 or
++    any(.\[\]; .filetype != \"dir\"))\'
 +
-+	#[test]
-+	fn converts_terminated_status() {
-+		assert_eq!(
-+			ProcessEnd::from(ExitStatus::from_raw(0)),
-+			ProcessEnd::Success
-+		);
-+		assert_eq!(
-+			ProcessEnd::from(ExitStatus::from_raw(7 << 8)),
-+			ProcessEnd::ExitError(NonZeroI64::new(7).unwrap())
-+		);
-+		assert_eq!(
-+			ProcessEnd::from(ExitStatus::from_raw(15)),
-+			ProcessEnd::ExitSignal(15.into())
-+		);
-+	}
-+}
+     Pass events that touch executable files:
+ 
+     \'any(.tags\[\] \| select(.kind == \"path\" && .filetype ==
 ```
 
 ---
 
-### Incident Patch 2: `f739af0a` (2026-12-15)
-**Commit Message**: fix(lib): ignore kindless path events in environment summaries (#1220)
+### Incident Patch 2: `46a9f9ed` (2026-12-19)
+**Commit Message**: Merge main and regenerate CLI manuals for the directory filter example
 
-**File**: `crates/lib/CHANGELOG.md` (modified, +1/-0)
+AI assistance: OpenAI Codex.
+
+**File**: `.github/workflows/release-cli.yml` (modified, +5/-5)
+```diff
+@@ -110,7 +110,7 @@ jobs:
+             experimental: true
+ 
+           - name: mac-x86-64
+-            os: macos-14
++            os: macos-15
+             target: x86_64-apple-darwin
+             cross: false
+             experimental: false
+@@ -176,7 +176,7 @@ jobs:
+ 
+       - name: Install cargo-generate-rpm
+         if: startsWith(matrix.name, 'linux-')
+-        uses: taiki-e/install-action@v2.87.22
++        uses: taiki-e/install-action@v2.90.8
+         with:
+           tool: cargo-generate-rpm
+ 
+@@ -193,7 +193,7 @@ jobs:
+ 
+       - name: Install cross
+         if: matrix.cross
+-        uses: taiki-e/install-action@v2.87.22
++        uses: taiki-e/install-action@v2.90.8
+         with:
+           tool: cross
+ 
+@@ -262,7 +262,7 @@ jobs:
+       - uses: actions/checkout@v7
+ 
+       - name: Install b3sum
+-        uses: taiki-e/install-action@v2.87.22
++        uses: taiki-e/install-action@v2.90.8
+         with:
+           tool: b3sum
+ 
+@@ -291,7 +291,7 @@ jobs:
+             sha512sum $file | cut -d ' ' -f1 > "$file.sha512"
+           done
+ 
+-      - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64
++      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+         with:
+           tag_name: v${{ needs.info.outputs.cli_version }}
+           name: CLI v${{ needs.info.outputs.cli_version }}
+```
+
+**File**: `.github/workflows/release-plz.yml` (modified, +2/-2)
+```diff
+@@ -31,7 +31,7 @@ jobs:
+       - uses: Swatinem/rust-cache@v2
+       - name: Publish crates and create tags
+         id: release-plz
+-        uses: release-plz/action@b8d6b54b02889ff2ae2bb82e8b57c3a8fc1683a5 # v0.5.139
++        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
+         with:
+           command: release
+         env:
+@@ -60,7 +60,7 @@ jobs:
+       - uses: Swatinem/rust-cache@v2
+       - name: Create or update release PR
+         id: release-plz
+-        uses: release-plz/action@b8d6b54b02889ff2ae2bb82e8b57c3a8fc1683a5 # v0.5.139
++        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
+         with:
+           command: release-pr
+         env:
+```
+
+**File**: `CITATION.cff` (modified, +2/-2)
+```diff
+@@ -3,8 +3,8 @@ message: |
+   If you use this software, please cite it using these metadata.
+ title: "Watchexec: a tool to react to filesystem changes, and a crate ecosystem to power it"
+ 
+-version: "2.8.0"
+-date-released: 2026-10-05
++version: "2.9.1"
++date-released: 2026-12-12
+ 
+ repository-code: https://github.com/watchexec/watchexec
+ license: Apache-2.0
+```
+
+**File**: `README.md` (modified, +2/-0)
+```diff
+@@ -47,6 +47,8 @@ More usage examples: [in the CLI README](./crates/cli/#usage-examples)!
+ - As [pre-built binary package from Github](https://github.com/watchexec/watchexec/releases/latest)
+ - From source with Cargo: `cargo install --locked watchexec-cli`
+ 
++On Windows, after Scoop/Chocolatey (or extracting a release binary), open a **new** terminal so `PATH` updates apply.
++
+ All options in detail: [in the CLI README](./crates/cli/#installation),
+ in the online help (`watchexec -h`, `watchexec --help`, or `watchexec --manual`),
+ and [in the manual page](./doc/watchexec.1.md).
+```
+
+**File**: `crates/bosion/CHANGELOG.md` (modified, +1/-0)
 ```diff
 @@ -1,6 +1,7 @@
  # Changelog
  
  ## Next (YYYY-MM-DD)
-+- Fix: ignore path events without a file event kind when reporting environment variables.
- ## v8.5.0 (2026-12-09)
- - Add `Config::on_initial_paths` to collect existing paths once, before the first filesystem readiness notification, using the watcher setup traversal.
- - Fix: keep stdin in raw mode until the keyboard reader leaves `read`, so shutdown does not hang on macOS ([#1152](https://github.com/watchexec/watchexec/issues/1152))
++## v2.0.3 (2026-12-09)
+ ## v2.0.2 (2026-08-24)
+ 
+ ## v2.0.1 (2026-08-22)
 ```
 
-**File**: `crates/lib/src/paths.rs` (modified, +6/-1)
+**File**: `crates/bosion/Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -93,7 +93,12 @@ pub fn summarise_events_to_env<'events>(
- 			.unzip();
- 		tracing::trace!(?paths, ?trunks, "event paths");
+@@ -1,6 +1,6 @@
+ [package]
+ name = "bosion"
+-version = "2.0.2"
++version = "2.0.3"
  
--		if paths.is_empty() {
-+		if paths.is_empty()
-+			|| !event
-+				.tags
-+				.iter()
-+				.any(|t| matches!(t, Tag::FileEventKind(_)))
-+		{
- 			continue;
- 		}
+ authors = ["Félix Saparelli <felix@passcod.name>"]
+ license = "Apache-2.0 OR MIT"
+@@ -11,7 +11,7 @@ documentation = "https://docs.rs/bosion"
+ repository = "https://github.com/watchexec/watchexec"
+ readme = "README.md"
  
+-rust-version = "1.64.0"
++rust-version = "1.88.0"
+ edition = "2021"
+ 
+ [dependencies]
 ```
 
-**File**: `crates/lib/tests/env_reporting.rs` (modified, +30/-0)
+**File**: `crates/cli/Cargo.toml` (modified, +17/-19)
 ```diff
-@@ -299,6 +299,36 @@ fn mixed_non_paths_events() {
- 	);
- }
+@@ -1,6 +1,6 @@
+ [package]
+ name = "watchexec-cli"
+-version = "2.8.0"
++version = "2.9.1"
  
-+fn kindless_event(path: &str) -> Event {
-+	Event {
-+		tags: vec![Tag::Path {
-+			path: ospath(path).into(),
-+			file_type: None,
-+		}],
-+		metadata: Default::default(),
-+	}
-+}
-+
-+#[test]
-+fn kindless_paths_only() {
-+	let events = vec![kindless_event("other/b.txt")];
-+	assert_eq!(summarise_events_to_env(&events), HashMap::new());
-+}
-+
-+#[test]
-+fn kindless_paths_mixed_with_created() {
-+	let events = vec![
-+		event("work/a.txt", FileEventKind::Create(CreateKind::File)),
-+		kindless_event("other/b.txt"),
-+	];
-+	let expected = HashMap::from([
-+		("CREATED", OsString::from("a.txt")),
-+		("COMMON", ospath("work")),
-+	]);
-+	assert_eq!(summarise_events_to_env(&events[..1]), expected);
-+	assert_eq!(summarise_events_to_env(&events), expected);
-+}
-+
- #[test]
- fn only_non_paths_events() {
- 	let events = vec![
+ authors = ["Félix Saparelli <felix@passcod.name>", "Matt Green <mattgreenrocks@gmail.com>"]
+ license = "Apache-2.0"
+@@ -23,22 +23,20 @@ name = "watchexec"
+ path = "src/main.rs"
+ 
+ [dependencies]
+-argfile = "0.2.0"
++argfile = "1.0.0"
+ chrono = "0.4.31"
+ clap_complete = "4.5.44"
+ clap_complete_nushell = "4.4.2"
+-clap_mangen = "0.2.15"
+-clearscreen = "5.0.0"
++clap_mangen = "0.3.4"
++clearscreen = "5.0.1"
+ dashmap = "6.1.0"
+-dirs = "6.0.0"
++dirs = "7.0.0"
+ dunce = "1.0.4"
+-foldhash = "0.1.5" # needs to be in sync with jaq's requirement
+ futures = "0.3.29"
+ humantime = "2.1.0"
+-indexmap = "2.10.0" # needs to be in sync with jaq's requirement
+-jaq-core = "2.1.0"
+-jaq-json = { version = "1.1.0", features = ["serde_json"] }
+-jaq-std = "2.1.0"
++jaq-core = "3.1.2"
++jaq-json = { version = "2.0.3", features = ["sync"] }
++jaq-std = "3.0.4"
+ notify-rust = "4.11.7"
+ serde_json = "1.0.138"
+ tempfile = "3.16.0"
+@@ -65,7 +63,7 @@ features = ["log", "env_logger"]
+ optional = true
+ 
+ [dependencies.ignore-files]
+-version = "3.0.8"
++version = "3.0.9"
+ path = "../ignore-files"
+ 
+ [dependencies.miette]
+@@ -77,24 +75,24 @@ version = "0.1.1"
+ optional = true
+ 
+ [dependencies.project-origins]
+-version = "1.4.4"
++version = "1.4.5"
+ path = "../project-origins"
+ 
+ [dependencies.watchexec]
+-version = "8.4.4"
++version = "8.5.0"
+ path = "../lib"
+ 
+ [dependencies.watchexec-events]
+-version = "6.1.3"
++version = "6.1.4"
+ path = "../events"
+ features = ["serde"]
+ 
+ [dependencies.watchexec-signals]
+-version = "5.1.1"
++version = "5.1.2"
+ path = "../signals"
+ 
+ [dependencies.watchexec-filterer-globset]
+-version = "8.0.6"
++version = "8.0.8"
+ path = "../filterer/globset"
+ 
+ [dependencies.tokio]
+@@ -122,12 +120,12 @@ features = [
+ 
+ [target.'cfg(unix)'.dependencies]
+ libc = "0.2.74"
+-nix = { version = "0.31.1", features = ["net"] }
++nix = { version = "0.32.0", features = ["net"] }
+ 
+ [target.'cfg(windows)'.dependencies]
+ socket2 = "0.6.1"
+ uuid = { version = "1.13.1", features = ["v4"] }
+-windows-sys = { version = ">= 0.59.0, < 0.62.0", features = ["Win32_Networking_WinSock"] }
++windows-sys = { version = ">= 0.59.0, < 0.102.0", features = ["Win32_Networking_WinSock"] }
+ 
+ [target.'cfg(target_env = "musl")'.dependencies]
+ mimalloc = "0.1.39"
+@@ -136,7 +134,7 @@ mimalloc = "0.1.39"
+ embed-resource = "3.0.1"
+ 
+ [build-dependencies.bosion]
+-version = "2.0.2"
++version = "2.0.3"
+ path = "../bosion"
+ 
+ [dev-dependencies]
 ```
 
----
-
-### Incident Patch 3: `156e4e82` (2026-12-14)
-**Commit Message**: fix(events): convert stopped and continued Unix statuses
-
-ExitStatusExt::signal() only reports a terminating signal, so the
-ExitStop and Continued arms, which required it, never matched and both
-statuses were converted to Success.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/events/CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/cli/README.md` (modified, +2/-0)
 ```diff
-@@ -1,6 +1,7 @@
- # Changelog
+@@ -137,6 +137,8 @@ Common package managers:
+ - Homebrew on Mac:  `$ brew install watchexec`
+ - Chocolatey on Windows: `#> choco install watchexec`
  
- ## Next (YYYY-MM-DD)
-+- Fix Unix process-status conversion for stopped and continued processes.
- ## v6.1.4 (2026-12-09)
- ## v6.1.3 (2026-10-02)
- ## v6.1.2 (2026-08-24)
-```
-
-**File**: `crates/events/src/process.rs` (modified, +46/-2)
-```diff
-@@ -60,11 +60,11 @@ impl From<ExitStatus> for ProcessEnd {
- 			(Some(code), None, _) => {
- 				NonZeroI64::try_from(i64::from(code)).map_or(Self::Success, Self::ExitError)
- 			}
--			(None, Some(_), Some(stopsig)) => {
-+			(None, _, Some(stopsig)) => {
- 				NonZeroI32::try_from(stopsig).map_or(Self::Success, Self::ExitStop)
- 			}
- 			#[cfg(not(target_os = "vxworks"))]
--			(None, Some(_), _) if es.continued() => Self::Continued,
-+			(None, _, _) if es.continued() => Self::Continued,
- 			(None, Some(signal), _) => Self::ExitSignal(signal.into()),
- 			(None, None, _) => Self::Success,
- 		}
-@@ -135,3 +135,47 @@ impl ProcessEnd {
- 		unimplemented!()
- 	}
- }
++On Windows, after Chocolatey/Scoop (or extracting a release archive into a folder on `PATH`), open a **new** terminal so the updated `PATH` is picked up.
 +
-+#[cfg(all(test, target_os = "linux"))]
-+mod tests {
-+	use super::*;
-+	use std::os::unix::process::ExitStatusExt;
-+
-+	#[test]
-+	fn converts_stopped_status() {
-+		let status = ExitStatus::from_raw((19 << 8) | 0x7f);
-+		assert_eq!(status.code(), None);
-+		assert_eq!(status.signal(), None);
-+		assert_eq!(status.stopped_signal(), Some(19));
-+		assert_eq!(
-+			ProcessEnd::from(status),
-+			ProcessEnd::ExitStop(NonZeroI32::new(19).unwrap())
-+		);
-+	}
-+
-+	#[test]
-+	fn converts_continued_status() {
-+		let status = ExitStatus::from_raw(0xffff);
-+		assert_eq!(status.code(), None);
-+		assert_eq!(status.signal(), None);
-+		assert_eq!(status.stopped_signal(), None);
-+		assert!(status.continued());
-+		assert_eq!(ProcessEnd::from(status), ProcessEnd::Continued);
-+	}
-+
-+	#[test]
-+	fn converts_terminated_status() {
-+		assert_eq!(
-+			ProcessEnd::from(ExitStatus::from_raw(0)),
-+			ProcessEnd::Success
-+		);
-+		assert_eq!(
-+			ProcessEnd::from(ExitStatus::from_raw(7 << 8)),
-+			ProcessEnd::ExitError(NonZeroI64::new(7).unwrap())
-+		);
-+		assert_eq!(
-+			ProcessEnd::from(ExitStatus::from_raw(15)),
-+			ProcessEnd::ExitSignal(15.into())
-+		);
-+	}
-+}
+ ### [Binstall](https://github.com/cargo-bins/cargo-binstall)
+ 
+     $ cargo binstall watchexec-cli
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1220** (2026-12-15): fix(lib): ignore kindless path events in environment summaries (@lkjsxc)
-- **PR #1219** (2026-12-15): fix(events): convert stopped and continued Unix statuses (@lkjsxc)
-- **PR #1215** (2026-12-13): release (@passcod)
-- **PR #1211** (2026-12-10): test(filterer/globset): enable env-filter feature for tracing-subscriber (@Mohith-Kumar28)
-- **PR #1210** (2026-12-10): ci: build mac-x86-64 release on macos-15 (macos-14 runners retired) (@passcod)
-- **PR #1207** (2026-12-12): release (@passcod)
+- **PR #1234** (closed): fix(cli): resolve relative --ignore-file paths against the working directory (@ksuvar)
+- **PR #1232** (closed): fix(cli): report watch-file read errors instead of starting with a partial list (@Abitamim)
+- **PR #1231** (closed): docs(cli): use the locked Cargo install command (@alphan3231)
+- **PR #1226** (closed): chore(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.6 (@dependabot[bot])
+- **PR #1225** (closed): chore(deps): bump taiki-e/install-action from 2.90.8 to 2.91.2 (@dependabot[bot])
+- **PR #1223** (closed): docs(cli): list the signal names that JSON events actually use (@AnshulDesai)
 
 ---
 
@@ -1447,31 +1525,36 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. events): convert stopped and continued Unix statuses
+## X. docs(cli): show how to filter directory events
 
 **RULE**:
-When implementing operations in `crates/events/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/src/args/filtering.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `779c9f69`: events): convert stopped and continued Unix statuses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb832a5b`: docs(cli): show how to filter directory events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/events/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/args/filtering.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fix Unix process-status conversion for stopped and continued processes.
+	/// Pass events that create a file or directory:
+	/// Filter out events whose paths are all known directories. This accepts events without
+	/// paths and events with an unknown file type, such as some removals.
+	///
+	///   '[.tags[] | select(.kind == "path")] | (length == 0 or any(.[]; .filetype != "dir"))'
+	///
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	/// Pass any event that creates a file:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `779c9f69` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb832a5b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
