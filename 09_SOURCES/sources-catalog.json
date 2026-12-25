@@ -1715,8 +1715,8 @@
     "sourceUrl": "https://huggingface.co/datalab-to/indra-ocr",
     "sourceVersion": "hf-datalab-to-indra-ocr",
     "license": "Open-Source",
-    "contentHash": "23221f2bba1c62fdb8637f14ea337ac4caf30ccccb6d87ea1b012146b3915d59",
-    "lastHarvestedAt": "2026-12-20T07:47:56.548Z",
+    "contentHash": "b42e29b7861561d6cc64799c44cdfd9eefae4dcdce45c4b2c0c0bf5d672b3738",
+    "lastHarvestedAt": "2026-12-25T06:37:34.172Z",
     "learningId": "learn-huggingface-datalab-to-indra-ocr"
   },
   "chrisryugj-kordoc": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "9f04e22e",
+    "sourceVersion": "7762fae0",
     "license": "AGPL-3.0",
-    "contentHash": "3d2a08055476de7a9fc08609cf02b7134d7bd69b15cb41288d9a702ba70f95d6",
-    "lastHarvestedAt": "2026-12-24T01:24:38.806Z",
+    "contentHash": "092bc9066020adbe7aad1bbb6f6d9bd4a9d21cdd9e8c792258f65fb734764b7b",
+    "lastHarvestedAt": "2026-12-25T06:37:45.137Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "619a62fd",
+    "sourceVersion": "9a7121aa",
     "license": "AGPL-3.0",
-    "contentHash": "e3c931e93c7f78667d773e754007bfdfbfbb8ac1bee502f86adcd861756a2354",
-    "lastHarvestedAt": "2026-12-23T22:38:01.712Z",
+    "contentHash": "a512f81104f2ccb4fd9dc460641761aa060ebe57f078d96d1c0bfc28b9d80ce0",
+    "lastHarvestedAt": "2026-12-25T06:37:49.522Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -8003,10 +8003,10 @@
     "repository": "momenbasel/PureMac",
     "platform": "github",
     "sourceUrl": "https://github.com/momenbasel/PureMac",
-    "sourceVersion": "631569bf",
+    "sourceVersion": "c3e38eb6",
     "license": "MIT",
-    "contentHash": "171b9946c20d16c8c7c66696bc8d09bfce54ecea6a45e54b49e9ace0147fdc52",
-    "lastHarvestedAt": "2026-12-21T11:36:54.639Z",
+    "contentHash": "41b036420725dff268de89ee851d9d8719f51f565eed7f3ab16edb09d742dae5",
+    "lastHarvestedAt": "2026-12-25T06:37:41.602Z",
     "learningId": "learn-github-momenbasel-puremac"
   },
   "nalexn-clean-architecture-swiftui": {

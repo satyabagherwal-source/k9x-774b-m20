@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T06:19:30.218Z",
+  "last_updated": "2026-12-25T06:37:56.898Z",
   "total_records": 4761,
   "domains": {
     "A": {
@@ -17145,8 +17145,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "08fcb651a256f045af5bfc801b0a2997b958072762a3d5ef3515ea32a693a08d",
-      "created_at": "2026-12-24T01:24:39.562Z"
+      "content_hash": "e6301feb1052be83641606b9d0c36c67435a1b879046d43ae80e80d3988f7712",
+      "created_at": "2026-12-25T06:37:45.872Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -17205,8 +17205,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "c70192ff53c8770d6c6275906b230da8d30b2a69c886280bd7e6d3fc309ecc29",
-      "created_at": "2026-12-24T01:24:46.893Z"
+      "content_hash": "feff698ddac3876c7fa784310c580c72f3dac398374735ec90735c5e1c24aefd",
+      "created_at": "2026-12-25T06:37:56.898Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -22788,8 +22788,8 @@
       "title": "Research & Knowledge Intelligence: datalab-to/indra-ocr Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-research-knowledge-intelligence-datalab-to-indra-ocr-cor.md",
       "repository": "datalab-to/indra-ocr",
-      "content_hash": "2030a487a71d91addf0f2a0296c3a32709e7d9ed535482bbc89769400e0929b0",
-      "created_at": "2026-12-20T07:47:57.100Z"
+      "content_hash": "dd41179ea23cc9734b88cc0131d523f90196de5a2d03921f8b385e6727f25d67",
+      "created_at": "2026-12-25T06:37:34.564Z"
     },
     "DOM-D-1138A8F2": {
       "record_id": "DOM-D-1138A8F2",
@@ -22839,8 +22839,8 @@
       "title": "Research & Knowledge Intelligence: hf-datalab-to-indra-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-learnings-research-knowledge-intelligence-hf-datalab-to-.md",
       "repository": "hf-datalab-to-indra-ocr-learnings",
-      "content_hash": "f99a14671e7c829838a31d6abb94864e813cb015dde56aa1c3080ae5d8a64e53",
-      "created_at": "2026-12-20T07:48:18.465Z"
+      "content_hash": "c0c3d359ad7200330103170ff753121ddf7a45b52bcb2dc19d4a9ba8a542a6cf",
+      "created_at": "2026-12-25T06:37:54.010Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants",
@@ -23577,8 +23577,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "bd0f2b541b48918292ef7beaee84145527f510c5aaf746aaceb6413e880f8768",
-      "created_at": "2026-12-23T22:38:02.475Z"
+      "content_hash": "73462457066265c469bf81764bbdaafb539fb461df64cb687c6ae0587a9b9295",
+      "created_at": "2026-12-25T06:37:50.238Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -53928,8 +53928,8 @@
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "repository": "momenbasel/PureMac",
-      "content_hash": "03506b6cb45ce7f76335b8f3f7d089fd221f52bd78714c65b6f07f79744673ed",
-      "created_at": "2026-12-21T11:36:55.664Z"
+      "content_hash": "950944f978793f3378a6688061bf478978daf0ebe4b7c3e2e301fa552c644afd",
+      "created_at": "2026-12-25T06:37:42.337Z"
     },
     "DOM-D-C3063963": {
       "record_id": "DOM-D-C3063963",
@@ -53979,8 +53979,8 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-learnings-technical-construction-intelligence-momenbasel-pure.md",
       "repository": "momenbasel-puremac-learnings",
-      "content_hash": "10bd50dcc981556adb67c5ce7139063b1edf1c3dadd7e41ea1342de164c74ddb",
-      "created_at": "2026-12-21T11:41:18.861Z"
+      "content_hash": "4429c1a981902ab8c51e41dcce812887db3c6a9c33258027fb7de345efe93066",
+      "created_at": "2026-12-25T06:37:55.280Z"
     },
     "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants",

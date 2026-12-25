@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-6E93",
-    "timestamp": "2026-12-23T06:57:51.015Z",
-    "repository": "adventists-ai/Sophon-Realtime-v1",
-    "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-    "contentHash": "3ed3c7a9a17ba44dd1c6c3f23da1a9ca5f93f490bfb211e7b738602f5c85c57b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-6FDT",
-    "timestamp": "2026-12-23T06:57:52.481Z",
-    "repository": "Kuddev/pebrel",
-    "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "8d68c90c56b53954a88a88cf7ebe3e6873d606ab89719d6687a55596e95b571e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-6KPC",
-    "timestamp": "2026-12-23T06:57:59.376Z",
-    "repository": "GeoPortApp/geoport-desktop",
-    "learningId": "learn-github-geoportapp-geoport-desktop",
-    "contentHash": "7bfc711fef2f88c08a8c8ebf5b60667aabdd5bfd5d54d5830c4bbdaaff7e5497",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-NE9D",
-    "timestamp": "2026-12-23T07:11:04.177Z",
-    "repository": "deepseek-ai/DeepSeek-V3.2",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
-    "contentHash": "e25fb56ebe136c6cf048d06e3d4fb75c63c5031ac705030072871ff8b0744a27",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-NFMH",
     "timestamp": "2026-12-23T07:11:05.945Z",
     "repository": "zeronsh/zeron",
@@ -7490,6 +7430,66 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "8d702b6115a502fb60c6b1a350d43a0ceb20377c963d0e0a97130779ef7402ac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-C0NQ",
+    "timestamp": "2026-12-25T06:37:34.166Z",
+    "repository": "datalab-to/indra-ocr",
+    "learningId": "learn-huggingface-datalab-to-indra-ocr",
+    "contentHash": "b42e29b7861561d6cc64799c44cdfd9eefae4dcdce45c4b2c0c0bf5d672b3738",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-C6E4",
+    "timestamp": "2026-12-25T06:37:41.596Z",
+    "repository": "momenbasel/PureMac",
+    "learningId": "learn-github-momenbasel-puremac",
+    "contentHash": "41b036420725dff268de89ee851d9d8719f51f565eed7f3ab16edb09d742dae5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-C94A",
+    "timestamp": "2026-12-25T06:37:45.130Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "092bc9066020adbe7aad1bbb6f6d9bd4a9d21cdd9e8c792258f65fb734764b7b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-CCI4",
+    "timestamp": "2026-12-25T06:37:49.516Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "a512f81104f2ccb4fd9dc460641761aa060ebe57f078d96d1c0bfc28b9d80ce0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

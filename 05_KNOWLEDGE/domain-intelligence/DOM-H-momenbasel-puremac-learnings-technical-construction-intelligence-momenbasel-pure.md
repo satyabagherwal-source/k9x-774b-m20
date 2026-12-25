@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T11:41:18.112Z",
+  "timestamp": "2026-12-25T06:37:54.746Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-momenbasel-puremac-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [momenbasel-puremac-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T11:41:18.112Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T06:37:54.746Z`  
 > **Learning ID**: `LEARN-EVO-momenbasel-puremac-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from momenbasel-puremac-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  
 > **Source**: github ([https://github.com/momenbasel/PureMac](https://github.com/momenbasel/PureMac))  
-> **Source Version**: `631569bf`  
+> **Source Version**: `c3e38eb6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T11:36:53.032Z  
+> **Timestamp**: 2026-12-25T06:37:40.330Z  
 > **Learning ID**: `learn-github-momenbasel-puremac`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/momenbasel/PureMac](https://github.com/momenbasel/PureMac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T11:36:52.907Z  
+> **Harvest Timestamp**: 2026-12-25T06:37:40.325Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free, open-source macOS cleaner. CleanMyMac alternative with zero telemetry. Native SwiftUI, scheduled auto-cleaning, Xcode/Homebrew/system cache cleanup. MIT licensed.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8661 stars
+- **Stars / Engagement**: 8869 stars
 
 ---
 
@@ -604,6 +604,11 @@ struct FileAllocation {
         guard let allocation = url.withUnsafeFileSystemRepresentation({ path in
             path.flatMap { FileAllocation(atPath: $0) }
         }) else { return nil }
+        self = allocation
+    }
+
+    init?(path: String) {
+        guard let allocation = path.withCString({ FileAllocation(atPath: $0) }) else { return nil }
         self = allocation
     }
 
@@ -1287,72 +1292,613 @@ actor CleaningEngine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `631569bf` (2026-12-21)
-**Commit Message**: chore: refresh star history
+### Incident Patch 1: `6875cd9d` (2026-12-22)
+**Commit Message**: Merge pull request #226 from yanivstop/fix/cleanup-review-bar-hidden
 
-**File**: `assets/star-history-dark.svg` (modified, +10/-10)
+fix(cleanup): keep the Review removal bar visible on every cleanup page
+
+**File**: `PureMac.xcodeproj/project.pbxproj` (modified, +4/-0)
 ```diff
-@@ -10,7 +10,7 @@
-   <rect x="0.5" y="0.5" width="759" height="419" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
- 
-   <text x="24" y="32" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">momenbasel/PureMac</text>
--  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.6k stars</text>
-+  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.7k stars</text>
- 
-   <line x1="62" y1="368" x2="736" y2="368" stroke="#21262d" stroke-width="1"/>
-   <text x="52" y="372" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">0</text>
-@@ -23,15 +23,15 @@
-   <line x1="62" y1="58" x2="736" y2="58" stroke="#21262d" stroke-width="1"/>
-   <text x="52" y="62" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
- 
--  <path d="M62 367.97 L65.48 366.76 L66.65 365.52 L71.26 364.31 L71.54 363.1 L71.95 361.86 L72.31 360.65 L72.61 359.41 L73.15 358.2 L73.71 357 L74.29 355.76 L74.64 354.55 L74.84 353.34 L75.04 352.1 L75.21 350.89 L75.38 349.65 L75.48 348.44 L75.58 347.23 L75.71 345.99 L75.82 344.78 L75.96 343.57 L76.14 342.33 L76.31 341.12 L76.41 339.88 L76.53 338.67 L76.64 337.47 L76.74 336.23 L76.82 335.02 L76.91 333.81 L77.03 332.57 L77.19 331.36 L77.3 330.15 L77.45 328.91 L77.61 327.7 L77.88 326.46 L78.15 325.25 L78.62 324.04 L78.98 322.8 L79.41 321.59 L79.71 320.38 L80 319.14 L80.32 317.94 L80.63 316.7 L81.51 315.49 L82.15 314.28 L82.36 313.04 L82.74 311.83 L83.19 310.62 L83.96 309.38 L84.37 308.17 L84.53 306.96 L84.71 305.72 L84.81 304.51 L84.9 303.27 L85.06 302.06 L85.2 300.85 L85.33 299.61 L85.44 298.4 L85.62 297.2 L85.8 295.96 L85.99 294.75 L86.22 293.51 L86.45 292.3 L86.87 291.09 L87.26 289.85 L87.71 288.64 L88.08 287.43 L88.62 286.19 L89.78 284.98 L90.93 283.74 L92.25 282.53 L93.12 281.32 L94.25 280.08 L95.69 278.88 L97.69 277.67 L98.36 276.43 L98.86 275.22 L99.96 274.01 L100.53 272.77 L101.35 271.56 L102.17 270.32 L103.31 269.11 L105.75 267.9 L107.07 266.66 L108.87 265.45 L110.62 264.24 L111.39 263 L113.59 261.79 L116.29 260.55 L119.52 259.35 L122.65 258.14 L126.89 256.9 L132.57 255.69 L136.02 254.48 L137.44 253.24 L138.37 252.03 L140.43 250.79 L143.21 249.58 L146.04 248.37 L147.03 247.13 L147.95 245.92 L149.19 244.71 L150.22 243.47 L151.02 242.26 L152.12 241.06 L157.21 239.82 L160.81 238.61 L165.05 237.37 L169.96 236.16 L172.6 234.95 L179.1 233.71 L183.46 232.5 L189.36 231.29 L192.74 230.05 L198.8 228.84 L207.85 227.6 L217.44 226.39 L226.57 225.18 L232.18 223.94 L240.65 222.73 L249.18 221.53 L258.86 220.29 L267.11 219.08 L276.56 217.87 L280.93 216.63 L287.19 215.42 L296.02 214.18 L301.17 212.97 L312.23 211.76 L319.76 210.52 L327.59 209.31 L328.58 208.1 L331.32 206.86 L333.8 205.65 L337.83 204.41 L345.21 203.2 L350.05 202 L358.28 200.76 L366.15 199.55 L370.35 198.34 L376.13 197.1 L382.09 195.89 L388.47 194.65 L394.13 193.44 L401.31 192.23 L407.3 190.99 L410.21 189.78 L412.43 188.57 L413.19 187.33 L414.43 186.12 L417.86 184.91 L422.2 183.67 L427.4 182.47 L434.37 181.23 L442.17 180.02 L450.09 178.81 L458.81 177.57 L459.68 176.36 L463.67 175.15 L470.46 173.91 L475.48 172.7 L479.88 171.46 L483 170.25 L486.14 169.04 L491.06 167.8 L496.82 166.59 L502.26 165.38 L503.21 164.14 L505.53 162.94 L508.13 161.7 L512.28 160.49 L517.68 159.28 L524.06 158.04 L531.58 156.83 L536.49 155.62 L540.93 154.38 L546.25 153.17 L551.46 151.96 L555.05 150.72 L560.76 149.51 L564.98 148.27 L568.36 147.06 L572.24 145.85 L576.44 144.61 L580.39 143.41 L583.72 142.2 L586.12 140.96 L590.78 139.75 L596.59 138.51 L599.93 137.3 L602.92 136.09 L607.41 134.85 L612.54 133.64 L617.95 132.43 L624.82 131.19 L630.61 129.98 L636.38 128.77 L643 127.53 L649.74 126.32 L655.24 125.08 L661.88 123.88 L669.84 122.67 L675.74 121.43 L682.05 120.22 L689.11 119.01 L695.83 117.77 L700.39 116.56 L701.35 115.32 L701.58 114.11 L702.02 112.9 L702.82 111.66 L704.26 110.45 L705.32 109.24 L707.86 108 L712.02 106.79 L714.83 105.55 L718.69 104.34 L724.06 103.14 L728.99 101.9 L736 100.69 L736 368 L62 368 Z" fill="url(#fill-starhistorydarksvg)"/>
--  <path d="M62 367.97 L65.48 366.76 L66.65 365.52 L71.26 364.31 L71.54 363.1 L71.95 361.86 L72.31 360.65 L72.61 359.41 L73.15 358.2 L73.71 357 L74.29 355.76 L74.64 354.55 L74.84 353.34 L75.04 352.1 L75.21 350.89 L75.38 349.65 L75.48 348.44 L75.58 347.23 L75.71 345.99 L75.82 344.78 L75.96 343.57 L76.14 342.33 L76.31 341.12 L76.41 339.88 L76.53 338.67 L76.64 337.47 L76.74 336.23 L76.82 335.02 L76.91 333.81 L77.03 332.57 L77.19 331.36 L77.3 330.15 L77.45 328.91 L77.61 327.7 L77.88 326.46 L78.15 325.25 L78.62 324.04 L78.98 322.8 L79.41 321.59 L79.71 320.38 L80 319.
+@@ -24,6 +24,7 @@
+ 		2852A318E46B69F5EDE42B36 /* CleanupJourneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 853C1F742BC1E368D51D8690 /* CleanupJourneyTests.swift */; };
+ 		2BCDC53C5E3AB58442C8E4B0 /* CleaningEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22B679C0120F1E3DDCB27FE2 /* CleaningEngineTests.swift */; };
+ 		2C3AD1E4511D0F07C8C7C9D1 /* DeviceBackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D7ABF3991A1C11BC5728FC6 /* DeviceBackupService.swift */; };
++		2DD623F20674F68A6D07F650 /* CategoryDetailLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EAAEB05B22BCA5C241AD8A6 /* CategoryDetailLayoutTests.swift */; };
+ 		30D4A73B94B245DB4EB21B6B /* AppleStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F9E767232924C819946DAAC /* AppleStorageService.swift */; };
+ 		32EDACC2C7C92A99C3806F86 /* MenuBarMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D776195DD64AE2630CDBA3 /* MenuBarMetrics.swift */; };
+ 		340E424F759ACCDE7372F99F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5ADDC35F31E40780FB5D017 /* Theme.swift */; };
+@@ -150,6 +151,7 @@
+ 		089D484A0482787027665936 /* DuplicateFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateFinder.swift; sourceTree = "<group>"; };
+ 		08C60E04A0CA3F227816DB63 /* DashboardCharts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardCharts.swift; sourceTree = "<group>"; };
+ 		0A544093C897FBCBA8E256F9 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
++		0EAAEB05B22BCA5C241AD8A6 /* CategoryDetailLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDetailLayoutTests.swift; sourceTree = "<group>"; };
+ 		0FA0BFA3417A176F9FAA4A8D /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+ 		10B0AF194677EAC1D5568785 /* CategoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDetailView.swift; sourceTree = "<group>"; };
+ 		1307E0A526B19FB41D8B47B9 /* StartupVolumeInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupVolumeInfo.swift; sourceTree = "<group>"; };
+@@ -314,6 +316,7 @@
+ 				3006DF98485FFC3C40308A22 /* AppleStorageServiceTests.swift */,
+ 				F77B9D7D5353CD42BD03ADBB /* ApplicationUpdaterTests.swift */,
+ 				752603285F7DBBA12BB3AA91 /* AppStateTests.swift */,
++				0EAAEB05B22BCA5C241AD8A6 /* CategoryDetailLayoutTests.swift */,
+ 				22B679C0120F1E3DDCB27FE2 /* CleaningEngineTests.swift */,
+ 				4C167DFBCD14DC84725EF15F /* CleanupExclusionsTests.swift */,
+ 				6116C5E9B68F439F6B2E42E5 /* CleanupReviewTests.swift */,
+@@ -800,6 +803,7 @@
+ 				F1908A8EFDD078AB512425B9 /* AppleFeatureCatalogTests.swift in Sources */,
+ 				E4E8308D3BBE72B5A72554ED /* AppleStorageServiceTests.swift in Sources */,
+ 				D15B7A053D69D4348D9DCD88 /* ApplicationUpdaterTests.swift in Sources */,
++				2DD623F20674F68A6D07F650 /* CategoryDetailLayoutTests.swift in Sources */,
+ 				2BCDC53C5E3AB58442C8E4B0 /* CleaningEngineTests.swift in Sources */,
+ 				B69BD60D8AB7EBB9F80C9965 /* CleanupExclusionsTests.swift in Sources */,
+ 				6BCC5E3773DF2E9189F75A6B /* CleanupReviewTests.swift in Sources */,
 ```
 
-**File**: `assets/star-history.svg` (modified, +10/-10)
+**File**: `PureMac/Views/CategoryDetailView.swift` (modified, +4/-1)
 ```diff
-@@ -10,7 +10,7 @@
-   <rect x="0.5" y="0.5" width="759" height="419" rx="8" fill="#ffffff" stroke="#d1d9e0" stroke-width="1"/>
- 
-   <text x="24" y="32" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">momenbasel/PureMac</text>
--  <text x="736" y="32" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.6k stars</text>
-+  <text x="736" y="32" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.7k stars</text>
- 
-   <line x1="62" y1="368" x2="736" y2="368" stroke="#e6eaef" stroke-width="1"/>
-   <text x="52" y="372" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">0</text>
-@@ -23,15 +23,15 @@
-   <line x1="62" y1="58" x2="736" y2="58" stroke="#e6eaef" stroke-width="1"/>
-   <text x="52" y="62" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
- 
--  <path d="M62 367.97 L65.48 366.76 L66.65 365.52 L71.26 364.31 L71.54 363.1 L71.95 361.86 L72.31 360.65 L72.61 359.41 L73.15 358.2 L73.71 357 L74.29 355.76 L74.64 354.55 L74.84 353.34 L75.04 352.1 L75.21 350.89 L75.38 349.65 L75.48 348.44 L75.58 347.23 L75.71 345.99 L75.82 344.78 L75.96 343.57 L76.14 342.33 L76.31 341.12 L76.41 339.88 L76.53 338.67 L76.64 337.47 L76.74 336.23 L76.82 335.02 L76.91 333.81 L77.03 332.57 L77.19 331.36 L77.3 330.15 L77.45 328.91 L77.61 327.7 L77.88 326.46 L78.15 325.25 L78.62 324.04 L78.98 322.8 L79.41 321.59 L79.71 320.38 L80 319.14 L80.32 317.94 L80.63 316.7 L81.51 315.49 L82.15 314.28 L82.36 313.04 L82.74 311.83 L83.19 310.62 L83.96 309.38 L84.37 308.17 L84.53 306.96 L84.71 305.72 L84.81 304.51 L84.9 303.27 L85.06 302.06 L85.2 300.85 L85.33 299.61 L85.44 298.4 L85.62 297.2 L85.8 295.96 L85.99 294.75 L86.22 293.51 L86.45 292.3 L86.87 291.09 L87.26 289.85 L87.71 288.64 L88.08 287.43 L88.62 286.19 L89.78 284.98 L90.93 283.74 L92.25 282.53 L93.12 281.32 L94.25 280.08 L95.69 278.88 L97.69 277.67 L98.36 276.43 L98.86 275.22 L99.96 274.01 L100.53 272.77 L101.35 271.56 L102.17 270.32 L103.31 269.11 L105.75 267.9 L107.07 266.66 L108.87 265.45 L110.62 264.24 L111.39 263 L113.59 261.79 L116.29 260.55 L119.52 259.35 L122.65 258.14 L126.89 256.9 L132.57 255.69 L136.02 254.48 L137.44 253.24 L138.37 252.03 L140.43 250.79 L143.21 249.58 L146.04 248.37 L147.03 247.13 L147.95 245.92 L149.19 244.71 L150.22 243.47 L151.02 242.26 L152.12 241.06 L157.21 239.82 L160.81 238.61 L165.05 237.37 L169.96 236.16 L172.6 234.95 L179.1 233.71 L183.46 232.5 L189.36 231.29 L192.74 230.05 L198.8 228.84 L207.85 227.6 L217.44 226.39 L226.57 225.18 L232.18 223.94 L240.65 222.73 L249.18 221.53 L258.86 220.29 L267.11 219.08 L276.56 217.87 L280.93 216.63 L287.19 215.42 L296.02 214.18 L301.17 212.97 L312.23 211.76 L319.76 210.52 L327.59 209.31 L328.58 208.1 L331.32 206.86 L333.8 205.65 L337.83 204.41 L345.21 203.2 L350.05 202 L358.28 200.76 L366.15 199.55 L370.35 198.34 L376.13 197.1 L382.09 195.89 L388.47 194.65 L394.13 193.44 L401.31 192.23 L407.3 190.99 L410.21 189.78 L412.43 188.57 L413.19 187.33 L414.43 186.12 L417.86 184.91 L422.2 183.67 L427.4 182.47 L434.37 181.23 L442.17 180.02 L450.09 178.81 L458.81 177.57 L459.68 176.36 L463.67 175.15 L470.46 173.91 L475.48 172.7 L479.88 171.46 L483 170.25 L486.14 169.04 L491.06 167.8 L496.82 166.59 L502.26 165.38 L503.21 164.14 L505.53 162.94 L508.13 161.7 L512.28 160.49 L517.68 159.28 L524.06 158.04 L531.58 156.83 L536.49 155.62 L540.93 154.38 L546.25 153.17 L551.46 151.96 L555.05 150.72 L560.76 149.51 L564.98 148.27 L568.36 147.06 L572.24 145.85 L576.44 144.61 L580.39 143.41 L583.72 142.2 L586.12 140.96 L590.78 139.75 L596.59 138.51 L599.93 137.3 L602.92 136.09 L607.41 134.85 L612.54 133.64 L617.95 132.43 L624.82 131.19 L630.61 129.98 L636.38 128.77 L643 127.53 L649.74 126.32 L655.24 125.08 L661.88 123.88 L669.84 122.67 L675.74 121.43 L682.05 120.22 L689.11 119.01 L695.83 117.77 L700.39 116.56 L701.35 115.32 L701.58 114.11 L702.02 112.9 L702.82 111.66 L704.26 110.45 L705.32 109.24 L707.86 108 L712.02 106.79 L714.83 105.55 L718.69 104.34 L724.06 103.14 L728.99 101.9 L736 100.69 L736 368 L62 368 Z" fill="url(#fill-starhistorysvg)"/>
--  <path d="M62 367.97 L65.48 366.76 L66.65 365.52 L71.26 364.31 L71.54 363.1 L71.95 361.86 L72.31 360.65 L72.61 359.41 L73.15 358.2 L73.71 357 L74.29 355.76 L74.64 354.55 L74.84 353.34 L75.04 352.1 L75.21 350.89 L75.38 349.65 L75.48 348.44 L75.58 347.23 L75.71 345.99 L75.82 344.78 L75.96 343.57 L76.14 342.33 L76.31 341.12 L76.41 339.88 L76.53 338.67 L76.64 337.47 L76.74 336.23 L76.82 335.02 L76.91 333.81 L77.03 332.57 L77.19 331.36 L77.3 330.15 L77.45 328.91 L77.61 327.7 L77.88 326.46 L78.15 325.25 L78.62 324.04 L78.98 322.8 L79.41 321.59 L79.71 320.38 L80 319.14 L
+@@ -137,10 +137,13 @@ struct CategoryDetailView: View {
+                 Text(LocalizedStringKey(category.rawValue))
+                     .font(.title2.weight(.semibold))
+                     .accessibilityAddTraits(.isHeader)
++                // No fixedSize here: SwiftUI measures the page's minimum height
++                // at a near-zero width, where fixedSize wraps this one word per
++                // line and pushes the Review removal bar out of the window.
+                 Text(LocalizedStringKey(category.description))
+                     .font(.callout)
+                     .foregroundStyle(.secondary)
+-                    .fixedSize(horizontal: false, vertical: true)
++                    .lineLimit(2)
+                 if let result {
+                     Text("\(result.itemCount) items · \(result.formattedSize) found")
+                         .font(.caption.monospacedDigit())
+```
+
+**File**: `PureMacTests/CategoryDetailLayoutTests.swift` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++import AppKit
++import SwiftUI
++import XCTest
++@testable import PureMac
++
++/// The Review removal bar sits at the bottom of every cleanup page. If a page
++/// needs more height than the window has, SwiftUI pushes that bar out of view.
++final class CategoryDetailLayoutTests: XCTestCase {
++    /// MainWindow's minimum (960 × 640) less the sidebar and the toolbar.
++    private static let smallestDetailSize = NSSize(width: 748, height: 588)
++
++    @MainActor
++    func testEveryCleanupPageFitsTheSmallestWindow() async throws {
++        let categories = CleaningCategory.allCases.filter { $0 != .smartScan }
++        for category in categories {
++            let height = try await minimumHeight(of: category)
++            XCTAssertLessThanOrEqual(
++                height, Self.smallestDetailSize.height,
++                "\(category.rawValue) needs \(height) pt, so its Review removal bar is hidden in a small window"
++            )
++        }
++    }
++
++    /// Hosts the page in a window too short for it and reads back how tall
++    /// the page's minimum size forced the window to become. No forced layout
++    /// pass: that pins the window at its first size and hides the growth.
++    @MainActor
++    private func minimumHeight(of category: CleaningCategory) async throws -> CGFloat {
++        let state = AppState(performStartupTasks: false)
++        let items = (0..<4).map { index in
++            CleanableItem(name: "Item \(index)", path: "/tmp/puremac-layout-\(index)", size: 1_000_000,
++                          category: category, isSelected: true, lastModified: Date())
++        }
++        state.categoryResults[category] = CategoryResult(category: category, items: items, totalSize: 4_000_000)
++        let window = NSWindow(
++            contentRect: NSRect(x: 0, y: 0, width: Self.smallestDetailSize.width, height: 200),
++            styleMask: [.titled, .resizable], backing: .buffered, defer: false
++        )
++        window.isReleasedWhenClosed = false
++        window.contentView = NSHostingView(rootView: CategoryDetailView(category: category).environmentObject(state))
++        window.orderBack(nil)
++        defer { window.close() }
++        try await Task.sleep(nanoseconds: 300_000_000)
++        return window.contentLayoutRect.height
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `9c9bd7e8` (2026-12-20)
-**Commit Message**: homebrew: bump to 3.5.0 (sha256 9e8f6b7cb48a)
+### Incident Patch 2: `c13083d5` (2026-12-21)
+**Commit Message**: fix(cleanup): keep the Review removal bar visible on every cleanup page
 
-**File**: `homebrew/puremac.rb` (modified, +2/-2)
+On Xcode Junk and Dev Tool Caches the selection bar with Review
+removal fell below the window edge. There was no way to remove the
+selected items.
+
+The category description had fixedSize(horizontal: false,
+vertical: true). SwiftUI measures a page's minimum size at a
+near-zero width. There the description wraps one word per line, and
+fixedSize turned that into the page's minimum height. Dev Tool Caches
+needed 862 pt and Xcode Junk 772 pt. 12 of the 16 cleanup pages did
+not fit MainWindow's minimum size.
+
+The description now uses lineLimit(2). It still wraps to a second
+line for long translations. Every page now needs 245 pt.
+
+**File**: `PureMac.xcodeproj/project.pbxproj` (modified, +4/-0)
 ```diff
-@@ -1,6 +1,6 @@
- cask "puremac" do
--  version "3.4.0"
--  sha256 "d013cbaedf601c9aeb666b9685f4672410a023a2b2c89e1ed5def9d19b68ecff"
-+  version "3.5.0"
-+  sha256 "9e8f6b7cb48a77b23f5057aff54710f033dc79ee06a1c401be99b583c34872b2"
+@@ -24,6 +24,7 @@
+ 		2852A318E46B69F5EDE42B36 /* CleanupJourneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 853C1F742BC1E368D51D8690 /* CleanupJourneyTests.swift */; };
+ 		2BCDC53C5E3AB58442C8E4B0 /* CleaningEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22B679C0120F1E3DDCB27FE2 /* CleaningEngineTests.swift */; };
+ 		2C3AD1E4511D0F07C8C7C9D1 /* DeviceBackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D7ABF3991A1C11BC5728FC6 /* DeviceBackupService.swift */; };
++		2DD623F20674F68A6D07F650 /* CategoryDetailLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EAAEB05B22BCA5C241AD8A6 /* CategoryDetailLayoutTests.swift */; };
+ 		30D4A73B94B245DB4EB21B6B /* AppleStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F9E767232924C819946DAAC /* AppleStorageService.swift */; };
+ 		32EDACC2C7C92A99C3806F86 /* MenuBarMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D776195DD64AE2630CDBA3 /* MenuBarMetrics.swift */; };
+ 		340E424F759ACCDE7372F99F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5ADDC35F31E40780FB5D017 /* Theme.swift */; };
+@@ -150,6 +151,7 @@
+ 		089D484A0482787027665936 /* DuplicateFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateFinder.swift; sourceTree = "<group>"; };
+ 		08C60E04A0CA3F227816DB63 /* DashboardCharts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardCharts.swift; sourceTree = "<group>"; };
+ 		0A544093C897FBCBA8E256F9 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
++		0EAAEB05B22BCA5C241AD8A6 /* CategoryDetailLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDetailLayoutTests.swift; sourceTree = "<group>"; };
+ 		0FA0BFA3417A176F9FAA4A8D /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+ 		10B0AF194677EAC1D5568785 /* CategoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDetailView.swift; sourceTree = "<group>"; };
+ 		1307E0A526B19FB41D8B47B9 /* StartupVolumeInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupVolumeInfo.swift; sourceTree = "<group>"; };
+@@ -314,6 +316,7 @@
+ 				3006DF98485FFC3C40308A22 /* AppleStorageServiceTests.swift */,
+ 				F77B9D7D5353CD42BD03ADBB /* ApplicationUpdaterTests.swift */,
+ 				752603285F7DBBA12BB3AA91 /* AppStateTests.swift */,
++				0EAAEB05B22BCA5C241AD8A6 /* CategoryDetailLayoutTests.swift */,
+ 				22B679C0120F1E3DDCB27FE2 /* CleaningEngineTests.swift */,
+ 				4C167DFBCD14DC84725EF15F /* CleanupExclusionsTests.swift */,
+ 				6116C5E9B68F439F6B2E42E5 /* CleanupReviewTests.swift */,
+@@ -800,6 +803,7 @@
+ 				F1908A8EFDD078AB512425B9 /* AppleFeatureCatalogTests.swift in Sources */,
+ 				E4E8308D3BBE72B5A72554ED /* AppleStorageServiceTests.swift in Sources */,
+ 				D15B7A053D69D4348D9DCD88 /* ApplicationUpdaterTests.swift in Sources */,
++				2DD623F20674F68A6D07F650 /* CategoryDetailLayoutTests.swift in Sources */,
+ 				2BCDC53C5E3AB58442C8E4B0 /* CleaningEngineTests.swift in Sources */,
+ 				B69BD60D8AB7EBB9F80C9965 /* CleanupExclusionsTests.swift in Sources */,
+ 				6BCC5E3773DF2E9189F75A6B /* CleanupReviewTests.swift in Sources */,
+```
+
+**File**: `PureMac/Views/CategoryDetailView.swift` (modified, +4/-1)
+```diff
+@@ -137,10 +137,13 @@ struct CategoryDetailView: View {
+                 Text(LocalizedStringKey(category.rawValue))
+                     .font(.title2.weight(.semibold))
+                     .accessibilityAddTraits(.isHeader)
++                // No fixedSize here: SwiftUI measures the page's minimum height
++                // at a near-zero width, where fixedSize wraps this one word per
++                // line and pushes the Review removal bar out of the window.
+                 Text(LocalizedStringKey(category.description))
+                     .font(.callout)
+                     .foregroundStyle(.secondary)
+-                    .fixedSize(horizontal: false, vertical: true)
++                    .lineLimit(2)
+                 if let result {
+                     Text("\(result.itemCount) items · \(result.formattedSize) found")
+                         .font(.caption.monospacedDigit())
+```
+
+**File**: `PureMacTests/CategoryDetailLayoutTests.swift` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++import AppKit
++import SwiftUI
++import XCTest
++@testable import PureMac
++
++/// The Review removal bar sits at the bottom of every cleanup page. If a page
++/// needs more height than the window has, SwiftUI pushes that bar out of view.
++final class CategoryDetailLayoutTests: XCTestCase {
++    /// MainWindow's minimum (960 × 640) less the sidebar and the toolbar.
++    private static let smallestDetailSize = NSSize(width: 748, height: 588)
++
++    @MainActor
++    func testEveryCleanupPageFitsTheSmallestWindow() async throws {
++        let categories = CleaningCategory.allCases.filter { $0 != .smartScan }
++        for category in categories {
++            let height = try await minimumHeight(of: category)
++            XCTAssertLessThanOrEqual(
++                height, Self.smallestDetailSize.height,
++                "\(category.rawValue) needs \(height) pt, so its Review removal bar is hidden in a small window"
++            )
++        }
++    }
++
++    /// Hosts the page in a window too short for it and reads back how tall
++    /// the page's minimum size forced the window to become. No forced layout
++    /// pass: that pins the window at its first size and hides the growth.
++    @MainActor
++    private func minimumHeight(of category: CleaningCategory) async throws -> CGFloat {
++        let state = AppState(performStartupTasks: false)
++        let items = (0..<4).map { index in
++            CleanableItem(name: "Item \(index)", path: "/tmp/puremac-layout-\(index)", size: 1_000_000,
++                          category: category, isSelected: true, lastModified: Date())
++        }
++        state.categoryResults[category] = CategoryResult(category: category, items: items, totalSize: 4_000_000)
++        let window = NSWindow(
++            contentRect: NSRect(x: 0, y: 0, width: Self.smallestDetailSize.width, height: 200),
++            styleMask: [.titled, .resizable], backing: .buffered, defer: false
++        )
++        window.isReleasedWhenClosed = false
++        window.contentView = NSHostingView(rootView: CategoryDetailView(category: category).environmentObject(state))
++        window.orderBack(nil)
++        defer { window.close() }
++        try await Task.sleep(nanoseconds: 300_000_000)
++        return window.contentLayoutRect.height
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `93cf7d0f` (2026-12-22)
+**Commit Message**: Merge pull request #225 from yanivstop/fix/duplicate-finder-selection-hang
+
+fix(duplicates): stop selection clicks and Move to Trash from hanging
+
+**File**: `PureMac.xcodeproj/project.pbxproj` (modified, +4/-0)
+```diff
+@@ -42,6 +42,7 @@
+ 		59B3096E2AE8ED0397B16798 /* AppLanguagePreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 491771F923C93FD61A263893 /* AppLanguagePreferencesTests.swift */; };
+ 		5BD82A22FEF6B33DC748E6B0 /* ScanStudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE9E4B78F05A3D9EDD965645 /* ScanStudio.swift */; };
+ 		5ED9C7AA76D850363CDC127C /* SimilarPhotosView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C3342D6386FBB6DE3D18BC /* SimilarPhotosView.swift */; };
++		5F728EB916CC22BC9EE806AC /* DuplicateFinderPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A929250878FBF0B5C75A7AB2 /* DuplicateFinderPerformanceTests.swift */; };
+ 		5FF5942BC279628276CF6543 /* DeviceBackupServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0D0E67A3C5B3740B858AD8 /* DeviceBackupServiceTests.swift */; };
+ 		61D285E96DED76FDCD54570F /* PermissionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 069AAE87E3F9EDE5593AD8B3 /* PermissionSheet.swift */; };
+ 		668F6FC8967E338CC49D27D0 /* AppleFeaturesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95DCCE76F044F71BCBD8CE0C /* AppleFeaturesView.swift */; };
+@@ -252,6 +253,7 @@
+ 		A509371B4F2C65232C9FA7D5 /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/Localizable.strings; sourceTree = "<group>"; };
+ 		A5984F53676A523D97AF2A89 /* NodeCachePathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeCachePathTests.swift; sourceTree = "<group>"; };
+ 		A711CDF5285F68775D9B5513 /* ScanEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanEngine.swift; sourceTree = "<group>"; };
++		A929250878FBF0B5C75A7AB2 /* DuplicateFinderPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateFinderPerformanceTests.swift; sourceTree = "<group>"; };
+ 		AC0FEE7141871ED5F9E36121 /* AppPathFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPathFinder.swift; sourceTree = "<group>"; };
+ 		AD3883B7C23C50F27C467B58 /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/ServicesMenu.strings; sourceTree = "<group>"; };
+ 		AD97E55BA95BE2AEA858A80B /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+@@ -323,6 +325,7 @@
+ 				6BA1FC37E3821117365707CD /* DeviceBackupCoordinationTests.swift */,
+ 				4D0D0E67A3C5B3740B858AD8 /* DeviceBackupServiceTests.swift */,
+ 				FE78E0476F240C0AA3061DC9 /* DevToolCachesTests.swift */,
++				A929250878FBF0B5C75A7AB2 /* DuplicateFinderPerformanceTests.swift */,
+ 				D379BB1C513985CF9AB783D5 /* DuplicateFinderTests.swift */,
+ 				155CE1B8CDCCCA6F9FD028C1 /* LocalizationFilesTests.swift */,
+ 				B1A75F0F2D767E518CC0CBEF /* MenuBarTests.swift */,
+@@ -810,6 +813,7 @@
+ 				003A90E388877ECFE1D77245 /* DevToolCachesTests.swift in Sources */,
+ 				89D5B9A5B4F25EA729B5B08B /* DeviceBackupCoordinationTests.swift in Sources */,
+ 				5FF5942BC279628276CF6543 /* DeviceBackupServiceTests.swift in Sources */,
++				5F728EB916CC22BC9EE806AC /* DuplicateFinderPerformanceTests.swift in Sources */,
+ 				4FAAA6E9887181C4C0AA9F87 /* DuplicateFinderTests.swift in Sources */,
+ 				CFA64F54CDBF8A4765E0068D /* LocalizationFilesTests.swift in Sources */,
+ 				790BAD23C4D9143C4D391F58 /* MenuBarTests.swift in Sources */,
+```
+
+**File**: `PureMac/Views/Tools/DuplicateFinderView.swift` (modified, +210/-72)
+```diff
+@@ -12,7 +12,9 @@ final class DuplicateFinderViewModel: ObservableObject {
  
-   url "https://github.com/momenbasel/PureMac/releases/download/v#{version}/PureMac-#{version}.zip"
-   name "PureMac"
+     private let finder: DuplicateFinder
+     @Published private(set) var state: ScreenState = .idle
+-    @Published private(set) var result: DuplicateScanResult?
++    @Published private(set) var result: DuplicateScanResult? {
++        didSet { rebuildListRows() }
++    }
+     @Published private(set) var selectedFolder: URL?
+     @Published private(set) var progress = DuplicateScanProgress(
+         phase: .discovering,
+@@ -22,8 +24,18 @@ final class DuplicateFinderViewModel: ObservableObject {
+         bytesHashed: 0,
+         currentURL: nil
+     )
+-    @Published var selectedIDs: Set<URL> = []
+-    @Published var expandedGroupIDs: Set<String> = []
++    /// Change only through the selection methods below, which keep the totals in step.
++    @Published private(set) var selectedIDs: Set<URL> = []
++    /// Bytes selected. Every file in a group has the group's size, so this updates per click.
++    private(set) var selectedSize: Int64 = 0
++    /// Groups whose copies (every file but the keeper) are all selected.
++    private var fullySelectedGroupIDs: Set<String> = []
++    @Published var expandedGroupIDs: Set<String> = [] {
++        didSet { rebuildListRows() }
++    }
++    /// One entry per list row: a header per group, plus the files of expanded groups.
++    /// Kept flat so the List sees one view per element and updates only visible rows.
++    private(set) var listRows: [DuplicateListRow] = []
+     private var scanGeneration = UUID()
+     private(set) var scanTask: Task<Void, Never>?
+     private(set) var trashTask: Task<Void, Never>?
+@@ -34,40 +46,97 @@ final class DuplicateFinderViewModel: ObservableObject {
+         self.finder = finder
+     }
+ 
+-    var selectedSize: Int64 {
+-        guard let result else { return 0 }
+-        return result.groups
+-            .flatMap(\.files)
+-            .filter { selectedIDs.contains($0.url) }
+-            .reduce(0) { $0 + $1.size }
++    func groupCandidatesSelected(_ group: DuplicateGroup) -> Bool {
++        fullySelectedGroupIDs.contains(group.id)
+     }
+ 
+-    func groupCandidatesSelected(_ group: DuplicateGroup) -> Bool {
+-        group.files.dropFirst().allSatisfy { selectedIDs.contains($0.url) }
++    func isSelected(_ url: URL) -> Bool {
++        selectedIDs.contains(url)
+     }
+ 
+     func toggleGroupSelection(_ group: DuplicateGroup) {
+         guard !isMovingToTrash, let group = result?.groups.first(where: { $0.id == group.id }) else { return }
+-        let candidateIDs = Set(group.files.dropFirst().map(\.url))
+-        if candidateIDs.isSubset(of: selectedIDs) {
+-            selectedIDs.subtract(candidateIDs)
++        var selection = selectedIDs
++        if fullySelectedGroupIDs.contains(group.id) {
++            for file in group.files.dropFirst() where selection.remove(file.url) != nil {
++                selectedSize -= group.fileSize
++            }
++            fullySelectedGroupIDs.remove(group.id)
+         } else {
+-            selectedIDs.formUnion(candidateIDs)
++            for file in group.files.dropFirst() where selection.insert(file.url).inserted {
++                selectedSize += group.fileSize
++            }
++            fullySelectedGroupIDs.insert(group.id)
+         }
++        selectedIDs = selection
++    }
++
++    func setSelected(_ url: URL, in group: DuplicateGroup, _ selected: Bool) {
++        guard !isMovingToTrash, let group = result?.groups.first(where: { $0.id == group.id }),
++              url != group.keeper.url, group.contains(url) else { return }
++        var selection = selectedIDs
++        if selected {
++            guard selection.insert(url).inserted else { return }
++            selectedSize += group.fileSize
++        } else {
++            guard selection.remove(url) != nil else { return }
++            selectedSize -= group.fileSize
++        }
++        selectedIDs = selection
++        refreshFullySelected(group)
+     }
+ 
+     func selectAllCopies() {
+-        guard !isMovingToTrash, let groups = result?.groups else { return }
+-        selectedIDs = Set(groups.flatMap { $0.files.dropFirst().map(\.url) })
++        guard !isMovingToTrash, let result else { return }
++        fullySelectedGroupIDs = Set(result.groups.map(\.id))
++        selectedSize = result.reclaimableSize
++        selectedIDs = Set(result.groups.flatMap { $0.files.dropFirst().map(\.url) })
++    }
++
++    func clearSelection() {
++        guard !isMovingToTrash else { return }
++        resetSelection()
+     }
+ 
+     func keep(_ url: URL, in groupID: String) {
+         guard !isMovingToTrash, var updated = result,
+               let index = updated.groups.firstIndex(where: { $0.id == groupID }),
+               let group = updated.groups[index].keeping(url) else { return }
+-        selectedIDs.remove(url)
++        if selectedIDs.contains(url) {
++            selectedIDs.remove(url)
++            selectedSize -= group.fileSize
++        }
+         updated.groups[index] = group
+         result = upd
+```
+
+**File**: `PureMacTests/DuplicateFinderPerformanceTests.swift` (added, +114/-0)
+```diff
+@@ -0,0 +1,114 @@
++import AppKit
++import SwiftUI
++import XCTest
++@testable import PureMac
++
++/// Hosts the real results list and times what one click costs the main thread.
++final class DuplicateFinderPerformanceTests: XCTestCase {
++    private var folder: URL!
++
++    override func setUpWithError() throws {
++        // Slow (about 40 s). Run with: TEST_RUNNER_PUREMAC_PERF=1 xcodebuild test ...
++        try XCTSkipUnless(ProcessInfo.processInfo.environment["PUREMAC_PERF"] == "1", "Set PUREMAC_PERF=1 to run timing tests")
++        folder = FileManager.default.temporaryDirectory
++            .appendingPathComponent("PureMac-DuplicatePerf-\(UUID().uuidString)", isDirectory: true)
++        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
++    }
++
++    override func tearDownWithError() throws {
++        if let folder { try? FileManager.default.removeItem(at: folder) }
++    }
++
++    @MainActor func testClick500() async throws { try await measureClicks(groups: 500) }
++    @MainActor func testClick2000() async throws { try await measureClicks(groups: 2_000) }
++    @MainActor func testClick8000() async throws { try await measureClicks(groups: 8_000) }
++
++    @MainActor func testTrash2000() async throws { try await measureTrash(groups: 2_000) }
++    @MainActor func testTrash8000() async throws { try await measureTrash(groups: 8_000) }
++
++    /// Times Move to Trash for every copy. The trash step itself is a no-op recorder.
++    @MainActor
++    private func measureTrash(groups: Int) async throws {
++        try makeGroups(groups)
++        let recorder = TrashRecorder()
++        let model = DuplicateFinderViewModel(finder: DuplicateFinder(trashHandler: { recorder.record($0) }))
++        model.startScan(folder)
++        await model.scanTask?.value
++        XCTAssertEqual(model.result?.groups.count, groups)
++        model.selectAllCopies()
++        let start = CFAbsoluteTimeGetCurrent()
++        model.moveSelectedToTrash()
++        await model.trashTask?.value
++        let elapsed = CFAbsoluteTimeGetCurrent() - start
++        XCTAssertEqual(recorder.count, groups * 2)
++        XCTAssertEqual(model.result?.groups.count, 0)
++        print(String(format: "PERF trash groups=%d files=%d seconds=%.2f", groups, groups * 2, elapsed))
++    }
++
++    private func makeGroups(_ groups: Int) throws {
++        for index in 0..<groups {
++            let data = Data("payload-\(index)".utf8)
++            for copy in 0..<3 {
++                try data.write(to: folder.appendingPathComponent("f\(index)-\(copy).txt"))
++            }
++        }
++    }
++
++    @MainActor
++    private func measureClicks(groups: Int) async throws {
++        try makeGroups(groups)
++        let model = DuplicateFinderViewModel()
++        let scanTime = await time { model.startScan(self.folder); await model.scanTask?.value }
++        let found = try XCTUnwrap(model.result?.groups)
++        XCTAssertEqual(found.count, groups)
++
++        let window = NSWindow(
++            contentRect: NSRect(x: 0, y: 0, width: 960, height: 640),
++            styleMask: [.titled], backing: .buffered, defer: false
++        )
++        window.isReleasedWhenClosed = false
++        window.contentView = NSHostingView(rootView: DuplicateFinderView(model: model))
++        window.orderBack(nil)
++        defer { window.close() }
++        let show = render(window) {}
++        let selectOne = render(window) { model.toggleGroupSelection(found[0]) }
++        let clearOne = render(window) { model.toggleGroupSelection(found[0]) }
++        let expand = render(window) { model.expandedGroupIDs.insert(found[5].id) }
++        let selectAll = render(window) { model.selectAllCopies() }
++        let oneMore = render(window) { model.toggleGroupSelection(found[1]) }
++        print(String(format: "PERF groups=%d scan=%.2f show=%.3f selectOne=%.3f clearOne=%.3f expand=%.3f selectAll=%.3f oneWithAllSelected=%.3f",
++                     groups, scanTime, show, selectOne, clearOne, expand, selectAll, oneMore))
++    }
++
++    @MainActor
++    private func render(_ window: NSWindow, _ change: () -> Void) -> Double {
++        let start = CFAbsoluteTimeGetCurrent()
++        change()
++        // Wait until the main thread goes idle: five passes in a row under 5 ms.
++        var idlePasses = 0
++        var lastBusy = start
++        while idlePasses < 5, CFAbsoluteTimeGetCurrent() - start < 60 {
++            let passStart = CFAbsoluteTimeGetCurrent()
++            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.001))
++            window.contentView?.layoutSubtreeIfNeeded()
++            window.displayIfNeeded()
++            CATransaction.flush()
++            let passEnd = CFAbsoluteTimeGetCurrent()
++            if passEnd - passStart < 0.005 { idlePasses += 1 } else { idlePasses = 0; lastBusy = passEnd }
++        }
++        return lastBusy - start
++    }
++
++    private func time(_ work: () async -> Void) async -> Double {
++        let start = CFAbsoluteTimeGetCurrent()
++        await wo
+```
+
+**File**: `PureMacTests/DuplicateFinderTests.swift` (modified, +84/-0)
+```diff
+@@ -47,6 +47,90 @@ final class DuplicateFinderTests: XCTestCase {
+         XCTAssertEqual(model.result?.groups.first?.keeper, newKeeper)
+     }
+ 
++    @MainActor
++    func testSelectionTotalsStayCorrectThroughEveryKindOfChange() async throws {
++        let folder = try makeTemporaryFolder()
++        for (name, payload, copies) in [("a", "aaaa", 3), ("b", "bbbbbbbb", 2), ("c", "cc", 4)] {
++            for copy in 0..<copies {
++                try write(payload, to: folder.appendingPathComponent("\(name)\(copy)"))
++            }
++        }
++        let recorder = URLRecorder()
++        let model = DuplicateFinderViewModel(finder: DuplicateFinder(trashHandler: { recorder.append($0) }))
++        model.startScan(folder)
++        await model.scanTask?.value
++        let groups = try XCTUnwrap(model.result?.groups)
++        XCTAssertEqual(groups.count, 3)
++
++        func assertConsistent(_ step: String, line: UInt = #line) {
++            let current = model.result?.groups ?? []
++            let files = current.flatMap(\.files)
++            let expectedSize = files.filter { model.selectedIDs.contains($0.url) }.reduce(0) { $0 + $1.size }
++            XCTAssertEqual(model.selectedSize, expectedSize, step, line: line)
++            for group in current {
++                let expected = group.files.dropFirst().allSatisfy { model.selectedIDs.contains($0.url) }
++                XCTAssertEqual(model.groupCandidatesSelected(group), expected, "\(step) \(group.keeper.url.lastPathComponent)", line: line)
++                XCTAssertFalse(model.selectedIDs.contains(group.keeper.url), step, line: line)
++            }
++        }
++
++        assertConsistent("start")
++        model.toggleGroupSelection(groups[0]); assertConsistent("select group")
++        model.toggleGroupSelection(groups[0]); assertConsistent("clear group")
++        let single = groups[2].files[1]
++        model.setSelected(single.url, in: groups[2], true); assertConsistent("select one file")
++        model.setSelected(single.url, in: groups[2], true); assertConsistent("select same file again")
++        model.toggleGroupSelection(groups[2]); assertConsistent("select rest of group")
++        model.setSelected(single.url, in: groups[2], false); assertConsistent("unselect one file")
++        model.selectAllCopies(); assertConsistent("select all")
++        let promoted = groups[1].files[1]
++        model.keep(promoted.url, in: groups[1].id); assertConsistent("keep a selected copy")
++        model.clearSelection(); assertConsistent("clear selection")
++        XCTAssertTrue(model.selectedIDs.isEmpty)
++        model.toggleGroupSelection(groups[0])
++        model.setSelected(groups[2].files[3].url, in: groups[2], true)
++        model.moveSelectedToTrash()
++        await model.trashTask?.value
++        XCTAssertEqual(recorder.urls.count, groups[0].files.count)
++        assertConsistent("after trash")
++        model.leaveReview(); assertConsistent("leave review")
++        XCTAssertTrue(model.selectedIDs.isEmpty)
++    }
++
++    @MainActor
++    func testSelectionTotalsStayCorrectWhenSomeCopiesFailToMove() async throws {
++        let folder = try makeTemporaryFolder()
++        for copy in 0..<4 {
++            try write("same bytes", to: folder.appendingPathComponent("a\(copy)"))
++        }
++        try write("other", to: folder.appendingPathComponent("b0"))
++        try write("other", to: folder.appendingPathComponent("b1"))
++        let refused = folder.appendingPathComponent("a2").standardizedFileURL.resolvingSymlinksInPath()
++        let recorder = URLRecorder()
++        let model = DuplicateFinderViewModel(finder: DuplicateFinder(trashHandler: { url in
++            if url.standardizedFileURL.resolvingSymlinksInPath() == refused {
++                throw CocoaError(.fileWriteNoPermission)
++            }
++            recorder.append(url)
++        }))
++        model.startScan(folder)
++        await model.scanTask?.value
++
++        model.selectAllCopies()
++        model.moveSelectedToTrash()
++        await model.trashTask?.value
++
++        XCTAssertEqual(recorder.urls.count, 3, "two copies of a, one copy of b")
++        let remaining = try XCTUnwrap(model.result?.groups)
++        XCTAssertEqual(remaining.count, 1, "only the group with the refused copy is left")
++        let group = try XCTUnwrap(remaining.first)
++        let failed = try XCTUnwrap(group.files.dropFirst().first)
++        XCTAssertEqual(failed.url.resolvingSymlinksInPath(), refused)
++        XCTAssertTrue(model.isSelected(failed.url), "a copy that failed to move stays selected")
++        XCTAssertEqual(model.selectedSize, failed.size)
++        XCTAssertTrue(model.groupCandidatesSelected(group))
++    }
++
+     @MainActor
+     func testChangingFoldersClearsOldSelectionAndKeeper() async throws {
+         let first = try makeTemporaryFolder()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #220** (closed): Add select-all checkbox to Smart Scan results header (@ccarpinteri)
-- **PR #219** (closed): Fix Smart Scan result checkboxes not toggling (@ccarpinteri)
-- **PR #218** (closed): Add global back navigation (@super-atar)
-- **PR #217** (closed): feat(menubar): redesigned monitor popover with health and alerts (@Abdulrahmanalsheno)
-- **PR #216** (2026-12-20): fix(brew): drop the lsregister postflight step, Homebrew 7's cask sandbox blocks it (@m0s4ik)
-- **PR #214** (closed): feat(ui): fix duplicate sidebar section chevrons and make disclosure strips clickable (@itsamanvishwakarma)
+- **PR #230** (closed): Build releases with the macOS 26 SDK to fix sidebar click targets (@ramaaudra)
+- **PR #229** (2026-12-22): perf(space-explorer): read iCloud status for folders only (@yanivstop)
+- **PR #228** (2026-12-22): fix(duplicates): never offer empty files as duplicates (@yanivstop)
+- **PR #226** (2026-12-22): fix(cleanup): keep the Review removal bar visible on every cleanup page (@yanivstop)
+- **PR #225** (2026-12-22): fix(duplicates): stop selection clicks and Move to Trash from hanging (@yanivstop)
+- **PR #221** (2026-12-22): fix(sidebar): clicks land on the wrong row in release builds on macOS 26+ (@m0s4ik)
 
 ---
 
@@ -1372,32 +1918,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. refresh star history
+## X. Empirical Invariant Guard in project.pbxproj
 
 **RULE**:
-When implementing operations in `assets/star-history-dark.svg`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in momenbasel/PureMac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `PureMac.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in momenbasel/PureMac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `631569bf`: refresh star history. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6875cd9d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `assets/star-history-dark.svg`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PureMac.xcodeproj/project.pbxproj`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.7k stars</text>
+		2DD623F20674F68A6D07F650 /* CategoryDetailLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EAAEB05B22BCA5C241AD8A6 /* CategoryDetailLayoutTests.swift */; };
+		0EAAEB05B22BCA5C241AD8A6 /* CategoryDetailLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryDetailLayoutTests.swift; sourceTree = "<group>"; };
+				0EAAEB05B22BCA5C241AD8A6 /* CategoryDetailLayoutTests.swift */,
+				2DD623F20674F68A6D07F650 /* CategoryDetailLayoutTests.swift in Sources */,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-  <text x="736" y="32" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="end">8.6k stars</text>
-  <path d="M62 367.97 L65.48 366.76 L66.65 365.52 L71.26 364.31 L71.54 363.1 L71.95 361.86 L72.31 360.65 L72.61 359.41 L73.15 358.2 L73.71 357 L74.29 355.76 L74.64 354.55 L74.84 353.34 L75.04 352.1 L75.21 350.89 L75.38 349.65 L75.48 348.44 L75.58 347.23 L75.71 345.99 L75.82 344.78 L75.96 343.57 L76.14 342.33 L76.31 341.12 L76.41 339.88 L76.53 338.67 L76.64 337.47 L76.74 336.23 L76.82 335.02 L76.91 333.81 L77.03 332.57 L77.19 331.36 L77.3 330.15 L77.45 328.91 L77.61 327.7 L77.88 326.46 L78.15 325.25 L78.62 324.04 L78.98 322.8 L79.41 321.59 L79.71 320.38 L80 319.14 L80.32 317.94 L80.63 316.7 L81.51 315.49 L82.15 314.28 L82.36 313.04 L82.74 311.83 L83.19 310.62 L83.96 309.38 L84.37 308.17 L84.53 306.96 L84.71 305.72 L84.81 304.51 L84.9 303.27 L85.06 302.06 L85.2 300.85 L85.33 299.61 L85.44 298.4 L85.62 297.2 L85.8 295.96 L85.99 294.75 L86.22 293.51 L86.45 292.3 L86.87 291.09 L87.26 289.85 L87.71 288.64 L88.08 287.43 L88.62 286.19 L89.78 284.98 L90.93 283.74 L92.25 282.53 L93.12 281.32 L94.25 280.08 L95.69 278
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `631569bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6875cd9d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

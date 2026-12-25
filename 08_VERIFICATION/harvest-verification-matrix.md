@@ -21778,3 +21778,7 @@
 | `CYCLE-20261225-5ZC7` | `2026-12-25T06:04:52.903Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15869` | Yes (`4e628192...`) |
 | `CYCLE-20261225-O8S7` | `2026-12-25T06:19:04.951Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`6e45899c...`) |
 | `CYCLE-20261225-OKMY` | `2026-12-25T06:19:20.314Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15870` | Yes (`8d702b61...`) |
+| `CYCLE-20261225-C0NQ` | `2026-12-25T06:37:34.166Z` | `datalab-to/indra-ocr` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md` | Yes (`b42e29b7...`) |
+| `CYCLE-20261225-C6E4` | `2026-12-25T06:37:41.596Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7852` | Yes (`41b03642...`) |
+| `CYCLE-20261225-C94A` | `2026-12-25T06:37:45.130Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15871` | Yes (`092bc906...`) |
+| `CYCLE-20261225-CCI4` | `2026-12-25T06:37:49.516Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15872` | Yes (`a512f811...`) |

@@ -21811,3 +21811,7 @@ Every entry in this ledger must capture:
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `b2f943ec` | Multi-dimensional audit evidence | 2026-12-25T06:04:52.910Z |
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-25T06:19:04.957Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `79c75085` | Multi-dimensional audit evidence | 2026-12-25T06:19:20.320Z |
+| `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-25T06:37:34.172Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `c3e38eb6` | Multi-dimensional audit evidence | 2026-12-25T06:37:41.602Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `7762fae0` | Multi-dimensional audit evidence | 2026-12-25T06:37:45.137Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `9a7121aa` | Multi-dimensional audit evidence | 2026-12-25T06:37:49.522Z |
