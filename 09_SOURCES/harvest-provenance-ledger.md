@@ -21922,3 +21922,4 @@ Every entry in this ledger must capture:
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `7742d7b8` | Multi-dimensional audit evidence | 2026-12-25T21:22:10.516Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `cb2aff10` | Multi-dimensional audit evidence | 2026-12-25T21:22:14.132Z |
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `15d81a07` | Multi-dimensional audit evidence | 2026-12-25T21:38:59.474Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `7d2d4104` | Multi-dimensional audit evidence | 2026-12-25T21:52:42.989Z |

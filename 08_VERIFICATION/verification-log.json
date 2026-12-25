@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-GCDL",
-    "timestamp": "2026-12-23T15:57:27.849Z",
-    "repository": "gravitl/netmaker",
-    "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "a4dcb0540c6ee7bab13b813fe56830127c9ee672d75d809a706286d4a723f28a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-ZKUB",
     "timestamp": "2026-12-23T16:12:25.283Z",
     "repository": "Edge0/Audio8-ASR-Infinite",
@@ -7492,6 +7477,21 @@
     "contentHash": "3212894deeb61b4aff5963fa4e9b2fdb53a0d2605515990919d1b635c110b85c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-0WKN",
+    "timestamp": "2026-12-25T21:52:42.983Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "d76cba07c36465f2f57a803bcf0447ac1fff088756610b6f27d9d45c34607d1f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

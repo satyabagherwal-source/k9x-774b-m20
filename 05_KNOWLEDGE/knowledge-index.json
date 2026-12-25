@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T21:39:14.906Z",
+  "last_updated": "2026-12-25T21:52:59.969Z",
   "total_verified_learnings": 9415,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41054,
+  "total_items": 41055,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7759995ca0de8be8216b8072fc06268edffb94678fb238f691c5557a28e7809",
+      "content_hash": "1b7aea945f7d84c38f5eb067948626a18827209a6afeee9d1b0e238761e0c938",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T20:33:32.186Z"
+      "persisted_at": "2026-12-25T21:52:56.922Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5da4274b8d2b36e058c23fd9cee99bc03ea0eb443321433d9e2dd29bf55d33ee",
+      "content_hash": "bd6231292a130e33f6143ccd4f2c384fe102550c30cee7d9eac53615af7774f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T20:33:32.579Z"
+      "persisted_at": "2026-12-25T21:52:57.314Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -259518,8 +259518,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "d7131633",
-      "content_hash": "ddaf2ab5a59f76aa03c2b95fd552b05679557ebeee0f168ae3b2a64cad89b0fa",
+      "source_version": "7d2d4104",
+      "content_hash": "d76cba07c36465f2f57a803bcf0447ac1fff088756610b6f27d9d45c34607d1f",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -259624,7 +259624,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T22:37:49.705Z",
+      "verified_at": "2026-12-25T21:52:42.461Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259652,10 +259652,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-technical-construction-intelligence-fallow-rs-fallow-core-invar.md",
       "title": "Technical Construction Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "c801d2d1",
-      "content_hash": "e3e9ed7e017e8ed27625bd73eb3252c13a66b6fad896d701017d429b045659e0",
+      "source_version": "7d2d4104",
+      "content_hash": "5811790d479482e2f2c81577ed5dffd2dad4b207b51700c6f1b14635fea23c97",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T12:21:59.197Z"
+      "persisted_at": "2026-12-25T21:52:44.069Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow",
@@ -259664,10 +259664,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "d7131633",
-      "content_hash": "2e6ebf11aaa869a39bffb046bd5ebdaef5c68dd41e6d4b5282a2f1dad14f6333",
+      "source_version": "7d2d4104",
+      "content_hash": "c54285aac2b715a50f4bc61c742f9b67504ffb9b5e0cd165a06994773da58711",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T22:37:51.538Z"
+      "persisted_at": "2026-12-25T21:52:44.548Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -259789,9 +259789,9 @@
       "title": "Technical Construction Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf15bfa1a6a0d4607472435e99bae6f7fd6538861befa139c0be04c795343002",
+      "content_hash": "66e1b10653c3d6408378f4a344a8d58f4c58b934512d2b0c4cc944f1e8734bc2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T12:25:53.803Z"
+      "persisted_at": "2026-12-25T21:52:53.742Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow-learnings",
@@ -259801,9 +259801,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "b55b1977cd7a98d5235f9e8ab578497dbd5590ea81a27d58f73d9f258b8ec226",
+      "content_hash": "fd57bb77b419b6ba7344ddcc1be2c50c239ecedf92e95d8a4831b0150fcc9bf8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T22:38:41.705Z"
+      "persisted_at": "2026-12-25T21:52:54.193Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -275499,9 +275499,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb816ee10de5820b416b74f3241082aac3b722011c91d1496e18d38c88892d01",
+      "content_hash": "55f4ec3482c2b26985828272ed3e13b9e2031afb56dbac0f210c3487a3aca716",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T20:33:31.745Z"
+      "persisted_at": "2026-12-25T21:52:56.469Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -546149,13 +546149,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JI7Q-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-18ZI-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "58ee53294287a7e128760c5e5d43765652c5d624c957e4ebc2a5b7fa5b2dd7fa",
+      "content_hash": "f2be6f6fd7d0fdda356f1803edcba288c0fe0edf2a5ceca9a53cd01a248b16db",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T21:39:11.223Z"
+      "persisted_at": "2026-12-25T21:52:59.071Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -546165,9 +546165,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "01e01b7687e3d756aa4f4b83a69fd28ad899beadd2a1109e2edf5507e28fb171",
+      "content_hash": "e4763a65fdd87cda421d701667d3c735d87d1c16e9af1b7fd9135f951dea835d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T21:39:11.728Z"
+      "persisted_at": "2026-12-25T21:52:59.528Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -546177,9 +546177,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "033df9542099197e561ba606b83acf62038c56821873e9106f1d79bdb4137525",
+      "content_hash": "1d7ac666da0ee38deacefa613078ac8f453c4b5fbeba79af90ffd3851907f0c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T21:39:12.167Z"
+      "persisted_at": "2026-12-25T21:52:59.969Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -573082,13 +573082,13 @@
       "item_id": "candidate_directive-index-skip-password-protected-pdfs-and-unsupported-security-handlers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7246-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-16LC-index-skip-password-protected-pdfs-and-unsupported-security-handlers.md",
       "title": "index): skip password-protected PDFs and unsupported security handlers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "52391280d4b57fc2ac912b6f43ed388d960ed7a21267f857ccce2d84af05efb8",
+      "content_hash": "ed979e89b68e47268f42b0747a42b0870165292f9127c7554a7021c43f30d98c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T20:33:31.255Z"
+      "persisted_at": "2026-12-25T21:52:55.969Z"
     },
     "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes": {
       "item_id": "candidate_directive-worker-stop-saving-a-cut-off-page-when-monolith-is-killed-before-it-finishes",
@@ -578217,6 +578217,18 @@
       "content_hash": "3019f01fb2f33c53cda9b30d21402db3e9caab08aa2b88a02241d84deb979349",
       "domain_letter": "G",
       "persisted_at": "2026-12-25T21:39:08.474Z"
+    },
+    "candidate_directive-extract-core-credit-class-members-from-factories-contexts-and-dynamic-import": {
+      "item_id": "candidate_directive-extract-core-credit-class-members-from-factories-contexts-and-dynamic-import",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-14HH-extract-core-credit-class-members-from-factories-contexts-and-dynamic-import.md",
+      "title": "extract,core): credit class members from factories, contexts, and dynamic import",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d77a2ade24c926510724772d06a5b3f32ea16f98a163185d0f1cedf79519b6c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-25T21:52:53.239Z"
     }
   },
   "ai-builder-brain": {

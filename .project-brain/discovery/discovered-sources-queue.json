@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T21:39:07.829Z",
+  "updated_at": "2026-12-25T21:52:52.544Z",
   "stats": {
-    "total_discovered": 22842,
-    "approved_pending_harvest": 21722,
+    "total_discovered": 22843,
+    "approved_pending_harvest": 21723,
     "harvested_count": 0,
     "rejected_count": 1120,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21668,
+      "COMMUNITY_AND_EXPERT": 21669,
       "OFFICIAL_DOCUMENTATION": 691,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -494716,6 +494716,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
         "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-6807C902A2BA": {
+      "id": "SRC-6807C902A2BA",
+      "url": "https://github.com/fallow-rs/fallow/issues/7317",
+      "title": "https://github.com/fallow-rs/fallow/issues/7317",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T21:52:52.544Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
       }
     }
   }

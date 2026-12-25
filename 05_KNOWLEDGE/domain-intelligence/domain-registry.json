@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T21:39:14.466Z",
+  "last_updated": "2026-12-25T21:52:59.528Z",
   "total_records": 4808,
   "domains": {
     "A": {
@@ -21944,8 +21944,8 @@
       "title": "Technical Construction Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-technical-construction-intelligence-fallow-rs-fallow-core-invar.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "e3e9ed7e017e8ed27625bd73eb3252c13a66b6fad896d701017d429b045659e0",
-      "created_at": "2026-12-16T12:21:59.197Z"
+      "content_hash": "5811790d479482e2f2c81577ed5dffd2dad4b207b51700c6f1b14635fea23c97",
+      "created_at": "2026-12-25T21:52:44.069Z"
     },
     "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -21962,8 +21962,8 @@
       "title": "Technical Construction Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-learnings-technical-construction-intelligence-fallow-rs-fallow-.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "bf15bfa1a6a0d4607472435e99bae6f7fd6538861befa139c0be04c795343002",
-      "created_at": "2026-12-16T12:25:53.803Z"
+      "content_hash": "66e1b10653c3d6408378f4a344a8d58f4c58b934512d2b0c4cc944f1e8734bc2",
+      "created_at": "2026-12-25T21:52:53.742Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-co",
@@ -25979,8 +25979,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "eb816ee10de5820b416b74f3241082aac3b722011c91d1496e18d38c88892d01",
-      "created_at": "2026-12-25T20:33:31.745Z"
+      "content_hash": "55f4ec3482c2b26985828272ed3e13b9e2031afb56dbac0f210c3487a3aca716",
+      "created_at": "2026-12-25T21:52:56.469Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -81215,8 +81215,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "01e01b7687e3d756aa4f4b83a69fd28ad899beadd2a1109e2edf5507e28fb171",
-      "created_at": "2026-12-25T21:39:11.728Z"
+      "content_hash": "e4763a65fdd87cda421d701667d3c735d87d1c16e9af1b7fd9135f951dea835d",
+      "created_at": "2026-12-25T21:52:59.528Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

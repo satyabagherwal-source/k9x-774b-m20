@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "d7131633",
+    "sourceVersion": "7d2d4104",
     "license": "MIT",
-    "contentHash": "ddaf2ab5a59f76aa03c2b95fd552b05679557ebeee0f168ae3b2a64cad89b0fa",
-    "lastHarvestedAt": "2026-12-23T22:37:50.175Z",
+    "contentHash": "d76cba07c36465f2f57a803bcf0447ac1fff088756610b6f27d9d45c34607d1f",
+    "lastHarvestedAt": "2026-12-25T21:52:42.989Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
