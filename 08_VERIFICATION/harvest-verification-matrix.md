@@ -21836,3 +21836,8 @@
 | `CYCLE-20261225-U8PS` | `2026-12-25T13:51:38.656Z` | `xingkongliang/skills-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15927` | Yes (`59dbd73c...`) |
 | `CYCLE-20261225-UC3I` | `2026-12-25T13:51:43.038Z` | `nsh07/Tomato` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15928` | Yes (`62ff09b2...`) |
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T13:52:13.334Z` | `xingkongliang-skills-manager` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-377231E1` [Domain L] | Yes (`559be5df...`) |
+| `CYCLE-20261225-DK0I` | `2026-12-25T14:06:39.762Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`3a25f617...`) |
+| `CYCLE-20261225-DLJ5` | `2026-12-25T14:06:41.729Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15929` | Yes (`c5f7c79a...`) |
+| `CYCLE-20261225-DRJ6` | `2026-12-25T14:06:49.506Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15930` | Yes (`703a5f8a...`) |
+| `CYCLE-20261225-DTEE` | `2026-12-25T14:06:51.926Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15931` | Yes (`49e2ed71...`) |
+| `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T14:07:29.380Z` | `doobidoo-mcp-memory-service` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-20BC4867` [Domain H] | Yes (`bc758008...`) |

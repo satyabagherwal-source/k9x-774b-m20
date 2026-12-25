@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T13:52:22.466Z",
+  "last_updated": "2026-12-25T14:07:32.754Z",
   "total_verified_learnings": 9411,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40938,
+  "total_items": 40944,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213741,26 +213741,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7938,
       "title": "Empirical Invariant Guard in mod.rs",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "7c97739d",
+      "source_url": "https://github.com/rtk-ai/rtk",
+      "source_version": "bfdbcec4",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T17:04:43.603Z"
+      "verified_at": "2026-12-25T14:06:39.377Z"
     },
     "candidate_directive-empirical-invariant-guard-in-mod-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-mod-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N8FU-empirical-invariant-guard-in-mod-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DXDD-empirical-invariant-guard-in-mod-rs.md",
       "title": "Empirical Invariant Guard in mod.rs",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ceafb3f1d5d329b389f3d01653db86b0f607d39c86e5daeaafcafc456583247",
+      "content_hash": "170eb12ad8615912d287db8bb3877158c3d19b5e24daae570790a1acc7d7b719",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T20:48:24.187Z"
+      "persisted_at": "2026-12-25T14:06:57.075Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants",
@@ -231571,8 +231571,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "7557a91b",
-      "content_hash": "19e738223f9f06e58e66073ec69e86195b6d135dbc6977248dfb36fb680ba5b4",
+      "source_version": "7676803b",
+      "content_hash": "703a5f8a0ce2eb5e7c8a15c48581f081dc9e800dbe63bf4be1e211f8c8326d7a",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -231775,6 +231775,11 @@
           "number": 15708,
           "title": "put the last three modules under the log-injection guard",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15930,
+          "title": "docs(sync): cover the laptop that is often offline, correct stale hub guide clai",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231782,7 +231787,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T03:30:20.387Z",
+      "verified_at": "2026-12-25T14:06:49.117Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231824,10 +231829,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "7557a91b",
-      "content_hash": "91ebabe622ce0dcb46a395c13345b1e89e0544f0f1fade64d07a6839652bbdb1",
+      "source_version": "7676803b",
+      "content_hash": "765046b7beab1f6896459adc5168e159feb76738d5ac4f0285d05c49e3633055",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T03:30:21.978Z"
+      "persisted_at": "2026-12-25T14:06:50.270Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -231836,10 +231841,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "a854b29a",
-      "content_hash": "4d852c17707d11c8318e73a557bcbfc7496e559143c325123205a7b46a413e71",
+      "source_version": "7676803b",
+      "content_hash": "26c4407647ed43b6212e6d5901940e5b86cc993fa1c3669a58d5b118dc93b043",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T05:29:53.176Z"
+      "persisted_at": "2026-12-25T14:06:50.583Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -231848,10 +231853,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "a854b29a",
-      "content_hash": "552d738b76719c2ba56251f2f1348ff3a58ccd4ad4246470b2fcdf6f548610cd",
+      "source_version": "7676803b",
+      "content_hash": "5e74085c0d14b813c463dfe7fc07b69ecaaf7bbe6c857df5934882a95219730d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:29:53.625Z"
+      "persisted_at": "2026-12-25T14:06:50.857Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -239452,8 +239457,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "26eedeb4",
-      "content_hash": "ed10079eff3f15d32d4f55941edae21ef3a88cea1dd581facc8c82a7de077f0c",
+      "source_version": "7890617a",
+      "content_hash": "49e2ed717315c4aec5de983243f6e64290a37d0a44848ec62e486dd8d6c3a23b",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240406,6 +240411,11 @@
           "number": 15923,
           "title": "Take the remark rule out of the agentic ARC agent again",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15931,
+          "title": "Record what starting over does in the ARC benchmark",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240413,7 +240423,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T12:32:54.934Z",
+      "verified_at": "2026-12-25T14:06:51.498Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240467,10 +240477,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "26eedeb4",
-      "content_hash": "dd3b2e743dd2c60d473ff875c8f00878e257130a339de07d0901461fb114a7c4",
+      "source_version": "7890617a",
+      "content_hash": "d7430cadeabd698e4fa9fb7f29b38ff84823993be862196d81b568049d10f00a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T12:32:56.805Z"
+      "persisted_at": "2026-12-25T14:06:53.223Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242731,10 +242741,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "26eedeb4",
-      "content_hash": "2093b3a6d93a542b357ed5c29a8098b36d27f6b21828d5a745e7fe195b24289f",
+      "source_version": "7890617a",
+      "content_hash": "50a18863aa5d63b310d2fcf7781796323d59dffd9b32aac1b8a907583083e4db",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T12:32:56.089Z"
+      "persisted_at": "2026-12-25T14:06:52.642Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -269046,9 +269056,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca752dc7c81542040764df8bc3944962ce4a8e8fb1127e2709fdfa1920c59b45",
+      "content_hash": "8c663f199c39460caf76b07016f08d6dbe6ebe1b77073833a9400f7c98048f79",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T14:12:22.653Z"
+      "persisted_at": "2026-12-25T14:07:31.240Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -269058,9 +269068,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "110d0bef01f3646aa7f7139c857c6145e82867f92a9818a2cde8fd89af00f3a9",
+      "content_hash": "ac36a2a7286504c51edeff7b4d5345a10b817fe58d8b83732f2451e92c59bc78",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T14:12:22.934Z"
+      "persisted_at": "2026-12-25T14:07:31.590Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -269070,9 +269080,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "765b075a8497302023dd6d94ba4e8fcb6b8ea22577f6c706e17d94caf3f89492",
+      "content_hash": "5199409d6651e0be7cf7550794a042fe85b1c2287e3a8ba1c87daa1f7a8e8f64",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T14:12:23.181Z"
+      "persisted_at": "2026-12-25T14:07:32.754Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -270223,8 +270233,8 @@
       "slug": "modelcontextprotocol-kotlin-sdk",
       "platform": "github",
       "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
-      "source_version": "59fa923f",
-      "content_hash": "27ee7088d510b728ab8ba9eab0d1756348b4379670b57224aabfa04fd065e736",
+      "source_version": "926a5c68",
+      "content_hash": "c5f7c79a672eab706ffc85552fcecaf23564947ddbc30a6c1c0c1c47cf95556d",
       "dossier_path": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "promoted_rules": [
@@ -270262,6 +270272,11 @@
           "number": 13767,
           "title": "serve SEP-2640 skills",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15929,
+          "title": "evaluate client transport state error message",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270269,7 +270284,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T23:04:16.670Z",
+      "verified_at": "2026-12-25T14:06:41.330Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270311,10 +270326,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "source_version": "59fa923f",
-      "content_hash": "5bde5d12b124fbffaffa8ea354750819ae1d1c40bf5cf10eaefcd799e6a3a66d",
+      "source_version": "926a5c68",
+      "content_hash": "76500ccd3a21add9ccb5c2d57d64dfbbbccb354defeba275743b33f17786c802",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T23:04:17.600Z"
+      "persisted_at": "2026-12-25T14:06:42.464Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd",
@@ -270324,9 +270339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for modelcontextprotocol-kotlin-sdk-learnings",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "9216542dee1bb194cc5e2b05ec8ae46373856dccbe846c176bceacd555859310",
+      "content_hash": "c04e413045deac62be300a36fa7295da5541e4bd56211be3181f3456dac8af33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T23:04:47.970Z"
+      "persisted_at": "2026-12-25T14:06:59.331Z"
     },
     "rule-8647": {
       "learning_id": "rule-8647",
@@ -270386,9 +270401,9 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "42ac1181a529c67ccb42ccfff426d6f7ac129721f0984454e96c83b6066f077d",
+      "content_hash": "e07504d2553b0b8a17ef0d14c3f9d1c221f997a9ca4337c643f796b27ee686f2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T23:04:47.715Z"
+      "persisted_at": "2026-12-25T14:06:59.028Z"
     },
     "candidate_directive-ci-nightly-fixes-2026-11-13": {
       "item_id": "candidate_directive-ci-nightly-fixes-2026-11-13",
@@ -281208,8 +281223,8 @@
       "slug": "rtk-ai-rtk",
       "platform": "github",
       "source_url": "https://github.com/rtk-ai/rtk",
-      "source_version": "a73d9bb7",
-      "content_hash": "3b7ccf889251a185978b875003c440369d47a6b732e5ebe2aa902c43d4b37407",
+      "source_version": "bfdbcec4",
+      "content_hash": "3a25f6178e63bc2b71b103ccf6a213ed7a5cdb11684850c84600fdefd85209e7",
       "dossier_path": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "promoted_rules": [
@@ -281334,7 +281349,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T22:18:02.969Z",
+      "verified_at": "2026-12-25T14:06:39.377Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281376,10 +281391,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "repository": "rtk-ai/rtk",
-      "source_version": "a73d9bb7",
-      "content_hash": "72b89c37c17b923c113e9c9cf5e7977e7d33795e5cfd51c36a6248eae11ae93a",
+      "source_version": "bfdbcec4",
+      "content_hash": "d7d456f02042628a9f6f2843ad80790a9f0a30a8a860b24b92888f53a71061db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:18:04.356Z"
+      "persisted_at": "2026-12-25T14:06:40.540Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk",
@@ -281388,10 +281403,10 @@
       "relative_path": "08_VERIFICATION/rtk-ai-rtk-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk.md",
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai/rtk",
       "repository": "rtk-ai/rtk",
-      "source_version": "a73d9bb7",
-      "content_hash": "9b052e0b6d4763f50245ae190626b2f1a02b7e16ef4ba88ecc1038f48bd6e827",
+      "source_version": "bfdbcec4",
+      "content_hash": "ecb5fb0cedacb038d30474a66119806be36b6af1389eb1ead01308b827d2a05a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:18:04.879Z"
+      "persisted_at": "2026-12-25T14:06:40.869Z"
     },
     "rule-8761": {
       "learning_id": "rule-8761",
@@ -281427,9 +281442,9 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4ffa967c6bfaaa960556a63d83f27e45d4991370db6ad903bba4c65683b5ff2",
+      "content_hash": "b5104b159806b8526d1b8dec470bbc3f7fe65de5c7f3b38b83669f1a786984a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:18:19.299Z"
+      "persisted_at": "2026-12-25T14:06:57.423Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings",
@@ -281439,9 +281454,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai-rtk-learnings",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "41e94256c92c87cdca29fcd2a81df7c60a908feeeb18824da7c38e8dad7c9ce4",
+      "content_hash": "e8790a07d27faffbe126651ec7cd65123f29b96128413afb8025bae76921ca8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:18:19.682Z"
+      "persisted_at": "2026-12-25T14:06:57.723Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -375498,10 +375513,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "26eedeb4",
-      "content_hash": "95dc3e7a30961df675a35b4e7ea57af11b91158e4c4f31473b2c2760c6aa8e70",
+      "source_version": "7890617a",
+      "content_hash": "2b8bc8aa9644a10c73636c34d99a1caf599ed7fc2e156d5d89ad232c097b0cbc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T12:32:56.463Z"
+      "persisted_at": "2026-12-25T14:06:52.957Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -576517,6 +576532,84 @@
       "content_hash": "2c7925e140a7efc4ed0cbabafe7d20f7bf5a48127e2ef49c012a50df19807131",
       "domain_letter": "K",
       "persisted_at": "2026-12-25T13:52:17.985Z"
+    },
+    "rule-15929": {
+      "learning_id": "rule-15929",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15929,
+      "title": "evaluate client transport state error message",
+      "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
+      "source_version": "926a5c68",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T14:06:41.330Z"
+    },
+    "candidate_directive-evaluate-client-transport-state-error-message": {
+      "item_id": "candidate_directive-evaluate-client-transport-state-error-message",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DYMF-evaluate-client-transport-state-error-message.md",
+      "title": "evaluate client transport state error message",
+      "repository": "modelcontextprotocol-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b77cfaeb6b7e8f39160c6d9679afa198920e95ae704a5b076dc75df9b76244d2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-25T14:06:58.695Z"
+    },
+    "rule-15930": {
+      "learning_id": "rule-15930",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15930,
+      "title": "docs(sync): cover the laptop that is often offline, correct stale hub guide clai",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "7676803b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T14:06:49.117Z"
+    },
+    "candidate_directive-docs-sync-cover-the-laptop-that-is-often-offline-correct-stale-hub-guide-clai": {
+      "item_id": "candidate_directive-docs-sync-cover-the-laptop-that-is-often-offline-correct-stale-hub-guide-clai",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ENF9-docs-sync-cover-the-laptop-that-is-often-offline-correct-stale-hub-guide-clai.md",
+      "title": "docs(sync): cover the laptop that is often offline, correct stale hub guide clai",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7176377eb4eb7423536e1f7e606dc14de0ede88ee6aa878ede1a035c9c948f12",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-25T14:07:30.838Z"
+    },
+    "rule-15931": {
+      "learning_id": "rule-15931",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15931,
+      "title": "Record what starting over does in the ARC benchmark",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "7890617a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T14:06:51.498Z"
+    },
+    "candidate_directive-record-what-starting-over-does-in-the-arc-benchmark": {
+      "item_id": "candidate_directive-record-what-starting-over-does-in-the-arc-benchmark",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DTOX-record-what-starting-over-does-in-the-arc-benchmark.md",
+      "title": "Record what starting over does in the ARC benchmark",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "7890617a",
+      "content_hash": "95a9557add8bffa6a44bf2ceeefba3e710a81a9391816d6f4a9884a5234e758b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-25T14:06:52.306Z"
     }
   },
   "ai-builder-brain": {

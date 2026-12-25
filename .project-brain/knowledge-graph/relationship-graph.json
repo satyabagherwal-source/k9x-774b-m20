@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-25T13:52:13.330Z",
+  "updated_at": "2026-12-25T14:07:29.374Z",
   "statistics": {
-    "total_nodes": 1227,
+    "total_nodes": 1228,
     "total_edges": 432,
     "domain_distribution": {
       "D": 581,
       "M": 1,
-      "H": 333,
+      "H": 334,
       "J": 42,
       "K": 110,
       "L": 35,
@@ -27354,6 +27354,28 @@
       ],
       "created_at": "2026-12-25T13:52:13.329Z",
       "updated_at": "2026-12-25T13:52:13.329Z"
+    },
+    "DOM-H-20BC4867": {
+      "id": "DOM-H-20BC4867",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Requires Cloudflare account + API token: Minimal for Lite token required for Zilliz Cloud",
+      "summary": "Requires Cloudflare credentials -> Minimal for Lite; token required for Zilliz Cloud",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://doobidoo-mcp-memory-service/doobidoo-mcp-memory-service-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "**Setup complexity**",
+        "author_or_entity": "AI-Builder-Brain Project Learning (doobidoo-mcp-memory-service)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-25T14:07:29.374Z",
+      "updated_at": "2026-12-25T14:07:29.374Z"
     }
   },
   "edges": [

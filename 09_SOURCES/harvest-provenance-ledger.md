@@ -21869,3 +21869,8 @@ Every entry in this ledger must capture:
 | `learn-github-xingkongliang-skills-manager` | `https://github.com/xingkongliang/skills-manager` | `15bd5d4a` | Multi-dimensional audit evidence | 2026-12-25T13:51:38.660Z |
 | `learn-github-nsh07-tomato` | `https://github.com/nsh07/Tomato` | `c37d88af` | Multi-dimensional audit evidence | 2026-12-25T13:51:43.042Z |
 | `learn-dom-l-377231e1` | `project://xingkongliang-skills-manager` | `15bd5d4a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md` | 2026-12-25T13:52:13.334Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `bfdbcec4` | Multi-dimensional audit evidence | 2026-12-25T14:06:39.769Z |
+| `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `926a5c68` | Multi-dimensional audit evidence | 2026-12-25T14:06:41.736Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `7676803b` | Multi-dimensional audit evidence | 2026-12-25T14:06:49.512Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7890617a` | Multi-dimensional audit evidence | 2026-12-25T14:06:51.933Z |
+| `learn-dom-h-20bc4867` | `project://doobidoo-mcp-memory-service` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md` | 2026-12-25T14:07:29.380Z |

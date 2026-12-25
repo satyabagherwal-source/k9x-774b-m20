@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T13:52:17.039Z",
+  "updated_at": "2026-12-25T14:07:30.265Z",
   "stats": {
-    "total_discovered": 22707,
-    "approved_pending_harvest": 21593,
+    "total_discovered": 22711,
+    "approved_pending_harvest": 21596,
     "harvested_count": 0,
-    "rejected_count": 1114,
+    "rejected_count": 1115,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21537,
+      "COMMUNITY_AND_EXPERT": 21541,
       "OFFICIAL_DOCUMENTATION": 689,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -491788,6 +491788,87 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nsh07-tomato-learnings.md",
         "fileName": "nsh07-tomato-learnings.md"
+      }
+    },
+    "SRC-50E0963DD8F2": {
+      "id": "SRC-50E0963DD8F2",
+      "url": "https://github.com/rtk-ai/rtk/actions/runs/44316210703",
+      "title": "https://github.com/rtk-ai/rtk/actions/runs/44316210703",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T14:06:56.590Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
+        "fileName": "rtk-ai-rtk-learnings.md"
+      }
+    },
+    "SRC-39D80A4CED6F": {
+      "id": "SRC-39D80A4CED6F",
+      "url": "https://github.com/doobidoo/mcp-memory-service/pull/2382",
+      "title": "https://github.com/doobidoo/mcp-memory-service/pull/2382",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T14:07:29.842Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
+        "fileName": "doobidoo-mcp-memory-service-learnings.md"
+      }
+    },
+    "SRC-4EA6F75DF60B": {
+      "id": "SRC-4EA6F75DF60B",
+      "url": "https://hub.example.com:8443/",
+      "title": "https://hub.example.com:8443/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T14:07:30.054Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
+        "fileName": "doobidoo-mcp-memory-service-learnings.md"
+      }
+    },
+    "SRC-70958CA68098": {
+      "id": "SRC-70958CA68098",
+      "url": "http://127.0.0.1:8000/mcp%60",
+      "title": "http://127.0.0.1:8000/mcp%60",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-25T14:07:30.265Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
+        "fileName": "doobidoo-mcp-memory-service-learnings.md"
       }
     }
   }

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "26eedeb4",
+    "sourceVersion": "7890617a",
     "license": "Apache-2.0",
-    "contentHash": "ed10079eff3f15d32d4f55941edae21ef3a88cea1dd581facc8c82a7de077f0c",
-    "lastHarvestedAt": "2026-12-25T12:32:55.376Z",
+    "contentHash": "49e2ed717315c4aec5de983243f6e64290a37d0a44848ec62e486dd8d6c3a23b",
+    "lastHarvestedAt": "2026-12-25T14:06:51.933Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "7557a91b",
+    "sourceVersion": "7676803b",
     "license": "Apache-2.0",
-    "contentHash": "19e738223f9f06e58e66073ec69e86195b6d135dbc6977248dfb36fb680ba5b4",
-    "lastHarvestedAt": "2026-12-24T03:30:20.972Z",
+    "contentHash": "703a5f8a0ce2eb5e7c8a15c48581f081dc9e800dbe63bf4be1e211f8c8326d7a",
+    "lastHarvestedAt": "2026-12-25T14:06:49.512Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -7843,10 +7843,10 @@
     "repository": "rtk-ai/rtk",
     "platform": "github",
     "sourceUrl": "https://github.com/rtk-ai/rtk",
-    "sourceVersion": "a73d9bb7",
+    "sourceVersion": "bfdbcec4",
     "license": "Apache-2.0",
-    "contentHash": "3b7ccf889251a185978b875003c440369d47a6b732e5ebe2aa902c43d4b37407",
-    "lastHarvestedAt": "2026-12-17T22:18:03.428Z",
+    "contentHash": "3a25f6178e63bc2b71b103ccf6a213ed7a5cdb11684850c84600fdefd85209e7",
+    "lastHarvestedAt": "2026-12-25T14:06:39.769Z",
     "learningId": "learn-github-rtk-ai-rtk"
   },
   "gao-sun-eul": {
@@ -8203,10 +8203,10 @@
     "repository": "modelcontextprotocol/kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
-    "sourceVersion": "59fa923f",
+    "sourceVersion": "926a5c68",
     "license": "NOASSERTION",
-    "contentHash": "27ee7088d510b728ab8ba9eab0d1756348b4379670b57224aabfa04fd065e736",
-    "lastHarvestedAt": "2026-12-12T23:04:17.002Z",
+    "contentHash": "c5f7c79a672eab706ffc85552fcecaf23564947ddbc30a6c1c0c1c47cf95556d",
+    "lastHarvestedAt": "2026-12-25T14:06:41.736Z",
     "learningId": "learn-github-modelcontextprotocol-kotlin-sdk"
   },
   "ivanvorobei-swiftui": {

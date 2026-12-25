@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T13:52:21.709Z",
-  "total_records": 4788,
+  "last_updated": "2026-12-25T14:07:31.240Z",
+  "total_records": 4789,
   "domains": {
     "A": {
       "total": 61,
@@ -2642,7 +2642,7 @@
       ]
     },
     "H": {
-      "total": 1307,
+      "total": 1308,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3950,7 +3950,8 @@
         "domain_intelligence-technical-construction-intelligence-flyhero-antumi-core-invariants",
         "DOM-H-FE5E306A",
         "domain_intelligence-technical-construction-intelligence-xingrui7878-crypto-lokospace-ai-desktop-lear",
-        "domain_intelligence-technical-construction-intelligence-flyhero-antumi-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-flyhero-antumi-learnings-core-invariants",
+        "DOM-H-20BC4867"
       ]
     },
     "I": {
@@ -15738,8 +15739,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "91ebabe622ce0dcb46a395c13345b1e89e0544f0f1fade64d07a6839652bbdb1",
-      "created_at": "2026-12-24T03:30:21.978Z"
+      "content_hash": "765046b7beab1f6896459adc5168e159feb76738d5ac4f0285d05c49e3633055",
+      "created_at": "2026-12-25T14:06:50.270Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -18551,8 +18552,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "2093b3a6d93a542b357ed5c29a8098b36d27f6b21828d5a745e7fe195b24289f",
-      "created_at": "2026-12-25T12:32:56.089Z"
+      "content_hash": "50a18863aa5d63b310d2fcf7781796323d59dffd9b32aac1b8a907583083e4db",
+      "created_at": "2026-12-25T14:06:52.642Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -24454,8 +24455,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "ca752dc7c81542040764df8bc3944962ce4a8e8fb1127e2709fdfa1920c59b45",
-      "created_at": "2026-12-22T14:12:22.653Z"
+      "content_hash": "8c663f199c39460caf76b07016f08d6dbe6ebe1b77073833a9400f7c98048f79",
+      "created_at": "2026-12-25T14:07:31.240Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -24820,8 +24821,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "content_hash": "5bde5d12b124fbffaffa8ea354750819ae1d1c40bf5cf10eaefcd799e6a3a66d",
-      "created_at": "2026-12-12T23:04:17.600Z"
+      "content_hash": "76500ccd3a21add9ccb5c2d57d64dfbbbccb354defeba275743b33f17786c802",
+      "created_at": "2026-12-25T14:06:42.464Z"
     },
     "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria",
@@ -24829,8 +24830,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-learnings-architecture-intelligence-modelcontext.md",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
-      "content_hash": "42ac1181a529c67ccb42ccfff426d6f7ac129721f0984454e96c83b6066f077d",
-      "created_at": "2026-12-12T23:04:47.715Z"
+      "content_hash": "e07504d2553b0b8a17ef0d14c3f9d1c221f997a9ca4337c643f796b27ee686f2",
+      "created_at": "2026-12-25T14:06:59.028Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants",
@@ -26905,8 +26906,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "72b89c37c17b923c113e9c9cf5e7977e7d33795e5cfd51c36a6248eae11ae93a",
-      "created_at": "2026-12-17T22:18:04.356Z"
+      "content_hash": "d7d456f02042628a9f6f2843ad80790a9f0a30a8a860b24b92888f53a71061db",
+      "created_at": "2026-12-25T14:06:40.540Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -26914,8 +26915,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-learnings-quality-verification-intelligence-rtk-ai-rtk-learnings-core.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "d4ffa967c6bfaaa960556a63d83f27e45d4991370db6ad903bba4c65683b5ff2",
-      "created_at": "2026-12-17T22:18:19.299Z"
+      "content_hash": "b5104b159806b8526d1b8dec470bbc3f7fe65de5c7f3b38b83669f1a786984a5",
+      "created_at": "2026-12-25T14:06:57.423Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -87096,6 +87097,40 @@
       "repository": "nsh07-tomato-learnings",
       "content_hash": "2c7925e140a7efc4ed0cbabafe7d20f7bf5a48127e2ef49c012a50df19807131",
       "created_at": "2026-12-25T13:52:17.985Z"
+    },
+    "DOM-H-20BC4867": {
+      "record_id": "DOM-H-20BC4867",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Requires Cloudflare account + API token: Minimal for Lite token required for Zilliz Cloud",
+      "content": "Minimal for Lite; token required for Zilliz Cloud",
+      "content_hash": "bc758008747ff2a9bedd66ecf92e998ee5aaa8de3eea70eb045dbbfe8279c060",
+      "summary": "Requires Cloudflare credentials -> Minimal for Lite; token required for Zilliz Cloud",
+      "provenance": {
+        "source_uri": "project://doobidoo-mcp-memory-service/doobidoo-mcp-memory-service-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "**Setup complexity**",
+        "author_or_entity": "AI-Builder-Brain Project Learning (doobidoo-mcp-memory-service)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of doobidoo-mcp-memory-service"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-25T14:07:29.309Z"
     }
   }
 }

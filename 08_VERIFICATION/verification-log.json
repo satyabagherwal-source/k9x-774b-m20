@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-S6J0",
-    "timestamp": "2026-12-23T12:22:43.212Z",
-    "repository": "sensenova/SenseNova-Loop-9B",
-    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-    "contentHash": "19af3564fbaad334a04c083f30f2cd83e4c8cbb0d03bb9fe443803badd841eb5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-SE93",
-    "timestamp": "2026-12-23T12:22:53.223Z",
-    "repository": "expo/expo",
-    "learningId": "learn-github-expo-expo",
-    "contentHash": "385c5dbcfb1e3377cf7ec9a625786fed693ba110de3a557ca1872b113408243b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-SEHA",
-    "timestamp": "2026-12-23T12:22:53.518Z",
-    "repository": "opentofu/opentofu",
-    "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "e600edccc269864e261b141801d7eac5df2acfb359cf566d9c4941704f43a19f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-SHOC",
-    "timestamp": "2026-12-23T12:22:57.660Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "4e4314316bac31218f03912fd80e72ecd41b8627b515d7a794620ffc2a00f250",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-OFAY",
     "timestamp": "2026-12-23T12:47:47.578Z",
     "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
@@ -7490,6 +7430,66 @@
     "repository": "nsh07/Tomato",
     "learningId": "learn-github-nsh07-tomato",
     "contentHash": "62ff09b22d1fcc1d197a5836610bcfe72c481a18f7acf9842432a688746b175e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-DK0I",
+    "timestamp": "2026-12-25T14:06:39.762Z",
+    "repository": "rtk-ai/rtk",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "3a25f6178e63bc2b71b103ccf6a213ed7a5cdb11684850c84600fdefd85209e7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-DLJ5",
+    "timestamp": "2026-12-25T14:06:41.729Z",
+    "repository": "modelcontextprotocol/kotlin-sdk",
+    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+    "contentHash": "c5f7c79a672eab706ffc85552fcecaf23564947ddbc30a6c1c0c1c47cf95556d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-DRJ6",
+    "timestamp": "2026-12-25T14:06:49.506Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "703a5f8a0ce2eb5e7c8a15c48581f081dc9e800dbe63bf4be1e211f8c8326d7a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-DTEE",
+    "timestamp": "2026-12-25T14:06:51.926Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "49e2ed717315c4aec5de983243f6e64290a37d0a44848ec62e486dd8d6c3a23b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

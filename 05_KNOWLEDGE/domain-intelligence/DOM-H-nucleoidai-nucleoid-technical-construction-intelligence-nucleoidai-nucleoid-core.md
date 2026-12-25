@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "26eedeb4",
+  "source_version": "7890617a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T12:32:55.757Z",
+  "timestamp": "2026-12-25T14:06:52.305Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `26eedeb4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T12:32:55.757Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `7890617a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T14:06:52.305Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T12:32:53.596Z  
+> **Harvest Timestamp**: 2026-12-25T14:06:50.074Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -453,7 +453,7 @@ known.generationConfig.extra_body.tools = tools.map(
 
 const project: string = join(directory, ".qwen");
 const systemSettings: string = join(tmpdir(), "qwen-code.json");
-mkdirSync(project);
+mkdirSync(project, { recursive: true });
 writeFileSync(join(project, ".env"), "");
 writeFileSync(join(project, "output-language.md"), "");
 writeFileSync(systemSettings, JSON.stringify(configuration));
@@ -875,251 +875,443 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26eedeb4` (2026-12-25)
-**Commit Message**: Take the remark rule out of the agentic ARC agent again
+### Incident Patch 1: `7890617a` (2026-12-25)
+**Commit Message**: Record what starting over does in the ARC benchmark
 
-The rule asked for a remark before each step and showed no gain. The ARC
-Benchmark ran its 33 puzzles once with each harness: with the rule 30
-matched exactly with OpenCode, 29 with Pi and 27 with Qwen Code, without
-it 29, 29 and 28, together 86 of 99 both times.
-
-The model did talk its steps through more often, in 95 of the 99 runs
-instead of 82. But more runs got stuck: 10 took more than 60 requests
-instead of 3, and all runs together took 2,231 instead of 1,624. They
-repeated a call that was accepted, such as reading one example 48 times
-in a row, with the same sentence each time.
-
-solver.md is as it was in b962926b, and the README records the trial.
-process.pdf stays as it is: the rule changed no step that it shows.
+The ARC Benchmark ran its 34 puzzles once with each harness within one
+hour, without the guard of 78505e23 and with it. 88 and 91 of 102
+matched, which one run each does not tell apart. With the guard, 11 runs
+started over and 8 of them then matched. One run instead of 7 took more
+than 60 requests, all runs together took 1,649 instead of 1,948, and
+they cost $0.81 instead of $1.17.
 
 Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
-**File**: `arc/agentic/README.md` (modified, +22/-25)
+**File**: `arc/agentic/README.md` (modified, +8/-1)
 ```diff
-@@ -666,12 +666,12 @@ The agent reads instructions and tool descriptions alongside JSON data:
-   go on, and every answer of the workbench, with error codes and field
-   paths instead of explanations.
- 
--The model runs without reasoning, so the remarks it writes between its calls
--are all it works out in words. A run without remarks often repeats one refused
--call until its turns are over. Two things make the model write them: the last
--rule of `solver.md`, which asks for a remark before each step and after a
--refused call, and OpenCode's note, after which it writes them by itself in most
--runs. The counts are under [Verification](#verification).
-+The note does more than inform. The model runs without reasoning, so the
-+remarks it writes between its calls are all it works out in words. With the
-+note it says before most steps what it is about to do, and it corrects a
-+refused call. Without the note it only calls tools, and such a silent run often
-+repeats one refused call until its turns are over. The counts are under
-+[Verification](#verification).
- 
- The examples follow `static`'s rule for the shared few-shot context: the agent
- may read every instruction dataset, the running puzzle's own included.
-@@ -779,11 +779,11 @@ the dataset PDF belong to the workspace, not to `agentic`.
-   answered and had their calls carried out, the one that called `submit`
-   among them. The request that the end of the run cuts off is not in it,
-   and the run cannot tell whether the provider bills that request.
--- **Loops.** A run can repeat one refused call until its turns are over. It
--  does when the model leaves out the [remarks](#what-the-model-reads) that
--  `solver.md` asks for, or repeats an empty one. In the benchmark of 2026-12-25,
--  before `solver.md` asked for them, Pi wrote one and the same sentence through
--  168 refused calls for `3aa6fb7a`.
-+- **Loops.** A run can repeat one step until its turns are over, with the same
-+  call and the same [remark](#what-the-model-reads). The call may be refused
-+  each time, 168 times in one run of the benchmark of 2026-12-25, or accepted:
-+  other runs read one example 48 times in a row, or the status 115 times.
-+  Nothing in the program notices that.
- - **Repaired arguments.** Before Qwen Code calls the workbench, it repairs
-   arguments that are not valid JSON: single quotes, a code fence, an end that
-   is cut off. No setting stops it, so a call that OpenCode and Pi refuse can
-@@ -889,33 +889,30 @@ of "Checks" and "Figures" above that were added after its run of 2026-12-23,
- and the end of a run at its submission, were not part of that run.
- 
- Pi and Qwen Code were compared with OpenCode on 2026-12-25, with the default
--model. The last rule of `solver.md`, which asks for remarks, was added after
--that, so no whole run has measured it yet.
-+model.
- 
- - **The benchmark.** The **ARC Benchmark** workflow ran its 33 puzzles once with
-   each harness. OpenCode and Pi matched 29 exactly and Qwen Code 28, no clear
-   difference in one run each. None of the three matched `0520fde7`, `8be77c9e`
-   and `fafffa47`. OpenCode also missed `28bf18c6`, Pi `3aa6fb7a`, and Qwen Code
-   `0ca9ddb6` and `0d3d703e`.
-+- **A rule that asks for remarks** was tried in `solver.md` the same day and
-+  taken out again: say before each step what you are about to do, and after a
-+  refused call what was wrong and what you change. The benchmark matched 30, 29
-+  and 27 with it, together 86 of 99 as before. The model wrote a remark in at
-+  least half of its steps in 95 of the 99 runs instead of 82, but more runs got
-+  [stuck](#limits): 10 took more than 60 requests instead of 3.
- - **Without the note.** Before Pi and Qwen Code got OpenCode's
-   [note](#what-the-model-reads), local runs on the six puzzles of the
-   [batch runner](../README.md#parallel-local-run) matched all six exactly with
-   OpenCode and four each with Pi and Qwen Code. In three more runs each on
-   `3aa6fb7a` and `0ca9ddb6`, OpenCode matched in 5 of 6, Pi and Qwen Code in 1
-   of 6 each.
- - **Remarks.** On `3aa6fb7a` and `0ca9ddb6`, eight runs each were cut off after
--  five steps. The table counts the runs in which the model wrote a remark in at
--  least half of its steps, with OpenCode's [note](#what-the-model-reads) in the
--  prompt, with the last rule of `solver.md`, with both and with neither.
--  OpenCode always adds its note. Qwen Code had its own startup context only in
--  the row of the note, so its present setup, with all three, is not among them.
--
--  | In the prompt     | OpenCode | Pi     | Qwen Code |
--  | ----------------- | -------- | ------ | --------- |
--  | Neither           |          | 0 of 8 | 0 of 8    |
--  | The note          | 6 of 8   | 8 of 8 | 6 of 8    |
--  | The rule          |          | 7 of 8 | 6 of 8    |
--  | The note and rule | 8 of 8   | 8 of 8 | 8 of 8    |
-+  five steps. The model wrote a remark in at least half of its steps in 6 runs
-+  with OpenCode, 8 with Pi and 6 with Qwen Code. Without the no
-```
-
-**File**: `arc/agentic/agent/agents/solver.md` (modified, +0/-1)
-```diff
-@@ -69,4 +69,3 @@ Work from the whole to the parts.
- - The prediction is what the rules and your drawings produce. There is no way to pass an answer grid, so do not look for one.
- - Go on until `arc_submit` answers `{"ok": true, "frozen": true}`. Do not stop to ask or to report.
- - Call several tools in one step when they do not depend on each other, such as reading several examples, setting the instances of several training pairs or drawing several objects.
--- Before the calls of each step, say in one or two sentences what you are about to do. After a refused call, say first what the issues name and what you change.
+@@ -865,7 +865,14 @@ Past offline checks called no model:
+   the others, at most 3 calls in a row brought nothing new. With each harness, a
+   scripted model that repeated a read, a refused call, three calls in turn, two
+   world models in turn or the status started over and was solved exactly, and
+-  one that never stopped repeating failed after its three turns.
++  one that never stopped repeating failed after its three turns. With the
++  default model, the ARC Benchmark of 2026-12-25 ran its 34 puzzles once with
++  each harness within one hour, without the limit and with it: 88 and 91 of 102
++  matched, which one run each does not tell apart. With the limit, 11 runs
++  started over and 8 of them then matched. Only 1 run instead of 7 took more
++  than 60 requests, all runs together took 1,649 instead of 1,948, and the
++  longest 213 seconds instead of 684. `0ca9ddb6` went round in circles in turn
++  after turn, so starting over does not always help.
+ - **OpenCode.** Runs went end to end through the SDK, version 2.4.5,
+   against a scripted stand-in for the model, with every outbound connection
+   refused and recorded. They covered two puzzles solved exactly, refused
 ```
 
 ---
 
-### Incident Patch 2: `8d5a9ad9` (2026-12-25)
-**Commit Message**: Ask the agentic ARC agent for a remark before each step
+### Incident Patch 2: `78505e23` (2026-12-25)
+**Commit Message**: Start the agentic ARC agent over when it goes round in circles
 
-The model runs without reasoning, so what it writes between its calls is
-all it works out in words. Some runs wrote nothing there, or the same
-empty sentence again and again, and repeated a refused call until their
-turns were over. solver.md now asks for a remark before each step and,
-after a refused call, for what was wrong and what changes. The user
-decided this.
+The model can get stuck and repeat the same calls until its turns are
+over: a refused call 168 times, or an accepted one, such as reading one
+example 48 times in a row. An instruction did not stop that, so the
+program notices it now.
 
-In runs cut off after five steps, the model kept writing remarks in 8 of
-8 runs with each harness, against 6 of 8 with OpenCode before. No whole
-run has measured the rule yet.
+A call brings nothing new when the agent has made the same call before in
+its session and the work stands as it did then. After five such calls in
+a row, workbench.repeats, the turn ends and the next one starts over: the
+harness opens a new session, the workbench is emptied, and the agent gets
+the task again. It counts among the three turns, works the same with
+OpenCode, Pi and Qwen Code, and null turns it off.
 
-The README records the ARC Benchmark of the commit before this one,
-without the rule: OpenCode and Pi matched 29 of 33 puzzles exactly, Qwen
-Code 28.
+Checked without a model: the recorded calls of 64 whole runs were played
+through the workbench. The limit ended all 27 runs that had not matched,
+at call 16 in the median, and one of the 37 that had, which had repeated
+itself 55 times. In the other 36, at most three calls in a row brought
+nothing new. Scripted runs that repeated a read, a refusal, several calls
+in turn or the status started over and were solved with each harness, on
+Windows and on Linux. No run with the real model
 
-The ARC instructions now accept that Qwen Code repairs tool arguments
-that are not valid JSON, for Qwen Code alone, because no setting stops
-it. process.pdf stays as it is: the rule changes no step that it shows.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +4/-2)
+**File**: `.claude/agents/arc-improver.agent.md` (modified, +4/-4)
 ```diff
-@@ -144,8 +144,10 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
- - Require every tool call to carry one JSON object of arguments matching the
-   tool's schema. Validate its structure and values before code execution or
-   grid composition. Reject malformed JSON, invalid grids, and unknown
--  operations explicitly; never strip text to manufacture success. What the
--  agent writes besides its tool calls is shown and never acted on.
-+  operations explicitly; never strip text to manufacture success. One exception
-+  is accepted: Qwen Code itself repairs arguments that are not valid JSON before
-+  it calls the workbench, and no setting stops it. What the agent writes besides
-+  its tool calls is shown and never acted on.
- - Keep errors visible. A refused call, and any other model-facing retry, uses
-   JSON error codes and field paths, stays within the caller's budget, and never
-   supplies test answers. Nucleoid's own diagnostic has a JSON field of its own.
+@@ -59,10 +59,10 @@ Paths start from `arc/agentic/`.
+ - Look for a call repeated unchanged, the same refusal twice, a turn that ends
+   at the step limit, a step the agent skips and a submission over open checks.
+ - A higher limit does not fix a loop that goes in circles.
+-- Commit `e246e744` took out a guard against repeated calls, the components
+-  handed over with the puzzle and the examples in the system prompt. When runs
+-  of today's code call for one of them, build the smallest version, measure it
+-  like any other change, and say in the report that it had been taken out.
++- Commit `e246e744` took out the components handed over with the puzzle and the
++  examples in the system prompt. When runs of today's code call for one of them,
++  build the smallest version, measure it like any other change, and say in the
++  report that it had been taken out.
+ 
+ **Data flow:** what the model reads and writes.
+ 
 ```
 
-**File**: `arc/agentic/README.md` (modified, +44/-27)
+**File**: `arc/README.md` (modified, +15/-10)
 ```diff
-@@ -666,12 +666,12 @@ The agent reads instructions and tool descriptions alongside JSON data:
-   go on, and every answer of the workbench, with error codes and field
-   paths instead of explanations.
- 
--The note does more than inform. The model runs without reasoning, so the
--remarks it writes between its calls are all it works out in words. With the
--note it says before most steps what it is about to do, and it corrects a
--refused call. Without the note it only calls tools, and such a silent run often
--repeats one refused call until its turns are over. The counts are under
--[Verification](#verification).
-+The model runs without reasoning, so the remarks it writes between its calls
-+are all it works out in words. A run without remarks often repeats one refused
-+call until its turns are over. Two things make the model write them: the last
-+rule of `solver.md`, which asks for a remark before each step and after a
-+refused call, and OpenCode's note, after which it writes them by itself in most
-+runs. The counts are under [Verification](#verification).
- 
- The examples follow `static`'s rule for the shared few-shot context: the agent
- may read every instruction dataset, the running puzzle's own included.
-@@ -779,13 +779,18 @@ the dataset PDF belong to the workspace, not to `agentic`.
-   answered and had their calls carried out, the one that called `submit`
-   among them. The request that the end of the run cuts off is not in it,
-   and the run cannot tell whether the provider bills that request.
--- **Silent runs.** With every harness, the model writes no
--  [remarks](#what-the-model-reads) in some runs, and such a run can repeat one
--  refused call until its turns are over.
-+- **Loops.** A run can repeat one refused call until its turns are over. It
-+  does when the model leaves out the [remarks](#what-the-model-reads) that
-+  `solver.md` asks for, or repeats an empty one. In the benchmark of 2026-12-25,
-+  before `solver.md` asked for them, Pi wrote one and the same sentence through
-+  168 refused calls for `3aa6fb7a`.
- - **Repaired arguments.** Before Qwen Code calls the workbench, it repairs
-   arguments that are not valid JSON: single quotes, a code fence, an end that
-   is cut off. No setting stops it, so a call that OpenCode and Pi refuse can
--  reach the workbench there.
-+  reach the workbench there. The
-+  [ARC instructions](../../.claude/rules/arc.instructions.md#json-data-in-json-data-out)
-+  accept that for Qwen Code alone. The workbench checks the repaired arguments
-+  like any others.
- 
- ## Verification
- 
-@@ -881,24 +886,36 @@ Results with a real model come from the **ARC Benchmark** workflow, which the
- workspace describes under
- [GitHub Actions reporting](../README.md#github-actions-reporting). The checks
- of "Checks" and "Figures" above that were added after its run of 2026-12-23,
--and the end of a run at its submission, are not measured with a real model.
+@@ -4219,7 +4219,7 @@ flowchart LR
+         subgraph CALL["One MCP request"]
+             direction LR
+             srv["MCP SERVER<br/><b>WorkbenchServer</b><br/>127.0.0.1, path /mcp, only<br/>with the token. tools/list:<br/>the tools and their schemas"]
+-            disp["CODE · <b>Workbench.call</b><br/>One call at a time. Checks the tool's name, its JSON arguments and whether its step is possible now"]
++            disp["CODE · <b>Workbench.call</b><br/>One call at a time. Checks the tool's name, its JSON arguments and whether its step is possible now. Counts repeats"]
+             srv --> disp
+         end
+         subgraph TOOLS["The tool runs"]
+@@ -4242,7 +4242,7 @@ flowchart LR
+         host["CODE<br/><b>HarnessConductor.conduct</b><br/>OpenCode, the default, Pi or Qwen Code in a worker thread, one session. Waits up to 30 s for the tools"]
+         subgraph TURN["One turn, at most 60 requests"]
+             direction TB
+-            msg["CODE · <b>Conversation.solve</b><br/>First: operation solve, puzzle_id. Later: operation continue, reason, status"]
++            msg["CODE · <b>Conversation.solve</b><br/>First, or from scratch: operation solve, puzzle_id. Later: operation continue, reason, status"]
+             ask("MODEL · <b>One request</b><br/>The agent solver calls tools, or stops")
+             tool["MCP CLIENT · <b>The harness</b><br/>arc_&lt;tool&gt; calls, one by one"]
+             msg --> ask
+@@ -4257,12 +4257,12 @@ flowchart LR
+         ok(["Exit status: wrong cells, at<br/>most 255. 0: exact match"])
+         host --> TURN
+         attach ----->|submit| dif
+-        TURN -->|"no call,<br/>or submit"| frozen
++        TURN -->|"no call, submit<br/>or 5 repeats"| frozen
+         frozen -->|no| turns
+         frozen -->|yes| stop
+         stop --> dif
+         dif --> ok
+-        turns -->|"no: next<br/>turn"| TURN
++        turns -->|"no: next turn,<br/>after repeats<br/>from scratch"| TURN
+         turns -->|yes| cfail
+         TURN -.->|"3600 s are over,<br/>harness failed,<br/>internal_error"| cfail
+     end
+@@ -4306,12 +4306,17 @@ flowchart LR
+ In the agentic solver, `src/flow.ts` forwards conductor and workbench events to
+ `src/reporting/journal.ts`, which writes them through the solver's own
+ `src/reporting/run-log.ts`, and turns display events into milestones in
+-`src/reporting/terminal/milestones.ts`. The three turns, the 3600 seconds and
+-the 60 seconds of a Nucleoid run are settings in `agentic/arc.config.json`,
+-and the 60 requests are the `steps` in `agentic/agent/agents/solver.md`.
 -
--Pi and Qwen Code were compared with OpenCode in local runs of the default model
--on 2026-12-25. The benchmark as a whole is not measured with either.
--
-+and the end of a run at its submission, were not part of that run.
+-A harness's turn ends when the agent calls no more tools or when `submit` is
+-accepted, whichever comes first. OpenCode reports a request's usage only after
++`src/reporting/terminal/milestones.ts`. The three turns, the 5 repeats, the 3600
++seconds and the 60 seconds of a Nucleoid run are settings in
++`agentic/arc.config.json`, and the 60 requests are the `steps` in
++`agentic/agent/agents/solver.md`.
 +
-+Pi and Qwen Code were compared with OpenCode on 2026-12-25, with the default
-+model. The last rule of `solver.md`, which asks for remarks, was added after
-+that, so no whole run has measured it yet.
-+
-+- **The benchmark.** The **ARC Benchmark** workflow ran its 33 puzzles once with
-+  each harness. OpenCode and Pi matched 29 exactly and Qwen Code 28, no clear
-+  difference in one run each. None of the three matched `0520fde7`, `8be77c9e`
-+  and `fafffa47`. OpenCode also missed `28bf18c6`, Pi `3aa6fb7a`, and Qwen Code
-+  `0ca9ddb6` and `0d3d703e`.
-+- **Without the note.** Before Pi and Qwen Code got OpenCode's
-+  [note](#what-the-model-reads), local runs on the six puzzles of the
-+  [batch runner](../README.md#parallel-local-run) matched all six exactly with
-+  OpenCode and four each with Pi and Qwen Code. In three more runs each on
-+  `3aa6fb7a` and `0ca9ddb6`, OpenCode matched in 5 of 6, Pi and Qwen Code in 1
-+  of 6 each.
- - **Remarks.** On `3aa6fb7a` and `0ca9ddb6`, eight runs each were cut off after
--  five steps. The model wrote a remark in at least half of its steps in 6 runs
--  with OpenCode, 8 with Pi and 6 with Qwen Code. Without the
--  [note](#what-the-model-reads) and Qwen Code's own startup context, it did so
--  in none of 8 runs with Pi and none of 8 with Qwen Code.
--- **Whole runs without the note.** On the six puzzles of the
--  [batch runner](../README.md#parallel-local-run), OpenCode matched all six
--  exactly, Pi and Qwen Code four each. In three more runs each on `3aa6fb7a`
--  and `0ca9ddb6`, OpenCode matched in 5 of 6, Pi and Qwen Code in 1 of 6 each.
--- **Whole runs with the note.** On `3aa6fb7a`, with a single turn, Pi matched
--  in 4 of 4 runs, against 0 of 4 without the note, and Qwen Code in 2 of 4. Its
--  startup context, which it now gets as well, was still switched off then, so
--  its present set
++A harness's turn ends when the agent calls no more tools, when `submit` is
++accepted or when 5 calls in a row have brought
++[nothing new](agentic/README.md#circles), whichever comes first. After such
++repeats, `src/conductor/harness.ts` closes the harness, empties the workbench and
++opens the harness again, so that the next turn starts from scratch in a new
++session. OpenCode reports a request's usage only after
+ its calls, so after an accepted `submit`, `src/conductor/harness.ts` waits for
+ the usage of the request that submitted, at most five seconds, and the run's
+ totals include it. Pi and Qwen Code have reported it by then.
 ```
 
-**File**: `arc/agentic/agent/agents/solver.md` (modified, +1/-0)
+**File**: `arc/agentic/README.md` (modified, +36/-15)
 ```diff
-@@ -69,3 +69,4 @@ Work from the whole to the parts.
- - The prediction is what the rules and your drawings produce. There is no way to pass an answer grid, so do not look for one.
- - Go on until `arc_submit` answers `{"ok": true, "frozen": true}`. Do not stop to ask or to report.
- - Call several tools in one step when they do not depend on each other, such as reading several examples, setting the instances of several training pairs or drawing several objects.
-+- Before the calls of each step, say in one or two sentences what you are about to do. After a refused call, say first what the issues name and what you change.
+@@ -111,6 +111,7 @@ solver runs: it imports nothing from another solver's directory.
+    **Study**, **Learn** or **Predict**, numbered as they come.
+ 5. When the agent stops without a prediction, it gets one more message:
+    `{"operation":"continue","reason":"prediction_not_submitted","status":{…}}`.
++   When it goes [round in circles](#circles), it starts over instead.
+ 6. `submit` freezes the prediction, and the run ends there: the conductor
+    waits no longer for the agent, and a harness ends the agent's turn. Only
+    then does the flow read the expected output, compare, and finish the log
+@@ -456,6 +457,18 @@ What differs from `static`:
+ - The agent may hand statements in again and draw again. `static` drops what
+   fails and goes on.
+ 
++### Circles
++
++The model can get stuck and repeat its calls until the run ends, whether they
++are refused or accepted. The workbench notices that: a call brings nothing new
++when the agent has made the same call before in its session and the work stands
++as it did then. After `workbench.repeats` such calls in a row, by default five,
++the turn ends and the next one starts over: the harness opens a new session, the
++workbench is emptied, and the agent gets the task again. In the old session the
++model would read its own repetitions and go on with them. A turn that ends this
++way counts among the `turns`. With `null` as the setting, the agent never starts
++over.
++
+ ### What stays with the program
+ 
+ The agent manages the flow. It does not get to decide the following.
+@@ -534,6 +547,7 @@ Paths start from `arc/agentic/`.
+ | `conductor`                    | `opencode`          | Who manages the flow                                               |
+ | `workbench.tools`              | all eleven          | The tools the agent is offered; `submit` must be among them        |
+ | `workbench.gate`               | `override`          | What open checks mean for a submission                             |
++| `workbench.repeats`            | `5`                 | After how many [repeated calls](#circles) the agent starts over    |
+ | `workbench.synthesis.routines` | one, as in `static` | How each variation moves and turns the objects of a training pair  |
+ 
+ `reporter`, `nucleoid` and `conductor` each select a registered
+@@ -568,21 +582,22 @@ The harnesses differ in this:
+ | Arguments that are not valid JSON | Refused                | Refused                           | [Repaired](#limits) where it can     |
+ | Cost in the summary               | What OpenRouter bills  | What OpenRouter bills             | Computed from the prices in its file |
+ 
+-A turn lasts until the agent calls no more tools or its prediction is frozen,
+-whichever comes first. Once `submit` is accepted, the conductor waits until
+-the request that called it has reported its usage, at most five seconds, then
+-interrupts the session and closes the harness. The interruption cuts off a
+-request that is under way, which is at most one, and ends the session for
+-good: the next run in that home does not continue it. In OpenCode, a call that
+-such a request had already started fails with `Tool execution interrupted`,
+-which the run shows as an alert.
++A turn lasts until the agent calls no more tools, its prediction is frozen or it
++goes [round in circles](#circles), whichever comes first. Once `submit` is
++accepted, the conductor waits until the request that called it has reported its
++usage, at most five seconds, then interrupts the session and closes the harness.
++The interruption cuts off a request that is under way, which is at most one, and
++ends the session for good: the next run in that home does not continue it. In
++OpenCode, a call that such a request had already started fails with
++`Tool execution interrupted`, which the run shows as an alert.
+ 
+ **`attach`** starts no agent. It prints where the workbench listens and the
+ `Authorization` header a request must carry, and waits until some agent has
+ submitted. Any client of the Model Context Protocol can attach: Streamable
+ HTTP, JSON answers, no session. Its options are `agent` and `model`, the
+ names the header and the log show, and `timeout`. It refuses the harnesses'
+ other options, so it needs a configuration of its own instead of `--conductor`.
++An agent that attaches is not stopped when it goes round in circles.
+ 
+ ```json
+ { "conductor": { "use": "attach", "options": { "timeout": 600 } } }
+@@ -683,7 +698,7 @@ Unlike the fixed pipeline, it reads only the ones it asks for.
+ | -------------------------- | ------------------------------- | ------------------------------------------------------------- |
+ | `@tool(definition)`        | every tool method               | Offers the method to the agent and checks its arguments       |
+ | `@requires(check)`         | every tool but `status`         | States a precondition: `open`, `defined`                      |
+-| `@serialized`              | `Workbench.call`                | Runs the calls an agent sends at once 
+```
+
+**File**: `arc/agentic/arc.config.json` (modified, +1/-0)
+```diff
+@@ -49,6 +49,7 @@
+       "status"
+     ],
+     "gate": "override",
++    "repeats": 5,
+     "synthesis": {
+       "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
+     }
+```
+
+**File**: `arc/agentic/src/conductor/conductor.ts` (modified, +4/-1)
+```diff
+@@ -32,7 +32,7 @@ export type AgentEvent =
+   /** A model request failed and the harness is sending it again. */
+   | { type: "retrying"; attempt: number; error: string }
+   /** The agent stopped without a prediction; another turn follows. */
+-  | { type: "unfinished"; turn_number: number };
++  | { type: "unfinished"; turn_number: number; stuck: boolean };
+ 
+ /** One puzzle for an agent to solve at a workbench. */
+ export interface Mission {
+@@ -43,6 +43,9 @@ export interface Mission {
+   finished(): boolean;
+   /** Settles once the agent has submitted its prediction. */
+   whenFinished(): Promise<void>;
++  stuck(): boolean;
++  whenStuck(): Promise<void>;
++  restart(): Promise<void>;
+   /** The workbench's status document, for an agent that is told to go on. */
+   status(): unknown;
+   observe(event: AgentEvent): void;
+```
+
+**File**: `arc/agentic/src/conductor/harness.ts` (modified, +62/-35)
+```diff
+@@ -82,15 +82,15 @@ class Unfinished extends AgentError {
+     this.prototype.name = "Unfinished";
+   }
+ 
+-  constructor(turns: number) {
++  constructor(turns: number, stuck: boolean) {
+     super(
+-      `The agent stopped without submitting a prediction after ${turns} ${turns === 1 ? "turn" : "turns"}`,
++      `The agent ${stuck ? "went round in circles" : "stopped"} without submitting a prediction after ${turns} ${turns === 1 ? "turn" : "turns"}`,
+     );
+   }
+ }
+ 
+ interface Setup {
+-  readonly host: HarnessHost;
++  readonly open: () => HarnessHost;
+   readonly harness: Harness;
+   readonly options: HarnessOptions;
+   readonly mission: Mission;
+@@ -124,24 +124,25 @@ export abstract class HarnessConductor implements Conductor {
+     const workspace: string = await this.workspace();
+ 
+     try {
+-      const host = new HarnessHost(
+-        harness.name,
+-        harness.worker,
+-        {
+-          config,
+-          directory: join(workspace, "work"),
+-          home,
+-          agent: options.agent,
+-          model: options.model,
+-        },
+-        this.environment(mission, home, join(workspace, "tmp")),
+-        (event: AgentEvent) => {
+-          mission.observe(event);
+-        },
+-      );
++      const open = (): HarnessHost =>
++        new HarnessHost(
++          harness.name,
++          harness.worker,
++          {
++            config,
++            directory: join(workspace, "work"),
++            home,
++            agent: options.agent,
++            model: options.model,
++          },
++          this.environment(mission, home, join(workspace, "tmp")),
++          (event: AgentEvent) => {
++            mission.observe(event);
++          },
++        );
+       const deadline: AbortSignal = AbortSignal.timeout(options.timeout * 1000);
+       const conversation = new Conversation({
+-        host,
++        open,
+         harness,
+         options,
+         mission,
+@@ -152,7 +153,7 @@ export abstract class HarnessConductor implements Conductor {
+       try {
+         await conversation.solve();
+       } finally {
+-        await host.close();
++        await conversation.close();
+       }
+     } finally {
+       await rm(workspace, {
+@@ -231,41 +232,63 @@ function throughProxy(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+ 
+ class Conversation {
+   private turns = 0;
++  private started = false;
++  private host: HarnessHost;
+ 
+-  constructor(private readonly setup: Setup) {}
++  constructor(private readonly setup: Setup) {
++    this.host = setup.open();
++  }
+ 
+   @retry<Conversation>({
+     attempts: (conversation) => conversation.setup.options.turns,
+     when: (error) => error instanceof Unfinished,
+-    onRetry: (conversation) => {
+-      conversation.setup.mission.observe({
++    onRetry: async (conversation) => {
++      const { mission } = conversation.setup;
++      const stuck: boolean = mission.stuck();
++      mission.observe({
+         type: "unfinished",
+         turn_number: conversation.turns,
++        stuck,
+       });
++      if (stuck) {
++        await conversation.startOver();
++      }
+     },
+   })
+   async solve(): Promise<void> {
+     const { mission } = this.setup;
+     this.turns += 1;
+     mission.observe({ type: "turn", turn_number: this.turns });
+ 
+-    await this.say(
+-      this.turns === 1
+-        ? { operation: "solve", puzzle_id: mission.puzzle_id }
+-        : {
+-            operation: "continue",
+-            reason: "prediction_not_submitted",
+-            status: mission.status(),
+-          },
+-    );
++    const message = this.started
++      ? {
++          operation: "continue",
++          reason: "prediction_not_submitted",
++          status: mission.status(),
++        }
++      : { operation: "solve", puzzle_id: mission.puzzle_id };
++    this.started = true;
++    await this.say(message);
+ 
+     if (!mission.finished()) {
+-      throw new Unfinished(this.turns);
++      throw new Unfinished(this.turns, mission.stuck());
+     }
+   }
+ 
++  async close(): Promise<void> {
++    await this.host.close();
++  }
++
++  private async startOver(): Promise<void> {
++    await this.host.close();
++    await this.setup.mission.restart();
++    this.host = this.setup.open();
++    this.started = false;
++  }
++
+   private async say(message: object): Promise<void> {
+-    const { host, harness, mission, signal } = this.setup;
++    const { host } = this;
++    const { harness, mission, signal } = this.setup;
+     if (signal.aborted) {
+       throw this.stopped();
+     }
+@@ -277,8 +300,12 @@ class Conversation {
+       await Promise.race([
+         host.prompt(JSON.stringify(message)),
+         mission.whenFinished(),
++        mission.whenStuck(),
+       ]);
+-      if (mission.finished() && harness.reportsUsage === "after_calls") {
++      if (
++        harness.reportsUsage === "after_calls" &&
++        (mission.finished() || mission.stuck())
++      ) {
+         await host.whenUsageReported();
+       }
+     } catch (error) {
+```
+
+**File**: `arc/agentic/src/conductor/qwen-code-worker.ts` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ known.generationConfig.extra_body.tools = tools.map(
+ 
+ const project: string = join(directory, ".qwen");
+ const systemSettings: string = join(tmpdir(), "qwen-code.json");
+-mkdirSync(project);
++mkdirSync(project, { recursive: true });
+ writeFileSync(join(project, ".env"), "");
+ writeFileSync(join(project, "output-language.md"), "");
+ writeFileSync(systemSettings, JSON.stringify(configuration));
+```
+
+**File**: `arc/agentic/src/config/schema.ts` (modified, +1/-0)
+```diff
+@@ -80,6 +80,7 @@ export const ConfigSchema = z.strictObject({
+        * `off` lets it pass.
+        */
+       gate: z.enum(GATES).default("override"),
++      repeats: z.int().min(1).nullable().default(5),
+       /** How the `synthesize` tool makes variations of the training pairs. */
+       synthesis: z
+         .strictObject({
 ```
 
 #### Recent Merged Pull Requests:
@@ -1148,13 +1340,13 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Take the remark rule out of the agentic ARC agent again
+## X. Record what starting over does in the ARC benchmark
 
 **RULE**:
 When implementing operations in `arc/agentic/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26eedeb4`: Take the remark rule out of the agentic ARC agent again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7890617a`: Record what starting over does in the ARC benchmark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/agentic/README.md`.
@@ -1162,50 +1354,24 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The note does more than inform. The model runs without reasoning, so the
-remarks it writes between its calls are all it works out in words. With the
-note it says before most steps what it is about to do, and it corrects a
-refused call. Without the note it only calls tools, and such a silent run often
-repeats one refused call until its turns are over. The counts are under
-[Verification](#verification).
-- **Loops.** A run can repeat one step until its turns are over, with the same
-  call and the same [remark](#what-the-model-reads). The call may be refused
-  each time, 168 times in one run of the benchmark of 2026-12-25, or accepted:
-  other runs read one example 48 times in a row, or the status 115 times.
-  Nothing in the program notices that.
-model.
-- **A rule that asks for remarks** was tried in `solver.md` the same day and
-  taken out again: say before each step what you are about to do, and after a
-  refused call what was wrong and what you change. The benchmark matched 30, 29
-  and 27 with it, together 86 of 99 as before. The model wrote a remark in at
-  least half of its steps in 95 of the 99 runs instead of 82, but more runs got
-  [stuck](#limits): 10 took more than 60 reques
+  one that never stopped repeating failed after its three turns. With the
+  default model, the ARC Benchmark of 2026-12-25 ran its 34 puzzles once with
+  each harness within one hour, without the limit and with it: 88 and 91 of 102
+  matched, which one run each does not tell apart. With the limit, 11 runs
+  started over and 8 of them then matched. Only 1 run instead of 7 took more
+  than 60 requests, all runs together took 1,649 instead of 1,948, and the
+  longest 213 seconds instead of 684. `0ca9ddb6` went round in circles in turn
+  after turn, so starting over does not always help.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-The model runs without reasoning, so the remarks it writes between its calls
-are all it works out in words. A run without remarks often repeats one refused
-call until its turns are over. Two things make the model write them: the last
-rule of `solver.md`, which asks for a remark before each step and after a
-refused call, and OpenCode's note, after which it writes them by itself in most
-runs. The counts are under [Verification](#verification).
-- **Loops.** A run can repeat one refused call until its turns are over. It
-  does when the model leaves out the [remarks](#what-the-model-reads) that
-  `solver.md` asks for, or repeats an empty one. In the benchmark of 2026-12-25,
-  before `solver.md` asked for them, Pi wrote one and the same sentence through
-  168 refused calls for `3aa6fb7a`.
-model. The last rule of `solver.md`, which asks for remarks, was added after
-that, so no whole run has measured it yet.
-  five steps. The table counts the runs in which the model wrote a remark in at
-  least half of its steps, with OpenCode's [note](#what-the-model-reads) in the
-  prompt, with the last rule of `solver.md`, with both and with neither.
-  OpenCode always adds its note. Qwen Code had its ow
+  one that never stopped repeating failed after its three turns.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26eedeb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7890617a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

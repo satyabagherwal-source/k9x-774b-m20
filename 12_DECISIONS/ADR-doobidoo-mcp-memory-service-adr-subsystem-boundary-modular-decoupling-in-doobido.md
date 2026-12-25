@@ -4,17 +4,17 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "7557a91b",
+  "source_version": "7676803b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T03:30:21.477Z",
+  "timestamp": "2026-12-25T14:06:49.909Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `7557a91b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T03:30:21.477Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `7676803b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T14:06:49.909Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
@@ -30,7 +30,7 @@ During deep inspection of doobidoo/mcp-memory-service, modular boundaries, perfo
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T03:30:18.884Z  
+> **Harvest Timestamp**: 2026-12-25T14:06:47.671Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of doobidoo/mcp-memory-service, modular boundaries, perfo
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2232 stars
+- **Stars / Engagement**: 2237 stars
 
 ---
 
@@ -2838,11 +2838,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2397** (2026-12-25): **[Bug]: Cloudflare tag filters miss stored tags with capital letters**
+  *Symptoms*: On the Cloudflare backend, a tag filter misses memories whose stored tag contains a capital letter. This is the Cloudflare side of #2361. PR #2382 fixes the shared re-check in `search_memories()`, which covers sqlite-vec and hybrid.  I found this by reading the code on `main` (2b6295c3), following a review comment on [#2382](https://github.com/doobidoo/mcp-memory-service/pull/2382#discussion_r5047367881). I have not run it against a live D1 database.  *Edited on 2026-12-25: scope narrowed to three functions. `build_tag_search_query()` is now out of scope, because a delete path uses it.*  ### Cause  The MCP handlers lowercase the requested tags (`normalize_tags`), while document ingestion stores tags as typed. The Cloudflare queries compare with `t.name IN (...)`, and `tags.name` is declared `TEXT UNIQUE NOT NULL` without `COLLATE NOCASE`, so `projectatlas` does not match `ProjectAtlas`.  ### Scope  Make the tag comparison ignore letter case in these three functions in `src/mcp_memory_service/storage/cloudflare.py`:  - `_load_rows_by_vector_id()`, used by `retrieve()` and `recall()`: `memory_search` with a query and `tags` - `get_all_memories()` and `count_all_memories()`: `memory_list` with `tags`  With `tag_match="all"`, the last two check `COUNT(DISTINCT t.name) = ?`. If a memory carries both `Ops` and `ops`, a case-insensitive match counts two names for one requested tag, so the count has to use the lowercased name as well.  ### Out of scope  - `build_tag_search_query()` s
+
 - **Issue #2337** (2026-12-23): **[Bug]: Recent Memories stays stale when returning to Dashboard after a document import**
   *Symptoms*: ### Bug Description  While reproducing #2336, I noticed a separate issue with how the Dashboard refreshes after a document import.  Even after the import completes successfully, returning to the Dashboard can leave the Recent Memories list outdated, although the newly imported document is already available through the memories API.  ### Steps to Reproduce  1. Open Dashboard and wait for Recent Memories to load. Use a small database so the new document will be on the first page. 2. Open Documents and upload a small text file with a unique name and new content. 3. Wait for **Completed**, then click **Dashboard** without reloading. 4. Check Recent Memories immediately. In the browser’s Network panel, look for a new GET /api/memories?page=1&page_size=100 request on navigation. 5. Compare the list with a separate GET /api/memories request. Leave Dashboard visible until the next automatic refresh.  ### Expected Behavior  Returning to Dashboard should show the imported document promptly. If the user returns during processing, the list should update once the import completes.  ### Actual Behavior  Switching back did not trigger a memories request. The API returned the new document while the list still showed the previous entries. In one run, the document appeared about 25.6 seconds after returning. Reloading showed it immediately. No error appeared.  ### Storage Backend  sqlite-vec (local)  ### Operating System  Windows  ### Python Version  Python 3.12.1  ### MCP Memory Service Versi
-
-- **Issue #2312** (2026-12-21): **memory_distill rewrites get the run's date instead of the source note's**
-  *Symptoms*: ### Bug Description  `memory_distill` stores each rewrite as a new memory without a date, so the rewrite's `created_at` is the time of the distill run. The source's hash is kept in `metadata.source_hash`, but its date is not.  That reverses older and newer for any pair that involves a rewrite. A distilled copy of an old note looks newer than a note that replaced the source in the meantime. Anything that orders by `created_at` reads it the wrong way round, for example the #1460 pair export and `as_of` queries.  I found it while labeling pairs for #1460. One distill run on my store wrote about 53 rewrites in seven minutes, and 4 of the pairs I labeled came out with older and newer reversed because of it.  ### Steps to Reproduce  1. Store note A (long enough for distill, 200+ characters). 2. Some time later, store note B that replaces A. 3. Run `memory_distill` with `dry_run: false` so that A is among the candidates. 4. Compare the rewrite of A with B: the rewrite carries the run's `created_at`, later than B.  ### Expected Behavior  The rewrite carries the source's `created_at`, as the forgetting step already does when it writes a compressed copy (`consolidation/forgetting.py` passes `created_at=memory.created_at`). The time of the run could go in metadata next to `source_hash`.  ### Actual Behavior  The rewrite is dated at the run. The code is unchanged on main at a854b29a: `handle_memory_distill` in `server_impl.py` calls `memory_service.store_memory(content=..., tags=..., mem
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2859,738 +2859,584 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b09ea30c` (2026-12-23)
-**Commit Message**: fix(logging): put the last three modules under the log-injection guard (#2352)
+### Incident Patch 1: `9cfcccc2` (2026-12-25)
+**Commit Message**: docs(sync): cover the laptop that is often offline, correct stale hub guide claims (#2401)
 
-* fix(logging): put the last three modules under the log-injection guard
+The sync hub guide only described hybrid clients, which refuse to start while
+the hub is unreachable. Add the sqlite_vec + delta-sync setup for a laptop that
+leaves the hub's network, and point to it from the backend comparison.
 
-graph_service.py logged content hashes, exception texts and max_hops as they
-came in, and two warnings in memory_service.py still built their text with
-f-strings. Outside data now goes through _sanitize_log_value(). The hybrid
-mixin only needed a counter read into its own name.
+Also correct statements that were overtaken by the fixes for #1521 and #1522:
+first sync installs a baseline, tombstones block creates that did not know about
+the delete, embedding_pending can be repaired, and regenerate_embeddings.py
+writes the store partition. Say that a client's own /mcp answers 401 without a
+key or anonymous access.
 
-Fixes #1146
-
-* fix(logging): cover logger.exception and the graph arguments in the guard
-
-The scans skipped logger.exception(), and hash1, hash2, max_depth and
-contradicted_hash were not listed as outside data. Both gaps hid unwrapped
-values, in memory_service.py, milvus.py and milvus_graph.py.
-
-Refs #1146
-
-**File**: `changelog.d/1146.fixed.md` (added, +6/-0)
+**File**: `.env.example` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,6 @@
-+- **The last modules with unsanitised log values are under the log-injection guard (#1146).**
-+  `services/graph_service.py`, `services/memory_service.py` and `storage/mixins/hybrid.py` join
-+  the guarded list. Content hashes, exception texts and tool arguments they log now go through
-+  `_sanitize_log_value()`. The guard's scans also read `logger.exception()` calls and the hash
-+  and depth arguments of the graph tools, which turned up one call in `storage/milvus.py` and
-+  two in `storage/milvus_graph.py`.
+@@ -339,9 +339,9 @@ MCP_OAUTH_SQLITE_PATH=./data/oauth.db
+ #                                               # so a stdio-only spoke must also run the HTTP process
+ # MCP_SYNC_PEERS=hub                            # spoke only: comma-separated peer ids
+ # MCP_SYNC_PEER_URL=https://hub.example.com:8443
+-# MCP_SYNC_PEER_API_KEY=the-hub-MCP_API_KEY     # deliberately NOT MCP_API_KEY: setting
+-#                                               # MCP_API_KEY here would turn on auth for this
+-#                                               # spoke's own /mcp endpoint too
++# MCP_SYNC_PEER_API_KEY=the-hub-MCP_API_KEY     # deliberately NOT MCP_API_KEY: that is
++#                                               # the key this spoke's own /mcp endpoint and
++#                                               # REST API demand from their callers
+ # MCP_SYNC_BASIC_USER=nginx-user                # only if the hub sits behind nginx auth_basic
+ # MCP_SYNC_BASIC_PASS=nginx-password
+ # MCP_SYNC_PEER_SSL_CA_FILE=/etc/ssl/private/mcp-hub-ca.pem  # spoke only: CA bundle (PEM) that
 ```
 
-**File**: `src/mcp_memory_service/services/graph_service.py` (modified, +21/-13)
+**File**: `docs/guides/STORAGE_BACKENDS.md` (modified, +7/-1)
 ```diff
-@@ -24,6 +24,7 @@
- import logging
- from typing import Any, Dict, Optional
+@@ -14,7 +14,7 @@
+ | **Setup complexity** | Minimal — no credentials | Requires Cloudflare account + API token | Requires Cloudflare credentials | Minimal for Lite; token required for Zilliz Cloud |
+ | **Best for** | Development, single-user | Edge / cloud-only deployments | **Production (recommended default)** | Dedicated vector DB deployments, scaling to millions+ |
+ | **Offline operation** | Yes | No | Yes (syncs when online) | Yes (Lite) / depends on server location |
+-| **Multi-device sync** | No (file-based) | Yes (via Cloudflare) | Yes (via Cloudflare background sync) | Yes (Milvus server / Zilliz Cloud shared) |
++| **Multi-device sync** | Via [delta-sync](self-hosted-sync-hub.md#delta-sync-between-clients-optional) to your own hub | Yes (via Cloudflare) | Yes (via Cloudflare background sync) | Yes (Milvus server / Zilliz Cloud shared) |
+ | **Scale ceiling** | ~100K+ memories | Vectorize-limited (millions) | Same as Cloudflare | ~1M (Lite) / billions (server, Zilliz Cloud) |
+ | **External embedding APIs** | Supported (Ollama, vLLM, TEI, OpenAI-compatible) | Not supported | Not supported | Not supported (uses local sentence-transformers) |
  
-+from ..compat import _sanitize_log_value
- from ..storage.graph import GraphStorage
+@@ -159,6 +159,12 @@ Config:
+   MCP_MEMORY_STORAGE_BACKEND=sqlite_vec
+ ```
+ 
++If the laptop should share memories with a server of your own, keep `sqlite_vec` and add
++delta-sync: it works offline and catches up once the server is reachable again. See
++[A laptop that is often offline](self-hosted-sync-hub.md#a-laptop-that-is-often-offline).
++Hybrid with an HTTP secondary does not fit here, because it refuses to start while the
++server is unreachable.
++
+ ### Production workstation with cloud backup
+ ```
+ Recommended: hybrid
+```
+
+**File**: `docs/guides/self-hosted-sync-hub.md` (modified, +62/-19)
+```diff
+@@ -127,6 +127,11 @@ export MCP_EMBEDDING_MODEL=all-MiniLM-L6-v2        # same as the hub
+ # optional: tune MCP_HYBRID_SYNC_INTERVAL / MCP_HYBRID_BATCH_SIZE as for Cloudflare
+ ```
+ 
++**A hybrid client does not start while the hub is unreachable.** The startup check of the hub's
++embedding model fails closed, so a laptop that is started away from home without a VPN gets no
++memory service at all. For that case use
++[A laptop that is often offline](#a-laptop-that-is-often-offline) instead.
++
+ None of the `CLOUDFLARE_*` variables are needed. After startup, `get_stats()` (and the
+ dashboard) report `Hybrid (SQLite-vec + HTTP)` with `secondary_backend: HTTP`.
+ 
+@@ -167,10 +172,47 @@ export MCP_SYNC_PEER_API_KEY="<the hub's MCP_API_KEY>"
+ ```
+ 
+ **`MCP_SYNC_PEER_API_KEY` is deliberately not `MCP_API_KEY`.** `MCP_API_KEY` on a process is
+-the key *this* server demands from its own callers; setting it on a client would turn on
+-authentication for that client's own `/mcp` endpoint and break its local Claude Desktop /
+-Claude Code connection. The peer key names the hub's key without touching the client's own
+-auth (`consolidation/scheduler.py`, `_resolve_sync_peers`).
++the key *this* server demands from its own callers. The peer key names the hub's key without
++touching the client's own auth (`consolidation/scheduler.py`, `_resolve_sync_peers`).
++
++The client's own HTTP server needs its own answer to who may call it. With neither
++`MCP_API_KEY` nor `MCP_ALLOW_ANONYMOUS_ACCESS=true` set (and no OAuth), its `/mcp` endpoint and
++REST API answer every call with 401, also on localhost. Clients that spawn the stdio server
++are not affected.
++
++### A laptop that is often offline
++
++Delta-sync does not need the hybrid backend. A laptop that leaves the network the hub is on
++runs plain `sqlite_vec` plus the sync job: the agents on it talk to the local server, which
++starts and answers whether or not the hub is reachable, and each side gets what it missed at
++the first sync after the connection is back.
++
++The hub needs `MCP_SYNC_EVENTLOG=on`, as above. On the laptop:
++
++```bash
++export MCP_MEMORY_STORAGE_BACKEND=sqlite_vec
++export MCP_EMBEDDING_MODEL=all-MiniLM-L6-v2        # same as the hub
++export MCP_API_KEY="<a key for this laptop>"       # what the local agents send
++export MCP_SYNC_EVENTLOG=on
++export MCP_AGENT_ID=laptop
++export MCP_SYNC_SCHEDULE=15m
++export MCP_SYNC_PEERS=hub
++export MCP_SYNC_PEER_URL=https://hub.example.com:8443
++export MCP_SYNC_PEER_API_KEY="<the hub's MCP_API_KEY>"
++uv run memory launch
++```
++
++Point the agents at `http://127.0.0.1:8000/mcp` with the laptop's key instead of at the hub.
++On a machine only you use, `MCP_ALLOW_ANONYMOUS_ACCESS=true` instead of a key works too, as long
++as the server stays on its default bind address `127.0.0.1`.
++
++- The first sync also brings over the memories the hub already holds, including those stored
++  before its event log was turned on.
++- While the hub is out of reach, each cycle fails, the Delta sync panel shows the peer as
++  `error`, and the next tick tries again. Unsent events stay in the laptop's database, and
++  the push cursor only moves after the hub has confirmed a batch.
++- What another machine stored in the meantime is missing on the laptop until the next
++  successful sync.
+ 
+ ### Hub certificate for delta-sync
+ 
+@@ -261,10 +303,11 @@ and only delta-sync makes the clients converge.
+   and event id decide (`storage/sync/resolver.py`, ADR-0010 to 0013). Metadata updates are
+   merged field by field, with the later HLC winning per field. A node whose clock runs ahead
+   wins concurrent conflicts, so keep the clocks synced (NTP).
+-- **A delete wins only against older events.** A create with a later HLC than the delete
+-  brings the memory back. A replayed old create under a new identity does not. ADR-0012
+-  intends tombstones to block re-creation, but the apply step does not enforce that yet
+-  (#1522).
++- **A delete also wins against a later create that did not know about it.** Storing deleted
++  content again brings the memory back only if the client had already seen the delete: its
++  create event then names that delete in `recreate_of`. A create from a client that had not
++  seen it stays deleted, even with a later HLC. Peers too old to send the field still bring
++  the memory back with a later create (ADR-0012 v2, #1522).
+ - **Events are never compacted.** `sync_events` keeps every event, on the clients and on the
+   hub. A client hard-deletes soft-deleted memory rows after 30 days, while the delete event
+   itself stays.
+@@ -273,14 +316,17 @@ and only delta-sync makes the clients converge.
+   different clocks. The queued REST request gets the hub's clock when it arrives, while the
+   pushed event keeps the client's. A REST request that arrives late can therefore outrank a
+   newer change from another client and decide which version wins.
+-- **A new client starts from the event log, not from a snapshot.** Its first pull covers the
+-  events since
+```
+
+---
+
+### Incident Patch 2: `ad7fec12` (2026-12-25)
+**Commit Message**: fix(harvest): parse Claude Code prompts stored as a plain string (#2400)
+
+Claude Code writes message.content as a string or as a list of blocks. The
+parser read only the list, so string prompts were dropped silently and
+verify_session_coverage called such sessions safe to delete.
+
+Harness-written user entries also come as strings and were dropped only by
+accident. Filter them in both shapes by the rules of
+claude-hooks/utilities/transcript-filter.js: turnOrigin, origin.kind,
+isMeta, isCompactSummary, and text prefixes for transcripts without origin.
+
+Fixes #2393
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/2393.fixed.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++- **Harvest no longer drops Claude Code prompts stored as a plain string (#2393, gvdnikhil).**
++  Claude Code writes `message.content` either as a string or as a list of blocks, and the
++  parser read only the list. String prompts vanished without a log line, and
++  `verify_session_coverage` reported a session whose only insights were in such prompts as
++  safe to delete. Both shapes are parsed now. User entries that the harness wrote (task
++  notifications, messages from other sessions, compaction summaries, `isMeta` entries, local
++  command output) are skipped in both shapes, by the rules the Claude Code hooks already use.
+```
+
+**File**: `src/mcp_memory_service/harvest/parser.py` (modified, +22/-7)
+```diff
+@@ -11,6 +11,7 @@
+ 
+ from ..compat import _sanitize_log_value
+ from .agents import load_agent_profile
++from .transcript_filter import is_typed_prompt, strip_fork_boilerplate
  
  logger = logging.getLogger(__name__)
-@@ -87,21 +88,23 @@ async def find_connected(
-             connected = await self._graph.find_connected(
-                 content_hash, max_hops=max_hops
-             )
-+            connected_count = len(connected)
-             result = {
-                 "success": True,
-                 "connected": [
-                     {"hash": h, "distance": d} for h, d in connected
-                 ],
--                "count": len(connected),
-+                "count": connected_count,
-             }
-             logger.info(
--                "Found %d connected memories within %d hops of %s",
--                len(connected), max_hops, content_hash[:12],
-+                "Found %d connected memories within %s hops of %s",
-+                connected_count, _sanitize_log_value(max_hops),
-+                _sanitize_log_value(content_hash[:12]),
-             )
-             return result
  
-         except Exception as e:
--            logger.error("Error finding connected memories: %s", e)
-+            logger.error("Error finding connected memories: %s", _sanitize_log_value(e))
-             return {
-                 "success": False,
-                 "error": str(e),
-@@ -136,15 +139,18 @@ async def find_shortest_path(
-                 hash1, hash2, max_depth=max_depth
-             )
-             if path is not None:
-+                path_length = len(path)
-                 logger.info(
-                     "Found path of length %d between %s and %s",
--                    len(path), hash1[:12], hash2[:12],
-+                    path_length,
-+                    _sanitize_log_value(hash1[:12]), _sanitize_log_value(hash2[:12]),
-                 )
--                return {"success": True, "path": path, "length": len(path)}
-+                return {"success": True, "path": path, "length": path_length}
+@@ -371,13 +372,27 @@ def _parse_claude_line(self, obj: dict) -> List[ParsedMessage]:
+         timestamp = obj.get("timestamp")
+         uuid = obj.get("uuid")
  
-             logger.info(
--                "No path found between %s and %s within depth %d",
--                hash1[:12], hash2[:12], max_depth,
-+                "No path found between %s and %s within depth %s",
-+                _sanitize_log_value(hash1[:12]), _sanitize_log_value(hash2[:12]),
-+                _sanitize_log_value(max_depth),
-             )
-             return {
-                 "success": True,
-@@ -154,7 +160,7 @@ async def find_shortest_path(
-             }
+-        results = []
+-        for block in content:
+-            if isinstance(block, dict) and block.get("type") == "text":
+-                text = block.get("text", "").strip()
+-                if text and not self._is_system_content(text):
+-                    results.append(ParsedMessage(role=msg_type, text=text, timestamp=timestamp, uuid=uuid))
+-        return results
++        # Claude Code writes both shapes: a plain string or a list of blocks.
++        if isinstance(content, str):
++            content = [{"type": "text", "text": content}]
++        texts = [
++            block.get("text", "").strip()
++            for block in content
++            if isinstance(block, dict) and block.get("type") == "text"
++        ]
++
++        # The harness also writes under the user role (task notifications,
++        # compaction summaries, command output). Those are not the user's words.
++        if msg_type == "user":
++            if not is_typed_prompt(obj, "\n".join(texts)):
++                return []
++            texts = [strip_fork_boilerplate(text) for text in texts]
++
++        return [
++            ParsedMessage(role=msg_type, text=text, timestamp=timestamp, uuid=uuid)
++            for text in texts
++            if text and not self._is_system_content(text)
++        ]
  
-         except Exception as e:
--            logger.error("Error finding shortest path: %s", e)
-+            logger.error("Error finding shortest path: %s", _sanitize_log_value(e))
-             return {
-                 "success": False,
-                 "error": str(e),
-@@ -189,21 +195,23 @@ async def get_subgraph(
-             subgraph = await self._graph.get_subgraph(
-                 content_hash, radius=radius
-             )
-+            node_count = len(subgraph["nodes"])
-+            edge_count = len(subgraph["edges"])
-             result = {
-                 "success": True,
-                 "nodes": subgraph["nodes"],
-                 "edges": subgraph["edges"],
--                "node_count": len(subgraph["nodes"]),
--                "edge_count": len(subgraph["edges"]),
-+                "node_count": node_count,
-+                "edge_count": edge_count,
-             }
-             logger.info(
-                 "Extracted subgraph: %d nodes, %d edges around %s",
--                result["node_count"], result["edge_count"], content_hash[:12],
-+                node_count, edge_count, _sanitize_log_value(content_hash[:12]),
-             )
-             return result
- 
-         except Exception as e:
--            logger.error("Error extracting subgraph: %s", e)
-+            logger.error("Error extracting subgraph: %s", _sanitize_log_value(e))
-             return {
-                 "success": False,
-                 "error": str(e),
+     def _parse_kiro_line(self, obj: dict) -> List[ParsedMessage]:
+         """Parse a single Kiro CLI JSONL line."""
 ```
 
-**File**: `src/mcp_memory_service/services/memory_service.py` (modified, +11/-6)
+**File**: `src/mcp_memory_service/harvest/transcript_filter.py` (added, +71/-0)
 ```diff
-@@ -123,7 +123,10 @@ def normalize_tags(tags: Union[str, List[str], None]) -> List[str]:
- 
-         # Enforce maximum tag length to prevent abuse
-         if len(tag_stripped) > _MAX_TAG_LENGTH:
--            logger.warning(f"Tag exceeds {_MAX_TAG_LENGTH} characters, truncating: {_sanitize_log_value(tag_stripped[:50])}...")
-+            logger.warning(
-+                "Tag exceeds %s characters, truncating: %s...",
-+                _MAX_TAG_LENGTH, _sanitize_log_value(tag_stripped[:50]),
-+            )
-             tag_stripped = tag_stripped[:_MAX_TAG_LENGTH]
- 
-         tag_lower = tag_stripped.lower()
-@@ -443,7 +446,7 @@ async def list_memories(
-             }
- 
-         except Exception as e:
--            logger.exception(f"Unexpected error listing memories: {e}")
-+            logger.exception("Unexpected error listing memories: %s", _sanitize_log_value(e))
-             return {
-                 "success": False,
-                 "error": f"Failed to list memories: {str(e)}",
-@@ -717,7 +720,7 @@ async def store_memory(
-             }
-         except Exception as e:
-             # Handle unexpected errors
--            logger.exception(f"Unexpected error storing memory: {e}")
-+            logger.exception("Unexpected error storing memory: %s", _sanitize_log_value(e))
-             return {
-                 "success": False,
-                 "error": f"Failed to store memory: {str(e)}"
-@@ -892,9 +895,11 @@ async def _file_contradiction(self, content_hash, contradicted_hash):
-         if q.get("status") == "quarantined":
-             return True, filing
-         logger.warning(
--            f"Memory {content_hash[:8]} was stored past semantic dedup as a contradiction "
--            f"of {contradicted_hash[:8]} but could not be quarantined: "
--            f"{_sanitize_log_value(str(q.get('message', 'unknown error')))}"
-+            "Memory %s was stored past semantic dedup as a contradiction "
-+            "of %s but could not be quarantined: %s",
-+            _sanitize_log_value(content_hash[:8]),
-+            _sanitize_log_value(contradicted_hash[:8]),
-+            _sanitize_log_value(str(q.get("message", "unknown error"))),
-         )
-         return False, filing
- 
+@@ -0,0 +1,71 @@
++"""Tells typed prompts from harness-injected user entries in Claude Code transcripts.
++
++Python counterpart of ``claude-hooks/utilities/transcript-filter.js``, which
++documents the transcript shapes. Keep the rules of the two in step. The JS module
++also separates injected entries into attachments and turn starters for its
++backward scan; harvest pairs no turns, so "typed or not" is enough here.
++"""
++
++import re
++
++
++def _span(tag: str) -> re.Pattern[str]:
++    # Innermost span first (no opening tag inside), so nesting resolves by looping.
++    return re.compile(rf"<{tag}>(?:(?!<{tag}>)[\s\S])*?</{tag}>")
++
++
++_REMINDER = _span("system-reminder")
++_FORK_BOILERPLATE = _span("fork-boilerplate")
++
++# How injected entries start in older transcripts, which carry no ``origin``.
++_INJECTED_PREFIX = re.compile(
++    r"\s*(?:<(?:task-notification"
++    r"|local-command-caveat|local-command-stdout|local-command-stderr"
++    r"|bash-stdout|bash-stderr|side-sessions-event)[\s>]"
++    r"|Another Claude session|\[SYSTEM NOTIFICATION)"
++)
++
++_USER_TURN_ORIGINS = ("human", "sdk")
++
++
++def _strip_spans(text: str, *spans: re.Pattern[str]) -> str:
++    """Remove tag spans, repeating so that nested spans go as a whole."""
++    while True:
++        stripped = text
++        for span in spans:
++            stripped = span.sub("", stripped)
++        if stripped == text:
++            return text.strip()
++        text = stripped
++
++
++def strip_fork_boilerplate(text: str) -> str:
++    """Cut the preamble Claude Code puts in front of a forked session's task."""
++    return _strip_spans(text, _FORK_BOILERPLATE)
++
++
++def is_typed_prompt(entry: dict, text: str) -> bool:
++    """True if a ``user`` entry holds text the user typed.
++
++    Args:
++        entry: One parsed transcript line of type ``user``.
++        text: The text of the whole entry, blocks joined.
++    """
++    turn_origin = entry.get("turnOrigin")
++    if isinstance(turn_origin, str) and turn_origin not in _USER_TURN_ORIGINS:
++        return False
++
++    origin = entry.get("origin")
++    kind = origin.get("kind") if isinstance(origin, dict) else None
++    if isinstance(kind, str) and kind != "human":
++        return False
++    if entry.get("isCompactSummary") is True or entry.get("isMeta") is True:
++        return False
++
++    # Strip first: a reminder in front of a notification must not hide it.
++    remaining = _strip_spans(text, _REMINDER, _FORK_BOILERPLATE)
++    if not remaining:
++        return False
++    # A known human origin is trusted, so a typed prompt that merely begins like
++    # a notification is kept.
++    return kind == "human" or not _INJECTED_PREFIX.match(remaining)
 ```
 
-**File**: `src/mcp_memory_service/storage/milvus.py` (modified, +1/-1)
+**File**: `tests/harvest/test_claude_user_entries.py` (added, +143/-0)
 ```diff
-@@ -813,7 +813,7 @@ async def _invoke_locked(
-                     "Milvus Lite reconnect succeeded; %s retried OK", method_name,
-                 )
-                 return result
--            logger.exception("Milvus RPC failed on %s: %s", method_name, exc)
-+            logger.exception("Milvus RPC failed on %s: %s", method_name, _sanitize_log_value(exc))
-             raise
- 
-     @staticmethod
-```
-
-**File**: `src/mcp_memory_service/storage/milvus_graph.py` (modified, +6/-2)
-```diff
-@@ -905,7 +905,10 @@ async def shortest_path(
-             # Check if hash2 was reached
-             reached = {h for h, _ in result}
-             if hash2 not in reached or parents is None:
--                logger.debug("No path found between %s and %s", hash1, hash2)
-+                logger.debug(
-+                    "No path found between %s and %s",
-+                    _sanitize_log_value(hash1), _sanitize_log_value(hash2),
-+                )
-                 return None
- 
-             # Reconstruct path from parents dict
-@@ -921,7 +924,8 @@ async def shortest_path(
-             hops.reverse()
- 
-             logger.debug(
--                "Found path of length %d: %s → %s", len(hops), hash1, hash2,
-+                "Found path of length %d: %s → %s", len(hops),
-+                _sanitize_log_value(hash1), _sanitize_log_value(hash2),
-             )
-             return hops
- 
-```
-
-**File**: `src/mcp_memory_service/storage/mixins/hybrid.py` (modified, +3/-2)
-```diff
-@@ -90,9 +90,10 @@ async def _search_bm25(
-             )
- 
-             if tags:
--                if len(tags) > _MAX_TAGS_FOR_SEARCH:
-+                tags_given = len(tags)
-+                if tags_given > _MAX_TAGS_FOR_SEARCH:
-                     # Same cap as retrieve(), so both halves see the same tags.
--                    logger.warning("Too many tags provided for search (%s), limiting to %s", len(tags), _MAX_TAGS_FOR_SEARCH)
-+                    logger.warning("Too many tags provided for search (%s), limiting to %s", tags_given, _MAX_TAGS_FOR_SEARCH)
-                     tags = tags[:_MAX_TAGS_FOR_SEARCH]
-                 scope_filter, scope_params = _any_tag_condition(tags)
-                 if not scope_filter:
-```
-
-**File**: `tests/unit/test_log_injection_guard.py` (modified, +35/-5)
-```diff
-@@ -141,11 +141,18 @@
-     "mcp_memory_service/web/api/configuration.py",
-     "mcp_memory_service/web/api/documents.py",
-     "mcp_memory_service/storage/sync/orchestrator.py",
-+    "mcp_memory_service/services/graph_service.py",
-+    "mcp_memory_service/services/memory_service.py",
-+    "mcp_memory_service/storage/mixins/hybrid.py",
- ]
- 
- # The levels check 6.5 looks at, verbatim.
- GUARDED_LEVELS = ("info", "warning", "error", "debug", "critical")
- 
-+# What the two structural scans look at. `logger.exception` logs at error level
-+# under its own method name, which check 6.5 does not match.
-+SCANNED_METHODS = GUARDED_LEVELS + ("exception",)
+@@ -0,0 +1,143 @@
++"""Claude Code user entries: both content shapes, typed prompts vs harness text (#2393)."""
++import json
 +
- SANITIZER = "_sanitize_log_value"
- 
- # Names this codebase gives to data it did not produce itself. A %-argument
-@@ -268,6 +275,13 @@
-     # load, logged when the file does not exist. No other guarded module logs
-     # the name, so listing it decides for nobody else.
-     "resolved_path",
-+    # The hashes and the depth a caller hands the graph tools
-+    # (services/graph_service.py, storage/milvus_graph.py), and the hash of the
-+    # near-duplicate services/memory_service.py files a contradiction against.
-+    "hash1",
-+    "hash2",
-+    "max_depth",
-+    "contradicted_hash",
- })
- 
- # Names that are outside data in one module only, checked on top of
-@@ -334,7 +348,7 @@ def _is_guarded_logger_call(node: ast.AST) -> bool:
-     if not (
-         isinstance(node, ast.Call)
-         and isinstance(node.func, ast.Attribute)
--        and node.func.attr in GUARDED_LEVELS
-+        and node.func.attr in SCANNED_METHODS
-     ):
-         return False
-     target = node.func.value
-@@ -474,6 +488,22 @@ def test_lazy_scan_flags_caller_controlled_max_hops():
-     assert not _lazy_findings(wrapped)
- 
- 
-+@pytest.mark.unit
-+@pytest.mark.parametrize("name", ["hash1", "hash2", "max_depth", "contradicted_hash"])
-+def test_lazy_scan_flags_graph_tool_arguments(name):
-+    """Every module call is wrapped, so only these samples notice a dropped entry."""
-+    assert _lazy_findings(f'logger.info("path: %s", {name})\n')
-+    assert not _lazy_findings(f'logger.info("path: %s", _sanitize_log_value({name}))\n')
++import pytest
++
++from mcp_memory_service.harvest.harvester import SessionHarvester
++from mcp_memory_service.harvest.parser import TranscriptParser
++from mcp_memory_service.services.memory_service import MemoryService
++from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
++
++PROMPT = "Convention: always use tabs in Makefiles"
++REMINDER = "<system-reminder>context</system-reminder>"
 +
 +
-+@pytest.mark.unit
-+def test_structural_scans_read_logger_exception():
-+    """It is error level under another method name, so both scans must match it."""
-+    assert _ast_findings('logger.exception(' 'f"store failed: {e}")\n')
-+    assert _lazy_findings('logger.exception("store failed: %s", e)\n')
-+    assert not _lazy_findings('logger.exception("store failed: %s", _sanitize_log_value(e))\n')
++def as_string(text):
++    return text
 +
 +
- @pytest.mark.unit
- def test_lazy_scan_flags_mdns_service_details():
-     """service_details is parsed from a mDNS announcement made by another host.
-@@ -689,8 +719,8 @@ def test_lazy_scan_flags_milvus_graph_backend_errors():
-     """
-     assert _lazy_findings('logger.error("Failed to store association: %s", exc)\n')
-     assert not _lazy_findings('logger.error("Failed to store association: %s", _sanitize_log_value(exc))\n')
--    assert _lazy_findings('logger.debug("Found path of length %d: %s → %s", len(path), hash1, hash2)\n')
--    assert not _lazy_findings('logger.debug("Found path of length %d: %s → %s", len(hops), hash1, hash2)\n')
-+    assert _lazy_findings('logger.debug("Found path of length %d: %s → %s", len(path), _sanitize_log_value(hash1), _sanitize_log_value(hash2))\n')
-+    assert not _lazy_findings('logger.debug("Found path of length %d: %s → %s", len(hops), _sanitize_log_value(hash1), _sanitize_log_value(hash2))\n')
- 
- 
- @pytest.mark.unit
-@@ -1024,7 +1054,7 @@ def test_lazy_scan_flags_consolidation_memory_values():
-     assert not _lazy_findings(wrapped_inferred, con_extra)
- 
-     # An f-string in a consolidation logger call is caught by the AST scan.
--    fstring_sample = 'self.logger.info(f"Completed {time_horizon} consolidation in {duration:.2f}s")\n'
-+    fstring_sample = 'self.logger.info(' 'f"Completed {time_horizon} consolidation in {duration:.2f}s")\n'
-     assert _ast_findings(fstring_sample)
- 
- 
-@@ -1073,7 +1103,7 @@ def test_lazy_scan_flags_handler_and_web_api_values():
-     assert not _lazy_findings(named_len)
- 
-     # An f-string in one of these modules' logger calls is caught by the AST scan.
--    fstring_sample = 'logger.info(f"Extracted subgraph: {len(subgraph[\'nodes\'])} nodes")\n'
-+    fstring_sample = 'logger.info(' 'f"Extracted subgraph: {len(subgraph[\'nodes\'])} nodes")\n'
-     assert _ast_findings(fstring_sample)
- 
- 
++def as_blocks(text):
++    return [{"type": "text", "text": text}]
++
++
++both_shapes = pytest.mark.parametrize("shape", [as_string, as_blocks])
++
++
++def _write_session(directory, content, role="user", **envelope):
++    entry = {"type": role, "message": {"role": role, "content": content},
++             "timestamp": "2026-03-25T10:00:00Z", "uuid": "u1", **envelope}
++    path = directory / "session.jsonl"
++    path.write_text(json.dumps(entry) + "\n", encoding="utf-8")
++    return path
++
++
++def _parse(directory, content, **envelope):
++    path = _write_session(directory, content, **envelope)
++    return [m.text for m in TranscriptParser().parse_file(path)]
++
++
++@both_shapes
++@pytest.mark.parametrize("role", ["user", "assistant"])
++def test_both_shapes_give_the_same_message(tmp_path, shape, role):
++    path = _write_session(tmp_path, shape(f"  {PROMPT}\n"), role=role)
++    [message] = TranscriptParser().parse_file(path)
++    assert (message.role, message.text) == (role, PROMPT)
++    assert (message.timestamp, message.uuid) == ("2026-03-25T10:00:00Z", "u1")
++
++
++@pytest.mark.parametrize("content", ["", "  \n", REMINDER, "<command-name>/release</command-name>"])
++def test_string_without_a_prompt_is_not_harvested(tmp_path, content):
++    assert _parse(tmp_path, content) == []
++
++
++@both_shapes
++@pytest.mark.parametrize("envelope", [
++    {"isMeta": True},
++    {"isCompactSummary": True},
++    {"origin": {"kind": "task-notification"}},
++    {"origin": {"kind": "peer"}},
++    {"turnOrigin": "task_notification"},
++    {"turnOrigin": "scheduled", "origin": {"kind": "human"}},
++    # Inside a turn the user started, an injected entry is still not theirs.
++    {"turnOrigin": "human", "isCompactSummary": True},
++    {"turnOrigin": "human", "origin": {"kind": "task-notification"}},
++])
++def test_flagged_entries_are_not_harvested(tmp_path, shape, envelope):
++    assert _parse(tmp_path, shape(PROMPT), **envelope) == []
++
++
++@both_shapes
++@pytest.mark.parametrize("prefix", [
++    "<task-notification>", "<local-command-caveat>", "<local-command-stdout>",
++    "<local-command-stderr>", "<bash-stdout>", "<bash-stderr>", "<side-sessions-event>",
++    "Another Claude session sent: ", "[SYSTEM NOTIFICATION - NOT USER INPUT] ",
++])
++def test_legacy_prefixes_are_not_harvested(tmp_path, shape, prefix):
++    assert _parse(tmp_path, shape(f"\n{prefix}{PROMPT}")) == []
++
++
++def test_reminder_block_does_not_hide_a_notification(tmp_path):
++    content = as_blocks(REMINDER) + as_blocks(f"<task-notification>{PROMPT}</task-notification>")
++    assert _parse(tmp_path, content) == []
++
++
++@both_shapes
++@pytest.mark.parametrize("envelope", [
++    {},
++    {"isMeta": False, "isCompactSummary": False},
++    {"origin": {"kind": "human"}, "turnOrigin": "human"},
++    {"turnOrigin": "sdk"},
++    {"origin": None, "turnOrigin": None},
++])
++def test_typed_prompts_are_harvested(tmp_path, shape, envelope):
++    assert _parse(tmp_path, shape(PROMPT), **envelope) == [PROMPT]
++
++
++@both_shapes
++def test_fork_boilerplate_is_cut_and_the_task_kept(tmp_path, shape):
++    preamble = "<fork-boilerplate>\nConvention: never spawn forks\n</fork-boilerplate>"
++    assert _parse(tmp_path, shape(f"{preamble}\n{PROMPT}")) == [PROMPT]
++    assert _parse(tmp_path, shape(preamble)) == []
++
++
++@both_shapes
++def test_prefix_is_not_applied_to_a_known_human_origin(tmp_path, shape):
++    text = f"Another Claude session told me: {PROMPT}"
++    assert _parse(tmp_path, shape(text), origin={"kind": "human"}) == [text]
++
++
++def test_marker_inside_a_prompt_does_not_drop_it(tmp_path):
++    text = f"{PROMPT}, and what does <task-notification> mean?"
++    assert _parse(tmp_path, text) == [text]
++
++
++async def _coverage(tmp_path, temp_db_path, content, **envelope):
++    _write_session(tmp_path, content, **envelope)
++    storage = SqliteVecMemoryStorage(f"{temp_db_path}/coverage.db")
++    await storage.initialize()
++    try:
++        harvester = SessionHarvester(project_dir=tmp_path, memory_service=MemoryService(storage))
++        return await harvester.verify_session_coverage("session", use_llm=False)
++    finally:
++        await storage.close()
++
++
++@pytest.mark.asyncio
++@both_shapes
++async def test_unsaved_typed_prompt_is_not_safe_to_delete(tmp_path, temp_db_path, shape):
++    report = await _coverage(tmp_path, temp_db_path, shape(PROMPT))
++    assert report["total_insights"] == 1
++    assert PROMPT in report["missing_ins
 ```
 
 ---
 
-### Incident Patch 2: `a04a816a` (2026-12-23)
-**Commit Message**: refactor(services): split store_memory into its steps (#2368)
+### Incident Patch 3: `e708c222` (2026-12-25)
+**Commit Message**: fix(consolidation): make compressed memory backups recoverable (#2394)
 
-Complexity 41 against a limit of 8 made the pre-PR gate block every change
-to the function. Preparing tags and metadata, storing split content and
-storing a single memory are separate methods now, and a single write shares
-its post-store steps with evolve_memory(). Results are unchanged.
+* fix(consolidation): make compressed memory backups recoverable
 
-Fixes #2367
-
-**File**: `changelog.d/2352.internal.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+- **`MemoryService.store_memory()` is split into its steps.** Preparing tags and metadata,
-+  storing split content and storing a single memory are separate methods, and a single
-+  write now shares its post-store steps with `evolve_memory()` instead of repeating them.
-+  Results are unchanged. The function was at cyclomatic complexity 41 against a limit of 8,
-+  so the pre-PR gate blocked every change to it, last in #2352.
-```
-
-**File**: `src/mcp_memory_service/services/memory_service.py` (modified, +195/-192)
-```diff
-@@ -258,6 +258,19 @@ def _refused_recreate_failure(message: RecreateRefused) -> StoreMemoryFailure:
-     }
- 
- 
-+def _all_chunks_failed(messages: list, dedup_decisions: List[Dict[str, Any]]) -> StoreMemoryFailure:
-+    """The answer when no chunk of a split memory was stored."""
-+    if all(isinstance(message, RecreateRefused) for message in messages):
-+        # #1560: every chunk met a delete on record — one refusal, not
-+        # a generic failure, so REST can answer 409 for the whole write.
-+        return _refused_recreate_failure(messages[0])
-+    reasons = ", ".join(set(str(message) for message in messages))
-+    return _with_chunk_dedup({
-+        "success": False,
-+        "error": f"Failed to store all {len(messages)} chunks: {reasons}"
-+    }, dedup_decisions)
-+
-+
- # List Memories Return Types
- class ListMemoriesSuccess(TypedDict):
-     """Return type for successful memory listing."""
-@@ -458,6 +471,164 @@ async def list_memories(
-                 "has_more": False
-             }
- 
-+    def _needs_split(self, content: str) -> bool:
-+        """Whether auto-splitting is on and the content exceeds the backend's limit."""
-+        max_length = self.storage.max_content_length
-+        return bool(ENABLE_AUTO_SPLIT and max_length and len(content) > max_length)
-+
-+    async def _store_split_content(
-+        self,
-+        content: str,
-+        metadata: Dict[str, Any],
-+        fields: Dict[str, Any],
-+        write_options: Dict[str, Any],
-+    ) -> Union[StoreMemoryChunkedSuccess, StoreMemoryFailure]:
-+        """Split content that exceeds the backend's limit and store each chunk.
-+
-+        ``fields`` are the Memory fields every chunk shares, ``write_options`` the
-+        keyword arguments for ``storage.store()``.
-+        """
-+        content_hash = generate_content_hash(content)
-+        chunks = split_content(
-+            content,
-+            max_length=self.storage.max_content_length,
-+            preserve_boundaries=CONTENT_PRESERVE_BOUNDARIES,
-+            overlap=CONTENT_SPLIT_OVERLAP
-+        )
-+        stored_memories = []
-+        failures = []
-+        dedup_decisions = []
-+
-+        for i, chunk in enumerate(chunks):
-+            chunk_hash = generate_content_hash(chunk)
-+            memory = Memory(
-+                content=chunk,
-+                content_hash=chunk_hash,
-+                metadata=_chunk_metadata(metadata, i, len(chunks), content_hash, chunk_hash),
-+                **fields,
-+            )
-+            success, message = await self.storage.store(memory, **write_options)
-+            decision = _chunk_dedup_decision(i, message)
-+            if decision is not None:
-+                dedup_decisions.append(decision)
-+            if success:
-+                stored_memories.append(self._format_memory_response(memory))
-+                await self._queue_quality_scoring(memory)
-+            else:
-+                failures.append((i, message))
-+
-+        if not stored_memories:
-+            return _all_chunks_failed([message for _, message in failures], dedup_decisions)
-+
-+        for mem_dict in stored_memories:
-+            await self._plugin_registry.fire('on_store', mem_dict)
-+
-+        return _with_chunk_dedup({
-+            "success": True,
-+            "memories": stored_memories,
-+            "total_chunks": len(chunks),
-+            "original_hash": content_hash,
-+            "failed_chunks": len(failures),
-+            # #1560: a partial write that skipped deleted chunks must say so — the
-+            # stored chunks alone would read as the whole content.
-+            "refused_chunks": [
-+                {"index": i, **message.as_dict()}
-+                for i, message in failures if isinstance(message, RecreateRefused)
-+            ],
-+        }, dedup_decisions)
-+
-+    def _prepare_tags_and_metadata(
-+        self,
-+        tags: Union[str, List[str], None],
-+        metadata: Optional[Dict[str, Any]],
-+        client_hostname: Optional[str],
-+        conversation_id: Optional[str],
-+        agent_id: Optional[str],
-+    ) -> Tuple[List[str], Dict[str, Any]]:
-+        """Build the tags and metadata store_memory() writes from what the caller sent."""
-+        # Normalize tags from parameter (handles all formats)
-+        final_tags = normalize_tags(tags)
-+
-+        # Extract and normalize metadata.tags if present
-+        final_metadata = dict(metadata) if metadata else {}
-+        if metadata and "tags" in metadata:
-+            metadata_tags = normalize_tags(metadata.get("tags"))
-+            # Merge with parameter tags (normalize_tags already deduplicates)
-+            final_tags = normalize_tags(final_tags + metadata_tags)  # Re-normalize after merge
-+
-+        # Strip keys that have dedicated Memory fields to prevent
-+        # them leaking through **self.metadata in to_dict()
-+        for key in ("tags", "type"):
-+            final_metadata.pop(key, None)
-+
-+        # Apply hostname tagging if provided (for consistent source tracking)
-+        if client_h
-```
-
-**File**: `tests/unit/test_memory_service.py` (modified, +16/-1)
-```diff
-@@ -5,6 +5,8 @@
- correctly and provides consistent behavior across all interfaces.
- """
- 
-+import hashlib
-+
- import pytest
- from unittest.mock import AsyncMock, MagicMock, patch
- from datetime import datetime
-@@ -346,7 +348,6 @@ async def test_retrieve_memories_with_filters(memory_service, mock_storage, samp
-     # Return memories that will be filtered by MemoryService
-     # Create a memory with matching tags for filtering
-     from mcp_memory_service.models.memory import Memory
--    import hashlib
-     content_hash = hashlib.sha256("test content".encode()).hexdigest()
-     matching_memory = Memory(
-         content="test content",
-@@ -1032,3 +1033,17 @@ def test_to_dict_tags_override_prevents_metadata_leak():
-         f"Expected proper tags list, got: {result['tags']}"
-     assert isinstance(result["tags"], list), \
-         f"tags should be a list, not {type(result['tags'])}"
-+
-+
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("max_length", [1000, 100], ids=["single", "split"])
-+async def test_store_succeeds_when_quality_scoring_fails(memory_service, mock_storage, max_length):
-+    mock_storage.max_content_length = max_length
-+    module = "mcp_memory_service.services.memory_service"
-+    with patch(f"{module}.ENABLE_AUTO_SPLIT", True), \
-+         patch(f"{module}.MCP_QUALITY_BOOST_ENABLED", True), \
-+         patch(f"{module}.async_scorer.score_memory", side_effect=RuntimeError("scorer down")) as score:
-+        result = await memory_service.store_memory(content="word " * 60)
-+
-+    assert result["success"] is True
-+    assert score.call_count == result.get("total_chunks", 1)
-```
-
-**File**: `tests/unit/test_recreate_forwarding_1560.py` (modified, +14/-0)
-```diff
-@@ -140,6 +140,20 @@ async def store(self, memory, skip_semantic_dedup=False, store="default", recrea
-     assert [c["skip_semantic_dedup"] for c in storage.calls] == [False, True]
- 
- 
-+@pytest.mark.asyncio
-+async def test_split_content_with_every_chunk_refused_is_one_refusal():
-+    storage = _RefusingStorage()
-+    storage.max_content_length = 100
-+    storage.supports_chunking = True
-+    with patch("mcp_memory_service.services.memory_service.ENABLE_AUTO_SPLIT", True):
-+        result = await MemoryService(storage=storage).store_memory(content="word " * 60)
-+
-+    assert len(storage.calls) > 1
-+    assert result["success"] is False
-+    assert result["refused_recreate"]["event_id"] == "evt-1"
-+    assert "memories" not in result
-+
-+
- @pytest.mark.asyncio
- async def test_partial_chunked_write_names_the_refused_chunks():
-     storage = AsyncMock(spec=MemoryStorage)
-```
-
----
-
-### Incident Patch 3: `a51932b5` (2026-12-23)
-**Commit Message**: fix(ingestion): drop a leading UTF-8 byte order mark (#2348)
-
-* fix(ingestion): drop a leading UTF-8 byte order mark
-
-JSON files with one failed to parse, CSV files got a wrong first header and
-Markdown files lost their first header.
-
-* docs(changelog): name the fragment after the PR
+* fix(consolidation): handle metadata['memory'] in legacy backups and add changelog
 
 ---------
 
 Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/2348.fixed.md` (added, +4/-0)
+**File**: `changelog.d/2394.fixed.md` (added, +6/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+- **JSON, CSV and Markdown files that start with a UTF-8 byte order mark are ingested
-+  correctly (#2348, Sprayer115).**
-+  The encoding signature caused JSON parsing errors, incorrect CSV headers and a missing first
-+  Markdown header. Loaders now remove the leading mark before parsing the decoded content.
+@@ -0,0 +1,6 @@
++- **Compressed memory originals could not be recovered (#2394, gaminbhoot).**
++  `_compress_memory()` wrote `memory.to_dict()` directly without the `'memory'` wrapper
++  that `recover_memory()` expects, so backups in `archive/compressed/` were skipped on
++  recovery. Compressed archives now use the same `{'memory': ...}` wrapper as other
++  archives, and `recover_memory()` distinguishes legacy unwrapped backups via top-level
++  `content_hash` so custom `metadata["memory"]` keys are not mistaken for a wrapper.
 ```
 
-**File**: `src/mcp_memory_service/ingestion/csv_loader.py` (modified, +2/-0)
+**File**: `src/mcp_memory_service/consolidation/forgetting.py` (modified, +9/-5)
 ```diff
-@@ -207,6 +207,8 @@ def _read_sync():
-             # Read full file content
-             with open(file_path, 'r', encoding=detected_encoding, errors='replace') as f:
-                 content = f.read()
-+            # Drop the UTF-8 encoding signature before delimiter detection.
-+            content = content.removeprefix("\ufeff")
- 
-             # Auto-detect delimiter if not specified
-             detected_delimiter = delimiter
+@@ -499,7 +499,7 @@ async def _compress_memory(self, candidate: ForgettingCandidate) -> ForgettingRe
+         archive_file = self.compressed_archive / f"original_{timestamp}_{short_hash}.json"
+         
+         with open(archive_file, 'w', encoding='utf-8') as f:
+-            json.dump(memory.to_dict(), f, indent=2, ensure_ascii=False)
++            json.dump({'memory': memory.to_dict()}, f, indent=2, ensure_ascii=False)
+         
+         # Create metadata entry
+         await self._create_metadata_entry(memory, archive_file, 'compressed')
+@@ -623,10 +623,14 @@ async def recover_memory(self, memory_hash: str) -> Optional[Memory]:
+                 try:
+                     with open(archive_file, 'r', encoding='utf-8') as f:
+                         data = json.load(f)
+-                    
+-                    # Check if this is the memory we're looking for
+-                    if data.get('memory', {}).get('content_hash') == memory_hash:
+-                        memory_data = data['memory']
++                    if not isinstance(data, dict):
++                        continue
++
++                    # Check both wrapped archives and legacy unwrapped compressed backups.
++                    # Legacy backups come from Memory.to_dict(), which spreads custom metadata
++                    # (including a possible "memory" key) at the top level alongside content_hash.
++                    memory_data = data if 'content_hash' in data else data.get('memory')
++                    if isinstance(memory_data, dict) and memory_data.get('content_hash') == memory_hash:
+                         return Memory.from_dict(memory_data)
+                 
+                 except Exception as e:
 ```
 
-**File**: `src/mcp_memory_service/ingestion/json_loader.py` (modified, +3/-0)
+**File**: `tests/consolidation/test_forgetting.py` (modified, +70/-0)
 ```diff
-@@ -162,6 +162,8 @@ def _read_sync():
-             try:
-                 with open(file_path, 'r', encoding='utf-8') as file:
-                     content = file.read()
-+                # Drop the UTF-8 encoding signature before parsing.
-+                content = content.removeprefix("\ufeff")
-                 data = json.loads(content)
-                 return data, 'utf-8'
-             except UnicodeDecodeError:
-@@ -182,6 +184,7 @@ def _read_sync():
-                 # Last resort with error replacement
-                 with open(file_path, 'r', encoding='utf-8', errors='replace') as file:
-                     content = file.read()
-+                content = content.removeprefix("\ufeff")
-                 data = json.loads(content)
-                 return data, 'utf-8'
- 
-```
-
-**File**: `src/mcp_memory_service/ingestion/text_loader.py` (modified, +2/-0)
-```diff
-@@ -109,6 +109,8 @@ async def extract_chunks(self, file_path: Path, **kwargs) -> AsyncGenerator[Docu
-         try:
-             # Read file content
-             content, detected_encoding = await self._read_file_content(file_path, encoding)
-+            # Drop the UTF-8 encoding signature before inspecting the content.
-+            content = content.removeprefix("\ufeff")
-             
-             # Determine file type
-             is_markdown = file_path.suffix.lower() in ['.md', '.markdown']
-```
-
-**File**: `tests/unit/test_loader_utf8_bom.py` (added, +108/-0)
-```diff
-@@ -0,0 +1,108 @@
-+#!/usr/bin/env python3
-+"""Document loaders must not treat a UTF-8 byte order mark as text."""
+@@ -456,6 +456,76 @@ async def test_memory_recovery(self, forgetting_engine):
+         assert isinstance(recovered_memory, Memory)
+         assert recovered_memory.content_hash == "recovery_test"
+         assert recovered_memory.content == memory.content
 +
-+import codecs
-+from pathlib import Path
++    @pytest.mark.asyncio
++    async def test_compressed_memory_recovery_and_legacy_archive(self, forgetting_engine):
++        """Compressed originals must be recoverable in both wrapped and legacy unwrapped formats."""
++        memory = Memory(
++            content="Compressed memory content for recovery testing over time.",
++            content_hash="compressed_recovery_test",
++            tags=["test", "compression"],
++            memory_type="note",
++            created_at=datetime.now().timestamp(),
++        )
++        score = RelevanceScore(
++            memory_hash="compressed_recovery_test",
++            total_score=0.2,
++            base_importance=1.0,
++            decay_factor=0.5,
++            connection_boost=1.0,
++            access_boost=1.0,
++            metadata={},
++        )
++        candidate = ForgettingCandidate(
++            memory=memory,
++            relevance_score=score,
++            forgetting_reasons=["low_relevance"],
++            archive_priority=3,
++            can_be_deleted=False,
++        )
 +
-+import pytest
++        result = await forgetting_engine._compress_memory(candidate)
++        assert result.archive_path is not None
++        payload = json.loads(Path(result.archive_path).read_text(encoding="utf-8"))
++        assert payload["memory"]["content_hash"] == "compressed_recovery_test"
 +
-+from mcp_memory_service.ingestion.base import DocumentChunk, DocumentLoader
-+from mcp_memory_service.ingestion.csv_loader import CSVLoader
-+from mcp_memory_service.ingestion.json_loader import JSONLoader
-+from mcp_memory_service.ingestion.text_loader import TextLoader
++        recovered = await forgetting_engine.recover_memory("compressed_recovery_test")
++        assert recovered is not None
++        assert recovered.content_hash == "compressed_recovery_test"
++        assert recovered.content == memory.content
 +
++        legacy_memory = Memory(
++            content="Legacy unwrapped compressed original.",
++            content_hash="legacy_compressed_test",
++            tags=["legacy"],
++            created_at=datetime.now().timestamp(),
++        )
++        legacy_file = forgetting_engine.compressed_archive / "original_legacy.json"
++        legacy_file.write_text(json.dumps(legacy_memory.to_dict()), encoding="utf-8")
 +
-+async def _extract_chunks(
-+    loader: DocumentLoader, file_path: Path, **kwargs: object
-+) -> list[DocumentChunk]:
-+    """Collect the chunks produced by a real document loader."""
-+    return [chunk async for chunk in loader.extract_chunks(file_path, **kwargs)]
++        recovered_legacy = await forgetting_engine.recover_memory("legacy_compressed_test")
++        assert recovered_legacy is not None
++        assert recovered_legacy.content_hash == "legacy_compressed_test"
++        assert recovered_legacy.content == legacy_memory.content
 +
++        legacy_meta_memory = Memory(
++            content="Legacy backup with a custom memory metadata key.",
++            content_hash="legacy_meta_memory_test",
++            tags=["legacy"],
++            metadata={"memory": "personal"},
++            created_at=datetime.now().timestamp(),
++        )
++        legacy_meta_file = forgetting_engine.compressed_archive / "original_legacy_meta.json"
++        legacy_meta_file.write_text(json.dumps(legacy_meta_memory.to_dict()), encoding="utf-8")
 +
-+@pytest.mark.asyncio
-+async def test_json_with_utf8_bom_is_ingested(tmp_path: Path) -> None:
-+    """A JSON encoding signature is not passed to the JSON parser."""
-+    document = tmp_path / "person.json"
-+    document.write_bytes(codecs.BOM_UTF8 + b'{"name": "Ada"}')
++        corrupt_wrapper = forgetting_engine.compressed_archive / "original_corrupt_wrapper.json"
++        corrupt_wrapper.write_text(json.dumps({"memory": "corrupt"}), encoding="utf-8")
 +
-+    chunks = await _extract_chunks(JSONLoader(), document)
-+
-+    assert len(chunks) > 0
-+    assert "name: Ada" in chunks[0].content
-+
-+
-+@pytest.mark.asyncio
-+async def test_json_last_resort_read_drops_utf8_bom(tmp_path: Path) -> None:
-+    """The UTF-8 replacement path also removes the encoding signature."""
-+    document = tmp_path / "invalid-byte.json"
-+    # An odd byte count: on Python 3.11 and 3.12 the UTF-16 attempt raises a plain
-+    # UnicodeError for an even one, and the last resort is never reached.
-+    document.write_bytes(codecs.BOM_UTF8 + b'{"name":"Ad\xff"}')
-+
-+    chunks = await _extract_chunks(JSONLoader(), document)
-+
-+    assert len(chunks) > 0
-+    assert chunks[0].metadata["encoding"] == "utf-8"
-+    assert "\ufffd" in chunks[0].content
-+    assert "\ufeff" not in chunks[0].content
-+
-+
-+@pytest.mark.asyncio
-+async def test_csv_plain_first_header_drops_utf8_bom(tmp_path: Path) -> None:
-+    """The first CSV header does not acquire a U+FEFF prefix."""
-+    document = tmp_path / "people.csv"
-+    document.write_bytes(codecs.BOM_UTF8 + b"name,city\nAda,London\n")
-+
-+    chunks = await _extract_chunks(CSVLoader(), document)
-+
-+    assert len(chunks) > 0
-+    assert chunks[0].metadata["headers"] == ["name", "city"]
-+    assert "name: Ada" in chunks[0].content
-+    assert "city: London" in chunks[0].content
-+    assert "\ufeff" not in chunks[0].content
-+
-+
-+@pytest.mark.asyncio
-+async def test_csv_quoted_first_header_keeps_columns(tmp_path: Path) -> None:
-+    """A quoted first header still starts with a quote after BOM removal."""
-+    document = tmp_path / "quoted-header.csv"
-+    document.write_bytes(
-+        codecs.BOM_UTF8 + b'"last, first",city\n"Lovelace, Ada",London\n'
-+    )
-+
-+    chunks = await _extract_chunks(CSVLoader(), document)
-+
-+    assert len(chunks) > 0
-+    assert chunks[0].metadata["headers"] == ["last, first", "city"]
-+    assert "last, first: Lovelace, Ada" in chunks[0].content
-+    assert "city: London" in chunks[0].content
-+    assert "\ufeff" not in chunks[0].content
-+
-+
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("encoding", [None, "utf-8"])
-+async def test_markdown_with_utf8_bom_keeps_first_header(
-+    tmp_path: Path, encoding: str | None
-+) -> None:
-+    """A BOM does not hide the first Markdown header."""
-+    document = tmp_path / "title.md"
-+    document.write_bytes(codecs.BOM_UTF8 + b"# Title\n\nA short note.")
-+
-+    chunks = await _extract_chunks(TextLoader(), document, encoding=encoding)
-+
-+    assert len(chunks) > 0
-+    assert chunks[0].metadata["header_count"] == 1
-+    assert chunks[0].content.startswith("# Title")
-+
-+
-+@pytest.mark.asyncio
-+async def test_only_leading_utf8_bom_is_removed(tmp_path: Path) -> None:
-+    """A U+FEFF inside the document is ordinary content and stays."""
-+    document = tmp_path / "middle.md"
-+    document.write_bytes(codecs.BOM_UTF8 + "# Title\n\nleft\ufeffright".encode())
-+
-+    chunks = await _extract_chunks(TextLoader(), document, encoding="utf-8")
-+
-+    assert len(chunks) > 0
-+    assert chunks[0].content.startswith("# Title")
-+    assert "left\ufeffright" in "".join(chunk.content for chunk in chunks)
++        recovered_meta = await forgetting_engine.recover_memory("legacy_meta_memory_test")
++        assert recovered_meta is not None
++        assert recovered_meta.content_hash == "legacy_meta_memory_test"
++        assert recovered_meta.metadata["memory"] == "personal"
++        assert await forgetting_engine.recover_memory("corrupt") is None
+     
+     @pytest.mark.asyncio
+     async def test_forgetting_statistics(self, forgetting_engine, sample_memories, sample_relevance_scores):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2373** (2026-12-23): fix(graph): return each connected memory once at its shortest distance (@Sprayer115)
-- **PR #2372** (2026-12-23): feat(search): show where each memory came from (@doobidoo)
-- **PR #2368** (2026-12-23): refactor(services): split store_memory into its steps (@doobidoo)
-- **PR #2365** (2026-12-23): perf(server): start without importing torch (@doobidoo)
-- **PR #2364** (closed): fix(ingestion): sub-split a paragraph longer than chunk_size (@kimiliu077)
-- **PR #2362** (2026-12-23): feat(milvus): filter searches by agent id (@henry201605)
+- **PR #2406** (2026-12-25): chore(release): v14.1.0 (@doobidoo)
+- **PR #2403** (2026-12-25): docs(changelog): cite #2373 instead of the #NNNN placeholder (@doobidoo)
+- **PR #2402** (2026-12-25): fix(time-parser): keep explicit quarter years in recall (@nighttttrain)
+- **PR #2401** (2026-12-25): docs(sync): cover the laptop that is often offline, correct stale hub guide claims (@doobidoo)
+- **PR #2400** (2026-12-25): fix(harvest): parse Claude Code prompts stored as a plain string (@gvdnikhil)
+- **PR #2398** (2026-12-25): fix(cloudflare): match read-path tag filters case-insensitively (@kapilrc)
 
 ---
 
@@ -3610,36 +3456,35 @@ Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. logging): put the last three modules under the log-injection guard
+## X. docs(sync): cover the laptop that is often offline, correct stale hub guide clai
 
 **RULE**:
-When implementing operations in `changelog.d/1146.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.env.example`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b09ea30c`: logging): put the last three modules under the log-injection guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9cfcccc2`: docs(sync): cover the laptop that is often offline, correct stale hub guide claims. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/1146.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.env.example`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **The last modules with unsanitised log values are under the log-injection guard (#1146).**
-  `services/graph_service.py`, `services/memory_service.py` and `storage/mixins/hybrid.py` join
-  the guarded list. Content hashes, exception texts and tool arguments they log now go through
-  `_sanitize_log_value()`. The guard's scans also read `logger.exception()` calls and the hash
-  and depth arguments of the graph tools, which turned up one call in `storage/milvus.py` and
-  two in `storage/milvus_graph.py`.
+# MCP_SYNC_PEER_API_KEY=the-hub-MCP_API_KEY     # deliberately NOT MCP_API_KEY: that is
+#                                               # the key this spoke's own /mcp endpoint and
+#                                               # REST API demand from their callers
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# MCP_SYNC_PEER_API_KEY=the-hub-MCP_API_KEY     # deliberately NOT MCP_API_KEY: setting
+#                                               # MCP_API_KEY here would turn on auth for this
+#                                               # spoke's own /mcp endpoint too
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b09ea30c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9cfcccc2` are properly handled with clean fallback behavior.
 
 
 ## Consequences

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T14:12:22.169Z",
+  "timestamp": "2026-12-25T14:07:30.616Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-doobidoo-mcp-memory-service-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [doobidoo-mcp-memory-service-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T14:12:22.169Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-25T14:07:30.616Z`  
 > **Learning ID**: `LEARN-EVO-doobidoo-mcp-memory-service-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of doobidoo-mcp-memory-service-learnings, modular boundar
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `8ba11cf8`  
+> **Source Version**: `7676803b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T14:12:10.763Z  
+> **Timestamp**: 2026-12-25T14:06:47.677Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of doobidoo-mcp-memory-service-learnings, modular boundar
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T14:12:10.757Z  
+> **Harvest Timestamp**: 2026-12-25T14:06:47.671Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of doobidoo-mcp-memory-service-learnings, modular boundar
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2224 stars
+- **Stars / Engagement**: 2237 stars
 
 ---
 
@@ -2852,11 +2852,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2312** (2026-12-21): **memory_distill rewrites get the run's date instead of the source note's**
-  *Symptoms*: ### Bug Description  `memory_distill` stores each rewrite as a new memory without a date, so the rewrite's `created_at` is the time of the distill run. The source's hash is kept in `metadata.source_hash`, but its date is not.  That reverses older and newer for any pair that involves a rewrite. A distilled copy of an old note looks newer than a note that replaced the source in the meantime. Anything that orders by `created_at` reads it the wrong way round, for example the #1460 pair export and `as_of` queries.  I found it while labeling pairs for #1460. One distill run on my store wrote about 53 rewrites in seven minutes, and 4 of the pairs I labeled came out with older and newer reversed because of it.  ### Steps to Reproduce  1. Store note A (long enough for distill, 200+ characters). 2. Some time later, store note B that replaces A. 3. Run `memory_distill` with `dry_run: false` so that A is among the candidates. 4. Compare the rewrite of A with B: the rewrite carries the run's `created_at`, later than B.  ### Expected Behavior  The rewrite carries the source's `created_at`, as the forgetting step already does when it writes a compressed copy (`consolidation/forgetting.py` passes `created_at=memory.created_at`). The time of the run could go in metadata next to `source_hash`.  ### Actual Behavior  The rewrite is dated at the run. The code is unchanged on main at a854b29a: `handle_memory_distill` in `server_impl.py` calls `memory_service.store_memory(content=..., tags=..., mem
+- **Issue #2397** (2026-12-25): **[Bug]: Cloudflare tag filters miss stored tags with capital letters**
+  *Symptoms*: On the Cloudflare backend, a tag filter misses memories whose stored tag contains a capital letter. This is the Cloudflare side of #2361. PR #2382 fixes the shared re-check in `search_memories()`, which covers sqlite-vec and hybrid.  I found this by reading the code on `main` (2b6295c3), following a review comment on [#2382](https://github.com/doobidoo/mcp-memory-service/pull/2382#discussion_r5047367881). I have not run it against a live D1 database.  *Edited on 2026-12-25: scope narrowed to three functions. `build_tag_search_query()` is now out of scope, because a delete path uses it.*  ### Cause  The MCP handlers lowercase the requested tags (`normalize_tags`), while document ingestion stores tags as typed. The Cloudflare queries compare with `t.name IN (...)`, and `tags.name` is declared `TEXT UNIQUE NOT NULL` without `COLLATE NOCASE`, so `projectatlas` does not match `ProjectAtlas`.  ### Scope  Make the tag comparison ignore letter case in these three functions in `src/mcp_memory_service/storage/cloudflare.py`:  - `_load_rows_by_vector_id()`, used by `retrieve()` and `recall()`: `memory_search` with a query and `tags` - `get_all_memories()` and `count_all_memories()`: `memory_list` with `tags`  With `tag_match="all"`, the last two check `COUNT(DISTINCT t.name) = ?`. If a memory carries both `Ops` and `ops`, a case-insensitive match counts two names for one requested tag, so the count has to use the lowercased name as well.  ### Out of scope  - `build_tag_search_query()` s
 
-- **Issue #2304** (2026-12-21): **[Bug]: time_expr "between january 2025 and march" ends at March 2026, not March 2025**
-  *Symptoms*: ### Bug Description  `memory_search(time_expr="between january 2025 and march")` searches 2025-01-01 .. 2026-03-31, a 15-month window instead of January to March 2025. It happens when the start month has a year and the end month has none: the end month resolves to its most recent occurrence instead of the first one after the start. `from january 2025 to march` behaves the same, and `from november 2024 to february` gives 2024-11-01 .. 2026-02-28.  This is the mirror case of #2237 (yearless start, fixed in #2247). #2227 noted it as a possible follow-up ("a bare end month after a start with a year").  ### Steps to Reproduce  1. Clone main (tested on a854b29a) and `cd` into it. 2. Save this as `repro.py`:  ```python from datetime import datetime  from mcp_memory_service.utils.time_parser import parse_time_expression  for query in (     "between january 2025 and march",     "from january 2025 to march",     "from november 2024 to february",     "between march and may 2025", ):     start, end = parse_time_expression(query)     print(f"{query!r}: {datetime.fromtimestamp(start):%Y-%m-%d} .. {datetime.fromtimestamp(end):%Y-%m-%d}") ```  3. Run `PYTHONPATH=src python repro.py`.  `memory_search` passes `time_expr` to this function directly (`storage/base.py:1526`).  ### Expected Behavior  The end month is the first one after the start month:  ``` 'between january 2025 and march': 2025-01-01 .. 2025-03-31 'from january 2025 to march': 2025-01-01 .. 2025-03-31 'from november 2024 to febru
+- **Issue #2337** (2026-12-23): **[Bug]: Recent Memories stays stale when returning to Dashboard after a document import**
+  *Symptoms*: ### Bug Description  While reproducing #2336, I noticed a separate issue with how the Dashboard refreshes after a document import.  Even after the import completes successfully, returning to the Dashboard can leave the Recent Memories list outdated, although the newly imported document is already available through the memories API.  ### Steps to Reproduce  1. Open Dashboard and wait for Recent Memories to load. Use a small database so the new document will be on the first page. 2. Open Documents and upload a small text file with a unique name and new content. 3. Wait for **Completed**, then click **Dashboard** without reloading. 4. Check Recent Memories immediately. In the browser’s Network panel, look for a new GET /api/memories?page=1&page_size=100 request on navigation. 5. Compare the list with a separate GET /api/memories request. Leave Dashboard visible until the next automatic refresh.  ### Expected Behavior  Returning to Dashboard should show the imported document promptly. If the user returns during processing, the list should update once the import completes.  ### Actual Behavior  Switching back did not trigger a memories request. The API returned the new document while the list still showed the previous entries. In one run, the document appeared about 25.6 seconds after returning. Reloading showed it immediately. No error appeared.  ### Storage Backend  sqlite-vec (local)  ### Operating System  Windows  ### Python Version  Python 3.12.1  ### MCP Memory Service Versi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2873,903 +2873,584 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b9447908` (2026-12-21)
-**Commit Message**: fix(config): stop an invalid dedup threshold from crashing startup (#2305)
+### Incident Patch 1: `9cfcccc2` (2026-12-25)
+**Commit Message**: docs(sync): cover the laptop that is often offline, correct stale hub guide claims (#2401)
 
-* fix(config): stop an invalid dedup threshold from crashing startup
+The sync hub guide only described hybrid clients, which refuse to start while
+the hub is unreachable. Add the sqlite_vec + delta-sync setup for a laptop that
+leaves the hub's network, and point to it from the backend comparison.
 
-MCP_MISTAKE_NOTE_DEDUP_THRESHOLD was parsed with a bare float() at config
-import, so a malformed or empty value raised ValueError and the service did
-not start, and nan silently became 1.0.
+Also correct statements that were overtaken by the fixes for #1521 and #1522:
+first sync installs a baseline, tombstones block creates that did not know about
+the delete, embedding_pending can be repaired, and regenerate_embeddings.py
+writes the store partition. Say that a client's own /mcp answers 401 without a
+key or anonymous access.
 
-Read it through safe_get_float_env like the hybrid weights next to it.
-Finite out-of-range values are still clamped to 0.0-1.0.
-
-* chore(changelog): use PR number for the fragment
-
-* chore(changelog): reference the PR number
-
-**File**: `changelog.d/2305.fixed.md` (added, +3/-0)
+**File**: `.env.example` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,3 @@
-+- **An invalid `MCP_MISTAKE_NOTE_DEDUP_THRESHOLD` no longer prevents startup (#2305, Sprayer115).**
-+  Malformed, empty or non-finite values now fall back to the default of 0.85. Finite
-+  values outside 0.0-1.0 are still clamped.
+@@ -339,9 +339,9 @@ MCP_OAUTH_SQLITE_PATH=./data/oauth.db
+ #                                               # so a stdio-only spoke must also run the HTTP process
+ # MCP_SYNC_PEERS=hub                            # spoke only: comma-separated peer ids
+ # MCP_SYNC_PEER_URL=https://hub.example.com:8443
+-# MCP_SYNC_PEER_API_KEY=the-hub-MCP_API_KEY     # deliberately NOT MCP_API_KEY: setting
+-#                                               # MCP_API_KEY here would turn on auth for this
+-#                                               # spoke's own /mcp endpoint too
++# MCP_SYNC_PEER_API_KEY=the-hub-MCP_API_KEY     # deliberately NOT MCP_API_KEY: that is
++#                                               # the key this spoke's own /mcp endpoint and
++#                                               # REST API demand from their callers
+ # MCP_SYNC_BASIC_USER=nginx-user                # only if the hub sits behind nginx auth_basic
+ # MCP_SYNC_BASIC_PASS=nginx-password
+ # MCP_SYNC_PEER_SSL_CA_FILE=/etc/ssl/private/mcp-hub-ca.pem  # spoke only: CA bundle (PEM) that
 ```
 
-**File**: `src/mcp_memory_service/config/search.py` (modified, +5/-2)
+**File**: `docs/guides/STORAGE_BACKENDS.md` (modified, +7/-1)
 ```diff
-@@ -40,8 +40,11 @@
-     "MCP_HYBRID_SEMANTIC_WEIGHT", 0.7, min_value=0.0, max_value=1.0
- )
+@@ -14,7 +14,7 @@
+ | **Setup complexity** | Minimal — no credentials | Requires Cloudflare account + API token | Requires Cloudflare credentials | Minimal for Lite; token required for Zilliz Cloud |
+ | **Best for** | Development, single-user | Edge / cloud-only deployments | **Production (recommended default)** | Dedicated vector DB deployments, scaling to millions+ |
+ | **Offline operation** | Yes | No | Yes (syncs when online) | Yes (Lite) / depends on server location |
+-| **Multi-device sync** | No (file-based) | Yes (via Cloudflare) | Yes (via Cloudflare background sync) | Yes (Milvus server / Zilliz Cloud shared) |
++| **Multi-device sync** | Via [delta-sync](self-hosted-sync-hub.md#delta-sync-between-clients-optional) to your own hub | Yes (via Cloudflare) | Yes (via Cloudflare background sync) | Yes (Milvus server / Zilliz Cloud shared) |
+ | **Scale ceiling** | ~100K+ memories | Vectorize-limited (millions) | Same as Cloudflare | ~1M (Lite) / billions (server, Zilliz Cloud) |
+ | **External embedding APIs** | Supported (Ollama, vLLM, TEI, OpenAI-compatible) | Not supported | Not supported | Not supported (uses local sentence-transformers) |
  
--# Mistake Notes configuration
--MCP_MISTAKE_NOTE_DEDUP_THRESHOLD = max(0.0, min(1.0, float(os.getenv('MCP_MISTAKE_NOTE_DEDUP_THRESHOLD', '0.85'))))
-+# Mistake Notes configuration. A malformed or non-finite value falls back to
-+# the default instead of crashing config import; finite values are clamped.
-+MCP_MISTAKE_NOTE_DEDUP_THRESHOLD = max(
-+    0.0, min(1.0, safe_get_float_env("MCP_MISTAKE_NOTE_DEDUP_THRESHOLD", 0.85))
-+)
+@@ -159,6 +159,12 @@ Config:
+   MCP_MEMORY_STORAGE_BACKEND=sqlite_vec
+ ```
  
- # Both weights at zero leave nothing to normalize; fall back to the
- # defaults. A single zero weight is valid (pure semantic / pure keyword
++If the laptop should share memories with a server of your own, keep `sqlite_vec` and add
++delta-sync: it works offline and catches up once the server is reachable again. See
++[A laptop that is often offline](self-hosted-sync-hub.md#a-laptop-that-is-often-offline).
++Hybrid with an HTTP secondary does not fit here, because it refuses to start while the
++server is unreachable.
++
+ ### Production workstation with cloud backup
+ ```
+ Recommended: hybrid
 ```
 
-**File**: `tests/test_mistake_note_dedup_config.py` (added, +69/-0)
+**File**: `docs/guides/self-hosted-sync-hub.md` (modified, +62/-19)
 ```diff
-@@ -0,0 +1,69 @@
-+"""Regression tests for ``MCP_MISTAKE_NOTE_DEDUP_THRESHOLD`` env parsing.
+@@ -127,6 +127,11 @@ export MCP_EMBEDDING_MODEL=all-MiniLM-L6-v2        # same as the hub
+ # optional: tune MCP_HYBRID_SYNC_INTERVAL / MCP_HYBRID_BATCH_SIZE as for Cloudflare
+ ```
+ 
++**A hybrid client does not start while the hub is unreachable.** The startup check of the hub's
++embedding model fails closed, so a laptop that is started away from home without a VPN gets no
++memory service at all. For that case use
++[A laptop that is often offline](#a-laptop-that-is-often-offline) instead.
 +
-+Config values are read at import time, so each case imports
-+``mcp_memory_service.config.search`` in a subprocess with a controlled
-+environment and prints the resolved value as JSON.
-+"""
+ None of the `CLOUDFLARE_*` variables are needed. After startup, `get_stats()` (and the
+ dashboard) report `Hybrid (SQLite-vec + HTTP)` with `secondary_backend: HTTP`.
+ 
+@@ -167,10 +172,47 @@ export MCP_SYNC_PEER_API_KEY="<the hub's MCP_API_KEY>"
+ ```
+ 
+ **`MCP_SYNC_PEER_API_KEY` is deliberately not `MCP_API_KEY`.** `MCP_API_KEY` on a process is
+-the key *this* server demands from its own callers; setting it on a client would turn on
+-authentication for that client's own `/mcp` endpoint and break its local Claude Desktop /
+-Claude Code connection. The peer key names the hub's key without touching the client's own
+-auth (`consolidation/scheduler.py`, `_resolve_sync_peers`).
++the key *this* server demands from its own callers. The peer key names the hub's key without
++touching the client's own auth (`consolidation/scheduler.py`, `_resolve_sync_peers`).
 +
-+import json
-+import os
-+import subprocess
-+import sys
-+from pathlib import Path
++The client's own HTTP server needs its own answer to who may call it. With neither
++`MCP_API_KEY` nor `MCP_ALLOW_ANONYMOUS_ACCESS=true` set (and no OAuth), its `/mcp` endpoint and
++REST API answer every call with 401, also on localhost. Clients that spawn the stdio server
++are not affected.
 +
-+import pytest
++### A laptop that is often offline
 +
-+ENV_VAR = "MCP_MISTAKE_NOTE_DEDUP_THRESHOLD"
-+DEFAULT_THRESHOLD = 0.85
++Delta-sync does not need the hybrid backend. A laptop that leaves the network the hub is on
++runs plain `sqlite_vec` plus the sync job: the agents on it talk to the local server, which
++starts and answers whether or not the hub is reachable, and each side gets what it missed at
++the first sync after the connection is back.
 +
-+PROBE = (
-+    "import json;"
-+    "from mcp_memory_service.config import search;"
-+    "print(json.dumps(search.MCP_MISTAKE_NOTE_DEDUP_THRESHOLD))"
-+)
++The hub needs `MCP_SYNC_EVENTLOG=on`, as above. On the laptop:
 +
++```bash
++export MCP_MEMORY_STORAGE_BACKEND=sqlite_vec
++export MCP_EMBEDDING_MODEL=all-MiniLM-L6-v2        # same as the hub
++export MCP_API_KEY="<a key for this laptop>"       # what the local agents send
++export MCP_SYNC_EVENTLOG=on
++export MCP_AGENT_ID=laptop
++export MCP_SYNC_SCHEDULE=15m
++export MCP_SYNC_PEERS=hub
++export MCP_SYNC_PEER_URL=https://hub.example.com:8443
++export MCP_SYNC_PEER_API_KEY="<the hub's MCP_API_KEY>"
++uv run memory launch
++```
 +
-+def _load_threshold(tmp_path: Path, value: str) -> float:
-+    """Import the search config in a subprocess and return the threshold."""
-+    proc_env = dict(os.environ)
-+    proc_env[ENV_VAR] = value
-+    proc_env["MCP_MEMORY_BASE_DIR"] = str(tmp_path)
-+    result = subprocess.run(
-+        [sys.executable, "-c", PROBE],
-+        capture_output=True,
-+        text=True,
-+        env=proc_env,
-+        timeout=60,
-+        check=False,
-+    )
-+    assert result.returncode == 0, result.stderr
-+    return json.loads(result.stdout.strip().splitlines()[-1])
++Point the agents at `http://127.0.0.1:8000/mcp` with the laptop's key instead of at the hub.
++On a machine only you use, `MCP_ALLOW_ANONYMOUS_ACCESS=true` instead of a key works too, as long
++as the server stays on its default bind address `127.0.0.1`.
 +
-+
-+@pytest.mark.parametrize("value", ["abc", "0.8x"])
-+def test_malformed_threshold_falls_back_to_default(
-+    tmp_path: Path, value: str
-+) -> None:
-+    assert _load_threshold(tmp_path, value) == pytest.approx(DEFAULT_THRESHOLD)
-+
-+
-+@pytest.mark.parametrize("value", ["nan", "inf", "-inf"])
-+def test_non_finite_threshold_falls_back_to_default(
-+    tmp_path: Path, value: str
-+) -> None:
-+    assert _load_threshold(tmp_path, value) == pytest.approx(DEFAULT_THRESHOLD)
-+
-+
-+def test_empty_threshold_uses_default(tmp_path: Path) -> None:
-+    assert _load_threshold(tmp_path, "") == pytest.approx(DEFAULT_THRESHOLD)
-+
-+
-+def test_valid_threshold_is_kept(tmp_path: Path) -> None:
-+    assert _load_threshold(tmp_path, "0.9") == pytest.approx(0.9)
-+
-+
-+@pytest.mark.parametrize("value,expected", [("1.5", 1.0), ("-0.2", 0.0)])
-+def test_out_of_range_threshold_is_still_clamped(
-+    tmp_path: Path, value: str, expected: float
-+) -> None:
-+    assert _load_threshold(tmp_path, value) == pytest.approx(expected)
++- The first sync also brings over the memories the hub already holds, including those stored
++  before its event log was turned on.
++- While the hub is out of reach, each cycle fails, the Delta sync panel shows the peer as
++  `error`, and the next tick tries again. Unsent events stay in the laptop's database, and
++  the push cursor only moves after the hub has confirmed a batch.
++- What another machine stored in the meantime is missing on the laptop until the next
++  successful sync.
+ 
+ ### Hub certificate for delta-sync
+ 
+@@ -261,10 +303,11 @@ and only delta-sync makes the clients converge.
+   and event id decide (`storage/sync/resolver.py`, ADR-0010 to 0013). Metadata updates are
+   merged field by field, with the later HLC winning per field. A node whose clock runs ahead
+   wins concurrent conflicts, so keep the clocks synced (NTP).
+-- **A delete wins only against older events.** A create with a later HLC than the delete
+-  brings the memory back. A replayed old create under a new identity does not. ADR-0012
+-  intends tombstones to block re-creation, but the apply step does not enforce that yet
+-  (#1522).
++- **A delete also wins against a later create that did not know about it.** Storing deleted
++  content again brings the memory back only if the client had already seen the delete: its
++  create event then names that delete in `recreate_of`. A create from a client that had not
++  seen it stays deleted, even with a later HLC. Peers too old to send the field still bring
++  the memory back with a later create (ADR-0012 v2, #1522).
+ - **Events are never compacted.** `sync_events` keeps every event, on the clients and on the
+   hub. A client hard-deletes soft-deleted memory rows after 30 days, while the delete event
+   itself stays.
+@@ -273,14 +316,17 @@ and only delta-sync makes the clients converge.
+   different clocks. The queued REST request gets the hub's clock when it arrives, while the
+   pushed event keeps the client's. A REST request that arrives late can therefore outrank a
+   newer change from another client and decide which version wins.
+-- **A new client starts from the event log, not from a snapshot.** Its first pull covers the
+-  events since
 ```
 
 ---
 
-### Incident Patch 2: `6dd59352` (2026-12-22)
-**Commit Message**: feat(graph): record evidence on fixes edges and mark remedies in memory_explore (#2309)
+### Incident Patch 2: `ad7fec12` (2026-12-25)
+**Commit Message**: fix(harvest): parse Claude Code prompts stored as a plain string (#2400)
 
-* feat(graph): record evidence on fixes edges and mark remedies in memory_explore
+Claude Code writes message.content as a string or as a list of blocks. The
+parser read only the list, so string prompts were dropped silently and
+verify_session_coverage called such sessions safe to delete.
 
-A fixes edge that inference drew is a claim; nothing said under which
-conditions the remedy held. memory_graph gains the write action
-record_evidence, which stores an outcome under the checked conditions on
-an existing edge, keyed by observation id: the same report again writes
-nothing, other content under the same id is refused, and store_association
-keeps the namespace when inference rewrites the edge. memory_explore takes
-an opt-in context (error_hash and the facts the caller can see) and marks
-each returned remedy matches, mismatches or unknown; without it nothing
-changes.
+Harness-written user entries also come as strings and were dropped only by
+accident. Filter them in both shapes by the rules of
+claude-hooks/utilities/transcript-filter.js: turnOrigin, origin.kind,
+isMeta, isCompactSummary, and text prefixes for transcripts without origin.
 
-GRAPH_WRITE_ACTIONS is an explicit set now. The read set used to be every
-action except extract_entities, so a new write action landed in it by
-itself.
+Fixes #2393
 
-Refs #1580
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(graph): count a report only under the conditions it was made
-
-evaluate took a report whose conditions were a subset of the caller's
-facts, so a success recorded with only the result code stood over a
-failure recorded with the code and the phase. A report now counts only
-w
-
-**File**: `changelog.d/1580.added.md` (added, +17/-0)
+**File**: `changelog.d/2393.fixed.md` (added, +7/-0)
 ```diff
-@@ -0,0 +1,17 @@
-+- **A `fixes` edge can now carry evidence of when its remedy worked (#1580, Yoel-qin).**
-+  A learning that fixes an error says nothing about the conditions, so a caller
-+  hitting "database is locked" got the same candidate whether a writer still
-+  holds the transaction or its read snapshot has gone stale. `memory_graph` has
-+  a new write action, `record_evidence`: against an existing `fixes` edge it
-+  stores an outcome under the conditions that were checked. The same
-+  `observation_id` with the same content writes nothing, with different content
-+  it is refused, and a later inference run keeps what is stored. `memory_explore`
-+  takes an opt-in `context` (`error_hash` plus the facts the caller can see);
-+  each returned remedy then gains `applicability` (`matches`, `mismatches` or
-+  `unknown`) and, per entity, matching chunks come first and mismatching ones
-+  last. With no facts the report says `context missing` and nothing is ordered;
-+  without `context` the response is unchanged. `record_evidence` needs write
-+  scope and the `sqlite_vec` or `hybrid` backend; on `milvus` it is refused and
-+  applicability reads as `unknown`. The write actions of `memory_graph` are an
-+  explicit set now: the read set used to be every other action, so the next
-+  write action would have been callable with a read token.
+@@ -0,0 +1,7 @@
++- **Harvest no longer drops Claude Code prompts stored as a plain string (#2393, gvdnikhil).**
++  Claude Code writes `message.content` either as a string or as a list of blocks, and the
++  parser read only the list. String prompts vanished without a log line, and
++  `verify_session_coverage` reported a session whose only insights were in such prompts as
++  safe to delete. Both shapes are parsed now. User entries that the harness wrote (task
++  notifications, messages from other sessions, compaction summaries, `isMeta` entries, local
++  command output) are skipped in both shapes, by the rules the Claude Code hooks already use.
 ```
 
-**File**: `docs/guides/token-efficient-retrieval.md` (modified, +31/-0)
+**File**: `src/mcp_memory_service/harvest/parser.py` (modified, +22/-7)
 ```diff
-@@ -175,6 +175,37 @@ have nothing to work with, and the fix is one of:
- Graph storage exists for the `sqlite_vec`, `hybrid` and `milvus` backends. Cloudflare has
- none, so these tools are unavailable there.
+@@ -11,6 +11,7 @@
  
-+### Telling a candidate remedy from one that worked under your conditions
-+
-+A `fixes` edge says that one memory remedies another. It does not say under which
-+conditions that held. `memory_graph` with `record_evidence` stores an outcome against an
-+edge that is already there, and `memory_explore` with `context` marks the remedies it
-+returns:
-+
-+```json
-+{"action": "record_evidence", "remedy_hash": "<remedy hash>", "error_hash": "<error hash>",
-+ "observation_id": "run-7-attempt-1", "outcome": "failure",
-+ "conditions": {"sqlite.extended_code": 517, "sqlite.transaction_phase": "stale_read_snapshot"},
-+ "evidence_ref": "logs/run-7.txt", "observed_at": "2026-12-21T02:00:00Z"}
-+```
-+
-+```json
-+{"query": "database is locked",
-+ "context": {"error_hash": "<error hash>",
-+             "facts": {"sqlite.extended_code": 517, "sqlite.transaction_phase": "stale_read_snapshot"}}}
-+```
-+
-+Each returned chunk that is a remedy of that error gains `applicability`: `matches` when a
-+success was recorded under exactly your conditions, `mismatches` when everything recorded
-+under them failed, `unknown` otherwise. Within an entity, matching chunks come first and
-+mismatching ones last. Nothing is added or removed, and with no facts the report says
-+`context missing` and nothing is ordered. Fact names and values come from a fixed
-+vocabulary, listed in the tool description.
-+
-+`record_evidence` needs write scope and the `sqlite_vec` or `hybrid` backend. On `milvus`
-+it is refused, and applicability reads as `unknown`. Typed edges are off by default
-+(`MCP_TYPED_EDGES_ENABLED`), so a default store has no `fixes` edges to attach evidence to.
-+
- ### The scan limit will surprise you on a large store
+ from ..compat import _sanitize_log_value
+ from .agents import load_agent_profile
++from .transcript_filter import is_typed_prompt, strip_fork_boilerplate
  
- `maintain` scans at most `MCP_MAINTAIN_SCAN_LIMIT` memories per run, **default 2000**, and
-```
-
-**File**: `docs/mastery/api-reference.md` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ these twelve (`grep -c 'ToolDef(' src/mcp_memory_service/tools/registry.py`):
- | `memory_consolidate` | Run/manage consolidation (replaces `trigger_consolidation`, `scheduler_status`) |
- | `memory_quality` | Rate / get / analyze quality (replaces `rate_memory`, `get_memory_quality`, `analyze_quality_distribution`); maintain or rebuild all entity edges (`rebuild_entities`, dry-run by default) |
- | `memory_ingest` | Ingest documents (PDF/DOCX/TXT/JSON) |
--| `memory_graph` | Knowledge-graph queries (`connected`, `path`, `subgraph`, `extract_entities`, `infer`, `suggest`, `abduct`, `list_entities`, `entity_profile`) |
-+| `memory_graph` | Knowledge-graph queries (`connected`, `path`, `subgraph`, `infer`, `suggest`, `abduct`, `list_entities`, `entity_profile`); writes: `extract_entities`, `record_evidence` |
- | `memory_explore` | Knowledge map of entities for a query, with ranked chunks per entity |
- | `memory_detail` | Full ranked chunk list for one entity, plus its neighbours |
+ logger = logging.getLogger(__name__)
  
+@@ -371,13 +372,27 @@ def _parse_claude_line(self, obj: dict) -> List[ParsedMessage]:
+         timestamp = obj.get("timestamp")
+         uuid = obj.get("uuid")
+ 
+-        results = []
+-        for block in content:
+-            if isinstance(block, dict) and block.get("type") == "text":
+-                text = block.get("text", "").strip()
+-                if text and not self._is_system_content(text):
+-                    results.append(ParsedMessage(role=msg_type, text=text, timestamp=timestamp, uuid=uuid))
+-        return results
++        # Claude Code writes both shapes: a plain string or a list of blocks.
++        if isinstance(content, str):
++            content = [{"type": "text", "text": content}]
++        texts = [
++            block.get("text", "").strip()
++            for block in content
++            if isinstance(block, dict) and block.get("type") == "text"
++        ]
++
++        # The harness also writes under the user role (task notifications,
++        # compaction summaries, command output). Those are not the user's words.
++        if msg_type == "user":
++            if not is_typed_prompt(obj, "\n".join(texts)):
++                return []
++            texts = [strip_fork_boilerplate(text) for text in texts]
++
++        return [
++            ParsedMessage(role=msg_type, text=text, timestamp=timestamp, uuid=uuid)
++            for text in texts
++            if text and not self._is_system_content(text)
++        ]
+ 
+     def _parse_kiro_line(self, obj: dict) -> List[ParsedMessage]:
+         """Parse a single Kiro CLI JSONL line."""
 ```
 
-**File**: `scripts/verification/verify_applicability_evidence.py` (added, +815/-0)
+**File**: `src/mcp_memory_service/harvest/transcript_filter.py` (added, +71/-0)
 ```diff
-@@ -0,0 +1,815 @@
-+#!/usr/bin/env python3
-+"""
-+Acceptance run for applicability evidence on remedy edges (#1580).
+@@ -0,0 +1,71 @@
++"""Tells typed prompts from harness-injected user entries in Claude Code transcripts.
 +
-+Goes through the actual retrieval path and prints one JSON report, in the
-+order the RFC asks for:
-+
-+1. seeds a synthetic corpus, its entity links and two ``fixes`` edges;
-+2. records the baseline view (``memory_explore``, no context);
-+3. runs the two SQLite schedules in a sandbox and records each outcome
-+   through ``memory_graph`` ``record_evidence``;
-+4. evaluates the view under each context and compares it with the baseline,
-+   at the default three chunks per entity and at ten;
-+5. runs the controls, the later-version record and the re-inference case.
-+
-+Usage:
-+    python scripts/verification/verify_applicability_evidence.py <workdir>
-+
-+``<workdir>`` is a fresh directory: the store and the sandbox databases are
-+written there. Nothing is read from a configured database: the backend is
-+set to ``sqlite_vec`` for this process, whatever the service is set to.
-+The ranking is only meaningful with a real embedding model, so check
-+``embedding_backend`` in the report; a hash fallback ranks by hash.
-+"""
-+
-+import asyncio
-+import importlib.util
-+import json
-+import os
-+import platform
-+import sqlite3
-+import sys
-+import threading
-+import time
-+from datetime import datetime, timezone
-+from pathlib import Path
-+from types import ModuleType
-+from typing import Any, Dict, List, Optional, Tuple
-+
-+REPO_ROOT = Path(__file__).resolve().parents[2]
-+sys.path.insert(0, str(REPO_ROOT / "src"))
-+
-+QUERY = "database is locked"
-+HELD = {"sqlite.transaction_phase": "writer_held_at_begin"}
-+STALE = {"sqlite.transaction_phase": "stale_read_snapshot"}
-+INFERRED = {"discovery_method": "semantic", "relationship_confidence": 0.8}
-+
-+# name, memory type, content, entities the fixture links it to. Synthetic and
-+# non-sensitive: a fictional team's notes about SQLite.
-+CORPUS = [
-+    (
-+        "error", "error",
-+        "Sync job failed: SqliteError: database is locked (SQLITE_BUSY) while "
-+        "writing crawl results.",
-+        ["SQLite", "sync job"],
-+    ),
-+    (
-+        "wait", "learning",
-+        "When SQLite reports database is locked because another connection still "
-+        "holds its write transaction, wait briefly and retry: the lock clears "
-+        "when that writer commits.",
-+        ["SQLite"],
-+    ),
-+    (
-+        "reread", "learning",
-+        "When SQLite reports database is locked with SQLITE_BUSY_SNAPSHOT (517), "
-+        "the read snapshot is stale: roll back, read again and recompute. "
-+        "Retrying the update in the same transaction fails again.",
-+        ["SQLite"],
-+    ),
-+    (
-+        "busy_timeout", "decision",
-+        "Decision: set PRAGMA busy_timeout to 5000 ms on every connection in "
-+        "the worker pool.",
-+        ["SQLite", "worker pool"],
-+    ),
-+    (
-+        "wal", "learning",
-+        "Enable WAL mode with PRAGMA journal_mode=WAL so that readers do not "
-+        "block writers.",
-+        ["SQLite", "WAL mode"],
-+    ),
-+    (
-+        "antivirus", "observation",
-+        "Observation: database is locked also showed up on a Windows laptop "
-+        "while an antivirus scanner held the file open; excluding the data "
-+        "directory fixed it.",
-+        ["SQLite", "antivirus"],
-+    ),
-+    (
-+        "begin_immediate", "pattern",
-+        "Pattern: begin write transactions with BEGIN IMMEDIATE so the write "
-+        "lock is taken up front.",
-+        ["worker pool"],
-+    ),
-+    (
-+        "short_transactions", "pattern",
-+        "Pattern: keep transactions short in request handlers and commit before "
-+        "calling external services.",
-+        ["worker pool"],
-+    ),
-+    (
-+        "no_such_table", "error",
-+        "Import failed: SqliteError: no such table: crawl_pages. The cause was a "
-+        "migration that had not run; running migrations at startup fixed it.",
-+        ["crawl_pages"],
-+    ),
-+    (
-+        "disk_io", "error",
-+        "Export failed: SqliteError: disk I/O error (1034). The volume was full; "
-+        "freeing space and running PRAGMA integrity_check fixed it.",
-+        ["exports"],
-+    ),
-+    (
-+        "long_transaction", "observation",
-+        "Observation: the dashboard read connection held a transaction open for "
-+        "the whole export.",
-+        ["exports"],
-+    ),
-+    (
-+        "batch_rows", "learning",
-+        "The importer batches 500 rows per transaction to keep each write lock "
-+        "brief.",
-+        ["importer"],
-+    ),
-+    (
-+        "vacuum", "decision",
-+        "Decision: the nightly VACUUM runs at 03:00 to keep the database "
-+        "compact.",
-+        ["maintenance"],
-+    ),
-+    (
-+        "mysql_deadlock", "learning",
-+        "MySQL deadlock (1213): roll back and retry the transaction after a "
-+        "short, random delay.",
-+        ["MySQL"],
-+    ),
-+    (
-+        "postgres_lock_timeout", "learning",
-+        "Postgres canceled a statement due
-```
-
-**File**: `src/mcp_memory_service/models/applicability.py` (added, +326/-0)
-```diff
-@@ -0,0 +1,326 @@
-+# Copyright 2024 Heinrich Krupp
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#     http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+
-+"""
-+Applicability evidence for candidate remedy edges (#1580).
-+
-+A ``fixes`` edge that inference drew is a claim: this memory remedies that
-+one. It says nothing about the conditions under which that held. These are
-+the pieces that let a caller tell the two apart:
-+
-+- the ``applicability_v1`` namespace kept in an edge's metadata,
-+- the vocabulary its facts are written in,
-+- a matcher that is a pure function of a namespace and a caller's context.
-+
-+A match means a success was recorded under exactly the caller's conditions.
-+It does not mean the remedy will work. A record made under other conditions
-+is neither a failure observation nor a contradiction, and a stored report
-+stays an attributed observation: storing it does not verify it.
++Python counterpart of ``claude-hooks/utilities/transcript-filter.js``, which
++documents the transcript shapes. Keep the rules of the two in step. The JS module
++also separates injected entries into attachments and turn starters for its
++backward scan; harvest pairs no turns, so "typed or not" is enough here.
 +"""
 +
 +import re
-+from datetime import datetime, timezone
-+from typing import Any, Dict, FrozenSet, List, Optional, Tuple
-+
-+NAMESPACE = "applicability_v1"
-+SCHEMA_VERSION = 1
-+
-+OUTCOMES = ("success", "failure", "partial", "uncertain", "not attempted")
-+
-+# Facts a report and a context may name, with the values each one takes. The
-+# two extended codes are what the RFC's SQLite case produces: SQLITE_BUSY
-+# under a writer that holds the transaction, SQLITE_BUSY_SNAPSHOT when a
-+# read snapshot has gone stale.
-+FACT_VOCABULARY: Dict[str, FrozenSet[str]] = {
-+    "sqlite.extended_code": frozenset({"5", "517"}),
-+    "sqlite.transaction_phase": frozenset({
-+        "writer_held_at_begin", "stale_read_snapshot",
-+    }),
-+}
-+
-+MATCHES = "matches"
-+MISMATCHES = "mismatches"
-+UNKNOWN = "unknown"
-+CONTEXT_MISSING = "context missing"
-+
-+MAX_ID_LENGTH = 128
-+MAX_TEXT_LENGTH = 1024
-+_ID_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]*")
-+_FRACTION = re.compile(r"[.,](\d+)")
 +
 +
-+class ApplicabilityError(ValueError):
-+    """A report or context the contract refuses."""
++def _span(tag: str) -> re.Pattern[str]:
++    # Innermost span first (no opening tag inside), so nesting resolves by looping.
++    return re.compile(rf"<{tag}>(?:(?!<{tag}>)[\s\S])*?</{tag}>")
 +
 +
-+def normalize_fact(value: Any) -> str:
-+    """The stored spelling of a fact value. 517 and "517" are one value."""
-+    if isinstance(value, bool):
-+        raise ApplicabilityError("a fact value is a string or an integer")
-+    if isinstance(value, int):
-+        value = str(value)
-+    if not isinstance(value, str):
-+        raise ApplicabilityError("a fact value is a string or an integer")
-+    return value.strip()
++_REMINDER = _span("system-reminder")
++_FORK_BOILERPLATE = _span("fork-boilerplate")
++
++# How injected entries start in older transcripts, which carry no ``origin``.
++_INJECTED_PREFIX = re.compile(
++    r"\s*(?:<(?:task-notification"
++    r"|local-command-caveat|local-command-stdout|local-command-stderr"
++    r"|bash-stdout|bash-stderr|side-sessions-event)[\s>]"
++    r"|Another Claude session|\[SYSTEM NOTIFICATION)"
++)
++
++_USER_TURN_ORIGINS = ("human", "sdk")
 +
 +
-+def validate_facts(facts: Any, what: str = "facts") -> Dict[str, str]:
-+    """Check fact names and values against the vocabulary.
++def _strip_spans(text: str, *spans: re.Pattern[str]) -> str:
++    """Remove tag spans, repeating so that nested spans go as a whole."""
++    while True:
++        stripped = text
++        for span in spans:
++            stripped = span.sub("", stripped)
++        if stripped == text:
++            return text.strip()
++        text = stripped
 +
-+    Returns the facts in their stored spelling. An empty set is valid: it is
-+    the bare error message, and the matcher reports it as context missing.
++
++def strip_fork_boilerplate(text: str) -> str:
++    """Cut the preamble Claude Code puts in front of a forked session's task."""
++    return _strip_spans(text, _FORK_BOILERPLATE)
++
++
++def is_typed_prompt(entry: dict, text: str) -> bool:
++    """True if a ``user`` entry holds text the user typed.
++
++    Args:
++        entry: One parsed transcript line of type ``user``.
++        text: The text of the whole entry, blocks joined.
 +    """
-+    if not isinstance(facts, dict):
-+        raise ApplicabilityError(f"{what} must be an object from fact name to value")
-+    checked: Dict[str, str] = {}
-+    for name, value in facts.items():
-+        allowed = FACT_VOCABULARY.get(name)
-+        if allowed is None:
-+            known = ", ".join(sorted(FACT_VOCABULARY))
-+            raise ApplicabilityError(f"{what}: unknown fact '{name}'. Known: {known}")
-+        try:
-+            stored = normalize_fact(value)
-+        except ApplicabilityError:
-+            raise ApplicabilityError(
-+                f"{what}: '{name}' has a value that is not a string or an integer"
-+            ) from None
-+        if stored not in allowed:
-+            known = ", ".join(sorted(allowed))
-+            raise ApplicabilityError(
-+                f"{what}: '{stored}' is not a value of '{name}'. Known: {known}"
-+            )
-+        checked[name] = stored
-+    return checked
++    turn_origin = entry.get("turnOrigin")
++    if isinstance(turn_origin, str) and turn_origin not in _USER_TURN_ORIGINS:
++        return False
++
++    origin = entry.get("origin")
++    kind = origin.get("kind") if isinstance(origin, dict) else None
++    if isinstance(kind, str) and kind != "human":
++        return False
++    if entry.get("isCompactSummary") is True or entry.get("isMeta") is True:
++        return False
++
++    # Strip first: a reminder in front of a notification must not hide it.
++    remaining = _strip_spans(text, _REMINDER, _FORK_BOILERPLATE)
++    if not remaining:
++        return False
++    # A known human origin is trusted, so a typed prompt that merely begins like
++    # a notification is kept.
++    return kind == "human" or not _INJECTED_PREFIX.match(remaining)
+```
+
+**File**: `tests/harvest/test_claude_user_entries.py` (added, +143/-0)
+```diff
+@@ -0,0 +1,143 @@
++"""Claude Code user entries: both content shapes, typed prompts vs harness text (#2393)."""
++import json
++
++import pytest
++
++from mcp_memory_service.harvest.harvester import SessionHarvester
++from mcp_memory_service.harvest.parser import TranscriptParser
++from mcp_memory_service.services.memory_service import MemoryService
++from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
++
++PROMPT = "Convention: always use tabs in Makefiles"
++REMINDER = "<system-reminder>context</system-reminder>"
 +
 +
-+def _one_line(text: str, field: str) -> str:
-+    """The text, if it is one line of bounded length."""
-+    if len(text) > MAX_TEXT_LENGTH or "\n" in text or "\r" in text:
-+        raise ApplicabilityError(
-+            f"{field} must be one line of at most {MAX_TEXT_LENGTH} characters"
-+        )
++def as_string(text):
 +    return text
 +
 +
-+def _text(value: Any, field: str, *, required: bool) -> str:
-+    """A single line of bounded length, or an empty string when optional."""
-+    if value is None and not required:
-+        return ""
-+    if not isinstance(value, str):
-+        raise ApplicabilityError(f"{field} must be a string")
-+    text = value.strip()
-+    if not text and not required:
-+        return ""
-+    if not text:
-+        raise ApplicabilityError(f"{field} is required")
-+    return _one_line(text, field)
++def as_blocks(text):
++    return [{"type": "text", "text": text}]
 +
 +
-+def _stored_time(observed_at: Any) -> str:
-+    """An ISO 8601 time in its stored
-```
-
-**File**: `src/mcp_memory_service/server/handlers/graph.py` (modified, +227/-10)
-```diff
-@@ -24,11 +24,22 @@
- import json
- import logging
- import traceback
--from typing import Any, Dict, List, Optional
-+from typing import Any, Dict, List, Optional, Tuple
- 
- from mcp import types
- from ...scoring import composite_score, score_components
- from ...storage.graph import GraphStorage, normalize_entity_id
-+from ...models.applicability import (
-+    CONTEXT_MISSING,
-+    MATCHES,
-+    MISMATCHES,
-+    NAMESPACE,
-+    UNKNOWN,
-+    ApplicabilityError,
-+    build_observation,
-+    evaluate,
-+    validate_facts,
-+)
- from ...config import SQLITE_VEC_PATH, STORAGE_BACKEND
- 
- logger = logging.getLogger(__name__)
-@@ -72,17 +83,26 @@ async def get_graph_storage() -> Optional[GraphStorage]:
- 
- 
- # Every action handle_memory_graph accepts. The tool schema enum in
--# tools/registry.py and the write-scope exemption in server_impl.py both
--# derive from this list — tests/web/api/test_mcp_transport_consistency.py
--# pins the three against each other so they cannot drift again.
-+# tools/registry.py and the write-scope gate in server_impl.py both derive
-+# from these lists — tests/web/api/test_transport_consistency.py pins the
-+# three against each other so they cannot drift again.
- GRAPH_ACTIONS = [
--    "connected", "path", "subgraph", "extract_entities", "infer",
--    "suggest", "abduct", "list_entities", "entity_profile",
-+    "connected", "path", "subgraph", "extract_entities", "record_evidence",
-+    "infer", "suggest", "abduct", "list_entities", "entity_profile",
- ]
- 
--# Actions that only read the graph. extract_entities stores entity links,
--# so it is deliberately absent (GHSA-2mw6-h564-86wv).
--GRAPH_READ_ACTIONS = tuple(a for a in GRAPH_ACTIONS if a != "extract_entities")
-+# Actions that write. extract_entities stores entity links
-+# (GHSA-2mw6-h564-86wv); record_evidence stores an observation on an edge.
-+# Both this set and GRAPH_READ_ACTIONS are spelled out in full. The read set
-+# used to be "every action except extract_entities", which took each new
-+# action by default, so a write action landed in it by itself.
-+GRAPH_WRITE_ACTIONS = frozenset({"extract_entities", "record_evidence"})
-+
-+# Actions that only read the graph.
-+GRAPH_READ_ACTIONS = (
-+    "connected", "path", "subgraph", "infer", "suggest", "abduct",
-+    "list_entities", "entity_profile",
-+)
- 
- 
- async def handle_memory_graph(server, arguments: dict) -> List[types.TextContent]:
-@@ -191,6 +211,9 @@ async def handle_memory_graph(server, arguments: dict) -> List[types.TextContent
-             }
-             return [types.TextContent(type="text", text=json.dumps(result, indent=2))]
- 
-+        elif action == "record_evidence":
-+            return await handle_record_evidence(server, arguments)
-+
-         elif action == "infer":
-             return await handle_infer(arguments)
- 
-@@ -845,6 +868,189 @@ async def _build_knowledge_map(
-     return knowledge_map
- 
- 
-+def _refused(message: str) -> List[types.TextContent]:
-+    return [types.TextContent(
-+        type="text", text=json.dumps({"success": False, "error": message}, indent=2)
-+    )]
++both_shapes = pytest.mark.parametrize("shape", [as_string, as_blocks])
 +
 +
-+async def handle_record_evidence(
-+    server: Any, arguments: Dict[str, Any]
-+) -> List[types.TextContent]:
-+    """Record on a ``fixes`` edge that its remedy was tried against its error.
++def _write_session(directory, content, role="user", **envelope):
++    entry = {"type": role, "message": {"role": role, "content": content},
++             "timestamp": "2026-03-25T10:00:00Z", "uuid": "u1", **envelope}
++    path = directory / "session.jsonl"
++    path.write_text(json.dumps(entry) + "\n", encoding="utf-8")
++    return path
 +
-+    ``server`` is the ``MemoryServer`` the dispatcher runs on. This handler
-+    does not use it, and its type is not named here: ``server_impl`` imports
-+    this module, so the import would close a cycle.
 +
-+    A write action. The edge has to be there already and run
-+    remedy_hash → error_hash; this never creates one. The report is keyed by
-+    ``observation_id``: the same id with the same content writes nothing,
-+    the same id with different content is refused, and so is an outcome or
-+    a fact outside the vocabulary.
++def _parse(directory, content, **envelope):
++    path = _write_session(directory, content, **envelope)
++    return [m.text for m in TranscriptParser().parse_file(path)]
 +
-+    Response: {"success": True, "status": "recorded" | "already recorded",
-+    "remedy_hash", "error_hash", "observation_id", "outcome"}.
-+    """
++
++@both_shapes
++@pytest.mark.parametrize("role", ["user", "assistant"])
++def test_both_shapes_give_the_same_message(tmp_path, shape, role):
++    path = _write_session(tmp_path, shape(f"  {PROMPT}\n"), role=role)
++    [message] = TranscriptParser().parse_file(path)
++    assert (message.role, message.text) == (role, PROMPT)
++    assert (message.timestamp, message.uuid) == ("2026-03-25T10:00:00Z", "u1")
++
++
++@pytest.mark.parametrize("content", ["", "  \n", REMINDER, "<command-name>/release</command-name>"])
++def test_string_without_a_prompt_is_not_harvested(tmp_path, content):
++    assert _parse(tmp_path, content) == []
++
++
++@both_shapes
++@pytest.mark.parametrize("envelope", [
++    {"isMeta": True},
++    {"isCompactSummary": True},
++    {"origin": {"kind": "task-notification"}},
++    {"origin": {"kind": "peer"}},
++    {"turnOrigin": "task_notification"},
++    {"turnOrigin": "scheduled", "origin": {"kind": "human"}},
++    # Inside a turn the user started, an injected entry is still not theirs.
++    {"turnOrigin": "human", "isCompactSummary": True},
++    {"turnOrigin": "human", "origin": {"kind": "task-notification"}},
++])
++def test_flagged_entries_are_not_harvested(tmp_path, shape, envelope):
++    assert _parse(tmp_path, shape(PROMPT), **envelope) == []
++
++
++@both_shapes
++@pytest.mark.parametrize("prefix", [
++    "<task-notification>", "<local-command-caveat>", "<local-command-stdout>",
++    "<local-command-stderr>", "<bash-stdout>", "<bash-stderr>", "<side-sessions-event>",
++    "Another Claude session sent: ", "[SYSTEM NOTIFICATION - NOT USER INPUT] ",
++])
++def test_legacy_prefixes_are_not_harvested(tmp_path, shape, prefix):
++    assert _parse(tmp_path, shape(f"\n{prefix}{PROMPT}")) == []
++
++
++def test_reminder_block_does_not_hide_a_notification(tmp_path):
++    content = as_blocks(REMINDER) + as_blocks(f"<task-notification>{PROMPT}</task-notification>")
++    assert _parse(tmp_path, content) == []
++
++
++@both_shapes
++@pytest.mark.parametrize("envelope", [
++    {},
++    {"isMeta": False, "isCompactSummary": False},
++    {"origin": {"kind": "human"}, "turnOrigin": "human"},
++    {"turnOrigin": "sdk"},
++    {"origin": None, "turnOrigin": None},
++])
++def test_typed_prompts_are_harvested(tmp_path, shape, envelope):
++    assert _parse(tmp_path, shape(PROMPT), **envelope) == [PROMPT]
++
++
++@both_shapes
++def test_fork_boilerplate_is_cut_and_the_task_kept(tmp_path, shape):
++    preamble = "<fork-boilerplate>\nConvention: never spawn forks\n</fork-boilerplate>"
++    assert _parse(tmp_path, shape(f"{preamble}\n{PROMPT}")) == [PROMPT]
++    assert _parse(tmp_path, shape(preamble)) == []
++
++
++@both_shapes
++def test_prefix_is_not_applied_to_a_known_human_origin(tmp_path, shape):
++    text = f"Another Claude session told me: {PROMPT}"
++    assert _parse(tmp_path, shape(text), origin={"kind": "human"}) == [text]
++
++
++def test_marker_inside_a_prompt_does_not_drop_it(tmp_path):
++    text = f"{PROMPT}, and what does <task-notification> mean?"
++    assert _parse(tmp_path, text) == [text]
++
++
++async def _coverage(tmp_path, temp_db_path, content, **envelope):
++    _write_session(tmp_path, content, **envelope)
++    storage = SqliteVecMemoryStorage(f"{temp_db_path}/coverage.db")
++    await storage.initialize()
 +    try:
-+        observation = build_observation(
-+            observation_id=arguments.get("observation_id"),
-+            outcome=arguments.get("outcome"),
-+            conditions=arguments.get("conditions"),
-+            evidence_ref=arguments.get("evidence_ref"),
-+            observed_at=arguments.get("observed_at"),
-+            environment=arguments.get("environment"),
-+        )
-+        for field in ("remedy_hash", "error_hash"):
-+            value = arguments.get(field)
-+            if not isinstance(value, str) or not value.strip():
-+                raise ApplicabilityError(f"{field} is required")
-+        remedy_hash = arguments["remedy_hash"].strip()
-+        error_hash = arguments["error_hash"].strip()
-+    except ApplicabilityError as e:
-+        return _refused(str(e))
-+
-+    graph = await get_graph_storage()
-+    if graph is None:
-+        return _refused(
-+            f"Graph operations not available for backend: {STORAGE_BACKEND}"
-+        )
-+    if not isinstance(graph, GraphStorage):
-+        return _refused(
-+          
-```
-
-**File**: `src/mcp_memory_service/storage/graph.py` (modified, +299/-26)
-```diff
-@@ -34,6 +34,11 @@
- from typing import List, Dict, Any, Tuple, Optional
- from datetime import datetime, timezone
- 
-+from mcp_memory_service.models.applicability import (
-+    NAMESPACE,
-+    new_namespace,
-+    readable_namespace,
-+)
- from mcp_memory_service.models.ontology import (
-     get_aliases_for_entity,
-     get_entity_aliases,
-@@ -100,6 +105,186 @@ def _compare_entity_names(left, right):
-     return (left > right) - (left < right)
- 
- 
-+def _stored_applicability(metadata_json: Optional[str]) -> Optional[Dict[str, Any]]:
-+    """The applicability namespace of a stored metadata column, or None.
-+
-+    Carried as it is, whatever its version: a record this version cannot
-+    read is still not this version's to drop.
-+    """
-+    if not metadata_json:
-+        return None
-+    try:
-+        metadata = json.loads(metadata_json)
-+    except (TypeError, ValueError):
-+        return None
-+    namespace = metadata.get(NAMESPACE) if isinstance(metadata, dict) else None
-+    return namespace if isinstance(namespace, dict) else None
++        harvester = SessionHarvester(project_dir=tmp_path, memory_service=MemoryService(storage))
++        return await harvester.verify_session_coverage("session", use_llm=False)
++    finally:
++        await storage.close()
 +
 +
-+def _replaced_metadata_json(
-+    cursor: sqlite3.Cursor,
-+    source_hash: str,
-+    target_hash: str,
-+    metadata: Optional[Dict[str, Any]],
-+) -> str:
-+    """The metadata a row of an edge is replaced with.
-+
-+    INSERT OR REPLACE drops the stored metadata with the row. Applicability
-+    observations belong to the row, not to the inference run, and not to
-+    the type the row carries now: they are read from a ``fixes`` row only,
-+    so they wait on the row while it is something else and count again
-+    when it is ``fixes`` once more (#1580). The row is asked for its own;
-+    the reverse row of a symmetric type does not get the forward row's. A
-+    caller that brings a namespace of its own is not overruled.
-+
-+    Call it in a write transaction, between BEGIN IMMEDIATE and the
-+    REPLACE: the row is read here and replaced by the caller, and a record
-+    another process writes in between would be lost.
-+    """
-+    written = dict(metadata or {})
-+    if not metadata or NAMESPACE not in metadata:
-+        cursor.execute(
-+            "SELECT metadata FROM memory_graph "
-+            "WHERE source_hash = ? AND target_hash = ?",
-+            (source_hash, target_hash),
-+        )
-+        row = cursor.fetchone()
-+        kept = _stored_applicability(row["metadata"] if row else None)
-+        if kept is not None:
-+            written[NAMESPACE] = kept
-+    return json.dumps(written)
-+
-+
-+def _replace_edge_rows(
-+    conn: sqlite3.Connection,
-+    source_hash: str,
-+    target_hash: str,
-+    similarity: float,
-+    connection_types_json: str,
-+    metadata: Optional[Dict[str, Any]],
-+    created_at: float,
-+    relationship_type: str,
-+) -> None:
-+    """Replace the row of an edge and, for a symmetric type, its reverse row.
-+
-+    Both are read and replaced under one BEGIN IMMEDIATE. record_evidence
-+    writes the same column from another process; the lock of this instance
-+    does not reach it, and without the file's lock its commit could fall
-+    between the read here and the REPLACE, and be replaced.
-+    """
-+    cursor = conn.cursor()
-+    # A transaction this call opened itself is its own to roll back.
-+    began = not conn.in_transaction
-+    try:
-+        if began:
-+            cursor.execute("BEGIN IMMEDIATE")
-+        forward_json = _replaced_metadata_json(
-+            cursor, source_hash, target_hash, metadata
-+        )
-+
-+        # Always store the forward edge (source → target)
-+        cursor.execute("""
-+            INSERT OR REPLACE INTO memory_graph
-+            (source_hash, target_hash, similarity, connection_types, metadata, created_at, relationship_type)
-+            VALUES (?, ?, ?, ?, ?, ?, ?)
-+        """, (source_hash, target_hash, similarity, connection_types_json,
-+              forward_json, created_at, relationship_type))
-+
-+        # Only store reverse edge for symmetric relationships. It keeps the
-+        # observations that name it, not the ones of the forward row.
-+        if is_symmetric_relationship(relationship_type):
-+            reverse_json = _replaced_metadata_json(
-+                cursor, target_hash, source_hash, metadata
-+            )
-+            cursor.execute("""
-+                INSERT OR REPLACE INTO memory_graph
-+                (source_hash, target_hash, similarity, connection_types, metadata, created_at, relationship_type)
-+                VALUES (?, ?, ?, ?, ?, ?, ?)
-+            """, (target_hash, source_hash, similarity, connection_types_json,
-+                  reverse_json, created_at, relationship_type))
-+            logger.debug(f"Stored bidirectional association: {_sanitize_log_value(source_hash)} ↔ {_sanitize_log_value(target_hash)} (type: {_sanitize_log_value(relationship_type)})")
-+        else:
-+            logger.debug(f"Stored directed association: {_sanitize_log_value(source_hash)} → {_sanitize_log_value(target_hash)} (type: {_sanitize_log_value(relationship_type)})")
-+
-+        conn.commit()
-+
-```
-
-**File**: `src/mcp_memory_service/tools/profiles.py` (modified, +2/-1)
-```diff
-@@ -53,7 +53,8 @@
-     ),
-     "memory_graph": (
-         "Follow links by hash, explore entities by query, or manage ontology "
--        "with ontology_* actions. extract_entities writes links."
-+        "with ontology_* actions. extract_entities writes links and "
-+        "record_evidence records an outcome on a fixes edge."
-     ),
-     "memory_quality": (
-         "Rate or inspect by content_hash, analyze scores, list conflicts or "
++@pytest.mark.asyncio
++@both_shapes
++async def test_unsaved_typed_prompt_is_not_safe_to_delete(tmp_path, temp_db_path, shape):
++    report = await _coverage(tmp_path, temp_db_path, shape(PROMPT))
++    assert report["total_insights"] == 1
++    assert PROMPT in report["missing_ins
 ```
 
 ---
 
-### Incident Patch 3: `7f4b38cd` (2026-12-22)
-**Commit Message**: fix(ingestion): keep a short piece no other chunk holds (#2320)
+### Incident Patch 3: `e708c222` (2026-12-25)
+**Commit Message**: fix(consolidation): make compressed memory backups recoverable (#2394)
 
-* fix(ingestion): keep a short piece no other chunk holds
+* fix(consolidation): make compressed memory backups recoverable
 
-The character chunker dropped pieces under min_chunk_size even when
-their text was in no other chunk, so CSV and JSON ingestion could lose
-the last value of a file.
+* fix(consolidation): handle metadata['memory'] in legacy backups and add changelog
 
-* docs: format the changelog entry as a list item
+---------
 
-* fix(ingestion): check only the current window for new text
+Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
-Skipped blank windows made the check rescan the same spaces each time.
-
-* style: keep the new lines within 88 characters
-
-* test: add type hints to the short-piece tests
-
-**File**: `changelog.d/2319.fixed.md` (added, +4/-0)
+**File**: `changelog.d/2394.fixed.md` (added, +6/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+- **CSV and JSON ingestion no longer drops the end of a file (#2320, fixes #2319, mrhard9090).**
-+  The character chunker threw away any piece shorter than `min_chunk_size`, even
-+  when no other chunk held that text. With `chunk_overlap` at 0 or very small,
-+  the last value of a file could be lost while the ingest reported success.
+@@ -0,0 +1,6 @@
++- **Compressed memory originals could not be recovered (#2394, gaminbhoot).**
++  `_compress_memory()` wrote `memory.to_dict()` directly without the `'memory'` wrapper
++  that `recover_memory()` expects, so backups in `archive/compressed/` were skipped on
++  recovery. Compressed archives now use the same `{'memory': ...}` wrapper as other
++  archives, and `recover_memory()` distinguishes legacy unwrapped backups via top-level
++  `content_hash` so custom `metadata["memory"]` keys are not mistaken for a wrapper.
 ```
 
-**File**: `src/mcp_memory_service/ingestion/chunker.py` (modified, +6/-1)
+**File**: `src/mcp_memory_service/consolidation/forgetting.py` (modified, +9/-5)
 ```diff
-@@ -261,6 +261,7 @@ def _chunk_by_characters(self, text: str) -> List[str]:
+@@ -499,7 +499,7 @@ async def _compress_memory(self, candidate: ForgettingCandidate) -> ForgettingRe
+         archive_file = self.compressed_archive / f"original_{timestamp}_{short_hash}.json"
          
-         chunks = []
-         start = 0
-+        covered = 0  # end of the text already held by a kept chunk
+         with open(archive_file, 'w', encoding='utf-8') as f:
+-            json.dump(memory.to_dict(), f, indent=2, ensure_ascii=False)
++            json.dump({'memory': memory.to_dict()}, f, indent=2, ensure_ascii=False)
          
-         while start < len(text):
-             end = start + self.strategy.chunk_size
-@@ -274,8 +275,12 @@ def _chunk_by_characters(self, text: str) -> List[str]:
-                         break
-             
-             chunk = text[start:end].strip()
--            if len(chunk) >= self.strategy.min_chunk_size:
-+            # A short piece still stays when no kept chunk holds some of its text.
-+            # Text before start was already kept or blank, so only look from there.
-+            new_text = text[max(start, covered):end].strip()
-+            if len(chunk) >= self.strategy.min_chunk_size or new_text:
-                 chunks.append(chunk)
-+                covered = end
-             
-             # This chunk reached the end of the text. Stepping back by the
-             # overlap would emit a trailing chunk already contained in this one.
+         # Create metadata entry
+         await self._create_metadata_entry(memory, archive_file, 'compressed')
+@@ -623,10 +623,14 @@ async def recover_memory(self, memory_hash: str) -> Optional[Memory]:
+                 try:
+                     with open(archive_file, 'r', encoding='utf-8') as f:
+                         data = json.load(f)
+-                    
+-                    # Check if this is the memory we're looking for
+-                    if data.get('memory', {}).get('content_hash') == memory_hash:
+-                        memory_data = data['memory']
++                    if not isinstance(data, dict):
++                        continue
++
++                    # Check both wrapped archives and legacy unwrapped compressed backups.
++                    # Legacy backups come from Memory.to_dict(), which spreads custom metadata
++                    # (including a possible "memory" key) at the top level alongside content_hash.
++                    memory_data = data if 'content_hash' in data else data.get('memory')
++                    if isinstance(memory_data, dict) and memory_data.get('content_hash') == memory_hash:
+                         return Memory.from_dict(memory_data)
+                 
+                 except Exception as e:
 ```
 
-**File**: `tests/unit/test_chunker_short_final_piece.py` (added, +61/-0)
+**File**: `tests/consolidation/test_forgetting.py` (modified, +70/-0)
 ```diff
-@@ -0,0 +1,61 @@
-+"""The character chunker must not drop a short final piece (#2319)."""
+@@ -456,6 +456,76 @@ async def test_memory_recovery(self, forgetting_engine):
+         assert isinstance(recovered_memory, Memory)
+         assert recovered_memory.content_hash == "recovery_test"
+         assert recovered_memory.content == memory.content
 +
-+from pathlib import Path
++    @pytest.mark.asyncio
++    async def test_compressed_memory_recovery_and_legacy_archive(self, forgetting_engine):
++        """Compressed originals must be recoverable in both wrapped and legacy unwrapped formats."""
++        memory = Memory(
++            content="Compressed memory content for recovery testing over time.",
++            content_hash="compressed_recovery_test",
++            tags=["test", "compression"],
++            memory_type="note",
++            created_at=datetime.now().timestamp(),
++        )
++        score = RelevanceScore(
++            memory_hash="compressed_recovery_test",
++            total_score=0.2,
++            base_importance=1.0,
++            decay_factor=0.5,
++            connection_boost=1.0,
++            access_boost=1.0,
++            metadata={},
++        )
++        candidate = ForgettingCandidate(
++            memory=memory,
++            relevance_score=score,
++            forgetting_reasons=["low_relevance"],
++            archive_priority=3,
++            can_be_deleted=False,
++        )
 +
-+import pytest
++        result = await forgetting_engine._compress_memory(candidate)
++        assert result.archive_path is not None
++        payload = json.loads(Path(result.archive_path).read_text(encoding="utf-8"))
++        assert payload["memory"]["content_hash"] == "compressed_recovery_test"
 +
-+from mcp_memory_service.ingestion.chunker import ChunkingStrategy, TextChunker
-+from mcp_memory_service.ingestion.csv_loader import CSVLoader
-+from mcp_memory_service.ingestion.json_loader import JSONLoader
++        recovered = await forgetting_engine.recover_memory("compressed_recovery_test")
++        assert recovered is not None
++        assert recovered.content_hash == "compressed_recovery_test"
++        assert recovered.content == memory.content
 +
++        legacy_memory = Memory(
++            content="Legacy unwrapped compressed original.",
++            content_hash="legacy_compressed_test",
++            tags=["legacy"],
++            created_at=datetime.now().timestamp(),
++        )
++        legacy_file = forgetting_engine.compressed_archive / "original_legacy.json"
++        legacy_file.write_text(json.dumps(legacy_memory.to_dict()), encoding="utf-8")
 +
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize(
-+    "loader_class, filename, content",
-+    [
-+        (CSVLoader, "people.csv", "name,city\nAlice,Paris\nBob,Oslo\nCarol,Rome\n"),
-+        (
-+            JSONLoader,
-+            "people.json",
-+            (
-+                '[{"name": "Alice", "city": "Paris"}, {"name": "Bob", "city": "Oslo"},'
-+                ' {"name": "Carol", "city": "Rome"}]'
-+            ),
-+        ),
-+    ],
-+)
-+async def test_loader_keeps_every_value_without_overlap(
-+    tmp_path: Path,
-+    loader_class: type[CSVLoader] | type[JSONLoader],
-+    filename: str,
-+    content: str,
-+) -> None:
-+    path = tmp_path / filename
-+    path.write_text(content)
++        recovered_legacy = await forgetting_engine.recover_memory("legacy_compressed_test")
++        assert recovered_legacy is not None
++        assert recovered_legacy.content_hash == "legacy_compressed_test"
++        assert recovered_legacy.content == legacy_memory.content
 +
-+    # Each chunk_size in this range cuts the file in a different place.
-+    for chunk_size in range(40, 140):
-+        loader = loader_class(chunk_size=chunk_size, chunk_overlap=0)
-+        chunks = [chunk.content async for chunk in loader.extract_chunks(path)]
++        legacy_meta_memory = Memory(
++            content="Legacy backup with a custom memory metadata key.",
++            content_hash="legacy_meta_memory_test",
++            tags=["legacy"],
++            metadata={"memory": "personal"},
++            created_at=datetime.now().timestamp(),
++        )
++        legacy_meta_file = forgetting_engine.compressed_archive / "original_legacy_meta.json"
++        legacy_meta_file.write_text(json.dumps(legacy_meta_memory.to_dict()), encoding="utf-8")
 +
-+        assert "Rome" in " ".join(chunks), f"chunk_size={chunk_size}"
++        corrupt_wrapper = forgetting_engine.compressed_archive / "original_corrupt_wrapper.json"
++        corrupt_wrapper.write_text(json.dumps({"memory": "corrupt"}), encoding="utf-8")
 +
-+
-+@pytest.mark.parametrize("overlap", [0, 3])
-+def test_short_tail_is_kept(overlap: int) -> None:
-+    strategy = ChunkingStrategy(chunk_size=20, min_chunk_size=10, chunk_overlap=overlap)
-+    text = "a" * 20 + " tail"
-+
-+    chunks = TextChunker(strategy)._chunk_by_characters(text)
-+
-+    assert chunks[-1].endswith("tail")
-+
-+
-+@pytest.mark.parametrize("overlap", [0, 19])
-+def test_short_tail_after_blank_run_is_kept(overlap: int) -> None:
-+    strategy = ChunkingStrategy(chunk_size=20, min_chunk_size=10, chunk_overlap=overlap)
-+    text = "a" * 20 + " " * 200 + "tail"
-+
-+    chunks = TextChunker(strategy)._chunk_by_characters(text)
-+
-+    assert chunks[-1].endswith("tail")
++        recovered_meta = await forgetting_engine.recover_memory("legacy_meta_memory_test")
++        assert recovered_meta is not None
++        assert recovered_meta.content_hash == "legacy_meta_memory_test"
++        assert recovered_meta.metadata["memory"] == "personal"
++        assert await forgetting_engine.recover_memory("corrupt") is None
+     
+     @pytest.mark.asyncio
+     async def test_forgetting_statistics(self, forgetting_engine, sample_memories, sample_relevance_scores):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2326** (2026-12-22): chore(release): v14.0.0 Christmas Edition (@doobidoo)
-- **PR #2325** (2026-12-22): feat(mcp): default to 12 local and 11 remote tools in v14 (@doobidoo)
-- **PR #2324** (2026-12-22): docs: restore the README logo, align badges and expand integrations (@doobidoo)
-- **PR #2323** (2026-12-22): docs: identify the official repository and distribution channels (@doobidoo)
-- **PR #2322** (2026-12-22): docs: add MCPVault claimed badge to README (@doobidoo)
-- **PR #2321** (2026-12-22): docs: review the roadmap after each release and before quarter end (@doobidoo)
+- **PR #2406** (2026-12-25): chore(release): v14.1.0 (@doobidoo)
+- **PR #2403** (2026-12-25): docs(changelog): cite #2373 instead of the #NNNN placeholder (@doobidoo)
+- **PR #2402** (2026-12-25): fix(time-parser): keep explicit quarter years in recall (@nighttttrain)
+- **PR #2401** (2026-12-25): docs(sync): cover the laptop that is often offline, correct stale hub guide claims (@doobidoo)
+- **PR #2400** (2026-12-25): fix(harvest): parse Claude Code prompts stored as a plain string (@gvdnikhil)
+- **PR #2398** (2026-12-25): fix(cloudflare): match read-path tag filters case-insensitively (@kapilrc)
 
 ---
 
@@ -3789,33 +3470,35 @@ Skipped blank windows made the check rescan the same spaces each time.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. config): stop an invalid dedup threshold from crashing startup
+## X. docs(sync): cover the laptop that is often offline, correct stale hub guide clai
 
 **RULE**:
-When implementing operations in `changelog.d/2305.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.env.example`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b9447908`: config): stop an invalid dedup threshold from crashing startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9cfcccc2`: docs(sync): cover the laptop that is often offline, correct stale hub guide claims. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2305.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.env.example`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **An invalid `MCP_MISTAKE_NOTE_DEDUP_THRESHOLD` no longer prevents startup (#2305, Sprayer115).**
-  Malformed, empty or non-finite values now fall back to the default of 0.85. Finite
-  values outside 0.0-1.0 are still clamped.
+# MCP_SYNC_PEER_API_KEY=the-hub-MCP_API_KEY     # deliberately NOT MCP_API_KEY: that is
+#                                               # the key this spoke's own /mcp endpoint and
+#                                               # REST API demand from their callers
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# MCP_SYNC_PEER_API_KEY=the-hub-MCP_API_KEY     # deliberately NOT MCP_API_KEY: setting
+#                                               # MCP_API_KEY here would turn on auth for this
+#                                               # spoke's own /mcp endpoint too
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b9447908` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9cfcccc2` are properly handled with clean fallback behavior.
 
 
 ## Consequences
