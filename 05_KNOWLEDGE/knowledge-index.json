@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T02:47:52.850Z",
+  "last_updated": "2026-12-25T03:04:37.047Z",
   "total_verified_learnings": 9407,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40724,
+  "total_items": 40732,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -243713,8 +243713,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "5a2d3719",
-      "content_hash": "5f5447f238450ca23166f7e7f598924fd5bb85535402c10bfdb17bd85edb2a5d",
+      "source_version": "1d7f6a4f",
+      "content_hash": "10914994e1ddce59a1a2d5883cede059622fe956e87b37a0e32122d8c4eb99b3",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -243872,6 +243872,11 @@
           "number": 15476,
           "title": "fix advisories",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15851,
+          "title": "refine matching and fixes in useNullishCoalescing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243879,7 +243884,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T17:27:36.047Z",
+      "verified_at": "2026-12-25T03:04:19.418Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243933,10 +243938,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "5a2d3719",
-      "content_hash": "29edf1229b6e5abb1f170c501032259a7965bea146036f0d3670a239e28c9b8a",
+      "source_version": "1d7f6a4f",
+      "content_hash": "c21eeebaa155823a49e7e7c0eeb2d0f03ff981f7dc50dbb9c8f81190aae2b4ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:27:38.340Z"
+      "persisted_at": "2026-12-25T03:04:21.664Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -244204,9 +244209,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c892bd60545123124aa633edd0572920f79fe4afa5d57191e0954844c350c8d",
+      "content_hash": "8bbcedf9f166a4eb9c0948fa98eb6e72b94dd218246c0610596ba78a16849746",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:27:59.062Z"
+      "persisted_at": "2026-12-25T03:04:33.393Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -257813,7 +257818,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b",
-      "content_hash": "fe6a75b6a658deae061e71d7bf37e9b280afbe2c6d5121097049b5220c222a83",
+      "content_hash": "db6de74865cc7a86192adc72d52a406f77dbc87eb6a1d9887e613d333489877f",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md",
       "promoted_rules": [
@@ -257853,7 +257858,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T04:17:48.939Z",
+      "verified_at": "2026-12-25T03:04:15.902Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257870,9 +257875,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B Core Invariants",
       "repository": "LiquidAI/LFM2.5-24B-A2B",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b",
-      "content_hash": "5ad035239c7f32e4e12558711eba4a5df207bc169eb4d5a2af67c1cb4fd9adfa",
+      "content_hash": "8bdba6a3423f2a68aa61c46db4671afbb0f115d47ecb78c92addd6e8910f36ff",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T16:14:57.383Z"
+      "persisted_at": "2026-12-25T03:04:17.074Z"
     },
     "learn-github-falkordb-falkordb": {
       "learning_id": "learn-github-falkordb-falkordb",
@@ -258255,9 +258260,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "734c90e4662eaac4ea65c13da3f3a53e3eaae81398084ad7326984666ed5d17f",
+      "content_hash": "deb537b29c0e982d135db85f6a8e248ccbc54a135827523278bfa871f5b5f6bb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T16:15:20.360Z"
+      "persisted_at": "2026-12-25T03:04:34.454Z"
     },
     "candidate_directive-docs-add-compose-dsl-coroutine-and-thread-switching-guide": {
       "item_id": "candidate_directive-docs-add-compose-dsl-coroutine-and-thread-switching-guide",
@@ -264893,8 +264898,8 @@
       "slug": "meshtastic-meshtastic-android",
       "platform": "github",
       "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-      "source_version": "3fa55740",
-      "content_hash": "aa472673032becd25460544f5c93b3ca5e4047dad60821c90a7bc2a4bc433811",
+      "source_version": "9f0e7fac",
+      "content_hash": "1e77cad5f0a57f9f4d35d206762d15f33e03bb6ba1fed49d18b16403574fba28",
       "dossier_path": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "promoted_rules": [
@@ -264977,6 +264982,11 @@
           "number": 15240,
           "title": "update com.google.guava:guava to v33.8.0 [security]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15852,
+          "title": "crash when the app closes or relaunches on a headset",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264984,7 +264994,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T06:56:41.538Z",
+      "verified_at": "2026-12-25T03:04:23.494Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265090,10 +265100,10 @@
       "relative_path": "08_VERIFICATION/meshtastic-meshtastic-android-verification-protocol-empirical-defect-shield-for-.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic/Meshtastic-Android",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "3fa55740",
-      "content_hash": "619c829cdc0a963017d9b27df8aba1ead9d77f9392cb16eba2f8cb91443472cc",
+      "source_version": "9f0e7fac",
+      "content_hash": "08648779d51587f7851b123372c20fb79c6dd14867918411439b5abd74b0d2ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:56:43.432Z"
+      "persisted_at": "2026-12-25T03:04:25.637Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-learnings-core": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-learnings-core",
@@ -265115,9 +265125,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic-meshtastic-android-learnings",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "022e0e3a77a005071f29c066abab793b14eb0e04fa0389efa1aff1d302ca9456",
+      "content_hash": "22c4af25beba83d76406651b485b73e0434e43a2ac6cd032a2e4b19fbece2395",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:56:55.713Z"
+      "persisted_at": "2026-12-25T03:04:37.047Z"
     },
     "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -348825,10 +348835,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-product-intelligence-meshtastic-meshtastic-android.md",
       "title": "Product Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "3fa55740",
-      "content_hash": "3b2861afd14207d163854e9a4be8d965fe6d7c671d0129302dec5626f4705c49",
+      "source_version": "9f0e7fac",
+      "content_hash": "5a23f401084ee4b5fda829da9252acd98e4665e87d59fcf9bbe037aed036e924",
       "domain_letter": "B",
-      "persisted_at": "2026-12-21T06:56:42.920Z"
+      "persisted_at": "2026-12-25T03:04:25.157Z"
     },
     "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -348874,9 +348884,9 @@
       "title": "Product Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "13111a3dc8fc0c5ae364026ad37460d7e846321370c4b0ed09677c2e24736588",
+      "content_hash": "5394979eaa1322d98562db538ac41a598d57a00b51864393ba61916b5b1fe541",
       "domain_letter": "B",
-      "persisted_at": "2026-12-21T06:56:55.302Z"
+      "persisted_at": "2026-12-25T03:04:36.577Z"
     },
     "rule-9963": {
       "learning_id": "rule-9963",
@@ -573347,6 +573357,106 @@
       "content_hash": "181919c7ebc89a33a2fd3473e8ed7caf4c3449da7f3c328b6d1576510d79c867",
       "domain_letter": "F",
       "persisted_at": "2026-12-25T02:47:52.393Z"
+    },
+    "rule-15851": {
+      "learning_id": "rule-15851",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15851,
+      "title": "refine matching and fixes in useNullishCoalescing",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "1d7f6a4f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T03:04:19.418Z"
+    },
+    "candidate_directive-refine-matching-and-fixes-in-usenullishcoalescing": {
+      "item_id": "candidate_directive-refine-matching-and-fixes-in-usenullishcoalescing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PT3B-refine-matching-and-fixes-in-usenullishcoalescing.md",
+      "title": "refine matching and fixes in useNullishCoalescing",
+      "repository": "biomejs/biome",
+      "source_version": "1d7f6a4f",
+      "content_hash": "d384c9a07aa09c49ab889b8f9244e7db8a86eb324ff57d38a5ce512c72e070f6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T03:04:20.617Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-biomejs-biome-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-biomejs-biome-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-biomejs-biome-quality-verification-intelligence-biomejs-biome-core-invariants.md",
+      "title": "Quality & Verification Intelligence: biomejs/biome Core Invariants",
+      "repository": "biomejs/biome",
+      "source_version": "1d7f6a4f",
+      "content_hash": "3d42f3c6ab478cd77f7bdc26774ff675ae5121240471394ca38ae891586492c6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T03:04:21.170Z"
+    },
+    "rule-15852": {
+      "learning_id": "rule-15852",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15852,
+      "title": "crash when the app closes or relaunches on a headset",
+      "source_url": "https://github.com/meshtastic/Meshtastic-Android",
+      "source_version": "9f0e7fac",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-25T03:04:23.494Z"
+    },
+    "candidate_directive-crash-when-the-app-closes-or-relaunches-on-a-headset": {
+      "item_id": "candidate_directive-crash-when-the-app-closes-or-relaunches-on-a-headset",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PW6C-crash-when-the-app-closes-or-relaunches-on-a-headset.md",
+      "title": "crash when the app closes or relaunches on a headset",
+      "repository": "meshtastic/Meshtastic-Android",
+      "source_version": "9f0e7fac",
+      "content_hash": "1cc5a131737e203a958c506379f7ae858edad521a9367e7713254e3bb7592e89",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-25T03:04:24.614Z"
+    },
+    "candidate_directive-lint-refine-matching-and-fixes-in-usenullishcoalescing": {
+      "item_id": "candidate_directive-lint-refine-matching-and-fixes-in-usenullishcoalescing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q24I-lint-refine-matching-and-fixes-in-usenullishcoalescing.md",
+      "title": "lint): refine matching and fixes in useNullishCoalescing",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a6c03728ea2587363aee6f55aacab0ad13d54c744c1627b59774071980f7b2ec",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T03:04:32.325Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-biomejs-biome-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-biomejs-biome-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-biomejs-biome-learnings-quality-verification-intelligence-biomejs-biome-learning.md",
+      "title": "Quality & Verification Intelligence: biomejs-biome-learnings Core Invariants",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8b812ba4141b80094c3d0de78344ac884f847da8858cadc92c3bca9d540f79c5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-25T03:04:32.875Z"
+    },
+    "candidate_directive-xr-crash-when-the-app-closes-or-relaunches-on-a-headset": {
+      "item_id": "candidate_directive-xr-crash-when-the-app-closes-or-relaunches-on-a-headset",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q4Y2-xr-crash-when-the-app-closes-or-relaunches-on-a-headset.md",
+      "title": "xr): crash when the app closes or relaunches on a headset",
+      "repository": "meshtastic-meshtastic-android-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ac15fe809fd320d7a5e644ce579cef3a10f96da62f422c0e34bf011189af207b",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-25T03:04:35.978Z"
     }
   },
   "ai-builder-brain": {

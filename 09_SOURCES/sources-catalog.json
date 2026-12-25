@@ -1445,8 +1445,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b",
     "license": "Open-Source",
-    "contentHash": "fe6a75b6a658deae061e71d7bf37e9b280afbe2c6d5121097049b5220c222a83",
-    "lastHarvestedAt": "2026-12-20T04:17:49.526Z",
+    "contentHash": "db6de74865cc7a86192adc72d52a406f77dbc87eb6a1d9887e613d333489877f",
+    "lastHarvestedAt": "2026-12-25T03:04:16.521Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b"
   },
   "hf-fishaudio-drama-3": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "5a2d3719",
+    "sourceVersion": "1d7f6a4f",
     "license": "Apache-2.0",
-    "contentHash": "5f5447f238450ca23166f7e7f598924fd5bb85535402c10bfdb17bd85edb2a5d",
-    "lastHarvestedAt": "2026-12-22T17:27:36.674Z",
+    "contentHash": "10914994e1ddce59a1a2d5883cede059622fe956e87b37a0e32122d8c4eb99b3",
+    "lastHarvestedAt": "2026-12-25T03:04:20.067Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {
@@ -7813,10 +7813,10 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "3fa55740",
+    "sourceVersion": "9f0e7fac",
     "license": "GPL-3.0",
-    "contentHash": "aa472673032becd25460544f5c93b3ca5e4047dad60821c90a7bc2a4bc433811",
-    "lastHarvestedAt": "2026-12-21T06:56:42.038Z",
+    "contentHash": "1e77cad5f0a57f9f4d35d206762d15f33e03bb6ba1fed49d18b16403574fba28",
+    "lastHarvestedAt": "2026-12-25T03:04:24.101Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {

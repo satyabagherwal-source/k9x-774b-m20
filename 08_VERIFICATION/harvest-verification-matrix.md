@@ -21738,3 +21738,6 @@
 | `CYCLE-20261225-4BUP` | `2026-12-25T02:47:38.497Z` | `MohamedRejeb/compose-rich-editor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15850` | Yes (`f76b5f0c...`) |
 | `CYCLE-20261225-4E6J` | `2026-12-25T02:47:41.515Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`997e1c15...`) |
 | `CYCLE-20261225-4F20` | `2026-12-25T02:47:42.648Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`fcbdd45e...`) |
+| `CYCLE-20261225-PPXE` | `2026-12-25T03:04:16.514Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md` | Yes (`db6de748...`) |
+| `CYCLE-20261225-PSNV` | `2026-12-25T03:04:20.059Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15851` | Yes (`10914994...`) |
+| `CYCLE-20261225-PVRX` | `2026-12-25T03:04:24.093Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15852` | Yes (`1e77cad5...`) |

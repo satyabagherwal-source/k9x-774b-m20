@@ -21771,3 +21771,6 @@ Every entry in this ledger must capture:
 | `learn-github-mohamedrejeb-compose-rich-editor` | `https://github.com/MohamedRejeb/compose-rich-editor` | `6214d379` | Multi-dimensional audit evidence | 2026-12-25T02:47:38.502Z |
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `7cbc3e44` | Multi-dimensional audit evidence | 2026-12-25T02:47:41.521Z |
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `94cb454a` | Multi-dimensional audit evidence | 2026-12-25T02:47:42.654Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-25T03:04:16.521Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `1d7f6a4f` | Multi-dimensional audit evidence | 2026-12-25T03:04:20.067Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `9f0e7fac` | Multi-dimensional audit evidence | 2026-12-25T03:04:24.101Z |

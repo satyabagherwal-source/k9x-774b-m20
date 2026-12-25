@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T02:47:52.393Z",
-  "total_records": 4757,
+  "last_updated": "2026-12-25T03:04:36.577Z",
+  "total_records": 4759,
   "domains": {
     "A": {
       "total": 61,
@@ -4335,7 +4335,7 @@
       ]
     },
     "K": {
-      "total": 395,
+      "total": 397,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4731,7 +4731,9 @@
         "domain_intelligence-quality-verification-intelligence-zseven-w-openpencil-learnings-core-invariants",
         "DOM-K-84AB6111",
         "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-learnings-core-invariant"
+        "domain_intelligence-quality-verification-intelligence-sqldelight-sqldelight-learnings-core-invariant",
+        "domain_intelligence-quality-verification-intelligence-biomejs-biome-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-biomejs-biome-learnings-core-invariants"
       ]
     },
     "L": {
@@ -21572,8 +21574,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-research-knowledge-intelligence-liquidai-lfm2-5-24b-a.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B",
-      "content_hash": "5ad035239c7f32e4e12558711eba4a5df207bc169eb4d5a2af67c1cb4fd9adfa",
-      "created_at": "2026-12-12T16:14:57.383Z"
+      "content_hash": "8bdba6a3423f2a68aa61c46db4671afbb0f115d47ecb78c92addd6e8910f36ff",
+      "created_at": "2026-12-25T03:04:17.074Z"
     },
     "domain_intelligence-technical-construction-intelligence-falkordb-falkordb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-falkordb-falkordb-core-invariants",
@@ -21650,8 +21652,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-learnings-research-knowledge-intelligence-hf-liquidai.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
-      "content_hash": "734c90e4662eaac4ea65c13da3f3a53e3eaae81398084ad7326984666ed5d17f",
-      "created_at": "2026-12-12T16:15:20.360Z"
+      "content_hash": "deb537b29c0e982d135db85f6a8e248ccbc54a135827523278bfa871f5b5f6bb",
+      "created_at": "2026-12-25T03:04:34.454Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -42177,8 +42179,8 @@
       "title": "Product Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-product-intelligence-meshtastic-meshtastic-android.md",
       "repository": "meshtastic/Meshtastic-Android",
-      "content_hash": "3b2861afd14207d163854e9a4be8d965fe6d7c671d0129302dec5626f4705c49",
-      "created_at": "2026-12-21T06:56:42.920Z"
+      "content_hash": "5a23f401084ee4b5fda829da9252acd98e4665e87d59fcf9bbe037aed036e924",
+      "created_at": "2026-12-25T03:04:25.157Z"
     },
     "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -42195,8 +42197,8 @@
       "title": "Product Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-learnings-product-intelligence-meshtastic-meshtast.md",
       "repository": "meshtastic-meshtastic-android-learnings",
-      "content_hash": "13111a3dc8fc0c5ae364026ad37460d7e846321370c4b0ed09677c2e24736588",
-      "created_at": "2026-12-21T06:56:55.302Z"
+      "content_hash": "5394979eaa1322d98562db538ac41a598d57a00b51864393ba61916b5b1fe541",
+      "created_at": "2026-12-25T03:04:36.577Z"
     },
     "domain_intelligence-design-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-thaw-app-thaw-core-invariants",
@@ -86399,6 +86401,24 @@
       "repository": "mohamedrejeb-compose-rich-editor-learnings",
       "content_hash": "181919c7ebc89a33a2fd3473e8ed7caf4c3449da7f3c328b6d1576510d79c867",
       "created_at": "2026-12-25T02:47:52.393Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-biomejs-biome-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-biomejs-biome-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: biomejs/biome Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-biomejs-biome-quality-verification-intelligence-biomejs-biome-core-invariants.md",
+      "repository": "biomejs/biome",
+      "content_hash": "3d42f3c6ab478cd77f7bdc26774ff675ae5121240471394ca38ae891586492c6",
+      "created_at": "2026-12-25T03:04:21.170Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-biomejs-biome-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-biomejs-biome-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: biomejs-biome-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-biomejs-biome-learnings-quality-verification-intelligence-biomejs-biome-learning.md",
+      "repository": "biomejs-biome-learnings",
+      "content_hash": "8b812ba4141b80094c3d0de78344ac884f847da8858cadc92c3bca9d540f79c5",
+      "created_at": "2026-12-25T03:04:32.875Z"
     }
   }
 }

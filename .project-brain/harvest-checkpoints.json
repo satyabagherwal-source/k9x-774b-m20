@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T02:47:42.789Z",
+  "last_updated": "2026-12-25T03:04:24.116Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2242,14 +2242,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-      "content_hash": "fe6a75b6a658deae061e71d7bf37e9b280afbe2c6d5121097049b5220c222a83",
-      "verified_at": "2026-12-20T04:17:49.539Z",
+      "content_hash": "db6de74865cc7a86192adc72d52a406f77dbc87eb6a1d9887e613d333489877f",
+      "verified_at": "2026-12-25T03:04:16.535Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T04:17:49.539Z"
+      "last_updated": "2026-12-25T03:04:16.535Z"
     },
     "fishaudio/drama-3": {
       "repository": "fishaudio/drama-3",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "5f5447f238450ca23166f7e7f598924fd5bb85535402c10bfdb17bd85edb2a5d",
-      "verified_at": "2026-12-22T17:27:36.688Z",
+      "content_hash": "10914994e1ddce59a1a2d5883cede059622fe956e87b37a0e32122d8c4eb99b3",
+      "verified_at": "2026-12-25T03:04:20.082Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T17:27:36.688Z"
+      "last_updated": "2026-12-25T03:04:20.082Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",
@@ -11751,14 +11751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshtastic-meshtastic-android",
-      "content_hash": "aa472673032becd25460544f5c93b3ca5e4047dad60821c90a7bc2a4bc433811",
-      "verified_at": "2026-12-21T06:56:42.048Z",
+      "content_hash": "1e77cad5f0a57f9f4d35d206762d15f33e03bb6ba1fed49d18b16403574fba28",
+      "verified_at": "2026-12-25T03:04:24.115Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T06:56:42.048Z"
+      "last_updated": "2026-12-25T03:04:24.115Z"
     },
     "astral-sh/uv": {
       "repository": "astral-sh/uv",

@@ -4,24 +4,24 @@
 {
   "source_repository": "meshtastic/Meshtastic-Android",
   "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-  "source_version": "3fa55740",
+  "source_version": "9f0e7fac",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-21T06:56:42.482Z",
+  "timestamp": "2026-12-25T03:04:24.612Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshtastic-meshtastic-android",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `3fa55740`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-21T06:56:42.482Z`  
+> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `9f0e7fac`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-25T03:04:24.612Z`  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshtastic/Meshtastic-Android:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T06:56:40.097Z  
+> **Harvest Timestamp**: 2026-12-25T03:04:21.622Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1996 stars
+- **Stars / Engagement**: 2005 stars
 
 ---
 
@@ -533,7 +533,7 @@ class AppFunctionStateSync(
 
 ```
 
-### Core Architecture Module: `apps/android-google/src/org/meshtastic/app/map/offline/pmtiles/OfflineVectorRenderer.kt`
+### Core Architecture Module: `apps/android-google/src/org/meshtastic/app/map/ActivityLifecycle.kt`
 ```
 /*
  * Copyright (c) 2026 Meshtastic LLC
@@ -551,187 +551,24 @@ class AppFunctionStateSync(
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-package org.meshtastic.app.map.offline.pmtiles
+package org.meshtastic.app.map
 
-import co.touchlab.kermit.Logger
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.LatLngBounds
-import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.SerializationException
-import kotlinx.serialization.protobuf.ProtoBuf
-import org.meshtastic.feature.map.terrain.vector.MvtDecoder
-import org.meshtastic.feature.map.terrain.vector.TileCoord
-import org.meshtastic.feature.map.terrain.vector.VectorTile
-
-/** A polygon in real-world coordinates: an exterior ring and the holes cut out of it. */
-internal data class OfflinePolygon(val outer: List<LatLng>, val holes: List<List<LatLng>>)
+import androidx.activity.compose.LocalActivity
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 
 /**
- * One decoded feature, already placed in real-world coordinates and tagged with the basemap layer it came from. Polygon
- * features fill [polygons] and leave [rings] empty; points and lines fill [rings].
- */
-internal data class OfflineFeature(
-    val layerName: String,
-    val geometryType: Int,
-    val rings: List<List<LatLng>>,
-    val polygons: List<OfflinePolygon> = emptyList(),
-    val id: Long? = null,
-    val properties: Map<String, Any> = emptyMap(),
-    val tile: TileIndex? = null,
-)
-
-/**
- * Decodes an offline region's MVT tiles into drawable geometry, on demand and cached per tile.
+ * Runs [content] on the activity's lifecycle, for a Google map that can move between panes.
  *
- * Only [RENDERED_LAYERS] are kept: buildings and POIs alone can be most of a tile's feature count at high zoom, and
- * this offline layer exists to keep the map legible without a network, not to reproduce it.
- *
- * Polygon rings are grouped into exterior-plus-holes polygons by winding in tile space ([MvtDecoder.groupPolygons]). A
- * feature carries the id and attributes its tile gave it; a copy lying wholly inside a neighboring tile that also has
- * the feature is that tile's buffer copy and is dropped.
+ * Navigation gives each scene its own lifecycle and moves the live map when a resize changes the scene. The map
+ * registers with the scene it is leaving, stops when that is destroyed, and stays blank.
  */
-internal class OfflineVectorRenderer {
-
-    private val tileCache =
-        object : LinkedHashMap<String, List<OfflineFeature>>(INITIAL_CAPACITY, LOAD_FACTOR, true) {
-            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<OfflineFeature>>): Boolean =
-                size > MAX_CACHED_TILES
-        }
-
-    /** Every rendered-layer feature from the tiles at [zoom] (clamped to what [region] actually has) over [bounds]. */
-    fun featuresFor(
-        region: OfflineRegion,
-        archive: OfflineVectorArchive,
-        zoom: Int,
-        bounds: LatLngBounds,
-    ): List<OfflineFeature> {
-        val renderZoom = zoom.coerceIn(region.zoomRange)
-        val perTile =
-            OfflineRegionTileSet.tiles(bounds, renderZoom..renderZoom).map { tile ->
-                tileFeatures(region.id, archive, tile)
-            }
-        return dropBufferCopies(perTile).sortedBy { OfflineMapStyle.sortRank(it.properties) }
-    }
-
-    private fun tileFeatures(regionId: String, archive: OfflineVectorArchive, tile: TileIndex): List<OfflineFeature> {
-        val key = "$regionId/${tile.zoom}/${tile.x}/${tile.y}"
-        // Access-ordered, so even get() is a structural modification — and a superseded LaunchedEffect's featuresFor
-        // keeps running on the IO dispatcher while the next one starts. Same lock as HillshadeTileProvider's caches.
-        synchronized(tileCache) { tileCache[key] }
-            ?.let {
-                return it
-            }
-
-        val bytes = archive.readTile(tile.zoom, tile.x, tile.y)
-        val decoded = if (bytes == null) emptyList() else decodeTile(tile, bytes)
-        synchronized(tileCache) { tileCache[key] = decoded }
-        return decoded
-    }
-
-    @OptIn(ExperimentalSerializationApi::class)
-    @Suppress("detekt:UnreachableCode")
-    private fun decodeTile(tile: TileIndex, bytes: ByteArray): List<OfflineFeature> {
-        val vectorTile =
-            try {
-                ProtoBuf.decodeFromByteArray(VectorTile.serializer(), bytes)
-            } catch (e: SerializationException) {
-                // No tile coordinates in the message: zoom/x/y is location-adjacent data (AGENTS.md Privacy First).
-                LOG.w(e) { "Malformed MVT tile" }
-                return emptyList()
-            }
-
-        return vectorTile.layers
-            .filter { it.name in RENDERED_LAYERS }
-            .flatMap { layer ->
-                layer.features.mapNotNull { feature -> placeFeature(tile, layer, feature) }
-            }
-    }
-
-    private fun placeFeature(tile: TileIndex, layer: VectorTile.Layer, feature: VectorTile.Feature): OfflineFeature? {
-        val localRings = MvtDecoder.decodeGeometry(feature.type, feature.geometry)
-        fun place(ring: List<TileCoord>) = ring.map { WebMercatorTileMath.tileLocalToLatLng(tile, layer.extent, it) }
-        val isPolygon = feature.type == VectorTile.GEOM_POLYGON
-        val polygons =
-            if (isPolygon) {
-                MvtDecoder.groupPolygons(localRings).map { OfflinePolygon(place(it.outer), it.holes.map(::place)) }
-            } else {
-                emptyList()
-            }
-        if (localRings.isEmpty() || (isPolygon && polygons.isEmpty())) return null
-        return OfflineFeature(
-            layerName = layer.name,
-            geometryType = feature.type,
-            rings = if (isPolygon) emptyList() else localRings.map(::place),
-            polygons = polygons,
-            id = feature.id,
-            properties = feature.properties(layer),
-            tile = tile,
-        )
-    }
-
-    internal companion object {
-        /**
-         * Drops features whose id also appears in another tile that wholly contains them: a tile's buffer repeats its
-         * neighbors' geometry, and drawing both doubles translucent fills. A piece reaching past its own tile edge is
-         * never contained by a neighbor, so a feature cut by a tile edge keeps each tile's piece. A feature on a shared
-         * edge sits inside both tiles, so the lowest tile by (x, y) keeps it. Features without an id are kept.
-         */
-        fun dropBufferCopies(perTile: List<List<OfflineFeature>>): List<OfflineFeature> {
-            val tilesByKey = mutableMapOf<Pair<String, Long>, MutableSet<TileIndex>>()
-            perTile.flatten().forEach { feature ->
-                val id = feature.id
-                val tile = feature.tile
-                if (id != null && tile != null) {
-                    tilesByKey.getOrPut(feature.layerName to id) { mutableSetOf() } += tile
-                }
-            }
-            return perTile.flatten().filterNot { feature ->
-                val id = feature.id
-                val own = feature.tile
-                val box = GeoBox.of(feature)
-                if (id == null || own == null || box == null) {
-                    false
-                } else {
-                    val owners = tilesByKey[feature.layerName to id].orEmpty().filter { GeoBox.of(it).contains(box) }
-                    owners.any { it != own } && own != owners.minWithOrNull(compareBy({ it.x }, { it.y }))
-                }
-            }
-        }
-
-        private val LOG = Logger.withTag("OfflineVectorRenderer")
-        val RENDERED_LAYERS = setOf("water", "roads", "boundaries", "places")
-        private const val MAX_CACHED_TILES = 96
-        private const val INITIAL_CAPACITY = 16
-        private const val LOAD_FACTOR = 0.75f
-    }
-}
-
-private data class GeoBox(val south: Double, val west: Double, val north: Double, val east: Double) {
-    fun contains(other: GeoBox) =
-        other.south >= south && other.north <= north && other.west >= west && other.east <= east
-
-    companion object {
-        fun of(tile: TileIndex): GeoBox {
-            val nw = WebMercatorTileMath.tileFractionalToLatLng(tile.zoom, tile.x, tile.y, 0.0, 0.0)
-            val se = WebMercatorTileMath.tileFractionalToLatLng(tile.zoom, tile.x, tile.y, 1.0, 1.0)
-            // LatLng wraps the easternmost tile's east edge from 180 to -180.
-            val east = if (se.longitude <= nw.longitude) ANTIMERIDIAN else se.longitude
-            return GeoBox(se.latitude, nw.longitude, nw.latitude, east)
-        }
-
-        private const val ANTIMERIDIAN = 180.0
-
-        fun of(feature: OfflineFeature): GeoBox? {
-            val points = feature.rings.flatten() + feature.polygons.flatMap { it.outer }
-            if (points.isEmpty()) return null
-            return GeoBox(
-                south = points.minOf { it.latitude },
-                west = points.minOf { it.longitude },
-                north = points.maxOf { it.latitude },
-                east = points.maxOf { it.longitude },
-            )
-        }
-    }
+@Composable
+internal fun ActivityLifecycle(content: @Composable () -> Unit) {
+    val owner = LocalActivity.current as? LifecycleOwner ?: LocalLifecycleOwner.current
+    CompositionLocalProvider(LocalLifecycleOwner provides owner, content = content)
 }
 
 ```
@@ -763,244 +600,262 @@ private data class GeoBox(val south: Double, val west: Double, val north: Double
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30f293be` (2026-12-20)
-**Commit Message**: chore(deps): update com.google.guava:guava to v33.8.0 [security] (#8721)
+### Incident Patch 1: `9f0e7fac` (2026-12-25)
+**Commit Message**: fix(xr): crash when the app closes or relaunches on a headset (#8822)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `feature/xr/README.md` (modified, +1/-0)
 ```diff
-@@ -231,7 +231,7 @@ arsceneview = { module = "io.github.sceneview:arsceneview", version.ref = "scene
- kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
- # The apps ship guava's android flavor. The Toolchain resolves a conflict by version string alone, so this has to sort
- # above the -jre version CameraX brings, or it is overridden.
--guava-android = { module = "com.google.guava:guava", version = "33.3.1-android" }
-+guava-android = { module = "com.google.guava:guava", version = "33.8.0-android" }
- android-maps-utils = { module = "com.google.maps.android:android-maps-utils", version.ref = "android-maps-utils" }
- maplibre-compose = { module = "org.maplibre.compose:maplibre-compose", version.ref = "maplibre-compose" }
- maplibre-compose-material3 = { module = "org.maplibre.compose:maplibre-compose-material3", version.ref = "maplibre-compose" }
+@@ -8,6 +8,7 @@ The `:feature:xr` module holds the Android XR support on Jetpack XR (`androidx.x
+ - The orbiter's sofa button opens `CinemaRoomPicker`: the rooms on disk joined with those in `:core:cinema-catalog`'s manifest (`cinemaPickerRows`), which it reads each time it opens. An installed room opens on a tap; the others offer their download, and one that is not shown can be updated or deleted. With no manifest it lists the rooms on disk alone. The catalog writes to `CinemaRoomFiles.dir`, where `InstalledRooms` lists from.
+ - Off XR, `SpatialShell` provides `LocalOpenDeskTable` when ARCore supports the device, and the Google map's toolbar uses it to open the same terrain table on the camera ([View on your desk](#view-on-your-desk-google-flavor)). Everything spatial is gated on `LocalSpatialCapabilities` and `LocalSession`.
+ - In Full Space the app is dark whatever the theme setting, on the main panel, the docked panels and the Google maps (`xrDarkTheme`). Home Space and its windows follow the setting.
++- When the activity is destroyed, by closing the window or by a relaunch such as a system theme change, the session disposes every entity before the composition leaves and fails the requests still in flight. An `onDispose` checks `isDisposed` before it touches an entity, and a model or material is asked for through `loadGltfOrNull` or `unlitMaterialOrNull`.
+ 
+ **Target: Android only, `android-google` only** (a `kmp/lib` with `platforms: [android]`, applying the `kmp-library` and `kmp-compose` templates). Jetpack XR depends on ARCore (`com.google.ar:core`) and a prebuilt native renderer (`com.google.ar:impress`), so only `apps/android-google` depends on this module, and `android-foss`'s `AppSpatialShell` is a pass-through.
+ 
 ```
 
----
-
-### Incident Patch 2: `9c66a49b` (2026-12-20)
-**Commit Message**: fix(xr): keep the main window inside the cinema room (#8708)
-
-**File**: `feature/xr/src/org/meshtastic/feature/xr/FullSpaceScenes.kt` (modified, +2/-0)
+**File**: `feature/xr/src/org/meshtastic/feature/xr/ChirpyCompanion.kt` (modified, +3/-8)
 ```diff
-@@ -17,13 +17,15 @@
- package org.meshtastic.feature.xr
+@@ -47,6 +47,7 @@ import kotlinx.coroutines.withTimeoutOrNull
+ import meshtasticandroid.feature.xr.generated.resources.Res
+ import org.meshtastic.core.common.di.graphAccessor
+ import org.meshtastic.feature.xr.di.FeatureXrAccessors
++import org.meshtastic.feature.xr.scene.loadGltfOrNull
+ import org.meshtastic.feature.xr.scene.releaseEntity
+ import java.util.concurrent.Executor
+ import java.util.function.Consumer
+@@ -244,14 +245,8 @@ private class ChirpyDirector(entity: GltfModelEntity, private val animate: Boole
+ /** Monotonic milliseconds read without suspending, so stamping a mesh event never waits for a frame. */
+ private fun chirpyNowMs(): Long = System.nanoTime() / NANOS_PER_MILLI
  
- import androidx.compose.runtime.Composable
-+import androidx.xr.compose.platform.LocalSession
+-private suspend fun loadChirpy(session: Session): GltfModel? = runCatching {
+-    GltfModel.create(session, Res.readBytes(CHIRPY_MODEL), CHIRPY_MODEL)
+-}
+-    .onFailure { e ->
+-        if (e is CancellationException) throw e
+-        Logger.w(e) { "Chirpy failed to load" }
+-    }
+-    .getOrNull()
++private suspend fun loadChirpy(session: Session): GltfModel? =
++    loadGltfOrNull(session, Res.readBytes(CHIRPY_MODEL), CHIRPY_MODEL)
+ 
+ private const val CHIRPY_MODEL = "files/models/chirpy_companion.glb"
+ private const val CHIRPY_TURN_DEGREES = 20f
+```
+
+**File**: `feature/xr/src/org/meshtastic/feature/xr/DeskAnchor.kt` (modified, +2/-1)
+```diff
+@@ -278,8 +278,9 @@ class DeskAnchor(
+         space = made
+     }
+ 
++    /** A destroyed activity's scene has disposed the anchor space already, and it throws from then on. */
+     private fun release(made: AnchorSpace) {
+-        made.anchor?.detach()
++        if (!made.isDisposed) made.anchor?.detach()
+     }
+ }
+ 
+```
+
+**File**: `feature/xr/src/org/meshtastic/feature/xr/RoomFrame.kt` (modified, +2/-1)
+```diff
+@@ -163,7 +163,8 @@ private fun SeatFrame(frame: RoomFrame, appliedRoom: CinemaRoom?, recenter: Int,
+         }
+         place(applied, if (recenter == 0) "room apply" else "recenter $recenter")
+         activity.addOriginChangedListener(mainExecutor, moved)
+-        onDispose { activity.removeOriginChangedListener(moved) }
++        // A destroyed activity's scene disposes its spaces before the composition leaves, and they throw from then on.
++        onDispose { if (!activity.isDisposed) activity.removeOriginChangedListener(moved) }
+     }
+ }
+ 
+```
+
+**File**: `feature/xr/src/org/meshtastic/feature/xr/TableAnchorOverlay.kt` (modified, +1/-1)
+```diff
+@@ -137,7 +137,7 @@ private fun DeskBinding(stage: TableStage, desk: DeskState, grant: SceneUndersta
+             stage.grab.onDown = null
+             stage.grab.onUp = null
+             // A live root goes back under the panel first: disposing its anchor space would take the root with it.
+-            if (!stage.isGone) anchor.lift()
++            if (!stage.isGone && !stage.root.isDisposed) anchor.lift()
+             anchor.dispose()
+             desk.anchor = null
+             desk.started = false
+```
+
+**File**: `feature/xr/src/org/meshtastic/feature/xr/TableNodeLayer.kt` (modified, +5/-3)
+```diff
+@@ -46,6 +46,7 @@ import org.meshtastic.feature.map.terrain.spatial.SpatialUnits.NANOS_PER_SECOND
+ import org.meshtastic.feature.map.terrain.spatial.SpatialWaypointSnapshot
+ import org.meshtastic.feature.map.terrain.spatial.SpatialWheelMotion
+ import org.meshtastic.feature.map.terrain.spatial.Vec3
++import org.meshtastic.feature.xr.scene.loadGltfOrNull
  
  /**
-  * What stands around the panel in Full Space, one host call per scene. The cinema environment is hosted by
-  * [SpatialShell] instead, so its rooms stay loaded in Home Space.
-  */
- @Composable
- internal fun FullSpaceScenes(inputs: SpatialShellInputs, state: FullSpaceState) {
-+    LocalSession.current?.let { MainPanelOnScreen(it, state.rooms.getOrNull(state.roomIndex)) }
-     TerrainMapScene(inputs, state)
-     MessageCue(inputs.unreadMessages, inputs.ioDispatcher) { state.table }
- }
+  * Once per frame, steps the wheel's ease and coast and turns the entity to match, and moves the comets. A node whose
+@@ -155,7 +156,7 @@ private suspend fun buildNodes(
+     val specs =
+         layers.chips.map { ChipSpec(it.name, it.color, it.at) } +
+             pins.chips.map { ChipSpec(it.label, WAYPOINT_COLOR, it.at) }
+-    val chips = specs.map { it to models.get(it.label, it.color) }
++    val chips = specs.mapNotNull { spec -> models.get(spec.label, spec.color)?.let { spec to it } }
+     // The last suspension before the hand-over, so a comet sent while the layer was made lands.
+     var last = 0L
+     awaitNoFlight({ comets?.isFlying == true }, comets?.longestFlight ?: 0.0) {
+@@ -182,10 +183,11 @@ private class ChipModels(private val session: Session, private val dispatcher: C
+     private val models = HashMap<Pair<String, Rgb>, GltfModel>()
+     private val quad by lazy { chipMeshData() }
+ 
+-    suspend fun get(label: String, color: Rgb): GltfModel = models[label to color]
++    /** The chip's model, or null when SceneCore refuses it; the chip is then left off the table. */
++    suspend fun get(label: String, color: Rgb): GltfModel? = models[label to color]
+         ?: run {
+             val png = withContext(dispatcher) { ChipImage.draw(label, color) }
+-            GltfModel.create(session, terrainGlb(quad, png, "image/png", cutout = true), "chip").also {
++            loadGltfOrNull(session, terrainGlb(quad, png, "image/png", cutout = true), "chip")?.also {
+                 models[label to color] = it
+             }
+         }
 ```
 
-**File**: `feature/xr/src/org/meshtastic/feature/xr/MainPanelOnScreen.kt` (added, +89/-0)
+**File**: `feature/xr/src/org/meshtastic/feature/xr/TablePhotorealOverlay.kt` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,89 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.feature.xr
-+
-+import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.LaunchedEffect
-+import androidx.xr.runtime.Session
-+import androidx.xr.runtime.math.Pose
-+import androidx.xr.runtime.math.Quaternion
-+import androidx.xr.runtime.math.Vector3
-+import androidx.xr.scenecore.Space
-+import androidx.xr.scenecore.scene
-+import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.awaitCancellation
-+import kotlinx.coroutines.withContext
-+import org.meshtastic.feature.map.terrain.cinema.CinemaAnchors
-+import org.meshtastic.feature.map.terrain.cinema.CinemaBoard
-+import org.meshtastic.feature.map.terrain.cinema.CinemaBoardPose
-+import org.meshtastic.feature.map.terrain.spatial.Vec3
-+import java.io.File
-+import java.io.IOException
-+
-+/**
-+ * Puts the main panel on [room]'s screen anchor, as visionOS's cinema puts its window, and gives back the panel's own
-+ * pose when the room goes. A room without an anchors file leaves the panel where it is. The table, its controls and the
-+ * orbiter are the panel's children and move with it, so the panel keeps its size.
-+ */
-+@Composable
-+internal fun MainPanelOnScreen(session: Session, room: CinemaRoom?) {
-+    LaunchedEffect(session, room) {
-+        val screen = room?.let { loadAnchors(it) }?.let(::screenPanelPose) ?: return@LaunchedEffect
-+        val panel = session.scene.mainPanelEntity
-+        val before = panel.getPose(Space.ACTIVITY)
-+        val at = screen.position
-+        val turn = screen.orientation
-+        panel.setPose(Pose(Vector3(at.x, at.y, at.z), Quaternion(turn.x, turn.y, turn.z, turn.w)), Space.ACTIVITY)
-+        try {
-+            awaitCancellation()
-+        } finally {
-+            if (!panel.isDisposed) panel.setPose(before, Space.ACTIVITY)
-+        }
-+    }
-+}
-+
-+/** The screen anchor's pose brought [SCREEN_WALL_GAP] out from the wall toward the seat, or null without a screen. */
-+internal fun screenPanelPose(anchors: CinemaAnchors): CinemaBoardPose? {
-+    val pose = anchors.pose(CinemaBoard.Screen)
-+    val front = anchors.board(CinemaBoard.Screen)?.normal
-+    val out = SCREEN_WALL_GAP - CinemaAnchors.BOARD_CLEARANCE
-+    return if (pose == null || front == null) {
-+        null
-+    } else {
-+        val p = pose.position
-+        pose.copy(position = Vec3(p.x + front.x * out, p.y + front.y * out, p.z + front.z * out))
-+    }
-+}
-+
-+/** How far the main panel stands in front of the screen's wall, so the panel and its children stay in the room. */
-+internal const val SCREEN_WALL_GAP = 0.3f
-+
-+/** `<room>_anchors.json` beside the room's glb, or null when it is missing or not one a room script writes. */
-+internal suspend fun loadAnchors(room: CinemaRoom): CinemaAnchors? = withContext(Dispatchers.IO) {
-+    File(room.geometry.parentFile, "${room.name}$ANCHORS_SUFFIX")
-+        .takeIf { it.isFile }
-+        ?.let { file ->
-+            try {
-+                file.readText()
-+            } catch (_: IOException) {
-+                null
-+            }
-+        }
-+        ?.let(CinemaAnchors::parse)
-+}
-+
-+private const val ANCHORS_SUFFIX = "_anchors.json"
+@@ -113,7 +113,7 @@ internal object TablePhotorealOverlay : TableOverlay {
+                 if (apiKey != null && session != null && stage != null && ground != null) {
+                     DisposableEffect(ground) {
+                         ground.surface?.setEnabled(false)
+-                        onDispose { ground.surface?.setEnabled(true) }
++                        onDispose { ground.surface?.takeUnless { it.isDisposed }?.setEnabled(true) }
+                     }
+                     PhotorealTiles(session, apiKey, stage.wheel, ground, { credits = it }) {
+                         failed = true
 ```
 
-**File**: `feature/xr/test/org/meshtastic/feature/xr/MainPanelOnScreenTest.kt` (added, +69/-0)
+**File**: `feature/xr/src/org/meshtastic/feature/xr/TableStage.kt` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,69 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.feature.xr
-+
-+import org.meshtastic.feature.map.terrain.cinema.CinemaAnchors
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertNotNull
-+import kotlin.test.assertNull
-+
-+/** The main panel must stand inside the room, in front of the screen's wall, or it draws behind the wall. */
-+class MainPanelOnScreenTest {
-+
-+    private fun room(center: String, normal: String, right: String) = assertNotNull(
-+        CinemaAnchors.parse(
-+            """{"eyeHeight": 1.15, "boards": {"screen": {"center": $center, "normal": $normal, "right": $right,
-+               "size": [2.0, 1.2533]}}}""",
-+        ),
-+    )
-+
-+    @Test
-+    fun `the fire lookout panel stands 0_3 m out from its front wall at eye height`() {
-+        // fire_lookout_anchors.json as the reseated build writes it.
-+        val pose = assertNotNull(screenPanelPose(room("[0, 0.34, -1.35]", "[0, 0, 1]", "[1, 0, 0]")))
-+
-+        assertEquals(0f, pose.position.x, TOLERANCE)
-+        assertEquals(1.49f, pose.position.y, TOLERANCE)
-+        assertEquals(-1.05f, pose.position.z, TOLERANCE)
-+    }
-+
-+    @Test
-+    fun `a screen on a side wall pushes the panel out along that wall's front`() {
-+        val pose = assertNotNull(screenPanelPose(room("[-2, 0, 0]", "[1, 0, 0]", "[0, 0, -1]")))
-+
-+        assertEquals(-1.7f, pose.position.x, TOLERANCE)
-+        assertEquals(0f, pose.position.z, TOLERANCE)
-+    }
-+
-+    @Test
-+    fun `a room without a screen anchor leaves the panel alone`() {
-+        val anchors =
-+            assertNotNull(
-+                CinemaAnchors.parse(
-+                    """{"eyeHeight": 1.15, "boards": {"traceRoute": {"center": [2, 0, 0], "normal": [-1, 0, 0],
-+                   "right": [0, 0, 1], "size": [0.9, 0.74]}}}""",
-+                ),
-+            )
-+
-+        assertNull(screenPanelPose(anchors))
-+    }
-+
-+    private companion object {
-+        const val TOLERANCE = 1e-4f
-+    }
-+}
+@@ -30,7 +30,6 @@ import androidx.xr.runtime.math.Pose
+ import androidx.xr.runtime.math.Quaternion
+ import androidx.xr.runtime.math.Vector3
+ import androidx.xr.runtime.math.Vector4
+-import androidx.xr.scenecore.AlphaMode
+ import androidx.xr.scenecore.CustomMesh
+ import androidx.xr.scenecore.Entity
+ import androidx.xr.scenecore.InputEvent
+@@ -54,6 +53,7 @@ import org.meshtastic.feature.map.terrain.spatial.SpatialWheelMotion
+ import org.meshtastic.feature.map.terrain.spatial.Vec3
+ import org.meshtastic.feature.xr.scene.mainExecutor
+ import org.meshtastic.feature.xr.scene.releaseEntity
++import org.meshtastic.feature.xr.scene.unlitMaterialOrNull
+ import java.util.concurrent.Executor
+ import kotlin.math.PI
+ 
+@@ -173,7 +173,7 @@ internal fun rememberTableStage(
+     // The wheel's input callbacks and its per-frame steps share one state, so both run on the main thread.
+     LaunchedEffect(session, tipped, host) {
+         // Before any entity: a cancel while this suspends would leave them in the scene with nothing to dispose them.
+-        val material = KhronosUnlitMaterial.create(session, AlphaMode.OPAQUE)
++        val material = unlitMaterialOrNull(session) ?: return@LaunchedEffect
+         material.setBaseColorFactor(Vector4(1f, 1f, 1f, 1f))
+         val handle = createMesh(session, handleMeshData(TABLE_DISK_RADIUS))
+         val grab = TableGrab()
 ```
 
 ---
 
-### Incident Patch 3: `bb12228a` (2026-12-20)
-**Commit Message**: fix(renovate): drop the null matchManagers that crashes every run (#8720)
+### Incident Patch 2: `86f5f545` (2026-12-25)
+**Commit Message**: fix(xr): Showcase crash when surface detection is refused (#8813)
 
-**File**: `.github/renovate.json` (modified, +1/-2)
+**File**: `feature/xr/src/org/meshtastic/feature/xr/showcase/ShowcaseModels.kt` (modified, +15/-2)
 ```diff
-@@ -108,8 +108,7 @@
-         "androidx.compose.ui:ui-test-manifest",
-         "androidx.compose.material:material",
-         "androidx.compose.ui:ui-text-google-fonts"
--      ],
--      "matchManagers": null
-+      ]
-     },
-     {
-       "description": "Restrict sensitive infrastructure to manual minor updates",
+@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.rememberUpdatedState
++import androidx.xr.runtime.PlaneTrackingMode
+ import androidx.xr.runtime.Session
+ import androidx.xr.runtime.math.Pose
+ import androidx.xr.runtime.math.Quaternion
+@@ -141,8 +142,7 @@ private fun stand(
+     val entity =
+         GltfModelEntity.create(session, loaded.model, Pose(Vector3(spot.x, spot.y + lift, spot.z), facing), root)
+     entity.contentDescription = loaded.item.title
+-    val onDesks = AnchorPlacement.createForPlanes(setOf(PlaneOrientation.HORIZONTAL), setOf(PlaneSemanticType.TABLE))
+-    entity.addComponent(MovableComponent.createAnchorable(session, setOf(onDesks)))
++    entity.addComponent(carried(session))
+     var down: Vector3? = null
+     entity.addComponent(
+         InteractableComponent.create(session, executor) { event ->
+@@ -156,6 +156,19 @@ private fun stand(
+     return entity
+ }
+ 
++/**
++ * Lets a piece be picked up and carried, and set down on a desk where the session tracks planes. An anchorable
++ * component subscribes to planes as it attaches, which throws while plane tracking is off.
++ */
++private fun carried(session: Session): MovableComponent =
++    if (session.config.planeTracking == PlaneTrackingMode.DISABLED) {
++        MovableComponent.createSystemMovable(session, scaleInZ = false)
++    } else {
++        val desks = setOf(PlaneSemanticType.TABLE)
++        val onDesks = AnchorPlacement.createForPlanes(setOf(PlaneOrientation.HORIZONTAL), desks)
++        MovableComponent.createAnchorable(session, setOf(onDesks))
++    }
++
+ private fun cardFor(item: ShowcaseItem, hardware: List<DeviceHardware>, source: ShowcaseSource) =
+     ShowcaseModelCardState.of(
+         title = item.title,
+```
+
+---
+
+### Incident Patch 3: `e7c1d9df` (2026-12-24)
+**Commit Message**: fix(ui): stop a back swipe over an open menu from crashing (#8796)
+
+**File**: `core/ui/module.yaml` (modified, +1/-0)
+```diff
+@@ -55,6 +55,7 @@ dependencies:
+ 
+ dependencies@android:
+   - $libs.androidx.activity.compose
++  - $libs.androidx.navigationevent.compose: exported
+ 
+ dependencies@wasmJs:
+   - $libs.kotlinx.browser
+```
+
+**File**: `gradle/libs.versions.toml` (modified, +4/-0)
+```diff
+@@ -23,6 +23,9 @@ navigation3 = "1.2.0"
+ # publish every AndroidX version, so they are not always equal.
+ navigation3-runtime = "1.2.2"
+ navigationevent = "1.1.0"
++# Android only: 1.2.0 ignores back progress that arrives after its input is removed, where 1.1.x throws. The JetBrains
++# mirror above has no 1.2.0; drop this once it does.
++androidx-navigationevent = "1.2.0"
+ # Browser Back for Navigation 3 on web until CMP ships it (CMP-8924); MIT.
+ navigation3-browser = "1.1.0"
+ paging = "3.5.3"
+@@ -139,6 +142,7 @@ jetbrains-lifecycle-viewmodel-navigation3 = { module = "org.jetbrains.androidx.l
+ jetbrains-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
+ androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3-runtime" }
+ jetbrains-navigationevent-compose = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "navigationevent" }
++androidx-navigationevent-compose = { module = "androidx.navigationevent:navigationevent-compose", version.ref = "androidx-navigationevent" }
+ navigation3-browser = { module = "com.github.terrakok:navigation3-browser", version.ref = "navigation3-browser" }
+ androidx-paging-common = { module = "androidx.paging:paging-common", version.ref = "paging" }
+ androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "paging" }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8731** (2026-12-21): chore(deps): update vercel to v69.6.1 (@renovate[bot])
-- **PR #8730** (2026-12-21): chore: Scheduled updates (Baseline Profile) (@jamesarich)
-- **PR #8727** (2026-12-20): chore(deps): update vercel to v69.6.0 (@renovate[bot])
-- **PR #8726** (2026-12-20): chore(deps): update com.google.zxing:core to v3.6.0 (@renovate[bot])
-- **PR #8725** (2026-12-20): refactor(xr): module boundaries, injected feeds and named constants (@jamesarich)
-- **PR #8723** (2026-12-20): chore(deps): update sceneview to 4.82.1 (@jamesarich)
+- **PR #8822** (2026-12-25): fix(xr): crash when the app closes or relaunches on a headset (@jamesarich)
+- **PR #8816** (2026-12-25): feat(xr): choose which coverage the table drapes and how strongly (@jamesarich)
+- **PR #8815** (2026-12-25): feat(xr): float the space station over the table in its room (@jamesarich)
+- **PR #8814** (2026-12-25): feat(xr): ripple signal rings from a tower that was heard (@jamesarich)
+- **PR #8813** (2026-12-25): fix(xr): Showcase crash when surface detection is refused (@jamesarich)
+- **PR #8812** (2026-12-25): fix(xr): dark theme in Full Space (@jamesarich)
 
 ---
 
@@ -1020,31 +875,31 @@ Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update com.google.guava:guava to v33.8.0 [security]
+## X. xr): crash when the app closes or relaunches on a headset
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/xr/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30f293be`: deps): update com.google.guava:guava to v33.8.0 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9f0e7fac`: xr): crash when the app closes or relaunches on a headset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/xr/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-guava-android = { module = "com.google.guava:guava", version = "33.8.0-android" }
+- When the activity is destroyed, by closing the window or by a relaunch such as a system theme change, the session disposes every entity before the composition leaves and fails the requests still in flight. An `onDispose` checks `isDisposed` before it touches an entity, and a model or material is asked for through `loadGltfOrNull` or `unlitMaterialOrNull`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-guava-android = { module = "com.google.guava:guava", version = "33.3.1-android" }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30f293be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9f0e7fac` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

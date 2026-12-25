@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-25T02:06:46.321Z",
+  "updated_at": "2026-12-25T03:04:31.244Z",
   "stats": {
-    "total_discovered": 22639,
-    "approved_pending_harvest": 21528,
+    "total_discovered": 22643,
+    "approved_pending_harvest": 21532,
     "harvested_count": 0,
     "rejected_count": 1111,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21473,
+      "COMMUNITY_AND_EXPERT": 21477,
       "OFFICIAL_DOCUMENTATION": 686,
       "STANDARDS_AND_SPECIFICATIONS": 262,
       "ENGINEERING_BLOGS": 16,
@@ -490313,6 +490313,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
         "fileName": "topoteretes-cognee-learnings.md"
+      }
+    },
+    "SRC-95D7340F2B90": {
+      "id": "SRC-95D7340F2B90",
+      "url": "https://github.com/biomejs/biome/new/dyc3/perf-rule-filter-name-first?filename=.changeset%2Fninety-mails-pay.md&value=---%0A%0A---%0A%0Aperf%28analyze",
+      "title": "https://github.com/biomejs/biome/new/dyc3/perf-rule-filter-name-first?filename=.changeset%2Fninety-mails-pay.md&value=---%0A%0A---%0A%0Aperf%28analyze",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T03:04:29.627Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-96E4F9E8D8A4": {
+      "id": "SRC-96E4F9E8D8A4",
+      "url": "https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13851?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "title": "https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13851?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T03:04:29.944Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-6F43DBD1CF38": {
+      "id": "SRC-6F43DBD1CF38",
+      "url": "https://github.com/biomejs/biome/new/chore/agents-skills?filename=.changeset%2Fspicy-pans-grow.md&value=---%0A%0A---%0A%0Achore%3A+deny+bot+authorship%0A",
+      "title": "https://github.com/biomejs/biome/new/chore/agents-skills?filename=.changeset%2Fspicy-pans-grow.md&value=---%0A%0A---%0A%0Achore%3A+deny+bot+authorship%0A",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T03:04:30.933Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-5E96F88CC7B3": {
+      "id": "SRC-5E96F88CC7B3",
+      "url": "https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13844?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "title": "https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13844?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-25T03:04:31.243Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
       }
     }
   }

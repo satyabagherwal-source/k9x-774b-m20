@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T02:47:42.785Z",
-  "total_cycles_completed": 20404,
-  "total_learnings_persisted": 20404,
-  "total_rules_promoted": 17145,
+  "last_updated": "2026-12-25T03:04:24.110Z",
+  "total_cycles_completed": 20407,
+  "total_learnings_persisted": 20407,
+  "total_rules_promoted": 17147,
   "history": [
-    {
-      "timestamp": "2026-12-24T08:01:00.598Z",
-      "repository": "openai/gpt-oss-120b",
-      "learningId": "learn-huggingface-openai-gpt-oss-120b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T08:06:31.463Z",
-      "repository": "kucherenko/jscpd",
-      "learningId": "learn-github-kucherenko-jscpd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T08:35:21.177Z",
-      "repository": "actix/actix-web",
-      "learningId": "learn-github-actix-actix-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T08:35:21.826Z",
       "repository": "openyurtio/openyurt",
@@ -1403,6 +1382,27 @@
       "repository": "RustCrypto/hashes",
       "learningId": "learn-github-rustcrypto-hashes",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T03:04:16.530Z",
+      "repository": "LiquidAI/LFM2.5-24B-A2B",
+      "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T03:04:20.077Z",
+      "repository": "biomejs/biome",
+      "learningId": "learn-github-biomejs-biome",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T03:04:24.110Z",
+      "repository": "meshtastic/Meshtastic-Android",
+      "learningId": "learn-github-meshtastic-meshtastic-android",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
