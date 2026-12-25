@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-25T06:05:00.657Z",
-    "lastVerified": "2026-12-25T06:05:00.657Z",
+    "lastChecked": "2026-12-25T06:19:24.651Z",
+    "lastVerified": "2026-12-25T06:19:24.651Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -166,9 +166,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-24T23:29:50.487Z",
+    "lastChecked": "2026-12-25T06:19:10.633Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2026-12-24T23:29:50.487Z"
+    "lastVerified": "2026-12-25T06:19:10.633Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -182,8 +182,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-25T05:16:58.858Z",
-    "lastVerified": "2026-12-25T05:16:58.858Z",
+    "lastChecked": "2026-12-25T06:19:15.644Z",
+    "lastVerified": "2026-12-25T06:19:15.644Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1899,14 +1899,14 @@
     "officialUrl": "https://github.com/databendlabs/databend",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T22:24:44.783Z",
-    "lastVerified": "2026-12-23T22:24:44.783Z",
+    "lastChecked": "2026-12-25T06:19:18.276Z",
+    "lastVerified": "2026-12-25T06:19:18.276Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "b7de17b4568f92edaf85fdfc9e4d6b491dfd9de9d78506646dd307207b27449d",
+    "contentHash": "8d702b6115a502fb60c6b1a350d43a0ceb20377c963d0e0a97130779ef7402ac",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2622,9 +2622,9 @@
   "openkruise-kruise": {
     "name": "kruise",
     "officialUrl": "https://github.com/openkruise/kruise",
-    "lastChecked": "2026-12-24T01:10:57.427Z",
+    "lastChecked": "2026-12-25T06:19:08.372Z",
     "revisionIdentifier": "01214155",
-    "lastVerified": "2026-12-24T01:10:57.427Z"
+    "lastVerified": "2026-12-25T06:19:08.372Z"
   },
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
@@ -8410,5 +8410,36 @@
     "lastChecked": "2026-12-25T06:04:51.025Z",
     "revisionIdentifier": "98098b9c",
     "lastVerified": "2026-12-25T06:04:51.025Z"
+  },
+  "mrjackwills-oxker": {
+    "name": "oxker",
+    "officialUrl": "https://github.com/mrjackwills/oxker",
+    "lastChecked": "2026-12-25T06:19:00.884Z",
+    "revisionIdentifier": "3f53d31b",
+    "lastVerified": "2026-12-25T06:19:00.884Z"
+  },
+  "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
+    "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-25T06:19:03.696Z",
+    "lastVerified": "2026-12-25T06:19:03.696Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "6e45899c93a7170828c68cf26f95d9ae528d84560e6aa6d48dc83813dae26f59",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "milanvarady-applite": {
+    "name": "Applite",
+    "officialUrl": "https://github.com/milanvarady/Applite",
+    "lastChecked": "2026-12-25T06:19:05.873Z",
+    "revisionIdentifier": "cf9712ae",
+    "lastVerified": "2026-12-25T06:19:05.873Z"
   }
 }

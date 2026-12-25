@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25T06:04:52.919Z",
-  "total_cycles_completed": 20440,
-  "total_learnings_persisted": 20440,
-  "total_rules_promoted": 17165,
+  "last_updated": "2026-12-25T06:19:20.327Z",
+  "total_cycles_completed": 20442,
+  "total_learnings_persisted": 20442,
+  "total_rules_promoted": 17166,
   "history": [
-    {
-      "timestamp": "2026-12-24T12:32:53.218Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-24T12:36:11.694Z",
-      "repository": "bridgecrewio/checkov",
-      "learningId": "learn-github-bridgecrewio-checkov",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-24T12:37:05.927Z",
       "repository": "Aleph-Alpha/Bienenelfe-1",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-25T06:04:52.919Z",
       "repository": "tw93/Pake",
       "learningId": "learn-github-tw93-pake",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T06:19:04.964Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-25T06:19:20.327Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

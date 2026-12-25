@@ -21776,3 +21776,5 @@
 | `CYCLE-2026-12-25-PROJ-EVOLVE` | `2026-12-25T05:48:32.416Z` | `nguyenphutrong-quotio` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0FC863A1` [Domain D] | Yes (`89dccc8c...`) |
 | `CYCLE-20261225-5WW0` | `2026-12-25T06:04:49.728Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`7a868c62...`) |
 | `CYCLE-20261225-5ZC7` | `2026-12-25T06:04:52.903Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15869` | Yes (`4e628192...`) |
+| `CYCLE-20261225-O8S7` | `2026-12-25T06:19:04.951Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`6e45899c...`) |
+| `CYCLE-20261225-OKMY` | `2026-12-25T06:19:20.314Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15870` | Yes (`8d702b61...`) |

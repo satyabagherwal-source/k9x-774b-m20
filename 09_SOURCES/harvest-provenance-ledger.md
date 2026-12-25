@@ -21809,3 +21809,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-0fc863a1` | `project://nguyenphutrong-quotio` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md` | 2026-12-25T05:48:32.416Z |
 | `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-25T06:04:49.735Z |
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `b2f943ec` | Multi-dimensional audit evidence | 2026-12-25T06:04:52.910Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-25T06:19:04.957Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `79c75085` | Multi-dimensional audit evidence | 2026-12-25T06:19:20.320Z |

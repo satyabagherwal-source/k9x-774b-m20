@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261223-P1AC",
-    "timestamp": "2026-12-23T06:44:21.060Z",
-    "repository": "laion/clap-htsat-fused",
-    "learningId": "learn-huggingface-laion-clap-htsat-fused",
-    "contentHash": "6e6644777c408a932880932c68d87831bff405dfa1b72fe2ab5fe39270a4c46d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261223-PCF7",
-    "timestamp": "2026-12-23T06:44:35.491Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "a82f54288a05328daa9cb779d2e07320aebd0f891b026916ade505142e957a3a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261223-6E93",
     "timestamp": "2026-12-23T06:57:51.015Z",
     "repository": "adventists-ai/Sophon-Realtime-v1",
@@ -7490,6 +7460,36 @@
     "repository": "tw93/Pake",
     "learningId": "learn-github-tw93-pake",
     "contentHash": "4e6281921c5f5bc3611eebe3d5e65220444a6e9965ddc81e3a31c5f1bf2828f1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-O8S7",
+    "timestamp": "2026-12-25T06:19:04.951Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "6e45899c93a7170828c68cf26f95d9ae528d84560e6aa6d48dc83813dae26f59",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261225-OKMY",
+    "timestamp": "2026-12-25T06:19:20.314Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "8d702b6115a502fb60c6b1a350d43a0ceb20377c963d0e0a97130779ef7402ac",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-25T06:04:52.924Z",
+  "last_updated": "2026-12-25T06:19:20.331Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2676,14 +2676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-      "content_hash": "67e95e181137d0302224b3ae1389804fa04a88fd445c1a52dc2288c9f70fa07c",
-      "verified_at": "2026-12-20T07:32:58.666Z",
+      "content_hash": "6e45899c93a7170828c68cf26f95d9ae528d84560e6aa6d48dc83813dae26f59",
+      "verified_at": "2026-12-25T06:19:04.968Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T07:32:58.666Z"
+      "last_updated": "2026-12-25T06:19:04.968Z"
     },
     "tw93/Pake": {
       "repository": "tw93/Pake",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "b7de17b4568f92edaf85fdfc9e4d6b491dfd9de9d78506646dd307207b27449d",
-      "verified_at": "2026-12-23T22:24:47.254Z",
+      "content_hash": "8d702b6115a502fb60c6b1a350d43a0ceb20377c963d0e0a97130779ef7402ac",
+      "verified_at": "2026-12-25T06:19:20.331Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T22:24:47.254Z"
+      "last_updated": "2026-12-25T06:19:20.331Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",

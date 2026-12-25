@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `90e0df0b`  
+> **Source Version**: `79c75085`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T22:24:44.791Z  
+> **Timestamp**: 2026-12-25T06:19:18.282Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,14 +17,14 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T22:24:44.783Z  
+> **Harvest Timestamp**: 2026-12-25T06:19:18.276Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `databendlabs/databend`
-- **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
+- **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, Agent.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
 - **Stars / Engagement**: 9543 stars
@@ -1265,11 +1265,11 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21579** (2026-12-23): **fix(query): rebuild cluster stats in the session time zone**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Writes evaluate cluster keys in the session's function context, but cluster stats that a block or segment does not carry were rebuilt from column stats with `FunctionContext::default()` (UTC). East of UTC, `CLUSTER BY (to_date(ts))` gave blocks written before the `CLUSTER BY` the previous day, so the two kinds of blocks disagreed. Affected: `clustering_statistics()`, `clustering_information()`, RECLUSTER task selection, and segment summaries that mutations write. - The rebuild now uses the session's function context, the same one writes use. - Follow-up from #21578, which fixed the same `FunctionContext::default()` mismatch in bloom pruning. The remaining production uses parse numeric parameters (`numbers()`, `range()`, aggregate params) or re-check decimal widths, and do not depend on the context.  ```sql SET timezone = 'Asia/Shanghai'; CREATE TABLE t(ts TIMESTAMP); INSERT INTO t VALUES ('2024-01-10 03:00:00');   -- written before CLUSTER BY ALTER TABLE t CLUSTER BY (to_date(ts)); INSERT INTO t VALUES ('2024-01-10 03:00:00'); SELECT min, max FROM clustering_statistics('db', 't'); ```  | Block | `main` | This PR | |---|---|---| | Written after `CLUSTER BY` (stats from the write) | `['2024-01-10']` | `['2024-01-10']` | | Written before `CLUSTER BY` (stats rebuilt) | `['2024-01-09']` | `['2024-01-10']` |  ## Tests  - [ ] Unit Test - [x] Logic Test - [ ] Benchmark Test
+- **Issue #21603** (2026-12-24): **ci(release): start minio before the release sqllogic test**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - #21545 pointed the CI deployment `[storage]` at minio on `127.0.0.1:9900` and started minio from `setup_test`. - The Release workflow runs `ci-run-sqllogic-tests.sh base` directly without `setup_test`, so databend-query fails its storage check (`StorageUnavailable`, code 3901) and `Basic Sqllogic Test` fails on both architectures. - This PR runs `setup_minio` before that step in the `query` build group.  | | `main` | This PR | |---|---|---| | Release `Basic Sqllogic Test` | query fails to start: `127.0.0.1:9900` unreachable | minio starts first, query starts on it | | `tools` build group | no test | unchanged, no minio |  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - Workflow-only change; the next Release run exercises it.  ## Type of change  <!-- Select all that apply. --> - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [x] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [ ] Passed (no open P0 or P1 issues) - Models: None  ## AI assistance  - AI usage: Agent d
 
-- **Issue #21577** (2026-12-23): **fix(query): let a CTE inside a correlated subquery reference the outer query**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - fixes: #21156 - Regression from #21076: a CTE defined inside a correlated scalar or `EXISTS` subquery could not read columns of the outer query and failed with `1065 column ... doesn't exist`. #21076 bound every CTE body with no parent scope, which also dropped the scope that encloses the `WITH` clause. - The CTE now records that enclosing scope where it is defined, and its body is bound with it. Columns that only the referencing site provides (e.g. the left side of a `LATERAL`) stay invisible, as #21076 intended.  ```sql SELECT a, (WITH cte AS (SELECT CASE WHEN test.a = 11 THEN 22 END) SELECT * FROM cte) FROM test; ```  | Query | `main` | This PR | |---|---|---| | CTE in correlated scalar / `EXISTS` subquery reads an outer column | `1065 column a doesn't exist` | correct rows | | CTE body reads a column only the referencing `LATERAL` provides | `1065` | `1065` (unchanged) |  ## Tests  - [ ] Unit Test - [x] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR 
+- **Issue #21601** (2026-12-24): **fix(storage): keep native operator presign on GlobalQueryRuntime**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Follow-up to #21593: routes OpenDAL `RuntimeLayer::presign` onto `GlobalQueryRuntime` (when initialized) instead of bouncing native S3/GCS/OSS/COS URL signing back onto `GlobalIORuntime`, keeping batch HMAC/RSA signing off storage I/O workers while leaving regular storage I/O (`read`/`write`/`list`/`stat`/`delete`) on `GlobalIORuntime`.  ### Execution Paths (main vs this PR)  ```text SQL: SELECT get_presigned_url(@my_stage, f.name, 600) FROM list_stage('@my_stage/') AS f Scale: 65,536 distinct paths in one batch on native S3/GCS backend  main:    QueryRuntime(batch) -> RuntimeLayer::presign -> spawn(IO-worker) x65k [CPU on IO] this PR: QueryRuntime(batch) -> RuntimeLayer::presign -> inline(QueryRuntime)  [0 IO hops] ```  ### `main` vs `This PR`  | Dimension | `main` | **This PR** | |---|---|---| | Native `op.presign_*` runtime | `RuntimeAccessor::presign` respawns onto `GlobalIORuntime` (undoes outer offload) | Runs inline on `GlobalQueryRuntime` (or offloads there when called from `GlobalIORuntime`) | | Cross-runtime spawns per 65k batch | 65,536 spawns back to `GlobalIORuntime` | **0** extra spawns | | Storage I/O (`read`/`write`/`list`/`stat`/`delete`) | Routed to `GlobalIORuntime` | Unchanged (`GlobalIORuntime`) | | Fallback without `GlobalQueryRuntime` | Routed to `GlobalIORuntime` | Unchanged (`GlobalIORuntime`) |  ## Tests  - [x] Unit Test - [ ] Logic Test - [ 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1286,1093 +1286,1780 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `432f8133` (2026-12-23)
-**Commit Message**: fix(query): DELETE with an internal column filter evaluates stream columns wrongly on change tracking tables (#21481)
+### Incident Patch 1: `79c75085` (2026-12-25)
+**Commit Message**: fix(query): bloom pruning casts `date = <TIMESTAMP>` constants in the session time zone (#21578)
 
-* feat(query): do not fill in stream columns in the scan of a DELETE
+For `CAST(date_col AS TIMESTAMP) = <TIMESTAMP>`, the bloom pruner probes
+the filter with the constant cast back to DATE. It computed that cast with
+`FunctionContext::default()` (UTC), while the filter casts the column in
+the session time zone. East of UTC the probe looked for the previous day,
+so the block holding the matching date was pruned: SELECT returned no
+rows and DELETE/UPDATE affected 0 rows.
 
-On a change tracking table, a DELETE that goes through a table scan (a
-subquery or an internal column in the filter) made the target scan read the
-three stream columns and fill them in for every row. The DELETE only takes
-`_row_id` from the scan: the blocks it rewrites are read again and the stream
-columns of the rows it keeps are computed then.
+Pass the pruner's function context to the bloom index visitors and use it
+for the inverse cast and the domain check.
 
-Stop requiring the stream columns and stop setting `update_stream_columns` on
-the target scan of a DELETE. A filter on a stream column now sees the stored
-value, as in a SELECT and in a DELETE without internal columns.
+Fixes #21164
 
-* test(query): keep only the copy-on-write DELETE cases in 09_0076
-
-Since main routes a plain subquery DELETE to MutationInPlace, the subquery
-case no longer reaches the changed scan, and the whole-block case does not
-depend on the stream columns. Drop both, use the untouched block for the
-stored-value filter, and tighten the comments.
-
-* test(query): check that a copy-on-write DELETE on internal columns reads no column
-
-* test(query): co
-
-**File**: `src/query/sql/src/planner/binder/bind_mutation/bind.rs` (modified, +7/-1)
+**File**: `src/query/storages/common/index/src/bloom_index.rs` (modified, +39/-24)
 ```diff
-@@ -622,7 +622,13 @@ impl Binder {
-                 }
-             }
-             MutationStrategy::MatchedOnly | MutationStrategy::MixedMatched => {
--                let update_stream_columns = table.change_tracking_enabled();
-+                // A DELETE uses only the `_row_id` of the rows this scan matches. When it rewrites
-+                // a block, it reads the block again and computes the stream columns of the rows it
-+                // keeps; a block whose rows are all deleted is dropped without reading it. So the
-+                // scan neither requires nor fills in the stream columns, and a filter on a stream
-+                // column sees the stored value, as in a SELECT.
-+                let update_stream_columns =
-+                    table.change_tracking_enabled() && *mutation_type != MutationType::Delete;
-                 let is_lazy_table = match mutation_type {
-                     MutationType::Merge => {
-                         self.ctx.get_settings().get_enable_merge_into_row_fetch()?
-```
-
-**File**: `src/query/sql/test-support/src/lite_context.rs` (modified, +31/-2)
-```diff
-@@ -48,6 +48,7 @@ use databend_common_catalog::lock::LockTableOption;
- use databend_common_catalog::plan::DataSourcePlan;
- use databend_common_catalog::plan::PartInfoPtr;
- use databend_common_catalog::plan::Partitions;
-+use databend_common_catalog::plan::StreamColumn;
- use databend_common_catalog::query_kind::QueryKind;
- use databend_common_catalog::runtime_filter_info::RuntimeBloomFilter;
- use databend_common_catalog::runtime_filter_info::RuntimeFilterEntry;
-@@ -67,10 +68,14 @@ use databend_common_config::GlobalConfig;
- use databend_common_config::InnerConfig;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
-+use databend_common_expression::BLOCK_NAME_COLUMN_ID;
- use databend_common_expression::ColumnId;
- use databend_common_expression::ComputedExpr;
- use databend_common_expression::Expr;
- use databend_common_expression::FunctionContext;
-+use databend_common_expression::ORIGIN_BLOCK_ID_COL_NAME;
-+use databend_common_expression::ORIGIN_BLOCK_ROW_NUM_COL_NAME;
-+use databend_common_expression::ORIGIN_VERSION_COL_NAME;
- use databend_common_expression::QuerySpecificValues;
- use databend_common_expression::ROW_ID_COLUMN_ID;
- use databend_common_expression::Scalar;
-@@ -95,6 +100,7 @@ use databend_common_settings::Settings;
- use databend_common_sql::Metadata;
- use databend_common_sql::NameResolutionContext;
- use databend_common_sql::Planner;
-+use databend_common_sql::binder::STREAM_COLUMN_FACTORY;
- use databend_common_sql::normalize_identifier;
- use databend_common_sql::optimize;
- use databend_common_sql::optimizer::OptimizerContext;
-@@ -124,6 +130,7 @@ use databend_storages_common_table_meta::meta::ColumnTopN;
- use databend_storages_common_table_meta::meta::TableMetaTimestamps;
- use databend_storages_common_table_meta::meta::TableSnapshot;
- use databend_storages_common_table_meta::table::ChangeType;
-+use databend_storages_common_table_meta::table::OPT_KEY_CHANGE_TRACKING;
- 
- use crate::ReplayInput;
- use crate::ReplayRowAccessPolicy;
-@@ -355,9 +362,31 @@ impl Table for FakeTable {
-         }
-     }
- 
--    // for test MERGE INTO
-+    // for test MERGE INTO, and DELETE with `_block_name`
-     fn supported_internal_column(&self, column_id: ColumnId) -> bool {
--        column_id == ROW_ID_COLUMN_ID
-+        column_id == ROW_ID_COLUMN_ID || column_id == BLOCK_NAME_COLUMN_ID
-+    }
-+
-+    fn change_tracking_enabled(&self) -> bool {
-+        self.table_info
-+            .meta
-+            .options
-+            .get(OPT_KEY_CHANGE_TRACKING)
-+            .is_some_and(|value| value.eq_ignore_ascii_case("true"))
-+    }
-+
-+    fn stream_columns(&self) -> Vec<StreamColumn> {
-+        if !self.change_tracking_enabled() {
-+            return vec![];
-+        }
-+        [
-+            ORIGIN_VERSION_COL_NAME,
-+            ORIGIN_BLOCK_ID_COL_NAME,
-+            ORIGIN_BLOCK_ROW_NUM_COL_NAME,
-+        ]
-+        .into_iter()
-+        .map(|name| STREAM_COLUMN_FACTORY.get_stream_column(name).unwrap())
-+        .collect()
-     }
- 
-     fn support_column_projection(&self) -> bool {
-```
-
-**File**: `src/query/sql/tests/it/optimizer/mutation.rs` (modified, +69/-0)
-```diff
-@@ -607,6 +607,75 @@ async fn test_cow_correlated_update_marks_only_target_scan_lazy() -> Result<()>
-     Ok(())
- }
- 
-+/// On a change tracking table, the target scan of a copy-on-write DELETE neither fills in nor
-+/// requires the stream columns: the DELETE computes them when it rewrites a block. A
-+/// copy-on-write UPDATE still fills them in.
-+#[tokio::test(flavor = "multi_thread", worker_threads = 1)]
-+async fn test_cow_delete_target_scan_skips_stream_columns() -> Result<()> {
-+    use databend_common_sql::optimizer::ir::PExpr;
-+    use databend_common_sql::plans::PhysicalRelOperator;
-+
-+    fn target_scan_fills_stream_columns(node: &PExpr, table_index: usize) -> Option<bool> {
-+        if let PhysicalRelOperator::Scan(scan) = node.plan()
-+            && scan.table_index == table_index
-+        {
-+            return Some(scan.update_stream_columns);
-+        }
-+        node.children()
-+            .find_map(|child| target_scan_fills_stream_columns(child, table_index))
-+    }
-+
-+    let ctx = LiteTableContext::create().await?;
-+    ctx.register_setup_sql(
-+        "CREATE TABLE target_ct(a Int64, b Int64) ENGINE = FUSE change_tracking = true",
-+    )
-+    .await?;
-+    ctx.register_setup_sql("CREATE TABLE source_ct(a Int64)")
-+        .await?;
-+
-+    for (sql, is_delete) in [
-+        ("DELETE FROM target_ct WHERE _block_name != ''", true),
-+        (
-+            "DELETE FROM target_ct WHERE a IN (SELECT a FROM source_ct) AND _origin_block_id IS NULL",
-+            true,
-+        ),
-+        (
-+            "UPDATE target_ct SET b = b + 1 WHERE _block_name != ''",
-+            false,
-+        ),
-+    ] {
-+        let raw = ctx.bind_sql(sql).await?;
-+        let Plan::DataMutation { metadata, .. } = &raw else {
-+            unreachable!()
-+        };
-+        let metadata = metadata.clone();
-+        let opt_ctx =
-+            OptimizerContext::new(ctx.clone(), metadata.clone(), ctx.get_function_context()?)
-+                .with_settings(&ctx.get_settings())?;
-+        let optimized = optimize(opt_ctx, raw).await?;
-+        let Plan::DataMutation { s_expr, .. } = &optimized else {
-+            unreachable!()
-+        };
-+        let s_expr = s_expr.planned()?;
-+        let mutation = s_expr.plan().as_mutation().unwrap();
-+        assert!(mutation.in_place.is_none(), "{sql}: not copy-on-write");
-+
-+        let fills = target_scan_fills_stream_columns(s_expr, mutation.target_table_index);
-+        assert_eq!(fills, Some(!is_delete), "{sql}");
-+        let requires_stream_column = {
-+            let metadata = metadata.read();
-+            mutation
-+                .required_columns
-+                .iter()
-+                .any(|column| metadata.column(*column).is_stream_column())
-+        };
-+        assert_eq!(requires_stream_column, !is_delete, "{sql}");
-+        s_expr.child(0)?.validate_types(&metadata)?;
-+        s_expr.child(0)?.validate_column_scope(&metadata)?;
-+    }
-+    Ok(())
-+}
-+
- struct LocalityCase {
-     name: &'static str,
-     sql: &'static str,
-```
-
-**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0076_change_tracking_delete_scan.test` (added, +80/-0)
-```diff
-@@ -0,0 +1,80 @@
-+# A DELETE on a change tracking table that falls back to copy-on-write (an internal column in
-+# the filter, or a subquery and a stream column). Its scan does not fill in the stream columns:
-+# the blocks the DELETE rewrites are read again, and the stream columns of the rows it keeps are
-+# computed then.
-+
-+statement ok
-+CREATE OR REPLACE DATABASE change_tracking_delete_scan
-+
-+statement ok
-+USE change_tracking_delete_scan
-+
-+statement ok
-+set enable_compact_after_write = 0
-+
-+statement ok
-+CREATE TABLE t(a INT, b STRING) change_tracking = true
-+
-+# One block per INSERT.
-+statement ok
-+INSERT INTO t VALUES (1, 'a'), (2, 'b'), (3, 'c'), (4, 'd')
-+
-+statement ok
-+INSERT INTO t VALUES (5, 'e'), (6, 'f')
-+
-+statement ok
-+CREATE TABLE ids AS SELECT a, change$row_id AS rid FROM t
-+
-+statement ok
-+SET VARIABLE start = (SELECT snapshot_id FROM fuse_snapshot('change_tracking_delete_scan', 't') ORDER BY timestamp DESC LIMIT 1)
-+
-+statement ok
-+DELETE FROM t WHERE _block_name != '' AND a IN (1, 3)
-+
-+# Only DELETE records: the rows left in the rewritten block are not changes.
-+query ITTB
-+SELECT a, b, change$action, change$is_update FROM t CHANGES(INFORMATION => DEFAULT) AT (SNAPSHOT => $start) ORDER BY a
-+----
-+1 a DELETE 0
-+3 c DELETE 0
-+
-+# The rows left keep their change$row_id. The rows 2 and 4 got their origin when their block
-+# was rewritten; the rows of the untouched block have none.
-+query IBI
-+SELECT t.a, t.change$row_id = ids.rid, t._origin_block_row_num FROM t JOIN ids ON t.a = ids.a ORDER BY t.a
-+----
-+2 1 1
-+4 1 3
-+5 1 NULL
-+6 1 NULL
-+
-+# A filter on a stream column sees the stored value, as in a SELECT.
-+statement ok
-+DELETE FROM t WHERE _block_name != '' AND _origin_block_id IS NULL
-+
-+# A subquery DELETE that filters on a stream column also falls back to copy-on-write, and its
-+# filter also sees the stored value. The rows of a new block have no origin yet.
-+statement ok
-+INSERT INTO t VALUES (7, 'g'), (8, 'h')
-+
-+statement ok
-+DELETE FROM t WHERE a IN (SELECT a + 6 FROM ids WHERE a = 1) AND _origin_block_id IS NULL
-+
-+# change$row_id is computed from the stored stream columns.
-+statement ok
-+DELETE FROM t WHERE change$row_id = (SELECT rid FROM ids WHERE a = 2)
-+
-+query I
-+SELECT a FROM t ORDER BY a
-+----
-+4
-+8
-+
-+statement ok
-+DROP DATABASE change_tracking_delete_scan
-+
-+statement ok
-+UNSET enable_compact_after_write
-+
-+statement ok
-+UNSET VARIABLE start
-```
-
----
-
-### Incident Patch 2: `d5248040` (2026-12-22)
-**Commit Message**: chore(query): remove unused security attack surface, dead unsafe code, and obsolete configs (#21565)
-
-**File**: `.github/workflows/reuse.linux.yml` (modified, +1/-1)
-```diff
-@@ -100,7 +100,7 @@ jobs:
-         with:
-           sha: ${{ github.sha }}
-           target: ${{ needs.info.outputs.target }}
--          features: python-udf,storage-hdfs
-+          features: python-udf
-           category: full
-           artifacts: all
-       - name: upload sccache log
-```
-
-**File**: `Cargo.lock` (modified, +1/-217)
-```diff
-@@ -766,12 +766,6 @@ dependencies = [
-  "syn 2.0.106",
- ]
- 
--[[package]]
--name = "async-task"
--version = "4.7.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8b75356056920673b02621b35afd0f7dda9306d03c79a30f5c56c44cf256e3de"
--
- [[package]]
- name = "async-trait"
- version = "0.1.89"
-@@ -1485,19 +1479,6 @@ dependencies = [
-  "generic-array 0.14.7",
- ]
- 
--[[package]]
--name = "blocking"
--version = "1.6.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "703f41c54fc768e63e091340b424302bb1c29ef4aa0c7f10fe849dfb114d29ea"
--dependencies = [
-- "async-channel",
-- "async-task",
-- "futures-io",
-- "futures-lite",
-- "piper",
--]
--
- [[package]]
- name = "bon"
- version = "3.8.1"
-@@ -2447,21 +2428,6 @@ version = "0.3.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "87fbd1ecd2ed790e11c8fbe034f9b3e7687404818d1bdfd8218d26ec645ec7c5"
- 
--[[package]]
--name = "crc"
--version = "3.3.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9710d3b3739c2e349eb44fe848ad0b7c8cb1e42bd87ee49371df2f7acaf3e675"
--dependencies = [
-- "crc-catalog",
--]
--
--[[package]]
--name = "crc-catalog"
--version = "2.4.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "19d374276b40fb8bbdee95aef7c7fa6b5316ec764510eb64b8dd0e2ed0d7e7f5"
--
- [[package]]
- name = "crc32c"
- version = "0.6.8"
-@@ -6114,15 +6080,6 @@ dependencies = [
-  "unicode-xid",
- ]
- 
--[[package]]
--name = "des"
--version = "0.8.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ffdd80ce8ce993de27e9f063a444a4d53ce8e8db4c1f00cc03af5ad5a9867a1e"
--dependencies = [
-- "cipher 0.4.4",
--]
--
- [[package]]
- name = "diff"
- version = "0.1.13"
-@@ -6261,18 +6218,6 @@ dependencies = [
-  "const-random",
- ]
- 
--[[package]]
--name = "dns-lookup"
--version = "3.0.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6e39034cee21a2f5bbb66ba0e3689819c4bb5d00382a282006e802a7ffa6c41d"
--dependencies = [
-- "cfg-if",
-- "libc",
-- "socket2 0.6.3",
-- "windows-sys 0.60.2",
--]
--
- [[package]]
- name = "document-features"
- version = "0.2.11"
-@@ -6979,16 +6924,6 @@ version = "0.3.31"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "9e5c1b78ca4aae1ac06c48a526a655760685149f0d465d21f37abfe57ce075c6"
- 
--[[package]]
--name = "futures-lite"
--version = "2.6.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f5edaec856126859abb19ed65f39e90fea3a9574b9707f13539acf4abf7eb532"
--dependencies = [
-- "futures-core",
-- "pin-project-lite",
--]
--
- [[package]]
- name = "futures-macro"
- version = "0.3.31"
-@@ -7052,34 +6987,6 @@ dependencies = [
-  "serde_json",
- ]
- 
--[[package]]
--name = "g2gen"
--version = "1.2.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c5a7e0eb46f83a20260b850117d204366674e85d3a908d90865c78df9a6b1dfc"
--dependencies = [
-- "g2poly",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.106",
--]
--
--[[package]]
--name = "g2p"
--version = "1.2.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "539e2644c030d3bf4cd208cb842d2ce2f80e82e6e8472390bcef83ceba0d80ad"
--dependencies = [
-- "g2gen",
-- "g2poly",
--]
--
--[[package]]
--name = "g2poly"
--version = "1.2.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "312d2295c7302019c395cfb90dacd00a82a2eabd700429bba9c7a3f38dbbe11b"
--
- [[package]]
- name = "genawaiter2"
- version = "0.100.1"
-@@ -7529,71 +7436,6 @@ dependencies = [
-  "hashbrown 0.15.3",
- ]
- 
--[[package]]
--name = "hdfs-native"
--version = "0.13.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "51610510377a0847d53b78b53f9c6c9b7df3ffb300d1181b2e04f68bba363734"
--dependencies = [
-- "aes 0.8.4",
-- "base64 0.22.1",
-- "bitflags 2.9.0",
-- "bumpalo",
-- "bytes",
-- "cbc",
-- "chrono",
-- "cipher 0.4.4",
-- "crc",
-- "ctr",
-- "des",
-- "dns-lookup",
-- "futures",
-- "g2p",
-- "hex",
-- "hmac 0.12.1",
-- "libc",
-- "libloading 0.9.0",
-- "log",
-- "md-5",
-- "num-traits",
-- "once_cell",
-- "prost 0.14.3",
-- "prost-types 0.14.3",
-- "rand 0.9.2",
-- "regex",
-- "roxmltree",
-- "socket2 0.6.3",
-- "thiserror 2.0.20",
-- "tokio",
-- "url",
-- "uuid",
-- "whoami",
--]
--
--[[package]]
--name = "hdfs-sys"
--version = "0.3.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "33e2d5cefba2d51a26b44d2a493f963a32725a0f6593c91be4a610ad449c49cb"
--dependencies = [
-- "cc",
-- "java-locator",
--]
--
--[[package]]
--name = "hdrs"
--version = "0.3.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f7c42a693bfe5dc8fcad1f24044c5ec355c5f157b8ce63c7d62f51cecbc7878d"
--dependencies = [
-- "blocking",
-- "errno",
-- "futures",
-- "hdfs-sys",
-- "libc",
-- "log",
--]
--
- [[package]]
- name = "headers"
- version = "0.4.0"
-@@ -8627,15 +8469,6 @@ dependencies = [
-  "urlencoding",
- ]
- 
--[[package]]
--name = "java-locator"
--version = "0.1.9"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--chec
-```
-
-**File**: `scripts/build/build-debug.sh` (modified, +5/-5)
-```diff
-@@ -28,17 +28,17 @@ else
- 	case "$QUERY_FEATURE_PROFILE" in
- 	default | full) ;;
- 	lean)
--		query_build_args=(--no-default-features --features "simd")
--		echo "Building databend-query with QUERY_FEATURE_PROFILE=lean (features: simd)"
-+		query_build_args=(--no-default-features)
-+		echo "Building databend-query with QUERY_FEATURE_PROFILE=lean (no-default-features)"
- 		;;
- 	stage)
--		query_build_args=(--no-default-features --features "simd,storage-stage")
--		echo "Building databend-query with QUERY_FEATURE_PROFILE=stage (features: simd,storage-stage)"
-+		query_build_args=(--no-default-features --features "databend-query/storage-stage")
-+		echo "Building databend-query with QUERY_FEATURE_PROFILE=stage (features: databend-query/storage-stage)"
- 		;;
- 	*)
- 		echo "Unknown QUERY_FEATURE_PROFILE: $QUERY_FEATURE_PROFILE"
- 		echo "Supported profiles: default, full, lean, stage"
--		echo "Or set QUERY_FEATURES explicitly, for example: QUERY_FEATURES=simd,storage-stage"
-+		echo "Or set QUERY_FEATURES explicitly, for example: QUERY_FEATURES=databend-query/storage-stage"
- 		exit 1
- 		;;
- 	esac
-```
-
-**File**: `scripts/ci/ci-check-test-module-layout.py` (modified, +0/-1)
-```diff
-@@ -24,7 +24,6 @@
- LEGACY_ALLOWLIST: frozenset[str] = frozenset(
-     {
-         "src/common/base/src/base/ordered_float.rs",
--        "src/common/column/src/bitmap/bitmask.rs",
-         "src/common/column/src/types/native.rs",
-         "src/meta/app/src/id_generator.rs",
-         "src/query/config/src/config.rs",
-```
-
-**File**: `scripts/ci/ci-run-heaptrack.sh` (modified, +2/-2)
-```diff
-@@ -75,10 +75,10 @@ mkdir -p "$HEAPTRACK_OUTPUT_DIR"
- resolve_package_from_bin() {
- 	local bin="$1"
- 	case "$bin" in
--	databend-meta | databend-meta-oss | databend-metabench | databend-metactl | databend-metaverifier)
-+	databend-meta | databend-metabench | databend-metactl | databend-metaverifier)
- 		echo "databend-meta-binaries"
- 		;;
--	databend-query | databend-query-oss | table-meta-inspector)
-+	databend-query | table-meta-inspector)
- 		echo "databend-binaries"
- 		;;
- 	*)
-```
-
-**File**: `src/binaries/Cargo.toml` (modified, +1/-8)
-```diff
-@@ -8,13 +8,12 @@ publish = { workspace = true }
- edition = { workspace = true }
- 
- [features]
--default = ["simd", "jemalloc"]
-+default = ["jemalloc"]
- memory-profiling = [
-     "databend-query/memory-profiling",
-     "databend-common-base/memory-profiling",
- ]
- python-udf = ["databend-query/python-udf"]
--simd = ["databend-query/simd"]
- jemalloc = ["databend-common-base/jemalloc", "databend-query/jemalloc"]
- 
- [dependencies]
-@@ -48,12 +47,6 @@ path = "query/ee_main.rs"
- doctest = false
- test = false
- 
--[[bin]]
--name = "databend-query-oss"
--path = "query/oss_main.rs"
--doctest = false
--test = false
--
- [[bin]]
- name = "table-meta-inspector"
- path = "tool/table_meta_inspector.rs"
-```
-
-**File**: `src/binaries/query/oss_main.rs` (removed, +0/-58)
-```diff
-@@ -1,58 +0,0 @@
--// Copyright 2021 Datafuse Labs
--//
--// Licensed under the Apache License, Version 2.0 (the "License");
--// you may not use this file except in compliance with the License.
--// You may obtain a copy of the License at
--//
--//     http://www.apache.org/licenses/LICENSE-2.0
--//
--// Unless required by applicable law or agreed to in writing, software
--// distributed under the License is distributed on an "AS IS" BASIS,
--// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--// See the License for the specific language governing permissions and
--// limitations under the License.
--
--#![allow(clippy::uninlined_format_args)]
--
--mod cmd;
--mod entry;
--
--use clap::Parser;
--use databend_common_base::mem_allocator::TrackingGlobalAllocator;
--use databend_common_exception::Result;
--use databend_common_exception::ResultExt;
--use databend_common_license::license_manager::LicenseManager;
--use databend_common_license::license_manager::OssLicenseManager;
--use entry::MainError;
--
--use self::cmd::Cmd;
--use crate::entry::init_services;
--use crate::entry::run_cmd;
--use crate::entry::run_main;
--use crate::entry::start_services;
--
--#[global_allocator]
--pub static GLOBAL_ALLOCATOR: TrackingGlobalAllocator = TrackingGlobalAllocator::create();
--
--fn main() {
--    run_main(main_entrypoint());
--}
--
--async fn main_entrypoint() -> Result<(), MainError> {
--    let make_error = || "an fatal error occurred in query";
--
--    // if the usage is print, std::process::exit() will be called.
--    let mut cmd = Cmd::parse();
--    cmd.normalize();
--
--    if run_cmd(&cmd).await.with_context(make_error)? {
--        return Ok(());
--    }
--
--    let conf = cmd.init_inner_config(true).await.with_context(make_error)?;
--    init_services(&conf, false).await?;
--    // init oss license manager
--    OssLicenseManager::init(conf.query.tenant_id.tenant_name().to_string())
--        .with_context(make_error)?;
--    start_services(&conf).await
--}
-```
-
-**File**: `src/binaries/tests/table_meta_inspector.rs` (modified, +28/-0)
-```diff
-@@ -32,3 +32,31 @@ fn missing_input_reports_error_and_exits_with_failure() -> std::io::Result<()> {
-     );
-     Ok(())
- }
-+
-+#[test]
-+fn config_backed_fs_inspection_initializes_runtime_without_panicking() -> std::io::Result<()> {
-+    let dir = tempfile::tempdir()?;
-+    let config_path = dir.path().join("query.toml");
-+    std::fs::write(
-+        &config_path,
-+        format!(
-+            "[storage]\ntype = \"fs\"\nallow_insecure = true\n[storage.fs]\ndata_path = {:?}\n",
-+            dir.path().to_string_lossy()
-+        ),
-+    )?;
-+
-+    let input = "no_such_file";
-+    let output = Command::new(env!("CARGO_BIN_EXE_table-meta-inspector"))
-+        .current_dir(dir.path())
-+        .args(["-c", config_path.to_str().unwrap(), "-t", "sg", "-i", input])
-+        .output()?;
-+
-+    assert_eq!(output.status.code(), Some(1));
-+    assert!(output.stdout.is_empty());
-+    let stderr = String::from_utf8_lossy(&output.stderr);
-+    assert!(
-+        stderr.contains("StorageNotFound") && stderr.contains(input),
-+        "unexpected stderr: {stderr}"
-+    );
-+    Ok(())
-+}
-```
-
----
-
-### Incident Patch 3: `ebe75591` (2026-12-23)
-**Commit Message**: fix(query): rebuild cluster stats in the session time zone (#21579)
-
-Writes evaluate the cluster keys with the session's function context, but
-stats that a block or segment does not carry were rebuilt from column
-stats with `FunctionContext::default()` (UTC). East of UTC, a key such as
-`to_date(ts)` got the previous day for blocks written before CLUSTER BY,
-in `clustering_statistics()`, `clustering_information()`, RECLUSTER task
-selection, and segment summaries written by mutations.
-
-Pass the session's function context to the rebuild.
-
-**File**: `src/query/storages/fuse/src/operations/common/processors/transform_mutation_aggregator.rs` (modified, +8/-0)
-```diff
-@@ -33,6 +33,7 @@ use databend_common_expression::BlockMetaInfoPtr;
- use databend_common_expression::BlockThresholds;
- use databend_common_expression::DataBlock;
- use databend_common_expression::Expr;
-+use databend_common_expression::FunctionContext;
- use databend_common_expression::TableSchema;
- use databend_common_expression::TableSchemaRef;
- use databend_common_pipeline_transforms::processors::AsyncAccumulatingTransform;
-@@ -376,6 +377,9 @@ impl TableMutationAggregator {
-             .transpose()
-             .expect("table cluster keys should be valid")
-             .unwrap_or_default();
-+        let func_ctx = ctx
-+            .get_function_context()
-+            .expect("the query context should provide a function context");
-         let write_segment_ctx = WriteSegmentCtx {
-             dal: table.get_operator(),
-             location_gen: table.meta_location_generator().clone(),
-@@ -384,6 +388,7 @@ impl TableMutationAggregator {
-             partition_key_count: table.partition_key_count(),
-             partition_key_id: table.partition_key_id(),
-             cluster_key_exprs: Arc::from(cluster_key_exprs),
-+            func_ctx,
-             schema: table.schema(),
-             file_owner: table.file_owner(),
-             kind,
-@@ -1153,6 +1158,8 @@ struct WriteSegmentCtx {
-     partition_key_count: usize,
-     partition_key_id: Option<u32>,
-     cluster_key_exprs: Arc<[Expr<usize>]>,
-+    /// Evaluates the cluster keys when a summary's cluster stats are rebuilt, like the writes.
-+    func_ctx: FunctionContext,
-     schema: TableSchemaRef,
-     file_owner: Arc<TableFileOwner>,
-     kind: MutationKind,
-@@ -1189,6 +1196,7 @@ impl WriteSegmentCtx {
-             let prepared_exprs =
-                 prepare_cluster_key_exprs(&self.cluster_key_exprs, self.schema.as_ref());
-             new_summary.cluster_stats = Some(cluster_stats_from_col_stats(
-+                &self.func_ctx,
-                 &prepared_exprs,
-                 &new_summary.col_stats,
-                 new_summary.row_count,
-```
-
-**File**: `src/query/storages/fuse/src/operations/recluster/recluster_mutator.rs` (modified, +1/-0)
-```diff
-@@ -477,6 +477,7 @@ impl ReclusterMutator {
-             block_thresholds,
-             cluster_key_info,
-             memory_threshold,
-+            ctx.get_function_context()?,
-         )?;
- 
-         let task_budget = if properties.cluster_key_info.cluster_type == ClusterType::Linear
-```
-
-**File**: `src/query/storages/fuse/src/operations/recluster/recluster_strategy.rs` (modified, +7/-0)
-```diff
-@@ -25,6 +25,7 @@ use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_expression::BlockThresholds;
- use databend_common_expression::Expr;
-+use databend_common_expression::FunctionContext;
- use databend_common_expression::Scalar;
- use databend_common_expression::TableSchemaRef;
- use databend_common_expression::types::DataType;
-@@ -75,6 +76,8 @@ pub(crate) struct ReclusterProperties {
-     /// Materialized views retain their re-aggregation selection semantics.
-     pub(crate) split_sort_tasks: bool,
-     pub(crate) prepared_cluster_key_exprs: Vec<PreparedClusterKeyExpr>,
-+    /// The session's context, to rebuild cluster stats the way writes compute them.
-+    pub(crate) func_ctx: FunctionContext,
-     /// Statistics may have a NULL upper bound even for a non-nullable String key.
-     pub(crate) scalar_cluster_key_types: Vec<DataType>,
-     /// Blocks of the final full pass of a vector RECLUSTER FINAL, which are
-@@ -93,6 +96,7 @@ impl ReclusterProperties {
-         block_thresholds: BlockThresholds,
-         cluster_key_info: ClusterKeyInfo,
-         memory_threshold: usize,
-+        func_ctx: FunctionContext,
-     ) -> Result<(Self, Arc<dyn ReclusterStrategy>)> {
-         let (cluster_key_exprs, strategy): (Vec<Expr<usize>>, Arc<dyn ReclusterStrategy>) =
-             match cluster_keys {
-@@ -135,6 +139,7 @@ impl ReclusterProperties {
-             partition_key_id: table.partition_key_id(),
-             memory_threshold,
-             prepared_cluster_key_exprs,
-+            func_ctx,
-             scalar_cluster_key_types,
-             vector_full_pass: None,
+@@ -411,6 +411,7 @@ impl BloomIndex {
          };
-@@ -181,6 +186,7 @@ impl ReclusterProperties {
-             partition_key_id: (partition_key_count != 0).then_some(0),
-             memory_threshold,
-             prepared_cluster_key_exprs,
-+            func_ctx: FunctionContext::default(),
-             scalar_cluster_key_types,
-             vector_full_pass: None,
-         };
-@@ -248,6 +254,7 @@ pub(crate) trait ReclusterStrategy: Send + Sync {
-         }
+         let (expr, domains) = Self::rewrite_expr_all(
+             indexes,
++            &first.func_ctx,
+             expr,
+             eq_scalar_map,
+             like_scalar_map,
+@@ -446,6 +447,7 @@ impl BloomIndex {
+     ) -> Result<(Expr<String>, HashMap<String, Domain>)> {
+         Self::rewrite_expr_all(
+             std::slice::from_ref(self),
++            &self.func_ctx,
+             expr,
+             eq_scalar_map,
+             like_scalar_map,
+@@ -457,6 +459,7 @@ impl BloomIndex {
  
-         cluster_stats_from_col_stats(
-+            &properties.func_ctx,
-             &properties.prepared_cluster_key_exprs,
-             col_stats,
-             row_count,
-```
-
-**File**: `src/query/storages/fuse/src/statistics/cluster_statistics.rs` (modified, +25/-6)
-```diff
-@@ -737,7 +737,11 @@ pub(crate) fn prepare_cluster_key_exprs(
- 
- /// Reconstruct cluster min/max stats from the column stats of `row_count`
- /// rows and prepared key domains.
-+///
-+/// `func_ctx` must be the session's context: writes evaluate the cluster keys with it, so
-+/// a key such as `to_date(ts)` would get other bounds in another time zone.
- pub(crate) fn get_min_max_stats(
-+    func_ctx: &FunctionContext,
-     prepared_exprs: &[PreparedClusterKeyExpr],
-     col_stats: &StatisticsOfColumns,
-     row_count: u64,
-@@ -749,7 +753,6 @@ pub(crate) fn get_min_max_stats(
-         return (v.min().clone(), v.max().clone());
-     }
- 
--    let func_ctx = FunctionContext::default();
-     let mut mins = Vec::with_capacity(prepared_exprs.len());
-     let mut maxs = Vec::with_capacity(prepared_exprs.len());
-     for prepared_expr in prepared_exprs {
-@@ -769,7 +772,7 @@ pub(crate) fn get_min_max_stats(
-         let (_, domain_opt) = ConstantFolder::fold_with_domain(
-             Cow::Borrowed(&prepared_expr.expr),
-             &input_domains,
--            &func_ctx,
+     fn rewrite_expr_all(
+         indexes: &[BloomIndex],
++        func_ctx: &FunctionContext,
+         expr: Expr<String>,
+         eq_scalar_map: &HashMap<Scalar, u64>,
+         like_scalar_map: &NgramLikeScalarMap,
+@@ -498,6 +501,7 @@ impl BloomIndex {
+         let visitor = RewriteVisitor {
+             new_col_id: 1,
+             indexes,
 +            func_ctx,
+             data_schema,
+             eq_scalar_map,
+             like_scalar_map,
+@@ -792,11 +796,13 @@ impl BloomIndex {
+ 
+     /// Find all columns that can be use for index in the expression.
+     pub fn filter_index_field(
++        func_ctx: &FunctionContext,
+         expr: &Expr<String>,
+         bloom_fields: Vec<TableField>,
+         ngram_fields: Vec<TableField>,
+     ) -> Result<BloomIndexResult> {
+         let mut visitor = Visitor(ShortListVisitor {
++            func_ctx,
+             bloom_fields,
+             ngram_fields,
+             bloom_founds: Vec::new(),
+@@ -1601,6 +1607,9 @@ trait EqVisitor {
+ struct RewriteVisitor<'a> {
+     new_col_id: usize,
+     indexes: &'a [BloomIndex],
++    /// The session's context, so that the inverse cast of a constant agrees with the
++    /// cast the filter applies to the column (`DATE` to `TIMESTAMP` depends on the time zone).
++    func_ctx: &'a FunctionContext,
+     data_schema: TableSchemaRef,
+     eq_scalar_map: &'a HashMap<Scalar, u64>,
+     like_scalar_map: &'a NgramLikeScalarMap,
+@@ -1755,7 +1764,7 @@ impl EqVisitor for RewriteVisitor<'_> {
+         if ConstantFolder::<String>::fold_with_domain(
+             Cow::Borrowed(cast),
+             self.domains,
+-            &FunctionContext::default(),
++            self.func_ctx,
              &BUILTIN_FUNCTIONS,
-         );
-         let domain = domain_opt.unwrap_or_else(|| Domain::full(&prepared_expr.data_type));
-@@ -787,18 +790,20 @@ pub(crate) fn get_min_max_stats(
+         )
+         .1
+@@ -1764,11 +1773,7 @@ impl EqVisitor for RewriteVisitor<'_> {
+             return Ok(ControlFlow::Break(None));
+         }
  
- /// Rebuild ClusterStatistics from column stats.
- pub(crate) fn cluster_stats_from_col_stats(
-+    func_ctx: &FunctionContext,
-     prepared_exprs: &[PreparedClusterKeyExpr],
-     col_stats: &StatisticsOfColumns,
-     row_count: u64,
-     cluster_key_id: u32,
-     level: i32,
- ) -> ClusterStatistics {
--    let (min, max) = get_min_max_stats(prepared_exprs, col_stats, row_count, None, None);
-+    let (min, max) = get_min_max_stats(func_ctx, prepared_exprs, col_stats, row_count, None, None);
-     ClusterStatistics::new(cluster_key_id, min, max, level)
- }
- 
- /// Reuse a valid persisted Hilbert MBR or rebuild diagnostics bounds from column stats.
- pub(crate) fn hilbert_bounds_for_diagnostics(
-+    func_ctx: &FunctionContext,
-     prepared_exprs: &[PreparedClusterKeyExpr],
-     col_stats: &StatisticsOfColumns,
-     row_count: u64,
-@@ -822,7 +827,7 @@ pub(crate) fn hilbert_bounds_for_diagnostics(
-         ];
+-        let Some(s) = cast_const(
+-            &FunctionContext::default(),
+-            src_type.to_owned(),
+-            constant.clone(),
+-        ) else {
++        let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
+             return Ok(ControlFlow::Break(None));
+         };
+         if s.is_null() {
+@@ -1790,7 +1795,9 @@ impl EqVisitor for RewriteVisitor<'_> {
      }
- 
--    let (min, max) = get_min_max_stats(prepared_exprs, col_stats, row_count, None, None);
-+    let (min, max) = get_min_max_stats(func_ctx, prepared_exprs, col_stats, row_count, None, None);
-     debug_assert_eq!(min.len(), HILBERT_CLUSTER_DIMENSIONS);
-     debug_assert_eq!(max.len(), HILBERT_CLUSTER_DIMENSIONS);
-     [
-@@ -1034,7 +1039,14 @@ mod tests {
-         let prepared_exprs = prepare_cluster_key_exprs(&exprs, &schema);
-         let col_stats = int32_col_stats(&[(0, 1, 3), (1, 2, 5)]);
- 
--        let (min, max) = get_min_max_stats(&prepared_exprs, &col_stats, 1, None, Some(0));
-+        let (min, max) = get_min_max_stats(
-+            &FunctionContext::default(),
-+            &prepared_exprs,
-+            &col_stats,
-+            1,
-+            None,
-+            Some(0),
-+        );
- 
-         assert_eq!(min, vec![int32_scalar(1), int32_scalar(2)]);
-         assert_eq!(max, vec![int32_scalar(3), int32_scalar(5)]);
-@@ -1047,7 +1059,14 @@ mod tests {
-         let prepared_exprs = prepare_cluster_key_exprs(&exprs, &schema);
-         let col_stats = int32_col_stats(&[(0, 10, 1)]);
- 
--        let (min, max) = get_min_max_stats(&prepared_exprs, &col_stats, 1, None, Some(0));
-+        let (min, max) = get_min_max_stats(
-+            &FunctionContext::default(),
-+            &prepared_exprs,
-+            &col_stats,
-+            1,
-+            None,
-+            Some(0),
-+        );
- 
-         assert_eq!(min, vec![int32_scalar(i32::MIN)]);
-         assert_eq!(max, vec![int32_scalar(i32::MAX)]);
-```
-
-**File**: `src/query/storages/fuse/src/table_functions/clustering_information.rs` (modified, +14/-1)
-```diff
-@@ -29,6 +29,7 @@ use databend_common_expression::Column;
- use databend_common_expression::ColumnBuilder;
- use databend_common_expression::DataBlock;
- use databend_common_expression::Expr;
-+use databend_common_expression::FunctionContext;
- use databend_common_expression::Scalar;
- use databend_common_expression::TableDataType;
- use databend_common_expression::TableField;
-@@ -350,6 +351,7 @@ impl ClusteringInformationImpl<'_> {
-             &key.stats_exprs,
-             self.table.schema().as_ref(),
-         ));
-+        let func_ctx = Arc::new(self.ctx.get_function_context()?);
-         let threads = self.ctx.get_settings().get_max_threads()?.max(1) as usize;
-         // One request-scoped runtime; no per-batch startup or batch-wide completion barrier.
-         let runtime = Runtime::with_worker_threads(threads, Some("clustering-metadata".into()))?;
-@@ -371,6 +373,7 @@ impl ClusteringInformationImpl<'_> {
-                 let schema = self.table.schema();
-                 let types = key_types.clone();
-                 let exprs = prepared_exprs.clone();
-+                let func_ctx = func_ctx.clone();
-                 tasks.pending.push(runtime.spawn(async move {
-                     let segment = SegmentsIO::read_compact_segment(
-                         operator,
-@@ -379,7 +382,14 @@ impl ClusteringInformationImpl<'_> {
-                         CachePolicy::DEFAULT,
-                     )
-                     .await?;
--                    collect_segment_endpoints(&segment, &types, &exprs, cluster_key_id, is_hilbert)
-+                    collect_segment_endpoints(
-+                        &func_ctx,
-+                        &segment,
-+                        &types,
-+                        &exprs,
-+                        cluster_key_id,
-+                        is_hilbert,
-+                    )
-                 }));
-             }
-             let Some(result) = tasks.pending.next().await else {
-@@ -555,6 +565,7 @@ impl Drop for MetadataTasks {
  }
  
- fn collect_segment_endpoints(
-+    func_ctx: &FunctionContext,
-     segment: &CompactSegmentInfo,
-     key_types: &[DataType],
-     prepared_exprs: &[PreparedClusterKeyExpr],
-@@ -595,6 +606,7 @@ fn collect_segment_endpoints(
-         for block in segment.blocks {
-             if let (true, Some(id)) = (is_hilbert, cluster_key_id) {
-                 let bounds = hilbert_bounds_for_diagnostics(
-+                    func_ctx,
-                     prepared_exprs,
-                     &block.col_stats,
-                     block.row_count,
-@@ -608,6 +620,7 @@ fn collect_segment_endpoints(
-                 builders[1].push(bounds[3].as_ref());
-             } else {
-                 let (min, max) = get_min_max_stats(
-+                    func_ctx,
-                     prepared_exprs,
-                     &block.col_stats,
-                     block.row_count,
-```
-
-**File**: `src/query/storages/fuse/src/table_functions/clustering_statistics.rs` (modified, +2/-0)
-```diff
-@@ -119,6 +119,7 @@ impl TableMetaFunc for ClusteringStatistics {
-         let segments_io = SegmentsIO::create(ctx.clone(), tbl.operator.clone(), tbl.schema());
-         let schema = tbl.schema();
-         let prepared_cluster_key_exprs = prepare_cluster_key_exprs(&stats_exprs, schema.as_ref());
-+        let func_ctx = ctx.get_function_context()?;
+-struct ShortListVisitor {
++struct ShortListVisitor<'a> {
++    /// See `RewriteVisitor::func_ctx`.
++    func_ctx: &'a FunctionContext,
+     bloom_fields: Vec<TableField>,
+     ngram_fields: Vec<TableField>,
+     bloom_founds: Vec<TableField>,
+@@ -1799,7 +1806,7 @@ struct ShortListVisitor {
+     ngram_scalars: Vec<(usize, Scalar)>,
+ }
  
-         let chunk_size = ctx.get_settings().get_max_threads()? as usize * 4;
-         let format_vec = |v: &[Scalar]| -> String {
-@@ -157,6 +158,7 @@ impl TableMetaFunc for ClusteringStatistics {
-                                 .is_some())
-                     });
-                     ranges.push(get_min_max_stats(
-+                        &func_ctx,
-                         &prepared_cluster_key_exprs,
-                         &block.col_stats,
-                         block.row_count,
+-impl ShortListVisitor {
++impl ShortListVisitor<'_> {
+     fn found_field<'a>(fields: &'a [TableField], name: &str) -> Option<(usize, &'a TableField)> {
+         fields
+             .iter()
+@@ -1808,7 +1815,7 @@ impl ShortListVisitor {
+     }
+ }
+ 
+-impl EqVisitor for ShortListVisitor {
++impl EqVisitor for ShortListVisitor<'_> {
+     fn enter_target(
+         &mut self,
+         _: Span,
+@@ -1863,11 +1870,7 @@ impl EqVisitor for ShortListVisitor {
+                 return Ok(ControlFlow::Break(None));
+             };
+ 
+-            let Some(s) = cast_const(
+-                &FunctionContext::default(),
+-                src_type.to_owned(),
+-                constant.clone(),
+-            ) else {
++            let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
+                 return Ok(ControlFlow::Break(None));
+             };
+ 
+@@ -1885,11 +1888,7 @@ impl EqVisitor for ShortListVisitor {
+                 return Ok(ControlFlow::Break(None));
+             }
+ 
+-            let Some(s) = cast_const(
+-                &FunctionContext::default(),
+-                src_type.to_owned(),
+-                constant.clone(),
+-            ) else {
++            let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
+                 return Ok(ControlFlow::Break(None));
+             };
+ 
+@@ -2188,8 +2187,13 @@ mod tests {
+                 arr_c(Int64Type::from_data(ids), i64_ty.clone()),
+                 col_ref.clone(),
+             );
+-            let found =
+-                BloomIndex::filter_index_field(&e, schema.fields().clone(), vec![]).unwrap();
++            let found = BloomIndex::filter_index_field(
++                &FunctionContext::default(),
++                &e,
++                schema.fields().clone(),
++                vec![],
++            )
++  
 ```
 
-**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0014_02_cluster_stats_session_timezone.test` (added, +46/-0)
+**File**: `src/query/storages/common/index/tests/it/bloom_pruner.rs` (modified, +27/-7)
 ```diff
-@@ -0,0 +1,46 @@
-+# Cluster stats that a block does not carry are rebuilt from its column stats. Writes
-+# evaluate the cluster keys in the session time zone, so the rebuild must too: east of
-+# UTC, `to_date(ts)` of a block written before CLUSTER BY used to get the previous day.
+@@ -343,7 +343,13 @@ fn test_bloom_filter_casts_string_literal_to_integer_column_type() {
+     let field = TableField::new("x", TableDataType::Number(NumberDataType::Int32));
+     let expr = eq_expr_with_string_constant(column_type.clone(), "20240604");
+ 
+-    let result = BloomIndex::filter_index_field(&expr, vec![field.clone()], vec![]).unwrap();
++    let result = BloomIndex::filter_index_field(
++        &FunctionContext::default(),
++        &expr,
++        vec![field.clone()],
++        vec![],
++    )
++    .unwrap();
+ 
+     assert_eq!(result.bloom_fields, vec![field]);
+     assert_eq!(result.bloom_scalars, vec![(
+@@ -378,7 +384,9 @@ fn test_bloom_filter_does_not_cast_number_literal_to_string_column_type() {
+     )
+     .unwrap();
+ 
+-    let result = BloomIndex::filter_index_field(&expr, vec![field], vec![]).unwrap();
++    let result =
++        BloomIndex::filter_index_field(&FunctionContext::default(), &expr, vec![field], vec![])
++            .unwrap();
+ 
+     assert!(result.bloom_fields.is_empty());
+     assert!(result.bloom_scalars.is_empty());
+@@ -390,7 +398,9 @@ fn test_bloom_filter_does_not_cast_string_literal_to_float_column_type() {
+     let field = TableField::new("x", TableDataType::Number(NumberDataType::Float64));
+     let expr = eq_expr_with_string_constant(column_type, "0");
+ 
+-    let result = BloomIndex::filter_index_field(&expr, vec![field], vec![]).unwrap();
++    let result =
++        BloomIndex::filter_index_field(&FunctionContext::default(), &expr, vec![field], vec![])
++            .unwrap();
+ 
+     assert!(result.bloom_fields.is_empty());
+     assert!(result.bloom_scalars.is_empty());
+@@ -406,9 +416,13 @@ fn test_bloom_filter_rewrites_string_literal_integer_comparison() {
+     let block = DataBlock::new_from_columns(vec![Int32Type::from_data(vec![1, 2])]);
+     let expr = eq_expr_with_string_constant(column_type, "20240604");
+ 
+-    let result =
+-        BloomIndex::filter_index_field(&expr, bloom_columns.values().cloned().collect(), vec![])
+-            .unwrap();
++    let result = BloomIndex::filter_index_field(
++        &FunctionContext::default(),
++        &expr,
++        bloom_columns.values().cloned().collect(),
++        vec![],
++    )
++    .unwrap();
+     let mut eq_scalar_map = HashMap::<Scalar, u64>::new();
+     for (_, scalar, ty) in result.bloom_scalars.into_iter() {
+         eq_scalar_map.entry(scalar).or_insert_with_key(|scalar| {
+@@ -977,7 +991,13 @@ fn eval_index_expr(
+         .iter()
+         .map(|arg| arg.field().clone())
+         .collect::<Vec<_>>();
+-    let result = BloomIndex::filter_index_field(&expr, bloom_fields, ngram_fields).unwrap();
++    let result = BloomIndex::filter_index_field(
++        &FunctionContext::default(),
++        &expr,
++        bloom_fields,
++        ngram_fields,
++    )
++    .unwrap();
+ 
+     let mut eq_scalar_map = HashMap::<Scalar, u64>::new();
+     for (_, scalar, ty) in result.bloom_scalars.into_iter() {
+```
+
+**File**: `src/query/storages/fuse/src/pruning/bloom_pruner.rs` (modified, +7/-3)
+```diff
+@@ -156,7 +156,7 @@ pub(crate) async fn should_prune_runtime_inlist_by_bloom_index(
+         .filter(|field| BloomIndex::supported_type(field.data_type()))
+         .cloned()
+         .collect::<Vec<_>>();
+-    let result = BloomIndex::filter_index_field(expr, bloom_fields, vec![])?;
++    let result = BloomIndex::filter_index_field(func_ctx, expr, bloom_fields, vec![])?;
+     if result.bloom_fields.is_empty() {
+         return Ok(false);
+     }
+@@ -273,8 +273,12 @@ impl BloomPrunerCreator {
+         let bloom_column_fields = bloom_columns_map.values().cloned().collect::<Vec<_>>();
+         let ngram_column_fields: Vec<TableField> =
+             ngram_args.iter().map(|arg| arg.field().clone()).collect();
+-        let mut result =
+-            BloomIndex::filter_index_field(expr, bloom_column_fields, ngram_column_fields)?;
++        let mut result = BloomIndex::filter_index_field(
++            &func_ctx,
++            expr,
++            bloom_column_fields,
++            ngram_column_fields,
++        )?;
+ 
+         if result.bloom_fields.is_empty() && result.ngram_fields.is_empty() {
+             return Ok(None);
+```
+
+**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0009_06_bloom_cast_session_timezone.test` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++# Bloom pruning of `date_col = <TIMESTAMP>` probes the filter with the constant cast
++# back to DATE. That cast must use the session time zone, like the filter does.
++# East of UTC, the probe used to look for the previous day and skip the block that
++# holds the matching date. Issue #21164.
 +
 +statement ok
-+DROP DATABASE IF EXISTS db_09_0014_02
++DROP DATABASE IF EXISTS db_09_0009_06
 +
 +statement ok
-+CREATE DATABASE db_09_0014_02
++CREATE DATABASE db_09_0009_06
 +
 +statement ok
-+USE db_09_0014_02
++USE db_09_0009_06
 +
 +statement ok
 +SET timezone = 'Asia/Shanghai'
 +
 +statement ok
-+CREATE TABLE t(ts TIMESTAMP)
++CREATE TABLE t(id INT, d DATE)
 +
-+# Written before CLUSTER BY: the block has no cluster stats, so they are rebuilt.
++# Block 1 holds 2024-01-10 but not 2024-01-09; block 2 holds 2024-01-09.
++# Both blocks overlap in range, so only bloom pruning can tell them apart.
 +statement ok
-+INSERT INTO t VALUES ('2024-01-10 03:00:00')
++INSERT INTO t SELECT number, add_days('2024-01-02'::DATE, (number * 2)::INT64) FROM numbers(30)
 +
 +statement ok
-+ALTER TABLE t CLUSTER BY (to_date(ts))
++INSERT INTO t SELECT number + 100, add_days('2023-12-01'::DATE, (number * 2 + 1)::INT64) FROM numbers(60)
 +
-+# Written after CLUSTER BY: the block carries the cluster stats of the write.
-+statement ok
-+INSERT INTO t VALUES ('2024-01-10 03:00:00')
-+
-+query TT
-+SELECT min, max FROM clustering_statistics('db_09_0014_02', 't')
++query IT
++SELECT id, d FROM t WHERE d = TIMESTAMP '2024-01-10 00:00:00'
 +----
-+['2024-01-10'] ['2024-01-10']
-+['2024-01-10'] ['2024-01-10']
++4 2024-01-10
 +
-+query T
-+SELECT DISTINCT to_date(ts) FROM t
++query IT
++SELECT id, d FROM t WHERE d = to_timestamp('2024-01-10 00:00:00')
 +----
-+2024-01-10
++4 2024-01-10
++
++query I
++SELECT count(*) FROM t WHERE d IN (TIMESTAMP '2024-01-02 00:00:00', TIMESTAMP '2024-01-10 00:00:00')
++----
++2
++
++query IT
++SELECT id, d FROM t WHERE d::TIMESTAMP = TIMESTAMP '2024-01-12 00:00:00'
++----
++5 2024-01-12
++
++# A timestamp that is not midnight matches no date.
++query I
++SELECT count(*) FROM t WHERE d = TIMESTAMP '2024-01-10 08:00:00'
++----
++0
++
++query I
++UPDATE t SET id = 50 WHERE d = TIMESTAMP '2024-01-12 00:00:00'
++----
++1
++
++query I
++DELETE FROM t WHERE d = TIMESTAMP '2024-01-10 00:00:00'
++----
++1
 +
 +statement ok
 +UNSET timezone
 +
++query IT
++SELECT id, d FROM t WHERE d IN ('2024-01-10', '2024-01-12') ORDER BY id
++----
++50 2024-01-12
++
 +statement ok
-+DROP DATABASE db_09_0014_02
++DROP DATABASE db_09_0009_06
+```
+
+---
+
+### Incident Patch 2: `19ddf87f` (2026-12-24)
+**Commit Message**: fix(query): validate UDF results and enforce Arrow conversion rules by type and source (#21559)
+
+* fix(query): check the shape of external UDF results
+
+A UDF server or script runtime returns a record batch that the caller adds
+to the input block as is, and later operators index it by the rows of that
+block without bounds checks. Check that a server result has one column of
+each declared return type and the number of rows it was called with, and
+that a script result has a result column for every input row.
+
+* fix(iceberg): declare the optional fields of inspect tables nullable
+
+iceberg_snapshot and iceberg_manifest convert the batches iceberg-rust
+scans into a schema written by hand, which declared fields not nullable
+that iceberg-rust declares optional: parent_id, operation, manifest_list
+and summary of a snapshot, and lower_bound and upper_bound of a partition
+summary. The first snapshot has no parent, and a partition of only NULLs
+has no bounds, so their NULLs were read as zeros and empty strings, and
+are now rejected by the conversion. Declare these fields nullable, as
+iceberg-rust does.
+
+* fix(storage): read legacy Parquet extension types only from their own entries
+
+Parquet fi
+
+**File**: `src/common/storage/src/parquet.rs` (modified, +118/-30)
+```diff
+@@ -43,39 +43,52 @@ pub async fn read_parquet_schema_async_rs(
+     infer_schema_with_extension(meta.file_metadata())
+ }
+ 
++/// The extension types that Parquet files unloaded by Databend from #12002 until #16386 name in
++/// their key-value metadata, under the name of each column of such a type. Those files have no
++/// `ARROW:schema` that carries the types. The names are those files' format, so they are kept
++/// here as written then rather than taken from the extension types Databend writes now.
++const LEGACY_EXTENSION_TYPES: [&str; 6] = [
++    "EmptyArray",
++    "EmptyMap",
++    "Variant",
++    "Bitmap",
++    "Geometry",
++    "Geography",
++];
++
++/// The Arrow schema of a Parquet file with the extension types of Databend: those its
++/// `ARROW:schema` carries, and for a column without one, a legacy key-value entry named after
++/// the column whose value is one of [`LEGACY_EXTENSION_TYPES`]. Other key-value entries are the
++/// metadata of other writers, whatever their keys.
+ pub fn infer_schema_with_extension(meta: &FileMetaData) -> Result<ArrowSchema> {
+-    let mut arrow_schema = parquet_to_arrow_schema(meta.schema_descr(), meta.key_value_metadata())?;
+-    // Convert data types to extension types using meta information.
+-    // Mainly used for types such as Variant and Bitmap,
+-    // as they have the same physical type as String.
+-    if let Some(metas) = meta.key_value_metadata() {
+-        let mut new_fields = Vec::with_capacity(arrow_schema.fields.len());
+-        for field in arrow_schema.fields.iter() {
+-            let mut new_field = field.clone();
+-            for meta in metas {
+-                match &meta.value {
+-                    Some(ty) if field.name() == &meta.key => {
+-                        let f = arrow_schema::Field::new(
+-                            field.name(),
+-                            field.data_type().clone(),
+-                            field.is_nullable(),
+-                        )
+-                        .with_metadata(HashMap::from([(
+-                            EXTENSION_KEY.to_string(),
+-                            ty.to_string(),
+-                        )]));
+-                        new_field = Arc::new(f);
+-                        break;
+-                    }
+-                    _ => {}
+-                }
+-            }
+-            new_fields.push(new_field);
++    let arrow_schema = parquet_to_arrow_schema(meta.schema_descr(), meta.key_value_metadata())?;
++    let mut legacy: HashMap<&str, &str> = HashMap::new();
++    for kv in meta.key_value_metadata().into_iter().flatten() {
++        if let Some(value) = kv.value.as_deref()
++            && LEGACY_EXTENSION_TYPES.contains(&value)
++        {
++            legacy.entry(kv.key.as_str()).or_insert(value);
+         }
+-        arrow_schema = ArrowSchema::new_with_metadata(new_fields, arrow_schema.metadata);
+     }
+-
+-    Ok(arrow_schema)
++    if legacy.is_empty() {
++        return Ok(arrow_schema);
++    }
++    let fields = arrow_schema
++        .fields
++        .iter()
++        .map(|field| match legacy.get(field.name().as_str()) {
++            Some(extension) if !field.metadata().contains_key(EXTENSION_KEY) => {
++                let mut metadata = field.metadata().clone();
++                metadata.insert(EXTENSION_KEY.to_string(), extension.to_string());
++                Arc::new(field.as_ref().clone().with_metadata(metadata))
++            }
++            _ => field.clone(),
++        })
++        .collect::<Vec<_>>();
++    Ok(ArrowSchema::new_with_metadata(
++        fields,
++        arrow_schema.metadata,
++    ))
+ }
+ 
+ /// Layout of Parquet file
+@@ -218,6 +231,7 @@ mod tests {
+ 
+     use crate::parquet::ParquetSchemaTreeNode;
+     use crate::parquet::build_parquet_schema_tree;
++    use crate::parquet::infer_schema_with_extension;
+ 
+     #[test]
+     fn test_build_parquet_schema_tree() {
+@@ -269,4 +283,78 @@ mod tests {
+         ]);
+         assert_eq!(tree, expected_tree);
+     }
++
++    fn file_metadata(
++        schema: &arrow_schema::Schema,
++        key_values: Vec<(&str, &str)>,
++    ) -> parquet::file::metadata::FileMetaData {
++        let schema_descr = ArrowSchemaConverter::new().convert(schema).unwrap();
++        let key_values = key_values
++            .into_iter()
++            .map(|(key, value)| {
++                parquet::file::metadata::KeyValue::new(key.to_string(), value.to_string())
++            })
++            .collect();
++        parquet::file::metadata::FileMetaData::new(
++            1,
++            0,
++            None,
++            Some(key_values),
++            std::sync::Arc::new(schema_descr),
++            None,
++        )
++    }
++
++    fn extension(schema: &arrow_schema::Schema, name: &str) -> Option<String> {
++        schema
++            .field_with_name(name)
++            .unwrap()
++            .metadata()
++            .get(databend_common_expression::converts::arrow::EXTENSION_KEY)
++            .cloned()
++    }
++
++    /// A legacy unloaded file names an extension type by a key-va
+```
+
+**File**: `src/query/expression/src/block.rs` (modified, +0/-38)
+```diff
+@@ -17,7 +17,6 @@ use std::collections::HashSet;
+ use std::fmt::Debug;
+ use std::ops::Range;
+ 
+-use arrow_array::ArrayRef;
+ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ use enum_as_inner::EnumAsInner;
+@@ -902,43 +901,6 @@ impl DataBlock {
+         self.meta
+     }
+ 
+-    // If default_vals[i].is_some(), then DataBlock.column[i] = num_rows * default_vals[i].
+-    // Else, DataBlock.column[i] = self.column.
+-    // For example, Schema.field is [a,b,c] and default_vals is [Some("a"), None, Some("c")],
+-    // then the return block column will be ["a"*num_rows, chunk.column[0], "c"*num_rows].
+-    pub fn create_with_opt_default_value(
+-        arrays: Vec<ArrayRef>,
+-        schema: &DataSchema,
+-        default_vals: &[Option<Scalar>],
+-        num_rows: usize,
+-    ) -> Result<DataBlock> {
+-        let mut chunk_idx: usize = 0;
+-        let schema_fields = schema.fields();
+-
+-        let mut entries = Vec::with_capacity(default_vals.len());
+-        for (i, default_val) in default_vals.iter().enumerate() {
+-            let field = &schema_fields[i];
+-            let data_type = field.data_type();
+-
+-            let entry = match default_val {
+-                Some(default_val) => BlockEntry::new_const_column(
+-                    data_type.clone(),
+-                    default_val.to_owned(),
+-                    num_rows,
+-                ),
+-                None => {
+-                    let value = Value::from_arrow_rs(arrays[chunk_idx].clone(), data_type)?;
+-                    chunk_idx += 1;
+-                    BlockEntry::new(value, || (data_type.clone(), num_rows))
+-                }
+-            };
+-
+-            entries.push(entry);
+-        }
+-
+-        Ok(DataBlock::new(entries, num_rows))
+-    }
+-
+     pub fn create_with_default_value(
+         schema: &DataSchema,
+         default_vals: &[Scalar],
+```
+
+**File**: `src/query/expression/src/converts/arrow/from.rs` (modified, +657/-365)
+```diff
+@@ -12,20 +12,27 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++//! Conversion of Arrow data into Databend types.
++//!
++//! The inverse of `to.rs`: the type of an Arrow field (`extension_type`, `arrow_type`), and
++//! the column of an Arrow array (`Conversion`).
++
+ use std::sync::Arc;
+ 
+ use arrow_array::Array;
+ use arrow_array::ArrayRef;
++use arrow_array::OffsetSizeTrait;
+ use arrow_array::RecordBatch;
++use arrow_buffer::BooleanBufferBuilder;
++use arrow_buffer::NullBuffer;
+ use arrow_schema::DataType as ArrowDataType;
+ use arrow_schema::Field;
+ use arrow_schema::Schema;
++use arrow_schema::TimeUnit;
+ use databend_common_column::binary::BinaryColumn;
+-use databend_common_column::binview::StringColumn;
+ use databend_common_column::bitmap::Bitmap;
+ use databend_common_column::buffer::Buffer;
+-use databend_common_column::types::months_days_micros;
+-use databend_common_column::types::timestamp_tz;
++use databend_common_column::types::NativeType;
+ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ 
+@@ -60,6 +67,7 @@ use crate::types::DecimalSize;
+ use crate::types::GeographyColumn;
+ use crate::types::NumberColumn;
+ use crate::types::NumberDataType;
++use crate::types::StringColumn;
+ use crate::types::VectorColumn;
+ use crate::types::VectorDataType;
+ use crate::types::opaque::OpaqueColumn;
+@@ -74,138 +82,9 @@ impl TryFrom<&Field> for DataField {
+ impl TryFrom<&Field> for TableField {
+     type Error = ErrorCode;
+     fn try_from(arrow_f: &Field) -> Result<TableField> {
+-        let mut data_type = match arrow_f
+-            .metadata()
+-            .get(EXTENSION_KEY)
+-            .map(|x| x.as_str())
+-            .unwrap_or("")
+-        {
+-            ARROW_EXT_TYPE_EMPTY_ARRAY => TableDataType::EmptyArray,
+-            ARROW_EXT_TYPE_EMPTY_MAP => TableDataType::EmptyMap,
+-            ARROW_EXT_TYPE_BITMAP => TableDataType::Bitmap,
+-            ARROW_EXT_TYPE_VARIANT => TableDataType::Variant,
+-            ARROW_EXT_TYPE_GEOMETRY => TableDataType::Geometry,
+-            ARROW_EXT_TYPE_GEOGRAPHY => TableDataType::Geography,
+-            ARROW_EXT_TYPE_INTERVAL => TableDataType::Interval,
+-            ARROW_EXT_TYPE_VECTOR => match arrow_f.data_type() {
+-                ArrowDataType::FixedSizeList(field, dimension) => {
+-                    let vector_ty = match field.data_type() {
+-                        ArrowDataType::Int8 => VectorDataType::Int8(*dimension as u64),
+-                        ArrowDataType::Float32 => VectorDataType::Float32(*dimension as u64),
+-                        _ => {
+-                            return Err(ErrorCode::Internal(format!(
+-                                "Unsupported FixedSizeList Arrow type: {:?}",
+-                                field.data_type()
+-                            )));
+-                        }
+-                    };
+-                    TableDataType::Vector(vector_ty)
+-                }
+-                arrow_type => {
+-                    return Err(ErrorCode::Internal(format!(
+-                        "Unsupported Arrow type: {:?}",
+-                        arrow_type
+-                    )));
+-                }
+-            },
+-            ARROW_EXT_TYPE_TIMESTAMP_TIMEZONE => TableDataType::TimestampTz,
+-            ARROW_EXT_TYPE_TIMESTAMP_NTZ => TableDataType::TimestampNtz,
+-            ARROW_EXT_TYPE_OPAQUE => {
+-                let ArrowDataType::FixedSizeList(_, size) = arrow_f.data_type() else {
+-                    unreachable!()
+-                };
+-                TableDataType::Opaque(*size as _)
+-            }
+-            _ => match arrow_f.data_type() {
+-                ArrowDataType::Null => TableDataType::Null,
+-                ArrowDataType::Boolean => TableDataType::Boolean,
+-                ArrowDataType::Int8 => TableDataType::Number(NumberDataType::Int8),
+-                ArrowDataType::Int16 => TableDataType::Number(NumberDataType::Int16),
+-                ArrowDataType::Int32 => TableDataType::Number(NumberDataType::Int32),
+-                ArrowDataType::Int64 => TableDataType::Number(NumberDataType::Int64),
+-                ArrowDataType::UInt8 => TableDataType::Number(NumberDataType::UInt8),
+-                ArrowDataType::UInt16 => TableDataType::Number(NumberDataType::UInt16),
+-                ArrowDataType::UInt32 => TableDataType::Number(NumberDataType::UInt32),
+-                ArrowDataType::UInt64 => TableDataType::Number(NumberDataType::UInt64),
+-                ArrowDataType::Float32 => TableDataType::Number(NumberDataType::Float32),
+-                ArrowDataType::Float64 => TableDataType::Number(NumberDataType::Float64),
+-
+-                ArrowDataType::FixedSizeBinary(_)
+-                | ArrowDataType::Binary
+-                | ArrowDataType::LargeBinary
+-                | ArrowDataType::BinaryView => TableDataType::Binary,
+-                ArrowDataType::Utf8 | ArrowDataType::LargeUtf8 | ArrowDataType::Utf8View => {
+-  
+```
+
+**File**: `src/query/expression/src/converts/arrow/mod.rs` (modified, +4/-0)
+```diff
+@@ -16,6 +16,10 @@ mod from;
+ mod to;
+ pub use self::to::table_schema_arrow_leaf_paths;
+ 
++/// Databend's Arrow field metadata key for the logical type, distinct from Arrow's
++/// `ARROW:extension:name`. Even on import, Databend treats this key as a type declaration:
++/// an unknown name or incompatible layout is an error. Only an absent key permits inference
++/// from the physical type alone, so an older reader cannot silently read a new type as binary.
+ pub const EXTENSION_KEY: &str = "Extension";
+ pub const ARROW_EXT_TYPE_EMPTY_ARRAY: &str = "EmptyArray";
+ pub const ARROW_EXT_TYPE_EMPTY_MAP: &str = "EmptyMap";
+```
+
+**File**: `src/query/expression/src/utils/udf_client.rs` (modified, +106/-41)
+```diff
+@@ -236,7 +236,7 @@ impl UDFFlightClient {
+                     "Decode UDF schema failed on UDF function {func_name}: {err}"
+                 ))
+             })
+-            .and_then(|schema| DataSchema::try_from(&schema))?;
++            .and_then(|schema| DataSchema::from_foreign_arrow(&schema))?;
+ 
+         let fields_num = schema.fields().len();
+         if fields_num == 0 {
+@@ -329,57 +329,32 @@ impl UDFFlightClient {
+         record_request_external_duration(func_name, request_duration);
+ 
+         let result_batch = result_batch?;
+-        let schema = DataSchema::try_from(&(*result_batch.schema()))?;
+-        let mut result_block =
+-            DataBlock::from_record_batch(&schema, &result_batch).map_err(|err| {
+-                ErrorCode::UDFDataError(format!(
+-                    "Cannot convert arrow record batch to data block: {err}"
+-                ))
+-            })?;
+-
++        let schema = DataSchema::from_foreign_arrow(&result_batch.schema())?;
+         let result_fields = schema.fields();
+-        if result_fields.is_empty() || result_block.is_empty() {
++        let result_rows = result_batch.num_rows();
++        if result_fields.is_empty() || result_rows == 0 {
+             return Err(ErrorCode::EmptyDataFromServer(
+                 "Get empty data from UDF Server",
+             ));
+         }
+-
+         if let Some(expected_rows) = num_rows {
+-            if result_block.num_rows() != expected_rows {
++            if result_rows != expected_rows {
+                 return Err(ErrorCode::UDFDataError(format!(
+-                    "UDF server should return {} rows, but it returned {} rows",
+-                    expected_rows,
+-                    result_block.num_rows()
++                    "UDF server should return {expected_rows} rows, but it returned {result_rows} rows"
+                 )));
+             }
+         }
+-        record_request_external_batch_rows(func_name, result_block.num_rows());
++        record_request_external_batch_rows(func_name, result_rows);
++        // Only a table function is called without knowing the number of rows.
++        check_result_types(return_type, num_rows.is_none(), result_fields)?;
+ 
+-        if return_type.remove_nullable().is_tuple() && result_fields.len() > 1 {
+-            if let DataType::Tuple(tys) = return_type.remove_nullable() {
+-                if tys
+-                    .iter()
+-                    .zip(result_fields.iter().map(|f| f.data_type()))
+-                    .any(|(ty_a, ty_b)| ty_a != ty_b)
+-                {
+-                    return Err(ErrorCode::UDFSchemaMismatch(format!(
+-                        "UDF server return incorrect type, expected: {}, but got: {}",
+-                        tys.iter().map(|ty| ty.to_string()).join(","),
+-                        result_fields
+-                            .iter()
+-                            .map(|f| f.data_type())
+-                            .map(|ty| ty.to_string())
+-                            .join(", ")
+-                    )));
+-                }
+-            }
+-        } else if result_fields[0].data_type() != return_type {
+-            return Err(ErrorCode::UDFSchemaMismatch(format!(
+-                "UDF server return incorrect type, expected: {}, but got: {}",
+-                return_type,
+-                result_fields[0].data_type()
+-            )));
+-        }
++        let mut result_block =
++            // A UDF server declares its own Arrow types: only their Databend types are checked.
++            DataBlock::from_foreign_record_batch(&schema, &result_batch).map_err(|err| {
++                ErrorCode::UDFDataError(format!(
++                    "Cannot convert arrow record batch to data block: {err}"
++                ))
++            })?;
+         for (entry, field) in result_block
+             .columns_mut()
+             .iter_mut()
+@@ -431,6 +406,37 @@ impl UDFFlightClient {
+     }
+ }
+ 
++/// Checks the columns returned by the UDF server against the declared return type.
++///
++/// A scalar function returns exactly one column of the return type, a table function
++/// returns one column for each field of its tuple return type. The callers use the
++/// returned columns as the declared types, so every column must match, not only the first.
++fn check_result_types(
++    return_type: &DataType,
++    is_table_function: bool,
++    result_fields: &[DataField],
++) -> Result<()> {
++    let expected_types = match return_type {
++        DataType::Tuple(tys) if is_table_function => tys.as_slice(),
++        _ => std::slice::from_ref(return_type),
++    };
++    if !expected_types
++        .iter()
++        .eq(result_fields.iter().map(|f| f.data_type()))
++    {
++        return Err(ErrorCode::UDFSchemaMismatch(format!(
++            "UDF server return incorrect type, expected: {}, but got: {}",
++            expected_types.iter().map(|ty| ty.to_string()).join(", "),
++            result_fields
++                .iter()
++                .map(|f| f.data_type())
++                .map(|ty| ty.
+```
+
+**File**: `src/query/expression/tests/it/arrow.rs` (modified, +96/-4)
+```diff
+@@ -51,8 +51,10 @@ fn test_from_arrow_rs() {
+ 
+     let array_dict = Arc::new(DictionaryArray::new(array_k, array_v)) as _;
+ 
++    // Strings of an import, plain and as a dictionary.
+     for arr in [array, array_dict] {
+-        let column = Column::from_arrow_rs(arr.clone(), &DataType::String.wrap_nullable()).unwrap();
++        let column =
++            Column::from_foreign_arrow(arr.clone(), &DataType::String.wrap_nullable()).unwrap();
+         let c = column.into_arrow_rs();
+         assert_eq!(c.len(), arr.len());
+     }
+@@ -107,12 +109,12 @@ fn test_from_arrow_rs_rejects_other_type() {
+         );
+     }
+ 
+-    // All NULL reads back as a constant NULL only for a nullable type.
++    // All NULL reads back as a constant NULL only for a nullable type; a type that is not
++    // nullable has no NULL.
+     let all_null = Arc::new(Int8Array::from(vec![None, None])) as ArrayRef;
+     assert!(Value::from_arrow_rs(all_null.clone(), &int64).is_err());
+     let int8_type = DataType::Number(NumberDataType::Int8);
+-    let value = Value::from_arrow_rs(all_null.clone(), &int8_type).unwrap();
+-    assert!(value.as_column().is_some());
++    assert!(Value::from_arrow_rs(all_null.clone(), &int8_type).is_err());
+     let value = Value::from_arrow_rs(all_null, &int8_type.wrap_nullable()).unwrap();
+     assert_eq!(value.as_scalar(), Some(&Scalar::Null));
+ 
+@@ -222,3 +224,93 @@ fn test_timestamp_ntz_arrow_field_keeps_type() -> Result<()> {
+     );
+     Ok(())
+ }
++
++#[test]
++fn test_foreign_arrow_cannot_name_opaque() {
++    use std::collections::HashMap;
++
++    use arrow_schema::DataType as ArrowDataType;
++    use arrow_schema::Field;
++    use arrow_schema::Schema;
++    use databend_common_exception::ErrorCode;
++    use databend_common_expression::TableDataType;
++    use databend_common_expression::TableField;
++    use databend_common_expression::TableSchema;
++    use databend_common_expression::converts::arrow::ARROW_EXT_TYPE_OPAQUE;
++    use databend_common_expression::converts::arrow::EXTENSION_KEY;
++
++    // The layout Databend writes for OPAQUE(2), which is internal to the engine.
++    let opaque = Field::new(
++        "o",
++        ArrowDataType::FixedSizeList(
++            Arc::new(Field::new_list_field(ArrowDataType::UInt64, false)),
++            2,
++        ),
++        false,
++    )
++    .with_metadata(HashMap::from([(
++        EXTENSION_KEY.to_string(),
++        ARROW_EXT_TYPE_OPAQUE.to_string(),
++    )]));
++    assert_eq!(
++        TableField::try_from(&opaque).unwrap().data_type,
++        TableDataType::Opaque(2)
++    );
++
++    let nested = [
++        opaque.clone(),
++        Field::new_list("l", opaque.clone(), false),
++        Field::new_struct(
++            "s",
++            vec![Field::new("i", ArrowDataType::Int32, false), opaque],
++            false,
++        ),
++    ];
++    for field in nested {
++        let err = TableField::from_foreign_arrow(&field).unwrap_err();
++        assert_eq!(err.code(), ErrorCode::BAD_DATA_VALUE_TYPE, "{err}");
++        let err = TableSchema::from_foreign_arrow(&Schema::new(vec![field])).unwrap_err();
++        assert_eq!(err.code(), ErrorCode::BAD_DATA_VALUE_TYPE, "{err}");
++    }
++
++    // Other types are inferred as before.
++    let int = Field::new("i", ArrowDataType::Int32, true);
++    assert_eq!(
++        TableField::from_foreign_arrow(&int).unwrap(),
++        TableField::try_from(&int).unwrap()
++    );
++}
++
++/// The HTTP handler writes VARIANT as JSON text in Arrow query results, which a saved result
++/// carries into a file; the error says so.
++#[test]
++fn test_variant_json_text_error_names_query_result() {
++    use std::collections::HashMap;
++
++    use arrow_schema::DataType as ArrowDataType;
++    use arrow_schema::Field;
++    use databend_common_exception::ErrorCode;
++    use databend_common_expression::TableField;
++    use databend_common_expression::converts::arrow::ARROW_EXT_TYPE_VARIANT;
++    use databend_common_expression::converts::arrow::EXTENSION_KEY;
++
++    let variant = |data_type| {
++        Field::new("v", data_type, true).with_metadata(HashMap::from([(
++            EXTENSION_KEY.to_string(),
++            ARROW_EXT_TYPE_VARIANT.to_string(),
++        )]))
++    };
++    for (data_type, query_result) in [
++        (ArrowDataType::LargeUtf8, true),
++        (ArrowDataType::Utf8, true),
++        (ArrowDataType::Int32, false),
++    ] {
++        let err = TableField::from_foreign_arrow(&variant(data_type.clone())).unwrap_err();
++        assert_eq!(err.code(), ErrorCode::BAD_DATA_VALUE_TYPE, "{err}");
++        assert_eq!(
++            err.message().contains("query result"),
++            query_result,
++            "{data_type}: {err}"
++        );
++    }
++}
+```
+
+**File**: `src/query/expression/tests/it/arrow_conversion.rs` (added, +631/-0)
+```diff
+@@ -0,0 +1,631 @@
++// Copyright 2021 Datafuse Labs
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! What `TableField::try_from` infers for each Arrow field, and the Arrow arrays that
++//! `Column::from_arrow_rs` and `Column::from_foreign_arrow` accept for each type, kept as a
++//! golden file.
++
++use std::collections::HashMap;
++use std::io::Write;
++use std::sync::Arc;
++
++use arrow_array::Array;
++use arrow_array::ArrayRef;
++use arrow_array::BinaryArray;
++use arrow_array::BinaryViewArray;
++use arrow_array::BooleanArray;
++use arrow_array::Date32Array;
++use arrow_array::Date64Array;
++use arrow_array::Decimal64Array;
++use arrow_array::Decimal128Array;
++use arrow_array::Decimal256Array;
++use arrow_array::DictionaryArray;
++use arrow_array::FixedSizeBinaryArray;
++use arrow_array::FixedSizeListArray;
++use arrow_array::Float32Array;
++use arrow_array::Float64Array;
++use arrow_array::Int8Array;
++use arrow_array::Int32Array;
++use arrow_array::Int64Array;
++use arrow_array::LargeBinaryArray;
++use arrow_array::LargeListArray;
++use arrow_array::LargeStringArray;
++use arrow_array::ListArray;
++use arrow_array::MapArray;
++use arrow_array::NullArray;
++use arrow_array::StringArray;
++use arrow_array::StringViewArray;
++use arrow_array::StructArray;
++use arrow_array::TimestampMicrosecondArray;
++use arrow_array::TimestampNanosecondArray;
++use arrow_array::TimestampSecondArray;
++use arrow_array::UInt64Array;
++use arrow_array::types::Float32Type;
++use arrow_array::types::Int32Type;
++use arrow_array::types::Int64Type;
++use arrow_buffer::NullBuffer;
++use arrow_buffer::OffsetBuffer;
++use arrow_buffer::i256;
++use arrow_schema::DataType as ArrowDataType;
++use arrow_schema::Field;
++use arrow_schema::Fields;
++use arrow_schema::TimeUnit;
++use databend_common_expression::Column;
++use databend_common_expression::TableField;
++use databend_common_expression::converts::arrow::EXTENSION_KEY;
++use databend_common_expression::types::DataType;
++use databend_common_expression::types::DecimalSize;
++use databend_common_expression::types::NumberDataType;
++use databend_common_expression::types::VectorDataType;
++use goldenfile::Mint;
++
++/// The inputs of the conversions, each with the producers that write it, which make it a case
++/// a conversion must keep accepting. An input no producer writes shows what is rejected.
++fn sources() -> Vec<(&'static str, ArrayRef)> {
++    let item = |ty| Arc::new(Field::new_list_field(ty, true));
++    let struct_fields = Fields::from(vec![
++        Field::new("a", ArrowDataType::Int8, true),
++        Field::new("b", ArrowDataType::Utf8, true),
++    ]);
++    let entries = StructArray::new(
++        Fields::from(vec![
++            Field::new("key", ArrowDataType::Utf8, false),
++            Field::new("value", ArrowDataType::Int32, true),
++        ]),
++        vec![
++            Arc::new(StringArray::from(vec!["k1", "k2", "k3"])),
++            Arc::new(Int32Array::from(vec![1, 2, 3])),
++        ],
++        None,
++    );
++    let map_field = Arc::new(Field::new("entries", entries.data_type().clone(), false));
++    vec![
++        // Numbers and booleans have one layout, written by every producer.
++        ("int8", Arc::new(Int8Array::from(vec![1, 2, -3]))),
++        ("int32", Arc::new(Int32Array::from(vec![1, 2, 3]))),
++        ("int64", Arc::new(Int64Array::from(vec![1, 2, i64::MAX]))),
++        ("uint64", Arc::new(UInt64Array::from(vec![1, 2, u64::MAX]))),
++        (
++            "float32",
++            Arc::new(Float32Array::from(vec![1.5, -2.0, 3.25])),
++        ),
++        (
++            "float64",
++            Arc::new(Float64Array::from(vec![1.5, 0.0, 1e300])),
++        ),
++        (
++            "boolean",
++            Arc::new(BooleanArray::from(vec![true, false, false])),
++        ),
++        // Fuse reading dictionary pages (`dictionary_values_as_utf8`), the error column of
++        // Python script UDFs (arrow-udf-runtime), databend-udf before d016db3 (2024-01), and
++        // Parquet strings read without `ARROW:schema`.
++        (
++            "utf8",
++            Arc::new(StringArray::from(vec!["1", "", "2020-01-02"])),
++        ),
++        // Databend before #16610 (2024-11), databend-udf since d016db3, and pyarrow
++        // `large_string`.
++        (
++            "large_utf8",
++            Arc::new(LargeStringArray::from(vec!["x", "{\"a\":1}", "3"])),
++        ),
++        // Databend since #16610.
++        (
++            "utf8_view",
++            Arc::new(StringViewArray::from(vec!["a", "bb",
+```
+
+**File**: `src/query/expression/tests/it/main.rs` (modified, +1/-0)
+```diff
+@@ -26,6 +26,7 @@ extern crate core;
+ mod aggregate;
+ mod aggregate_group_keys;
+ mod arrow;
++mod arrow_conversion;
+ mod block;
+ mod block_thresholds;
+ mod block_vec;
+```
+
+---
+
+### Incident Patch 3: `90fccff9` (2026-12-24)
+**Commit Message**: fix(query): read script names in subqueries as variables when SQL names nothing (#21569)
+
+* fix(query): read script names in subqueries as variables when SQL names nothing
+
+#21219 rejected every bare variable name and `r.col` in nested SQL of a
+script expression. The planner now reads such a name as the script value
+where SQL resolves nothing by it, and keeps the error where it also names
+a column, alias, outer column or lambda parameter. Views, stream queries
+and virtual computed columns never see script names.
+
+* test(query): cover stream and star expansion script name scoping
+
+Add EE logic tests showing that the generated change query of a stream
+and the virtual computed columns that `*` expands to never see script
+names. Pass the clause scope of a script name to its resolution, which
+drops an unreachable branch.
+
+* fix(query): read only written column references as script names
+
+The binder builds unqualified column references of its own, such as the
+source columns of an UNPIVOT and the arguments of a row access policy.
+They name columns, never script values, but matched a script name of the
+same name and failed as ambiguous. Such references have no span, unlike
+those the parser
+
+**File**: `src/query/ast/src/ast/common.rs` (modified, +6/-0)
+```diff
+@@ -42,6 +42,8 @@ pub enum IdentifierType {
+     None,
+     Hole,
+     Variable,
++    /// A column reference that a script marks as a script variable reference.
++    ScriptVarRef,
+ }
+ 
+ impl Identifier {
+@@ -57,6 +59,10 @@ impl Identifier {
+         self.ident_type == IdentifierType::Variable
+     }
+ 
++    pub fn is_script_var_ref(&self) -> bool {
++        self.ident_type == IdentifierType::ScriptVarRef
++    }
++
+     /// The identifier that `IDENTIFIER(..)` stands for once its variable holds `name`,
+     /// shared by scripts and the planner. The value is one unquoted name, so it is
+     /// quoted unless it is lexed as one identifier token: otherwise `Display` would
+```
+
+**File**: `src/query/script/src/compiler.rs` (modified, +70/-36)
+```diff
+@@ -39,7 +39,6 @@ use databend_common_ast::ast::SetExpr;
+ use databend_common_ast::ast::Statement;
+ use databend_common_ast::ast::TableReference;
+ use databend_common_ast::ast::UnaryOperator;
+-use databend_common_ast::span::merge_span;
+ use databend_common_ast::visit::VisitControl;
+ use databend_common_ast::visit::VisitorMut;
+ use databend_common_ast::visit::WalkMut;
+@@ -51,6 +50,8 @@ use crate::ir::IterRef;
+ use crate::ir::LabelRef;
+ use crate::ir::Ref;
+ use crate::ir::ScriptIR;
++use crate::ir::ScriptVarRef;
++use crate::ir::ScriptVarSource;
+ use crate::ir::SetRef;
+ use crate::ir::StatementTemplate;
+ use crate::ir::VarRef;
+@@ -379,7 +380,7 @@ impl Compiler {
+     fn compile_expr(&mut self, expr: &Expr, to_var: VarRef) -> Result<Vec<ScriptIR>> {
+         let mut output = vec![];
+ 
+-        let (mut lines, expr) = self.quote_expr(expr)?;
++        let (mut lines, expr, names) = self.quote_expr(expr)?;
+         output.append(&mut lines);
+ 
+         // QUERY 'SELECT <expr>', expr_result
+@@ -407,7 +408,8 @@ impl Compiler {
+             offset: None,
+             ignore_result: false,
+         }));
+-        let stmt = StatementTemplate::new(expr.whole_span(), select_stmt);
++        let stmt =
++            StatementTemplate::new(expr.whole_span(), select_stmt).with_script_var_refs(names);
+         let set_ref = SetRef::new_internal(expr.span(), "expr_result", &mut self.ref_allocator);
+         output.push(ScriptIR::Query {
+             stmt,
+@@ -452,10 +454,18 @@ impl Compiler {
+         };
+ 
+         // QUERY 'SELECT * FROM generate_series(<start>, <end>, <step>)', for_index_set
+-        let (mut lines, lower_bound) = self.quote_expr(lower_bound)?;
++        let (mut lines, lower_bound, mut names) = self.quote_expr(lower_bound)?;
+         output.append(&mut lines);
+-        let (mut lines, upper_bound) = self.quote_expr(upper_bound)?;
++        let (mut lines, upper_bound, upper_names) = self.quote_expr(upper_bound)?;
+         output.append(&mut lines);
++        for name in upper_names {
++            if !names
++                .iter()
++                .any(|n| n.table == name.table && n.column == name.column)
++            {
++                names.push(name);
++            }
++        }
+         let (start, end, step) = if is_reverse {
+             (upper_bound, lower_bound, -1)
+         } else {
+@@ -500,7 +510,7 @@ impl Compiler {
+             offset: None,
+             ignore_result: false,
+         }));
+-        let stmt = StatementTemplate::new(variable.span, select_stmt);
++        let stmt = StatementTemplate::new(variable.span, select_stmt).with_script_var_refs(names);
+         let to_set = SetRef::new_internal(variable.span, "for_index_set", &mut self.ref_allocator);
+         output.push(ScriptIR::Query {
+             stmt,
+@@ -860,44 +870,43 @@ impl Compiler {
+         Ok(())
+     }
+ 
+-    /// Reject names in nested SQL that older versions resolved to script
+-    /// variables, so they cannot silently change meaning now that nested SQL
+-    /// follows SQL name resolution.
+-    fn check_nested_sql_column_ref(&self, expr: &Expr) -> Result<()> {
++    /// A bare variable name or `r.col` of a row variable. `IDENTIFIER(:v)` is none.
++    fn script_var_ref(&self, expr: &Expr) -> Option<ScriptVarRef> {
+         let Expr::ColumnRef {
+-            span,
+             column:
+                 ColumnRef {
+                     database: None,
+                     table,
+                     column: ColumnID::Name(column),
+                 },
++            ..
+         } = expr
+         else {
+-            return Ok(());
++            return None;
+         };
+-
+-        match table {
+-            None if matches!(self.lookup_ref(column), Ok(RefItem::Var(_))) => {
+-                let name = self.normalize_ident(column);
+-                Err(ErrorCode::ScriptSemanticError(format!(
+-                    "`{name}` is ambiguous in a subquery: use `:{name}` for the \
+-                     script variable, or qualify the column with its table name"
+-                ))
+-                .set_span(*span))
+-            }
+-            Some(iter) if matches!(self.lookup_ref(iter), Ok(RefItem::Iter(_))) => {
+-                let span = merge_span(*span, column.span);
+-                let iter = self.normalize_ident(iter);
+-                let column = self.normalize_ident(column);
+-                Err(ErrorCode::ScriptSemanticError(format!(
+-                    "`{iter}.{column}` is ambiguous in a subquery: assign `{iter}.{column}` \
+-                     to a variable and use it as `:var`, or use a table alias other than `{iter}`"
+-                ))
+-                .set_span(span))
+-            }
+-            _ => Ok(()),
++        let plain = |ident: &Identifier| ident.ident_type == IdentifierType::None;
++        if !plain(column) || table.as_ref().is_some_and(|table| !plain(table)) {
++            return None;
+         }
++
++        let value = match table {
++            None => match self.lookup_ref(column) {
++                Ok(RefItem::
+```
+
+**File**: `src/query/script/src/executor.rs` (modified, +43/-7)
+```diff
+@@ -16,13 +16,16 @@ use std::collections::HashMap;
+ 
+ use databend_common_ast::Span;
+ use databend_common_ast::ast::Expr;
++use databend_common_ast::ast::Statement;
+ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ 
+ use crate::ir::ColumnAccess;
+ use crate::ir::IterRef;
+ use crate::ir::LabelRef;
+ use crate::ir::ScriptIR;
++use crate::ir::ScriptVarRef;
++use crate::ir::ScriptVarSource;
+ use crate::ir::SetRef;
+ use crate::ir::VarRef;
+ 
+@@ -31,7 +34,7 @@ pub trait Client {
+     type Set: Clone;
+ 
+     #[allow(async_fn_in_trait)]
+-    async fn query(&self, query: &str) -> Result<Self::Set>;
++    async fn query(&self, stmt: &Statement, names: Vec<ScriptVarValue>) -> Result<Self::Set>;
+     fn var_to_ast(&self, scalar: &Self::Var) -> Result<Expr>;
+     fn read_from_set(&self, block: &Self::Set, row: usize, col: &ColumnAccess)
+     -> Result<Self::Var>;
+@@ -48,6 +51,13 @@ pub enum ReturnValue<C: Client> {
+     Set(C::Set),
+ }
+ 
++#[derive(Debug, Clone)]
++pub struct ScriptVarValue {
++    pub table: Option<String>,
++    pub column: String,
++    pub value: Expr,
++}
++
+ #[derive(Debug)]
+ struct Cursor {
+     set: SetRef,
+@@ -120,14 +130,13 @@ impl<C: Client> Executor<C> {
+             .clone();
+         match &line {
+             ScriptIR::Query { stmt, to_set } => {
+-                let sql = stmt
+-                    .subst(self.client.unquoted_ident_case_sensitive()?, |var| {
+-                        self.client.var_to_ast(self.get_var(&var)?)
+-                    })?
+-                    .to_string();
++                let query = stmt.subst(self.client.unquoted_ident_case_sensitive()?, |var| {
++                    self.client.var_to_ast(self.get_var(&var)?)
++                })?;
++                let names = self.script_var_values(&stmt.script_var_refs)?;
+                 let block = self
+                     .client
+-                    .query(&sql)
++                    .query(&query, names)
+                     .await
+                     .map_err(|err| err.set_span(stmt.span))?;
+                 self.sets.insert(to_set.clone(), block);
+@@ -202,6 +211,33 @@ impl<C: Client> Executor<C> {
+         Ok(())
+     }
+ 
++    /// A row variable column missing from the current row has no value; SQL resolves it.
++    fn script_var_values(&self, names: &[ScriptVarRef]) -> Result<Vec<ScriptVarValue>> {
++        let mut values = Vec::with_capacity(names.len());
++        for name in names {
++            let value = match &name.value {
++                ScriptVarSource::Var(var) => self.client.var_to_ast(self.get_var(var)?)?,
++                ScriptVarSource::Column { iter, column } => {
++                    let cursor = self.get_iter(iter)?;
++                    if cursor.row >= cursor.len {
++                        continue;
++                    }
++                    let block = self.get_set(&cursor.set)?;
++                    let Ok(scalar) = self.client.read_from_set(block, cursor.row, column) else {
++                        continue;
++                    };
++                    self.client.var_to_ast(&scalar)?
++                }
++            };
++            values.push(ScriptVarValue {
++                table: name.table.clone(),
++                column: name.column.clone(),
++                value,
++            });
++        }
++        Ok(values)
++    }
++
+     fn get_var(&self, var: &VarRef) -> Result<&C::Var> {
+         self.vars
+             .get(var)
+```
+
+**File**: `src/query/script/src/ir.rs` (modified, +52/-2)
+```diff
+@@ -157,19 +157,69 @@ impl Display for ColumnAccess {
+ 
+ impl Display for StatementTemplate {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+-        write!(f, "{}", self.stmt)
++        write!(f, "{}", self.stmt)?;
++        if !self.script_var_refs.is_empty() {
++            write!(f, " NAMES [")?;
++            for (i, name) in self.script_var_refs.iter().enumerate() {
++                if i > 0 {
++                    write!(f, ", ")?;
++                }
++                write!(f, "{name}")?;
++            }
++            write!(f, "]")?;
++        }
++        Ok(())
+     }
+ }
+ 
+ #[derive(Debug, Clone)]
+ pub struct StatementTemplate {
+     pub span: Span,
+     pub stmt: Statement,
++    pub script_var_refs: Vec<ScriptVarRef>,
++}
++
++/// A bare name `x` or `r.col` in nested SQL. The planner reads it as the script
++/// variable if SQL resolves nothing by it, and as ambiguous if SQL resolves it too.
++#[derive(Debug, Clone)]
++pub struct ScriptVarRef {
++    /// The row variable of `r.col`, or `None` for a bare name.
++    pub table: Option<String>,
++    pub column: String,
++    pub value: ScriptVarSource,
++}
++
++#[derive(Debug, Clone)]
++pub enum ScriptVarSource {
++    Var(VarRef),
++    Column { iter: IterRef, column: ColumnAccess },
++}
++
++impl Display for ScriptVarRef {
++    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
++        if let Some(table) = &self.table {
++            write!(f, "{table}.")?;
++        }
++        write!(f, "{} = ", self.column)?;
++        match &self.value {
++            ScriptVarSource::Var(var) => write!(f, "{var}"),
++            ScriptVarSource::Column { iter, column } => write!(f, "{iter}.{column}"),
++        }
++    }
+ }
+ 
+ impl StatementTemplate {
+     pub fn new(span: Span, stmt: Statement) -> Self {
+-        StatementTemplate { span, stmt }
++        StatementTemplate {
++            span,
++            stmt,
++            script_var_refs: vec![],
++        }
++    }
++
++    pub fn with_script_var_refs(mut self, names: Vec<ScriptVarRef>) -> Self {
++        self.script_var_refs = names;
++        self
+     }
+ 
+     /// The statement with the values of its variables in place. `unquoted_ident_case_sensitive`
+```
+
+**File**: `src/query/script/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -22,3 +22,4 @@ mod executor;
+ pub use executor::Client;
+ pub use executor::Executor;
+ pub use executor::ReturnValue;
++pub use executor::ScriptVarValue;
+```
+
+**File**: `src/query/script/tests/it/main.rs` (modified, +80/-43)
+```diff
+@@ -25,6 +25,7 @@ use std::sync::Mutex;
+ use databend_common_ast::Range;
+ use databend_common_ast::ast::Expr;
+ use databend_common_ast::ast::Literal;
++use databend_common_ast::ast::Statement;
+ use databend_common_ast::parser::Dialect;
+ use databend_common_ast::parser::ParseMode;
+ use databend_common_ast::parser::run_parser;
+@@ -34,6 +35,7 @@ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ use databend_common_script::Client;
+ use databend_common_script::Executor;
++use databend_common_script::ScriptVarValue;
+ use databend_common_script::compile;
+ use databend_common_script::ir::ColumnAccess;
+ use goldenfile::Mint;
+@@ -386,6 +388,45 @@ fn test_script() {
+             RETURN y;
+         "#,
+     );
++    // Bare names in nested SQL reach the planner as script variable references.
++    run_script(
++        file,
++        r#"
++            LET id := 1;
++            LET y := (SELECT number FROM numbers(3) WHERE number = id);
++            RETURN y;
++        "#,
++    );
++    run_script(
++        file,
++        r#"
++            LET x RESULTSET := SELECT * FROM numbers(3);
++            FOR r IN x DO
++                LET y := (SELECT number FROM numbers(3) AS t WHERE t.number = r.number + 1);
++                RETURN y;
++            END FOR;
++        "#,
++    );
++    // A row variable whose row has no such column leaves the name to SQL.
++    run_script(
++        file,
++        r#"
++            LET x RESULTSET := SELECT * FROM numbers(3);
++            FOR r IN x DO
++                LET y := (SELECT t.number FROM numbers(3) AS t WHERE t.number = r.missing);
++                RETURN y;
++            END FOR;
++        "#,
++    );
++    // LIMIT and OFFSET read no column: a bare name there is the variable.
++    run_script(
++        file,
++        r#"
++            LET n := 2;
++            LET y := (SELECT count(*) FROM (SELECT number FROM numbers(3) LIMIT n OFFSET n));
++            RETURN y;
++        "#,
++    );
+     run_script(
+         file,
+         r#"
+@@ -461,40 +502,6 @@ fn test_script_error() {
+             LET x := (SELECT :missing);
+         "#,
+     );
+-    // Nested SQL names that older versions resolved to script variables must
+-    // not silently resolve to columns.
+-    run_script(
+-        file,
+-        r#"
+-            LET id := 1;
+-            LET y := (SELECT number FROM numbers(3) WHERE number = id);
+-        "#,
+-    );
+-    run_script(
+-        file,
+-        r#"
+-            LET number := 1;
+-            LET y := (SELECT t.number FROM numbers(3) AS t WHERE t.number = number);
+-        "#,
+-    );
+-    run_script(
+-        file,
+-        r#"
+-            LET x RESULTSET := SELECT * FROM numbers(3);
+-            FOR r IN x DO
+-                LET y := (SELECT r.number FROM numbers(3) AS r WHERE r.number = 1);
+-            END FOR;
+-        "#,
+-    );
+-    run_script(
+-        file,
+-        r#"
+-            LET x RESULTSET := SELECT * FROM numbers(3);
+-            FOR r IN x DO
+-                LET y := (SELECT number FROM numbers(3) AS t WHERE t.number = r.number);
+-            END FOR;
+-        "#,
+-    );
+     run_script(
+         file,
+         r#"
+@@ -613,6 +620,22 @@ fn mock_client() -> MockClient {
+             "SELECT (SELECT t.number FROM numbers(3) AS t WHERE t.number = 1)",
+             MockSet::unnamed(vec![vec![Literal::UInt64(1)]]),
+         )
++        .response_when(
++            "SELECT (SELECT number FROM numbers(3) WHERE number = id) NAMES [id = 1]",
++            MockSet::unnamed(vec![vec![Literal::UInt64(1)]]),
++        )
++        .response_when(
++            "SELECT (SELECT number FROM numbers(3) AS t WHERE t.number = r.number + 1) NAMES [r.number = 0]",
++            MockSet::unnamed(vec![vec![Literal::UInt64(1)]]),
++        )
++        .response_when(
++            "SELECT (SELECT t.number FROM numbers(3) AS t WHERE t.number = r.missing)",
++            MockSet::unnamed(vec![vec![Literal::UInt64(1)]]),
++        )
++        .response_when(
++            "SELECT (SELECT COUNT(*) FROM (SELECT number FROM numbers(3) LIMIT n OFFSET n)) NAMES [n = 2]",
++            MockSet::unnamed(vec![vec![Literal::UInt64(1)]]),
++        )
+         .response_when(
+             "SELECT EXISTS (SELECT * FROM numbers(1) AS t WHERE t.number = 0)",
+             MockSet::unnamed(vec![vec![Literal::Boolean(true)]]),
+@@ -793,20 +816,30 @@ impl Client for MockClient {
+         Ok(false)
+     }
+ 
+-    async fn query(&self, query: &str) -> Result<Self::Set> {
+-        if let Some(block) = self.responses.get(query) {
+-            self.query_log
+-                .lock()
+-                .unwrap()
+-                .push((query.to_string(), block.clone()));
++    async fn query(&self, query: &Statement, names: Vec<ScriptVarValue>) -> Result<Self::Set> {
++        let logged = if names.is_empty() {
++            query.to_string()
++        } else {
++            let names = names
++                .iter()
++                .map(|name| match &name.table {
++                    Some(table) => format!("{t
+```
+
+**File**: `src/query/script/tests/it/testdata/script-error.txt` (modified, +0/-54)
+```diff
+@@ -102,60 +102,6 @@ error:
+   |                  ^^^^^^^^ `missing` is not defined
+ 
+ 
+----------- Input ----------
+-LET id := 1;
+-LET y := (SELECT number FROM numbers(3) WHERE number = id);
+----------- Output ----------
+-error: 
+-  --> SQL:2:56
+-  |
+-1 | LET id := 1;
+-2 | LET y := (SELECT number FROM numbers(3) WHERE number = id);
+-  |                                                        ^^ `id` is ambiguous in a subquery: use `:id` for the script variable, or qualify the column with its table name
+-
+-
+----------- Input ----------
+-LET number := 1;
+-LET y := (SELECT t.number FROM numbers(3) AS t WHERE t.number = number);
+----------- Output ----------
+-error: 
+-  --> SQL:2:65
+-  |
+-1 | LET number := 1;
+-2 | LET y := (SELECT t.number FROM numbers(3) AS t WHERE t.number = number);
+-  |                                                                 ^^^^^^ `number` is ambiguous in a subquery: use `:number` for the script variable, or qualify the column with its table name
+-
+-
+----------- Input ----------
+-LET x RESULTSET := SELECT * FROM numbers(3);
+-FOR r IN x DO
+-    LET y := (SELECT r.number FROM numbers(3) AS r WHERE r.number = 1);
+-END FOR;
+----------- Output ----------
+-error: 
+-  --> SQL:3:22
+-  |
+-1 | LET x RESULTSET := SELECT * FROM numbers(3);
+-2 | FOR r IN x DO
+-3 |     LET y := (SELECT r.number FROM numbers(3) AS r WHERE r.number = 1);
+-  |                      ^^^^^^^^ `r.number` is ambiguous in a subquery: assign `r.number` to a variable and use it as `:var`, or use a table alias other than `r`
+-
+-
+----------- Input ----------
+-LET x RESULTSET := SELECT * FROM numbers(3);
+-FOR r IN x DO
+-    LET y := (SELECT number FROM numbers(3) AS t WHERE t.number = r.number);
+-END FOR;
+----------- Output ----------
+-error: 
+-  --> SQL:3:67
+-  |
+-1 | LET x RESULTSET := SELECT * FROM numbers(3);
+-2 | FOR r IN x DO
+-3 |     LET y := (SELECT number FROM numbers(3) AS t WHERE t.number = r.number);
+-  |                                                                   ^^^^^^^^ `r.number` is ambiguous in a subquery: assign `r.number` to a variable and use it as `:var`, or use a table alias other than `r`
+-
+-
+ ---------- Input ----------
+ LET x := 1;
+ FOR r IN x DO
+```
+
+**File**: `src/query/script/tests/it/testdata/script.txt` (modified, +116/-0)
+```diff
+@@ -1039,6 +1039,122 @@ BLOCK: ($0): (1)
+ Some(Var(UInt64(1)))
+ 
+ 
++---------- Input ----------
++LET id := 1;
++LET y := (SELECT number FROM numbers(3) WHERE number = id);
++RETURN y;
++---------- IR -------------
++QUERY SELECT 1, __expr_result1(1)
++ITER __expr_result1(1), __expr_result_iter2(2)
++READ __expr_result_iter2(2), $0, id(0)
++QUERY SELECT (SELECT number FROM numbers(3) WHERE number = id) NAMES [id = id(0)], __expr_result4(4)
++ITER __expr_result4(4), __expr_result_iter5(5)
++READ __expr_result_iter5(5), $0, y(3)
++QUERY SELECT :3, __expr_result7(7)
++ITER __expr_result7(7), __expr_result_iter8(8)
++READ __expr_result_iter8(8), $0, __return_val6(6)
++RETURN __return_val6(6)
++---------- QUERY ---------
++QUERY: SELECT 1
++BLOCK: ($0): (1)
++QUERY: SELECT (SELECT number FROM numbers(3) WHERE number = id) NAMES [id = 1]
++BLOCK: ($0): (1)
++QUERY: SELECT 1
++BLOCK: ($0): (1)
++---------- Output ---------
++Some(Var(UInt64(1)))
++
++
++---------- Input ----------
++LET x RESULTSET := SELECT * FROM numbers(3);
++FOR r IN x DO
++    LET y := (SELECT number FROM numbers(3) AS t WHERE t.number = r.number + 1);
++    RETURN y;
++END FOR;
++---------- IR -------------
++QUERY SELECT * FROM numbers(3), x(0)
++ITER x(0), r(3)
++__LOOP1(1):
++JUMP_IF_ENDED r(3), __LOOP_END2(2)
++QUERY SELECT (SELECT number FROM numbers(3) AS t WHERE t.number = r.number + 1) NAMES [r.number = r(3)."number"], __expr_result5(5)
++ITER __expr_result5(5), __expr_result_iter6(6)
++READ __expr_result_iter6(6), $0, y(4)
++QUERY SELECT :4, __expr_result8(8)
++ITER __expr_result8(8), __expr_result_iter9(9)
++READ __expr_result_iter9(9), $0, __return_val7(7)
++RETURN __return_val7(7)
++NEXT r(3)
++GOTO __LOOP1(1)
++__LOOP_END2(2):
++---------- QUERY ---------
++QUERY: SELECT * FROM numbers(3)
++BLOCK: (number): (0), (1), (2)
++QUERY: SELECT (SELECT number FROM numbers(3) AS t WHERE t.number = r.number + 1) NAMES [r.number = 0]
++BLOCK: ($0): (1)
++QUERY: SELECT 1
++BLOCK: ($0): (1)
++---------- Output ---------
++Some(Var(UInt64(1)))
++
++
++---------- Input ----------
++LET x RESULTSET := SELECT * FROM numbers(3);
++FOR r IN x DO
++    LET y := (SELECT t.number FROM numbers(3) AS t WHERE t.number = r.missing);
++    RETURN y;
++END FOR;
++---------- IR -------------
++QUERY SELECT * FROM numbers(3), x(0)
++ITER x(0), r(3)
++__LOOP1(1):
++JUMP_IF_ENDED r(3), __LOOP_END2(2)
++QUERY SELECT (SELECT t.number FROM numbers(3) AS t WHERE t.number = r.missing) NAMES [r.missing = r(3)."missing"], __expr_result5(5)
++ITER __expr_result5(5), __expr_result_iter6(6)
++READ __expr_result_iter6(6), $0, y(4)
++QUERY SELECT :4, __expr_result8(8)
++ITER __expr_result8(8), __expr_result_iter9(9)
++READ __expr_result_iter9(9), $0, __return_val7(7)
++RETURN __return_val7(7)
++NEXT r(3)
++GOTO __LOOP1(1)
++__LOOP_END2(2):
++---------- QUERY ---------
++QUERY: SELECT * FROM numbers(3)
++BLOCK: (number): (0), (1), (2)
++QUERY: SELECT (SELECT t.number FROM numbers(3) AS t WHERE t.number = r.missing)
++BLOCK: ($0): (1)
++QUERY: SELECT 1
++BLOCK: ($0): (1)
++---------- Output ---------
++Some(Var(UInt64(1)))
++
++
++---------- Input ----------
++LET n := 2;
++LET y := (SELECT count(*) FROM (SELECT number FROM numbers(3) LIMIT n OFFSET n));
++RETURN y;
++---------- IR -------------
++QUERY SELECT 2, __expr_result1(1)
++ITER __expr_result1(1), __expr_result_iter2(2)
++READ __expr_result_iter2(2), $0, n(0)
++QUERY SELECT (SELECT COUNT(*) FROM (SELECT number FROM numbers(3) LIMIT n OFFSET n)) NAMES [n = n(0)], __expr_result4(4)
++ITER __expr_result4(4), __expr_result_iter5(5)
++READ __expr_result_iter5(5), $0, y(3)
++QUERY SELECT :3, __expr_result7(7)
++ITER __expr_result7(7), __expr_result_iter8(8)
++READ __expr_result_iter8(8), $0, __return_val6(6)
++RETURN __return_val6(6)
++---------- QUERY ---------
++QUERY: SELECT 2
++BLOCK: ($0): (2)
++QUERY: SELECT (SELECT COUNT(*) FROM (SELECT number FROM numbers(3) LIMIT n OFFSET n)) NAMES [n = 2]
++BLOCK: ($0): (1)
++QUERY: SELECT 1
++BLOCK: ($0): (1)
++---------- Output ---------
++Some(Var(UInt64(1)))
++
++
+ ---------- Input ----------
+ LET ok := EXISTS (SELECT * FROM numbers(1) AS t WHERE t.number = 0);
+ RETURN ok;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21579** (2026-12-23): fix(query): rebuild cluster stats in the session time zone (@sundy-li)
-- **PR #21577** (2026-12-23): fix(query): let a CTE inside a correlated subquery reference the outer query (@sundy-li)
-- **PR #21575** (2026-12-23): chore(query): drop the unused projection of the mutation pruner (@dantengsky)
-- **PR #21573** (2026-12-23): refactor(query): rebuild only join key stats when ordering joins (@KKould)
-- **PR #21570** (2026-12-23): feat(query): improve computed column rewrites and virtual column lifecycle (@bohutang)
-- **PR #21568** (2026-12-22): fix(query): stop reserving a whole batch per group in sorted aggregates (@dqhl76)
+- **PR #21603** (2026-12-24): ci(release): start minio before the release sqllogic test (@zhang2014)
+- **PR #21601** (2026-12-24): fix(storage): keep native operator presign on GlobalQueryRuntime (@bohutang)
+- **PR #21600** (2026-12-24): fix(query): merge the shortest sort spill runs first (@dqhl76)
+- **PR #21599** (2026-12-24): refactor(query): remove the legacy hash join (@dqhl76)
+- **PR #21595** (2026-12-24): fix(query): check nested inverted index search queries and WKT input (@b41sh)
+- **PR #21594** (2026-12-24): fix(ci): pin BendSQL 0.35.0 and normalize query error headers (@youngsofun)
 
 ---
 
@@ -2392,34 +3079,72 @@ Pass the session's function context to the rebuild.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): DELETE with an internal column filter evaluates stream columns wrongly o
+## X. query): bloom pruning casts `date = <TIMESTAMP>` constants in the session time z
 
 **RULE**:
-When implementing operations in `src/query/sql/src/planner/binder/bind_mutation/bind.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/storages/common/index/src/bloom_index.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `432f8133`: query): DELETE with an internal column filter evaluates stream columns wrongly on change tracking tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `79c75085`: query): bloom pruning casts `date = <TIMESTAMP>` constants in the session time zone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/sql/src/planner/binder/bind_mutation/bind.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/storages/common/index/src/bloom_index.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // A DELETE uses only the `_row_id` of the rows this scan matches. When it rewrites
-                // a block, it reads the block again and computes the stream columns of the rows it
-                // keeps; a block whose rows are all deleted is dropped without reading it. So the
-                // scan neither requires nor fills in the stream columns, and a filter on a stream
-                // column sees the stored value, as in a SELECT.
-                let update_stream_columns =
-                    table.change_tracking_enabled() && *mutation_type != MutationType::Delete;
+            &first.func_ctx,
+            &self.func_ctx,
+        func_ctx: &FunctionContext,
+            func_ctx,
+        func_ctx: &FunctionContext,
+            func_ctx,
+    /// The session's context, so that the inverse cast of a constant agrees with the
+    /// cast the filter applies to the column (`DATE` to `TIMESTAMP` depends on the time zone).
+    func_ctx: &'a FunctionContext,
+            self.func_ctx,
+        let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
+struct ShortListVisitor<'a> {
+    /// See `RewriteVisitor::func_ctx`.
+    func_ctx: &'a FunctionContext,
+impl ShortListVisitor<'_> {
+impl EqVisitor for ShortListVisitor<'_> {
+            let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
+            let Some(s) = cast_const(self.func_ctx, src_type.to_owned(), constant.clone()) else {
+            let found = BloomIndex::filter_index_field(
+                &FunctionContext::default(),
+                &e,
+                schema.fields().clone(),
+                vec![],
+            )
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                let update_stream_columns = table.change_tracking_enabled();
+            &FunctionContext::default(),
+        let Some(s) = cast_const(
+            &FunctionContext::default(),
+            src_type.to_owned(),
+            constant.clone(),
+        ) else {
+struct ShortListVisitor {
+impl ShortListVisitor {
+impl EqVisitor for ShortListVisitor {
+            let Some(s) = cast_const(
+                &FunctionContext::default(),
+                src_type.to_owned(),
+                constant.clone(),
+            ) else {
+            let Some(s) = cast_const(
+                &FunctionContext::default(),
+                src_type.to_owned(),
+                constant.clone(),
+            ) else {
+            let found =
+                BloomIndex::filter_index_field(&e, schema.fields().clone(), vec![]).unwrap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `432f8133` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `79c75085` are properly handled with clean fallback behavior.

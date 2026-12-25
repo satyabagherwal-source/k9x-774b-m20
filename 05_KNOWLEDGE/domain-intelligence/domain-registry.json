@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-25T06:05:08.648Z",
+  "last_updated": "2026-12-25T06:19:30.218Z",
   "total_records": 4761,
   "domains": {
     "A": {
@@ -22581,8 +22581,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1017 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1017-research-knowledge-intelligence-deepseek.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "content_hash": "bebf3a7ffce4f6aa01419b49c6444f22bbf81240029aa75725302decddc860b6",
-      "created_at": "2026-12-20T07:32:59.212Z"
+      "content_hash": "72f8fbdfd3e8031bbb16621dfc34d1f2e39cdfc1f96405e70269c506fcab3cbc",
+      "created_at": "2026-12-25T06:19:05.460Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-core-invariants",
@@ -22641,8 +22641,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1017-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
-      "content_hash": "377d69d810af89e6ee1c790e70a6e5490da1e3977026da86e5c0dcc873e5852e",
-      "created_at": "2026-12-20T07:33:12.704Z"
+      "content_hash": "f16d08ef3248854d38b1ce510a544da515cc27e2e7482a6cfda27dc7cf4ac38b",
+      "created_at": "2026-12-25T06:19:25.447Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -25932,8 +25932,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "9a8ee947b9cf4b00c1ab354ace55fe16c7a417326fab07ccb7885751c3e26d09",
-      "created_at": "2026-12-25T04:43:05.214Z"
+      "content_hash": "a6780b9c1e2469c69f1b9b4af7f4618b71f175987346493c68ca40f121694683",
+      "created_at": "2026-12-25T06:19:30.218Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -47490,8 +47490,8 @@
       "title": "Content & Information Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-databendlabs-databend-content-information-intelligence-databendlabs-databend-cor.md",
       "repository": "databendlabs/databend",
-      "content_hash": "04c8c359dedb5961d8885d7b896195296d3ba8816235240fa4a68fb211aa208d",
-      "created_at": "2026-12-19T17:54:44.298Z"
+      "content_hash": "09f9fbeb448bc3677b76c09d707c70aeedc01d5c0249b028ebdee3de80cb9765",
+      "created_at": "2026-12-25T06:19:21.252Z"
     },
     "domain_intelligence-technical-construction-intelligence-cloudwego-volo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cloudwego-volo-core-invariants",
@@ -80664,8 +80664,8 @@
       "title": "Content & Information Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-databendlabs-databend-learnings-content-information-intelligence-databendlabs-da.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "0c0886a594c2fcd0f1cc0d9f930d42906f1483ec7b4203c880978d0288f510d6",
-      "created_at": "2026-12-19T17:54:52.865Z"
+      "content_hash": "9f2135eade4e970deb827e7abb42d31b599176c84e9662d7b79e548a90cc46bd",
+      "created_at": "2026-12-25T06:19:27.470Z"
     },
     "domain_intelligence-research-knowledge-intelligence-generalreasoning-relic-y2k-20b-chat-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-generalreasoning-relic-y2k-20b-chat-core-invaria",
